@@ -156,6 +156,47 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             'values' => $yesnoSource,
         ]);
 
+        $fieldset->addField('filter_operation', 'select', [
+            'name' => 'filter_operation',
+            'label' => Mage::helper('catalog')->__('Filter Logic'),
+            'title' => Mage::helper('catalog')->__('Filter Logic'),
+            'note' => Mage::helper('catalog')->__('Logical OR shows products with any selected value. Logical AND shows only products with every selected value and requires Allow Multiple Selections.'),
+            'values' => [
+                ['value' => 'or', 'label' => Mage::helper('catalog')->__('Logical OR')],
+                ['value' => 'and', 'label' => Mage::helper('catalog')->__('Logical AND')],
+            ],
+        ]);
+
+        $fieldset->addField('filter_reverse', 'select', [
+            'name' => 'filter_reverse',
+            'label' => Mage::helper('catalog')->__('Exclude Selected Values'),
+            'title' => Mage::helper('catalog')->__('Exclude Selected Values'),
+            'note' => Mage::helper('catalog')->__('Selected values are excluded from the results. The storefront marks them as "not".'),
+            'values' => $yesnoSource,
+        ]);
+
+        $fieldset->addField('filter_sort', 'select', [
+            'name' => 'filter_sort',
+            'label' => Mage::helper('catalog')->__('Filter Values Order'),
+            'title' => Mage::helper('catalog')->__('Filter Values Order'),
+            'values' => [
+                ['value' => 'position', 'label' => Mage::helper('catalog')->__('Position')],
+                ['value' => 'name', 'label' => Mage::helper('catalog')->__('Name')],
+                ['value' => 'count', 'label' => Mage::helper('catalog')->__('Product Count')],
+            ],
+        ]);
+
+        $fieldset->addField('filter_display', 'select', [
+            'name' => 'filter_display',
+            'label' => Mage::helper('catalog')->__('Filter Display'),
+            'title' => Mage::helper('catalog')->__('Filter Display'),
+            'note' => Mage::helper('catalog')->__('Checkboxes require Allow Multiple Selections in Layered Navigation.'),
+            'values' => [
+                ['value' => 'list', 'label' => Mage::helper('catalog')->__('List')],
+                ['value' => 'checkbox', 'label' => Mage::helper('catalog')->__('Checkboxes')],
+            ],
+        ]);
+
         $fieldset->addField('is_filterable_in_search', 'select', [
             'name' => 'is_filterable_in_search',
             'label' => Mage::helper('catalog')->__('Use In Search Results Layered Navigation'),
@@ -233,8 +274,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             ->addFieldMap('is_wysiwyg_enabled', 'wysiwyg_enabled')
             ->addFieldMap('is_html_allowed_on_front', 'html_allowed_on_front')
             ->addFieldMap('frontend_input', 'frontend_input_type')
+            ->addFieldMap('is_filterable_multiple', 'filterable_multiple')
             ->addFieldDependence('wysiwyg_enabled', 'frontend_input_type', 'textarea')
-            ->addFieldDependence('html_allowed_on_front', 'wysiwyg_enabled', '0'));
+            ->addFieldDependence('html_allowed_on_front', 'wysiwyg_enabled', '0')
+            ->addFieldDependence('filter_operation', 'filterable_multiple', '1')
+            ->addFieldDependence('filter_display', 'filterable_multiple', '1'));
 
         Mage::dispatchEvent('adminhtml_catalog_product_attribute_edit_prepare_form', [
             'form'      => $form,

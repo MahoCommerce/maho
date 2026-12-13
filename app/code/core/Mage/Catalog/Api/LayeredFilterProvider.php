@@ -21,10 +21,12 @@ use Maho\ApiPlatform\Service\StoreContext;
  * One layered filter, as the cache keeps it.
  * - code: the attribute code of the filter
  * - multiple: true when the client can select more than one value
- * @phpstan-type CachedFilter array{code: string, label: string, type: string, position: int, multiple: bool, options: list<FilterOptionRow>}
+ * @phpstan-type CachedFilter array{code: string, label: string, type: string, position: int, multiple: bool, operation: string, reverse: bool, options: list<FilterOptionRow>}
  */
 final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
 {
+    public const string CACHE_TAG = 'API_LAYERED_FILTERS';
+
     /**
      * @return TraversablePaginator<LayeredFilter>
      */
@@ -63,7 +65,7 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
             \Mage::app()->getCache()->save(
                 \Mage::helper('core')->jsonEncode($cacheData),
                 $cacheKey,
-                ['API_LAYERED_FILTERS', 'API_PRODUCTS'],
+                [self::CACHE_TAG, 'API_PRODUCTS'],
                 \Maho_ApiPlatform_Model_Observer::getCacheTtl(),
             );
         }
@@ -117,7 +119,9 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
             $dto->label = $attribute->getStoreLabel() ?: $attribute->getFrontendLabel();
             $dto->type = $attribute->getFrontendInput();
             $dto->position = (int) $attribute->getPosition();
-            $dto->multiple = (bool) $attribute->getIsFilterableMultiple();
+            $dto->operation = $attribute->getFilterOperation() === 'and' ? 'and' : 'or';
+            $dto->reverse = (bool) $attribute->getFilterReverse();
+            $dto->multiple = (bool) $attribute->getIsFilterableMultiple() || $dto->operation === 'and';
             $isSwatch = $swatchesEnabled && $swatchHelper->attrIsSwatchType($attribute);
 
             $items = $filterModel->getItems();
@@ -160,6 +164,8 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
             'type'     => $dto->type,
             'position' => $dto->position,
             'multiple' => $dto->multiple,
+            'operation' => $dto->operation,
+            'reverse' => $dto->reverse,
             // $dto->options is already array<int, array{value, label, count, swatch}>
             // - the builder above produces plain array shapes, not FilterOption DTOs
             // - so the cache round-trip is a straight passthrough.
@@ -180,6 +186,8 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
         $dto->type     = $data['type'] ?? 'select';
         $dto->position = $data['position'] ?? 0;
         $dto->multiple = (bool) ($data['multiple'] ?? false);
+        $dto->operation = $data['operation'] ?? 'or';
+        $dto->reverse = (bool) ($data['reverse'] ?? false);
         // Options are stored and retrieved as plain array shapes
         // (array<int, array{value, label, count, swatch}>) - no DTO
         // round-trip needed.

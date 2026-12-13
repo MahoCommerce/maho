@@ -22,6 +22,9 @@ class Mage_Catalog_Block_Layer_Filter_Attribute extends Mage_Catalog_Block_Layer
     protected function _prepareFilter(): static
     {
         $this->_filter->setAttributeModel($this->getAttributeModel());
+        if ($this->_filter->getDisplayMode() === 'checkbox') {
+            $this->setTemplate('catalog/layer/filter/checkbox.phtml');
+        }
         return $this;
     }
 }

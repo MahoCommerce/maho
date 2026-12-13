@@ -21,6 +21,9 @@ $addNofollow = $this->helper('catalog/category')->shouldAddNofollowToFilterLinks
 
 <ol class="configurable-swatch-list">
     <?php foreach ($this->getItems() as $_item): ?>
+        <?php if ($_item->getIsSelected()) {
+            continue;
+        } ?>
         <?php
         $_hasItems = ($_item->getCount() > 0);
         $_label = $_item->getLabel();

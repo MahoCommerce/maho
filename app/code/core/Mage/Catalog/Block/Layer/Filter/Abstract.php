@@ -123,6 +123,49 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
         return parent::_toHtml();
     }
 
+    public function getRequestVar(): string
+    {
+        return (string) $this->_filter->getRequestVar();
+    }
+
+    /**
+     * The current URL, without the query string. A GET form puts the query
+     * parameters in hidden fields, so the action must not carry them too.
+     */
+    public function getFormAction(): string
+    {
+        $url = Mage::getUrl('*/*/*', ['_current' => true, '_use_rewrite' => true]);
+        return explode('?', $url, 2)[0];
+    }
+
+    /**
+     * Query parameters that the filter form keeps, except this filter and the page.
+     *
+     * @return array<string, mixed>
+     */
+    public function getPreservedParams(): array
+    {
+        $params = $this->getRequest()->getQuery();
+        unset($params[$this->getRequestVar()], $params['p']);
+
+        return $params;
+    }
+
+    public function isMultipleSelect(): bool
+    {
+        return $this->_filter->isMultipleSelect();
+    }
+
+    public function isReverse(): bool
+    {
+        return $this->_filter->isReverse();
+    }
+
+    public function getDisplayMode(): string
+    {
+        return $this->_filter->getDisplayMode();
+    }
+
     public function getAttributeModel(): ?Mage_Eav_Model_Entity_Attribute
     {
         return $this->getData('attribute_model');

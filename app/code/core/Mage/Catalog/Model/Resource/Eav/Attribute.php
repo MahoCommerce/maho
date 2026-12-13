@@ -83,6 +83,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
          * Fix saving attribute in admin
          */
         Mage::getSingleton('eav/config')->clear();
+        Mage::app()->cleanCache(['API_LAYERED_FILTERS']);
 
         return parent::_afterSave();
     }
@@ -236,12 +237,26 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
         $choices = [
             'is_global' => [[self::SCOPE_STORE, self::SCOPE_GLOBAL, self::SCOPE_WEBSITE], $helper->__('The scope must be 0 (store view), 1 (global) or 2 (website).')],
             'is_filterable' => [[0, 1, 2], $helper->__('The layered navigation value must be 0 (no), 1 (filterable with results) or 2 (filterable with no results).')],
+            'filter_operation' => [['or', 'and'], $helper->__('The filter logic must be "or" or "and".')],
+            'filter_reverse' => [[0, 1], $helper->__('The exclude selected values setting must be 0 (no) or 1 (yes).')],
+            'filter_sort' => [['position', 'name', 'count'], $helper->__('The filter values order must be "position", "name" or "count".')],
+            'filter_display' => [['list', 'checkbox'], $helper->__('The filter display must be "list" or "checkbox".')],
         ];
         foreach ($choices as $field => [$allowed, $message]) {
             $value = $this->getData($field);
             if ($value !== null && $this->isValueChanged($field) && !in_array((string) (is_bool($value) ? (int) $value : $value), array_map(strval(...), $allowed), true)) {
                 $errors->addError($field, $message);
             }
+        }
+
+        if ($this->getData('filter_operation') === 'and' && !$this->getIsFilterableMultiple()) {
+            $errors->addError('filter_operation', $helper->__('Logical AND requires Allow Multiple Selections in Layered Navigation.'));
+        }
+        if ($this->getData('filter_display') === 'checkbox' && !$this->getIsFilterableMultiple()) {
+            $errors->addError('filter_display', $helper->__('Checkboxes require Allow Multiple Selections in Layered Navigation.'));
+        }
+        if ($this->getData('filter_reverse') && $this->getData('filter_operation') === 'and') {
+            $errors->addError('filter_reverse', $helper->__('Exclude Selected Values cannot be combined with Logical AND.'));
         }
 
         $position = $this->getData('position');
@@ -321,6 +336,62 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     public function getIsFilterableMultiple(): int
     {
         return (int) $this->_getData('is_filterable_multiple');
+    }
+
+    /**
+     * How several values of this filter combine: "or" or "and".
+     */
+    public function getFilterOperation(): ?string
+    {
+        $value = $this->getData('filter_operation');
+        return $value === null ? null : (string) $value;
+    }
+
+    public function setFilterOperation(?string $value): static
+    {
+        return $this->setData('filter_operation', $value);
+    }
+
+    /**
+     * Whether the selected values of this filter are excluded from the result.
+     */
+    public function getFilterReverse(): ?bool
+    {
+        $value = $this->getData('filter_reverse');
+        return $value === null ? null : (bool) $value;
+    }
+
+    public function setFilterReverse(?bool $value = true): static
+    {
+        return $this->setData('filter_reverse', $value);
+    }
+
+    /**
+     * Order of the values of this filter: "position", "name" or "count".
+     */
+    public function getFilterSort(): ?string
+    {
+        $value = $this->getData('filter_sort');
+        return $value === null ? null : (string) $value;
+    }
+
+    public function setFilterSort(?string $value): static
+    {
+        return $this->setData('filter_sort', $value);
+    }
+
+    /**
+     * How the values of this filter show: "list" or "checkbox".
+     */
+    public function getFilterDisplay(): ?string
+    {
+        $value = $this->getData('filter_display');
+        return $value === null ? null : (string) $value;
+    }
+
+    public function setFilterDisplay(?string $value): static
+    {
+        return $this->setData('filter_display', $value);
     }
 
     /**

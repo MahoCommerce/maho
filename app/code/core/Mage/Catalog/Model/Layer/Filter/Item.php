@@ -37,7 +37,7 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      * Get filter item url
      *
      * For a multi-select filter this value is appended to the values already
-     * selected in the facet (OR logic) rather than replacing them.
+     * selected in the facet rather than replacing them.
      */
     public function getUrl(): string
     {
@@ -155,6 +155,17 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
     public function setCount(?int $value): static
     {
         return $this->setData('count', $value);
+    }
+
+    public function getIsSelected(): ?bool
+    {
+        $value = $this->getData('is_selected');
+        return $value === null ? null : (bool) $value;
+    }
+
+    public function setIsSelected(?bool $value = true): static
+    {
+        return $this->setData('is_selected', $value);
     }
 
     public function setFilter(?\Maho\DataObject $value): static

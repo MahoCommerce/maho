@@ -98,6 +98,15 @@ function bindAttributeInputType() {
         }
     }
 
+    const attributeFilterFields = ['filter_operation', 'filter_reverse', 'filter_sort', 'filter_display'];
+    const isAttributeFilter = frontendInput && (frontendInput.value === 'select' || frontendInput.value === 'multiselect');
+    attributeFilterFields.forEach(id => {
+        const field = document.getElementById(id);
+        if (field && !field.getAttribute('readonly')) {
+            field.disabled = !isAttributeFilter;
+        }
+    });
+
     if (frontendInput && (frontendInput.value === 'multiselect'
         || frontendInput.value === 'gallery'
         || frontendInput.value === 'textarea')) {

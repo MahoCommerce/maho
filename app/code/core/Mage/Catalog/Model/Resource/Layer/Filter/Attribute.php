@@ -49,6 +49,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
                 "{$tableAlias}.entity_id = e.entity_id",
                 [],
             );
+            $filter->addAppliedAlias($tableAlias);
 
             return $this;
         }
@@ -65,12 +66,85 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
             implode(' AND ', $conditions),
             [],
         );
+        $filter->addAppliedAlias($tableAlias);
+
+        return $this;
+    }
+
+    /**
+     * Apply an AND attribute filter to the product collection.
+     *
+     * Every selected value joins the index under its own alias, so a product
+     * must own every value to survive the query.
+     *
+     * @param list<int|string> $values
+     * @return $this
+     */
+    public function applyAndFilterToCollection(Mage_Catalog_Model_Layer_Filter_Attribute $filter, array $values): static
+    {
+        $collection = $filter->getLayer()->getProductCollection();
+        $attribute  = $filter->getAttributeModel();
+        $connection = $this->_getReadAdapter();
+
+        foreach (array_values($values) as $position => $value) {
+            $tableAlias = $attribute->getAttributeCode() . '_idx' . $position;
+            $conditions = [
+                "{$tableAlias}.entity_id = e.entity_id",
+                $connection->quoteInto("{$tableAlias}.attribute_id = ?", $attribute->getAttributeId()),
+                $connection->quoteInto("{$tableAlias}.store_id = ?", $collection->getStoreId()),
+                $connection->quoteInto("{$tableAlias}.value = ?", $value),
+            ];
+
+            $collection->getSelect()->join(
+                [$tableAlias => $this->getMainTable()],
+                implode(' AND ', $conditions),
+                [],
+            );
+            $filter->addAppliedAlias($tableAlias);
+        }
+
+        return $this;
+    }
+
+    /**
+     * Apply an excluding attribute filter to the product collection.
+     *
+     * @param list<int|string> $values
+     * @return $this
+     */
+    public function applyReverseFilterToCollection(Mage_Catalog_Model_Layer_Filter_Attribute $filter, array $values): static
+    {
+        $collection = $filter->getLayer()->getProductCollection();
+        $attribute  = $filter->getAttributeModel();
+        $connection = $this->_getReadAdapter();
+        $tableAlias = $attribute->getAttributeCode() . '_idx';
+
+        $subSelect = $connection->select()
+            ->distinct(true)
+            ->from($this->getMainTable(), ['entity_id'])
+            ->where('attribute_id = ?', $attribute->getAttributeId())
+            ->where('store_id = ?', $collection->getStoreId())
+            ->where('value IN (?)', $values);
+
+        $collection->getSelect()
+            ->joinLeft(
+                [$tableAlias => new Maho\Db\Expr('(' . $subSelect . ')')],
+                "{$tableAlias}.entity_id = e.entity_id",
+                [],
+            )
+            ->where("{$tableAlias}.entity_id IS NULL");
+        $filter->addAppliedAlias($tableAlias);
 
         return $this;
     }
 
     /**
      * Retrieve array with products counts per attribute option
+     *
+     * For OR the current facet leaves the count query, so every option counts
+     * against the other facets. For AND and excluding filters the facet stays,
+     * and a second join adds each candidate value, so the count answers what
+     * the visitor can still select.
      *
      * @return array<int, int> the product counts by option ID
      */
@@ -84,33 +158,29 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
         $select->reset(Maho\Db\Select::LIMIT_COUNT);
         $select->reset(Maho\Db\Select::LIMIT_OFFSET);
 
-        $connection = $this->_getReadAdapter();
-        $attribute  = $filter->getAttributeModel();
-        $tableAlias = sprintf('%s_idx', $attribute->getAttributeCode());
-
-        // For a multi-select filter this facet's own values are already joined
-        // into the collection (OR within the facet). Drop that join before
-        // counting so every option is counted against the *other* active facets
-        // only, keeping the whole facet visible instead of collapsing to the
-        // selected values. For any other facet the alias is absent and this is a
-        // no-op, so cross-facet AND filtering is preserved.
-        $fromPart = (array) $select->getPart(Maho\Db\Select::FROM);
-        if (isset($fromPart[$tableAlias])) {
-            unset($fromPart[$tableAlias]);
+        if (!$filter->isReverse() && $filter->getOperation() === 'or') {
+            $fromPart = (array) $select->getPart(Maho\Db\Select::FROM);
+            foreach ($filter->getAppliedAliases() as $alias) {
+                unset($fromPart[$alias]);
+            }
             $select->setPart(Maho\Db\Select::FROM, $fromPart);
         }
+
+        $connection = $this->_getReadAdapter();
+        $attribute  = $filter->getAttributeModel();
+        $tableAlias = $attribute->getAttributeCode() . '_count_idx';
 
         $conditions = [
             "{$tableAlias}.entity_id = e.entity_id",
             $connection->quoteInto("{$tableAlias}.attribute_id = ?", $attribute->getAttributeId()),
-            $connection->quoteInto("{$tableAlias}.store_id = ?", $filter->getStoreId()),
+            $connection->quoteInto("{$tableAlias}.store_id = ?", $filter->getLayer()->getProductCollection()->getStoreId()),
         ];
 
         $select
             ->join(
                 [$tableAlias => $this->getMainTable()],
                 implode(' AND ', $conditions),
-                ['value', 'count' => new Maho\Db\Expr("COUNT({$tableAlias}.entity_id)")],
+                ['value', 'count' => new Maho\Db\Expr('COUNT(DISTINCT e.entity_id)')],
             )
             ->group("{$tableAlias}.value");
 

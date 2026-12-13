@@ -62,8 +62,14 @@ class LayeredFilter extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Sort position')]
     public int $position = 0;
 
-    #[ApiProperty(description: 'Whether several options can be selected at once (OR within the facet)')]
+    #[ApiProperty(description: 'Whether several options can be selected at once')]
     public bool $multiple = false;
+
+    #[ApiProperty(description: 'How several selected options combine: or, and')]
+    public string $operation = 'or';
+
+    #[ApiProperty(description: 'Whether the selected options are excluded from the result')]
+    public bool $reverse = false;
 
     /** @var list<FilterOptionRow> FilterOption entries; plain-DTO elements kept as Iterable scalar. */
     #[ApiProperty(description: 'Available filter options with counts')]

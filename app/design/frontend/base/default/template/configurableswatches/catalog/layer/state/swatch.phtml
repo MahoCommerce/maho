@@ -24,6 +24,7 @@ $_swatchUrl = $this->getSwatchUrl();
     <a href="<?= $_filter->getRemoveUrl() ?>" class="filter-tag-link" title="<?= $this->quoteEscape($this->__('Remove filter: %s', $_label)) ?>">
         <span class="filter-tag-label"><?= $this->__($_filter->getName()) ?></span>
         <span class="filter-tag-value">
+            <?php if ($_filter->getFilter()->isReverse()): ?><?= $this->__('not') ?> <?php endif ?>
             <span class="swatch-link" style="height:<?= $_swatchOuterHeight ?>px; width:<?= $_swatchOuterWidth ?>px;">
                 <span class="swatch-label" style="height:<?= $_swatchInnerHeight ?>px; width:<?= $_swatchInnerWidth ?>px; line-height:<?= $_swatchInnerHeight ?>px;">
                     <img src="<?= $_swatchUrl ?>" alt="<?= $_label ?>" title="<?= $_label ?>" width="<?= $_swatchInnerWidth ?>" height="<?= $_swatchInnerHeight ?>">

@@ -15,7 +15,7 @@ declare(strict_types=1);
  * - label: the text of the item
  * - value: the value of the request parameter that applies the item
  * - count: the number of products that the item matches
- * @phpstan-type FilterItemData array{label: string, value: string, count: int}
+ * @phpstan-type FilterItemData array{label: string, value: string, count: int, is_selected?: bool, position?: int}
  */
 abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 {
@@ -57,13 +57,37 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Whether this filter accepts several simultaneous values (OR within the facet).
+     * Whether this filter accepts several simultaneous values.
      *
      * Single-value by default; multi-select attribute filters override this.
      */
     public function isMultipleSelect(): bool
     {
         return false;
+    }
+
+    /**
+     * How several selected values combine: "or" or "and".
+     */
+    public function getOperation(): string
+    {
+        return 'or';
+    }
+
+    /**
+     * Whether the selected values are excluded from the result.
+     */
+    public function isReverse(): bool
+    {
+        return false;
+    }
+
+    /**
+     * How the filter values show: "list" or "checkbox".
+     */
+    public function getDisplayMode(): string
+    {
+        return 'list';
     }
 
     /**
@@ -142,11 +166,15 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
         $data = $this->_getItemsData();
         $items = [];
         foreach ($data as $itemData) {
-            $items[] = $this->_createItem(
+            $item = $this->_createItem(
                 $itemData['label'],
                 $itemData['value'],
                 $itemData['count'],
             );
+            if (isset($itemData['is_selected'])) {
+                $item->setIsSelected($itemData['is_selected']);
+            }
+            $items[] = $item;
         }
         $this->_items = $items;
         return $this;
