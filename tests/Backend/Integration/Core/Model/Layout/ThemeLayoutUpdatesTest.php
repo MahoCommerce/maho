@@ -164,6 +164,23 @@ describe('the layout updates that a theme declares in theme.xml', function () {
         }, 'adminhtml');
     });
 
+    it('show in the layout files of dev:frontend:layout:debug', function () {
+        $package = 'layout_test_' . bin2hex(random_bytes(4));
+        withLayoutThemes($package, [
+            'parent' => [
+                'theme' => '<parent/><layout><updates>' . themeLayoutUpdate('extra', 'extra.xml') . '</updates></layout>',
+                'files' => ['extra.xml' => '<parent_handle/>'],
+            ],
+            'child' => ['theme' => '<parent>' . $package . '/parent</parent>'],
+        ], function () use ($package) {
+            Mage::getSingleton('core/design_package')->setArea('frontend')->setPackageName($package)->setTheme('child');
+            $files = new ReflectionMethod(MahoCLI\Commands\FrontendLayoutDebug::class, 'collectLayoutXmlFiles')
+                ->invoke(new MahoCLI\Commands\FrontendLayoutDebug());
+            $handles = array_combine(array_map(basename(...), array_keys($files)), $files);
+            expect($handles['extra.xml'] ?? null)->toBe(['parent_handle']);
+        });
+    });
+
     it('stay out of a theme that does not inherit from the theme that declares them', function () {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
