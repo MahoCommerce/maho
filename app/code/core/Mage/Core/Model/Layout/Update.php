@@ -360,7 +360,7 @@ class Mage_Core_Model_Layout_Update
                 $updateFiles[] = $updateNode['file'];
             }
         }
-        // Each file loads once, at its last place, so a child theme that repeats the files of its parent keeps its order.
+        // Each file loads once, at its last place, so a child theme that repeats the files of its parent keeps its own order.
         return [...array_reverse(array_unique(array_reverse(array_diff($updateFiles, ['local.xml'])))), 'local.xml'];
     }
 
