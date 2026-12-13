@@ -31,8 +31,6 @@ class Mage_Cron_Model_Observer
 
     public const string REGEX_RUN_MODEL = '#^([a-z0-9_]+/[a-z0-9_]+)::([a-z0-9_]+)$#i';
 
-    public const string REGEX_COMPILED_JOB = '#^([a-z0-9_\\\\]+|[a-z0-9_]+/[a-z0-9_]+)::([a-z0-9_]+)$#i';
-
     protected ?Mage_Cron_Model_Resource_Schedule_Collection $_pendingSchedules = null;
 
     /**
@@ -424,7 +422,7 @@ class Mage_Cron_Model_Observer
         array $jobDef,
         bool $isAlways = false,
     ): self {
-        $callback = Mage::getService('cron/job')->resolveCallback($jobDef['alias'] . '::' . $jobDef['method'], compiled: true);
+        $callback = Mage::getService('cron/job')->resolveModelCallback($jobDef['alias'], $jobDef['method']);
 
         return $this->_executeScheduledJob($schedule, $callback, $isAlways);
     }

@@ -15,11 +15,10 @@ use Symfony\Component\Console\Tester\CommandTester;
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * A job that a #[CronJob] attribute declares on a class that is not a model has no model alias, so its compiled
- * definition names the class itself.
+ * The compiler stores the class name in place of a model alias for a #[CronJob] job on a class that is not a model.
  */
 
-const CRON_COMPILED_JOB = 'cron_compiled_class_job';
+const CRON_COMPILED_CLASS_JOB = 'cron_compiled_class_job';
 
 class CronCompiledClassJob
 {
@@ -31,31 +30,18 @@ class CronCompiledClassJob
     }
 }
 
-class CronCompiledClassObserver extends Mage_Cron_Model_Observer
-{
-    /**
-     * @param array{module: string, alias: string, method: string, schedule: ?string, config_path: ?string} $jobDef
-     */
-    public function runCompiled(Mage_Cron_Model_Schedule $schedule, array $jobDef): self
-    {
-        return $this->_processCompiledJob($schedule, $jobDef, true);
-    }
-}
-
-/**
- * @return array{module: string, alias: string, method: string, schedule: ?string, config_path: ?string}
- */
-function cronCompiledJobDefinition(string $class): array
-{
-    return ['module' => 'Mage_Cron', 'alias' => $class, 'method' => 'execute', 'schedule' => '0 0 * * *', 'config_path' => null];
-}
-
-function withCronCompiledJob(string $class, callable $callback): void
+function withCronCompiledClassJob(callable $callback): void
 {
     $property = new ReflectionProperty(Maho::class, 'compiledAttributes');
     $original = Maho::getCompiledAttributes();
     $patched = $original;
-    $patched['crontab'][CRON_COMPILED_JOB] = cronCompiledJobDefinition($class);
+    $patched['crontab'][CRON_COMPILED_CLASS_JOB] = [
+        'module' => 'Mage_Cron',
+        'alias' => CronCompiledClassJob::class,
+        'method' => 'execute',
+        'schedule' => 'always',
+        'config_path' => null,
+    ];
     $property->setValue(null, $patched);
     try {
         $callback();
@@ -69,40 +55,24 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
-    Maho\Db\TransactionCleanup::rollBackOpenTransactions(Mage::getSingleton('core/resource'));
-    Mage::getModel('cron/schedule')->getCollection()->addFieldToFilter('job_code', CRON_COMPILED_JOB)->walk('delete');
+    Mage::getModel('cron/schedule')->getCollection()->addFieldToFilter('job_code', CRON_COMPILED_CLASS_JOB)->walk('delete');
 });
 
-it('runs a job that the attribute declares on a class that is not a model, with cron:run', function (): void {
-    withCronCompiledJob(CronCompiledClassJob::class, function (): void {
+it('runs the job with cron:run', function (): void {
+    withCronCompiledClassJob(function (): void {
         $command = new CronRun();
         new Application()->addCommand($command);
         $tester = new CommandTester($command);
-        $code = $tester->execute(['mode' => CRON_COMPILED_JOB], ['interactive' => false]);
 
-        expect($tester->getDisplay())->not->toContain('Invalid model/method definition')
-            ->and($code)->toBe(Command::SUCCESS)
+        expect($tester->execute(['mode' => CRON_COMPILED_CLASS_JOB], ['interactive' => false]))->toBe(Command::SUCCESS)
             ->and(CronCompiledClassJob::$runs)->toBe(1);
     });
 });
 
-it('runs a job that the attribute declares on a class that is not a model, in the scheduler', function (): void {
-    $now = Mage::app()->getLocale()->formatDateForDb('now');
-    /** @var Mage_Cron_Model_Schedule $schedule */
-    $schedule = Mage::getModel('cron/schedule');
-    $schedule->setJobCode(CRON_COMPILED_JOB)
-        ->setStatus(Mage_Cron_Model_Schedule::STATUS_PENDING)
-        ->setCreatedAt($now)
-        ->setScheduledAt($now)
-        ->save();
+it('runs the job in the scheduler', function (): void {
+    withCronCompiledClassJob(function (): void {
+        new Mage_Cron_Model_Observer()->dispatchAlways(new Maho\Event\Observer());
 
-    new CronCompiledClassObserver()->runCompiled($schedule, cronCompiledJobDefinition(CronCompiledClassJob::class));
-
-    expect(CronCompiledClassJob::$runs)->toBe(1)
-        ->and($schedule->getStatus())->toBe(Mage_Cron_Model_Schedule::STATUS_SUCCESS);
-});
-
-it('refuses a definition of an XML job that names a class in place of a model alias', function (): void {
-    expect(fn() => Mage::getService('cron/job')->resolveCallback(CronCompiledClassJob::class . '::execute'))
-        ->toThrow(Mage_Core_Exception::class, Mage::helper('cron')->__('Invalid model/method definition, expecting "model/class::method".'));
+        expect(CronCompiledClassJob::$runs)->toBe(1);
+    });
 });

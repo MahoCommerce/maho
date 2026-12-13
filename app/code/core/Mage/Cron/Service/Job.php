@@ -210,7 +210,7 @@ class Mage_Cron_Service_Job
     }
 
     /**
-     * Return the callback that the "model/class::method" definition of $jobCode names.
+     * Return the callback of $jobCode. A job that a #[CronJob] attribute declares wins over a job of the configuration.
      *
      * @throws Mage_Core_Exception_NoSuchEntity when no enabled module declares $jobCode
      * @throws Mage_Core_Exception when the callback does not exist
@@ -222,28 +222,37 @@ class Mage_Cron_Service_Job
         if ($job === null) {
             throw new Mage_Core_Exception_NoSuchEntity($helper->__('Unknown cron job: %s', $jobCode));
         }
-        $modelMethod = (string) $job['model_method'];
         $compiled = Maho::getCompiledAttributes()['crontab'][$jobCode] ?? null;
-        return $this->resolveCallback($modelMethod, $compiled !== null && $modelMethod === $compiled['alias'] . '::' . $compiled['method']);
+        if ($compiled !== null && (empty($compiled['module']) || $helper->isModuleEnabled($compiled['module']))) {
+            return $this->resolveModelCallback($compiled['alias'], $compiled['method']);
+        }
+        return $this->resolveCallback((string) $job['model_method']);
     }
 
     /**
-     * Return the callback that the "model/class::method" definition $modelMethod names. The definition of a job that
-     * a #[CronJob] attribute declares ($compiled) may also name the class itself, for a class that is not a model.
+     * Return the callback that the "model/class::method" definition $modelMethod names.
      *
      * @throws Mage_Core_Exception when the definition is not valid or the callback does not exist
      */
-    public function resolveCallback(string $modelMethod, bool $compiled = false): callable
+    public function resolveCallback(string $modelMethod): callable
     {
-        $helper = Mage::helper('cron');
-        $pattern = $compiled ? Mage_Cron_Model_Observer::REGEX_COMPILED_JOB : Mage_Cron_Model_Observer::REGEX_RUN_MODEL;
-        if (!preg_match($pattern, $modelMethod, $run)) {
-            throw new Mage_Core_Exception($helper->__('Invalid model/method definition, expecting "model/class::method".'));
+        if (!preg_match(Mage_Cron_Model_Observer::REGEX_RUN_MODEL, $modelMethod, $run)) {
+            throw new Mage_Core_Exception(Mage::helper('cron')->__('Invalid model/method definition, expecting "model/class::method".'));
         }
-        $model = Mage::getModel($run[1]);
-        if (!$model || !method_exists($model, $run[2])) {
-            throw new Mage_Core_Exception($helper->__('Invalid callback: %s::%s does not exist', $run[1], $run[2]));
+        return $this->resolveModelCallback($run[1], $run[2]);
+    }
+
+    /**
+     * Return the callback of $method on a new instance of $model. $model is a model alias or a class name.
+     *
+     * @throws Mage_Core_Exception when the callback does not exist
+     */
+    public function resolveModelCallback(string $model, string $method): callable
+    {
+        $instance = Mage::getModel($model);
+        if (!$instance || !method_exists($instance, $method)) {
+            throw new Mage_Core_Exception(Mage::helper('cron')->__('Invalid callback: %s::%s does not exist', $model, $method));
         }
-        return [$model, $run[2]];
+        return [$instance, $method];
     }
 }
