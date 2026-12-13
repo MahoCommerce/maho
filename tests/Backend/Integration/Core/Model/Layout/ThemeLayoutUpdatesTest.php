@@ -10,14 +10,14 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * Run $callback with the themes of the package $package in the design directory. Each theme is the XML inside its
+ * Run $callback with the themes of the package $package of the area $area in the design directory. Each theme is the XML inside its
  * <theme> node, and the layout files that it holds, by file name.
  *
  * @param array<string, array{theme: string, files?: array<string, string>}> $themes
  */
-function withLayoutThemes(string $package, array $themes, callable $callback): void
+function withLayoutThemes(string $package, array $themes, callable $callback, string $area = 'frontend'): void
 {
-    $root = Mage::getBaseDir('design') . '/frontend/' . $package;
+    $root = Mage::getBaseDir('design') . "/{$area}/{$package}";
     $written = [];
     foreach ($themes as $name => $theme) {
         mkdir("{$root}/{$name}/etc", 0777, true);
@@ -62,9 +62,9 @@ function withLayoutThemes(string $package, array $themes, callable $callback): v
     }
 }
 
-function themeLayoutHandles(string $package, string $theme): string
+function themeLayoutHandles(string $package, string $theme, string $area = 'frontend'): string
 {
-    $layout = Mage::getModel('core/layout_update')->getFileLayoutUpdatesXml('frontend', $package, $theme);
+    $layout = Mage::getModel('core/layout_update')->getFileLayoutUpdatesXml($area, $package, $theme);
     $names = array_map(fn(SimpleXMLElement $handle) => $handle->getName(), iterator_to_array($layout->children(), false));
     return implode(',', array_filter($names, fn(string $name) => str_ends_with($name, '_handle')));
 }
@@ -136,6 +136,32 @@ describe('the layout updates that a theme declares in theme.xml', function () {
         ], function () use ($package) {
             expect(themeLayoutHandles($package, 'child'))->toBe('extra_handle,local_handle');
         });
+    });
+
+    it('reach a theme that declares no parent, from the default theme of its package', function () {
+        $package = 'layout_test_' . bin2hex(random_bytes(4));
+        withLayoutThemes($package, [
+            'default' => [
+                'theme' => '<parent/><layout><updates>' . themeLayoutUpdate('extra', 'extra.xml') . '</updates></layout>',
+                'files' => ['extra.xml' => '<default_handle/>'],
+            ],
+            'plain' => ['theme' => ''],
+        ], function () use ($package) {
+            expect(themeLayoutHandles($package, 'plain'))->toBe('default_handle');
+        });
+    });
+
+    it('come from the themes of the area of the layout', function () {
+        $package = 'layout_test_' . bin2hex(random_bytes(4));
+        withLayoutThemes($package, [
+            'parent' => [
+                'theme' => '<parent/><layout><updates>' . themeLayoutUpdate('extra', 'extra.xml') . '</updates></layout>',
+                'files' => ['extra.xml' => '<admin_parent_handle/>'],
+            ],
+            'child' => ['theme' => '<parent>' . $package . '/parent</parent>'],
+        ], function () use ($package) {
+            expect(themeLayoutHandles($package, 'child', 'adminhtml'))->toBe('admin_parent_handle');
+        }, 'adminhtml');
     });
 
     it('stay out of a theme that does not inherit from the theme that declares them', function () {

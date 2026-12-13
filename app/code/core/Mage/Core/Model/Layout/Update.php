@@ -348,7 +348,7 @@ class Mage_Core_Model_Layout_Update
         $themeNodes = Mage::getSingleton('core/design_config')->getThemeNodes('layout/updates', $storeId, $package, $theme, $area);
         foreach (array_reverse($themeNodes) as $themeUpdates) {
             if (is_array($themeUpdates->asArray())) {
-                //array_values() to ensure that theme-specific layouts don't override, but add to module layouts
+                // array_values() drops the keys, so array_merge() adds each theme file and never replaces an entry with the same key.
                 $updates = array_merge($updates, array_values($themeUpdates->asArray()));
             }
         }
