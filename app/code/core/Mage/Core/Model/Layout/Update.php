@@ -360,8 +360,8 @@ class Mage_Core_Model_Layout_Update
                 $updateFiles[] = $updateNode['file'];
             }
         }
-        // The fallback gives one path for each file name, so each file loads once. local.xml loads last.
-        return [...array_unique(array_diff($updateFiles, ['local.xml'])), 'local.xml'];
+        // Each file loads once, at its last place, so a child theme that repeats the files of its parent keeps its order.
+        return [...array_reverse(array_unique(array_reverse(array_diff($updateFiles, ['local.xml'])))), 'local.xml'];
     }
 
     /**

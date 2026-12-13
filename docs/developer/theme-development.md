@@ -396,7 +396,7 @@ A theme can load layout files of its own, next to `local.xml`, with the `<layout
 ```
 
 - A sub-theme loads the files that each theme of its inheritance chain declares. The files of the parent load first, and the files of the sub-theme load last.
-- Each file name loads one time, at its first place in the list. `local.xml` always loads last.
+- Each file name loads one time. When a sub-theme declares a file of its parent again, the file loads at the place that the sub-theme gives it. `local.xml` always loads last.
 - Maho looks for each file name in the inheritance chain, so the file of the sub-theme replaces the file of its parent. To drop a file of the parent, put an empty layout file with the same name in the `layout` folder of the sub-theme.
 
 ### Sub-theme CSS Strategy

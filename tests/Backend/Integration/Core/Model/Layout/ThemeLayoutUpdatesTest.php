@@ -122,6 +122,22 @@ describe('the layout updates that a theme declares in theme.xml', function () {
         });
     });
 
+    it('keep the order of a child theme that declares the files of its parent again', function () {
+        $package = 'layout_test_' . bin2hex(random_bytes(4));
+        withLayoutThemes($package, [
+            'parent' => [
+                'theme' => '<parent/><layout><updates>' . themeLayoutUpdate('a', 'a.xml') . themeLayoutUpdate('b', 'b.xml') . '</updates></layout>',
+                'files' => ['a.xml' => '<a_handle/>', 'b.xml' => '<b_handle/>'],
+            ],
+            'child' => [
+                'theme' => '<parent>' . $package . '/parent</parent><layout><updates>' . themeLayoutUpdate('a', 'a.xml') . themeLayoutUpdate('x', 'x.xml') . themeLayoutUpdate('b', 'b.xml') . '</updates></layout>',
+                'files' => ['x.xml' => '<x_handle/>'],
+            ],
+        ], function () use ($package) {
+            expect(themeLayoutHandles($package, 'child'))->toBe('a_handle,x_handle,b_handle');
+        });
+    });
+
     it('load local.xml once and last when a parent theme declares it', function () {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
