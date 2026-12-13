@@ -334,14 +334,12 @@ class Mage_Core_Model_Layout_Update
     }
 
     /**
-     * Collect and merge layout updates from file
+     * The names of the layout files that the area $area loads for the theme $package/$theme, in load order.
+     *
+     * @return list<string>
      */
-    public function getFileLayoutUpdatesXml(string $area, string $package, string $theme, ?int $storeId = null): \SimpleXMLElement|false
+    public function getLayoutUpdateFiles(string $area, string $package, string $theme, int $storeId): array
     {
-        $storeId ??= Mage::app()->getStore()->getId();
-        /** @var Mage_Core_Model_Design_Package $design */
-        $design = Mage::getSingleton('core/design_package');
-        $elementClass = $this->getElementClass();
         $updatesRoot = Mage::app()->getConfig()->getNode($area . '/layout/updates');
         Mage::dispatchEvent('core_layout_update_updates_get_after', ['updates' => $updatesRoot]);
         $updates = $updatesRoot->asArray();
@@ -363,10 +361,20 @@ class Mage_Core_Model_Layout_Update
             }
         }
         // The fallback gives one path for each file name, so each file loads once. local.xml loads last.
-        $updateFiles = array_unique(array_diff($updateFiles, ['local.xml']));
-        $updateFiles[] = 'local.xml';
+        return [...array_unique(array_diff($updateFiles, ['local.xml'])), 'local.xml'];
+    }
+
+    /**
+     * Collect and merge layout updates from file
+     */
+    public function getFileLayoutUpdatesXml(string $area, string $package, string $theme, ?int $storeId = null): \SimpleXMLElement|false
+    {
+        $storeId ??= Mage::app()->getStore()->getId();
+        /** @var Mage_Core_Model_Design_Package $design */
+        $design = Mage::getSingleton('core/design_package');
+        $elementClass = $this->getElementClass();
         $layoutStr = '';
-        foreach ($updateFiles as $file) {
+        foreach ($this->getLayoutUpdateFiles($area, $package, $theme, $storeId) as $file) {
             $filename = (string) $design->getLayoutFilename($file, [
                 '_area'    => $area,
                 '_package' => $package,
