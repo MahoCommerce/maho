@@ -222,9 +222,8 @@ class Mage_Cron_Service_Job
         if ($job === null) {
             throw new Mage_Core_Exception_NoSuchEntity($helper->__('Unknown cron job: %s', $jobCode));
         }
-        $compiled = Maho::getCompiledAttributes()['crontab'][$jobCode] ?? null;
-        if ($compiled !== null && (empty($compiled['module']) || $helper->isModuleEnabled($compiled['module']))) {
-            return $this->resolveModelCallback($compiled['alias'], $compiled['method']);
+        if (isset($job['alias'], $job['method'])) {
+            return $this->resolveModelCallback($job['alias'], $job['method']);
         }
         return $this->resolveCallback((string) $job['model_method']);
     }
