@@ -271,29 +271,6 @@ class Mage_Core_Model_Layout_Update
     }
 
     /**
-     * The layout updates of theme.xml for the theme and its parents, the parent first. The updates add to the
-     * ones of the modules. A file that two themes declare stays once, at the place of the child.
-     *
-     * @return list<array<string, mixed>>
-     */
-    protected function getThemeLayoutUpdates(string $area, string $package, string $theme, int $storeId): array
-    {
-        $nodes = Mage::getSingleton('core/design_config')->getThemeNodes('layout/updates', $storeId, $package, $theme, $area);
-        $updates = [];
-        foreach (array_reverse($nodes) as $node) {
-            $declared = $node->asArray();
-            foreach (is_array($declared) ? $declared : [] as $update) {
-                if (!is_array($update) || empty($update['file'])) {
-                    continue;
-                }
-                unset($updates[$update['file']]);
-                $updates[$update['file']] = $update;
-            }
-        }
-        return array_values($updates);
-    }
-
-    /**
      * @throws Mage_Core_Model_Store_Exception
      */
     public function fetchPackageLayoutUpdates(string $handle): bool
@@ -367,7 +344,14 @@ class Mage_Core_Model_Layout_Update
         $elementClass = $this->getElementClass();
         $updatesRoot = Mage::app()->getConfig()->getNode($area . '/layout/updates');
         Mage::dispatchEvent('core_layout_update_updates_get_after', ['updates' => $updatesRoot]);
-        $updates = array_merge($updatesRoot->asArray(), $this->getThemeLayoutUpdates($area, $package, $theme, $storeId));
+        $updates = $updatesRoot->asArray();
+        $themeNodes = Mage::getSingleton('core/design_config')->getThemeNodes('layout/updates', $storeId, $package, $theme, $area);
+        foreach (array_reverse($themeNodes) as $themeUpdates) {
+            if (is_array($themeUpdates->asArray())) {
+                //array_values() to ensure that theme-specific layouts don't override, but add to module layouts
+                $updates = array_merge($updates, array_values($themeUpdates->asArray()));
+            }
+        }
         $updateFiles = [];
         foreach ($updates as $updateNode) {
             if (!empty($updateNode['file'])) {
@@ -378,7 +362,8 @@ class Mage_Core_Model_Layout_Update
                 $updateFiles[] = $updateNode['file'];
             }
         }
-        // custom local layout updates file - load always last
+        // The fallback gives one path for each file name, so each file loads once. local.xml loads last.
+        $updateFiles = array_unique(array_diff($updateFiles, ['local.xml']));
         $updateFiles[] = 'local.xml';
         $layoutStr = '';
         foreach ($updateFiles as $file) {

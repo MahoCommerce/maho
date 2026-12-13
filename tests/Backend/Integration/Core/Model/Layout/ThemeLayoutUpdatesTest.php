@@ -106,7 +106,7 @@ describe('the layout updates that a theme declares in theme.xml', function () {
         });
     });
 
-    it('load a file once when the child theme declares it again, at the place of the child', function () {
+    it('load a file once when the child theme declares it again', function () {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
             'parent' => [
@@ -119,6 +119,22 @@ describe('the layout updates that a theme declares in theme.xml', function () {
             ],
         ], function () use ($package) {
             expect(themeLayoutHandles($package, 'child'))->toBe('first_handle,child_shared_handle,last_handle');
+        });
+    });
+
+    it('load local.xml once and last when a parent theme declares it', function () {
+        $package = 'layout_test_' . bin2hex(random_bytes(4));
+        withLayoutThemes($package, [
+            'parent' => [
+                'theme' => '<parent/><layout><updates>' . themeLayoutUpdate('local', 'local.xml') . themeLayoutUpdate('extra', 'extra.xml') . '</updates></layout>',
+                'files' => ['extra.xml' => '<extra_handle/>'],
+            ],
+            'child' => [
+                'theme' => '<parent>' . $package . '/parent</parent>',
+                'files' => ['local.xml' => '<local_handle/>'],
+            ],
+        ], function () use ($package) {
+            expect(themeLayoutHandles($package, 'child'))->toBe('extra_handle,local_handle');
         });
     });
 
