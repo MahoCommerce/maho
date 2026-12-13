@@ -222,18 +222,22 @@ class Mage_Cron_Service_Job
         if ($job === null) {
             throw new Mage_Core_Exception_NoSuchEntity($helper->__('Unknown cron job: %s', $jobCode));
         }
-        return $this->resolveCallback((string) $job['model_method']);
+        $modelMethod = (string) $job['model_method'];
+        $compiled = Maho::getCompiledAttributes()['crontab'][$jobCode] ?? null;
+        return $this->resolveCallback($modelMethod, $compiled !== null && $modelMethod === $compiled['alias'] . '::' . $compiled['method']);
     }
 
     /**
-     * Return the callback that the "model/class::method" definition $modelMethod names.
+     * Return the callback that the "model/class::method" definition $modelMethod names. The definition of a job that
+     * a #[CronJob] attribute declares ($compiled) may also name the class itself, for a class that is not a model.
      *
      * @throws Mage_Core_Exception when the definition is not valid or the callback does not exist
      */
-    public function resolveCallback(string $modelMethod): callable
+    public function resolveCallback(string $modelMethod, bool $compiled = false): callable
     {
         $helper = Mage::helper('cron');
-        if (!preg_match(Mage_Cron_Model_Observer::REGEX_RUN_MODEL, $modelMethod, $run)) {
+        $pattern = $compiled ? Mage_Cron_Model_Observer::REGEX_COMPILED_JOB : Mage_Cron_Model_Observer::REGEX_RUN_MODEL;
+        if (!preg_match($pattern, $modelMethod, $run)) {
             throw new Mage_Core_Exception($helper->__('Invalid model/method definition, expecting "model/class::method".'));
         }
         $model = Mage::getModel($run[1]);
