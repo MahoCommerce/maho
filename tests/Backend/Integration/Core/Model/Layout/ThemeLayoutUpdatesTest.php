@@ -1,0 +1,137 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ */
+
+declare(strict_types=1);
+
+uses(Tests\MahoBackendTestCase::class);
+
+/**
+ * Run $callback with the themes of the package $package in the design directory. Each theme is the XML inside its
+ * <theme> node, and the layout files that it holds, by file name.
+ *
+ * @param array<string, array{theme: string, files?: array<string, string>}> $themes
+ */
+function withLayoutThemes(string $package, array $themes, callable $callback): void
+{
+    $root = Mage::getBaseDir('design') . '/frontend/' . $package;
+    $written = [];
+    foreach ($themes as $name => $theme) {
+        mkdir("{$root}/{$name}/etc", 0777, true);
+        mkdir("{$root}/{$name}/layout", 0777, true);
+        file_put_contents($written[] = "{$root}/{$name}/etc/theme.xml", "<?xml version=\"1.0\"?><theme>{$theme['theme']}</theme>");
+        foreach ($theme['files'] ?? [] as $file => $xml) {
+            file_put_contents($written[] = "{$root}/{$name}/layout/{$file}", "<?xml version=\"1.0\"?><layout>{$xml}</layout>");
+        }
+    }
+
+    $singletons = ['design_config', 'design_fallback', 'design_package'];
+    $original = array_map(fn(string $name) => Mage::registry("_singleton/core/{$name}"), $singletons);
+    foreach ($singletons as $name) {
+        Mage::unregister("_singleton/core/{$name}");
+    }
+    Mage::register('_singleton/core/design_config', new class extends Mage_Core_Model_Design_Config {
+        #[\Override]
+        protected function _canUseCache(): bool
+        {
+            return false;
+        }
+    });
+
+    try {
+        $callback();
+    } finally {
+        foreach ($singletons as $i => $name) {
+            Mage::unregister("_singleton/core/{$name}");
+            if ($original[$i]) {
+                Mage::register("_singleton/core/{$name}", $original[$i]);
+            }
+        }
+        foreach ($written as $file) {
+            unlink($file);
+        }
+        foreach (array_keys($themes) as $name) {
+            rmdir("{$root}/{$name}/etc");
+            rmdir("{$root}/{$name}/layout");
+            rmdir("{$root}/{$name}");
+        }
+        rmdir($root);
+    }
+}
+
+function themeLayoutHandles(string $package, string $theme): string
+{
+    $layout = Mage::getModel('core/layout_update')->getFileLayoutUpdatesXml('frontend', $package, $theme);
+    $names = array_map(fn(SimpleXMLElement $handle) => $handle->getName(), iterator_to_array($layout->children(), false));
+    return implode(',', array_filter($names, fn(string $name) => str_ends_with($name, '_handle')));
+}
+
+function themeLayoutUpdate(string $name, string $file): string
+{
+    return "<{$name}><file>{$file}</file></{$name}>";
+}
+
+describe('the layout updates that a theme declares in theme.xml', function () {
+    it('add the ones of the parent theme to the ones of the child theme, the parent first', function () {
+        $package = 'layout_test_' . bin2hex(random_bytes(4));
+        withLayoutThemes($package, [
+            'parent' => [
+                'theme' => '<parent/><layout><updates>' . themeLayoutUpdate('extra', 'extra.xml') . '</updates></layout>',
+                'files' => ['extra.xml' => '<parent_handle/>'],
+            ],
+            'child' => [
+                'theme' => '<parent>' . $package . '/parent</parent><layout><updates>' . themeLayoutUpdate('own', 'own.xml') . '</updates></layout>',
+                'files' => ['own.xml' => '<child_handle/>'],
+            ],
+        ], function () use ($package) {
+            expect(themeLayoutHandles($package, 'child'))->toBe('parent_handle,child_handle')
+                ->and(themeLayoutHandles($package, 'parent'))->toBe('parent_handle');
+        });
+    });
+
+    it('reach a child theme that declares none, through a chain of parents', function () {
+        $package = 'layout_test_' . bin2hex(random_bytes(4));
+        withLayoutThemes($package, [
+            'base' => [
+                'theme' => '<parent/><layout><updates>' . themeLayoutUpdate('extra', 'extra.xml') . '</updates></layout>',
+                'files' => ['extra.xml' => '<base_handle/>'],
+            ],
+            'middle' => ['theme' => '<parent>' . $package . '/base</parent>'],
+            'leaf' => ['theme' => '<parent>' . $package . '/middle</parent>'],
+        ], function () use ($package) {
+            expect(themeLayoutHandles($package, 'leaf'))->toBe('base_handle');
+        });
+    });
+
+    it('load a file once when the child theme declares it again, at the place of the child', function () {
+        $package = 'layout_test_' . bin2hex(random_bytes(4));
+        withLayoutThemes($package, [
+            'parent' => [
+                'theme' => '<parent/><layout><updates>' . themeLayoutUpdate('first', 'first.xml') . themeLayoutUpdate('shared', 'shared.xml') . '</updates></layout>',
+                'files' => ['first.xml' => '<first_handle/>', 'shared.xml' => '<parent_shared_handle/>'],
+            ],
+            'child' => [
+                'theme' => '<parent>' . $package . '/parent</parent><layout><updates>' . themeLayoutUpdate('again', 'shared.xml') . themeLayoutUpdate('last', 'last.xml') . '</updates></layout>',
+                'files' => ['shared.xml' => '<child_shared_handle/>', 'last.xml' => '<last_handle/>'],
+            ],
+        ], function () use ($package) {
+            expect(themeLayoutHandles($package, 'child'))->toBe('first_handle,child_shared_handle,last_handle');
+        });
+    });
+
+    it('stay out of a theme that does not inherit from the theme that declares them', function () {
+        $package = 'layout_test_' . bin2hex(random_bytes(4));
+        withLayoutThemes($package, [
+            'parent' => [
+                'theme' => '<parent/><layout><updates>' . themeLayoutUpdate('extra', 'extra.xml') . '</updates></layout>',
+                'files' => ['extra.xml' => '<parent_handle/>'],
+            ],
+            'other' => ['theme' => '<parent/>'],
+        ], function () use ($package) {
+            expect(themeLayoutHandles($package, 'other'))->toBe('');
+        });
+    });
+});
