@@ -64,7 +64,7 @@ function msFixture(): array
     $installer = Mage::getResourceModel('catalog/setup', 'catalog_setup');
     $installer->addAttribute(Mage_Catalog_Model_Product::ENTITY, $code, [
         'group' => 'General',
-        'type' => 'varchar',
+        'type' => 'text',
         'backend' => 'eav/entity_attribute_backend_array',
         'input' => 'multiselect',
         'label' => 'API Test Material',
@@ -170,6 +170,31 @@ function msFilterSkus(array $filters): array
     return $skus;
 }
 
+/**
+ * Run $test with the fixture attribute in the given mode, then restore OR.
+ */
+function msWithFilterMode(string $operation, bool $reverse, Closure $test): void
+{
+    $attribute = Mage::getModel('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, MS_ATTR_CODE);
+    $attribute->setIsFilterableMultiple(1)
+        ->setFilterOperation($operation)
+        ->setFilterReverse($reverse);
+    $attribute->save();
+    Mage::getSingleton('eav/config')->clear();
+    Mage::app()->cleanCache(['API_PRODUCTS']);
+
+    try {
+        $test();
+    } finally {
+        $attribute->setIsFilterableMultiple(0)
+            ->setFilterOperation('or')
+            ->setFilterReverse(false);
+        $attribute->save();
+        Mage::getSingleton('eav/config')->clear();
+        Mage::app()->cleanCache(['API_PRODUCTS']);
+    }
+}
+
 function msCleanup(): void
 {
     // Product deletion requires the secure area. Register it gracefully and
@@ -224,6 +249,36 @@ it('OR-matches comma-separated option ids (any-of)', function (): void {
     expect($skus)->toContain($fx['skus']['both']);   // has Cotton
     expect($skus)->toContain($fx['skus']['single']); // has Silk
     expect($skus)->not->toContain($fx['skus']['none']);
+});
+
+it('AND-matches every requested option id', function (): void {
+    $fx = msFixture();
+
+    msWithFilterMode('and', false, function () use ($fx): void {
+        $value = $fx['options']['Cotton'] . ',' . $fx['options']['Wool'];
+        $skus = msFilterSkus(['attr_' . $fx['code'] => $value]);
+
+        expect($skus)->toContain($fx['skus']['both'])
+            ->not->toContain($fx['skus']['single'])
+            ->not->toContain($fx['skus']['none']);
+    });
+});
+
+it('excludes products that own any selected option id', function (): void {
+    $fx = msFixture();
+
+    msWithFilterMode('or', true, function () use ($fx): void {
+        $value = $fx['options']['Cotton'] . ',' . $fx['options']['Wool'];
+        $skus = msFilterSkus([
+            'attr_' . $fx['code'] => $value,
+            'sortBy' => 'entity_id',
+            'sortDir' => 'desc',
+        ]);
+
+        expect($skus)->not->toContain($fx['skus']['both'])
+            ->toContain($fx['skus']['single'])
+            ->toContain($fx['skus']['none']);
+    });
 });
 
 it('accepts an array value through the GraphQL attributeFilters JSON path', function (): void {

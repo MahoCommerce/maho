@@ -576,21 +576,34 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             // zero). Filter each id with FIND_IN_SET (finset) instead, OR-ing multiple
             // comma-separated ids the same way the layered-filter facets count them.
             $attribute = \Mage::getSingleton('eav/config')->getAttribute(\Mage_Catalog_Model_Product::ENTITY, $code);
-            if ($attribute->getId() && $attribute->getFrontendInput() === 'multiselect') {
-                $conditions = [];
-                foreach (is_array($value) ? $value : explode(',', (string) $value) as $optionId) {
-                    $optionId = trim((string) $optionId);
-                    if ($optionId !== '') {
-                        $this->assertOptionId($attribute, $optionId);
-                        $conditions[] = ['finset' => $optionId];
-                    }
+            if (!$attribute->getId()) {
+                $collection->addAttributeToFilter($code, $value);
+                continue;
+            }
+
+            $input = $attribute->getFrontendInput();
+            $operation = $attribute->getFilterOperation() === 'and' ? 'and' : 'or';
+            $reverse = (bool) $attribute->getFilterReverse();
+
+            if ($input === 'multiselect' || ($input === 'select' && ($reverse || $operation === 'and'))) {
+                $optionIds = $this->parseAttributeFilterOptionIds($value);
+                foreach ($optionIds as $optionId) {
+                    $this->assertOptionId($attribute, $optionId);
                 }
-                if ($conditions !== []) {
+                if ($optionIds === []) {
+                    continue;
+                }
+
+                if ($reverse || $operation === 'and') {
+                    $this->applyLayeredFilterToCollection($collection, $attribute, $optionIds);
+                } else {
+                    $conditions = array_map(fn(string $optionId): array => ['finset' => $optionId], $optionIds);
                     $collection->addAttributeToFilter($code, $conditions);
                 }
                 continue;
             }
-            if ($attribute->getId() && $attribute->getFrontendInput() === 'select') {
+
+            if ($input === 'select') {
                 foreach (is_array($value) ? $value : [$value] as $optionId) {
                     if (is_scalar($optionId)) {
                         $this->assertOptionId($attribute, trim((string) $optionId));
@@ -718,6 +731,71 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             $attribute->getAttributeCode(),
             $value,
         ));
+    }
+
+    /**
+     * Parse the option IDs of an attribute filter value.
+     *
+     * @return list<string>
+     */
+    private function parseAttributeFilterOptionIds(mixed $value): array
+    {
+        if (!is_array($value) && !is_scalar($value) && $value !== null) {
+            return [];
+        }
+
+        $optionIds = [];
+        foreach (is_array($value) ? $value : explode(',', (string) $value) as $optionId) {
+            if (!is_scalar($optionId)) {
+                continue;
+            }
+            $optionId = trim((string) $optionId);
+            if ($optionId !== '') {
+                $optionIds[] = $optionId;
+            }
+        }
+
+        return $optionIds;
+    }
+
+    /**
+     * Apply the same AND and excluding rule that the layered filter uses.
+     *
+     * @param list<string> $optionIds
+     */
+    private function applyLayeredFilterToCollection(
+        \Mage_Catalog_Model_Resource_Product_Collection $collection,
+        \Mage_Eav_Model_Entity_Attribute_Abstract $attribute,
+        array $optionIds,
+    ): void {
+        if (!$attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute) {
+            return;
+        }
+
+        $layer = new class ($collection) extends \Mage_Catalog_Model_Layer {
+            public function __construct(
+                private \Mage_Catalog_Model_Resource_Product_Collection $productCollection,
+            ) {
+                parent::__construct();
+            }
+
+            #[\Override]
+            public function getProductCollection(): \Mage_Catalog_Model_Resource_Product_Collection
+            {
+                return $this->productCollection;
+            }
+        };
+
+        $filter = \Mage::getModel('catalog/layer_filter_attribute');
+        $filter->setLayer($layer);
+        $filter->setAttributeModel($attribute);
+        $resource = \Mage::getResourceModel('catalog/layer_filter_attribute');
+
+        if ($attribute->getFilterReverse()) {
+            $resource->applyReverseFilterToCollection($filter, $optionIds);
+        } else {
+            $resource->applyAndFilterToCollection($filter, $optionIds);
+        }
     }
 
     /**
