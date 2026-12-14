@@ -354,9 +354,13 @@ describe('password reset', function () {
 });
 
 describe('a store without passwords', function () {
+    beforeEach(function () {
+        $this->shareScope = (string) Mage::app()->getStore()->getConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE);
+    });
+
     afterEach(function () {
-        Mage::app()->getStore()->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, (string) Mage_Customer_Model_Config_Share::SHARE_WEBSITE);
         deletePriceWebsite('passwordless_parity');
+        Mage::app()->getStore()->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, $this->shareScope);
     });
 
     it('refuses the password of an existing account on the storefront and on the customer grant, right or wrong', function () {
@@ -458,7 +462,12 @@ describe('a store without passwords', function () {
     it('decides with the website of the request when the accounts are shared by all websites', function () {
         $other = createPriceWebsite('passwordless_parity');
         Mage::app()->getStore((int) $other->getDefaultStore()->getId())->setConfig('customer/login/magic_link_enabled', '0');
-        Mage::app()->getStore()->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, (string) Mage_Customer_Model_Config_Share::SHARE_GLOBAL);
+        // A new website reloads the configuration, so the settings of the test come after it
+        $store = Mage::app()->getStore();
+        $store->setConfig('customer/account/enabled_in_frontend', '1');
+        $store->setConfig('customer/login/magic_link_enabled', '1');
+        $store->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD);
+        $store->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, (string) Mage_Customer_Model_Config_Share::SHARE_GLOBAL);
         [$customer] = passwordlessParityCustomer();
 
         $api = passwordlessParityToken(['grant_type' => 'customer', 'email' => (string) $customer->getEmail(), 'password' => PASSWORDLESS_PARITY_PASSWORD]);
@@ -472,7 +481,10 @@ describe('a store without passwords', function () {
         $otherStore = Mage::app()->getStore((int) $other->getDefaultStore()->getId());
         $otherStore->setConfig('customer/login/magic_link_enabled', '1');
         $otherStore->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD);
-        Mage::app()->getStore()->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_REQUIRE_PASSWORD);
+        $store = Mage::app()->getStore();
+        $store->setConfig('customer/account/enabled_in_frontend', '1');
+        $store->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_REQUIRE_PASSWORD);
+        $store->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, (string) Mage_Customer_Model_Config_Share::SHARE_WEBSITE);
         [$customer] = passwordlessParityCustomer();
         $otherCustomer = Mage::getModel('customer/customer')
             ->setForceConfirmed()
