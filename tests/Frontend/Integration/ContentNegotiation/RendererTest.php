@@ -251,7 +251,7 @@ describe('blog list', function () {
         $inChild = Mage::getModel('blog/post')
             ->setTitle('Post In Child ' . $suffix)
             ->setUrlKey('cn-in-child-' . $suffix)
-            ->setContent('<p>Child content</p>')
+            ->setContent('<p>Use the &lt;b&gt; tag</p>')
             ->setIsActive(true)
             ->setPublishDate('2025-01-01')
             ->setStores([$storeId])
@@ -274,6 +274,7 @@ describe('blog list', function () {
 
             expect($markdown)->toStartWith('# Markdown Parent ' . $suffix . "\n\n> Posts about markdown.\n")
                 ->toContain('[Post In Child ' . $suffix . ']')
+                ->toContain(': Use the &lt;b&gt; tag')
                 ->not->toContain('Post Elsewhere');
             expect(Mage::getModel('contentnegotiation/renderer_blogList')->getCacheTags())
                 ->toContain('blog_category_' . $parent->getId(), 'blog_post');
