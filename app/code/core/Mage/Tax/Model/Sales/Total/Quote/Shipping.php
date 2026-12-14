@@ -174,6 +174,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Shipping extends Mage_Sales_Model_Quote_A
         $deltas = $this->_address->getRoundingDeltas();
         $key = $type . $direction;
         $delta = $deltas[$key][$rateKey] ?? 0;
-        return $this->_calculator->round($price + $delta);
+        return \Maho\Money\Allocator::round($price + $delta, $this->_address->getQuote()->getStore()->getPricePrecision());
     }
 }

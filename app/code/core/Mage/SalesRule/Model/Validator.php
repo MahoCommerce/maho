@@ -10,6 +10,8 @@
 
 declare(strict_types=1);
 
+use Maho\Money\Allocator;
+
 /**
  * SalesRule Validator Model
  *
@@ -1047,40 +1049,25 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     {
         $gross = array_sum(array_column($rows, 'gross'));
         $remaining = $store->roundPrice(min($budget, array_sum(array_column($rows, 'capacity'))));
-        $unallocated = $remaining;
         $ratios = [];
         foreach ($rows as $index => $row) {
             $ratios[$index] = $row['gross'] > 0.0 ? $row['capacity'] / $row['gross'] : 0.0;
         }
         asort($ratios, SORT_NUMERIC);
 
-        // Recalculate the proportional share after removing rows that cannot absorb it.
-        $cappedAmounts = [];
+        // A row whose capacity is below its proportional share takes its capacity, and the other rows share the rest.
+        $capped = [];
         foreach ($ratios as $index => $ratio) {
-            if ($gross <= 0.0 || $ratio >= $remaining / $gross) {
+            if ($gross <= 0.0 || $ratio > $remaining / $gross) {
                 break;
             }
-            $cappedAmounts[$index] = $rows[$index]['capacity'];
-            $remaining = $store->roundPrice(max(0.0, $remaining - $cappedAmounts[$index]));
+            $capped[$index] = $rows[$index]['capacity'];
+            $remaining = $store->roundPrice(max(0.0, $remaining - $capped[$index]));
             $gross -= $rows[$index]['gross'];
         }
-
-        $amounts = [];
-        foreach ($rows as $index => $row) {
-            $share = $cappedAmounts[$index] ?? ($gross > 0.0 ? $store->roundPrice($remaining * $row['gross'] / $gross) : 0.0);
-            $amounts[$index] = min($share, $row['capacity'], $unallocated);
-            $unallocated = $store->roundPrice($unallocated - $amounts[$index]);
-        }
-
-        foreach (array_reverse($rows, true) as $index => $row) {
-            if ($unallocated <= 0.0) {
-                break;
-            }
-            $extra = min($unallocated, $store->roundPrice($row['capacity'] - $amounts[$index]));
-            $amounts[$index] = $store->roundPrice($amounts[$index] + $extra);
-            $unallocated = $store->roundPrice($unallocated - $extra);
-        }
-        return $amounts;
+        $open = array_map(static fn(array $row): float => $row['gross'], array_diff_key($rows, $capped));
+        $amounts = $capped + Allocator::allocate($remaining, $open, $store->getPricePrecision());
+        return array_replace(array_fill_keys(array_keys($rows), 0.0), $amounts);
     }
 
     /** @return array{float, float} */

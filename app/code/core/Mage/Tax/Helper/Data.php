@@ -755,6 +755,52 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Round the exact tax amounts of each group, so that the rounded amounts of a group add up to its rounded sum.
+     *
+     * @template TKey of array-key
+     * @param array<string, array<TKey, float>> $groups
+     * @return array<string, array<TKey, float>>
+     */
+    public function roundTaxGroups(array $groups, int $precision): array
+    {
+        return array_map(fn(array $amounts): array => $this->roundTaxAmounts($amounts, $precision), $groups);
+    }
+
+    /**
+     * Round each of $amounts so that they add up to $total, or to their rounded sum when $total is null.
+     * With negative amounts, the positive and the negative amounts each keep their rounded sum, so that
+     * +1.00 and -1.00 do not become two zeros. A $total above the rounded sum adds to the positive amounts,
+     * and a $total below it adds to the negative amounts, so that no amount changes its sign.
+     *
+     * @template TKey of array-key
+     * @param array<TKey, float> $amounts
+     * @return array<TKey, float>
+     */
+    public function roundTaxAmounts(array $amounts, int $precision, ?float $total = null): array
+    {
+        $sum = \Maho\Money\Allocator::round(array_sum($amounts), $precision);
+        $total ??= $sum;
+        $negative = array_filter($amounts, static fn(float $amount): bool => $amount < 0);
+        if ($negative === []) {
+            return \Maho\Money\Allocator::allocate($total, $amounts, $precision);
+        }
+        $positive = array_diff_key($amounts, $negative);
+        $positiveTotal = \Maho\Money\Allocator::round(array_sum($positive), $precision);
+        $negativeTotal = $sum - $positiveTotal;
+        $difference = round($total - $sum, $precision);
+        if ($difference > 0 && array_sum($positive) > 0) {
+            $positiveTotal += $difference;
+        } else {
+            $negativeTotal += $difference;
+        }
+        return array_replace(
+            $amounts,
+            \Maho\Money\Allocator::allocate($positiveTotal, $positive, $precision),
+            \Maho\Money\Allocator::allocate($negativeTotal, $negative, $precision),
+        );
+    }
+
+    /**
      * Get taxes/discounts calculation sequence.
      * This sequence depends on "Catalog price include tax", "Apply Tax After Discount"
      * and "Apply Discount On Prices Including Tax" configuration options.

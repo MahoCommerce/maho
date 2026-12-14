@@ -50,16 +50,8 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Discount extends Mage_Sales_Model_
                 if (!$item->isLast()) {
                     $availableQty = $orderItemQty - $orderItem->getQtyRefunded();
                     if ($availableQty > 0) {
-                        $discount = $creditmemo->roundPrice(
-                            $discount / $availableQty * $item->getQty(),
-                            'regular',
-                            true,
-                        );
-                        $baseDiscount = $creditmemo->roundPrice(
-                            $baseDiscount / $availableQty * $item->getQty(),
-                            'base',
-                            true,
-                        );
+                        $discount = $creditmemo->getStore()->roundPrice($discount / $availableQty * $item->getQty());
+                        $baseDiscount = $creditmemo->getStore()->roundPrice($baseDiscount / $availableQty * $item->getQty());
                     }
                 }
 
