@@ -14,7 +14,7 @@ $total = count($this->getLayer()->getState()->getFilters());
 $remaining = $max > 0 ? max(0, $max - $total) : null;
 $unselected = 0;
 foreach ($this->getItems() as $_item) {
-    if (!$_item->getIsSelected()) {
+    if (!$_item->getIsSelected() && (int) $_item->getCount() > 0) {
         $unselected++;
     }
 }
@@ -50,17 +50,19 @@ $renderedUnchecked = 0;
         <?php endif ?>
         <?php foreach ($this->getItems() as $_item): ?>
             <?php
-            if (!$_item->getIsSelected() && $remaining !== null && $renderedUnchecked >= $remaining) {
+            $isSelected = (bool) $_item->getIsSelected();
+            $isSelectable = $isSelected || (int) $_item->getCount() > 0;
+            if (!$isSelected && $isSelectable && $remaining !== null && $renderedUnchecked >= $remaining) {
                 continue;
             }
-            if (!$_item->getIsSelected()) {
+            if (!$isSelected && $isSelectable) {
                 $renderedUnchecked++;
             }
             ?>
             <label class="filter-option">
                 <input type="checkbox"
                        name="<?= $this->escapeHtml($this->getRequestVar()) ?>[]"
-                       value="<?= $this->escapeHtml($_item->getValueString()) ?>"<?php if ($_item->getIsSelected()): ?> checked<?php endif ?>>
+                       value="<?= $this->escapeHtml($_item->getValueString()) ?>"<?php if ($isSelected): ?> checked<?php endif ?><?php if (!$isSelectable): ?> disabled<?php endif ?>>
                 <?= $this->escapeHtml($_item->getLabel()) ?>
                 <?php if ($this->shouldDisplayProductCount()): ?>
                     <span class="count">(<?= (int) $_item->getCount() ?>)</span>

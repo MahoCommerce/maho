@@ -127,6 +127,14 @@ describe('AND filtering', function () {
         expect($counts[$this->values[0]] ?? 0)->toBe(1);
         expect($counts[$this->values[1]] ?? 0)->toBe(1);
     });
+
+    test('sixty-five selected values stay inside the join limit', function () {
+        $layer = lnarLayer($this->productIds);
+        $filter = lnarFilter($layer, $this->attribute);
+        $this->resource->applyAndFilterToCollection($filter, range(1, 65));
+
+        expect($layer->getProductCollection()->getAllIds())->toBe([]);
+    });
 });
 
 describe('OR filtering', function () {

@@ -194,13 +194,13 @@ describe('reverse hint', function () {
 });
 
 describe('checkbox budget', function () {
-    test('the form renders only the remaining values and explains the hidden ones', function () {
+    test('zero-count values stay disabled and do not spend the remaining budget', function () {
         $items = [];
-        foreach ([['1', 'One', true], ['2', 'Two', false], ['3', 'Three', false], ['4', 'Four', false]] as [$value, $label, $selected]) {
+        foreach ([['1', 'One', true, 1], ['5', 'Zero', false, 0], ['2', 'Two', false, 1], ['3', 'Three', false, 1], ['4', 'Four', false, 1]] as [$value, $label, $selected, $count]) {
             $items[] = Mage::getModel('catalog/layer_filter_item')
                 ->setValue($value)
                 ->setLabel($label)
-                ->setCount(1)
+                ->setCount($count)
                 ->setIsSelected($selected);
         }
 
@@ -275,8 +275,12 @@ describe('checkbox budget', function () {
 
         $html = $block->toHtml();
 
-        expect(substr_count($html, 'type="checkbox"'))->toBe(2)
+        expect(substr_count($html, 'type="checkbox"'))->toBe(3)
             ->and(substr_count($html, ' checked'))->toBe(1)
+            ->and($html)->toContain('value="2"')
+            ->and($html)->not->toContain('value="3"')
+            ->and($html)->not->toContain('value="4"')
+            ->and($html)->toMatch('/value="5"[^>]*disabled/')
             ->and($html)->toContain('You can select 1 more value.')
             ->and($html)->toContain('Remove a value to see more options.');
     });

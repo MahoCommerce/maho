@@ -74,8 +74,8 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
     /**
      * Apply an AND attribute filter to the product collection.
      *
-     * Every selected value joins the index under its own alias, so a product
-     * must own every value to survive the query.
+     * One grouped index subquery keeps only the products that own every
+     * selected value, so the outer query has a fixed number of joins.
      *
      * @param list<int|string> $values
      * @return $this
@@ -83,25 +83,29 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
     public function applyAndFilterToCollection(Mage_Catalog_Model_Layer_Filter_Attribute $filter, array $values): static
     {
         $collection = $filter->getLayer()->getProductCollection();
+        $values = array_unique($values);
+        if ($values === []) {
+            return $this;
+        }
+
         $attribute  = $filter->getAttributeModel();
         $connection = $this->_getReadAdapter();
+        $tableAlias = $attribute->getAttributeCode() . '_idx_and';
 
-        foreach (array_values($values) as $position => $value) {
-            $tableAlias = $attribute->getAttributeCode() . '_idx' . $position;
-            $conditions = [
-                "{$tableAlias}.entity_id = e.entity_id",
-                $connection->quoteInto("{$tableAlias}.attribute_id = ?", $attribute->getAttributeId()),
-                $connection->quoteInto("{$tableAlias}.store_id = ?", $collection->getStoreId()),
-                $connection->quoteInto("{$tableAlias}.value = ?", $value),
-            ];
+        $subSelect = $connection->select()
+            ->from($this->getMainTable(), ['entity_id'])
+            ->where('attribute_id = ?', $attribute->getAttributeId())
+            ->where('store_id = ?', $collection->getStoreId())
+            ->where('value IN (?)', array_values($values))
+            ->group('entity_id')
+            ->having('COUNT(DISTINCT value) = ?', count($values));
 
-            $collection->getSelect()->join(
-                [$tableAlias => $this->getMainTable()],
-                implode(' AND ', $conditions),
-                [],
-            );
-            $filter->addAppliedAlias($tableAlias);
-        }
+        $collection->getSelect()->join(
+            [$tableAlias => new Maho\Db\Expr('(' . $subSelect . ')')],
+            "{$tableAlias}.entity_id = e.entity_id",
+            [],
+        );
+        $filter->addAppliedAlias($tableAlias);
 
         return $this;
     }
