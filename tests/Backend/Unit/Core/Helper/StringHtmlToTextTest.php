@@ -22,7 +22,7 @@ describe('Mage_Core_Helper_String::htmlToText()', function () {
     });
 
     it('keeps an ampersand that starts no entity', function () {
-        expect(Mage::helper('core/string')->htmlToText('<p>AB&copy-12, SKU&copy1;, Pen&notepad set &amp; R&D &copy; &#169; don&#146;t</p>'))
-            ->toBe('AB&copy-12, SKU&copy1;, Pen&notepad set & R&D © © don’t');
+        expect(Mage::helper('core/string')->htmlToText('<p>AB&copy-12, A&#169-12, SKU&copy1;, Pen&notepad set &amp; R&D &copy; &#169; don&#146;t</p>'))
+            ->toBe('AB&copy-12, A&#169-12, SKU&copy1;, Pen&notepad set & R&D © © don’t');
     });
 });
