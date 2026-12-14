@@ -281,7 +281,7 @@ It will automatically:
 - Set up the proper namespace and class name
 - Add all necessary imports and boilerplate code
 
-Now you can edit your newly create file in `lib/MahoCLI/Commands`.
+Now you can edit your new file in `lib/MahoCLI/Commands`. `./maho` loads it, with no change to `composer.json`.
 
 ### Manual creation
 
@@ -315,16 +315,6 @@ class MyCustomCommand extends BaseMahoCommand
     }
 }
 ```
-3. Add a PSR4 autoload configuration in your `composer.json`
-```
-"autoload": {
-    "psr-4": {
-        "MahoCLI\\": "lib/MahoCLI"
-    }
-}
-```
-4. run `composer dump-autoload`
-
 Now you can run `./maho` and you will see it appear in the list of available commands:
 ```
 Available commands:

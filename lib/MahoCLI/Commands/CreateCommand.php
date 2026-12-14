@@ -79,7 +79,7 @@ class CreateCommand extends BaseMahoCommand
         $io->success([
             'Command created successfully!',
             "File location: $filePath",
-            "Use it with: php bin/maho $commandName",
+            "Use it with: ./maho $commandName",
         ]);
 
         return Command::SUCCESS;
@@ -100,7 +100,7 @@ class CreateCommand extends BaseMahoCommand
 
     private function getCommandsDirectory(): string
     {
-        return './lib/MahoCLI/Commands';
+        return MAHO_ROOT_DIR . '/lib/MahoCLI/Commands';
     }
 
     private function generateCommandContent(
