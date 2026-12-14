@@ -70,8 +70,9 @@ The number next to a value is the number of products that the value adds to the 
 
 - With OR, every remaining value counts against the other filters. The selected values are
   already in the active filters block.
-- With AND, a value counts only if products have it together with the selected values. A value
-  that cannot join the selection does not show.
+- With AND, a value counts only if products have it together with the selected values. With
+  **Filterable (with results)**, a value that cannot join the selection does not show;
+  **Filterable (no results)** keeps it with a count of 0.
 - With excluding, a value counts only among the products that the excluded values left.
 
 The count obeys **Display Product Count** in **System > Configuration > Catalog > Catalog >
