@@ -442,7 +442,11 @@ class Mage_Customer_Service_Customer
 
         if ($welcomeEmailStoreId !== null) {
             try {
-                if ($isPasswordRandom && !$this->isPasswordless((int) $customer->getWebsiteId())) {
+                // The link opens in the store of the email, which is a store of the website of the customer when it is 0
+                $emailWebsiteId = $welcomeEmailStoreId
+                    ? (int) Mage::app()->getStore($welcomeEmailStoreId)->getWebsiteId()
+                    : (int) $customer->getWebsiteId();
+                if ($isPasswordRandom && !$this->isPasswordless($emailWebsiteId)) {
                     $this->sendPasswordLinkEmail($customer, $welcomeEmailStoreId);
                 } else {
                     $this->sendNewAccountEmail($customer, 'registered', $welcomeEmailStoreId);
