@@ -276,7 +276,8 @@ class Mage_Weee_Model_DocumentAllocation
      */
     private function allocateTitleGross(array &$fees, string $key, float $amount, Mage_Core_Model_Store $store, bool $balanceAgainstDiscounts = true): void
     {
-        $gross = Allocator::allocate($amount, array_map(static fn(array $fee): float => $fee[$key], $fees), $store->getPricePrecision());
+        $weights = array_map(static fn(array $fee): float => $fee[$key], $fees);
+        $gross = Mage::helper('tax')->roundTaxAmounts($weights, $store->getPricePrecision(), $amount);
         if ($balanceAgainstDiscounts) {
             $discount = $key === 'gross' ? 'discount' : 'base_discount';
             $gross = $this->balanceGross($gross, array_map(static fn(array $fee): float => $fee[$discount], $fees), $store);
