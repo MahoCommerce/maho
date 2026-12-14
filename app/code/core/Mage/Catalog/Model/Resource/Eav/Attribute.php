@@ -83,7 +83,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
          * Fix saving attribute in admin
          */
         Mage::getSingleton('eav/config')->clear();
-        Mage::app()->cleanCache(['API_LAYERED_FILTERS', 'API_PRODUCTS']);
+        Mage::app()->cleanCache(['API_LAYERED_FILTERS']);
 
         return parent::_afterSave();
     }

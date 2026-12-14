@@ -184,7 +184,6 @@ function msWithFilterMode(string $operation, bool $reverse, Closure $test): void
         ->setFilterReverse($reverse);
     $attribute->save();
     Mage::getSingleton('eav/config')->clear();
-    Mage::app()->cleanCache(['API_PRODUCTS']);
 
     try {
         $test();
@@ -194,7 +193,6 @@ function msWithFilterMode(string $operation, bool $reverse, Closure $test): void
             ->setFilterReverse(false);
         $attribute->save();
         Mage::getSingleton('eav/config')->clear();
-        Mage::app()->cleanCache(['API_PRODUCTS']);
     }
 }
 

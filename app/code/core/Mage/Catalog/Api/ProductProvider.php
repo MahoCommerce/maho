@@ -382,7 +382,58 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         $keyData = array_filter($filters, fn(mixed $v): bool => $v !== '' && $v !== null);
         ksort($keyData);
         $scope = StoreContext::getStoreId() . '_' . $this->getCustomerGroupId() . '_' . $this->resolveCurrencyCode();
-        return 'api_products_' . md5(\Mage::helper('core')->jsonEncode($keyData) . '_' . $scope);
+        $settings = json_encode($this->attributeFilterSettings($filters)) ?: '';
+        return 'api_products_' . md5(\Mage::helper('core')->jsonEncode($keyData) . '_' . $scope . '_' . $settings);
+    }
+
+    /**
+     * The filter mode of every attribute that the request filters on.
+     *
+     * The key must change when a merchant changes Filter Logic or Exclude
+     * Selected Values, or a cached listing would ignore the new setting.
+     *
+     * @param array<string, mixed> $filters
+     * @return array<string, string>
+     */
+    private function attributeFilterSettings(array $filters): array
+    {
+        $codes = [];
+        foreach ($filters as $key => $value) {
+            if (is_string($key) && str_starts_with($key, 'attr_')) {
+                $codes[] = substr($key, 5);
+            }
+        }
+
+        $raw = $filters['attributeFilters'] ?? null;
+        if (is_string($raw) && $raw !== '') {
+            try {
+                $raw = \Mage::helper('core')->jsonDecode($raw);
+            } catch (\JsonException) {
+                $raw = null;
+            }
+        }
+        if (is_array($raw)) {
+            foreach (array_keys($raw) as $code) {
+                if (is_string($code)) {
+                    $codes[] = $code;
+                }
+            }
+        }
+
+        $settings = [];
+        foreach (array_unique($codes) as $code) {
+            if (!preg_match('/^[a-z][a-z0-9_]*$/', $code)) {
+                continue;
+            }
+            $attribute = \Mage::getSingleton('eav/config')->getAttribute(\Mage_Catalog_Model_Product::ENTITY, $code);
+            if ($attribute->getId()) {
+                $settings[$code] = ($attribute->getFilterOperation() === 'and' ? 'and' : 'or')
+                    . '_' . ((bool) $attribute->getFilterReverse() ? '1' : '0');
+            }
+        }
+        ksort($settings);
+
+        return $settings;
     }
 
     /**
