@@ -50,7 +50,7 @@ abstract class Maho_ContentNegotiation_Model_Renderer_AbstractRenderer implement
      */
     protected function text(string $html): string
     {
-        return str_replace(['<', '>'], ['&lt;', '&gt;'], Mage::helper('core/string')->htmlToSingleLine($html));
+        return str_replace(['<', '>'], ['&lt;', '&gt;'], Mage::helper('core/string')->htmlToText($html));
     }
 
     /**

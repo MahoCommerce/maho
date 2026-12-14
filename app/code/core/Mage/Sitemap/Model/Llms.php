@@ -91,7 +91,7 @@ class Mage_Sitemap_Model_Llms
 
         $collection = $this->_getPageCollection($store);
         foreach ($collection as $page) {
-            $content = Mage::helper('core/string')->htmlToText((string) $page->getContent());
+            $content = $this->toPlainText((string) $page->getContent());
             if ($content === '') {
                 continue;
             }
@@ -222,7 +222,7 @@ class Mage_Sitemap_Model_Llms
                 continue;
             }
             $url = $this->_pageUrl((string) $category->getUrl(), $markdown);
-            $links[] = $this->_link($name, $url, Mage::helper('core/string')->htmlToSingleLine((string) $category->getDescription()));
+            $links[] = $this->_link($name, $url, $this->toSingleLine((string) $category->getDescription()));
         }
 
         $more = $collection->getSize() - count($links);
@@ -415,5 +415,33 @@ class Mage_Sitemap_Model_Llms
             ->setPageSize(self::PAGES_LIMIT);
 
         return $collection;
+    }
+
+    /**
+     * Reduce an HTML fragment to plain text, paragraph breaks kept. Directives are stripped:
+     * nothing resolves them on this route.
+     */
+    public function toPlainText(string $html): string
+    {
+        $html = Mage_Core_Model_Input_Filter_MaliciousCode::stripDirectives($html);
+        $html = str_replace(["\r\n", "\r"], "\n", $html);
+        $html = (string) preg_replace('#<(script|style)\b[^>]*>.*?</\1>#is', '', $html);
+        $html = (string) preg_replace('#<br\s*/?>#i', "\n", $html);
+        $html = (string) preg_replace('#</(p|div|li|tr|h[1-6]|section|article|blockquote)>#i', "\n\n", $html);
+
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = (string) preg_replace('/[ \t]+/u', ' ', $text);
+        $text = (string) preg_replace('/ ?\n ?/u', "\n", $text);
+        $text = (string) preg_replace('/\n{3,}/u', "\n\n", $text);
+
+        return trim($text);
+    }
+
+    /**
+     * The same reduction on one line, for a link label.
+     */
+    public function toSingleLine(string $html): string
+    {
+        return trim((string) preg_replace('/\s+/u', ' ', $this->toPlainText($html)));
     }
 }

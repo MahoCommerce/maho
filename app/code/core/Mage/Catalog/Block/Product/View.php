@@ -53,7 +53,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
             if (!$description) {
                 $stringHelper = Mage::helper('core/string');
                 $description = $stringHelper->truncate(
-                    $stringHelper->htmlToSingleLine((string) $product->getDescription()),
+                    $stringHelper->htmlToText((string) $product->getDescription()),
                     255,
                     '…',
                     breakWords: false,

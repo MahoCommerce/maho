@@ -60,36 +60,27 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Turn an HTML fragment into plain text. A blank line separates the blocks.
+     * Turn an HTML fragment into plain text on one line, for a meta tag or a label.
      * Remove the template directives first: plain text does not resolve them.
      */
     public function htmlToText(string $html): string
     {
         $html = Mage_Core_Model_Input_Filter_MaliciousCode::stripDirectives($html);
-        $html = str_replace(["\r\n", "\r"], "\n", $html);
-        $html = (string) preg_replace('#<(script|style)\b.*?(</\1\s*>|$)#is', '', $html);
-        $html = (string) preg_replace('#<br\b[^>]*>#i', "\n", $html);
-        $html = (string) preg_replace(
-            '#</?(p|div|li|ul|ol|dl|dt|dd|tr|table|h[1-6]|pre|hr|section|article|aside|header|footer|blockquote|figure|figcaption)\b[^>]*>#i',
-            "\n\n",
-            $html,
-        );
-        $html = (string) preg_replace('#</?(td|th)\b[^>]*>#i', ' ', $html);
+        $body = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8')->body;
+        if ($body === null) {
+            return '';
+        }
 
-        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $text = (string) preg_replace('/[^\S\n]+/u', ' ', $text);
-        $text = (string) preg_replace('/ ?\n ?/u', "\n", $text);
-        $text = (string) preg_replace('/\n{3,}/u', "\n\n", $text);
+        foreach ($body->querySelectorAll('script, style, template, noscript') as $node) {
+            $node->remove();
+        }
+        // Without a space, the words at the end of one block and the start of the next join
+        foreach ($body->querySelectorAll('br, p, div, li, tr, td, th, h1, h2, h3, h4, h5, h6') as $node) {
+            $node->before(' ');
+            $node->after(' ');
+        }
 
-        return trim($text);
-    }
-
-    /**
-     * Turn an HTML fragment into plain text on one line, for a label or a meta tag.
-     */
-    public function htmlToSingleLine(string $html): string
-    {
-        return (string) preg_replace('/\s+/u', ' ', $this->htmlToText($html));
+        return trim((string) preg_replace('/\s+/u', ' ', $body->textContent));
     }
 
     /**
