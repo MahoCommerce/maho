@@ -49,6 +49,10 @@ Other input, such as an infinite weight, throws an exception of `brick/math`. Th
 
 Pass `Mage_Core_Model_Store::getPricePrecision()` of the store that the amounts belong to. `roundPrice()` uses the same precision, so the parts agree with the totals of the store. The precision is 2 by default.
 
+## Rounding a sum of floats
+
+A sum of float amounts can miss a half cent by a tiny error: 0.95 + 1.045 is 1.9949999999999999 in PHP, and `round()` gives 1.99. `Allocator::round()` first rounds to 8 decimals, which removes that error, then rounds half up to the precision, so the same sum gives 2.00. `allocate()` rounds its total the same way. Round a sum of exact tax amounts with `Allocator::round()`, not with `round()`, when the result must agree with another rounding of the same amounts.
+
 ## When to use it
 
 Use the allocator when the code knows the total and all the weights before it rounds anything. Core uses it for the total based tax calculation, where the taxes of each rate add up to the tax of their sum, for the discount and the gross of the fixed product taxes on sales documents, and for a fixed cart discount when the capacity of each line is known. The tax collectors first compute the exact tax of every item, then round each rate as one group, then apply the rounded taxes.

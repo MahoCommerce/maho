@@ -62,3 +62,36 @@ it('gives an item the tax cent that the subtotal collector gave it, and the rest
         $connection->rollBack();
     }
 });
+
+it('rounds a rate whose tax ends on a half cent the same in the tax and the shipping tax collectors', function (
+    bool $priceIncludesTax,
+    float $rate,
+    float $shippingPrice,
+    float $shippingTax,
+    float $tax,
+    float $grandTotal,
+): void {
+    $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
+    $connection->beginTransaction();
+    try {
+        [$cart, $quote] = taxedQuote(
+            $priceIncludesTax,
+            $rate,
+            [5.00],
+            productType: Mage_Catalog_Model_Product_Type::TYPE_SIMPLE,
+            shippingPrice: $shippingPrice,
+        );
+        $cart->collectAndSave($quote);
+
+        $address = $quote->getShippingAddress();
+        expect(round((float) $address->getShippingTaxAmount(), 4))->toBe($shippingTax)
+            ->and(round((float) $address->getShippingInclTax() - (float) $address->getShippingAmount(), 4))->toBe($shippingTax)
+            ->and(round((float) $address->getTaxAmount(), 4))->toBe($tax)
+            ->and(round((float) $quote->getGrandTotal(), 4))->toBe($grandTotal);
+    } finally {
+        $connection->rollBack();
+    }
+})->with([
+    '19% on prices without tax, 0.95 + 1.045' => [false, 19.0, 5.50, 1.05, 2.0, 12.5],
+    '20% on prices with tax, 0.8333 + 1.3417' => [true, 20.0, 8.05, 1.35, 2.18, 13.05],
+]);

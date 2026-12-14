@@ -391,7 +391,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         $this->totalBaseTaxes = $this->_helper->roundTaxGroups($items, $precision);
         foreach ($exact as $group => $amounts) {
             if (isset($amounts['shipping'])) {
-                $this->totalBaseTaxes[$group]['shipping'] = round(round(array_sum($amounts), $precision) - array_sum($this->totalBaseTaxes[$group]), $precision);
+                $this->totalBaseTaxes[$group]['shipping'] = round(\Maho\Money\Allocator::round(array_sum($amounts), $precision) - array_sum($this->totalBaseTaxes[$group]), $precision);
             }
         }
         // The tax and the hidden tax of a rate must add up to its rounded tax before the discount.
@@ -401,7 +401,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
                 continue;
             }
             $regular = array_sum($exact[($type === 'hidden' ? 'regular' : 'base') . substr($group, strlen($type))] ?? []);
-            $total = round($regular + array_sum($hidden), $precision) - round($regular, $precision);
+            $total = \Maho\Money\Allocator::round($regular + array_sum($hidden), $precision) - \Maho\Money\Allocator::round($regular, $precision);
             $this->totalBaseTaxes[$group] = \Maho\Money\Allocator::allocate($total, $hidden, $precision);
         }
     }

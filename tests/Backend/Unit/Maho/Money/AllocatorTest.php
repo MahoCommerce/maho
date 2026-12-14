@@ -42,3 +42,9 @@ it('gives zero to a weight of zero, zero parts for a zero total, and no parts fo
         ->and(Allocator::allocate(0.004, ['a' => 1]))->toBe(['a' => 0.0])
         ->and(Allocator::allocate(1.0, []))->toBe([]);
 });
+
+it('rounds a half cent up when the float sum misses it by noise', function () {
+    expect(Allocator::round(0.95 + 1.045))->toBe(2.0)
+        ->and(Allocator::round(8.05 * (1 - 1 / 1.2) + (5.00 * (1 - 1 / 1.2) - 0.83)))->toBe(1.35)
+        ->and(Allocator::allocate(0.95 + 1.045, ['a' => 1]))->toBe(['a' => 2.0]);
+});
