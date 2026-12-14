@@ -138,7 +138,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             $dto->cartItemsQty = $customerCart ? (float) $customerCart->getItemsQty() : 0;
 
             return $dto;
-        } catch (UnauthorizedHttpException|HttpException $e) {
+        } catch (UnauthorizedHttpException|HttpException|\Mage_Core_Exception_Forbidden $e) {
             throw $e;
         } catch (\Exception $e) {
             \Mage::logException($e);
@@ -163,8 +163,9 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
      * @throws UnauthorizedHttpException for invalid credentials, or when 2FA is
      *         enabled and the twofa_code is missing or wrong (only after the
      *         password itself was proven correct)
-     * @throws HttpException 403 when the matched account isn't confirmed, or
-     *         when the website of the request store takes a magic link only
+     * @throws HttpException 403 when the matched account isn't confirmed
+     * @throws \Mage_Core_Exception_Forbidden when the website of the request
+     *         store takes a magic link only
      */
     private function authenticateCustomerAcrossWebsites(#[\SensitiveParameter]
         string $email, #[\SensitiveParameter]
@@ -174,11 +175,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
         $customerService = \Mage::getService('customer/customer');
         $primaryWebsiteId = (int) \Mage::app()->getStore()->getWebsiteId();
         // Before the password: the answer must not tell whether the password is right
-        try {
-            $customerService->assertPasswordAccepted($primaryWebsiteId);
-        } catch (\Mage_Core_Exception $e) {
-            throw new HttpException(403, $e->getMessage(), $e, ['X-Api-Error-Code' => 'magic_link_required']);
-        }
+        $customerService->assertPasswordAccepted($primaryWebsiteId);
         $websiteIds = [$primaryWebsiteId];
         if (!\Mage::getSingleton('customer/config_share')->isGlobalScope()) {
             foreach (\Mage::app()->getWebsites() as $website) {

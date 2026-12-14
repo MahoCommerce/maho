@@ -376,11 +376,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         $websiteId = \Mage::app()->getStore($storeId)->getWebsiteId();
 
         // Before the password: the answer must not tell whether the password is right
-        try {
-            $this->customerService->assertPasswordAccepted((int) $websiteId);
-        } catch (\Mage_Core_Exception $e) {
-            throw new HttpException(403, $e->getMessage(), $e, ['X-Api-Error-Code' => 'magic_link_required']);
-        }
+        $this->customerService->assertPasswordAccepted((int) $websiteId);
 
         $customer = \Mage::getModel('customer/customer')
             ->setWebsiteId($websiteId);
@@ -699,7 +695,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if (empty($email)) {
             throw new UnprocessableEntityHttpException('Email is required');
         }
-        $this->assertPasswordAccepted();
+        $this->customerService->assertPasswordAccepted((int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId());
 
         // Per-IP cap first so an attacker can't bypass the per-email bucket by
         // rotating addresses to enumerate accounts or flood the mail relay.
@@ -729,18 +725,6 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Refuse a password reset with a 403 when the website of the request store takes a magic link only.
-     */
-    private function assertPasswordAccepted(): void
-    {
-        try {
-            $this->customerService->assertPasswordAccepted((int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId());
-        } catch (\Mage_Core_Exception $e) {
-            throw new HttpException(403, $e->getMessage(), $e, ['X-Api-Error-Code' => 'magic_link_required']);
-        }
-    }
-
-    /**
      * Reset password with token
      */
     private function resetPassword(array $context): Customer
@@ -754,7 +738,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if (empty($email) || empty($resetToken) || empty($newPassword)) {
             throw new UnprocessableEntityHttpException('Email, reset token, and new password are required');
         }
-        $this->assertPasswordAccepted();
+        $this->customerService->assertPasswordAccepted((int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId());
 
         $this->checkRateLimitByIp('reset_password', 'reset_password', 3600);
 

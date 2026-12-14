@@ -36,6 +36,8 @@ function passwordlessStoreDispatch(string $method, string $action, array $params
         ->setDispatched(true);
     Mage::app()->setRequest($request);
     $response = new Mage_Core_Controller_Response_Http();
+    // Earlier tests can leave messages in the session
+    Mage::getSingleton('customer/session')->getMessages(true);
 
     new Mage_Customer_AccountController($request, $response)->{$action . 'Action'}();
 
@@ -61,6 +63,7 @@ beforeEach(function () {
     $store->setConfig('system/smtp/enabled', '');
 
     $this->customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) $store->getWebsiteId())
         ->setEmail('passwordless-' . bin2hex(random_bytes(4)) . '@example.com')
         ->setFirstname('Passwordless')

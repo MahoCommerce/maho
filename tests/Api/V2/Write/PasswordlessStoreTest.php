@@ -18,6 +18,7 @@ declare(strict_types=1);
 use Tests\Helpers\ApiV2Helper;
 
 const PASSWORDLESS_API_PASSWORD = 'Password123!';
+const PASSWORDLESS_API_REFUSAL = 'This store does not use passwords. Log in with the link that we send to your email.';
 const PASSWORDLESS_API_CONFIG = [
     'customer/login/magic_link_enabled' => '1',
     'customer/login/magic_link_registration_mode' => Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD,
@@ -82,7 +83,7 @@ it('refuses the customer grant with the right password and with a wrong one', fu
     $wrong = apiPost('/api/rest/v2/auth/token', ['grant_type' => 'customer', 'email' => $email, 'password' => 'WrongPassword1!']);
 
     expect($right['status'])->toBe(403)
-        ->and($right['json']['error'] ?? '')->toBe('magic_link_required')
+        ->and($right['json']['message'] ?? '')->toBe(PASSWORDLESS_API_REFUSAL)
         ->and($right['json']['token'] ?? null)->toBeNull()
         ->and($wrong['status'])->toBe(403)
         ->and($wrong['json']['message'] ?? '')->toBe($right['json']['message'] ?? null);
@@ -101,7 +102,7 @@ it('refuses the password reset request and the reset', function (): void {
     ]);
 
     expect($request['status'])->toBe(403)
-        ->and($request['json']['error'] ?? '')->toBe('magic_link_required')
+        ->and($request['json']['message'] ?? '')->toBe(PASSWORDLESS_API_REFUSAL)
         ->and($reset['status'])->toBe(403)
         ->and(Mage::getModel('customer/customer')->load($customer->getId())->validatePassword('NewPassword456!'))->toBeFalse();
 });

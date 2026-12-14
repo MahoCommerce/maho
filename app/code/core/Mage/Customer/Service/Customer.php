@@ -456,12 +456,12 @@ class Mage_Customer_Service_Customer
      * Refuse a password when the customers of the website $websiteId log in with a magic link only. Call it before
      * the password check: the answer must not tell whether the password is right.
      *
-     * @throws \Mage_Core_Exception
+     * @throws \Mage_Core_Exception_Forbidden
      */
     public function assertPasswordAccepted(int $websiteId): void
     {
         if ($this->isPasswordless($websiteId)) {
-            throw new \Mage_Core_Exception(\Mage::helper('customer')->__('This store does not use passwords. Log in with the link that we send to your email.'));
+            throw new \Mage_Core_Exception_Forbidden(\Mage::helper('customer')->__('This store does not use passwords. Log in with the link that we send to your email.'));
         }
     }
 
@@ -546,8 +546,8 @@ class Mage_Customer_Service_Customer
     /**
      * Reset password using token
      *
-     * @throws \Mage_Core_Exception when the token is not valid, when the new password is not valid, or when the
-     *                              website takes a magic link only
+     * @throws \Mage_Core_Exception when the token is not valid, or when the new password is not valid
+     * @throws \Mage_Core_Exception_Forbidden when the website takes a magic link only
      */
     public function resetPassword(#[\SensitiveParameter]
         string $email, #[\SensitiveParameter]
