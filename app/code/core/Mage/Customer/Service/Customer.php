@@ -348,7 +348,7 @@ class Mage_Customer_Service_Customer
         $limiter->throwIfTooManyAttempts();
 
         // A password that the client sends anyway would never log in, so the account gets a random one
-        if ($this->isPasswordless($storeId)) {
+        if ($this->isPasswordless((int) Mage::app()->getStore($storeId)->getWebsiteId())) {
             $password = $customer->generatePassword(32);
             $customer->setPassword($password)->setPasswordConfirmation($password);
         }
@@ -442,7 +442,7 @@ class Mage_Customer_Service_Customer
 
         if ($welcomeEmailStoreId !== null) {
             try {
-                if ($isPasswordRandom && !$this->isPasswordlessWebsite($customer)) {
+                if ($isPasswordRandom && !$this->isPasswordless((int) $customer->getWebsiteId())) {
                     $this->sendPasswordLinkEmail($customer, $welcomeEmailStoreId);
                 } else {
                     $this->sendNewAccountEmail($customer, 'registered', $welcomeEmailStoreId);
@@ -559,7 +559,7 @@ class Mage_Customer_Service_Customer
         $oldEmail = (string) $customer->getOrigData('email');
         $isChangeEmail = $oldEmail !== '' && $oldEmail !== (string) $customer->getEmail();
 
-        if (!$this->isPasswordless()) {
+        if (!$this->isPasswordless((int) Mage::app()->getStore()->getWebsiteId())) {
             if ($requirePassword || $currentPassword !== null) {
                 $this->verifyPassword($customer, (string) $currentPassword);
             } elseif ($isChangeEmail) {
@@ -569,7 +569,7 @@ class Mage_Customer_Service_Customer
         }
         $isChangePassword = $customer->getPassword() !== '';
         // The customer proves the session with a link to the mailbox only, so a password must not replace that proof
-        if ($isChangePassword && $this->isPasswordless()) {
+        if ($isChangePassword && $this->isPasswordless((int) Mage::app()->getStore()->getWebsiteId())) {
             throw new Mage_Core_Exception_Input()
                 ->addError('password', Mage::helper('customer')->__('This store does not use passwords.'));
         }
@@ -726,7 +726,7 @@ class Mage_Customer_Service_Customer
      */
     public function sendPasswordLink(Customer $customer, bool $isNew = false): void
     {
-        if ($this->isPasswordlessWebsite($customer)) {
+        if ($this->isPasswordless((int) $customer->getWebsiteId())) {
             return;
         }
         $customer->sendPasswordLinkEmail($isNew);
@@ -793,17 +793,9 @@ class Mage_Customer_Service_Customer
         $customer->sendNewAccountEmail($type, $backUrl, $storeId);
     }
 
-    protected function isPasswordless(?int $storeId = null): bool
+    protected function isPasswordless(int $websiteId): bool
     {
-        return Mage::helper('customer')->isPasswordless($storeId);
-    }
-
-    /**
-     * Tell whether the website of $customer refuses a password, and so a link to set one.
-     */
-    protected function isPasswordlessWebsite(Customer $customer): bool
-    {
-        return Mage::getService('customer/authentication')->isPasswordless((int) $customer->getWebsiteId());
+        return Mage::getService('customer/authentication')->isPasswordless($websiteId);
     }
 
     /**

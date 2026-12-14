@@ -440,6 +440,14 @@ describe('a store without passwords', function () {
         expect(Mage::getModel('customer/customer')->load($customer->getId())->getRpToken())->toBeEmpty();
     });
 
+    it('sends no link to set a password when the staff asks for one', function () {
+        [$customer] = passwordlessParityCustomer();
+
+        Mage::getService('customer/customer')->saveByStaff($customer, (int) Mage::app()->getStore()->getId(), sendPasswordLink: true);
+
+        expect(Mage::getModel('customer/customer')->load($customer->getId())->getRpToken())->toBeEmpty();
+    });
+
     it('hides the forgot password dialog of the login page', function () {
         $html = Mage::app()->getLayout()->createBlock('customer/form_login')->setTemplate('customer/form/login.phtml')->toHtml();
 
@@ -459,7 +467,7 @@ describe('a store without passwords', function () {
             ->and($api['message'])->toBe(PASSWORDLESS_PARITY_REFUSAL);
     });
 
-    it('gives a wrong password on a website that takes passwords a 401, also when another website takes none', function () {
+    it('answers 401 to a wrong password, and to an account of another website that takes no password', function () {
         $other = createPriceWebsite('passwordless_parity');
         $otherStore = Mage::app()->getStore((int) $other->getDefaultStore()->getId());
         $otherStore->setConfig('customer/login/magic_link_enabled', '1');
