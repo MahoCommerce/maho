@@ -245,6 +245,9 @@ class BlogPost extends CrudResource
         return [array_values(array_unique($ids)), $positions];
     }
 
+    /**
+     * @param \Maho_Blog_Model_Post $model
+     */
     public static function afterLoad(self $dto, object $model): void
     {
         $dto->content = self::filterContent($dto->content ?? '');
@@ -259,10 +262,7 @@ class BlogPost extends CrudResource
         $dto->customAttributes = CustomAttributes::read($model);
 
         if ($model->getContent()) {
-            $text = strip_tags($model->getContent());
-            $dto->excerpt = mb_strlen($text) > 200
-                ? mb_substr($text, 0, 200) . '...'
-                : $text;
+            $dto->excerpt = \Mage::helper('blog')->truncateContent($model, 200);
         }
     }
 }

@@ -294,6 +294,12 @@ describe('blog excerpt', function () {
         expect($excerpt)->toBe(str_repeat('a', 199) . 'ü...');
         expect(Mage::helper('core/string')->htmlToText($excerpt))->toBe($excerpt);
     });
+
+    test('turns the content into plain text', function () {
+        $post = Mage::getModel('blog/post')->setContent('<p>Tom &amp; Jerry</p><style>p { color: red; }</style><p>Next</p>');
+
+        expect(Mage::helper('blog')->truncateContent($post))->toBe('Tom & Jerry Next');
+    });
 });
 
 describe('blog post', function () {
