@@ -24,6 +24,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * The elements that htmlToText() separates from the text around them with a space.
+     *
+     * @var list<string>
      */
     public const array HTML_TEXT_BLOCKS = [
         'article',
