@@ -46,8 +46,9 @@ class Mage_Customer_Service_Authentication
      * with the code counts.
      *
      * @throws Mage_Core_Exception_TooManyRequests when the client or the email is over the login limit
-     * @throws Mage_Core_Exception_Forbidden when the store has the customer accounts turned off, when the account is
-     *                                        not active, or when it is not confirmed (code EXCEPTION_EMAIL_NOT_CONFIRMED)
+     * @throws Mage_Core_Exception_Forbidden when the store has the customer accounts turned off, when the website takes
+     *                                        a magic link only, when the account is not active, or when it is not
+     *                                        confirmed (code EXCEPTION_EMAIL_NOT_CONFIRMED)
      * @throws Mage_Core_Exception_Unauthorized with the error code invalid_credentials for a wrong email or password,
      *                                           twofa_required for a missing 2FA code and twofa_invalid for a wrong one
      */
@@ -71,7 +72,8 @@ class Mage_Customer_Service_Authentication
      *
      * @throws Mage_Core_Exception_TooManyRequests when the client or the email is over the login limit
      * @throws Mage_Core_Exception_Forbidden when the store has the customer accounts turned off, or when no website
-     *                                        accepts the login and an account is not confirmed or not active
+     *                                        accepts the login and a website takes a magic link only, or an account
+     *                                        is not confirmed or not active
      * @throws Mage_Core_Exception_Unauthorized as authenticate() does
      */
     public function authenticateInAnyWebsite(
@@ -216,6 +218,7 @@ class Mage_Customer_Service_Authentication
      * @param array<array-key, mixed> $captchaFields
      * @throws Mage_Core_Exception_Input when the email is empty or not valid, or when the CAPTCHA refuses the token
      * @throws Mage_Core_Exception_TooManyRequests when the client or the email is over its limit
+     * @throws Mage_Core_Exception_Forbidden when the website takes a magic link only, and no password
      */
     public function sendPasswordResetLink(
         #[\SensitiveParameter]
@@ -234,6 +237,7 @@ class Mage_Customer_Service_Authentication
      *
      * @throws Mage_Core_Exception_Input when the email is empty or not valid
      * @throws Mage_Core_Exception_TooManyRequests when the client or the email is over its limit
+     * @throws Mage_Core_Exception_Forbidden when the website takes a magic link only, and no password
      */
     public function sendPasswordResetLinkByStaff(
         #[\SensitiveParameter]
@@ -249,6 +253,7 @@ class Mage_Customer_Service_Authentication
         string $email,
         int $websiteId,
     ): void {
+        $this->assertPasswordAccepted($websiteId);
         $this->countPasswordResetRequest($email);
 
         $customer = Mage::getModel('customer/customer')->setWebsiteId($websiteId)->loadByEmail($email);
@@ -374,19 +379,22 @@ class Mage_Customer_Service_Authentication
      *
      * @throws Mage_Core_Exception_TooManyRequests when the client is over the limit of rejected tokens
      * @throws Mage_Core_Exception when the link is not valid
+     * @throws Mage_Core_Exception_Forbidden when the website takes a magic link only, and no password
      */
     public function getByResetToken(
         int $customerId,
         #[\SensitiveParameter]
         string $token,
     ): Customer {
-        return $this->checkToken(function () use ($customerId, $token): Customer {
+        $customer = $this->checkToken(function () use ($customerId, $token): Customer {
             $customer = $this->getCustomerService()->findById($customerId);
             if ($customer === null || !$customer->validateResetPasswordLinkToken($token)) {
                 throw new Mage_Core_Exception(Mage::helper('customer')->__('Your password reset link has expired.'));
             }
             return $customer;
         });
+        $this->assertPasswordAccepted((int) $customer->getWebsiteId());
+        return $customer;
     }
 
     /**
@@ -396,6 +404,7 @@ class Mage_Customer_Service_Authentication
      * @throws Mage_Core_Exception_TooManyRequests when the client is over the limit of rejected tokens
      * @throws Mage_Core_Exception when the link is not valid
      * @throws Mage_Core_Exception_Input when the new password is not valid
+     * @throws Mage_Core_Exception_Forbidden when the website takes a magic link only, and no password
      */
     public function resetPasswordById(
         int $customerId,
@@ -418,6 +427,7 @@ class Mage_Customer_Service_Authentication
      * @throws Mage_Core_Exception_TooManyRequests when the client is over the limit of rejected tokens
      * @throws Mage_Core_Exception when the token is not valid
      * @throws Mage_Core_Exception_Input when the new password is not valid
+     * @throws Mage_Core_Exception_Forbidden when the website takes a magic link only, and no password
      */
     public function resetPassword(
         #[\SensitiveParameter]
@@ -434,6 +444,7 @@ class Mage_Customer_Service_Authentication
             }
             return $customer;
         });
+        $this->assertPasswordAccepted((int) $customer->getWebsiteId());
         $this->completeReset($customer, $newPassword, null);
         return true;
     }
@@ -616,6 +627,8 @@ class Mage_Customer_Service_Authentication
         #[\SensitiveParameter]
         ?string $twofaCode,
     ): Customer {
+        // Before the password: the answer must not tell whether the password is right
+        $this->assertPasswordAccepted($websiteId);
         $customer = Mage::getModel('customer/customer')->setWebsiteId($websiteId);
         try {
             $customer->authenticate($email, $password, $twofaCode);
@@ -758,6 +771,30 @@ class Mage_Customer_Service_Authentication
         }
         if (!$core->isValidEmail($email)) {
             throw new Mage_Core_Exception_Input()->addError('email', $helper->__('Invalid email address.'));
+        }
+    }
+
+    /**
+     * Tell whether the customers of the website $websiteId log in with a magic link only.
+     */
+    protected function isPasswordless(int $websiteId): bool
+    {
+        $store = Mage::app()->getStore();
+        if ((int) $store->getWebsiteId() !== $websiteId) {
+            $store = Mage::app()->getWebsite($websiteId)->getDefaultStore() ?? Mage::app()->getStore(Mage_Core_Model_App::ADMIN_STORE_ID);
+        }
+        return Mage::helper('customer')->isPasswordless((int) $store->getId());
+    }
+
+    /**
+     * Refuse a password when the customers of the website $websiteId log in with a magic link only.
+     *
+     * @throws Mage_Core_Exception_Forbidden
+     */
+    private function assertPasswordAccepted(int $websiteId): void
+    {
+        if ($this->isPasswordless($websiteId)) {
+            throw new Mage_Core_Exception_Forbidden(Mage::helper('customer')->__('This store does not use passwords. Log in with the link that we send to your email.'));
         }
     }
 

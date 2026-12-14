@@ -792,7 +792,7 @@ class Mage_Customer_Service_Customer
 
     protected function isPasswordless(): bool
     {
-        return Mage::helper('customer')->getMagicLinkRegistrationMode() === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD;
+        return Mage::helper('customer')->isPasswordless();
     }
 
     /**

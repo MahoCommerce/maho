@@ -97,10 +97,12 @@ echo ' login-only';
     </div>
     <?php endif ?>
 
+    <?php if (!$isMagicLinkEnabled || $magicLinkMode !== Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD): ?>
     <!-- Forgot Password Dialog -->
     <dialog id="forgot-password-dialog">
         <?= $this->getChildHtml('forgotpassword_form') ?>
     </dialog>
+    <?php endif ?>
 
     <script>
         var dataForm = new VarienForm('login-form', true);
