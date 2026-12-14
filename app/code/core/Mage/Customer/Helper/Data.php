@@ -491,21 +491,26 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         return (int) Mage::getStoreConfig('customer/login/magic_link_rate_limit_ip') ?: 10;
     }
 
+<<<<<<< HEAD
     /**
      * Get magic link registration mode
      */
     public function getMagicLinkRegistrationMode(): string
+=======
+    public function getMagicLinkRegistrationMode(?int $storeId = null): string
+>>>>>>> f0ae686b (Fixed the No Password mode of magic link login still accepting a password at login and in a password reset (#2143))
     {
         // If magic link is disabled, always require password regardless of configuration
-        if (!$this->isMagicLinkEnabled()) {
+        if (!$this->isMagicLinkEnabled($storeId)) {
             return Mage_Customer_Model_Config_Registrationmode::MODE_REQUIRE_PASSWORD;
         }
 
-        return Mage::getStoreConfig('customer/login/magic_link_registration_mode')
+        return Mage::getStoreConfig('customer/login/magic_link_registration_mode', $storeId)
             ?: Mage_Customer_Model_Config_Registrationmode::MODE_REQUIRE_PASSWORD;
     }
 
     /**
+<<<<<<< HEAD
      * Check is confirmation required
      *
      * @deprecated Each new account waits for the confirmation link: check getConfirmation() of the customer instead
@@ -523,6 +528,17 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * @return string
      */
     public function getEmailConfirmationUrl(#[\SensitiveParameter] $email = null)
+=======
+     * Tell whether the customers of the store $storeId log in with a magic link only. The store then accepts no
+     * password: not at login, not in the account and not in a password reset. A registration gets a random password.
+     */
+    public function isPasswordless(?int $storeId = null): bool
+    {
+        return $this->getMagicLinkRegistrationMode($storeId) === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD;
+    }
+
+    public function getEmailConfirmationUrl(#[\SensitiveParameter] ?string $email = null): string
+>>>>>>> f0ae686b (Fixed the No Password mode of magic link login still accepting a password at login and in a password reset (#2143))
     {
         return $this->_getUrl('customer/account/confirmation', ['email' => $email]);
     }
