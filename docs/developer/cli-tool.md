@@ -236,6 +236,21 @@ delete a default address, the customer has no default address of that type until
 
 ## Add your custom commands
 
+Your commands go in `lib/MahoCLI/Commands`, in the main directory of your project. `./maho` loads them through
+the Composer autoloader, so do this once in each project:
+
+1. Add a PSR-4 autoload entry to your `composer.json`:
+```json
+"autoload": {
+    "psr-4": {
+        "MahoCLI\\": "lib/MahoCLI"
+    }
+}
+```
+2. Run `composer dump-autoload`
+
+Without this entry, `./maho list` does not show your commands.
+
 ### Using the built-in command generator
 
 The easiest way to create a new command is to run:
@@ -257,7 +272,8 @@ It will automatically:
 - Set up the proper namespace and class name
 - Add all necessary imports and boilerplate code
 
-Now you can edit your newly create file in `lib/MahoCLI/Commands`.
+Now you can edit your new file in `lib/MahoCLI/Commands`. If the autoloader cannot load the new class, the
+generator shows a warning with the PSR-4 entry above.
 
 ### Manual creation
 
@@ -291,16 +307,6 @@ class MyCustomCommand extends BaseMahoCommand
     }
 }
 ```
-3. Add a PSR4 autoload configuration in your `composer.json`
-```
-"autoload": {
-    "psr-4": {
-        "MahoCLI\\": "lib/MahoCLI"
-    }
-}
-```
-4. run `composer dump-autoload`
-
 Now you can run `./maho` and you will see it appear in the list of available commands:
 ```
 Available commands:
