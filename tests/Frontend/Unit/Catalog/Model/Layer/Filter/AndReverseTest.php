@@ -14,9 +14,9 @@ uses(Tests\MahoFrontendTestCase::class);
 /**
  * Attribute double for the filter mode, sort and display settings.
  */
-function layerFilterAttributeStub(array $data = []): Maho\DataObject
+function layerFilterAttributeStub(array $data = []): Mage_Catalog_Model_Resource_Eav_Attribute
 {
-    return new class ($data) extends Maho\DataObject {
+    return new class ($data) extends Mage_Catalog_Model_Resource_Eav_Attribute {
         public function __construct(array $data)
         {
             parent::__construct($data);
@@ -180,7 +180,7 @@ describe('reverse hint', function () {
                 return true;
             }
 
-            public function shouldDisplayProductCount()
+            public function shouldDisplayProductCount(): bool
             {
                 return false;
             }
@@ -236,12 +236,12 @@ describe('checkbox budget', function () {
                 return $this->items;
             }
 
-            public function getItemsCount()
+            public function getItemsCount(): int
             {
                 return count($this->items);
             }
 
-            public function getName()
+            public function getName(): ?string
             {
                 return 'Connectivity';
             }
@@ -266,7 +266,7 @@ describe('checkbox budget', function () {
                 return false;
             }
 
-            public function shouldDisplayProductCount()
+            public function shouldDisplayProductCount(): bool
             {
                 return false;
             }
@@ -288,7 +288,7 @@ describe('single value zero', function () {
         $layer->setState(Mage::getModel('catalog/layer_state'));
 
         $filter = new class extends Mage_Catalog_Model_Layer_Filter_Attribute {
-            protected function _getResource()
+            protected function _getResource(): Mage_Catalog_Model_Resource_Layer_Filter_Attribute
             {
                 $this->_resource ??= new class extends Mage_Catalog_Model_Resource_Layer_Filter_Attribute {
                     public function applyFilterToCollection(
@@ -302,7 +302,7 @@ describe('single value zero', function () {
                 return $this->_resource;
             }
 
-            protected function _getOptionText($optionId)
+            protected function _getOptionText(int|string|null $optionId): bool|string
             {
                 return $optionId === '0' ? 'No' : false;
             }
