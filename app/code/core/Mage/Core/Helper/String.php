@@ -93,6 +93,14 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     public function htmlToText(string $html): string
     {
         $html = Mage_Core_Model_Input_Filter_MaliciousCode::stripDirectives($html);
+        // The parser reads "&copy-12" as "©-12", so encode each "&" that starts no real entity.
+        $html = (string) preg_replace_callback(
+            '/&(?:#?\w+;)?/',
+            fn(array $match): string => html_entity_decode($match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8') === $match[0]
+                ? '&amp;' . substr($match[0], 1)
+                : $match[0],
+            $html,
+        );
         $body = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8')->body;
         if ($body === null) {
             return '';

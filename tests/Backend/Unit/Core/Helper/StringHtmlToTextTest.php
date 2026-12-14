@@ -20,4 +20,9 @@ describe('Mage_Core_Helper_String::htmlToText()', function () {
         expect(Mage::helper('core/string')->htmlToText('<p>Before{{widget type="cms/widget_page_link" page_id="2"}} after</p>'))
             ->toBe('Before after');
     });
+
+    it('keeps an ampersand that starts no entity', function () {
+        expect(Mage::helper('core/string')->htmlToText('<p>AB&copy-12, SKU&copy1;, Pen&notepad set &amp; R&D &copy; &#169;</p>'))
+            ->toBe('AB&copy-12, SKU&copy1;, Pen&notepad set & R&D © ©');
+    });
 });
