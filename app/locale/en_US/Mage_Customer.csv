@@ -247,14 +247,8 @@
 "Magic Link Email Sender","Magic Link Email Sender"
 "Magic Link Email Template","Magic Link Email Template"
 "Magic Link Login","Magic Link Login"
-<<<<<<< HEAD
 "Magic Link Rate Limit - Email (requests per hour)","Magic Link Rate Limit - Email (requests per hour)"
 "Magic Link Rate Limit - IP (requests per hour)","Magic Link Rate Limit - IP (requests per hour)"
-"Magic Link Registration Password Requirement","Magic Link Registration Password Requirement"
-=======
-"Magic link request (per email)","Magic link request (per email)"
-"Magic link request (per IP)","Magic link request (per IP)"
->>>>>>> f0ae686b (Fixed the No Password mode of magic link login still accepting a password at login and in a password reset (#2143))
 "Magic Link Token Expiration (minutes)","Magic Link Token Expiration (minutes)"
 "Manage Addresses","Manage Addresses"
 "Manage Customers","Manage Customers"

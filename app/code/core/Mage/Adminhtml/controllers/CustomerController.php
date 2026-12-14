@@ -351,8 +351,11 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
 
                 $customer->save();
 
+                // A website that takes a magic link only gets no link to set a password, so a random password gets the welcome email
+                $isPasswordless = Mage::getService('customer/customer')->isPasswordless((int) $customer->getWebsiteId());
+
                 // Send welcome email
-                if ($customer->getWebsiteId() && (isset($data['account']['sendemail']) && !$sendPassToEmail)) {
+                if ($customer->getWebsiteId() && (isset($data['account']['sendemail']) && (!$sendPassToEmail || $isPasswordless))) {
                     $storeId = $customer->getSendemailStoreId();
                     if ($isNewCustomer) {
                         $customer->sendNewAccountEmail('registered', '', $storeId);
@@ -365,7 +368,9 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
                 if (!empty($data['account']['new_password'])) {
                     $newPassword = trim($data['account']['new_password']);
                     if ($newPassword === 'auto') {
-                        $customer->sendPasswordLinkEmail($isNewCustomer);
+                        if (!$isPasswordless) {
+                            $customer->sendPasswordLinkEmail($isNewCustomer);
+                        }
                     } else {
                         $minPasswordLength = Mage::getModel('customer/customer')->getMinPasswordLength();
                         if (Mage::helper('core/string')->strlen($newPassword) < $minPasswordLength) {
@@ -375,7 +380,7 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
                         $customer->changePassword($newPassword);
                         $customer->sendPasswordReminderEmail();
                     }
-                } elseif ($sendPassToEmail) {
+                } elseif ($sendPassToEmail && !$isPasswordless) {
                     $customer->sendPasswordLinkEmail($isNewCustomer);
                 }
 

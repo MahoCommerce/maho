@@ -201,13 +201,16 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if (!$coreHelper->isValidEmail($data->email)) {
             throw new UnprocessableEntityHttpException('Invalid email address');
         }
-        if (!$coreHelper->isValidNotBlank($data->password ?? '')) {
-            throw new UnprocessableEntityHttpException('Password is required');
-        }
+        $isPasswordless = $this->customerService->isPasswordless((int) $websiteId);
+        if (!$isPasswordless) {
+            if (!$coreHelper->isValidNotBlank($data->password ?? '')) {
+                throw new UnprocessableEntityHttpException('Password is required');
+            }
 
-        $minPasswordLength = \Mage::getModel('customer/customer')->getMinPasswordLength();
-        if (!$coreHelper->isValidLength($data->password, $minPasswordLength)) {
-            throw new UnprocessableEntityHttpException("Password must be at least {$minPasswordLength} characters");
+            $minPasswordLength = \Mage::getModel('customer/customer')->getMinPasswordLength();
+            if (!$coreHelper->isValidLength($data->password, $minPasswordLength)) {
+                throw new UnprocessableEntityHttpException("Password must be at least {$minPasswordLength} characters");
+            }
         }
 
         $this->ensureEmailUnique($data->email, $websiteId);
@@ -219,7 +222,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         $customer->setEmail($data->email);
         $customer->setFirstname($data->firstname ?? '');
         $customer->setLastname($data->lastname ?? '');
-        $customer->setPassword($data->password);
+        // A password that the client sends anyway would never log in, so the account gets a random one
+        $customer->setPassword($isPasswordless ? $customer->generatePassword(32) : $data->password);
 
         $groupId = (int) (\Mage::getStoreConfig('customer/create_account/default_group') ?: 1);
         if ($data->groupId !== null) {
@@ -370,6 +374,13 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         StoreContext::ensureStore();
         $storeId = StoreContext::getStoreId();
         $websiteId = \Mage::app()->getStore($storeId)->getWebsiteId();
+
+        // Before the password: the answer must not tell whether the password is right
+        try {
+            $this->customerService->assertPasswordAccepted((int) $websiteId);
+        } catch (\Mage_Core_Exception $e) {
+            throw new HttpException(403, $e->getMessage(), $e, ['X-Api-Error-Code' => 'magic_link_required']);
+        }
 
         $customer = \Mage::getModel('customer/customer')
             ->setWebsiteId($websiteId);
@@ -688,6 +699,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if (empty($email)) {
             throw new UnprocessableEntityHttpException('Email is required');
         }
+        $this->assertPasswordAccepted();
 
         // Per-IP cap first so an attacker can't bypass the per-email bucket by
         // rotating addresses to enumerate accounts or flood the mail relay.
@@ -717,6 +729,18 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
+     * Refuse a password reset with a 403 when the website of the request store takes a magic link only.
+     */
+    private function assertPasswordAccepted(): void
+    {
+        try {
+            $this->customerService->assertPasswordAccepted((int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId());
+        } catch (\Mage_Core_Exception $e) {
+            throw new HttpException(403, $e->getMessage(), $e, ['X-Api-Error-Code' => 'magic_link_required']);
+        }
+    }
+
+    /**
      * Reset password with token
      */
     private function resetPassword(array $context): Customer
@@ -730,6 +754,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if (empty($email) || empty($resetToken) || empty($newPassword)) {
             throw new UnprocessableEntityHttpException('Email, reset token, and new password are required');
         }
+        $this->assertPasswordAccepted();
 
         $this->checkRateLimitByIp('reset_password', 'reset_password', 3600);
 

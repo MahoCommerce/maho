@@ -192,202 +192,15 @@ class Mage_Customer_Service_Customer
      */
     public function save(\Mage_Customer_Model_Customer $customer): \Mage_Customer_Model_Customer
     {
-<<<<<<< HEAD
         $email = $customer->getEmail();
         if ($email !== null && $customer->dataHasChangedFor('email')) {
             $existing = $this->getByEmail($email);
             if ($existing && $existing->getId() !== $customer->getId()) {
                 throw new \Mage_Core_Exception_Conflict('This email is already in use.');
-=======
-        $this->assertRegistrationAllowed($storeId);
-
-        return $this->saveRegistration($customer, $storeId, '', $placeOrder, []);
-    }
-
-    /**
-     * Register $customer, whom a sign-in provider of the store $storeId identified. The provider proves the person,
-     * so this entry asks no CAPTCHA. The rules, the limit, the event and the emails are those of register().
-     *
-     * @throws Mage_Core_Exception_Forbidden|Mage_Core_Exception_TooManyRequests|Mage_Core_Exception_Input|Mage_Core_Exception_Conflict
-     *         as register() does
-     */
-    public function registerFromProvider(Customer $customer, int $storeId): Customer
-    {
-        $this->assertRegistrationAllowed($storeId);
-
-        return $this->saveRegistration($customer, $storeId, '', null, []);
-    }
-
-    /**
-     * @throws Mage_Core_Exception_Forbidden
-     */
-    protected function assertRegistrationAllowed(int $storeId): void
-    {
-        $this->assertAccountsEnabled($storeId);
-        if (!Mage::helper('customer')->isRegistrationAllowed()) {
-            throw new Mage_Core_Exception_Forbidden(Mage::helper('customer')->__('The registration of new customers is not allowed.'));
-        }
-    }
-
-    /**
-     * Do the registration that register() describes, after the gates of the entry. $save saves the customer, when
-     * the entry does not want a plain save.
-     *
-     * @param (Closure(): void)|null $save
-     * @param array<string, mixed> $eventData
-     */
-    protected function saveRegistration(Customer $customer, int $storeId, string $backUrl, ?Closure $save, array $eventData): Customer
-    {
-        $limiter = Mage::helper('core')->rateLimiter(
-            'create_customer',
-            (int) Mage::getStoreConfig(self::XML_PATH_REGISTER_RATE_LIMIT, $storeId),
-            self::RATE_LIMIT_WINDOW,
-            RateLimitScope::Ip,
-        );
-        $limiter->throwIfTooManyAttempts();
-
-        // A password that the client sends anyway would never log in, so the account gets a random one
-        if ($this->isPasswordless((int) Mage::app()->getStore($storeId)->getWebsiteId())) {
-            $password = $customer->generatePassword(32);
-            $customer->setPassword($password)->setPasswordConfirmation($password);
-        }
-        $this->validateNew($customer, $storeId);
-        $limiter->hit();
-        $save ? $save() : $customer->save();
-        Mage::dispatchEvent('customer_register_success', ['customer' => $customer] + $eventData);
-
-        try {
-            if ($customer->getConfirmation()) {
-                $this->sendNewAccountEmail($customer, 'confirmation', $storeId, $backUrl);
-            } else {
-                $this->sendNewAccountEmail($customer, 'registered', $storeId);
-            }
-        } catch (Exception $e) {
-            Mage::logException($e);
-        }
-        return $customer;
-    }
-
-    /**
-     * Register the customer of a guest order, who gives the account token of the order and a password. The customer
-     * gets the name and the billing address of the order, and the order becomes an order of the customer. The token
-     * proves that the client placed the order, so this entry asks no CAPTCHA.
-     *
-     * @throws Mage_Core_Exception when the token or its order is not valid
-     * @throws Mage_Core_Exception_Forbidden|Mage_Core_Exception_TooManyRequests|Mage_Core_Exception_Input|Mage_Core_Exception_Conflict
-     *         as register() does
-     */
-    public function registerFromOrder(
-        #[\SensitiveParameter]
-        string $accountToken,
-        #[\SensitiveParameter]
-        string $password,
-    ): Customer {
-        $tokenData = Mage::helper('sales/accountToken')->verify($accountToken, 3600);
-        if ($tokenData['action'] !== 'create_account') {
-            throw new Mage_Core_Exception(Mage::helper('customer')->__('Invalid token action.'));
-        }
-        /** @var Mage_Sales_Service_Order $orders */
-        $orders = Mage::getService('sales/order');
-        $order = $orders->findById((int) $tokenData['orderId']);
-        if (!$order || $order->getCustomerEmail() !== $tokenData['email']) {
-            throw new Mage_Core_Exception(Mage::helper('customer')->__('Order not found.'));
-        }
-
-        $storeId = (int) $order->getStoreId();
-        // A virtual order can have no billing address
-        $billingAddress = $order->getBillingAddress();
-        $customer = Mage::getModel('customer/customer')
-            ->setWebsiteId((int) Mage::app()->getStore($storeId)->getWebsiteId())
-            ->setStoreId($storeId)
-            ->setEmail($tokenData['email'])
-            ->setFirstname($billingAddress ? (string) $billingAddress->getFirstname() : '')
-            ->setLastname($billingAddress ? (string) $billingAddress->getLastname() : '')
-            ->setPassword($password);
-        if ($billingAddress) {
-            $address = Mage::getModel('customer/address')->setIsDefaultBilling(true)->setIsDefaultShipping(true);
-            foreach (['firstname', 'lastname', 'company', 'street', 'city', 'region_id', 'region', 'postcode', 'country_id', 'telephone'] as $field) {
-                $address->setData($field, $billingAddress->getData($field));
-            }
-            $customer->addAddress($address->setShouldIgnoreValidation(true));
-        }
-        $this->assertRegistrationAllowed($storeId);
-        $this->saveRegistration($customer, $storeId, '', null, []);
-        $orders->assignToCustomer($order, $customer);
-        return $customer;
-    }
-
-    /**
-     * Create $customer for an admin, the CLI or an API integration, on the store $storeId. The account needs no
-     * confirmation. When the transport sets no password, the customer gets a random one. With $welcomeEmailStoreId,
-     * send the welcome email from that store. When the password is random, the welcome email has the link to set
-     * a password, except on a website that takes a magic link only. $save saves the customer: the admin order create
-     * gives the placement of its order, as register() describes.
-     *
-     * @param (Closure(): void)|null $save
-     * @throws Mage_Core_Exception_Input with one error for each problem of the customer and of its new addresses
-     * @throws Mage_Core_Exception_Conflict when another customer has the email
-     */
-    public function create(Customer $customer, int $storeId, ?int $welcomeEmailStoreId = null, ?Closure $save = null): Customer
-    {
-        $isPasswordRandom = $customer->getPassword() === '';
-        if ($isPasswordRandom) {
-            $password = $customer->generatePassword(16);
-            $customer->setPassword($password)->setPasswordConfirmation($password);
-        }
-        $customer->setForceConfirmed(true);
-        $this->validateNew($customer, $storeId);
-        $save ? $save() : $customer->save();
-
-        if ($welcomeEmailStoreId !== null) {
-            try {
-                // The link opens in the store of the email, which is a store of the website of the customer when it is 0
-                $emailWebsiteId = $welcomeEmailStoreId
-                    ? (int) Mage::app()->getStore($welcomeEmailStoreId)->getWebsiteId()
-                    : (int) $customer->getWebsiteId();
-                if ($isPasswordRandom && !$this->isPasswordless($emailWebsiteId)) {
-                    $this->sendPasswordLinkEmail($customer, $welcomeEmailStoreId);
-                } else {
-                    $this->sendNewAccountEmail($customer, 'registered', $welcomeEmailStoreId);
-                }
-            } catch (Exception $e) {
-                Mage::logException($e);
->>>>>>> f0ae686b (Fixed the No Password mode of magic link login still accepting a password at login and in a password reset (#2143))
             }
         }
 
-<<<<<<< HEAD
         $customer->save();
-=======
-    /**
-     * Create or save $customer for an admin who edits the customer form, with the emails that the admin asks for.
-     * A new customer follows create(): without a password, the customer gets a random one and the email with the
-     * link to set a password (or the welcome email, on a website that takes a magic link only), from the store
-     * $emailStoreId. With $sendWelcomeEmail, a new customer with a password gets the welcome email, and a customer
-     * that this save confirms gets the "confirmed" email. A customer of the admin website gets no welcome email.
-     * Then $sendPasswordLink emails a link to set a password. Otherwise $newPassword becomes the password, and the
-     * customer gets the email about the change.
-     *
-     * @throws Mage_Core_Exception_Input with one error for each problem of the customer, of its new addresses or of
-     *                                    the new password
-     * @throws Mage_Core_Exception_Conflict when another customer has the email
-     */
-    public function saveByStaff(
-        Customer $customer,
-        int $emailStoreId,
-        bool $sendWelcomeEmail = false,
-        #[\SensitiveParameter]
-        string $newPassword = '',
-        bool $sendPasswordLink = false,
-    ): Customer {
-        $isNew = !$customer->getId();
-        $welcomeEmailStoreId = $sendWelcomeEmail && $customer->getWebsiteId() ? $emailStoreId : null;
-        if ($isNew) {
-            $this->create($customer, Mage_Core_Model_App::ADMIN_STORE_ID, $customer->getPassword() === '' ? $emailStoreId : $welcomeEmailStoreId);
-        } else {
-            $this->save($customer, $welcomeEmailStoreId);
-        }
->>>>>>> f0ae686b (Fixed the No Password mode of magic link login still accepting a password at login and in a password reset (#2143))
 
         return $customer;
     }
@@ -437,7 +250,7 @@ class Mage_Customer_Service_Customer
         $oldEmail = (string) $customer->getOrigData('email');
         $isChangeEmail = $oldEmail !== '' && $oldEmail !== (string) $customer->getEmail();
 
-        if (!$this->isPasswordless((int) Mage::app()->getStore()->getWebsiteId())) {
+        if (!$this->isPasswordless((int) \Mage::app()->getStore()->getWebsiteId())) {
             if ($requirePassword || $currentPassword !== null) {
                 $this->verifyPassword($customer, (string) $currentPassword);
             } elseif ($isChangeEmail) {
@@ -447,15 +260,9 @@ class Mage_Customer_Service_Customer
         }
         $isChangePassword = $customer->getPassword() !== '';
         // The customer proves the session with a link to the mailbox only, so a password must not replace that proof
-<<<<<<< HEAD
-        if ($isChangePassword && $this->isPasswordless()) {
+        if ($isChangePassword && $this->isPasswordless((int) \Mage::app()->getStore()->getWebsiteId())) {
             throw new \Mage_Core_Exception_Input()
                 ->addError('password', \Mage::helper('customer')->__('This store does not use passwords.'));
-=======
-        if ($isChangePassword && $this->isPasswordless((int) Mage::app()->getStore()->getWebsiteId())) {
-            throw new Mage_Core_Exception_Input()
-                ->addError('password', Mage::helper('customer')->__('This store does not use passwords.'));
->>>>>>> f0ae686b (Fixed the No Password mode of magic link login still accepting a password at login and in a password reset (#2143))
         }
 
         $this->assertValid($customer);
@@ -595,163 +402,6 @@ class Mage_Customer_Service_Customer
     }
 
     /**
-<<<<<<< HEAD
-=======
-     * Change the password of the customer, who gives the current one. $confirmation defaults to $newPassword.
-     *
-     * @throws Mage_Core_Exception_TooManyRequests when the client or the customer is over the password change limit
-     * @throws Mage_Core_Exception when $currentPassword is wrong
-     * @throws Mage_Core_Exception_Input when the new password is not valid
-     */
-    public function changePassword(
-        Customer $customer,
-        #[\SensitiveParameter]
-        string $currentPassword,
-        #[\SensitiveParameter]
-        string $newPassword,
-        #[\SensitiveParameter]
-        ?string $confirmation = null,
-    ): bool {
-        $this->verifyPassword($customer, $currentPassword);
-        $this->applyPassword($customer, $newPassword, $confirmation);
-        $customer->save();
-
-        $customer->setOldEmail($customer->getEmail())->setIsChangePassword(true);
-        try {
-            $customer->sendChangedPasswordOrEmail();
-        } catch (Exception $e) {
-            Mage::logException($e);
-        }
-        return true;
-    }
-
-    /**
-     * Set the password that an admin or the CLI chose for $customer. The other sessions of the customer end.
-     * With $notify, email the customer that the password changed.
-     *
-     * @throws Mage_Core_Exception_Input when the password is not valid
-     */
-    public function setPassword(
-        Customer $customer,
-        #[\SensitiveParameter]
-        string $password,
-        bool $notify = false,
-    ): Customer {
-        $this->applyPassword($customer, $password, null);
-        $customer->save();
-        if ($notify) {
-            try {
-                $this->sendPasswordChangedEmail($customer);
-            } catch (Exception $e) {
-                Mage::logException($e);
-            }
-        }
-        return $customer;
-    }
-
-    /**
-     * Email $customer a link to set a password, for an admin who does not choose the password. $isNew selects the
-     * welcome email of a new account. On a website that takes a magic link only, the customer gets no email.
-     */
-    public function sendPasswordLink(Customer $customer, bool $isNew = false): void
-    {
-        if ($this->isPasswordless((int) $customer->getWebsiteId())) {
-            return;
-        }
-        $customer->sendPasswordLinkEmail($isNew);
-    }
-
-    /**
-     * Delete $customer. Its addresses, its newsletter subscription and its other data go with it.
-     */
-    public function delete(Customer $customer): void
-    {
-        $customer->delete();
-    }
-
-    /**
-     * Check that $password is the stored password of $customer. Each check counts in the password change limit.
-     *
-     * @throws Mage_Core_Exception_TooManyRequests when the client or the customer is over the password change limit
-     * @throws Mage_Core_Exception when the password is wrong
-     */
-    public function verifyPassword(
-        Customer $customer,
-        #[\SensitiveParameter]
-        string $password,
-    ): void {
-        $core = Mage::helper('core');
-        $limit = (int) Mage::getStoreConfig(self::XML_PATH_CHANGE_PASSWORD_RATE_LIMIT);
-        $core->rateLimiter('change_password', $limit, self::RATE_LIMIT_WINDOW, RateLimitScope::Ip)->attemptOrThrow();
-        $core->rateLimiterBy('change_password', 'change_password:customer:' . $customer->getId(), $limit, self::RATE_LIMIT_WINDOW)->attemptOrThrow();
-
-        // The transport can set the new password on $customer before this check, so compare with the stored hash
-        $hash = (string) ($customer->getId() ? $customer->getOrigData('password_hash') : $customer->getPasswordHash());
-        if ($hash === '' || !$core->validateHash($password, $hash)) {
-            throw new Mage_Core_Exception(Mage::helper('customer')->__('Current password is incorrect.'));
-        }
-    }
-
-    /**
-     * Send the email with the confirmation link to $customer from the store $storeId.
-     */
-    public function sendConfirmationEmail(Customer $customer, int $storeId): void
-    {
-        $this->sendNewAccountEmail($customer, 'confirmation', $storeId);
-    }
-
-    /**
-     * Send the "confirmed" welcome email to $customer from the store $storeId. A failed email does not undo
-     * the confirmation.
-     */
-    public function sendConfirmedEmail(Customer $customer, int $storeId): void
-    {
-        try {
-            $this->sendNewAccountEmail($customer, 'confirmed', $storeId);
-        } catch (Exception $e) {
-            Mage::logException($e);
-        }
-    }
-
-    /**
-     * Send the new account email $type ('registered', 'confirmation' or 'confirmed') to $customer from the store
-     * $storeId.
-     */
-    protected function sendNewAccountEmail(Customer $customer, string $type, int $storeId, string $backUrl = ''): void
-    {
-        $customer->sendNewAccountEmail($type, $backUrl, $storeId);
-    }
-
-    protected function isPasswordless(int $websiteId): bool
-    {
-        return Mage::getService('customer/authentication')->isPasswordless($websiteId);
-    }
-
-    /**
-     * Tell $customer by email that staff changed the password.
-     */
-    protected function sendPasswordChangedEmail(Customer $customer): void
-    {
-        $customer->sendPasswordReminderEmail();
-    }
-
-    /**
-     * Save $newEmail as the pending change of $customer, in place of an older one, and email the link to $newEmail.
-     */
-    protected function requestEmailChange(Customer $customer, string $newEmail): void
-    {
-        $token = bin2hex(random_bytes(32));
-        $expiresAt = Mage::app()->getLocale()->formatDateForDb(time() + self::EMAIL_CHANGE_LINK_HOURS * 3600);
-        $this->getEmailChangeResource()->savePending((int) $customer->getId(), $newEmail, hash('sha256', $token), $expiresAt);
-        try {
-            $this->sendEmailChangeLink($customer, $newEmail, $token);
-        } catch (Exception $e) {
-            Mage::logException($e);
-        }
-    }
-
-    /**
->>>>>>> f0ae686b (Fixed the No Password mode of magic link login still accepting a password at login and in a password reset (#2143))
      * Email the link with $token, which confirms $newEmail, to $newEmail.
      */
     protected function sendEmailChangeLink(
@@ -790,9 +440,29 @@ class Mage_Customer_Service_Customer
         return \Mage::getResourceSingleton('customer/email_change');
     }
 
-    protected function isPasswordless(): bool
+    /**
+     * Tell whether the customers of the website $websiteId log in with a magic link only.
+     */
+    public function isPasswordless(int $websiteId): bool
     {
-        return \Mage::helper('customer')->getMagicLinkRegistrationMode() === \Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD;
+        $store = \Mage::app()->getStore();
+        if ((int) $store->getWebsiteId() !== $websiteId) {
+            $store = \Mage::app()->getWebsite($websiteId)->getDefaultStore() ?? \Mage::app()->getStore(\Mage_Core_Model_App::ADMIN_STORE_ID);
+        }
+        return \Mage::helper('customer')->isPasswordless((int) $store->getId());
+    }
+
+    /**
+     * Refuse a password when the customers of the website $websiteId log in with a magic link only. Call it before
+     * the password check: the answer must not tell whether the password is right.
+     *
+     * @throws \Mage_Core_Exception
+     */
+    public function assertPasswordAccepted(int $websiteId): void
+    {
+        if ($this->isPasswordless($websiteId)) {
+            throw new \Mage_Core_Exception(\Mage::helper('customer')->__('This store does not use passwords. Log in with the link that we send to your email.'));
+        }
     }
 
     /**
@@ -875,12 +545,16 @@ class Mage_Customer_Service_Customer
 
     /**
      * Reset password using token
+     *
+     * @throws \Mage_Core_Exception when the token is not valid, when the new password is not valid, or when the
+     *                              website takes a magic link only
      */
     public function resetPassword(#[\SensitiveParameter]
         string $email, #[\SensitiveParameter]
         string $token, #[\SensitiveParameter]
         string $newPassword): bool
     {
+        $this->assertPasswordAccepted((int) \Mage::app()->getStore()->getWebsiteId());
         $customer = $this->getByEmail($email);
 
         if (!$customer) {

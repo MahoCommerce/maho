@@ -184,13 +184,18 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      */
     public function prelogin(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $password): void
     {
-        if ($username === '' || $password === '') {
-            return;
-        }
         try {
-            $this->getAuthentication()->authenticate($username, $password, (int) Mage::app()->getStore()->getWebsiteId());
-        } catch (Mage_Customer_Exception_SecondFactorRequired) {
-            $this->setRequireTwofa();
+            if (!empty($username) && !empty($password)) {
+                $websiteId = (int) Mage::app()->getStore()->getWebsiteId();
+                Mage::getService('customer/customer')->assertPasswordAccepted($websiteId);
+                /** @var Mage_Customer_Model_Customer $customer */
+                $customer = Mage::getModel('customer/customer')->setWebsiteId($websiteId);
+                $customer->authenticate($username, $password);
+            }
+        } catch (Mage_Core_Exception $e) {
+            if ($e->getCode() === Mage_Customer_Model_Customer::EXCEPTION_2FA_INVALID) {
+                $this->setRequireTwofa();
+            }
         } catch (Exception) {
             // Mage::logException($e); // PA DSS violation: this exception log can disclose customer password
         }
@@ -205,13 +210,16 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      */
     public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null)
     {
-        $this->setCustomerAsLoggedIn($this->getAuthentication()->authenticate(
-            $username,
-            $password,
-            (int) Mage::app()->getStore()->getWebsiteId(),
-            $twofaVerificationCode,
-        ));
-        return true;
+        $websiteId = (int) Mage::app()->getStore()->getWebsiteId();
+        Mage::getService('customer/customer')->assertPasswordAccepted($websiteId);
+        /** @var Mage_Customer_Model_Customer $customer */
+        $customer = Mage::getModel('customer/customer')->setWebsiteId($websiteId);
+
+        if ($customer->authenticate($username, $password, $twofaVerificationCode)) {
+            $this->setCustomerAsLoggedIn($customer);
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -557,8 +565,4 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->setData('wishlist_item_count', $value);
     }
 
-    private function getAuthentication(): Mage_Customer_Service_Authentication
-    {
-        return Mage::getService('customer/authentication');
-    }
 }
