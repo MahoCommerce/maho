@@ -274,13 +274,7 @@ abstract class Maho_FeedManager_Model_Platform_AbstractAdapter implements Maho_F
      */
     protected function _sanitizeText(string $text): string
     {
-        // Remove HTML tags
-        $text = strip_tags($text);
-        // Decode HTML entities
-        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        // Normalize whitespace
-        $text = preg_replace('/\s+/', ' ', $text);
-        return trim($text);
+        return Mage::helper('core/string')->htmlToText($text);
     }
 
     /**
