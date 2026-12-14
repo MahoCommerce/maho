@@ -22,6 +22,31 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     public const int MAX_SEARCH_WORDS = 10;
 
+    /**
+     * The elements that htmlToText() separates from the text around them with a space.
+     */
+    public const array HTML_TEXT_BLOCKS = [
+        'article',
+        'blockquote',
+        'br',
+        'dd',
+        'div',
+        'dt',
+        'h1',
+        'h2',
+        'h3',
+        'h4',
+        'h5',
+        'h6',
+        'hr',
+        'li',
+        'p',
+        'section',
+        'td',
+        'th',
+        'tr',
+    ];
+
     #[\Override]
     protected ?string $_moduleName = 'Mage_Core';
 
@@ -74,8 +99,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         foreach ($body->querySelectorAll('script, style, template, noscript') as $node) {
             $node->remove();
         }
-        // Without a space, the words at the end of one block and the start of the next join
-        foreach ($body->querySelectorAll('br, p, div, li, tr, td, th, h1, h2, h3, h4, h5, h6') as $node) {
+        foreach ($body->querySelectorAll(implode(', ', static::HTML_TEXT_BLOCKS)) as $node) {
             $node->before(' ');
             $node->after(' ');
         }
