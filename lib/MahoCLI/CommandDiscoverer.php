@@ -51,10 +51,6 @@ class CommandDiscoverer
                 }
 
                 $className = $this->getFullyQualifiedClassName($path);
-                if (!class_exists($className)) {
-                    // A Composer project has no PSR-4 entry for its own lib/MahoCLI
-                    require_once $path;
-                }
                 if (is_subclass_of($className, Command::class) && !new \ReflectionClass($className)->isAbstract()) {
                     $commands[] = new $className();
                 }
