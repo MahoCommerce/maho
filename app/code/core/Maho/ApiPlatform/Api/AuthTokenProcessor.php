@@ -138,7 +138,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             $dto->cartItemsQty = $customerCart ? (float) $customerCart->getItemsQty() : 0;
 
             return $dto;
-        } catch (UnauthorizedHttpException|HttpException $e) {
+        } catch (UnauthorizedHttpException|HttpException|\Mage_Core_Exception_Forbidden $e) {
             throw $e;
         } catch (\Exception $e) {
             \Mage::logException($e);
@@ -150,33 +150,40 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
      * Authenticate a customer in a way that works in single- and multi-website
      * setups without requiring the client to send X-Store-Code.
      *
-     * - When customer accounts are GLOBAL: walk every website and try the
-     *   credentials. The customer exists on exactly one (the email is unique
-     *   within a sharing scope), so at most one website yields a match. We
-     *   surface the same "Invalid email or password" message for misses to
-     *   keep responses indistinguishable.
+     * - When customer accounts are GLOBAL: a global account is the same in
+     *   each website, so only the website of the request store is tried, and
+     *   its rules decide.
      * - When customer accounts are PER-WEBSITE: try the request store's
      *   resolved website first; on a miss with EMAIL_NOT_CONFIRMED, propagate
-     *   the confirmation error. On any other miss we still try other websites
-     *   (the email is unique per website, so trying the rest is cheap and
-     *   covers clients that didn't send X-Store-Code).
+     *   the confirmation error. On any other miss we still try the other
+     *   websites that take a password (the email is unique per website, so
+     *   trying the rest is cheap and covers clients that didn't send
+     *   X-Store-Code).
      *
      * @throws UnauthorizedHttpException for invalid credentials, or when 2FA is
      *         enabled and the twofa_code is missing or wrong (only after the
      *         password itself was proven correct)
      * @throws HttpException 403 when the matched account isn't confirmed
+     * @throws \Mage_Core_Exception_Forbidden when the website of the request
+     *         store takes a magic link only
      */
     private function authenticateCustomerAcrossWebsites(#[\SensitiveParameter]
         string $email, #[\SensitiveParameter]
         string $password, #[\SensitiveParameter]
         ?string $twofaCode = null): \Mage_Customer_Model_Customer
     {
+        $customerService = \Mage::getService('customer/customer');
         $primaryWebsiteId = (int) \Mage::app()->getStore()->getWebsiteId();
+        // Before the password: the answer must not tell whether the password is right
+        $customerService->assertPasswordAccepted($primaryWebsiteId);
         $websiteIds = [$primaryWebsiteId];
-        foreach (\Mage::app()->getWebsites() as $website) {
-            $wid = (int) $website->getId();
-            if ($wid !== $primaryWebsiteId) {
-                $websiteIds[] = $wid;
+        if (!\Mage::getSingleton('customer/config_share')->isGlobalScope()) {
+            foreach (\Mage::app()->getWebsites() as $website) {
+                $wid = (int) $website->getId();
+                // That website refuses every password, so it would only replace the 401 of a wrong password
+                if ($wid !== $primaryWebsiteId && !$customerService->isPasswordless($wid)) {
+                    $websiteIds[] = $wid;
+                }
             }
         }
 

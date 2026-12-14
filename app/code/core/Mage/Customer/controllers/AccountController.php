@@ -737,6 +737,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     #[Maho\Config\Route('/customer/account/forgotPasswordPost', name: 'customer.account.forgotPasswordPost', methods: ['POST'])]
     public function forgotPasswordPostAction(): void
     {
+        if ($this->_refusePasswordInPasswordlessStore()) {
+            return;
+        }
         $email = (string) $this->getRequest()->getPost('email');
         if ($email) {
             $flowPassword = Mage::getModel('customer/flowpassword');
@@ -796,6 +799,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     #[Maho\Config\Route('/customer/account/changeForgotten', name: 'customer.account.changeForgotten', methods: ['GET'])]
     public function changeForgottenAction(): void
     {
+        if ($this->_refusePasswordInPasswordlessStore()) {
+            return;
+        }
         try {
             [$customerId, $resetPasswordLinkToken] = $this->_getRestorePasswordParameters($this->_getSession());
             $this->_validateResetPasswordLinkToken($customerId, $resetPasswordLinkToken);
@@ -815,6 +821,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     #[Maho\Config\Route('/customer/account/resetPassword', name: 'customer.account.resetPassword', methods: ['GET'])]
     public function resetPasswordAction(): void
     {
+        if ($this->_refusePasswordInPasswordlessStore()) {
+            return;
+        }
         $limiter = $this->_getTokenRateLimiter();
         if ($limiter->tooManyAttempts()) {
             $this->_getSession()->addError($this->__('Too many attempts. Please try again later.'));
@@ -844,6 +853,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     #[Maho\Config\Route('/customer/account/resetPasswordPost', name: 'customer.account.resetPasswordPost', methods: ['POST'])]
     public function resetPasswordPostAction(): void
     {
+        if ($this->_refusePasswordInPasswordlessStore()) {
+            return;
+        }
         [$customerId, $resetPasswordLinkToken] = $this->_getRestorePasswordParameters($this->_getSession());
         $password = (string) $this->getRequest()->getPost('password');
         $passwordConfirmation = (string) $this->getRequest()->getPost('confirmation');
@@ -1089,6 +1101,22 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         }
 
         return $customerId;
+    }
+
+    /**
+     * Show the error and redirect to the login page when the customers of the store log in with a magic link only.
+     * Return true when the action must stop.
+     */
+    protected function _refusePasswordInPasswordlessStore(): bool
+    {
+        try {
+            Mage::getService('customer/customer')->assertPasswordAccepted((int) Mage::app()->getStore()->getWebsiteId());
+        } catch (Mage_Core_Exception $e) {
+            $this->_getSession()->addError($e->getMessage());
+            $this->_redirect('*/*/login');
+            return true;
+        }
+        return false;
     }
 
     /**

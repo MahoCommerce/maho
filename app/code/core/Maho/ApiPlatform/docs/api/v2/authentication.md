@@ -95,6 +95,8 @@ The endpoint dispatches by `grant_type`. Supported grants: `customer` (default),
 
 `token_type` and `expires_in` follow the OAuth 2.0 (RFC 6749) snake_case convention; the other fields use the API's usual camelCase. `customer` is populated for the `customer` grant; `apiUser` and `permissions` are populated for `client_credentials` / `api_user` grants. There is no separate `refresh_token` field, call `/auth/refresh` with the existing JWT in the `Authorization` header to get a new token.
 
+The `customer` grant tries the website of the store of the request first, then the other websites that take a password. When the customer accounts are shared by all websites, it tries only the website of the request. A website that takes a magic link only (the **No Password** mode of [Magic Link Authentication](../../user-guide/magic-link-authentication.md)) refuses the password with a 403, and so does the GraphQL `loginCustomer` mutation. The API of this release has no magic link login, so the customers of that website log in on the storefront.
+
 **Use the token:**
 
 === "curl"

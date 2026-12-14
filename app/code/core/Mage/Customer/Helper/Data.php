@@ -494,15 +494,24 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get magic link registration mode
      */
-    public function getMagicLinkRegistrationMode(): string
+    public function getMagicLinkRegistrationMode(?int $storeId = null): string
     {
         // If magic link is disabled, always require password regardless of configuration
-        if (!$this->isMagicLinkEnabled()) {
+        if (!$this->isMagicLinkEnabled($storeId)) {
             return Mage_Customer_Model_Config_Registrationmode::MODE_REQUIRE_PASSWORD;
         }
 
-        return Mage::getStoreConfig('customer/login/magic_link_registration_mode')
+        return Mage::getStoreConfig('customer/login/magic_link_registration_mode', $storeId)
             ?: Mage_Customer_Model_Config_Registrationmode::MODE_REQUIRE_PASSWORD;
+    }
+
+    /**
+     * Tell whether the customers of the store $storeId log in with a magic link only. The store then accepts no
+     * password: not at login, not in the account and not in a password reset. A registration gets a random password.
+     */
+    public function isPasswordless(?int $storeId = null): bool
+    {
+        return $this->getMagicLinkRegistrationMode($storeId) === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD;
     }
 
     /**

@@ -186,9 +186,10 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     {
         try {
             if (!empty($username) && !empty($password)) {
+                $websiteId = (int) Mage::app()->getStore()->getWebsiteId();
+                Mage::getService('customer/customer')->assertPasswordAccepted($websiteId);
                 /** @var Mage_Customer_Model_Customer $customer */
-                $customer = Mage::getModel('customer/customer')
-                    ->setWebsiteId(Mage::app()->getStore()->getWebsiteId());
+                $customer = Mage::getModel('customer/customer')->setWebsiteId($websiteId);
                 $customer->authenticate($username, $password);
             }
         } catch (Mage_Core_Exception $e) {
@@ -209,9 +210,10 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      */
     public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null)
     {
+        $websiteId = (int) Mage::app()->getStore()->getWebsiteId();
+        Mage::getService('customer/customer')->assertPasswordAccepted($websiteId);
         /** @var Mage_Customer_Model_Customer $customer */
-        $customer = Mage::getModel('customer/customer')
-            ->setWebsiteId(Mage::app()->getStore()->getWebsiteId());
+        $customer = Mage::getModel('customer/customer')->setWebsiteId($websiteId);
 
         if ($customer->authenticate($username, $password, $twofaVerificationCode)) {
             $this->setCustomerAsLoggedIn($customer);

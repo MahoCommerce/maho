@@ -250,7 +250,7 @@ class Mage_Customer_Service_Customer
         $oldEmail = (string) $customer->getOrigData('email');
         $isChangeEmail = $oldEmail !== '' && $oldEmail !== (string) $customer->getEmail();
 
-        if (!$this->isPasswordless()) {
+        if (!$this->isPasswordless((int) \Mage::app()->getStore()->getWebsiteId())) {
             if ($requirePassword || $currentPassword !== null) {
                 $this->verifyPassword($customer, (string) $currentPassword);
             } elseif ($isChangeEmail) {
@@ -260,7 +260,7 @@ class Mage_Customer_Service_Customer
         }
         $isChangePassword = $customer->getPassword() !== '';
         // The customer proves the session with a link to the mailbox only, so a password must not replace that proof
-        if ($isChangePassword && $this->isPasswordless()) {
+        if ($isChangePassword && $this->isPasswordless((int) \Mage::app()->getStore()->getWebsiteId())) {
             throw new \Mage_Core_Exception_Input()
                 ->addError('password', \Mage::helper('customer')->__('This store does not use passwords.'));
         }
@@ -440,9 +440,29 @@ class Mage_Customer_Service_Customer
         return \Mage::getResourceSingleton('customer/email_change');
     }
 
-    protected function isPasswordless(): bool
+    /**
+     * Tell whether the customers of the website $websiteId log in with a magic link only.
+     */
+    public function isPasswordless(int $websiteId): bool
     {
-        return \Mage::helper('customer')->getMagicLinkRegistrationMode() === \Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD;
+        $store = \Mage::app()->getStore();
+        if ((int) $store->getWebsiteId() !== $websiteId) {
+            $store = \Mage::app()->getWebsite($websiteId)->getDefaultStore() ?? \Mage::app()->getStore(\Mage_Core_Model_App::ADMIN_STORE_ID);
+        }
+        return \Mage::helper('customer')->isPasswordless((int) $store->getId());
+    }
+
+    /**
+     * Refuse a password when the customers of the website $websiteId log in with a magic link only. Call it before
+     * the password check: the answer must not tell whether the password is right.
+     *
+     * @throws \Mage_Core_Exception_Forbidden
+     */
+    public function assertPasswordAccepted(int $websiteId): void
+    {
+        if ($this->isPasswordless($websiteId)) {
+            throw new \Mage_Core_Exception_Forbidden(\Mage::helper('customer')->__('This store does not use passwords. Log in with the link that we send to your email.'));
+        }
     }
 
     /**
@@ -525,12 +545,16 @@ class Mage_Customer_Service_Customer
 
     /**
      * Reset password using token
+     *
+     * @throws \Mage_Core_Exception when the token is not valid, or when the new password is not valid
+     * @throws \Mage_Core_Exception_Forbidden when the website takes a magic link only
      */
     public function resetPassword(#[\SensitiveParameter]
         string $email, #[\SensitiveParameter]
         string $token, #[\SensitiveParameter]
         string $newPassword): bool
     {
+        $this->assertPasswordAccepted((int) \Mage::app()->getStore()->getWebsiteId());
         $customer = $this->getByEmail($email);
 
         if (!$customer) {

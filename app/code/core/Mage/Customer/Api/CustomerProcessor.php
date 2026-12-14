@@ -201,13 +201,16 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if (!$coreHelper->isValidEmail($data->email)) {
             throw new UnprocessableEntityHttpException('Invalid email address');
         }
-        if (!$coreHelper->isValidNotBlank($data->password ?? '')) {
-            throw new UnprocessableEntityHttpException('Password is required');
-        }
+        $isPasswordless = $this->customerService->isPasswordless((int) $websiteId);
+        if (!$isPasswordless) {
+            if (!$coreHelper->isValidNotBlank($data->password ?? '')) {
+                throw new UnprocessableEntityHttpException('Password is required');
+            }
 
-        $minPasswordLength = \Mage::getModel('customer/customer')->getMinPasswordLength();
-        if (!$coreHelper->isValidLength($data->password, $minPasswordLength)) {
-            throw new UnprocessableEntityHttpException("Password must be at least {$minPasswordLength} characters");
+            $minPasswordLength = \Mage::getModel('customer/customer')->getMinPasswordLength();
+            if (!$coreHelper->isValidLength($data->password, $minPasswordLength)) {
+                throw new UnprocessableEntityHttpException("Password must be at least {$minPasswordLength} characters");
+            }
         }
 
         $this->ensureEmailUnique($data->email, $websiteId);
@@ -219,7 +222,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         $customer->setEmail($data->email);
         $customer->setFirstname($data->firstname ?? '');
         $customer->setLastname($data->lastname ?? '');
-        $customer->setPassword($data->password);
+        // A password that the client sends anyway would never log in, so the account gets a random one
+        $customer->setPassword($isPasswordless ? $customer->generatePassword(32) : $data->password);
 
         $groupId = (int) (\Mage::getStoreConfig('customer/create_account/default_group') ?: 1);
         if ($data->groupId !== null) {
@@ -370,6 +374,9 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         StoreContext::ensureStore();
         $storeId = StoreContext::getStoreId();
         $websiteId = \Mage::app()->getStore($storeId)->getWebsiteId();
+
+        // Before the password: the answer must not tell whether the password is right
+        $this->customerService->assertPasswordAccepted((int) $websiteId);
 
         $customer = \Mage::getModel('customer/customer')
             ->setWebsiteId($websiteId);
@@ -688,6 +695,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if (empty($email)) {
             throw new UnprocessableEntityHttpException('Email is required');
         }
+        $this->customerService->assertPasswordAccepted((int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId());
 
         // Per-IP cap first so an attacker can't bypass the per-email bucket by
         // rotating addresses to enumerate accounts or flood the mail relay.
@@ -730,6 +738,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if (empty($email) || empty($resetToken) || empty($newPassword)) {
             throw new UnprocessableEntityHttpException('Email, reset token, and new password are required');
         }
+        $this->customerService->assertPasswordAccepted((int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId());
 
         $this->checkRateLimitByIp('reset_password', 'reset_password', 3600);
 
