@@ -43,9 +43,10 @@ afterAll(function (): void {
 });
 
 /**
- * Create (once) a global multiselect attribute with three options and three
+ * Create (once) a global multiselect attribute with three options and four
  * enabled, catalog-visible, price-indexed simple products:
  *   - "both"   → Cotton + Wool (stored as "cottonId,woolId")
+ *   - "cotton" → Cotton only
  *   - "single" → Silk
  *   - "none"   → no options selected (negative control)
  *
@@ -94,12 +95,14 @@ function msFixture(): array
 
     $skus = [
         'both' => MS_SKU_PREFIX . 'both',
+        'cotton' => MS_SKU_PREFIX . 'cotton',
         'single' => MS_SKU_PREFIX . 'single',
         'none' => MS_SKU_PREFIX . 'none',
     ];
 
     $ids = [];
     $ids[] = msCreateProduct($skus['both'], $setId, $code, [$options['Cotton'], $options['Wool']]);
+    $ids[] = msCreateProduct($skus['cotton'], $setId, $code, [$options['Cotton']]);
     $ids[] = msCreateProduct($skus['single'], $setId, $code, [$options['Silk']]);
     $ids[] = msCreateProduct($skus['none'], $setId, $code, []);
 
@@ -234,7 +237,7 @@ it('matches a product whose multiselect set contains the requested option id', f
     $skus = msFilterSkus(['attr_' . $fx['code'] => (string) $fx['options']['Cotton']]);
 
     // The "both" product stores "cottonId,woolId" - equality could never hit it.
-    expect($skus)->toContain($fx['skus']['both']);
+    expect($skus)->toContain($fx['skus']['both'])->toContain($fx['skus']['cotton']);
     expect($skus)->not->toContain($fx['skus']['single']);
     expect($skus)->not->toContain($fx['skus']['none']);
 });
@@ -247,6 +250,7 @@ it('OR-matches comma-separated option ids (any-of)', function (): void {
     $skus = msFilterSkus(['attr_' . $fx['code'] => $value]);
 
     expect($skus)->toContain($fx['skus']['both']);   // has Cotton
+    expect($skus)->toContain($fx['skus']['cotton']); // has Cotton only
     expect($skus)->toContain($fx['skus']['single']); // has Silk
     expect($skus)->not->toContain($fx['skus']['none']);
 });
@@ -259,6 +263,7 @@ it('AND-matches every requested option id', function (): void {
         $skus = msFilterSkus(['attr_' . $fx['code'] => $value]);
 
         expect($skus)->toContain($fx['skus']['both'])
+            ->not->toContain($fx['skus']['cotton'])
             ->not->toContain($fx['skus']['single'])
             ->not->toContain($fx['skus']['none']);
     });
@@ -276,6 +281,7 @@ it('excludes products that own any selected option id', function (): void {
         ]);
 
         expect($skus)->not->toContain($fx['skus']['both'])
+            ->not->toContain($fx['skus']['cotton'])
             ->toContain($fx['skus']['single'])
             ->toContain($fx['skus']['none']);
     });
