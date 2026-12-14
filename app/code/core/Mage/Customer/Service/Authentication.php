@@ -68,7 +68,7 @@ class Mage_Customer_Service_Authentication
     /**
      * Check the email and the password as authenticate() does, in the website $websiteId first and then in each other
      * website, for a client that does not name its store. A missing or wrong 2FA code stops the search: the password
-     * was right.
+     * was right. When the accounts are shared by all websites, only $websiteId is checked.
      *
      * @throws Mage_Core_Exception_TooManyRequests when the client or the email is over the login limit
      * @throws Mage_Core_Exception_Forbidden when the store has the customer accounts turned off, or when no website
@@ -87,7 +87,10 @@ class Mage_Customer_Service_Authentication
     ): Customer {
         $this->getCustomerService()->assertAccountsEnabled();
         return $this->countLogin($email, function () use ($email, $password, $websiteId, $twofaCode): Customer {
-            $websiteIds = array_unique([$websiteId, ...array_map(intval(...), array_keys(Mage::app()->getWebsites()))]);
+            // A global account is the same in each website, so the website of the request decides the rules
+            $websiteIds = Mage::getSingleton('customer/config_share')->isGlobalScope()
+                ? [$websiteId]
+                : array_unique([$websiteId, ...array_map(intval(...), array_keys(Mage::app()->getWebsites()))]);
             $forbidden = $error = null;
             foreach ($websiteIds as $id) {
                 try {
@@ -386,15 +389,14 @@ class Mage_Customer_Service_Authentication
         #[\SensitiveParameter]
         string $token,
     ): Customer {
-        $customer = $this->checkToken(function () use ($customerId, $token): Customer {
+        $this->assertPasswordAccepted((int) Mage::app()->getStore()->getWebsiteId());
+        return $this->checkToken(function () use ($customerId, $token): Customer {
             $customer = $this->getCustomerService()->findById($customerId);
             if ($customer === null || !$customer->validateResetPasswordLinkToken($token)) {
                 throw new Mage_Core_Exception(Mage::helper('customer')->__('Your password reset link has expired.'));
             }
             return $customer;
         });
-        $this->assertPasswordAccepted((int) $customer->getWebsiteId());
-        return $customer;
     }
 
     /**
@@ -437,6 +439,7 @@ class Mage_Customer_Service_Authentication
         #[\SensitiveParameter]
         string $newPassword,
     ): bool {
+        $this->assertPasswordAccepted((int) Mage::app()->getStore()->getWebsiteId());
         $customer = $this->checkToken(function () use ($email, $token): Customer {
             $customer = $this->getCustomerService()->getByEmail($email);
             if ($customer === null || !$customer->validateResetPasswordLinkToken($token)) {
@@ -444,7 +447,6 @@ class Mage_Customer_Service_Authentication
             }
             return $customer;
         });
-        $this->assertPasswordAccepted((int) $customer->getWebsiteId());
         $this->completeReset($customer, $newPassword, null);
         return true;
     }

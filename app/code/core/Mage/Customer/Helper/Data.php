@@ -458,7 +458,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Tell whether the customers of the store $storeId log in with a magic link only. The store then accepts no
-     * password: not at login, not at registration, not in the account and not in a password reset.
+     * password: not at login, not in the account and not in a password reset. A registration gets a random password.
      */
     public function isPasswordless(?int $storeId = null): bool
     {

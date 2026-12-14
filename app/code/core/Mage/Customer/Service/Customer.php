@@ -347,8 +347,8 @@ class Mage_Customer_Service_Customer
         );
         $limiter->throwIfTooManyAttempts();
 
-        $isPasswordless = $customer->getPassword() === '' && $this->isPasswordless();
-        if ($isPasswordless) {
+        // A password that the client sends anyway would never log in, so the account gets a random one
+        if ($this->isPasswordless()) {
             $password = $customer->generatePassword(32);
             $customer->setPassword($password)->setPasswordConfirmation($password);
         }
