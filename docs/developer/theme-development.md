@@ -372,6 +372,27 @@ With the `holiday` sub-theme active, Maho looks for files in this order:
 
 Core Maho updates flow through automatically, your main theme customizations apply to all sub-themes, and sub-theme changes exist only where needed.
 
+### Layout files in theme.xml
+
+A theme can load layout files of its own, next to `local.xml`, with the `<layout><updates>` node of `theme.xml`:
+
+```xml
+<theme>
+    <parent>acmestore/default</parent>
+    <layout>
+        <updates>
+            <holiday_banner>
+                <file>holiday_banner.xml</file>
+            </holiday_banner>
+        </updates>
+    </layout>
+</theme>
+```
+
+- A sub-theme loads the files that each theme of its inheritance chain declares. The files of the parent load first, and the files of the sub-theme load last.
+- Each file name loads one time. When a sub-theme declares a file of its parent again, the file loads at the place that the sub-theme gives it. `local.xml` always loads last.
+- Maho looks for each file name in the inheritance chain, so the file of the sub-theme replaces the file of its parent. To drop a file of the parent, put an empty layout file with the same name in the `layout` folder of the sub-theme.
+
 ### Sub-theme CSS Strategy
 
 The skin fallback serves one `theme.css`, the first it finds. A sub-theme's `theme.css` therefore replaces the main theme's file instead of adding to it. Import the parent first, then override:

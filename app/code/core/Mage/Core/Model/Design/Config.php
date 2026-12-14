@@ -74,10 +74,43 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
     }
 
     /**
+<<<<<<< HEAD
      * Load cache
+=======
+     * The $name nodes of theme.xml for the theme $package/$theme and for its parents, child first,
+     * up to and with base/default. Without $package and $theme, the theme is the skin theme in the
+     * store config of the store view. As in the design fallback, when the theme declares no parent,
+     * only the default theme of the store view and then the default theme of the package come before
+     * base/default. The area is the storefront unless $area names another one.
+>>>>>>> 6c7fd453 (Fixed the layout files that a parent theme declares in theme.xml not reaching its child themes (#2138))
      *
      * @return bool
      */
+<<<<<<< HEAD
+=======
+    public function getThemeNodes(string $name, int $storeId, ?string $package = null, ?string $theme = null, string $area = Mage_Core_Model_Design_Package::DEFAULT_AREA): array
+    {
+        if ($package === null || $theme === null) {
+            [$package, $theme] = $this->getStoreSkinTheme($storeId);
+        }
+
+        $steps = [
+            ...Mage::getModel('core/design_fallback', ['config' => $this])->setStore($storeId)->getFallbackScheme($area, $package, $theme),
+            ['_package' => Mage_Core_Model_Design_Package::BASE_PACKAGE, '_theme' => Mage_Core_Model_Design_Package::DEFAULT_THEME],
+        ];
+        $nodes = [];
+        foreach ($steps as $step) {
+            $package = $step['_package'] ?? $package;
+            $theme = $step['_theme'] ?? $theme;
+            $node = $this->getNode("{$area}/{$package}/{$theme}/{$name}");
+            if ($node) {
+                $nodes[] = $node;
+            }
+        }
+        return $nodes;
+    }
+
+>>>>>>> 6c7fd453 (Fixed the layout files that a parent theme declares in theme.xml not reaching its child themes (#2138))
     #[\Override]
     public function loadCache()
     {
