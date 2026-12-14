@@ -10,13 +10,7 @@ declare(strict_types=1);
 uses(Tests\MahoFrontendTestCase::class);
 
 beforeEach(function (): void {
-    $this->canonicalTag = Mage::getStoreConfig(Mage_Catalog_Helper_Product::XML_PATH_USE_PRODUCT_CANONICAL_TAG);
     Mage::app()->getStore()->setConfig(Mage_Catalog_Helper_Product::XML_PATH_USE_PRODUCT_CANONICAL_TAG, '0');
-});
-
-afterEach(function (): void {
-    Mage::app()->getStore()->setConfig(Mage_Catalog_Helper_Product::XML_PATH_USE_PRODUCT_CANONICAL_TAG, $this->canonicalTag);
-    Mage::unregister('product');
 });
 
 test('the product page uses the description as plain text when the Meta Description is empty', function () {
@@ -28,4 +22,13 @@ test('the product page uses the description as plain text when the Meta Descript
     $layout->createBlock('catalog/product_view');
 
     expect($layout->getBlock('head')->getDescription())->toBe('Test product with a formatted description. Second paragraph.');
+});
+
+test('the product page cuts a long description at a word and adds an ellipsis', function () {
+    Mage::register('product', Mage::getModel('catalog/product')->setDescription('<p>' . str_repeat('abcdefgh ', 40) . '</p>'));
+    $layout = Mage::app()->getLayout();
+    $layout->createBlock('page/html_head', 'head');
+    $layout->createBlock('catalog/product_view');
+
+    expect($layout->getBlock('head')->getDescription())->toBe(trim(str_repeat('abcdefgh ', 28)) . '…');
 });
