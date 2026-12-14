@@ -19,8 +19,8 @@ echo ' login-only';
     <?php /* Extensions placeholder */ ?>
     <?= $this->getChildHtml('customer.form.login.extra') ?>
     <?php $isMagicLinkEnabled = Mage::helper('customer')->isMagicLinkEnabled(); ?>
-    <?php $magicLinkMode = $isMagicLinkEnabled ? Mage::helper('customer')->getMagicLinkRegistrationMode() : null; ?>
-    <?php $formAction = ($isMagicLinkEnabled && $magicLinkMode === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD)
+    <?php $isPasswordless = Mage::helper('customer')->isPasswordless(); ?>
+    <?php $formAction = $isPasswordless
         ? $this->getUrl('customer/account/magicLinkRequestPost')
         : $this->getPostActionUrl(); ?>
 
@@ -54,7 +54,7 @@ echo ' login-only';
                                 <input type="email" autocomplete="on" autocapitalize="off" autocorrect="off" spellcheck="false" name="login[username]" value="<?= $this->escapeHtml($this->getUsername()) ?>" id="email" class="input-text required-entry validate-email" title="<?= $this->quoteEscape($this->__('Email Address')) ?>" aria-required="true">
                             </div>
                         </li>
-                        <?php if (!$isMagicLinkEnabled || $magicLinkMode !== Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD): ?>
+                        <?php if (!$isPasswordless): ?>
                         <li>
                             <?php $minPasswordLength = $this->getMinPasswordLength(); ?>
                             <label for="pass" class="required" aria-label="<?= $this->__('Required') ?>"><?= $this->__('Password') ?></label>
@@ -70,7 +70,7 @@ echo ' login-only';
                         </li>
                         <?php endif ?>
                         <?= $this->getChildHtml('form.additional.info') ?>
-                        <?php if (!$isMagicLinkEnabled || $magicLinkMode !== Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD): ?>
+                        <?php if (!$isPasswordless): ?>
                         <li>
                             <a href="#" id="show-forgot-password" class="f-left"><?= $this->__('Forgot Your Password?') ?></a>
                         </li>
@@ -80,7 +80,7 @@ echo ' login-only';
                 </fieldset>
                 <div class="buttons-set">
                     <button type="submit" class="button" title="<?= $this->quoteEscape($this->__('Login')) ?>" name="send" id="send2"><span><?= $this->__('Login') ?></span></button>
-                    <?php if ($isMagicLinkEnabled && $magicLinkMode !== Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD): ?>
+                    <?php if ($isMagicLinkEnabled && !$isPasswordless): ?>
                     <button type="button" class="button" title="<?= $this->quoteEscape($this->__('Login with Magic Link')) ?>" id="magic-link-button"><span><?= $this->__('Login with Magic Link') ?></span></button>
                     <?php endif ?>
                 </div>
@@ -97,7 +97,7 @@ echo ' login-only';
     </div>
     <?php endif ?>
 
-    <?php if (!$isMagicLinkEnabled || $magicLinkMode !== Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD): ?>
+    <?php if (!$isPasswordless): ?>
     <!-- Forgot Password Dialog -->
     <dialog id="forgot-password-dialog">
         <?= $this->getChildHtml('forgotpassword_form') ?>
@@ -107,7 +107,7 @@ echo ' login-only';
     <script>
         var dataForm = new VarienForm('login-form', true);
 
-        <?php if (!$isMagicLinkEnabled || $magicLinkMode !== Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD): ?>
+        <?php if (!$isPasswordless): ?>
         // Two-step login: detect whether 2FA is required before submitting credentials
         (function () {
             const loginForm = document.getElementById('login-form');
@@ -139,7 +139,7 @@ echo ' login-only';
         })();
         <?php endif ?>
 
-        <?php if ($isMagicLinkEnabled && $magicLinkMode !== Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD): ?>
+        <?php if ($isMagicLinkEnabled && !$isPasswordless): ?>
         const form = document.getElementById('login-form');
         const passwordField = document.getElementById('pass');
         const loginButton = document.getElementById('send2');

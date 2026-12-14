@@ -93,6 +93,10 @@ class Mage_Customer_Service_Authentication
                 : array_unique([$websiteId, ...array_map(intval(...), array_keys(Mage::app()->getWebsites()))]);
             $forbidden = $error = null;
             foreach ($websiteIds as $id) {
+                // That website refuses every password with a 403, which would replace the 401 of a wrong password
+                if ($id !== $websiteId && $this->isPasswordless($id)) {
+                    continue;
+                }
                 try {
                     return $this->authenticateInWebsite($email, $password, $id, $twofaCode);
                 } catch (Mage_Core_Exception_Forbidden $e) {
@@ -779,7 +783,7 @@ class Mage_Customer_Service_Authentication
     /**
      * Tell whether the customers of the website $websiteId log in with a magic link only.
      */
-    protected function isPasswordless(int $websiteId): bool
+    public function isPasswordless(int $websiteId): bool
     {
         $store = Mage::app()->getStore();
         if ((int) $store->getWebsiteId() !== $websiteId) {
