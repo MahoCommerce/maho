@@ -515,6 +515,7 @@
 "Local/Remote Server","Local/Remote Server"
 "Locale","Locale"
 "Local Server","Local Server"
+"Logging is currently managed via XML configuration files.","Logging is currently managed via XML configuration files."
 "Log In","Log In"
 "Login","Login"
 "Log in to Admin Panel","Log in to Admin Panel"
