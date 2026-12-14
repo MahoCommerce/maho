@@ -62,7 +62,7 @@ class LayeredFilter extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Sort position')]
     public int $position = 0;
 
-    #[ApiProperty(description: 'Whether several options can be selected at once')]
+    #[ApiProperty(description: 'Whether several options can be selected at once. Read operation to know whether they combine with OR or AND.')]
     public bool $multiple = false;
 
     #[ApiProperty(description: 'How several selected options combine: or, and')]

@@ -23,6 +23,10 @@ filter.
 - **Logical AND** requires every selected value. "Bluetooth and USB-C" shows only products that
   have both. AND needs **Allow Multiple Selections in Layered Navigation**.
 
+A Dropdown attribute on simple products holds one value, so AND with two values returns no
+products. AND is useful for Multiple Select attributes and for configurable products whose
+children carry different values.
+
 The logic between different filters is always AND. A product must match the selected color and
 the selected brand.
 
@@ -40,7 +44,7 @@ It cannot be combined with **Logical AND**.
 **Filter Values Order** sets the order of the values inside the filter.
 
 - **Position** keeps the order of the attribute options.
-- **Name** sorts the values alphabetically, without regard to case.
+- **Name** sorts the values with the store locale's collation, and numbers sort naturally.
 - **Product Count** puts the values with the most products first. Values with the same count keep
   the attribute option order.
 
@@ -52,6 +56,10 @@ It cannot be combined with **Logical AND**.
 - **Checkboxes** shows a form with a checkbox per value and an **Apply** button. A shopper can
   select several values and apply them together, without JavaScript. Checkboxes need **Allow
   Multiple Selections in Layered Navigation**.
+
+The checkbox form shows only the values that fit the remaining **Maximum Selected Filters**
+budget. A shopper who wants a hidden value removes a selected value first, then the form shows
+more.
 
 The active filters block always shows the applied values, so a shopper can remove one value
 without opening the filter again.
@@ -74,13 +82,15 @@ Layered Navigation**.
 A filtered page is `NOINDEX,FOLLOW` and filter links carry `rel="nofollow"` by default. AND and
 excluding multiply the possible filter combinations, so keep **Maximum Selected Filters** in
 **System > Configuration > Catalog > Catalog > Layered Navigation** at a value that fits the
-store. A visitor who selects more values than the limit gets a 404 page.
+store. The checkbox form keeps a normal submission inside the limit. A request that still selects
+more values than the limit gets a 404 page.
 
 ## Limits
 
 - The settings apply to attribute filters. The price and category filters keep their own
   behavior.
 - Color and size swatches keep their own template. A theme that overrides the swatch filter
-  template must skip the selected values, as the stock template does.
-- A theme that overrides `catalog/layer/filter.phtml` must skip items with `getIsSelected()`, or
-  the selected values show twice: once in the list and once in the active filters block.
+  template must skip items with `getIsSelected()`, as the stock template does.
+- A theme that overrides the checkbox filter template must keep the checked state and the
+  remaining-budget limit. The stock list template receives no selected items, so it needs no
+  change.

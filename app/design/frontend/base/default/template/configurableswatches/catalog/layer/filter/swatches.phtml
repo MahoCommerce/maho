@@ -19,6 +19,9 @@ $_swatchOuterHeight = $_dimHelper->getOuterHeight(Mage_ConfigurableSwatches_Help
 $addNofollow = $this->helper('catalog/category')->shouldAddNofollowToFilterLinks();
 ?>
 
+<?php if ($this->isReverse()): ?>
+    <p class="filter-options-note"><?= $this->__('Select values to exclude') ?></p>
+<?php endif ?>
 <ol class="configurable-swatch-list">
     <?php foreach ($this->getItems() as $_item): ?>
         <?php if ($_item->getIsSelected()) {

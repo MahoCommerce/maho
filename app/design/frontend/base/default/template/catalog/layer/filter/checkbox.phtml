@@ -8,6 +8,19 @@
 /** @var Mage_Catalog_Block_Layer_Filter_Attribute $this */
 ?>
 <?php if ($this->getItemsCount()): ?>
+<?php
+$max = $this->getLayer()->getMaxSelectedFilters();
+$total = count($this->getLayer()->getState()->getFilters());
+$remaining = $max > 0 ? max(0, $max - $total) : null;
+$unselected = 0;
+foreach ($this->getItems() as $_item) {
+    if (!$_item->getIsSelected()) {
+        $unselected++;
+    }
+}
+$hiddenOptions = $remaining !== null && $unselected > $remaining;
+$renderedUnchecked = 0;
+?>
 <form method="get" action="<?= $this->escapeUrl($this->getFormAction()) ?>" class="filter-checkbox-form">
     <?php foreach ($this->getPreservedParams() as $name => $value): ?>
         <?php if (is_array($value)): ?>
@@ -25,7 +38,25 @@
         <?php if ($this->isReverse()): ?>
             <p class="filter-options-note"><?= $this->__('Select values to exclude') ?></p>
         <?php endif ?>
+        <?php if ($remaining !== null && $hiddenOptions): ?>
+            <p class="filter-options-note">
+                <?php if ($remaining === 1): ?>
+                    <?= $this->__('You can select 1 more value.') ?>
+                <?php else: ?>
+                    <?= $this->__('You can select %s more values.', $remaining) ?>
+                <?php endif ?>
+                <?= $this->__('Remove a value to see more options.') ?>
+            </p>
+        <?php endif ?>
         <?php foreach ($this->getItems() as $_item): ?>
+            <?php
+            if (!$_item->getIsSelected() && $remaining !== null && $renderedUnchecked >= $remaining) {
+                continue;
+            }
+            if (!$_item->getIsSelected()) {
+                $renderedUnchecked++;
+            }
+            ?>
             <label class="filter-option">
                 <input type="checkbox"
                        name="<?= $this->escapeHtml($this->getRequestVar()) ?>[]"

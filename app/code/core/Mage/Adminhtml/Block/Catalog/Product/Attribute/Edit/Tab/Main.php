@@ -152,7 +152,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             'name' => 'is_filterable_multiple',
             'label' => Mage::helper('catalog')->__('Allow Multiple Selections in Layered Navigation'),
             'title' => Mage::helper('catalog')->__('Allow Multiple Selections in Layered Navigation'),
-            'note' => Mage::helper('catalog')->__('Lets shoppers combine several values of this filter (Nike or Adidas). Enable only where the Layered Navigation SEO controls stay on (filtered pages NOINDEX,FOLLOW and filter links rel="nofollow"), as multi-select greatly multiplies crawlable filter URLs.'),
+            'note' => Mage::helper('catalog')->__('Lets shoppers combine several values of this filter (Nike or Adidas). Enable only where the Layered Navigation SEO controls stay on (filtered pages NOINDEX,FOLLOW and filter links rel="nofollow"), as multi-select greatly multiplies crawlable filter URLs. Turning this off resets Filter Logic and Filter Display.'),
             'values' => $yesnoSource,
         ]);
 
@@ -160,7 +160,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             'name' => 'filter_operation',
             'label' => Mage::helper('catalog')->__('Filter Logic'),
             'title' => Mage::helper('catalog')->__('Filter Logic'),
-            'note' => Mage::helper('catalog')->__('Logical OR shows products with any selected value. Logical AND shows only products with every selected value and requires Allow Multiple Selections.'),
+            'note' => Mage::helper('catalog')->__('Logical OR shows products with any selected value. Logical AND shows only products with every selected value and requires Allow Multiple Selections. A Dropdown attribute on simple products holds one value, so AND with two values returns no products.'),
             'values' => [
                 ['value' => 'or', 'label' => Mage::helper('catalog')->__('Logical OR')],
                 ['value' => 'and', 'label' => Mage::helper('catalog')->__('Logical AND')],
@@ -190,7 +190,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             'name' => 'filter_display',
             'label' => Mage::helper('catalog')->__('Filter Display'),
             'title' => Mage::helper('catalog')->__('Filter Display'),
-            'note' => Mage::helper('catalog')->__('Checkboxes require Allow Multiple Selections in Layered Navigation.'),
+            'note' => Mage::helper('catalog')->__('Checkboxes require Allow Multiple Selections in Layered Navigation. Color and size swatches keep their own template.'),
             'values' => [
                 ['value' => 'list', 'label' => Mage::helper('catalog')->__('List')],
                 ['value' => 'checkbox', 'label' => Mage::helper('catalog')->__('Checkboxes')],

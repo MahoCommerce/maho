@@ -166,6 +166,24 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
         return $this->_filter->getDisplayMode();
     }
 
+    public function getLayer(): Mage_Catalog_Model_Layer
+    {
+        $layer = $this->getData('layer');
+        if (!$layer instanceof Mage_Catalog_Model_Layer) {
+            $layer = Mage::getSingleton('catalog/layer');
+        }
+
+        return $layer;
+    }
+
+    /**
+     * @return list<int|string>
+     */
+    public function getAppliedValues(): array
+    {
+        return $this->_filter->getAppliedValues();
+    }
+
     public function getAttributeModel(): ?Mage_Eav_Model_Entity_Attribute
     {
         return $this->getData('attribute_model');

@@ -86,7 +86,7 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
             return $this;
         }
 
-        if ($filter && strlen($text)) {
+        if ($filter !== null && $filter !== '' && strlen($text)) {
             $this->_appliedValues = [(string) $filter];
             $this->_getResource()->applyFilterToCollection($this, $filter);
             $this->getLayer()->getState()->addFilter($this->_createItem($text, $filter));
@@ -340,6 +340,7 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
         $displayMode = $this->getDisplayMode();
 
         $key = $this->getLayer()->getStateKey() . '_' . $this->_requestVar
+            . '_' . (int) $attribute->getIsFilterable()
             . '_' . $this->getOperation()
             . '_' . (int) $this->isReverse()
             . '_' . $this->getSortMethod()
@@ -404,10 +405,22 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
             return $data;
         }
 
-        usort($data, static function (array $a, array $b) use ($sort): int {
-            $result = $sort === 'name'
-                ? strnatcasecmp($a['label'], $b['label'])
-                : $b['count'] <=> $a['count'];
+        $collator = null;
+        if ($sort === 'name' && class_exists(\Collator::class)) {
+            $collator = new \Collator(Mage::app()->getLocale()->getLocaleCode());
+            if (defined('\Collator::NUMERIC_COLLATION')) {
+                $collator->setAttribute(\Collator::NUMERIC_COLLATION, \Collator::ON);
+            }
+        }
+
+        usort($data, static function (array $a, array $b) use ($sort, $collator): int {
+            if ($sort === 'name') {
+                $result = $collator instanceof \Collator
+                    ? (int) $collator->compare($a['label'], $b['label'])
+                    : strnatcasecmp($a['label'], $b['label']);
+            } else {
+                $result = $b['count'] <=> $a['count'];
+            }
 
             return $result !== 0 ? $result : ($a['position'] ?? 0) <=> ($b['position'] ?? 0);
         });

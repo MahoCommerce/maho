@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+
 uses(Tests\MahoFrontendTestCase::class);
 
 /**
@@ -117,6 +119,23 @@ describe('value sorting', function () {
         expect(array_column($sorted, 'value'))->toBe(['1', '2', '3']);
     });
 
+    test('name sorts with the store collation', function () {
+        if (!class_exists(\Collator::class)) {
+            $this->markTestSkipped('The intl extension is not available.');
+        }
+
+        Mage::app()->getLocale()->setLocaleCode('zh_CN');
+        $filter = layerFilterWith(['filter_sort' => 'name']);
+        $items = [
+            ['label' => '绿色', 'value' => '3', 'count' => 1, 'position' => 0],
+            ['label' => '红色', 'value' => '1', 'count' => 1, 'position' => 1],
+            ['label' => '蓝色', 'value' => '2', 'count' => 1, 'position' => 2],
+        ];
+        $sorted = $this->sort->invoke($filter, $items);
+
+        expect(array_column($sorted, 'label'))->toBe(['红色', '蓝色', '绿色']);
+    });
+
     test('count sorts descending and keeps the option order on ties', function () {
         $filter = layerFilterWith(['filter_sort' => 'count']);
         $sorted = $this->sort->invoke($filter, $this->items);
@@ -134,5 +153,168 @@ describe('applied aliases', function () {
         $filter->addAppliedAlias('connectivity_idx1');
 
         expect($filter->getAppliedAliases())->toBe(['connectivity_idx', 'connectivity_idx1']);
+    });
+});
+
+describe('reverse hint', function () {
+    test('the list template tells the shopper that a value is excluded', function () {
+        $item = Mage::getModel('catalog/layer_filter_item')
+            ->setValue('1')
+            ->setLabel('Bluetooth')
+            ->setCount(0)
+            ->setIsSelected(false);
+
+        $block = new class ($item) extends Mage_Catalog_Block_Layer_Filter_Attribute {
+            public function __construct(private Mage_Catalog_Model_Layer_Filter_Item $item)
+            {
+                parent::__construct();
+            }
+
+            public function getItems(): array
+            {
+                return [$this->item];
+            }
+
+            public function isReverse(): bool
+            {
+                return true;
+            }
+
+            public function shouldDisplayProductCount()
+            {
+                return false;
+            }
+        };
+        $block->setTemplate('catalog/layer/filter.phtml');
+
+        $html = $block->toHtml();
+
+        expect($html)->toContain('Select values to exclude');
+    });
+});
+
+describe('checkbox budget', function () {
+    test('the form renders only the remaining values and explains the hidden ones', function () {
+        $items = [];
+        foreach ([['1', 'One', true], ['2', 'Two', false], ['3', 'Three', false], ['4', 'Four', false]] as [$value, $label, $selected]) {
+            $items[] = Mage::getModel('catalog/layer_filter_item')
+                ->setValue($value)
+                ->setLabel($label)
+                ->setCount(1)
+                ->setIsSelected($selected);
+        }
+
+        $state = Mage::getModel('catalog/layer_state');
+        $state->addFilter($items[0]);
+
+        $layer = new class extends Mage_Catalog_Model_Layer {
+            public function getMaxSelectedFilters(): int
+            {
+                return 2;
+            }
+        };
+        $layer->setState($state);
+
+        $block = new class ($layer, $items) extends Mage_Catalog_Block_Layer_Filter_Attribute {
+            public function __construct(private Mage_Catalog_Model_Layer $layer, private array $items)
+            {
+                parent::__construct();
+            }
+
+            public function getLayer(): Mage_Catalog_Model_Layer
+            {
+                return $this->layer;
+            }
+
+            public function getAppliedValues(): array
+            {
+                return ['1'];
+            }
+
+            public function getItems(): array
+            {
+                return $this->items;
+            }
+
+            public function getItemsCount()
+            {
+                return count($this->items);
+            }
+
+            public function getName()
+            {
+                return 'Connectivity';
+            }
+
+            public function getFormAction(): string
+            {
+                return '/';
+            }
+
+            public function getPreservedParams(): array
+            {
+                return [];
+            }
+
+            public function getRequestVar(): string
+            {
+                return 'connectivity';
+            }
+
+            public function isReverse(): bool
+            {
+                return false;
+            }
+
+            public function shouldDisplayProductCount()
+            {
+                return false;
+            }
+        };
+        $block->setTemplate('catalog/layer/filter/checkbox.phtml');
+
+        $html = $block->toHtml();
+
+        expect(substr_count($html, 'type="checkbox"'))->toBe(2)
+            ->and(substr_count($html, ' checked'))->toBe(1)
+            ->and($html)->toContain('You can select 1 more value.')
+            ->and($html)->toContain('Remove a value to see more options.');
+    });
+});
+
+describe('single value zero', function () {
+    test('the option value 0 applies like any other value', function () {
+        $layer = new class extends Mage_Catalog_Model_Layer {};
+        $layer->setState(Mage::getModel('catalog/layer_state'));
+
+        $filter = new class extends Mage_Catalog_Model_Layer_Filter_Attribute {
+            protected function _getResource()
+            {
+                $this->_resource ??= new class extends Mage_Catalog_Model_Resource_Layer_Filter_Attribute {
+                    public function applyFilterToCollection(
+                        Mage_Catalog_Model_Layer_Filter_Attribute $filter,
+                        int|string|array $value,
+                    ): static {
+                        return $this;
+                    }
+                };
+
+                return $this->_resource;
+            }
+
+            protected function _getOptionText($optionId)
+            {
+                return $optionId === '0' ? 'No' : false;
+            }
+        };
+
+        $filter->setLayer($layer);
+        $filter->setAttributeModel(layerFilterAttributeStub([]));
+        $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/?connectivity=0'));
+
+        $filter->apply($request, null);
+
+        expect($layer->getState()->getFilters())->toHaveCount(1)
+            ->and($filter->getAppliedValues())->toBe(['0']);
     });
 });
