@@ -67,8 +67,8 @@ class Mage_Customer_Service_Authentication
 
     /**
      * Check the email and the password as authenticate() does, in the website $websiteId first and then in each other
-     * website that takes a password, for a client that does not name its store. A missing or wrong 2FA code stops the search: the password
-     * was right. When the accounts are shared by all websites, only $websiteId is checked.
+     * website that takes a password, for a client that does not name its store. A missing or wrong 2FA code stops the
+     * search: the password was right. When the accounts are shared by all websites, only $websiteId is checked.
      *
      * @throws Mage_Core_Exception_TooManyRequests when the client or the email is over the login limit
      * @throws Mage_Core_Exception_Forbidden when the store has the customer accounts turned off, or when no website
