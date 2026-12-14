@@ -292,7 +292,7 @@ describe('blog excerpt', function () {
         $excerpt = Mage::helper('blog')->truncateContent($post, 200);
 
         expect($excerpt)->toBe(str_repeat('a', 199) . 'ü...');
-        expect(Mage::helper('structureddata')->toPlainText($excerpt))->toBe($excerpt);
+        expect(Mage::helper('core/string')->htmlToSingleLine($excerpt))->toBe($excerpt);
     });
 });
 
