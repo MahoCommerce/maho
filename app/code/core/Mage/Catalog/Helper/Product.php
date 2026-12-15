@@ -471,7 +471,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
             && ((is_array($fieldData['product_type']) && array_key_exists((string) $productType, $fieldData['product_type'])) || (is_object($fieldData['product_type']) && property_exists($fieldData['product_type'], (string) $productType)))
             && (bool) $fieldData['use_config']
         ) {
-            return $fieldData['inventory'];
+            return (int) $fieldData['inventory'];
         }
         return self::DEFAULT_QTY;
     }
