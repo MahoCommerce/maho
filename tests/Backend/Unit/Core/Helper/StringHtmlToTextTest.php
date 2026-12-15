@@ -16,13 +16,23 @@ describe('Mage_Core_Helper_String::htmlToText()', function () {
             ->toBe('Title One, two three x y Size Large End');
     });
 
+    it('puts a space around every element, also one that no list names', function () {
+        expect(Mage::helper('core/string')->htmlToText('<pre>One</pre><pre>Two</pre><figure>Three</figure><aside>Four</aside>'))
+            ->toBe('One Two Three Four');
+    });
+
+    it('keeps the spaces that the text has before punctuation, and adds none', function () {
+        expect(Mage::helper('core/string')->htmlToText('<p>Prix : <strong>20 €</strong> !</p><p>(<em>new</em>) <b>Sale</b>.</p>'))
+            ->toBe('Prix : 20 € ! (new) Sale.');
+    });
+
     it('removes a directive that has quotes', function () {
         expect(Mage::helper('core/string')->htmlToText('<p>Before{{widget type="cms/widget_page_link" page_id="2"}} after</p>'))
             ->toBe('Before after');
     });
 
-    it('keeps an ampersand that starts no entity', function () {
-        expect(Mage::helper('core/string')->htmlToText('<p>AB&copy-12, A&#169-12, SKU&copy1;, Pen&notepad set &amp; R&D &copy; &#169; &#xA9; don&#146;t</p>'))
-            ->toBe('AB&copy-12, A&#169-12, SKU&copy1;, Pen&notepad set & R&D © © © don’t');
+    it('decodes the entities as a browser does', function () {
+        expect(Mage::helper('core/string')->htmlToText('<p>AB&copy-12, Pen&notepad set &amp; R&D &copy; &#169; &#xA9; don&#146;t</p>'))
+            ->toBe('AB©-12, Pen¬epad set & R&D © © © don’t');
     });
 });

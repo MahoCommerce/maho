@@ -22,33 +22,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     public const int MAX_SEARCH_WORDS = 10;
 
-    /**
-     * The elements that htmlToText() separates from the text around them with a space.
-     *
-     * @var list<string>
-     */
-    public const array HTML_TEXT_BLOCKS = [
-        'article',
-        'blockquote',
-        'br',
-        'dd',
-        'div',
-        'dt',
-        'h1',
-        'h2',
-        'h3',
-        'h4',
-        'h5',
-        'h6',
-        'hr',
-        'li',
-        'p',
-        'section',
-        'td',
-        'th',
-        'tr',
-    ];
-
     #[\Override]
     protected ?string $_moduleName = 'Mage_Core';
 
@@ -87,20 +60,12 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Turn an HTML fragment into plain text on one line, for a meta tag or a label.
+     * Turn an HTML fragment into the text that a browser shows, on one line, for a meta tag or a label.
      * Remove the template directives first: plain text does not resolve them.
      */
     public function htmlToText(string $html): string
     {
         $html = Mage_Core_Model_Input_Filter_MaliciousCode::stripDirectives($html);
-        // The parser reads "&copy-12" and "&#169-12" as "©-12", so encode each "&" that starts no complete entity.
-        $html = (string) preg_replace_callback(
-            '/&(?!#(?:\d+|x[0-9a-f]+);)(?:\w+;)?/i',
-            fn(array $match): string => html_entity_decode($match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8') === $match[0]
-                ? '&amp;' . substr($match[0], 1)
-                : $match[0],
-            $html,
-        );
         $body = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8')->body;
         if ($body === null) {
             return '';
@@ -109,12 +74,14 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         foreach ($body->querySelectorAll('script, style, template, noscript') as $node) {
             $node->remove();
         }
-        foreach ($body->querySelectorAll(implode(', ', static::HTML_TEXT_BLOCKS)) as $node) {
-            $node->before(' ');
-            $node->after(' ');
+        // Without CSS no tag is known to be inline, so each tag gets a separator, and a separator next to punctuation goes.
+        foreach ($body->querySelectorAll('*') as $node) {
+            $node->before("\x1F");
+            $node->after("\x1F");
         }
+        $text = (string) preg_replace(['/\x1F+(?=[,.;:!?)\]])/u', '/(?<=[(\[])\x1F+/u', '/[\s\x1F]+/u'], ['', '', ' '], $body->textContent);
 
-        return trim((string) preg_replace('/\s+/u', ' ', $body->textContent));
+        return trim($text);
     }
 
     /**
