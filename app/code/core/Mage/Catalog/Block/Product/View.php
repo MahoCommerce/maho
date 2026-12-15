@@ -52,11 +52,16 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
                 $headBlock->setKeywords($product->getName());
             }
             $description = $product->getMetaDescription();
-            if ($description) {
-                $headBlock->setDescription(($description));
-            } else {
-                $headBlock->setDescription(Mage::helper('core/string')->substr($product->getDescription(), 0, 255));
+            if (!$description) {
+                $stringHelper = Mage::helper('core/string');
+                $description = $stringHelper->truncate(
+                    $stringHelper->htmlToText((string) $product->getDescription()),
+                    255,
+                    '…',
+                    breakWords: false,
+                );
             }
+            $headBlock->setDescription($description);
 
             /** @var Mage_Catalog_Helper_Product $helper */
             $helper = $this->helper('catalog/product');

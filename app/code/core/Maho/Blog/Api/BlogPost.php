@@ -266,6 +266,7 @@ class BlogPost extends CrudResource
         return [array_values(array_unique($ids)), $positions];
     }
 
+<<<<<<< HEAD
     /** @param list<int> $ids */
     private static function assertCategoriesExist(array $ids): void
     {
@@ -281,6 +282,11 @@ class BlogPost extends CrudResource
         }
     }
 
+=======
+    /**
+     * @param \Maho_Blog_Model_Post $model
+     */
+>>>>>>> 10a642cb (Fixed the product page meta description showing raw HTML when the product has no Meta Description (#2150))
     public static function afterLoad(self $dto, object $model): void
     {
         $dto->content = self::filterContent($dto->content ?? '');
@@ -294,10 +300,7 @@ class BlogPost extends CrudResource
         $dto->categoryIds = array_map(intval(...), $model->getCategories());
 
         if ($model->getContent()) {
-            $text = strip_tags($model->getContent());
-            $dto->excerpt = mb_strlen($text) > 200
-                ? mb_substr($text, 0, 200) . '...'
-                : $text;
+            $dto->excerpt = \Mage::helper('blog')->truncateContent($model, 200);
         }
     }
 }

@@ -222,7 +222,7 @@ class Mage_Sitemap_Model_Llms
                 continue;
             }
             $url = $this->_pageUrl((string) $category->getUrl(), $markdown);
-            $links[] = $this->_link($name, $url, $this->toSingleLine((string) $category->getDescription()));
+            $links[] = $this->_link($name, $url, Mage::helper('core/string')->htmlToText((string) $category->getDescription()));
         }
 
         $more = $collection->getSize() - count($links);
@@ -437,13 +437,5 @@ class Mage_Sitemap_Model_Llms
         $text = (string) preg_replace('/\n{3,}/u', "\n\n", $text);
 
         return trim($text);
-    }
-
-    /**
-     * The same reduction on one line, for a link label.
-     */
-    public function toSingleLine(string $html): string
-    {
-        return trim((string) preg_replace('/\s+/u', ' ', $this->toPlainText($html)));
     }
 }
