@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c57d288ed9a6684bf012e8d9ea8caabd",
+    "content-hash": "8a162285b6c8cf3949eb8c00efef99de",
     "packages": [
         {
             "name": "altcha-org/altcha",
@@ -2292,16 +2292,16 @@
         },
         {
             "name": "mahocommerce/maho-composer-plugin",
-            "version": "v5.2.4",
+            "version": "v5.2.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/MahoCommerce/maho-composer-plugin.git",
-                "reference": "e1ad56c2702f4ceffee70b13e92867824a97a77c"
+                "reference": "b42a7981a5abe0d629793a7912e1531703ac6c45"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MahoCommerce/maho-composer-plugin/zipball/e1ad56c2702f4ceffee70b13e92867824a97a77c",
-                "reference": "e1ad56c2702f4ceffee70b13e92867824a97a77c",
+                "url": "https://api.github.com/repos/MahoCommerce/maho-composer-plugin/zipball/b42a7981a5abe0d629793a7912e1531703ac6c45",
+                "reference": "b42a7981a5abe0d629793a7912e1531703ac6c45",
                 "shasum": ""
             },
             "require": {
@@ -2318,7 +2318,7 @@
                 "phpstan/phpstan": "^2.0",
                 "phpstan/phpstan-deprecation-rules": "^2.0",
                 "phpstan/phpstan-strict-rules": "^2.0",
-                "rector/rector": "*"
+                "rector/rector": "^2.9.4"
             },
             "type": "composer-plugin",
             "extra": {
@@ -2340,7 +2340,7 @@
             "description": "Extension for Composer to copy assets and enable autoloading for Maho projects.",
             "support": {
                 "issues": "https://github.com/MahoCommerce/maho-composer-plugin/issues",
-                "source": "https://github.com/MahoCommerce/maho-composer-plugin/tree/v5.2.4"
+                "source": "https://github.com/MahoCommerce/maho-composer-plugin/tree/v5.2.5"
             },
             "funding": [
                 {
@@ -2356,7 +2356,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-01T08:55:50+00:00"
+            "time": "2026-12-15T17:10:27+00:00",
+            "published-time": "2026-12-15T17:10:48+00:00"
         },
         {
             "name": "masterminds/html5",
