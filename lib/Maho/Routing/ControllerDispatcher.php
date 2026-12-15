@@ -170,15 +170,10 @@ class ControllerDispatcher
         }
 
         // 3. Compiled attribute routes — full class is in the lookup, no reconstruction needed.
-        //    The map can name a controller of a module that is disabled in app/etc/modules/*.xml
-        //    (a stale map, or a module scanned as an installed package). An override shipped by a
-        //    disabled module gives way to the controller it overrides.
+        //    A map that is not recompiled can name a controller of a disabled module, as in dispatch().
         $className = RouteCollectionBuilder::lookupCompiledControllerClass($frontName, $controllerName);
-        if ($className !== null && class_exists($className)) {
-            $className = $this->enabledControllerClass($className);
-            if ($className !== null) {
-                return $className;
-            }
+        if ($className !== null && class_exists($className) && !$this->isDisabledModuleController($className)) {
+            return $className;
         }
 
         // 4. Admin module chain — third-party admin extensions without `#[Route]`.
@@ -195,38 +190,6 @@ class ControllerDispatcher
         }
 
         return null;
-    }
-
-    /**
-     * Return the controller class when its module is not disabled.
-     *
-     * A controller of a disabled module that owns no compiled route is an inheritance
-     * override: it gives way to the route-owning controller it extends, when that one is
-     * enabled and instantiable. A route owner of a disabled module resolves to null.
-     */
-    private function enabledControllerClass(string $className): ?string
-    {
-        if (!$this->isDisabledModuleController($className)) {
-            return $className;
-        }
-
-        $parent = get_parent_class($className);
-        if ($this->ownsCompiledRoute($className) || $parent === false || !new \ReflectionClass($parent)->isInstantiable()) {
-            return null;
-        }
-        if ($this->isDisabledModuleController($parent)) {
-            return $this->enabledControllerClass($parent);
-        }
-
-        return $this->ownsCompiledRoute($parent) ? $parent : null;
-    }
-
-    private function ownsCompiledRoute(string $className): bool
-    {
-        return array_any(
-            \Maho::getCompiledAttributes()['routes'] ?? [],
-            static fn(array $route): bool => ($route['class'] ?? null) === $className,
-        );
     }
 
     /**
