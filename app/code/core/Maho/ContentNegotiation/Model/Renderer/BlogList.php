@@ -44,7 +44,7 @@ class Maho_ContentNegotiation_Model_Renderer_BlogList extends Maho_ContentNegoti
             if ($date !== null && $date !== '') {
                 $item .= ' (' . Mage::helper('core')->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM) . ')';
             }
-            $excerpt = $this->text($helper->truncateContent($post, self::EXCERPT_LENGTH));
+            $excerpt = $this->text(htmlspecialchars($helper->truncateContent($post, self::EXCERPT_LENGTH)));
             if ($excerpt !== '') {
                 $item .= ': ' . $excerpt;
             }

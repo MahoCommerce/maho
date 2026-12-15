@@ -58,6 +58,36 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Turn an HTML fragment into the text that a browser shows, on one line, for a meta tag or a label.
+     * Remove the template directives first: plain text does not resolve them.
+     */
+    public function htmlToText(string $html): string
+    {
+        $html = Mage_Core_Model_Input_Filter_MaliciousCode::stripDirectives($html);
+        $document = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8');
+        $body = $document->body;
+        if ($body === null) {
+            return '';
+        }
+
+        foreach ($body->querySelectorAll('script, style, template, noscript') as $node) {
+            $node->remove();
+        }
+        $body->normalize();
+
+        // Two text nodes meet only at a tag. Without CSS no tag is known to be inline, so a space goes between them, but not next to punctuation.
+        $text = '';
+        foreach (new \Dom\XPath($document)->query('.//text()', $body) as $node) {
+            if (!str_contains(" \t\n\r\f([", substr($text, -1)) && !str_contains(" \t\n\r\f,.;:!?)]", $node->textContent[0])) {
+                $text .= ' ';
+            }
+            $text .= $node->textContent;
+        }
+
+        return trim((string) preg_replace('/\s+/u', ' ', $text));
+    }
+
+    /**
      * Retrieve string length using default charset
      *
      * @param string $string

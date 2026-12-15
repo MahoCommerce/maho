@@ -170,7 +170,7 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
             ?: $product->getShortDescription()
             ?: $product->getDescription());
 
-        return Mage::helper('structureddata')->toPlainText($description);
+        return Mage::helper('core/string')->htmlToText($description);
     }
 
     protected function _getBrand(Mage_Catalog_Model_Product $product): string
@@ -699,7 +699,7 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
             }
 
             $author = trim((string) $review->getNickname());
-            $body = $helper->toPlainText((string) $review->getDetail());
+            $body = Mage::helper('core/string')->htmlToText((string) $review->getDetail());
             if ($author === '' || $body === '') {
                 continue;
             }
