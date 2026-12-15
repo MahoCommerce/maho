@@ -27,6 +27,7 @@ uses(Tests\MahoFrontendTestCase::class);
  */
 
 const PASSWORDLESS_PARITY_PASSWORD = 'Password123!';
+const PASSWORDLESS_PARITY_REFUSAL = 'This store does not use passwords. Log in with the link that we send to your email.';
 
 /**
  * Return a token that the API gives to the client, without the JWT secret of the store.
@@ -158,6 +159,7 @@ beforeEach(function () {
     $store = Mage::app()->getStore();
     $store->setConfig('customer/account/enabled_in_frontend', '1');
     $store->setConfig('customer/login/magic_link_enabled', '1');
+    $store->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD);
     $store->setConfig('customer/password/allow_2fa', '1');
     $store->setConfig('system/smtp/enabled', '');
     $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_FLOW_SECURE, '0');
@@ -290,6 +292,10 @@ describe('account confirmation', function () {
 });
 
 describe('password reset', function () {
+    beforeEach(function () {
+        Mage::app()->getStore()->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_REQUIRE_PASSWORD);
+    });
+
     it('counts the requests of the storefront and the API in one limit that a cache flush does not reset', function () {
         $store = Mage::app()->getStore();
         $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_FLOW_SECURE, (string) Mage_Customer_Model_Config_Forgotpassword::FLOW_EMAIL);
@@ -344,6 +350,157 @@ describe('password reset', function () {
         expect($web['errors'])->toBe(['Your password reset link has expired.'])
             ->and($api['status'])->toBe(422)
             ->and(Mage::getModel('customer/customer')->load($customer->getId())->validatePassword(PASSWORDLESS_PARITY_PASSWORD))->toBeTrue();
+    });
+});
+
+describe('a store without passwords', function () {
+    beforeEach(function () {
+        $this->shareScope = (string) Mage::app()->getStore()->getConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE);
+    });
+
+    afterEach(function () {
+        deletePriceWebsite('passwordless_parity');
+        Mage::app()->getStore()->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, $this->shareScope);
+    });
+
+    it('refuses the password of an existing account on the storefront and on the customer grant, right or wrong', function () {
+        [$customer] = passwordlessParityCustomer();
+        $email = (string) $customer->getEmail();
+
+        $web = passwordlessParityWeb('POST', 'loginPost', ['login' => ['username' => $email, 'password' => PASSWORDLESS_PARITY_PASSWORD]]);
+        $loggedIn = Mage::getSingleton('customer/session')->isLoggedIn();
+        $webWrong = passwordlessParityWeb('POST', 'loginPost', ['login' => ['username' => $email, 'password' => 'WrongPassword1!']]);
+        $api = passwordlessParityToken(['grant_type' => 'customer', 'email' => $email, 'password' => PASSWORDLESS_PARITY_PASSWORD]);
+        $apiWrong = passwordlessParityToken(['grant_type' => 'customer', 'email' => $email, 'password' => 'WrongPassword1!']);
+
+        expect($web['errors'])->toBe([PASSWORDLESS_PARITY_REFUSAL])
+            ->and($loggedIn)->toBeFalse()
+            ->and($webWrong['errors'])->toBe($web['errors'])
+            ->and($api['status'])->toBe(403)
+            ->and($api['message'])->toBe(PASSWORDLESS_PARITY_REFUSAL)
+            ->and($apiWrong['status'])->toBe(403)
+            ->and($apiWrong['message'])->toBe(PASSWORDLESS_PARITY_REFUSAL);
+    });
+
+    it('sends no password reset email, and refuses a reset link that the store sent before', function () {
+        [$customer] = passwordlessParityCustomer();
+        $email = (string) $customer->getEmail();
+        $customer->changeResetPasswordLinkToken($token = Mage::helper('customer')->generateResetPasswordLinkToken());
+
+        $webRequest = passwordlessParityWeb('POST', 'forgotPasswordPost', ['email' => $email]);
+        $apiRequest = passwordlessParityApi('forgot_password_rest', ['email' => $email]);
+        $webLink = passwordlessParityWeb('GET', 'resetPassword', ['id' => $customer->getId(), 'token' => $token]);
+        $apiReset = passwordlessParityApi('reset_password_rest', ['email' => $email, 'resetToken' => $token, 'newPassword' => 'NewPassword456!']);
+
+        expect($webRequest['errors'])->toBe([PASSWORDLESS_PARITY_REFUSAL])
+            ->and($apiRequest['status'])->toBe(403)
+            ->and($webLink['errors'])->toBe([PASSWORDLESS_PARITY_REFUSAL])
+            ->and($apiReset['status'])->toBe(403)
+            ->and(Mage::getModel('customer/customer')->load($customer->getId())->validatePassword('NewPassword456!'))->toBeFalse();
+    });
+
+    it('refuses the password on the prelogin check, so the answer does not tell that the password is right', function () {
+        [$customer] = passwordlessParityCustomer(twofa: true);
+        $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/customer/account/prelogin', 'POST', [
+            'login' => ['username' => (string) $customer->getEmail(), 'password' => PASSWORDLESS_PARITY_PASSWORD],
+        ]));
+        $request->setRouteName('customer')->setControllerName('account')->setActionName('prelogin')
+            ->setControllerModule('Mage_Customer')->setDispatched(true);
+        Mage::app()->setRequest($request);
+        $response = new Mage_Core_Controller_Response_Http();
+        new Mage_Customer_AccountController($request, $response)->preloginAction();
+
+        expect(json_decode((string) $response->getBody(), true)['require_twofa'] ?? false)->toBeFalse();
+    });
+
+    it('gives a random password to an account that registers with a password', function () {
+        $email = passwordlessParityEmail();
+
+        $web = passwordlessParityWeb('POST', 'createPost', [
+            'firstname' => 'Passwordless',
+            'lastname' => 'Parity',
+            'email' => $email,
+            'password' => PASSWORDLESS_PARITY_PASSWORD,
+            'confirmation' => PASSWORDLESS_PARITY_PASSWORD,
+        ]);
+        $customer = Mage::getModel('customer/customer')->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())->loadByEmail($email);
+
+        expect($web['errors'])->toBe([])
+            ->and($customer->getId())->not->toBeNull()
+            ->and($customer->validatePassword(PASSWORDLESS_PARITY_PASSWORD))->toBeFalse();
+    });
+
+    it('sends no link to set a password to a customer that the staff creates', function () {
+        $storeId = (int) Mage::app()->getStore()->getId();
+        $customer = Mage::getModel('customer/customer')
+            ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+            ->setEmail(passwordlessParityEmail())
+            ->setFirstname('Passwordless')
+            ->setLastname('Parity')
+            ->setPassword('');
+
+        Mage::getService('customer/customer')->create($customer, $storeId, $storeId);
+
+        expect(Mage::getModel('customer/customer')->load($customer->getId())->getRpToken())->toBeEmpty();
+    });
+
+    it('sends no link to set a password when the staff asks for one', function () {
+        [$customer] = passwordlessParityCustomer();
+
+        Mage::getService('customer/customer')->saveByStaff($customer, (int) Mage::app()->getStore()->getId(), sendPasswordLink: true);
+
+        expect(Mage::getModel('customer/customer')->load($customer->getId())->getRpToken())->toBeEmpty();
+    });
+
+    it('hides the forgot password dialog of the login page', function () {
+        $html = Mage::app()->getLayout()->createBlock('customer/form_login')->setTemplate('customer/form/login.phtml')->toHtml();
+
+        expect($html)->toContain('id="login-form"')
+            ->and($html)->not->toContain('id="forgot-password-dialog"');
+    });
+
+    it('decides with the website of the request when the accounts are shared by all websites', function () {
+        $other = createPriceWebsite('passwordless_parity');
+        Mage::app()->getStore((int) $other->getDefaultStore()->getId())->setConfig('customer/login/magic_link_enabled', '0');
+        // A new website reloads the configuration, so the settings of the test come after it
+        $store = Mage::app()->getStore();
+        $store->setConfig('customer/account/enabled_in_frontend', '1');
+        $store->setConfig('customer/login/magic_link_enabled', '1');
+        $store->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD);
+        $store->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, (string) Mage_Customer_Model_Config_Share::SHARE_GLOBAL);
+        [$customer] = passwordlessParityCustomer();
+
+        $api = passwordlessParityToken(['grant_type' => 'customer', 'email' => (string) $customer->getEmail(), 'password' => PASSWORDLESS_PARITY_PASSWORD]);
+
+        expect($api['status'])->toBe(403)
+            ->and($api['message'])->toBe(PASSWORDLESS_PARITY_REFUSAL);
+    });
+
+    it('answers 401 to a wrong password, and to an account of another website that takes no password', function () {
+        $other = createPriceWebsite('passwordless_parity');
+        $otherStore = Mage::app()->getStore((int) $other->getDefaultStore()->getId());
+        $otherStore->setConfig('customer/login/magic_link_enabled', '1');
+        $otherStore->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD);
+        $store = Mage::app()->getStore();
+        $store->setConfig('customer/account/enabled_in_frontend', '1');
+        $store->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_REQUIRE_PASSWORD);
+        $store->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, (string) Mage_Customer_Model_Config_Share::SHARE_WEBSITE);
+        [$customer] = passwordlessParityCustomer();
+        $otherCustomer = Mage::getModel('customer/customer')
+            ->setForceConfirmed()
+            ->setWebsiteId((int) $other->getId())
+            ->setStoreId((int) $otherStore->getId())
+            ->setEmail(passwordlessParityEmail())
+            ->setFirstname('Passwordless')
+            ->setLastname('Parity')
+            ->setPassword(PASSWORDLESS_PARITY_PASSWORD)
+            ->save();
+
+        $wrong = passwordlessParityToken(['grant_type' => 'customer', 'email' => (string) $customer->getEmail(), 'password' => 'WrongPassword1!']);
+        $otherLogin = passwordlessParityToken(['grant_type' => 'customer', 'email' => (string) $otherCustomer->getEmail(), 'password' => PASSWORDLESS_PARITY_PASSWORD]);
+
+        expect($wrong['status'])->toBe(401)
+            ->and($otherLogin['status'])->toBe(401);
     });
 });
 

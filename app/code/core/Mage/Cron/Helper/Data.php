@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 /**
  * @phpstan-type CompiledJob array{module: string, alias: string, method: string, schedule: ?string, config_path: ?string}
- * @phpstan-type ConfiguredJob array{job_code: string, model_method: string, cron_expr: string, config_path: string, enabled: bool}
+ * @phpstan-type ConfiguredJob array{job_code: string, model_method: string, cron_expr: string, config_path: string, enabled: bool, alias?: string, method?: string}
  * @phpstan-type LastExecution array{executed_at: string, finished_at: ?string, status: string, duration: ?int}
  */
 class Mage_Cron_Helper_Data extends Mage_Core_Helper_Abstract
@@ -66,6 +66,8 @@ class Mage_Cron_Helper_Data extends Mage_Core_Helper_Abstract
             $result[$jobCode] = [
                 'job_code' => $jobCode,
                 'model_method' => $jobDef['alias'] . '::' . $jobDef['method'],
+                'alias' => $jobDef['alias'],
+                'method' => $jobDef['method'],
                 'cron_expr' => $this->resolveCompiledCronExpr($jobDef),
                 'config_path' => $configPath,
                 'enabled' => $this->isJobEnabled($jobCode),

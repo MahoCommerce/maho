@@ -248,27 +248,13 @@ class FrontendLayoutDebug extends BaseMahoCommand
         $files = [];
         $design = Mage::getSingleton('core/design_package');
         $area = $design->getArea();
+        $package = $design->getPackageName();
+        $theme = (string) $design->getTheme('layout');
+        $updateFiles = Mage::getModel('core/layout_update')
+            ->getLayoutUpdateFiles($area, $package, $theme, (int) Mage::app()->getStore()->getId());
 
-        // Get layout updates from config
-        $updatesRoot = Mage::app()->getConfig()->getNode($area . '/layout/updates');
-        if (!$updatesRoot) {
-            return $files;
-        }
-
-        $updates = $updatesRoot->asArray();
-
-        // Add local.xml at the end
-        $updateFiles = [];
-        foreach ($updates as $moduleName => $updateNode) {
-            if (!empty($updateNode['file'])) {
-                $updateFiles[$updateNode['file']] = $moduleName;
-            }
-        }
-        $updateFiles['local.xml'] = 'local';
-
-        // Resolve actual file paths
-        foreach (array_keys($updateFiles) as $file) {
-            $filename = $design->getLayoutFilename($file, ['_area' => $area]);
+        foreach ($updateFiles as $file) {
+            $filename = $design->getLayoutFilename($file, ['_area' => $area, '_package' => $package, '_theme' => $theme]);
             if ($filename && is_readable($filename)) {
                 $relativePath = \Maho::toRelativePath($filename);
                 $handles = $this->getHandlesFromLayoutFile($filename);

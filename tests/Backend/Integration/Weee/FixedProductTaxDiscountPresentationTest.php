@@ -209,9 +209,9 @@ it('carries rounding between displayed fixed tax titles when the fees include ta
 it('uses the document store rounding to allocate each fixed tax discount', function (): void {
     $store = new class extends Mage_Core_Model_Store {
         #[\Override]
-        public function roundPrice($price): float
+        public function getPricePrecision(): int
         {
-            return round((float) $price, 3);
+            return 3;
         }
     };
     $applied = [

@@ -422,7 +422,7 @@ class Mage_Cron_Model_Observer
         array $jobDef,
         bool $isAlways = false,
     ): self {
-        $callback = Mage::getService('cron/job')->resolveCallback($jobDef['alias'] . '::' . $jobDef['method']);
+        $callback = Mage::getService('cron/job')->resolveModelCallback($jobDef['alias'], $jobDef['method']);
 
         return $this->_executeScheduledJob($schedule, $callback, $isAlways);
     }

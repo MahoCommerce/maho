@@ -588,8 +588,8 @@ SPDX-License-Identifier: AFL-3.0
                             <depends><magic_link_enabled>1</magic_link_enabled></depends>
                         </magic_link_email_identity>
                         <magic_link_registration_mode translate="label comment">
-                            <label>Magic Link Registration Password Requirement</label>
-                            <comment>Controls whether password is required during registration when Magic Link is enabled.</comment>
+                            <label>Password Requirement</label>
+                            <comment>With Require Password, customers log in with a password or a magic link. With No Password, customers log in with a magic link only, and the store accepts no password: not at login, not at registration, not in the account and not in a password reset.</comment>
                             <frontend_type>select</frontend_type>
                             <source_model>customer/config_registrationmode</source_model>
                             <sort_order>80</sort_order>

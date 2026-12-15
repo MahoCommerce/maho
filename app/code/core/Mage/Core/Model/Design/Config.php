@@ -79,17 +79,16 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * The $name nodes of theme.xml for the skin theme $package/$theme and for its parents, child
-     * first, up to and with base/default. Without $package and $theme, the theme is the one in the
+     * The $name nodes of theme.xml for the theme $package/$theme and for its parents, child first,
+     * up to and with base/default. Without $package and $theme, the theme is the skin theme in the
      * store config of the store view. As in the design fallback, when the theme declares no parent,
      * only the default theme of the store view and then the default theme of the package come before
-     * base/default.
+     * base/default. The area is the storefront unless $area names another one.
      *
      * @return list<\Maho\Simplexml\Element>
      */
-    public function getThemeNodes(string $name, int $storeId, ?string $package = null, ?string $theme = null): array
+    public function getThemeNodes(string $name, int $storeId, ?string $package = null, ?string $theme = null, string $area = Mage_Core_Model_Design_Package::DEFAULT_AREA): array
     {
-        $area = Mage_Core_Model_Design_Package::DEFAULT_AREA;
         if ($package === null || $theme === null) {
             [$package, $theme] = $this->getStoreSkinTheme($storeId);
         }
