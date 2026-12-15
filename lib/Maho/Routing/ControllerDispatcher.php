@@ -170,9 +170,15 @@ class ControllerDispatcher
         }
 
         // 3. Compiled attribute routes — full class is in the lookup, no reconstruction needed.
+        //    The map can name a controller of a module that is disabled in app/etc/modules/*.xml
+        //    (a stale map, or a module scanned as an installed package). An override shipped by a
+        //    disabled module gives way to the controller it overrides.
         $className = RouteCollectionBuilder::lookupCompiledControllerClass($frontName, $controllerName);
         if ($className !== null && class_exists($className)) {
-            return $className;
+            $className = $this->enabledControllerClass($className);
+            if ($className !== null) {
+                return $className;
+            }
         }
 
         // 4. Admin module chain — third-party admin extensions without `#[Route]`.
@@ -189,6 +195,57 @@ class ControllerDispatcher
         }
 
         return null;
+    }
+
+    /**
+     * Return the controller class when its module is not disabled.
+     *
+     * A controller of a disabled module that owns no compiled route is an inheritance
+     * override: it gives way to the route-owning controller it extends, when that one is
+     * enabled and instantiable. A route owner of a disabled module resolves to null.
+     */
+    private function enabledControllerClass(string $className): ?string
+    {
+        if (!$this->isDisabledModuleController($className)) {
+            return $className;
+        }
+
+        $parent = get_parent_class($className);
+        if ($this->ownsCompiledRoute($className) || $parent === false || !new \ReflectionClass($parent)->isInstantiable()) {
+            return null;
+        }
+        if ($this->isDisabledModuleController($parent)) {
+            return $this->enabledControllerClass($parent);
+        }
+
+        return $this->ownsCompiledRoute($parent) ? $parent : null;
+    }
+
+    private function ownsCompiledRoute(string $className): bool
+    {
+        return array_any(
+            \Maho::getCompiledAttributes()['routes'] ?? [],
+            static fn(array $route): bool => ($route['class'] ?? null) === $className,
+        );
+    }
+
+    /**
+     * True when the controller class belongs to a module that is declared but not enabled.
+     *
+     * The module is the first two segments of the class name (Vendor_Module). A module
+     * that is not declared at all is not treated as disabled.
+     */
+    private function isDisabledModuleController(string $className): bool
+    {
+        $parts = explode('_', $className, 3);
+        if (count($parts) < 3) {
+            return false;
+        }
+
+        $module = $parts[0] . '_' . $parts[1];
+
+        return Mage::getConfig()->getNode('modules/' . $module) !== false
+            && !Mage::helper('core')->isModuleEnabled($module);
     }
 
     /**
