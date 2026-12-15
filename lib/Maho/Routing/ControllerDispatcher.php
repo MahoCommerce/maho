@@ -172,7 +172,9 @@ class ControllerDispatcher
         // 3. Compiled attribute routes — full class is in the lookup, no reconstruction needed.
         //    A map that is not recompiled can name a controller of a disabled module, as in dispatch().
         $className = RouteCollectionBuilder::lookupCompiledControllerClass($frontName, $controllerName);
-        if ($className !== null && class_exists($className) && !$this->isDisabledModuleController($className)) {
+        if ($className !== null && class_exists($className)
+            && Mage::helper('core')->isModuleEnabled(implode('_', array_slice(explode('_', $className), 0, 2)))
+        ) {
             return $className;
         }
 
@@ -190,25 +192,6 @@ class ControllerDispatcher
         }
 
         return null;
-    }
-
-    /**
-     * True when the controller class belongs to a module that is declared but not enabled.
-     *
-     * The module is the first two segments of the class name (Vendor_Module). A module
-     * that is not declared at all is not treated as disabled.
-     */
-    private function isDisabledModuleController(string $className): bool
-    {
-        $parts = explode('_', $className, 3);
-        if (count($parts) < 3) {
-            return false;
-        }
-
-        $module = $parts[0] . '_' . $parts[1];
-
-        return Mage::getConfig()->getNode('modules/' . $module) !== false
-            && !Mage::helper('core')->isModuleEnabled($module);
     }
 
     /**
