@@ -106,11 +106,7 @@ class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function truncateContent(Maho_Blog_Model_Post $post, int $length = 150): string
     {
-<<<<<<< HEAD
-        $content = strip_tags($post->getContent());
-=======
         $content = Mage::helper('core/string')->htmlToText((string) $post->getContent());
->>>>>>> 10a642cb (Fixed the product page meta description showing raw HTML when the product has no Meta Description (#2150))
         if (mb_strlen($content) <= $length) {
             return $content;
         }
