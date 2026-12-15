@@ -66,7 +66,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     public function htmlToText(string $html): string
     {
         $html = Mage_Core_Model_Input_Filter_MaliciousCode::stripDirectives($html);
-        $body = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8')->body;
+        $document = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8');
+        $body = $document->body;
         if ($body === null) {
             return '';
         }
@@ -74,14 +75,18 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         foreach ($body->querySelectorAll('script, style, template, noscript') as $node) {
             $node->remove();
         }
-        // Without CSS no tag is known to be inline, so each tag gets a separator, and a separator next to punctuation goes.
-        foreach ($body->querySelectorAll('*') as $node) {
-            $node->before("\x1F");
-            $node->after("\x1F");
-        }
-        $text = (string) preg_replace(['/\x1F+(?=[,.;:!?)\]])/u', '/(?<=[(\[])\x1F+/u', '/[\s\x1F]+/u'], ['', '', ' '], $body->textContent);
+        $body->normalize();
 
-        return trim($text);
+        // Two text nodes meet only at a tag. Without CSS no tag is known to be inline, so a space goes between them, but not next to punctuation.
+        $text = '';
+        foreach (new \Dom\XPath($document)->query('.//text()', $body) as $node) {
+            if (!str_contains(" \t\n\r\f([", substr($text, -1)) && !str_contains(" \t\n\r\f,.;:!?)]", $node->textContent[0])) {
+                $text .= ' ';
+            }
+            $text .= $node->textContent;
+        }
+
+        return trim((string) preg_replace('/\s+/u', ' ', $text));
     }
 
     /**

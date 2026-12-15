@@ -26,6 +26,16 @@ describe('Mage_Core_Helper_String::htmlToText()', function () {
             ->toBe('Prix : 20 € ! (new) Sale.');
     });
 
+    it('puts a space after the punctuation at the end of a block', function () {
+        expect(Mage::helper('core/string')->htmlToText('<p>Great quality.</p><p>Free shipping.</p>'))
+            ->toBe('Great quality. Free shipping.');
+    });
+
+    it('joins the text on the two sides of a removed script, as a browser does', function () {
+        expect(Mage::helper('core/string')->htmlToText('a<script>alert(1)</script>b'))
+            ->toBe('ab');
+    });
+
     it('removes a directive that has quotes', function () {
         expect(Mage::helper('core/string')->htmlToText('<p>Before{{widget type="cms/widget_page_link" page_id="2"}} after</p>'))
             ->toBe('Before after');
