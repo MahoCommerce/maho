@@ -75,24 +75,16 @@ abstract class Mage_Catalog_Model_Api2_Product_Category_Rest extends Mage_Catalo
     }
 
     /**
-<<<<<<< HEAD
-     * Get assigned categories ids
-     *
-     * @return array
-=======
      * Return the IDs of the categories of the product that the storefront of the store view shows
      *
      * @return list<int>
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
      */
     protected function _getCategoryIds()
     {
         $store = $this->_getStore();
-        $rootIds = [(int) $store->getRootCategoryId()];
-        $service = Mage::getService('catalog/category');
         $ids = [];
         foreach ($this->_getProduct()->getCategoryCollection()->setStoreId($store->getId())->addIsActiveFilter() as $category) {
-            if ($service->isInTrees($category, $rootIds)) {
+            if ($this->isCategoryInStoreTree($category, $store)) {
                 $ids[] = (int) $category->getId();
             }
         }

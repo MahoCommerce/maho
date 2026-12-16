@@ -371,7 +371,6 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         $this->checkRateLimitByIp('graphql_login', 'auth_token_ip', 60);
         $this->checkRateLimit('graphql_login:email:' . strtolower($email), 'customer_login', 60);
 
-<<<<<<< HEAD
         StoreContext::ensureStore();
         $storeId = StoreContext::getStoreId();
         $websiteId = \Mage::app()->getStore($storeId)->getWebsiteId();
@@ -395,14 +394,6 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         }
 
         return Customer::fromModel($customer);
-=======
-        return Customer::fromModel($this->getAuthentication()->authenticate(
-            $email,
-            $password,
-            $websiteId,
-            $twofaCode === null ? null : trim($twofaCode),
-        ));
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
     }
 
     /**

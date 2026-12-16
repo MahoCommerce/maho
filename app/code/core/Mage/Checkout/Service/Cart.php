@@ -1118,22 +1118,14 @@ class Mage_Checkout_Service_Cart
 
     /**
      * Assignment changes the quote's customer group, so collect the totals and the shipping rates again.
-<<<<<<< HEAD
-     */
-    public function assignCustomer(\Mage_Sales_Model_Quote $quote, \Mage_Customer_Model_Customer $customer): \Mage_Sales_Model_Quote
-    {
-=======
      *
-     * @throws \Mage_Core_Exception_Input when $customer does not exist
      * @throws \Mage_Core_Exception when $customer cannot use the store of $quote, see assertCustomerInStore()
      */
     public function assignCustomer(\Mage_Sales_Model_Quote $quote, \Mage_Customer_Model_Customer $customer): \Mage_Sales_Model_Quote
     {
-        if (!$customer->getId()) {
-            throw new \Mage_Core_Exception_Input()->addError('customer_id', \Mage::helper('checkout')->__('Customer not found'));
+        if ($customer->getId()) {
+            $this->assertCustomerInStore($customer, (int) $quote->getStoreId());
         }
-        $this->assertCustomerInStore($customer, (int) $quote->getStoreId());
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
         $quote->assignCustomer($customer);
         $quote->setCustomerIsGuest(false);
         $quote->getShippingAddress()->setCollectShippingRates(true);
@@ -1145,15 +1137,11 @@ class Mage_Checkout_Service_Cart
     /**
      * Merge guest cart into customer cart
      *
-<<<<<<< HEAD
      * @param string $guestMaskedId Guest cart masked ID
      * @param int $customerId Customer ID
      * @return \Mage_Sales_Model_Quote Customer cart with merged items
-=======
-     * @throws \Mage_Core_Exception_Input when $guestMaskedId is empty
      * @throws \Mage_Core_Exception_NoSuchEntity when the guest cart does not exist, is the cart of another customer, or is
-     *                                          in another website than $storeId
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
+     *                                          in another website than the current store
      */
     public function merge(string $guestMaskedId, int $customerId): \Mage_Sales_Model_Quote
     {
@@ -1179,7 +1167,14 @@ class Mage_Checkout_Service_Cart
             throw new \Mage_Core_Exception_NoSuchEntity('Guest cart not found');
         }
 
-<<<<<<< HEAD
+        // The storefront of one website does not know the products and the prices of a cart of another website
+        $currentStore = \Mage::app()->getStore();
+        if (!$currentStore->isAdmin()
+            && \Mage::app()->getStore((int) $guestCart->getStoreId())->getWebsiteId() !== $currentStore->getWebsiteId()
+        ) {
+            throw new \Mage_Core_Exception_NoSuchEntity('Guest cart not found');
+        }
+
         // The merge uses the customer cart of the current store. An admin-scoped
         // caller must not land the merge in an admin-store cart (repricing the
         // items), so it merges in the guest cart's store. A storefront caller keeps
@@ -1187,15 +1182,6 @@ class Mage_Checkout_Service_Cart
         // merge pinned to another store view would leave the merged cart invisible.
         $merge = function () use ($guestCart, $customerId): \Mage_Sales_Model_Quote {
             $customerCart = $this->getForCustomer($customerId, (int) \Mage::app()->getStore()->getId());
-=======
-        $storeId = $storeId ?: (int) $guestCart->getStoreId() ?: (int) \Mage::app()->getStore()->getId();
-        // The storefront of one website does not know the products and the prices of a cart of another website
-        if (\Mage::app()->getStore((int) $guestCart->getStoreId())->getWebsiteId() !== \Mage::app()->getStore($storeId)->getWebsiteId()) {
-            throw new \Mage_Core_Exception_NoSuchEntity('Guest cart not found');
-        }
-        $customerCart = \Mage::app()->withStore($storeId, function () use ($guestCart, $customerId, $storeId): \Mage_Sales_Model_Quote {
-            $customerCart = $this->getForCustomer($customerId, $storeId);
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
             $customerCart->merge($guestCart);
 
             // Import customer default addresses onto the cart so shipping quotes work
@@ -1235,42 +1221,6 @@ class Mage_Checkout_Service_Cart
     }
 
     /**
-<<<<<<< HEAD
-=======
-     * Return the cart of the customer $customerId after a login. A valid $guestMaskedId merges that guest cart into
-     * the customer cart of the current store. A merge that fails does not fail the login: the customer then gets the active cart of the
-     * current store, or null when there is none. When the customer cannot use the current store, the default store
-     * view of the website of the customer takes its place, as for the requests of a customer token without a store.
-     */
-    public function mergeAtLogin(?string $guestMaskedId, int $customerId): ?\Mage_Sales_Model_Quote
-    {
-        $storeId = (int) \Mage::app()->getStore()->getId();
-        $customer = \Mage::getModel('customer/customer')->load($customerId);
-        if ($customer->getId()) {
-            /** @var \Mage_Customer_Service_Customer $customerService */
-            $customerService = \Mage::getService('customer/customer');
-            $storeId = $customerService->getStoreIdFor($customer, $storeId);
-            if ($storeId === null) {
-                return null;
-            }
-        }
-
-        if ($this->isValidMaskedId($guestMaskedId)) {
-            try {
-                return $this->merge($guestMaskedId, $customerId, $storeId);
-            } catch (\Exception $e) {
-                \Mage::log('Cart merge failed: ' . $e->getMessage(), \Mage::LOG_WARNING);
-            }
-        }
-
-        $customerCart = \Mage::getModel('sales/quote')
-            ->setSharedStoreIds([$storeId])
-            ->loadByCustomer($customerId);
-        return $customerCart->getId() ? $customerCart : null;
-    }
-
-    /**
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
      * Generate cryptographically secure masked ID for cart
      *
      * @return string 32-character hex string

@@ -440,13 +440,9 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
      * @param string $code
      * @return bool
      */
-<<<<<<< HEAD
-    public function confirm($code)
-=======
-    public function confirm(#[\SensitiveParameter] string $code): bool
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
+    public function confirm(#[\SensitiveParameter] $code)
     {
-        if (!$this->matchesCode($code)) {
+        if (!$this->matchesCode((string) $code)) {
             return false;
         }
 

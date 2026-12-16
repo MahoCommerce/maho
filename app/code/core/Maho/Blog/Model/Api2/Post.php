@@ -17,9 +17,9 @@ class Maho_Blog_Model_Api2_Post extends Mage_Api2_Model_Resource
             return $this->_loadPostById((int) $this->getRequest()->getParam('id'))->getData();
         }
 
-        try {
-            $post = Mage::getService('blog/post')->getVisibleById((int) $this->getRequest()->getParam('id'), (int) $this->_getStore()->getId());
-        } catch (Mage_Core_Exception_NoSuchEntity) {
+        $storeId = (int) $this->_getStore()->getId();
+        $post = $this->_loadPostById((int) $this->getRequest()->getParam('id'));
+        if (!Mage::helper('blog')->isEnabled($storeId) || !$this->isVisibleInStore($post, $storeId)) {
             $this->_critical(self::RESOURCE_NOT_FOUND);
         }
         return $post->getData();
@@ -34,11 +34,10 @@ class Maho_Blog_Model_Api2_Post extends Mage_Api2_Model_Resource
         // A guest or a customer reads only the posts that the storefront of the store view shows
         if (!$this->isAdminUser()) {
             $storeId = (int) $this->_getStore()->getId();
-            try {
-                Mage::getService('blog/post')->addVisibleFilter($collection->addStoreFilter($storeId), $storeId);
-            } catch (Mage_Core_Exception_NoSuchEntity) {
+            if (!Mage::helper('blog')->isEnabled($storeId)) {
                 $this->_critical(self::RESOURCE_NOT_FOUND);
             }
+            $collection->addStoreFilter($storeId)->addPublishedFilter($storeId);
         }
 
         $this->_applyCollectionModifiers($collection);
@@ -98,6 +97,19 @@ class Maho_Blog_Model_Api2_Post extends Mage_Api2_Model_Resource
         }
 
         return $post;
+    }
+
+    /**
+     * A visitor of the store view $storeId reads $post when it is active, published and in that store view.
+     * publish_date is a date of the store view, so a post published today shows from 00:00 in the time zone of the store.
+     */
+    private function isVisibleInStore(Maho_Blog_Model_Post $post, int $storeId): bool
+    {
+        $publishDate = $post->getPublishDate();
+        $today = Mage::app()->getLocale()->utcToStore($storeId)->format(Mage_Core_Model_Locale::DATE_FORMAT);
+        return $post->getIsActive()
+            && (empty($publishDate) || $publishDate <= $today)
+            && array_intersect([Mage_Core_Model_App::ADMIN_STORE_ID, $storeId], array_map(intval(...), $post->getStores())) !== [];
     }
 
     private function isAdminUser(): bool

@@ -96,7 +96,12 @@ class Mage_Newsletter_SubscriberController extends Mage_Core_Controller_Front_Ac
             $session = Mage::getSingleton('core/session');
 
             if ($subscriber->getStatus() == $subscriber::STATUS_SUBSCRIBED) {
-                $session->addNotice($this->__('This email address is already confirmed.'));
+                // A wrong code must not show that the subscriber is already confirmed
+                if ($subscriber->matchesCode($code)) {
+                    $session->addNotice($this->__('This email address is already confirmed.'));
+                } else {
+                    $session->addError($this->__('Invalid subscription confirmation code.'));
+                }
             } elseif ($subscriber->getId() && $subscriber->getCode()) {
                 if ($subscriber->confirm($code)) {
                     $subscriber->sendConfirmationSuccessEmail();

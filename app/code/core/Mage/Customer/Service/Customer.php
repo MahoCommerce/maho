@@ -44,50 +44,13 @@ class Mage_Customer_Service_Customer
         return $customer->getId() ? $customer : null;
     }
 
-    public const MAX_PAGE_SIZE = 100;
-
-    public const string XML_PATH_CHANGE_PASSWORD_RATE_LIMIT = 'system/rate_limit/change_password';
-
-    public const int RATE_LIMIT_WINDOW = 3600;
-
-    public const int EMAIL_CHANGE_LINK_HOURS = 24;
-
-<<<<<<< HEAD
-    private const string XML_PATH_CONFIRMATION_LINK_RATE_LIMIT = 'system/rate_limit/confirmation_link';
-=======
-    /**
-     * Return the customer $id for a client that already has a login, such as a token to refresh.
-     *
-     * @throws Mage_Core_Exception_NoSuchEntity
-     * @throws Mage_Core_Exception_Forbidden when the account is not active
-     */
-    public function requireActiveById(int $id): Customer
-    {
-        $customer = $this->getById($id);
-        $this->assertActive($customer);
-        return $customer;
-    }
-
-    /**
-     * Refuse a customer that an admin set to not active. Each login calls this: the password, a magic link,
-     * a social sign-in and a token refresh.
-     *
-     * @throws Mage_Core_Exception_Forbidden
-     */
-    public function assertActive(Customer $customer): void
-    {
-        if (!$customer->getIsActive()) {
-            throw new Mage_Core_Exception_Forbidden(Mage::helper('customer')->__('This account is not active.'));
-        }
-    }
-
     /**
      * Return the store views where $customer can log in, or null when one account serves all websites. When the
      * accounts are per website, the storefront of another website does not know the account.
      *
      * @return list<int>|null
      */
-    public function getAccountStoreIds(Customer $customer): ?array
+    public function getAccountStoreIds(\Mage_Customer_Model_Customer $customer): ?array
     {
         if ($customer->getSharingConfig()->isGlobalScope()) {
             return null;
@@ -103,7 +66,7 @@ class Mage_Customer_Service_Customer
      * Return $storeId when $customer can use that store view. Else return the default store view of the website of
      * $customer, or another active store view of that website. Return null when the website has no active store view.
      */
-    public function getStoreIdFor(Customer $customer, int $storeId): ?int
+    public function getStoreIdFor(\Mage_Customer_Model_Customer $customer, int $storeId): ?int
     {
         $storeIds = $this->getAccountStoreIds($customer);
 
@@ -125,9 +88,9 @@ class Mage_Customer_Service_Customer
             return null;
         }
 
-        $defaultStore = Mage::app()->getStore(reset($storeIds))->getWebsite()?->getDefaultStore();
+        $defaultStore = \Mage::app()->getStore(reset($storeIds))->getWebsite()?->getDefaultStore();
         foreach (array_unique([(int) $defaultStore?->getId(), ...$storeIds]) as $id) {
-            if (in_array($id, $storeIds, true) && Mage::app()->getStore($id)->getIsActive()) {
+            if (in_array($id, $storeIds, true) && \Mage::app()->getStore($id)->getIsActive()) {
                 return $id;
             }
         }
@@ -135,19 +98,15 @@ class Mage_Customer_Service_Customer
         return null;
     }
 
-    /**
-     * Refuse a customer flow (register, log in) on a store that has the customer accounts turned off.
-     * $storeId defaults to the current store. A flow of the staff does not call this.
-     *
-     * @throws Mage_Core_Exception_Forbidden
-     */
-    public function assertAccountsEnabled(?int $storeId = null): void
-    {
-        if (!Mage::getStoreConfigFlag(self::XML_PATH_ACCOUNTS_ENABLED, $storeId)) {
-            throw new Mage_Core_Exception_Forbidden(Mage::helper('customer')->__('Customer accounts are not available in this store.'));
-        }
-    }
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
+    public const MAX_PAGE_SIZE = 100;
+
+    public const string XML_PATH_CHANGE_PASSWORD_RATE_LIMIT = 'system/rate_limit/change_password';
+
+    public const int RATE_LIMIT_WINDOW = 3600;
+
+    public const int EMAIL_CHANGE_LINK_HOURS = 24;
+
+    private const string XML_PATH_CONFIRMATION_LINK_RATE_LIMIT = 'system/rate_limit/confirmation_link';
 
     /**
      * Search customers like the admin customer grid, newest first.

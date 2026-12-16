@@ -23,38 +23,19 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
 
     /**
      * Validate and retrieve user and password from HTTP
-<<<<<<< HEAD
-     * @param array|null $headers
-     * @return array
-=======
      * @param array<string, mixed>|null $headers the server variables to read, $_SERVER when null
      * @return array{string, string}
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
      */
     public function authValidate($headers = null)
     {
-<<<<<<< HEAD
-        if (!is_null($headers)) {
-            $_SERVER = $headers;
-        }
-=======
         $server = $headers ?? $_SERVER;
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
 
         if (isset($server['PHP_AUTH_USER'], $server['PHP_AUTH_PW'])) {
             $credentials = [(string) $server['PHP_AUTH_USER'], (string) $server['PHP_AUTH_PW']];
         } else {
             // IIS Note:: For HTTP Authentication to work with IIS,
             // the PHP directive cgi.rfc2616_headers must be set to 0 (the default value).
-<<<<<<< HEAD
-            $auth = $_SERVER['HTTP_AUTHORIZATION'];
-            [$user, $pass] = explode(':', base64_decode(substr($auth, strpos($auth, ' ') + 1)));
-        } elseif (!empty($_SERVER['Authorization'])) {
-            $auth = $_SERVER['Authorization'];
-            [$user, $pass] = explode(':', base64_decode(substr($auth, strpos($auth, ' ') + 1)));
-=======
             $credentials = $this->parseBasicAuthorization($this->getAuthorizationHeader($server));
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
         }
 
         if ($credentials === null || $credentials[0] === '' || $credentials[1] === '') {

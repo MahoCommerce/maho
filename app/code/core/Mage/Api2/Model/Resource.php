@@ -1026,11 +1026,6 @@ abstract class Mage_Api2_Model_Resource
     }
 
     /**
-<<<<<<< HEAD
-     * Retrieve current store according to request and API user type
-     *
-     * @return Mage_Core_Model_Store
-=======
      * Return the store of the request.
      *
      * An admin gets the store that the store parameter names, or the admin store. A guest or a customer gets the
@@ -1038,7 +1033,6 @@ abstract class Mage_Api2_Model_Resource
      * admin store or an inactive store view, as the storefront does not show them.
      *
      * @throws Mage_Api2_Exception with 400 when the store does not exist or the user cannot read it
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
      */
     protected function _getStore()
     {

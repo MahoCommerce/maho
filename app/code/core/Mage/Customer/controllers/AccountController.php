@@ -1022,6 +1022,12 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             // A collection item has no value IDs, so its save cannot delete the confirmation key
             $customer = Mage::getModel('customer/customer')->load((int) $customerCollection->getFirstItem()->getId());
 
+            // The store of the request must know the account, as for a login with a password
+            if (!$customer->isInStore(Mage::app()->getStore())) {
+                $limiter->hit();
+                throw new Exception($this->__('Invalid or expired login link.'));
+            }
+
             // Validate token
             if (!$customer->validateMagicLinkToken($token) || $customer->isMagicLinkTokenExpired()) {
                 $limiter->hit();

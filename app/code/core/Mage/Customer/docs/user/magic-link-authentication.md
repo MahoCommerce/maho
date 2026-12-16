@@ -68,7 +68,7 @@ Pure passwordless authentication:
 !!! warning
     When you change an existing store to No Password, the passwords of your customers stop working. Each customer logs in with a magic link instead. The store keeps the passwords: when you change back to Require Password, they work again.
 
-The setting has a value for each website, and the website of the store that the customer uses decides. The `customer` grant of the API uses the setting of the website of the store of the request.
+The setting has a value for each website, and the website of the store that the customer uses decides. The `customer` grant of the API and the GraphQL `loginCustomer` mutation use the setting of the website of the store of the request.
 
 ## User Experience
 

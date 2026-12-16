@@ -53,6 +53,7 @@ afterEach(function (): void {
         $cart->delete();
     }
     $this->customer->delete();
+    Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     deletePriceWebsite(CUSTOMER_WEBSITE_CART_CODE);
     customerWebsiteCartSetSharing($this->previousSharing);
 });
@@ -95,23 +96,21 @@ it('refuses to find or create the cart of the customer in a store view of anothe
         ->toThrow(Mage_Core_Exception::class, 'This customer account cannot be used in this store.');
 });
 
-it('merges the guest cart at login into a cart of the website of the customer', function (): void {
-    // The current store view is the default one, in another website than the customer
+it('merges a guest cart of the website of the customer into the cart of the customer', function (): void {
     $this->carts[] = $guestCart = $this->service->create(null, (int) $this->store->getId());
+    Mage::app()->setCurrentStore($this->store);
 
-    $cart = $this->service->mergeAtLogin((string) $guestCart->getData('masked_quote_id'), (int) $this->customer->getId());
-    if ($cart !== null) {
-        $this->carts[] = $cart;
-    }
+    $this->carts[] = $cart = $this->service->merge((string) $guestCart->getData('masked_quote_id'), (int) $this->customer->getId());
 
-    expect($cart)->not->toBeNull()
-        ->and((int) $cart->getStoreId())->toBe((int) $this->store->getId());
+    expect((int) $cart->getStoreId())->toBe((int) $this->store->getId())
+        ->and((int) $cart->getCustomerId())->toBe((int) $this->customer->getId());
 });
 
 it('refuses to merge a guest cart of another website into the cart of the customer', function (): void {
     $this->carts[] = $guestCart = $this->service->create(null, $this->defaultStoreId);
+    Mage::app()->setCurrentStore($this->store);
 
-    expect(fn() => $this->service->merge((string) $guestCart->getData('masked_quote_id'), (int) $this->customer->getId(), (int) $this->store->getId()))
+    expect(fn() => $this->service->merge((string) $guestCart->getData('masked_quote_id'), (int) $this->customer->getId()))
         ->toThrow(Mage_Core_Exception_NoSuchEntity::class, 'Guest cart not found');
 });
 
@@ -136,6 +135,6 @@ it('refuses the order of a cart whose customer cannot use its store', function (
 
     $quote = Mage::getModel('sales/quote')->loadByIdWithoutStore((int) $cart->getId());
 
-    expect(fn() => Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer))
+    expect(fn() => Mage::getService('sales/order')->place($quote))
         ->toThrow(Mage_Core_Exception::class, 'This customer account cannot be used in this store.');
 });

@@ -11,9 +11,10 @@ class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
     #[\Override]
     protected $_moduleName = 'Maho_Blog';
 
-    public function isEnabled(): bool
+    public function isEnabled(?int $storeId = null): bool
     {
-        return $this->isModuleEnabled() && $this->isModuleOutputEnabled();
+        return $this->isModuleEnabled()
+            && !Mage::getStoreConfigFlag('advanced/modules_disable_output/Maho_Blog', $storeId ?? (int) Mage::app()->getStore()->getId());
     }
 
     public function shouldShowInNavigation(): bool

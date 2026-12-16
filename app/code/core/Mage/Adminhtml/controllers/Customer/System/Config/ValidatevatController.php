@@ -19,13 +19,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Customer_System_Config_ValidatevatController extends Mage_Adminhtml_Controller_Action
 {
-<<<<<<< HEAD
-    /**
-     * ACL resource
-     * @see Mage_Adminhtml_Controller_Action::_isAllowed()
-     */
-    public const ADMIN_RESOURCE = 'system/config';
-=======
     // The Store Information group of the General section validates the VAT number of the merchant
     public const string ADMIN_RESOURCE = 'system/config/general';
 
@@ -56,7 +49,6 @@ class Mage_Adminhtml_Customer_System_Config_ValidatevatController extends Mage_A
         $session = Mage::getSingleton('admin/session');
         return array_any($resources, static fn(string $resource): bool => $session->isAllowed($resource));
     }
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
 
     /**
      * Perform customer VAT ID validation with caching

@@ -85,7 +85,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
             // A guest or a customer filters only by a category that the storefront of the store view shows
             $isVisible = $this->getUserType() === Mage_Api2_Model_Auth_User_Admin::USER_TYPE
                 ? (bool) $category->getId()
-                : Mage::getService('catalog/category')->isVisibleInStore($category, (int) $this->_getStore()->getId());
+                : $category->getId() && $category->getIsActive() && $this->isCategoryInStoreTree($category, $this->_getStore());
             if (!$isVisible) {
                 $this->_critical('Category not found.', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
             }
@@ -271,7 +271,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
                 $this->_critical(self::RESOURCE_NOT_FOUND);
             }
             if ($this->getUserType() === Mage_Api2_Model_Auth_User_Admin::USER_TYPE) {
-                if (!$store->isAdmin() && !in_array($store->getWebsiteId(), $product->getWebsiteIds(), true)) {
+                if (!$store->isAdmin() && !in_array((int) $store->getWebsiteId(), array_map(intval(...), $product->getWebsiteIds()), true)) {
                     $this->_critical(self::RESOURCE_NOT_FOUND);
                 }
             } elseif (!$productHelper->isVisibleInStore($product, (int) $store->getId())) {
@@ -299,6 +299,14 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
     protected function _getCategoryById($categoryId)
     {
         return Mage::getModel('catalog/category')->setStoreId($this->_getStore()->getId())->load($categoryId);
+    }
+
+    /**
+     * Check that $category is in the category tree of the root category of $store.
+     */
+    protected function isCategoryInStoreTree(Mage_Catalog_Model_Category $category, Mage_Core_Model_Store $store): bool
+    {
+        return in_array((int) $store->getRootCategoryId(), array_map(intval(...), explode('/', (string) $category->getPath())), true);
     }
 
     /**

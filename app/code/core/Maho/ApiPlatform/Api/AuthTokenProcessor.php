@@ -94,7 +94,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
         $twofaCode = is_scalar($rawTwofaCode) ? trim((string) $rawTwofaCode) : null;
 
         try {
-            $customer = $this->authenticateCustomerAcrossWebsites($email, $password, $twofaCode);
+            $customer = $this->authenticateCustomer($email, $password, $twofaCode);
 
             $token = $this->jwtService->generateCustomerToken($customer);
 
@@ -147,80 +147,43 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-<<<<<<< HEAD
-     * Authenticate a customer in a way that works in single- and multi-website
-     * setups without requiring the client to send X-Store-Code.
-     *
-     * - When customer accounts are GLOBAL: a global account is the same in
-     *   each website, so only the website of the request store is tried, and
-     *   its rules decide.
-     * - When customer accounts are PER-WEBSITE: try the request store's
-     *   resolved website first; on a miss with EMAIL_NOT_CONFIRMED, propagate
-     *   the confirmation error. On any other miss we still try the other
-     *   websites that take a password (the email is unique per website, so
-     *   trying the rest is cheap and covers clients that didn't send
-     *   X-Store-Code).
+     * Authenticate a customer in the website of the store of the request, as the storefront of that website does.
+     * When the accounts are per website, an account of another website is a wrong login.
      *
      * @throws UnauthorizedHttpException for invalid credentials, or when 2FA is
      *         enabled and the twofa_code is missing or wrong (only after the
      *         password itself was proven correct)
-     * @throws HttpException 403 when the matched account isn't confirmed
+     * @throws HttpException 403 when the account isn't confirmed
      * @throws \Mage_Core_Exception_Forbidden when the website of the request
      *         store takes a magic link only
-=======
-     * Check the login with the customer service, in the website of the store of the request, as the storefront of
-     * that website does. A wrong email, password or 2FA code is a 401 with an error code.
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
      */
-    private function authenticateCustomerAcrossWebsites(#[\SensitiveParameter]
+    private function authenticateCustomer(#[\SensitiveParameter]
         string $email, #[\SensitiveParameter]
         string $password, #[\SensitiveParameter]
         ?string $twofaCode = null): \Mage_Customer_Model_Customer
     {
-        $customerService = \Mage::getService('customer/customer');
-        $primaryWebsiteId = (int) \Mage::app()->getStore()->getWebsiteId();
+        $websiteId = (int) \Mage::app()->getStore()->getWebsiteId();
         // Before the password: the answer must not tell whether the password is right
-        $customerService->assertPasswordAccepted($primaryWebsiteId);
-        $websiteIds = [$primaryWebsiteId];
-        if (!\Mage::getSingleton('customer/config_share')->isGlobalScope()) {
-            foreach (\Mage::app()->getWebsites() as $website) {
-                $wid = (int) $website->getId();
-                // That website refuses every password, so it would only replace the 401 of a wrong password
-                if ($wid !== $primaryWebsiteId && !$customerService->isPasswordless($wid)) {
-                    $websiteIds[] = $wid;
-                }
+        \Mage::getService('customer/customer')->assertPasswordAccepted($websiteId);
+
+        $customer = \Mage::getModel('customer/customer')->setWebsiteId($websiteId);
+        try {
+            $customer->authenticate($email, $password, $twofaCode);
+            return $customer;
+        } catch (\Mage_Core_Exception $e) {
+            if ($e->getCode() === \Mage_Customer_Model_Customer::EXCEPTION_EMAIL_NOT_CONFIRMED) {
+                throw new HttpException(403, 'This account is not confirmed. Please check your email for the confirmation link.');
+            }
+            if ($e->getCode() === \Mage_Customer_Model_Customer::EXCEPTION_2FA_INVALID) {
+                // The password was correct, so the miss is purely the second factor;
+                // disclosing that is standard (mfa_required) and lets the client prompt for a code.
+                throw $twofaCode === null || $twofaCode === ''
+                    ? new UnauthorizedHttpException('Bearer', 'Two-factor authentication code is required', null, 0, ['X-Api-Error-Code' => 'twofa_required'])
+                    : new UnauthorizedHttpException('Bearer', 'Two-factor authentication code is invalid', null, 0, ['X-Api-Error-Code' => 'twofa_invalid']);
             }
         }
 
-<<<<<<< HEAD
-        $confirmation = null;
-        foreach ($websiteIds as $websiteId) {
-            $customer = \Mage::getModel('customer/customer')->setWebsiteId($websiteId);
-            try {
-                $customer->authenticate($email, $password, $twofaCode);
-                return $customer;
-            } catch (\Mage_Core_Exception $e) {
-                if ($e->getCode() === \Mage_Customer_Model_Customer::EXCEPTION_EMAIL_NOT_CONFIRMED) {
-                    // Save and keep trying, another website may have a confirmed account.
-                    $confirmation ??= $e;
-                } elseif ($e->getCode() === \Mage_Customer_Model_Customer::EXCEPTION_2FA_INVALID) {
-                    // The password was correct on this website, so the miss is
-                    // purely the second factor; disclosing that is standard
-                    // (mfa_required) and lets the client prompt for a code.
-                    throw $twofaCode === null || $twofaCode === ''
-                        ? new UnauthorizedHttpException('Bearer', 'Two-factor authentication code is required', null, 0, ['X-Api-Error-Code' => 'twofa_required'])
-                        : new UnauthorizedHttpException('Bearer', 'Two-factor authentication code is invalid', null, 0, ['X-Api-Error-Code' => 'twofa_invalid']);
-                }
-            }
-        }
-
-        if ($confirmation !== null) {
-            throw new HttpException(403, 'This account is not confirmed. Please check your email for the confirmation link.');
-        }
         throw new UnauthorizedHttpException('Bearer', 'Invalid email or password', null, 0, ['X-Api-Error-Code' => 'invalid_credentials']);
-=======
-        return $service->authenticate($email, $password, (int) \Mage::app()->getStore()->getWebsiteId(), $twofaCode);
->>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
     }
 
     private function handleClientCredentialsGrant(array $data): AuthToken
