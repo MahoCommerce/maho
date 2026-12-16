@@ -115,14 +115,26 @@ class Mage_Customer_Service_Customer
     public function getStoreIdFor(Customer $customer, int $storeId): ?int
     {
         $storeIds = $this->getAccountStoreIds($customer);
-        if ($storeIds === null || in_array($storeId, $storeIds, true)) {
+
+        return $storeIds === null ? $storeId : $this->getStoreIdIn($storeIds, $storeId);
+    }
+
+    /**
+     * Return $storeId when $storeIds holds it. Else return the default store view of the website of $storeIds, or
+     * another active store view of $storeIds. Return null when no store view of $storeIds is active.
+     *
+     * @param array<int> $storeIds the store views of one website, as getAccountStoreIds() returns them
+     */
+    public function getStoreIdIn(array $storeIds, int $storeId): ?int
+    {
+        if (in_array($storeId, $storeIds, true)) {
             return $storeId;
         }
         if ($storeIds === []) {
             return null;
         }
 
-        $defaultStore = Mage::app()->getWebsite((int) $customer->getWebsiteId())?->getDefaultStore();
+        $defaultStore = Mage::app()->getStore(reset($storeIds))->getWebsite()?->getDefaultStore();
         foreach (array_unique([(int) $defaultStore?->getId(), ...$storeIds]) as $id) {
             if (in_array($id, $storeIds, true) && Mage::app()->getStore($id)->getIsActive()) {
                 return $id;

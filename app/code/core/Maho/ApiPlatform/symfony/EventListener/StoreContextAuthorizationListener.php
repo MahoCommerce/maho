@@ -89,8 +89,8 @@ class StoreContextAuthorizationListener
     {
         /** @var \Mage_Customer_Service_Customer $service */
         $service = \Mage::getService('customer/customer');
-        $customer = $service->findById((int) $user->getCustomerId());
-        $storeId = $customer === null ? null : $service->getStoreIdFor($customer, StoreContext::getStoreId());
+        // CustomerUserProvider filled the store views of the account, so the customer needs no second load
+        $storeId = $service->getStoreIdIn($user->getAllowedStoreIds() ?? [], StoreContext::getStoreId());
         if ($storeId !== null) {
             StoreContext::setStore($storeId);
         }
