@@ -256,11 +256,12 @@ class OAuth2Authenticator extends AbstractAuthenticator
             throw new CustomUserMessageAuthenticationException('Customer account is inactive or not found');
         }
 
+        // The store views come from the account, not from the token: see CustomerUserProvider
         return new ApiUser(
             identifier: (string) $payload->sub,
             roles: $base->getRoles(),
             customerId: $customerId,
-            allowedStoreIds: $allowedStoreIds,
+            allowedStoreIds: $base->getAllowedStoreIds(),
         );
     }
 

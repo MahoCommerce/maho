@@ -13,7 +13,15 @@ class Maho_Blog_Model_Api2_Post extends Mage_Api2_Model_Resource
 {
     protected function _retrieve(): array
     {
-        $post = $this->_loadPostById($this->getRequest()->getParam('id'));
+        if ($this->isAdminUser()) {
+            return $this->_loadPostById((int) $this->getRequest()->getParam('id'))->getData();
+        }
+
+        try {
+            $post = Mage::getService('blog/post')->getVisibleById((int) $this->getRequest()->getParam('id'), (int) $this->_getStore()->getId());
+        } catch (Mage_Core_Exception_NoSuchEntity) {
+            $this->_critical(self::RESOURCE_NOT_FOUND);
+        }
         return $post->getData();
     }
 
@@ -22,6 +30,16 @@ class Maho_Blog_Model_Api2_Post extends Mage_Api2_Model_Resource
         /** @var Maho_Blog_Model_Resource_Post_Collection $collection */
         $collection = Mage::getResourceModel('blog/post_collection');
         $collection->addAttributeToSelect('*');
+
+        // A guest or a customer reads only the posts that the storefront of the store view shows
+        if (!$this->isAdminUser()) {
+            $storeId = (int) $this->_getStore()->getId();
+            try {
+                Mage::getService('blog/post')->addVisibleFilter($collection->addStoreFilter($storeId), $storeId);
+            } catch (Mage_Core_Exception_NoSuchEntity) {
+                $this->_critical(self::RESOURCE_NOT_FOUND);
+            }
+        }
 
         $this->_applyCollectionModifiers($collection);
 
@@ -49,7 +67,7 @@ class Maho_Blog_Model_Api2_Post extends Mage_Api2_Model_Resource
 
     protected function _update(array $data): void
     {
-        $post = $this->_loadPostById($this->getRequest()->getParam('id'));
+        $post = $this->_loadPostById((int) $this->getRequest()->getParam('id'));
 
         try {
             $post->addData($data);
@@ -61,7 +79,7 @@ class Maho_Blog_Model_Api2_Post extends Mage_Api2_Model_Resource
 
     protected function _delete(): void
     {
-        $post = $this->_loadPostById($this->getRequest()->getParam('id'));
+        $post = $this->_loadPostById((int) $this->getRequest()->getParam('id'));
 
         try {
             $post->delete();
@@ -80,6 +98,11 @@ class Maho_Blog_Model_Api2_Post extends Mage_Api2_Model_Resource
         }
 
         return $post;
+    }
+
+    private function isAdminUser(): bool
+    {
+        return $this->getUserType() === Mage_Api2_Model_Auth_User_Admin::USER_TYPE;
     }
 
     #[\Override]

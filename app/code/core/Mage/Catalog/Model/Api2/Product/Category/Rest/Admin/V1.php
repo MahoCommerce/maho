@@ -31,7 +31,7 @@ class Mage_Catalog_Model_Api2_Product_Category_Rest_Admin_V1 extends Mage_Catalo
         }
 
         $product = $this->_getProduct();
-        $category = $this->_getCategoryById($data['category_id']);
+        $category = $this->_getCategoryById((int) $data['category_id']);
 
         $categoryIds = $product->getCategoryIds();
         if (!is_array($categoryIds)) {
@@ -71,7 +71,7 @@ class Mage_Catalog_Model_Api2_Product_Category_Rest_Admin_V1 extends Mage_Catalo
     protected function _delete()
     {
         $product = $this->_getProduct();
-        $category = $this->_getCategoryById($this->getRequest()->getParam('category_id'));
+        $category = $this->_getCategoryById((int) $this->getRequest()->getParam('category_id'));
 
         $categoryIds = $product->getCategoryIds();
         $categoryToBeDeletedId = array_search($category->getId(), $categoryIds);

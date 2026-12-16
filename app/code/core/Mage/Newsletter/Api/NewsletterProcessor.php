@@ -84,6 +84,7 @@ final class NewsletterProcessor extends \Maho\ApiPlatform\Processor
         $storeId = $data->storeId
             ?? (isset($context['args']['input']['storeId']) ? (int) $context['args']['input']['storeId'] : null);
         if ($storeId !== null) {
+<<<<<<< HEAD
             if (!isset(\Mage::app()->getStores()[$storeId])) {
                 throw new UnprocessableEntityHttpException("Unknown store ID: {$storeId}");
             }
@@ -96,6 +97,18 @@ final class NewsletterProcessor extends \Maho\ApiPlatform\Processor
             StoreContext::setStore($storeId);
         } else {
             StoreContext::ensureStore();
+=======
+            $store = \Mage::app()->getStores()[$storeId] ?? null;
+            $user = $this->security?->getUser();
+            $user = $user instanceof ApiUser ? $user : null;
+            $isBackend = $user !== null && ($user->isAdmin() || $user->isApiUser());
+            // A guest or a customer gets the answer of an unknown store for a store view that is not active
+            if ($store === null || (!$store->getIsActive() && !$isBackend)) {
+                throw new \Mage_Core_Exception("Unknown store ID: {$storeId}");
+            }
+            // The listeners of the request check ?store= and X-Store-Code only, not a store ID in the body
+            $this->assertRequestedStoreAllowed($storeId, $user);
+>>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
         }
 
         // IP-level cap first: the per-email bucket alone is trivially bypassed

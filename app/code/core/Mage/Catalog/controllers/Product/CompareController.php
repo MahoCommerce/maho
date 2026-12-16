@@ -38,13 +38,18 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
     #[Maho\Config\Route('/catalog/product_compare', name: 'catalog.product.compare.index', methods: ['GET'])]
     public function indexAction(): void
     {
+<<<<<<< HEAD
         $items = $this->getRequest()->getParam('items');
 
         if ($beforeUrl = $this->getRequest()->getParam(self::PARAM_NAME_URL_ENCODED)) {
+=======
+        if (is_string($beforeUrl = $this->getRequest()->getParam(self::PARAM_NAME_URL_ENCODED)) && $beforeUrl) {
+>>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
             Mage::getSingleton('catalog/session')
                 ->setBeforeCompareUrl(Mage::helper('core')->urlDecodeAndEscape($beforeUrl));
         }
 
+<<<<<<< HEAD
         if ($items) {
             $items = explode(',', $items);
             $list = Mage::getSingleton('catalog/product_compare_list');
@@ -53,6 +58,8 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
             return;
         }
 
+=======
+>>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
         $this->loadLayout();
         $this->renderLayout();
     }

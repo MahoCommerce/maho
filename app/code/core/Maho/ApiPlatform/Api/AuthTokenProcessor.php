@@ -147,6 +147,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
+<<<<<<< HEAD
      * Authenticate a customer in a way that works in single- and multi-website
      * setups without requiring the client to send X-Store-Code.
      *
@@ -166,6 +167,10 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
      * @throws HttpException 403 when the matched account isn't confirmed
      * @throws \Mage_Core_Exception_Forbidden when the website of the request
      *         store takes a magic link only
+=======
+     * Check the login with the customer service, in the website of the store of the request, as the storefront of
+     * that website does. A wrong email, password or 2FA code is a 401 with an error code.
+>>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
      */
     private function authenticateCustomerAcrossWebsites(#[\SensitiveParameter]
         string $email, #[\SensitiveParameter]
@@ -187,6 +192,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             }
         }
 
+<<<<<<< HEAD
         $confirmation = null;
         foreach ($websiteIds as $websiteId) {
             $customer = \Mage::getModel('customer/customer')->setWebsiteId($websiteId);
@@ -212,6 +218,9 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             throw new HttpException(403, 'This account is not confirmed. Please check your email for the confirmation link.');
         }
         throw new UnauthorizedHttpException('Bearer', 'Invalid email or password', null, 0, ['X-Api-Error-Code' => 'invalid_credentials']);
+=======
+        return $service->authenticate($email, $password, (int) \Mage::app()->getStore()->getWebsiteId(), $twofaCode);
+>>>>>>> efbd565f (Fixed REST guests and customers reading products, categories and blog posts that the storefront does not show (#2153))
     }
 
     private function handleClientCredentialsGrant(array $data): AuthToken

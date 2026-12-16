@@ -25,11 +25,11 @@ use Symfony\Component\HttpKernel\KernelEvents;
  * HttpCacheListener already downgrades those responses to `private` for exactly
  * that reason, which would make every priced read uncacheable by a CDN.
  *
- * Priority 109 sits below StoreContextListener (110), since the set of allowed
- * currencies is per store, and above AdminBridgeListener (105) and
- * IdempotencyListener (100).
+ * Priority 5 runs after StoreContextAuthorizationListener (6): a caller that may
+ * not use the store gets the answer of an unknown store, never the currencies of
+ * that store.
  */
-#[AsEventListener(event: KernelEvents::REQUEST, priority: 109)]
+#[AsEventListener(event: KernelEvents::REQUEST, priority: 5)]
 class CurrencyContextListener
 {
     public const HEADER = 'X-Currency-Code';
