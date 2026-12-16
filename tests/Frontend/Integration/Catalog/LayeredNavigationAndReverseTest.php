@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+
 uses(Tests\MahoFrontendTestCase::class);
 
 /**
@@ -114,7 +116,7 @@ describe('AND filtering', function () {
         $this->attribute->setFilterOperation('and');
         $this->layer = lnarLayer($this->productIds);
         $this->filter = lnarFilter($this->layer, $this->attribute);
-        $this->resource->applyAndFilterToCollection($this->filter, $this->values);
+        $this->resource->applyAndFilterToCollection($this->layer->getProductCollection(), $this->attribute, $this->values);
     });
 
     test('a product must own every selected value', function () {
@@ -130,8 +132,7 @@ describe('AND filtering', function () {
 
     test('sixty-five selected values stay inside the join limit', function () {
         $layer = lnarLayer($this->productIds);
-        $filter = lnarFilter($layer, $this->attribute);
-        $this->resource->applyAndFilterToCollection($filter, range(1, 65));
+        $this->resource->applyAndFilterToCollection($layer->getProductCollection(), $this->attribute, range(1, 65));
 
         expect($layer->getProductCollection()->getAllIds())->toBe([]);
     });
@@ -166,7 +167,7 @@ describe('excluding filtering', function () {
         $this->attribute->setFilterReverse(true);
         $this->layer = lnarLayer($this->productIds);
         $this->filter = lnarFilter($this->layer, $this->attribute);
-        $this->resource->applyReverseFilterToCollection($this->filter, [$this->values[0]]);
+        $this->resource->applyReverseFilterToCollection($this->layer->getProductCollection(), $this->attribute, [$this->values[0]]);
     });
 
     test('a product with the excluded value is removed', function () {
@@ -177,5 +178,28 @@ describe('excluding filtering', function () {
         $counts = $this->resource->getCount($this->filter);
 
         expect($counts[$this->values[0]] ?? 0)->toBe(0);
+    });
+});
+
+describe('apply()', function () {
+    test('an AND filter keeps only the product that owns every value', function () {
+        $this->attribute->setFilterOperation('and');
+        $layer = lnarLayer($this->productIds);
+        $request = new Mage_Core_Controller_Request_Http(
+            SymfonyRequest::create('/?connectivity[]=' . $this->values[0] . '&connectivity[]=' . $this->values[1]),
+        );
+        lnarFilter($layer, $this->attribute)->apply($request, null);
+
+        expect(array_map(intval(...), $layer->getProductCollection()->getAllIds()))->toBe([$this->both])
+            ->and($layer->getState()->getFilters())->toHaveCount(2);
+    });
+
+    test('an excluding filter removes the products that have the value', function () {
+        $this->attribute->setFilterReverse(true);
+        $layer = lnarLayer($this->productIds);
+        $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/?connectivity=' . $this->values[0]));
+        lnarFilter($layer, $this->attribute)->apply($request, null);
+
+        expect(array_map(intval(...), $layer->getProductCollection()->getAllIds()))->toBe([$this->neither]);
     });
 });

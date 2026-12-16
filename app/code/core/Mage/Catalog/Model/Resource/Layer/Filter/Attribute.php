@@ -78,17 +78,18 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
      * selected value, so the outer query has a fixed number of joins.
      *
      * @param list<int|string> $values
-     * @return $this
+     * @return string the alias of the join, or an empty string when there is no value
      */
-    public function applyAndFilterToCollection(Mage_Catalog_Model_Layer_Filter_Attribute $filter, array $values): static
-    {
-        $collection = $filter->getLayer()->getProductCollection();
+    public function applyAndFilterToCollection(
+        Mage_Catalog_Model_Resource_Product_Collection $collection,
+        Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
+        array $values,
+    ): string {
         $values = array_unique($values);
         if ($values === []) {
-            return $this;
+            return '';
         }
 
-        $attribute  = $filter->getAttributeModel();
         $connection = $this->_getReadAdapter();
         $tableAlias = $attribute->getAttributeCode() . '_idx_and';
 
@@ -105,21 +106,21 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
             "{$tableAlias}.entity_id = e.entity_id",
             [],
         );
-        $filter->addAppliedAlias($tableAlias);
 
-        return $this;
+        return $tableAlias;
     }
 
     /**
      * Apply an excluding attribute filter to the product collection.
      *
      * @param list<int|string> $values
-     * @return $this
+     * @return string the alias of the join
      */
-    public function applyReverseFilterToCollection(Mage_Catalog_Model_Layer_Filter_Attribute $filter, array $values): static
-    {
-        $collection = $filter->getLayer()->getProductCollection();
-        $attribute  = $filter->getAttributeModel();
+    public function applyReverseFilterToCollection(
+        Mage_Catalog_Model_Resource_Product_Collection $collection,
+        Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
+        array $values,
+    ): string {
         $connection = $this->_getReadAdapter();
         $tableAlias = $attribute->getAttributeCode() . '_idx';
 
@@ -137,9 +138,8 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
                 [],
             )
             ->where("{$tableAlias}.entity_id IS NULL");
-        $filter->addAppliedAlias($tableAlias);
 
-        return $this;
+        return $tableAlias;
     }
 
     /**
@@ -172,7 +172,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
 
         $connection = $this->_getReadAdapter();
         $attribute  = $filter->getAttributeModel();
-        $tableAlias = $attribute->getAttributeCode() . '_count_idx';
+        $tableAlias = $attribute->getAttributeCode() . '_count_value';
 
         $conditions = [
             "{$tableAlias}.entity_id = e.entity_id",

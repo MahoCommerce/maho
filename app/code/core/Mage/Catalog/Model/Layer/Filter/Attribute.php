@@ -148,7 +148,14 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
 
         $this->_appliedValues = array_keys($applied);
         if ($this->getOperation() === 'and') {
-            $this->_getResource()->applyAndFilterToCollection($this, $this->_appliedValues);
+            $alias = $this->_getResource()->applyAndFilterToCollection(
+                $this->getLayer()->getProductCollection(),
+                $this->getAttributeModel(),
+                $this->_appliedValues,
+            );
+            if ($alias !== '') {
+                $this->addAppliedAlias($alias);
+            }
         } else {
             $this->_getResource()->applyFilterToCollection($this, $this->_appliedValues);
         }
@@ -176,7 +183,11 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
         }
 
         $this->_appliedValues = array_keys($applied);
-        $this->_getResource()->applyReverseFilterToCollection($this, $this->_appliedValues);
+        $this->addAppliedAlias($this->_getResource()->applyReverseFilterToCollection(
+            $this->getLayer()->getProductCollection(),
+            $this->getAttributeModel(),
+            $this->_appliedValues,
+        ));
         foreach ($applied as $value => $text) {
             $this->getLayer()->getState()->addFilter($this->_createItem($text, $value));
         }
@@ -406,18 +417,14 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
         }
 
         $collator = null;
-        if ($sort === 'name' && class_exists(\Collator::class)) {
+        if ($sort === 'name') {
             $collator = new \Collator(Mage::app()->getLocale()->getLocaleCode());
-            if (defined('\Collator::NUMERIC_COLLATION')) {
-                $collator->setAttribute(\Collator::NUMERIC_COLLATION, \Collator::ON);
-            }
+            $collator->setAttribute(\Collator::NUMERIC_COLLATION, \Collator::ON);
         }
 
         usort($data, static function (array $a, array $b) use ($sort, $collator): int {
             if ($sort === 'name') {
-                $result = $collator instanceof \Collator
-                    ? (int) $collator->compare($a['label'], $b['label'])
-                    : strnatcasecmp($a['label'], $b['label']);
+                $result = (int) $collator?->compare($a['label'], $b['label']);
             } else {
                 $result = $b['count'] <=> $a['count'];
             }

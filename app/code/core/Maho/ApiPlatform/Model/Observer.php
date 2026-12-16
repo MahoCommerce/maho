@@ -207,6 +207,7 @@ class Maho_ApiPlatform_Model_Observer
     #[Maho\Config\Observer('catalog_product_attribute_update_after')]
     #[Maho\Config\Observer('catalog_product_website_update')]
     #[Maho\Config\Observer('catalog_product_category_update')]
+    #[Maho\Config\Observer('catalog_entity_attribute_save_after')]
     public function invalidateProductMassUpdateCache(\Maho\Event\Observer $_observer): void
     {
         $this->cleanApiCache(['API_PRODUCTS']);

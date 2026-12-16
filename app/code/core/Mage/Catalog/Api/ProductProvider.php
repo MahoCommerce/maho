@@ -382,58 +382,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         $keyData = array_filter($filters, fn(mixed $v): bool => $v !== '' && $v !== null);
         ksort($keyData);
         $scope = StoreContext::getStoreId() . '_' . $this->getCustomerGroupId() . '_' . $this->resolveCurrencyCode();
-        $settings = json_encode($this->attributeFilterSettings($filters)) ?: '';
-        return 'api_products_' . md5(\Mage::helper('core')->jsonEncode($keyData) . '_' . $scope . '_' . $settings);
-    }
-
-    /**
-     * The filter mode of every attribute that the request filters on.
-     *
-     * The key must change when a merchant changes Filter Logic or Exclude
-     * Selected Values, or a cached listing would ignore the new setting.
-     *
-     * @param array<string, mixed> $filters
-     * @return array<string, string>
-     */
-    private function attributeFilterSettings(array $filters): array
-    {
-        $codes = [];
-        foreach ($filters as $key => $value) {
-            if (is_string($key) && str_starts_with($key, 'attr_')) {
-                $codes[] = substr($key, 5);
-            }
-        }
-
-        $raw = $filters['attributeFilters'] ?? null;
-        if (is_string($raw) && $raw !== '') {
-            try {
-                $raw = \Mage::helper('core')->jsonDecode($raw);
-            } catch (\JsonException) {
-                $raw = null;
-            }
-        }
-        if (is_array($raw)) {
-            foreach (array_keys($raw) as $code) {
-                if (is_string($code)) {
-                    $codes[] = $code;
-                }
-            }
-        }
-
-        $settings = [];
-        foreach (array_unique($codes) as $code) {
-            if (!preg_match('/^[a-z][a-z0-9_]*$/', $code)) {
-                continue;
-            }
-            $attribute = \Mage::getSingleton('eav/config')->getAttribute(\Mage_Catalog_Model_Product::ENTITY, $code);
-            if ($attribute->getId()) {
-                $settings[$code] = ($attribute->getFilterOperation() === 'and' ? 'and' : 'or')
-                    . '_' . ((bool) $attribute->getFilterReverse() ? '1' : '0');
-            }
-        }
-        ksort($settings);
-
-        return $settings;
+        return 'api_products_' . md5(\Mage::helper('core')->jsonEncode($keyData) . '_' . $scope);
     }
 
     /**
@@ -633,10 +582,13 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             }
 
             $input = $attribute->getFrontendInput();
-            $operation = $attribute->getFilterOperation() === 'and' ? 'and' : 'or';
-            $reverse = (bool) $attribute->getFilterReverse();
+            // The layered navigation index holds only enabled products and filterable attributes,
+            // so a backend list and an attribute outside the index keep the plain filter.
+            $layered = !$backend
+                && ($attribute->getFilterReverse() || $attribute->getFilterOperation() === 'and')
+                && ($attribute->getIsFilterable() > 0 || $attribute->getIsFilterableInSearch() > 0 || $attribute->getIsVisibleInAdvancedSearch() > 0);
 
-            if ($input === 'multiselect' || ($input === 'select' && ($reverse || $operation === 'and'))) {
+            if ($input === 'multiselect' || ($input === 'select' && $layered)) {
                 $optionIds = $this->parseAttributeFilterOptionIds($value);
                 foreach ($optionIds as $optionId) {
                     $this->assertOptionId($attribute, $optionId);
@@ -645,7 +597,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                     continue;
                 }
 
-                if ($reverse || $operation === 'and') {
+                if ($layered) {
                     $this->applyLayeredFilterToCollection($collection, $attribute, $optionIds);
                 } else {
                     $conditions = array_map(fn(string $optionId): array => ['finset' => $optionId], $optionIds);
@@ -823,29 +775,11 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             return;
         }
 
-        $layer = new class ($collection) extends \Mage_Catalog_Model_Layer {
-            public function __construct(
-                private \Mage_Catalog_Model_Resource_Product_Collection $productCollection,
-            ) {
-                parent::__construct();
-            }
-
-            #[\Override]
-            public function getProductCollection(): \Mage_Catalog_Model_Resource_Product_Collection
-            {
-                return $this->productCollection;
-            }
-        };
-
-        $filter = \Mage::getModel('catalog/layer_filter_attribute');
-        $filter->setLayer($layer);
-        $filter->setAttributeModel($attribute);
         $resource = \Mage::getResourceModel('catalog/layer_filter_attribute');
-
         if ($attribute->getFilterReverse()) {
-            $resource->applyReverseFilterToCollection($filter, $optionIds);
+            $resource->applyReverseFilterToCollection($collection, $attribute, $optionIds);
         } else {
-            $resource->applyAndFilterToCollection($filter, $optionIds);
+            $resource->applyAndFilterToCollection($collection, $attribute, $optionIds);
         }
     }
 

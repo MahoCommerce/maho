@@ -73,6 +73,14 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
                 $this->setIsHtmlAllowedOnFront(1);
             }
         }
+        if (!$this->getIsFilterableMultiple() && $this->isValueChanged('is_filterable_multiple')) {
+            if (!$this->isValueChanged('filter_operation')) {
+                $this->setData('filter_operation', 'or');
+            }
+            if (!$this->isValueChanged('filter_display')) {
+                $this->setData('filter_display', 'list');
+            }
+        }
         return parent::_beforeSave();
     }
 
@@ -83,7 +91,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
          * Fix saving attribute in admin
          */
         Mage::getSingleton('eav/config')->clear();
-        Mage::app()->cleanCache(['API_LAYERED_FILTERS']);
 
         return parent::_afterSave();
     }
@@ -249,14 +256,14 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
             }
         }
 
-        if ($this->getData('filter_operation') === 'and' && !$this->getIsFilterableMultiple()) {
+        if ($this->getData('filter_operation') === 'and' && !$this->getIsFilterableMultiple() && $this->isValueChanged('filter_operation')) {
             $errors->addError('filter_operation', $helper->__('Logical AND requires Allow Multiple Selections in Layered Navigation.'));
         }
-        if ($this->getData('filter_display') === 'checkbox' && !$this->getIsFilterableMultiple()) {
+        if ($this->getData('filter_display') === 'checkbox' && !$this->getIsFilterableMultiple() && $this->isValueChanged('filter_display')) {
             $errors->addError('filter_display', $helper->__('Checkboxes require Allow Multiple Selections in Layered Navigation.'));
         }
         if ($this->getData('filter_reverse') && $this->getData('filter_operation') === 'and') {
-            $errors->addError('filter_reverse', $helper->__('Exclude Selected Values cannot be combined with Logical AND.'));
+            $errors->addError('filter_reverse', $helper->__('You cannot use Exclude Selected Values with Logical AND.'));
         }
 
         $position = $this->getData('position');

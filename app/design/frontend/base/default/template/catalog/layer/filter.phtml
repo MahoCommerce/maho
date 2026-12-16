@@ -15,9 +15,6 @@
 <?php endif ?>
 <ol>
 <?php foreach ($this->getItems() as $_item): ?>
-    <?php if ($_item->getIsSelected()) {
-        continue;
-    } ?>
     <li>
         <?php if ($_item->getCount() > 0): ?>
             <a href="<?= $this->escapeUrl($_item->getUrl()) ?>"<?php if ($addNofollow): ?> rel="nofollow"<?php endif ?>>

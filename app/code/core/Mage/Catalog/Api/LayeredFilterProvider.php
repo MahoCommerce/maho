@@ -25,8 +25,6 @@ use Maho\ApiPlatform\Service\StoreContext;
  */
 final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
 {
-    public const string CACHE_TAG = 'API_LAYERED_FILTERS';
-
     /**
      * @return TraversablePaginator<LayeredFilter>
      */
@@ -65,7 +63,7 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
             \Mage::app()->getCache()->save(
                 \Mage::helper('core')->jsonEncode($cacheData),
                 $cacheKey,
-                [self::CACHE_TAG, 'API_PRODUCTS'],
+                ['API_LAYERED_FILTERS', 'API_PRODUCTS'],
                 \Maho_ApiPlatform_Model_Observer::getCacheTtl(),
             );
         }

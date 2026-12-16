@@ -93,5 +93,21 @@ it('refuses excluding and AND together', function (): void {
         ->setFilterOperation('and');
 
     expect(layerFilterMessages($attribute))
-        ->toContain('Exclude Selected Values cannot be combined with Logical AND.');
+        ->toContain('You cannot use Exclude Selected Values with Logical AND.');
+});
+
+it('resets Filter Logic and Filter Display when only the multiple selection flag turns off', function (): void {
+    $attribute = layerFilterAttributeNew('pest_layer_Reset');
+    $attribute->save();
+
+    $loaded = Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId());
+    $loaded->setIsFilterableMultiple(0);
+
+    expect(layerFilterMessages($loaded))->toBe([]);
+
+    $loaded->save();
+    $reloaded = Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId());
+
+    expect($reloaded->getFilterOperation())->toBe('or')
+        ->and($reloaded->getFilterDisplay())->toBe('list');
 });

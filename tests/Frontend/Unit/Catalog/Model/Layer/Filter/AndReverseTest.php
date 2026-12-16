@@ -26,32 +26,6 @@ function layerFilterAttributeStub(array $data = []): Mage_Catalog_Model_Resource
         {
             return 'connectivity';
         }
-
-        public function getFilterOperation(): ?string
-        {
-            return $this->getData('filter_operation');
-        }
-
-        public function getFilterReverse(): ?bool
-        {
-            $value = $this->getData('filter_reverse');
-            return $value === null ? null : (bool) $value;
-        }
-
-        public function getFilterSort(): ?string
-        {
-            return $this->getData('filter_sort');
-        }
-
-        public function getFilterDisplay(): ?string
-        {
-            return $this->getData('filter_display');
-        }
-
-        public function getIsFilterableMultiple(): int
-        {
-            return (int) $this->getData('is_filterable_multiple');
-        }
     };
 }
 
@@ -102,7 +76,6 @@ describe('value sorting', function () {
             ['label' => 'Gamma', 'value' => '3', 'count' => 5, 'position' => 2],
         ];
         $this->sort = new ReflectionMethod(Mage_Catalog_Model_Layer_Filter_Attribute::class, '_sortItems');
-        $this->sort->setAccessible(true);
     });
 
     test('position keeps the option order', function () {
@@ -120,10 +93,6 @@ describe('value sorting', function () {
     });
 
     test('name sorts with the store collation', function () {
-        if (!class_exists(\Collator::class)) {
-            $this->markTestSkipped('The intl extension is not available.');
-        }
-
         Mage::app()->getLocale()->setLocaleCode('zh_CN');
         $filter = layerFilterWith(['filter_sort' => 'name']);
         $items = [
@@ -224,11 +193,6 @@ describe('checkbox budget', function () {
             public function getLayer(): Mage_Catalog_Model_Layer
             {
                 return $this->layer;
-            }
-
-            public function getAppliedValues(): array
-            {
-                return ['1'];
             }
 
             public function getItems(): array

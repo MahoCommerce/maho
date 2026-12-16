@@ -151,19 +151,9 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
         return $params;
     }
 
-    public function isMultipleSelect(): bool
-    {
-        return $this->_filter->isMultipleSelect();
-    }
-
     public function isReverse(): bool
     {
         return $this->_filter instanceof Mage_Catalog_Model_Layer_Filter_Abstract && $this->_filter->isReverse();
-    }
-
-    public function getDisplayMode(): string
-    {
-        return $this->_filter->getDisplayMode();
     }
 
     public function getLayer(): Mage_Catalog_Model_Layer
@@ -174,14 +164,6 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
         }
 
         return $layer;
-    }
-
-    /**
-     * @return list<int|string>
-     */
-    public function getAppliedValues(): array
-    {
-        return $this->_filter->getAppliedValues();
     }
 
     public function getAttributeModel(): ?Mage_Eav_Model_Entity_Attribute

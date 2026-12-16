@@ -171,7 +171,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             'name' => 'filter_reverse',
             'label' => Mage::helper('catalog')->__('Exclude Selected Values'),
             'title' => Mage::helper('catalog')->__('Exclude Selected Values'),
-            'note' => Mage::helper('catalog')->__('Selected values are excluded from the results. The storefront marks them as "not".'),
+            'note' => Mage::helper('catalog')->__('The results do not show products that have a selected value. The storefront marks them as "not".'),
             'values' => $yesnoSource,
         ]);
 
