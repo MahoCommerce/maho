@@ -84,13 +84,17 @@ final class NewsletterProcessor extends \Maho\ApiPlatform\Processor
         $storeId = $data->storeId
             ?? (isset($context['args']['input']['storeId']) ? (int) $context['args']['input']['storeId'] : null);
         if ($storeId !== null) {
-            if (!isset(\Mage::app()->getStores()[$storeId])) {
+            $store = \Mage::app()->getStores()[$storeId] ?? null;
+            $user = $this->security?->getUser();
+            $user = $user instanceof ApiUser ? $user : null;
+            $isBackend = $user !== null && ($user->isAdmin() || $user->isApiUser());
+            // A guest or a customer gets the answer of an unknown store for a store view that is not active
+            if ($store === null || (!$store->getIsActive() && !$isBackend)) {
                 throw new UnprocessableEntityHttpException("Unknown store ID: {$storeId}");
             }
             // A body-level storeId must respect the token's store allowlist; the
             // request-level listeners only check ?store= / X-Store-Code.
-            $user = $this->security?->getUser();
-            if ($user instanceof ApiUser && !$user->canAccessStore($storeId)) {
+            if ($user !== null && !$user->canAccessStore($storeId)) {
                 throw new AccessDeniedHttpException("Token is not authorized for store: {$storeId}");
             }
             StoreContext::setStore($storeId);
@@ -193,7 +197,7 @@ final class NewsletterProcessor extends \Maho\ApiPlatform\Processor
             return $dto;
         }
 
-        $subscriber->setCheckCode($subscriber->getCode());
+        // The customer owns the address, so no check code: a subscriber without a code matches no code
         $subscriber->unsubscribe();
 
         $dto = NewsletterSubscription::fromModel($subscriber);

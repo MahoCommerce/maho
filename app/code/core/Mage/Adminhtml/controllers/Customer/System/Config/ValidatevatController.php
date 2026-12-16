@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2025-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -19,11 +19,36 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Customer_System_Config_ValidatevatController extends Mage_Adminhtml_Controller_Action
 {
+    // The Store Information group of the General section validates the VAT number of the merchant
+    public const string ADMIN_RESOURCE = 'system/config/general';
+
     /**
-     * ACL resource
-     * @see Mage_Adminhtml_Controller_Action::_isAllowed()
+     * The order actions whose address forms show the Validate VAT Number button.
      */
-    public const ADMIN_RESOURCE = 'system/config';
+    protected const array ORDER_RESOURCES = [
+        'sales/order/actions/create',
+        'sales/order/actions/reorder',
+        'sales/order/actions/edit',
+    ];
+
+    /**
+     * Allow each action only to a role that can open a page that calls it.
+     *
+     * validate serves the General section, the order address forms and the address tab of a customer.
+     * validateAdvanced serves the Validate VAT Number button of the order address forms.
+     */
+    #[\Override]
+    protected function _isAllowed(): bool
+    {
+        $resources = match (strtolower((string) $this->getRequest()->getActionName())) {
+            'validate' => [static::ADMIN_RESOURCE, 'customer/manage', ...self::ORDER_RESOURCES],
+            'validateadvanced' => self::ORDER_RESOURCES,
+            default => [static::ADMIN_RESOURCE],
+        };
+
+        $session = Mage::getSingleton('admin/session');
+        return array_any($resources, static fn(string $resource): bool => $session->isAllowed($resource));
+    }
 
     /**
      * Perform customer VAT ID validation with caching

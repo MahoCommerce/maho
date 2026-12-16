@@ -40,6 +40,9 @@ class Mage_Sales_Service_Order
         if (!$quote->getId() || !$quote->getIsActive()) {
             throw new \Mage_Core_Exception('Cart is not active or does not exist');
         }
+        if ($quote->getCustomerId() && $quote->getCustomer()->getId()) {
+            \Mage::getService('checkout/cart')->assertCustomerInStore($quote->getCustomer(), (int) $quote->getStoreId());
+        }
 
         // Validate quote has items
         if ($quote->getItemsCount() == 0) {

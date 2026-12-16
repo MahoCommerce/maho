@@ -44,6 +44,60 @@ class Mage_Customer_Service_Customer
         return $customer->getId() ? $customer : null;
     }
 
+    /**
+     * Return the store views where $customer can log in, or null when one account serves all websites. When the
+     * accounts are per website, the storefront of another website does not know the account.
+     *
+     * @return list<int>|null
+     */
+    public function getAccountStoreIds(\Mage_Customer_Model_Customer $customer): ?array
+    {
+        if ($customer->getSharingConfig()->isGlobalScope()) {
+            return null;
+        }
+
+        // A customer of the admin website (0) gets the admin store view, which is not a store of the storefront
+        $storeIds = array_map(intval(...), $customer->getSharedStoreIds());
+
+        return array_values(array_filter($storeIds, static fn(int $id): bool => $id > 0));
+    }
+
+    /**
+     * Return $storeId when $customer can use that store view. Else return the default store view of the website of
+     * $customer, or another active store view of that website. Return null when the website has no active store view.
+     */
+    public function getStoreIdFor(\Mage_Customer_Model_Customer $customer, int $storeId): ?int
+    {
+        $storeIds = $this->getAccountStoreIds($customer);
+
+        return $storeIds === null ? $storeId : $this->getStoreIdIn($storeIds, $storeId);
+    }
+
+    /**
+     * Return $storeId when $storeIds holds it. Else return the default store view of the website of $storeIds, or
+     * another active store view of $storeIds. Return null when no store view of $storeIds is active.
+     *
+     * @param array<int> $storeIds the store views of one website, as getAccountStoreIds() returns them
+     */
+    public function getStoreIdIn(array $storeIds, int $storeId): ?int
+    {
+        if (in_array($storeId, $storeIds, true)) {
+            return $storeId;
+        }
+        if ($storeIds === []) {
+            return null;
+        }
+
+        $defaultStore = \Mage::app()->getStore(reset($storeIds))->getWebsite()?->getDefaultStore();
+        foreach (array_unique([(int) $defaultStore?->getId(), ...$storeIds]) as $id) {
+            if (in_array($id, $storeIds, true) && \Mage::app()->getStore($id)->getIsActive()) {
+                return $id;
+            }
+        }
+
+        return null;
+    }
+
     public const MAX_PAGE_SIZE = 100;
 
     public const string XML_PATH_CHANGE_PASSWORD_RATE_LIMIT = 'system/rate_limit/change_password';

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -75,12 +75,19 @@ abstract class Mage_Catalog_Model_Api2_Product_Category_Rest extends Mage_Catalo
     }
 
     /**
-     * Get assigned categories ids
+     * Return the IDs of the categories of the product that the storefront of the store view shows
      *
-     * @return array
+     * @return list<int>
      */
     protected function _getCategoryIds()
     {
-        return $this->_getProduct()->getCategoryCollection()->addIsActiveFilter()->getAllIds();
+        $store = $this->_getStore();
+        $ids = [];
+        foreach ($this->_getProduct()->getCategoryCollection()->setStoreId($store->getId())->addIsActiveFilter() as $category) {
+            if ($this->isCategoryInStoreTree($category, $store)) {
+                $ids[] = (int) $category->getId();
+            }
+        }
+        return $ids;
     }
 }

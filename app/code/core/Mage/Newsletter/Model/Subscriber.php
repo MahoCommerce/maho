@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Newsletter
@@ -339,11 +339,11 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Unsubscribes loaded subscription
+     * Unsubscribes loaded subscription. When the check code is set, it must match the code of the subscriber.
      */
     public function unsubscribe()
     {
-        if ($this->hasCheckCode() && $this->getCode() != $this->getCheckCode()) {
+        if ($this->hasCheckCode() && !$this->matchesCode((string) $this->getCheckCode())) {
             Mage::throwException(Mage::helper('newsletter')->__('Invalid subscription confirmation code.'));
         }
 
@@ -440,16 +440,25 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
      * @param string $code
      * @return bool
      */
-    public function confirm($code)
+    public function confirm(#[\SensitiveParameter] $code)
     {
-        if ($this->getCode() == $code) {
-            $this->setStatus(self::STATUS_SUBSCRIBED)
-                ->setIsStatusChanged(true)
-                ->save();
-            return true;
+        if (!$this->matchesCode((string) $code)) {
+            return false;
         }
 
-        return false;
+        $this->setStatus(self::STATUS_SUBSCRIBED)
+            ->setIsStatusChanged(true)
+            ->save();
+        return true;
+    }
+
+    /**
+     * Return whether $code is the confirmation code of the subscriber. A subscriber with no code matches no code.
+     */
+    public function matchesCode(#[\SensitiveParameter] string $code): bool
+    {
+        $storedCode = (string) $this->getCode();
+        return $storedCode !== '' && hash_equals($storedCode, $code);
     }
 
     /**

@@ -274,17 +274,12 @@ class OAuthController
      */
     private function readBasicAuth(Request $request): array
     {
-        $header = (string) $request->headers->get('Authorization', '');
-        if (!str_starts_with($header, 'Basic ')) {
+        $credentials = Mage::helper('core/http')->parseBasicAuthorization((string) $request->headers->get('Authorization', ''));
+        if ($credentials === null) {
             return [];
         }
 
-        $decoded = base64_decode(substr($header, 6), true);
-        if ($decoded === false || !str_contains($decoded, ':')) {
-            return [];
-        }
-
-        [$clientId, $secret] = explode(':', $decoded, 2);
+        [$clientId, $secret] = $credentials;
 
         return ['client_id' => urldecode($clientId), 'client_secret' => urldecode($secret)];
     }

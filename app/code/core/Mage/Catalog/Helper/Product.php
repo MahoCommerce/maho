@@ -165,6 +165,15 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     }
 
     /**
+     * Check that the storefront of the store view $storeId shows $product: canShow() and the website of the store view.
+     */
+    public function isVisibleInStore(Mage_Catalog_Model_Product $product, int $storeId): bool
+    {
+        return $this->canShow($product)
+            && in_array((int) Mage::app()->getStore($storeId)->getWebsiteId(), array_map(intval(...), $product->getWebsiteIds()), true);
+    }
+
+    /**
      * Retrieve product rewrite sufix for store
      *
      * @param int $storeId
