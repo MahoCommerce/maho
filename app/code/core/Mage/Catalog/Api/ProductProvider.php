@@ -585,8 +585,9 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             // The layered navigation index holds only enabled products and filterable attributes,
             // so a backend list and an attribute outside the index keep the plain filter.
             $layered = !$backend
+                && $attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute
                 && ($attribute->getFilterReverse() || $attribute->getFilterOperation() === 'and')
-                && ($attribute->getIsFilterable() > 0 || $attribute->getIsFilterableInSearch() > 0 || $attribute->getIsVisibleInAdvancedSearch() > 0);
+                && $attribute->isIndexable();
 
             if ($input === 'multiselect' || ($input === 'select' && $layered)) {
                 $optionIds = $this->parseAttributeFilterOptionIds($value);
@@ -768,13 +769,9 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      */
     private function applyLayeredFilterToCollection(
         \Mage_Catalog_Model_Resource_Product_Collection $collection,
-        \Mage_Eav_Model_Entity_Attribute_Abstract $attribute,
+        \Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
         array $optionIds,
     ): void {
-        if (!$attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute) {
-            return;
-        }
-
         $resource = \Mage::getResourceModel('catalog/layer_filter_attribute');
         if ($attribute->getFilterReverse()) {
             $resource->applyReverseFilterToCollection($collection, $attribute, $optionIds);

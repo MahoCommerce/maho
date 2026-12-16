@@ -78,16 +78,15 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
      * selected value, so the outer query has a fixed number of joins.
      *
      * @param list<int|string> $values
-     * @return string the alias of the join, or an empty string when there is no value
      */
     public function applyAndFilterToCollection(
         Mage_Catalog_Model_Resource_Product_Collection $collection,
         Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
         array $values,
-    ): string {
+    ): void {
         $values = array_unique($values);
         if ($values === []) {
-            return '';
+            return;
         }
 
         $connection = $this->_getReadAdapter();
@@ -106,21 +105,18 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
             "{$tableAlias}.entity_id = e.entity_id",
             [],
         );
-
-        return $tableAlias;
     }
 
     /**
      * Apply an excluding attribute filter to the product collection.
      *
      * @param list<int|string> $values
-     * @return string the alias of the join
      */
     public function applyReverseFilterToCollection(
         Mage_Catalog_Model_Resource_Product_Collection $collection,
         Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
         array $values,
-    ): string {
+    ): void {
         $connection = $this->_getReadAdapter();
         $tableAlias = $attribute->getAttributeCode() . '_idx';
 
@@ -138,8 +134,6 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
                 [],
             )
             ->where("{$tableAlias}.entity_id IS NULL");
-
-        return $tableAlias;
     }
 
     /**

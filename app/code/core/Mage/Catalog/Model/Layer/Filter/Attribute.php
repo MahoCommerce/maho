@@ -148,14 +148,11 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
 
         $this->_appliedValues = array_keys($applied);
         if ($this->getOperation() === 'and') {
-            $alias = $this->_getResource()->applyAndFilterToCollection(
+            $this->_getResource()->applyAndFilterToCollection(
                 $this->getLayer()->getProductCollection(),
                 $this->getAttributeModel(),
                 $this->_appliedValues,
             );
-            if ($alias !== '') {
-                $this->addAppliedAlias($alias);
-            }
         } else {
             $this->_getResource()->applyFilterToCollection($this, $this->_appliedValues);
         }
@@ -183,11 +180,11 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
         }
 
         $this->_appliedValues = array_keys($applied);
-        $this->addAppliedAlias($this->_getResource()->applyReverseFilterToCollection(
+        $this->_getResource()->applyReverseFilterToCollection(
             $this->getLayer()->getProductCollection(),
             $this->getAttributeModel(),
             $this->_appliedValues,
-        ));
+        );
         foreach ($applied as $value => $text) {
             $this->getLayer()->getState()->addFilter($this->_createItem($text, $value));
         }
