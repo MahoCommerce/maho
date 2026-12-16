@@ -132,7 +132,7 @@ class Mage_Newsletter_Service_Subscriber
 
     /**
      * Confirm the subscriber $id with the $code of the confirmation email, and send the success email.
-     * When the subscriber is already subscribed, return it unchanged: getIsStatusChanged() is false.
+     * When the subscriber is already subscribed and $code is right, return it unchanged: getIsStatusChanged() is false.
      *
      * @throws Mage_Core_Exception_NoSuchEntity when the subscriber does not exist or has no code
      * @throws Mage_Core_Exception when $code is wrong
@@ -142,6 +142,10 @@ class Mage_Newsletter_Service_Subscriber
         $helper = Mage::helper('newsletter');
         $subscriber = Mage::getModel('newsletter/subscriber')->load($id);
         if ($subscriber->isSubscribed()) {
+            // A wrong code must not show that the subscriber is already confirmed
+            if (!$subscriber->matchesCode($code)) {
+                throw new Mage_Core_Exception($helper->__('Invalid subscription confirmation code.'));
+            }
             return $subscriber;
         }
         if (!$subscriber->getId() || !$subscriber->getCode()) {
@@ -164,7 +168,7 @@ class Mage_Newsletter_Service_Subscriber
     public function unsubscribe(int $id, #[\SensitiveParameter] ?string $code = null): Subscriber
     {
         $subscriber = Mage::getModel('newsletter/subscriber')->load($id);
-        if ($code !== null && (!$subscriber->getId() || !hash_equals((string) $subscriber->getCode(), $code))) {
+        if ($code !== null && (!$subscriber->getId() || !$subscriber->matchesCode($code))) {
             throw new Mage_Core_Exception(Mage::helper('newsletter')->__('Invalid subscription confirmation code.'));
         }
         if (!$subscriber->getId()) {
