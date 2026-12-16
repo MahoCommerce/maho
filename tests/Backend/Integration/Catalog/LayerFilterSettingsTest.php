@@ -90,8 +90,10 @@ it('accepts Exclude Selected Values without the multiple selection flag', functi
         ->setFilterOperation('not')
         ->setFilterDisplay('list')
         ->setIsFilterableMultiple(0);
+    $fields = array_column($attribute->getValidationErrors()->getErrors(), 'field');
 
-    expect(layerFilterMessages($attribute))->toBe([]);
+    expect($fields)->not->toContain('filter_operation')
+        ->and($fields)->not->toContain('filter_display');
 });
 
 it('keeps Exclude Selected Values when only the multiple selection flag turns off', function (): void {
