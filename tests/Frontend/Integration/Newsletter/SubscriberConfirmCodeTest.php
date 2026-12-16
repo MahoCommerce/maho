@@ -84,9 +84,9 @@ afterEach(function () {
 });
 
 it('confirms the subscriber with the stored code', function () {
-    $subscriber = confirmCodeSubscriber('nlconfirmtest00000000000000000001', Mage_Newsletter_Model_Subscriber::STATUS_NOT_ACTIVE);
+    $subscriber = confirmCodeSubscriber('nlconfirmtest0000000000000000001', Mage_Newsletter_Model_Subscriber::STATUS_NOT_ACTIVE);
 
-    $messages = confirmCodeOpenLink($subscriber, 'nlconfirmtest00000000000000000001');
+    $messages = confirmCodeOpenLink($subscriber, 'nlconfirmtest0000000000000000001');
 
     expect($messages['success'])->toBe([Mage::helper('newsletter')->__('Your subscription has been confirmed.')])
         ->and(confirmCodeStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);

@@ -284,7 +284,7 @@ it('does not list for a guest a category of another root category', function ():
         ->setName('Pest Other Root')
         ->setPath((string) Mage_Catalog_Model_Category::TREE_ROOT_ID)
         ->setIsActive(1)
-        ->assignAttributeSet(null)
+        ->setAttributeSetId(Mage::getModel('catalog/category')->getDefaultAttributeSetId())
         ->save();
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
@@ -294,7 +294,7 @@ it('does not list for a guest a category of another root category', function ():
             ->setName('Pest Other Root Child')
             ->setPath($root->getPath())
             ->setIsActive(1)
-            ->assignAttributeSet(null)
+            ->setAttributeSetId(Mage::getModel('catalog/category')->getDefaultAttributeSetId())
             ->save();
         $adapter->insert($resource->getTableName('catalog/category_product'), [
             'category_id' => (int) $child->getId(),
