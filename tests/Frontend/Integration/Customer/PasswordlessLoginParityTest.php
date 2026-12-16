@@ -184,6 +184,9 @@ afterEach(function () {
 });
 
 describe('magic link', function () {
+    // The test of the link of another website creates this website
+    afterEach(fn() => deletePriceWebsite('passwordless_parity'));
+
     it('logs in the customer of the link on the storefront and on the customer grant', function () {
         [$webCustomer] = passwordlessParityCustomer();
         [$apiCustomer] = passwordlessParityCustomer();
