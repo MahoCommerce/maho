@@ -1474,7 +1474,7 @@
     .swatch-link {
         width: auto !important;
         height: 2.25rem !important;
-        @apply relative box-border inline-flex min-w-9 items-center justify-center overflow-hidden rounded-field border border-line bg-base-100 px-2.5 text-13 font-medium no-underline transition-all duration-150;
+        @apply relative box-border inline-flex min-w-9 items-center justify-center gap-1 overflow-hidden rounded-field border border-line bg-base-100 px-2.5 text-13 font-medium no-underline transition-all duration-150;
 
         .swatch-label {
             width: auto !important;
@@ -1509,7 +1509,12 @@
     .swatch-link:has(img) {
         width: 2.25rem !important;
         height: 2.25rem !important;
-        @apply min-w-0 rounded-full p-0;
+        @apply min-w-0 overflow-visible rounded-full p-0;
+
+        /* The image is the circle, so the product count sits on its corner as a badge */
+        .count {
+            @apply absolute -top-1.5 -right-1.5 min-w-4 rounded-full border border-line bg-base-100 px-1 text-center text-xs leading-4 font-semibold text-base-content/70;
+        }
 
         .swatch-label {
             width: 100% !important;
