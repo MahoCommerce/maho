@@ -12,6 +12,7 @@ namespace Maho\ApiPlatform\EventListener;
 
 use Mage_Core_Model_App_Area;
 use Mage_Core_Model_Store_Exception;
+use Maho\ApiPlatform\Http\RequestPath;
 use Maho\ApiPlatform\Security\AdminSessionAuthenticator;
 use Maho\ApiPlatform\Service\StoreContext;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -36,7 +37,7 @@ class AdminBridgeListener
         }
 
         $request = $event->getRequest();
-        if (!str_contains($request->getPathInfo(), '/api/admin/')) {
+        if (!str_contains(RequestPath::of($request), '/api/admin/')) {
             return;
         }
 
