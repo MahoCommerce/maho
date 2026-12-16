@@ -85,7 +85,6 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
             // Convert to Email Builder changes an HTML template to a builder template. No action changes it back.
             $fieldset->addField('template_type', 'hidden', [
                 'name'      => 'template_type',
-                'value'     => $type === Mage_Core_Model_Template::TYPE_BUILDER ? $type : Mage_Core_Model_Template::TYPE_HTML,
             ]);
         }
 
@@ -147,6 +146,10 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
         if ($formData) {
             $form->setValues($formData);
         }
+
+        $form->getElement('template_type')?->setValue(
+            $type === Mage_Core_Model_Template::TYPE_BUILDER ? $type : Mage_Core_Model_Template::TYPE_HTML,
+        );
 
         $this->setForm($form);
 
