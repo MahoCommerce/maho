@@ -308,3 +308,28 @@ it('does not list for a guest a category of another root category', function ():
         $root->delete();
     }
 });
+
+it('lists for a guest the root category of the store view', function (): void {
+    $store = Mage::app()->getDefaultStoreView();
+    $productId = requestedStoreShownProductId();
+    $rootId = (int) $store->getRootCategoryId();
+    $resource = Mage::getSingleton('core/resource');
+    $adapter = $resource->getConnection('core_write');
+    $table = $resource->getTableName('catalog/category_product');
+    $link = ['category_id = ?' => $rootId, 'product_id = ?' => $productId];
+    $inserted = !$adapter->fetchOne($adapter->select()->from($table, ['category_id'])
+        ->where('category_id = ?', $rootId)->where('product_id = ?', $productId));
+    if ($inserted) {
+        $adapter->insert($table, ['category_id' => $rootId, 'product_id' => $productId, 'position' => 0]);
+    }
+    try {
+        $guest = requestedStoreResource(new Mage_Catalog_Model_Api2_Product_Category_Rest_Guest_V1(), 'guest', ['store' => $store->getCode()]);
+        requestedStoreCall($guest, '_setProduct', Mage::getModel('catalog/product')->load($productId));
+
+        expect(requestedStoreCall($guest, '_getCategoryIds'))->toContain($rootId);
+    } finally {
+        if ($inserted) {
+            $adapter->delete($table, $link);
+        }
+    }
+});
