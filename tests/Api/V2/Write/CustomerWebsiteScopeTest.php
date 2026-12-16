@@ -241,6 +241,17 @@ describe('Customer token of another website', function (): void {
             ->and($login['json']['error'] ?? null)->toBe('invalid_credentials');
     });
 
+    it('checks a login without a store in the website of the default store view only', function (): void {
+        $login = apiPost('/api/rest/v2/auth/token', [
+            'grant_type' => 'customer',
+            'email' => $GLOBALS['_cws_customer_email'],
+            'password' => CUSTOMER_SCOPE_PASSWORD,
+        ]);
+
+        expect($login['status'])->toBe(401)
+            ->and($login['json']['error'] ?? null)->toBe('invalid_credentials');
+    });
+
     it('accepts a login to the website of the account', function (): void {
         $login = apiPost('/api/rest/v2/auth/token', [
             'grant_type' => 'customer',
@@ -256,13 +267,12 @@ describe('Customer token of another website', function (): void {
         customerScopeTrackCart($guest);
         expect($guest['status'])->toBe(201);
 
-        // No store in the login request: the default store view is in the other website
         $login = apiPost('/api/rest/v2/auth/token', [
             'grant_type' => 'customer',
             'email' => $GLOBALS['_cws_customer_email'],
             'password' => CUSTOMER_SCOPE_PASSWORD,
             'maskedId' => $guest['json']['maskedId'],
-        ]);
+        ], null, ['X-Store-Code' => CUSTOMER_SCOPE_STORE_CODE]);
 
         expect($login['status'])->toBeIn([200, 201])
             ->and($login['json']['cartId'] ?? null)->not->toBeNull();

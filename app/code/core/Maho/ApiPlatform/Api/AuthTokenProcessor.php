@@ -155,8 +155,8 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Check the login with the customer service, in the website of the request first and then in the others, so that
-     * a client does not need to send X-Store-Code. A wrong email, password or 2FA code is a 401 with an error code.
+     * Check the login with the customer service, in the website of the store of the request, as the storefront of
+     * that website does. A wrong email, password or 2FA code is a 401 with an error code.
      */
     private function authenticateCustomer(
         #[\SensitiveParameter]
@@ -169,12 +169,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
         /** @var \Mage_Customer_Service_Authentication $service */
         $service = \Mage::getService('customer/authentication');
 
-        $websiteId = (int) \Mage::app()->getStore()->getWebsiteId();
-
-        // A client that names its store logs in to that website only, as the storefront of that website does
-        return StoreContext::getExplicitStoreId() === null
-            ? $service->authenticateInAnyWebsite($email, $password, $websiteId, $twofaCode)
-            : $service->authenticate($email, $password, $websiteId, $twofaCode);
+        return $service->authenticate($email, $password, (int) \Mage::app()->getStore()->getWebsiteId(), $twofaCode);
     }
 
     /**
