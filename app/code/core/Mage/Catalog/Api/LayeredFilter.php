@@ -15,7 +15,6 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
-use Maho\ApiPlatform\Metadata\EnumSource;
 
 /**
  * One value of a layered filter.
@@ -66,7 +65,7 @@ class LayeredFilter extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Whether several options can be selected at once. Read operation to know whether they combine with OR or AND.')]
     public bool $multiple = false;
 
-    #[ApiProperty(description: 'How several selected options combine: or, and', extraProperties: [EnumSource::KEY => ['or', 'and']])]
+    #[ApiProperty(description: 'How several selected options combine: or, and')]
     public string $operation = 'or';
 
     #[ApiProperty(description: 'Whether the selected options are excluded from the result')]
