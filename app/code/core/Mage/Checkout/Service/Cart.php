@@ -1597,7 +1597,8 @@ class Mage_Checkout_Service_Cart
      * that their prices stay.
      *
      * @throws \Mage_Core_Exception_Input when $guestMaskedId is empty
-     * @throws \Mage_Core_Exception_NoSuchEntity when the guest cart does not exist or is the cart of another customer
+     * @throws \Mage_Core_Exception_NoSuchEntity when the guest cart does not exist, is the cart of another customer, or is
+     *                                          in another website than $storeId
      */
     public function merge(string $guestMaskedId, int $customerId, ?int $storeId = null): \Mage_Sales_Model_Quote
     {
@@ -1627,6 +1628,10 @@ class Mage_Checkout_Service_Cart
         }
 
         $storeId = $storeId ?: (int) $guestCart->getStoreId() ?: (int) \Mage::app()->getStore()->getId();
+        // The storefront of one website does not know the products and the prices of a cart of another website
+        if (\Mage::app()->getStore((int) $guestCart->getStoreId())->getWebsiteId() !== \Mage::app()->getStore($storeId)->getWebsiteId()) {
+            throw new \Mage_Core_Exception_NoSuchEntity('Guest cart not found');
+        }
         $customerCart = \Mage::app()->withStore($storeId, function () use ($guestCart, $customerId, $storeId): \Mage_Sales_Model_Quote {
             $customerCart = $this->getForCustomer($customerId, $storeId);
             $customerCart->merge($guestCart);

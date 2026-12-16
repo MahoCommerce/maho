@@ -108,6 +108,13 @@ it('merges the guest cart at login into a cart of the website of the customer', 
         ->and((int) $cart->getStoreId())->toBe((int) $this->store->getId());
 });
 
+it('refuses to merge a guest cart of another website into the cart of the customer', function (): void {
+    $this->carts[] = $guestCart = $this->service->create(null, $this->defaultStoreId);
+
+    expect(fn() => $this->service->merge((string) $guestCart->getData('masked_quote_id'), (int) $this->customer->getId(), (int) $this->store->getId()))
+        ->toThrow(Mage_Core_Exception_NoSuchEntity::class, 'Guest cart not found');
+});
+
 it('gives the default store view of the website of the customer for a store view of another website', function (): void {
     $service = Mage::getService('customer/customer');
 
