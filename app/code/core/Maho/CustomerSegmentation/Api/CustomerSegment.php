@@ -150,7 +150,7 @@ class CustomerSegment extends \Maho\ApiPlatform\Resource
     public bool $isActive = true;
 
     /** @var list<int> */
-    #[ApiProperty(description: 'The websites whose customers the segment can hold', example: [1], extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::websites'])]
+    #[ApiProperty(description: 'The websites whose customers the segment can hold', example: [1], extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::websites'])]
     #[Map]
     public array $websiteIds = [];
 

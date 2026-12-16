@@ -168,7 +168,7 @@ class GiftCard extends CrudResource
      *
      * @var int[]|null
      */
-    #[ApiProperty(extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::websites'])]
+    #[ApiProperty(extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::websites'])]
     public ?array $websiteIds = null;
 
     /**
