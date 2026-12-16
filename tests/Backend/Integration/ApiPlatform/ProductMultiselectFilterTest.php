@@ -335,6 +335,8 @@ it('filters a filterable varchar multiselect on the stored value, because the in
         'label' => 'API Test Material Varchar',
         'source' => 'eav/entity_attribute_source_table',
         'global' => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
+        'visible' => true,
+        'required' => false,
         'user_defined' => true,
         'filterable' => true,
         'option' => ['values' => ['Linen', 'Hemp']],

@@ -104,7 +104,7 @@ describe('exclude note', function () {
         $item = Mage::getModel('catalog/layer_filter_item')
             ->setValue('1')
             ->setLabel('Bluetooth')
-            ->setCount(1);
+            ->setCount(0);
 
         $block = new class ($item, $excluding) extends Mage_Catalog_Block_Layer_Filter_Attribute {
             public function __construct(private Mage_Catalog_Model_Layer_Filter_Item $item, private bool $excluding)
