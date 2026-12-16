@@ -356,7 +356,7 @@ final class Mage
     /**
      * Add observer to events object
      *
-     * @param callable $callback
+     * @param array{object|class-string, string} $callback
      * @param array<string, mixed> $data
      * @param class-string|'' $observerClass
      * @throws Mage_Core_Exception

@@ -144,9 +144,8 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
     }
 
     /**
-     * @template T of Option[]
-     * @param T $countryOptions
-     * @return array{0: array{label: string, value: Option[]}, 1: array{label: string, value: Option[]}}|T
+     * @param Option[] $countryOptions
+     * @return array{0: array{label: string, value: Option[]}, 1: array{label: string, value: Option[]}}|Option[]
      */
     private function sortCountryOptions(array $countryOptions): array
     {
