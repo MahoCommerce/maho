@@ -28,11 +28,10 @@ function customerWebsiteCartSetSharing(int $scope): void
 beforeEach(function (): void {
     $this->previousSharing = (int) Mage::getStoreConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE);
     createPriceWebsite(CUSTOMER_WEBSITE_CART_CODE, 95);
+    // The configuration in memory has no node for a store that the test created, as after a store save in the admin
+    Mage::getConfig()->reinit();
+    Mage::app()->reinitStores();
     $this->store = Mage::app()->getStore(CUSTOMER_WEBSITE_CART_CODE);
-    // The configuration in memory has no node for a store that the test created, so the store has no currency
-    foreach (['currency/options/default', 'currency/options/allow'] as $path) {
-        $this->store->setConfig($path, (string) Mage::app()->getDefaultStoreView()->getConfig($path));
-    }
     customerWebsiteCartSetSharing(Mage_Customer_Model_Config_Share::SHARE_WEBSITE);
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 
