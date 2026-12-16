@@ -12,11 +12,7 @@ namespace Maho\ApiPlatform\EventListener;
 
 use Mage_Core_Model_App_Area;
 use Mage_Core_Model_Store_Exception;
-<<<<<<< HEAD
-=======
-use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Http\RequestPath;
->>>>>>> 4ada028c (Fixed API protocols that the admin turned off still answering a percent-encoded path (#2158))
 use Maho\ApiPlatform\Security\AdminSessionAuthenticator;
 use Maho\ApiPlatform\Service\StoreContext;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;

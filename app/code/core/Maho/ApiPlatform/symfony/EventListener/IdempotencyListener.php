@@ -10,11 +10,7 @@ declare(strict_types=1);
 
 namespace Maho\ApiPlatform\EventListener;
 
-<<<<<<< HEAD
-=======
-use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Http\RequestPath;
->>>>>>> 4ada028c (Fixed API protocols that the admin turned off still answering a percent-encoded path (#2158))
 use Maho\ApiPlatform\Security\ApiUser;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Request;
