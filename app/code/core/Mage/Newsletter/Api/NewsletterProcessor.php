@@ -42,12 +42,16 @@ final class NewsletterProcessor extends \Maho\ApiPlatform\Processor
         $input = $context['args']['input'] ?? [];
         $storeId = $data->storeId ?? (isset($input['storeId']) ? (int) $input['storeId'] : null);
         if ($storeId !== null) {
-            if (!isset(\Mage::app()->getStores()[$storeId])) {
+            $store = \Mage::app()->getStores()[$storeId] ?? null;
+            $user = $this->security?->getUser();
+            $user = $user instanceof ApiUser ? $user : null;
+            $isBackend = $user !== null && ($user->isAdmin() || $user->isApiUser());
+            // A guest or a customer gets the answer of an unknown store for a store view that is not active
+            if ($store === null || (!$store->getIsActive() && !$isBackend)) {
                 throw new \Mage_Core_Exception("Unknown store ID: {$storeId}");
             }
             // The listeners of the request check ?store= and X-Store-Code only, not a store ID in the body
-            $user = $this->security?->getUser();
-            $this->assertRequestedStoreAllowed($storeId, $user instanceof ApiUser ? $user : null);
+            $this->assertRequestedStoreAllowed($storeId, $user);
         }
         $storeId = StoreContext::ensureStore($storeId);
 

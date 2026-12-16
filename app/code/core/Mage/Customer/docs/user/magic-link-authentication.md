@@ -11,7 +11,7 @@ Magic Link (passwordless) authentication allows customers to log in using a secu
 The Magic Link feature offers two authentication modes:
 
 - **Require Password (Hybrid)**: Traditional password authentication with an optional magic link login
-- **No Password (Passwordless)**: Pure passwordless authentication where customers never set or use passwords
+- **No Password (Passwordless)**: Pure passwordless authentication where customers never set or use passwords, and the store accepts no password
 
 ## Key Features
 
@@ -34,7 +34,7 @@ Navigate to **System → Configuration → Customers → Customer Configuration 
 | **Token Expiration** | How long login links remain valid (minutes) | 10 |
 | **Email Template** | Template used for magic link emails | `customer_magic_link_email_template` |
 | **Email Identity** | Sender identity for magic link emails | General Contact |
-| **Registration Password Requirement** | Authentication mode (see below) | No Password |
+| **Password Requirement** | Authentication mode (see below) | No Password |
 
 ### Authentication Modes
 
@@ -54,12 +54,19 @@ Pure passwordless authentication:
 - Login form only shows email field - no password field
 - Registration form hides password fields
 - Account edit form hides password management, and the store refuses a new password
+- The store refuses a login with a password, on the storefront and in the API, also for an account that has a password from before
+- The **Forgot Your Password?** link is not shown, and the store sends no password reset email. A reset link that the store sent before does not work
 - New accounts are created with auto-generated secure passwords
 - Users receive the confirmation email to complete registration
 - Recommended for maximum simplicity and security
 
 !!! tip
     When you enable Magic Link, **No Password mode is the default**. This provides the best user experience for new deployments. You can switch to Hybrid mode if you need backward compatibility.
+
+!!! warning
+    When you change an existing store to No Password, the passwords of your customers stop working. Each customer logs in with a magic link instead. The store keeps the passwords: when you change back to Require Password, they work again.
+
+The setting has a value for each website, and the website of the store that the customer uses decides. The `customer` grant of the API uses the setting of the website of the store of the request.
 
 ## User Experience
 

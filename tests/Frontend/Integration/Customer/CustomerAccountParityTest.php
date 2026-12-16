@@ -385,7 +385,7 @@ describe('login', function () {
             ->and($api['status'])->toBe(401);
     });
 
-    it('finds the account of another website on GraphQL, as the token endpoint does', function () {
+    it('does not find the account of another website on GraphQL, as the token endpoint does not', function () {
         $customer = customerParityCustomer();
         $customer->setWebsiteId((int) Mage::app()->getStore('fashion')->getWebsiteId())->save();
         $store = Mage::app()->getStore();
@@ -400,8 +400,7 @@ describe('login', function () {
             $store->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, $shareScope);
         }
 
-        expect($api['status'])->toBe(200)
-            ->and($api['result']->id)->toBe((int) $customer->getId());
+        expect($api['status'])->toBe(401);
     });
 });
 

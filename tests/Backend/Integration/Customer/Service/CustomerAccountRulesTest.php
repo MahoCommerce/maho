@@ -198,8 +198,6 @@ it('refuses the password login and the token refresh of a customer that is not a
 
     expect(fn() => $this->auth->authenticate((string) $customer->getEmail(), ACCOUNT_RULES_PASSWORD, 1))
         ->toThrow(Mage_Core_Exception_Forbidden::class)
-        ->and(fn() => $this->auth->authenticateInAnyWebsite((string) $customer->getEmail(), ACCOUNT_RULES_PASSWORD, 1))
-        ->toThrow(Mage_Core_Exception_Forbidden::class)
         ->and(fn() => $this->spy->requireActiveById((int) $customer->getId()))
         ->toThrow(Mage_Core_Exception_Forbidden::class)
         ->and((int) $this->auth->authenticate((string) $active->getEmail(), ACCOUNT_RULES_PASSWORD, 1)->getId())->toBe((int) $active->getId())
@@ -359,7 +357,6 @@ it('applies the switch of the customer accounts to a registration and a login, a
 
     expect(fn() => $this->spy->register(accountRulesNewCustomer(), 1, []))->toThrow(Mage_Core_Exception_Forbidden::class)
         ->and(fn() => $this->auth->authenticate((string) $customer->getEmail(), ACCOUNT_RULES_PASSWORD, 1))->toThrow(Mage_Core_Exception_Forbidden::class)
-        ->and(fn() => $this->auth->authenticateInAnyWebsite((string) $customer->getEmail(), ACCOUNT_RULES_PASSWORD, 1))->toThrow(Mage_Core_Exception_Forbidden::class)
         ->and(fn() => Mage::getService('sociallogin/identity')->authenticate('google', 'token', 1))->toThrow(Mage_Core_Exception_Forbidden::class)
         ->and((int) $this->spy->create(accountRulesNewCustomer(), 1)->getId())->toBeGreaterThan(0);
 });
