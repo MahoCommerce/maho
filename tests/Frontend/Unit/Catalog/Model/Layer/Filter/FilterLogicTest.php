@@ -133,6 +133,48 @@ describe('exclude note', function () {
     })->with([true, false]);
 });
 
+describe('excluded value in the active filters', function () {
+    test('the active filter marks an excluded value with an icon and a hidden text, and only then', function (bool $excluding) {
+        $filter = new class extends Mage_Catalog_Model_Layer_Filter_Attribute {
+            public function getName(): ?string
+            {
+                return 'Connectivity';
+            }
+        };
+        $filter->setAttributeModel(layerFilterAttributeStub(['filter_operation' => $excluding ? 'not' : 'or']));
+
+        $item = new class extends Mage_Catalog_Model_Layer_Filter_Item {
+            public function getRemoveUrl(): string
+            {
+                return '/';
+            }
+        };
+        $item->setFilter($filter)->setLabel('Bluetooth')->setValue('1');
+
+        $block = new class ($item) extends Mage_Catalog_Block_Layer_State {
+            public function __construct(private Mage_Catalog_Model_Layer_Filter_Item $item)
+            {
+                parent::__construct();
+            }
+
+            public function getActiveFilters(): array
+            {
+                return [$this->item];
+            }
+        };
+        $parent = Mage::app()->getLayout()->createBlock('core/text_list');
+        $parent->setChild('state_renderers', Mage::app()->getLayout()->createBlock('core/text_list'));
+        $block->setParentBlock($parent);
+        $block->setTemplate('catalog/layer/state.phtml');
+
+        $html = $block->toHtml();
+
+        expect($html)->toContain('Bluetooth')
+            ->and(str_contains($html, '<span class="visually-hidden">Excluded</span>'))->toBe($excluding)
+            ->and(str_contains($html, 'data-name="ban"'))->toBe($excluding);
+    })->with([true, false]);
+});
+
 describe('single value zero', function () {
     test('the option value 0 applies like any other value', function () {
         $layer = new class extends Mage_Catalog_Model_Layer {};

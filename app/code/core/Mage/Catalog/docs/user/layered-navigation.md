@@ -22,9 +22,9 @@ must also be **Filterable** in layered navigation.
 - **Every Selected Value** requires every selected value. "Bluetooth and USB-C" shows only
   products that have both. This option needs **Allow Multiple Selections in Layered
   Navigation**. If you turn that setting off, the filter changes to **Any Selected Value**.
-- **Exclude Selected Values** removes the products that have a selected value. The active filters
-  block marks the value with "not", for example "not Bluetooth". It works with one value, and with
-  several values when **Allow Multiple Selections** is on.
+- **Exclude Selected Values** removes the products that have a selected value. The filter says
+  "Select values to exclude", and the active filters block shows a crossed circle before an
+  excluded value. It works with one value, and with several values when **Allow Multiple Selections** is on.
 
 A Dropdown attribute on simple products holds one value, so **Every Selected Value** with two
 values returns no products. Use it for Multiple Select attributes and for configurable products
