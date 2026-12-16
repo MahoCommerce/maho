@@ -10,6 +10,11 @@ declare(strict_types=1);
 
 namespace Maho\ApiPlatform\EventListener;
 
+<<<<<<< HEAD
+=======
+use Maho\ApiPlatform\Http\RequestInput;
+use Maho\ApiPlatform\Http\RequestPath;
+>>>>>>> 4ada028c (Fixed API protocols that the admin turned off still answering a percent-encoded path (#2158))
 use Maho\ApiPlatform\Security\ApiUser;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Request;
@@ -88,7 +93,7 @@ class IdempotencyListener
 
         // Auth endpoints ignore the header entirely (see onRequest), so don't
         // reject a malformed one there either.
-        if (str_contains($request->getPathInfo(), '/auth/')) {
+        if (str_contains(RequestPath::of($request), '/auth/')) {
             return;
         }
 
@@ -124,7 +129,7 @@ class IdempotencyListener
         // replay attacks. Covers /auth/token, /auth/refresh and /auth/logout so
         // a replayed response can never hand back JWT material or skip a real
         // token rotation/revocation.
-        $path = $request->getPathInfo();
+        $path = RequestPath::of($request);
         if (str_contains($path, '/auth/')) {
             return;
         }
@@ -237,8 +242,9 @@ class IdempotencyListener
      */
     private function idempotencyPath(Request $request): string
     {
+        // Store the raw path: a decoded "%FF" or "%00" is a byte that the database refuses.
         $path = $request->getPathInfo();
-        if (!str_starts_with($path, '/api/mcp')) {
+        if (!str_starts_with(RequestPath::of($request), '/api/mcp')) {
             return $path;
         }
 
@@ -266,7 +272,7 @@ class IdempotencyListener
      */
     private function isMcpFailure(Request $request, string $body): bool
     {
-        if (!str_starts_with($request->getPathInfo(), '/api/mcp')) {
+        if (!str_starts_with(RequestPath::of($request), '/api/mcp')) {
             return false;
         }
 

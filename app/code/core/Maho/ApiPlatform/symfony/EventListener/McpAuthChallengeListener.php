@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Maho\ApiPlatform\EventListener;
 
+use Maho\ApiPlatform\Http\RequestPath;
 use Maho\ApiPlatform\Security\OperationAccessChecker;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -107,7 +108,7 @@ final class McpAuthChallengeListener
 
     private function isMcp(Request $request): bool
     {
-        return str_starts_with($request->getPathInfo(), '/api/mcp');
+        return str_starts_with(RequestPath::of($request), '/api/mcp');
     }
 
     private function helper(): \Maho_ApiPlatform_Helper_Data
