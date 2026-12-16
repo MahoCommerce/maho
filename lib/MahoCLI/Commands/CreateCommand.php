@@ -79,8 +79,16 @@ class CreateCommand extends BaseMahoCommand
         $io->success([
             'Command created successfully!',
             "File location: $filePath",
-            "Use it with: php bin/maho $commandName",
+            "Use it with: ./maho $commandName",
         ]);
+
+        if (!class_exists("MahoCLI\\Commands\\{$className}")) {
+            $io->warning([
+                './maho cannot load the class of the new command, so the command does not show in ./maho list.',
+                'Add this entry to the autoload section of your composer.json, then run composer dump-autoload:',
+                '"psr-4": { "MahoCLI\\\\": "lib/MahoCLI" }',
+            ]);
+        }
 
         return Command::SUCCESS;
     }
@@ -100,7 +108,7 @@ class CreateCommand extends BaseMahoCommand
 
     private function getCommandsDirectory(): string
     {
-        return './lib/MahoCLI/Commands';
+        return MAHO_ROOT_DIR . '/lib/MahoCLI/Commands';
     }
 
     private function generateCommandContent(

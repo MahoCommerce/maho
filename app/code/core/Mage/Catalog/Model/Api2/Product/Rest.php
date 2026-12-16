@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -51,7 +51,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
         ));
         // available attributes not contain image attribute, but it needed for get image_url
         $availableAttributes[] = 'image';
-        $collection->addStoreFilter($store->getId())
+        $collection->setStoreId($store->getId())
+            ->addStoreFilter($store->getId())
             ->addPriceData($this->_getCustomerGroupId(), $store->getWebsiteId())
             ->addAttributeToSelect(array_diff($availableAttributes, $entityOnlyAttributes))
             ->addAttributeToFilter('visibility', [
@@ -74,10 +75,14 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
      */
     protected function _applyCategoryFilter(Mage_Catalog_Model_Resource_Product_Collection $collection): void
     {
-        $categoryId = $this->getRequest()->getParam('category_id');
+        $categoryId = (int) $this->getRequest()->getParam('category_id');
         if ($categoryId) {
             $category = $this->_getCategoryById($categoryId);
-            if (!$category->getId()) {
+            // A guest or a customer filters only by a category that the storefront of the store view shows
+            $isVisible = $this->getUserType() === Mage_Api2_Model_Auth_User_Admin::USER_TYPE
+                ? (bool) $category->getId()
+                : Mage::getService('catalog/category')->isVisibleInStore($category, (int) $this->_getStore()->getId());
+            if (!$isVisible) {
                 $this->_critical('Category not found.', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
             }
             $collection->addCategoryFilter($category);
@@ -256,25 +261,17 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
             $productId = $this->getRequest()->getParam('id');
             /** @var Mage_Catalog_Helper_Product $productHelper */
             $productHelper = Mage::helper('catalog/product');
-            $product = $productHelper->getProduct($productId, $this->_getStore()->getId());
+            $store = $this->_getStore();
+            $product = $productHelper->getProduct($productId, $store->getId());
             if (!($product->getId())) {
                 $this->_critical(self::RESOURCE_NOT_FOUND);
             }
-            // check if product belongs to website current
-            if ($this->_getStore()->getId()) {
-                $isValidWebsite = in_array($this->_getStore()->getWebsiteId(), $product->getWebsiteIds());
-                if (!$isValidWebsite) {
+            if ($this->getUserType() === Mage_Api2_Model_Auth_User_Admin::USER_TYPE) {
+                if (!$store->isAdmin() && !in_array($store->getWebsiteId(), $product->getWebsiteIds(), true)) {
                     $this->_critical(self::RESOURCE_NOT_FOUND);
                 }
-            }
-            // Check display settings for customers & guests
-            if ($this->getApiUser()->getType() != Mage_Api2_Model_Auth_User_Admin::USER_TYPE) {
-                // check if product assigned to any website and can be shown
-                if ((!Mage::app()->isSingleStoreMode() && !count($product->getWebsiteIds()))
-                    || !$productHelper->canShow($product)
-                ) {
-                    $this->_critical(self::RESOURCE_NOT_FOUND);
-                }
+            } elseif (!$productHelper->isVisibleInStore($product, (int) $store->getId())) {
+                $this->_critical(self::RESOURCE_NOT_FOUND);
             }
             $this->_product = $product;
         }
@@ -291,7 +288,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
      */
     protected function _getCategoryById(int $categoryId): Mage_Catalog_Model_Category
     {
-        return Mage::getModel('catalog/category')->load($categoryId);
+        return Mage::getModel('catalog/category')->setStoreId($this->_getStore()->getId())->load($categoryId);
     }
 
     /**

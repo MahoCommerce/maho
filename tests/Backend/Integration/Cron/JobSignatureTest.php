@@ -21,7 +21,10 @@ it('gives each configured cron job a method that accepts the schedule', function
         if ($job['model_method'] === '') {
             continue;
         }
-        $callback = Mage::getService('cron/job')->resolveCallback($job['model_method']);
+        $service = Mage::getService('cron/job');
+        $callback = isset($job['alias'], $job['method'])
+            ? $service->resolveModelCallback($job['alias'], $job['method'])
+            : $service->resolveCallback($job['model_method']);
         $parameters = new ReflectionMethod($callback[0], $callback[1])->getParameters();
         if ($parameters === []) {
             continue;

@@ -67,9 +67,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     protected ?Mage_Sales_Model_Resource_Order_Creditmemo_Comment_Collection $_comments = null;
 
     /**
-     * Calculator instances for delta rounding of prices
-     *
-     * @var array<string, Mage_Core_Model_Calculator> the rounding calculator of each amount type, by type
+     * @var array<string, float> the rounding delta of each amount type, by type
+     * @deprecated since 27.1 Only roundPrice() uses it.
      */
     protected array $_calculators = [];
 
@@ -220,11 +219,15 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      *
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
      */
+    #[\Deprecated(message: 'round the share of each item with Mage_Core_Model_Store::roundPrice(), which keeps no delta between items', since: '27.1')]
     public function roundPrice(float $price, string $type = 'regular', bool $negative = false): float
     {
         if ($price) {
-            $this->_calculators[$type] ??= Mage::getModel('core/calculator', $this->getStore());
-            $price = $this->_calculators[$type]->deltaRound($price, $negative);
+            $delta = ($negative ? -1 : 1) * ($this->_calculators[$type] ?? 0.0);
+            $price += $delta;
+            $rounded = $this->getStore()->roundPrice($price);
+            $this->_calculators[$type] = ($negative ? -1 : 1) * ($price - $rounded);
+            $price = $rounded;
         }
         return $price;
     }

@@ -91,6 +91,60 @@ class Mage_Customer_Service_Customer
     }
 
     /**
+     * Return the store views where $customer can log in, or null when one account serves all websites. When the
+     * accounts are per website, the storefront of another website does not know the account.
+     *
+     * @return list<int>|null
+     */
+    public function getAccountStoreIds(Customer $customer): ?array
+    {
+        if ($customer->getSharingConfig()->isGlobalScope()) {
+            return null;
+        }
+
+        // A customer of the admin website (0) gets the admin store view, which is not a store of the storefront
+        $storeIds = array_map(intval(...), $customer->getSharedStoreIds());
+
+        return array_values(array_filter($storeIds, static fn(int $id): bool => $id > 0));
+    }
+
+    /**
+     * Return $storeId when $customer can use that store view. Else return the default store view of the website of
+     * $customer, or another active store view of that website. Return null when the website has no active store view.
+     */
+    public function getStoreIdFor(Customer $customer, int $storeId): ?int
+    {
+        $storeIds = $this->getAccountStoreIds($customer);
+
+        return $storeIds === null ? $storeId : $this->getStoreIdIn($storeIds, $storeId);
+    }
+
+    /**
+     * Return $storeId when $storeIds holds it. Else return the default store view of the website of $storeIds, or
+     * another active store view of $storeIds. Return null when no store view of $storeIds is active.
+     *
+     * @param array<int> $storeIds the store views of one website, as getAccountStoreIds() returns them
+     */
+    public function getStoreIdIn(array $storeIds, int $storeId): ?int
+    {
+        if (in_array($storeId, $storeIds, true)) {
+            return $storeId;
+        }
+        if ($storeIds === []) {
+            return null;
+        }
+
+        $defaultStore = Mage::app()->getStore(reset($storeIds))->getWebsite()?->getDefaultStore();
+        foreach (array_unique([(int) $defaultStore?->getId(), ...$storeIds]) as $id) {
+            if (in_array($id, $storeIds, true) && Mage::app()->getStore($id)->getIsActive()) {
+                return $id;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Refuse a customer flow (register, log in) on a store that has the customer accounts turned off.
      * $storeId defaults to the current store. A flow of the staff does not call this.
      *
@@ -347,8 +401,8 @@ class Mage_Customer_Service_Customer
         );
         $limiter->throwIfTooManyAttempts();
 
-        $isPasswordless = $customer->getPassword() === '' && $this->isPasswordless();
-        if ($isPasswordless) {
+        // A password that the client sends anyway would never log in, so the account gets a random one
+        if ($this->isPasswordless((int) Mage::app()->getStore($storeId)->getWebsiteId())) {
             $password = $customer->generatePassword(32);
             $customer->setPassword($password)->setPasswordConfirmation($password);
         }
@@ -422,8 +476,8 @@ class Mage_Customer_Service_Customer
      * Create $customer for an admin, the CLI or an API integration, on the store $storeId. The account needs no
      * confirmation. When the transport sets no password, the customer gets a random one. With $welcomeEmailStoreId,
      * send the welcome email from that store. When the password is random, the welcome email has the link to set
-     * a password. $save saves the customer: the admin order create gives the placement of its order, as register()
-     * describes.
+     * a password, except on a website that takes a magic link only. $save saves the customer: the admin order create
+     * gives the placement of its order, as register() describes.
      *
      * @param (Closure(): void)|null $save
      * @throws Mage_Core_Exception_Input with one error for each problem of the customer and of its new addresses
@@ -442,7 +496,11 @@ class Mage_Customer_Service_Customer
 
         if ($welcomeEmailStoreId !== null) {
             try {
-                if ($isPasswordRandom) {
+                // The link opens in the store of the email, which is a store of the website of the customer when it is 0
+                $emailWebsiteId = $welcomeEmailStoreId
+                    ? (int) Mage::app()->getStore($welcomeEmailStoreId)->getWebsiteId()
+                    : (int) $customer->getWebsiteId();
+                if ($isPasswordRandom && !$this->isPasswordless($emailWebsiteId)) {
                     $this->sendPasswordLinkEmail($customer, $welcomeEmailStoreId);
                 } else {
                     $this->sendNewAccountEmail($customer, 'registered', $welcomeEmailStoreId);
@@ -457,9 +515,9 @@ class Mage_Customer_Service_Customer
     /**
      * Create or save $customer for an admin who edits the customer form, with the emails that the admin asks for.
      * A new customer follows create(): without a password, the customer gets a random one and the email with the
-     * link to set a password, from the store $emailStoreId. With $sendWelcomeEmail, a new customer with a password
-     * gets the welcome email, and a customer that this save confirms gets the "confirmed" email. A customer of the
-     * admin website gets no welcome email.
+     * link to set a password (or the welcome email, on a website that takes a magic link only), from the store
+     * $emailStoreId. With $sendWelcomeEmail, a new customer with a password gets the welcome email, and a customer
+     * that this save confirms gets the "confirmed" email. A customer of the admin website gets no welcome email.
      * Then $sendPasswordLink emails a link to set a password. Otherwise $newPassword becomes the password, and the
      * customer gets the email about the change.
      *
@@ -559,7 +617,7 @@ class Mage_Customer_Service_Customer
         $oldEmail = (string) $customer->getOrigData('email');
         $isChangeEmail = $oldEmail !== '' && $oldEmail !== (string) $customer->getEmail();
 
-        if (!$this->isPasswordless()) {
+        if (!$this->isPasswordless((int) Mage::app()->getStore()->getWebsiteId())) {
             if ($requirePassword || $currentPassword !== null) {
                 $this->verifyPassword($customer, (string) $currentPassword);
             } elseif ($isChangeEmail) {
@@ -569,7 +627,7 @@ class Mage_Customer_Service_Customer
         }
         $isChangePassword = $customer->getPassword() !== '';
         // The customer proves the session with a link to the mailbox only, so a password must not replace that proof
-        if ($isChangePassword && $this->isPasswordless()) {
+        if ($isChangePassword && $this->isPasswordless((int) Mage::app()->getStore()->getWebsiteId())) {
             throw new Mage_Core_Exception_Input()
                 ->addError('password', Mage::helper('customer')->__('This store does not use passwords.'));
         }
@@ -722,10 +780,13 @@ class Mage_Customer_Service_Customer
 
     /**
      * Email $customer a link to set a password, for an admin who does not choose the password. $isNew selects the
-     * welcome email of a new account.
+     * welcome email of a new account. On a website that takes a magic link only, the customer gets no email.
      */
     public function sendPasswordLink(Customer $customer, bool $isNew = false): void
     {
+        if ($this->isPasswordless((int) $customer->getWebsiteId())) {
+            return;
+        }
         $customer->sendPasswordLinkEmail($isNew);
     }
 
@@ -790,9 +851,9 @@ class Mage_Customer_Service_Customer
         $customer->sendNewAccountEmail($type, $backUrl, $storeId);
     }
 
-    protected function isPasswordless(): bool
+    protected function isPasswordless(int $websiteId): bool
     {
-        return Mage::helper('customer')->getMagicLinkRegistrationMode() === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD;
+        return Mage::getService('customer/authentication')->isPasswordless($websiteId);
     }
 
     /**

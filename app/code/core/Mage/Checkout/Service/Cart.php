@@ -55,6 +55,9 @@ class Mage_Checkout_Service_Cart
     /**
      * Create an empty active cart in $storeId, for a customer or, when $customerId is null, for a guest.
      * The masked id of the cart is in its masked_quote_id field.
+     *
+     * @throws \Mage_Core_Exception when the store is not an active store view, or the customer does not exist or
+     *                              cannot use the store, see assertCustomerInStore()
      */
     public function create(?int $customerId, int $storeId): \Mage_Sales_Model_Quote
     {
@@ -76,6 +79,7 @@ class Mage_Checkout_Service_Cart
             if (!$customer->getId()) {
                 throw new \Mage_Core_Exception("Invalid customer: {$customerId}");
             }
+            $this->assertCustomerInStore($customer, (int) $store->getId());
             // setCustomer() also copies the customer group, which prices the cart
             $quote->setCustomer($customer);
             $quote->setCustomerIsGuest(false);
@@ -134,9 +138,16 @@ class Mage_Checkout_Service_Cart
 
     /**
      * Get the active cart of a customer in $storeId, and create it when the customer has none.
+     *
+     * @throws \Mage_Core_Exception when the customer cannot use the store, see assertCustomerInStore()
      */
     public function getForCustomer(int $customerId, int $storeId): \Mage_Sales_Model_Quote
     {
+        $customer = \Mage::getModel('customer/customer')->load($customerId);
+        if ($customer->getId()) {
+            $this->assertCustomerInStore($customer, $storeId);
+        }
+
         // Scope the lookup to the store. loadByCustomer() otherwise
         // returns the most-recently-updated active quote across all stores, which
         // in a multi-store setup surfaces another store's cart (wrong prices,
@@ -156,6 +167,19 @@ class Mage_Checkout_Service_Cart
         }
 
         return $this->syncCustomerGroup($quote);
+    }
+
+    /**
+     * Refuse a cart of $customer in $storeId when the customer accounts are per website and the account is of another
+     * website. The storefront of that website does not know the account, so the customer cannot shop there.
+     *
+     * @throws \Mage_Core_Exception
+     */
+    public function assertCustomerInStore(\Mage_Customer_Model_Customer $customer, int $storeId): void
+    {
+        if (!$customer->isInStore($storeId)) {
+            throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('This customer account cannot be used in this store.'));
+        }
     }
 
     /**
@@ -1552,12 +1576,14 @@ class Mage_Checkout_Service_Cart
      * Assignment changes the quote's customer group, so collect the totals and the shipping rates again.
      *
      * @throws \Mage_Core_Exception_Input when $customer does not exist
+     * @throws \Mage_Core_Exception when $customer cannot use the store of $quote, see assertCustomerInStore()
      */
     public function assignCustomer(\Mage_Sales_Model_Quote $quote, \Mage_Customer_Model_Customer $customer): \Mage_Sales_Model_Quote
     {
         if (!$customer->getId()) {
             throw new \Mage_Core_Exception_Input()->addError('customer_id', \Mage::helper('checkout')->__('Customer not found'));
         }
+        $this->assertCustomerInStore($customer, (int) $quote->getStoreId());
         $quote->assignCustomer($customer);
         $quote->setCustomerIsGuest(false);
 
@@ -1571,7 +1597,8 @@ class Mage_Checkout_Service_Cart
      * that their prices stay.
      *
      * @throws \Mage_Core_Exception_Input when $guestMaskedId is empty
-     * @throws \Mage_Core_Exception_NoSuchEntity when the guest cart does not exist or is the cart of another customer
+     * @throws \Mage_Core_Exception_NoSuchEntity when the guest cart does not exist, is the cart of another customer, or is
+     *                                          in another website than $storeId
      */
     public function merge(string $guestMaskedId, int $customerId, ?int $storeId = null): \Mage_Sales_Model_Quote
     {
@@ -1601,6 +1628,10 @@ class Mage_Checkout_Service_Cart
         }
 
         $storeId = $storeId ?: (int) $guestCart->getStoreId() ?: (int) \Mage::app()->getStore()->getId();
+        // The storefront of one website does not know the products and the prices of a cart of another website
+        if (\Mage::app()->getStore((int) $guestCart->getStoreId())->getWebsiteId() !== \Mage::app()->getStore($storeId)->getWebsiteId()) {
+            throw new \Mage_Core_Exception_NoSuchEntity('Guest cart not found');
+        }
         $customerCart = \Mage::app()->withStore($storeId, function () use ($guestCart, $customerId, $storeId): \Mage_Sales_Model_Quote {
             $customerCart = $this->getForCustomer($customerId, $storeId);
             $customerCart->merge($guestCart);
@@ -1641,20 +1672,32 @@ class Mage_Checkout_Service_Cart
     /**
      * Return the cart of the customer $customerId after a login. A valid $guestMaskedId merges that guest cart into
      * the customer cart of the current store. A merge that fails does not fail the login: the customer then gets the active cart of the
-     * current store, or null when there is none.
+     * current store, or null when there is none. When the customer cannot use the current store, the default store
+     * view of the website of the customer takes its place, as for the requests of a customer token without a store.
      */
     public function mergeAtLogin(?string $guestMaskedId, int $customerId): ?\Mage_Sales_Model_Quote
     {
+        $storeId = (int) \Mage::app()->getStore()->getId();
+        $customer = \Mage::getModel('customer/customer')->load($customerId);
+        if ($customer->getId()) {
+            /** @var \Mage_Customer_Service_Customer $customerService */
+            $customerService = \Mage::getService('customer/customer');
+            $storeId = $customerService->getStoreIdFor($customer, $storeId);
+            if ($storeId === null) {
+                return null;
+            }
+        }
+
         if ($this->isValidMaskedId($guestMaskedId)) {
             try {
-                return $this->merge($guestMaskedId, $customerId, (int) \Mage::app()->getStore()->getId());
+                return $this->merge($guestMaskedId, $customerId, $storeId);
             } catch (\Exception $e) {
                 \Mage::log('Cart merge failed: ' . $e->getMessage(), \Mage::LOG_WARNING);
             }
         }
 
         $customerCart = \Mage::getModel('sales/quote')
-            ->setSharedStoreIds([\Mage::app()->getStore()->getId()])
+            ->setSharedStoreIds([$storeId])
             ->loadByCustomer($customerId);
         return $customerCart->getId() ? $customerCart : null;
     }

@@ -334,21 +334,21 @@ class Mage_Core_Model_Layout_Update
     }
 
     /**
-     * Collect and merge layout updates from file
+     * The names of the layout files that the area $area loads for the theme $package/$theme, in load order.
+     *
+     * @return list<string>
      */
-    public function getFileLayoutUpdatesXml(string $area, string $package, string $theme, ?int $storeId = null): \SimpleXMLElement|false
+    public function getLayoutUpdateFiles(string $area, string $package, string $theme, int $storeId): array
     {
-        $storeId ??= Mage::app()->getStore()->getId();
-        /** @var Mage_Core_Model_Design_Package $design */
-        $design = Mage::getSingleton('core/design_package');
-        $elementClass = $this->getElementClass();
         $updatesRoot = Mage::app()->getConfig()->getNode($area . '/layout/updates');
         Mage::dispatchEvent('core_layout_update_updates_get_after', ['updates' => $updatesRoot]);
         $updates = $updatesRoot->asArray();
-        $themeUpdates = Mage::getSingleton('core/design_config')->getNode("$area/$package/$theme/layout/updates");
-        if ($themeUpdates && is_array($themeUpdates->asArray())) {
-            //array_values() to ensure that theme-specific layouts don't override, but add to module layouts
-            $updates = array_merge($updates, array_values($themeUpdates->asArray()));
+        $themeNodes = Mage::getSingleton('core/design_config')->getThemeNodes('layout/updates', $storeId, $package, $theme, $area);
+        foreach (array_reverse($themeNodes) as $themeUpdates) {
+            if (is_array($themeUpdates->asArray())) {
+                // array_values() drops the keys, so array_merge() adds each theme file and never replaces an entry with the same key.
+                $updates = array_merge($updates, array_values($themeUpdates->asArray()));
+            }
         }
         $updateFiles = [];
         foreach ($updates as $updateNode) {
@@ -360,10 +360,21 @@ class Mage_Core_Model_Layout_Update
                 $updateFiles[] = $updateNode['file'];
             }
         }
-        // custom local layout updates file - load always last
-        $updateFiles[] = 'local.xml';
+        // Each file loads once, at its last place, so a child theme that repeats the files of its parent keeps its own order.
+        return [...array_reverse(array_unique(array_reverse(array_diff($updateFiles, ['local.xml'])))), 'local.xml'];
+    }
+
+    /**
+     * Collect and merge layout updates from file
+     */
+    public function getFileLayoutUpdatesXml(string $area, string $package, string $theme, ?int $storeId = null): \SimpleXMLElement|false
+    {
+        $storeId ??= Mage::app()->getStore()->getId();
+        /** @var Mage_Core_Model_Design_Package $design */
+        $design = Mage::getSingleton('core/design_package');
+        $elementClass = $this->getElementClass();
         $layoutStr = '';
-        foreach ($updateFiles as $file) {
+        foreach ($this->getLayoutUpdateFiles($area, $package, $theme, $storeId) as $file) {
             $filename = (string) $design->getLayoutFilename($file, [
                 '_area'    => $area,
                 '_package' => $package,

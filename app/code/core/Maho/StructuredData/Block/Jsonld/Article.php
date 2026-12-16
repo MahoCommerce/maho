@@ -127,7 +127,7 @@ class Maho_StructuredData_Block_Jsonld_Article extends Maho_StructuredData_Block
     protected function _getDescription(Maho_Blog_Model_Post $post): string
     {
         $description = (string) ($post->getMetaDescription() ?: $post->getContent());
-        return Mage::helper('structureddata')->toPlainText($description);
+        return Mage::helper('core/string')->htmlToText($description);
     }
 
     /**

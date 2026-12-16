@@ -874,32 +874,47 @@ abstract class Mage_Api2_Model_Resource
     }
 
     /**
-     * Retrieve current store according to request and API user type
+     * Return the store of the request.
+     *
+     * An admin gets the store that the store parameter names, or the admin store. A guest or a customer gets the
+     * active store view that the parameter names, or the default store view. A guest or a customer never gets the
+     * admin store or an inactive store view, as the storefront does not show them.
+     *
+     * @throws Mage_Api2_Exception with 400 when the store does not exist or the user cannot read it
      */
     protected function _getStore(): Mage_Core_Model_Store
     {
         if ($this->_store) {
             return $this->_store;
         }
-        $store = $this->getRequest()->getParam('store');
-        try {
-            if ($this->getUserType() != Mage_Api2_Model_Auth_User_Admin::USER_TYPE) {
-                // customer or guest role
-                if (!$store) {
-                    $store = Mage::app()->getDefaultStoreView();
-                } else {
-                    $store = Mage::app()->getStore($store);
-                }
-            } else {
-                // admin role
-                $store ??= Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
-                $store = Mage::app()->getStore($store);
-            }
-        } catch (Mage_Core_Model_Store_Exception) {
-            // store does not exist
+        $isAdmin = $this->getUserType() === Mage_Api2_Model_Auth_User_Admin::USER_TYPE;
+        $store = $this->getRequestedStore($isAdmin);
+        if (!$store || (!$isAdmin && ($store->isAdmin() || !$store->getIsActive()))) {
             $this->_critical('Requested store is invalid', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
         }
         $this->_store = $store;
         return $store;
+    }
+
+    /**
+     * Return the store that the store parameter names. With no parameter, return the admin store to an admin and the
+     * default store view to a guest or a customer. A guest or a customer also gets the default store view for "0".
+     * Return null when the store does not exist or the parameter is not one value.
+     */
+    private function getRequestedStore(bool $isAdmin): ?Mage_Core_Model_Store
+    {
+        $param = $this->getRequest()->getParam('store');
+        if ($param !== null && !is_string($param) && !is_int($param)) {
+            return null;
+        }
+        try {
+            return match (true) {
+                $isAdmin => Mage::app()->getStore($param ?? Mage_Core_Model_App::ADMIN_STORE_ID),
+                in_array($param, [null, '', '0', 0], true) => Mage::app()->getDefaultStoreView(),
+                default => Mage::app()->getStore($param),
+            };
+        } catch (Mage_Core_Model_Store_Exception) {
+            return null;
+        }
     }
 }

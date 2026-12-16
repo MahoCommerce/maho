@@ -607,6 +607,94 @@ function agoUtc(int $seconds): string
 
 /*
 |--------------------------------------------------------------------------
+| Tax Quote Helpers
+|--------------------------------------------------------------------------
+|
+| Shared by the tax rounding tests in tests/Backend/Integration/Tax/.
+|
+*/
+
+/**
+ * Build a quote with one product for each price, taxed at $rate with $algorithm, with every cart price rule off.
+ * With $shippingPrice, the quote ships by flat rate at that price, taxed like the products.
+ * The caller starts and rolls back the transaction.
+ *
+ * @param list<float> $prices
+ * @return array{Mage_Checkout_Service_Cart, Mage_Sales_Model_Quote, list<string>, int, string}
+ */
+function taxedQuote(
+    bool $priceIncludesTax,
+    float $rate,
+    array $prices,
+    string $algorithm = Mage_Tax_Model_Calculation::CALC_TOTAL_BASE,
+    string $productType = Mage_Catalog_Model_Product_Type::TYPE_VIRTUAL,
+    ?float $shippingPrice = null,
+): array {
+    $store = setStoreDisplayCurrency('USD', 'USD');
+    $storeId = (int) $store->getId();
+    $websiteId = (int) $store->getWebsiteId();
+    Mage::app()->setCurrentStore($storeId);
+    foreach ([
+        Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED => '0',
+        Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_AFTER_DISCOUNT => '1',
+        Mage_Tax_Model_Config::CONFIG_XML_PATH_DISCOUNT_TAX => '1',
+        Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX => $priceIncludesTax ? '1' : '0',
+        Mage_Tax_Model_Config::XML_PATH_ALGORITHM => $algorithm,
+        Mage_Tax_Model_Config::CONFIG_XML_PATH_DEFAULT_COUNTRY => 'US',
+    ] as $path => $value) {
+        $store->setConfig($path, $value);
+    }
+    $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
+    $connection->update(Mage::getSingleton('core/resource')->getTableName('salesrule/rule'), ['is_active' => 0]);
+
+    $name = 'Tax rounding ' . uniqid();
+    $productClass = Mage::getModel('tax/class')->setClassType(Mage_Tax_Model_Class::TAX_CLASS_TYPE_PRODUCT)->setClassName($name)->save();
+    $productClassId = (int) $productClass->getId();
+    $customerClassId = (int) Mage::getModel('customer/group')->getTaxClassId(Mage_Customer_Model_Group::NOT_LOGGED_IN_ID);
+    $taxRate = Mage::getService('tax/rate')->save(Mage::getModel('tax/calculation_rate')
+        ->setCode($name)->setTaxCountryId('US')->setTaxPostcode('*')->setRate($rate));
+    Mage::getService('tax/rule')->save(Mage::getModel('tax/calculation_rule')->setCode($name)
+        ->setPriority(0)->setPosition(0)->setTaxCustomerClass([$customerClassId])
+        ->setTaxProductClass([$productClassId])->setTaxRate([(int) $taxRate->getId()]));
+
+    $cart = Mage::getService('checkout/cart');
+    $quote = $cart->create(null, $storeId)->setCustomerGroupId(Mage_Customer_Model_Group::NOT_LOGGED_IN_ID);
+    $taxAddress = ['country_id' => 'US', 'region_id' => 12, 'postcode' => '90210'];
+    $quote->getBillingAddress()->addData($taxAddress);
+    $quote->getShippingAddress()->addData($taxAddress);
+    $skus = [];
+    foreach ($prices as $price) {
+        $product = Mage::getModel('catalog/product')->setStoreId(0);
+        $product->setAttributeSetId($product->getDefaultAttributeSetId())
+            ->setTypeId($productType)->setWeight(1)
+            ->setSku('tax-rounding-' . uniqid())->setName($name)->setPrice($price)
+            ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
+            ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
+            ->setTaxClassId($productClassId)->setWebsiteIds([$websiteId])
+            ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 20])
+            ->save();
+        $product = Mage::getModel('catalog/product')->setStoreId($storeId)->load($product->getId());
+        $skus[] = $product->getSku();
+        $cart->addProduct($quote, $product, new Maho\DataObject(['qty' => 1]), save: false);
+    }
+    if ($shippingPrice !== null) {
+        foreach ([
+            Mage_Tax_Model_Config::CONFIG_XML_PATH_SHIPPING_INCLUDES_TAX => $priceIncludesTax ? '1' : '0',
+            Mage_Tax_Model_Config::CONFIG_XML_PATH_SHIPPING_TAX_CLASS => (string) $productClassId,
+            'carriers/flatrate/active' => '1',
+            'carriers/flatrate/type' => 'O',
+            'carriers/flatrate/price' => (string) $shippingPrice,
+            'carriers/flatrate/sallowspecific' => '0',
+        ] as $path => $value) {
+            $store->setConfig($path, $value);
+        }
+        $quote->getShippingAddress()->setCollectShippingRates(true)->setShippingMethod('flatrate_flatrate');
+    }
+    return [$cart, $quote, $skus, $websiteId, $name];
+}
+
+/*
+|--------------------------------------------------------------------------
 | Display Currency Helpers
 |--------------------------------------------------------------------------
 |

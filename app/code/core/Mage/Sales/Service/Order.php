@@ -185,7 +185,7 @@ class Mage_Sales_Service_Order
      * any store.
      *
      * @param list<int|string>|null $agreementIds null when the flow of the caller has no agreements step
-     * @throws Mage_Core_Exception when the cart is not active or is empty
+     * @throws Mage_Core_Exception when the cart is not active or is empty, or its customer cannot use its store
      * @throws Mage_Core_Exception_Forbidden when the store does not allow the guest order of a Customer
      * @throws Mage_Core_Exception_Input one error for each other rule that $quote breaks
      */
@@ -195,6 +195,9 @@ class Mage_Sales_Service_Order
         // The admin order create keeps its cart inactive, so that the storefront does not show it
         if ($quote->getIsActive() === false && !$quote->getIsSuperMode()) {
             throw new Mage_Core_Exception($helper->__('Cart is not active or does not exist'));
+        }
+        if ($quote->getCustomerId() && $quote->getCustomer()->getId()) {
+            $this->getCartService()->assertCustomerInStore($quote->getCustomer(), (int) $quote->getStoreId());
         }
         if (!$quote->getAllVisibleItems()) {
             throw new Mage_Core_Exception($helper->__('Cart is empty'));

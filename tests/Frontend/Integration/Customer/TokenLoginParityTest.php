@@ -144,17 +144,16 @@ it('refuses an account that is not confirmed with a 403 on the customer grant', 
         ->and($api['message'])->toBe(Mage::helper('customer')->__('This account is not confirmed. Please check your email for the confirmation link.'));
 });
 
-it('finds the customer of another website when the client names no store', function () {
+it('does not find the customer of another website when the accounts are per website', function () {
     $website = createPriceWebsite(TOKEN_LOGIN_WEBSITE);
     Mage::app()->getStore()->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, '1');
     $customer = tokenLoginCustomer((int) $website->getId());
     /** @var Mage_Customer_Service_Authentication $service */
     $service = Mage::getService('customer/authentication');
-    $websiteId = (int) Mage::app()->getStore()->getWebsiteId();
 
-    expect(fn() => $service->authenticate($customer->getEmail(), TOKEN_LOGIN_PASSWORD, $websiteId))
+    expect(fn() => $service->authenticate($customer->getEmail(), TOKEN_LOGIN_PASSWORD, (int) Mage::app()->getStore()->getWebsiteId()))
         ->toThrow(Mage_Core_Exception::class, Mage::helper('customer')->__('Invalid login or password.'))
-        ->and((int) $service->authenticateInAnyWebsite($customer->getEmail(), TOKEN_LOGIN_PASSWORD, $websiteId)->getId())
+        ->and((int) $service->authenticate($customer->getEmail(), TOKEN_LOGIN_PASSWORD, (int) $website->getId())->getId())
         ->toBe((int) $customer->getId());
 });
 
@@ -220,7 +219,7 @@ it('gives the customer grant the error code of each refused login', function (?s
     $service = Mage::getService('customer/authentication');
 
     try {
-        $service->authenticateInAnyWebsite((string) $customer->getEmail(), $password ?? TOKEN_LOGIN_PASSWORD, (int) $customer->getWebsiteId(), $twofaCode);
+        $service->authenticate((string) $customer->getEmail(), $password ?? TOKEN_LOGIN_PASSWORD, (int) $customer->getWebsiteId(), $twofaCode);
         $error = null;
     } catch (Mage_Core_Exception_Unauthorized $e) {
         $error = $e;

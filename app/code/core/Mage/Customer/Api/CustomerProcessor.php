@@ -148,7 +148,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         $websiteId = (int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId();
         $twofaCode = $input->string('twofaCode');
 
-        return Customer::fromModel($this->getAuthentication()->authenticateInAnyWebsite(
+        return Customer::fromModel($this->getAuthentication()->authenticate(
             $email,
             $password,
             $websiteId,

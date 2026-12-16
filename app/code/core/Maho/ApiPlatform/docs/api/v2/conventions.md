@@ -11,7 +11,7 @@ description: Request conventions for the Maho v2 API - headers, pagination, stor
 | `Authorization` | For auth endpoints | `Bearer <jwt_token>` |
 | `Content-Type` | For POST/PUT/PATCH | `application/json` or `application/ld+json` |
 | `Accept` | Optional | `application/json` (default) or `application/ld+json` |
-| `X-Store-Code` | Optional | Switch store context (e.g. `default`, `au`) |
+| `X-Store-Code` | Optional | Switch store context (e.g. `default`, `au`), as the `?store=` parameter does. An unknown store gives a 400. A store view that is not active gives the same 400 to a guest or a customer token: only an admin or an API user token can use it. A token restricted to some store views gets a 403 for another store view. When the customer accounts are per website, a customer token has the store views of the website of the customer, see [Authentication](authentication.md) |
 | `X-Idempotency-Key` | Optional | Replay protection for mutations (see below) |
 | `X-Order-Token` | For guest order lookup | Per-order one-time token for `GET /orders/{incrementId}/details` |
 | `If-None-Match` | Optional | ETag for conditional GETs (304 support) |
