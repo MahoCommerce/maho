@@ -248,6 +248,10 @@ it('filters the product list of a guest only by a category that the store view s
     if ($categoryId === 0) {
         test()->markTestSkipped('The default store view has no active category');
     }
+    // With one store view, saveAttribute() writes the admin value, which the test must not change
+    if (Mage::app()->isSingleStoreMode()) {
+        test()->markTestSkipped('The store has only one store view');
+    }
     // The router gives the category ID as a string
     $filter = function (string $userType) use ($categoryId): void {
         $resource = requestedStoreResource(new Mage_Catalog_Model_Api2_Product_Rest_Guest_V1(), $userType, ['category_id' => (string) $categoryId]);
