@@ -20,6 +20,7 @@ class EmailTemplateEditForm {
         this.elements = {
             convertButton: document.getElementById('convert_button'),
             convertButtonBack: document.getElementById('convert_button_back'),
+            convertToBuilderButton: document.getElementById('convert_to_builder_button'),
         };
 
         for (const [ key, id ] of Object.entries(config.elements)) {
@@ -34,7 +35,6 @@ class EmailTemplateEditForm {
 
         // A transactional email opens its HTML in the source view, and its builder content in the page builder
         this.htmlMode = config.htmlMode ?? 'html';
-        this.elements.templateType?.addEventListener('change', () => this.changeType());
         // The editor starts when the page is ready, so the mode waits for it
         mahoOnReady(() => this.toggleEditMode(this.isBuilder() ? 'builder' : this.htmlMode));
     }
@@ -43,17 +43,17 @@ class EmailTemplateEditForm {
         return this.elements.templateType?.value === String(EmailTemplateEditForm.TYPE_BUILDER);
     }
 
-    changeType() {
-        if (this.isBuilder()) {
-            if (this.elements.templateText?.value.trim()
-                && !window.confirm(Translator.translate('The email builder keeps only the content that it can edit. Continue?'))) {
-                this.elements.templateType.value = String(EmailTemplateEditForm.TYPE_HTML);
-                return;
-            }
-            this.toggleEditMode('builder');
-        } else {
-            this.toggleEditMode(this.htmlMode);
+    convertToBuilder() {
+        if (!this.elements.templateType) {
+            return false;
         }
+        if (this.elements.templateText?.value.trim()
+            && !window.confirm(Translator.translate('The email builder keeps only the content that it can edit, and the email takes the colors and fonts of the storefront theme. Continue?'))) {
+            return false;
+        }
+        this.elements.templateType.value = String(EmailTemplateEditForm.TYPE_BUILDER);
+        this.toggleEditMode('builder');
+        return false;
     }
 
     getEditorInstance() {
@@ -87,9 +87,8 @@ class EmailTemplateEditForm {
         }
         editor?.lockSource(mode === 'plainonly' || mode === 'source');
 
-        const templateTypeRow = this.elements.templateType?.closest('tr');
-        if (templateTypeRow) {
-            toggleVis(templateTypeRow, mode !== 'plain' && mode !== 'plainonly');
+        if (this.elements.convertToBuilderButton) {
+            toggleVis(this.elements.convertToBuilderButton, !!this.elements.templateType && (mode === 'html' || mode === 'source'));
         }
         // The theme of the store styles a builder template
         const templateStylesRow = this.elements.templateStyles?.closest('tr');
@@ -120,7 +119,7 @@ class EmailTemplateEditForm {
         this.elements.templateText.value = this.unconvertedText;
         this.getEditorInstance()?.syncPlainToWysiwyg();
 
-        this.toggleEditMode('html');
+        this.toggleEditMode(this.htmlMode);
         this.typeChange = false;
 
         return false;

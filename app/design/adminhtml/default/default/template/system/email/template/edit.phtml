@@ -18,6 +18,7 @@
         <?= $this->getDeleteButtonHtml() ?>
         <?php endif ?>
         <?php if (!$this->isTextType()): ?>
+        <?= $this->getToBuilderButtonHtml() ?>
         <?= $this->getToPlainButtonHtml() ?>
         <?= $this->getToHtmlButtonHtml() ?>
         <?php endif ?>

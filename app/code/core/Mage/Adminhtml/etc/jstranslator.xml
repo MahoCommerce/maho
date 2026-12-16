@@ -106,7 +106,7 @@ SPDX-License-Identifier: AFL-3.0
             <message>Uploading...</message>
         </uploader-uploading-progress>
         <email-template-builder-confirm translate="message">
-            <message>The email builder keeps only the content that it can edit. Continue?</message>
+            <message>The email builder keeps only the content that it can edit, and the email takes the colors and fonts of the storefront theme. Continue?</message>
         </email-template-builder-confirm>
     </script>
 </jstranslator>

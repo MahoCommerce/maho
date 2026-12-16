@@ -82,15 +82,10 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
         // A new template starts in the email builder
         $type = (int) ($formData['template_type'] ?? ($templateId ? $this->getEmailTemplate()->getType() : Mage_Core_Model_Template::TYPE_BUILDER));
         if (!$this->getEmailTemplate()->isPlain()) {
-            $fieldset->addField('template_type', 'select', [
+            // Convert to Email Builder changes an HTML template to a builder template. No action changes it back.
+            $fieldset->addField('template_type', 'hidden', [
                 'name'      => 'template_type',
-                'label'     => Mage::helper('adminhtml')->__('Format'),
-                'values'    => [
-                    Mage_Core_Model_Template::TYPE_BUILDER => Mage::helper('adminhtml')->__('Email Builder'),
-                    Mage_Core_Model_Template::TYPE_HTML => Mage::helper('adminhtml')->__('HTML'),
-                ],
                 'value'     => $type === Mage_Core_Model_Template::TYPE_BUILDER ? $type : Mage_Core_Model_Template::TYPE_HTML,
-                'note'      => Mage::helper('adminhtml')->__('The email builder lays out the email with the colors and fonts of the storefront theme. An HTML template holds the whole email.'),
             ]);
         }
 

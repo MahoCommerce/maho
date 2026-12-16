@@ -17,7 +17,8 @@ So you do not write HTML or CSS, and each email matches the storefront of its st
 
 ## Formats of a template
 
-Each template under **System → Transactional Emails** has a **Format**:
+A template under **System → Transactional Emails** has one of these formats. The **Template Type** column of
+the grid shows it.
 
 - **Email Builder**: the page builder edits the content, and Maho lays it out with the storefront theme.
 - **HTML**: the template holds the whole email as HTML, with its own layout and styles. The content opens in
@@ -25,7 +26,8 @@ Each template under **System → Transactional Emails** has a **Format**:
 - **Text**: a plain text email. **Convert to Plain Text** on an HTML template makes one.
 
 A new template starts in the **Email Builder** format. The default templates for new accounts, orders,
-invoices, shipments and credit memos use it too.
+invoices, shipments and credit memos use it too. When you load a default template, the template takes the
+format of the default template.
 
 ## Make a template
 
@@ -91,6 +93,10 @@ theme. Gmail and Outlook show the next font of the font list of the theme, or Ar
 ## Change an email that you made before
 
 A template that you made before the email builder keeps the **HTML** format, so it looks as it did. To move it
-to the email builder, load the default template again in a new template. When you change the format of an
-existing template to **Email Builder**, the page builder keeps only the content that it can edit, and you lose
-the layout of the HTML.
+to the email builder, do one of these steps:
+
+- Load the default template again in a new template.
+- Open the template and click **Convert to Email Builder**. The page builder keeps only the content that it can
+  edit, and you lose the layout of the HTML. To go back, click **Reset** before you save.
+
+An email builder template does not change back to HTML.
