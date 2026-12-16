@@ -15,6 +15,7 @@ use ApiPlatform\Metadata\Exception\AccessDeniedException as MetadataAccessDenied
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Validator\Exception\ConstraintViolationListAwareExceptionInterface;
 use Maho\ApiPlatform\Exception\ApiException;
+use Maho\ApiPlatform\Http\RequestPath;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -69,7 +70,7 @@ class ApiExceptionListener implements EventSubscriberInterface
         }
 
         // Check if it's an API path
-        $path = $request->getPathInfo();
+        $path = RequestPath::of($request);
         if (str_starts_with($path, '/api/') || str_starts_with($path, '/rest.php/')) {
             return true;
         }
@@ -392,7 +393,7 @@ class ApiExceptionListener implements EventSubscriberInterface
             return true;
         }
 
-        return str_contains($request->getPathInfo(), '/api/admin/')
+        return str_contains(RequestPath::of($request), '/api/admin/')
             && ($_SERVER['MAHO_IS_ADMIN'] ?? '') === '1'
             && isset($_SERVER['MAHO_API_BRIDGE_TOKEN']);
     }

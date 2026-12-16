@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Maho\ApiPlatform\Security;
 
+use Maho\ApiPlatform\Http\RequestPath;
 use Maho\ApiPlatform\Service\JwtService;
 use Maho\ApiPlatform\Service\TokenBlacklist;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -121,7 +122,7 @@ class OAuth2Authenticator extends AbstractAuthenticator
     private function coversRequestedResource(mixed $audience, Request $request): bool
     {
         $audiences = is_array($audience) ? $audience : [$audience];
-        $path = '/' . ltrim($request->getPathInfo(), '/');
+        $path = '/' . ltrim(RequestPath::of($request), '/');
 
         /** @var \Maho_ApiPlatform_Helper_Data $helper */
         $helper = \Mage::helper('apiplatform');
