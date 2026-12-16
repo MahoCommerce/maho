@@ -224,3 +224,87 @@ it('lists for a guest only the categories that the requested store view shows', 
         ]);
     }
 });
+
+it('filters the product list of a guest only by a category that the store view shows', function (): void {
+    $store = Mage::app()->getDefaultStoreView();
+    $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Category::ENTITY, 'is_active');
+    $resource = Mage::getSingleton('core/resource');
+    $adapter = $resource->getConnection('core_write');
+    // An active category of the tree of the store with no value of its own in the store view
+    $categoryId = (int) $adapter->fetchOne($adapter->select()
+        ->from(['c' => $resource->getTableName('catalog/category')], ['entity_id'])
+        ->join(['a' => $attribute->getBackendTable()], 'a.entity_id = c.entity_id', [])
+        ->joinLeft(['s' => $attribute->getBackendTable()], $adapter->quoteInto(
+            's.entity_id = c.entity_id AND s.attribute_id = a.attribute_id AND s.store_id = ?',
+            (int) $store->getId(),
+        ), [])
+        ->where('c.path LIKE ?', Mage_Catalog_Model_Category::TREE_ROOT_ID . '/' . $store->getRootCategoryId() . '/%')
+        ->where('a.attribute_id = ?', (int) $attribute->getId())
+        ->where('a.store_id = ?', Mage_Core_Model_App::ADMIN_STORE_ID)
+        ->where('a.value = ?', 1)
+        ->where('s.value_id IS NULL')
+        ->order('c.entity_id ASC')
+        ->limit(1));
+    if ($categoryId === 0) {
+        test()->markTestSkipped('The default store view has no active category');
+    }
+    // The router gives the category ID as a string
+    $filter = function (string $userType) use ($categoryId): void {
+        $resource = requestedStoreResource(new Mage_Catalog_Model_Api2_Product_Rest_Guest_V1(), $userType, ['category_id' => (string) $categoryId]);
+        requestedStoreCall($resource, '_applyCategoryFilter', Mage::getResourceModel('catalog/product_collection'));
+    };
+
+    expect(fn() => $filter('guest'))->not->toThrow(Throwable::class);
+
+    /** @var Mage_Catalog_Model_Category $category */
+    $category = Mage::getModel('catalog/category')->setStoreId((int) $store->getId())->load($categoryId);
+    try {
+        $category->setIsActive(0)->getResource()->saveAttribute($category, 'is_active');
+
+        expect(fn() => $filter('guest'))->toThrow(Mage_Api2_Exception::class, 'Category not found.')
+            ->and(fn() => $filter('admin'))->not->toThrow(Throwable::class);
+    } finally {
+        $adapter->delete($attribute->getBackendTable(), [
+            'entity_id = ?' => $categoryId,
+            'attribute_id = ?' => (int) $attribute->getId(),
+            'store_id = ?' => (int) $store->getId(),
+        ]);
+    }
+});
+
+it('does not list for a guest a category of another root category', function (): void {
+    $store = Mage::app()->getDefaultStoreView();
+    $productId = requestedStoreShownProductId();
+    $root = Mage::getModel('catalog/category')
+        ->setStoreId(Mage_Core_Model_App::ADMIN_STORE_ID)
+        ->setName('Pest Other Root')
+        ->setPath((string) Mage_Catalog_Model_Category::TREE_ROOT_ID)
+        ->setIsActive(1)
+        ->assignAttributeSet(null)
+        ->save();
+    $resource = Mage::getSingleton('core/resource');
+    $adapter = $resource->getConnection('core_write');
+    try {
+        $child = Mage::getModel('catalog/category')
+            ->setStoreId(Mage_Core_Model_App::ADMIN_STORE_ID)
+            ->setName('Pest Other Root Child')
+            ->setPath($root->getPath())
+            ->setIsActive(1)
+            ->assignAttributeSet(null)
+            ->save();
+        $adapter->insert($resource->getTableName('catalog/category_product'), [
+            'category_id' => (int) $child->getId(),
+            'product_id' => $productId,
+            'position' => 0,
+        ]);
+        $guest = requestedStoreResource(new Mage_Catalog_Model_Api2_Product_Category_Rest_Guest_V1(), 'guest', ['store' => $store->getCode()]);
+        requestedStoreCall($guest, '_setProduct', Mage::getModel('catalog/product')->load($productId));
+
+        expect(requestedStoreCall($guest, '_getCategoryIds'))->not->toContain((int) $child->getId());
+    } finally {
+        if (isset($child)) {
+            $adapter->delete($resource->getTableName('catalog/category_product'), ['category_id = ?' => (int) $child->getId()]);
+        }
+        $root->delete();
+    }
+});

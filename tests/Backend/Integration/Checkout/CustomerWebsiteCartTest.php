@@ -18,55 +18,6 @@ uses(Tests\MahoBackendTestCase::class);
 
 const CUSTOMER_WEBSITE_CART_CODE = 'cart_customer_website';
 
-function customerWebsiteCartStore(): Mage_Core_Model_Store
-{
-    /** @var Mage_Core_Model_Store $store */
-    $store = Mage::getModel('core/store')->load(CUSTOMER_WEBSITE_CART_CODE, 'code');
-    if ($store->getId()) {
-        return $store;
-    }
-
-    $website = Mage::getModel('core/website')
-        ->setCode(CUSTOMER_WEBSITE_CART_CODE)
-        ->setName('Cart Customer Website')
-        ->setSortOrder(95)
-        ->save();
-    $group = Mage::getModel('core/store_group')
-        ->setWebsiteId((int) $website->getId())
-        ->setName(CUSTOMER_WEBSITE_CART_CODE)
-        ->setRootCategoryId((int) Mage::app()->getStore(1)->getRootCategoryId())
-        ->save();
-    $store = Mage::getModel('core/store')
-        ->setCode(CUSTOMER_WEBSITE_CART_CODE)
-        ->setWebsiteId((int) $website->getId())
-        ->setGroupId((int) $group->getId())
-        ->setName('Cart Customer Store')
-        ->setIsActive()
-        ->setSortOrder(95)
-        ->save();
-    $website->setDefaultGroupId((int) $group->getId())->save();
-    $group->setDefaultStoreId((int) $store->getId())->save();
-    Mage::app()->reinitStores();
-
-    return $store;
-}
-
-function customerWebsiteCartDeleteStore(): void
-{
-    $deleted = false;
-    // isSecureArea is already registered by MahoBackendTestCase::setUp()
-    foreach (['core/store' => 'code', 'core/store_group' => 'name', 'core/website' => 'code'] as $model => $field) {
-        $entity = Mage::getModel($model)->load(CUSTOMER_WEBSITE_CART_CODE, $field);
-        if ($entity->getId()) {
-            $entity->delete();
-            $deleted = true;
-        }
-    }
-    if ($deleted) {
-        Mage::app()->reinitStores();
-    }
-}
-
 function customerWebsiteCartSetSharing(int $scope): void
 {
     foreach (Mage::app()->getStores(true) as $store) {
@@ -76,7 +27,12 @@ function customerWebsiteCartSetSharing(int $scope): void
 
 beforeEach(function (): void {
     $this->previousSharing = (int) Mage::getStoreConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE);
-    $this->store = customerWebsiteCartStore();
+    createPriceWebsite(CUSTOMER_WEBSITE_CART_CODE, 95);
+    $this->store = Mage::app()->getStore(CUSTOMER_WEBSITE_CART_CODE);
+    // The configuration in memory has no node for a store that the test created, so the store has no currency
+    foreach (['currency/options/default', 'currency/options/allow'] as $path) {
+        $this->store->setConfig($path, (string) Mage::app()->getDefaultStoreView()->getConfig($path));
+    }
     customerWebsiteCartSetSharing(Mage_Customer_Model_Config_Share::SHARE_WEBSITE);
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 
@@ -98,7 +54,7 @@ afterEach(function (): void {
         $cart->delete();
     }
     $this->customer->delete();
-    customerWebsiteCartDeleteStore();
+    deletePriceWebsite(CUSTOMER_WEBSITE_CART_CODE);
     customerWebsiteCartSetSharing($this->previousSharing);
 });
 

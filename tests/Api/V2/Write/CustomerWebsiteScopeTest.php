@@ -99,7 +99,9 @@ beforeAll(function (): void {
         ->setFirstname('Website')
         ->setLastname('Scope')
         ->setPassword(CUSTOMER_SCOPE_PASSWORD)
-        ->setData('is_active', 1);
+        ->setData('is_active', 1)
+        // A new account waits for its confirmation email, and the API refuses its token and its login
+        ->setForceConfirmed();
     $customer->save();
     $GLOBALS['_cws_customer_id'] = (int) $customer->getId();
     $GLOBALS['_cws_customer_email'] = (string) $customer->getEmail();

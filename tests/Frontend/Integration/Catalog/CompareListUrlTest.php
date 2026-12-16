@@ -52,6 +52,8 @@ function cmplistEnabledProductId(): int
 }
 
 beforeEach(function () {
+    // The session models keep their data in $_SESSION, which Mage::reset() does not clear
+    $_SESSION = [];
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -64,6 +66,10 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->logout();
     Mage::getSingleton('catalog/session')->getMessages(true);
     Mage::getSingleton('core/session')->getMessages(true);
+});
+
+afterEach(function () {
+    $_SESSION = [];
 });
 
 it('does not add the products of the items parameter to the comparison list on GET', function () {

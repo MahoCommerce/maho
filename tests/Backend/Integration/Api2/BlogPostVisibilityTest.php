@@ -31,10 +31,13 @@ function blogVisibilityPost(bool $isActive, string $publishDate): Maho_Blog_Mode
 
 /**
  * @param array<string, mixed> $params
+ * @param array<string, mixed> $query
  */
-function blogVisibilityResource(string $userType, array $params = []): Maho_Blog_Model_Api2_Post
+function blogVisibilityResource(string $userType, array $params = [], array $query = []): Maho_Blog_Model_Api2_Post
 {
     $request = new Mage_Api2_Model_Request(SymfonyRequest::create('/api/rest/blog/posts', 'GET'));
+    // The paging of the list reads $_GET, which setQuery() fills
+    $request->setQuery($query);
     foreach ($params as $key => $value) {
         $request->setParam($key, $value);
     }
@@ -52,7 +55,8 @@ function blogVisibilityResource(string $userType, array $params = []): Maho_Blog
  */
 function blogVisibilityRetrieve(string $userType, Maho_Blog_Model_Post $post): array|int
 {
-    $resource = blogVisibilityResource($userType, ['id' => (int) $post->getId()]);
+    // The router gives the ID as a string
+    $resource = blogVisibilityResource($userType, ['id' => (string) $post->getId()]);
     try {
         return (fn(): array => $this->_retrieve())->call($resource);
     } catch (Mage_Api2_Exception $e) {
@@ -65,8 +69,12 @@ function blogVisibilityRetrieve(string $userType, Maho_Blog_Model_Post $post): a
  */
 function blogVisibilityListedIds(string $userType): array
 {
-    $resource = blogVisibilityResource($userType);
+    // The sample data has many posts, so read the largest page that the API gives
+    $resource = blogVisibilityResource($userType, [], ['limit' => Mage_Api2_Model_Resource::PAGE_SIZE_MAX]);
     $rows = (fn(): array => $this->_retrieveCollection())->call($resource);
+    if (count($rows) === Mage_Api2_Model_Resource::PAGE_SIZE_MAX) {
+        test()->markTestSkipped('The store has more blog posts than one page shows');
+    }
     return array_map(fn(array $row): int => (int) $row['entity_id'], $rows);
 }
 
@@ -79,6 +87,7 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
+    $_GET = [];
     foreach ($this->posts as $post) {
         $post->delete();
     }
@@ -102,4 +111,14 @@ it('gives an admin every post', function (): void {
     foreach ($this->posts as $post) {
         expect(blogVisibilityRetrieve('admin', $post))->toBeArray();
     }
+});
+
+it('deletes a post for an admin', function (): void {
+    $post = $this->posts['live'];
+    $resource = blogVisibilityResource('admin', ['id' => (string) $post->getId()]);
+
+    (fn() => $this->_delete())->call($resource);
+    unset($this->posts['live']);
+
+    expect(Mage::getModel('blog/post')->load($post->getId())->getId())->toBeNull();
 });
