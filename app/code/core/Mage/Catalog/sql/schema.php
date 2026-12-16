@@ -1215,7 +1215,6 @@ return function (SchemaEditor $schema): void {
             ->addColumn(Schema::column('is_filterable', Types::SMALLINT, unsigned: true, default: 0))
             ->addColumn(Schema::column('is_filterable_multiple', Types::SMALLINT, unsigned: true, default: 0))
             ->addColumn(Schema::column('filter_operation', Types::STRING, length: 16, default: 'or'))
-            ->addColumn(Schema::column('filter_reverse', Types::SMALLINT, unsigned: true, default: 0))
             ->addColumn(Schema::column('filter_sort', Types::STRING, length: 32, default: 'position'))
             ->addColumn(Schema::column('filter_display', Types::STRING, length: 32, default: 'list'))
             ->addColumn(Schema::column('is_comparable', Types::SMALLINT, unsigned: true, default: 0))

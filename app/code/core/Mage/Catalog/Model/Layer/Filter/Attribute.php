@@ -283,7 +283,7 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     #[\Override]
     public function isReverse(): bool
     {
-        return (bool) $this->getAttributeModel()->getFilterReverse();
+        return $this->getAttributeModel()->getFilterOperation() === 'not';
     }
 
     #[\Override]

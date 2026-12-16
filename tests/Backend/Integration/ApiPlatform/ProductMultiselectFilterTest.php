@@ -176,12 +176,11 @@ function msFilterSkus(array $filters): array
 /**
  * Run $test with the fixture attribute in the given mode, then restore OR.
  */
-function msWithFilterMode(string $operation, bool $reverse, Closure $test): void
+function msWithFilterMode(string $operation, Closure $test): void
 {
     $attribute = Mage::getModel('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, MS_ATTR_CODE);
     $attribute->setIsFilterableMultiple(1)
-        ->setFilterOperation($operation)
-        ->setFilterReverse($reverse);
+        ->setFilterOperation($operation);
     $attribute->save();
     Mage::getSingleton('eav/config')->clear();
 
@@ -189,8 +188,7 @@ function msWithFilterMode(string $operation, bool $reverse, Closure $test): void
         $test();
     } finally {
         $attribute->setIsFilterableMultiple(0)
-            ->setFilterOperation('or')
-            ->setFilterReverse(false);
+            ->setFilterOperation('or');
         $attribute->save();
         Mage::getSingleton('eav/config')->clear();
     }
@@ -256,7 +254,7 @@ it('OR-matches comma-separated option ids (any-of)', function (): void {
 it('AND-matches every requested option id', function (): void {
     $fx = msFixture();
 
-    msWithFilterMode('and', false, function () use ($fx): void {
+    msWithFilterMode('and', function () use ($fx): void {
         $value = $fx['options']['Cotton'] . ',' . $fx['options']['Wool'];
         $skus = msFilterSkus(['attr_' . $fx['code'] => $value]);
 
@@ -270,7 +268,7 @@ it('AND-matches every requested option id', function (): void {
 it('excludes products that own any selected option id', function (): void {
     $fx = msFixture();
 
-    msWithFilterMode('or', true, function () use ($fx): void {
+    msWithFilterMode('not', function () use ($fx): void {
         $value = $fx['options']['Cotton'] . ',' . $fx['options']['Wool'];
         $skus = msFilterSkus([
             'attr_' . $fx['code'] => $value,

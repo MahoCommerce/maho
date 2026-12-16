@@ -67,7 +67,6 @@ beforeEach(function () {
 
     $this->attribute = clone Mage::getSingleton('eav/config')->getAttribute('catalog_product', 'connectivity');
     $this->attribute->setIsFilterableMultiple(1);
-    $this->attribute->setFilterReverse(false);
     $this->attribute->setFilterOperation('or');
     $this->attribute->setFilterSort('position');
     $this->attribute->setFilterDisplay('list');
@@ -164,7 +163,7 @@ describe('OR filtering', function () {
 
 describe('excluding filtering', function () {
     beforeEach(function () {
-        $this->attribute->setFilterReverse(true);
+        $this->attribute->setFilterOperation('not');
         $this->layer = lnarLayer($this->productIds);
         $this->filter = lnarFilter($this->layer, $this->attribute);
         $this->resource->applyReverseFilterToCollection($this->layer->getProductCollection(), $this->attribute, [$this->values[0]]);
@@ -195,7 +194,7 @@ describe('apply()', function () {
     });
 
     test('an excluding filter removes the products that have the value', function () {
-        $this->attribute->setFilterReverse(true);
+        $this->attribute->setFilterOperation('not');
         $layer = lnarLayer($this->productIds);
         $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/?connectivity=' . $this->values[0]));
         lnarFilter($layer, $this->attribute)->apply($request, null);

@@ -44,9 +44,10 @@ describe('filter mode', function () {
         expect(layerFilterWith(['filter_operation' => 'and'])->getOperation())->toBe('and');
     });
 
-    test('the reverse flag comes from the attribute', function () {
-        expect(layerFilterWith(['filter_reverse' => 1])->isReverse())->toBeTrue();
-        expect(layerFilterWith(['filter_reverse' => 0])->isReverse())->toBeFalse();
+    test('the filter excludes when the attribute says NOT', function () {
+        expect(layerFilterWith(['filter_operation' => 'not'])->isReverse())->toBeTrue();
+        expect(layerFilterWith(['filter_operation' => 'not'])->getOperation())->toBe('or');
+        expect(layerFilterWith(['filter_operation' => 'and'])->isReverse())->toBeFalse();
     });
 
     test('AND accepts several values even without the multiple flag', function () {
@@ -54,7 +55,7 @@ describe('filter mode', function () {
     });
 
     test('a single-select reverse filter stays single-select', function () {
-        $filter = layerFilterWith(['filter_reverse' => 1, 'is_filterable_multiple' => 0]);
+        $filter = layerFilterWith(['filter_operation' => 'not', 'is_filterable_multiple' => 0]);
 
         expect($filter->isMultipleSelect())->toBeFalse();
         expect($filter->isReverse())->toBeTrue();

@@ -774,13 +774,11 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         array $optionIds,
     ): void {
         $resource = \Mage::getResourceModel('catalog/layer_filter_attribute');
-        if ($attribute->getFilterReverse()) {
-            $resource->applyReverseFilterToCollection($collection, $attribute, $optionIds);
-        } elseif ($attribute->getFilterOperation() === 'and') {
-            $resource->applyAndFilterToCollection($collection, $attribute, $optionIds);
-        } else {
-            $resource->applyOrFilterToCollection($collection, $attribute, $optionIds);
-        }
+        match ($attribute->getFilterOperation()) {
+            'not' => $resource->applyReverseFilterToCollection($collection, $attribute, $optionIds),
+            'and' => $resource->applyAndFilterToCollection($collection, $attribute, $optionIds),
+            default => $resource->applyOrFilterToCollection($collection, $attribute, $optionIds),
+        };
     }
 
     /**

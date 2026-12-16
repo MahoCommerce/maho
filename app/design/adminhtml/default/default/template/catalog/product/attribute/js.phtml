@@ -98,7 +98,7 @@ function bindAttributeInputType() {
         }
     }
 
-    const attributeFilterFields = ['filter_operation', 'filter_reverse', 'filter_sort', 'filter_display'];
+    const attributeFilterFields = ['filter_operation', 'filter_sort', 'filter_display'];
     const isAttributeFilter = frontendInput && (frontendInput.value === 'select' || frontendInput.value === 'multiselect');
     attributeFilterFields.forEach(id => {
         const field = document.getElementById(id);

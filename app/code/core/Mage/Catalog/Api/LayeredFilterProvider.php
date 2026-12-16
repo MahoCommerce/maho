@@ -21,7 +21,7 @@ use Maho\ApiPlatform\Service\StoreContext;
  * One layered filter, as the cache keeps it.
  * - code: the attribute code of the filter
  * - multiple: true when the client can select more than one value
- * @phpstan-type CachedFilter array{code: string, label: string, type: string, position: int, multiple: bool, operation: string, reverse: bool, options: list<FilterOptionRow>}
+ * @phpstan-type CachedFilter array{code: string, label: string, type: string, position: int, multiple: bool, operation: string, options: list<FilterOptionRow>}
  */
 final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
 {
@@ -117,8 +117,8 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
             $dto->label = $attribute->getStoreLabel() ?: $attribute->getFrontendLabel();
             $dto->type = $attribute->getFrontendInput();
             $dto->position = (int) $attribute->getPosition();
-            $dto->operation = $attribute->getFilterOperation() === 'and' ? 'and' : 'or';
-            $dto->reverse = (bool) $attribute->getFilterReverse();
+            $operation = $attribute->getFilterOperation();
+            $dto->operation = in_array($operation, ['and', 'not'], true) ? $operation : 'or';
             $dto->multiple = (bool) $attribute->getIsFilterableMultiple() || $dto->operation === 'and';
             $isSwatch = $swatchesEnabled && $swatchHelper->attrIsSwatchType($attribute);
 
@@ -163,7 +163,6 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
             'position' => $dto->position,
             'multiple' => $dto->multiple,
             'operation' => $dto->operation,
-            'reverse' => $dto->reverse,
             // $dto->options is already array<int, array{value, label, count, swatch}>
             // - the builder above produces plain array shapes, not FilterOption DTOs
             // - so the cache round-trip is a straight passthrough.
@@ -185,7 +184,6 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
         $dto->position = $data['position'] ?? 0;
         $dto->multiple = (bool) ($data['multiple'] ?? false);
         $dto->operation = $data['operation'] ?? 'or';
-        $dto->reverse = (bool) ($data['reverse'] ?? false);
         // Options are stored and retrieved as plain array shapes
         // (array<int, array{value, label, count, swatch}>) - no DTO
         // round-trip needed.

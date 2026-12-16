@@ -23,7 +23,6 @@ function layerFilterAttributeNew(string $code): Mage_Catalog_Model_Resource_Eav_
         'is_filterable' => 1,
         'is_filterable_multiple' => 1,
         'filter_operation' => 'and',
-        'filter_reverse' => 0,
         'filter_sort' => 'name',
         'filter_display' => 'checkbox',
     ]);
@@ -58,7 +57,6 @@ it('saves and reloads the layered navigation settings', function (): void {
     $loaded = Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId());
 
     expect($loaded->getFilterOperation())->toBe('and')
-        ->and($loaded->getFilterReverse())->toBeFalse()
         ->and($loaded->getFilterSort())->toBe('name')
         ->and($loaded->getFilterDisplay())->toBe('checkbox');
 });
@@ -66,16 +64,16 @@ it('saves and reloads the layered navigation settings', function (): void {
 it('refuses an unknown filter logic', function (): void {
     $attribute = layerFilterAttributeNew('pest_layer_Operation')->setFilterOperation('xor');
 
-    expect(layerFilterMessages($attribute))->toContain('The filter logic must be "or" or "and".');
+    expect(layerFilterMessages($attribute))->toContain('The filter logic must be "or", "and" or "not".');
 });
 
-it('refuses AND without the multiple selection flag', function (): void {
+it('refuses Every Selected Value without the multiple selection flag', function (): void {
     $attribute = layerFilterAttributeNew('pest_layer_And')
         ->setFilterOperation('and')
         ->setIsFilterableMultiple(0);
 
     expect(layerFilterMessages($attribute))
-        ->toContain('Logical AND requires Allow Multiple Selections in Layered Navigation.');
+        ->toContain('Every Selected Value requires Allow Multiple Selections in Layered Navigation.');
 });
 
 it('refuses checkboxes without the multiple selection flag', function (): void {
@@ -87,13 +85,24 @@ it('refuses checkboxes without the multiple selection flag', function (): void {
         ->toContain('Checkboxes require Allow Multiple Selections in Layered Navigation.');
 });
 
-it('refuses excluding and AND together', function (): void {
+it('accepts Exclude Selected Values without the multiple selection flag', function (): void {
     $attribute = layerFilterAttributeNew('pest_layer_Reverse')
-        ->setFilterReverse(true)
-        ->setFilterOperation('and');
+        ->setFilterOperation('not')
+        ->setFilterDisplay('list')
+        ->setIsFilterableMultiple(0);
 
-    expect(layerFilterMessages($attribute))
-        ->toContain('You cannot use Exclude Selected Values with Logical AND.');
+    expect(layerFilterMessages($attribute))->toBe([]);
+});
+
+it('keeps Exclude Selected Values when only the multiple selection flag turns off', function (): void {
+    $attribute = layerFilterAttributeNew('pest_layer_KeepNot')->setFilterOperation('not');
+    $attribute->save();
+
+    $loaded = Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId());
+    $loaded->setIsFilterableMultiple(0)->save();
+    $reloaded = Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId());
+
+    expect($reloaded->getFilterOperation())->toBe('not');
 });
 
 it('resets Filter Logic and Filter Display when only the multiple selection flag turns off', function (): void {

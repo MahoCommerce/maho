@@ -152,7 +152,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             'name' => 'is_filterable_multiple',
             'label' => Mage::helper('catalog')->__('Allow Multiple Selections in Layered Navigation'),
             'title' => Mage::helper('catalog')->__('Allow Multiple Selections in Layered Navigation'),
-            'note' => Mage::helper('catalog')->__('Lets shoppers combine several values of this filter (Nike or Adidas). Enable only where the Layered Navigation SEO controls stay on (filtered pages NOINDEX,FOLLOW and filter links rel="nofollow"), as multi-select greatly multiplies crawlable filter URLs. Turning this off resets Filter Logic and Filter Display.'),
+            'note' => Mage::helper('catalog')->__('Lets shoppers combine several values of this filter (Nike or Adidas). Enable only where the Layered Navigation SEO controls stay on (filtered pages NOINDEX,FOLLOW and filter links rel="nofollow"), as multi-select greatly multiplies crawlable filter URLs. Turning this off changes Every Selected Value to Any Selected Value, and Checkboxes to List.'),
             'values' => $yesnoSource,
         ]);
 
@@ -160,19 +160,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             'name' => 'filter_operation',
             'label' => Mage::helper('catalog')->__('Filter Logic'),
             'title' => Mage::helper('catalog')->__('Filter Logic'),
-            'note' => Mage::helper('catalog')->__('Logical OR shows products with any selected value. Logical AND shows only products with every selected value and requires Allow Multiple Selections. A Dropdown attribute on simple products holds one value, so AND with two values returns no products.'),
+            'note' => Mage::helper('catalog')->__('Every Selected Value requires Allow Multiple Selections. Use it for Multiple Select attributes and configurable products: a simple product has one Dropdown value.'),
             'values' => [
-                ['value' => 'or', 'label' => Mage::helper('catalog')->__('Logical OR')],
-                ['value' => 'and', 'label' => Mage::helper('catalog')->__('Logical AND')],
+                ['value' => 'or', 'label' => Mage::helper('catalog')->__('Any Selected Value')],
+                ['value' => 'and', 'label' => Mage::helper('catalog')->__('Every Selected Value')],
+                ['value' => 'not', 'label' => Mage::helper('catalog')->__('Exclude Selected Values')],
             ],
-        ]);
-
-        $fieldset->addField('filter_reverse', 'select', [
-            'name' => 'filter_reverse',
-            'label' => Mage::helper('catalog')->__('Exclude Selected Values'),
-            'title' => Mage::helper('catalog')->__('Exclude Selected Values'),
-            'note' => Mage::helper('catalog')->__('The results do not show products that have a selected value. The storefront marks them as "not".'),
-            'values' => $yesnoSource,
         ]);
 
         $fieldset->addField('filter_sort', 'select', [
@@ -190,7 +183,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             'name' => 'filter_display',
             'label' => Mage::helper('catalog')->__('Filter Display'),
             'title' => Mage::helper('catalog')->__('Filter Display'),
-            'note' => Mage::helper('catalog')->__('Checkboxes require Allow Multiple Selections in Layered Navigation. Color and size swatches keep their own template.'),
             'values' => [
                 ['value' => 'list', 'label' => Mage::helper('catalog')->__('List')],
                 ['value' => 'checkbox', 'label' => Mage::helper('catalog')->__('Checkboxes')],
@@ -277,7 +269,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             ->addFieldMap('is_filterable_multiple', 'filterable_multiple')
             ->addFieldDependence('wysiwyg_enabled', 'frontend_input_type', 'textarea')
             ->addFieldDependence('html_allowed_on_front', 'wysiwyg_enabled', '0')
-            ->addFieldDependence('filter_operation', 'filterable_multiple', '1')
             ->addFieldDependence('filter_display', 'filterable_multiple', '1'));
 
         Mage::dispatchEvent('adminhtml_catalog_product_attribute_edit_prepare_form', [
