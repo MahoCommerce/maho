@@ -230,6 +230,27 @@ describe('Customer token of another website', function (): void {
         }
     });
 
+    it('refuses a login to a website that does not know the account', function (): void {
+        $login = apiPost('/api/rest/v2/auth/token', [
+            'grant_type' => 'customer',
+            'email' => $GLOBALS['_cws_customer_email'],
+            'password' => CUSTOMER_SCOPE_PASSWORD,
+        ], null, ['X-Store-Code' => customerScopeDefaultStoreCode()]);
+
+        expect($login['status'])->toBe(401)
+            ->and($login['json']['error'] ?? null)->toBe('invalid_credentials');
+    });
+
+    it('accepts a login to the website of the account', function (): void {
+        $login = apiPost('/api/rest/v2/auth/token', [
+            'grant_type' => 'customer',
+            'email' => $GLOBALS['_cws_customer_email'],
+            'password' => CUSTOMER_SCOPE_PASSWORD,
+        ], null, ['X-Store-Code' => CUSTOMER_SCOPE_STORE_CODE]);
+
+        expect($login['status'])->toBeIn([200, 201]);
+    });
+
     it('merges the guest cart at login into a cart of the website of the customer', function (): void {
         $guest = apiPost('/api/rest/v2/guest-carts', [], null, ['X-Store-Code' => CUSTOMER_SCOPE_STORE_CODE]);
         customerScopeTrackCart($guest);

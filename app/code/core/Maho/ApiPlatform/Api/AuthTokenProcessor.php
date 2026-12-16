@@ -169,7 +169,12 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
         /** @var \Mage_Customer_Service_Authentication $service */
         $service = \Mage::getService('customer/authentication');
 
-        return $service->authenticateInAnyWebsite($email, $password, (int) \Mage::app()->getStore()->getWebsiteId(), $twofaCode);
+        $websiteId = (int) \Mage::app()->getStore()->getWebsiteId();
+
+        // A client that names its store logs in to that website only, as the storefront of that website does
+        return StoreContext::getExplicitStoreId() === null
+            ? $service->authenticateInAnyWebsite($email, $password, $websiteId, $twofaCode)
+            : $service->authenticate($email, $password, $websiteId, $twofaCode);
     }
 
     /**
