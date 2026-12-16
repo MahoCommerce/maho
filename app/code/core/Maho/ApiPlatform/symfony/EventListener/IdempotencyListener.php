@@ -239,8 +239,9 @@ class IdempotencyListener
      */
     private function idempotencyPath(Request $request): string
     {
-        $path = RequestPath::of($request);
-        if (!str_starts_with($path, '/api/mcp')) {
+        // Store the raw path: a decoded "%FF" or "%00" is a byte that the database refuses.
+        $path = $request->getPathInfo();
+        if (!str_starts_with(RequestPath::of($request), '/api/mcp')) {
             return $path;
         }
 
