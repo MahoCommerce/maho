@@ -134,7 +134,12 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
      */
     public function getFormAction(): string
     {
-        $url = Mage::getUrl('*/*/*', ['_current' => true, '_use_rewrite' => true]);
+        $url = Mage::getUrl('*/*/*', [
+            '_current' => true,
+            '_use_rewrite' => true,
+            $this->getRequestVar() => null,
+            'p' => null,
+        ]);
         return explode('?', $url, 2)[0];
     }
 

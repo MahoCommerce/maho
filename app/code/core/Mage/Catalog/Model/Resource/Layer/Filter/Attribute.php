@@ -84,7 +84,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
         Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
         array $values,
     ): void {
-        $values = array_unique($values);
+        $values = array_values(array_unique(array_map(intval(...), $values)));
         if ($values === []) {
             return;
         }
@@ -96,7 +96,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
             ->from($this->getMainTable(), ['entity_id'])
             ->where('attribute_id = ?', $attribute->getAttributeId())
             ->where('store_id = ?', $collection->getStoreId())
-            ->where('value IN (?)', array_values($values))
+            ->where('value IN (?)', $values)
             ->group('entity_id')
             ->having('COUNT(DISTINCT value) = ?', count($values));
 

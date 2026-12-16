@@ -587,7 +587,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             $layered = !$backend
                 && $attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute
                 && ($attribute->getFilterReverse() || $attribute->getFilterOperation() === 'and')
-                && $attribute->isIndexable();
+                && $attribute->isIndexable()
+                && $attribute->getBackendType() !== 'varchar';
 
             if ($input === 'multiselect' || ($input === 'select' && $layered)) {
                 $optionIds = $this->parseAttributeFilterOptionIds($value);
