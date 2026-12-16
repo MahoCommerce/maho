@@ -32,23 +32,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
         $tableAlias = $attribute->getAttributeCode() . '_idx';
 
         if (is_array($value)) {
-            // The index holds one row per value, and a product can own several
-            // (multiselect attributes, configurables inheriting their children's
-            // values), so a plain IN() join would return it once per match. Join a
-            // de-duplicated subselect to keep one row per product, under the same
-            // alias getCount() drops below.
-            $subSelect = $connection->select()
-                ->distinct(true)
-                ->from($this->getMainTable(), ['entity_id'])
-                ->where('attribute_id = ?', $attribute->getAttributeId())
-                ->where('store_id = ?', $collection->getStoreId())
-                ->where('value IN (?)', $value);
-
-            $collection->getSelect()->join(
-                [$tableAlias => new Maho\Db\Expr('(' . $subSelect . ')')],
-                "{$tableAlias}.entity_id = e.entity_id",
-                [],
-            );
+            $this->applyOrFilterToCollection($collection, $attribute, $value);
             $filter->addAppliedAlias($tableAlias);
 
             return $this;
@@ -69,6 +53,40 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
         $filter->addAppliedAlias($tableAlias);
 
         return $this;
+    }
+
+    /**
+     * Apply an OR attribute filter to the product collection.
+     *
+     * The index holds one row per value, and a product can own several (a multiselect, or a
+     * configurable with the values of its children). A plain IN() join returns the product once
+     * for each match, so the join uses a subquery with one row per product.
+     *
+     * @param list<int|string> $values
+     */
+    public function applyOrFilterToCollection(
+        Mage_Catalog_Model_Resource_Product_Collection $collection,
+        Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
+        array $values,
+    ): void {
+        $values = array_values(array_unique(array_map(intval(...), $values)));
+        if ($values === []) {
+            return;
+        }
+
+        $tableAlias = $attribute->getAttributeCode() . '_idx';
+        $subSelect = $this->_getReadAdapter()->select()
+            ->distinct(true)
+            ->from($this->getMainTable(), ['entity_id'])
+            ->where('attribute_id = ?', $attribute->getAttributeId())
+            ->where('store_id = ?', $collection->getStoreId())
+            ->where('value IN (?)', $values);
+
+        $collection->getSelect()->join(
+            [$tableAlias => new Maho\Db\Expr('(' . $subSelect . ')')],
+            "{$tableAlias}.entity_id = e.entity_id",
+            [],
+        );
     }
 
     /**

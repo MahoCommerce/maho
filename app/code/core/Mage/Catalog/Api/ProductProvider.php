@@ -572,9 +572,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 continue;
             }
             // Multiselect attributes persist their selected option ids as a comma-joined set,
-            // so an equality match never hits (the bug that made e.g. ?attr_material= return
-            // zero). Filter each id with FIND_IN_SET (finset) instead, OR-ing multiple
-            // comma-separated ids the same way the layered-filter facets count them.
+            // so an equality match never hits. Outside the index, filter each id with
+            // FIND_IN_SET (finset) instead, OR-ing multiple comma-separated ids.
             $attribute = \Mage::getSingleton('eav/config')->getAttribute(\Mage_Catalog_Model_Product::ENTITY, $code);
             if (!$attribute->getId()) {
                 $collection->addAttributeToFilter($code, $value);
@@ -582,11 +581,12 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             }
 
             $input = $attribute->getFrontendInput();
-            // The layered navigation index holds only enabled products and filterable attributes,
-            // so a backend list and an attribute outside the index keep the plain filter.
+            // Filter on the layered navigation index, as the storefront does, so that a configurable
+            // matches the values of its children with OR, AND and excluding alike. The index holds
+            // only enabled products and filterable attributes, so a backend list and an attribute
+            // outside the index keep the plain filter.
             $layered = !$backend
                 && $attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute
-                && ($attribute->getFilterReverse() || $attribute->getFilterOperation() === 'and')
                 && $attribute->isIndexable()
                 && $attribute->getBackendType() !== 'varchar';
 
@@ -764,7 +764,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
-     * Apply the same AND and excluding rule that the layered filter uses.
+     * Apply the same OR, AND and excluding rule that the layered filter uses.
      *
      * @param list<string> $optionIds
      */
@@ -776,8 +776,10 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         $resource = \Mage::getResourceModel('catalog/layer_filter_attribute');
         if ($attribute->getFilterReverse()) {
             $resource->applyReverseFilterToCollection($collection, $attribute, $optionIds);
-        } else {
+        } elseif ($attribute->getFilterOperation() === 'and') {
             $resource->applyAndFilterToCollection($collection, $attribute, $optionIds);
+        } else {
+            $resource->applyOrFilterToCollection($collection, $attribute, $optionIds);
         }
     }
 
