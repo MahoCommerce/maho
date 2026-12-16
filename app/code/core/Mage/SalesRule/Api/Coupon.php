@@ -225,11 +225,11 @@ class Coupon extends CrudResource
     public ?string $createdAt = null;
 
     /** @var int[]|null */
-    #[ApiProperty(extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::websites', 'computed' => true])]
+    #[ApiProperty(extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::websites', 'computed' => true])]
     public ?array $websiteIds = null;
 
     /** @var int[]|null */
-    #[ApiProperty(extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::ruleCustomerGroups', 'computed' => true])]
+    #[ApiProperty(extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::ruleCustomerGroups', 'computed' => true])]
     public ?array $customerGroupIds = null;
 
     #[ApiProperty(extraProperties: ['computed' => true])]

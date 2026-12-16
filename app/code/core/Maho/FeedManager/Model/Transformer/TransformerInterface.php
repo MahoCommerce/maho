@@ -13,7 +13,7 @@ declare(strict_types=1);
  *
  * Defines the contract for data transformation operations
  *
- * @phpstan-type OptionDefinition array{label: string, type: string, required?: bool, note?: string, options?: array<string, string>|list<array{value: string, label: string}>}
+ * @phpstan-type OptionDefinition array{label: string, type: string, required?: bool, note?: string, options?: array<int|string, string>|list<array{value: string, label: string}>}
  */
 interface Maho_FeedManager_Model_Transformer_TransformerInterface
 {

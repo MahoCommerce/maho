@@ -70,7 +70,7 @@ class CustomAttribute extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Attribute code: the key of the attribute in customAttributes')]
     public string $code = '';
 
-    #[ApiProperty(description: 'Entity type of the attribute', extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::customAttributeEntityTypes'])]
+    #[ApiProperty(description: 'Entity type of the attribute', extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::customAttributeEntityTypes'])]
     public string $entityType = '';
 
     #[ApiProperty(description: 'Admin label')]

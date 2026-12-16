@@ -1394,7 +1394,7 @@ class HealthCheck extends BaseMahoCommand
 
         try {
             $unclaimedTables = self::findUnclaimedTables();
-            $tablesHealthy = array_filter($unclaimedTables) === [];
+            $tablesHealthy = $unclaimedTables['unclaimed'] === [] && $unclaimedTables['disabled'] === [];
             $checks[] = [
                 'check' => 'Unclaimed Tables',
                 'severity' => $tablesHealthy ? 'ok' : 'warning',
@@ -2799,7 +2799,7 @@ class HealthCheck extends BaseMahoCommand
         $output->write('Checking table ownership... ');
 
         $findings = self::findUnclaimedTables();
-        if (array_filter($findings) === []) {
+        if ($findings['unclaimed'] === [] && $findings['disabled'] === []) {
             $output->writeln('<info>OK</info>');
             return;
         }

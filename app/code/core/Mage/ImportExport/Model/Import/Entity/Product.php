@@ -1068,7 +1068,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             if ($linkRows) {
                 $adapter->insertOnDuplicate(
                     $mainTable,
-                    $linkRows,
+                    array_values($linkRows),
                     ['link_id'],
                 );
                 $adapter->changeTableAutoIncrement($mainTable, (int) $nextLinkId);
@@ -1185,7 +1185,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             );
         }
         if ($entityRowsIn) {
-            $this->_connection->insertMultiple($entityTable, $entityRowsIn);
+            $this->_connection->insertMultiple($entityTable, array_values($entityRowsIn));
 
             $newProducts = $this->_connection->fetchPairs($this->_connection->select()
                 ->from($entityTable, ['sku', 'entity_id'])
