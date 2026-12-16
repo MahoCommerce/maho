@@ -73,13 +73,10 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
                 $this->setIsHtmlAllowedOnFront(1);
             }
         }
-        if (!$this->getIsFilterableMultiple() && $this->isValueChanged('is_filterable_multiple')) {
-            if (!$this->isValueChanged('filter_operation') && $this->getData('filter_operation') === 'and') {
-                $this->setData('filter_operation', 'or');
-            }
-            if (!$this->isValueChanged('filter_display')) {
-                $this->setData('filter_display', 'list');
-            }
+        if (!$this->getIsFilterableMultiple() && $this->isValueChanged('is_filterable_multiple')
+            && !$this->isValueChanged('filter_operation') && $this->getData('filter_operation') === 'and'
+        ) {
+            $this->setData('filter_operation', 'or');
         }
         return parent::_beforeSave();
     }
@@ -246,7 +243,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
             'is_filterable' => [[0, 1, 2], $helper->__('The layered navigation value must be 0 (no), 1 (filterable with results) or 2 (filterable with no results).')],
             'filter_operation' => [['or', 'and', 'not'], $helper->__('The filter logic must be "or", "and" or "not".')],
             'filter_sort' => [['position', 'name', 'count'], $helper->__('The filter values order must be "position", "name" or "count".')],
-            'filter_display' => [['list', 'checkbox'], $helper->__('The filter display must be "list" or "checkbox".')],
         ];
         foreach ($choices as $field => [$allowed, $message]) {
             $value = $this->getData($field);
@@ -257,9 +253,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
         if ($this->getData('filter_operation') === 'and' && !$this->getIsFilterableMultiple() && $this->isValueChanged('filter_operation')) {
             $errors->addError('filter_operation', $helper->__('Every Selected Value requires Allow Multiple Selections in Layered Navigation.'));
-        }
-        if ($this->getData('filter_display') === 'checkbox' && !$this->getIsFilterableMultiple() && $this->isValueChanged('filter_display')) {
-            $errors->addError('filter_display', $helper->__('Checkboxes require Allow Multiple Selections in Layered Navigation.'));
         }
 
         $position = $this->getData('position');
@@ -367,20 +360,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     public function setFilterSort(?string $value): static
     {
         return $this->setData('filter_sort', $value);
-    }
-
-    /**
-     * How the values of this filter show: "list" or "checkbox".
-     */
-    public function getFilterDisplay(): ?string
-    {
-        $value = $this->getData('filter_display');
-        return $value === null ? null : (string) $value;
-    }
-
-    public function setFilterDisplay(?string $value): static
-    {
-        return $this->setData('filter_display', $value);
     }
 
     /**

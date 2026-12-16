@@ -21,22 +21,19 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
     /**
      * Apply attribute filter to product collection
      *
-     * @param int|string|list<int|string> $value single option id, or a list of option ids for a
-     *                         multi-select filter (matched with IN(), i.e. OR)
+     * @param int|string|list<int|string> $value one option ID, or a list that applyValuesToCollection() applies
      */
     public function applyFilterToCollection(Mage_Catalog_Model_Layer_Filter_Attribute $filter, int|string|array $value): static
     {
         $collection = $filter->getLayer()->getProductCollection();
         $attribute  = $filter->getAttributeModel();
-        $connection = $this->_getReadAdapter();
-        $tableAlias = $attribute->getAttributeCode() . '_idx';
-
         if (is_array($value)) {
-            $this->applyOrFilterToCollection($collection, $attribute, $value);
-            $filter->addAppliedAlias($tableAlias);
-
+            $this->applyValuesToCollection($collection, $attribute, $value);
             return $this;
         }
+
+        $connection = $this->_getReadAdapter();
+        $tableAlias = $attribute->getAttributeCode() . '_idx';
 
         $conditions = [
             "{$tableAlias}.entity_id = e.entity_id",
@@ -50,108 +47,52 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
             implode(' AND ', $conditions),
             [],
         );
-        $filter->addAppliedAlias($tableAlias);
 
         return $this;
     }
 
     /**
-     * Apply an OR attribute filter to the product collection.
+     * Apply the selected values of an attribute filter to the product collection, with the Filter Logic of the
+     * attribute: "or" keeps the products with any value, "and" the products with every value, "not" the products
+     * with no value.
      *
-     * The index holds one row per value, and a product can own several (a multiselect, or a
-     * configurable with the values of its children). A plain IN() join returns the product once
-     * for each match, so the join uses a subquery with one row per product.
+     * The index holds one row per value, and a product can own several (a multiselect, or a configurable with the
+     * values of its children). So the join uses a subquery with one row per product.
      *
      * @param list<int|string> $values
      */
-    public function applyOrFilterToCollection(
+    public function applyValuesToCollection(
         Mage_Catalog_Model_Resource_Product_Collection $collection,
         Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
         array $values,
     ): void {
-        $values = array_values(array_unique(array_map(intval(...), $values)));
+        // The value column is a 32-bit integer, and PostgreSQL refuses a larger literal. No option has an ID at the limit.
+        $values = array_map(static fn(int|string $value): int => max(-2147483648, min(2147483647, (int) $value)), $values);
+        $values = array_values(array_unique($values));
         if ($values === []) {
             return;
         }
 
         $tableAlias = $attribute->getAttributeCode() . '_idx';
         $subSelect = $this->_getReadAdapter()->select()
-            ->distinct(true)
-            ->from($this->getMainTable(), ['entity_id'])
-            ->where('attribute_id = ?', $attribute->getAttributeId())
-            ->where('store_id = ?', $collection->getStoreId())
-            ->where('value IN (?)', $values);
-
-        $collection->getSelect()->join(
-            [$tableAlias => new Maho\Db\Expr('(' . $subSelect . ')')],
-            "{$tableAlias}.entity_id = e.entity_id",
-            [],
-        );
-    }
-
-    /**
-     * Apply an AND attribute filter to the product collection.
-     *
-     * One grouped index subquery keeps only the products that own every
-     * selected value, so the outer query has a fixed number of joins.
-     *
-     * @param list<int|string> $values
-     */
-    public function applyAndFilterToCollection(
-        Mage_Catalog_Model_Resource_Product_Collection $collection,
-        Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
-        array $values,
-    ): void {
-        $values = array_values(array_unique(array_map(intval(...), $values)));
-        if ($values === []) {
-            return;
-        }
-
-        $connection = $this->_getReadAdapter();
-        $tableAlias = $attribute->getAttributeCode() . '_idx_and';
-
-        $subSelect = $connection->select()
             ->from($this->getMainTable(), ['entity_id'])
             ->where('attribute_id = ?', $attribute->getAttributeId())
             ->where('store_id = ?', $collection->getStoreId())
             ->where('value IN (?)', $values)
-            ->group('entity_id')
-            ->having('COUNT(DISTINCT value) = ?', count($values));
+            ->group('entity_id');
+        $operation = $attribute->getFilterOperation();
+        if ($operation === 'and') {
+            $subSelect->having('COUNT(DISTINCT value) = ?', count($values));
+        }
 
-        $collection->getSelect()->join(
-            [$tableAlias => new Maho\Db\Expr('(' . $subSelect . ')')],
-            "{$tableAlias}.entity_id = e.entity_id",
-            [],
-        );
-    }
-
-    /**
-     * Apply an excluding attribute filter to the product collection.
-     *
-     * @param list<int|string> $values
-     */
-    public function applyReverseFilterToCollection(
-        Mage_Catalog_Model_Resource_Product_Collection $collection,
-        Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
-        array $values,
-    ): void {
-        $connection = $this->_getReadAdapter();
-        $tableAlias = $attribute->getAttributeCode() . '_idx';
-
-        $subSelect = $connection->select()
-            ->distinct(true)
-            ->from($this->getMainTable(), ['entity_id'])
-            ->where('attribute_id = ?', $attribute->getAttributeId())
-            ->where('store_id = ?', $collection->getStoreId())
-            ->where('value IN (?)', $values);
-
-        $collection->getSelect()
-            ->joinLeft(
-                [$tableAlias => new Maho\Db\Expr('(' . $subSelect . ')')],
-                "{$tableAlias}.entity_id = e.entity_id",
-                [],
-            )
-            ->where("{$tableAlias}.entity_id IS NULL");
+        $join = [$tableAlias => new Maho\Db\Expr('(' . $subSelect . ')')];
+        if ($operation === 'not') {
+            $collection->getSelect()
+                ->joinLeft($join, "{$tableAlias}.entity_id = e.entity_id", [])
+                ->where("{$tableAlias}.entity_id IS NULL");
+        } else {
+            $collection->getSelect()->join($join, "{$tableAlias}.entity_id = e.entity_id", []);
+        }
     }
 
     /**
@@ -174,16 +115,14 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
         $select->reset(Maho\Db\Select::LIMIT_COUNT);
         $select->reset(Maho\Db\Select::LIMIT_OFFSET);
 
-        if (!$filter->isReverse() && $filter->getOperation() === 'or') {
+        $connection = $this->_getReadAdapter();
+        $attribute  = $filter->getAttributeModel();
+        if ($filter->getOperation() === 'or') {
             $fromPart = (array) $select->getPart(Maho\Db\Select::FROM);
-            foreach ($filter->getAppliedAliases() as $alias) {
-                unset($fromPart[$alias]);
-            }
+            unset($fromPart[$attribute->getAttributeCode() . '_idx']);
             $select->setPart(Maho\Db\Select::FROM, $fromPart);
         }
 
-        $connection = $this->_getReadAdapter();
-        $attribute  = $filter->getAttributeModel();
         $tableAlias = $attribute->getAttributeCode() . '_count_value';
 
         $conditions = [

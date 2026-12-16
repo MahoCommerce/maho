@@ -1,5 +1,5 @@
 ---
-description: How layered navigation filters combine values, exclude values, order the values and show them as a list or as checkboxes.
+description: How layered navigation filters combine values, exclude values and order the values.
 admin_pages: [catalog_product_attribute]
 ---
 
@@ -42,33 +42,18 @@ the selected brand.
 - **Product Count** puts the values with the most products first. Values with the same count keep
   the attribute option order.
 
-## Show a list or checkboxes
-
-**Filter Display** sets how the values show.
-
-- **List** shows one link per value. This is the default.
-- **Checkboxes** shows a form with a checkbox per value and an **Apply** button. A shopper can
-  select several values and apply them together, without JavaScript. Checkboxes need **Allow
-  Multiple Selections in Layered Navigation**.
-
-The checkbox form shows only the values that fit the remaining **Maximum Selected Filters**
-budget. A shopper who wants a hidden value removes a selected value first, then the form shows
-more.
-
-The active filters block always shows the applied values, so a shopper can remove one value
-without opening the filter again.
-
 ## Counts
 
-The number next to a value is the number of products that the value adds to the current result.
+The number next to a value depends on the Filter Logic.
 
-- With **Any Selected Value**, every remaining value counts against the other filters. The
-  selected values are already in the active filters block.
-- With **Every Selected Value**, a value counts only if products have it together with the
-  selected values. With **Filterable (with results)**, a value that cannot join the selection does
-  not show; **Filterable (no results)** keeps it with a count of 0.
-- With **Exclude Selected Values**, a value counts only among the products that the excluded
-  values left.
+- With **Any Selected Value**, a value counts the products that have it among the results of the
+  other filters. The selected values are in the active filters block.
+- With **Every Selected Value**, a value counts the products that have it together with the
+  selected values: the products that stay after the click. With **Filterable (with results)**, a
+  value that no product has together with the selection does not show. **Filterable (no
+  results)** shows it with a count of 0.
+- With **Exclude Selected Values**, a value counts the products that have it among the current
+  results: the products that the click removes.
 
 The count obeys **Display Product Count** in **System > Configuration > Catalog > Catalog >
 Layered Navigation**.
@@ -78,15 +63,10 @@ Layered Navigation**.
 A filtered page is `NOINDEX,FOLLOW` and filter links carry `rel="nofollow"` by default. **Every
 Selected Value** and **Exclude Selected Values** multiply the possible filter combinations, so
 keep **Maximum Selected Filters** in **System > Configuration > Catalog > Catalog > Layered
-Navigation** at a value that fits the store. The checkbox form keeps a normal submission inside
-the limit. A request that still selects more values than the limit gets a 404 page.
+Navigation** at a value that fits the store. A request that selects more values than the limit
+gets a 404 page.
 
 ## Limits
 
 - The settings apply to attribute filters. The price and category filters keep their own
   behavior.
-- Color and size swatches keep their own template. A theme that overrides the swatch filter
-  template must skip items with `getIsSelected()`, as the stock template does.
-- A theme that overrides the checkbox filter template must keep the checked state and the
-  remaining-budget limit. The stock list template receives no selected items, so it needs no
-  change.

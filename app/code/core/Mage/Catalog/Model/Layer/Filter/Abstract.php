@@ -15,7 +15,7 @@ declare(strict_types=1);
  * - label: the text of the item
  * - value: the value of the request parameter that applies the item
  * - count: the number of products that the item matches
- * @phpstan-type FilterItemData array{label: string, value: string, count: int, is_selected?: bool, position?: int}
+ * @phpstan-type FilterItemData array{label: string, value: string, count: int}
  */
 abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 {
@@ -67,7 +67,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     }
 
     /**
-     * How several selected values combine: "or" or "and".
+     * Which products the selected values keep: "or" (any value), "and" (every value) or "not" (no value).
      */
     public function getOperation(): string
     {
@@ -75,25 +75,15 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Whether the selected values are excluded from the result.
+     * Whether the selected values remove the products that have them.
      */
-    public function isReverse(): bool
+    public function isExcluding(): bool
     {
-        return false;
+        return $this->getOperation() === 'not';
     }
 
     /**
-     * How the filter values show: "list" or "checkbox".
-     */
-    public function getDisplayMode(): string
-    {
-        return 'list';
-    }
-
-    /**
-     * Values currently applied for a multi-select filter, in the order selected.
-     *
-     * Empty for single-value filters.
+     * Values that this filter applies, in the order selected.
      *
      * @return list<int|string>
      */
@@ -166,15 +156,11 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
         $data = $this->_getItemsData();
         $items = [];
         foreach ($data as $itemData) {
-            $item = $this->_createItem(
+            $items[] = $this->_createItem(
                 $itemData['label'],
                 $itemData['value'],
                 $itemData['count'],
             );
-            if (isset($itemData['is_selected'])) {
-                $item->setIsSelected($itemData['is_selected']);
-            }
-            $items[] = $item;
         }
         $this->_items = $items;
         return $this;

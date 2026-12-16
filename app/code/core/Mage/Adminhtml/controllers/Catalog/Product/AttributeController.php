@@ -73,17 +73,6 @@ class Mage_Adminhtml_Catalog_Product_AttributeController extends Mage_Adminhtml_
             }
         }
         $data['apply_to'] ??= [];
-        $data['filter_operation'] ??= $model->getFilterOperation() ?? 'or';
-        $data['filter_sort'] ??= $model->getFilterSort() ?? 'position';
-        $data['filter_display'] ??= $model->getFilterDisplay() ?? 'list';
-
-        $multiple = array_key_exists('is_filterable_multiple', $data)
-            ? (int) $data['is_filterable_multiple']
-            : (int) $model->getIsFilterableMultiple();
-        if ($multiple === 0) {
-            $data['filter_display'] = 'list';
-        }
-
         return $data;
     }
 

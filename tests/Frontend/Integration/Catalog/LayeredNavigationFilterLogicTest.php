@@ -69,9 +69,9 @@ beforeEach(function () {
     $this->attribute->setIsFilterableMultiple(1);
     $this->attribute->setFilterOperation('or');
     $this->attribute->setFilterSort('position');
-    $this->attribute->setFilterDisplay('list');
 
     $byProduct = lnarValuesByProduct($this->attribute);
+    $this->byProduct = $byProduct;
 
     $this->both = null;
     $this->values = [];
@@ -115,7 +115,7 @@ describe('AND filtering', function () {
         $this->attribute->setFilterOperation('and');
         $this->layer = lnarLayer($this->productIds);
         $this->filter = lnarFilter($this->layer, $this->attribute);
-        $this->resource->applyAndFilterToCollection($this->layer->getProductCollection(), $this->attribute, $this->values);
+        $this->resource->applyValuesToCollection($this->layer->getProductCollection(), $this->attribute, $this->values);
     });
 
     test('a product must own every selected value', function () {
@@ -131,9 +131,17 @@ describe('AND filtering', function () {
 
     test('sixty-five selected values stay inside the join limit', function () {
         $layer = lnarLayer($this->productIds);
-        $this->resource->applyAndFilterToCollection($layer->getProductCollection(), $this->attribute, range(1, 65));
+        $this->resource->applyValuesToCollection($layer->getProductCollection(), $this->attribute, range(1, 65));
 
         expect($layer->getProductCollection()->getAllIds())->toBe([]);
+    });
+
+    test('two spellings of one option ID count as one value', function () {
+        $layer = lnarLayer($this->productIds);
+        $values = [(string) $this->values[0], '0' . $this->values[0], (string) $this->values[1]];
+        $this->resource->applyValuesToCollection($layer->getProductCollection(), $this->attribute, $values);
+
+        expect(array_map(intval(...), $layer->getProductCollection()->getAllIds()))->toBe([$this->both]);
     });
 });
 
@@ -153,11 +161,11 @@ describe('OR filtering', function () {
         expect($ids)->toBe($expected);
     });
 
-    test('counts leave the current facet, so every option still counts', function () {
-        $counts = $this->resource->getCount($this->filter);
+    test('counts leave the current facet, so an option of a product outside the selection still counts', function () {
+        $value = $this->byProduct[$this->neither][0];
+        $owners = array_filter($this->productIds, fn(int $id): bool => in_array($value, $this->byProduct[$id] ?? [], true));
 
-        expect($counts[$this->values[0]] ?? 0)->toBe(2);
-        expect($counts[$this->values[1]] ?? 0)->toBe(1);
+        expect($this->resource->getCount($this->filter)[$value] ?? 0)->toBe(count($owners));
     });
 });
 
@@ -166,7 +174,7 @@ describe('excluding filtering', function () {
         $this->attribute->setFilterOperation('not');
         $this->layer = lnarLayer($this->productIds);
         $this->filter = lnarFilter($this->layer, $this->attribute);
-        $this->resource->applyReverseFilterToCollection($this->layer->getProductCollection(), $this->attribute, [$this->values[0]]);
+        $this->resource->applyValuesToCollection($this->layer->getProductCollection(), $this->attribute, [$this->values[0]]);
     });
 
     test('a product with the excluded value is removed', function () {
@@ -177,6 +185,17 @@ describe('excluding filtering', function () {
         $counts = $this->resource->getCount($this->filter);
 
         expect($counts[$this->values[0]] ?? 0)->toBe(0);
+    });
+
+    test('an option ID out of the integer range excludes nothing', function () {
+        $layer = lnarLayer($this->productIds);
+        $this->resource->applyValuesToCollection($layer->getProductCollection(), $this->attribute, ['99999999999999999999']);
+        $ids = array_map(intval(...), $layer->getProductCollection()->getAllIds());
+        $expected = $this->productIds;
+        sort($ids);
+        sort($expected);
+
+        expect($ids)->toBe($expected);
     });
 });
 

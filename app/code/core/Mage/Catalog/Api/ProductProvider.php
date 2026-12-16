@@ -584,7 +584,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             // Filter on the layered navigation index, as the storefront does, so that a configurable
             // matches the values of its children with OR, AND and excluding alike. The index holds
             // only enabled products and filterable attributes, so a backend list and an attribute
-            // outside the index keep the plain filter.
+            // outside the index keep the plain filter. The indexer reads multiselect values from the
+            // text table only, so a varchar multiselect has no rows in the index.
             $layered = !$backend
                 && $attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute
                 && $attribute->isIndexable()
@@ -600,7 +601,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 }
 
                 if ($layered) {
-                    $this->applyLayeredFilterToCollection($collection, $attribute, $optionIds);
+                    \Mage::getResourceSingleton('catalog/layer_filter_attribute')->applyValuesToCollection($collection, $attribute, $optionIds);
                 } else {
                     $conditions = array_map(fn(string $optionId): array => ['finset' => $optionId], $optionIds);
                     $collection->addAttributeToFilter($code, $conditions);
@@ -761,24 +762,6 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         }
 
         return $optionIds;
-    }
-
-    /**
-     * Apply the same OR, AND and excluding rule that the layered filter uses.
-     *
-     * @param list<string> $optionIds
-     */
-    private function applyLayeredFilterToCollection(
-        \Mage_Catalog_Model_Resource_Product_Collection $collection,
-        \Mage_Catalog_Model_Resource_Eav_Attribute $attribute,
-        array $optionIds,
-    ): void {
-        $resource = \Mage::getResourceModel('catalog/layer_filter_attribute');
-        match ($attribute->getFilterOperation()) {
-            'not' => $resource->applyReverseFilterToCollection($collection, $attribute, $optionIds),
-            'and' => $resource->applyAndFilterToCollection($collection, $attribute, $optionIds),
-            default => $resource->applyOrFilterToCollection($collection, $attribute, $optionIds),
-        };
     }
 
     /**

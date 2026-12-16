@@ -117,9 +117,8 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
             $dto->label = $attribute->getStoreLabel() ?: $attribute->getFrontendLabel();
             $dto->type = $attribute->getFrontendInput();
             $dto->position = (int) $attribute->getPosition();
-            $operation = $attribute->getFilterOperation();
-            $dto->operation = in_array($operation, ['and', 'not'], true) ? $operation : 'or';
-            $dto->multiple = (bool) $attribute->getIsFilterableMultiple() || $dto->operation === 'and';
+            $dto->operation = $filterModel->getOperation();
+            $dto->multiple = $filterModel->isMultipleSelect();
             $isSwatch = $swatchesEnabled && $swatchHelper->attrIsSwatchType($attribute);
 
             $items = $filterModel->getItems();

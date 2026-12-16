@@ -10,7 +10,7 @@
 /** @var Mage_Catalog_Block_Layer_Filter_Attribute $this */
 ?>
 <?php $addNofollow = $this->helper('catalog/category')->shouldAddNofollowToFilterLinks() ?>
-<?php if ($this->isReverse()): ?>
+<?php if ($this->isExcluding()): ?>
     <p class="filter-options-note"><?= $this->__('Select values to exclude') ?></p>
 <?php endif ?>
 <ol>

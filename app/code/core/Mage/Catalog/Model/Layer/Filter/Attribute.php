@@ -23,19 +23,12 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     protected ?Mage_Catalog_Model_Resource_Layer_Filter_Attribute $_resource = null;
 
     /**
-     * Option values currently applied for a multi-select attribute filter. A numeric option value is an int,
-     * because the values come from the keys of an array.
+     * Option values that this filter applies. A numeric option value is an int, because the values come from the keys
+     * of an array.
      *
      * @var list<int|string>
      */
     protected array $_appliedValues = [];
-
-    /**
-     * Table aliases that this filter added to the product collection, in the order added.
-     *
-     * @var list<string>
-     */
-    protected array $_appliedAliases = [];
 
     /**
      * Construct attribute filter
@@ -67,14 +60,9 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     public function apply(Mage_Core_Controller_Request_Http $request, ?Mage_Catalog_Block_Layer_Filter_Abstract $filterBlock): static
     {
         $this->_appliedValues = [];
-        $this->_appliedAliases = [];
         $filter = $request->getParam($this->_requestVar);
 
-        if ($this->isReverse()) {
-            return $this->_applyReverse($filter);
-        }
-
-        if ($this->isMultipleSelect()) {
+        if ($this->isMultipleSelect() || $this->isExcluding()) {
             return $this->_applyMultiple(is_array($filter) || $filter === null ? $filter : (string) $filter);
         }
 
@@ -131,74 +119,14 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     }
 
     /**
-     * Apply a multi-select attribute filter.
+     * Apply the values of a filter that takes several values or that excludes values.
      *
-     * Every valid value gets its own removable state item, and the facet stays
-     * renderable so the remaining option values can join the selection. The
-     * attribute operation decides whether the values combine with OR or AND.
+     * Every valid value gets its own removable state item. The facet stays renderable, so the shopper can add another
+     * value. The Filter Logic of the attribute decides which products the values keep.
      *
      * @param array<int|string, mixed>|string|null $filter the request value, as _parseRequestValues() reads it
      */
     protected function _applyMultiple(array|string|null $filter): static
-    {
-        $applied = $this->_getAppliedOptions($filter);
-        if (empty($applied)) {
-            return $this;
-        }
-
-        $this->_appliedValues = array_keys($applied);
-        if ($this->getOperation() === 'and') {
-            $this->_getResource()->applyAndFilterToCollection(
-                $this->getLayer()->getProductCollection(),
-                $this->getAttributeModel(),
-                $this->_appliedValues,
-            );
-        } else {
-            $this->_getResource()->applyFilterToCollection($this, $this->_appliedValues);
-        }
-
-        foreach ($applied as $value => $text) {
-            $this->getLayer()->getState()->addFilter($this->_createItem($text, $value));
-        }
-
-        return $this;
-    }
-
-    /**
-     * Apply an excluding attribute filter.
-     *
-     * Every valid value is removed from the result and gets its own removable
-     * state item. The facet stays renderable so another value can be excluded.
-     *
-     * @param array<int|string, mixed>|string|null $filter the request value, as _parseRequestValues() reads it
-     */
-    protected function _applyReverse(array|string|null $filter): static
-    {
-        $applied = $this->_getAppliedOptions($filter);
-        if (empty($applied)) {
-            return $this;
-        }
-
-        $this->_appliedValues = array_keys($applied);
-        $this->_getResource()->applyReverseFilterToCollection(
-            $this->getLayer()->getProductCollection(),
-            $this->getAttributeModel(),
-            $this->_appliedValues,
-        );
-        foreach ($applied as $value => $text) {
-            $this->getLayer()->getState()->addFilter($this->_createItem($text, $value));
-        }
-
-        return $this;
-    }
-
-    /**
-     * Resolve the requested values to the option values and labels that this filter contains.
-     *
-     * @param array<int|string, mixed>|string|null $filter
-     * @return array<int|string, string> option value to label
-     */
-    protected function _getAppliedOptions(array|string|null $filter): array
     {
         $applied = [];
         foreach ($this->_parseRequestValues($filter) as $value) {
@@ -212,7 +140,21 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
             }
         }
 
-        return $applied;
+        if (empty($applied)) {
+            return $this;
+        }
+
+        $this->_appliedValues = array_keys($applied);
+        $this->_getResource()->applyValuesToCollection(
+            $this->getLayer()->getProductCollection(),
+            $this->getAttributeModel(),
+            $this->_appliedValues,
+        );
+        foreach ($applied as $value => $text) {
+            $this->getLayer()->getState()->addFilter($this->_createItem($text, $value));
+        }
+
+        return $this;
     }
 
     /**
@@ -271,53 +213,27 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     #[\Override]
     public function isMultipleSelect(): bool
     {
-        return (bool) $this->getAttributeModel()->getIsFilterableMultiple() || $this->getOperation() === 'and';
+        return (bool) $this->getAttributeModel()->getIsFilterableMultiple();
     }
 
     #[\Override]
     public function getOperation(): string
     {
-        return $this->getAttributeModel()->getFilterOperation() === 'and' ? 'and' : 'or';
+        $operation = $this->getAttributeModel()->getFilterOperation();
+        return $operation === 'and' || $operation === 'not' ? $operation : 'or';
     }
 
-    #[\Override]
-    public function isReverse(): bool
-    {
-        return $this->getAttributeModel()->getFilterOperation() === 'not';
-    }
-
-    #[\Override]
-    public function getDisplayMode(): string
-    {
-        return $this->getAttributeModel()->getFilterDisplay() === 'checkbox' && $this->isMultipleSelect()
-            ? 'checkbox'
-            : 'list';
-    }
-
+    /**
+     * Order of the values of this filter: "position", "name" or "count".
+     */
     public function getSortMethod(): string
     {
         $sort = $this->getAttributeModel()->getFilterSort();
-        return in_array($sort, ['name', 'count'], true) ? $sort : 'position';
+        return $sort === 'name' || $sort === 'count' ? $sort : 'position';
     }
 
     /**
-     * Table aliases that this filter added to the product collection.
-     *
-     * @return list<string>
-     */
-    public function getAppliedAliases(): array
-    {
-        return $this->_appliedAliases;
-    }
-
-    public function addAppliedAlias(string $alias): static
-    {
-        $this->_appliedAliases[] = $alias;
-        return $this;
-    }
-
-    /**
-     * Option values currently applied for this multi-select filter.
+     * Option values that this filter applies.
      *
      * @return list<int|string> the option values. A numeric option value is an int.
      */
@@ -345,51 +261,30 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     {
         $attribute = $this->getAttributeModel();
         $this->_requestVar = $attribute->getAttributeCode();
-        $displayMode = $this->getDisplayMode();
+
+        $onlyWithResults = $this->_getIsFilterableAttribute($attribute) == self::OPTIONS_ONLY_WITH_RESULTS;
 
         $key = $this->getLayer()->getStateKey() . '_' . $this->_requestVar
-            . '_' . (int) $attribute->getIsFilterable()
-            . '_' . $this->getOperation()
-            . '_' . (int) $this->isReverse()
-            . '_' . $this->getSortMethod()
-            . '_' . $displayMode;
+            . '_' . (int) $onlyWithResults . '_' . $this->getOperation() . '_' . $this->getSortMethod();
         $data = $this->getLayer()->getAggregator()->getCacheData($key);
 
         if ($data === null) {
-            $options = $attribute->getFrontend()->getSelectOptions();
             $optionsCount = $this->_getResource()->getCount($this);
+            // Values already selected are shown as removable state chips, so drop
+            // them from the option list; the rest stay available to be added.
             $appliedValues = array_map(strval(...), $this->getAppliedValues());
-            $onlyWithResults = $this->_getIsFilterableAttribute($attribute) == self::OPTIONS_ONLY_WITH_RESULTS;
             $data = [];
-
-            foreach ($options as $position => $option) {
-                if (!isset($option['value']) || is_array($option['value'])) {
+            foreach ($attribute->getFrontend()->getSelectOptions() as $option) {
+                if (is_array($option['value'])) {
                     continue;
                 }
-                if (!Mage::helper('core/string')->strlen($option['value'])) {
-                    continue;
-                }
-
                 $value = (string) $option['value'];
-                $isSelected = in_array($value, $appliedValues, true);
-                if ($displayMode !== 'checkbox' && $isSelected) {
-                    continue;
-                }
-
                 $count = (int) ($optionsCount[$value] ?? 0);
-                if ($onlyWithResults && $count === 0 && !$isSelected) {
+                if ($value === '' || in_array($value, $appliedValues, true) || ($onlyWithResults && $count === 0)) {
                     continue;
                 }
-
-                $data[] = [
-                    'label' => (string) $option['label'],
-                    'value' => $value,
-                    'count' => $count,
-                    'is_selected' => $isSelected,
-                    'position' => $position,
-                ];
+                $data[] = ['label' => (string) $option['label'], 'value' => $value, 'count' => $count];
             }
-
             $data = $this->_sortItems($data);
 
             $tags = [
@@ -403,31 +298,22 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     }
 
     /**
+     * Sort the items with the Filter Values Order of the attribute. "position" keeps the order of the options.
+     *
      * @param list<FilterItemData> $data
      * @return list<FilterItemData>
      */
     protected function _sortItems(array $data): array
     {
         $sort = $this->getSortMethod();
-        if ($sort === 'position') {
-            return $data;
-        }
-
-        $collator = null;
-        if ($sort === 'name') {
+        if ($sort === 'count') {
+            usort($data, static fn(array $a, array $b): int => $b['count'] <=> $a['count']);
+        } elseif ($sort === 'name') {
+            // Numeric collation puts "Size 9" before "Size 10"
             $collator = new \Collator(Mage::app()->getLocale()->getLocaleCode());
             $collator->setAttribute(\Collator::NUMERIC_COLLATION, \Collator::ON);
+            usort($data, static fn(array $a, array $b): int => (int) $collator->compare($a['label'], $b['label']));
         }
-
-        usort($data, static function (array $a, array $b) use ($sort, $collator): int {
-            if ($sort === 'name') {
-                $result = (int) $collator?->compare($a['label'], $b['label']);
-            } else {
-                $result = $b['count'] <=> $a['count'];
-            }
-
-            return $result !== 0 ? $result : ($a['position'] ?? 0) <=> ($b['position'] ?? 0);
-        });
 
         return $data;
     }

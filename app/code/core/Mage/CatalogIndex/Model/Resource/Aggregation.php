@@ -16,9 +16,7 @@ declare(strict_types=1);
  * - label: the label of the item
  * - value: the value that the item filters on
  * - count: the number of products that have the value
- * - is_selected: whether the item is one of the applied values
- * - position: the position of the option in the attribute
- * @phpstan-type FilterItemData array{label: ?string, value: DbValue, count: DbValue, is_selected?: bool, position?: int}
+ * @phpstan-type FilterItemData array{label: ?string, value: DbValue, count: DbValue}
  * The data that the layered navigation keeps in the aggregation table: the attribute set IDs of the products,
  * or the items of a filter.
  * @phpstan-type AggregatedData list<DbValue>|list<FilterItemData>

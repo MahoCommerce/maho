@@ -157,17 +157,6 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
         return $this->setData('count', $value);
     }
 
-    public function getIsSelected(): ?bool
-    {
-        $value = $this->getData('is_selected');
-        return $value === null ? null : (bool) $value;
-    }
-
-    public function setIsSelected(?bool $value = true): static
-    {
-        return $this->setData('is_selected', $value);
-    }
-
     public function setFilter(?\Maho\DataObject $value): static
     {
         return $this->setData('filter', $value);

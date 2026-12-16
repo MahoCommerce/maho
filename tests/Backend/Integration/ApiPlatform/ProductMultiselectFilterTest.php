@@ -25,6 +25,7 @@ uses(MahoBackendTestCase::class);
 
 const MS_ATTR_CODE = 'apitest_material';
 const MS_SKU_PREFIX = 'apitest-ms-';
+const MS_VARCHAR_CODE = 'apitest_material_vc';
 
 beforeEach(function (): void {
     StoreContext::ensureStore();
@@ -213,13 +214,15 @@ function msCleanup(): void
             // Best effort - the runner rebuilds a fresh test DB each run anyway.
         }
 
-        try {
-            $attribute = Mage::getModel('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, MS_ATTR_CODE);
-            if ($attribute->getId()) {
-                $attribute->delete();
+        foreach ([MS_ATTR_CODE, MS_VARCHAR_CODE] as $code) {
+            try {
+                $attribute = Mage::getModel('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $code);
+                if ($attribute->getId()) {
+                    $attribute->delete();
+                }
+            } catch (\Throwable $e) {
+                // Best effort.
             }
-        } catch (\Throwable $e) {
-            // Best effort.
         }
     } finally {
         Mage::unregister('isSecureArea');
@@ -317,4 +320,37 @@ it('accepts an object value through the HTTP QUERY body path', function (): void
     expect($skus)->toContain($fx['skus']['both']);   // has Wool
     expect($skus)->not->toContain($fx['skus']['single']);
     expect($skus)->not->toContain($fx['skus']['none']);
+});
+
+it('filters a filterable varchar multiselect on the stored value, because the index has no rows for it', function (): void {
+    msFixture();
+
+    /** @var Mage_Catalog_Model_Resource_Setup $installer */
+    $installer = Mage::getResourceModel('catalog/setup', 'catalog_setup');
+    $installer->addAttribute(Mage_Catalog_Model_Product::ENTITY, MS_VARCHAR_CODE, [
+        'group' => 'General',
+        'type' => 'varchar',
+        'backend' => 'eav/entity_attribute_backend_array',
+        'input' => 'multiselect',
+        'label' => 'API Test Material Varchar',
+        'source' => 'eav/entity_attribute_source_table',
+        'global' => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
+        'user_defined' => true,
+        'filterable' => true,
+        'option' => ['values' => ['Linen', 'Hemp']],
+    ]);
+    Mage::getSingleton('eav/config')->clear();
+
+    $attribute = Mage::getModel('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, MS_VARCHAR_CODE);
+    $options = [];
+    foreach ($attribute->getSource()->getAllOptions(false) as $opt) {
+        $options[(string) $opt['label']] = (int) $opt['value'];
+    }
+    $setId = (int) Mage::getModel('eav/entity_type')
+        ->loadByCode(Mage_Catalog_Model_Product::ENTITY)
+        ->getDefaultAttributeSetId();
+    $id = msCreateProduct(MS_SKU_PREFIX . 'varchar', $setId, MS_VARCHAR_CODE, [$options['Linen'], $options['Hemp']]);
+    Mage::getResourceSingleton('catalog/product_indexer_price')->reindexProductIds([$id]);
+
+    expect(msFilterSkus(['attr_' . MS_VARCHAR_CODE => (string) $options['Hemp']]))->toContain(MS_SKU_PREFIX . 'varchar');
 });

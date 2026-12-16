@@ -1717,20 +1717,6 @@
             @apply mb-2 text-13 text-base-content/70;
         }
 
-        .filter-checkbox-form {
-            .filter-options {
-                @apply m-0 border-0 p-0;
-            }
-
-            .filter-option {
-                @apply flex items-center gap-2 py-1;
-            }
-
-            .button {
-                @apply mt-2;
-            }
-        }
-
         .currently ol li {
             @apply flex flex-wrap items-center gap-1.5;
 

@@ -24,7 +24,6 @@ function layerFilterAttributeNew(string $code): Mage_Catalog_Model_Resource_Eav_
         'is_filterable_multiple' => 1,
         'filter_operation' => 'and',
         'filter_sort' => 'name',
-        'filter_display' => 'checkbox',
     ]);
 }
 
@@ -57,8 +56,7 @@ it('saves and reloads the layered navigation settings', function (): void {
     $loaded = Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId());
 
     expect($loaded->getFilterOperation())->toBe('and')
-        ->and($loaded->getFilterSort())->toBe('name')
-        ->and($loaded->getFilterDisplay())->toBe('checkbox');
+        ->and($loaded->getFilterSort())->toBe('name');
 });
 
 it('refuses an unknown filter logic', function (): void {
@@ -76,24 +74,19 @@ it('refuses Every Selected Value without the multiple selection flag', function 
         ->toContain('Every Selected Value requires Allow Multiple Selections in Layered Navigation.');
 });
 
-it('refuses checkboxes without the multiple selection flag', function (): void {
-    $attribute = layerFilterAttributeNew('pest_layer_Checkbox')
-        ->setFilterDisplay('checkbox')
-        ->setIsFilterableMultiple(0);
+it('refuses an unknown filter values order', function (): void {
+    $attribute = layerFilterAttributeNew('pest_layer_Sort')->setFilterSort('random');
 
-    expect(layerFilterMessages($attribute))
-        ->toContain('Checkboxes require Allow Multiple Selections in Layered Navigation.');
+    expect(layerFilterMessages($attribute))->toContain('The filter values order must be "position", "name" or "count".');
 });
 
 it('accepts Exclude Selected Values without the multiple selection flag', function (): void {
     $attribute = layerFilterAttributeNew('pest_layer_Reverse')
         ->setFilterOperation('not')
-        ->setFilterDisplay('list')
         ->setIsFilterableMultiple(0);
     $fields = array_column($attribute->getValidationErrors()->getErrors(), 'field');
 
-    expect($fields)->not->toContain('filter_operation')
-        ->and($fields)->not->toContain('filter_display');
+    expect($fields)->not->toContain('filter_operation');
 });
 
 it('keeps Exclude Selected Values when only the multiple selection flag turns off', function (): void {
@@ -107,7 +100,7 @@ it('keeps Exclude Selected Values when only the multiple selection flag turns of
     expect($reloaded->getFilterOperation())->toBe('not');
 });
 
-it('resets Filter Logic and Filter Display when only the multiple selection flag turns off', function (): void {
+it('resets Every Selected Value when only the multiple selection flag turns off', function (): void {
     $attribute = layerFilterAttributeNew('pest_layer_Reset');
     $attribute->save();
 
@@ -119,6 +112,5 @@ it('resets Filter Logic and Filter Display when only the multiple selection flag
     $loaded->save();
     $reloaded = Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId());
 
-    expect($reloaded->getFilterOperation())->toBe('or')
-        ->and($reloaded->getFilterDisplay())->toBe('list');
+    expect($reloaded->getFilterOperation())->toBe('or');
 });

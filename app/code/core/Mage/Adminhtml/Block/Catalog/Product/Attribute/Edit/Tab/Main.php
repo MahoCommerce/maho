@@ -152,7 +152,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             'name' => 'is_filterable_multiple',
             'label' => Mage::helper('catalog')->__('Allow Multiple Selections in Layered Navigation'),
             'title' => Mage::helper('catalog')->__('Allow Multiple Selections in Layered Navigation'),
-            'note' => Mage::helper('catalog')->__('Lets shoppers combine several values of this filter (Nike or Adidas). Enable only where the Layered Navigation SEO controls stay on (filtered pages NOINDEX,FOLLOW and filter links rel="nofollow"), as multi-select greatly multiplies crawlable filter URLs. Turning this off changes Every Selected Value to Any Selected Value, and Checkboxes to List.'),
+            'note' => Mage::helper('catalog')->__('Lets shoppers combine several values of this filter (Nike or Adidas). Enable only where the Layered Navigation SEO controls stay on (filtered pages NOINDEX,FOLLOW and filter links rel="nofollow"), as multi-select greatly multiplies crawlable filter URLs. Turning this off changes Every Selected Value to Any Selected Value.'),
             'values' => $yesnoSource,
         ]);
 
@@ -176,16 +176,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
                 ['value' => 'position', 'label' => Mage::helper('catalog')->__('Position')],
                 ['value' => 'name', 'label' => Mage::helper('catalog')->__('Name')],
                 ['value' => 'count', 'label' => Mage::helper('catalog')->__('Product Count')],
-            ],
-        ]);
-
-        $fieldset->addField('filter_display', 'select', [
-            'name' => 'filter_display',
-            'label' => Mage::helper('catalog')->__('Filter Display'),
-            'title' => Mage::helper('catalog')->__('Filter Display'),
-            'values' => [
-                ['value' => 'list', 'label' => Mage::helper('catalog')->__('List')],
-                ['value' => 'checkbox', 'label' => Mage::helper('catalog')->__('Checkboxes')],
             ],
         ]);
 
@@ -266,10 +256,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             ->addFieldMap('is_wysiwyg_enabled', 'wysiwyg_enabled')
             ->addFieldMap('is_html_allowed_on_front', 'html_allowed_on_front')
             ->addFieldMap('frontend_input', 'frontend_input_type')
-            ->addFieldMap('is_filterable_multiple', 'filterable_multiple')
             ->addFieldDependence('wysiwyg_enabled', 'frontend_input_type', 'textarea')
-            ->addFieldDependence('html_allowed_on_front', 'wysiwyg_enabled', '0')
-            ->addFieldDependence('filter_display', 'filterable_multiple', '1'));
+            ->addFieldDependence('html_allowed_on_front', 'wysiwyg_enabled', '0'));
 
         Mage::dispatchEvent('adminhtml_catalog_product_attribute_edit_prepare_form', [
             'form'      => $form,
