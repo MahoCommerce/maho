@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Core
@@ -24,46 +24,68 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
 
     /**
      * Validate and retrieve user and password from HTTP
-     * @param array<string, string>|null $headers
+     * @param array<string, mixed>|null $headers the server variables to read, $_SERVER when null
      * @return array{string, string}
      */
     public function authValidate(?array $headers = null): array
     {
-        if ($headers !== null) {
-            $_SERVER = $headers;
-        }
+        $server = $headers ?? $_SERVER;
 
-        $user = '';
-        $pass = '';
-
-        // moshe's fix for CGI
-        if (empty($_SERVER['HTTP_AUTHORIZATION'])) {
-            foreach ($_SERVER as $k => $v) {
-                if (str_ends_with($k, 'HTTP_AUTHORIZATION') && !empty($v)) {
-                    $_SERVER['HTTP_AUTHORIZATION'] = $v;
-                    break;
-                }
-            }
-        }
-
-        if (isset($_SERVER['PHP_AUTH_USER']) && isset($_SERVER['PHP_AUTH_PW'])) {
-            $user = $_SERVER['PHP_AUTH_USER'];
-            $pass = $_SERVER['PHP_AUTH_PW'];
-        } elseif (!empty($_SERVER['HTTP_AUTHORIZATION'])) {
+        if (isset($server['PHP_AUTH_USER'], $server['PHP_AUTH_PW'])) {
+            $credentials = [(string) $server['PHP_AUTH_USER'], (string) $server['PHP_AUTH_PW']];
+        } else {
             // IIS Note:: For HTTP Authentication to work with IIS,
             // the PHP directive cgi.rfc2616_headers must be set to 0 (the default value).
-            $auth = (string) $_SERVER['HTTP_AUTHORIZATION'];
-            [$user, $pass] = explode(':', base64_decode(substr($auth, strpos($auth, ' ') + 1)));
-        } elseif (!empty($_SERVER['Authorization'])) {
-            $auth = (string) $_SERVER['Authorization'];
-            [$user, $pass] = explode(':', base64_decode(substr($auth, strpos($auth, ' ') + 1)));
+            $credentials = $this->parseBasicAuthorization($this->getAuthorizationHeader($server));
         }
 
-        if (!$user || !$pass) {
+        if ($credentials === null || $credentials[0] === '' || $credentials[1] === '') {
             $this->authFailed();
         }
 
-        return [$user, $pass];
+        return $credentials;
+    }
+
+    /**
+     * Read the user-id and the password from the value of an Authorization header with the Basic scheme (RFC 7617).
+     * The password can contain a colon, the user-id cannot. Return null for another scheme or invalid credentials.
+     *
+     * @return array{string, string}|null
+     */
+    public function parseBasicAuthorization(string $header): ?array
+    {
+        if (!preg_match('/^Basic[ \t]+(\S+)$/i', trim($header), $matches)) {
+            return null;
+        }
+
+        $decoded = base64_decode($matches[1], true);
+        if ($decoded === false || !str_contains($decoded, ':')) {
+            return null;
+        }
+
+        [$user, $password] = explode(':', $decoded, 2);
+
+        return [$user, $password];
+    }
+
+    /**
+     * Find the Authorization header in the server variables. CGI setups can rename it, for example to REDIRECT_HTTP_AUTHORIZATION.
+     *
+     * @param array<string, mixed> $server
+     */
+    protected function getAuthorizationHeader(array $server): string
+    {
+        if (!empty($server['HTTP_AUTHORIZATION']) && is_string($server['HTTP_AUTHORIZATION'])) {
+            return $server['HTTP_AUTHORIZATION'];
+        }
+
+        foreach ($server as $key => $value) {
+            if (str_ends_with((string) $key, 'HTTP_AUTHORIZATION') && !empty($value) && is_string($value)) {
+                return $value;
+            }
+        }
+
+        return is_string($server['Authorization'] ?? null) ? $server['Authorization'] : '';
     }
 
     /**

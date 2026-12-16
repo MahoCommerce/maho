@@ -66,53 +66,6 @@ class Mage_Customer_Service_Authentication
     }
 
     /**
-     * Check the email and the password as authenticate() does, in the website $websiteId first and then in each other
-     * website that takes a password, for a client that does not name its store. A missing or wrong 2FA code stops the
-     * search: the password was right. When the accounts are shared by all websites, only $websiteId is checked.
-     *
-     * @throws Mage_Core_Exception_TooManyRequests when the client or the email is over the login limit
-     * @throws Mage_Core_Exception_Forbidden when the store has the customer accounts turned off, or when no website
-     *                                        accepts the login and the website $websiteId takes a magic link only,
-     *                                        or an account is not confirmed or not active
-     * @throws Mage_Core_Exception_Unauthorized as authenticate() does
-     */
-    public function authenticateInAnyWebsite(
-        #[\SensitiveParameter]
-        string $email,
-        #[\SensitiveParameter]
-        string $password,
-        int $websiteId,
-        #[\SensitiveParameter]
-        ?string $twofaCode = null,
-    ): Customer {
-        $this->getCustomerService()->assertAccountsEnabled();
-        return $this->countLogin($email, function () use ($email, $password, $websiteId, $twofaCode): Customer {
-            // A global account is the same in each website, so the website of the request decides the rules
-            $websiteIds = Mage::getSingleton('customer/config_share')->isGlobalScope()
-                ? [$websiteId]
-                : array_unique([$websiteId, ...array_map(intval(...), array_keys(Mage::app()->getWebsites()))]);
-            $forbidden = $error = null;
-            foreach ($websiteIds as $id) {
-                // That website refuses every password with a 403, which would replace the 401 of a wrong password
-                if ($id !== $websiteId && $this->isPasswordless($id)) {
-                    continue;
-                }
-                try {
-                    return $this->authenticateInWebsite($email, $password, $id, $twofaCode);
-                } catch (Mage_Core_Exception_Forbidden $e) {
-                    $forbidden ??= $e;
-                } catch (Mage_Core_Exception_Unauthorized $e) {
-                    if ($e->getErrorCode() !== self::ERROR_INVALID_CREDENTIALS) {
-                        throw $e;
-                    }
-                    $error = $e;
-                }
-            }
-            throw $forbidden ?? $error;
-        });
-    }
-
-    /**
      * Return $customer to log in without a password, when another step proved who the customer is: a social sign-in,
      * or a link that a transport of an extension checked. Each login without a password ends here, so that none
      * skips the second factor.
@@ -606,7 +559,8 @@ class Mage_Customer_Service_Authentication
                 ->addAttributeToSelect('*')
                 ->addFieldToFilter('rp_token', hash('sha256', $token))
                 ->getFirstItem();
-            if (!$customer->getId()) {
+            // The store of the request must know the account, as for a login with a password
+            if (!$customer->getId() || !$customer->isInStore((int) Mage::app()->getStore()->getId())) {
                 throw new Mage_Core_Exception($helper->__('Invalid or expired login link.'));
             }
             if (!$customer->validateMagicLinkToken($token) || $customer->isMagicLinkTokenExpired()) {

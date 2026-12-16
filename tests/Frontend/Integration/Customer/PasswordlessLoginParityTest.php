@@ -184,6 +184,9 @@ afterEach(function () {
 });
 
 describe('magic link', function () {
+    // The test of the link of another website creates this website
+    afterEach(fn() => deletePriceWebsite('passwordless_parity'));
+
     it('logs in the customer of the link on the storefront and on the customer grant', function () {
         [$webCustomer] = passwordlessParityCustomer();
         [$apiCustomer] = passwordlessParityCustomer();
@@ -197,6 +200,34 @@ describe('magic link', function () {
             ->and((int) $session->getCustomerId())->toBe((int) $webCustomer->getId())
             ->and($api['status'])->toBe(200)
             ->and($api['result']->customer['id'])->toBe((int) $apiCustomer->getId());
+    });
+
+    it('refuses the link of an account of another website on the storefront and on the customer grant', function () {
+        $other = createPriceWebsite('passwordless_parity');
+        $store = Mage::app()->getStore();
+        $store->setConfig('customer/account/enabled_in_frontend', '1');
+        $store->setConfig('customer/login/magic_link_enabled', '1');
+        $store->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, (string) Mage_Customer_Model_Config_Share::SHARE_WEBSITE);
+        $customers = [];
+        foreach (['web', 'api'] as $transport) {
+            $customers[$transport] = Mage::getModel('customer/customer')
+                ->setForceConfirmed()
+                ->setWebsiteId((int) $other->getId())
+                ->setStoreId((int) $other->getDefaultStore()->getId())
+                ->setEmail(passwordlessParityEmail())
+                ->setFirstname('Passwordless')
+                ->setLastname('Parity')
+                ->setPassword(PASSWORDLESS_PARITY_PASSWORD)
+                ->save();
+        }
+
+        $web = passwordlessParityWeb('GET', 'magicLinkLogin', ['token' => passwordlessParityMagicLink($customers['web'])]);
+        $api = passwordlessParityToken(['grant_type' => 'magic_link', 'token' => passwordlessParityMagicLink($customers['api'])]);
+
+        expect($web['errors'])->toBe([Mage::helper('customer')->__('Invalid or expired login link.')])
+            ->and(Mage::getSingleton('customer/session')->isLoggedIn())->toBeFalse()
+            ->and($api['status'])->toBe(422)
+            ->and($api['message'])->toBe(Mage::helper('customer')->__('Invalid or expired login link.'));
     });
 
     it('logs in no customer who uses 2FA without the code', function () {

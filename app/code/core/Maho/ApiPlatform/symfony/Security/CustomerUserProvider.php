@@ -47,10 +47,15 @@ class CustomerUserProvider implements UserProviderInterface
             );
         }
 
+        /** @var \Mage_Customer_Service_Customer $service */
+        $service = \Mage::getService('customer/customer');
+
+        // Read on each request, so a change of the account sharing or of the website of the customer applies at once
         return new ApiUser(
             identifier: $identifier,
             roles: ['ROLE_CUSTOMER'],
             customerId: $customerId,
+            allowedStoreIds: $service->getAccountStoreIds($customer),
         );
     }
 
