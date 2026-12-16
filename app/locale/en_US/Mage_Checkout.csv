@@ -284,6 +284,7 @@
 "There is already a customer registered using this email address. Please login using this email address or enter a different email address to register your account.","There is already a customer registered using this email address. Please login using this email address or enter a different email address to register your account."
 "There was an error processing your order. Please contact us or try again later.","There was an error processing your order. Please contact us or try again later."
 "This condition no longer exists.","This condition no longer exists."
+"This customer account cannot be used in this store.","This customer account cannot be used in this store."
 "This record cannot change after its save.","This record cannot change after its save."
 "Too many requests. Please try again later.","Too many requests. Please try again later."
 "Total","Total"

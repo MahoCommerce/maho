@@ -91,6 +91,48 @@ class Mage_Customer_Service_Customer
     }
 
     /**
+     * Return the store views where $customer can log in, or null when one account serves all websites. When the
+     * accounts are per website, the storefront of another website does not know the account.
+     *
+     * @return list<int>|null
+     */
+    public function getAccountStoreIds(Customer $customer): ?array
+    {
+        if ($customer->getSharingConfig()->isGlobalScope()) {
+            return null;
+        }
+
+        // A customer of the admin website (0) gets the admin store view, which is not a store of the storefront
+        $storeIds = array_map(intval(...), $customer->getSharedStoreIds());
+
+        return array_values(array_filter($storeIds, static fn(int $id): bool => $id > 0));
+    }
+
+    /**
+     * Return $storeId when $customer can use that store view. Else return the default store view of the website of
+     * $customer, or another active store view of that website. Return null when the website has no active store view.
+     */
+    public function getStoreIdFor(Customer $customer, int $storeId): ?int
+    {
+        $storeIds = $this->getAccountStoreIds($customer);
+        if ($storeIds === null || in_array($storeId, $storeIds, true)) {
+            return $storeId;
+        }
+        if ($storeIds === []) {
+            return null;
+        }
+
+        $defaultStore = Mage::app()->getWebsite((int) $customer->getWebsiteId())?->getDefaultStore();
+        foreach (array_unique([(int) $defaultStore?->getId(), ...$storeIds]) as $id) {
+            if (in_array($id, $storeIds, true) && Mage::app()->getStore($id)->getIsActive()) {
+                return $id;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Refuse a customer flow (register, log in) on a store that has the customer accounts turned off.
      * $storeId defaults to the current store. A flow of the staff does not call this.
      *

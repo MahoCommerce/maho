@@ -99,6 +99,15 @@ describe('Inactive store view in the store parameter', function (): void {
             ->toBe(inactiveStoreAnswer($unknown, UNKNOWN_STORE_CODE));
     });
 
+    it('gives a guest the answer of an unknown store whatever X-Currency-Code says', function (string $currency): void {
+        $unknown = apiGet('/api/rest/v2/products?pageSize=1&store=' . UNKNOWN_STORE_CODE, null, ['X-Currency-Code' => $currency]);
+        $inactive = apiGet('/api/rest/v2/products?pageSize=1&store=' . INACTIVE_STORE_CODE, null, ['X-Currency-Code' => $currency]);
+
+        expect($unknown['status'])->toBe(400);
+        expect(inactiveStoreAnswer($inactive, INACTIVE_STORE_CODE))
+            ->toBe(inactiveStoreAnswer($unknown, UNKNOWN_STORE_CODE));
+    })->with(['a currency of the store' => 'USD', 'a currency that no store has' => 'XXX']);
+
     it('gives a customer the answer of an unknown store', function (): void {
         $token = customerToken();
         $unknown = apiGet('/api/rest/v2/categories?store=' . UNKNOWN_STORE_CODE, $token);
