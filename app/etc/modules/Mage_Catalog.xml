@@ -16,6 +16,7 @@ SPDX-License-Identifier: AFL-3.0
                 <Mage_Dataflow/>
                 <Mage_Eav/>
                 <Mage_Index/>
+                <Mage_Widget/>
                 <Maho_Queue/>
             </depends>
         </Mage_Catalog>

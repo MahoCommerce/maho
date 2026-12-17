@@ -181,7 +181,7 @@ The second argument also rewrites links to open in a new tab. Pass `true` for ar
 The third argument is the processor that will actually render the content. Always pass it. Which directives are safe to preserve depends on that processor rather than on a global list:
 
 - `Mage_Cms_Model_Template_Filter` resolves all thirteen maskable directives.
-- `Mage_Catalog_Model_Template_Filter` resolves five: `{{media}}`, `{{skin}}` and `{{store}}` of its own, plus `{{include}}` and `{{template}}` inherited from `\Maho\Filter\Template`.
+- `Mage_Catalog_Model_Template_Filter` resolves `{{media}}`, `{{skin}}`, `{{store}}`, `{{breakpoint}}` and `{{widget}}` of its own, plus `{{include}}` and `{{template}}` inherited from `\Maho\Filter\Template`.
 
 Omitting the argument does not fall back to a smaller subset. It masks nothing at all.
 
@@ -256,7 +256,8 @@ This mechanism addresses client-side HTML only. A directive's parameters are pre
 | Transactional emails | `Mage_Core_Model_Email_Template_Filter` |
 | Newsletter templates | `Mage_Newsletter_Model_Template_Filter` |
 | CMS pages and blocks | `Mage_Cms_Model_Template_Filter` |
+| Product and category WYSIWYG attributes | `Mage_Catalog_Model_Template_Filter` |
 
-These filters form an inheritance chain (newsletter extends widget extends CMS extends email), so they all share the directives and condition evaluation described above. On top of the base set, the email filter adds `{{block}}`, `{{layout}}`, `{{store}}`, `{{skin}}`, `{{media}}`, `{{config}}`, `{{customvar}}`, `{{protocol}}`, `{{inlinecss}}`, and output modifiers such as `{{var subscriber_email|escape}}`; `{{widget}}` is available in the CMS, widget, and newsletter contexts.
+These filters form an inheritance chain (newsletter extends widget extends CMS extends email), so they all share the directives and condition evaluation described above. On top of the base set, the email filter adds `{{block}}`, `{{layout}}`, `{{store}}`, `{{skin}}`, `{{media}}`, `{{config}}`, `{{customvar}}`, `{{protocol}}`, `{{inlinecss}}`, and output modifiers such as `{{var subscriber_email|escape}}`; `{{widget}}` is available in the CMS, widget, newsletter and catalog description contexts.
 
 Checkout agreements written as HTML run through the same CMS page processor, in the checkout and in the registration form: the save keeps the directives that processor resolves. `{{store url="privacy-policy"}}` therefore links the page of the store the agreement is shown in, without a hardcoded URL. An agreement written as text is escaped, and a directive in it stays literal.

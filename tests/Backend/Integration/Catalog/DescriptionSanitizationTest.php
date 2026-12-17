@@ -159,4 +159,37 @@ describe('category description sanitization', function () {
 
         $category->delete();
     });
+
+    it('keeps and renders a widget directive in the description', function () {
+        $directive = '{{widget type="cms/widget_youtube" video="dQw4w9WgXcQ" title="Demo"}}';
+        $category = Mage::getModel('catalog/category');
+        $category->setName('Widget Description ' . uniqid())
+            ->setPath('1/2')
+            ->setIsActive(1)
+            ->setAttributeSetId($category->getDefaultAttributeSetId())
+            ->setDescription('<p>Prima</p>' . $directive . '<p>Dopo</p>')
+            ->save();
+
+        try {
+            $loaded = Mage::getModel('catalog/category')->load($category->getId());
+
+            expect($loaded->getDescription())->toContain($directive)
+                ->and($loaded->getDescription())->not->toContain('&#61;')
+                ->and($loaded->getDescription())->not->toContain('&#34;');
+
+            $html = Mage::app()->emulate(
+                (int) Mage::app()->getDefaultStoreView()->getId(),
+                fn(): string => (string) Mage::helper('catalog/output')->categoryAttribute(
+                    $loaded,
+                    (string) $loaded->getDescription(),
+                    'description',
+                ),
+            );
+
+            expect($html)->toContain('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ')
+                ->and($html)->not->toContain('{{widget');
+        } finally {
+            $category->delete();
+        }
+    });
 });

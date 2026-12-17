@@ -182,12 +182,12 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
 
     it('does not mask a directive the renderer cannot resolve', function () {
         // Regression: the keyword allowlist was global, but which directives resolve is a property
-        // of the renderer. The catalog processor implements only media/skin/store, so masking
+        // of the renderer. The catalog processor implements only a few directives, so masking
         // {{config …}} in a product description emitted it verbatim on the storefront — and since
         // onerror="alert(1)" is itself a well-formed parameter, it survived as a live handler.
         $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
 
-        foreach (['config', 'widget', 'block', 'layout', 'customvar'] as $keyword) {
+        foreach (['config', 'block', 'layout', 'customvar'] as $keyword) {
             expect(is_callable([$renderer, $keyword . 'Directive']))->toBeFalse();
 
             $result = $this->filter->filterPreservingDirectives(
@@ -232,12 +232,13 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
     it('still preserves the directives the catalog renderer does resolve', function () {
         $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
         $result = $this->filter->filterPreservingDirectives(
-            '<img src="{{media url="wysiwyg/a.webp"}}" alt="">',
+            '<img src="{{media url="wysiwyg/a.webp"}}" alt=""><p>{{widget type="cms/widget_page_link"}}</p>',
             false,
             $renderer,
         );
 
-        expect($result)->toContain('{{media url="wysiwyg/a.webp"}}');
+        expect($result)->toContain('{{media url="wysiwyg/a.webp"}}')
+            ->and($result)->toContain('{{widget type="cms/widget_page_link"}}');
     });
 
     it('preserves nothing when no renderer is given', function () {
