@@ -183,11 +183,11 @@ it('sends a batch, marks its recipients and chains the next batch', function () 
     expect($queue->getUnsentSubscribersCount())->toBe(1);
 });
 
-it('sends a builder campaign as an email of the email builder, with a link to unsubscribe for each subscriber', function () {
+it('sends a builder campaign as an email of the email builder, with the newsletter footer and a link to unsubscribe for each subscriber', function () {
     $queue = makeNewsletterCampaign(
         1,
         type: Mage_Newsletter_Model_Template::TYPE_BUILDER,
-        text: '<h1>Sale</h1><p><a href="{{var subscriber.getUnsubscriptionLink()}}">Unsubscribe</a></p>',
+        text: '<h1>Sale</h1>',
     );
 
     Mage::getSingleton('newsletter/queue_sendMessageHandler')
@@ -203,6 +203,7 @@ it('sends a builder campaign as an email of the email builder, with a link to un
     expect($message->body)->toStartWith('<!DOCTYPE html>')
         ->and($message->body)->toContain('class="card"')
         ->and($message->body)->toContain('Sale</h1>')
+        ->and($message->body)->toContain('subscribed to the newsletter of')
         ->and($message->body)->toMatch('#href="[^"]*newsletter/subscriber/unsubscribe/[^"]*"#')
         ->and($message->body)->not->toContain('{{');
 });

@@ -82,9 +82,9 @@ slideshows.
 ## Newsletters
 
 A newsletter template under **Newsletter → Newsletter Templates** has the same formats. A new newsletter
-template starts in the **Email Builder** format, with a sample newsletter: a title, a button to the store, two
-columns and a link to unsubscribe. Replace the sample text with your own. Keep the **Unsubscribe** link: the
-variable `{{var subscriber.getUnsubscriptionLink()}}` gives each subscriber their own link.
+template starts in the **Email Builder** format, with a sample newsletter: a title, a button to the store and
+two columns. Replace the sample text with your own. The link to unsubscribe is in the **Newsletter Footer**
+block.
 
 **Convert to Email Builder** works as for a transactional email. When you queue a newsletter, the queue keeps
 the format of its template, and the **Preview** pane of the queue form shows the newsletter with sample data.
@@ -94,9 +94,11 @@ content stays in the source view, and a message names that part.
 
 ## Change the header and the footer
 
-The header and the footer are two static blocks under **CMS → Static Blocks**: **Email Header** (identifier
-`email_header`) and **Email Footer** (identifier `email_footer`). Every email builder email of a store view
-shows them, above and below the content. Edit them in the page builder like any other block.
+The header and the footer are static blocks under **CMS → Static Blocks**: **Email Header** (identifier
+`email_header`), **Email Footer** (identifier `email_footer`) and **Newsletter Footer** (identifier
+`newsletter_footer`). Every email builder email of a store view shows the header above the content. Below the
+content, a transactional email shows the **Email Footer**, and a newsletter shows the **Newsletter Footer**.
+Edit them in the page builder like any other block.
 
 - The **Email Header** block holds the variable `{{var logo_html}}`, which prints the email logo as a link to
   the store. The logo, its alt text, its width and its height come from **System → Configuration → Design →

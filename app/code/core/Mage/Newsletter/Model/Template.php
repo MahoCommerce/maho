@@ -42,6 +42,7 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     protected function _construct(): void
     {
         $this->_init('newsletter/template');
+        $this->setBuilderFooter(Mage_Cms_Model_Block::NEWSLETTER_FOOTER);
     }
 
     /**

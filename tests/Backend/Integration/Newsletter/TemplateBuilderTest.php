@@ -15,11 +15,11 @@ describe('A builder newsletter template', function () {
 
         expect($template->isBuilder())->toBeTrue()
             ->and($template->getTemplateSubject())->toBe('Our latest news')
-            ->and($template->getTemplateText())->toContain('{{var subscriber.getUnsubscriptionLink()}}')
+            ->and($template->getTemplateText())->toContain('<h1>')
             ->and($template->getTemplateText())->not->toContain('<!--@');
     });
 
-    test('renders the default newsletter as a whole email, with the header, the footer and the link to unsubscribe', function () {
+    test('renders the default newsletter as a whole email, with the newsletter footer and its link to unsubscribe', function () {
         $store = Mage::app()->getDefaultStoreView();
         $template = Mage::getModel('newsletter/template')->loadDefault('en_US');
         $subscriber = Mage::getModel('newsletter/subscriber')->setData([
@@ -33,7 +33,20 @@ describe('A builder newsletter template', function () {
         expect($html)->toStartWith('<!DOCTYPE html>')
             ->and($html)->toContain('class="card"')
             ->and($html)->toMatch('#href="[^"]*newsletter/subscriber/unsubscribe/\?code=abc&amp;id=42"#')
-            ->and($html)->toContain('>' . htmlspecialchars((string) $store->getFrontendName()) . '</strong>')
+            ->and($html)->toContain('subscribed to the newsletter of ' . htmlspecialchars((string) $store->getFrontendName()))
+            ->and($html)->not->toContain('href="mailto:')
             ->and($html)->not->toContain('{{');
+    });
+
+    test('a transactional email of the email builder keeps the email footer, without the link to unsubscribe', function () {
+        $store = Mage::app()->getDefaultStoreView();
+        $template = Mage::getModel('core/email_template')
+            ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
+            ->setTemplateText('<p>Order</p>');
+
+        $html = Mage::app()->emulate((int) $store->getId(), fn(): string => $template->getProcessedTemplate([]));
+
+        expect($html)->toContain('href="mailto:')
+            ->and($html)->not->toContain('newsletter/subscriber/unsubscribe');
     });
 });

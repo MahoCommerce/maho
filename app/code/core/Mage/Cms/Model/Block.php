@@ -25,6 +25,9 @@ class Mage_Cms_Model_Block extends Mage_Core_Model_Abstract
     /** The identifier of the block that an email of the email builder shows below its content. */
     public const string EMAIL_FOOTER = 'email_footer';
 
+    /** The identifier of the block that a newsletter of the email builder shows below its content, in place of the email footer. */
+    public const string NEWSLETTER_FOOTER = 'newsletter_footer';
+
     #[\Override]
     protected string|bool|array $_cacheTag = 'cms_block';
     #[\Override]

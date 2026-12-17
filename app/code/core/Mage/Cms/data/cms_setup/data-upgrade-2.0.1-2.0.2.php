@@ -8,9 +8,9 @@
 
 declare(strict_types=1);
 
-// The header and the footer of the emails of the email builder. A store that already has a block
-// with one of these identifiers keeps it. The links use {{config}}, because the save sanitizer keeps a
-// directive inside an attribute only when the CMS filter has it, and {{var}} is not one of them.
+// The header and the footers of the emails of the email builder. A store that already has a block
+// with one of these identifiers keeps it. The links use {{config}} and {{store}}, because the save sanitizer
+// keeps a directive inside an attribute only when the CMS filter has it, and {{var}} is not one of them.
 $blocks = [
     Mage_Cms_Model_Block::EMAIL_HEADER => [
         'title' => 'Email Header',
@@ -24,6 +24,12 @@ $blocks = [
             <p style="text-align: center">{{depend store_phone}}<a href="tel:{{config path="general/store_information/phone"}}">{{var store_phone}}</a>{{/depend}}</p>
             <p style="text-align: center">{{depend store_hours}}{{var store_hours}}{{/depend}}</p>
             HTML,
+    ],
+    Mage_Cms_Model_Block::NEWSLETTER_FOOTER => [
+        'title' => 'Newsletter Footer',
+        'content' => '<p style="text-align: center">You get this email because you subscribed to the newsletter of '
+            . '{{var store.getFrontendName()}}. <a href="{{store url="newsletter/subscriber/unsubscribe" '
+            . 'id=$subscriber.id code=$subscriber.code}}">Unsubscribe</a></p>',
     ],
 ];
 

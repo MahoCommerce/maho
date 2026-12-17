@@ -27,6 +27,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /** A builder template that another template includes renders only its content, without the frame. */
     private bool $builderFragment = false;
 
+    /** The identifier of the CMS block that a builder template shows below its content. */
+    private string $builderFooter = Mage_Cms_Model_Block::EMAIL_FOOTER;
+
     /**
      * Get template code for template directive
      *
@@ -261,6 +264,15 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     }
 
     /**
+     * Show the CMS block $identifier below the content of a builder template, in place of the email footer.
+     */
+    public function setBuilderFooter(string $identifier): static
+    {
+        $this->builderFooter = $identifier;
+        return $this;
+    }
+
+    /**
      * Render a builder template as its content only, for a template that includes it.
      */
     public function setBuilderFragment(bool $value = true): static
@@ -292,7 +304,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
             (string) $this->getTemplateText(),
             str_replace('_', '-', $locale),
             $this->getBuilderFrameText(Mage_Cms_Model_Block::EMAIL_HEADER),
-            $this->getBuilderFrameText(Mage_Cms_Model_Block::EMAIL_FOOTER),
+            $this->getBuilderFrameText($this->builderFooter),
         );
     }
 

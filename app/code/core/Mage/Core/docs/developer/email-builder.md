@@ -25,6 +25,9 @@ The frame has two parts:
   `Renderer::render()` writes it, because the page builder cannot write a `<head>` or a comment.
 - The header row and the footer row: the content of the CMS blocks `email_header` and `email_footer`
   (`Mage_Cms_Model_Block::EMAIL_HEADER` and `EMAIL_FOOTER`).
+  A newsletter uses the block `newsletter_footer` (`NEWSLETTER_FOOTER`) in place of `email_footer`.
+  `setBuilderFooter()` of the template selects the footer block: the newsletter template and the newsletter
+  queue call it.
 
 `Mage_Core_Model_Email_Template_Abstract::getBuilderFrameText()` loads the active block of the current store
 view, else the active block of all store views. A missing or empty block gives an empty row, and the renderer
