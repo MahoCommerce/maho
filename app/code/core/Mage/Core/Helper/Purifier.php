@@ -121,6 +121,8 @@ class Mage_Core_Helper_Purifier extends Mage_Core_Helper_Abstract
             // The W3C baseline drops name because it clobbers document properties on img, form and
             // embed. On these two it does not: an anchor target, and the group of an accordion.
             ->allowAttribute('name', ['a', 'details'])
+            // The W3C baseline drops this presentational attribute. Email and newsletter tables use it.
+            ->allowAttribute('border', 'table')
             // Relative URLs default to being dropped, which would strip the href from every
             // internal link and the src from every locally hosted image.
             ->allowRelativeLinks()

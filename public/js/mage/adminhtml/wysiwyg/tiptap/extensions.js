@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 Maho <https://mahocommerce.com>
 // SPDX-License-Identifier: AFL-3.0
 
-import { Editor, Node, Mark, Extension, mergeAttributes, ResizableNodeView, StarterKit, Image, TextAlign, Table, TableRow as BaseTableRow, TableCell, TableHeader, BubbleMenu, DragHandle } from '../../../../tiptap.js';
+import { Editor, Node, Mark, Extension, mergeAttributes, ResizableNodeView, StarterKit, Image, TextAlign, Table, TableRow as BaseTableRow, TableCell as BaseTableCell, TableHeader as BaseTableHeader, BubbleMenu, DragHandle } from '../../../../tiptap.js';
 import { MahoColumns, MahoColumn, COLUMN_PRESETS } from './extensions/columns.js';
 import { MahoBentoGrid, MahoBentoCell, BENTO_PRESETS } from './extensions/bento.js';
 import { MahoAccordion, MahoDetails, DetailsSummary, DetailsContent, ACCORDION_STYLES } from './extensions/details.js';
@@ -24,6 +24,26 @@ const TableRow = BaseTableRow.extend({
             { tag: 'tfoot', skip: true },
             { tag: 'colgroup', ignore: true },
         ];
+    },
+});
+
+// TipTap reads the `align` attribute of a cell and writes it as `text-align`, which does not center
+// a nested table and which Outlook ignores. Keep the attribute: TextAlign owns the style.
+const alignAttribute = {
+    align: {
+        default: null,
+        parseHTML: (element) => element.getAttribute('align'),
+        renderHTML: (attributes) => (attributes.align ? { align: attributes.align } : {}),
+    },
+};
+const TableCell = BaseTableCell.extend({
+    addAttributes() {
+        return { ...this.parent?.(), ...alignAttribute };
+    },
+});
+const TableHeader = BaseTableHeader.extend({
+    addAttributes() {
+        return { ...this.parent?.(), ...alignAttribute };
     },
 });
 
