@@ -114,11 +114,10 @@ To use your own header or footer, do these steps:
 
 1. Go to **CMS → Static Blocks**, and add a block. Edit it in the page builder like any other block.
 2. Go to **System → Configuration → Design → Transactional Emails**.
-3. Select your block in **Email Builder Header**, **Email Builder Footer** or **Email Builder Newsletter
-   Footer**.
+3. Select your block in **Email Header**, **Email Footer** or **Newsletter Footer**.
 4. Click **Save Config**.
 
-![The Email Builder Header, Email Builder Footer and Email Builder Newsletter Footer fields of the configuration](images/email-builder-config.webp)
+![The Email Header, Email Footer and Newsletter Footer fields of the configuration](images/email-builder-config.webp)
 
 ![A footer block in the page builder](images/email-builder-footer.webp)
 
@@ -129,8 +128,8 @@ To use your own header or footer, do these steps:
 - A newsletter footer of your own needs a link to unsubscribe. Set the URL of the link to
   `{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}`.
 
-The **Email Header Template** and **Email Footer Template** fields of the configuration apply only to HTML
-templates.
+A template in the **HTML** format does not show this header and footer, because its HTML holds its own. To give
+it the same header and footer, convert it to the email builder.
 
 ## Where the colors and fonts come from
 
@@ -154,6 +153,6 @@ to the email builder, do one of these steps:
 - Open the template and click **Convert to Email Builder**. The page builder keeps only the content that it can
   edit, and you lose the layout of the HTML. To go back, click **Reset** before you save.
 
-![The HTML template Share Wishlist in the source view, with the Convert to Email Builder button](images/email-builder-convert.webp)
+![A Share Wishlist template that a store saved in the HTML format, in the source view, with the Convert to Email Builder button](images/email-builder-convert.webp)
 
 An email builder template does not change back to HTML.

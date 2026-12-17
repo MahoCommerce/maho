@@ -48,8 +48,10 @@ which `getLogoHtml()` builds from `logo_url`, `logo_alt`, `logo_width` and `logo
 default footers use `{{config path="..."}}` and `{{store url="..."}}`. A block that starts from a copy of a
 default file keeps its links.
 
-The old config paths `design/email/header` and `design/email/footer` apply only to HTML templates, because
-their templates open and close the whole document.
+The config paths `design/email/header` and `design/email/footer` apply only to HTML templates, which include
+them with `{{template config_path="..."}}`, because their templates open and close the whole document. The
+admin no longer shows these two fields: every default template that included them is now a builder template.
+A store that selected its own templates there keeps them, and its HTML templates still show them.
 
 ## The theme of an email
 
