@@ -378,7 +378,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
             }
 
             // Use Mapper for value extraction
-            $mapper = new Maho_FeedManager_Model_Mapper($feed);
+            $mapper = Mage::getModel('feedmanager/mapper', $feed);
             $mapper->setMappingsFromCsvColumns($columnsData);
 
             // Get sample products
@@ -442,7 +442,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
             }
 
             // Use Mapper for value extraction
-            $mapper = new Maho_FeedManager_Model_Mapper($feed);
+            $mapper = Mage::getModel('feedmanager/mapper', $feed);
 
             // Get sample products
             $collection = $this->_getPreviewCollection($previewCount);
@@ -495,7 +495,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
             }
 
             // Use Mapper for value extraction
-            $mapper = new Maho_FeedManager_Model_Mapper($feed);
+            $mapper = Mage::getModel('feedmanager/mapper', $feed);
 
             // Get sample products
             $collection = $this->_getPreviewCollection($previewCount);

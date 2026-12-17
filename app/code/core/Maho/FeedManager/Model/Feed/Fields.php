@@ -67,7 +67,7 @@ class Maho_FeedManager_Model_Feed_Fields
             }
         }
 
-        $mapper ??= new Maho_FeedManager_Model_Mapper($feed)->applyBuilderDefinitions();
+        $mapper ??= Mage::getModel('feedmanager/mapper', $feed)->applyBuilderDefinitions();
 
         return $mapper->getMappedFieldNames();
     }
