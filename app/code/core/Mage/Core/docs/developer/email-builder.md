@@ -23,15 +23,20 @@ The frame has two parts:
 
 - The document: the `<head>`, the font links, the conditional comments for Outlook and the centered table.
   `Renderer::render()` writes it, because the page builder cannot write a `<head>` or a comment.
-- The header row and the footer row: the content of two builder templates, which the admin edits in the page
-  builder.
+- The header row and the footer row: the content of the CMS blocks `email_header` and `email_footer`
+  (`Mage_Cms_Model_Block::EMAIL_HEADER` and `EMAIL_FOOTER`).
 
-`Mage_Core_Model_Email_Template_Abstract::getBuilderFrameText()` loads the templates that the config paths
-`design/email/builder_header` and `design/email/builder_footer` select. The defaults are `design_email_builder_header`
-and `design_email_builder_footer`, in the files `html/builder_header.html` and `html/builder_footer.html`. A
-template that is not a builder template gives an empty row, and the renderer leaves an empty row out. The
-footer renders in 13px text, in the `footerText` color and on the `footerBackground` of the theme. A template
-that another template includes with `{{template config_path=...}}` renders without the frame.
+`Mage_Core_Model_Email_Template_Abstract::getBuilderFrameText()` loads the active block of the current store
+view, else the active block of all store views. A missing or empty block gives an empty row, and the renderer
+leaves an empty row out. The footer renders in 13px text, in the `footerText` color and on the
+`footerBackground` of the theme. A template that another template includes with `{{template config_path=...}}`
+renders without the frame. The data script `Mage/Cms/data/cms_setup/data-upgrade-2.0.1-2.0.2.php` creates the
+two blocks.
+
+The save sanitizer of a CMS block keeps a directive inside an attribute only when the CMS filter has that
+directive, and `{{var}}` is not one of them. So the default header prints the logo with `{{var logo_html}}`,
+which `getLogoHtml()` builds from `logo_url`, `logo_alt`, `logo_width` and `logo_height`, and the links of the
+default footer use `{{config path="..."}}`.
 
 The old config paths `design/email/header` and `design/email/footer` apply only to HTML templates, because
 their templates open and close the whole document.

@@ -1,6 +1,6 @@
 ---
 description: Edit transactional emails and newsletters in the page builder, with the colors and fonts of the storefront theme, columns, buttons and images that every email client shows.
-admin_pages: [system_email_template, newsletter_template, newsletter_queue]
+admin_pages: [system_email_template, newsletter_template, newsletter_queue, cms_block]
 ---
 
 # Email Builder
@@ -10,8 +10,8 @@ write the content: headings, text, buttons, images and columns. Maho adds the re
 
 - the layout that email clients need, such as Gmail, Apple Mail and Outlook,
 - the colors, the fonts, the button style and the corner radius of the storefront theme of the store,
-- a header above the content and a footer below it. By default, the header shows the email logo, and the
-  footer shows the store name, email address, phone number and hours. You can change both.
+- a header above the content and a footer below it, which are two static blocks. By default, the header shows
+  the email logo, and the footer shows the store name, email address, phone number and hours.
 
 So you do not write HTML or CSS, and each email matches the storefront of its store.
 
@@ -94,22 +94,21 @@ content stays in the source view, and a message names that part.
 
 ## Change the header and the footer
 
-The header and the footer are email builder templates too. Every email builder email of a store view shows the
-same header and footer.
+The header and the footer are two static blocks under **CMS → Static Blocks**: **Email Header** (identifier
+`email_header`) and **Email Footer** (identifier `email_footer`). Every email builder email of a store view
+shows them, above and below the content. Edit them in the page builder like any other block.
 
-1. Go to **System → Transactional Emails**, and click **Add**.
-2. Under **Load default template**, select **Email Builder - Header** or **Email Builder - Footer**, and click
-   **Load Template**.
-3. Enter a **Template Name**, edit the content in the page builder, and click **Save**.
-4. Go to **System → Configuration → Design → Transactional Emails**.
-5. Select the template in **Email Builder Header Template** or **Email Builder Footer Template**, and click
-   **Save Config**.
+- The **Email Header** block holds the variable `{{var logo_html}}`, which prints the email logo as a link to
+  the store. The logo, its alt text, its width and its height come from **System → Configuration → Design →
+  Transactional Emails**.
+- The footer shows its text smaller, in the footer colors of the theme.
+- To give a store view its own header or footer, add a block with the same identifier, and select only that
+  store view. The block of the store view wins over the block of all store views.
+- To remove the header or the footer of a store view, give the block of that store view no content. An
+  inactive block of a store view does not remove anything: the email then shows the block of all store views.
 
-These two fields list only email builder templates. The footer shows its text smaller, in the footer colors of
-the theme. In the page builder, the logo of the default header shows as an image icon. The **Preview** pane
-shows the real logo.
-
-The **Email Header Template** and **Email Footer Template** fields apply only to HTML templates.
+The **Email Header Template** and **Email Footer Template** fields of the configuration apply only to HTML
+templates.
 
 ## Where the colors and fonts come from
 

@@ -53,47 +53,71 @@ describe('A builder email template', function () {
             ->and($html)->toContain('After</p>');
     });
 
-    test('puts the default builder header above the content and the default builder footer below it', function () use ($render) {
+    test('puts the email_header block above the content and the email_footer block below it', function () use ($render) {
         $store = Mage::app()->getDefaultStoreView();
         $html = $render('<p>Body</p>');
 
-        expect($html)->toMatch('/<img src="[^"{]+" alt="[^"{]*" width="165"/')
+        expect($html)->toMatch('/<a href="[^"]+" style="text-decoration: ?none;?"><img src="[^"{]+" alt="[^"{]*" width="165"/')
             ->and(strpos($html, '<img src='))->toBeLessThan(strpos($html, '>Body</p>'))
             ->and(strrpos($html, '>' . htmlspecialchars((string) $store->getFrontendName()) . '</strong>'))->toBeGreaterThan(strpos($html, '>Body</p>'))
-            ->and($html)->not->toContain('<!--@');
+            ->and($html)->not->toContain('{{');
     });
 
-    test('uses the builder header that the config selects, and no header for an HTML template', function () use ($render) {
+    test('takes the width and the height of the logo from the config', function () use ($render) {
         $store = Mage::app()->getDefaultStoreView();
-        $builder = Mage::getModel('core/email_template')->setData([
-            'template_code' => 'Pest builder header ' . uniqid(),
-            'template_text' => '<h2>Pest Header</h2>',
-            'template_type' => Mage_Core_Model_Template::TYPE_BUILDER,
-            'template_subject' => 'Header',
-        ])->save();
-        $html = Mage::getModel('core/email_template')->setData([
-            'template_code' => 'Pest HTML header ' . uniqid(),
-            'template_text' => '<html><body><table><tr><td>Old Header',
-            'template_type' => Mage_Core_Model_Template::TYPE_HTML,
-            'template_subject' => 'Header',
-        ])->save();
-        $path = Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_BUILDER_HEADER;
-        $default = Mage::getStoreConfig($path, $store);
+        $paths = [Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_LOGO_WIDTH, Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_LOGO_HEIGHT];
+        $defaults = array_map(fn(string $path) => Mage::getStoreConfig($path, $store), $paths);
 
         try {
-            $store->setConfig($path, (string) $builder->getId());
-            $withBuilder = $render('<p>Body</p>');
-            $store->setConfig($path, (string) $html->getId());
-            $withHtml = $render('<p>Body</p>');
-
-            expect(strpos($withBuilder, 'Pest Header</h2>'))->toBeLessThan(strpos($withBuilder, '>Body</p>'))
-                ->and($withBuilder)->not->toContain('<img src=')
-                ->and($withHtml)->not->toContain('Old Header')
-                ->and($withHtml)->not->toContain('<img src=');
+            $store->setConfig($paths[0], '200');
+            $store->setConfig($paths[1], '60');
+            expect($render('<p>Body</p>'))->toMatch('/<img src="[^"]+" alt="[^"]*" width="200" height="60"/');
         } finally {
-            $store->setConfig($path, $default);
-            $builder->delete();
-            $html->delete();
+            $store->setConfig($paths[0], $defaults[0]);
+            $store->setConfig($paths[1], $defaults[1]);
+        }
+    });
+
+    test('uses the block of the store view over the block of all store views, while it is active', function () use ($render) {
+        $store = Mage::app()->getDefaultStoreView();
+        $block = Mage::getModel('cms/block')->setData([
+            'title' => 'Pest store view header',
+            'identifier' => Mage_Cms_Model_Block::EMAIL_HEADER,
+            'content' => '<h2>Store View Header</h2>',
+            'is_active' => 1,
+            'stores' => [(int) $store->getId()],
+        ])->save();
+
+        try {
+            $active = $render('<p>Body</p>');
+            $block->setIsActive(false)->save();
+            $inactive = $render('<p>Body</p>');
+
+            expect(strpos($active, 'Store View Header</h2>'))->toBeLessThan(strpos($active, '>Body</p>'))
+                ->and($active)->not->toContain('<img src=')
+                ->and($inactive)->not->toContain('Store View Header')
+                ->and($inactive)->toContain('<img src=');
+        } finally {
+            $block->delete();
+        }
+    });
+
+    test('leaves the header row out when the block of the store view is empty', function () use ($render) {
+        $store = Mage::app()->getDefaultStoreView();
+        $block = Mage::getModel('cms/block')->setData([
+            'title' => 'Pest empty header',
+            'identifier' => Mage_Cms_Model_Block::EMAIL_HEADER,
+            'content' => '<p></p>',
+            'is_active' => 1,
+            'stores' => [(int) $store->getId()],
+        ])->save();
+
+        try {
+            $html = $render('<p>Body</p>');
+            expect($html)->not->toContain('<img src=')
+                ->and($html)->toContain('>Body</p>');
+        } finally {
+            $block->delete();
         }
     });
 

@@ -16,8 +16,6 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     public const string XML_PATH_DESIGN_EMAIL_LOGO_ALT        = 'design/email/logo_alt';
     public const string XML_PATH_DESIGN_EMAIL_LOGO_WIDTH      = 'design/email/logo_width';
     public const string XML_PATH_DESIGN_EMAIL_LOGO_HEIGHT     = 'design/email/logo_height';
-    public const string XML_PATH_DESIGN_EMAIL_BUILDER_HEADER  = 'design/email/builder_header';
-    public const string XML_PATH_DESIGN_EMAIL_BUILDER_FOOTER  = 'design/email/builder_footer';
     public const string XML_PATH_CSS_NON_INLINE_FILES         = 'design/email/css_non_inline';
 
     /** @var array<string, string> the CSS of the files that each config path lists, by config path */
@@ -121,6 +119,21 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     }
 
     /**
+     * The email logo as a link to the store. The header of the email builder prints it with {{var logo_html}}, because
+     * the save sanitizer of a CMS block does not keep a {{var}} directive inside an attribute.
+     */
+    protected function getLogoHtml(Mage_Core_Model_Store $store, string $url, string $alt, int $width, int $height): string
+    {
+        $helper = Mage::helper('core');
+        $width = $width > 0 ? $width : 165;
+        $size = 'width="' . $width . '"' . ($height > 0 ? ' height="' . $height . '"' : '');
+        $style = 'display:inline-block;border:0;outline:none;max-width:100%;height:' . ($height > 0 ? $height . 'px' : 'auto');
+
+        return '<a href="' . $helper->escapeUrl($store->getUrl('')) . '" style="text-decoration:none"><img src="'
+            . $helper->escapeUrl($url) . '" alt="' . $helper->escapeHtml($alt) . '" ' . $size . ' style="' . $style . '"></a>';
+    }
+
+    /**
      * Return logo alt for emails
      */
     protected function _getLogoAlt(Mage_Core_Model_Store|int|string $store): string
@@ -157,6 +170,13 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
         foreach ($defaultValuesMap as $variableName => $configValue) {
             $variables[$variableName] ??= Mage::getStoreConfig($configValue, $storeId);
         }
+        $variables['logo_html'] ??= $this->getLogoHtml(
+            Mage::app()->getStore($storeId),
+            (string) $variables['logo_url'],
+            (string) $variables['logo_alt'],
+            (int) $variables['logo_width'],
+            (int) $variables['logo_height'],
+        );
         // If template is text mode, don't include styles
         if (!$this->isPlain()) {
             $variables['non_inline_styles'] = $this->_getNonInlineCssTag();
@@ -271,22 +291,21 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
         return $this->getEmailRenderer()->render(
             (string) $this->getTemplateText(),
             str_replace('_', '-', $locale),
-            $this->getBuilderFrameText(self::XML_PATH_DESIGN_EMAIL_BUILDER_HEADER),
-            $this->getBuilderFrameText(self::XML_PATH_DESIGN_EMAIL_BUILDER_FOOTER),
+            $this->getBuilderFrameText(Mage_Cms_Model_Block::EMAIL_HEADER),
+            $this->getBuilderFrameText(Mage_Cms_Model_Block::EMAIL_FOOTER),
         );
     }
 
     /**
-     * The page builder content of the header or the footer that $configPath selects for the current store. A template
-     * that is not a builder template gives no content.
+     * The content of the active CMS block $identifier of the current store, for the header or the footer. A block of
+     * the store view wins over a block of all store views. No block gives no content.
      */
-    protected function getBuilderFrameText(string $configPath): string
+    protected function getBuilderFrameText(string $identifier): string
     {
-        $template = Mage::getModel('core/email_template');
-        if ($template->loadByConfigPath($configPath) === null || !$template->isBuilder()) {
-            return '';
-        }
-        return (string) $template->getTemplateText();
+        $block = Mage::getModel('cms/block')
+            ->setStoreId((int) Mage::app()->getStore()->getId())
+            ->load($identifier);
+        return $block->getIsActive() ? (string) $block->getContent() : '';
     }
 
     /**
