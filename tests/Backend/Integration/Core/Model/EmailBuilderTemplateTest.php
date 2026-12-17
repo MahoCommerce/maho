@@ -53,6 +53,50 @@ describe('A builder email template', function () {
             ->and($html)->toContain('After</p>');
     });
 
+    test('puts the default builder header above the content and the default builder footer below it', function () use ($render) {
+        $store = Mage::app()->getDefaultStoreView();
+        $html = $render('<p>Body</p>');
+
+        expect($html)->toMatch('/<img src="[^"{]+" alt="[^"{]*" width="165"/')
+            ->and(strpos($html, '<img src='))->toBeLessThan(strpos($html, '>Body</p>'))
+            ->and(strrpos($html, '>' . htmlspecialchars((string) $store->getFrontendName()) . '</strong>'))->toBeGreaterThan(strpos($html, '>Body</p>'))
+            ->and($html)->not->toContain('<!--@');
+    });
+
+    test('uses the builder header that the config selects, and no header for an HTML template', function () use ($render) {
+        $store = Mage::app()->getDefaultStoreView();
+        $builder = Mage::getModel('core/email_template')->setData([
+            'template_code' => 'Pest builder header ' . uniqid(),
+            'template_text' => '<h2>Pest Header</h2>',
+            'template_type' => Mage_Core_Model_Template::TYPE_BUILDER,
+            'template_subject' => 'Header',
+        ])->save();
+        $html = Mage::getModel('core/email_template')->setData([
+            'template_code' => 'Pest HTML header ' . uniqid(),
+            'template_text' => '<html><body><table><tr><td>Old Header',
+            'template_type' => Mage_Core_Model_Template::TYPE_HTML,
+            'template_subject' => 'Header',
+        ])->save();
+        $path = Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_BUILDER_HEADER;
+        $default = Mage::getStoreConfig($path, $store);
+
+        try {
+            $store->setConfig($path, (string) $builder->getId());
+            $withBuilder = $render('<p>Body</p>');
+            $store->setConfig($path, (string) $html->getId());
+            $withHtml = $render('<p>Body</p>');
+
+            expect(strpos($withBuilder, 'Pest Header</h2>'))->toBeLessThan(strpos($withBuilder, '>Body</p>'))
+                ->and($withBuilder)->not->toContain('<img src=')
+                ->and($withHtml)->not->toContain('Old Header')
+                ->and($withHtml)->not->toContain('<img src=');
+        } finally {
+            $store->setConfig($path, $default);
+            $builder->delete();
+            $html->delete();
+        }
+    });
+
     test('takes the type of a default template from the type header of its file', function () {
         $template = Mage::getModel('core/email_template')->loadDefault('sales_email_order_template', 'en_US');
 

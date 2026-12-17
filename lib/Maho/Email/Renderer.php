@@ -2,7 +2,7 @@
 
 /**
  * Turns the HTML of the page builder into an email that email clients show: tables for the layout, inline styles from
- * a theme, and a frame with the logo and the store contacts.
+ * a theme, and a frame around the content with a header and a footer that the page builder also writes.
  *
  * The template directives stay as they are, so the template filter resolves them after the render. A paragraph that
  * holds only directives that print blocks, such as {{layout}}, or that open or close a condition, such as {{depend}},
@@ -42,6 +42,7 @@ final class Renderer
 
     private const string DIRECTIVE_PATTERN = '/\{\{.*?\}\}/s';
     private const int CARD_PADDING = 32;
+    private const int FOOTER_PADDING = 24;
     private const int COLUMN_GAP = 16;
     private const array HEADING_SIZES = [1 => 28, 2 => 22, 3 => 18, 4 => 16, 5 => 14, 6 => 14];
     private const array BUTTON_COLORS = ['primary', 'secondary', 'accent', 'neutral'];
@@ -60,6 +61,12 @@ final class Renderer
     /** @var array<string, string> the masked directives, by placeholder */
     private array $directives = [];
 
+    /** The font size of the text that renders, in px. The footer uses a smaller one. */
+    private int $fontSize = 16;
+
+    /** The space below a paragraph or a list of the text that renders, in px. */
+    private int $blockGap = 16;
+
     /**
      * @param list<string> $fontStylesheets the URLs of the stylesheets that load the fonts of the theme. Clients that
      *                                      support web fonts, such as Apple Mail, load them. The others use the
@@ -71,19 +78,18 @@ final class Renderer
     ) {}
 
     /**
-     * Render $content as a whole email document, in the frame.
+     * Render $content as a whole email document, in the frame. $header goes above the card and $footer below it. Both
+     * are HTML of the page builder too, and an empty one leaves its row out.
      */
-    public function render(string $content, string $language = 'en'): string
+    public function render(string $content, string $language = 'en', string $header = '', string $footer = ''): string
     {
         $theme = $this->theme;
         $width = Theme::WIDTH;
         $font = $theme->fontBody;
         $body = $this->renderContent($content);
+        $headerRow = $this->headerRow($header);
+        $footerRow = $this->footerRow($footer);
         $language = preg_match('/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i', $language) ? $language : 'en';
-        $footerStyle = $theme->footerBackground === $theme->pageBackground
-            ? 'padding:24px 16px 0'
-            : "padding:24px;background:{$theme->footerBackground};border-radius:{$theme->boxRadius}px";
-        $footerColor = "color:{$theme->footerText}";
         $stack = self::STACK_CLASS;
         $padding = self::CARD_PADDING;
         $fonts = '';
@@ -116,16 +122,11 @@ final class Renderer
             <tr><td align="center" style="padding:32px 12px">
             <!--[if mso]><table role="presentation" width="{$width}" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;max-width:{$width}px;margin:0 auto">
-            <tr><td align="center" style="padding:0 0 24px"><a href="{{store url=""}}" style="text-decoration:none"><img src="{{var logo_url}}" alt="{{var logo_alt}}" width="{{if logo_width}}{{var logo_width}}{{else}}165{{/if}}"{{if logo_height}} height="{{var logo_height}}"{{/if}} style="display:block;border:0;outline:none;height:{{if logo_height}}{{var logo_height}}px{{else}}auto{{/if}};max-width:100%;font-family:{$font};font-size:20px;font-weight:700;color:{$theme->text}"></a></td></tr>
+            {$headerRow}
             <tr><td class="card" bgcolor="{$theme->surface}" style="padding:{$padding}px;background:{$theme->surface};border-radius:{$theme->boxRadius}px;font-family:{$font};font-size:16px;line-height:1.6;color:{$theme->text}">
             {$body}
             </td></tr>
-            <tr><td align="center" style="{$footerStyle};font-family:{$font};font-size:13px;line-height:1.6;{$footerColor}">
-            <p style="margin:0;font-weight:600;{$footerColor}">{{var store.getFrontendName()}}</p>
-            {{depend store_email}}<p style="margin:0;{$footerColor}"><a href="mailto:{{var store_email}}" style="{$footerColor};text-decoration:underline">{{var store_email}}</a></p>{{/depend}}
-            {{depend store_phone}}<p style="margin:0;{$footerColor}"><a href="tel:{{var phone}}" style="{$footerColor};text-decoration:none">{{var store_phone}}</a></p>{{/depend}}
-            {{depend store_hours}}<p style="margin:0;{$footerColor}">{{var store_hours}}</p>{{/depend}}
-            </td></tr>
+            {$footerRow}
             </table>
             <!--[if mso]></td></tr></table><![endif]-->
             </td></tr>
@@ -135,10 +136,59 @@ final class Renderer
             HTML;
     }
 
+    private function headerRow(string $header): string
+    {
+        $context = ['width' => Theme::WIDTH] + $this->rootContext();
+        $html = trim($this->renderSection($header, $context));
+        return $html === '' ? '' : '<tr><td style="padding:0 0 8px">' . $html . '</td></tr>';
+    }
+
+    /**
+     * The footer, in the smaller text and the colors of the footer of the theme. It gets the background of the footer
+     * only when that differs from the background of the page.
+     */
+    private function footerRow(string $footer): string
+    {
+        $theme = $this->theme;
+        $hasBackground = $theme->footerBackground !== $theme->pageBackground;
+        $padding = $hasBackground ? self::FOOTER_PADDING : 0;
+        $context = [
+            'color' => $theme->footerText,
+            'link' => $theme->footerText,
+            'muted' => $theme->footerText,
+            'width' => Theme::WIDTH - 2 * $padding,
+        ];
+
+        [$fontSize, $blockGap] = [$this->fontSize, $this->blockGap];
+        [$this->fontSize, $this->blockGap] = [13, 4];
+        try {
+            $html = trim($this->renderSection($footer, $context));
+        } finally {
+            [$this->fontSize, $this->blockGap] = [$fontSize, $blockGap];
+        }
+        if ($html === '') {
+            return '';
+        }
+
+        $style = $hasBackground
+            ? "padding:{$padding}px;background:{$theme->footerBackground};border-radius:{$theme->boxRadius}px"
+            : 'padding:24px 16px 0';
+        return '<tr><td style="' . $style . ';font-family:' . $theme->fontBody . ';font-size:13px;line-height:1.6;color:'
+            . $theme->footerText . '">' . $html . '</td></tr>';
+    }
+
     /**
      * Render $content as the blocks that go inside the card of the frame.
      */
     public function renderContent(string $content): string
+    {
+        return $this->renderSection($content, $this->rootContext());
+    }
+
+    /**
+     * @param array{color: string, link: string, muted: string, width: int} $context
+     */
+    private function renderSection(string $content, array $context): string
     {
         $this->directives = [];
         $this->nonce = $nonce = bin2hex(random_bytes(4));
@@ -153,7 +203,7 @@ final class Renderer
             LIBXML_NOERROR,
             'UTF-8',
         );
-        $html = $document->body === null ? '' : $this->blocks($document->body->childNodes, $this->rootContext());
+        $html = $document->body === null ? '' : $this->blocks($document->body->childNodes, $context);
 
         return strtr($html, $this->directives);
     }
@@ -409,7 +459,7 @@ final class Renderer
         if ($content === '') {
             return '';
         }
-        return '<p style="margin:0 0 16px;font-family:' . $this->theme->fontBody . ';font-size:16px;line-height:1.6;color:'
+        return '<p style="margin:0 0 ' . $this->blockGap . 'px;font-family:' . $this->theme->fontBody . ';font-size:' . $this->fontSize . 'px;line-height:1.6;color:'
             . $context['color'] . ';' . $style . '">' . $content . '</p>';
     }
 
@@ -446,8 +496,8 @@ final class Renderer
         if ($items === '') {
             return '';
         }
-        return '<' . $tag . ' style="margin:0 0 16px;padding:0 0 0 24px;font-family:' . $this->theme->fontBody
-            . ';font-size:16px;line-height:1.6;color:' . $context['color'] . '">' . $items . '</' . $tag . '>';
+        return '<' . $tag . ' style="margin:0 0 ' . $this->blockGap . 'px;padding:0 0 0 24px;font-family:' . $this->theme->fontBody
+            . ';font-size:' . $this->fontSize . 'px;line-height:1.6;color:' . $context['color'] . '">' . $items . '</' . $tag . '>';
     }
 
     /**

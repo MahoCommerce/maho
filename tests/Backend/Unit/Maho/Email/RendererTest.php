@@ -153,15 +153,36 @@ describe(Renderer::class, function () {
             ->and($html)->toContain('text-align:center;">Title</h2>');
     });
 
-    test('the document puts the content in a frame with the logo and the store contacts', function () {
-        $html = $this->renderer->render('<p>Body</p>', 'de-DE');
+    test('the document puts the header above the card and the footer below it', function () {
+        $html = $this->renderer->render(
+            '<p>Body</p>',
+            'de-DE',
+            '<p style="text-align: center"><img src="{{var logo_url}}" alt="Logo" width="165"></p>',
+            '<p>{{depend store_email}}</p><p>{{var store_email}}</p><p>{{/depend}}</p>',
+        );
 
         expect($html)->toStartWith('<!DOCTYPE html>')
             ->and($html)->toContain('<html lang="de-DE"')
-            ->and($html)->toContain('src="{{var logo_url}}"')
-            ->and($html)->toContain('{{depend store_email}}')
-            ->and($html)->toContain('>Body</p>')
-            ->and($html)->toContain('@media (max-width:620px){.stack{');
+            ->and($html)->toContain('@media (max-width:620px){.stack{')
+            ->and(strpos($html, 'src="{{var logo_url}}"'))->toBeLessThan(strpos($html, 'class="card"'))
+            ->and(strpos($html, '>Body</p>'))->toBeGreaterThan(strpos($html, 'class="card"'))
+            ->and(strpos($html, '{{depend store_email}}'))->toBeGreaterThan(strpos($html, '>Body</p>'));
+    });
+
+    test('the footer has smaller text in the footer color, and the content keeps its size', function () {
+        $html = $this->renderer->render('<p>Body</p>', 'en', '', '<p>Store <a href="mailto:a@example.com">a@example.com</a></p><ul><li><p>One</p></li></ul>');
+
+        expect($html)->toContain('font-size:13px;line-height:1.6;color:' . $this->theme->footerText . ';">Store ')
+            ->and($html)->toContain('<a href="mailto:a@example.com" style="color:' . $this->theme->footerText)
+            ->and($html)->toMatch('/<ul style="margin:0 0 4px;[^"]*font-size:13px;/')
+            ->and($html)->toContain('<p style="margin:0 0 16px;font-family:' . $this->theme->fontBody . ';font-size:16px;line-height:1.6;color:' . $this->theme->text . ';">Body</p>');
+    });
+
+    test('an empty header or footer leaves its row out', function () {
+        $html = $this->renderer->render('<p>Body</p>', 'en', ' ', '<p></p>');
+
+        expect(substr_count($html, '<tr>'))->toBe(substr_count($this->renderer->render('<p>Body</p>'), '<tr>'))
+            ->and($html)->not->toContain('font-size:13px');
     });
 
     test('the document loads the font stylesheets of the theme, except in Outlook', function () {

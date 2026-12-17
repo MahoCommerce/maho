@@ -16,6 +16,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     public const string XML_PATH_DESIGN_EMAIL_LOGO_ALT        = 'design/email/logo_alt';
     public const string XML_PATH_DESIGN_EMAIL_LOGO_WIDTH      = 'design/email/logo_width';
     public const string XML_PATH_DESIGN_EMAIL_LOGO_HEIGHT     = 'design/email/logo_height';
+    public const string XML_PATH_DESIGN_EMAIL_BUILDER_HEADER  = 'design/email/builder_header';
+    public const string XML_PATH_DESIGN_EMAIL_BUILDER_FOOTER  = 'design/email/builder_footer';
     public const string XML_PATH_CSS_NON_INLINE_FILES         = 'design/email/css_non_inline';
 
     /** @var array<string, string> the CSS of the files that each config path lists, by config path */
@@ -266,7 +268,25 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
             return $this->getEmailRenderer()->renderContent((string) $this->getTemplateText());
         }
         $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE);
-        return $this->getEmailRenderer()->render((string) $this->getTemplateText(), str_replace('_', '-', $locale));
+        return $this->getEmailRenderer()->render(
+            (string) $this->getTemplateText(),
+            str_replace('_', '-', $locale),
+            $this->getBuilderFrameText(self::XML_PATH_DESIGN_EMAIL_BUILDER_HEADER),
+            $this->getBuilderFrameText(self::XML_PATH_DESIGN_EMAIL_BUILDER_FOOTER),
+        );
+    }
+
+    /**
+     * The page builder content of the header or the footer that $configPath selects for the current store. A template
+     * that is not a builder template gives no content.
+     */
+    protected function getBuilderFrameText(string $configPath): string
+    {
+        $template = Mage::getModel('core/email_template');
+        if ($template->loadByConfigPath($configPath) === null || !$template->isBuilder()) {
+            return '';
+        }
+        return (string) $template->getTemplateText();
     }
 
     /**
