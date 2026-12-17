@@ -82,6 +82,47 @@ describe('text', function () {
     });
 });
 
+function rdRegisterConfigurableProduct(): Mage_Catalog_Model_Product
+{
+    $product = rdLoadProduct(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
+    if ($product === null) {
+        test()->markTestSkipped('No configurable product in the sample data.');
+    }
+    Mage::register('current_product', $product);
+    Mage::register('product', $product);
+    return $product;
+}
+
+function rdWithVariantsObserver(object $observer, callable $render): mixed
+{
+    $app = Mage::app();
+    $property = new ReflectionProperty($app, '_events');
+    $original = $property->getValue($app);
+    $events = $original;
+    $events['global']['contentnegotiation_product_variants_build'] = ['observers' => [
+        'rd_variants_probe' => [
+            'type' => 'singleton',
+            'model' => 'rd_variants_probe',
+            'method' => 'handle',
+        ],
+    ]];
+    Mage::register('_singleton/rd_variants_probe', $observer, true);
+    $property->setValue($app, $events);
+    try {
+        return $render();
+    } finally {
+        $property->setValue($app, $original);
+        Mage::unregister('_singleton/rd_variants_probe');
+    }
+}
+
+function rdMarkdownPrice(Mage_Catalog_Model_Product $product, float $price): string
+{
+    $display = Mage::helper('structureddata')->getDisplayPrice($product, $price);
+    $formatted = (string) Mage::app()->getStore()->formatPrice($display, false);
+    return str_replace(['<', '>'], ['&lt;', '&gt;'], Mage::helper('core/string')->htmlToText($formatted));
+}
+
 describe('product', function () {
     test('renders the facts and the description without html', function () {
         $product = loadSimplePricedProduct();
@@ -126,6 +167,107 @@ describe('product', function () {
 
     test('returns null without a product', function () {
         expect(rdRender('contentnegotiation/renderer_product'))->toBeNull();
+    });
+
+    describe('product variants event', function () {
+        test('dispatches the default variants with the product and the attributes', function () {
+            $product = rdRegisterConfigurableProduct();
+            $observer = new class {
+                /** @var list<array<string, mixed>> */
+                public array $events = [];
+
+                public function handle(Maho\Event\Observer $observer): void
+                {
+                    $event = $observer->getEvent();
+                    $this->events[] = [
+                        'product' => $event->getProduct(),
+                        'attributes' => $event->getAttributes(),
+                        'variants' => $event->getVariants(),
+                    ];
+                }
+            };
+
+            rdWithVariantsObserver($observer, fn() => rdRender('contentnegotiation/renderer_product'));
+
+            expect($observer->events)->toHaveCount(1);
+            $event = $observer->events[0];
+            /** @var Mage_Catalog_Model_Product_Type_Configurable $type */
+            $type = $product->getTypeInstance(true);
+            expect($event['product'])->toBe($product)
+                ->and($event['attributes'])->toBe($type->getConfigurableAttributesAsArray($product))
+                ->and($event['variants'])->toBeInstanceOf(Maho\DataObject::class);
+
+            $variants = $event['variants']->getData('variants');
+            expect($variants)->toBeArray()->not->toBeEmpty();
+            $codes = array_map(
+                static fn(array $attribute): string => (string) $attribute['attribute_code'],
+                $event['attributes'],
+            );
+            foreach ($variants as $variant) {
+                expect(array_keys($variant))->toContain('child', 'sku', 'attributes', 'price', 'availability')
+                    ->and($variant['child'])->toBeInstanceOf(Mage_Catalog_Model_Product::class)
+                    ->and($variant['sku'])->toBe((string) $variant['child']->getSku())
+                    ->and(array_keys($variant['attributes']))->toBe($codes)
+                    ->and($variant['price'])->toBeFloat()
+                    ->and($variant['availability'])->toBeString()->not->toBe('');
+            }
+        });
+
+        test('renders variants modified, added and removed by the event', function () {
+            $product = rdRegisterConfigurableProduct();
+            $observer = new class {
+                /** @var list<string> */
+                public array $originalSkus = [];
+
+                public function handle(Maho\Event\Observer $observer): void
+                {
+                    $transport = $observer->getEvent()->getVariants();
+                    $variants = $transport->getData('variants');
+                    $this->originalSkus = array_column($variants, 'sku');
+                    $first = $variants[0];
+                    $first['attributes'] = array_map(static fn(): string => 'Observer label', $first['attributes']);
+                    $first['sku'] = 'OBSERVER-SKU-1';
+                    $first['price'] = 123.45;
+                    $first['availability'] = 'Made | to order';
+                    $first['extra'] = 'allowed';
+                    $variants = [
+                        $first,
+                        [
+                            'child' => null,
+                            'sku' => 'OBSERVER-SKU-2',
+                            'attributes' => array_map(static fn(): string => 'Synthetic', $first['attributes']),
+                            'price' => 54.32,
+                            'availability' => 'Preorder',
+                        ],
+                    ];
+                    $transport->setData('variants', $variants);
+                }
+            };
+
+            $markdown = rdWithVariantsObserver($observer, fn() => rdRender('contentnegotiation/renderer_product'));
+
+            expect($markdown)
+                ->toContain('Observer label')
+                ->toContain('| OBSERVER-SKU-1 | ' . rdMarkdownPrice($product, 123.45) . ' | Made \\| to order |')
+                ->toContain('| OBSERVER-SKU-2 | ' . rdMarkdownPrice($product, 54.32) . ' | Preorder |');
+            foreach ($observer->originalSkus as $sku) {
+                expect($markdown)->not->toContain('| ' . $sku . ' |');
+            }
+        });
+
+        test('omits the Options section when the event leaves no variants', function () {
+            rdRegisterConfigurableProduct();
+            $observer = new class {
+                public function handle(Maho\Event\Observer $observer): void
+                {
+                    $observer->getEvent()->getVariants()->setData('variants', []);
+                }
+            };
+
+            $markdown = rdWithVariantsObserver($observer, fn() => rdRender('contentnegotiation/renderer_product'));
+
+            expect($markdown)->not->toContain('## Options')->not->toContain('| SKU |');
+        });
     });
 });
 

@@ -193,6 +193,7 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
 
     /**
      * The buyer pays the parent final price plus the option deltas, not the child's own price.
+     * An observer of contentnegotiation_product_variants_build can change the rows.
      */
     private function variantTable(Mage_Catalog_Model_Product $product, Mage_Catalog_Model_Product_Type_Configurable $type): string
     {
@@ -216,19 +217,41 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
             ->addFilterByRequiredOptions()
             ->setPageSize(self::VARIANTS_LIMIT);
 
-        $rows = [];
+        $variants = [];
         foreach ($children as $child) {
             $price = $parentPrice;
+            $values = [];
+            foreach ($codes as $code) {
+                $values[$code] = (string) $child->getAttributeText($code);
+                $price += $deltas[$code][(string) $child->getData($code)] ?? 0.0;
+            }
+            $variants[] = [
+                'child' => $child,
+                'sku' => (string) $child->getSku(),
+                'attributes' => $values,
+                'price' => $price,
+                'availability' => $this->availabilityLabel($child),
+            ];
+        }
+
+        $transport = new \Maho\DataObject(['variants' => $variants]);
+        Mage::dispatchEvent('contentnegotiation_product_variants_build', [
+            'product' => $product,
+            'attributes' => $attributes,
+            'variants' => $transport,
+        ]);
+
+        $rows = [];
+        foreach ((array) $transport->getData('variants') as $variant) {
             $cells = [];
             foreach ($codes as $code) {
-                $cells[] = $this->cell((string) $child->getAttributeText($code));
-                $price += $deltas[$code][(string) $child->getData($code)] ?? 0.0;
+                $cells[] = $this->cell((string) ($variant['attributes'][$code] ?? ''));
             }
             $rows[] = [
                 ...$cells,
-                $this->cell((string) $child->getSku()),
-                $this->formatPrice($this->displayPrice($product, $price)),
-                $this->availabilityLabel($child),
+                $this->cell((string) $variant['sku']),
+                $this->formatPrice($this->displayPrice($product, (float) $variant['price'])),
+                $this->cell((string) $variant['availability']),
             ];
         }
 
