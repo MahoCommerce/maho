@@ -193,6 +193,22 @@ describe(Renderer::class, function () {
             ->and($html)->not->toContain('ftp:');
     });
 
+    test('the document sets colors with background-color and no outline, which Outlook supports', function () {
+        $html = $this->renderer->render(
+            '<p><img src="https://example.com/a.png" alt="A"></p><p><a class="btn btn-primary" href="#">Shop</a></p>'
+            . '<div data-type="maho-columns" data-preset="2-equal" data-background="muted"><div data-type="maho-column"><p>A</p></div>'
+            . '<div data-type="maho-column"><p>B</p></div></div><hr><table><tr><th>H</th></tr><tr><td>C</td></tr></table>',
+            'en',
+            '',
+            '<p>Footer</p>',
+        );
+
+        expect($html)->toContain('background-color:' . $this->theme->pageBackground)
+            ->and($html)->toContain('background-color:' . $this->theme->surface)
+            ->and($html)->not->toMatch('/[;"\s]background:/')
+            ->and($html)->not->toContain('outline:');
+    });
+
     test('a language that is not a language code is replaced', function () {
         expect($this->renderer->render('<p>x</p>', '"><script>'))->toContain('<html lang="en"');
     });

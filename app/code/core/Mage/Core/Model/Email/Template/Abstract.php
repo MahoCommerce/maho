@@ -130,7 +130,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
         $helper = Mage::helper('core');
         $width = $width > 0 ? $width : 165;
         $size = 'width="' . $width . '"' . ($height > 0 ? ' height="' . $height . '"' : '');
-        $style = 'display:inline-block;border:0;outline:none;max-width:100%;height:' . ($height > 0 ? $height . 'px' : 'auto');
+        $style = 'display:inline-block;border:0;max-width:100%;height:' . ($height > 0 ? $height . 'px' : 'auto');
 
         return '<a href="' . $helper->escapeUrl($store->getUrl('')) . '" style="text-decoration:none"><img src="'
             . $helper->escapeUrl($url) . '" alt="' . $helper->escapeHtml($alt) . '" ' . $size . ' style="' . $style . '"></a>';

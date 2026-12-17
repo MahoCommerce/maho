@@ -117,13 +117,13 @@ final class Renderer
             @media (max-width:620px){.{$stack}{display:block!important;width:100%!important;box-sizing:border-box;padding:0 0 16px!important}.card{padding:24px!important}}
             </style>
             </head>
-            <body style="margin:0;padding:0;width:100%;background:{$theme->pageBackground};-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{$theme->pageBackground}" style="border-collapse:collapse;background:{$theme->pageBackground}">
+            <body style="margin:0;padding:0;width:100%;background-color:{$theme->pageBackground};-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{$theme->pageBackground}" style="border-collapse:collapse;background-color:{$theme->pageBackground}">
             <tr><td align="center" style="padding:32px 12px">
             <!--[if mso]><table role="presentation" width="{$width}" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;max-width:{$width}px;margin:0 auto">
             {$headerRow}
-            <tr><td class="card" bgcolor="{$theme->surface}" style="padding:{$padding}px;background:{$theme->surface};border-radius:{$theme->boxRadius}px;font-family:{$font};font-size:16px;line-height:1.6;color:{$theme->text}">
+            <tr><td class="card" bgcolor="{$theme->surface}" style="padding:{$padding}px;background-color:{$theme->surface};border-radius:{$theme->boxRadius}px;font-family:{$font};font-size:16px;line-height:1.6;color:{$theme->text}">
             {$body}
             </td></tr>
             {$footerRow}
@@ -171,7 +171,7 @@ final class Renderer
         }
 
         $style = $hasBackground
-            ? "padding:{$padding}px;background:{$theme->footerBackground};border-radius:{$theme->boxRadius}px"
+            ? "padding:{$padding}px;background-color:{$theme->footerBackground};border-radius:{$theme->boxRadius}px"
             : 'padding:24px 16px 0';
         return '<tr><td style="' . $style . ';font-family:' . $theme->fontBody . ';font-size:13px;line-height:1.6;color:'
             . $theme->footerText . '">' . $html . '</td></tr>';
@@ -320,7 +320,7 @@ final class Renderer
         $inner = ['width' => $width - 2 * $padding] + $this->onBackground($background, $context);
         $radius = $this->theme->boxRadius;
         return $this->presentationTable(
-            '<tr><td bgcolor="' . $fill . '" style="padding:' . $padding . 'px ' . $padding . 'px 8px;background:' . $fill
+            '<tr><td bgcolor="' . $fill . '" style="padding:' . $padding . 'px ' . $padding . 'px 8px;background-color:' . $fill
             . ';border-radius:' . $radius . 'px;color:' . $ink . '">' . $this->blocks($nodes, $inner) . '</td></tr>',
             'margin:0 0 16px',
         );
@@ -385,7 +385,7 @@ final class Renderer
     {
         [$fill, $ink] = $background;
         return $this->presentationTable(
-            '<tr><td bgcolor="' . $fill . '" style="padding:24px 24px 8px;background:' . $fill . ';border-radius:'
+            '<tr><td bgcolor="' . $fill . '" style="padding:24px 24px 8px;background-color:' . $fill . ';border-radius:'
             . $this->theme->boxRadius . 'px;color:' . $ink . '">' . $html . '</td></tr>',
             'margin:0 0 16px',
         );
@@ -541,7 +541,7 @@ final class Renderer
     private function divider(): string
     {
         return $this->presentationTable(
-            '<tr><td style="padding:8px 0 24px"><div style="height:1px;line-height:1px;font-size:1px;background:'
+            '<tr><td style="padding:8px 0 24px"><div style="height:1px;line-height:1px;font-size:1px;background-color:'
             . $this->theme->border . '">&nbsp;</div></td></tr>',
         );
     }
@@ -567,7 +567,7 @@ final class Renderer
                 }
                 $style = 'padding:8px 12px;border:1px solid ' . $t->border . ';font-family:' . $t->fontBody
                     . ';font-size:14px;line-height:1.5;color:' . $context['color'] . ';text-align:left;vertical-align:top;'
-                    . ($isHeader ? 'background:' . $t->mutedSurface . ';font-weight:600;' : '');
+                    . ($isHeader ? 'background-color:' . $t->mutedSurface . ';font-weight:600;' : '');
                 $content = $this->listItem($cell, $context);
                 $tag = $isHeader ? 'th' : 'td';
                 $cells .= '<' . $tag . $span . ' align="left"' . ($isHeader ? ' bgcolor="' . $t->mutedSurface . '"' : '')
@@ -587,7 +587,7 @@ final class Renderer
      */
     private function preformatted(Element $element, array $context): string
     {
-        return '<pre style="margin:0 0 16px;padding:12px 16px;background:' . $this->theme->mutedSurface . ';border-radius:'
+        return '<pre style="margin:0 0 16px;padding:12px 16px;background-color:' . $this->theme->mutedSurface . ';border-radius:'
             . min(8, $this->theme->boxRadius) . 'px;font-family:Menlo,Consolas,\'Courier New\',monospace;font-size:13px;line-height:1.5;color:'
             . $context['color'] . ';white-space:pre-wrap;word-break:break-word">'
             . $this->escape($element->textContent ?? '') . '</pre>';
@@ -619,7 +619,7 @@ final class Renderer
         if ($width > 0) {
             $html .= ' width="' . $width . '"';
         }
-        return $html . ' style="' . $display . 'border:0;outline:none;text-decoration:none;height:auto;max-width:100%;'
+        return $html . ' style="' . $display . 'border:0;text-decoration:none;height:auto;max-width:100%;'
             . ($width > 0 ? 'width:' . $width . 'px;' : '') . '">';
     }
 
@@ -662,7 +662,7 @@ final class Renderer
         };
         [$paddingY, $paddingX, $fontSize] = self::BUTTON_SIZES[$size];
         $radius = $t->buttonRadius;
-        $cell = 'border-radius:' . $radius . 'px;' . ($background === '' ? '' : 'background:' . $background . ';')
+        $cell = 'border-radius:' . $radius . 'px;' . ($background === '' ? '' : 'background-color:' . $background . ';')
             . ($border === '' ? '' : 'border:1px solid ' . $border . ';');
         $target = $link->getAttribute('target') === '_blank' ? ' target="_blank"' : '';
         $label = trim($this->inline(iterator_to_array($link->childNodes), ['color' => $text, 'link' => $text, 'muted' => $text, 'width' => 0]));
@@ -703,7 +703,7 @@ final class Renderer
                 $tag === 'a' => '<a href="' . $this->attribute($node->getAttribute('href')) . '"'
                     . ($node->getAttribute('target') === '_blank' ? ' target="_blank"' : '')
                     . ' style="color:' . $context['link'] . ';text-decoration:underline">' . $this->inline($children, $context) . '</a>',
-                $tag === 'code' => '<code style="padding:1px 4px;background:' . $this->theme->mutedSurface
+                $tag === 'code' => '<code style="padding:1px 4px;background-color:' . $this->theme->mutedSurface
                     . ';border-radius:4px;font-family:Menlo,Consolas,\'Courier New\',monospace;font-size:0.9em">' . $this->inline($children, $context) . '</code>',
                 isset(self::INLINE_TAGS[$tag]) => '<' . self::INLINE_TAGS[$tag] . '>' . $this->inline($children, $context) . '</' . self::INLINE_TAGS[$tag] . '>',
                 default => $this->inline($children, $context),

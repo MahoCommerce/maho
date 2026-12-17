@@ -1,5 +1,25 @@
-<!--@subject Newsletter subscription success @-->
+<!--@subject Welcome to the newsletter of {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var subscriber.getUnsubscriptionLink()":"Subscriber Unsubscribe Url"}
+@-->
 <!--@type builder @-->
 
 <h1>You are subscribed</h1>
-<p>You are now subscribed to our newsletter.</p>
+<p>Thank you for subscribing to the newsletter of {{var store.getFrontendName()}}. From now on, our news comes to your inbox.</p>
+<div data-type="maho-columns" data-preset="3-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h3>New Arrivals</h3>
+        <p>See our new products first.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3>Offers</h3>
+        <p>Hear about our promotions and sales.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3>News</h3>
+        <p>Read what is new in the store.</p>
+    </div>
+</div>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Visit the Store</a></p>
+<p>Did you not subscribe, or did you change your mind? <a href="{{var subscriber.getUnsubscriptionLink()}}">Unsubscribe</a> at any time.</p>

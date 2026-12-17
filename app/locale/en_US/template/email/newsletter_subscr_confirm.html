@@ -1,4 +1,4 @@
-<!--@subject Newsletter subscription confirmation @-->
+<!--@subject Confirm your subscription to the newsletter of {{var store.getFrontendName()}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -8,6 +8,16 @@
 @-->
 <!--@type builder @-->
 
-<h1>Thank you for subscribing</h1>
-<p>To start to receive the newsletter, confirm your subscription.</p>
+<h1>Confirm your subscription</h1>
+<p>Thank you for subscribing to the newsletter of {{var store.getFrontendName()}}. To start to receive it, confirm your email address.</p>
 <p style="text-align: center"><a class="btn btn-primary" href="{{var subscriber.getConfirmationLink()}}">Confirm Subscription</a></p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h3>Why confirm?</h3>
+        <p>The confirmation makes sure that only you can subscribe this email address.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3>Did you not subscribe?</h3>
+        <p>Ignore this email. Without the confirmation, you do not get our newsletter.</p>
+    </div>
+</div>
