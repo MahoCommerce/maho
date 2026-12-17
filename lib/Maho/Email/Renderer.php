@@ -216,6 +216,7 @@ final class Renderer
     {
         $t = $this->theme;
         return <<<CSS
+            a{color:{$t->primary}}
             table.items{width:100%;border-collapse:collapse;margin:0 0 16px}
             table.items > thead > tr > th{padding:8px;border-bottom:2px solid {$t->border};font-family:{$t->fontBody};font-size:12px;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:0.04em;color:{$t->mutedText};text-align:left}
             table.items > tbody > tr > td{padding:12px 8px;border-bottom:1px solid {$t->border};font-family:{$t->fontBody};font-size:14px;line-height:1.5;color:{$t->text};vertical-align:top}
