@@ -32,7 +32,7 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
     }
 
     /**
-     * Generate widget
+     * Send the widget directive to the widget template filter
      *
      * @param array<int, string> $construction
      */
