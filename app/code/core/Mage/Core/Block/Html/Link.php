@@ -36,7 +36,11 @@ class Mage_Core_Block_Html_Link extends Mage_Core_Block_Template
         foreach ($allow as $attribute) {
             $value = $this->getDataUsingMethod($attribute);
             if (!is_null($value)) {
-                $data[] = $attribute . '="' . $this->escapeHtml($value) . '"';
+                // Decode the entities first, so that escapeUrl() also finds a scheme written as javascript&colon;
+                $escaped = $attribute === 'href'
+                    ? $this->escapeUrl(html_entity_decode((string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8'))
+                    : $this->escapeHtml($value);
+                $data[] = $attribute . '="' . $escaped . '"';
             }
         }
 

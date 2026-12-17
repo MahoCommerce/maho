@@ -32,6 +32,16 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
     }
 
     /**
+     * Send the widget directive to the widget template filter
+     *
+     * @param array<int, string> $construction
+     */
+    public function widgetDirective(array $construction): string
+    {
+        return Mage::getSingleton('widget/template_filter')->widgetDirective($construction);
+    }
+
+    /**
      * Retrieve Skin URL directive
      *
      * @param array<int, string> $construction

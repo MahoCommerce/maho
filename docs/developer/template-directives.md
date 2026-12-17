@@ -181,7 +181,7 @@ The second argument also rewrites links to open in a new tab. Pass `true` for ar
 The third argument is the processor that will actually render the content. Always pass it. Which directives are safe to preserve depends on that processor rather than on a global list:
 
 - `Mage_Cms_Model_Template_Filter` resolves all thirteen maskable directives.
-- `Mage_Catalog_Model_Template_Filter` resolves five: `{{media}}`, `{{skin}}` and `{{store}}` of its own, plus `{{include}}` and `{{template}}` inherited from `\Maho\Filter\Template`.
+- `Mage_Catalog_Model_Template_Filter` resolves `{{media}}`, `{{skin}}`, `{{store}}`, `{{breakpoint}}` and `{{widget}}` of its own, plus `{{include}}` and `{{template}}` inherited from `\Maho\Filter\Template`.
 
 Omitting the argument does not fall back to a smaller subset. It masks nothing at all.
 
@@ -192,15 +192,15 @@ A **preview** that is never persisted has no save step to hook into. Resolve the
 
     1. The keyword must be one the supplied processor actually resolves.
     2. The body must consist of well-formed `name="value"` parameters.
-    3. No parameter may be named like an event handler (`on` followed by letters).
+    3. No parameter may be named like an event handler (`on` followed by letters). The save reads the names with the template tokenizer, the same code that reads them at render, so a body that a regex and the tokenizer would split differently cannot hide a handler.
 
     **Rule 1** matters because a renderer leaves a directive it has no handler for untouched in the output. Masking such a directive would hand the payload straight to the browser.
 
     **Rule 2** matters because excluding `<` and `>` is not enough on its own. An HTML attribute is terminated by a quote, so a body like `" onerror="alert(1)` grafts a live event handler onto the enclosing tag without using an angle bracket at all.
 
-    **Rule 3 is why the first two are not enough.** A well-formed parameter is also a well-formed HTML attribute, so `{{media url="a" onerror="alert(1)"}}` satisfies both: `media` is a keyword the processor resolves, and the body parses. Emitted verbatim inside `alt="…"`, the HTML parser ends the attribute at the directive's first quote and reads `onerror` as the next attribute of the tag. Resolving the directive discards the extra parameter, so this only bites on a render path that emits rather than resolves — excluding the name keeps the preserved text inert either way. Only `on` plus letters is rejected, so a widget parameter such as `on_sale` still masks.
+    **Rule 3 is why the first two are not enough.** A well-formed parameter is also a well-formed HTML attribute, so `{{media url="a" onerror="alert(1)"}}` satisfies both: `media` is a keyword the processor resolves, and the body parses. Emitted verbatim inside `alt="…"`, the HTML parser ends the attribute at the directive's first quote and reads `onerror` as the next attribute of the tag. A render path that resolves the directive is not safe either: `{{widget}}` gives every parameter to its block, and a link block prints an `on` attribute that it receives. Only `on` plus letters is rejected, so a widget parameter such as `on_sale` still masks.
 
-    The exclusion deliberately stops at event handlers rather than growing to cover `href`, `src` and friends, which the same trick can also graft onto the tag. Rejecting `on` plus letters costs nothing, since no directive parameter is ever named `onclick`, whereas `href` and `src` are plausible widget parameter names, so excluding them would stop masking a legitimate directive and mangle it on save. What keeps those inert is the invariant at the end of this box: every handler reads its own named parameters and drops the rest, or `stripDirectives()` removes the construction. Preserve that invariant on new render paths instead of extending this list.
+    The exclusion deliberately stops at event handlers rather than growing to cover `href`, `src` and friends, which the same trick can also graft onto the tag. Rejecting `on` plus letters costs nothing, since no directive parameter is ever named `onclick`, whereas `href` and `src` are plausible widget parameter names, so excluding them would stop masking a legitimate directive and mangle it on save. What keeps those inert is the invariant at the end of this box: a masked directive resolves at render, or `stripDirectives()` removes the construction. A block that prints a URL parameter escapes it, as `Mage_Core_Block_Html_Link` does for `href`. Preserve that invariant on new render paths instead of extending this list.
 
     **Whether the renderer runs at all counts too.** Catalog descriptions reach the template processor only when **Allow Dynamic Media URLs in Products and Categories** (`catalog/frontend/parse_url_directives`) is enabled, and that setting is per store view. Deciding it at save time would be wrong twice over: the flag can be switched off long after the save, and it is per store while the stored value is shared. So the save keeps the directive intact, and `Mage_Catalog_Helper_Output` calls `stripDirectives()` when the rendering store will not resolve it. Nothing is lost, since a directive that is never parsed would not have worked anyway.
 
@@ -208,7 +208,7 @@ A **preview** that is never persisted has no save step to hook into. Resolve the
 
     **No processor means no preservation.** If you cannot name the processor that will resolve a directive, there isn't one. Masking on the assumption that something downstream will resolve it is how content ends up shipping a live event handler. Product alert emails are the worked example: their markup is echoed into an already-rendered `{{var alertGrid}}`, which the template filter does not rescan, so they strip directives and filter as plain HTML.
 
-    **`{{var}}`, `{{depend}}` and `{{if}}` are never masked**, even though every processor implements them. With no template variables assigned, which is precisely the CMS and catalog case, they render verbatim. The invariant to preserve: **a masked directive must always resolve at render time and never reach the browser as authored.**
+    **`{{var}}`, `{{depend}}` and `{{if}}` are never masked**, even though every processor implements them. With no template variables assigned, which is precisely the CMS and catalog case, they render verbatim. The save writes each `{` of the author text as `&#123;`, so a stray `{{` cannot join a kept directive at render. The page shows the same text. The invariant to preserve: **a masked directive must always resolve at render time and never reach the browser as authored.**
 
 !!! tip "Embedding video"
     Sanitization strips `<iframe>`, so a pasted YouTube embed does not survive the save. Use the **YouTube Video** widget instead. It renders the iframe when the page is displayed, so the markup is never stored and never sanitized. It embeds through `youtube-nocookie.com`, YouTube's privacy-enhanced host, which sets no tracking cookies until the visitor starts playback.
@@ -256,7 +256,10 @@ This mechanism addresses client-side HTML only. A directive's parameters are pre
 | Transactional emails | `Mage_Core_Model_Email_Template_Filter` |
 | Newsletter templates | `Mage_Newsletter_Model_Template_Filter` |
 | CMS pages and blocks | `Mage_Cms_Model_Template_Filter` |
+| Product and category WYSIWYG attributes | `Mage_Catalog_Model_Template_Filter` |
 
-These filters form an inheritance chain (newsletter extends widget extends CMS extends email), so they all share the directives and condition evaluation described above. On top of the base set, the email filter adds `{{block}}`, `{{layout}}`, `{{store}}`, `{{skin}}`, `{{media}}`, `{{config}}`, `{{customvar}}`, `{{protocol}}`, `{{inlinecss}}`, and output modifiers such as `{{var subscriber_email|escape}}`; `{{widget}}` is available in the CMS, widget, and newsletter contexts.
+The email, CMS, widget and newsletter filters form an inheritance chain (newsletter extends widget extends CMS extends email), so they all share the directives and condition evaluation described above. On top of the base set, the email filter adds `{{block}}`, `{{layout}}`, `{{store}}`, `{{skin}}`, `{{media}}`, `{{config}}`, `{{customvar}}`, `{{protocol}}`, `{{inlinecss}}`, and output modifiers such as `{{var subscriber_email|escape}}`; `{{widget}}` is available in the CMS, widget, newsletter and catalog description contexts.
+
+The catalog filter extends `\Maho\Filter\Template` directly. It resolves only the directives that the sanitization section above lists for it. `{{block}}`, `{{layout}}`, `{{config}}` and `{{customvar}}` do not resolve in a product or category description.
 
 Checkout agreements written as HTML run through the same CMS page processor, in the checkout and in the registration form: the save keeps the directives that processor resolves. `{{store url="privacy-policy"}}` therefore links the page of the store the agreement is shown in, without a hardcoded URL. An agreement written as text is escaped, and a directive in it stays literal.

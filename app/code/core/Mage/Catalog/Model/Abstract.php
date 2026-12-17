@@ -343,9 +343,10 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * a description links to other pages of the same catalog.
      *
      * Bulk import writes attribute values straight to the DB rather than through the model, so it
-     * is unaffected; admin, API and programmatic saves all pass through here.
+     * is unaffected; admin, API and programmatic saves all pass through here, and so does the mass
+     * update of Mage_Catalog_Model_Product_Action::updateAttributes().
      */
-    protected function _sanitizeWysiwygAttributes(): void
+    public function _sanitizeWysiwygAttributes(): void
     {
         $resource = $this->getResource();
         if (!$resource instanceof Mage_Eav_Model_Entity_Abstract) {
