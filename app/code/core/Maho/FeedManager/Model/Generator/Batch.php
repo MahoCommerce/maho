@@ -64,7 +64,7 @@ class Maho_FeedManager_Model_Generator_Batch
         $this->deleteFeedJobs((int) $feed->getId(), self::STALE_JOB_SECONDS);
         $this->_batchSize = Mage::helper('feedmanager')->getBatchSize();
         $this->_platform = Maho_FeedManager_Model_Platform::getAdapter($feed->getPlatform());
-        $this->_mapper = new Maho_FeedManager_Model_Mapper($feed);
+        $this->_mapper = $this->_createMapper($feed);
         $this->_configureMapperFromBuilder();
 
         // Generate unique job ID
@@ -186,7 +186,7 @@ class Maho_FeedManager_Model_Generator_Batch
             $this->_log = Mage::getModel('feedmanager/log')->load($this->_state['log_id']);
 
             // Initialize mapper and platform
-            $this->_mapper = new Maho_FeedManager_Model_Mapper($this->_feed);
+            $this->_mapper = $this->_createMapper($this->_feed);
             $this->_configureMapperFromBuilder();
             $this->_platform = Maho_FeedManager_Model_Platform::getAdapter($this->_feed->getPlatform());
             $this->_batchSize = $this->_state['batch_size'];

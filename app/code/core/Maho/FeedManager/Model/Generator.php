@@ -45,7 +45,7 @@ class Maho_FeedManager_Model_Generator
         $this->_feed = $feed;
         $this->_platform = Maho_FeedManager_Model_Platform::getAdapter($feed->getPlatform());
         $this->_batchSize = Mage::helper('feedmanager')->getBatchSize();
-        $this->_mapper = new Maho_FeedManager_Model_Mapper($feed);
+        $this->_mapper = $this->_createMapper($feed);
         $this->_configureMapperFromBuilder();
         $this->_productCount = 0;
         $this->_processedCount = 0;
@@ -227,7 +227,7 @@ class Maho_FeedManager_Model_Generator
     {
         $this->_feed = $feed;
         $this->_platform = Maho_FeedManager_Model_Platform::getAdapter($feed->getPlatform());
-        $this->_mapper = new Maho_FeedManager_Model_Mapper($feed);
+        $this->_mapper = $this->_createMapper($feed);
 
         // Check XML preview mode
         $xmlStructure = $feed->getXmlStructure();

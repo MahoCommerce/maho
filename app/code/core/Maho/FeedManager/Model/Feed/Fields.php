@@ -67,7 +67,13 @@ class Maho_FeedManager_Model_Feed_Fields
             }
         }
 
-        $mapper ??= new Maho_FeedManager_Model_Mapper($feed)->applyBuilderDefinitions();
+        if ($mapper === null) {
+            $mapper = Mage::getModel('feedmanager/mapper', $feed);
+            if (!$mapper instanceof Maho_FeedManager_Model_Mapper) {
+                throw new RuntimeException('The feedmanager/mapper model must extend Maho_FeedManager_Model_Mapper.');
+            }
+            $mapper = $mapper->applyBuilderDefinitions();
+        }
 
         return $mapper->getMappedFieldNames();
     }
