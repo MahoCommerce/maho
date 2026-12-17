@@ -239,7 +239,6 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
             'product' => $product,
             'attributes' => $attributes,
             'variants' => $transport,
-            'renderer' => $this,
         ]);
 
         $rows = [];

@@ -170,7 +170,7 @@ describe('product', function () {
     });
 
     describe('product variants event', function () {
-        test('dispatches the default variants with the product, attributes and renderer', function () {
+        test('dispatches the default variants with the product and the attributes', function () {
             $product = rdRegisterConfigurableProduct();
             $observer = new class {
                 /** @var list<array<string, mixed>> */
@@ -183,7 +183,6 @@ describe('product', function () {
                         'product' => $event->getProduct(),
                         'attributes' => $event->getAttributes(),
                         'variants' => $event->getVariants(),
-                        'renderer' => $event->getRenderer(),
                     ];
                 }
             };
@@ -196,7 +195,6 @@ describe('product', function () {
             $type = $product->getTypeInstance(true);
             expect($event['product'])->toBe($product)
                 ->and($event['attributes'])->toBe($type->getConfigurableAttributesAsArray($product))
-                ->and($event['renderer'])->toBeInstanceOf(Maho_ContentNegotiation_Model_Renderer_Product::class)
                 ->and($event['variants'])->toBeInstanceOf(Maho\DataObject::class);
 
             $variants = $event['variants']->getData('variants');
@@ -221,6 +219,8 @@ describe('product', function () {
                 /** @var list<string> */
                 public array $originalSkus = [];
 
+                public int $attributeCount = 0;
+
                 public function handle(Maho\Event\Observer $observer): void
                 {
                     $transport = $observer->getEvent()->getVariants();
@@ -232,6 +232,7 @@ describe('product', function () {
                     $first['price'] = 123.45;
                     $first['availability'] = 'Made | to order';
                     $first['extra'] = 'allowed';
+                    $this->attributeCount = count($first['attributes']);
                     $variants = [
                         $first,
                         [
@@ -239,6 +240,13 @@ describe('product', function () {
                             'sku' => 'OBSERVER-SKU-2',
                             'attributes' => array_map(static fn(): string => 'Synthetic', $first['attributes']),
                             'price' => 54.32,
+                            'availability' => 'Preorder',
+                        ],
+                        [
+                            'child' => null,
+                            'sku' => 'OBSERVER-SKU-3',
+                            'attributes' => [],
+                            'price' => 1.0,
                             'availability' => 'Preorder',
                         ],
                     ];
@@ -251,7 +259,8 @@ describe('product', function () {
             expect($markdown)
                 ->toContain('Observer label')
                 ->toContain('| OBSERVER-SKU-1 | ' . rdMarkdownPrice($product, 123.45) . ' | Made \\| to order |')
-                ->toContain('| OBSERVER-SKU-2 | ' . rdMarkdownPrice($product, 54.32) . ' | Preorder |');
+                ->toContain('| OBSERVER-SKU-2 | ' . rdMarkdownPrice($product, 54.32) . ' | Preorder |')
+                ->toContain(str_repeat('|  ', $observer->attributeCount) . '| OBSERVER-SKU-3 | ' . rdMarkdownPrice($product, 1.0) . ' | Preorder |');
             foreach ($observer->originalSkus as $sku) {
                 expect($markdown)->not->toContain('| ' . $sku . ' |');
             }

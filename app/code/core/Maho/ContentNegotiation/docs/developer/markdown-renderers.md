@@ -174,7 +174,6 @@ changes the cells or the rows without a rewrite of the renderer.
 | `product` | `Mage_Catalog_Model_Product` | The parent configurable product. |
 | `attributes` | `array<int, array<string, mixed>>` | The configurable attributes, as `getConfigurableAttributesAsArray()` returns them. They give the column headers. |
 | `variants` | `Maho\DataObject` | The transport. Its `variants` data is the list of rows. |
-| `renderer` | `Maho_ContentNegotiation_Model_Renderer_Product` | The renderer that builds the document. |
 
 Each row is an array:
 
