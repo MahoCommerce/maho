@@ -539,12 +539,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
      */
     protected function _createMapper(Maho_FeedManager_Model_Feed $feed): Maho_FeedManager_Model_Mapper
     {
-        $mapper = Mage::getModel('feedmanager/mapper', $feed);
-        if (!$mapper instanceof Maho_FeedManager_Model_Mapper) {
-            throw new RuntimeException('The feedmanager/mapper model must extend Maho_FeedManager_Model_Mapper.');
-        }
-
-        return $mapper;
+        return Mage::getModel('feedmanager/mapper', $feed);
     }
 
     /**
