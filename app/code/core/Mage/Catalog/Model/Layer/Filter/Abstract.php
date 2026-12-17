@@ -57,7 +57,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Whether this filter accepts several simultaneous values (OR within the facet).
+     * Whether this filter accepts several simultaneous values.
      *
      * Single-value by default; multi-select attribute filters override this.
      */
@@ -67,9 +67,23 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Values currently applied for a multi-select filter, in the order selected.
-     *
-     * Empty for single-value filters.
+     * Which products the selected values keep: "or" (any value), "and" (every value) or "not" (no value).
+     */
+    public function getOperation(): string
+    {
+        return 'or';
+    }
+
+    /**
+     * Whether the selected values remove the products that have them.
+     */
+    public function isExcluding(): bool
+    {
+        return $this->getOperation() === 'not';
+    }
+
+    /**
+     * Values that this filter applies, in the order selected.
      *
      * @return list<int|string>
      */

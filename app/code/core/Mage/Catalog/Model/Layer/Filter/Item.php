@@ -37,7 +37,7 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      * Get filter item url
      *
      * For a multi-select filter this value is appended to the values already
-     * selected in the facet (OR logic) rather than replacing them.
+     * selected in the facet rather than replacing them.
      */
     public function getUrl(): string
     {

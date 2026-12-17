@@ -33,7 +33,7 @@ $_renderers = $this->getParentBlock()->getChild('state_renderers')->getSortedChi
         <li class="filter-tag">
             <a href="<?= $_filter->getRemoveUrl() ?>" class="filter-tag-link" title="<?= $this->quoteEscape($this->__('Remove filter: %s', $_filter->getLabel())) ?>">
                 <span class="filter-tag-label"><?= $this->__($_filter->getName()) ?></span>
-                <span class="filter-tag-value"><?= $this->stripTags($_filter->getLabel()) ?></span>
+                <span class="filter-tag-value"><?php if ($_filter->getFilter()->isExcluding()): ?><?= $this->getIconSvg('ban') ?><span class="visually-hidden"><?= $this->__('Excluded') ?></span><?php endif ?><?= $this->stripTags($_filter->getLabel()) ?></span>
                 <?= $this->getIconSvg('x') ?>
             </a>
         </li>

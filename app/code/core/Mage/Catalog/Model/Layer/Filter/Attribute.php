@@ -23,8 +23,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     protected ?Mage_Catalog_Model_Resource_Layer_Filter_Attribute $_resource = null;
 
     /**
-     * Option values currently applied for a multi-select attribute filter. A numeric option value is an int,
-     * because the values come from the keys of an array.
+     * Option values that this filter applies. A numeric option value is an int, because the values come from the keys
+     * of an array.
      *
      * @var list<int|string>
      */
@@ -59,9 +59,10 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     #[\Override]
     public function apply(Mage_Core_Controller_Request_Http $request, ?Mage_Catalog_Block_Layer_Filter_Abstract $filterBlock): static
     {
+        $this->_appliedValues = [];
         $filter = $request->getParam($this->_requestVar);
 
-        if ($this->isMultipleSelect()) {
+        if ($this->isMultipleSelect() || $this->isExcluding()) {
             return $this->_applyMultiple(is_array($filter) || $filter === null ? $filter : (string) $filter);
         }
 
@@ -73,7 +74,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
             return $this;
         }
 
-        if ($filter && strlen($text)) {
+        if ($filter !== null && $filter !== '' && strlen($text)) {
+            $this->_appliedValues = [(string) $filter];
             $this->_getResource()->applyFilterToCollection($this, $filter);
             $this->getLayer()->getState()->addFilter($this->_createItem($text, $filter));
             $this->_items = [];
@@ -117,12 +119,10 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
     }
 
     /**
-     * Apply a multi-select attribute filter (OR within the facet).
+     * Apply the values of a filter that takes several values or that excludes values.
      *
-     * Every valid value is applied to the product collection with a single
-     * IN() condition and gets its own removable state item. Unlike the
-     * single-select path the facet is left renderable, so the remaining
-     * option values stay available to be OR-ed into the current selection.
+     * Every valid value gets its own removable state item. The facet stays renderable, so the shopper can add another
+     * value. The Filter Logic of the attribute decides which products the values keep.
      *
      * @param array<int|string, mixed>|string|null $filter the request value, as _parseRequestValues() reads it
      */
@@ -145,7 +145,11 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
         }
 
         $this->_appliedValues = array_keys($applied);
-        $this->_getResource()->applyFilterToCollection($this, $this->_appliedValues);
+        $this->_getResource()->applyValuesToCollection(
+            $this->getLayer()->getProductCollection(),
+            $this->getAttributeModel(),
+            $this->_appliedValues,
+        );
         foreach ($applied as $value => $text) {
             $this->getLayer()->getState()->addFilter($this->_createItem($text, $value));
         }
@@ -212,8 +216,24 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
         return (bool) $this->getAttributeModel()->getIsFilterableMultiple();
     }
 
+    #[\Override]
+    public function getOperation(): string
+    {
+        $operation = $this->getAttributeModel()->getFilterOperation();
+        return $operation === 'and' || $operation === 'not' ? $operation : 'or';
+    }
+
     /**
-     * Option values currently applied for this multi-select filter.
+     * Order of the values of this filter: "position", "name" or "count".
+     */
+    public function getSortMethod(): string
+    {
+        $sort = $this->getAttributeModel()->getFilterSort();
+        return $sort === 'name' || $sort === 'count' ? $sort : 'position';
+    }
+
+    /**
+     * Option values that this filter applies.
      *
      * @return list<int|string> the option values. A numeric option value is an int.
      */
@@ -242,42 +262,30 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
         $attribute = $this->getAttributeModel();
         $this->_requestVar = $attribute->getAttributeCode();
 
-        $key = $this->getLayer()->getStateKey() . '_' . $this->_requestVar;
+        $onlyWithResults = $this->_getIsFilterableAttribute($attribute) == self::OPTIONS_ONLY_WITH_RESULTS;
+
+        $key = $this->getLayer()->getStateKey() . '_' . $this->_requestVar
+            . '_' . (int) $onlyWithResults . '_' . $this->getOperation() . '_' . $this->getSortMethod();
         $data = $this->getLayer()->getAggregator()->getCacheData($key);
 
         if ($data === null) {
-            $options = $attribute->getFrontend()->getSelectOptions();
             $optionsCount = $this->_getResource()->getCount($this);
             // Values already selected are shown as removable state chips, so drop
-            // them from the option list; the rest stay available to be OR-ed in.
+            // them from the option list; the rest stay available to be added.
             $appliedValues = array_map(strval(...), $this->getAppliedValues());
             $data = [];
-            foreach ($options as $option) {
+            foreach ($attribute->getFrontend()->getSelectOptions() as $option) {
                 if (is_array($option['value'])) {
                     continue;
                 }
-                if (in_array((string) $option['value'], $appliedValues, true)) {
+                $value = (string) $option['value'];
+                $count = (int) ($optionsCount[$value] ?? 0);
+                if ($value === '' || in_array($value, $appliedValues, true) || ($onlyWithResults && $count === 0)) {
                     continue;
                 }
-                if (Mage::helper('core/string')->strlen($option['value'])) {
-                    // Check filter type
-                    if ($this->_getIsFilterableAttribute($attribute) == self::OPTIONS_ONLY_WITH_RESULTS) {
-                        if (!empty($optionsCount[$option['value']])) {
-                            $data[] = [
-                                'label' => $option['label'],
-                                'value' => (string) $option['value'],
-                                'count' => (int) $optionsCount[$option['value']],
-                            ];
-                        }
-                    } else {
-                        $data[] = [
-                            'label' => $option['label'],
-                            'value' => (string) $option['value'],
-                            'count' => (int) ($optionsCount[$option['value']] ?? 0),
-                        ];
-                    }
-                }
+                $data[] = ['label' => (string) $option['label'], 'value' => $value, 'count' => $count];
             }
+            $data = $this->_sortItems($data);
 
             $tags = [
                 Mage_Eav_Model_Entity_Attribute::CACHE_TAG . ':' . $attribute->getId(),
@@ -286,6 +294,27 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
             $tags = $this->getLayer()->getStateTags($tags);
             $this->getLayer()->getAggregator()->saveCacheData($data, $key, $tags);
         }
+        return $data;
+    }
+
+    /**
+     * Sort the items with the Filter Values Order of the attribute. "position" keeps the order of the options.
+     *
+     * @param list<FilterItemData> $data
+     * @return list<FilterItemData>
+     */
+    protected function _sortItems(array $data): array
+    {
+        $sort = $this->getSortMethod();
+        if ($sort === 'count') {
+            usort($data, static fn(array $a, array $b): int => $b['count'] <=> $a['count']);
+        } elseif ($sort === 'name') {
+            // Numeric collation puts "Size 9" before "Size 10"
+            $collator = new \Collator(Mage::app()->getLocale()->getLocaleCode());
+            $collator->setAttribute(\Collator::NUMERIC_COLLATION, \Collator::ON);
+            usort($data, static fn(array $a, array $b): int => (int) $collator->compare($a['label'], $b['label']));
+        }
+
         return $data;
     }
 }

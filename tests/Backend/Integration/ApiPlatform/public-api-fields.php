@@ -249,7 +249,7 @@ return [
         'totalQty', 'transactionId', 'updatedAt',
     ],
     'LayeredFilter' => [
-        'code', 'extensions', 'label', 'multiple', 'options', 'position', 'type',
+        'code', 'extensions', 'label', 'multiple', 'operation', 'options', 'position', 'type',
     ],
     'Media' => [
         'dimensions', 'directive', 'extensions', 'filename', 'path', 'size', 'url',

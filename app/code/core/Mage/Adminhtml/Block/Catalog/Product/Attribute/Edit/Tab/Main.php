@@ -152,8 +152,31 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Main extends Mage_
             'name' => 'is_filterable_multiple',
             'label' => Mage::helper('catalog')->__('Allow Multiple Selections in Layered Navigation'),
             'title' => Mage::helper('catalog')->__('Allow Multiple Selections in Layered Navigation'),
-            'note' => Mage::helper('catalog')->__('Lets shoppers combine several values of this filter (Nike or Adidas). Enable only where the Layered Navigation SEO controls stay on (filtered pages NOINDEX,FOLLOW and filter links rel="nofollow"), as multi-select greatly multiplies crawlable filter URLs.'),
+            'note' => Mage::helper('catalog')->__('Lets shoppers combine several values of this filter (Nike or Adidas). Enable only where the Layered Navigation SEO controls stay on (filtered pages NOINDEX,FOLLOW and filter links rel="nofollow"), as multi-select greatly multiplies crawlable filter URLs. Turning this off changes Every Selected Value to Any Selected Value.'),
             'values' => $yesnoSource,
+        ]);
+
+        $fieldset->addField('filter_operation', 'select', [
+            'name' => 'filter_operation',
+            'label' => Mage::helper('catalog')->__('Filter Logic'),
+            'title' => Mage::helper('catalog')->__('Filter Logic'),
+            'note' => Mage::helper('catalog')->__('Every Selected Value requires Allow Multiple Selections. Use it for Multiple Select attributes and configurable products: a simple product has one Dropdown value.'),
+            'values' => [
+                ['value' => 'or', 'label' => Mage::helper('catalog')->__('Any Selected Value')],
+                ['value' => 'and', 'label' => Mage::helper('catalog')->__('Every Selected Value')],
+                ['value' => 'not', 'label' => Mage::helper('catalog')->__('Exclude Selected Values')],
+            ],
+        ]);
+
+        $fieldset->addField('filter_sort', 'select', [
+            'name' => 'filter_sort',
+            'label' => Mage::helper('catalog')->__('Filter Values Order'),
+            'title' => Mage::helper('catalog')->__('Filter Values Order'),
+            'values' => [
+                ['value' => 'position', 'label' => Mage::helper('catalog')->__('Position')],
+                ['value' => 'name', 'label' => Mage::helper('catalog')->__('Name')],
+                ['value' => 'count', 'label' => Mage::helper('catalog')->__('Product Count')],
+            ],
         ]);
 
         $fieldset->addField('is_filterable_in_search', 'select', [

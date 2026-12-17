@@ -123,6 +123,11 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
         return parent::_toHtml();
     }
 
+    public function isExcluding(): bool
+    {
+        return $this->_filter?->isExcluding() ?? false;
+    }
+
     public function getAttributeModel(): ?Mage_Eav_Model_Entity_Attribute
     {
         return $this->getData('attribute_model');

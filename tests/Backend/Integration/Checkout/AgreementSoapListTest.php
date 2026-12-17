@@ -26,6 +26,10 @@ describe('SOAP list of agreements', function () {
         $secondStore = Mage::app()->getStore($this->secondId);
         $secondStore->setConfig('web/unsecure/base_media_url', 'https://second.example.test/media/');
         $secondStore->setConfig('checkout/options/enable_agreements', '1');
+        $secondStore->setConfig('currency/options/base', 'USD');
+        $secondStore->setConfig('currency/options/default', 'USD');
+        $secondStore->setConfig('currency/options/allow', 'USD');
+        Mage::app()->reinitStores();
     });
 
     afterEach(function () {
