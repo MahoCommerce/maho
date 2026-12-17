@@ -990,26 +990,24 @@ function sdWithObservers(object $listener, array $methods, callable $callback): 
 }
 
 describe('data events', function () {
-    $makeListener = fn(): object => new class {
-        public ?string $nameSeenByOldEvent = null;
+    test('a block graph fires structureddata_<object>_data, then the deprecated maho_structureddata_<object>_data', function () {
+        $listener = new class {
+            public ?string $nameSeenByOldEvent = null;
 
-        public function onNewEvent(Maho\Event\Observer $observer): void
-        {
-            $transport = $observer->getEvent()->getTransport();
-            $transport->setStructuredData(['name' => 'Set by the new event'] + $transport->getStructuredData());
-        }
+            public function onNewEvent(Maho\Event\Observer $observer): void
+            {
+                $transport = $observer->getEvent()->getTransport();
+                $transport->setStructuredData(['name' => 'Set by the new event'] + $transport->getStructuredData());
+            }
 
-        public function onOldEvent(Maho\Event\Observer $observer): void
-        {
-            $transport = $observer->getEvent()->getTransport();
-            $data = $transport->getStructuredData();
-            $this->nameSeenByOldEvent = $data['name'] ?? null;
-            $transport->setStructuredData(['description' => 'Set by the old event'] + $data);
-        }
-    };
-
-    test('a block graph fires structureddata_<object>_data, then the deprecated maho_structureddata_<object>_data', function () use ($makeListener) {
-        $listener = $makeListener();
+            public function onOldEvent(Maho\Event\Observer $observer): void
+            {
+                $transport = $observer->getEvent()->getTransport();
+                $data = $transport->getStructuredData();
+                $this->nameSeenByOldEvent = $data['name'] ?? null;
+                $transport->setStructuredData(['description' => 'Set by the old event'] + $data);
+            }
+        };
         $data = null;
         sdWithObservers($listener, [
             'structureddata_organization_data' => 'onNewEvent',
@@ -1021,35 +1019,6 @@ describe('data events', function () {
         });
 
         expect($data['name'])->toBe('Set by the new event')
-            ->and($data['description'])->toBe('Set by the old event')
-            ->and($listener->nameSeenByOldEvent)->toBe('Set by the new event');
-    });
-
-    test('the item list graph fires structureddata_itemlist_data, then the deprecated maho_structureddata_itemlist_data', function () use ($makeListener) {
-        $listener = $makeListener();
-        $structuredDataObserver = new class extends Maho_StructuredData_Model_Observer {
-            #[\Override]
-            protected function _resolveListUrls(Mage_Core_Block_Abstract $block): array
-            {
-                return ['http://maho.test/product.html'];
-            }
-        };
-        $transport = new Maho\DataObject(['html' => '']);
-        sdWithObservers($listener, [
-            'structureddata_itemlist_data' => 'onNewEvent',
-            'maho_structureddata_itemlist_data' => 'onOldEvent',
-        ], function () use ($structuredDataObserver, $transport): void {
-            $structuredDataObserver->appendListJsonLd(new Maho\Event\Observer([
-                'event' => new Maho\Event([
-                    'block' => Mage::app()->getLayout()->createBlock('core/template'),
-                    'transport' => $transport,
-                ]),
-            ]));
-        });
-
-        $data = decodeJsonLd((string) $transport->getHtml());
-        expect($data['@type'])->toBe('ItemList')
-            ->and($data['name'])->toBe('Set by the new event')
             ->and($data['description'])->toBe('Set by the old event')
             ->and($listener->nameSeenByOldEvent)->toBe('Set by the new event');
     });

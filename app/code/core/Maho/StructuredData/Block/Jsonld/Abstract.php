@@ -62,7 +62,7 @@ abstract class Maho_StructuredData_Block_Jsonld_Abstract extends Mage_Core_Block
             'transport' => $transport,
         ];
         Mage::dispatchEvent("structureddata_{$this->_eventObject}_data", $eventData);
-        // Deprecated name, removed in a later release
+        // @deprecated since 27.1 Use structureddata_<object>_data instead.
         Mage::dispatchEvent("maho_structureddata_{$this->_eventObject}_data", $eventData);
 
         return (array) $transport->getStructuredData();

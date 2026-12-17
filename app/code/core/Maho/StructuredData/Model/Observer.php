@@ -47,7 +47,7 @@ class Maho_StructuredData_Model_Observer
             'transport' => $dataTransport,
         ];
         Mage::dispatchEvent('structureddata_itemlist_data', $eventData);
-        // Deprecated name, removed in a later release
+        // @deprecated since 27.1 Use structureddata_itemlist_data instead.
         Mage::dispatchEvent('maho_structureddata_itemlist_data', $eventData);
         $data = (array) $dataTransport->getStructuredData();
         if ($data === []) {
