@@ -365,8 +365,9 @@ final class Renderer
         foreach ($cells as $index => $cell) {
             $percent = round(100 * $weights[$index] / $total, 2);
             $cellWidth = (int) floor(($width - self::COLUMN_GAP * $last) * $weights[$index] / $total);
-            $left = $index === 0 ? 0 : self::COLUMN_GAP / 2;
-            $right = $index === $last ? 0 : self::COLUMN_GAP / 2;
+            // Each cell takes the same share of the gaps, so that equal columns get equal content widths
+            $left = (int) round(self::COLUMN_GAP * $index / count($cells));
+            $right = (int) round(self::COLUMN_GAP * ($last - $index) / count($cells));
             $cellBackground = $this->theme->background((string) $cell->getAttribute('data-background'));
             $content = $cellBackground === null
                 ? $this->blocks($cell->childNodes, ['width' => $cellWidth] + $rowContext)

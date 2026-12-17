@@ -91,6 +91,17 @@ describe(Renderer::class, function () {
             ->and($html)->toContain('<td class="stack" width="66.67%" valign="top"');
     });
 
+    test('three equal columns get the same content width', function () {
+        $html = $this->renderer->renderContent(
+            '<div data-type="maho-columns" data-preset="3-equal"><div data-type="maho-column"><p>A</p></div>'
+            . '<div data-type="maho-column"><p>B</p></div><div data-type="maho-column"><p>C</p></div></div>',
+        );
+
+        expect($html)->toContain('width:33.33%;padding:0 11px 0 0px;')
+            ->and($html)->toContain('width:33.33%;padding:0 5px 0 5px;')
+            ->and($html)->toContain('width:33.33%;padding:0 0px 0 11px;');
+    });
+
     test('a custom column layout takes its widths from its fr values', function () {
         $html = $this->renderer->renderContent(
             '<div data-type="maho-columns" data-preset="custom" style="grid-template-columns: 3fr 1fr">'
