@@ -113,7 +113,7 @@ class Maho_FeedManager_Model_Generator
             );
 
             // Send failure notification
-            $notifier = new Maho_FeedManager_Model_Notifier();
+            $notifier = Mage::getModel('feedmanager/notifier');
             $notifier->notify($feed, $this->_errors, 'generation');
 
             $this->_saveErrorsToLog($this->_errors);

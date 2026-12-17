@@ -993,7 +993,7 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
             ->setLastFileSize($fileSize)
             ->save();
 
-        $notifier = new Maho_FeedManager_Model_Notifier();
+        $notifier = Mage::getModel('feedmanager/notifier');
         $notifier->resetNotificationFlag($this->_feed);
     }
 
