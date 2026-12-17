@@ -959,3 +959,98 @@ describe('Breadcrumbs block', function () {
         expect($data['itemListElement'][2])->toHaveKey('item');
     });
 });
+
+/**
+ * Run $callback while $listener observes each event in $methods (event name => method name).
+ * Restore the observer table of the app after the call.
+ *
+ * @param array<string, string> $methods
+ */
+function sdWithObservers(object $listener, array $methods, callable $callback): void
+{
+    $app = Mage::app();
+    $saved = (fn(): array => $this->_events)->call($app);
+    Mage::register('_singleton/structureddata_test_listener', $listener, true);
+    (function () use ($methods): void {
+        foreach ($methods as $eventName => $method) {
+            $this->_events['global'][$eventName] = ['observers' => [
+                'structureddata_test_listener' => ['type' => 'singleton', 'model' => 'structureddata_test_listener', 'method' => $method],
+            ]];
+        }
+    })->call($app);
+
+    try {
+        $callback();
+    } finally {
+        (function () use ($saved): void {
+            $this->_events = $saved;
+        })->call($app);
+        Mage::unregister('_singleton/structureddata_test_listener');
+    }
+}
+
+describe('data events', function () {
+    $makeListener = fn(): object => new class {
+        public ?string $nameSeenByOldEvent = null;
+
+        public function onNewEvent(Maho\Event\Observer $observer): void
+        {
+            $transport = $observer->getEvent()->getTransport();
+            $transport->setStructuredData(['name' => 'Set by the new event'] + $transport->getStructuredData());
+        }
+
+        public function onOldEvent(Maho\Event\Observer $observer): void
+        {
+            $transport = $observer->getEvent()->getTransport();
+            $data = $transport->getStructuredData();
+            $this->nameSeenByOldEvent = $data['name'] ?? null;
+            $transport->setStructuredData(['description' => 'Set by the old event'] + $data);
+        }
+    };
+
+    test('a block graph fires structureddata_<object>_data, then the deprecated maho_structureddata_<object>_data', function () use ($makeListener) {
+        $listener = $makeListener();
+        $data = null;
+        sdWithObservers($listener, [
+            'structureddata_organization_data' => 'onNewEvent',
+            'maho_structureddata_organization_data' => 'onOldEvent',
+        ], function () use (&$data): void {
+            $data = decodeJsonLd(
+                Mage::app()->getLayout()->createBlock('structureddata/jsonld_organization')->toHtml(),
+            );
+        });
+
+        expect($data['name'])->toBe('Set by the new event')
+            ->and($data['description'])->toBe('Set by the old event')
+            ->and($listener->nameSeenByOldEvent)->toBe('Set by the new event');
+    });
+
+    test('the item list graph fires structureddata_itemlist_data, then the deprecated maho_structureddata_itemlist_data', function () use ($makeListener) {
+        $listener = $makeListener();
+        $structuredDataObserver = new class extends Maho_StructuredData_Model_Observer {
+            #[\Override]
+            protected function _resolveListUrls(Mage_Core_Block_Abstract $block): array
+            {
+                return ['http://maho.test/product.html'];
+            }
+        };
+        $transport = new Maho\DataObject(['html' => '']);
+        sdWithObservers($listener, [
+            'structureddata_itemlist_data' => 'onNewEvent',
+            'maho_structureddata_itemlist_data' => 'onOldEvent',
+        ], function () use ($structuredDataObserver, $transport): void {
+            $structuredDataObserver->appendListJsonLd(new Maho\Event\Observer([
+                'event' => new Maho\Event([
+                    'block' => Mage::app()->getLayout()->createBlock('core/template'),
+                    'transport' => $transport,
+                ]),
+            ]));
+        });
+
+        $data = decodeJsonLd((string) $transport->getHtml());
+        expect($data['@type'])->toBe('ItemList')
+            ->and($data['name'])->toBe('Set by the new event')
+            ->and($data['description'])->toBe('Set by the old event')
+            ->and($listener->nameSeenByOldEvent)->toBe('Set by the new event');
+    });
+});

@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 abstract class Maho_StructuredData_Block_Jsonld_Abstract extends Mage_Core_Block_Template
 {
-    /** Event suffix: dispatches maho_structureddata_<object>_data. Empty string disables the event. */
+    /** Event suffix: dispatches structureddata_<object>_data. Empty string disables the event. */
     protected string $_eventObject = '';
 
     #[\Override]
@@ -45,7 +45,7 @@ abstract class Maho_StructuredData_Block_Jsonld_Abstract extends Mage_Core_Block
     }
 
     /**
-     * Let other modules enrich or alter the graph via maho_structureddata_<object>_data.
+     * Let other modules enrich or alter the graph via structureddata_<object>_data.
      *
      * @param array<string, mixed> $data
      * @return array<string, mixed>
@@ -57,10 +57,13 @@ abstract class Maho_StructuredData_Block_Jsonld_Abstract extends Mage_Core_Block
         }
 
         $transport = new Maho\DataObject(['structured_data' => $data]);
-        Mage::dispatchEvent("maho_structureddata_{$this->_eventObject}_data", $this->_getEventData() + [
+        $eventData = $this->_getEventData() + [
             'block' => $this,
             'transport' => $transport,
-        ]);
+        ];
+        Mage::dispatchEvent("structureddata_{$this->_eventObject}_data", $eventData);
+        // Deprecated name, removed in a later release
+        Mage::dispatchEvent("maho_structureddata_{$this->_eventObject}_data", $eventData);
 
         return (array) $transport->getStructuredData();
     }
