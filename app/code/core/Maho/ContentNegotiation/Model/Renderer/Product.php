@@ -249,6 +249,11 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
         ]);
 
         $variants = $transport->getData('variants');
+        if (!is_array($variants) || !array_is_list($variants)) {
+            throw new \InvalidArgumentException(
+                'contentnegotiation_product_variants_build: the variants data must be a list.',
+            );
+        }
         $this->validateVariants($variants);
 
         $rows = [];
@@ -271,15 +276,11 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
     /**
      * Validate the variant list an observer leaves in the transport of contentnegotiation_product_variants_build.
      *
-     * @throws \InvalidArgumentException when the data is not a list of arrays with the required keys and types.
+     * @param array<int, mixed> $variants
+     * @throws \InvalidArgumentException when an entry is not an array with the required keys and types.
      */
-    private function validateVariants(mixed $variants): void
+    private function validateVariants(array $variants): void
     {
-        if (!is_array($variants) || !array_is_list($variants)) {
-            throw new \InvalidArgumentException(
-                'contentnegotiation_product_variants_build: the variants data must be a list.',
-            );
-        }
         foreach ($variants as $index => $variant) {
             if (!is_array($variant)) {
                 throw new \InvalidArgumentException(sprintf(
