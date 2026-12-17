@@ -517,7 +517,7 @@ class Product extends CrudResource
 
     /** @var int[]|null Website IDs for product assignment; populated on item detail reads */
     #[Groups(['product:detail'])]
-    #[ApiProperty(description: 'Website IDs for product assignment', extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::websites', 'computed' => true])]
+    #[ApiProperty(description: 'Website IDs for product assignment', extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::websites', 'computed' => true])]
     public ?array $websiteIds = null;
 
     #[ApiProperty(description: 'Whether product is enabled (write to enable/disable; read reflects saved state)')]
@@ -537,7 +537,7 @@ class Product extends CrudResource
     public ?array $storeOverrides = null;
 
     #[Groups(['product:read'])]
-    #[ApiProperty(description: 'Attribute set ID', extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::productAttributeSets', 'modelField' => 'attribute_set_id'])]
+    #[ApiProperty(description: 'Attribute set ID', extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::productAttributeSets', 'modelField' => 'attribute_set_id'])]
     public ?int $attributeSetId = null;
 
     #[Groups(['product:read'])]
@@ -546,7 +546,7 @@ class Product extends CrudResource
 
     /** @var array<string, mixed>|null EAV attribute values keyed by attribute_code */
     #[Groups(['product:detail'])]
-    #[ApiProperty(description: 'Values of the user-defined attributes without a dedicated field, keyed by attribute code. A write takes the attributes of the attribute set of the product. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d. GET /product-attributes lists the attributes and their options. Admin and API tokens only', security: "has_backend_access('products')", extraProperties: [CustomAttributeSchema::KEY => 'Mage\Catalog\Api\Product::customAttributeDefinitions', 'computed' => true])]
+    #[ApiProperty(description: 'Values of the user-defined attributes without a dedicated field, keyed by attribute code. A write takes the attributes of the attribute set of the product. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d. GET /product-attributes lists the attributes and their options. Admin and API tokens only', security: "has_backend_access('products')", extraProperties: [CustomAttributeSchema::KEY => self::class . '::customAttributeDefinitions', 'computed' => true])]
     public ?array $customAttributes = null;
 
     /** @var array<string, mixed>|null Full inventory settings keyed by cataloginventory_stock_item column */

@@ -299,7 +299,7 @@ class Customer extends CrudResource
 
     public ?string $suffix = null;
 
-    #[ApiProperty(description: 'Gender option id; 0 clears', extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::customerGenders'])]
+    #[ApiProperty(description: 'Gender option id; 0 clears', extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::customerGenders'])]
     public ?int $gender = null;
 
     #[ApiProperty(description: 'Date of birth as Y-m-d; empty string clears')]
@@ -320,10 +320,10 @@ class Customer extends CrudResource
     #[ApiProperty(description: 'Account enabled flag; admin or service token only', securityPostDenormalize: "is_granted('ROLE_ADMIN') or is_granted('customers/create') or is_granted('customers/write')")]
     public ?bool $isActive = null;
 
-    #[ApiProperty(description: 'Website id; admin or service token, settable on create only', securityPostDenormalize: "is_granted('ROLE_ADMIN') or is_granted('customers/create') or is_granted('customers/write')", extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::websites'])]
+    #[ApiProperty(description: 'Website id; admin or service token, settable on create only', securityPostDenormalize: "is_granted('ROLE_ADMIN') or is_granted('customers/create') or is_granted('customers/write')", extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::websites'])]
     public ?int $websiteId = null;
 
-    #[ApiProperty(writable: false, extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::storeViews'])]
+    #[ApiProperty(writable: false, extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::storeViews'])]
     public ?int $storeId = null;
 
     #[ApiProperty(writable: false)]

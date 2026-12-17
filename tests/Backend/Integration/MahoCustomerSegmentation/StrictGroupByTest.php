@@ -27,7 +27,7 @@ uses(Tests\MahoBackendTestCase::class);
  * Strict-mode enforcement: MahoBackendTestCase::setUp() opens the connection
  * before beforeEach() runs, so on MySQL the generated SQL is executed through a
  * freshly created adapter opened after Mage::setIsDeveloperMode(true), which
- * applies ONLY_FULL_GROUP_BY in _initConnection(). PostgreSQL enforces strict
+ * applies ONLY_FULL_GROUP_BY in \Maho\Db\Driver\Mysql\Driver. PostgreSQL enforces strict
  * GROUP BY natively, so the live adapter is sufficient there. SQLite has no
  * strict GROUP BY mode: the matching tests run there on the live adapter, and the
  * test of the SQL text is skipped (MariaDB's ONLY_FULL_GROUP_BY is exempted
@@ -40,7 +40,7 @@ uses(Tests\MahoBackendTestCase::class);
 
 /**
  * Adapter with strict GROUP BY active: a fresh connection on MySQL (so that
- * developer mode is honored by _initConnection), the live singleton elsewhere.
+ * the driver sets the session settings), the live singleton elsewhere.
  */
 function segTimebasedStrictAdapter(): \Maho\Db\Adapter\AdapterInterface
 {

@@ -184,9 +184,6 @@ class Maho_AdminActivityLog_Model_Observer
                         if ($oldValue == $newValue) {
                             continue;
                         }
-                        if (($oldValue === null || $oldValue === '') && ($newValue === null || $newValue === '')) {
-                            continue;
-                        }
                     }
 
                     $oldChangedData[$key] = $oldValue;

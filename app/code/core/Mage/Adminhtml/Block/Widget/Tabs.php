@@ -255,7 +255,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      */
     public function getTabId(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab, bool $withPrefix = true): string
     {
-        if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
+        if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface && $tab instanceof Mage_Core_Block_Abstract) {
             return ($withPrefix ? $this->getId() . '_' : '') . $tab->getTabId();
         }
         return ($withPrefix ? $this->getId() . '_' : '') . $tab->getId();

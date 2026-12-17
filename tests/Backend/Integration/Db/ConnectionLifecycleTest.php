@@ -87,3 +87,40 @@ it('leaves no connection open behind Mage::reset()', function () {
 
     expect($dbal->isConnected())->toBeFalse();
 });
+
+it('applies the session settings again when DBAL reopens a lost connection', function () {
+    $core = Mage::getSingleton('core/resource')->getConnection('core_write');
+    [$session, $pid, $kill] = match (true) {
+        $core instanceof Maho\Db\Adapter\Pdo\Mysql => [
+            'SELECT @@SESSION.sql_mode AS sql_mode, @@SESSION.time_zone AS time_zone, @@SESSION.collation_connection AS collation',
+            'SELECT CONNECTION_ID()',
+            'KILL %d',
+        ],
+        $core instanceof Maho\Db\Adapter\Pdo\Pgsql => [
+            "SELECT current_setting('TimeZone') AS time_zone, current_setting('client_encoding') AS encoding,"
+                . " current_setting('standard_conforming_strings') AS strings",
+            'SELECT pg_backend_pid()',
+            'SELECT pg_terminate_backend(%d, 5000)',
+        ],
+        default => $this->markTestSkipped('SQLite connections are never lost'),
+    };
+
+    $class = $core::class;
+    $adapter = new $class($core->getConfig());
+    $killer = new $class($core->getConfig());
+
+    try {
+        $before = $adapter->fetchRow($session);
+        expect($before['time_zone'])->toBeIn(['+00:00', 'UTC']);
+
+        $killer->raw_query(sprintf($kill, (int) $adapter->fetchOne($pid)));
+
+        // The first query on the dead connection fails and DBAL drops it.
+        expect(fn() => $adapter->fetchOne('SELECT 1'))->toThrow(Doctrine\DBAL\Exception\ConnectionLost::class);
+
+        expect($adapter->fetchRow($session))->toBe($before);
+    } finally {
+        $adapter->closeConnection();
+        $killer->closeConnection();
+    }
+});

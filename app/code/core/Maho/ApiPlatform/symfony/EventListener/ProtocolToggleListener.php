@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Maho\ApiPlatform\EventListener;
 
+use Maho\ApiPlatform\Http\RequestPath;
 use Maho_ApiPlatform_Helper_Data as Helper;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Response;
@@ -40,7 +41,7 @@ class ProtocolToggleListener
             return;
         }
 
-        $path = $event->getRequest()->getPathInfo();
+        $path = RequestPath::of($event->getRequest());
         $protocol = $this->resolveProtocol($path);
         if ($protocol === null) {
             return;

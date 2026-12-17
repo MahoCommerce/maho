@@ -13,7 +13,9 @@ use Doctrine\DBAL\Driver as DriverInterface;
 use Doctrine\DBAL\Driver\Middleware as MiddlewareInterface;
 
 /**
- * Returns DECIMAL columns from SQLite the way MySQL and PostgreSQL return them
+ * Sets up each SQLite connection that DBAL opens, and returns DECIMAL columns as MySQL and PostgreSQL do.
+ *
+ * The driver turns on the pragmas, creates the locks table and registers REGEXP, GREATEST and LEAST.
  *
  * SQLite has no decimal type. A NUMERIC(12,4) column stores 2 as an integer and 10.5 as a
  * real, so pdo_sqlite hands back int(2) and float(10.5) where the other two backends hand
