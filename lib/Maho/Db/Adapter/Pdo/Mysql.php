@@ -160,14 +160,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Whether the connected server is MariaDB rather than genuine MySQL
-     */
-    protected function isMariaDb(): bool
-    {
-        return $this->_connection->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\MariaDBPlatform;
-    }
-
-    /**
      * Get DDL cache prefix for MySQL
      */
     #[\Override]

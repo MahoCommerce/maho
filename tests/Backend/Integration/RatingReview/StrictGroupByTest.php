@@ -18,7 +18,7 @@ uses(Tests\MahoBackendTestCase::class);
  *
  * On MySQL, we force a fresh connection (by clearing the resource singleton's
  * connection cache via reflection) AFTER enabling developer mode so that
- * _initConnection() sets ONLY_FULL_GROUP_BY.
+ * \Maho\Db\Driver\Mysql\Driver sets ONLY_FULL_GROUP_BY.
  */
 beforeEach(function () {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
