@@ -41,31 +41,29 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * attribute — `{{media url='x" onerror="alert(1)//'}}` inside src="…" resolves to a URL
      * followed by a live event handler. No real directive parameter needs to contain a quote.
      *
-     * The name may not be an event handler. A well-formed parameter is still a well-formed HTML
-     * attribute, so `{{media url="a" onerror="alert(1)"}}` satisfies every other rule here and
-     * names a keyword the renderer resolves — yet emitted verbatim inside alt="…" the HTML parser
-     * ends the attribute at the directive's first quote and reads `onerror` as the next attribute
-     * of the tag. A render path that resolves the directive is not safe either: {{widget}} gives
-     * every parameter to its block, and a link block prints an `on` attribute that it receives.
-     * Only `on` + letters is rejected, which is the exact shape the browser
-     * treats as a handler — a widget parameter such as `on_sale` is untouched.
-     *
-     * The exclusion deliberately stops there and is not extended to href/src/formaction/etc, even
-     * though those are grafted onto the tag by the same trick. Rejecting `on` + letters is free —
-     * no directive parameter is ever named `onclick` — whereas `href` and `src` are plausible
-     * widget parameter names, so excluding them would stop masking a legitimate directive and
-     * mangle it on save. What keeps those inert is the invariant above: a masked directive is
-     * always resolved at render or removed by stripDirectives(). A block that prints a URL
-     * parameter escapes it, as Mage_Core_Block_Html_Link does for href. Preserve that invariant
-     * on new render paths rather than growing this list.
-     *
-     * The pattern must split a body into the same parameters as \Maho\Filter\Template\Tokenizer\Parameter,
-     * or a name that the pattern reads inside a value reaches the block. So a value starts right
-     * after =, a backslash in a quoted value takes the next character as the tokenizer does, an
-     * unquoted value holds no backslash and no NUL byte, and only the whitespace that trim() removes
-     * on every supported PHP version separates two parameters. PCRE \s also matches a form feed.
+     * The names are not checked here. filterPreservingDirectives() reads them with the template
+     * tokenizer, see EVENT_HANDLER_NAME.
      */
-    private const string DIRECTIVE_PARAM = '(?:[ \t\n\r\x0B]+(?!on[a-z]+\s*=)[a-z0-9_:.\/-]+[ \t\n\r\x0B]*=(?:"(?:[^"\'<>{}\\\\]|\\\\[^"\'<>{}])*"|\'(?:[^"\'<>{}\\\\]|\\\\[^"\'<>{}])*\'|[^\s"\'<>{}\\\\\x00]+))';
+    private const string DIRECTIVE_PARAM = '(?:\s+[a-z0-9_:.\/-]+\s*=\s*(?:"[^"\'<>{}]*"|\'[^"\'<>{}]*\'|[^\s"\'<>{}]+))';
+
+    /**
+     * A parameter name that the browser reads as an event handler: `on` and letters, so a widget
+     * parameter such as `on_sale` stays allowed.
+     *
+     * A directive that names one is never kept. Emitted as written inside alt="…", the HTML parser
+     * ends the attribute at the first quote of the directive and reads `onerror` as the next
+     * attribute of the tag. Resolved, {{widget}} gives every parameter to its block, and a link
+     * block prints an `on` attribute that it receives.
+     *
+     * The check reads the names with \Maho\Filter\Template\Tokenizer\Parameter, the tokenizer of
+     * the render, because a regex reads some bodies differently: `foo= onclick=x` is one value for
+     * a regex and two parameters for the tokenizer.
+     *
+     * The check stops at event handlers. `href` and `src` are plausible widget parameter names, so
+     * refusing them would stop keeping a real directive. A block that prints a URL parameter
+     * escapes it, as Mage_Core_Block_Html_Link does for href.
+     */
+    private const string EVENT_HANDLER_NAME = '/^on[a-z]+$/i';
 
     /**
      * Matches a template directive ({{media url="..."}}, {{widget ...}}, {{store ...}}, …) so it
@@ -80,16 +78,16 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      *    straight to the browser. This is renderer-specific, not global: the catalog filter
      *    implements only a few of the keywords below, so masking {{config}} in a product
      *    description would emit it verbatim on the storefront.
-     * 2. The body must be well-formed `name="value"` parameters, and no parameter may be named like
-     *    an event handler. A directive legitimately contains quotes, so a body such as
-     *    `" onerror="alert(1)` would otherwise close the enclosing HTML attribute and graft a live
-     *    event handler onto the tag — without ever using < or >. Requiring well-formed parameters
-     *    is not enough on its own, because `onerror="alert(1)"` is itself one: rule (1) vets the
-     *    keyword, not the parameters after it, so `{{media url="a" onerror="alert(1)"}}` clears both
-     *    halves unless the name is excluded too. See DIRECTIVE_PARAM.
+     * 2. The body must be well-formed `name="value"` parameters. A directive legitimately contains
+     *    quotes, so a body such as `" onerror="alert(1)` would otherwise close the enclosing HTML
+     *    attribute and graft a live event handler onto the tag — without ever using < or >. See
+     *    DIRECTIVE_PARAM.
      *
      * Neither rule is sufficient alone: (2) alone would mask an unresolvable keyword whose body
-     * happens to parse, and (1) alone would mask a resolvable keyword carrying a handler.
+     * happens to parse, and (1) alone would mask a resolvable keyword carrying a handler. A
+     * well-formed body can still name an event handler, so filterPreservingDirectives() also
+     * refuses a body whose names match EVENT_HANDLER_NAME. Group 1 of the pattern is the text that the
+     * render tokenizes: everything between the keyword and the closing braces.
      *
      * @param \Maho\Filter\Template $renderer the processor that will render this content
      */
@@ -107,7 +105,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
             return '/(?!)/';
         }
 
-        return '/\{\{(?:' . implode('|', $keywords) . ')' . self::DIRECTIVE_PARAM . '*[ \t\n\r\x0B]*\}\}/i';
+        return '/\{\{(?:' . implode('|', $keywords) . ')(' . self::DIRECTIVE_PARAM . '*\s*)\}\}/i';
     }
 
     /**
@@ -218,6 +216,11 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
             $masked = (string) preg_replace_callback(
                 self::getDirectivePattern($renderer),
                 function (array $match) use (&$directives, $prefix): string {
+                    $tokenizer = new \Maho\Filter\Template\Tokenizer\Parameter();
+                    $tokenizer->setString($match[1]);
+                    if (preg_grep(self::EVENT_HANDLER_NAME, array_keys($tokenizer->tokenize())) !== []) {
+                        return $match[0];
+                    }
                     $token = $prefix . count($directives) . 'X';
                     $directives[$token] = $match[0];
                     return $token;

@@ -170,6 +170,7 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
         'backslash before a quote' => ['foo="\\" b=" onclick=alert(1)//"'],
         'null byte' => ["foo=1\0onclick=alert(1)"],
         'form feed between two parameters' => ["foo=1\fb=\"x onclick=alert(1)\""],
+        'name split by a space' => ['foo= on click=alert(1)'],
     ]);
 
     it('keeps a stray brace from joining a kept directive at render', function (string $html) {
