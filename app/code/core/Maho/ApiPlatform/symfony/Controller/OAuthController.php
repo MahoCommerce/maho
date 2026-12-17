@@ -276,6 +276,10 @@ class OAuthController
         }
 
         $login = $this->postedLogin($request);
+
+        // Without a name, the posted `action` field names the action, and the captcha check skips `prelogin`.
+        Mage::app()->getRequest()->setActionName('login');
+
         $session = $this->adminSession();
         $session->login($login['username'], $login['password'], null, $login['twofa_verification_code']);
         Mage::getSingleton('core/session')->renewFormKey();
@@ -301,8 +305,8 @@ class OAuthController
     {
         $session = $this->adminSession();
 
-        if (!$session->isAllowed(OauthServer::CONNECT_RESOURCE)) {
-            return $this->refuseRole($validated);
+        if ($refusal = $this->refusal($session, $validated)) {
+            return $refusal;
         }
 
         try {
@@ -349,8 +353,8 @@ class OAuthController
     private function consentPage(Request $request, array $validated, ?string $errorMessage = null): Response
     {
         $session = $this->adminSession();
-        if (!$session->isAllowed(OauthServer::CONNECT_RESOURCE)) {
-            return $this->refuseRole($validated);
+        if ($refusal = $this->refusal($session, $validated)) {
+            return $refusal;
         }
 
         $consentId = $this->server()->findExistingConsentId(
@@ -374,14 +378,27 @@ class OAuthController
 
     /**
      * An admin who may not approve connections must not get a token, even one limited to their own ACL.
+     * An admin whom the store blocks until the admin sets up 2FA gets none either: the admin pages
+     * send that admin to the account page, and this page has no such step.
      *
      * @param array{client: \Maho_ApiPlatform_Model_Oauth_Client, redirect_uri: string, scope: string, resource: string, code_challenge: string, state: string} $validated
      */
-    private function refuseRole(array $validated): RedirectResponse
+    private function refusal(\Mage_Admin_Model_Session $session, array $validated): ?RedirectResponse
     {
+        /** @var \Mage_Admin_Helper_Data $adminHelper */
+        $adminHelper = Mage::helper('admin');
+
+        if (!$session->isAllowed(OauthServer::CONNECT_RESOURCE)) {
+            $message = (string) $this->helper()->__('Your admin role may not approve API connections.');
+        } elseif ($adminHelper->getTwofaEnforcementState($session->getUser()) === \Mage_Admin_Helper_Data::TWOFA_STATE_BLOCK) {
+            $message = (string) $this->helper()->__('Set up 2FA for your admin account before you approve API connections.');
+        } else {
+            return null;
+        }
+
         return $this->redirectToClient($validated, [
             'error' => OauthException::ERROR_ACCESS_DENIED,
-            'error_description' => (string) $this->helper()->__('Your admin role may not approve API connections.'),
+            'error_description' => $message,
         ]);
     }
 
@@ -449,11 +466,7 @@ class OAuthController
      */
     private function loginLimiter(): \Maho\Security\RateLimiter
     {
-        return Mage::helper('core')->rateLimiter(
-            'oauth_login',
-            (int) Mage::getStoreConfig(self::XML_PATH_LOGIN_RATE_LIMIT),
-            self::LOGIN_WINDOW,
-        );
+        return $this->limiter('oauth_login', (int) Mage::getStoreConfig(self::XML_PATH_LOGIN_RATE_LIMIT), self::LOGIN_WINDOW);
     }
 
     private function loginError(string $message, int $status): JsonResponse
@@ -502,7 +515,12 @@ class OAuthController
 
     private function withinRateLimit(string $namespace, int $maxAttempts, int $window): bool
     {
-        return Mage::helper('core')->rateLimiter($namespace, $maxAttempts, $window)->attempt();
+        return $this->limiter($namespace, $maxAttempts, $window)->attempt();
+    }
+
+    private function limiter(string $namespace, int $maxAttempts, int $window): \Maho\Security\RateLimiter
+    {
+        return Mage::helper('core')->rateLimiter($namespace, $maxAttempts, $window);
     }
 
     /**

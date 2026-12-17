@@ -14,7 +14,7 @@ declare(strict_types=1);
 class Maho_ApiPlatform_Block_Oauth_Login extends Maho_ApiPlatform_Block_Oauth_Abstract
 {
     #[\Override]
-    protected ?string $_template = 'apiplatform/oauth/login.phtml';
+    protected ?string $_template = 'login.phtml';
 
     public function getPreloginUrl(): string
     {
@@ -49,14 +49,46 @@ class Maho_ApiPlatform_Block_Oauth_Login extends Maho_ApiPlatform_Block_Oauth_Ab
         return $this->setData('cancel_url', $value);
     }
 
-    /**
-     * The captcha widget of the admin login, when the store turns captcha on.
-     */
-    public function getCaptchaHtml(): string
+    #[\Override]
+    protected function _beforeToHtml(): static
     {
-        /** @var Mage_Core_Block_Template $captcha */
-        $captcha = $this->getLayout()->createBlock('core/template');
+        $layout = $this->getLayout();
 
-        return $captcha->setTemplate('captcha/captcha.phtml')->toHtml();
+        /** @var Mage_Core_Block_Text $lead */
+        $lead = $layout->createBlock('core/text');
+        $lead->setText('<p class="consent-lead">'
+            . $this->__('%s wants to connect to your store.', '<strong>' . $this->escapeHtml($this->getClientName()) . '</strong>')
+            . '</p>');
+        $this->setChild('form.lead', $lead);
+
+        /** @var Mage_Core_Block_Text $cancel */
+        $cancel = $layout->createBlock('core/text');
+        $cancel->setText('<a class="login-link" href="' . $this->escapeUrl($this->getCancelUrl()) . '">' . $this->escapeHtml($this->__('Cancel')) . '</a>');
+        $this->setChild('form.bottom', $cancel);
+
+        /** @var Mage_Core_Block_Template $captcha */
+        $captcha = $layout->createBlock('core/template');
+        $captcha->setTemplate('captcha/captcha.phtml');
+        /** @var Mage_Core_Block_Text_List $additional */
+        $additional = $layout->createBlock('core/text_list');
+        $additional->append($captcha);
+        $this->setChild('form.additional.info', $additional);
+
+        return parent::_beforeToHtml();
+    }
+
+    /**
+     * The login template of the admin shows the error through the messages block.
+     */
+    #[\Override]
+    public function getMessagesBlock(): Mage_Core_Block_Messages
+    {
+        /** @var Mage_Core_Block_Messages $messages */
+        $messages = $this->getLayout()->createBlock('core/messages');
+        if ($this->getErrorMessage() !== null) {
+            $messages->addError($this->getErrorMessage());
+        }
+
+        return $messages;
     }
 }

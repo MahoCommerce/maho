@@ -25,10 +25,11 @@
 <body id="page-login" class="login-page">
     <main class="login-box">
         <div class="login-card">
-            <form method="post" action="<?= $this->getUrl('adminhtml') ?>" id="loginForm" class="login-form d-card-body">
+            <form method="post" action="<?= $this->escapeUrl((string) ($this->getData('form_action_url') ?? $this->getUrl('adminhtml'))) ?>" id="loginForm" class="login-form d-card-body">
                 <input name="form_key" type="hidden" value="<?= $this->getFormKey() ?>">
                 <img src="<?= $this->getSkinUrl('images/logo.svg') ?>" alt="Maho" width="170" height="46" class="login-logo">
                 <h1 class="login-title"><?= Mage::helper('adminhtml')->__('Log in to Admin Panel') ?></h1>
+                <?= $this->getChildHtml('form.lead') ?>
                 <div id="messages"><?= $this->getMessagesBlock()->toHtml() ?></div>
                 <div id="step1" class="login-actions gap-5">
                     <div class="login-field">
@@ -47,7 +48,8 @@
                             <?= $this->__('Login with Passkey') ?>
                         </button>
                     </div>
-                    <a class="login-link" href="<?= Mage::helper('adminhtml')->getUrl('adminhtml/index/forgotpassword', ['_nosecret' => true]) ?>"><?= Mage::helper('adminhtml')->__('Forgot your password?') ?></a>
+                    <?php $bottomLink = $this->getChildHtml('form.bottom'); ?>
+                    <?= $bottomLink !== '' ? $bottomLink : '<a class="login-link" href="' . Mage::helper('adminhtml')->getUrl('adminhtml/index/forgotpassword', ['_nosecret' => true]) . '">' . Mage::helper('adminhtml')->__('Forgot your password?') . '</a>' ?>
                 </div>
                 <div id="step2" class="login-actions gap-5 no-display">
                     <div class="login-field">
@@ -95,7 +97,7 @@
             });
 
             async function mahoFetch(url, options) {
-                const ajaxUrl = new URL(url);
+                const ajaxUrl = new URL(url, window.location.href);
                 ajaxUrl.searchParams.set('isAjax', true);
 
                 const response = await fetch(ajaxUrl, options);
@@ -123,7 +125,7 @@
                     document.getElementById('twofa_verification_code').disabled = true;
                 } else if (step === 2) {
                     try {
-                        const result = await mahoFetch("<?= $this->getUrl('adminhtml/index/prelogin') ?>", {
+                        const result = await mahoFetch(<?= json_encode($this->getData('prelogin_url') ?? $this->getUrl('adminhtml/index/prelogin'), JSON_HEX_TAG | JSON_HEX_AMP) ?>, {
                             method: 'POST',
                             body: new FormData(formEl),
                         });
@@ -144,7 +146,7 @@
 
             async function startPasskeyAuthentication() {
                 try {
-                    const result = await mahoFetch("<?= $this->getUrl('adminhtml/index/passkeyloginstart') ?>", {
+                    const result = await mahoFetch(<?= json_encode($this->getData('passkey_url') ?? $this->getUrl('adminhtml/index/passkeyloginstart'), JSON_HEX_TAG | JSON_HEX_AMP) ?>, {
                         method: 'POST',
                         body: new FormData(formEl),
                     });

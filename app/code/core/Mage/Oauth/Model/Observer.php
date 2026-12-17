@@ -20,6 +20,11 @@ class Mage_Oauth_Model_Observer
      */
     protected function _getOauthToken(): ?string
     {
+        // A request that no admin route handles, such as the login page of /api/oauth/authorize, never continues an OAuth 1 flow.
+        if (Mage::app()->getRequest()->getRouteName() === null) {
+            return null;
+        }
+
         return Mage::helper('oauth')->getOauthToken();
     }
 

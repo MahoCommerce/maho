@@ -84,16 +84,18 @@ function oauthFormKey(string $html): string
 }
 
 /**
- * Register a client and build the URL of an authorization request for it.
+ * Register a client, or take $clientId, and build the URL of an authorization request for it.
  *
  * @return array{client_id: string, verifier: string, path: string}
  */
-function oauthPageRequestPath(string $clientName = 'Page Test'): array
+function oauthPageRequestPath(string $clientName = 'Page Test', ?string $clientId = null): array
 {
-    $client = apiPost('/api/oauth/register', [
-        'client_name' => $clientName,
-        'redirect_uris' => [OAUTH_PAGE_REDIRECT],
-    ])['json'];
+    $client = $clientId !== null
+        ? ['client_id' => $clientId]
+        : apiPost('/api/oauth/register', [
+            'client_name' => $clientName,
+            'redirect_uris' => [OAUTH_PAGE_REDIRECT],
+        ])['json'];
 
     $verifier = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
     $challenge = rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
@@ -327,6 +329,91 @@ describe('OAuth machine endpoints', function (): void {
             expect(json_decode($prelogin['raw'], true))->toBe(['require_twofa' => false]);
         } finally {
             deleteBrowserAdmin(OAUTH_PAGE_USER);
+        }
+    });
+
+    it('refuses an approval without the form key of the page', function (): void {
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            $login = oauthPageRequest($request['path'], $jar);
+            oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => OAUTH_PAGE_PASSWORD],
+            ]);
+            $refused = oauthPageRequest($request['path'], $jar, ['form_key' => 'not-the-form-key', 'decision' => 'approve']);
+
+            expect($refused['headers'])->not->toHaveKey('location');
+            expect($refused['raw'])->toContain('value="approve"');
+        } finally {
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+        }
+    });
+
+    it('sends access_denied to the client when the role of the admin may not approve connections', function (): void {
+        adminTokenWithAcl(['admin/dashboard'], 'oauth_page_noconnect');
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            $login = oauthPageRequest($request['path'], $jar);
+            oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'login' => ['username' => 'oauth_page_noconnect', 'password' => 'pest-acl-password-1234'],
+            ]);
+            $response = oauthPageRequest($request['path'], $jar);
+
+            expect($response['status'])->toBe(303);
+            expect($response['headers']['location'][0] ?? '')->toStartWith(OAUTH_PAGE_REDIRECT . '?error=access_denied')
+                ->and($response['headers']['location'][0] ?? '')->not->toContain('code=');
+        } finally {
+            cleanupTestData();
+        }
+    });
+
+    it('sends a code at once for a client that the admin already approved', function (): void {
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            $login = oauthPageRequest($request['path'], $jar);
+            oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => OAUTH_PAGE_PASSWORD],
+            ]);
+            $consent = oauthPageRequest($request['path'], $jar);
+            oauthPageRequest($request['path'], $jar, ['form_key' => oauthFormKey($consent['raw']), 'decision' => 'approve']);
+
+            $again = oauthPageRequest(oauthPageRequestPath('Page Test', $request['client_id'])['path'], $jar);
+
+            expect($again['status'])->toBe(303);
+            expect($again['headers']['location'][0] ?? '')->toStartWith(OAUTH_PAGE_REDIRECT . '?')
+                ->and($again['headers']['location'][0] ?? '')->toContain('code=');
+        } finally {
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+        }
+    });
+
+    it('limits the requests of the login page', function (): void {
+        $config = Mage::getModel('core/config');
+        $config->saveConfig('system/rate_limit/oauth_login', '1', 'default', 0);
+        Mage::app()->getCache()->cleanType('config');
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            $login = oauthPageRequest($request['path'], $jar);
+            $fields = ['form_key' => oauthFormKey($login['raw']), 'login' => ['username' => 'nobody', 'password' => 'x']];
+            oauthPageRequest('/api/oauth/authorize/prelogin', $jar, $fields);
+            $second = oauthPageRequest('/api/oauth/authorize/prelogin', $jar, $fields);
+
+            expect($second['status'])->toBe(429);
+        } finally {
+            $config->saveConfig('system/rate_limit/oauth_login', '10', 'default', 0);
+            Mage::app()->getCache()->cleanType('config');
         }
     });
 

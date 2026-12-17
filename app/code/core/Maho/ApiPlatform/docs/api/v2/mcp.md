@@ -36,7 +36,7 @@ With the Authorization Server on, Maho implements the MCP authorization flow (OA
 
 1. In the client, add a remote MCP server (a "custom connector" in Claude and ChatGPT) with the URL `https://your-domain.com/api/mcp`.
 2. The client discovers the authorization server, registers itself, and opens `/api/oauth/authorize` in the browser.
-3. Log in with your admin user name and password, a passkey, and your 2FA code if you use 2FA. The page has the same rules as the admin login, but it does not show the admin URL. The **Authorize Application** screen then shows the application that asks for access. Approve or deny it.
+3. Log in with your admin user name and password, or with a passkey. Then type your 2FA code if you use 2FA. The page has the same rules as the admin login, but it does not show the admin URL. The **Authorize Application** screen then shows the application that asks for access. Approve or deny it.
 4. The browser returns to the client with a code, the client exchanges it for tokens, and the agent starts calling tools.
 
 The token acts as the admin user who approved it, so the agent can do what that admin's role allows, through the same gates as REST. To approve a connection, the admin role needs the **System → API → Connected Applications** permission. An admin without it gets a denial, not a token with fewer rights.
