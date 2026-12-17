@@ -191,7 +191,7 @@ A **preview** that is never persisted has no save step to hook into. Resolve the
     Whatever the masking pattern in `Mage_Core_Model_Input_Filter_MaliciousCode` matches is restored **without sanitization**. That makes it much stricter than the renderer's own `CONSTRUCTION_PATTERN`. It enforces three rules:
 
     1. The keyword must be one the supplied processor actually resolves.
-    2. The body must consist of well-formed `name="value"` parameters.
+    2. The body must consist of well-formed `name="value"` parameters, which the template tokenizer splits in the same way: a value starts right after `=`, a backslash in a quoted value takes the next character, and an unquoted value holds no backslash and no NUL byte.
     3. No parameter may be named like an event handler (`on` followed by letters).
 
     **Rule 1** matters because a renderer leaves a directive it has no handler for untouched in the output. Masking such a directive would hand the payload straight to the browser.

@@ -45,9 +45,9 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * attribute, so `{{media url="a" onerror="alert(1)"}}` satisfies every other rule here and
      * names a keyword the renderer resolves — yet emitted verbatim inside alt="…" the HTML parser
      * ends the attribute at the directive's first quote and reads `onerror` as the next attribute
-     * of the tag. Resolving the directive discards the extra parameter, so this only bites on a
-     * render path that emits rather than resolves; excluding the name keeps the preserved text
-     * inert either way. Only `on` + letters is rejected, which is the exact shape the browser
+     * of the tag. A render path that resolves the directive is not safe either: {{widget}} gives
+     * every parameter to its block, and a link block prints an `on` attribute that it receives.
+     * Only `on` + letters is rejected, which is the exact shape the browser
      * treats as a handler — a widget parameter such as `on_sale` is untouched.
      *
      * The exclusion deliberately stops there and is not extended to href/src/formaction/etc, even
@@ -55,11 +55,17 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * no directive parameter is ever named `onclick` — whereas `href` and `src` are plausible
      * widget parameter names, so excluding them would stop masking a legitimate directive and
      * mangle it on save. What keeps those inert is the invariant above: a masked directive is
-     * always resolved at render (every handler reads its own named parameters and drops the rest)
-     * or removed by stripDirectives(). Preserve that invariant on new render paths rather than
-     * growing this list.
+     * always resolved at render or removed by stripDirectives(). A block that prints a URL
+     * parameter escapes it, as Mage_Core_Block_Html_Link does for href. Preserve that invariant
+     * on new render paths rather than growing this list.
+     *
+     * The pattern must split a body into the same parameters as \Maho\Filter\Template\Tokenizer\Parameter,
+     * or a name that the pattern reads inside a value reaches the block. So a value starts right
+     * after =, a backslash in a quoted value takes the next character as the tokenizer does, an
+     * unquoted value holds no backslash and no NUL byte, and only the whitespace that trim() removes
+     * on every supported PHP version separates two parameters. PCRE \s also matches a form feed.
      */
-    private const string DIRECTIVE_PARAM = '(?:\s+(?!on[a-z]+\s*=)[a-z0-9_:.\/-]+\s*=(?:"[^"\'<>{}\\\\]*"|\'[^"\'<>{}\\\\]*\'|[^\s"\'<>{}\\\\\x00]+))';
+    private const string DIRECTIVE_PARAM = '(?:[ \t\n\r\x0B]+(?!on[a-z]+\s*=)[a-z0-9_:.\/-]+[ \t\n\r\x0B]*=(?:"(?:[^"\'<>{}\\\\]|\\\\[^"\'<>{}])*"|\'(?:[^"\'<>{}\\\\]|\\\\[^"\'<>{}])*\'|[^\s"\'<>{}\\\\\x00]+))';
 
     /**
      * Matches a template directive ({{media url="..."}}, {{widget ...}}, {{store ...}}, …) so it
@@ -101,7 +107,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
             return '/(?!)/';
         }
 
-        return '/\{\{(?:' . implode('|', $keywords) . ')' . self::DIRECTIVE_PARAM . '*\s*\}\}/i';
+        return '/\{\{(?:' . implode('|', $keywords) . ')' . self::DIRECTIVE_PARAM . '*[ \t\n\r\x0B]*\}\}/i';
     }
 
     /**

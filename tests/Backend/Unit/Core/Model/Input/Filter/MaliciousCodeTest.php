@@ -169,6 +169,7 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
     })->with([
         'backslash before a quote' => ['foo="\\" b=" onclick=alert(1)//"'],
         'null byte' => ["foo=1\0onclick=alert(1)"],
+        'form feed between two parameters' => ["foo=1\fb=\"x onclick=alert(1)\""],
     ]);
 
     it('does not mask a real keyword followed by a quote instead of a parameter', function () {
