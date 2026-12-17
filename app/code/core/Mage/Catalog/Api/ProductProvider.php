@@ -572,25 +572,44 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 continue;
             }
             // Multiselect attributes persist their selected option ids as a comma-joined set,
-            // so an equality match never hits (the bug that made e.g. ?attr_material= return
-            // zero). Filter each id with FIND_IN_SET (finset) instead, OR-ing multiple
-            // comma-separated ids the same way the layered-filter facets count them.
+            // so an equality match never hits. Outside the index, filter each id with
+            // FIND_IN_SET (finset) instead, OR-ing multiple comma-separated ids.
             $attribute = \Mage::getSingleton('eav/config')->getAttribute(\Mage_Catalog_Model_Product::ENTITY, $code);
-            if ($attribute->getId() && $attribute->getFrontendInput() === 'multiselect') {
-                $conditions = [];
-                foreach (is_array($value) ? $value : explode(',', (string) $value) as $optionId) {
-                    $optionId = trim((string) $optionId);
-                    if ($optionId !== '') {
-                        $this->assertOptionId($attribute, $optionId);
-                        $conditions[] = ['finset' => $optionId];
-                    }
+            if (!$attribute->getId()) {
+                $collection->addAttributeToFilter($code, $value);
+                continue;
+            }
+
+            $input = $attribute->getFrontendInput();
+            // Filter on the layered navigation index, as the storefront does, so that a configurable
+            // matches the values of its children with OR, AND and excluding alike. The index holds
+            // only enabled products and filterable attributes, so a backend list and an attribute
+            // outside the index keep the plain filter. The indexer reads multiselect values from the
+            // text table only, so a varchar multiselect has no rows in the index.
+            $layered = !$backend
+                && $attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute
+                && $attribute->isIndexable()
+                && $attribute->getBackendType() !== 'varchar';
+
+            if ($input === 'multiselect' || ($input === 'select' && $layered)) {
+                $optionIds = $this->parseAttributeFilterOptionIds($value);
+                foreach ($optionIds as $optionId) {
+                    $this->assertOptionId($attribute, $optionId);
                 }
-                if ($conditions !== []) {
+                if ($optionIds === []) {
+                    continue;
+                }
+
+                if ($layered) {
+                    \Mage::getResourceSingleton('catalog/layer_filter_attribute')->applyValuesToCollection($collection, $attribute, $optionIds);
+                } else {
+                    $conditions = array_map(fn(string $optionId): array => ['finset' => $optionId], $optionIds);
                     $collection->addAttributeToFilter($code, $conditions);
                 }
                 continue;
             }
-            if ($attribute->getId() && $attribute->getFrontendInput() === 'select') {
+
+            if ($input === 'select') {
                 foreach (is_array($value) ? $value : [$value] as $optionId) {
                     if (is_scalar($optionId)) {
                         $this->assertOptionId($attribute, trim((string) $optionId));
@@ -718,6 +737,31 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             $attribute->getAttributeCode(),
             $value,
         ));
+    }
+
+    /**
+     * Parse the option IDs of an attribute filter value.
+     *
+     * @return list<string>
+     */
+    private function parseAttributeFilterOptionIds(mixed $value): array
+    {
+        if (!is_array($value) && !is_scalar($value) && $value !== null) {
+            return [];
+        }
+
+        $optionIds = [];
+        foreach (is_array($value) ? $value : explode(',', (string) $value) as $optionId) {
+            if (!is_scalar($optionId)) {
+                continue;
+            }
+            $optionId = trim((string) $optionId);
+            if ($optionId !== '') {
+                $optionIds[] = $optionId;
+            }
+        }
+
+        return $optionIds;
     }
 
     /**

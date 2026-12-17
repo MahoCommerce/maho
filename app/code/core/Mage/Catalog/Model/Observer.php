@@ -244,6 +244,8 @@ class Mage_Catalog_Model_Observer
                 'is_visible_in_advanced_search',
                 'is_filterable',
                 'is_filterable_multiple',
+                'filter_operation',
+                'filter_sort',
                 'is_filterable_in_search',
                 'is_comparable',
                 'is_used_for_promo_rules',

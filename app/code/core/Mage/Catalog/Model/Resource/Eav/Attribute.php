@@ -73,6 +73,11 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
                 $this->setIsHtmlAllowedOnFront(1);
             }
         }
+        if (!$this->getIsFilterableMultiple() && $this->isValueChanged('is_filterable_multiple')
+            && !$this->isValueChanged('filter_operation') && $this->getData('filter_operation') === 'and'
+        ) {
+            $this->setData('filter_operation', 'or');
+        }
         return parent::_beforeSave();
     }
 
@@ -236,12 +241,18 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
         $choices = [
             'is_global' => [[self::SCOPE_STORE, self::SCOPE_GLOBAL, self::SCOPE_WEBSITE], $helper->__('The scope must be 0 (store view), 1 (global) or 2 (website).')],
             'is_filterable' => [[0, 1, 2], $helper->__('The layered navigation value must be 0 (no), 1 (filterable with results) or 2 (filterable with no results).')],
+            'filter_operation' => [['or', 'and', 'not'], $helper->__('The filter logic must be "or", "and" or "not".')],
+            'filter_sort' => [['position', 'name', 'count'], $helper->__('The filter values order must be "position", "name" or "count".')],
         ];
         foreach ($choices as $field => [$allowed, $message]) {
             $value = $this->getData($field);
             if ($value !== null && $this->isValueChanged($field) && !in_array((string) (is_bool($value) ? (int) $value : $value), array_map(strval(...), $allowed), true)) {
                 $errors->addError($field, $message);
             }
+        }
+
+        if ($this->getData('filter_operation') === 'and' && !$this->getIsFilterableMultiple() && $this->isValueChanged('filter_operation')) {
+            $errors->addError('filter_operation', $helper->__('Every Selected Value requires Allow Multiple Selections in Layered Navigation.'));
         }
 
         $position = $this->getData('position');
@@ -321,6 +332,34 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     public function getIsFilterableMultiple(): int
     {
         return (int) $this->_getData('is_filterable_multiple');
+    }
+
+    /**
+     * Which products the selected values of this filter keep: "or" (any value), "and" (every value) or "not" (no value).
+     */
+    public function getFilterOperation(): ?string
+    {
+        $value = $this->getData('filter_operation');
+        return $value === null ? null : (string) $value;
+    }
+
+    public function setFilterOperation(?string $value): static
+    {
+        return $this->setData('filter_operation', $value);
+    }
+
+    /**
+     * Order of the values of this filter: "position", "name" or "count".
+     */
+    public function getFilterSort(): ?string
+    {
+        $value = $this->getData('filter_sort');
+        return $value === null ? null : (string) $value;
+    }
+
+    public function setFilterSort(?string $value): static
+    {
+        return $this->setData('filter_sort', $value);
     }
 
     /**

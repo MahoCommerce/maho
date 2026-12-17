@@ -25,6 +25,7 @@ uses(MahoBackendTestCase::class);
 
 const MS_ATTR_CODE = 'apitest_material';
 const MS_SKU_PREFIX = 'apitest-ms-';
+const MS_VARCHAR_CODE = 'apitest_material_vc';
 
 beforeEach(function (): void {
     StoreContext::ensureStore();
@@ -43,9 +44,10 @@ afterAll(function (): void {
 });
 
 /**
- * Create (once) a global multiselect attribute with three options and three
+ * Create (once) a global multiselect attribute with three options and four
  * enabled, catalog-visible, price-indexed simple products:
  *   - "both"   → Cotton + Wool (stored as "cottonId,woolId")
+ *   - "cotton" → Cotton only
  *   - "single" → Silk
  *   - "none"   → no options selected (negative control)
  *
@@ -64,7 +66,7 @@ function msFixture(): array
     $installer = Mage::getResourceModel('catalog/setup', 'catalog_setup');
     $installer->addAttribute(Mage_Catalog_Model_Product::ENTITY, $code, [
         'group' => 'General',
-        'type' => 'varchar',
+        'type' => 'text',
         'backend' => 'eav/entity_attribute_backend_array',
         'input' => 'multiselect',
         'label' => 'API Test Material',
@@ -94,12 +96,14 @@ function msFixture(): array
 
     $skus = [
         'both' => MS_SKU_PREFIX . 'both',
+        'cotton' => MS_SKU_PREFIX . 'cotton',
         'single' => MS_SKU_PREFIX . 'single',
         'none' => MS_SKU_PREFIX . 'none',
     ];
 
     $ids = [];
     $ids[] = msCreateProduct($skus['both'], $setId, $code, [$options['Cotton'], $options['Wool']]);
+    $ids[] = msCreateProduct($skus['cotton'], $setId, $code, [$options['Cotton']]);
     $ids[] = msCreateProduct($skus['single'], $setId, $code, [$options['Silk']]);
     $ids[] = msCreateProduct($skus['none'], $setId, $code, []);
 
@@ -170,6 +174,27 @@ function msFilterSkus(array $filters): array
     return $skus;
 }
 
+/**
+ * Run $test with the fixture attribute in the given mode, then restore OR.
+ */
+function msWithFilterMode(string $operation, Closure $test): void
+{
+    $attribute = Mage::getModel('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, MS_ATTR_CODE);
+    $attribute->setIsFilterableMultiple(1)
+        ->setFilterOperation($operation);
+    $attribute->save();
+    Mage::getSingleton('eav/config')->clear();
+
+    try {
+        $test();
+    } finally {
+        $attribute->setIsFilterableMultiple(0)
+            ->setFilterOperation('or');
+        $attribute->save();
+        Mage::getSingleton('eav/config')->clear();
+    }
+}
+
 function msCleanup(): void
 {
     // Product deletion requires the secure area. Register it gracefully and
@@ -189,13 +214,15 @@ function msCleanup(): void
             // Best effort - the runner rebuilds a fresh test DB each run anyway.
         }
 
-        try {
-            $attribute = Mage::getModel('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, MS_ATTR_CODE);
-            if ($attribute->getId()) {
-                $attribute->delete();
+        foreach ([MS_ATTR_CODE, MS_VARCHAR_CODE] as $code) {
+            try {
+                $attribute = Mage::getModel('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $code);
+                if ($attribute->getId()) {
+                    $attribute->delete();
+                }
+            } catch (\Throwable $e) {
+                // Best effort.
             }
-        } catch (\Throwable $e) {
-            // Best effort.
         }
     } finally {
         Mage::unregister('isSecureArea');
@@ -209,7 +236,7 @@ it('matches a product whose multiselect set contains the requested option id', f
     $skus = msFilterSkus(['attr_' . $fx['code'] => (string) $fx['options']['Cotton']]);
 
     // The "both" product stores "cottonId,woolId" - equality could never hit it.
-    expect($skus)->toContain($fx['skus']['both']);
+    expect($skus)->toContain($fx['skus']['both'])->toContain($fx['skus']['cotton']);
     expect($skus)->not->toContain($fx['skus']['single']);
     expect($skus)->not->toContain($fx['skus']['none']);
 });
@@ -222,8 +249,41 @@ it('OR-matches comma-separated option ids (any-of)', function (): void {
     $skus = msFilterSkus(['attr_' . $fx['code'] => $value]);
 
     expect($skus)->toContain($fx['skus']['both']);   // has Cotton
+    expect($skus)->toContain($fx['skus']['cotton']); // has Cotton only
     expect($skus)->toContain($fx['skus']['single']); // has Silk
     expect($skus)->not->toContain($fx['skus']['none']);
+});
+
+it('AND-matches every requested option id', function (): void {
+    $fx = msFixture();
+
+    msWithFilterMode('and', function () use ($fx): void {
+        $value = $fx['options']['Cotton'] . ',' . $fx['options']['Wool'];
+        $skus = msFilterSkus(['attr_' . $fx['code'] => $value]);
+
+        expect($skus)->toContain($fx['skus']['both'])
+            ->not->toContain($fx['skus']['cotton'])
+            ->not->toContain($fx['skus']['single'])
+            ->not->toContain($fx['skus']['none']);
+    });
+});
+
+it('excludes products that own any selected option id', function (): void {
+    $fx = msFixture();
+
+    msWithFilterMode('not', function () use ($fx): void {
+        $value = $fx['options']['Cotton'] . ',' . $fx['options']['Wool'];
+        $skus = msFilterSkus([
+            'attr_' . $fx['code'] => $value,
+            'sortBy' => 'entity_id',
+            'sortDir' => 'desc',
+        ]);
+
+        expect($skus)->not->toContain($fx['skus']['both'])
+            ->not->toContain($fx['skus']['cotton'])
+            ->toContain($fx['skus']['single'])
+            ->toContain($fx['skus']['none']);
+    });
 });
 
 it('accepts an array value through the GraphQL attributeFilters JSON path', function (): void {
@@ -260,4 +320,39 @@ it('accepts an object value through the HTTP QUERY body path', function (): void
     expect($skus)->toContain($fx['skus']['both']);   // has Wool
     expect($skus)->not->toContain($fx['skus']['single']);
     expect($skus)->not->toContain($fx['skus']['none']);
+});
+
+it('filters a filterable varchar multiselect on the stored value, because the index has no rows for it', function (): void {
+    msFixture();
+
+    /** @var Mage_Catalog_Model_Resource_Setup $installer */
+    $installer = Mage::getResourceModel('catalog/setup', 'catalog_setup');
+    $installer->addAttribute(Mage_Catalog_Model_Product::ENTITY, MS_VARCHAR_CODE, [
+        'group' => 'General',
+        'type' => 'varchar',
+        'backend' => 'eav/entity_attribute_backend_array',
+        'input' => 'multiselect',
+        'label' => 'API Test Material Varchar',
+        'source' => 'eav/entity_attribute_source_table',
+        'global' => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
+        'visible' => true,
+        'required' => false,
+        'user_defined' => true,
+        'filterable' => true,
+        'option' => ['values' => ['Linen', 'Hemp']],
+    ]);
+    Mage::getSingleton('eav/config')->clear();
+
+    $attribute = Mage::getModel('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, MS_VARCHAR_CODE);
+    $options = [];
+    foreach ($attribute->getSource()->getAllOptions(false) as $opt) {
+        $options[(string) $opt['label']] = (int) $opt['value'];
+    }
+    $setId = (int) Mage::getModel('eav/entity_type')
+        ->loadByCode(Mage_Catalog_Model_Product::ENTITY)
+        ->getDefaultAttributeSetId();
+    $id = msCreateProduct(MS_SKU_PREFIX . 'varchar', $setId, MS_VARCHAR_CODE, [$options['Linen'], $options['Hemp']]);
+    Mage::getResourceSingleton('catalog/product_indexer_price')->reindexProductIds([$id]);
+
+    expect(msFilterSkus(['attr_' . MS_VARCHAR_CODE => (string) $options['Hemp']]))->toContain(MS_SKU_PREFIX . 'varchar');
 });

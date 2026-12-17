@@ -13,6 +13,7 @@ nav:
   - 404 Errors report: 404-errors.md
   - Category merchandising: category-product-order.md
   - Category attributes and attribute sets: category-attributes.md
+  - Layered navigation filters: layered-navigation.md
 - Store views & content:
   - 'Scope: default, website and store view': scope.md
   - CMS pages and blocks in store views: cms-store-views.md
