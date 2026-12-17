@@ -145,6 +145,58 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
         }
     });
 
+    it('does not mask a parameter with a space after the equals sign', function () {
+        // The tokenizer reads "foo= " as an empty value and onclick as a parameter of its own.
+        $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
+        $result = $this->filter->filterPreservingDirectives(
+            '<p>{{widget type="cms/widget_page_link" anchor_text="Click" foo= onclick=alert(document.domain)}}</p>',
+            false,
+            $renderer,
+        );
+
+        expect($renderer->filter($result))->not->toContain('onclick="');
+    });
+
+    it('does not mask a parameter value that the tokenizer splits differently', function (string $parameters) {
+        $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
+        $result = $this->filter->filterPreservingDirectives(
+            '<p>{{widget type="cms/widget_page_link" anchor_text="Click" ' . $parameters . '}}</p>',
+            false,
+            $renderer,
+        );
+
+        expect($renderer->filter($result))->not->toContain('onclick="');
+    })->with([
+        'backslash before a quote' => ['foo="\\" b=" onclick=alert(1)//"'],
+        'null byte' => ["foo=1\0onclick=alert(1)"],
+        'form feed between two parameters' => ["foo=1\fb=\"x onclick=alert(1)\""],
+        'name split by a space' => ['foo= on click=alert(1)'],
+    ]);
+
+    it('keeps a stray brace from joining a kept directive at render', function (string $html) {
+        $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
+        $result = $this->filter->filterPreservingDirectives($html, false, $renderer);
+
+        expect($renderer->filter($result))->not->toContain('href="javascript');
+    })->with([
+        'stray directive start' => ['<p>{{ </p><p><a title="{{widget type="cms/widget_page_link" anchor_text="x" href="javascript:alert(1)"}}">Click</a></p>'],
+        'third brace' => ['<p><a title="{{{widget type="cms/widget_page_link" anchor_text="x" href="javascript:alert(1)"}}">Click</a></p>'],
+    ]);
+
+    it('preserves a widget whose quoted value holds a backslash', function () {
+        $directive = '{{widget type="cms/widget_page_link" anchor_text="AC\\DC"}}';
+        $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
+
+        expect($this->filter->filterPreservingDirectives('<p>' . $directive . '</p>', false, $renderer))
+            ->toContain($directive);
+    });
+
+    it('encodes a stray brace also in content that keeps no directive', function () {
+        // The API puts the content of a CMS block into a page before it resolves the directives of the page.
+        expect($this->filter->filterPreservingDirectives('<p>{{ </p>', false, $this->renderer))
+            ->not->toContain('{');
+    });
+
     it('does not mask a real keyword followed by a quote instead of a parameter', function () {
         $result = $this->filter->filterPreservingDirectives(
             '<img src="x" alt="{{media" onerror="alert(document.cookie)}}">',
@@ -182,12 +234,12 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
 
     it('does not mask a directive the renderer cannot resolve', function () {
         // Regression: the keyword allowlist was global, but which directives resolve is a property
-        // of the renderer. The catalog processor implements only media/skin/store, so masking
+        // of the renderer. The catalog processor implements only a few directives, so masking
         // {{config …}} in a product description emitted it verbatim on the storefront — and since
         // onerror="alert(1)" is itself a well-formed parameter, it survived as a live handler.
         $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
 
-        foreach (['config', 'widget', 'block', 'layout', 'customvar'] as $keyword) {
+        foreach (['config', 'block', 'layout', 'customvar'] as $keyword) {
             expect(is_callable([$renderer, $keyword . 'Directive']))->toBeFalse();
 
             $result = $this->filter->filterPreservingDirectives(

@@ -201,5 +201,6 @@ Configurable products emit **ProductGroup + hasVariant**, Google's supported var
 ## For developers
 
 Every JSON-LD graph passes through an event before rendering
-(`maho_structureddata_product_data`, `_organization_data`, `_article_data`, and so on), so a
-module can enrich or suppress the output without overriding templates.
+(`structureddata_product_data`, `_organization_data`, `_article_data`, `_itemlist_data`, and so
+on), so a module can enrich or suppress the output without overriding templates. The old
+`maho_structureddata_*_data` names still fire after the new ones for now, but they are deprecated.

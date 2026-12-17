@@ -40,6 +40,10 @@ class Mage_Catalog_Model_Product_Action extends Mage_Core_Model_Abstract
             'store_id'      => &$storeId,
         ]);
 
+        $product = Mage::getModel('catalog/product')->addData($attrData);
+        $product->_sanitizeWysiwygAttributes();
+        $attrData = array_intersect_key($product->getData(), $attrData);
+
         $this->_getResource()->updateAttributes($productIds, $attrData, $storeId);
         $this->setData([
             'product_ids'       => array_unique($productIds),

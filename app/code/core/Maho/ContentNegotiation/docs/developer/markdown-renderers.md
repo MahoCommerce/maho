@@ -163,6 +163,54 @@ renderer caps its product table at 100 rows, and tell the agent where the rest i
 Resolve template directives before you convert HTML: `toMarkdown()` does not resolve `{{media}}`
 or `{{widget}}`. The CMS renderer runs the page template processor first.
 
+## Product variant rows
+
+For each configurable product, the product renderer dispatches
+`contentnegotiation_product_variants_build` before it writes the `Options` table. An observer
+changes the cells or the rows without a rewrite of the renderer.
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `product` | `Mage_Catalog_Model_Product` | The parent configurable product. |
+| `attributes` | `array<int, array<string, mixed>>` | The configurable attributes, as `getConfigurableAttributesAsArray()` returns them. They give the column headers. |
+| `variants` | `Maho\DataObject` | The transport. Its `variants` data is the list of rows. |
+
+Each row is an array:
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `child` | `?Mage_Catalog_Model_Product` | The child product, or `null` for a row that an observer adds. The renderer does not read it. |
+| `sku` | `string` | The SKU cell. |
+| `attributes` | `array<string, string>` | The label of each attribute cell, by attribute code. A missing code gives an empty cell. |
+| `price` | `float` | The price in the base currency, with tax if the catalog prices include tax, without tax if not. The renderer applies `displayPrice()` and `formatPrice()`, so do not format it. |
+| `availability` | `string` | The availability cell. |
+
+```php
+#[Maho\Config\Observer('contentnegotiation_product_variants_build')]
+public function changeVariantRows(Maho\Event\Observer $observer): void
+{
+    $transport = $observer->getEvent()->getVariants();
+    $variants = $transport->getData('variants');
+
+    foreach ($variants as &$variant) {
+        if ($variant['child'] instanceof Mage_Catalog_Model_Product) {
+            $variant['price'] = 19.99;
+            $variant['availability'] = 'Made to order';
+        }
+    }
+    unset($variant);
+
+    $transport->setData('variants', $variants);
+}
+```
+
+The order of the list is the order of the rows, and an empty list removes the `Options` section.
+The renderer ignores other keys in a row.
+
+The changed rows are cached with the document, and a request answered from the cache does not
+dispatch the event. So an observer must return the same rows for the same store, currency,
+customer group and request URI.
+
 ## Cache
 
 The document is cached in the **Blocks HTML output** cache for the number of seconds in

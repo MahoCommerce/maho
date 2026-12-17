@@ -49,6 +49,36 @@ describe('product description sanitization', function () {
             ->and($loaded->getShortDescription())->toContain('{{store url="checkout/cart"}}');
     });
 
+    it('strips malicious markup in a mass update of attributes', function () {
+        $this->product->setDescription('<p>before</p>')->save();
+
+        Mage::getSingleton('catalog/product_action')->updateAttributes(
+            [(int) $this->product->getId()],
+            ['description' => '<p>after</p><img src="x" onerror="alert(1)">', 'status' => Mage_Catalog_Model_Product_Status::STATUS_ENABLED],
+            Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID,
+        );
+
+        $loaded = Mage::getModel('catalog/product')
+            ->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)
+            ->load($this->product->getId());
+
+        expect($loaded->getDescription())->toContain('after')
+            ->and($loaded->getDescription())->not->toContain('onerror')
+            ->and((int) $loaded->getStatus())->toBe(Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
+    });
+
+    it('gives the product of a fast update the values that the mass update wrote', function () {
+        $this->product->setDescription('<p>before</p>')->save();
+
+        Mage::getService('catalog/product')->updateWithoutSave(
+            $this->product,
+            ['description' => '<p>after</p><img src="x" onerror="alert(1)">'],
+        );
+
+        expect($this->product->getDescription())->toContain('after')
+            ->and($this->product->getDescription())->not->toContain('onerror');
+    });
+
     it('strips malicious markup on save', function () {
         $this->product->setDescription('<p onclick="alert(1)">hi</p><script>alert(document.cookie)</script>')
             ->setShortDescription('{{a<script>alert(2)</script>}}')
@@ -158,5 +188,36 @@ describe('category description sanitization', function () {
             ->and($loaded->getDescription())->not->toContain('<script');
 
         $category->delete();
+    });
+
+    it('keeps and renders a widget directive in the description', function () {
+        $directive = '{{widget type="cms/widget_youtube" video="dQw4w9WgXcQ" title="Demo"}}';
+        $category = Mage::getModel('catalog/category');
+        $category->setName('Widget Description ' . uniqid())
+            ->setPath('1/2')
+            ->setIsActive(1)
+            ->setAttributeSetId($category->getDefaultAttributeSetId())
+            ->setDescription('<p>Before</p>' . $directive . '<p>After</p>')
+            ->save();
+
+        try {
+            $loaded = Mage::getModel('catalog/category')->load($category->getId());
+
+            expect($loaded->getDescription())->toContain($directive);
+
+            $html = Mage::app()->emulate(
+                (int) Mage::app()->getDefaultStoreView()->getId(),
+                fn(): string => (string) Mage::helper('catalog/output')->categoryAttribute(
+                    $loaded,
+                    (string) $loaded->getDescription(),
+                    'description',
+                ),
+            );
+
+            expect($html)->toContain('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ')
+                ->and($html)->not->toContain('{{widget');
+        } finally {
+            $category->delete();
+        }
     });
 });

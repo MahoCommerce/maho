@@ -42,10 +42,13 @@ class Maho_StructuredData_Model_Observer
 
         // Let other modules enrich or alter the listing graph, mirroring the per-block data events.
         $dataTransport = new Maho\DataObject(['structured_data' => $data]);
-        Mage::dispatchEvent('maho_structureddata_itemlist_data', [
+        $eventData = [
             'block' => $observer->getEvent()->getBlock(),
             'transport' => $dataTransport,
-        ]);
+        ];
+        Mage::dispatchEvent('structureddata_itemlist_data', $eventData);
+        // @deprecated since 27.1 Use structureddata_itemlist_data instead.
+        Mage::dispatchEvent('maho_structureddata_itemlist_data', $eventData);
         $data = (array) $dataTransport->getStructuredData();
         if ($data === []) {
             return;

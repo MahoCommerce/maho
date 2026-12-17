@@ -280,7 +280,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DestinationController extends Mage_
                 return;
             }
 
-            $uploader = new Maho_FeedManager_Model_Uploader($destination);
+            $uploader = Mage::getModel('feedmanager/uploader', $destination);
             $result = $uploader->testConnection();
 
             if ($result['success']) {
