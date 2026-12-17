@@ -33,9 +33,6 @@ class Mage_Widget_Model_Template_Filter extends Mage_Cms_Model_Template_Filter
 
         $params = $this->_getIncludeParameters($construction[2]);
 
-        // Determine what name block should have in layout
-        $name = $params['name'] ?? null;
-
         // validate required parameter type or id
         if (!empty($params['type'])) {
             $type = $params['type'];
@@ -58,7 +55,7 @@ class Mage_Widget_Model_Template_Filter extends Mage_Cms_Model_Template_Filter
         }
 
         // define widget block and check the type is instance of Widget Interface
-        $widget = Mage::app()->getLayout()->createBlock($type, $name, $params);
+        $widget = Mage::app()->getLayout()->createBlock($type, null, $params);
         if (!$widget instanceof Mage_Widget_Block_Interface) {
             return '';
         }
