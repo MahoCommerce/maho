@@ -49,6 +49,24 @@ describe('product description sanitization', function () {
             ->and($loaded->getShortDescription())->toContain('{{store url="checkout/cart"}}');
     });
 
+    it('strips malicious markup in a mass update of attributes', function () {
+        $this->product->setDescription('<p>before</p>')->save();
+
+        Mage::getSingleton('catalog/product_action')->updateAttributes(
+            [(int) $this->product->getId()],
+            ['description' => '<p>after</p><img src="x" onerror="alert(1)">', 'status' => Mage_Catalog_Model_Product_Status::STATUS_ENABLED],
+            Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID,
+        );
+
+        $loaded = Mage::getModel('catalog/product')
+            ->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)
+            ->load($this->product->getId());
+
+        expect($loaded->getDescription())->toContain('after')
+            ->and($loaded->getDescription())->not->toContain('onerror')
+            ->and((int) $loaded->getStatus())->toBe(Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
+    });
+
     it('strips malicious markup on save', function () {
         $this->product->setDescription('<p onclick="alert(1)">hi</p><script>alert(document.cookie)</script>')
             ->setShortDescription('{{a<script>alert(2)</script>}}')
