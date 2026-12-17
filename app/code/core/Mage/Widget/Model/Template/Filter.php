@@ -13,12 +13,24 @@ declare(strict_types=1);
 class Mage_Widget_Model_Template_Filter extends Mage_Cms_Model_Template_Filter
 {
     /**
+     * The widget directives that render now, so that a widget cannot render itself again
+     *
+     * @var array<string, true>
+     */
+    protected static array $_renderingDirectives = [];
+
+    /**
      * Generate widget
      *
      * @param array<int, string> $construction
      */
     public function widgetDirective(array $construction): string
     {
+        $directive = $construction[0];
+        if (isset(self::$_renderingDirectives[$directive])) {
+            return '';
+        }
+
         $params = $this->_getIncludeParameters($construction[2]);
 
         // Determine what name block should have in layout
@@ -51,6 +63,11 @@ class Mage_Widget_Model_Template_Filter extends Mage_Cms_Model_Template_Filter
             return '';
         }
 
-        return $widget->toHtml();
+        self::$_renderingDirectives[$directive] = true;
+        try {
+            return $widget->toHtml();
+        } finally {
+            unset(self::$_renderingDirectives[$directive]);
+        }
     }
 }
