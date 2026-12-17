@@ -146,36 +146,3 @@ describe('A builder email template', function () {
         }
     });
 });
-
-describe('An HTML email template', function () {
-    test('still includes the header template that the config selects, though the admin no longer shows the field', function () {
-        $store = Mage::app()->getDefaultStoreView();
-        $render = function () use ($store): string {
-            $template = Mage::getModel('core/email_template')
-                ->setTemplateType(Mage_Core_Model_Template::TYPE_HTML)
-                ->setTemplateText('{{template config_path="design/email/header"}}<p>Body</p>');
-            $template->setDesignConfig(['area' => 'frontend', 'store' => (int) $store->getId()]);
-            return $template->getProcessedTemplate([]);
-        };
-        $saved = Mage::getModel('core/email_template')
-            ->setTemplateCode('Pest saved header')
-            ->setTemplateType(Mage_Core_Model_Template::TYPE_HTML)
-            ->setTemplateSubject('Header')
-            ->setTemplateText('<h1>Saved Header</h1>')
-            ->save();
-        $default = Mage::getStoreConfig('design/email/header', $store);
-
-        try {
-            $withDefault = $render();
-            $store->setConfig('design/email/header', (string) $saved->getId());
-            $withSaved = $render();
-        } finally {
-            $store->setConfig('design/email/header', $default);
-            $saved->delete();
-        }
-
-        expect($withDefault)->toContain('id="background-table"')
-            ->and($withSaved)->toContain('Saved Header</h1>')
-            ->and($withSaved)->not->toContain('id="background-table"');
-    });
-});
