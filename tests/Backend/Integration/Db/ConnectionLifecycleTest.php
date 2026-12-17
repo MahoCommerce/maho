@@ -87,3 +87,29 @@ it('leaves no connection open behind Mage::reset()', function () {
 
     expect($dbal->isConnected())->toBeFalse();
 });
+
+it('applies the session settings again when DBAL reopens a lost connection', function () {
+    $core = Mage::getSingleton('core/resource')->getConnection('core_write');
+    if (!$core instanceof Maho\Db\Adapter\Pdo\Mysql) {
+        $this->markTestSkipped('Session settings are MySQL-specific');
+    }
+
+    $session = 'SELECT @@SESSION.sql_mode AS sql_mode, @@SESSION.time_zone AS time_zone, @@SESSION.collation_connection AS collation';
+    $adapter = new Maho\Db\Adapter\Pdo\Mysql($core->getConfig());
+    $killer = new Maho\Db\Adapter\Pdo\Mysql($core->getConfig());
+
+    try {
+        $before = $adapter->fetchRow($session);
+        expect($before['time_zone'])->toBe('+00:00');
+
+        $killer->raw_query('KILL ' . (int) $adapter->fetchOne('SELECT CONNECTION_ID()'));
+
+        // The first query on the dead connection fails and DBAL drops it.
+        expect(fn() => $adapter->fetchOne('SELECT 1'))->toThrow(Doctrine\DBAL\Exception\ConnectionLost::class);
+
+        expect($adapter->fetchRow($session))->toBe($before);
+    } finally {
+        $adapter->closeConnection();
+        $killer->closeConnection();
+    }
+});

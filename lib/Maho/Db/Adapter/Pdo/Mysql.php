@@ -150,58 +150,13 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Run MySQL-specific initialization statements after connection
+     * Open the connection now. The session baseline is applied by
+     * \Maho\Db\Driver\Mysql\Driver each time DBAL opens one, including after a lost connection.
      */
     #[\Override]
     protected function _initConnection(): void
     {
-        // Pin a strict baseline per connection, so behavior is deterministic
-        // regardless of server or provider global defaults (issue #688). The
-        // validation flags are exactly the MySQL 8+ factory default; stricter
-        // or different flags were considered and deliberately excluded, see
-        // PR #1123 before changing this list. The three zero-date/division
-        // flags are deprecated as standalone flags; trim them here when a
-        // MySQL release drops them.
-        //
-        // NO_AUTO_VALUE_ON_ZERO is the one addition on top of the factory
-        // default: it makes an explicit 0 bound to an AUTO_INCREMENT column
-        // store 0 (instead of triggering next-value generation), matching how
-        // PostgreSQL and SQLite already behave, so insert semantics are
-        // identical across all three engines. New-row inserts omit the PK (or
-        // bind NULL) and still auto-generate as usual. Because it is now always
-        // on, insertForce() no longer needs to toggle SQL_MODE; startSetup()
-        // still lifts the two zero-date flags, and only those, see there.
-        if (isset($this->_config['sql_mode'])) {
-            // Escape hatch: a <sql_mode> node on the connection in local.xml
-            // overrides the baseline verbatim (an empty value restores the
-            // legacy fully-relaxed behavior).
-            $sqlMode = (string) $this->_config['sql_mode'];
-        } else {
-            $modes = [
-                'STRICT_TRANS_TABLES',
-                'NO_ZERO_IN_DATE',
-                'NO_ZERO_DATE',
-                'ERROR_FOR_DIVISION_BY_ZERO',
-                'NO_ENGINE_SUBSTITUTION',
-                'NO_AUTO_VALUE_ON_ZERO',
-            ];
-            if (!$this->isMariaDb()) {
-                // MariaDB is exempt from ONLY_FULL_GROUP_BY: its implementation lacks the
-                // functional-dependency detection of MySQL/PostgreSQL (MDEV-11588), so it
-                // would reject SQL-standard queries like SELECT t.* ... GROUP BY t.pk.
-                array_unshift($modes, 'ONLY_FULL_GROUP_BY');
-            }
-            $sqlMode = implode(',', $modes);
-        }
-        $this->_connection->executeStatement('SET SQL_MODE=' . $this->_connection->quote($sqlMode));
-
-        // The DSN sets only the charset. The server then picks its own default
-        // collation (utf8mb4_0900_ai_ci on MySQL 8), which differs from the tables.
-        $session = "time_zone = '+00:00'";
-        if (($this->_config['charset'] ?? self::DEFAULT_CHARSET) === self::DEFAULT_CHARSET) {
-            $session .= ', collation_connection = ' . $this->_connection->quote(self::DEFAULT_COLLATION);
-        }
-        $this->_connection->executeStatement('SET ' . $session);
+        $this->_connection->getNativeConnection();
     }
 
     /**
@@ -299,7 +254,11 @@ class Mysql extends AbstractPdoAdapter
             $params['driverOptions'] = $driverOptions;
         }
 
-        $this->_connection = \Doctrine\DBAL\DriverManager::getConnection($params);
+        $sqlMode = isset($this->_config['sql_mode']) ? (string) $this->_config['sql_mode'] : null;
+        $config = new \Doctrine\DBAL\Configuration()
+            ->setMiddlewares([new \Maho\Db\Driver\Mysql\Middleware($sqlMode)]);
+
+        $this->_connection = \Doctrine\DBAL\DriverManager::getConnection($params, $config);
         $this->_debugStat(self::DEBUG_CONNECT, '');
 
         $this->_initConnection();
@@ -1816,7 +1775,7 @@ class Mysql extends AbstractPdoAdapter
      * an identity column.
      *
      * NO_AUTO_VALUE_ON_ZERO is now pinned permanently in the connection baseline
-     * (see _initConnection()), so a plain insert() already stores an explicit 0
+     * (see \Maho\Db\Driver\Mysql\Driver), so a plain insert() already stores an explicit 0
      * without triggering auto_increment — identical to the PostgreSQL and SQLite
      * adapters. Kept as a thin wrapper for backward compatibility and to document
      * intent at call sites.

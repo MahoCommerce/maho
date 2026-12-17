@@ -55,7 +55,7 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
      *
      * MySQL normally allows non-aggregated columns in SELECT even if not in
      * GROUP BY, but Maho enables ONLY_FULL_GROUP_BY in developer mode (see
-     * `lib/Maho/Db/Adapter/Pdo/Mysql.php::_initConnection()`). When strict
+     * `lib/Maho/Db/Driver/Mysql/Driver.php`). When strict
      * mode is active, columns from LEFT-JOINed tables (like t_d.value /
      * t_s.value in EAV reads) must be wrapped in an aggregate.
      */
