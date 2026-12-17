@@ -9,11 +9,12 @@
 declare(strict_types=1);
 
 /**
- * The machine endpoints under /api/oauth, over HTTP.
+ * The endpoints under /api/oauth, over HTTP.
  *
  * These check the wire format RFC 6749 requires, which the model-level tests in
  * OauthAuthorizationCodeTest cannot see: form encoding, snake_case error bodies
- * and an `access_token` field.
+ * and an `access_token` field. They also go through the login and consent pages
+ * of the authorization endpoint with a cookie jar, as a browser does.
  */
 
 function enableOauthServer(bool $enabled): void
@@ -27,6 +28,97 @@ function enableOauthServer(bool $enabled): void
 function oauthForm(string $path, array $fields): array
 {
     return apiPostRaw($path, http_build_query($fields), null, ['Content-Type' => 'application/x-www-form-urlencoded']);
+}
+
+const OAUTH_PAGE_USER = 'oauth_page_test';
+const OAUTH_PAGE_PASSWORD = 'OauthPage-test-12345';
+const OAUTH_PAGE_REDIRECT = 'http://127.0.0.1:41234/callback';
+
+/**
+ * Send a request of a browser to a page of /api/oauth/authorize. $jar keeps the cookies.
+ *
+ * @param array<string, string> $jar
+ * @param array<string, mixed>|null $fields the form fields of a POST, or null for a GET
+ * @return array{status: int, raw: string, headers: array<string, list<string>>}
+ */
+function oauthPageRequest(string $path, array &$jar, ?array $fields = null): array
+{
+    $headers = ['Accept' => 'text/html'];
+    if ($jar !== []) {
+        $headers['Cookie'] = implode('; ', array_map(fn(string $name, string $value): string => $name . '=' . $value, array_keys($jar), $jar));
+    }
+
+    if ($fields === null) {
+        $response = apiGetRaw($path, null, $headers);
+    } else {
+        $headers['Content-Type'] = 'application/x-www-form-urlencoded';
+        $response = apiPostRaw($path, http_build_query($fields), null, $headers);
+        $parsed = [];
+        foreach ($response['headers'] as $line) {
+            $pos = strpos($line, ':');
+            if ($pos !== false) {
+                $parsed[strtolower(trim(substr($line, 0, $pos)))][] = trim(substr($line, $pos + 1));
+            }
+        }
+        $response['headers'] = $parsed;
+    }
+
+    foreach ($response['headers']['set-cookie'] ?? [] as $cookie) {
+        [$pair] = explode(';', $cookie, 2);
+        [$name, $value] = array_map(trim(...), explode('=', $pair, 2) + [1 => '']);
+        if ($value === '' || $value === 'deleted') {
+            unset($jar[$name]);
+        } else {
+            $jar[$name] = $value;
+        }
+    }
+
+    return ['status' => $response['status'], 'raw' => $response['raw'], 'headers' => $response['headers']];
+}
+
+function oauthFormKey(string $html): string
+{
+    preg_match('/name="form_key" type="hidden" value="([^"]+)"/', $html, $matches);
+
+    return $matches[1] ?? '';
+}
+
+/**
+ * Register a client and build the URL of an authorization request for it.
+ *
+ * @return array{client_id: string, verifier: string, path: string}
+ */
+function oauthPageRequestPath(string $clientName = 'Page Test'): array
+{
+    $client = apiPost('/api/oauth/register', [
+        'client_name' => $clientName,
+        'redirect_uris' => [OAUTH_PAGE_REDIRECT],
+    ])['json'];
+
+    $verifier = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+    $challenge = rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
+
+    return [
+        'client_id' => $client['client_id'],
+        'verifier' => $verifier,
+        'path' => '/api/oauth/authorize?' . http_build_query([
+            'client_id' => $client['client_id'],
+            'redirect_uri' => OAUTH_PAGE_REDIRECT,
+            'response_type' => 'code',
+            'code_challenge' => $challenge,
+            'code_challenge_method' => 'S256',
+            'state' => 'xyz',
+        ]),
+    ];
+}
+
+function oauthAdminPath(): string
+{
+    $config = Mage::getConfig();
+
+    return (bool) (string) $config->getNode(Mage_Adminhtml_Helper_Data::XML_PATH_USE_CUSTOM_ADMIN_PATH)
+        ? (string) $config->getNode(Mage_Adminhtml_Helper_Data::XML_PATH_CUSTOM_ADMIN_PATH)
+        : (string) $config->getNode(Mage_Adminhtml_Helper_Data::XML_PATH_ADMINHTML_ROUTER_FRONTNAME);
 }
 
 describe('OAuth machine endpoints', function (): void {
@@ -84,34 +176,158 @@ describe('OAuth machine endpoints', function (): void {
         expect($response['json']['error'])->toBe('invalid_request');
     });
 
-    it('does not give the admin path to a browser without an admin session', function (): void {
-        $client = apiPost('/api/oauth/register', [
-            'client_name' => 'Path <b>Test</b>',
-            'redirect_uris' => ['http://127.0.0.1:41234/callback'],
-        ])['json'];
+    it('shows a login page without the admin path to a browser without an admin session', function (): void {
+        $request = oauthPageRequestPath('Path <b>Test</b>');
+        $jar = [];
 
-        $response = apiGetRaw('/api/oauth/authorize?' . http_build_query([
-            'client_id' => $client['client_id'],
-            'redirect_uri' => 'http://127.0.0.1:41234/callback',
-            'response_type' => 'code',
-            'code_challenge' => str_repeat('a', 43),
-            'code_challenge_method' => 'S256',
-            'state' => 'xyz',
-        ]));
-
-        $config = Mage::getConfig();
-        $adminPath = (bool) (string) $config->getNode(Mage_Adminhtml_Helper_Data::XML_PATH_USE_CUSTOM_ADMIN_PATH)
-            ? (string) $config->getNode(Mage_Adminhtml_Helper_Data::XML_PATH_CUSTOM_ADMIN_PATH)
-            : (string) $config->getNode(Mage_Adminhtml_Helper_Data::XML_PATH_ADMINHTML_ROUTER_FRONTNAME);
+        $response = oauthPageRequest($request['path'], $jar);
 
         expect($response['status'])->toBe(200);
         expect($response['headers'])->not->toHaveKey('location');
-        expect(implode("\n", $response['headers']['set-cookie'] ?? []))->not->toContain(Maho_ApiPlatform_Model_Oauth_Server::PENDING_REQUEST_COOKIE);
-        expect($response['raw'])->not->toContain('/' . $adminPath . '/')
+        expect($response['headers']['content-security-policy'][0] ?? '')->toContain("frame-ancestors 'none'");
+        expect($response['raw'])->toContain('name="login[username]"')
+            ->and($response['raw'])->toContain('name="login[password]"')
+            ->and($response['raw'])->not->toContain('/' . oauthAdminPath() . '/')
             ->and($response['raw'])->not->toContain('apiplatform_oauth')
             ->and($response['raw'])->not->toContain('<b>Test</b>')
             ->and($response['raw'])->toContain('Path &lt;b&gt;Test&lt;/b&gt;')
-            ->and($response['raw'])->toContain('http://127.0.0.1:41234/callback?error=access_denied');
+            ->and($response['raw'])->toContain('state=xyz')
+            ->and($response['raw'])->toContain(htmlspecialchars(OAUTH_PAGE_REDIRECT . '?error=access_denied'));
+    });
+
+    it('logs in, approves, and sends a code that the token endpoint accepts', function (): void {
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            $login = oauthPageRequest($request['path'], $jar);
+            $loggedIn = oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => OAUTH_PAGE_PASSWORD],
+            ]);
+
+            // A GET shows the consent page, so a reload does not post the password again.
+            expect($loggedIn['status'])->toBe(303);
+            expect($loggedIn['headers']['location'][0] ?? '')->toEndWith($request['path']);
+
+            $consent = oauthPageRequest($request['path'], $jar);
+            expect($consent['status'])->toBe(200);
+            expect($consent['raw'])->toContain('value="approve"')
+                ->and($consent['raw'])->toContain(OAUTH_PAGE_USER)
+                ->and($consent['raw'])->not->toContain('/' . oauthAdminPath() . '/');
+
+            $approved = oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($consent['raw']),
+                'decision' => 'approve',
+            ]);
+            expect($approved['status'])->toBe(303);
+
+            $location = $approved['headers']['location'][0] ?? '';
+            expect($location)->toStartWith(OAUTH_PAGE_REDIRECT . '?');
+            parse_str((string) parse_url($location, PHP_URL_QUERY), $query);
+            expect($query['state'] ?? null)->toBe('xyz');
+
+            $token = oauthForm('/api/oauth/token', [
+                'grant_type' => 'authorization_code',
+                'client_id' => $request['client_id'],
+                'code' => (string) ($query['code'] ?? ''),
+                'redirect_uri' => OAUTH_PAGE_REDIRECT,
+                'code_verifier' => $request['verifier'],
+            ]);
+            expect($token['status'])->toBe(200);
+            expect($token['json']['access_token'] ?? null)->toBeString()->not->toBeEmpty();
+        } finally {
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+        }
+    });
+
+    it('shows the login page again after a wrong password', function (): void {
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            $login = oauthPageRequest($request['path'], $jar);
+            $refused = oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => 'not-the-password-1'],
+            ]);
+
+            expect($refused['status'])->toBe(401);
+            expect($refused['headers'])->not->toHaveKey('location');
+            expect($refused['raw'])->toContain('name="login[password]"')
+                ->and($refused['raw'])->not->toContain('value="approve"');
+        } finally {
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+        }
+    });
+
+    it('refuses a login without the form key of the page', function (): void {
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            oauthPageRequest($request['path'], $jar);
+            $refused = oauthPageRequest($request['path'], $jar, [
+                'form_key' => 'not-the-form-key',
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => OAUTH_PAGE_PASSWORD],
+            ]);
+
+            expect($refused['status'])->toBe(200);
+            expect($refused['headers'])->not->toHaveKey('location');
+
+            // The session did not log in, so the next GET shows the login page again.
+            expect(oauthPageRequest($request['path'], $jar)['raw'])->toContain('name="login[password]"');
+        } finally {
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+        }
+    });
+
+    it('sends access_denied to the client when the admin denies', function (): void {
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            $login = oauthPageRequest($request['path'], $jar);
+            oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => OAUTH_PAGE_PASSWORD],
+            ]);
+            $consent = oauthPageRequest($request['path'], $jar);
+            $denied = oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($consent['raw']),
+                'decision' => 'deny',
+            ]);
+
+            expect($denied['status'])->toBe(303);
+            expect($denied['headers']['location'][0] ?? '')->toStartWith(OAUTH_PAGE_REDIRECT . '?error=access_denied')
+                ->and($denied['headers']['location'][0] ?? '')->toContain('state=xyz')
+                ->and($denied['headers']['location'][0] ?? '')->not->toContain('code=');
+        } finally {
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+        }
+    });
+
+    it('tells the login page that a user without 2FA needs no code', function (): void {
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            $login = oauthPageRequest($request['path'], $jar);
+            $prelogin = oauthPageRequest('/api/oauth/authorize/prelogin', $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => OAUTH_PAGE_PASSWORD],
+            ]);
+
+            expect($prelogin['status'])->toBe(200);
+            expect(json_decode($prelogin['raw'], true))->toBe(['require_twofa' => false]);
+        } finally {
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+        }
     });
 
     it('hides every endpoint while the feature is off', function (): void {
@@ -120,6 +336,8 @@ describe('OAuth machine endpoints', function (): void {
         expect(apiPost('/api/oauth/register', ['client_name' => 'x', 'redirect_uris' => ['https://a.test/cb']])['status'])->toBe(404);
         expect(oauthForm('/api/oauth/token', ['grant_type' => 'authorization_code'])['status'])->toBe(404);
         expect(apiGet('/api/oauth/authorize')['status'])->toBe(404);
+        expect(oauthForm('/api/oauth/authorize/prelogin', [])['status'])->toBe(404);
+        expect(oauthForm('/api/oauth/authorize/passkey', [])['status'])->toBe(404);
     });
 
 });

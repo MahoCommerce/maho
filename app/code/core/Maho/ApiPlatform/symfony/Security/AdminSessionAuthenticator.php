@@ -123,11 +123,12 @@ class AdminSessionAuthenticator extends AbstractAuthenticator
     /**
      * Start the admin session that the request cookie names, and tell if an admin is logged in.
      * Only the admin front controller starts this session, so code under /api/ calls this first.
+     * With $create, a request without the cookie gets a new session, for a login page.
      */
-    public static function startAdminSession(Request $request): bool
+    public static function startAdminSession(Request $request, bool $create = false): bool
     {
         $sessionName = \Mage_Adminhtml_Controller_Action::SESSION_NAMESPACE;
-        if (!$request->cookies->has($sessionName)) {
+        if (!$create && !$request->cookies->has($sessionName)) {
             return false;
         }
 

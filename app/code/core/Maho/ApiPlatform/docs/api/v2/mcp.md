@@ -35,8 +35,8 @@ If you serve Maho with nginx, Caddy, or anything other than the bundled Apache c
 With the Authorization Server on, Maho implements the MCP authorization flow (OAuth 2.1 with PKCE), so a client connects to your store the way it connects to any hosted MCP server:
 
 1. In the client, add a remote MCP server (a "custom connector" in Claude and ChatGPT) with the URL `https://your-domain.com/api/mcp`.
-2. The client discovers the authorization server, registers itself, and opens your admin login in the browser.
-3. Log in to the admin as usual. The **Authorize Application** screen shows the application that asks for access. Approve or deny it.
+2. The client discovers the authorization server, registers itself, and opens `/api/oauth/authorize` in the browser.
+3. Log in with your admin user name and password, a passkey, and your 2FA code if you use 2FA. The page has the same rules as the admin login, but it does not show the admin URL. The **Authorize Application** screen then shows the application that asks for access. Approve or deny it.
 4. The browser returns to the client with a code, the client exchanges it for tokens, and the agent starts calling tools.
 
 The token acts as the admin user who approved it, so the agent can do what that admin's role allows, through the same gates as REST. To approve a connection, the admin role needs the **System → API → Connected Applications** permission. An admin without it gets a denial, not a token with fewer rights.
@@ -75,7 +75,7 @@ From there the client reads the documents below. Paths that depend on a setting 
 | `/.well-known/oauth-protected-resource/api/mcp` | Protected resource metadata of the MCP endpoint (RFC 9728) |
 | `/.well-known/oauth-protected-resource` | Protected resource metadata of the host root |
 | `/.well-known/oauth-authorization-server` | Authorization server metadata (RFC 8414) |
-| `/api/oauth/authorize` | Authorization endpoint. It sends the browser to the admin login and the approval screen. |
+| `/api/oauth/authorize` | Authorization endpoint. It shows the login page and the approval screen. |
 | `/api/oauth/token` | Token endpoint, for `authorization_code` and `refresh_token` |
 | `/api/oauth/register` | Dynamic client registration (RFC 7591) |
 | `/.well-known/mcp.json` | MCP server card, also at `/.well-known/mcp/server-card.json` |
@@ -91,7 +91,7 @@ The details a client implementer needs:
 - **Resource indicators (RFC 8707):** a token is bound to the resource the client asks for. Without a `resource` parameter it is bound to `/api/mcp`, so the rest of the v2 API refuses it.
 - **Refresh tokens rotate.** A refresh token or a code that is used twice is treated as leaked, and the whole grant is revoked.
 
-The authorize, token and registration endpoints are rate limited.
+The authorize, token and registration endpoints are rate limited. The login page has its own limit, under **System → Configuration → Advanced → System → Rate limit**: **OAuth application login**.
 
 ## Connecting with a bearer token
 

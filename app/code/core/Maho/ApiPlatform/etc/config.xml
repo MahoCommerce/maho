@@ -123,5 +123,10 @@ SPDX-License-Identifier: AFL-3.0
                 <mcp_require_auth>0</mcp_require_auth>
             </oauth2>
         </apiplatform>
+        <system>
+            <rate_limit>
+                <oauth_login>10</oauth_login>
+            </rate_limit>
+        </system>
     </default>
 </config>
