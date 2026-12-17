@@ -378,7 +378,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
             }
 
             // Use Mapper for value extraction
-            $mapper = $this->_createMapper($feed);
+            $mapper = Mage::getModel('feedmanager/mapper', $feed);
             $mapper->setMappingsFromCsvColumns($columnsData);
 
             // Get sample products
@@ -442,7 +442,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
             }
 
             // Use Mapper for value extraction
-            $mapper = $this->_createMapper($feed);
+            $mapper = Mage::getModel('feedmanager/mapper', $feed);
 
             // Get sample products
             $collection = $this->_getPreviewCollection($previewCount);
@@ -495,7 +495,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
             }
 
             // Use Mapper for value extraction
-            $mapper = $this->_createMapper($feed);
+            $mapper = Mage::getModel('feedmanager/mapper', $feed);
 
             // Get sample products
             $collection = $this->_getPreviewCollection($previewCount);
@@ -531,15 +531,6 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
         } catch (Exception $e) {
             $this->getResponse()->setBodyJson(['error' => true, 'message' => $e->getMessage()]);
         }
-    }
-
-    /**
-     * Create the mapper through the model factory, so a rewrite of
-     * feedmanager/mapper applies to the preview output.
-     */
-    protected function _createMapper(Maho_FeedManager_Model_Feed $feed): Maho_FeedManager_Model_Mapper
-    {
-        return Mage::getModel('feedmanager/mapper', $feed);
     }
 
     /**

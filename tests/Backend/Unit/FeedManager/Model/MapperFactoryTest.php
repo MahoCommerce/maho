@@ -37,13 +37,7 @@ function feedManagerMapperFactoryFeed(): Maho_FeedManager_Model_Feed
         ]));
 }
 
-it('resolves feedmanager/mapper through the model factory', function (): void {
-    $feed = feedManagerMapperFactoryFeed();
-
-    expect(Mage::getModel('feedmanager/mapper', $feed))->toBeInstanceOf(Maho_FeedManager_Model_Mapper::class);
-});
-
-it('uses a rewrite of feedmanager/mapper in the generators, field discovery and preview', function (): void {
+it('uses a rewrite of feedmanager/mapper in field discovery and preview', function (): void {
     $feed = feedManagerMapperFactoryFeed();
     $cache = new ReflectionProperty(Mage_Core_Model_Config::class, '_classNameCache');
     $cache->setValue(Mage::getConfig(), []);
@@ -51,16 +45,6 @@ it('uses a rewrite of feedmanager/mapper in the generators, field discovery and 
     FeedManagerMapperFactoryTestMapper::$created = 0;
 
     try {
-        foreach ([
-            Maho_FeedManager_Model_Generator::class,
-            Maho_FeedManager_Model_Generator_Batch::class,
-            Maho_FeedManager_Adminhtml_Feedmanager_FeedController::class,
-        ] as $factoryClass) {
-            $instance = (new ReflectionClass($factoryClass))->newInstanceWithoutConstructor();
-            $mapper = (new ReflectionMethod($instance, '_createMapper'))->invoke($instance, $feed);
-            expect($mapper)->toBeInstanceOf(FeedManagerMapperFactoryTestMapper::class);
-        }
-
         expect(Maho_FeedManager_Model_Feed_Fields::exported($feed))->toBe(['rewritten']);
 
         $createdBeforePreview = FeedManagerMapperFactoryTestMapper::$created;

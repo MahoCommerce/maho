@@ -56,19 +56,6 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
     protected ?array $_jsonStructureParsed = null;
 
     // ──────────────────────────────────────────────────────────────────────
-    // Mapper
-    // ──────────────────────────────────────────────────────────────────────
-
-    /**
-     * Create the feed mapper through the model factory, so a module rewrite of
-     * feedmanager/mapper changes the values of every output engine.
-     */
-    protected function _createMapper(Maho_FeedManager_Model_Feed $feed): Maho_FeedManager_Model_Mapper
-    {
-        return Mage::getModel('feedmanager/mapper', $feed);
-    }
-
-    // ──────────────────────────────────────────────────────────────────────
     // Output engine: setup, open, resume, pause, close
     // ──────────────────────────────────────────────────────────────────────
 
