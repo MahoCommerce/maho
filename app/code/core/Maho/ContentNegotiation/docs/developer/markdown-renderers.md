@@ -163,6 +163,82 @@ renderer caps its product table at 100 rows, and tell the agent where the rest i
 Resolve template directives before you convert HTML: `toMarkdown()` does not resolve `{{media}}`
 or `{{widget}}`. The CMS renderer runs the page template processor first.
 
+## Product variant rows
+
+For each configurable product the product renderer dispatches
+`contentnegotiation_product_variants_build` before it turns the variants into the `Options`
+table. An observer changes the SKU, the attribute labels, the price, the availability or the rows
+themselves without rewriting the renderer or parsing the markdown. The event runs only while the
+document is generated: a request answered from the cache does not dispatch it again.
+
+The payload is:
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `product` | `Mage_Catalog_Model_Product` | The parent configurable product. |
+| `attributes` | `array<int, array<string, mixed>>` | The configurable attributes as `getConfigurableAttributesAsArray()` returns them. The column headers come from this list; change a row label through `variants[*].attributes`, not here. |
+| `variants` | `Maho\DataObject` | The transport to modify. Its `variants` data is the list of rows described below. |
+| `renderer` | `Maho_ContentNegotiation_Model_Renderer_Product` | The renderer that is building the document. |
+
+The renderer builds the list and dispatches the event as follows:
+
+```php
+$transport = new \Maho\DataObject(['variants' => $variants]);
+Mage::dispatchEvent('contentnegotiation_product_variants_build', [
+    'product' => $product,       // the parent configurable product
+    'attributes' => $attributes, // configurable attributes, the source of the column headers
+    'variants' => $transport,    // Maho\DataObject holding the variant rows
+    'renderer' => $this,         // the renderer building the document
+]);
+```
+
+Each entry of the `variants` data is an array:
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `child` | `?Mage_Catalog_Model_Product` | The enabled child product; `null` for a synthetic row added by an observer. |
+| `sku` | `string` | The value of the SKU cell. |
+| `attributes` | `array<string, string>` | Map of `attribute_code => label shown`, one entry per configured attribute in the order of `attributes`. A missing code renders an empty cell. |
+| `price` | `float` | The base price passed to `displayPrice()` and then formatted in the store currency. Do not format a replacement price by hand. |
+| `availability` | `string` | The label of the availability cell. |
+
+An observer reads the list from the transport, changes it and writes it back:
+
+```php
+#[Maho\Config\Observer('contentnegotiation_product_variants_build')]
+public function changeVariantRows(Maho\Event\Observer $observer): void
+{
+    $transport = $observer->getEvent()->getVariants();
+    $variants = $transport->getData('variants');
+
+    foreach ($variants as &$variant) {
+        if ($variant['child'] instanceof Mage_Catalog_Model_Product) {
+            $variant['price'] = 19.99;
+            $variant['availability'] = 'Made to order';
+        }
+    }
+    unset($variant);
+
+    $transport->setData('variants', $variants);
+}
+```
+
+- The order of the list is the order of the rows. An empty list makes the `Options` section
+  disappear, as when the product has no enabled children.
+- Keys other than `child`, `sku`, `attributes`, `price` and `availability` are allowed and ignored
+  by the renderer, so several observers can work on the same rows.
+- The renderer validates the transport after the event: the data must be a list, each entry an
+  array with all five keys, `attributes` an array, `price` numeric, and `child` a product or
+  `null`. Invalid data throws `InvalidArgumentException`.
+- The price goes through `displayPrice()` and `formatPrice()`, so it keeps the tax and currency
+  treatment of the renderer.
+- `attributes` in the payload gives the column headers and is not read again by the renderer;
+  `variants[*].attributes` changes the cell of a row.
+
+The event runs before the document is saved to the cache, so the changed rows are stored with it.
+An observer must return the same result for the cache key of the document (store, currency,
+customer group and request URI); a request served from the cache does not run the event again.
+
 ## Cache
 
 The document is cached in the **Blocks HTML output** cache for the number of seconds in
