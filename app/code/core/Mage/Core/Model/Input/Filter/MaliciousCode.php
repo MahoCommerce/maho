@@ -229,7 +229,12 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
             $result = $this->linkFilter($result);
         }
 
-        return $directives === [] ? $result : strtr($result, $directives);
+        if ($directives === []) {
+            return $result;
+        }
+
+        // Encode the braces of the author text, so that a stray {{ cannot join a restored directive at render
+        return strtr(str_replace('{', '&#123;', $result), $directives);
     }
 
     /**

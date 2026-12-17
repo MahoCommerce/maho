@@ -172,6 +172,16 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
         'form feed between two parameters' => ["foo=1\fb=\"x onclick=alert(1)\""],
     ]);
 
+    it('keeps a stray brace from joining a kept directive at render', function (string $html) {
+        $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
+        $result = $this->filter->filterPreservingDirectives($html, false, $renderer);
+
+        expect($renderer->filter($result))->not->toContain('href="javascript');
+    })->with([
+        'stray directive start' => ['<p>{{ </p><p><a title="{{widget type="cms/widget_page_link" anchor_text="x" href="javascript:alert(1)"}}">Click</a></p>'],
+        'third brace' => ['<p><a title="{{{widget type="cms/widget_page_link" anchor_text="x" href="javascript:alert(1)"}}">Click</a></p>'],
+    ]);
+
     it('does not mask a real keyword followed by a quote instead of a parameter', function () {
         $result = $this->filter->filterPreservingDirectives(
             '<img src="x" alt="{{media" onerror="alert(document.cookie)}}">',
