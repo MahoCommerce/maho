@@ -96,10 +96,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Grid extends Mage_Adminhtml_Block
                 'header' => Mage::helper('newsletter')->__('Template Type'),
                 'index' => 'template_type',
                 'type' => 'options',
-                'options' => [
-                    Mage_Core_Model_Template::TYPE_HTML => 'html',
-                    Mage_Core_Model_Template::TYPE_TEXT => 'text',
-                ],
+                'options' => Mage_Adminhtml_Block_System_Email_Template_Grid_Renderer_Type::getTypeLabels(),
             ],
         );
 

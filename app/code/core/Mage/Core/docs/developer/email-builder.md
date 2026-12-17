@@ -9,13 +9,32 @@ A transactional email template of the type **builder** (`Mage_Core_Model_Templat
 At send time, Maho turns it into an email in four steps:
 
 1. `Maho\Email\Renderer::render()` converts the HTML into table HTML with inline styles, and puts it in a frame
-   with the email logo and the store contacts. The template directives stay as they are.
+   with the header and the footer of the store. The template directives stay as they are.
 2. The template filter resolves the directives, as for any other template.
 3. Emogrifier inlines `Renderer::getInlineCss()` into the HTML that the directives printed, such as the table of
    the order items. The inline styles of the renderer win over this CSS.
 4. The mailer sends the result.
 
 `Mage_Core_Model_Email_Template_Abstract::getEmailRenderer()` builds the renderer for the current store.
+
+## The header and the footer
+
+The frame has two parts:
+
+- The document: the `<head>`, the font links, the conditional comments for Outlook and the centered table.
+  `Renderer::render()` writes it, because the page builder cannot write a `<head>` or a comment.
+- The header row and the footer row: the content of two builder templates, which the admin edits in the page
+  builder.
+
+`Mage_Core_Model_Email_Template_Abstract::getBuilderFrameText()` loads the templates that the config paths
+`design/email/builder_header` and `design/email/builder_footer` select. The defaults are `design_email_builder_header`
+and `design_email_builder_footer`, in the files `html/builder_header.html` and `html/builder_footer.html`. A
+template that is not a builder template gives an empty row, and the renderer leaves an empty row out. The
+footer renders in 13px text, in the `footerText` color and on the `footerBackground` of the theme. A template
+that another template includes with `{{template config_path=...}}` renders without the frame.
+
+The old config paths `design/email/header` and `design/email/footer` apply only to HTML templates, because
+their templates open and close the whole document.
 
 ## The theme of an email
 
@@ -75,6 +94,21 @@ template to the email builder, translate the `en_US` file with its `@type` heade
 
 The `<type>builder</type>` of a template in `config.xml` also works, for a module that ships its template only
 in the builder format.
+
+## Newsletters
+
+A newsletter template (`Mage_Newsletter_Model_Template`) and a newsletter queue (`Mage_Newsletter_Model_Queue`)
+take the builder type too. A queue copies the type of its template when the admin creates it, in
+`newsletter_type`. The queue sends each email through `core/email_template` with the builder type, so the
+renderer, the header and the footer are the same as for a transactional email.
+
+A new newsletter template starts with the file `newsletter_default.html` of the locale
+(`Mage_Newsletter_Model_Template::DEFAULT_TEMPLATE_FILE`), which `loadDefault()` reads. Its `<!--@type builder @-->`
+and `<!--@subject ... @-->` headers set the type and the subject. A language pack can ship its own copy.
+
+The Preview pane of both newsletter forms uses the provider `newsletter`
+(`Mage_Adminhtml_Model_Newsletter_Template_Preview`). It reads the `subject` and `text` fields of the form, and
+renders with the template filter of the newsletter.
 
 ## The preview
 

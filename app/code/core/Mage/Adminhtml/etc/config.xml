@@ -58,6 +58,11 @@ SPDX-License-Identifier: AFL-3.0
                         <acl>system/email_template</acl>
                         <registry>current_email_template</registry>
                     </email_template>
+                    <newsletter>
+                        <model>adminhtml/newsletter_template_preview</model>
+                        <acl>newsletter</acl>
+                        <registry>_current_template</registry>
+                    </newsletter>
                 </providers>
             </preview>
         </cms>

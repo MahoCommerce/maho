@@ -100,16 +100,14 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit_Form extends Mage_Adminhtml_
             'value' => Mage::helper('core')->jsonEncode($variables),
         ]);
 
-        $widgetFilters = ['is_email_compatible' => 1];
-        $wysiwygConfig = Mage::getSingleton('cms/wysiwyg_config')->getConfig([
-            'widget_filters' => $widgetFilters,
-            'add_variables' => true,
-            'add_slideshows' => false,
-            'variable_window_url' => Mage::getSingleton('adminhtml/url')->getUrl('*/newsletter_template/wysiwygVariable'),
-        ]);
-        if ($model->isPlain()) {
-            $wysiwygConfig->setEnabled(false);
+        if (!$model->isPlain()) {
+            // Convert to Email Builder changes an HTML template to a builder template. No action changes it back.
+            $fieldset->addField('template_type', 'hidden', [
+                'name'  => 'template_type',
+                'value' => $model->isBuilder() ? Mage_Core_Model_Template::TYPE_BUILDER : Mage_Core_Model_Template::TYPE_HTML,
+            ]);
         }
+
         $fieldset->addField('text', 'editor', [
             'name'      => 'text',
             'label'     => Mage::helper('newsletter')->__('Template Content'),
@@ -118,7 +116,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit_Form extends Mage_Adminhtml_
             'state'     => 'html',
             'style'     => 'height:36em;',
             'value'     => $model->getTemplateText(),
-            'config'    => $wysiwygConfig,
+            'config'    => $this->getEditorConfig($model),
         ]);
 
         if (!$model->isPlain()) {
@@ -134,6 +132,28 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit_Form extends Mage_Adminhtml_
         $this->setForm($form);
 
         return parent::_prepareForm();
+    }
+
+    /**
+     * The config of the editor of a newsletter template or of a queue. The page builder always edits a builder
+     * template. An HTML template follows the setting of the CMS editor, and a plain text template gets no editor.
+     */
+    public function getEditorConfig(Mage_Newsletter_Model_Template|Mage_Newsletter_Model_Queue $model): \Maho\DataObject
+    {
+        $config = Mage::getSingleton('cms/wysiwyg_config')->getConfig([
+            'email_builder' => true,
+            'widget_filters' => ['is_email_compatible' => 1],
+            'add_variables' => true,
+            'add_slideshows' => false,
+            'variable_window_url' => Mage::getSingleton('adminhtml/url')->getUrl('*/newsletter_template/wysiwygVariable'),
+            ...Mage::helper('cms/preview')->getEditorConfig('newsletter', $model),
+        ]);
+        if ($model->isBuilder()) {
+            $config->addData(['enabled' => true, 'hidden' => false]);
+        } elseif ($model->isPlain()) {
+            $config->setData('enabled', false);
+        }
+        return $config;
     }
 
     /**

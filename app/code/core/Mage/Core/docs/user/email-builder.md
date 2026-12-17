@@ -1,6 +1,6 @@
 ---
-description: Edit transactional emails in the page builder, with the colors and fonts of the storefront theme, columns, buttons and images that every email client shows.
-admin_pages: [system_email_template]
+description: Edit transactional emails and newsletters in the page builder, with the colors and fonts of the storefront theme, columns, buttons and images that every email client shows.
+admin_pages: [system_email_template, newsletter_template, newsletter_queue]
 ---
 
 # Email Builder
@@ -10,8 +10,8 @@ write the content: headings, text, buttons, images and columns. Maho adds the re
 
 - the layout that email clients need, such as Gmail, Apple Mail and Outlook,
 - the colors, the fonts, the button style and the corner radius of the storefront theme of the store,
-- a frame with the email logo at the top, and the store name, email address, phone number and hours at the
-  bottom.
+- a header above the content and a footer below it. By default, the header shows the email logo, and the
+  footer shows the store name, email address, phone number and hours. You can change both.
 
 So you do not write HTML or CSS, and each email matches the storefront of its store.
 
@@ -78,6 +78,38 @@ The payment method shows only its title. If the store view has no order, the ord
 
 The page builder does not offer blocks that email clients cannot show, such as bento grids, accordions and
 slideshows.
+
+## Newsletters
+
+A newsletter template under **Newsletter → Newsletter Templates** has the same formats. A new newsletter
+template starts in the **Email Builder** format, with a sample newsletter: a title, a button to the store, two
+columns and a link to unsubscribe. Replace the sample text with your own. Keep the **Unsubscribe** link: the
+variable `{{var subscriber.getUnsubscriptionLink()}}` gives each subscriber their own link.
+
+**Convert to Email Builder** works as for a transactional email. When you queue a newsletter, the queue keeps
+the format of its template, and the **Preview** pane of the queue form shows the newsletter with sample data.
+
+An HTML newsletter opens in the rich text editor, as before. If the editor cannot keep a part of its HTML, the
+content stays in the source view, and a message names that part.
+
+## Change the header and the footer
+
+The header and the footer are email builder templates too. Every email builder email of a store view shows the
+same header and footer.
+
+1. Go to **System → Transactional Emails**, and click **Add**.
+2. Under **Load default template**, select **Email Builder - Header** or **Email Builder - Footer**, and click
+   **Load Template**.
+3. Enter a **Template Name**, edit the content in the page builder, and click **Save**.
+4. Go to **System → Configuration → Design → Transactional Emails**.
+5. Select the template in **Email Builder Header Template** or **Email Builder Footer Template**, and click
+   **Save Config**.
+
+These two fields list only email builder templates. The footer shows its text smaller, in the footer colors of
+the theme. In the page builder, the logo of the default header shows as an image icon. The **Preview** pane
+shows the real logo.
+
+The **Email Header Template** and **Email Footer Template** fields apply only to HTML templates.
 
 ## Where the colors and fonts come from
 

@@ -63,9 +63,8 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
         $store = Mage::app()->getStore($draft['store_id']);
         $text = (string) ($draft['data']['template_text'] ?? '');
 
-        /** @var Mage_Core_Model_Email_Template $template */
-        $template = Mage::getModel('core/email_template');
-        $template->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
+        $template = $this->createTemplate()
+            ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
             ->setTemplateText($text)
             ->setTemplateSubject((string) ($draft['data']['template_subject'] ?? ''))
             ->setDesignConfig(['area' => Mage_Core_Model_App_Area::AREA_FRONTEND, 'store' => (int) $store->getId()]);
@@ -76,6 +75,14 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
 
         $action->getResponse()->setBody($this->toPreviewDocument($html, $subject));
         return true;
+    }
+
+    /**
+     * The template that renders the draft.
+     */
+    protected function createTemplate(): Mage_Core_Model_Email_Template
+    {
+        return Mage::getModel('core/email_template');
     }
 
     /**
