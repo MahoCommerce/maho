@@ -20,15 +20,9 @@ $blocks = [
         'title' => 'Email Footer',
         'content' => <<<'HTML'
             <p style="text-align: center"><strong>{{var store.getFrontendName()}}</strong></p>
-            <p>{{depend store_email}}</p>
             <p style="text-align: center"><a href="mailto:{{config path="trans_email/ident_support/email"}}">{{var store_email}}</a></p>
-            <p>{{/depend}}</p>
-            <p>{{depend store_phone}}</p>
-            <p style="text-align: center"><a href="tel:{{config path="general/store_information/phone"}}">{{var store_phone}}</a></p>
-            <p>{{/depend}}</p>
-            <p>{{depend store_hours}}</p>
-            <p style="text-align: center">{{var store_hours}}</p>
-            <p>{{/depend}}</p>
+            <p style="text-align: center">{{depend store_phone}}<a href="tel:{{config path="general/store_information/phone"}}">{{var store_phone}}</a>{{/depend}}</p>
+            <p style="text-align: center">{{depend store_hours}}{{var store_hours}}{{/depend}}</p>
             HTML,
     ],
 ];
