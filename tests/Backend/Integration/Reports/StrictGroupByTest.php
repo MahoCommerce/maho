@@ -11,8 +11,7 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * Enable developer mode FIRST (before any connection is opened), so that
- * _initConnection() on MySQL applies ONLY_FULL_GROUP_BY.
+ * On MySQL, \Maho\Db\Driver\Mysql\Driver applies ONLY_FULL_GROUP_BY on each new connection.
  *
  * After Mage::reset() in tearDown() every singleton is destroyed, so setUp()
  * creates a fresh Mage_Core_Model_Resource with an empty _connections array.

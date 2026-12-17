@@ -124,16 +124,13 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Run PostgreSQL-specific initialization statements after connection
+     * Open the connection now. \Maho\Db\Driver\Pgsql\Driver sets the session settings
+     * each time DBAL opens a connection, also after a lost connection.
      */
     #[\Override]
     protected function _initConnection(): void
     {
-        // Set client encoding to UTF8
-        $this->_connection->executeStatement("SET client_encoding = 'UTF8'");
-        // Set standard conforming strings
-        $this->_connection->executeStatement('SET standard_conforming_strings = on');
-        $this->_connection->executeStatement("SET TIME ZONE 'UTC'");
+        $this->_connection->getNativeConnection();
     }
 
     /**
@@ -199,7 +196,10 @@ class Pgsql extends AbstractPdoAdapter
         // (libpq checks for Kerberos credentials after fork which causes SIGSEGV)
         $params['gssencmode'] = $this->_config['gssencmode'] ?? 'disable';
 
-        $this->_connection = \Doctrine\DBAL\DriverManager::getConnection($params);
+        $config = new \Doctrine\DBAL\Configuration()
+            ->setMiddlewares([new \Maho\Db\Driver\Pgsql\Middleware()]);
+
+        $this->_connection = \Doctrine\DBAL\DriverManager::getConnection($params, $config);
         $this->_debugStat(self::DEBUG_CONNECT, '');
 
         $this->_initConnection();
