@@ -230,6 +230,8 @@ public function changeVariantRows(Maho\Event\Observer $observer): void
 - The renderer validates the transport after the event: the data must be a list, each entry an
   array with all five keys, `attributes` an array, `price` numeric, and `child` a product or
   `null`. Invalid data throws `InvalidArgumentException`.
+- Write the list back with consecutive keys. The renderer rejects a map array, so pass the result
+  of `array_filter()` or a list after `unset()` through `array_values()` before `setData()`.
 - The price goes through `displayPrice()` and `formatPrice()`, so it keeps the tax and currency
   treatment of the renderer.
 - `attributes` in the payload gives the column headers and is not read again by the renderer;
