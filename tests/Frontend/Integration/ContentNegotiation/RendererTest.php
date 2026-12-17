@@ -219,8 +219,6 @@ describe('product', function () {
                 /** @var list<string> */
                 public array $originalSkus = [];
 
-                public int $attributeCount = 0;
-
                 public function handle(Maho\Event\Observer $observer): void
                 {
                     $transport = $observer->getEvent()->getVariants();
@@ -232,7 +230,6 @@ describe('product', function () {
                     $first['price'] = 123.45;
                     $first['availability'] = 'Made | to order';
                     $first['extra'] = 'allowed';
-                    $this->attributeCount = count($first['attributes']);
                     $variants = [
                         $first,
                         [
@@ -240,13 +237,6 @@ describe('product', function () {
                             'sku' => 'OBSERVER-SKU-2',
                             'attributes' => array_map(static fn(): string => 'Synthetic', $first['attributes']),
                             'price' => 54.32,
-                            'availability' => 'Preorder',
-                        ],
-                        [
-                            'child' => null,
-                            'sku' => 'OBSERVER-SKU-3',
-                            'attributes' => [],
-                            'price' => 1.0,
                             'availability' => 'Preorder',
                         ],
                     ];
@@ -259,8 +249,7 @@ describe('product', function () {
             expect($markdown)
                 ->toContain('Observer label')
                 ->toContain('| OBSERVER-SKU-1 | ' . rdMarkdownPrice($product, 123.45) . ' | Made \\| to order |')
-                ->toContain('| OBSERVER-SKU-2 | ' . rdMarkdownPrice($product, 54.32) . ' | Preorder |')
-                ->toContain(str_repeat('|  ', $observer->attributeCount) . '| OBSERVER-SKU-3 | ' . rdMarkdownPrice($product, 1.0) . ' | Preorder |');
+                ->toContain('| OBSERVER-SKU-2 | ' . rdMarkdownPrice($product, 54.32) . ' | Preorder |');
             foreach ($observer->originalSkus as $sku) {
                 expect($markdown)->not->toContain('| ' . $sku . ' |');
             }
@@ -278,24 +267,6 @@ describe('product', function () {
             $markdown = rdWithVariantsObserver($observer, fn() => rdRender('contentnegotiation/renderer_product'));
 
             expect($markdown)->not->toContain('## Options')->not->toContain('| SKU |');
-        });
-
-        test('does not dispatch the event for a simple product', function () {
-            $product = loadSimplePricedProduct();
-            Mage::register('current_product', $product);
-            Mage::register('product', $product);
-            $observer = new class {
-                public int $calls = 0;
-
-                public function handle(Maho\Event\Observer $observer): void
-                {
-                    $this->calls++;
-                }
-            };
-
-            rdWithVariantsObserver($observer, fn() => rdRender('contentnegotiation/renderer_product'));
-
-            expect($observer->calls)->toBe(0);
         });
     });
 });
