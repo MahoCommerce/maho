@@ -67,6 +67,18 @@ describe('product description sanitization', function () {
             ->and((int) $loaded->getStatus())->toBe(Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
     });
 
+    it('gives the product of a fast update the values that the mass update wrote', function () {
+        $this->product->setDescription('<p>before</p>')->save();
+
+        Mage::getService('catalog/product')->updateWithoutSave(
+            $this->product,
+            ['description' => '<p>after</p><img src="x" onerror="alert(1)">'],
+        );
+
+        expect($this->product->getDescription())->toContain('after')
+            ->and($this->product->getDescription())->not->toContain('onerror');
+    });
+
     it('strips malicious markup on save', function () {
         $this->product->setDescription('<p onclick="alert(1)">hi</p><script>alert(document.cookie)</script>')
             ->setShortDescription('{{a<script>alert(2)</script>}}')

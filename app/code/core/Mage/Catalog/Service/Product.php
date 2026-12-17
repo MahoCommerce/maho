@@ -334,13 +334,14 @@ class Mage_Catalog_Service_Product
      *
      * @param list<int|string> $productIds
      * @param array<string, mixed> $data the value of each attribute, by attribute code
+     * @return array<string, mixed> the values that the products got, by attribute code
      * @throws Mage_Core_Exception_Input
      * @throws Mage_Core_Exception when a product has no SKU
      */
-    public function updateAttributes(array $productIds, array $data, int $storeId): void
+    public function updateAttributes(array $productIds, array $data, int $storeId): array
     {
         $this->assertHaveSku($productIds);
-        $this->writeAttributes($productIds, $data, $storeId);
+        return $this->writeAttributes($productIds, $data, $storeId);
     }
 
     /**
@@ -406,8 +407,7 @@ class Mage_Catalog_Service_Product
     ): Product {
         $id = (int) $product->getId();
         $storeId = (int) $product->getStoreId();
-        $this->updateAttributes([$id], $attributes, $storeId);
-        $product->addData($attributes);
+        $product->addData($this->updateAttributes([$id], $attributes, $storeId));
         $this->deleteStoreValues($id, $useDefault, $storeId);
         if ($stockData !== []) {
             /** @var Mage_CatalogInventory_Service_Stock $stock */
@@ -429,16 +429,18 @@ class Mage_Catalog_Service_Product
     /**
      * @param list<int|string> $productIds
      * @param array<string, mixed> $data
+     * @return array<string, mixed> the values that the products got, by attribute code
      * @throws Mage_Core_Exception_Input
      */
-    private function writeAttributes(array $productIds, array $data, int $storeId): void
+    private function writeAttributes(array $productIds, array $data, int $storeId): array
     {
         $data = $this->validateAttributes($this->formatUrlKey($productIds, $data, $storeId));
         if ($data === []) {
-            return;
+            return [];
         }
         $this->assertDateRanges($productIds, $data, $storeId);
-        Mage::getSingleton('catalog/product_action')->updateAttributes(array_map(intval(...), $productIds), $data, $storeId);
+        $action = Mage::getSingleton('catalog/product_action')->updateAttributes(array_map(intval(...), $productIds), $data, $storeId);
+        return $action->getData('attributes_data');
     }
 
     /**

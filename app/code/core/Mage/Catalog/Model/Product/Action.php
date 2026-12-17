@@ -40,7 +40,6 @@ class Mage_Catalog_Model_Product_Action extends Mage_Core_Model_Abstract
             'store_id'      => &$storeId,
         ]);
 
-        // The resource writes to the attribute tables without a product save, so the values are sanitized here
         $product = Mage::getModel('catalog/product')->addData($attrData);
         $product->_sanitizeWysiwygAttributes();
         $attrData = array_intersect_key($product->getData(), $attrData);
