@@ -222,7 +222,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
             ->setTemplateText($this->getNewsletterText())
             ->setTemplateStyles($this->getNewsletterStyles())
             ->setTemplateFilter(Mage::helper('newsletter')->getTemplateProcessor())
-            ->setBuilderFooter(Mage_Cms_Model_Block::NEWSLETTER_FOOTER)
+            ->setBuilderFooter(Mage_Core_Model_Email_Template_Abstract::BUILDER_NEWSLETTER_FOOTER)
             ->setQueueName(self::QUEUE_NAME);
 
         /** @var Mage_Newsletter_Model_Subscriber $item */

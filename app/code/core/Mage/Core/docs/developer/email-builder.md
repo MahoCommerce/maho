@@ -23,23 +23,30 @@ The frame has two parts:
 
 - The document: the `<head>`, the font links, the conditional comments for Outlook and the centered table.
   `Renderer::render()` writes it, because the page builder cannot write a `<head>` or a comment.
-- The header row and the footer row: the content of the CMS blocks `email_header` and `email_footer`
-  (`Mage_Cms_Model_Block::EMAIL_HEADER` and `EMAIL_FOOTER`).
-  A newsletter uses the block `newsletter_footer` (`NEWSLETTER_FOOTER`) in place of `email_footer`.
-  `setBuilderFooter()` of the template selects the footer block: the newsletter template and the newsletter
-  queue call it.
+- The header row and the footer row. Each one is a part of the frame:
+  `Mage_Core_Model_Email_Template_Abstract::BUILDER_HEADER`, `BUILDER_FOOTER` and
+  `BUILDER_NEWSLETTER_FOOTER`. A newsletter shows the newsletter footer in place of the footer.
+  `setBuilderFooter()` of the template selects the footer part: the newsletter template, the newsletter queue
+  and the newsletter preview call it.
 
-`Mage_Core_Model_Email_Template_Abstract::getBuilderFrameText()` loads the active block of the current store
-view, else the active block of all store views. A missing or empty block gives an empty row, and the renderer
-leaves an empty row out. The footer renders in 13px text, in the `footerText` color and on the
-`footerBackground` of the theme. A template that another template includes with `{{template config_path=...}}`
-renders without the frame. The data script `Mage/Cms/data/cms_setup/data-upgrade-2.0.1-2.0.2.php` creates the
-two blocks.
+`Mage_Core_Model_Email_Template_Abstract::getBuilderFrameText()` gets the content of a part for the current
+store, in this order:
+
+1. The active CMS block that the config path `design/email/builder_<part>_block` selects. The fields are under
+   **System → Configuration → Design → Transactional Emails**, with a store view scope.
+2. The file `template/email/builder/<part>.html` of the locale of the store, for example
+   `app/locale/en_US/template/email/builder/footer.html`. A locale package translates these files, and a module
+   or a theme package can replace them like any other email template file.
+
+An empty block gives an empty row, and the renderer leaves an empty row out. The footer renders in 13px text, in
+the `footerText` color and on the `footerBackground` of the theme. A template that another template includes
+with `{{template config_path=...}}` renders without the frame.
 
 The save sanitizer of a CMS block keeps a directive inside an attribute only when the CMS filter has that
 directive, and `{{var}}` is not one of them. So the default header prints the logo with `{{var logo_html}}`,
 which `getLogoHtml()` builds from `logo_url`, `logo_alt`, `logo_width` and `logo_height`, and the links of the
-default footer use `{{config path="..."}}`.
+default footers use `{{config path="..."}}` and `{{store url="..."}}`. A block that starts from a copy of a
+default file keeps its links.
 
 The old config paths `design/email/header` and `design/email/footer` apply only to HTML templates, because
 their templates open and close the whole document.

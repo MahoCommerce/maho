@@ -10,8 +10,7 @@ write the content: headings, text, buttons, images and columns. Maho adds the re
 
 - the layout that email clients need, such as Gmail, Apple Mail and Outlook,
 - the colors, the fonts, the button style and the corner radius of the storefront theme of the store,
-- a header above the content and a footer below it, which are static blocks. By default, the header shows the
-  email logo. The footer of a transactional email shows the store name, email address, phone number and
+- a header above the content and a footer below it. By default, the header shows the email logo. The footer of a transactional email shows the store name, email address, phone number and
   hours, and the footer of a newsletter shows the link to unsubscribe.
 
 So you do not write HTML or CSS, and each email matches the storefront of its store.
@@ -88,39 +87,47 @@ slideshows.
 
 A newsletter template under **Newsletter → Newsletter Templates** has the same formats. A new newsletter
 template starts in the **Email Builder** format, with a sample newsletter: a title, a button to the store and
-two columns. Replace the sample text with your own. The link to unsubscribe is in the **Newsletter Footer**
-block.
+two columns. Replace the sample text with your own. The link to unsubscribe is in the newsletter footer.
 
 ![A new newsletter template that starts with the sample newsletter in the page builder](images/email-builder-newsletter.webp)
 
 **Convert to Email Builder** works as for a transactional email. When you queue a newsletter, the queue keeps
 the format of its template, and the **Preview** pane of the queue form shows the newsletter with sample data.
 
-![The fullscreen view of a newsletter, with the Preview pane that shows the header and the Newsletter Footer](images/email-builder-newsletter-preview.webp)
+![The fullscreen view of a newsletter, with the Preview pane that shows the header and the newsletter footer](images/email-builder-newsletter-preview.webp)
 
 An HTML newsletter opens in the rich text editor, as before. If the editor cannot keep a part of its HTML, the
 content stays in the source view, and a message names that part.
 
 ## Change the header and the footer
 
-The header and the footer are static blocks under **CMS → Static Blocks**: **Email Header** (identifier
-`email_header`), **Email Footer** (identifier `email_footer`) and **Newsletter Footer** (identifier
-`newsletter_footer`). Every email builder email of a store view shows the header above the content. Below the
-content, a transactional email shows the **Email Footer**, and a newsletter shows the **Newsletter Footer**.
-Edit them in the page builder like any other block.
+Every email builder email shows a header above the content. Below the content, a transactional email shows
+the footer, and a newsletter shows the newsletter footer. Maho has a default for each one, in the language of
+the store view:
 
-![The Email Header, Email Footer and Newsletter Footer blocks in the grid of static blocks](images/email-builder-blocks.webp)
+- The default header shows the email logo as a link to the store. The logo, its alt text, its width and its
+  height come from **System → Configuration → Design → Transactional Emails**.
+- The default footer shows the store name, the email address, the phone number and the hours of the store.
+- The default newsletter footer tells the subscriber why they get the email, and shows the link to unsubscribe.
 
-![The Email Footer block in the page builder](images/email-builder-footer.webp)
+To use your own header or footer, do these steps:
 
-- The **Email Header** block holds the variable `{{var logo_html}}`, which prints the email logo as a link to
-  the store. The logo, its alt text, its width and its height come from **System → Configuration → Design →
-  Transactional Emails**.
+1. Go to **CMS → Static Blocks**, and add a block. Edit it in the page builder like any other block.
+2. Go to **System → Configuration → Design → Transactional Emails**.
+3. Select your block in **Email Builder Header**, **Email Builder Footer** or **Email Builder Newsletter
+   Footer**.
+4. Click **Save Config**.
+
+![The Email Builder Header, Email Builder Footer and Email Builder Newsletter Footer fields of the configuration](images/email-builder-config.webp)
+
+![A footer block in the page builder](images/email-builder-footer.webp)
+
+- To give a store view its own header or footer, change the scope to that store view, and select another block.
+- To remove the header or the footer, select a block with no content.
+- If the selected block is not active, the email shows the default.
 - The footer shows its text smaller, in the footer colors of the theme.
-- To give a store view its own header or footer, add a block with the same identifier, and select only that
-  store view. The block of the store view wins over the block of all store views.
-- To remove the header or the footer of a store view, give the block of that store view no content. An
-  inactive block of a store view does not remove anything: the email then shows the block of all store views.
+- A newsletter footer of your own needs a link to unsubscribe. Set the URL of the link to
+  `{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}`.
 
 The **Email Header Template** and **Email Footer Template** fields of the configuration apply only to HTML
 templates.

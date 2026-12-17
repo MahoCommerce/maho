@@ -18,6 +18,14 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     public const string XML_PATH_DESIGN_EMAIL_LOGO_HEIGHT     = 'design/email/logo_height';
     public const string XML_PATH_CSS_NON_INLINE_FILES         = 'design/email/css_non_inline';
 
+    /** The config path of the CMS block that replaces the default file of a part of the builder frame. %s is the part. */
+    public const string XML_PATH_DESIGN_EMAIL_BUILDER_BLOCK = 'design/email/builder_%s_block';
+
+    /** The parts of the frame of a builder email. The default content of part X is the file template/email/builder/X.html of the locale. */
+    public const string BUILDER_HEADER = 'header';
+    public const string BUILDER_FOOTER = 'footer';
+    public const string BUILDER_NEWSLETTER_FOOTER = 'newsletter_footer';
+
     /** @var array<string, string> the CSS of the files that each config path lists, by config path */
     protected array $_cssFileCache = [];
 
@@ -27,8 +35,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /** A builder template that another template includes renders only its content, without the frame. */
     private bool $builderFragment = false;
 
-    /** The identifier of the CMS block that a builder template shows below its content. */
-    private string $builderFooter = Mage_Cms_Model_Block::EMAIL_FOOTER;
+    /** The part of the frame that a builder template shows below its content. */
+    private string $builderFooter = self::BUILDER_FOOTER;
 
     /**
      * Get template code for template directive
@@ -264,11 +272,11 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     }
 
     /**
-     * Show the CMS block $identifier below the content of a builder template, in place of the email footer.
+     * Show the part $part of the frame below the content of a builder template, in place of the email footer.
      */
-    public function setBuilderFooter(string $identifier): static
+    public function setBuilderFooter(string $part): static
     {
-        $this->builderFooter = $identifier;
+        $this->builderFooter = $part;
         return $this;
     }
 
@@ -303,21 +311,26 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
         return $this->getEmailRenderer()->render(
             (string) $this->getTemplateText(),
             str_replace('_', '-', $locale),
-            $this->getBuilderFrameText(Mage_Cms_Model_Block::EMAIL_HEADER),
+            $this->getBuilderFrameText(self::BUILDER_HEADER),
             $this->getBuilderFrameText($this->builderFooter),
         );
     }
 
     /**
-     * The content of the active CMS block $identifier of the current store, for the header or the footer. A block of
-     * the store view wins over a block of all store views. No block gives no content.
+     * The content of the part $part of the frame for the current store: the active CMS block that the config selects,
+     * else the default file of the locale.
      */
-    protected function getBuilderFrameText(string $identifier): string
+    protected function getBuilderFrameText(string $part): string
     {
-        $block = Mage::getModel('cms/block')
-            ->setStoreId((int) Mage::app()->getStore()->getId())
-            ->load($identifier);
-        return $block->getIsActive() ? (string) $block->getContent() : '';
+        $store = Mage::app()->getStore();
+        $identifier = (string) Mage::getStoreConfig(sprintf(self::XML_PATH_DESIGN_EMAIL_BUILDER_BLOCK, $part), $store);
+        if ($identifier !== '') {
+            $block = Mage::getModel('cms/block')->setStoreId((int) $store->getId())->load($identifier);
+            if ($block->getIsActive()) {
+                return (string) $block->getContent();
+            }
+        }
+        return Mage::app()->getTranslator()->getTemplateFile("builder/{$part}.html", 'email');
     }
 
     /**

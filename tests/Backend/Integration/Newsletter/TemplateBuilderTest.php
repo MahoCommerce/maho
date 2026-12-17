@@ -38,6 +38,31 @@ describe('A builder newsletter template', function () {
             ->and($html)->not->toContain('{{');
     });
 
+    test('shows the CMS block that the config selects in place of the default newsletter footer', function () {
+        $store = Mage::app()->getDefaultStoreView();
+        $path = sprintf(Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_BUILDER_BLOCK, Mage_Core_Model_Email_Template_Abstract::BUILDER_NEWSLETTER_FOOTER);
+        $block = Mage::getModel('cms/block')->setData([
+            'title' => 'Pest newsletter footer',
+            'identifier' => 'pest_newsletter_footer',
+            'content' => '<p>Pest Newsletter Footer</p>',
+            'is_active' => 1,
+            'stores' => [Mage_Core_Model_App::ADMIN_STORE_ID],
+        ])->save();
+        $default = Mage::getStoreConfig($path, $store);
+        $template = Mage::getModel('newsletter/template')->loadDefault('en_US');
+
+        try {
+            $store->setConfig($path, 'pest_newsletter_footer');
+            $html = Mage::app()->emulate((int) $store->getId(), fn(): string => $template->getProcessedTemplate([]));
+        } finally {
+            $store->setConfig($path, $default);
+            $block->delete();
+        }
+
+        expect(strpos($html, 'Pest Newsletter Footer'))->toBeGreaterThan(strpos($html, '<h1'))
+            ->and($html)->not->toContain('newsletter/subscriber/unsubscribe');
+    });
+
     test('a transactional email of the email builder keeps the email footer, without the link to unsubscribe', function () {
         $store = Mage::app()->getDefaultStoreView();
         $template = Mage::getModel('core/email_template')

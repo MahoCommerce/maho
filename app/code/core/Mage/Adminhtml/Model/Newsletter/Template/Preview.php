@@ -33,6 +33,6 @@ class Mage_Adminhtml_Model_Newsletter_Template_Preview extends Mage_Adminhtml_Mo
     {
         return parent::createTemplate()
             ->setTemplateFilter(Mage::helper('newsletter')->getTemplateProcessor())
-            ->setBuilderFooter(Mage_Cms_Model_Block::NEWSLETTER_FOOTER);
+            ->setBuilderFooter(Mage_Core_Model_Email_Template_Abstract::BUILDER_NEWSLETTER_FOOTER);
     }
 }

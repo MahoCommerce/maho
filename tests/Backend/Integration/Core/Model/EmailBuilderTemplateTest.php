@@ -53,13 +53,14 @@ describe('A builder email template', function () {
             ->and($html)->toContain('After</p>');
     });
 
-    test('puts the email_header block above the content and the email_footer block below it', function () use ($render) {
+    test('puts the default header above the content and the default footer below it', function () use ($render) {
         $store = Mage::app()->getDefaultStoreView();
         $html = $render('<p>Body</p>');
 
         expect($html)->toMatch('/<a href="[^"]+" style="text-decoration: ?none;?"><img src="[^"{]+" alt="[^"{]*" width="165"/')
             ->and(strpos($html, '<img src='))->toBeLessThan(strpos($html, '>Body</p>'))
             ->and(strrpos($html, '>' . htmlspecialchars((string) $store->getFrontendName()) . '</strong>'))->toBeGreaterThan(strpos($html, '>Body</p>'))
+            ->and($html)->toContain('href="mailto:')
             ->and($html)->not->toContain('{{');
     });
 
@@ -78,47 +79,47 @@ describe('A builder email template', function () {
         }
     });
 
-    test('uses the block of the store view over the block of all store views, while it is active', function () use ($render) {
+    $withHeaderBlock = function (string $content, callable $check): void {
         $store = Mage::app()->getDefaultStoreView();
+        $path = sprintf(Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_BUILDER_BLOCK, Mage_Core_Model_Email_Template_Abstract::BUILDER_HEADER);
         $block = Mage::getModel('cms/block')->setData([
-            'title' => 'Pest store view header',
-            'identifier' => Mage_Cms_Model_Block::EMAIL_HEADER,
-            'content' => '<h2>Store View Header</h2>',
+            'title' => 'Pest email header',
+            'identifier' => 'pest_email_header',
+            'content' => $content,
             'is_active' => 1,
-            'stores' => [(int) $store->getId()],
+            'stores' => [Mage_Core_Model_App::ADMIN_STORE_ID],
         ])->save();
+        $default = Mage::getStoreConfig($path, $store);
 
         try {
+            $store->setConfig($path, 'pest_email_header');
+            $check($block);
+        } finally {
+            $store->setConfig($path, $default);
+            $block->delete();
+        }
+    };
+
+    test('uses the CMS block that the config selects for the header, while the block is active', function () use ($render, $withHeaderBlock) {
+        $withHeaderBlock('<h2>Block Header</h2>', function (Mage_Cms_Model_Block $block) use ($render) {
             $active = $render('<p>Body</p>');
             $block->setIsActive(false)->save();
             $inactive = $render('<p>Body</p>');
 
-            expect(strpos($active, 'Store View Header</h2>'))->toBeLessThan(strpos($active, '>Body</p>'))
+            expect(strpos($active, 'Block Header</h2>'))->toBeLessThan(strpos($active, '>Body</p>'))
                 ->and($active)->not->toContain('<img src=')
-                ->and($inactive)->not->toContain('Store View Header')
+                ->and($inactive)->not->toContain('Block Header')
                 ->and($inactive)->toContain('<img src=');
-        } finally {
-            $block->delete();
-        }
+        });
     });
 
-    test('leaves the header row out when the block of the store view is empty', function () use ($render) {
-        $store = Mage::app()->getDefaultStoreView();
-        $block = Mage::getModel('cms/block')->setData([
-            'title' => 'Pest empty header',
-            'identifier' => Mage_Cms_Model_Block::EMAIL_HEADER,
-            'content' => '<p></p>',
-            'is_active' => 1,
-            'stores' => [(int) $store->getId()],
-        ])->save();
-
-        try {
+    test('leaves the header row out when the CMS block of the header is empty', function () use ($render, $withHeaderBlock) {
+        $withHeaderBlock('<p></p>', function () use ($render) {
             $html = $render('<p>Body</p>');
+
             expect($html)->not->toContain('<img src=')
                 ->and($html)->toContain('>Body</p>');
-        } finally {
-            $block->delete();
-        }
+        });
     });
 
     test('takes the type of a default template from the type header of its file', function () {
