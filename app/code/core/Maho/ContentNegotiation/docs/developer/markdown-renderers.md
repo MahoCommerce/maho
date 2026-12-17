@@ -182,7 +182,7 @@ Each row is an array:
 | `child` | `?Mage_Catalog_Model_Product` | The child product, or `null` for a row that an observer adds. The renderer does not read it. |
 | `sku` | `string` | The SKU cell. |
 | `attributes` | `array<string, string>` | The label of each attribute cell, by attribute code. A missing code gives an empty cell. |
-| `price` | `float` | The price before tax and currency. The renderer applies `displayPrice()` and `formatPrice()`, so do not format it. |
+| `price` | `float` | The price in the base currency, with tax if the catalog prices include tax, without tax if not. The renderer applies `displayPrice()` and `formatPrice()`, so do not format it. |
 | `availability` | `string` | The availability cell. |
 
 ```php
