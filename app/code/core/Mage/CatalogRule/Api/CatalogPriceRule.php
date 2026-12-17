@@ -133,11 +133,11 @@ class CatalogPriceRule extends \Maho\ApiPlatform\Resource
     public bool $isActive = false;
 
     /** @var int[] */
-    #[ApiProperty(extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::websites'])]
+    #[ApiProperty(extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::websites'])]
     public array $websiteIds = [];
 
     /** @var int[] */
-    #[ApiProperty(extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::ruleCustomerGroups'])]
+    #[ApiProperty(extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::ruleCustomerGroups'])]
     public array $customerGroupIds = [];
 
     #[ApiProperty(description: 'First day of the rule, YYYY-MM-DD')]

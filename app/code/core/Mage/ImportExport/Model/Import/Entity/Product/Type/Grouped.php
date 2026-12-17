@@ -165,10 +165,10 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Grouped extends Mage_Im
                     }
                 }
                 if ($linksData['position']) {
-                    $connection->insertOnDuplicate($attributes['position']['table'], $linksData['position']);
+                    $connection->insertOnDuplicate($attributes['position']['table'], array_values($linksData['position']));
                 }
                 if ($linksData['qty']) {
-                    $connection->insertOnDuplicate($attributes['qty']['table'], $linksData['qty']);
+                    $connection->insertOnDuplicate($attributes['qty']['table'], array_values($linksData['qty']));
                 }
             }
         }

@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Maho\ApiPlatform\EventListener;
 
+use Maho\ApiPlatform\Http\RequestPath;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Response;
@@ -93,7 +94,7 @@ class HttpCacheListener
         // sites send it for unrelated reasons, and admin-cookie auth (the
         // bridge listener) authenticates without it.
         $isAuthenticated = $this->security->getUser() !== null;
-        $path = $request->getPathInfo();
+        $path = RequestPath::of($request);
 
         if (!$isAuthenticated && $this->isPublicPath($path)) {
             if ($request->query->has('store')) {

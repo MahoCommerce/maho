@@ -100,10 +100,10 @@ class CustomerGroup extends CrudResource
     #[ApiProperty(writable: false, extraProperties: ['computed' => true])]
     public ?string $taxClassName = null;
 
-    #[ApiProperty(description: 'Attribute set of the customers of the group. Null uses the default customer set', extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::customerAttributeSets'])]
+    #[ApiProperty(description: 'Attribute set of the customers of the group. Null uses the default customer set', extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::customerAttributeSets'])]
     public ?int $customerAttributeSetId = null;
 
-    #[ApiProperty(description: 'Attribute set of the addresses of the customers of the group. Null uses the default address set', extraProperties: [EnumSource::KEY => 'Maho\ApiPlatform\Metadata\ValueLists::customerAddressAttributeSets'])]
+    #[ApiProperty(description: 'Attribute set of the addresses of the customers of the group. Null uses the default address set', extraProperties: [EnumSource::KEY => \Maho\ApiPlatform\Metadata\ValueLists::class . '::customerAddressAttributeSets'])]
     public ?int $customerAddressAttributeSetId = null;
 
     /**

@@ -178,15 +178,12 @@ class Mage_Core_Model_Input_Filter
      *
      * @param array<int|string, mixed> $data
      * @param array<int|string, InputFilterChain|InputFilter>|null $filters
-     * @param-out array<int|string, InputFilterChain|InputFilter> $filters
      * @return array<int|string, mixed>
      * @throws Exception    Exception when filter is not found or not instance of defined instances
      */
-    protected function _filter(array $data, ?array &$filters = null, bool $isFilterListSimple = false): array
+    protected function _filter(array $data, ?array $filters = null, bool $isFilterListSimple = false): array
     {
-        if ($filters === null) {
-            $filters = &$this->_filters;
-        }
+        $filters ??= $this->_filters;
         foreach ($data as $key => $value) {
             if (!$isFilterListSimple && !empty($filters[$key])) {
                 $itemFilters = $filters[$key];
