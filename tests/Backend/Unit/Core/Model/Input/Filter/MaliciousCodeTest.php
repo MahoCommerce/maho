@@ -182,6 +182,20 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
         'third brace' => ['<p><a title="{{{widget type="cms/widget_page_link" anchor_text="x" href="javascript:alert(1)"}}">Click</a></p>'],
     ]);
 
+    it('preserves a widget whose quoted value holds a backslash', function () {
+        $directive = '{{widget type="cms/widget_page_link" anchor_text="AC\\DC"}}';
+        $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
+
+        expect($this->filter->filterPreservingDirectives('<p>' . $directive . '</p>', false, $renderer))
+            ->toContain($directive);
+    });
+
+    it('encodes a stray brace also in content that keeps no directive', function () {
+        // The API puts the content of a CMS block into a page before it resolves the directives of the page.
+        expect($this->filter->filterPreservingDirectives('<p>{{ </p>', false, $this->renderer))
+            ->not->toContain('{');
+    });
+
     it('does not mask a real keyword followed by a quote instead of a parameter', function () {
         $result = $this->filter->filterPreservingDirectives(
             '<img src="x" alt="{{media" onerror="alert(document.cookie)}}">',

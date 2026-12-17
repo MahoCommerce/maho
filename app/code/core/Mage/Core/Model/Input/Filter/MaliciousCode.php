@@ -189,6 +189,8 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * in braces stays in the filter's hands. The masked text is restored without sanitization, so
      * the invariant that keeps this safe is that a masked directive always resolves at render time
      * and never reaches the browser as written.
+     * Each { of the author text is stored as &#123;, so a stray {{ cannot join a directive at
+     * render, also when the API puts a CMS block into a page. The page shows the same text.
      *
      * Pass the processor this content will actually be rendered with. Omitting it preserves
      * nothing: a caller with no renderer has no render path that resolves directives, and masking
@@ -229,11 +231,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
             $result = $this->linkFilter($result);
         }
 
-        if ($directives === []) {
-            return $result;
-        }
-
-        // Encode the braces of the author text, so that a stray {{ cannot join a restored directive at render
+        // Encode the braces of the author text, so that a stray {{ cannot join a directive at render
         return strtr(str_replace('{', '&#123;', $result), $directives);
     }
 
