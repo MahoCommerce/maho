@@ -493,6 +493,16 @@ describe('OAuth machine endpoints', function (): void {
         }
     });
 
+    it('keeps the state of the client unchanged in the links of the login page', function (): void {
+        $request = oauthPageRequestPath();
+        $jar = [];
+
+        $response = oauthPageRequest(str_replace('state=xyz', 'state=metadata%3Aopaque', $request['path']), $jar);
+
+        expect($response['raw'])->toContain('state=metadata%3Aopaque')
+            ->and($response['raw'])->not->toContain('state=meta:opaque');
+    });
+
     it('hides every endpoint while the feature is off', function (): void {
         enableOauthServer(false);
 

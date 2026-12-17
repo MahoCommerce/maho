@@ -342,12 +342,17 @@ class Mage_Core_Model_Controller_Front_Observer
         return '/' . ($p[0] ?? 'core') . '/' . ($p[1] ?? 'index') . '/' . ($p[2] ?? 'index');
     }
 
+    public static function isAdminHttpsRequired(): bool
+    {
+        return str_starts_with((string) Mage::getConfig()->getNode('default/web/unsecure/base_url'), 'https')
+            || Mage::getStoreConfigFlag(Mage_Core_Model_Store::XML_PATH_SECURE_IN_ADMINHTML, Mage_Core_Model_App::ADMIN_STORE_ID)
+                && str_starts_with((string) Mage::getConfig()->getNode('default/web/secure/base_url'), 'https');
+    }
+
     private function shouldBeSecure(string $path): bool
     {
         if (Mage::app()->getStore()->isAdmin()) {
-            return str_starts_with((string) Mage::getConfig()->getNode('default/web/unsecure/base_url'), 'https')
-                || Mage::getStoreConfigFlag(Mage_Core_Model_Store::XML_PATH_SECURE_IN_ADMINHTML, Mage_Core_Model_App::ADMIN_STORE_ID)
-                    && str_starts_with((string) Mage::getConfig()->getNode('default/web/secure/base_url'), 'https');
+            return self::isAdminHttpsRequired();
         }
 
         return str_starts_with(Mage::getStoreConfig(Mage_Core_Model_Store::XML_PATH_UNSECURE_BASE_URL), 'https')

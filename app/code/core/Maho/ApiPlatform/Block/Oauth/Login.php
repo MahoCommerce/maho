@@ -63,7 +63,7 @@ class Maho_ApiPlatform_Block_Oauth_Login extends Maho_ApiPlatform_Block_Oauth_Ab
 
         /** @var Mage_Core_Block_Text $cancel */
         $cancel = $layout->createBlock('core/text');
-        $cancel->setText('<a class="login-link" href="' . $this->escapeUrl($this->getCancelUrl()) . '">' . $this->escapeHtml($this->__('Cancel')) . '</a>');
+        $cancel->setText('<a class="login-link" href="' . $this->escapeHtml($this->getCancelUrl()) . '">' . $this->escapeHtml($this->__('Cancel')) . '</a>');
         $this->setChild('form.bottom', $cancel);
 
         /** @var Mage_Core_Block_Template $captcha */

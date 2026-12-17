@@ -75,6 +75,11 @@ class OAuthController
             return $this->authorizationError($e, $this->stringParam($params, 'redirect_uri'), $this->stringParam($params, 'state'));
         }
 
+        // The admin login page is served over HTTPS when the store requires it. This page takes the same passwords.
+        if (!$request->isSecure() && $request->isMethod(Request::METHOD_GET) && \Mage_Core_Model_Controller_Front_Observer::isAdminHttpsRequired()) {
+            return new RedirectResponse('https://' . $request->getHttpHost() . $request->getRequestUri());
+        }
+
         $this->startAdminArea();
         $loggedIn = AdminSessionAuthenticator::startAdminSession($request, create: true);
 
