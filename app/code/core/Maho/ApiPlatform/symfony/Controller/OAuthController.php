@@ -277,7 +277,7 @@ class OAuthController
 
         $login = $this->postedLogin($request);
 
-        // Without a name, the posted `action` field names the action, and the captcha check skips `prelogin`.
+        // The request has no action name, so a posted `action` field sets it. The value `prelogin` skips the captcha check.
         Mage::app()->getRequest()->setActionName('login');
 
         $session = $this->adminSession();

@@ -125,6 +125,9 @@ function oauthAdminPath(): string
 
 describe('OAuth machine endpoints', function (): void {
 
+    // The authorization endpoint counts each page request, and this file sends more than its limit.
+    beforeEach(fn() => Mage::app()->getCache()->clean([\Maho\Security\RateLimiter::CACHE_TAG]));
+
     beforeEach(fn() => enableOauthServer(true));
     afterEach(fn() => enableOauthServer(false));
 
@@ -259,6 +262,7 @@ describe('OAuth machine endpoints', function (): void {
             expect($refused['status'])->toBe(401);
             expect($refused['headers'])->not->toHaveKey('location');
             expect($refused['raw'])->toContain('name="login[password]"')
+                ->and($refused['raw'])->toContain('You did not sign in correctly')
                 ->and($refused['raw'])->not->toContain('value="approve"');
         } finally {
             deleteBrowserAdmin(OAUTH_PAGE_USER);
@@ -346,7 +350,8 @@ describe('OAuth machine endpoints', function (): void {
             $refused = oauthPageRequest($request['path'], $jar, ['form_key' => 'not-the-form-key', 'decision' => 'approve']);
 
             expect($refused['headers'])->not->toHaveKey('location');
-            expect($refused['raw'])->toContain('value="approve"');
+            expect($refused['raw'])->toContain('Invalid Form Key')
+                ->and($refused['raw'])->not->toContain('value="approve"');
         } finally {
             deleteBrowserAdmin(OAUTH_PAGE_USER);
         }
@@ -412,7 +417,78 @@ describe('OAuth machine endpoints', function (): void {
 
             expect($second['status'])->toBe(429);
         } finally {
-            $config->saveConfig('system/rate_limit/oauth_login', '10', 'default', 0);
+            $config->deleteConfig('system/rate_limit/oauth_login', 'default', 0);
+            Mage::app()->getCache()->cleanType('config');
+        }
+    });
+
+    it('does not redirect a failed login to the admin when the request has an oauth_token', function (): void {
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
+        try {
+            $request = oauthPageRequestPath();
+            $path = $request['path'] . '&oauth_token=abc';
+            $jar = [];
+
+            $login = oauthPageRequest($path, $jar);
+            $refused = oauthPageRequest($path, $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => 'not-the-password-1'],
+            ]);
+
+            expect($refused['status'])->toBe(401);
+            expect($refused['headers'])->not->toHaveKey('location');
+        } finally {
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+        }
+    });
+
+    it('checks the captcha also when the login posts an action field', function (): void {
+        $config = Mage::getModel('core/config');
+        $config->saveConfig(Maho_Captcha_Helper_Data::XML_PATH_ENABLED, '1', 'default', 0);
+        Mage::app()->getCache()->cleanType('config');
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            $login = oauthPageRequest($request['path'], $jar);
+            $refused = oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'action' => 'prelogin',
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => OAUTH_PAGE_PASSWORD],
+            ]);
+
+            expect($refused['status'])->toBe(401);
+            expect($refused['headers'])->not->toHaveKey('location');
+        } finally {
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+            $config->deleteConfig(Maho_Captcha_Helper_Data::XML_PATH_ENABLED, 'default', 0);
+            Mage::app()->getCache()->cleanType('config');
+        }
+    });
+
+    it('sends access_denied to the client when the store blocks the admin until 2FA is set up', function (): void {
+        $config = Mage::getModel('core/config');
+        $config->saveConfig(Mage_Admin_Helper_Data::XML_PATH_TWOFA_REQUIRED, '1', 'default', 0);
+        Mage::app()->getCache()->cleanType('config');
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
+        try {
+            $request = oauthPageRequestPath();
+            $jar = [];
+
+            $login = oauthPageRequest($request['path'], $jar);
+            oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => OAUTH_PAGE_PASSWORD],
+            ]);
+            $response = oauthPageRequest($request['path'], $jar);
+
+            expect($response['status'])->toBe(303);
+            expect($response['headers']['location'][0] ?? '')->toStartWith(OAUTH_PAGE_REDIRECT . '?error=access_denied')
+                ->and($response['headers']['location'][0] ?? '')->not->toContain('code=');
+        } finally {
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+            $config->deleteConfig(Mage_Admin_Helper_Data::XML_PATH_TWOFA_REQUIRED, 'default', 0);
             Mage::app()->getCache()->cleanType('config');
         }
     });

@@ -7,7 +7,7 @@
  * @package default_default
  */
 
-/** @var Mage_Adminhtml_Block_Template $this */
+/** @var Mage_Adminhtml_Block_Template|Maho_ApiPlatform_Block_Oauth_Login $this */
 ?>
 <!DOCTYPE html>
 <html lang="<?= substr(Mage::app()->getLocale()->getLocaleCode(), 0, 2) ?>">
@@ -49,7 +49,11 @@
                         </button>
                     </div>
                     <?php $bottomLink = $this->getChildHtml('form.bottom'); ?>
-                    <?= $bottomLink !== '' ? $bottomLink : '<a class="login-link" href="' . Mage::helper('adminhtml')->getUrl('adminhtml/index/forgotpassword', ['_nosecret' => true]) . '">' . Mage::helper('adminhtml')->__('Forgot your password?') . '</a>' ?>
+                    <?php if ($bottomLink !== ''): ?>
+                        <?= $bottomLink ?>
+                    <?php else: ?>
+                        <a class="login-link" href="<?= Mage::helper('adminhtml')->getUrl('adminhtml/index/forgotpassword', ['_nosecret' => true]) ?>"><?= Mage::helper('adminhtml')->__('Forgot your password?') ?></a>
+                    <?php endif ?>
                 </div>
                 <div id="step2" class="login-actions gap-5 no-display">
                     <div class="login-field">
@@ -125,7 +129,7 @@
                     document.getElementById('twofa_verification_code').disabled = true;
                 } else if (step === 2) {
                     try {
-                        const result = await mahoFetch(<?= json_encode($this->getData('prelogin_url') ?? $this->getUrl('adminhtml/index/prelogin'), JSON_HEX_TAG | JSON_HEX_AMP) ?>, {
+                        const result = await mahoFetch(<?= $this->jsEscape($this->getData('prelogin_url') ?? $this->getUrl('adminhtml/index/prelogin')) ?>, {
                             method: 'POST',
                             body: new FormData(formEl),
                         });
@@ -146,7 +150,7 @@
 
             async function startPasskeyAuthentication() {
                 try {
-                    const result = await mahoFetch(<?= json_encode($this->getData('passkey_url') ?? $this->getUrl('adminhtml/index/passkeyloginstart'), JSON_HEX_TAG | JSON_HEX_AMP) ?>, {
+                    const result = await mahoFetch(<?= $this->jsEscape($this->getData('passkey_url') ?? $this->getUrl('adminhtml/index/passkeyloginstart')) ?>, {
                         method: 'POST',
                         body: new FormData(formEl),
                     });
