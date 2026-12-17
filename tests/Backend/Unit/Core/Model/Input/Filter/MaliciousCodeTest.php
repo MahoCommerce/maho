@@ -145,6 +145,32 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
         }
     });
 
+    it('does not mask a parameter with a space after the equals sign', function () {
+        // The tokenizer reads "foo= " as an empty value and onclick as a parameter of its own.
+        $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
+        $result = $this->filter->filterPreservingDirectives(
+            '<p>{{widget type="cms/widget_page_link" anchor_text="Click" foo= onclick=alert(document.domain)}}</p>',
+            false,
+            $renderer,
+        );
+
+        expect($renderer->filter($result))->not->toContain('onclick="');
+    });
+
+    it('does not mask a parameter value that the tokenizer splits differently', function (string $parameters) {
+        $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
+        $result = $this->filter->filterPreservingDirectives(
+            '<p>{{widget type="cms/widget_page_link" anchor_text="Click" ' . $parameters . '}}</p>',
+            false,
+            $renderer,
+        );
+
+        expect($renderer->filter($result))->not->toContain('onclick="');
+    })->with([
+        'backslash before a quote' => ['foo="\\" b=" onclick=alert(1)//"'],
+        'null byte' => ["foo=1\0onclick=alert(1)"],
+    ]);
+
     it('does not mask a real keyword followed by a quote instead of a parameter', function () {
         $result = $this->filter->filterPreservingDirectives(
             '<img src="x" alt="{{media" onerror="alert(document.cookie)}}">',

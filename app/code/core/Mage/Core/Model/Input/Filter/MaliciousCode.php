@@ -59,7 +59,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * or removed by stripDirectives(). Preserve that invariant on new render paths rather than
      * growing this list.
      */
-    private const string DIRECTIVE_PARAM = '(?:\s+(?!on[a-z]+\s*=)[a-z0-9_:.\/-]+\s*=\s*(?:"[^"\'<>{}]*"|\'[^"\'<>{}]*\'|[^\s"\'<>{}]+))';
+    private const string DIRECTIVE_PARAM = '(?:\s+(?!on[a-z]+\s*=)[a-z0-9_:.\/-]+\s*=(?:"[^"\'<>{}\\\\]*"|\'[^"\'<>{}\\\\]*\'|[^\s"\'<>{}\\\\\x00]+))';
 
     /**
      * Matches a template directive ({{media url="..."}}, {{widget ...}}, {{store ...}}, …) so it
