@@ -38,9 +38,7 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
      */
     public function widgetDirective(array $construction): string
     {
-        $filter = Mage::getSingleton('widget/template_filter');
-        assert($filter instanceof Mage_Widget_Model_Template_Filter);
-        return $filter->widgetDirective($construction);
+        return Mage::getSingleton('widget/template_filter')->widgetDirective($construction);
     }
 
     /**

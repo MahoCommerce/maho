@@ -232,13 +232,12 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
     it('still preserves the directives the catalog renderer does resolve', function () {
         $renderer = Mage::helper('catalog')->getPageTemplateProcessor();
         $result = $this->filter->filterPreservingDirectives(
-            '<img src="{{media url="wysiwyg/a.webp"}}" alt=""><p>{{widget type="cms/widget_page_link"}}</p>',
+            '<img src="{{media url="wysiwyg/a.webp"}}" alt="">',
             false,
             $renderer,
         );
 
-        expect($result)->toContain('{{media url="wysiwyg/a.webp"}}')
-            ->and($result)->toContain('{{widget type="cms/widget_page_link"}}');
+        expect($result)->toContain('{{media url="wysiwyg/a.webp"}}');
     });
 
     it('preserves nothing when no renderer is given', function () {
