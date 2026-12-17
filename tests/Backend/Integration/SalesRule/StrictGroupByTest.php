@@ -25,7 +25,7 @@ uses(Tests\MahoBackendTestCase::class);
  * connection before the test body runs, so on MySQL/MariaDB the assembled
  * collection SQL is executed through a freshly created adapter opened after
  * Mage::setIsDeveloperMode(true) (which applies ONLY_FULL_GROUP_BY in
- * _initConnection()). On PostgreSQL strict GROUP BY is always enforced, so
+ * \Maho\Db\Driver\Mysql\Driver). On PostgreSQL strict GROUP BY is always enforced, so
  * the live adapter suffices. SQLite has no strict GROUP BY mode: skipped.
  */
 beforeEach(function () {

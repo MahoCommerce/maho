@@ -100,95 +100,24 @@ class Sqlite extends AbstractPdoAdapter
     }
 
     /**
-     * Run SQLite-specific initialization statements after connection
+     * Open the connection now. \Maho\Db\Driver\Sqlite\Driver sets the pragmas, the locks
+     * table and the functions each time DBAL opens a connection.
      */
     #[\Override]
     protected function _initConnection(): void
     {
-        // Enable foreign key constraints (disabled by default in SQLite)
-        $this->_connection->executeStatement('PRAGMA foreign_keys = ON');
-
-        // Enable Write-Ahead Logging for better concurrency
-        $this->_connection->executeStatement('PRAGMA journal_mode = WAL');
-
-        // Increase cache size for better performance (negative = KB, positive = pages)
-        $this->_connection->executeStatement('PRAGMA cache_size = -64000'); // 64MB
-
-        // Improve write performance (with acceptable durability trade-off)
-        $this->_connection->executeStatement('PRAGMA synchronous = NORMAL');
-
-        // Use memory-mapped I/O for better read performance
-        $this->_connection->executeStatement('PRAGMA mmap_size = 268435456'); // 256MB
-
-        // Store temp tables in memory
-        $this->_connection->executeStatement('PRAGMA temp_store = MEMORY');
-
-        // Ensure the advisory locks table exists up front, while the fresh connection
-        // is guaranteed to be outside any transaction. SQLite forbids DDL inside a
-        // transaction, so creating it here means getLock() never has to issue DDL
-        // mid-transaction (e.g. a config-section load during a config save).
-        $this->_ensureLocksTableExists();
-
-        // Register custom REGEXP function for SQLite (required for REGEXP queries)
-        $this->_registerCustomFunctions();
+        $this->_connection->getNativeConnection();
     }
 
     /**
      * Keep the connection open. SQLite has no server to run out of connections,
      * so there is nothing to release, and releasing is not free: pdo_sqlite
-     * frees the PHP callbacks behind the REGEXP/GREATEST/LEAST functions
-     * registered above as it tears the handle down, which corrupts the heap and
-     * segfaults the process later, in an unrelated allocation.
+     * frees the PHP callbacks behind the REGEXP/GREATEST/LEAST functions that
+     * \Maho\Db\Driver\Sqlite\Driver registers as it tears the handle down,
+     * which corrupts the heap and segfaults the process later, in an unrelated allocation.
      */
     #[\Override]
     public function closeConnection(): void {}
-
-    /**
-     * Register custom SQLite functions for compatibility with MySQL/PostgreSQL
-     */
-    protected function _registerCustomFunctions(): void
-    {
-        $pdo = $this->_connection->getNativeConnection();
-
-        // REGEXP function - uses PHP's preg_match for regex matching
-        // Usage in SQL: column REGEXP 'pattern'
-        $this->_createSqliteFunction($pdo, 'REGEXP', function (float|int|string|null $pattern, float|int|string|null $value): ?int {
-            if ($pattern === null || $value === null) {
-                return null;
-            }
-            // Convert MySQL-style regex to PCRE
-            // MySQL REGEXP is case-insensitive by default, so we add 'i' modifier
-            return (int) @preg_match('/' . str_replace('/', '\\/', (string) $pattern) . '/i', (string) $value);
-        }, 2);
-
-        // GREATEST function - returns the largest value from a list of arguments
-        // SQLite doesn't have GREATEST(), so we implement it using MAX() scalar behavior
-        $this->_createSqliteFunction($pdo, 'GREATEST', function (float|int|string|null ...$args): float|int|string|null {
-            $args = array_filter($args, fn(float|int|string|null $v): bool => $v !== null);
-            if (empty($args)) {
-                return null;
-            }
-            return max($args);
-        }, -1); // -1 means variadic number of arguments
-
-        // LEAST function - returns the smallest value from a list of arguments
-        // SQLite's built-in MIN() is aggregate, so we need scalar version
-        $this->_createSqliteFunction($pdo, 'LEAST', function (float|int|string|null ...$args): float|int|string|null {
-            $args = array_filter($args, fn(float|int|string|null $v): bool => $v !== null);
-            if (empty($args)) {
-                return null;
-            }
-            return min($args);
-        }, -1);
-    }
-
-    /**
-     * Create a SQLite user-defined function
-     */
-    protected function _createSqliteFunction(\Pdo\Sqlite $pdo, string $name, callable $callback, int $numArgs): void
-    {
-        $pdo->createFunction($name, $callback, $numArgs);
-    }
 
     /**
      * Get DDL cache prefix for SQLite
@@ -259,7 +188,6 @@ class Sqlite extends AbstractPdoAdapter
             ];
         }
 
-        // Return DECIMAL columns as strings, as the MySQL and PostgreSQL adapters do
         $config = new \Doctrine\DBAL\Configuration()
             ->setMiddlewares([new \Maho\Db\Driver\Sqlite\Middleware()]);
 
@@ -1127,8 +1055,8 @@ class Sqlite extends AbstractPdoAdapter
      * Acquire a named lock using a locks table
      *
      * SQLite doesn't have advisory locks, so we implement using a table.
-     * The locks table is created at connection init (see _initConnection), so no
-     * DDL is issued here — acquiring a lock is safe inside an open transaction.
+     * \Maho\Db\Driver\Sqlite\Driver creates the locks table when it opens the connection. So this
+     * method runs no DDL, and it can take a lock inside an open transaction.
      */
     #[\Override]
     public function getLock(string $lockName, int $timeout = 0): bool
@@ -1211,22 +1139,6 @@ class Sqlite extends AbstractPdoAdapter
         );
 
         return (bool) $result;
-    }
-
-    /**
-     * Ensure the advisory locks table exists
-     */
-    protected function _ensureLocksTableExists(): void
-    {
-        $this->raw_query('
-            CREATE TABLE IF NOT EXISTS core_advisory_lock (
-                lock_key TEXT PRIMARY KEY,
-                expire_time INTEGER NOT NULL
-            )
-        ');
-
-        // Former name. No module declares this table, so the Renamer cannot see it.
-        $this->raw_query('DROP TABLE IF EXISTS maho_advisory_locks');
     }
 
     /**

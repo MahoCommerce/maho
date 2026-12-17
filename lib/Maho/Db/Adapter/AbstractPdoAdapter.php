@@ -252,8 +252,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
 
     /**
      * Release the connection, reconnecting on next use. Dropped rather than
-     * just closed so _connect() reapplies _initConnection(): its session
-     * settings don't survive the connection they were set on.
+     * just closed so _connect() opens a new connection with new session settings.
      */
     #[\Override]
     public function closeConnection(): void
@@ -311,7 +310,8 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     abstract protected function getIdentifierQuoteChar(): string;
 
     /**
-     * Run platform-specific initialization statements after connection
+     * Open the connection. SQLite also runs its setup statements here.
+     * MySQL and PostgreSQL set the session in their driver.
      */
     abstract protected function _initConnection(): void;
 

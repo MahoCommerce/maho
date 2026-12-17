@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
 
 /**
  * Helper: create a fresh MySQL adapter instance using the same connection params from local.xml.
- * Bypasses the singleton cache so _initConnection() re-runs.
+ * Bypasses the singleton cache so \Maho\Db\Driver\Mysql\Driver re-runs.
  */
 function createFreshMysqlAdapter(): Mysql
 {
