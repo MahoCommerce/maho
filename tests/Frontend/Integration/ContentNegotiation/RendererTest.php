@@ -120,7 +120,7 @@ function rdMarkdownPrice(Mage_Catalog_Model_Product $product, float $price): str
 {
     $display = Mage::helper('structureddata')->getDisplayPrice($product, $price);
     $formatted = (string) Mage::app()->getStore()->formatPrice($display, false);
-    return str_replace(['<', '>'], ['<', '>'], Mage::helper('core/string')->htmlToText($formatted));
+    return str_replace(['<', '>'], ['&lt;', '&gt;'], Mage::helper('core/string')->htmlToText($formatted));
 }
 
 describe('product', function () {
