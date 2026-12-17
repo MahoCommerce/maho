@@ -271,26 +271,6 @@ describe('product', function () {
             expect($markdown)->not->toContain('## Options')->not->toContain('| SKU |');
         });
 
-        test('rejects malformed variant data from the transport', function (mixed $invalid) {
-            rdRegisterConfigurableProduct();
-            $observer = new readonly class ($invalid) {
-                public function __construct(private mixed $invalid) {}
-
-                public function handle(Maho\Event\Observer $observer): void
-                {
-                    $observer->getEvent()->getVariants()->setData('variants', $this->invalid);
-                }
-            };
-
-            expect(fn() => rdWithVariantsObserver($observer, fn() => rdRender('contentnegotiation/renderer_product')))
-                ->toThrow(InvalidArgumentException::class);
-        })->with([
-            'not a list' => ['invalid'],
-            'missing keys' => [[['sku' => 'X']]],
-            'invalid child' => [[['child' => 'not-a-product', 'sku' => 'X', 'attributes' => [], 'price' => 10.0, 'availability' => 'In stock']]],
-            'non numeric price' => [[['child' => null, 'sku' => 'X', 'attributes' => [], 'price' => 'free', 'availability' => 'In stock']]],
-        ]);
-
         test('does not dispatch the event for a simple product', function () {
             $product = loadSimplePricedProduct();
             Mage::register('current_product', $product);

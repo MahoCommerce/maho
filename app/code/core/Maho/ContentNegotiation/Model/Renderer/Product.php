@@ -193,13 +193,7 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
 
     /**
      * The buyer pays the parent final price plus the option deltas, not the child's own price.
-     *
-     * Builds the default variant rows, gives the contentnegotiation_product_variants_build event a
-     * chance to change them through a Maho\DataObject transport, validates the result and renders
-     * the markdown table. The event runs only while the document is generated, so the changed rows
-     * are cached with it.
-     *
-     * @throws \InvalidArgumentException when an observer leaves invalid variant data in the transport.
+     * An observer of contentnegotiation_product_variants_build can change the rows.
      */
     private function variantTable(Mage_Catalog_Model_Product $product, Mage_Catalog_Model_Product_Type_Configurable $type): string
     {
@@ -248,16 +242,8 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
             'renderer' => $this,
         ]);
 
-        $variants = $transport->getData('variants');
-        if (!is_array($variants) || !array_is_list($variants)) {
-            throw new \InvalidArgumentException(
-                'contentnegotiation_product_variants_build: the variants data must be a list.',
-            );
-        }
-        $this->validateVariants($variants);
-
         $rows = [];
-        foreach ($variants as $variant) {
+        foreach ((array) $transport->getData('variants') as $variant) {
             $cells = [];
             foreach ($codes as $code) {
                 $cells[] = $this->cell((string) ($variant['attributes'][$code] ?? ''));
@@ -271,50 +257,5 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
         }
 
         return $this->table($headers, $rows);
-    }
-
-    /**
-     * Validate the variant list an observer leaves in the transport of contentnegotiation_product_variants_build.
-     *
-     * @param array<int, mixed> $variants
-     * @throws \InvalidArgumentException when an entry is not an array with the required keys and types.
-     */
-    private function validateVariants(array $variants): void
-    {
-        foreach ($variants as $index => $variant) {
-            if (!is_array($variant)) {
-                throw new \InvalidArgumentException(sprintf(
-                    'contentnegotiation_product_variants_build: variant %d must be an array.',
-                    $index,
-                ));
-            }
-            foreach (['child', 'sku', 'attributes', 'price', 'availability'] as $key) {
-                if (!array_key_exists($key, $variant)) {
-                    throw new \InvalidArgumentException(sprintf(
-                        "contentnegotiation_product_variants_build: variant %d is missing the '%s' key.",
-                        $index,
-                        $key,
-                    ));
-                }
-            }
-            if (!is_array($variant['attributes'])) {
-                throw new \InvalidArgumentException(sprintf(
-                    "contentnegotiation_product_variants_build: variant %d field 'attributes' must be an array.",
-                    $index,
-                ));
-            }
-            if (!is_numeric($variant['price'])) {
-                throw new \InvalidArgumentException(sprintf(
-                    "contentnegotiation_product_variants_build: variant %d field 'price' must be numeric.",
-                    $index,
-                ));
-            }
-            if ($variant['child'] !== null && !$variant['child'] instanceof Mage_Catalog_Model_Product) {
-                throw new \InvalidArgumentException(sprintf(
-                    "contentnegotiation_product_variants_build: variant %d field 'child' must be a product or null.",
-                    $index,
-                ));
-            }
-        }
     }
 }
