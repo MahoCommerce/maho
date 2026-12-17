@@ -17,8 +17,7 @@ uses(Tests\MahoBackendTestCase::class);
  * Tests are meaningful only on MySQL (ONLY_FULL_GROUP_BY) and PostgreSQL.
  *
  * On MySQL, we force a fresh connection (by clearing the resource singleton's
- * connection cache via reflection) AFTER enabling developer mode so that
- * \Maho\Db\Driver\Mysql\Driver sets ONLY_FULL_GROUP_BY.
+ * connection cache via reflection) so that \Maho\Db\Driver\Mysql\Driver sets ONLY_FULL_GROUP_BY.
  */
 beforeEach(function () {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');

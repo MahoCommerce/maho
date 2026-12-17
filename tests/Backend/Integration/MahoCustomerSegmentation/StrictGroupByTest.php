@@ -40,7 +40,7 @@ uses(Tests\MahoBackendTestCase::class);
 
 /**
  * Adapter with strict GROUP BY active: a fresh connection on MySQL (so that
- * the driver baseline applies), the live singleton elsewhere.
+ * the driver sets the session settings), the live singleton elsewhere.
  */
 function segTimebasedStrictAdapter(): \Maho\Db\Adapter\AdapterInterface
 {

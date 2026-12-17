@@ -28,8 +28,7 @@ uses(Tests\MahoBackendTestCase::class);
  *    — bare DATE_FORMAT(period, ...) wrapped in MAX() for year/month boundary
  *    selects that group by product_id only (guarded by !isTotals()).
  *
- * Enable developer mode FIRST (before any lazily-opened connection), so that
- * \Maho\Db\Driver\Mysql\Driver on MySQL/MariaDB applies ONLY_FULL_GROUP_BY. On PostgreSQL
+ * On MySQL, \Maho\Db\Driver\Mysql\Driver applies ONLY_FULL_GROUP_BY on each new connection. On PostgreSQL
  * strict GROUP BY is always enforced (flag irrelevant). On SQLite there is no
  * strict GROUP BY; tests are skipped.
  *
@@ -52,8 +51,7 @@ beforeEach(function () {
 
 /**
  * Adapter that is guaranteed to enforce strict GROUP BY.
- * On MySQL/MariaDB a fresh connection is opened after developer mode was
- * enabled, so \Maho\Db\Driver\Mysql\Driver applies ONLY_FULL_GROUP_BY.
+ * On MySQL a fresh connection gets ONLY_FULL_GROUP_BY from \Maho\Db\Driver\Mysql\Driver.
  * On PostgreSQL strict GROUP BY is always on, the live adapter is enough.
  */
 function salesGroupByStrictAdapter(): \Maho\Db\Adapter\AdapterInterface

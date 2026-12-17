@@ -13,10 +13,10 @@ use Doctrine\DBAL\Driver as DriverInterface;
 use Doctrine\DBAL\Driver\Middleware as MiddlewareInterface;
 
 /**
- * Applies the session baseline of Maho each time DBAL opens a PostgreSQL connection.
+ * Sets the session settings of Maho each time DBAL opens a PostgreSQL connection.
  *
  * DBAL closes a connection that the server dropped, and opens a new one on the next query.
- * Only a driver sees every open, so the baseline cannot live in the adapter.
+ * Only a driver sees every open, so the session settings cannot live in the adapter.
  */
 final class Middleware implements MiddlewareInterface
 {

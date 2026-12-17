@@ -150,8 +150,8 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Open the connection now. The session baseline is applied by
-     * \Maho\Db\Driver\Mysql\Driver each time DBAL opens one, including after a lost connection.
+     * Open the connection now. \Maho\Db\Driver\Mysql\Driver sets the session settings
+     * each time DBAL opens a connection, also after a lost connection.
      */
     #[\Override]
     protected function _initConnection(): void
