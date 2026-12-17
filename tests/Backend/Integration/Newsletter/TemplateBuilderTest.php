@@ -49,4 +49,18 @@ describe('A builder newsletter template', function () {
         expect($html)->toContain('href="mailto:')
             ->and($html)->not->toContain('newsletter/subscriber/unsubscribe');
     });
+
+    test('the live preview of a newsletter shows the newsletter footer', function () {
+        $store = Mage::app()->getDefaultStoreView();
+        $action = new Mage_Core_Controller_Front_Action(Mage::app()->getRequest(), new Mage_Core_Controller_Response_Http());
+
+        Mage::getModel('adminhtml/newsletter_template_preview')->render($action, [
+            'store_id' => (int) $store->getId(),
+            'data' => ['template_subject' => 'News', 'template_text' => '<p>News</p>'],
+        ]);
+        $html = (string) $action->getResponse()->getBody();
+
+        expect($html)->toContain('subscribed to the newsletter of')
+            ->and($html)->not->toContain('href="mailto:');
+    });
 });

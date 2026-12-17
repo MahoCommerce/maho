@@ -10,8 +10,9 @@ write the content: headings, text, buttons, images and columns. Maho adds the re
 
 - the layout that email clients need, such as Gmail, Apple Mail and Outlook,
 - the colors, the fonts, the button style and the corner radius of the storefront theme of the store,
-- a header above the content and a footer below it, which are two static blocks. By default, the header shows
-  the email logo, and the footer shows the store name, email address, phone number and hours.
+- a header above the content and a footer below it, which are static blocks. By default, the header shows the
+  email logo. The footer of a transactional email shows the store name, email address, phone number and
+  hours, and the footer of a newsletter shows the link to unsubscribe.
 
 So you do not write HTML or CSS, and each email matches the storefront of its store.
 
@@ -45,6 +46,8 @@ format of the default template.
 8. Select the template in the configuration of the email, for example under **System → Configuration → Sales
    Emails → Order → New Order Confirmation Template**.
 
+![The default New Order template, loaded in the page builder](images/email-builder-edit.webp)
+
 ## Preview an email
 
 In the fullscreen view, the **Preview** pane shows the email as the customer gets it, and it changes as you
@@ -63,6 +66,8 @@ The preview fills the variables with sample data:
 
 The payment method shows only its title. If the store view has no order, the order variables stay empty. The
 **Preview Template** window uses the same sample data.
+
+![The fullscreen view of the New Order template: the Blocks pane, the page builder and the Preview pane with a sample order](images/email-builder-preview.webp)
 
 ## What the page builder offers in an email
 
@@ -86,8 +91,12 @@ template starts in the **Email Builder** format, with a sample newsletter: a tit
 two columns. Replace the sample text with your own. The link to unsubscribe is in the **Newsletter Footer**
 block.
 
+![A new newsletter template that starts with the sample newsletter in the page builder](images/email-builder-newsletter.webp)
+
 **Convert to Email Builder** works as for a transactional email. When you queue a newsletter, the queue keeps
 the format of its template, and the **Preview** pane of the queue form shows the newsletter with sample data.
+
+![The fullscreen view of a newsletter, with the Preview pane that shows the header and the Newsletter Footer](images/email-builder-newsletter-preview.webp)
 
 An HTML newsletter opens in the rich text editor, as before. If the editor cannot keep a part of its HTML, the
 content stays in the source view, and a message names that part.
@@ -99,6 +108,10 @@ The header and the footer are static blocks under **CMS → Static Blocks**: **E
 `newsletter_footer`). Every email builder email of a store view shows the header above the content. Below the
 content, a transactional email shows the **Email Footer**, and a newsletter shows the **Newsletter Footer**.
 Edit them in the page builder like any other block.
+
+![The Email Header, Email Footer and Newsletter Footer blocks in the grid of static blocks](images/email-builder-blocks.webp)
+
+![The Email Footer block in the page builder](images/email-builder-footer.webp)
 
 - The **Email Header** block holds the variable `{{var logo_html}}`, which prints the email logo as a link to
   the store. The logo, its alt text, its width and its height come from **System → Configuration → Design →
@@ -123,6 +136,8 @@ Maho reads the colors and fonts from the storefront theme of each store view, in
 A change to the theme settings shows in the next email. Apple Mail and iOS Mail show the web fonts of the
 theme. Gmail and Outlook show the next font of the font list of the theme, or Arial.
 
+![The New Order email in the fashion and food themes, and in the food theme on a phone](images/email-builder-themes.webp)
+
 ## Change an email that you made before
 
 A template that you made before the email builder keeps the **HTML** format, so it looks as it did. To move it
@@ -131,5 +146,7 @@ to the email builder, do one of these steps:
 - Load the default template again in a new template.
 - Open the template and click **Convert to Email Builder**. The page builder keeps only the content that it can
   edit, and you lose the layout of the HTML. To go back, click **Reset** before you save.
+
+![The HTML template Share Wishlist in the source view, with the Convert to Email Builder button](images/email-builder-convert.webp)
 
 An email builder template does not change back to HTML.
