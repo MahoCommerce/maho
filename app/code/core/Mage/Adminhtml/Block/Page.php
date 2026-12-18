@@ -33,6 +33,15 @@ class Mage_Adminhtml_Block_Page extends Mage_Adminhtml_Block_Template
         return $this->getData('lang');
     }
 
+    public function getBackendFontSize(): ?string
+    {
+        $fontSize = Mage::getSingleton('admin/session')->getUser()?->getBackendFontSize();
+        if ($fontSize === null || !in_array($fontSize, Mage_Admin_Model_User::BACKEND_FONT_SIZES, true)) {
+            return null;
+        }
+        return $fontSize === 100 ? null : (string) $fontSize;
+    }
+
     /**
      * Add CSS class to page body tag
      */

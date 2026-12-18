@@ -238,4 +238,17 @@
         font-size: var(--maho-text-sm);
         color: var(--maho-ink)
     }
+
+    /* Backend font size preference (System > My Account); percentages keep the browser default as the base. */
+    :root[data-font-size="90"] {
+        font-size: 90%;
+    }
+
+    :root[data-font-size="110"] {
+        font-size: 110%;
+    }
+
+    :root[data-font-size="120"] {
+        font-size: 120%;
+    }
 }

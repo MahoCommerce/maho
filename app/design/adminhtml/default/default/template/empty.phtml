@@ -10,7 +10,7 @@
 /** @var Mage_Adminhtml_Block_Page $this */
 ?>
 <!DOCTYPE html>
-<html lang="<?= $this->getLang() ?>">
+<html lang="<?= $this->getLang() ?>"<?php if ($fontSize = $this->getBackendFontSize()): ?> data-font-size="<?= $this->escapeHtml($fontSize) ?>"<?php endif ?>>
 <head>
 <?php $this->getChild('head')->unsetChildren(); ?>
 <?= $this->getChildHtml('head') ?>
