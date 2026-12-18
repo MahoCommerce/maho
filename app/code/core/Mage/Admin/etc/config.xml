@@ -59,6 +59,7 @@ SPDX-License-Identifier: AFL-3.0
     <default>
         <system>
             <rate_limit>
+                <admin_login>10</admin_login>
                 <admin_reset_password>10</admin_reset_password>
             </rate_limit>
         </system>

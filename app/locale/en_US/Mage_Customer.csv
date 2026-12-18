@@ -276,7 +276,7 @@ Hidden: no form shows the field. Optional: the customer can leave it empty. Requ
 "Letters","Letters"
 "Letters and Numbers","Letters and Numbers"
 "Lifetime Sales","Lifetime Sales"
-"Limits the requests for a password reset email, on the storefront and on the API. The counter is in the database, so a cache flush does not reset it.","Limits the requests for a password reset email, on the storefront and on the API. The counter is in the database, so a cache flush does not reset it."
+"Limits the requests for a password reset email, on the storefront, on the API and on the admin forgot password page. The counter is in the database, so a cache flush does not reset it.","Limits the requests for a password reset email, on the storefront, on the API and on the admin forgot password page. The counter is in the database, so a cache flush does not reset it."
 "Lines Count","Lines Count"
 "Log In","Log In"
 "Login","Login"

@@ -650,11 +650,12 @@ class Mage_Customer_Service_Authentication
 
     /**
      * Save the request for a password reset email and refuse it when the email or the client is over the limit of
-     * admin/security/forgot_password_*. A refused request counts too.
+     * admin/security/forgot_password_*. A refused request counts too. The admin forgot password page counts its
+     * requests here too, so the store has one set of limits for both.
      *
      * @throws Mage_Core_Exception_TooManyRequests
      */
-    private function countPasswordResetRequest(#[\SensitiveParameter] string $email): void
+    public function countPasswordResetRequest(#[\SensitiveParameter] string $email): void
     {
         $helper = Mage::helper('customer');
         if ($helper->getCustomerForgotPasswordFlowSecure() === Mage_Customer_Model_Config_Forgotpassword::FLOW_DISABLED) {

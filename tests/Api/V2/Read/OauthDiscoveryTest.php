@@ -85,7 +85,7 @@ describe('OAuth discovery documents', function (): void {
         $json = apiGet('/.well-known/oauth-authorization-server')['json'];
 
         $adminPath = (string) parse_url(
-            Mage::helper('adminhtml')->getUrl('adminhtml/apiplatform_oauth/authorize', ['_nosecret' => true]),
+            Mage::helper('adminhtml')->getUrl('adminhtml/apiplatform_oauth/index', ['_nosecret' => true]),
             PHP_URL_PATH,
         );
 

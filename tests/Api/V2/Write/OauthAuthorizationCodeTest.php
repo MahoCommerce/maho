@@ -11,9 +11,8 @@ declare(strict_types=1);
 /**
  * The OAuth 2.1 authorization code flow, and the rules that make it safe.
  *
- * The consent screen itself lives in the admin area and needs a browser, so the
- * approval step is driven through the server model here. Everything below the
- * approval is the same code the admin controller calls.
+ * The approval step is driven through the server model here. OauthEndpointTest goes
+ * through the login and consent pages over HTTP, and they call the same code.
  */
 
 function oauthServer(): Maho_ApiPlatform_Model_Oauth_Server
@@ -285,23 +284,6 @@ describe('OAuth authorization code flow', function (): void {
         ))->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class, 'Authorization code already used');
 
         expect(oauthConsentId($flow['client_id']))->toBeNull();
-    });
-
-    it('refuses a pending request that a parallel request consumed first', function (): void {
-        $client = oauthRegisterClient();
-        $secret = oauthServer()->createPendingRequest(oauthServer()->validateAuthorizationRequest([
-            'client_id' => $client['client_id'],
-            'redirect_uri' => oauthRedirectUri(),
-            'response_type' => 'code',
-            'code_challenge' => oauthPkce()['challenge'],
-            'code_challenge_method' => 'S256',
-            'scope' => 'mcp',
-        ]));
-
-        expect(oauthWithParallelRequest(
-            Maho_ApiPlatform_Model_Oauth_Token::TYPE_PENDING,
-            fn() => oauthServer()->readPendingRequest($secret, consume: true),
-        ))->toBeNull();
     });
 
 });

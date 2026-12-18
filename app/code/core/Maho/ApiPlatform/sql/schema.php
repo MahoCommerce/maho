@@ -171,7 +171,6 @@ return function (SchemaEditor $schema): void {
             ->addColumn(Schema::column('entity_id', Types::INTEGER, unsigned: true, autoincrement: true))
             ->addColumn(Schema::column('parent_id', Types::INTEGER, unsigned: true, notNull: false, comment: 'Consent row for a code/refresh; previous token in a rotation chain'))
             ->addColumn(Schema::column('client_id', Types::STRING, length: 64))
-            // Null while a request waits for approval: nobody has consented yet.
             ->addColumn(Schema::column('admin_id', Types::INTEGER, unsigned: true, notNull: false))
             ->addColumn(Schema::column('type', Types::STRING, length: 16, comment: 'pending, code, refresh or consent'))
             ->addColumn(Schema::column('token_hash', Types::STRING, length: 64, notNull: false, comment: 'SHA-256 of the code or refresh token; null for consent rows'))

@@ -5,7 +5,7 @@
  * @package Maho_ApiPlatform
  */
 
-/** @var Maho_ApiPlatform_Block_Adminhtml_Apiplatform_Oauth_Consent $this */
+/** @var Maho_ApiPlatform_Block_Oauth_Consent $this */
 
 $errorMessage = $this->getErrorMessage();
 ?>
@@ -62,7 +62,7 @@ $errorMessage = $this->getErrorMessage();
                         <?php endforeach ?>
                     </ul>
 
-                    <form action="<?= $this->escapeUrl($this->getFormActionUrl()) ?>" method="post">
+                    <form action="<?= $this->escapeHtml($this->getFormActionUrl()) ?>" method="post">
                         <input name="form_key" type="hidden" value="<?= $this->getFormKey() ?>">
                         <div class="login-actions">
                             <button type="submit" name="decision" value="approve" class="d-btn d-btn-accent d-btn-block"><?= $this->escapeHtml($this->__('Approve')) ?></button>
