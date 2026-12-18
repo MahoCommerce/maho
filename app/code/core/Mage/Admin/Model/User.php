@@ -52,6 +52,9 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     public const int AUTH_ERR_ACCESS_DENIED = 2;
     public const int AUTH_ERR_2FA_INVALID = 3;
 
+    /** @var list<int> */
+    public const array BACKEND_FONT_SIZES = [90, 100, 110, 120];
+
     /**
      * Model event prefix
      */
@@ -654,6 +657,11 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
             $errors->append(Mage::helper('adminhtml')->__('Please enter a valid email.'));
         }
 
+        $backendFontSize = $this->getBackendFontSize();
+        if ($backendFontSize !== null && !in_array($backendFontSize, self::BACKEND_FONT_SIZES, true)) {
+            $errors['backend_font_size'] = Mage::helper('adminhtml')->__('Choose a valid backend font size.');
+        }
+
         if ($this->hasNewPassword()) {
             $password = $this->getNewPassword();
         } elseif ($this->hasPassword()) {
@@ -880,6 +888,17 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     public function setAclVersion(?int $value): static
     {
         return $this->setData('acl_version', $value);
+    }
+
+    public function getBackendFontSize(): ?int
+    {
+        $value = $this->getData('backend_font_size');
+        return $value === null || $value === '' ? null : (int) $value;
+    }
+
+    public function setBackendFontSize(?int $value): static
+    {
+        return $this->setData('backend_font_size', $value);
     }
 
     public function getCreated(): ?string

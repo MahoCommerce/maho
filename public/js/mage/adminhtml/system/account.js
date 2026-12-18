@@ -15,6 +15,20 @@ class MahoAdminhtmlSystemAccountController
     bindEventListeners() {
         document.getElementById('register-passkey-btn')?.addEventListener('click', this.startRegistration.bind(this));
         document.getElementById('remove-passkey-btn')?.addEventListener('click', this.removePasskey.bind(this));
+        document.getElementById('backend_font_size')?.addEventListener('input', this.previewFontSize.bind(this));
+    }
+
+    previewFontSize(event) {
+        const value = event.target.value;
+        if (!value || value === '100') {
+            delete document.documentElement.dataset.fontSize;
+        } else {
+            document.documentElement.dataset.fontSize = value;
+        }
+        const output = document.getElementById('backend_font_size_value');
+        if (output) {
+            output.textContent = value + '%';
+        }
     }
 
     submitForm() {

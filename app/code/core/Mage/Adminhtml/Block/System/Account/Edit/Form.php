@@ -19,6 +19,7 @@ class Mage_Adminhtml_Block_System_Account_Edit_Form extends Mage_Adminhtml_Block
         $user = Mage::getModel('admin/user')
             ->load($userId);
         $user->unsetData('password');
+        $backendFontSize = $user->getBackendFontSize() ?? 100;
 
         $form = new \Maho\Data\Form();
 
@@ -67,6 +68,18 @@ class Mage_Adminhtml_Block_System_Account_Edit_Form extends Mage_Adminhtml_Block
             'class' => 'input-select',
             'options' => $locales,
             'required' => false,
+        ]);
+
+        $fieldset->addField('backend_font_size', 'range', [
+            'name' => 'backend_font_size',
+            'label' => Mage::helper('adminhtml')->__('Backend Font Size'),
+            'class' => 'd-range d-range-primary',
+            'min' => 90,
+            'max' => 120,
+            'step' => 10,
+            'required' => false,
+            'note' => Mage::helper('adminhtml')->__('Changes the text size of the admin interface for your account.'),
+            'after_element_html' => ' <output id="backend_font_size_value">' . $backendFontSize . '%</output>',
         ]);
 
         $fieldset->addField('current_password', 'obscure', [
@@ -166,6 +179,7 @@ class Mage_Adminhtml_Block_System_Account_Edit_Form extends Mage_Adminhtml_Block
         }
 
         $form->setValues($user->getData());
+        $form->addValues(['backend_font_size' => $backendFontSize]);
         $form->setAction($this->getUrl('*/system_account/save'));
         $form->setMethod('post');
         $form->setUseContainer(true);
