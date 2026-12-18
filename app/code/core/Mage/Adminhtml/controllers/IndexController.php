@@ -212,6 +212,8 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
                 foreach ($e->getErrors() as $error) {
                     $this->_getSession()->addError($error['message']);
                 }
+            } catch (Mage_Core_Exception_TooManyRequests $e) {
+                $this->_getSession()->addError($e->getMessage());
             }
         }
         $this->loadLayout();

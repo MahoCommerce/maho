@@ -116,8 +116,10 @@ class Mage_Admin_Service_User
     /**
      * Give the admin user with the email $email a new reset password token, and send the reset password email.
      * An email that no admin user has is not an error, so a client cannot learn which emails exist.
+     * Each request counts in the limits of admin/security/forgot_password_*, also for an email that no admin user has.
      *
      * @throws Mage_Core_Exception_Input when $email is empty or is not an email address
+     * @throws Mage_Core_Exception_TooManyRequests when the client or the email is over its limit
      */
     public function requestPasswordReset(#[\SensitiveParameter]
         string $email): void
@@ -130,6 +132,9 @@ class Mage_Admin_Service_User
             throw new Mage_Core_Exception_Input()
                 ->addError('email', Mage::helper('adminhtml')->__('Invalid email address.'));
         }
+        /** @var Mage_Customer_Service_Authentication $authentication */
+        $authentication = Mage::getService('customer/authentication');
+        $authentication->countPasswordResetRequest($email);
         /** @var User $user */
         $user = Mage::getResourceModel('admin/user_collection')
             ->addFieldToFilter('email', $email)

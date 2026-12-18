@@ -402,22 +402,31 @@ describe('OAuth machine endpoints', function (): void {
         }
     });
 
-    it('limits the requests of the login page', function (): void {
+    it('shares the limit of rejected passwords with the admin login', function (): void {
         $config = Mage::getModel('core/config');
-        $config->saveConfig('system/rate_limit/oauth_login', '1', 'default', 0);
+        $config->saveConfig(Mage_Admin_Model_Session::XML_PATH_LOGIN_RATE_LIMIT, '1', 'default', 0);
         Mage::app()->getCache()->cleanType('config');
+        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
         try {
             $request = oauthPageRequestPath();
             $jar = [];
 
             $login = oauthPageRequest($request['path'], $jar);
-            $fields = ['form_key' => oauthFormKey($login['raw']), 'login' => ['username' => 'nobody', 'password' => 'x']];
-            oauthPageRequest('/api/oauth/authorize/prelogin', $jar, $fields);
-            $second = oauthPageRequest('/api/oauth/authorize/prelogin', $jar, $fields);
+            $refused = oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($login['raw']),
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => 'not-the-password-1'],
+            ]);
+            expect($refused['status'])->toBe(401);
 
-            expect($second['status'])->toBe(429);
+            $limited = oauthPageRequest($request['path'], $jar, [
+                'form_key' => oauthFormKey($refused['raw']),
+                'login' => ['username' => OAUTH_PAGE_USER, 'password' => OAUTH_PAGE_PASSWORD],
+            ]);
+            expect($limited['status'])->toBe(429);
+            expect($limited['headers'])->not->toHaveKey('location');
         } finally {
-            $config->deleteConfig('system/rate_limit/oauth_login', 'default', 0);
+            deleteBrowserAdmin(OAUTH_PAGE_USER);
+            $config->deleteConfig(Mage_Admin_Model_Session::XML_PATH_LOGIN_RATE_LIMIT, 'default', 0);
             Mage::app()->getCache()->cleanType('config');
         }
     });

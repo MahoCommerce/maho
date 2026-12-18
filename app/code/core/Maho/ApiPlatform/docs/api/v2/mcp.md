@@ -91,7 +91,7 @@ The details a client implementer needs:
 - **Resource indicators (RFC 8707):** a token is bound to the resource the client asks for. Without a `resource` parameter it is bound to `/api/mcp`, so the rest of the v2 API refuses it.
 - **Refresh tokens rotate.** A refresh token or a code that is used twice is treated as leaked, and the whole grant is revoked.
 
-The authorize, token and registration endpoints are rate limited. The login page has its own limit, under **System → Configuration → Advanced → System → Rate limit**: **OAuth application login**.
+The authorize, token and registration endpoints are rate limited. A rejected password on the login page counts in the same limit as the admin login: **Admin login**, under **System → Configuration → Advanced → System → Rate limit**.
 
 ## Connecting with a bearer token
 

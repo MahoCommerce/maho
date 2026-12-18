@@ -37,12 +37,9 @@ class OAuthController
     private const int TOKEN_MAX_ATTEMPTS = 60;
     private const int TOKEN_WINDOW = 60;
 
-    /** Each request to the authorization endpoint counts, from any caller. */
+    /** Each request to the authorization endpoint and to its prelogin and passkey steps counts, from any caller. */
     private const int AUTHORIZE_MAX_ATTEMPTS = 30;
     private const int AUTHORIZE_WINDOW = 300;
-
-    public const string XML_PATH_LOGIN_RATE_LIMIT = 'system/rate_limit/oauth_login';
-    private const int LOGIN_WINDOW = 900;
 
     private const string DECISION_APPROVE = 'approve';
     private const string DECISION_DENY = 'deny';
@@ -126,8 +123,7 @@ class OAuthController
             return $this->notFound();
         }
 
-        // The answer tells if a password is correct, so each request counts.
-        if (!$this->loginLimiter()->attempt()) {
+        if (!$this->withinRateLimit('oauth_authorize', self::AUTHORIZE_MAX_ATTEMPTS, self::AUTHORIZE_WINDOW)) {
             return $this->loginError((string) Mage::helper('core')->__('Too many requests. Please try again later.'), 429);
         }
 
@@ -160,7 +156,7 @@ class OAuthController
             return $this->notFound();
         }
 
-        if (!$this->loginLimiter()->attempt()) {
+        if (!$this->withinRateLimit('oauth_authorize', self::AUTHORIZE_MAX_ATTEMPTS, self::AUTHORIZE_WINDOW)) {
             return $this->loginError((string) Mage::helper('core')->__('Too many requests. Please try again later.'), 429);
         }
 
@@ -276,8 +272,10 @@ class OAuthController
      */
     private function logIn(Request $request, array $validated): Response
     {
-        $limiter = $this->loginLimiter();
-        if ($limiter->tooManyAttempts()) {
+        $session = $this->adminSession();
+
+        // login() refuses the login over the limit too, but it gives no message without a Maho request.
+        if ($session->getLoginRateLimiter()->tooManyAttempts()) {
             return $this->loginPage($request, $validated, (string) Mage::helper('core')->__('Too many requests. Please try again later.'), 429);
         }
 
@@ -286,12 +284,10 @@ class OAuthController
         // The request has no action name, so a posted `action` field sets it. The value `prelogin` skips the captcha check.
         Mage::app()->getRequest()->setActionName('login');
 
-        $session = $this->adminSession();
         $session->login($login['username'], $login['password'], null, $login['twofa_verification_code']);
         Mage::getSingleton('core/session')->renewFormKey();
 
         if (!$session->isLoggedIn()) {
-            $limiter->hit();
             return $this->loginPage(
                 $request,
                 $validated,
@@ -467,14 +463,6 @@ class OAuthController
         ];
     }
 
-    /**
-     * Counts only a failed login, and each prelogin and passkey request.
-     */
-    private function loginLimiter(): \Maho\Security\RateLimiter
-    {
-        return $this->limiter('oauth_login', (int) Mage::getStoreConfig(self::XML_PATH_LOGIN_RATE_LIMIT), self::LOGIN_WINDOW);
-    }
-
     private function loginError(string $message, int $status): JsonResponse
     {
         return new JsonResponse(['error' => true, 'message' => $message], $status, ['Cache-Control' => 'no-store']);
@@ -521,12 +509,7 @@ class OAuthController
 
     private function withinRateLimit(string $namespace, int $maxAttempts, int $window): bool
     {
-        return $this->limiter($namespace, $maxAttempts, $window)->attempt();
-    }
-
-    private function limiter(string $namespace, int $maxAttempts, int $window): \Maho\Security\RateLimiter
-    {
-        return Mage::helper('core')->rateLimiter($namespace, $maxAttempts, $window);
+        return Mage::helper('core')->rateLimiter($namespace, $maxAttempts, $window)->attempt();
     }
 
     /**
