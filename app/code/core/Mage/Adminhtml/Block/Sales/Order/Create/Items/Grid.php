@@ -81,6 +81,39 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     }
 
     /**
+     * Return the price of $item before its custom price, in the currency of the quote.
+     * Return null when the item has no custom price, or when the custom price is equal to this price.
+     */
+    public function getPriceBeforeCustomPrice(Mage_Sales_Model_Quote_Item $item, bool $inclTax): ?float
+    {
+        if (!$this->usedCustomPriceForItem($item) || $item->getBaseOriginalPrice() === null) {
+            return null;
+        }
+        $price = (float) $item->getOriginalPrice();
+        if (abs($price - $this->getOriginalEditablePrice($item)) < 0.005) {
+            return null;
+        }
+
+        $store = $item->getStore();
+        $taxHelper = Mage::helper('tax');
+        $calculator = Mage::getSingleton('tax/calculation');
+        $rate = (float) $item->getTaxPercent();
+        if (!$taxHelper->priceIncludesTax($store)) {
+            return $inclTax ? $price + $calculator->calcTaxAmount($price, $rate) : $price;
+        }
+
+        if (!$taxHelper->isCrossBorderTradeEnabled($store)) {
+            // The catalog price holds the tax of the store origin, as in the tax subtotal collector
+            $storeRate = $calculator->getStoreRateForItem($item, $store);
+            if ($storeRate != $rate) {
+                $price -= $calculator->calcTaxAmount($price, $storeRate, true, false);
+                $price = $calculator->round($price + $calculator->calcTaxAmount($price, $rate, false, false));
+            }
+        }
+        return $inclTax ? $price : $price - $calculator->calcTaxAmount($price, $rate, true);
+    }
+
+    /**
      * Returns the item's original price
      *
      * @return double
