@@ -113,7 +113,7 @@
             <span class="label"><?= $this->__('Excl. Tax') ?>:</span>
         <?php endif ?>
         <?php if (($_priceBefore = $this->getPriceBeforeCustomPrice($_item, false)) !== null): ?>
-            <del><?= $this->formatPrice($_priceBefore) ?></del>
+            <del class="price-before-custom"><?= $this->formatPrice($_priceBefore) ?></del>
         <?php elseif (Mage::helper('weee')->typeOfDisplay($_item, [0, 1, 4], 'sales')): ?>
             <?= $this->formatPrice($_item->getCalculationPrice() + $_item->getWeeeTaxAppliedAmount() + $_item->getWeeeTaxDisposition()) ?>
         <?php else: ?>
@@ -155,7 +155,7 @@
         <?php endif ?>
         <?php $_incl = $this->helper('checkout')->getPriceInclTax($_item); ?>
             <?php if (($_priceBefore = $this->getPriceBeforeCustomPrice($_item, true)) !== null): ?>
-                <del><?= $this->formatPrice($_priceBefore) ?></del>
+                <del class="price-before-custom"><?= $this->formatPrice($_priceBefore) ?></del>
             <?php elseif (Mage::helper('weee')->typeOfDisplay($_item, [0, 1, 4], 'sales')): ?>
                 <?= $this->formatPrice($_incl + Mage::helper('weee')->getWeeeTaxInclTax($_item)) ?>
             <?php else: ?>
