@@ -114,16 +114,17 @@ To use your own header or footer, do these steps:
 
 1. Go to **CMS → Static Blocks**, and add a block. Edit it in the page builder like any other block.
 2. Go to **System → Configuration → Design → Transactional Emails**.
-3. Select your block in **Email Header**, **Email Footer** or **Newsletter Footer**.
+3. Type the identifier of your block in **Email Header**, **Email Footer** or **Newsletter Footer**. While you
+   type, the field shows the blocks that match. If no block has the identifier, Maho does not save it.
 4. Click **Save Config**.
 
 ![The Email Header, Email Footer and Newsletter Footer fields of the configuration](images/email-builder-config.webp)
 
 ![A footer block in the page builder](images/email-builder-footer.webp)
 
-- To give a store view its own header or footer, change the scope to that store view, and select another block.
-- To remove the header or the footer, select a block with no content.
-- If the selected block is not active, the email shows the default.
+- To give a store view its own header or footer, change the scope to that store view, and type the identifier of another block.
+- To remove the header or the footer, use a block with no content.
+- If the block is not active, the email shows the default.
 - The footer shows its text smaller, in the footer colors of the theme.
 - A newsletter footer of your own needs a link to unsubscribe. Set the URL of the link to
   `{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}`.

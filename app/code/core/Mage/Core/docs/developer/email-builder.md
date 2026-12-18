@@ -32,7 +32,8 @@ The frame has two parts:
 `Mage_Core_Model_Email_Template_Abstract::getBuilderFrameText()` gets the content of a part for the current
 store, in this order:
 
-1. The active CMS block that the config path `design/email/builder_<part>_block` selects. The fields are under
+1. The active CMS block whose identifier is in the config path `design/email/builder_<part>_block`. The backend
+   model `adminhtml/system_config_backend_cms_block` refuses an identifier that no block has. The fields are under
    **System → Configuration → Design → Transactional Emails**, with a store view scope.
 2. The file `template/email/builder/<part>.html` of the locale of the store, for example
    `app/locale/en_US/template/email/builder/footer.html`. A locale package translates these files, and a module

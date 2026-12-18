@@ -37,11 +37,32 @@ class Text extends AbstractElement
     }
 
     /**
+     * Suggest the values of the element while the user types, with a datalist. The user can still type another value.
+     */
+    #[\Override]
+    public function getElementHtml(): ?string
+    {
+        $options = '';
+        foreach ($this->getValues() ?? [] as $option) {
+            if (!is_array($option) || (string) ($option['value'] ?? '') === '') {
+                continue;
+            }
+            $options .= '<option value="' . $this->_escape($option['value']) . '" label="' . $this->_escape($option['label'] ?? '') . '"></option>';
+        }
+        if ($options === '') {
+            return parent::getElementHtml();
+        }
+        $this->setData('list', $this->getHtmlId() . '_list');
+        $this->setData('autocomplete', 'off');
+        return parent::getElementHtml() . '<datalist id="' . $this->getHtmlId() . '_list">' . $options . '</datalist>' . "\n";
+    }
+
+    /**
      * @return list<string>
      */
     #[\Override]
     public function getHtmlAttributes(): array
     {
-        return ['type', 'title', 'class', 'style', 'onclick', 'onchange', 'onkeyup', 'disabled', 'readonly', 'maxlength', 'tabindex', 'placeholder'];
+        return ['type', 'title', 'class', 'style', 'onclick', 'onchange', 'onkeyup', 'disabled', 'readonly', 'maxlength', 'tabindex', 'placeholder', 'list', 'autocomplete'];
     }
 }
