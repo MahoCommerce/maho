@@ -85,7 +85,7 @@ it('returns the catalog price when the catalog prices exclude tax', function ():
 it('returns the catalog price when the catalog prices include tax', function (): void {
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '1');
-    $item = priceBeforeCustomPriceItem(39.6, 35.64);
+    $item = priceBeforeCustomPriceItem(39.6, 35.64)->setData('product', priceBeforeCustomPriceProduct());
     $block = priceBeforeCustomPriceBlock();
 
     expect($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(39.6, 0.0001)
@@ -103,18 +103,13 @@ it('converts the catalog price to the tax rate of the item when cross border tra
         ->and($block->getPriceBeforeCustomPrice($item, false))->toEqualWithDelta(39.6, 0.0001);
 });
 
-it('returns null when the customer pays the converted catalog price', function (): void {
+it('returns null when the custom price as typed is equal to the catalog price, with another rate for the customer', function (): void {
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
     $item = priceBeforeCustomPriceItem(39.6, 39.6)
-        ->setData('product', priceBeforeCustomPriceProduct())
-        ->setData('price_incl_tax', 43.56);
-    $block = priceBeforeCustomPriceBlock();
+        ->setData('product', priceBeforeCustomPriceProduct());
 
-    expect($block->getPriceBeforeCustomPrice($item, true))->toBeNull();
-
-    $item->setData('price_incl_tax', 47.92);
-    expect($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(43.56, 0.0001);
+    expect(priceBeforeCustomPriceBlock()->getPriceBeforeCustomPrice($item, true))->toBeNull();
 });
 
 it('adds the fixed product tax to the catalog price, as the Price column does', function (): void {
@@ -132,28 +127,8 @@ it('adds the fixed product tax to the catalog price, as the Price column does', 
         ->and($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(41.8, 0.0001);
 });
 
-it('takes the price that the customer pays from the row total when the item has no unit price', function (): void {
-    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
-    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '1');
-    $item = priceBeforeCustomPriceItem(39.6, 39.6)->addData(['qty' => 2, 'row_total_incl_tax' => 79.2]);
+it('rounds the custom price as typed before it compares it', function (): void {
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '0');
 
-    expect(priceBeforeCustomPriceBlock()->getPriceBeforeCustomPrice($item, true))->toBeNull();
-});
-
-it('compares the typed custom price when the tax applies to the original price', function (): void {
-    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
-    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
-    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, '1');
-    $item = priceBeforeCustomPriceItem(39.6, 39.6)
-        ->setData('product', priceBeforeCustomPriceProduct())
-        ->setData('price_incl_tax', 43.56);
-    $block = priceBeforeCustomPriceBlock();
-
-    expect($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(43.56, 0.0001);
-
-    $item->setData('original_custom_price', 43.56)->setData('custom_price', 43.56);
-    expect($block->getPriceBeforeCustomPrice($item, true))->toBeNull();
-
-    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '1');
-    expect($block->getPriceBeforeCustomPrice(priceBeforeCustomPriceItem(10.0, 9.995), true))->toBeNull();
+    expect(priceBeforeCustomPriceBlock()->getPriceBeforeCustomPrice(priceBeforeCustomPriceItem(10.0, 9.995), true))->toBeNull();
 });

@@ -87,43 +87,31 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      */
     public function getPriceBeforeCustomPrice(Mage_Sales_Model_Quote_Item $item, bool $inclTax): ?float
     {
-        if (!$this->usedCustomPriceForItem($item) || $item->getBaseOriginalPrice() === null) {
+        // The catalog price and the typed custom price have the same tax basis
+        $store = $this->getStore();
+        $price = $store->roundPrice((float) $item->getOriginalPrice());
+        if (!$this->usedCustomPriceForItem($item)
+            || $item->getBaseOriginalPrice() === null
+            || $price === $store->roundPrice($this->getOriginalEditablePrice($item))
+        ) {
             return null;
         }
 
-        $store = $item->getStore();
-        $taxHelper = Mage::helper('tax');
-        $calculator = Mage::getSingleton('tax/calculation');
-        $rate = (float) $item->getTaxPercent();
-        $priceIncludesTax = $taxHelper->priceIncludesTax($store);
-
-        $price = (float) $item->getOriginalPrice();
-        if ($priceIncludesTax) {
-            // The catalog price holds the tax of the store origin: get the price that the customer sees
+        if (Mage::helper('tax')->priceIncludesTax($store)) {
             $address = $this->getQuoteAddress();
             $quote = $address->getQuote();
-            $price = $taxHelper->getPrice(
+            $price = Mage::helper('tax')->getPrice(
                 $item->getProduct(),
                 $price,
-                true,
+                $inclTax,
                 $address,
                 $quote->getBillingAddress(),
                 $quote->getCustomerTaxClassId(),
                 $store,
             );
-        }
-        // When the tax applies to the original price, the customer pays the custom price as typed
-        $pricePaid = $priceIncludesTax && $taxHelper->applyTaxOnCustomPrice($store)
-            ? (float) Mage::helper('checkout')->getPriceInclTax($item)
-            : $calculator->round($this->getOriginalEditablePrice($item));
-        if (abs($price - $pricePaid) < 0.005) {
-            return null;
-        }
-
-        if ($priceIncludesTax) {
-            $price = $inclTax ? $price : $price - $calculator->calcTaxAmount($price, $rate, true);
-        } else {
-            $price = $inclTax ? $price + $calculator->calcTaxAmount($price, $rate) : $price;
+        } elseif ($inclTax) {
+            // getPrice() adds no tax when the catalog shows prices excl. tax
+            $price += Mage::getSingleton('tax/calculation')->calcTaxAmount($price, (float) $item->getTaxPercent());
         }
 
         $weeeHelper = Mage::helper('weee');
