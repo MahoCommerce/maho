@@ -122,3 +122,11 @@ it('adds the fixed product tax to the catalog price, as the Price column does', 
     expect($block->getPriceBeforeCustomPrice($item, false))->toEqualWithDelta(38.0, 0.0001)
         ->and($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(41.8, 0.0001);
 });
+
+it('takes the price that the customer pays from the row total when the item has no unit price', function (): void {
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '1');
+    $item = priceBeforeCustomPriceItem(39.6, 39.6)->addData(['qty' => 2, 'row_total_incl_tax' => 79.2]);
+
+    expect(priceBeforeCustomPriceBlock()->getPriceBeforeCustomPrice($item, true))->toBeNull();
+});
