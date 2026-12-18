@@ -7,7 +7,7 @@
  * @package default_default
  */
 
-/** @var Mage_Adminhtml_Block_Template $this */
+/** @var Mage_Adminhtml_Block_Template|Maho_ApiPlatform_Block_Oauth_Login $this */
 ?>
 <!DOCTYPE html>
 <html lang="<?= substr(Mage::app()->getLocale()->getLocaleCode(), 0, 2) ?>">
@@ -25,10 +25,11 @@
 <body id="page-login" class="login-page">
     <main class="login-box">
         <div class="login-card">
-            <form method="post" action="<?= $this->getUrl('adminhtml') ?>" id="loginForm" class="login-form d-card-body">
+            <form method="post" action="<?= $this->escapeHtml((string) ($this->getData('form_action_url') ?? $this->getUrl('adminhtml'))) ?>" id="loginForm" class="login-form d-card-body">
                 <input name="form_key" type="hidden" value="<?= $this->getFormKey() ?>">
                 <img src="<?= $this->getSkinUrl('images/logo.svg') ?>" alt="Maho" width="170" height="46" class="login-logo">
                 <h1 class="login-title"><?= Mage::helper('adminhtml')->__('Log in to Admin Panel') ?></h1>
+                <?= $this->getChildHtml('form.lead') ?>
                 <div id="messages"><?= $this->getMessagesBlock()->toHtml() ?></div>
                 <div id="step1" class="login-actions gap-5">
                     <div class="login-field">
@@ -47,7 +48,12 @@
                             <?= $this->__('Login with Passkey') ?>
                         </button>
                     </div>
-                    <a class="login-link" href="<?= Mage::helper('adminhtml')->getUrl('adminhtml/index/forgotpassword', ['_nosecret' => true]) ?>"><?= Mage::helper('adminhtml')->__('Forgot your password?') ?></a>
+                    <?php $bottomLink = $this->getChildHtml('form.bottom'); ?>
+                    <?php if ($bottomLink !== ''): ?>
+                        <?= $bottomLink ?>
+                    <?php else: ?>
+                        <a class="login-link" href="<?= Mage::helper('adminhtml')->getUrl('adminhtml/index/forgotpassword', ['_nosecret' => true]) ?>"><?= Mage::helper('adminhtml')->__('Forgot your password?') ?></a>
+                    <?php endif ?>
                 </div>
                 <div id="step2" class="login-actions gap-5 no-display">
                     <div class="login-field">
@@ -95,7 +101,7 @@
             });
 
             async function mahoFetch(url, options) {
-                const ajaxUrl = new URL(url);
+                const ajaxUrl = new URL(url, window.location.href);
                 ajaxUrl.searchParams.set('isAjax', true);
 
                 const response = await fetch(ajaxUrl, options);
@@ -123,7 +129,7 @@
                     document.getElementById('twofa_verification_code').disabled = true;
                 } else if (step === 2) {
                     try {
-                        const result = await mahoFetch("<?= $this->getUrl('adminhtml/index/prelogin') ?>", {
+                        const result = await mahoFetch(<?= $this->jsEscape($this->getData('prelogin_url') ?? $this->getUrl('adminhtml/index/prelogin')) ?>, {
                             method: 'POST',
                             body: new FormData(formEl),
                         });
@@ -144,7 +150,7 @@
 
             async function startPasskeyAuthentication() {
                 try {
-                    const result = await mahoFetch("<?= $this->getUrl('adminhtml/index/passkeyloginstart') ?>", {
+                    const result = await mahoFetch(<?= $this->jsEscape($this->getData('passkey_url') ?? $this->getUrl('adminhtml/index/passkeyloginstart')) ?>, {
                         method: 'POST',
                         body: new FormData(formEl),
                     });

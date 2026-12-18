@@ -37,14 +37,7 @@ SPDX-License-Identifier: AFL-3.0
         </reference>
     </adminhtml_apiplatform_user_edit>
 
-    <!-- OAuth: consent screen and connected applications -->
-    <!-- A standalone page like the login, because it often opens in the browser of a phone -->
-    <adminhtml_apiplatform_oauth_authorize>
-        <block type="core/text_list" name="root" output="toHtml">
-            <block type="apiplatform/adminhtml_apiplatform_oauth_consent" name="apiplatform.oauth.consent"/>
-        </block>
-    </adminhtml_apiplatform_oauth_authorize>
-
+    <!-- OAuth: connected applications -->
     <adminhtml_apiplatform_oauth_index>
         <reference name="content">
             <block type="apiplatform/adminhtml_apiplatform_oauth" name="apiplatform.oauth"/>

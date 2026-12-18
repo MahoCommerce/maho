@@ -85,7 +85,7 @@ describe('The allowed redirect hosts', function (): void {
         $client = Mage::getModel('apiplatform/oauth_client');
         $client->setData('is_trusted', 0);
 
-        $block = new Maho_ApiPlatform_Block_Adminhtml_Apiplatform_Oauth_Consent();
+        $block = new Maho_ApiPlatform_Block_Oauth_Consent();
         $block->setAuthorizationRequest([
             'client' => $client,
             'redirect_uri' => 'https://claude.ai/api/mcp/auth_callback',

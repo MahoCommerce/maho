@@ -235,6 +235,7 @@
 "Leave empty for default (15 minutes).","Leave empty for default (15 minutes)."
 "Let customers enable TOTP-based two-factor authentication on their account.","Let customers enable TOTP-based two-factor authentication on their account."
 "Lifetime Sales","Lifetime Sales"
+"Limits the requests for a password reset email, on the storefront and on the admin forgot password page. The counter is in the database, so a cache flush does not reset it.","Limits the requests for a password reset email, on the storefront and on the admin forgot password page. The counter is in the database, so a cache flush does not reset it."
 "Log In","Log In"
 "Login","Login"
 "Login and password are required.","Login and password are required."

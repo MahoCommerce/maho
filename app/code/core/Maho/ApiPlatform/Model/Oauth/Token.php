@@ -12,7 +12,6 @@ declare(strict_types=1);
 
 class Maho_ApiPlatform_Model_Oauth_Token extends Mage_Core_Model_Abstract
 {
-    public const TYPE_PENDING = 'pending';
     public const TYPE_CODE = 'code';
     public const TYPE_REFRESH = 'refresh';
     public const TYPE_CONSENT = 'consent';
