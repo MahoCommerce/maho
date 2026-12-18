@@ -569,6 +569,19 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     }
 
     /**
+     * Tell if a page of the admin, or a page that takes admin passwords, must use HTTPS.
+     * isAdminUrlSecure() reads only the setting. This method also needs a base URL that starts with https.
+     */
+    public function isAdminHttpsRequired(): bool
+    {
+        $config = Mage::getConfig();
+
+        return str_starts_with((string) $config->getNode('default/web/unsecure/base_url'), 'https')
+            || Mage::getStoreConfigFlag(self::XML_PATH_SECURE_IN_ADMINHTML, Mage_Core_Model_App::ADMIN_STORE_ID)
+                && str_starts_with((string) $config->getNode('default/web/secure/base_url'), 'https');
+    }
+
+    /**
      * Check if frontend URLs should be secure
      */
     public function isFrontUrlSecure(): bool

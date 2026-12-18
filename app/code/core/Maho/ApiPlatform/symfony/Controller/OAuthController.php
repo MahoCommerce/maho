@@ -76,7 +76,7 @@ class OAuthController
         }
 
         // The admin login page is served over HTTPS when the store requires it. This page takes the same passwords.
-        if (!$request->isSecure() && $request->isMethod(Request::METHOD_GET) && \Mage_Core_Model_Controller_Front_Observer::isAdminHttpsRequired()) {
+        if (!$request->isSecure() && $request->isMethod(Request::METHOD_GET) && Mage::app()->getStore(\Mage_Core_Model_App::ADMIN_STORE_ID)->isAdminHttpsRequired()) {
             return new RedirectResponse('https://' . $request->getHttpHost() . $request->getRequestUri());
         }
 
