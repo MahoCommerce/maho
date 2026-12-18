@@ -106,7 +106,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
                 $price = $calculator->round($price + $calculator->calcTaxAmount($price, $rate, false, false));
             }
         }
-        $pricePaid = $priceIncludesTax ? (float) Mage::helper('checkout')->getPriceInclTax($item) : $this->getOriginalEditablePrice($item);
+        // When the tax applies to the original price, the customer pays the custom price as typed
+        $pricePaid = $priceIncludesTax && $taxHelper->applyTaxOnCustomPrice($store)
+            ? (float) Mage::helper('checkout')->getPriceInclTax($item)
+            : $this->getOriginalEditablePrice($item);
         if (abs($price - $pricePaid) < 0.005) {
             return null;
         }

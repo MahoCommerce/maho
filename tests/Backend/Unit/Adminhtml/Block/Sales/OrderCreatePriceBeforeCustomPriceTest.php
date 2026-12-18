@@ -38,6 +38,7 @@ beforeEach(function (): void {
     foreach ([
         Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX,
         Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED,
+        Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON,
         Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED,
         'tax/weee/display_sales',
     ] as $path) {
@@ -129,4 +130,19 @@ it('takes the price that the customer pays from the row total when the item has 
     $item = priceBeforeCustomPriceItem(39.6, 39.6)->addData(['qty' => 2, 'row_total_incl_tax' => 79.2]);
 
     expect(priceBeforeCustomPriceBlock()->getPriceBeforeCustomPrice($item, true))->toBeNull();
+});
+
+it('compares the typed custom price when the tax applies to the original price', function (): void {
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, '1');
+    $item = priceBeforeCustomPriceItem(39.6, 39.6)
+        ->setData('product', Mage::getModel('catalog/product')->setTaxClassId(0))
+        ->setData('price_incl_tax', 43.56);
+    $block = priceBeforeCustomPriceBlock();
+
+    expect($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(43.56, 0.0001);
+
+    $item->setData('original_custom_price', 43.56)->setData('custom_price', 43.56);
+    expect($block->getPriceBeforeCustomPrice($item, true))->toBeNull();
 });
