@@ -98,10 +98,7 @@ class OAuthController
                 return $this->approve($validated);
             }
             if ($decision === self::DECISION_DENY) {
-                return $this->redirectToClient($validated, [
-                    'error' => OauthException::ERROR_ACCESS_DENIED,
-                    'error_description' => (string) $this->helper()->__('You denied the connection.'),
-                ]);
+                return $this->redirectToClient($validated, $this->accessDenied());
             }
         }
 
@@ -119,18 +116,8 @@ class OAuthController
     #[Route('/api/oauth/authorize/prelogin', name: 'api_oauth_authorize_prelogin', methods: ['POST'])]
     public function prelogin(Request $request): JsonResponse
     {
-        if (!$this->helper()->isAuthorizationServerEnabled()) {
-            return $this->notFound();
-        }
-
-        if (!$this->withinRateLimit('oauth_authorize', self::AUTHORIZE_MAX_ATTEMPTS, self::AUTHORIZE_WINDOW)) {
-            return $this->loginError((string) Mage::helper('core')->__('Too many requests. Please try again later.'), 429);
-        }
-
-        $this->startAdminArea();
-        AdminSessionAuthenticator::startAdminSession($request, create: true);
-        if (!$this->isFormKeyValid($request)) {
-            return $this->loginError((string) Mage::helper('adminhtml')->__('Invalid Form Key. Please refresh the page.'), 403);
+        if ($error = $this->startLoginStep($request)) {
+            return $error;
         }
 
         $login = $this->postedLogin($request);
@@ -138,12 +125,11 @@ class OAuthController
         // The captcha observer skips this action name, so the login that follows can use the captcha token.
         Mage::app()->getRequest()->setActionName('prelogin');
 
-        $session = $this->adminSession();
-        $session->prelogin($login['username'], $login['password']);
-        $requireTwofa = (bool) $session->getRequireTwofa();
-        $session->unsRequireTwofa();
-
-        return new JsonResponse(['require_twofa' => $requireTwofa], 200, ['Cache-Control' => 'no-store']);
+        return new JsonResponse(
+            ['require_twofa' => $this->adminSession()->requiresTwofa($login['username'], $login['password'])],
+            200,
+            ['Cache-Control' => 'no-store'],
+        );
     }
 
     /**
@@ -152,26 +138,16 @@ class OAuthController
     #[Route('/api/oauth/authorize/passkey', name: 'api_oauth_authorize_passkey', methods: ['POST'])]
     public function passkey(Request $request): JsonResponse
     {
-        if (!$this->helper()->isAuthorizationServerEnabled()) {
-            return $this->notFound();
-        }
-
-        if (!$this->withinRateLimit('oauth_authorize', self::AUTHORIZE_MAX_ATTEMPTS, self::AUTHORIZE_WINDOW)) {
-            return $this->loginError((string) Mage::helper('core')->__('Too many requests. Please try again later.'), 429);
-        }
-
-        $this->startAdminArea();
-        AdminSessionAuthenticator::startAdminSession($request, create: true);
-        if (!$this->isFormKeyValid($request)) {
-            return $this->loginError((string) Mage::helper('adminhtml')->__('Invalid Form Key. Please refresh the page.'), 403);
+        if ($error = $this->startLoginStep($request)) {
+            return $error;
         }
 
         try {
-            /** @var \Mage_Admin_Model_User $user */
-            $user = Mage::getModel('admin/user');
-            $user->loadByUsername($this->postedLogin($request)['username']);
-
-            return new JsonResponse($user->getPasskeyGetArgs(), 200, ['Cache-Control' => 'no-store']);
+            return new JsonResponse(
+                $this->adminSession()->getPasskeyLoginArgs($this->postedLogin($request)['username']),
+                200,
+                ['Cache-Control' => 'no-store'],
+            );
         } catch (\Mage_Core_Exception $e) {
             return $this->loginError($e->getMessage(), 400);
         }
@@ -337,10 +313,7 @@ class OAuthController
             ->setFormActionUrl($request->getRequestUri())
             ->setPreloginUrl($path . '/prelogin')
             ->setPasskeyUrl($path . '/passkey')
-            ->setCancelUrl($this->clientRedirectUrl($validated['redirect_uri'], $validated['state'], [
-                'error' => OauthException::ERROR_ACCESS_DENIED,
-                'error_description' => (string) $this->helper()->__('You denied the connection.'),
-            ]))
+            ->setCancelUrl($this->clientRedirectUrl($validated['redirect_uri'], $validated['state'], $this->accessDenied()))
             ->setErrorMessage($errorMessage);
 
         return $this->page($block, $status);
@@ -398,10 +371,20 @@ class OAuthController
             return null;
         }
 
-        return $this->redirectToClient($validated, [
+        return $this->redirectToClient($validated, $this->accessDenied($message));
+    }
+
+    /**
+     * The query that tells the client that the admin did not approve the connection.
+     *
+     * @return array{error: string, error_description: string}
+     */
+    private function accessDenied(?string $message = null): array
+    {
+        return [
             'error' => OauthException::ERROR_ACCESS_DENIED,
-            'error_description' => $message,
-        ]);
+            'error_description' => $message ?? (string) $this->helper()->__('You denied the connection.'),
+        ];
     }
 
     private function page(\Mage_Core_Block_Template $block, int $status = 200): Response
@@ -461,6 +444,30 @@ class OAuthController
             'password' => $this->stringParam($login, 'password'),
             'twofa_verification_code' => $this->stringParam($login, 'twofa_verification_code'),
         ];
+    }
+
+    /**
+     * Check a JSON step of the login page: the server is on, the client is within the limit of the
+     * authorization endpoint, and the form key is the one of the admin session.
+     * Return the error answer, or null when the step can go on.
+     */
+    private function startLoginStep(Request $request): ?JsonResponse
+    {
+        if (!$this->helper()->isAuthorizationServerEnabled()) {
+            return $this->notFound();
+        }
+
+        if (!$this->withinRateLimit('oauth_authorize', self::AUTHORIZE_MAX_ATTEMPTS, self::AUTHORIZE_WINDOW)) {
+            return $this->loginError((string) Mage::helper('core')->__('Too many requests. Please try again later.'), 429);
+        }
+
+        $this->startAdminArea();
+        AdminSessionAuthenticator::startAdminSession($request, create: true);
+        if (!$this->isFormKeyValid($request)) {
+            return $this->loginError((string) Mage::helper('adminhtml')->__('Invalid Form Key. Please refresh the page.'), 403);
+        }
+
+        return null;
     }
 
     private function loginError(string $message, int $status): JsonResponse

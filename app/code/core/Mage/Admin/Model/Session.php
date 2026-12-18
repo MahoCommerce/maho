@@ -133,6 +133,29 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
     }
 
     /**
+     * Tell if the login of $username with $password needs a 2FA code. The login page asks this before it posts the login.
+     */
+    public function requiresTwofa(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $password, ?Mage_Core_Controller_Request_Http $request = null): bool
+    {
+        $this->prelogin($username, $password, $request);
+        $requireTwofa = (bool) $this->getRequireTwofa();
+        $this->unsRequireTwofa();
+        return $requireTwofa;
+    }
+
+    /**
+     * Start a passkey login of $username: return the WebAuthn arguments, and keep the challenge in the session.
+     *
+     * @throws Mage_Core_Exception when the user has no passkey
+     */
+    public function getPasskeyLoginArgs(#[\SensitiveParameter] string $username): stdClass
+    {
+        /** @var Mage_Admin_Model_User $user */
+        $user = $this->_factory->getModel('admin/user');
+        return $user->loadByUsername($username)->getPasskeyGetArgs();
+    }
+
+    /**
      * Try to login user in admin
      */
     public function login(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $password, ?Mage_Core_Controller_Request_Http $request = null, #[\SensitiveParameter] ?string $twofaVerificationCode = null): ?Mage_Admin_Model_User

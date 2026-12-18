@@ -53,14 +53,7 @@ function oauthPageRequest(string $path, array &$jar, ?array $fields = null): arr
     } else {
         $headers['Content-Type'] = 'application/x-www-form-urlencoded';
         $response = apiPostRaw($path, http_build_query($fields), null, $headers);
-        $parsed = [];
-        foreach ($response['headers'] as $line) {
-            $pos = strpos($line, ':');
-            if ($pos !== false) {
-                $parsed[strtolower(trim(substr($line, 0, $pos)))][] = trim(substr($line, $pos + 1));
-            }
-        }
-        $response['headers'] = $parsed;
+        $response['headers'] = \Tests\Helpers\ApiV2Helper::headersByName($response['headers']);
     }
 
     foreach ($response['headers']['set-cookie'] ?? [] as $cookie) {
