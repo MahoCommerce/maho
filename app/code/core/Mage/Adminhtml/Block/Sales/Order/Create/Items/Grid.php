@@ -94,13 +94,17 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
             return null;
         }
 
+        // The tax collector wrote the rate of the customer on the item
+        $rate = (float) $item->getTaxPercent();
+        $calculator = Mage::getSingleton('tax/calculation');
         if (Mage::helper('tax')->priceIncludesTax($store)) {
-            // The tax collector wrote the rate of the customer on the item
-            $product = $item->getProduct()->setTaxPercent($item->getTaxPercent());
-            $price = Mage::helper('tax')->getPrice($product, $price, $inclTax, store: $store);
+            $product = $item->getProduct()->setTaxPercent($rate);
+            $price = Mage::helper('tax')->getPrice($product, $price, true, store: $store);
+            // Subtract the rounded tax from the price of the customer, as the tax collector does
+            $price = $inclTax ? $price : $price - $calculator->calcTaxAmount($price, $rate, true);
         } elseif ($inclTax) {
             // getPrice() adds no tax when the catalog shows prices excl. tax
-            $price += Mage::getSingleton('tax/calculation')->calcTaxAmount($price, (float) $item->getTaxPercent());
+            $price += $calculator->calcTaxAmount($price, $rate);
         }
 
         if (Mage::helper('weee')->typeOfDisplay($item, [0, 1, 4], 'sales')) {

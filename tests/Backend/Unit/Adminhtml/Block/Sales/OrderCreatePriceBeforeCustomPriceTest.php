@@ -103,6 +103,20 @@ it('converts the catalog price to the tax rate of the item when cross border tra
         ->and($block->getPriceBeforeCustomPrice($item, false))->toEqualWithDelta(39.6, 0.0001);
 });
 
+it('rounds the price excl. tax as the tax collector does, with another rate for the customer', function (): void {
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
+    // The sample data taxes "Taxable Goods" with 8.25% at the store origin (California)
+    $item = priceBeforeCustomPriceItem(28.0, 20.0)
+        ->setData('tax_percent', 8.375)
+        ->setData('product', Mage::getModel('catalog/product')->setTaxClassId(2));
+    $block = priceBeforeCustomPriceBlock();
+
+    // 28 / 1.0825 * 1.08375 = 28.03, and 28.03 less its rounded tax of 2.17 is 25.86, not 28 / 1.0825 = 25.87
+    expect($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(28.03, 0.0001)
+        ->and($block->getPriceBeforeCustomPrice($item, false))->toEqualWithDelta(25.86, 0.0001);
+});
+
 it('returns null when the custom price as typed is equal to the catalog price, with another rate for the customer', function (): void {
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
