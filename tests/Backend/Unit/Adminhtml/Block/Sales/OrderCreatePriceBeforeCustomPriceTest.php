@@ -28,11 +28,12 @@ function priceBeforeCustomPriceItem(float $catalogPrice, float $customPrice): Ma
 }
 
 /**
- * A product with a tax class that has no rate at the store origin.
+ * A product with a tax class that has no rate at the store origin: no tax class uses this ID,
+ * which is in the smallint range of the tax calculation table.
  */
 function priceBeforeCustomPriceProduct(): Mage_Catalog_Model_Product
 {
-    return Mage::getModel('catalog/product')->setTaxClassId(999999);
+    return Mage::getModel('catalog/product')->setTaxClassId(32000);
 }
 
 function priceBeforeCustomPriceBlock(): Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid
