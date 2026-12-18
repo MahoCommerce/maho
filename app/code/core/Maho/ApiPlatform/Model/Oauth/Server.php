@@ -21,16 +21,8 @@ class Maho_ApiPlatform_Model_Oauth_Server
     /** The scopes a client may ask for. The admin ACL decides what a token can reach. */
     public const SUPPORTED_SCOPES = [self::SCOPE_MCP];
 
-<<<<<<< HEAD
-    /** The cookie naming the authorization request that waits for approval. */
-    public const PENDING_REQUEST_COOKIE = 'maho_oauth_request';
-
-    /** Long enough to log in and read the screen, short enough to not linger. */
-    protected const PENDING_REQUEST_TTL = 900;
-=======
     /** The ACL resource that lets an admin approve a connection to their own account. */
-    public const string CONNECT_RESOURCE = 'api_connect';
->>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
+    public const CONNECT_RESOURCE = 'api_connect';
 
     /** RFC 7591 caps nothing, so cap it here: a name is shown on the consent screen. */
     protected const CLIENT_NAME_LIMIT = 120;

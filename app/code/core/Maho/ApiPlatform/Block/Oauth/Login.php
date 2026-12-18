@@ -14,7 +14,7 @@ declare(strict_types=1);
 class Maho_ApiPlatform_Block_Oauth_Login extends Maho_ApiPlatform_Block_Oauth_Abstract
 {
     #[\Override]
-    protected ?string $_template = 'login.phtml';
+    protected $_template = 'login.phtml';
 
     public function getPreloginUrl(): string
     {

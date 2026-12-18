@@ -36,18 +36,12 @@ class OAuthController
     private const TOKEN_MAX_ATTEMPTS = 60;
     private const TOKEN_WINDOW = 60;
 
-<<<<<<< HEAD
-    /** Each call from a signed-in admin parks a row, and any caller can reach the sign-in page. */
+    /** Each request to the authorization endpoint and to its prelogin and passkey steps counts, from any caller. */
     private const AUTHORIZE_MAX_ATTEMPTS = 30;
     private const AUTHORIZE_WINDOW = 300;
-=======
-    /** Each request to the authorization endpoint and to its prelogin and passkey steps counts, from any caller. */
-    private const int AUTHORIZE_MAX_ATTEMPTS = 30;
-    private const int AUTHORIZE_WINDOW = 300;
->>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
 
-    private const string DECISION_APPROVE = 'approve';
-    private const string DECISION_DENY = 'deny';
+    private const DECISION_APPROVE = 'approve';
+    private const DECISION_DENY = 'deny';
 
     /**
      * The authorization endpoint. It validates the request, then it shows the login page
@@ -426,7 +420,15 @@ class OAuthController
     {
         Mage::app()->loadAreaPart(\Mage_Core_Model_App_Area::AREA_ADMINHTML, \Mage_Core_Model_App_Area::PART_EVENTS);
         Mage::app()->loadAreaPart(\Mage_Core_Model_App_Area::AREA_ADMINHTML, \Mage_Core_Model_App_Area::PART_TRANSLATE);
-        Mage::getDesign()->applyAdminDesign();
+        $design = Mage::getDesign()
+            ->setArea(\Mage_Core_Model_App_Area::AREA_ADMINHTML)
+            ->setPackageName((string) Mage::getConfig()->getNode('stores/admin/design/package/name'))
+            ->setTheme((string) Mage::getConfig()->getNode('stores/admin/design/theme/openmage'));
+        foreach (['layout', 'template', 'skin', 'locale'] as $type) {
+            if ($value = (string) Mage::getConfig()->getNode("stores/admin/design/theme/{$type}")) {
+                $design->setTheme($type, $value);
+            }
+        }
     }
 
     private function isFormKeyValid(Request $request): bool
@@ -434,7 +436,7 @@ class OAuthController
         /** @var \Mage_Core_Model_Session $session */
         $session = Mage::getSingleton('core/session');
 
-        return $session->validateFormKey(RequestInput::toString($request->request->all()['form_key'] ?? null));
+        return $session->validateFormKey($this->stringParam($request->request->all(), 'form_key'));
     }
 
     /**

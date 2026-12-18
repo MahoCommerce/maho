@@ -15,25 +15,6 @@ class Maho_ApiPlatform_Adminhtml_Apiplatform_OauthController extends Mage_Adminh
 {
     public const ADMIN_RESOURCE = 'system/api/oauth_clients';
 
-<<<<<<< HEAD
-    /**
-     * The ACL resource that lets an admin approve a connection to their own account.
-     * ADMIN_RESOURCE manages the connections of all admins.
-     */
-    public const CONNECT_RESOURCE = 'api_connect';
-
-    /**
-     * The consent screen is reached from an external client, which cannot know
-     * the per-action secret key. The approval itself is a POST and is protected
-     * by the admin form key.
-     *
-     * @var array
-     */
-    #[\Override]
-    protected $_publicActions = ['authorize'];
-
-=======
->>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
     #[\Override]
     protected function _isAllowed(): bool
     {
@@ -145,100 +126,6 @@ class Maho_ApiPlatform_Adminhtml_Apiplatform_OauthController extends Mage_Adminh
         $this->_redirect('adminhtml/system_account/index');
     }
 
-<<<<<<< HEAD
-    /**
-     * @param array{client: Maho_ApiPlatform_Model_Oauth_Client, redirect_uri: string, scope: string, resource: string, code_challenge: string, state: string} $request
-     */
-    protected function approve(array $request, int $adminId): void
-    {
-        try {
-            $code = $this->server()->issueAuthorizationCode($request, $adminId);
-        } catch (Exception $e) {
-            Mage::logException($e);
-            $this->renderConsentError(
-                new Maho_ApiPlatform_Model_Oauth_Exception(
-                    Maho_ApiPlatform_Model_Oauth_Exception::ERROR_SERVER_ERROR,
-                    (string) $this->__('The authorization could not be completed.'),
-                ),
-                $request['redirect_uri'],
-                $request['state'],
-            );
-            return;
-        }
-
-        $query = ['code' => $code->getPlainToken()];
-        if ($request['state'] !== '') {
-            $query['state'] = $request['state'];
-        }
-
-        $this->redirectToClient($request['redirect_uri'], $query);
-    }
-
-    protected function denyAuthorization(string $redirectUri, string $state, string $message): void
-    {
-        $query = [
-            'error' => Maho_ApiPlatform_Model_Oauth_Exception::ERROR_ACCESS_DENIED,
-            'error_description' => $message,
-        ];
-        if ($state !== '') {
-            $query['state'] = $state;
-        }
-
-        $this->redirectToClient($redirectUri, $query);
-    }
-
-    protected function renderExpiredRequestError(): void
-    {
-        $this->renderConsentError(
-            new Maho_ApiPlatform_Model_Oauth_Exception(
-                Maho_ApiPlatform_Model_Oauth_Exception::ERROR_INVALID_REQUEST,
-                (string) $this->__('This authorization request expired or is no longer valid. Start again from the application.'),
-                redirectable: false,
-            ),
-            '',
-            '',
-        );
-    }
-
-    /**
-     * An error only travels to a redirect URI that already matched the client's
-     * registered list. Before that it is rendered, because sending anything to
-     * an unverified URI is an open redirect.
-     */
-    protected function renderConsentError(Maho_ApiPlatform_Model_Oauth_Exception $e, string $redirectUri, string $state): void
-    {
-        if ($e->isRedirectable() && $redirectUri !== '') {
-            $this->denyAuthorization($redirectUri, $state, $e->getDescription());
-            return;
-        }
-
-        $this->loadLayout();
-        $this->getLayout()->getBlock('apiplatform.oauth.consent')?->setErrorMessage($e->getDescription());
-        $this->renderLayout();
-        $this->getResponse()->setHttpResponseCode($e->getHttpStatus());
-    }
-
-    /**
-     * @param array<string, string> $query
-     */
-    protected function redirectToClient(string $redirectUri, array $query): void
-    {
-        // The hand-off is over either way, so the cookie must not outlive it.
-        Mage::getSingleton('core/cookie')->delete(Maho_ApiPlatform_Model_Oauth_Server::PENDING_REQUEST_COOKIE);
-
-        $separator = str_contains($redirectUri, '?') ? '&' : '?';
-        $this->getResponse()->setRedirect($redirectUri . $separator . http_build_query($query));
-    }
-
-    protected function server(): Maho_ApiPlatform_Model_Oauth_Server
-    {
-        /** @var Maho_ApiPlatform_Model_Oauth_Server $server */
-        $server = Mage::getSingleton('apiplatform/oauth_server');
-        return $server;
-    }
-
-=======
->>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
     protected function tokenResource(): Maho_ApiPlatform_Model_Resource_Oauth_Token
     {
         /** @var Maho_ApiPlatform_Model_Resource_Oauth_Token $resource */

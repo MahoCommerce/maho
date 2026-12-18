@@ -59,12 +59,7 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
             $username = $postLogin['username'] ?? '';
             $password = $postLogin['password'] ?? '';
 
-<<<<<<< HEAD
-            $adminSession->prelogin($username, $password, $this->getRequest());
-            if ($adminSession->getRequireTwofa()) {
-=======
-            if ($adminSession->requiresTwofa(is_string($username) ? $username : '', is_string($password) ? $password : '', $this->getRequest())) {
->>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
+            if ($adminSession->requiresTwofa($username, $password, $this->getRequest())) {
                 $result['require_twofa'] = true;
             }
         }
@@ -236,7 +231,11 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
 
             if (!empty($email)) {
                 // Validate received data to be an email address
-                if (Mage::helper('core')->isValidEmail($email)) {
+                if (!Mage::helper('core')->isValidEmail($email)) {
+                    $this->_getSession()->addError($this->__('Invalid email address.'));
+                } elseif (($limitError = $this->_countPasswordResetRequest($email)) !== null) {
+                    $this->_getSession()->addError($limitError);
+                } else {
                     $collection = Mage::getResourceModel('admin/user_collection');
                     /** @var Mage_Admin_Model_Resource_User_Collection $collection */
                     $collection->addFieldToFilter('email', $email);
@@ -265,18 +264,35 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
                     $this->_redirect('*/*/login');
                     return;
                 }
-<<<<<<< HEAD
-                $this->_getSession()->addError($this->__('Invalid email address.'));
             } else {
                 $this->_getSession()->addError($this->__('The email address is empty.'));
-=======
-            } catch (Mage_Core_Exception_TooManyRequests $e) {
-                $this->_getSession()->addError($e->getMessage());
->>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
             }
         }
         $this->loadLayout();
         $this->renderLayout();
+    }
+
+    /**
+     * Save the request for a password reset email, and return the error message when the email or the client is
+     * over the limits of admin/security/forgot_password_*, the same limits as the storefront. Each request counts,
+     * also for an email that no admin user has, so a client cannot learn which emails exist.
+     */
+    protected function _countPasswordResetRequest(#[\SensitiveParameter] string $email): ?string
+    {
+        if ((int) Mage::helper('customer')->getCustomerForgotPasswordFlowSecure() === Mage_Adminhtml_Model_System_Config_Source_Customer_Forgotpassword::FORGOTPASS_FLOW_DISABLED) {
+            return null;
+        }
+        $email = strtolower($email);
+        $flowPassword = Mage::getModel('customer/flowpassword');
+        $flowPassword->setEmail($email)->save();
+
+        if (!$flowPassword->checkCustomerForgotPasswordFlowEmail($email)) {
+            return Mage::helper('customer')->__('You have exceeded requests to times per 24 hours from 1 e-mail.');
+        }
+        if (!$flowPassword->checkCustomerForgotPasswordFlowIp()) {
+            return Mage::helper('customer')->__('You have exceeded requests to times per hour from 1 IP.');
+        }
+        return null;
     }
 
     /**
@@ -414,14 +430,9 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
 
             $postLogin = $this->getRequest()->getPost('login');
             $username = $postLogin['username'] ?? '';
-<<<<<<< HEAD
-            $user = Mage::getModel('admin/user')->loadByUsername($username);
-            $this->getResponse()->setBodyJson($user->getPasskeyGetArgs());
-=======
             /** @var Mage_Admin_Model_Session $adminSession */
             $adminSession = Mage::getSingleton('admin/session');
-            $this->getResponse()->setBodyJson($adminSession->getPasskeyLoginArgs(is_string($username) ? $username : ''));
->>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
+            $this->getResponse()->setBodyJson($adminSession->getPasskeyLoginArgs($username));
 
         } catch (Mage_Core_Exception $e) {
             $error = $e->getMessage();

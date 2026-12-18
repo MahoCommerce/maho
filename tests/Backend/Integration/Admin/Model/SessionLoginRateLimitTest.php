@@ -68,18 +68,18 @@ it('does not count the right password of the check for a 2FA code', function () 
 
 it('limits the admin password reset requests of one email', function () {
     $store = Mage::app()->getStore();
-    $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_FLOW_SECURE, (string) Mage_Customer_Model_Config_Forgotpassword::FLOW_EMAIL);
+    $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_FLOW_SECURE, (string) Mage_Adminhtml_Model_System_Config_Source_Customer_Forgotpassword::FORGOTPASS_FLOW_EMAIL);
     $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_EMAIL_TIMES, '1');
     $resource = Mage::getSingleton('core/resource');
     $table = $resource->getTableName('customer/flowpassword');
     $resource->getConnection('core_write')->delete($table, ['email = ?' => SESSION_LIMIT_EMAIL]);
 
-    /** @var Mage_Admin_Service_User $service */
-    $service = Mage::getService('admin/user');
+    $count = new ReflectionMethod(Mage_Adminhtml_IndexController::class, '_countPasswordResetRequest');
+    $controller = (new ReflectionClass(Mage_Adminhtml_IndexController::class))->newInstanceWithoutConstructor();
     try {
         // No admin user has this email, and the request still counts, so a client cannot learn which emails exist
-        $service->requestPasswordReset(SESSION_LIMIT_EMAIL);
-        expect(fn() => $service->requestPasswordReset(SESSION_LIMIT_EMAIL))->toThrow(Mage_Core_Exception_TooManyRequests::class);
+        expect($count->invoke($controller, SESSION_LIMIT_EMAIL))->toBeNull()
+            ->and($count->invoke($controller, SESSION_LIMIT_EMAIL))->toBe('You have exceeded requests to times per 24 hours from 1 e-mail.');
     } finally {
         $resource->getConnection('core_write')->delete($table, ['email = ?' => SESSION_LIMIT_EMAIL]);
     }
