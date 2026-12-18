@@ -98,13 +98,19 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
         $priceIncludesTax = $taxHelper->priceIncludesTax($store);
 
         $price = (float) $item->getOriginalPrice();
-        if ($priceIncludesTax && !$taxHelper->isCrossBorderTradeEnabled($store)) {
-            // The catalog price holds the tax of the store origin, as in the tax subtotal collector
-            $storeRate = $calculator->getStoreRateForItem($item, $store);
-            if ($storeRate != $rate) {
-                $price -= $calculator->calcTaxAmount($price, $storeRate, true, false);
-                $price = $calculator->round($price + $calculator->calcTaxAmount($price, $rate, false, false));
-            }
+        if ($priceIncludesTax) {
+            // The catalog price holds the tax of the store origin: get the price that the customer sees
+            $address = $this->getQuoteAddress();
+            $quote = $address->getQuote();
+            $price = $taxHelper->getPrice(
+                $item->getProduct(),
+                $price,
+                true,
+                $address,
+                $quote->getBillingAddress(),
+                $quote->getCustomerTaxClassId(),
+                $store,
+            );
         }
         // When the tax applies to the original price, the customer pays the custom price as typed
         $pricePaid = $priceIncludesTax && $taxHelper->applyTaxOnCustomPrice($store)

@@ -27,6 +27,14 @@ function priceBeforeCustomPriceItem(float $catalogPrice, float $customPrice): Ma
     ]);
 }
 
+/**
+ * A product with the tax rate of the customer (10%) and a tax class with no rate at the store origin.
+ */
+function priceBeforeCustomPriceProduct(): Mage_Catalog_Model_Product
+{
+    return Mage::getModel('catalog/product')->setTaxClassId(999999)->setTaxPercent(10.0);
+}
+
 function priceBeforeCustomPriceBlock(): Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid
 {
     return Mage::app()->getLayout()->createBlock('adminhtml/sales_order_create_items_grid');
@@ -88,7 +96,7 @@ it('converts the catalog price to the tax rate of the item when cross border tra
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
     $item = priceBeforeCustomPriceItem(39.6, 35.64)
-        ->setData('product', Mage::getModel('catalog/product')->setTaxClassId(0));
+        ->setData('product', priceBeforeCustomPriceProduct());
     $block = priceBeforeCustomPriceBlock();
 
     expect($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(43.56, 0.0001)
@@ -99,7 +107,7 @@ it('returns null when the customer pays the converted catalog price', function (
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
     $item = priceBeforeCustomPriceItem(39.6, 39.6)
-        ->setData('product', Mage::getModel('catalog/product')->setTaxClassId(0))
+        ->setData('product', priceBeforeCustomPriceProduct())
         ->setData('price_incl_tax', 43.56);
     $block = priceBeforeCustomPriceBlock();
 
@@ -137,7 +145,7 @@ it('compares the typed custom price when the tax applies to the original price',
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, '1');
     $item = priceBeforeCustomPriceItem(39.6, 39.6)
-        ->setData('product', Mage::getModel('catalog/product')->setTaxClassId(0))
+        ->setData('product', priceBeforeCustomPriceProduct())
         ->setData('price_incl_tax', 43.56);
     $block = priceBeforeCustomPriceBlock();
 
