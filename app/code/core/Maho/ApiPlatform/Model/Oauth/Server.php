@@ -4,8 +4,7 @@
  * The OAuth 2.1 authorization server: request validation, code issuance,
  * token exchange and client registration.
  *
- * Shared by the machine endpoints under /api/oauth and by the admin consent
- * screen, so both agree on what a valid request is.
+ * The endpoints under /api/oauth call it for each step of the flow.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -22,11 +21,16 @@ class Maho_ApiPlatform_Model_Oauth_Server
     /** The scopes a client may ask for. The admin ACL decides what a token can reach. */
     public const SUPPORTED_SCOPES = [self::SCOPE_MCP];
 
+<<<<<<< HEAD
     /** The cookie naming the authorization request that waits for approval. */
     public const PENDING_REQUEST_COOKIE = 'maho_oauth_request';
 
     /** Long enough to log in and read the screen, short enough to not linger. */
     protected const PENDING_REQUEST_TTL = 900;
+=======
+    /** The ACL resource that lets an admin approve a connection to their own account. */
+    public const string CONNECT_RESOURCE = 'api_connect';
+>>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
 
     /** RFC 7591 caps nothing, so cap it here: a name is shown on the consent screen. */
     protected const CLIENT_NAME_LIMIT = 120;
@@ -124,84 +128,6 @@ class Maho_ApiPlatform_Model_Oauth_Server
         $code->save();
 
         return $code;
-    }
-
-    /**
-     * Park a validated authorization request and return the secret that names it.
-     *
-     * The request is not passed through the URL on purpose:
-     * Mage_Admin_Model_Redirectpolicy sends a visitor to the dashboard when the
-     * URL they logged in at carries any parameter, which is a deliberate
-     * login-CSRF guard. A parameter-free consent URL keeps that guard intact and
-     * survives the login round trip. The secret travels in a cookie instead,
-     * which also keeps the authorization parameters out of admin history and out
-     * of the Referer header.
-     *
-     * A row rather than the session: the alias endpoint runs under the Symfony
-     * kernel in rest.php, where no admin session is started, so a session write
-     * there would be silently dropped.
-     *
-     * @param array{client: Maho_ApiPlatform_Model_Oauth_Client, redirect_uri: string, scope: string, resource: string, code_challenge: string, state: string} $request
-     */
-    public function createPendingRequest(array $request): string
-    {
-        /** @var Maho_ApiPlatform_Model_Oauth_Token $pending */
-        $pending = Mage::getModel('apiplatform/oauth_token');
-        $pending->setData([
-            'client_id' => (string) $request['client']->getData('client_id'),
-            'type' => Maho_ApiPlatform_Model_Oauth_Token::TYPE_PENDING,
-            'scope' => $request['scope'],
-            'resource' => $request['resource'],
-            'redirect_uri' => $request['redirect_uri'],
-            'code_challenge' => $request['code_challenge'],
-            'code_challenge_method' => Maho_ApiPlatform_Model_Oauth_Token::CHALLENGE_METHOD_S256,
-            'expires_at' => time() + self::PENDING_REQUEST_TTL,
-        ]);
-        $pending->setState($request['state']);
-        $pending->issueSecret();
-        $pending->save();
-
-        return (string) $pending->getPlainToken();
-    }
-
-    /**
-     * Read back a parked request and validate it again from scratch, so a client
-     * revoked or changed in the meantime cannot be approved from a stale copy.
-     *
-     * @return array{client: Maho_ApiPlatform_Model_Oauth_Client, redirect_uri: string, scope: string, resource: string, code_challenge: string, state: string}|null
-     */
-    public function readPendingRequest(#[\SensitiveParameter] string $secret, bool $consume = false): ?array
-    {
-        if ($secret === '') {
-            return null;
-        }
-
-        /** @var Maho_ApiPlatform_Model_Oauth_Token $pending */
-        $pending = Mage::getModel('apiplatform/oauth_token');
-        $pending->loadBySecret($secret, Maho_ApiPlatform_Model_Oauth_Token::TYPE_PENDING);
-
-        if (!$pending->isUsable()) {
-            return null;
-        }
-
-        if ($consume && !$pending->markUsed()) {
-            return null;
-        }
-
-        try {
-            return $this->validateAuthorizationRequest([
-                'client_id' => (string) $pending->getData('client_id'),
-                'redirect_uri' => (string) $pending->getData('redirect_uri'),
-                'response_type' => self::RESPONSE_TYPE_CODE,
-                'scope' => (string) $pending->getData('scope'),
-                'resource' => (string) $pending->getData('resource'),
-                'code_challenge' => (string) $pending->getData('code_challenge'),
-                'code_challenge_method' => Maho_ApiPlatform_Model_Oauth_Token::CHALLENGE_METHOD_S256,
-                'state' => (string) $pending->getState(),
-            ]);
-        } catch (Maho_ApiPlatform_Model_Oauth_Exception) {
-            return null;
-        }
     }
 
     /**

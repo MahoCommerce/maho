@@ -12,10 +12,16 @@ declare(strict_types=1);
 
 class Maho_ApiPlatform_Model_Oauth_Token extends Mage_Core_Model_Abstract
 {
+<<<<<<< HEAD
     public const TYPE_PENDING = 'pending';
     public const TYPE_CODE = 'code';
     public const TYPE_REFRESH = 'refresh';
     public const TYPE_CONSENT = 'consent';
+=======
+    public const string TYPE_CODE = 'code';
+    public const string TYPE_REFRESH = 'refresh';
+    public const string TYPE_CONSENT = 'consent';
+>>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
 
     public const CHALLENGE_METHOD_S256 = 'S256';
 

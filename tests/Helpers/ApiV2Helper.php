@@ -270,21 +270,30 @@ class ApiV2Helper
     {
         $response = self::request('GET', $path, null, $token, $extraHeaders);
 
-        $headers = [];
-        foreach ($response['headers'] as $line) {
-            $pos = strpos($line, ':');
-            if ($pos === false) {
-                continue; // status line or malformed header
-            }
-            $name = strtolower(trim(substr($line, 0, $pos)));
-            $headers[$name][] = trim(substr($line, $pos + 1));
-        }
-
         return [
             'status' => $response['status'],
             'raw' => $response['raw'],
-            'headers' => $headers,
+            'headers' => self::headersByName($response['headers']),
         ];
+    }
+
+    /**
+     * Group raw response header lines by their lowercase name. The status line has no name, so it is left out.
+     *
+     * @param list<string> $lines
+     * @return array<string, list<string>>
+     */
+    public static function headersByName(array $lines): array
+    {
+        $headers = [];
+        foreach ($lines as $line) {
+            $pos = strpos($line, ':');
+            if ($pos === false) {
+                continue;
+            }
+            $headers[strtolower(trim(substr($line, 0, $pos)))][] = trim(substr($line, $pos + 1));
+        }
+        return $headers;
     }
 
     /**

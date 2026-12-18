@@ -59,10 +59,13 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
             $username = $postLogin['username'] ?? '';
             $password = $postLogin['password'] ?? '';
 
+<<<<<<< HEAD
             $adminSession->prelogin($username, $password, $this->getRequest());
             if ($adminSession->getRequireTwofa()) {
+=======
+            if ($adminSession->requiresTwofa(is_string($username) ? $username : '', is_string($password) ? $password : '', $this->getRequest())) {
+>>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
                 $result['require_twofa'] = true;
-                $adminSession->unsRequireTwofa();
             }
         }
 
@@ -262,9 +265,14 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
                     $this->_redirect('*/*/login');
                     return;
                 }
+<<<<<<< HEAD
                 $this->_getSession()->addError($this->__('Invalid email address.'));
             } else {
                 $this->_getSession()->addError($this->__('The email address is empty.'));
+=======
+            } catch (Mage_Core_Exception_TooManyRequests $e) {
+                $this->_getSession()->addError($e->getMessage());
+>>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
             }
         }
         $this->loadLayout();
@@ -406,8 +414,14 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
 
             $postLogin = $this->getRequest()->getPost('login');
             $username = $postLogin['username'] ?? '';
+<<<<<<< HEAD
             $user = Mage::getModel('admin/user')->loadByUsername($username);
             $this->getResponse()->setBodyJson($user->getPasskeyGetArgs());
+=======
+            /** @var Mage_Admin_Model_Session $adminSession */
+            $adminSession = Mage::getSingleton('admin/session');
+            $this->getResponse()->setBodyJson($adminSession->getPasskeyLoginArgs(is_string($username) ? $username : ''));
+>>>>>>> 684f4977 (Fixed the browser login of OAuth applications, such as the Maho Admin app, and limited the rejected admin logins and the admin password reset requests (#2165))
 
         } catch (Mage_Core_Exception $e) {
             $error = $e->getMessage();

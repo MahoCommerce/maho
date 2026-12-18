@@ -105,7 +105,7 @@ function connectionsRenderConsent(array $data): string
         $layout = Mage::app()->getLayout();
         $layout->setArea(Mage_Core_Model_App_Area::AREA_ADMINHTML);
 
-        return $layout->createBlock('apiplatform/adminhtml_apiplatform_oauth_consent')
+        return $layout->createBlock('apiplatform/oauth_consent')
             ->setData($data)
             ->toHtml();
     } finally {
@@ -222,7 +222,7 @@ describe('The connect permission', function (): void {
 
         expect($resources)->toContain('admin/api_connect')
             ->and($resources)->toContain('admin/system/api/oauth_clients')
-            ->and(Maho_ApiPlatform_Adminhtml_Apiplatform_OauthController::CONNECT_RESOURCE)->toBe('api_connect');
+            ->and(Maho_ApiPlatform_Model_Oauth_Server::CONNECT_RESOURCE)->toBe('api_connect');
     });
 });
 
