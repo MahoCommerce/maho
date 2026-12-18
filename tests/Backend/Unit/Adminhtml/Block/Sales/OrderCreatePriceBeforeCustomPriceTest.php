@@ -28,11 +28,11 @@ function priceBeforeCustomPriceItem(float $catalogPrice, float $customPrice): Ma
 }
 
 /**
- * A product with the tax rate of the customer (10%) and a tax class with no rate at the store origin.
+ * A product with a tax class that has no rate at the store origin.
  */
 function priceBeforeCustomPriceProduct(): Mage_Catalog_Model_Product
 {
-    return Mage::getModel('catalog/product')->setTaxClassId(999999)->setTaxPercent(10.0);
+    return Mage::getModel('catalog/product')->setTaxClassId(999999);
 }
 
 function priceBeforeCustomPriceBlock(): Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid

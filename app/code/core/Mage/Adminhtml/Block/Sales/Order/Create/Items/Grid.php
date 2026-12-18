@@ -90,37 +90,23 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
         // The catalog price and the typed custom price have the same tax basis
         $store = $this->getStore();
         $price = $store->roundPrice((float) $item->getOriginalPrice());
-        if (!$this->usedCustomPriceForItem($item)
-            || $item->getBaseOriginalPrice() === null
-            || $price === $store->roundPrice($this->getOriginalEditablePrice($item))
-        ) {
+        if (!$this->usedCustomPriceForItem($item) || $price === $store->roundPrice($this->getOriginalEditablePrice($item))) {
             return null;
         }
 
         if (Mage::helper('tax')->priceIncludesTax($store)) {
-            $address = $this->getQuoteAddress();
-            $quote = $address->getQuote();
-            $price = Mage::helper('tax')->getPrice(
-                $item->getProduct(),
-                $price,
-                $inclTax,
-                $address,
-                $quote->getBillingAddress(),
-                $quote->getCustomerTaxClassId(),
-                $store,
-            );
+            // The tax collector wrote the rate of the customer on the item
+            $product = $item->getProduct()->setTaxPercent($item->getTaxPercent());
+            $price = Mage::helper('tax')->getPrice($product, $price, $inclTax, store: $store);
         } elseif ($inclTax) {
             // getPrice() adds no tax when the catalog shows prices excl. tax
             $price += Mage::getSingleton('tax/calculation')->calcTaxAmount($price, (float) $item->getTaxPercent());
         }
 
-        $weeeHelper = Mage::helper('weee');
-        if ($weeeHelper->typeOfDisplay($item, [0, 1, 4], 'sales')) {
-            return $price + ($inclTax
-                ? $weeeHelper->getWeeeTaxInclTax($item)
-                : $item->getWeeeTaxAppliedAmount() + $item->getWeeeTaxDisposition());
+        if (Mage::helper('weee')->typeOfDisplay($item, [0, 1, 4], 'sales')) {
+            $price += $inclTax ? Mage::helper('weee')->getWeeeTaxInclTax($item) : (float) $item->getWeeeTaxAppliedAmount();
         }
-        return $inclTax ? $price - $item->getWeeeTaxDisposition() : $price;
+        return $price;
     }
 
     /**
