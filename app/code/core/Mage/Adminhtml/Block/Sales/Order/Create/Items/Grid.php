@@ -106,7 +106,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
                 $price = $calculator->round($price + $calculator->calcTaxAmount($price, $rate, false, false));
             }
         }
-        if (abs($price - $this->getOriginalEditablePrice($item)) < 0.005) {
+        $pricePaid = $priceIncludesTax ? (float) $item->getPriceInclTax() : $this->getOriginalEditablePrice($item);
+        if (abs($price - $pricePaid) < 0.005) {
             return null;
         }
 

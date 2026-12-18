@@ -94,13 +94,18 @@ it('converts the catalog price to the tax rate of the item when cross border tra
         ->and($block->getPriceBeforeCustomPrice($item, false))->toEqualWithDelta(39.6, 0.0001);
 });
 
-it('returns null when the converted catalog price is equal to the custom price', function (): void {
+it('returns null when the customer pays the converted catalog price', function (): void {
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
     $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
-    $item = priceBeforeCustomPriceItem(39.6, 43.56)
-        ->setData('product', Mage::getModel('catalog/product')->setTaxClassId(0));
+    $item = priceBeforeCustomPriceItem(39.6, 39.6)
+        ->setData('product', Mage::getModel('catalog/product')->setTaxClassId(0))
+        ->setData('price_incl_tax', 43.56);
+    $block = priceBeforeCustomPriceBlock();
 
-    expect(priceBeforeCustomPriceBlock()->getPriceBeforeCustomPrice($item, true))->toBeNull();
+    expect($block->getPriceBeforeCustomPrice($item, true))->toBeNull();
+
+    $item->setData('price_incl_tax', 47.92);
+    expect($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(43.56, 0.0001);
 });
 
 it('adds the fixed product tax to the catalog price, as the Price column does', function (): void {
