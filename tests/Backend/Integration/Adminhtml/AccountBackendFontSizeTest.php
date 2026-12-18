@@ -63,12 +63,12 @@ it('clears the backend font size when the account form posts an empty value', fu
     expect(Mage::getModel('admin/user')->load($this->user->getId())->getBackendFontSize())->toBeNull();
 });
 
-it('keeps the backend font size when the account form posts no value for it', function () {
+it('keeps the backend font size when the account form posts no value or a malformed value for it', function (?string $posted) {
     saveAccountWithFontSize($this->user, '120');
-    saveAccountWithFontSize(Mage::getModel('admin/user')->load($this->user->getId()), null);
+    saveAccountWithFontSize(Mage::getModel('admin/user')->load($this->user->getId()), $posted);
 
     expect(Mage::getModel('admin/user')->load($this->user->getId())->getBackendFontSize())->toBe(120);
-});
+})->with([[null], ['110abc'], ['1.1e2']]);
 
 it('refuses a backend font size that is not allowed and keeps the stored one', function () {
     saveAccountWithFontSize($this->user, '110');
