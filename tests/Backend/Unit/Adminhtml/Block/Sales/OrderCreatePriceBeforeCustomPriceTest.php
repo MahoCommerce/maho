@@ -145,4 +145,7 @@ it('compares the typed custom price when the tax applies to the original price',
 
     $item->setData('original_custom_price', 43.56)->setData('custom_price', 43.56);
     expect($block->getPriceBeforeCustomPrice($item, true))->toBeNull();
+
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '1');
+    expect($block->getPriceBeforeCustomPrice(priceBeforeCustomPriceItem(10.0, 9.995), true))->toBeNull();
 });
