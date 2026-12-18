@@ -20,7 +20,9 @@ class Mage_Oauth_Model_Observer
      */
     protected function _getOauthToken(): ?string
     {
-        // A request that no admin route handles, such as the login page of /api/oauth/authorize, never continues an OAuth 1 flow.
+        // The OAuth 1 flow continues only on an admin page, and each admin page has a route name.
+        // The OAuth 2 login page at /api/oauth/authorize has no route name, because Symfony routes it.
+        // Without this check, a posted oauth_token field would send that page to the OAuth 1 authorize page.
         if (Mage::app()->getRequest()->getRouteName() === null) {
             return null;
         }
