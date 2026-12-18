@@ -344,9 +344,10 @@ class Mage_Core_Model_Controller_Front_Observer
 
     private function shouldBeSecure(string $path): bool
     {
-        $store = Mage::app()->getStore();
-        if ($store->isAdmin()) {
-            return $store->isAdminHttpsRequired();
+        if (Mage::app()->getStore()->isAdmin()) {
+            return str_starts_with((string) Mage::getConfig()->getNode('default/web/unsecure/base_url'), 'https')
+                || Mage::getStoreConfigFlag(Mage_Core_Model_Store::XML_PATH_SECURE_IN_ADMINHTML, Mage_Core_Model_App::ADMIN_STORE_ID)
+                    && str_starts_with((string) Mage::getConfig()->getNode('default/web/secure/base_url'), 'https');
         }
 
         return str_starts_with(Mage::getStoreConfig(Mage_Core_Model_Store::XML_PATH_UNSECURE_BASE_URL), 'https')

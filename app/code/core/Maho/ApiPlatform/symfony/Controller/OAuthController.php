@@ -67,17 +67,18 @@ class OAuthController
             return $this->error(OauthException::ERROR_INVALID_REQUEST, 'Too many authorization requests', 429);
         }
 
+        // On a failed admin login, the OAuth 1 observer of Mage_Oauth reads an oauth_token parameter,
+        // and then it redirects to the OAuth 1 authorize URL. That URL shows the admin path.
+        if ($request->query->has('oauth_token') || $request->request->has('oauth_token')) {
+            return $this->error(OauthException::ERROR_INVALID_REQUEST, 'oauth_token is an OAuth 1 parameter, and this endpoint does not accept it');
+        }
+
         $params = $request->query->all();
 
         try {
             $validated = $this->server()->validateAuthorizationRequest($params);
         } catch (OauthException $e) {
             return $this->authorizationError($e, $this->stringParam($params, 'redirect_uri'), $this->stringParam($params, 'state'));
-        }
-
-        // The admin login page is served over HTTPS when the store requires it. This page takes the same passwords.
-        if (!$request->isSecure() && $request->isMethod(Request::METHOD_GET) && Mage::app()->getStore(\Mage_Core_Model_App::ADMIN_STORE_ID)->isAdminHttpsRequired()) {
-            return new RedirectResponse('https://' . $request->getHttpHost() . $request->getRequestUri());
         }
 
         $this->startAdminArea();

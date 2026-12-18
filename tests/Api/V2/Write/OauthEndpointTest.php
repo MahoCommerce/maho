@@ -422,24 +422,23 @@ describe('OAuth machine endpoints', function (): void {
         }
     });
 
-    it('does not redirect a failed login to the admin when the request has an oauth_token', function (): void {
-        createBrowserAdmin(OAUTH_PAGE_USER, OAUTH_PAGE_PASSWORD);
-        try {
-            $request = oauthPageRequestPath();
-            $path = $request['path'] . '&oauth_token=abc';
-            $jar = [];
+    it('refuses an oauth_token parameter, which would redirect a failed login to the admin', function (): void {
+        $request = oauthPageRequestPath();
+        $jar = [];
 
-            $login = oauthPageRequest($path, $jar);
-            $refused = oauthPageRequest($path, $jar, [
-                'form_key' => oauthFormKey($login['raw']),
-                'login' => ['username' => OAUTH_PAGE_USER, 'password' => 'not-the-password-1'],
-            ]);
+        $inQuery = oauthPageRequest($request['path'] . '&oauth_token=abc', $jar);
+        expect($inQuery['status'])->toBe(400);
+        expect($inQuery['headers'])->not->toHaveKey('location');
 
-            expect($refused['status'])->toBe(401);
-            expect($refused['headers'])->not->toHaveKey('location');
-        } finally {
-            deleteBrowserAdmin(OAUTH_PAGE_USER);
-        }
+        $login = oauthPageRequest($request['path'], $jar);
+        $inPost = oauthPageRequest($request['path'], $jar, [
+            'form_key' => oauthFormKey($login['raw']),
+            'oauth_token' => 'abc',
+            'login' => ['username' => OAUTH_PAGE_USER, 'password' => 'not-the-password-1'],
+        ]);
+        expect($inPost['status'])->toBe(400);
+        expect($inPost['headers'])->not->toHaveKey('location');
+        expect($inPost['raw'])->not->toContain('/' . oauthAdminPath() . '/');
     });
 
     it('checks the captcha also when the login posts an action field', function (): void {
@@ -500,7 +499,7 @@ describe('OAuth machine endpoints', function (): void {
         $response = oauthPageRequest(str_replace('state=xyz', 'state=metadata%3Aopaque', $request['path']), $jar);
 
         expect($response['raw'])->toContain('state=metadata%3Aopaque')
-            ->and($response['raw'])->not->toContain('state=meta:opaque');
+            ->and($response['raw'])->not->toContain('state=metadata:opaque');
     });
 
     it('hides every endpoint while the feature is off', function (): void {
