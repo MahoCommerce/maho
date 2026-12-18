@@ -18,6 +18,15 @@ use Maho\Data\Form\Element\AbstractElement;
  */
 class Text extends AbstractElement
 {
+    /** The attributes that tell 1Password, LastPass, Bitwarden, Proton Pass and Dashlane to ignore a field. */
+    private const array PASSWORD_MANAGER_IGNORE = [
+        'data-1p-ignore' => 'true',
+        'data-lpignore' => 'true',
+        'data-bwignore' => 'true',
+        'data-protonpass-ignore' => 'true',
+        'data-form-type' => 'other',
+    ];
+
     /**
      * Text constructor.
      * @param ElementConfig $attributes
@@ -38,6 +47,7 @@ class Text extends AbstractElement
 
     /**
      * Suggest the values of the element while the user types, with a datalist. The user can still type another value.
+     * Password managers ignore the field, because it takes one of the suggested values.
      */
     #[\Override]
     public function getElementHtml(): ?string
@@ -54,6 +64,7 @@ class Text extends AbstractElement
         }
         $this->setData('list', $this->getHtmlId() . '_list');
         $this->setData('autocomplete', 'off');
+        $this->addData(self::PASSWORD_MANAGER_IGNORE);
         return parent::getElementHtml() . '<datalist id="' . $this->getHtmlId() . '_list">' . $options . '</datalist>' . "\n";
     }
 
@@ -63,6 +74,6 @@ class Text extends AbstractElement
     #[\Override]
     public function getHtmlAttributes(): array
     {
-        return ['type', 'title', 'class', 'style', 'onclick', 'onchange', 'onkeyup', 'disabled', 'readonly', 'maxlength', 'tabindex', 'placeholder', 'list', 'autocomplete'];
+        return ['type', 'title', 'class', 'style', 'onclick', 'onchange', 'onkeyup', 'disabled', 'readonly', 'maxlength', 'tabindex', 'placeholder', 'list', 'autocomplete', ...array_keys(self::PASSWORD_MANAGER_IGNORE)];
     }
 }
