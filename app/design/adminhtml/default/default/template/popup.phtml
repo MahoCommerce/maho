@@ -23,7 +23,7 @@
     "vars":{}
 }*/ ?>
 <!DOCTYPE html>
-<html lang="<?= $this->getLang() ?>">
+<html lang="<?= $this->getLang() ?>"<?php if ($fontSize = $this->getBackendFontSize()): ?> data-font-size="<?= $this->escapeHtml($fontSize) ?>"<?php endif ?>>
 <head>
 <?= $this->getChildHtml('head') ?>
 </head>

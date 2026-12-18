@@ -75,7 +75,7 @@ const LAYERING_TRANSPORT_GATE_PERMANENT = [
     'app/code/core/Mage/Downloadable/controllers/DownloadController.php' => [2, 'the download link of the storefront, which only this controller serves'],
     'app/code/core/Mage/Shipping/controllers/TrackingController.php' => [2, 'the tracking popup of the storefront, which only this controller serves'],
     'app/code/core/Maho/ApiPlatform/Api/AuthTokenProcessor.php' => [4, 'the limits of the token endpoint and of the grants that only the API has'],
-    'app/code/core/Maho/ApiPlatform/symfony/Controller/OAuthController.php' => [1, 'the limit of the OAuth endpoints, which only the API has'],
+    'app/code/core/Maho/ApiPlatform/symfony/Controller/OAuthController.php' => [2, 'the limit of the OAuth endpoints, which only the API has'],
     'app/code/core/Maho/ApiPlatform/symfony/Trait/RateLimitTrait.php' => [2, 'the shared limiter of the token endpoints'],
 ];
 
@@ -164,7 +164,7 @@ const LAYERING_PERMANENT_TOTALS = [
     'LAYERING_SERVICE_AREA_PERMANENT' => [0, 0],
     'LAYERING_SERVICE_CHANNEL_PERMANENT' => [0, 0],
     'LAYERING_SERVICE_INPUT_PERMANENT' => [0, 0],
-    'LAYERING_TRANSPORT_GATE_PERMANENT' => [6, 13],
+    'LAYERING_TRANSPORT_GATE_PERMANENT' => [6, 14],
 ];
 
 /**

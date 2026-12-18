@@ -87,6 +87,7 @@ A value of `0` turns the limit off.
 
 | Key (`system/rate_limit/...`) | Module | Default | What it counts |
 |---|---|---|---|
+| `admin_login` | Mage_Admin | 10 per 15 minutes | Per client. Counts each rejected admin password, on the admin login page and on the login page of `/api/oauth/authorize`. |
 | `admin_reset_password` | Mage_Admin | 10 per hour | Per client. Counts only a rejected admin password reset link. |
 | `auth_token_ip` | Mage_Api | 20 per minute | Per IP address. Counts each request to `/api/rest/v2/auth/token` and each social sign-in attempt on the storefront. |
 | `customer_login` | Mage_Api | 5 per minute | Per email or credential. Covers the storefront login, the GraphQL `customerLogin` mutation and each grant of `/auth/token`. |

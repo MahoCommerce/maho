@@ -95,6 +95,7 @@ return function (SchemaEditor $schema): void {
             ->addColumn(Schema::column('rp_token', Types::STRING, length: 255, notNull: false))
             ->addColumn(Schema::column('rp_token_created_at', Types::DATETIME_IMMUTABLE, notNull: false))
             ->addColumn(Schema::column('backend_locale', Types::STRING, length: 8, notNull: false))
+            ->addColumn(Schema::column('backend_font_size', Types::SMALLINT, unsigned: true, notNull: false))
             ->addColumn(Schema::column('twofa_enabled', Types::SMALLINT, default: 0))
             ->addColumn(Schema::column('twofa_secret', Types::STRING, length: 255, notNull: false))
             ->addColumn(Schema::column('passkey_credential_id_hash', Types::STRING, length: 1364, notNull: false))

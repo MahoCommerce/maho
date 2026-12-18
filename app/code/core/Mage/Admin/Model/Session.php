@@ -17,6 +17,9 @@ declare(strict_types=1);
  */
 class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
 {
+    public const string XML_PATH_LOGIN_RATE_LIMIT = 'system/rate_limit/admin_login';
+    public const int LOGIN_RATE_LIMIT_WINDOW = 900;
+
     /**
      * Whether it is the first page after successful login
      */
@@ -101,6 +104,13 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      */
     public function prelogin(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $password, ?Mage_Core_Controller_Request_Http $request = null): void
     {
+        // The answer tells if the password is correct, so a rejected password counts in the login limit.
+        // Over the limit, the login that follows gives the message.
+        $limiter = $this->getLoginRateLimiter();
+        if ($limiter->tooManyAttempts()) {
+            return;
+        }
+
         // authenticate() uses up the passkey challenge, and the login request that follows needs it
         $passkeyChallenge = $this->getPasskeyChallenge();
         try {
@@ -112,6 +122,8 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
         } catch (Mage_Core_Exception $e) {
             if ($e->getCode() === Mage_Admin_Model_User::AUTH_ERR_2FA_INVALID) {
                 $this->setRequireTwofa(true);
+            } else {
+                $limiter->hit();
             }
         } catch (Exception $e) {
             Mage::logException($e);
@@ -121,11 +133,44 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
     }
 
     /**
+     * Tell if the login of $username with $password needs a 2FA code. The login page asks this before it posts the login.
+     */
+    public function requiresTwofa(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $password, ?Mage_Core_Controller_Request_Http $request = null): bool
+    {
+        $this->prelogin($username, $password, $request);
+        $requireTwofa = (bool) $this->getRequireTwofa();
+        $this->unsRequireTwofa();
+        return $requireTwofa;
+    }
+
+    /**
+     * Start a passkey login of $username: return the WebAuthn arguments, and keep the challenge in the session.
+     *
+     * @throws Mage_Core_Exception when the user has no passkey
+     */
+    public function getPasskeyLoginArgs(#[\SensitiveParameter] string $username): stdClass
+    {
+        /** @var Mage_Admin_Model_User $user */
+        $user = $this->_factory->getModel('admin/user');
+        return $user->loadByUsername($username)->getPasskeyGetArgs();
+    }
+
+    /**
      * Try to login user in admin
      */
     public function login(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $password, ?Mage_Core_Controller_Request_Http $request = null, #[\SensitiveParameter] ?string $twofaVerificationCode = null): ?Mage_Admin_Model_User
     {
         if (empty($username) || empty($password)) {
+            return null;
+        }
+
+        $limiter = $this->getLoginRateLimiter();
+        if ($limiter->tooManyAttempts()) {
+            $e = new Mage_Core_Exception_TooManyRequests(
+                Mage::helper('core')->__('Too many requests. Please try again later.'),
+                self::LOGIN_RATE_LIMIT_WINDOW,
+            );
+            $this->_loginFailed($e, $request, $username, $e->getMessage());
             return null;
         }
 
@@ -167,6 +212,7 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
                 Mage::throwException(Mage::helper('adminhtml')->__('Invalid User Name or Password.'));
             }
         } catch (Mage_Core_Exception $e) {
+            $limiter->hit();
             $e->setMessage(
                 Mage::helper('adminhtml')->__('You did not sign in correctly or your account is temporarily disabled.'),
             );
@@ -177,6 +223,19 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
         }
 
         return $user;
+    }
+
+    /**
+     * The limit of rejected admin logins of the client. The admin login page and the login page of
+     * /api/oauth/authorize call login() and prelogin(), so they share this limit.
+     */
+    public function getLoginRateLimiter(): \Maho\Security\RateLimiter
+    {
+        return Mage::helper('core')->rateLimiter(
+            'admin_login',
+            (int) Mage::getStoreConfig(self::XML_PATH_LOGIN_RATE_LIMIT),
+            self::LOGIN_RATE_LIMIT_WINDOW,
+        );
     }
 
     /**
