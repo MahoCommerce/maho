@@ -63,8 +63,10 @@ class Mage_Adminhtml_System_AccountController extends Mage_Adminhtml_Controller_
             $backendLocale = $request->getPost('backend_locale', false);
             $user->setBackendLocale($backendLocale == 0 ? null : $backendLocale);
 
-            $backendFontSize = $request->getPost('backend_font_size', '');
-            $user->setBackendFontSize(is_string($backendFontSize) && $backendFontSize !== '' ? (int) $backendFontSize : null);
+            $backendFontSize = $request->getPost('backend_font_size');
+            if ($backendFontSize !== null) {
+                $user->setBackendFontSize(is_string($backendFontSize) && $backendFontSize !== '' ? (int) $backendFontSize : null);
+            }
 
             $passkeyValue = $request->getPost('passkey_value');
             if (json_validate((string) $passkeyValue)) {

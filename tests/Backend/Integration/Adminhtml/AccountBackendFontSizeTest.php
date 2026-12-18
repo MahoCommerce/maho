@@ -13,7 +13,7 @@ use Tests\Helpers\AdminRoleFixture;
 
 uses(Tests\MahoBackendTestCase::class);
 
-function saveAccountWithFontSize(Mage_Admin_Model_User $user, string $fontSize): void
+function saveAccountWithFontSize(Mage_Admin_Model_User $user, ?string $fontSize): void
 {
     $params = [
         'username' => $user->getUsername(),
@@ -21,8 +21,10 @@ function saveAccountWithFontSize(Mage_Admin_Model_User $user, string $fontSize):
         'lastname' => $user->getLastname(),
         'email' => $user->getEmail(),
         'current_password' => 'pest-role-password-1234',
-        'backend_font_size' => $fontSize,
     ];
+    if ($fontSize !== null) {
+        $params['backend_font_size'] = $fontSize;
+    }
     $request = new Mage_Core_Controller_Request_Http(
         SymfonyRequest::create('/index.php/admin/system_account/save', 'POST', $params),
     );
@@ -59,6 +61,13 @@ it('clears the backend font size when the account form posts an empty value', fu
     saveAccountWithFontSize(Mage::getModel('admin/user')->load($this->user->getId()), '');
 
     expect(Mage::getModel('admin/user')->load($this->user->getId())->getBackendFontSize())->toBeNull();
+});
+
+it('keeps the backend font size when the account form posts no value for it', function () {
+    saveAccountWithFontSize($this->user, '120');
+    saveAccountWithFontSize(Mage::getModel('admin/user')->load($this->user->getId()), null);
+
+    expect(Mage::getModel('admin/user')->load($this->user->getId())->getBackendFontSize())->toBe(120);
 });
 
 it('refuses a backend font size that is not allowed and keeps the stored one', function () {
