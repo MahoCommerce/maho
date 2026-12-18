@@ -38,6 +38,8 @@ beforeEach(function (): void {
     foreach ([
         Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX,
         Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED,
+        Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED,
+        'tax/weee/display_sales',
     ] as $path) {
         $this->previousConfig[$path] = $this->store->getConfig($path);
     }
@@ -50,7 +52,7 @@ afterEach(function (): void {
 });
 
 it('returns null for a custom line, whose custom price is its own price', function (): void {
-    $item = priceBeforeCustomPriceItem(36.0, 32.4)->setData('product_id', null);
+    $item = priceBeforeCustomPriceItem(36.0, 32.4)->setData('product_id');
 
     expect(priceBeforeCustomPriceBlock()->getPriceBeforeCustomPrice($item, false))->toBeNull();
 });
@@ -79,4 +81,39 @@ it('returns the catalog price when the catalog prices include tax', function ():
 
     expect($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(39.6, 0.0001)
         ->and($block->getPriceBeforeCustomPrice($item, false))->toEqualWithDelta(36.0, 0.0001);
+});
+
+it('converts the catalog price to the tax rate of the item when cross border trade is off', function (): void {
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
+    $item = priceBeforeCustomPriceItem(39.6, 35.64)
+        ->setData('product', Mage::getModel('catalog/product')->setTaxClassId(0));
+    $block = priceBeforeCustomPriceBlock();
+
+    expect($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(43.56, 0.0001)
+        ->and($block->getPriceBeforeCustomPrice($item, false))->toEqualWithDelta(39.6, 0.0001);
+});
+
+it('returns null when the converted catalog price is equal to the custom price', function (): void {
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '1');
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, '0');
+    $item = priceBeforeCustomPriceItem(39.6, 43.56)
+        ->setData('product', Mage::getModel('catalog/product')->setTaxClassId(0));
+
+    expect(priceBeforeCustomPriceBlock()->getPriceBeforeCustomPrice($item, true))->toBeNull();
+});
+
+it('adds the fixed product tax to the catalog price, as the Price column does', function (): void {
+    $this->store->setConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX, '0');
+    $this->store->setConfig(Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED, '1');
+    $this->store->setConfig('tax/weee/display_sales', '0');
+    $item = priceBeforeCustomPriceItem(36.0, 32.4)->addData([
+        'weee_tax_applied_amount' => 2.0,
+        'weee_tax_disposition' => 0.0,
+        'weee_tax_applied' => Mage::helper('core')->jsonEncode([['amount' => 2.0, 'amount_incl_tax' => 2.2]]),
+    ]);
+    $block = priceBeforeCustomPriceBlock();
+
+    expect($block->getPriceBeforeCustomPrice($item, false))->toEqualWithDelta(38.0, 0.0001)
+        ->and($block->getPriceBeforeCustomPrice($item, true))->toEqualWithDelta(41.8, 0.0001);
 });

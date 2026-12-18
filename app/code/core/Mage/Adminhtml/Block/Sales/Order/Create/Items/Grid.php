@@ -83,14 +83,11 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     /**
      * Return the price of $item before its custom price, in the currency of the quote.
      * Return null when the item has no custom price, or when the custom price is equal to this price.
+     * The price includes the fixed product tax, as the Price column does.
      */
     public function getPriceBeforeCustomPrice(Mage_Sales_Model_Quote_Item $item, bool $inclTax): ?float
     {
         if (!$this->usedCustomPriceForItem($item) || $item->getBaseOriginalPrice() === null) {
-            return null;
-        }
-        $price = (float) $item->getOriginalPrice();
-        if (abs($price - $this->getOriginalEditablePrice($item)) < 0.005) {
             return null;
         }
 
@@ -98,11 +95,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
         $taxHelper = Mage::helper('tax');
         $calculator = Mage::getSingleton('tax/calculation');
         $rate = (float) $item->getTaxPercent();
-        if (!$taxHelper->priceIncludesTax($store)) {
-            return $inclTax ? $price + $calculator->calcTaxAmount($price, $rate) : $price;
-        }
+        $priceIncludesTax = $taxHelper->priceIncludesTax($store);
 
-        if (!$taxHelper->isCrossBorderTradeEnabled($store)) {
+        $price = (float) $item->getOriginalPrice();
+        if ($priceIncludesTax && !$taxHelper->isCrossBorderTradeEnabled($store)) {
             // The catalog price holds the tax of the store origin, as in the tax subtotal collector
             $storeRate = $calculator->getStoreRateForItem($item, $store);
             if ($storeRate != $rate) {
@@ -110,7 +106,23 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
                 $price = $calculator->round($price + $calculator->calcTaxAmount($price, $rate, false, false));
             }
         }
-        return $inclTax ? $price : $price - $calculator->calcTaxAmount($price, $rate, true);
+        if (abs($price - $this->getOriginalEditablePrice($item)) < 0.005) {
+            return null;
+        }
+
+        if ($priceIncludesTax) {
+            $price = $inclTax ? $price : $price - $calculator->calcTaxAmount($price, $rate, true);
+        } else {
+            $price = $inclTax ? $price + $calculator->calcTaxAmount($price, $rate) : $price;
+        }
+
+        $weeeHelper = Mage::helper('weee');
+        if ($weeeHelper->typeOfDisplay($item, [0, 1, 4], 'sales')) {
+            return $price + ($inclTax
+                ? $weeeHelper->getWeeeTaxInclTax($item)
+                : $item->getWeeeTaxAppliedAmount() + $item->getWeeeTaxDisposition());
+        }
+        return $inclTax ? $price - $item->getWeeeTaxDisposition() : $price;
     }
 
     /**
