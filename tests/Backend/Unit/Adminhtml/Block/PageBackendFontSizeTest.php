@@ -40,3 +40,22 @@ it('gives no data-font-size value when no admin is signed in', function () {
 
     expect($block->getBackendFontSize())->toBeNull();
 });
+
+it('writes data-font-size on the html tag of the admin page templates', function (string $template, ?int $size, bool $written) {
+    Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
+    $this->user->setBackendFontSize($size);
+    $block = Mage::app()->getLayout()->createBlock('adminhtml/page');
+    $block->setTemplate($template);
+
+    $html = $block->toHtml();
+    if ($written) {
+        expect($html)->toContain(' data-font-size="' . $size . '">');
+    } else {
+        expect($html)->not->toContain('data-font-size');
+    }
+})->with([
+    ['page.phtml', 110, true],
+    ['popup.phtml', 110, true],
+    ['page.phtml', 100, false],
+    ['popup.phtml', null, false],
+]);

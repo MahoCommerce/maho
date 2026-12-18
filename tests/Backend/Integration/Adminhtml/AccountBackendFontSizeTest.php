@@ -73,3 +73,14 @@ it('refuses a backend font size that is not allowed and keeps the stored one', f
     expect($errors)->toBe(['Choose a valid backend font size.'])
         ->and(Mage::getModel('admin/user')->load($this->user->getId())->getBackendFontSize())->toBe(110);
 });
+
+it('shows the stored backend font size in the account form, and 100 when none is stored', function (?int $stored, int $expected) {
+    $this->user->setBackendFontSize($stored)->save();
+    $block = new Mage_Adminhtml_Block_System_Account_Edit_Form();
+    (new ReflectionMethod($block, '_prepareForm'))->invoke($block);
+
+    expect($block->getForm()->getElement('backend_font_size')->getValue())->toBe($expected);
+})->with([
+    [null, 100],
+    [110, 110],
+]);
