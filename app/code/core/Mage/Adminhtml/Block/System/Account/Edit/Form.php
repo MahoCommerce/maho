@@ -77,9 +77,8 @@ class Mage_Adminhtml_Block_System_Account_Edit_Form extends Mage_Adminhtml_Block
             'min' => 90,
             'max' => 120,
             'step' => 10,
-            'value' => $backendFontSize,
             'required' => false,
-            'note' => Mage::helper('adminhtml')->__('Scales the whole admin interface for your account.'),
+            'note' => Mage::helper('adminhtml')->__('Changes the text size of the admin interface for your account.'),
             'after_element_html' => ' <output id="backend_font_size_value">' . $backendFontSize . '%</output>',
         ]);
 

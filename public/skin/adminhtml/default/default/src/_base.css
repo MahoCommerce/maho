@@ -239,7 +239,7 @@
         color: var(--maho-ink)
     }
 
-    /* Backend font size preference (System > My Account); percentages keep the browser default as the base. */
+    /* A percentage keeps the font size of the browser as the base. */
     :root[data-font-size="90"] {
         font-size: 90%;
     }

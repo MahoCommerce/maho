@@ -22,6 +22,24 @@ describe('Mage_Admin_Model_User Validation', function () {
         expect($this->user->validate())->toBeTrue();
     })->with(['username', 'firstname', 'lastname']);
 
+    describe('backend font size validation', function () {
+        beforeEach(function () {
+            $this->user->addData(['username' => 'testuser', 'firstname' => 'Test', 'lastname' => 'User', 'email' => 'test@example.com']);
+        });
+
+        it('passes validation with an allowed size or no size', function (?int $size) {
+            $this->user->setBackendFontSize($size);
+
+            expect($this->user->validate())->toBeTrue();
+        })->with([90, 100, 110, 120, null]);
+
+        it('refuses a size that is not allowed', function (int $size) {
+            $this->user->setBackendFontSize($size);
+
+            expect($this->user->validate())->toBe(['backend_font_size' => 'Choose a valid backend font size.']);
+        })->with([0, 95, 130]);
+    });
+
     describe('email validation', function () {
         it('passes validation with valid email formats', function () {
             $validEmails = [
