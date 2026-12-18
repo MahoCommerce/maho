@@ -1169,6 +1169,11 @@ class AdminOrder
         if (tierBlock) {
             toggleVis(tierBlock, !checkbox.checked)
         }
+
+        // Without the custom price, the catalog price is the price again after the update
+        checkbox.closest('td')?.querySelectorAll('del.price-before-custom').forEach((price) => {
+            price.style.textDecoration = checkbox.checked ? '' : 'none';
+        });
     }
 
     submit() {

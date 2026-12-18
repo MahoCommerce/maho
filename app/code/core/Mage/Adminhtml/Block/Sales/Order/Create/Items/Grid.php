@@ -81,6 +81,39 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     }
 
     /**
+     * Return the price of $item before its custom price, in the currency of the quote.
+     * Return null when the item has no custom price, or when the custom price is equal to this price.
+     * The price includes the fixed product tax, as the Price column does.
+     */
+    public function getPriceBeforeCustomPrice(Mage_Sales_Model_Quote_Item $item, bool $inclTax): ?float
+    {
+        // The catalog price and the typed custom price have the same tax basis
+        $store = $this->getStore();
+        $price = $store->roundPrice((float) $item->getOriginalPrice());
+        if (!$this->usedCustomPriceForItem($item) || $price === $store->roundPrice($this->getOriginalEditablePrice($item))) {
+            return null;
+        }
+
+        // The tax collector wrote the rate of the customer on the item
+        $rate = (float) $item->getTaxPercent();
+        $calculator = Mage::getSingleton('tax/calculation');
+        if (Mage::helper('tax')->priceIncludesTax($store)) {
+            $product = $item->getProduct()->setTaxPercent($rate);
+            $price = Mage::helper('tax')->getPrice($product, $price, true, store: $store);
+            // Subtract the rounded tax from the price of the customer, as the tax collector does
+            $price = $inclTax ? $price : $price - $calculator->calcTaxAmount($price, $rate, true);
+        } elseif ($inclTax) {
+            // getPrice() adds no tax when the catalog shows prices excl. tax
+            $price += $calculator->calcTaxAmount($price, $rate);
+        }
+
+        if (Mage::helper('weee')->typeOfDisplay($item, [0, 1, 4], 'sales')) {
+            $price += $inclTax ? Mage::helper('weee')->getWeeeTaxInclTax($item) : (float) $item->getWeeeTaxAppliedAmount();
+        }
+        return $price;
+    }
+
+    /**
      * Returns the item's original price
      *
      * @return double
