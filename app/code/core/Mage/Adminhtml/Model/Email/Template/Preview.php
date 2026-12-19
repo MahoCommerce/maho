@@ -18,10 +18,10 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
 {
     public const array FIELDS = ['template_subject', 'template_text'];
 
-    /** The items of the sample order: a name, a SKU, a quantity and a price. */
+    /** The items of the sample order: a SKU, a quantity and a price. */
     public const array SAMPLE_ITEMS = [
-        ['Sample Product One', 'SAMPLE-1', 2, 30.0],
-        ['Sample Product Two', 'SAMPLE-2', 1, 50.0],
+        ['SAMPLE-1', 2, 30.0],
+        ['SAMPLE-2', 1, 50.0],
     ];
 
     public const float SAMPLE_SHIPPING_AMOUNT = 10.0;
@@ -194,12 +194,13 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
             'global_currency_code' => $currency,
             'shipping_description' => $helper->__('Sample Shipping Method'),
         ]);
-        foreach (self::SAMPLE_ITEMS as [$name, $sku, $qty, $price]) {
+        $names = [$helper->__('Sample Product One'), $helper->__('Sample Product Two')];
+        foreach (self::SAMPLE_ITEMS as $index => [$sku, $qty, $price]) {
             $rowTotal = $qty * $price;
             $subtotal += $rowTotal;
             $order->addItem(Mage::getModel('sales/order_item')->setData([
                 'store_id' => (int) $store->getId(),
-                'name' => $helper->__($name),
+                'name' => $names[$index],
                 'sku' => $sku,
                 'product_type' => Mage_Catalog_Model_Product_Type::TYPE_SIMPLE,
                 'qty_ordered' => $qty,
