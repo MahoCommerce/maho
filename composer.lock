@@ -9139,16 +9139,16 @@
         },
         {
             "name": "webonyx/graphql-php",
-            "version": "v15.53.0",
+            "version": "v15.54.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webonyx/graphql-php.git",
-                "reference": "fa25d30c9509625ea62704456775d8efb3caf63d"
+                "reference": "870d7bc33ddcf11f1bd91d1a45a5548fa5f2b86b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/fa25d30c9509625ea62704456775d8efb3caf63d",
-                "reference": "fa25d30c9509625ea62704456775d8efb3caf63d",
+                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/870d7bc33ddcf11f1bd91d1a45a5548fa5f2b86b",
+                "reference": "870d7bc33ddcf11f1bd91d1a45a5548fa5f2b86b",
                 "shasum": ""
             },
             "require": {
@@ -9201,7 +9201,7 @@
             ],
             "support": {
                 "issues": "https://github.com/webonyx/graphql-php/issues",
-                "source": "https://github.com/webonyx/graphql-php/tree/v15.53.0"
+                "source": "https://github.com/webonyx/graphql-php/tree/v15.54.6"
             },
             "funding": [
                 {
@@ -9213,8 +9213,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-12-16T13:46:08+00:00",
-            "published-time": "2026-12-16T13:46:31+00:00"
+            "time": "2026-12-17T13:33:59+00:00",
+            "published-time": "2026-12-17T13:34:08+00:00"
         },
         {
             "name": "willdurand/negotiation",
