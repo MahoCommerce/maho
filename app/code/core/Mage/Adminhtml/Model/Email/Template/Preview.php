@@ -47,6 +47,8 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
         'email' => 'alex.sample@example.com',
     ];
 
+    public const string SAMPLE_TRACK_NUMBER = 'SAMPLE-TRACK-1234';
+
     #[\Override]
     public function prepare(array $post): array
     {
@@ -153,6 +155,7 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
         }
 
         $this->replaceCustomerData($order);
+        $this->replaceTrackNumbers($order, $document);
         $variables['order'] = $order;
         $variables['billing'] = $order->getBillingAddress();
         $variables['payment_html'] = $this->getPaymentHtml($order);
@@ -208,8 +211,9 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
     }
 
     /**
-     * Put the sample customer in place of the real one, on the order and on its addresses. The
-     * models stay in memory: the preview never saves them.
+     * Put the sample customer in place of the real one, on the order and on its addresses, and
+     * remove the gift messages of the order and of its items. The models stay in memory: the
+     * preview never saves them.
      */
     protected function replaceCustomerData(Mage_Sales_Model_Order $order): void
     {
@@ -225,9 +229,30 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
             'customer_note' => null,
             'remote_ip' => null,
             'x_forwarded_for' => null,
+            'gift_message_id' => null,
         ]);
         foreach ($order->getAddressesCollection() as $address) {
             $address->addData(self::SAMPLE_ADDRESS);
+        }
+        foreach ($order->getItemsCollection() as $item) {
+            $item->setGiftMessageId(null);
+        }
+    }
+
+    /**
+     * Put a sample number in place of each tracking number of $order and of $document, when
+     * $document is a shipment. A carrier shows the address of the customer for a real number.
+     */
+    protected function replaceTrackNumbers(Mage_Sales_Model_Order $order, ?Mage_Core_Model_Abstract $document): void
+    {
+        $collections = [$order->getTracksCollection()];
+        if ($document instanceof Mage_Sales_Model_Order_Shipment) {
+            $collections[] = $document->getTracksCollection();
+        }
+        foreach ($collections as $tracks) {
+            foreach ($tracks as $track) {
+                $track->setData('track_number', self::SAMPLE_TRACK_NUMBER);
+            }
         }
     }
 

@@ -109,6 +109,26 @@ it('shows the latest order with a sample customer in place of the real one', fun
         ->and($realEmail === '' || !str_contains($html, $realEmail))->toBeTrue();
 });
 
+it('removes the gift messages and the tracking numbers of the sample order', function () {
+    $provider = new class extends Mage_Adminhtml_Model_Email_Template_Preview {
+        public function replace(Mage_Sales_Model_Order $order, Mage_Sales_Model_Order_Shipment $shipment): void
+        {
+            $this->replaceCustomerData($order);
+            $this->replaceTrackNumbers($order, $shipment);
+        }
+    };
+    $item = Mage::getModel('sales/order_item')->setData('gift_message_id', 6);
+    $order = Mage::getModel('sales/order')->setData('gift_message_id', 5)->addItem($item);
+    $track = Mage::getModel('sales/order_shipment_track')->setData('track_number', 'REAL-NUMBER-1');
+    $shipment = Mage::getModel('sales/order_shipment')->setOrder($order)->addTrack($track);
+
+    $provider->replace($order, $shipment);
+
+    expect($order->getGiftMessageId())->toBeNull()
+        ->and($item->getGiftMessageId())->toBeNull()
+        ->and($shipment->getAllTracks()[0]->getNumber())->toBe(Mage_Adminhtml_Model_Email_Template_Preview::SAMPLE_TRACK_NUMBER);
+});
+
 it('shows the latest invoice when the template names one', function () {
     $invoice = emailPreviewLatest('sales/order_invoice_collection');
     if (!$invoice->getId()) {
