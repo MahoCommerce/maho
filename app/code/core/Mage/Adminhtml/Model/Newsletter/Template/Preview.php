@@ -26,13 +26,11 @@ class Mage_Adminhtml_Model_Newsletter_Template_Preview extends Mage_Adminhtml_Mo
     }
 
     /**
-     * The queue sends a newsletter with the template filter and the footer of the newsletter, so the preview uses them too.
+     * The queue sends a newsletter with this email, so the preview shows the same filter and the same footer.
      */
     #[\Override]
     protected function createTemplate(): Mage_Core_Model_Email_Template
     {
-        return parent::createTemplate()
-            ->setTemplateFilter(Mage::helper('newsletter')->getTemplateProcessor())
-            ->setBuilderFooter(Mage_Core_Model_Email_Template_Abstract::BUILDER_NEWSLETTER_FOOTER);
+        return Mage::getModel('newsletter/email');
     }
 }

@@ -50,6 +50,53 @@ describe('A builder newsletter template', function () {
             ->and($html)->not->toContain('newsletter/subscriber/unsubscribe');
     });
 
+    test('includes a builder newsletter by its code without a second frame, in the preview and in the email that the queue sends', function (string $alias) {
+        $store = Mage::app()->getDefaultStoreView();
+        $part = Mage::getModel('newsletter/template')
+            ->setTemplateCode('pest_builder_part')
+            ->setTemplateSubject('Part')
+            ->setTemplateSenderName('Pest')
+            ->setTemplateSenderEmail('pest@example.com')
+            ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
+            ->setTemplateText('<p>Included part</p>')
+            ->save();
+        $template = Mage::getModel($alias)
+            ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
+            ->setTemplateText('<p>Before</p><p>{{include template="pest_builder_part"}}</p>');
+
+        try {
+            $html = Mage::app()->emulate((int) $store->getId(), fn(): string => $template->getProcessedTemplate([]));
+
+            expect(substr_count($html, '<!DOCTYPE html>'))->toBe(1)
+                ->and(substr_count($html, 'subscribed to the newsletter of'))->toBe(1)
+                ->and($html)->toContain('>Before</p>')
+                ->and($html)->toContain('Included part');
+        } finally {
+            $part->delete();
+        }
+    })->with(['newsletter/template', 'newsletter/email']);
+
+    test('includes an email template when no newsletter has the code, and nothing for an unknown code', function (string $alias) {
+        $store = Mage::app()->getDefaultStoreView();
+        $part = Mage::getModel('core/email_template')
+            ->setTemplateCode('pest_email_part')
+            ->setTemplateSubject('Part')
+            ->setTemplateType(Mage_Core_Model_Template::TYPE_HTML)
+            ->setTemplateText('<p>Email part</p>')
+            ->save();
+        $template = Mage::getModel($alias)
+            ->setTemplateType(Mage_Core_Model_Template::TYPE_HTML)
+            ->setTemplateText('<p>Before</p>{{include template="pest_email_part"}}{{include template="pest_no_such_part"}}<p>After</p>');
+
+        try {
+            $html = Mage::app()->emulate((int) $store->getId(), fn(): string => $template->getProcessedTemplate([]));
+
+            expect($html)->toContain('Before')->toContain('Email part')->toContain('After');
+        } finally {
+            $part->delete();
+        }
+    })->with(['newsletter/template', 'newsletter/email']);
+
     test('the live preview of a newsletter shows the newsletter footer', function () {
         $store = Mage::app()->getDefaultStoreView();
         $action = new Mage_Core_Controller_Front_Action(Mage::app()->getRequest(), new Mage_Core_Controller_Response_Http());

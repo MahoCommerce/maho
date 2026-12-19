@@ -7,13 +7,50 @@
 
 declare(strict_types=1);
 
+use Maho\Email\Block\BentoGrid;
+use Maho\Email\Block\Columns;
+use Maho\Email\BlockRenderer;
 use Maho\Email\Renderer;
 use Maho\Email\Theme;
 
 describe(Renderer::class, function () {
     beforeEach(function () {
         $this->theme = Theme::fromVariables(['--color-primary' => '#0b6d9f', '--color-primary-content' => '#f4faff']);
-        $this->renderer = new Renderer($this->theme);
+        $this->blocks = ['maho-columns' => new Columns(), 'maho-bento-grid' => new BentoGrid()];
+        $this->renderer = new Renderer($this->theme, [], $this->blocks);
+    });
+
+    test('a block of the page builder renders with the renderer of its data-type', function () {
+        $badge = new class implements BlockRenderer {
+            public function render(Dom\Element $element, array $context, Renderer $renderer): string
+            {
+                return '<div style="color:' . $renderer->theme->primary . '">' . $renderer->renderBlocks($element->childNodes, $context) . '</div>';
+            }
+        };
+        $renderer = new Renderer($this->theme, [], ['pest-badge' => $badge]);
+
+        $html = $renderer->renderContent('<p>Before</p><span data-type="pest-badge"><p>Inside</p></span>');
+
+        expect($html)->toContain('>Before</p><div style="color:#0b6d9f"><p ')
+            ->and($html)->toContain('>Inside</p></div>');
+    });
+
+    test('a block with no renderer renders its content', function () {
+        $html = (new Renderer($this->theme))->renderContent(
+            '<div data-type="maho-columns"><div data-type="maho-column"><p>A</p></div></div>',
+        );
+
+        expect($html)->toContain('>A</p>')->and($html)->not->toContain('class="stack"');
+    });
+
+    test('a bento grid renders its cells one under the other', function () {
+        $html = $this->renderer->renderContent(
+            '<div data-type="maho-bento-grid"><div data-background="primary"><p>A</p></div><div><p>B</p></div></div>',
+        );
+
+        expect($html)->toContain('bgcolor="#0b6d9f"')
+            ->and($html)->toContain('>B</p>')
+            ->and($html)->not->toContain('class="stack"');
     });
 
     test('a paragraph gets the font and the text color of the theme', function () {
@@ -197,7 +234,7 @@ describe(Renderer::class, function () {
     });
 
     test('the document loads the font stylesheets of the theme, except in Outlook', function () {
-        $renderer = new Renderer($this->theme, ['https://fonts.example.com/css?family=A&b=1', 'ftp://fonts.example.com/x.css']);
+        $renderer = new Renderer($this->theme, ['https://fonts.example.com/css?family=A&b=1', 'ftp://fonts.example.com/x.css'], $this->blocks);
         $html = $renderer->render('<p>x</p>');
 
         expect($html)->toContain('<!--[if !mso]><!--><link rel="stylesheet" href="https://fonts.example.com/css?family=A&amp;b=1"><!--<![endif]-->')

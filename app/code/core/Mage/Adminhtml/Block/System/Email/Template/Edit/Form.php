@@ -165,7 +165,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
         return Mage::getSingleton('cms/wysiwyg_config')->getConfig([
             'enabled' => true,
             'hidden' => !$isBuilder,
-            'email_builder' => true,
+            'email_builder' => Mage::getSingleton('core/email_builder')->getEditorConfig(),
             // The Insert Variable button of the form lists the variables of the template
             'add_variables' => false,
             'add_widgets' => false,

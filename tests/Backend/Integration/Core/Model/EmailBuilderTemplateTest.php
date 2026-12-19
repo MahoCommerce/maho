@@ -9,6 +9,15 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
+final class PestEmailBuilderBlock implements Maho\Email\BlockRenderer
+{
+    #[\Override]
+    public function render(Dom\Element $element, array $context, Maho\Email\Renderer $renderer): string
+    {
+        return '<div class="pest-block">' . $renderer->renderBlocks($element->childNodes, $context) . '</div>';
+    }
+}
+
 describe('A builder email template', function () {
     $render = function (string $text, array $variables = []): string {
         $template = Mage::getModel('core/email_template');
@@ -143,6 +152,54 @@ describe('A builder email template', function () {
                 ->and($template->isPlain())->toBeFalse();
         } finally {
             $property->setValue(null, null);
+        }
+    });
+
+    test('renders a builder template that another template includes without the frame', function () use ($render) {
+        $config = Mage::getConfig();
+        $config->setNode('global/template/email/pest_builder_part/label', 'Pest part', true);
+        $config->setNode('global/template/email/pest_builder_part/file', 'account_new.html', true);
+        $config->setNode('global/template/email/pest_builder_part/type', 'builder', true);
+        $property = new ReflectionProperty(Mage_Core_Model_Email_Template::class, '_defaultTemplates');
+        $property->setValue(null, null);
+        $store = Mage::app()->getDefaultStoreView();
+        $store->setConfig('pest/email/part', 'pest_builder_part');
+
+        try {
+            $html = $render('<p>Before</p><p>{{template config_path="pest/email/part"}}</p>');
+            expect(substr_count($html, '<!DOCTYPE html>'))->toBe(1)
+                ->and(substr_count($html, '</body>'))->toBe(1)
+                ->and($html)->toContain('>Before</p>')
+                ->and($html)->toContain('Thank you for creating an account');
+        } finally {
+            $store->setConfig('pest/email/part', null);
+            $property->setValue(null, null);
+        }
+    });
+});
+
+describe('The blocks of the email builder', function () {
+    test('give the editor only the column layouts that the renderer can lay out', function () {
+        $presets = Mage::getSingleton('core/email_builder')->getEditorConfig()['sections']['columns'];
+
+        expect($presets)->not->toBeEmpty();
+        foreach ($presets as $preset) {
+            expect(Maho\Email\Block\Columns::LAYOUTS)->toHaveKey($preset);
+        }
+    });
+
+    test('render a block that a module adds to the config', function () {
+        $config = Mage::getConfig();
+        $config->setNode('global/email_builder/blocks/pest/data_type', 'pest-block', true);
+        $config->setNode('global/email_builder/blocks/pest/renderer', PestEmailBuilderBlock::class, true);
+
+        try {
+            $template = Mage::getModel('core/email_template')
+                ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
+                ->setTemplateText('<div data-type="pest-block"><p>Inside</p></div>');
+            expect($template->getProcessedTemplate())->toMatch('#<div class="pest-block"><p [^>]*>Inside</p></div>#');
+        } finally {
+            unset($config->getNode('global/email_builder/blocks')->pest);
         }
     });
 });

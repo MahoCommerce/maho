@@ -229,6 +229,26 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      */
     public function getProcessedTemplate(array $variables = []): string
     {
+        return $this->processTemplate($variables, false);
+    }
+
+    /**
+     * Process this template as a part of the template that includes it with {{template config_path=...}}. A builder
+     * template gives its content only: the template that includes it has the frame, and inlines the CSS of the
+     * whole email.
+     *
+     * @param   array<string, mixed> $variables
+     */
+    public function getProcessedInclude(array $variables = []): string
+    {
+        return $this->processTemplate($variables, true);
+    }
+
+    /**
+     * @param   array<string, mixed> $variables
+     */
+    protected function processTemplate(array $variables, bool $isInclude): string
+    {
         $processor = $this->getTemplateFilter();
         $processor->setPlainTemplateMode($this->isPlain());
 
@@ -242,7 +262,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
         $this->resetEmailRenderers();
         // Run in the store of the design config, so that all the code below reads the correct store
-        return $this->withDesignConfig(function () use ($processor, $variables): string {
+        return $this->withDesignConfig(function () use ($processor, $variables, $isInclude): string {
             // Populate the variables array with store, store info, logo, etc. variables
             $variables = $this->_addEmailVariables($variables, $processor->getStoreId());
 
@@ -252,7 +272,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
                 ->setVariables($variables);
 
             // Filter the template text so that all HTML content will be present
-            $text = $this->isBuilder() ? $this->renderBuilderText() : $this->getTemplateText();
+            $text = $this->isBuilder() ? $this->renderBuilderText($isInclude) : $this->getTemplateText();
             $result = $processor->filter($text);
             $transport = new \Maho\DataObject(['html' => $result]);
             Mage::dispatchEvent('email_template_filter_after', [
@@ -263,6 +283,9 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
             $result = (string) $transport->getData('html');
             // If the {{inlinecss file=""}} directive was included in the template, grab filename to use for inlining
             $this->setInlineCssFile($processor->getInlineCssFile());
+            if ($isInclude && $this->isBuilder()) {
+                return $result;
+            }
             // Now that all HTML has been assembled, run email through CSS inlining process
             return $this->getPreparedTemplateText($result);
         });
@@ -294,7 +317,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
         $includeTemplate = new $thisClass();
         $includeTemplate->loadByCode($template);
 
-        return $includeTemplate->getProcessedTemplate($variables);
+        return $includeTemplate->getProcessedInclude($variables);
     }
 
     /**

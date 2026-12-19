@@ -32,12 +32,6 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /** @var array<int, \Maho\Email\Renderer> the email renderer of each store, by store id */
     private array $emailRenderers = [];
 
-    /** A builder template that another template includes renders only its content, without the frame. */
-    private bool $builderFragment = false;
-
-    /** The part of the frame that a builder template shows below its content. */
-    private string $builderFooter = self::BUILDER_FOOTER;
-
     /**
      * Get template code for template directive
      *
@@ -47,9 +41,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     {
         $template = Mage::getModel('core/email_template');
         $template->loadByConfigPath($configPath);
-        $template->setBuilderFragment();
 
-        return $template->getProcessedTemplate($variables);
+        return $template->getProcessedInclude($variables);
     }
 
     /**
@@ -268,25 +261,16 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
         return $this->emailRenderers[$storeId] ??= new \Maho\Email\Renderer(
             $tokens->emailTheme($storeId),
             $tokens->emailFontStylesheets($storeId),
+            Mage::getSingleton('core/email_builder')->getBlockRenderers(),
         );
     }
 
     /**
-     * Show the part $part of the frame below the content of a builder template, in place of the email footer.
+     * The part of the frame that a builder template shows below its content. A newsletter overrides it.
      */
-    public function setBuilderFooter(string $part): static
+    protected function getBuilderFooterPart(): string
     {
-        $this->builderFooter = $part;
-        return $this;
-    }
-
-    /**
-     * Render a builder template as its content only, for a template that includes it.
-     */
-    public function setBuilderFragment(bool $value = true): static
-    {
-        $this->builderFragment = $value;
-        return $this;
+        return self::BUILDER_FOOTER;
     }
 
     /**
@@ -299,12 +283,12 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     }
 
     /**
-     * Render the page builder content of this template as an email document of the current store, or as its content
-     * only when another template includes it. The directives stay in it for the template filter.
+     * Render the page builder content of this template as an email document of the current store. With $isInclude,
+     * render its content only, for the template that includes it. The directives stay in it for the template filter.
      */
-    protected function renderBuilderText(): string
+    protected function renderBuilderText(bool $isInclude = false): string
     {
-        if ($this->builderFragment) {
+        if ($isInclude) {
             return $this->getEmailRenderer()->renderContent((string) $this->getTemplateText());
         }
         $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE);
@@ -312,7 +296,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
             (string) $this->getTemplateText(),
             str_replace('_', '-', $locale),
             $this->getBuilderFrameText(self::BUILDER_HEADER),
-            $this->getBuilderFrameText($this->builderFooter),
+            $this->getBuilderFrameText($this->getBuilderFooterPart()),
         );
     }
 
@@ -339,8 +323,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      */
     protected function applyBuilderCss(string $html): string
     {
-        // The template that includes a fragment inlines the CSS of the whole email
-        if ($html === '' || $this->builderFragment) {
+        if ($html === '') {
             return $html;
         }
         try {

@@ -141,7 +141,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit_Form extends Mage_Adminhtml_
     public function getEditorConfig(Mage_Newsletter_Model_Template|Mage_Newsletter_Model_Queue $model): \Maho\DataObject
     {
         $config = Mage::getSingleton('cms/wysiwyg_config')->getConfig([
-            'email_builder' => true,
+            'email_builder' => Mage::getSingleton('core/email_builder')->getEditorConfig(),
             'widget_filters' => ['is_email_compatible' => 1],
             'add_variables' => true,
             'add_slideshows' => false,

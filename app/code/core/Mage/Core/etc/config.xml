@@ -240,6 +240,35 @@ SPDX-License-Identifier: AFL-3.0
                 <class>Mage_Core_Service</class>
             </core>
         </services>
+        <!--
+            The blocks of the email builder. data_type is the data-type of the element that the page builder writes,
+            and renderer is the Maho\Email\BlockRenderer that turns it into the HTML of an email. editor_section is
+            the section of the Blocks pane that the editor shows for an email, and editor_presets limits its items.
+            A block with no renderer is one that Maho\Email\Renderer reads by its HTML tag.
+        -->
+        <email_builder>
+            <blocks>
+                <columns>
+                    <data_type>maho-columns</data_type>
+                    <renderer>Maho\Email\Block\Columns</renderer>
+                    <editor_section>columns</editor_section>
+                    <editor_presets>2-equal,3-equal,sidebar-left,sidebar-right,wide-center</editor_presets>
+                </columns>
+                <bento_grid>
+                    <data_type>maho-bento-grid</data_type>
+                    <renderer>Maho\Email\Block\BentoGrid</renderer>
+                </bento_grid>
+                <image>
+                    <editor_section>media</editor_section>
+                </image>
+                <directive>
+                    <editor_section>dynamic</editor_section>
+                </directive>
+                <text>
+                    <editor_section>text</editor_section>
+                </text>
+            </blocks>
+        </email_builder>
         <template>
             <email>
                 <design_email_header translate="label" module="core">

@@ -26,8 +26,9 @@ The frame has two parts:
 - The header row and the footer row. Each one is a part of the frame:
   `Mage_Core_Model_Email_Template_Abstract::BUILDER_HEADER`, `BUILDER_FOOTER` and
   `BUILDER_NEWSLETTER_FOOTER`. A newsletter shows the newsletter footer in place of the footer.
-  `setBuilderFooter()` of the template selects the footer part: the newsletter template, the newsletter queue
-  and the newsletter preview call it.
+  `getBuilderFooterPart()` of the template gives the footer part. `Mage_Newsletter_Model_Template` and
+  `Mage_Newsletter_Model_Email` override it. To send a newsletter from your own code, use the model
+  `newsletter/email`: it has the newsletter footer and the template filter of the newsletter.
 
 `Mage_Core_Model_Email_Template_Abstract::getBuilderFrameText()` gets the content of a part for the current
 store, in this order:
@@ -41,7 +42,8 @@ store, in this order:
 
 An empty block gives an empty row, and the renderer leaves an empty row out. The footer renders in 13px text, in
 the `footerText` color and on the `footerBackground` of the theme. A template that another template includes
-with `{{template config_path=...}}` renders without the frame.
+with `{{template config_path=...}}` or `{{include template=...}}` renders without the frame:
+`getProcessedInclude()` of the email template and of the newsletter template gives its content only.
 
 The save sanitizer of a CMS block keeps a directive inside an attribute only when the CMS filter has that
 directive, and `{{var}}` is not one of them. So the default header prints the logo with `{{var logo_html}}`,
@@ -60,13 +62,19 @@ A store that selected its own templates there keeps them, and its HTML templates
 because email clients accept no CSS variables, no `oklch()`, no `calc()` and no `rem`.
 `Mage_Core_Model_Design_Tokens::emailTheme()` builds it for a store:
 
-1. `variablesOf()` reads the variables in `Theme::VARIABLES` from the `theme.css` of the skin theme of the
-   store, then from its compiled `styles.css`, then from the compiled `styles.css` of the default theme. It
-   takes the first value of each variable, which is the light value.
+1. `variablesOf()` reads the variables in `Theme::VARIABLES`. The `theme.css` of the skin theme of the store
+   wins over the file `css/email-theme.json` of that theme, which wins over the `email-theme.json` of the
+   default theme. `Maho\Email\CssVariables::ofRoot()` reads `theme.css`: it takes the variables that the file
+   sets on the root element with no condition, so the values of the dark scheme are left out.
 2. The design tokens that the store configures replace those values.
 3. `Theme::fromVariables()` resolves `var()` references and converts each value. It reads hex, `rgb()`,
    `oklch()` and a `color-mix()` of two such colors. A value that it cannot convert takes the value of the
    default theme. A theme color without its `-content` color gets a text color that reads on it.
+
+`./maho dev:frontend:theme:build` writes `email-theme.json` next to each `styles.css` that it compiles, with the
+same reader. Commit the file with the bundle. No code searches a compiled bundle when the store sends an
+email. A theme with a `src` folder that has no `email-theme.json` yet takes the values of the default theme
+until its next build.
 
 `emailFontStylesheets()` gives the font stylesheet of the skin theme (`fonts/stylesheet` in its `theme.xml`)
 and the one that the store configures. The renderer links them for clients that load web fonts, and hides them
@@ -75,10 +83,46 @@ from Outlook.
 ## The HTML that the renderer reads
 
 The renderer reads the HTML of the page builder: paragraphs, headings, lists, quotes, tables, dividers, images,
-buttons (`a.btn` with the `btn-*` classes of color, style and size), columns (`div[data-type="maho-columns"]`
-with its `data-preset` or its `grid-template-columns`) and the `data-background` of a column row or of a
-column. It flattens a bento grid into stacked cells, and drops scripts, forms, media and other elements that
-email clients do not show. It ignores Tailwind classes.
+buttons (`a.btn` with the `btn-*` classes of color, style and size) and the `data-background` of a block. It
+drops scripts, forms, media and other elements that email clients do not show. It ignores Tailwind classes.
+
+## The blocks of the page builder
+
+A block of the page builder is an element with a `data-type`, such as `div[data-type="maho-columns"]`. The
+config lists the blocks of the email builder under `global/email_builder/blocks`. The renderer and the editor
+both read this list through `Mage_Core_Model_Email_Builder`:
+
+```xml
+<global>
+    <email_builder>
+        <blocks>
+            <columns>
+                <data_type>maho-columns</data_type>
+                <renderer>Maho\Email\Block\Columns</renderer>
+                <editor_section>columns</editor_section>
+                <editor_presets>2-equal,3-equal,sidebar-left,sidebar-right,wide-center</editor_presets>
+            </columns>
+        </blocks>
+    </email_builder>
+</global>
+```
+
+- `data_type` and `renderer` name the class that renders the element. The class implements
+  `Maho\Email\BlockRenderer`. Its `render()` gets the element, the colors and the width of the place where the
+  block renders, and the renderer of the email. `Renderer::renderBlocks()` renders the content of the block,
+  `renderPanel()` renders it in a colored box, `layoutTable()` makes a table, and `$renderer->theme` gives the
+  colors and the fonts. One instance renders every block of its type, so the class keeps no state.
+- `editor_section` is the section of the Blocks pane that the editor shows for an email. `editor_presets` lists
+  the items of the section that an email can use, by the first argument of their command. Without it, the editor
+  shows every item of the section.
+- A block with no `renderer`, such as `text`, is one that the renderer reads by its HTML tag.
+
+Maho ships the columns (`Maho\Email\Block\Columns`, with the `data-preset` or the `grid-template-columns` of
+the row) and the bento grid (`Maho\Email\Block\BentoGrid`, which puts the cells one under the other and is not
+in the editor of an email). An element whose `data-type` has no renderer renders its content only.
+
+To add a block from a module, declare it in the `config.xml` of the module with its own code, and add the
+TipTap extension that writes the element.
 
 A directive keeps its place:
 
@@ -117,8 +161,12 @@ in the builder format.
 
 A newsletter template (`Mage_Newsletter_Model_Template`) and a newsletter queue (`Mage_Newsletter_Model_Queue`)
 take the builder type too. A queue copies the type of its template when the admin creates it, in
-`newsletter_type`. The queue sends each email through `core/email_template` with the builder type, so the
+`newsletter_type`. The queue sends each email through `newsletter/email` with the builder type, so the
 renderer, the header and the footer are the same as for a transactional email.
+
+`{{include template="code"}}` in a newsletter gets the newsletter template with that code, in the preview and
+in the email that the queue sends. When no newsletter template has that code, it gets the email template with
+that code.
 
 A new newsletter template starts with the file `newsletter_default.html` of the locale
 (`Mage_Newsletter_Model_Template::DEFAULT_TEMPLATE_FILE`), which `loadDefault()` reads. Its `<!--@type builder @-->`

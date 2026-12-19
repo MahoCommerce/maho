@@ -6,28 +6,36 @@ import { COLUMN_PRESETS, BENTO_PRESETS, ACCORDION_STYLES } from './extensions.js
 const columnIcon = (key) => key.endsWith('-equal') ? `columns-${COLUMN_PRESETS[key].columns}` : `columns-${key}`;
 
 /**
+ * The items of a section that an email can use. `config.email_builder.sections` comes from the blocks that the
+ * store declares for the email builder: a section is true for all its items, or lists the presets that it offers.
+ * A section that is not there is left out. Any other editor uses every item.
+ */
+const emailItems = (config, id, items) => {
+    if (!config.email_builder) {
+        return items;
+    }
+    const allowed = config.email_builder.sections?.[id];
+    if (Array.isArray(allowed)) {
+        return items.filter((item) => allowed.includes(item.args?.[0]));
+    }
+    return allowed ? items : [];
+};
+
+/**
  * The blocks that the editor inserts, in sections. The toolbar dropdowns and the
  * Blocks pane of the page builder both read this list, so a new preset shows in both.
  *
  * Each item has the shape of a toolbar dropdown item: `title`, `icon`, and either
  * `command` with `args` or `onClick`. An item with `enabled: false` is left out.
  */
-/** The column layouts that fit the width of an email. The renderer stacks them on a phone. */
-const EMAIL_COLUMN_PRESETS = ['2-equal', '3-equal', 'sidebar-left', 'sidebar-right', 'wide-center'];
-
-/** The sections that an email can show: email clients have no grid layout and run no scripts. */
-const EMAIL_SECTIONS = ['columns', 'media', 'dynamic', 'text'];
-
 export const blockRegistry = (setup) => {
     const config = setup.config ?? {};
-    const isEmail = Boolean(config.email_builder);
-    const columnPresets = Object.entries(COLUMN_PRESETS).filter(([key]) => !isEmail || EMAIL_COLUMN_PRESETS.includes(key));
     const sections = [
         {
             id: 'columns',
             title: 'Columns',
             icon: 'columns-2',
-            items: columnPresets.map(([key, preset]) => ({
+            items: Object.entries(COLUMN_PRESETS).map(([key, preset]) => ({
                 title: preset.label, icon: columnIcon(key), command: 'insertColumns', args: [key],
             })),
         },
@@ -76,8 +84,7 @@ export const blockRegistry = (setup) => {
     ];
 
     return sections
-        .filter((section) => !isEmail || EMAIL_SECTIONS.includes(section.id))
-        .map((section) => ({ ...section, items: section.items.filter((item) => item.enabled ?? true) }))
+        .map((section) => ({ ...section, items: emailItems(config, section.id, section.items).filter((item) => item.enabled ?? true) }))
         .filter((section) => section.items.length > 0);
 };
 

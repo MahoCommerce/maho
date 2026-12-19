@@ -22,20 +22,15 @@ use Dom\HTMLDocument;
 use Dom\Node;
 use Dom\Text;
 
+/**
+ * Context is the text, link and muted colors and the width in px of the place where a block renders.
+ *
+ * @phpstan-type Context array{color: string, link: string, muted: string, width: int}
+ */
 final class Renderer
 {
     /** The directives that print blocks of HTML, or that open or close a condition around blocks. */
     public const array BLOCK_DIRECTIVES = ['layout', 'block', 'widget', 'template', 'depend', '/depend', 'if', 'else', '/if', 'inlinecss'];
-
-    /** The relative widths of the columns of each layout of the page builder. */
-    public const array COLUMN_LAYOUTS = [
-        '2-equal' => [1, 1],
-        '3-equal' => [1, 1, 1],
-        '4-equal' => [1, 1, 1, 1],
-        'sidebar-left' => [1, 2],
-        'sidebar-right' => [2, 1],
-        'wide-center' => [1, 2, 1],
-    ];
 
     /** The class that stacks the columns on a small screen. */
     public const string STACK_CLASS = 'stack';
@@ -43,7 +38,6 @@ final class Renderer
     private const string DIRECTIVE_PATTERN = '/\{\{.*?\}\}/s';
     private const int CARD_PADDING = 32;
     private const int FOOTER_PADDING = 24;
-    private const int COLUMN_GAP = 16;
     private const array HEADING_SIZES = [1 => 28, 2 => 22, 3 => 18, 4 => 16, 5 => 14, 6 => 14];
     private const array BUTTON_COLORS = ['primary', 'secondary', 'accent', 'neutral'];
     /** The vertical padding, the horizontal padding and the font size of each button size, in px. */
@@ -71,10 +65,13 @@ final class Renderer
      * @param list<string> $fontStylesheets the URLs of the stylesheets that load the fonts of the theme. Clients that
      *                                      support web fonts, such as Apple Mail, load them. The others use the
      *                                      next font of the stack.
+     * @param array<string, BlockRenderer> $blocks the renderer of each block of the page builder, by the data-type
+     *                                             of its element. The store reads them from the config.
      */
     public function __construct(
-        private readonly Theme $theme,
+        public readonly Theme $theme,
         private readonly array $fontStylesheets = [],
+        private readonly array $blocks = [],
     ) {}
 
     /**
@@ -186,7 +183,7 @@ final class Renderer
     }
 
     /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function renderSection(string $content, array $context): string
     {
@@ -203,7 +200,7 @@ final class Renderer
             LIBXML_NOERROR,
             'UTF-8',
         );
-        $html = $document->body === null ? '' : $this->blocks($document->body->childNodes, $context);
+        $html = $document->body === null ? '' : $this->renderBlocks($document->body->childNodes, $context);
 
         return strtr($html, $this->directives);
     }
@@ -236,7 +233,7 @@ final class Renderer
     }
 
     /**
-     * @return array{color: string, link: string, muted: string, width: int}
+     * @return Context
      */
     private function rootContext(): array
     {
@@ -252,9 +249,9 @@ final class Renderer
      * Render $nodes as blocks. Inline nodes between blocks form a paragraph.
      *
      * @param iterable<Node> $nodes
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
-    private function blocks(iterable $nodes, array $context): string
+    public function renderBlocks(iterable $nodes, array $context): string
     {
         $html = '';
         $inline = [];
@@ -271,16 +268,18 @@ final class Renderer
     }
 
     /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function block(Element $element, array $context): string
     {
         $tag = $element->localName;
         $type = (string) $element->getAttribute('data-type');
 
+        if (isset($this->blocks[$type])) {
+            return $this->blocks[$type]->render($element, $context, $this);
+        }
+
         return match (true) {
-            $type === 'maho-columns' => $this->columns($element, $context),
-            $type === 'maho-bento-grid' => $this->stackedCells($element, $context),
             $tag === 'p' => $this->paragraph($element, $context),
             (bool) preg_match('/^h[1-6]$/', $tag) => $this->heading($element, $context),
             $tag === 'ul', $tag === 'ol' => $this->listBlock($element, $context),
@@ -291,38 +290,40 @@ final class Renderer
             $tag === 'img' => $this->imageBlock($element, $context, $this->alignOf($element)),
             $tag === 'a' && $this->isButton($element) => $this->buttonRow([$element], $this->alignOf($element)),
             $tag === 'summary' => $this->paragraphOf(iterator_to_array($element->childNodes), $context, 'font-weight:600;'),
-            default => $this->container($element, $context),
+            default => $this->renderContainer($element, $context),
         };
     }
 
     /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * Render the content of $element as blocks, in a box when the element has a background of the page builder.
+     *
+     * @param Context $context
      */
-    private function container(Element $element, array $context): string
+    public function renderContainer(Element $element, array $context): string
     {
         $background = $this->theme->background((string) $element->getAttribute('data-background'));
         if ($background === null) {
-            return $this->blocks($element->childNodes, $context);
+            return $this->renderBlocks($element->childNodes, $context);
         }
-        return $this->panel($element->childNodes, $context, $background, $context['width']);
+        return $this->renderPanel($element->childNodes, $context, $background, $context['width']);
     }
 
     /**
      * Render $nodes in a box with a background color.
      *
      * @param iterable<Node> $nodes
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      * @param array{0: string, 1: string} $background
      */
-    private function panel(iterable $nodes, array $context, array $background, int $width): string
+    public function renderPanel(iterable $nodes, array $context, array $background, int $width): string
     {
         [$fill, $ink] = $background;
         $padding = 24;
-        $inner = ['width' => $width - 2 * $padding] + $this->onBackground($background, $context);
+        $inner = ['width' => $width - 2 * $padding] + $this->contextOn($background, $context);
         $radius = $this->theme->boxRadius;
-        return $this->presentationTable(
+        return $this->layoutTable(
             '<tr><td bgcolor="' . $fill . '" style="padding:' . $padding . 'px ' . $padding . 'px 8px;background-color:' . $fill
-            . ';border-radius:' . $radius . 'px;color:' . $ink . '">' . $this->blocks($nodes, $inner) . '</td></tr>',
+            . ';border-radius:' . $radius . 'px;color:' . $ink . '">' . $this->renderBlocks($nodes, $inner) . '</td></tr>',
             'margin:0 0 16px',
         );
     }
@@ -331,103 +332,17 @@ final class Renderer
      * $context with the text, link and muted colors that read on $background.
      *
      * @param array{0: string, 1: string} $background
-     * @param array{color: string, link: string, muted: string, width: int} $context
-     * @return array{color: string, link: string, muted: string, width: int}
+     * @param Context $context
+     * @return Context
      */
-    private function onBackground(array $background, array $context): array
+    public function contextOn(array $background, array $context): array
     {
         [$fill, $ink] = $background;
         return ['color' => $ink, 'link' => $ink, 'muted' => Theme::mix($ink, $fill, 0.75)] + $context;
     }
 
     /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
-     */
-    private function columns(Element $element, array $context): string
-    {
-        $cells = [];
-        foreach ($element->children as $child) {
-            if ($child->getAttribute('data-type') === 'maho-column') {
-                $cells[] = $child;
-            }
-        }
-        if ($cells === []) {
-            return '';
-        }
-        $weights = $this->columnWeights($element, count($cells));
-        $total = array_sum($weights);
-        $background = $this->theme->background((string) $element->getAttribute('data-background'));
-        $width = $background === null ? $context['width'] : $context['width'] - 48;
-        // A cell without its own background reads on the background of the row
-        $rowContext = $background === null ? $context : $this->onBackground($background, $context);
-
-        $row = '';
-        $last = count($cells) - 1;
-        foreach ($cells as $index => $cell) {
-            $percent = round(100 * $weights[$index] / $total, 2);
-            $cellWidth = (int) floor(($width - self::COLUMN_GAP * $last) * $weights[$index] / $total);
-            // Each cell takes the same share of the gaps, so that equal columns get equal content widths
-            $left = (int) round(self::COLUMN_GAP * $index / count($cells));
-            $right = (int) round(self::COLUMN_GAP * ($last - $index) / count($cells));
-            $cellBackground = $this->theme->background((string) $cell->getAttribute('data-background'));
-            $content = $cellBackground === null
-                ? $this->blocks($cell->childNodes, ['width' => $cellWidth] + $rowContext)
-                : $this->panel($cell->childNodes, $rowContext, $cellBackground, $cellWidth);
-            $row .= '<td class="' . self::STACK_CLASS . '" width="' . $percent . '%" valign="top" style="width:' . $percent
-                . '%;padding:0 ' . $right . 'px 0 ' . $left . 'px;vertical-align:top">' . $content . '</td>';
-        }
-        $table = $this->presentationTable('<tr>' . $row . '</tr>', 'margin:0 0 8px');
-        return $background === null ? $table : $this->wrapPanel($table, $background);
-    }
-
-    /**
-     * @param array{0: string, 1: string} $background
-     */
-    private function wrapPanel(string $html, array $background): string
-    {
-        [$fill, $ink] = $background;
-        return $this->presentationTable(
-            '<tr><td bgcolor="' . $fill . '" style="padding:24px 24px 8px;background-color:' . $fill . ';border-radius:'
-            . $this->theme->boxRadius . 'px;color:' . $ink . '">' . $html . '</td></tr>',
-            'margin:0 0 16px',
-        );
-    }
-
-    /**
-     * The relative widths of the columns of $element: from its layout, or from the fr values of a custom layout.
-     *
-     * @return list<float>
-     */
-    private function columnWeights(Element $element, int $count): array
-    {
-        $weights = self::COLUMN_LAYOUTS[(string) $element->getAttribute('data-preset')] ?? [];
-        if (preg_match('/grid-template-columns:\s*([^;]+)/', (string) $element->getAttribute('style'), $match)) {
-            preg_match_all('/([\d.]+)fr/', $match[1], $fractions);
-            $weights = array_map(floatval(...), $fractions[1]);
-        }
-        $weights = array_values(array_map(floatval(...), $weights));
-        if (count($weights) !== $count || min($weights) <= 0) {
-            return array_fill(0, $count, 1.0);
-        }
-        return $weights;
-    }
-
-    /**
-     * Render the cells of a bento grid one under the other.
-     *
-     * @param array{color: string, link: string, muted: string, width: int} $context
-     */
-    private function stackedCells(Element $element, array $context): string
-    {
-        $html = '';
-        foreach ($element->children as $cell) {
-            $html .= $this->container($cell, $context);
-        }
-        return $html;
-    }
-
-    /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function paragraph(Element $element, array $context): string
     {
@@ -449,7 +364,7 @@ final class Renderer
 
     /**
      * @param list<Node> $nodes
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function paragraphOf(array $nodes, array $context, string $style, bool $isBare = false): string
     {
@@ -466,7 +381,7 @@ final class Renderer
     }
 
     /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function heading(Element $element, array $context): string
     {
@@ -483,7 +398,7 @@ final class Renderer
     }
 
     /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function listBlock(Element $element, array $context): string
     {
@@ -505,7 +420,7 @@ final class Renderer
     /**
      * The content of a list item: its paragraphs as lines, and its nested lists.
      *
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function listItem(Element $item, array $context): string
     {
@@ -531,25 +446,25 @@ final class Renderer
     }
 
     /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function quote(Element $element, array $context): string
     {
         $inner = ['color' => $context['muted'], 'width' => $context['width'] - 20] + $context;
         return '<blockquote style="margin:0 0 16px;padding:0 0 0 16px;border-left:4px solid ' . $this->theme->border
-            . ';color:' . $context['muted'] . '">' . $this->blocks($element->childNodes, $inner) . '</blockquote>';
+            . ';color:' . $context['muted'] . '">' . $this->renderBlocks($element->childNodes, $inner) . '</blockquote>';
     }
 
     private function divider(): string
     {
-        return $this->presentationTable(
+        return $this->layoutTable(
             '<tr><td style="padding:8px 0 24px"><div style="height:1px;line-height:1px;font-size:1px;background-color:'
             . $this->theme->border . '">&nbsp;</div></td></tr>',
         );
     }
 
     /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function table(Element $element, array $context): string
     {
@@ -585,7 +500,7 @@ final class Renderer
     }
 
     /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function preformatted(Element $element, array $context): string
     {
@@ -596,7 +511,7 @@ final class Renderer
     }
 
     /**
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function imageBlock(Element $image, array $context, string $align): string
     {
@@ -605,7 +520,7 @@ final class Renderer
         if ($link !== null) {
             $html = '<a href="' . $this->attribute($link->getAttribute('href')) . '" style="text-decoration:none">' . $html . '</a>';
         }
-        return $this->presentationTable(
+        return $this->layoutTable(
             '<tr><td align="' . $align . '" style="padding:0 0 16px">' . $html . '</td></tr>',
         );
     }
@@ -637,7 +552,7 @@ final class Renderer
         $isBlock = count($buttons) === 1 && $buttons[0]->classList->contains('btn-block');
         $row = '<table role="presentation" cellpadding="0" cellspacing="0" border="0"' . ($isBlock ? ' width="100%"' : '')
             . ' style="border-collapse:separate' . ($isBlock ? ';width:100%' : '') . '"><tr>' . $cells . '</tr></table>';
-        return $this->presentationTable('<tr><td align="' . $align . '" style="padding:4px 0 20px">' . $row . '</td></tr>');
+        return $this->layoutTable('<tr><td align="' . $align . '" style="padding:4px 0 20px">' . $row . '</td></tr>');
     }
 
     /**
@@ -682,7 +597,7 @@ final class Renderer
      * Render $nodes as the inline content of a block.
      *
      * @param iterable<Node> $nodes
-     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @param Context $context
      */
     private function inline(iterable $nodes, array $context): string
     {
@@ -717,6 +632,7 @@ final class Renderer
     private function isBlock(Element $element): bool
     {
         return in_array($element->localName, self::BLOCK_TAGS, true)
+            || isset($this->blocks[(string) $element->getAttribute('data-type')])
             || ($element->localName === 'a' && $this->isButton($element))
             || $element->localName === 'img';
     }
@@ -833,7 +749,10 @@ final class Renderer
             : '';
     }
 
-    private function presentationTable(string $rows, string $style = ''): string
+    /**
+     * A table that only places its content, with the full width. $rows holds its rows.
+     */
+    public function layoutTable(string $rows, string $style = ''): string
     {
         return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:100%'
             . ($style === '' ? '' : ';' . $style) . '">' . $rows . '</table>';
