@@ -319,17 +319,15 @@ class Maho_ApiPlatform_Model_Observer
     }
 
     /**
-     * Renaming first keeps the swap atomic for in-flight requests in other processes.
-     * The renamed tree, and any leftover from an interrupted flush, is deleted afterwards.
+     * Move the API container away in one rename, so that a new request finds the whole
+     * container or none. The next build deletes the moved tree: requests that started
+     * before the rename still load service files from it.
      */
-    public static function removeCompiledApiContainer(): void
+    private static function removeCompiledApiContainer(): void
     {
         $dir = \Maho\ApiPlatform\Kernel::cacheRoot();
         if (is_dir($dir) && !@rename($dir, $dir . '.old.' . uniqid())) {
-            \Maho\Io\File::rmdirRecursive($dir);
-        }
-        foreach (glob($dir . '.old.*') ?: [] as $doomed) {
-            \Maho\Io\File::rmdirRecursive($doomed);
+            Mage::log('Cannot move ' . $dir . ' away, the API keeps its current container', Mage::LOG_ERROR);
         }
     }
 
