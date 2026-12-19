@@ -41,6 +41,11 @@ class Kernel extends BaseKernel
      */
     private const string WARMUP_MARKER = 'warmup.done';
 
+    /**
+     * Seconds that the process that builds the container and the metadata can run
+     */
+    private const int WARMUP_TIME_LIMIT = 300;
+
     private static int $activeRequests = 0;
 
     public function __construct(string $environment = 'prod', bool $debug = false)
@@ -162,6 +167,13 @@ class Kernel extends BaseKernel
             $locked = false;
         }
 
+        // A build that PHP stops at the time limit answers 500 and leaves the work to the next process.
+        $timeLimit = (int) ini_get('max_execution_time');
+        $raiseTimeLimit = $timeLimit > 0 && $timeLimit < self::WARMUP_TIME_LIMIT && !is_file($marker);
+        if ($raiseTimeLimit) {
+            set_time_limit(self::WARMUP_TIME_LIMIT);
+        }
+
         try {
             parent::initializeContainer();
             if ($locked && !is_file($marker)) {
@@ -171,6 +183,9 @@ class Kernel extends BaseKernel
         } finally {
             if ($locked) {
                 $lock->release(self::WARMUP_LOCK);
+            }
+            if ($raiseTimeLimit) {
+                set_time_limit($timeLimit);
             }
         }
     }

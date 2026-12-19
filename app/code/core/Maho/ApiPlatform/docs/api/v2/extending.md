@@ -248,7 +248,7 @@ chown -R www-data:www-data var/cache var/log
 
 ### Cache pre-warm
 
-Without a compiled container, the first API request compiles one, then builds the routes and the metadata of every resource. This takes a few seconds, and longer on a store with many modules. The other API requests on the same server wait for that request, then use its result. To keep the wait out of the critical path, build the container during deployment:
+Without a compiled container, the first API request compiles one, then builds the routes and the metadata of every resource. This takes a few seconds, and longer on a store with many modules. The other API requests on the same server wait for that request, then use its result. That request raises its `max_execution_time` to 300 seconds for the build. A limit of the web server, such as `request_terminate_timeout` of PHP-FPM, can still stop it. To keep the wait out of the critical path, build the container during deployment:
 
 ```bash
 # As the web user, after `composer install` and before flipping the load balancer:
