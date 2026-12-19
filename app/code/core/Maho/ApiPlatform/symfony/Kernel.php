@@ -170,8 +170,12 @@ class Kernel extends BaseKernel
         // A build that PHP stops at the time limit answers 500 and leaves the work to the next process.
         $timeLimit = (int) ini_get('max_execution_time');
         $raiseTimeLimit = $timeLimit > 0 && $timeLimit < self::WARMUP_TIME_LIMIT && !is_file($marker);
-        if ($raiseTimeLimit) {
-            set_time_limit(self::WARMUP_TIME_LIMIT);
+        if ($raiseTimeLimit && !set_time_limit(self::WARMUP_TIME_LIMIT)) {
+            $raiseTimeLimit = false;
+            \Mage::log(
+                "The API container build cannot raise max_execution_time from {$timeLimit} s, because the server does not allow it (php_admin_value in PHP-FPM). A build that takes longer answers 500.",
+                \Mage::LOG_WARNING,
+            );
         }
 
         try {
