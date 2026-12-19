@@ -183,7 +183,7 @@ class Mage_Adminhtml_Cms_Wysiwyg_ImagesController extends Mage_Adminhtml_Control
     public function onInsertAction(): void
     {
         $helper = Mage::helper('cms/wysiwyg_images');
-        $storeId = $this->getRequest()->getParam('store');
+        $storeId = (int) $this->getRequest()->getParam('store');
 
         $filename = $this->getRequest()->getParam('filename');
         $filename = $helper->idDecode($filename);
