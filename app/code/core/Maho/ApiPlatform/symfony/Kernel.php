@@ -35,6 +35,13 @@ class Kernel extends BaseKernel implements CompilerPassInterface
 
     private bool $moduleAutoloaderRegistered = false;
 
+    private const string BUILD_LOCK = 'api_platform_container';
+
+    /**
+     * Seconds that a process waits for the build of another process
+     */
+    private const int BUILD_LOCK_WAIT = 120;
+
     private static int $activeRequests = 0;
 
     private ?string $cacheRoot = null;
@@ -148,25 +155,39 @@ class Kernel extends BaseKernel implements CompilerPassInterface
     /**
      * Build the prod container, its routes and its resource metadata in a new directory, then
      * put that directory in place of the cache root. Requests use the old container until the
-     * rename, so the API never runs without a container and never compiles one on a request.
+     * rename, so the API never runs without a container.
+     *
+     * One build runs at a time on this server. With $onlyIfMissing, a process that waited for
+     * another build uses the container of that build and does not build again.
      *
      * The tree that the rename replaces stays until the next rebuild, because requests that
      * started before the rename still load service files from it. A failed build throws and
      * leaves the current container in place.
      */
-    public static function rebuildCache(): void
+    public static function rebuildCache(bool $onlyIfMissing = false): void
     {
         $root = self::cacheRoot();
         if (!is_dir(dirname($root))) {
             mkdir(dirname($root), 0777, true);
         }
 
-        $lock = fopen($root . '.lock', 'c');
-        if ($lock === false || !flock($lock, LOCK_EX)) {
-            throw new \RuntimeException('Cannot lock ' . $root . '.lock');
+        $lock = \Mage::getSingleton('core/lock');
+        $giveUpAt = time() + self::BUILD_LOCK_WAIT;
+        while (!$lock->acquire(self::BUILD_LOCK, machineLocal: true)) {
+            if ($onlyIfMissing && self::hasCompiledContainer()) {
+                return;
+            }
+            if (time() >= $giveUpAt) {
+                throw new \RuntimeException('Another process builds the API container');
+            }
+            usleep(250_000);
         }
 
         try {
+            if ($onlyIfMissing && self::hasCompiledContainer()) {
+                return;
+            }
+
             // Only one rebuild holds the lock, so every tree that matches is left over
             foreach (glob($root . '.{old,new}.*', GLOB_BRACE | GLOB_ONLYDIR) ?: [] as $leftover) {
                 \Maho\Io\File::rmdirRecursive($leftover);
@@ -194,15 +215,29 @@ class Kernel extends BaseKernel implements CompilerPassInterface
                 \Maho\Io\File::rmdirRecursive($build);
                 throw new \RuntimeException('Cannot move ' . $root . ' away');
             }
-            // A request between the two renames compiles its own container into $root.
-            // That one is as fresh as the build, so the build is dropped.
+            // A request that booted before the first rename can compile its own container
+            // into $root. That one is as fresh as the build, so the build is dropped.
             if (!@rename($build, $root)) {
                 \Maho\Io\File::rmdirRecursive($build);
             }
         } finally {
-            flock($lock, LOCK_UN);
-            fclose($lock);
+            $lock->release(self::BUILD_LOCK);
         }
+    }
+
+    /**
+     * Without a prod container, the first process builds it and the others wait for it. Each
+     * process would otherwise build the metadata of every resource again: Symfony locks the
+     * compile of the container, but API Platform does not lock the metadata.
+     */
+    #[\Override]
+    protected function initializeContainer(): void
+    {
+        if ($this->cacheRoot === null && $this->environment === 'prod' && !$this->debug && !self::hasCompiledContainer()) {
+            self::rebuildCache(onlyIfMissing: true);
+        }
+
+        parent::initializeContainer();
     }
 
     /**

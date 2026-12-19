@@ -265,10 +265,14 @@ class Maho_ApiPlatform_Model_Observer
      * {@see \Maho\ApiPlatform\Kernel::rebuildCache()}. Without a container there is
      * nothing to replace: the first API request compiles one.
      *
-     * The CLI builds at once. A web request builds after it sent its response, so
-     * the admin and the API client do not wait. A flush that an API request runs,
-     * such as the cache-types/flush-all operation, also waits for that request to
-     * end: its container still loads service files from the cache directory.
+     * The CLI builds at once. A CLI that runs as another user than the owner of the
+     * container, such as root, deletes it instead: the web server could not write
+     * to a container of that user. The next API request then builds it.
+     *
+     * A web request builds after it sent its response, so the admin and the API
+     * client do not wait. A flush that an API request runs, such as the
+     * cache-types/flush-all operation, also waits for that request to end: its
+     * container still loads service files from the cache directory.
      */
     #[Maho\Config\Observer('adminhtml_cache_flush_all')]
     public function flushCompiledApiContainer(\Maho\Event\Observer $_observer): void
@@ -278,7 +282,11 @@ class Maho_ApiPlatform_Model_Observer
         }
 
         if (PHP_SAPI === 'cli' && !\Maho\ApiPlatform\Kernel::isHandlingRequest()) {
-            self::rebuildCompiledApiContainer();
+            if (self::ownsCompiledApiContainer()) {
+                self::rebuildCompiledApiContainer();
+            } else {
+                self::removeCompiledApiContainer();
+            }
             return;
         }
 
@@ -291,6 +299,38 @@ class Maho_ApiPlatform_Model_Observer
             set_time_limit(0);
             self::rebuildCompiledApiContainer();
         });
+    }
+
+    /**
+     * Tell if this process runs as the owner of the API container. A new file always
+     * belongs to the user of the process, so no extension such as posix is needed.
+     */
+    private static function ownsCompiledApiContainer(): bool
+    {
+        $root = \Maho\ApiPlatform\Kernel::cacheRoot();
+        $probe = @tempnam(dirname($root), 'owner');
+        if ($probe === false) {
+            return false;
+        }
+        $uid = fileowner($probe);
+        unlink($probe);
+
+        return $uid !== false && $uid === fileowner($root . '/prod');
+    }
+
+    /**
+     * Renaming first keeps the swap atomic for in-flight requests in other processes.
+     * The renamed tree, and any leftover from an interrupted flush, is deleted afterwards.
+     */
+    public static function removeCompiledApiContainer(): void
+    {
+        $dir = \Maho\ApiPlatform\Kernel::cacheRoot();
+        if (is_dir($dir) && !@rename($dir, $dir . '.old.' . uniqid())) {
+            \Maho\Io\File::rmdirRecursive($dir);
+        }
+        foreach (glob($dir . '.old.*') ?: [] as $doomed) {
+            \Maho\Io\File::rmdirRecursive($doomed);
+        }
     }
 
     public static function rebuildCompiledApiContainer(): void
