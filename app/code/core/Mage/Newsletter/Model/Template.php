@@ -22,6 +22,9 @@ declare(strict_types=1);
  */
 class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abstract
 {
+    /** The file in app/locale/<locale>/template/email/ that a new newsletter template starts with. */
+    public const string DEFAULT_TEMPLATE_FILE = 'newsletter_default.html';
+
     /**
      * Template Text Preprocessed flag
      */
@@ -39,6 +42,7 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     protected function _construct(): void
     {
         $this->_init('newsletter/template');
+        $this->setBuilderFooter(self::BUILDER_NEWSLETTER_FOOTER);
     }
 
     /**
@@ -81,6 +85,26 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     {
         $this->validate();
         return parent::_beforeSave();
+    }
+
+    /**
+     * Put the default newsletter of $locale in this template: its text, its subject and its type. A
+     * `<!--@type builder @-->` header in the file makes it a builder template.
+     */
+    public function loadDefault(?string $locale = null): static
+    {
+        $text = Mage::app()->getTranslator()->getTemplateFile(self::DEFAULT_TEMPLATE_FILE, 'email', $locale);
+
+        $this->setTemplateType(self::TYPE_HTML);
+        $this->applyTypeHeader($text);
+        $text = (string) preg_replace('/<!--@type\s+\w+\s*@-->\s*/u', '', $text);
+
+        if (preg_match('/<!--@subject\s*(.*?)\s*@-->\s*/u', $text, $matches)) {
+            $this->setTemplateSubject($matches[1]);
+            $text = str_replace($matches[0], '', $text);
+        }
+
+        return $this->setTemplateText(trim($text));
     }
 
     /**
@@ -151,8 +175,9 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
             ->setIncludeProcessor($this->getInclude(...))
             ->setVariables($variables);
 
+        $this->resetEmailRenderers();
         // Filter the template text so that all HTML content will be present
-        $result = $processor->filter($this->getTemplateText());
+        $result = $processor->filter($this->isBuilder() ? $this->renderBuilderText() : (string) $this->getTemplateText());
         // If the {{inlinecss file=""}} directive was included in the template, grab filename to use for inlining
         $this->setInlineCssFile($processor->getInlineCssFile());
 
@@ -213,22 +238,6 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
 
         $processor->setVariables($variables);
         return $processor->filter($this->getTemplateSubject());
-    }
-
-    /**
-     * Retrieve template text wrapper
-     */
-    #[\Override]
-    public function getTemplateText(): ?string
-    {
-        if (!$this->getData('template_text') && !$this->getId()) {
-            $this->setData(
-                'template_text',
-                '<p>' . Mage::helper('newsletter')->__('Follow this link to unsubscribe:') . ' <a href="{{var subscriber.getUnsubscriptionLink()}}">' . Mage::helper('newsletter')->__('Unsubscribe') . '</a></p>',
-            );
-        }
-
-        return parent::getTemplateText();
     }
 
     public function getAddedAt(): ?string

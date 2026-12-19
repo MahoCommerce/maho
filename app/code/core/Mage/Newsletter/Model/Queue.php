@@ -216,11 +216,13 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
         $sender = Mage::getModel('core/email_template');
         $sender->setSenderName($this->getNewsletterSenderName())
             ->setSenderEmail($this->getNewsletterSenderEmail())
-            ->setTemplateType(self::TYPE_HTML)
+            // A plain text newsletter goes out as HTML, as it always did
+            ->setTemplateType($this->isBuilder() ? self::TYPE_BUILDER : self::TYPE_HTML)
             ->setTemplateSubject($this->getNewsletterSubject())
             ->setTemplateText($this->getNewsletterText())
             ->setTemplateStyles($this->getNewsletterStyles())
             ->setTemplateFilter(Mage::helper('newsletter')->getTemplateProcessor())
+            ->setBuilderFooter(Mage_Core_Model_Email_Template_Abstract::BUILDER_NEWSLETTER_FOOTER)
             ->setQueueName(self::QUEUE_NAME);
 
         /** @var Mage_Newsletter_Model_Subscriber $item */

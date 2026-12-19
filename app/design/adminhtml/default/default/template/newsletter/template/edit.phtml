@@ -15,6 +15,7 @@
         <?= $this->getBackButtonHtml() ?>
         <?= $this->getResetButtonHtml() ?>
         <?php if (!$this->isTextType()): ?>
+        <?= $this->getToBuilderButtonHtml() ?>
         <?= $this->getToPlainButtonHtml() ?>
         <?= $this->getToHtmlButtonHtml() ?>
         <?php endif ?>
@@ -39,7 +40,7 @@
 <form action="<?= $this->getPreviewUrl() ?>" method="post" id="newsletter_template_preview_form" target="_blank">
     <?= $this->getBlockHtml('formkey') ?>
     <div class="no-display">
-        <input type="hidden" id="preview_type" name="type" value="<?= $this->isTextType() ? 1 : 2 ?>">
+        <input type="hidden" id="preview_type" name="type" value="<?= $this->getPreviewType() ?>">
         <input type="hidden" id="preview_text" name="text" value="">
         <input type="hidden" id="preview_styles" name="styles" value="">
         <input type="hidden" id="preview_id" name="id" value="">
@@ -57,6 +58,7 @@ const templateControl = new EmailTemplateEditForm({
     },
     elements: {
         templateId: 'id',
+        templateType: 'template_type',
         templateName: 'code',
         templateText: 'text',
         templateStyles: 'template_styles',

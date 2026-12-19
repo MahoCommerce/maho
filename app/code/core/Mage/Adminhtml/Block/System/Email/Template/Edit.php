@@ -75,6 +75,19 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
         );
 
         $this->setChild(
+            'to_builder_button',
+            $this->getLayout()->createBlock('adminhtml/widget_button')
+                ->setData(
+                    [
+                        'label'   => Mage::helper('adminhtml')->__('Convert to Email Builder'),
+                        'onclick' => 'templateControl.convertToBuilder();',
+                        'id'      => 'convert_to_builder_button',
+                        'style'   => 'display:none',
+                    ],
+                ),
+        );
+
+        $this->setChild(
             'to_html_button',
             $this->getLayout()->createBlock('adminhtml/widget_button')
                 ->setData(
@@ -153,6 +166,11 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
     public function getToHtmlButtonHtml(): string
     {
         return $this->getChildHtml('to_html_button');
+    }
+
+    public function getToBuilderButtonHtml(): string
+    {
+        return $this->getChildHtml('to_builder_button');
     }
 
     public function getSaveButtonHtml(): string

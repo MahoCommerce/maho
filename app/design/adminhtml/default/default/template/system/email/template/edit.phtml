@@ -18,6 +18,7 @@
         <?= $this->getDeleteButtonHtml() ?>
         <?php endif ?>
         <?php if (!$this->isTextType()): ?>
+        <?= $this->getToBuilderButtonHtml() ?>
         <?= $this->getToPlainButtonHtml() ?>
         <?= $this->getToHtmlButtonHtml() ?>
         <?php endif ?>
@@ -111,7 +112,9 @@ const templateControl = new EmailTemplateEditForm({
     urls: {
         delete: '<?= $this->getDeleteUrl() ?>',
     },
+    htmlMode: 'source',
     elements: {
+        templateType: 'template_type',
         templateText: 'template_text',
         templateStyles: 'template_styles',
         previewType: 'preview_type',

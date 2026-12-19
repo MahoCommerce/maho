@@ -103,6 +103,8 @@ class Mage_Adminhtml_Newsletter_TemplateController extends Mage_Adminhtml_Contro
         // restore data
         if ($values = $this->_getSession()->getData('newsletter_template_form_data', true)) {
             $model->addData($values);
+        } elseif (!$model->getId()) {
+            $model->loadDefault();
         }
 
         if ($editBlock = $this->getLayout()->getBlock('template_edit')) {
@@ -158,12 +160,17 @@ class Mage_Adminhtml_Newsletter_TemplateController extends Mage_Adminhtml_Contro
                 ->setTemplateStyles($request->getParam('styles'))
                 ->setModifiedAt(Mage::app()->getLocale()->formatDateForDb('now'));
 
-            if (!$template->getId()) {
-                $template->setTemplateType(Mage_Core_Model_Template::TYPE_HTML);
-            }
-            if ($this->getRequest()->getParam('_change_type_flag')) {
+            $type = (int) $request->getParam('template_type');
+            if ($request->getParam('_change_type_flag')) {
                 $template->setTemplateType(Mage_Core_Model_Template::TYPE_TEXT);
                 $template->setTemplateStyles('');
+            } elseif (in_array($type, [Mage_Core_Model_Template::TYPE_HTML, Mage_Core_Model_Template::TYPE_BUILDER], true)) {
+                $template->setTemplateType($type);
+            } elseif (!$template->getId()) {
+                $template->setTemplateType(Mage_Core_Model_Template::TYPE_HTML);
+            } else {
+                // addData() above took any template_type of the request
+                $template->setTemplateType((int) $template->getOrigData('template_type'));
             }
             if ($this->getRequest()->getParam('_save_as_flag')) {
                 $template->setId(null);

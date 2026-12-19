@@ -1,0 +1,148 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ */
+
+declare(strict_types=1);
+
+uses(Tests\MahoBackendTestCase::class);
+
+describe('A builder email template', function () {
+    $render = function (string $text, array $variables = []): string {
+        $template = Mage::getModel('core/email_template');
+        $template->setDesignConfig(['area' => 'frontend', 'store' => (int) Mage::app()->getDefaultStoreView()->getId()]);
+        $template->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER);
+        $template->setTemplateText($text);
+
+        return $template->getProcessedTemplate($variables);
+    };
+
+    test('renders a whole email in the frame, and resolves the directives after the render', function () use ($render) {
+        $html = $render('<p>Hello {{var name}}</p><p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/"}}">Account</a></p>', ['name' => 'Ada']);
+
+        expect($html)->toStartWith('<!DOCTYPE html>')
+            ->and($html)->toContain('Hello Ada</p>')
+            ->and($html)->toContain('customer/account/')
+            ->and($html)->not->toContain('{{')
+            ->and($html)->not->toContain('{{var logo_url}}')
+            ->and($html)->toContain('class="card"');
+    });
+
+    test('styles the HTML that a directive prints with the colors of the theme', function () use ($render) {
+        $html = $render(
+            '<p>{{var items_html}}</p>',
+            ['items_html' => '<table class="items"><tbody><tr><td class="align-right">9.99</td></tr></tbody></table>'],
+        );
+        $border = Mage::getModel('core/design_tokens')->emailTheme((int) Mage::app()->getDefaultStoreView()->getId())->border;
+
+        expect($html)->toMatch('/<td class="align-right" style="[^"]*border-bottom: ?1px solid ' . preg_quote($border, '/') . '[^"]*text-align: ?right/');
+    });
+
+    test('keeps the inline styles of the renderer over the CSS of the parts that directives print', function () use ($render) {
+        $html = $render('<p>Body</p>');
+
+        expect($html)->toMatch('/<p style="margin: ?0 0 16px;/');
+    });
+
+    test('renders a layout directive whose variable the template does not have, as the admin preview does', function () use ($render) {
+        $html = $render('<p>Before</p><p>{{layout handle="sales_email_order_items" order=$order}}</p><p>After</p>');
+
+        expect($html)->toContain('Before</p>')
+            ->and($html)->toContain('After</p>');
+    });
+
+    test('puts the default header above the content and the default footer below it', function () use ($render) {
+        $store = Mage::app()->getDefaultStoreView();
+        $html = $render('<p>Body</p>');
+
+        expect($html)->toMatch('/<a href="[^"]+" style="[^"]*text-decoration: ?none;?"><img src="[^"{]+" alt="[^"{]*" width="165"/')
+            ->and(strpos($html, '<img src='))->toBeLessThan(strpos($html, '>Body</p>'))
+            ->and(strrpos($html, '>' . htmlspecialchars((string) $store->getFrontendName()) . '</strong>'))->toBeGreaterThan(strpos($html, '>Body</p>'))
+            ->and($html)->toContain('href="mailto:')
+            ->and($html)->not->toContain('{{');
+    });
+
+    test('takes the width and the height of the logo from the config', function () use ($render) {
+        $store = Mage::app()->getDefaultStoreView();
+        $paths = [Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_LOGO_WIDTH, Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_LOGO_HEIGHT];
+        $defaults = array_map(fn(string $path) => Mage::getStoreConfig($path, $store), $paths);
+
+        try {
+            $store->setConfig($paths[0], '200');
+            $store->setConfig($paths[1], '60');
+            expect($render('<p>Body</p>'))->toMatch('/<img src="[^"]+" alt="[^"]*" width="200" height="60"/');
+        } finally {
+            $store->setConfig($paths[0], $defaults[0]);
+            $store->setConfig($paths[1], $defaults[1]);
+        }
+    });
+
+    $withHeaderBlock = function (string $content, callable $check): void {
+        $store = Mage::app()->getDefaultStoreView();
+        $path = sprintf(Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_BUILDER_BLOCK, Mage_Core_Model_Email_Template_Abstract::BUILDER_HEADER);
+        $block = Mage::getModel('cms/block')->setData([
+            'title' => 'Pest email header',
+            'identifier' => 'pest_email_header',
+            'content' => $content,
+            'is_active' => 1,
+            'stores' => [Mage_Core_Model_App::ADMIN_STORE_ID],
+        ])->save();
+        $default = Mage::getStoreConfig($path, $store);
+
+        try {
+            $store->setConfig($path, 'pest_email_header');
+            $check($block);
+        } finally {
+            $store->setConfig($path, $default);
+            $block->delete();
+        }
+    };
+
+    test('uses the CMS block that the config selects for the header, while the block is active', function () use ($render, $withHeaderBlock) {
+        $withHeaderBlock('<h2>Block Header</h2>', function (Mage_Cms_Model_Block $block) use ($render) {
+            $active = $render('<p>Body</p>');
+            $block->setIsActive(false)->save();
+            $inactive = $render('<p>Body</p>');
+
+            expect(strpos($active, 'Block Header</h2>'))->toBeLessThan(strpos($active, '>Body</p>'))
+                ->and($active)->not->toContain('<img src=')
+                ->and($inactive)->not->toContain('Block Header')
+                ->and($inactive)->toContain('<img src=');
+        });
+    });
+
+    test('leaves the header row out when the CMS block of the header is empty', function () use ($render, $withHeaderBlock) {
+        $withHeaderBlock('<p></p>', function () use ($render) {
+            $html = $render('<p>Body</p>');
+
+            expect($html)->not->toContain('<img src=')
+                ->and($html)->toContain('>Body</p>');
+        });
+    });
+
+    test('takes the type of a default template from the type header of its file', function () {
+        $template = Mage::getModel('core/email_template')->loadDefault('sales_email_order_template', 'en_US');
+
+        expect($template->isBuilder())->toBeTrue()
+            ->and($template->getTemplateText())->not->toContain('<!--@type');
+    });
+
+    test('takes the builder type of a default template from the config', function () {
+        $config = Mage::getConfig();
+        $config->setNode('global/template/email/pest_builder_default/label', 'Pest builder', true);
+        $config->setNode('global/template/email/pest_builder_default/file', 'account_new.html', true);
+        $config->setNode('global/template/email/pest_builder_default/type', 'builder', true);
+        $property = new ReflectionProperty(Mage_Core_Model_Email_Template::class, '_defaultTemplates');
+        $property->setValue(null, null);
+
+        try {
+            $template = Mage::getModel('core/email_template')->loadDefault('pest_builder_default', 'en_US');
+            expect($template->isBuilder())->toBeTrue()
+                ->and($template->isPlain())->toBeFalse();
+        } finally {
+            $property->setValue(null, null);
+        }
+    });
+});

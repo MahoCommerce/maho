@@ -13,6 +13,8 @@ SPDX-License-Identifier: AFL-3.0
     </modules>
     <global>
         <docs>
+            <user>docs/user</user>
+            <developer>docs/developer</developer>
             <sysadmin>docs/sysadmin</sysadmin>
         </docs>
         <!-- Named lock backend: "file" or "db" (see local.xml.template) -->
