@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace MahoCLI\Commands;
 
+use Maho\Email\CssVariables;
+use Maho\Email\Theme;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Input\InputInterface;
@@ -40,5 +42,25 @@ class FrontendThemeBuild extends AbstractThemeBuild
         bool $force = false,
     ): int {
         return $this->compileThemes($input, $output, $io, $themeFilter, $watch, $sourceMap, !$noContent, $force);
+    }
+
+    /**
+     * Write the variables that an email reads from styles.css next to it, so that no code searches the compiled
+     * bundle when the store sends an email.
+     */
+    #[\Override]
+    protected function afterBundle(array $entry, SymfonyStyle $io): void
+    {
+        if ($entry['bundle'] !== 'styles.css') {
+            return;
+        }
+        $variables = CssVariables::withReferences(
+            CssVariables::ofRoot((string) file_get_contents($entry['out'])),
+            Theme::VARIABLES,
+        );
+        ksort($variables);
+        $file = dirname($entry['out']) . '/' . Theme::VARIABLES_FILE;
+        file_put_contents($file, json_encode($variables, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
+        $io->text(sprintf('<info>✓</info> %s → %s', $this->relativePath($entry['out']), $this->relativePath($file)));
     }
 }

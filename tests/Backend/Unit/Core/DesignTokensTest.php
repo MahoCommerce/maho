@@ -350,7 +350,25 @@ it('gives an email the colors of the skin theme and the configured tokens, as va
     }
 });
 
-it('reads a variable that a theme does not set from the compiled default theme', function () {
+it('has a variables file of the default theme that matches its compiled stylesheet', function () {
+    $dir = Mage::getBaseDir('skin') . DS . 'frontend' . DS . 'base' . DS . 'default' . DS . 'css' . DS;
+    $fromBundle = Maho\Email\CssVariables::withReferences(
+        Maho\Email\CssVariables::ofRoot((string) file_get_contents($dir . 'styles.css')),
+        Maho\Email\Theme::VARIABLES,
+    );
+    ksort($fromBundle);
+    $file = json_decode((string) file_get_contents($dir . Maho\Email\Theme::VARIABLES_FILE), true, flags: JSON_THROW_ON_ERROR);
+
+    // When this fails, run ./maho dev:frontend:theme:build and commit the file
+    expect($file)->toBe($fromBundle);
+
+    $theme = Maho\Email\Theme::fromVariables($file);
+    foreach (['--color-base-100' => $theme->surface, '--color-primary' => $theme->primary, '--color-primary-content' => $theme->primaryContent] as $name => $value) {
+        expect($value)->toBe(Maho\Email\Theme::toHex(Maho\Email\Theme::DEFAULTS[$name]));
+    }
+});
+
+it('reads a variable that a theme does not set from the variables file of the default theme', function () {
     expect(Mage_Core_Model_Design_Tokens::variablesOf('base', 'nosuchtheme', ['--color-primary', '--radius-box']))
         ->toBe(['--color-primary' => '#0b6d9f', '--radius-box' => '1rem']);
 });

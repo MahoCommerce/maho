@@ -49,6 +49,12 @@ final readonly class Theme
         '--radius-box' => '16px',
     ];
 
+    /**
+     * The file in the css folder of a skin theme that holds the variables of its compiled styles.css. The theme
+     * build writes it.
+     */
+    public const string VARIABLES_FILE = 'email-theme.json';
+
     /** The width of the email, in px. */
     public const int WIDTH = 600;
 
