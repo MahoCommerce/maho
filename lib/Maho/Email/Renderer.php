@@ -400,7 +400,7 @@ final class Renderer
     /**
      * @param Context $context
      */
-    private function listBlock(Element $element, array $context): string
+    private function listBlock(Element $element, array $context, bool $isNested = false): string
     {
         $tag = $element->localName;
         $items = '';
@@ -413,7 +413,7 @@ final class Renderer
         if ($items === '') {
             return '';
         }
-        return '<' . $tag . ' style="margin:0 0 ' . $this->blockGap . 'px;padding:0 0 0 24px;font-family:' . $this->theme->fontBody
+        return '<' . $tag . ' style="margin:' . ($isNested ? '8px 0 0' : '0 0 ' . $this->blockGap . 'px') . ';padding:0 0 0 24px;font-family:' . $this->theme->fontBody
             . ';font-size:' . $this->fontSize . 'px;line-height:1.6;color:' . $context['color'] . '">' . $items . '</' . $tag . '>';
     }
 
@@ -430,7 +430,7 @@ final class Renderer
             if ($node instanceof Element && in_array($node->localName, ['ul', 'ol'], true)) {
                 $parts[] = trim($this->inline($inline, $context));
                 $inline = [];
-                $parts[] = str_replace('margin:0 0 16px;', 'margin:8px 0 0;', $this->listBlock($node, $context));
+                $parts[] = $this->listBlock($node, $context, true);
             } elseif ($node instanceof Element && $node->localName === 'p') {
                 if ($inline !== []) {
                     $parts[] = trim($this->inline($inline, $context));

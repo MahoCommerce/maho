@@ -184,6 +184,9 @@ describe(Renderer::class, function () {
 
         expect($html)->toContain('<li style="margin:0 0 8px">One</li>')
             ->and($html)->toContain('Two<br><ol style="margin:8px 0 0;');
+
+        $footer = $this->renderer->render('<p>x</p>', 'en', '', '<ul><li><p>Two</p><ol><li><p>Inner</p></li></ol></li></ul>');
+        expect($footer)->toContain('Two<br><ol style="margin:8px 0 0;');
     });
 
     test('a table keeps its cells and marks its header cells', function () {
