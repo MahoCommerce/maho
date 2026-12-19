@@ -39,7 +39,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Preview extends Mage_Adminhtml_
         \Maho\Profiler::start('email_template_proccessing');
         /** @var Mage_Adminhtml_Model_Email_Template_Preview $preview */
         $preview = Mage::getSingleton('adminhtml/email_template_preview');
-        $vars = $preview->getSampleVariables(Mage::app()->getStore(), (string) $template->getTemplateText());
+        $vars = $preview->getSampleVariables(Mage::app()->getStore());
 
         $templateProcessed = $template->getProcessedTemplate($vars);
 

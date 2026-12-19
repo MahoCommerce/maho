@@ -188,8 +188,8 @@ sends the whole email as the page:
 - The content goes between `Mage_Cms_Model_Preview::MARKER_START` and `MARKER_END`, and the page loads
   `mage/cms/preview-frame.js`, so the scroll position of the editor and of the preview stay together.
 
-`getSampleVariables()` gives the variables of both previews. It takes the latest order of the store view, and
-the latest invoice, shipment or credit memo when the template names one, such as `invoice=$invoice`. It puts a
-sample customer in place of the real one, on the order and on its addresses, and it gives only the title of
-the payment method as `payment_html`. The preview page has no login, so it must never show a real customer.
+`getSampleVariables()` gives the variables of both previews. It builds a sample order in memory, with a sample
+customer, two sample items, one address of each type, and an invoice, a shipment and a credit memo of that
+order. No value comes from a record of the store: the preview page has no login, so it must never show real
+data. `payment_html` is a sample title.
 To add the variables of your own template, rewrite the class and extend `getSampleVariables()`.

@@ -18,12 +18,15 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
 {
     public const array FIELDS = ['template_subject', 'template_text'];
 
-    /** The sales documents that a template can show, in the order that the preview looks for them. */
-    public const array SALES_DOCUMENTS = [
-        'creditmemo' => 'sales/order_creditmemo_collection',
-        'shipment' => 'sales/order_shipment_collection',
-        'invoice' => 'sales/order_invoice_collection',
+    /** The items of the sample order: a name, a SKU, a quantity and a price. */
+    public const array SAMPLE_ITEMS = [
+        ['Sample Product One', 'SAMPLE-1', 2, 30.0],
+        ['Sample Product Two', 'SAMPLE-2', 1, 50.0],
     ];
+
+    public const float SAMPLE_SHIPPING_AMOUNT = 10.0;
+
+    public const string SAMPLE_INCREMENT_ID = '100000001';
 
     public const array SAMPLE_CUSTOMER = [
         'firstname' => 'Alex',
@@ -71,7 +74,7 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
             ->setTemplateSubject((string) ($draft['data']['template_subject'] ?? ''))
             ->setDesignConfig(['area' => Mage_Core_Model_App_Area::AREA_FRONTEND, 'store' => (int) $store->getId()]);
 
-        $variables = $this->getSampleVariables($store, $text);
+        $variables = $this->getSampleVariables($store);
         $html = $template->getProcessedTemplate($variables);
         $subject = $template->getProcessedTemplateSubject($variables);
 
@@ -97,11 +100,12 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
     }
 
     /**
-     * The variables of the preview. A template uses the ones that it needs.
+     * The variables of the preview. A template uses the ones that it needs. No value comes from a
+     * record of the store: the preview page has no login, so it must never show real data.
      *
      * @return array<string, mixed>
      */
-    public function getSampleVariables(Mage_Core_Model_Store $store, string $text): array
+    public function getSampleVariables(Mage_Core_Model_Store $store): array
     {
         $helper = Mage::helper('adminhtml');
         $today = Mage::helper('core')->formatDate(null, Mage_Core_Model_Locale::FORMAT_TYPE_LONG);
@@ -141,137 +145,143 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
             'request_id' => 1001,
             'request_type' => $helper->__('Data export'),
             'reason' => $helper->__('This is a sample reason.'),
-            'order_reference' => '100000001',
+            'order_reference' => self::SAMPLE_INCREMENT_ID,
             'scheduled_date' => $today,
             'processed_date' => $today,
             'received_utc' => Mage_Core_Model_Locale::nowUtc(),
             'received_store' => $today,
         ];
 
-        [$documentKey, $document] = $this->findSalesDocument($store, $text);
-        $order = $document?->getOrder() ?? $this->findLatest('sales/order_collection', $store);
-        if (!$order instanceof Mage_Sales_Model_Order || !$order->getId()) {
-            return $variables;
-        }
-
-        $this->replaceCustomerData($order);
-        $this->replaceTrackNumbers($order, $document);
-        $variables['order'] = $order;
-        $variables['billing'] = $order->getBillingAddress();
-        $variables['payment_html'] = $this->getPaymentHtml($order);
-        if ($document !== null) {
-            $document->setOrder($order);
-            $variables[$documentKey] = $document;
-        }
-        return $variables;
+        $order = $this->createSampleOrder($store);
+        return [
+            ...$variables,
+            'order' => $order,
+            'billing' => $order->getBillingAddress(),
+            'payment_html' => Mage::helper('core')->escapeHtml($helper->__('Sample Payment Method')),
+            'invoice' => $this->createSampleDocument(Mage::getModel('sales/order_invoice'), $order),
+            'shipment' => $this->createSampleDocument(Mage::getModel('sales/order_shipment'), $order)
+                ->addTrack(Mage::getModel('sales/order_shipment_track')->setData([
+                    'track_number' => self::SAMPLE_TRACK_NUMBER,
+                    'title' => $helper->__('Sample Carrier'),
+                    'carrier_code' => 'custom',
+                ])),
+            'creditmemo' => $this->createSampleDocument(Mage::getModel('sales/order_creditmemo'), $order),
+        ];
     }
 
     /**
-     * The latest sales document that $text names, such as an invoice for `invoice=$invoice`.
-     *
-     * @return array{0: string|null, 1: Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Shipment|Mage_Sales_Model_Order_Creditmemo|null}
+     * An order of $store that exists only in memory, with the sample customer, the sample items and
+     * one address of each type.
      */
-    protected function findSalesDocument(Mage_Core_Model_Store $store, string $text): array
+    protected function createSampleOrder(Mage_Core_Model_Store $store): Mage_Sales_Model_Order
     {
-        foreach (self::SALES_DOCUMENTS as $key => $collection) {
-            if (!preg_match('/\$' . $key . '\b|\b' . $key . '\./', $text)) {
-                continue;
-            }
-            $document = $this->findLatest($collection, $store);
-            if ($document instanceof Mage_Sales_Model_Order_Invoice
-                || $document instanceof Mage_Sales_Model_Order_Shipment
-                || $document instanceof Mage_Sales_Model_Order_Creditmemo
-            ) {
-                return [$key, $document];
-            }
-        }
-        return [null, null];
-    }
+        $helper = Mage::helper('adminhtml');
+        $currency = $store->getBaseCurrencyCode();
+        $subtotal = 0.0;
 
-    /**
-     * The latest record of $collection in $store, else the latest one of any store view.
-     */
-    protected function findLatest(string $collection, Mage_Core_Model_Store $store): ?Mage_Core_Model_Abstract
-    {
-        foreach ([(int) $store->getId(), null] as $storeId) {
-            $records = Mage::getResourceModel($collection);
-            if (!$records instanceof Mage_Core_Model_Resource_Db_Collection_Abstract) {
-                return null;
-            }
-            $records->setOrder('entity_id', 'DESC')->setPageSize(1);
-            if ($storeId !== null) {
-                $records->addFieldToFilter('store_id', $storeId);
-            }
-            $record = $records->getFirstItem();
-            if ($record->getId()) {
-                return $record;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Put the sample customer in place of the real one, on the order and on its addresses, and
-     * remove the gift messages of the order and of its items. The models stay in memory: the
-     * preview never saves them.
-     */
-    protected function replaceCustomerData(Mage_Sales_Model_Order $order): void
-    {
-        $order->addData([
+        $order = Mage::getModel('sales/order')->setData([
+            'increment_id' => self::SAMPLE_INCREMENT_ID,
+            'store_id' => (int) $store->getId(),
+            'created_at' => Mage_Core_Model_Locale::nowUtc(),
             'customer_firstname' => self::SAMPLE_CUSTOMER['firstname'],
-            'customer_middlename' => null,
             'customer_lastname' => self::SAMPLE_CUSTOMER['lastname'],
-            'customer_prefix' => null,
-            'customer_suffix' => null,
             'customer_email' => self::SAMPLE_CUSTOMER['email'],
-            'customer_dob' => null,
-            'customer_taxvat' => null,
-            'customer_note' => null,
-            'remote_ip' => null,
-            'x_forwarded_for' => null,
-            'gift_message_id' => null,
+            'customer_is_guest' => 0,
+            'is_virtual' => 0,
+            'base_currency_code' => $currency,
+            'order_currency_code' => $currency,
+            'store_currency_code' => $currency,
+            'global_currency_code' => $currency,
+            'shipping_description' => $helper->__('Sample Shipping Method'),
         ]);
-        foreach ($order->getAddressesCollection() as $address) {
-            $address->addData(self::SAMPLE_ADDRESS);
+        foreach (self::SAMPLE_ITEMS as [$name, $sku, $qty, $price]) {
+            $rowTotal = $qty * $price;
+            $subtotal += $rowTotal;
+            $order->addItem(Mage::getModel('sales/order_item')->setData([
+                'store_id' => (int) $store->getId(),
+                'name' => $helper->__($name),
+                'sku' => $sku,
+                'product_type' => Mage_Catalog_Model_Product_Type::TYPE_SIMPLE,
+                'qty_ordered' => $qty,
+                'price' => $price,
+                'base_price' => $price,
+                'price_incl_tax' => $price,
+                'row_total' => $rowTotal,
+                'base_row_total' => $rowTotal,
+                'row_total_incl_tax' => $rowTotal,
+            ]));
         }
-        foreach ($order->getItemsCollection() as $item) {
-            $item->setGiftMessageId(null);
+        $order->addData($this->getSampleTotals($subtotal));
+
+        foreach ([Mage_Sales_Model_Order_Address::TYPE_BILLING, Mage_Sales_Model_Order_Address::TYPE_SHIPPING] as $type) {
+            $order->addAddress(Mage::getModel('sales/order_address')->setData([
+                ...self::SAMPLE_ADDRESS,
+                'address_type' => $type,
+                'country_id' => (string) Mage::getStoreConfig(Mage_Core_Helper_Data::XML_PATH_DEFAULT_COUNTRY, $store),
+            ]));
         }
+        return $order;
     }
 
     /**
-     * Put a sample number in place of each tracking number of $order and of $document, when
-     * $document is a shipment. A carrier shows the address of the customer for a real number.
+     * Fill $document, such as an invoice, with all the items and the totals of $order.
+     *
+     * @template TDocument of Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Shipment|Mage_Sales_Model_Order_Creditmemo
+     * @param TDocument $document
+     * @return TDocument
      */
-    protected function replaceTrackNumbers(Mage_Sales_Model_Order $order, ?Mage_Core_Model_Abstract $document): void
-    {
-        $collections = [$order->getTracksCollection()];
-        if ($document instanceof Mage_Sales_Model_Order_Shipment) {
-            $collections[] = $document->getTracksCollection();
-        }
-        foreach ($collections as $tracks) {
-            foreach ($tracks as $track) {
-                $track->setData('track_number', self::SAMPLE_TRACK_NUMBER);
+    protected function createSampleDocument(
+        Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Shipment|Mage_Sales_Model_Order_Creditmemo $document,
+        Mage_Sales_Model_Order $order,
+    ): Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Shipment|Mage_Sales_Model_Order_Creditmemo {
+        $document->setData([
+            'increment_id' => self::SAMPLE_INCREMENT_ID,
+            'store_id' => $order->getStoreId(),
+            'created_at' => $order->getCreatedAt(),
+            'base_currency_code' => $order->getBaseCurrencyCode(),
+            'order_currency_code' => $order->getOrderCurrencyCode(),
+            ...$this->getSampleTotals((float) $order->getSubtotal()),
+        ]);
+        $document->setOrder($order);
+        foreach ($order->getAllItems() as $orderItem) {
+            $data = [
+                'name' => $orderItem->getName(),
+                'sku' => $orderItem->getSku(),
+                'qty' => $orderItem->getQtyOrdered(),
+                'price' => $orderItem->getPrice(),
+                'price_incl_tax' => $orderItem->getPriceInclTax(),
+                'row_total' => $orderItem->getRowTotal(),
+                'row_total_incl_tax' => $orderItem->getRowTotalInclTax(),
+            ];
+            if ($document instanceof Mage_Sales_Model_Order_Invoice) {
+                $document->addItem(Mage::getModel('sales/order_invoice_item')->setData($data)->setOrderItem($orderItem));
+            } elseif ($document instanceof Mage_Sales_Model_Order_Shipment) {
+                $document->addItem(Mage::getModel('sales/order_shipment_item')->setData($data)->setOrderItem($orderItem));
+            } else {
+                $document->addItem(Mage::getModel('sales/order_creditmemo_item')->setData($data)->setOrderItem($orderItem));
             }
         }
+        return $document;
     }
 
     /**
-     * The title of the payment method. The information block of a payment can show a card number
-     * or the email of a payer, so the preview leaves it out.
+     * @return array<string, float>
      */
-    protected function getPaymentHtml(Mage_Sales_Model_Order $order): string
+    protected function getSampleTotals(float $subtotal): array
     {
-        $payment = $order->getPayment();
-        if (!$payment) {
-            return '';
-        }
-        try {
-            $title = (string) $payment->getMethodInstance()->getTitle();
-        } catch (Mage_Core_Exception) {
-            $title = (string) $payment->getMethod();
-        }
-        return Mage::helper('core')->escapeHtml($title);
+        $grandTotal = $subtotal + self::SAMPLE_SHIPPING_AMOUNT;
+        return [
+            'subtotal' => $subtotal,
+            'base_subtotal' => $subtotal,
+            'shipping_amount' => self::SAMPLE_SHIPPING_AMOUNT,
+            'base_shipping_amount' => self::SAMPLE_SHIPPING_AMOUNT,
+            'tax_amount' => 0.0,
+            'base_tax_amount' => 0.0,
+            'discount_amount' => 0.0,
+            'base_discount_amount' => 0.0,
+            'grand_total' => $grandTotal,
+            'base_grand_total' => $grandTotal,
+        ];
     }
 
     /**

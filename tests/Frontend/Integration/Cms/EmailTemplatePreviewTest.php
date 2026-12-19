@@ -48,18 +48,6 @@ function emailPreviewRender(string $text, string $subject = 'Hello'): string
     return (string) $response->getBody();
 }
 
-/**
- * The latest record of $collection in the current store view, as the preview picks it.
- */
-function emailPreviewLatest(string $collection): Mage_Core_Model_Abstract
-{
-    return Mage::getResourceModel($collection)
-        ->addFieldToFilter('store_id', (int) Mage::app()->getStore()->getId())
-        ->setOrder('entity_id', 'DESC')
-        ->setPageSize(1)
-        ->getFirstItem();
-}
-
 beforeEach(function () {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 });
@@ -89,53 +77,24 @@ it('removes a script from the content of the draft', function () {
         ->not->toContain('onerror');
 });
 
-it('shows the latest order with a sample customer in place of the real one', function () {
-    $order = emailPreviewLatest('sales/order_collection');
-    if (!$order->getId()) {
-        $this->markTestSkipped('The store view has no order.');
-    }
-    // Another test can leave an order with no address as the latest one
-    $hasAddress = $order->getBillingAddress() !== null;
-    $realName = (string) $order->getBillingAddress()?->getLastname();
-    $realEmail = (string) $order->getCustomerEmail();
+it('shows a sample order with its items, addresses and documents, and reads no order of the store', function () {
+    $latest = Mage::getResourceModel('sales/order_collection')->setOrder('entity_id', 'DESC')->setPageSize(1)->getFirstItem();
+    $realNumber = (string) $latest->getIncrementId();
 
-    // The sanitizer writes the @ of an email as an entity
-    $html = html_entity_decode(emailPreviewRender('<p>{{var order.getCustomerName()}} {{var order.customer_email}}</p><p>{{var order.getBillingAddress().format(\'html\')}}</p>'));
+    $html = html_entity_decode(emailPreviewRender(
+        '<p>Order {{var order.increment_id}} of {{var order.getCustomerName()}}</p>'
+        . '<p>{{layout handle="sales_email_order_items" order=$order}}</p>'
+        . '<p>{{var order.getBillingAddress().format(\'html\')}}</p>'
+        . '<p>Invoice {{var invoice.increment_id}}, credit memo {{var creditmemo.increment_id}}</p>'
+        . '<p>{{block type=\'core/template\' area=\'frontend\' template=\'email/order/shipment/track.phtml\' shipment=$shipment order=$order}}</p>',
+    ));
+    $sample = Mage_Adminhtml_Model_Email_Template_Preview::SAMPLE_INCREMENT_ID;
 
-    expect($html)->toContain('Alex Sample')
-        ->toContain('alex.sample@example.com')
-        ->and(!$hasAddress || str_contains($html, '1 Sample Street'))->toBeTrue()
-        ->and($realName === '' || !str_contains($html, $realName))->toBeTrue()
-        ->and($realEmail === '' || !str_contains($html, $realEmail))->toBeTrue();
-});
-
-it('removes the gift messages and the tracking numbers of the sample order', function () {
-    $provider = new class extends Mage_Adminhtml_Model_Email_Template_Preview {
-        public function replace(Mage_Sales_Model_Order $order, Mage_Sales_Model_Order_Shipment $shipment): void
-        {
-            $this->replaceCustomerData($order);
-            $this->replaceTrackNumbers($order, $shipment);
-        }
-    };
-    $item = Mage::getModel('sales/order_item')->setData('gift_message_id', 6);
-    $order = Mage::getModel('sales/order')->setData('gift_message_id', 5)->addItem($item);
-    $track = Mage::getModel('sales/order_shipment_track')->setData('track_number', 'REAL-NUMBER-1');
-    $shipment = Mage::getModel('sales/order_shipment')->setOrder($order)->addTrack($track);
-
-    $provider->replace($order, $shipment);
-
-    expect($order->getGiftMessageId())->toBeNull()
-        ->and($item->getGiftMessageId())->toBeNull()
-        ->and($shipment->getAllTracks()[0]->getNumber())->toBe(Mage_Adminhtml_Model_Email_Template_Preview::SAMPLE_TRACK_NUMBER);
-});
-
-it('shows the latest invoice when the template names one', function () {
-    $invoice = emailPreviewLatest('sales/order_invoice_collection');
-    if (!$invoice->getId()) {
-        $this->markTestSkipped('The store view has no invoice.');
-    }
-
-    $html = emailPreviewRender('<p>Invoice {{var invoice.increment_id}} of order {{var order.increment_id}}</p>');
-
-    expect($html)->toContain('Invoice ' . $invoice->getIncrementId() . ' of order ' . $invoice->getOrder()->getIncrementId());
+    expect($html)->toContain('Order ' . $sample . ' of Alex Sample')
+        ->toContain('Sample Product One')
+        ->toContain('SAMPLE-2')
+        ->toContain('1 Sample Street')
+        ->toContain('Invoice ' . $sample . ', credit memo ' . $sample)
+        ->toContain(Mage_Adminhtml_Model_Email_Template_Preview::SAMPLE_TRACK_NUMBER)
+        ->and($realNumber === '' || $realNumber === $sample || !str_contains($html, $realNumber))->toBeTrue();
 });

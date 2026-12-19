@@ -58,12 +58,11 @@ edit. Above the email, it shows the subject.
 
 The preview fills the variables with sample data:
 
-- the latest order of the store view, with its items, totals, shipping method and payment method,
-- the latest invoice, shipment or credit memo of the store view, when the template shows one,
-- a sample customer, Alex Sample, in place of the real customer of that order: the name, the email address
-  and the addresses never show real customer data.
+- a sample order with two sample products, totals, a shipping method and a payment method,
+- a sample invoice, shipment and credit memo of that order, and a sample tracking number,
+- a sample customer, Alex Sample, with a sample address.
 
-The payment method shows only its title. If the store view has no order, the order variables stay empty. The
+The preview never shows a real order or a real customer of the store. The
 **Preview Template** window uses the same sample data.
 
 ![The fullscreen view of the New Order template: the Blocks pane, the page builder and the Preview pane with a sample order](images/email-builder-preview.webp)
