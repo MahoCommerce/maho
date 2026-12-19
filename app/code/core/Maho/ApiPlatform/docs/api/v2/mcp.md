@@ -28,7 +28,7 @@ MCP is off by default, like every other protocol. A standard install already inc
 If you serve Maho with nginx, Caddy, or anything other than the bundled Apache config, make sure `/api/mcp` reaches `rest.php`, see [Web Server Configuration](../../hosting/web-server.md#api-routing-map). The bundled `public/.htaccess` already routes it.
 
 !!! warning "Remote clients need the host allowlist"
-    The MCP SDK ships DNS-rebinding protection that, left at its default, only answers requests whose `Host` is localhost. Maho populates the allowlist from your store's base URLs automatically, but it does so when the API container is compiled. **After changing a base URL or adding a store, clear `var/cache/api_platform`** or remote calls will fail with an opaque transport error. The same already applies to the CORS allowlist, see [Cache invalidation](extending.md#cache-invalidation).
+    The MCP SDK ships DNS-rebinding protection that, left at its default, only answers requests whose `Host` is localhost. Maho populates the allowlist from your store's base URLs automatically, but it does so when the API container is compiled. **After changing a base URL or adding a store, flush the cache storage** (System > Cache Management > Flush Cache Storage, or `./maho cache:flush`) or remote calls will fail with an opaque transport error. The same already applies to the CORS allowlist, see [Cache invalidation](extending.md#cache-invalidation).
 
 ## Connecting with a browser login
 

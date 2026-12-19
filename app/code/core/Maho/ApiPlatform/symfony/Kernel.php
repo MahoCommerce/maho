@@ -15,6 +15,7 @@ use Maho\ApiPlatform\Discovery\ModuleApiDiscovery;
 use Maho\ApiPlatform\EventListener\CurrencyContextListener;
 use Maho\ApiPlatform\EventListener\StoreContextListener;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
+use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\DependencyInjection\Definition;
@@ -28,13 +29,15 @@ use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\tagged_locator;
 
-class Kernel extends BaseKernel
+class Kernel extends BaseKernel implements CompilerPassInterface
 {
     use MicroKernelTrait;
 
     private bool $moduleAutoloaderRegistered = false;
 
     private static int $activeRequests = 0;
+
+    private ?string $cacheRoot = null;
 
     public function __construct(string $environment = 'prod', bool $debug = false)
     {
@@ -129,7 +132,90 @@ class Kernel extends BaseKernel
     #[\Override]
     public function getCacheDir(): string
     {
-        return BP . '/var/cache/api_platform/' . $this->environment;
+        return ($this->cacheRoot ?? self::cacheRoot()) . '/' . $this->environment;
+    }
+
+    public static function cacheRoot(): string
+    {
+        return BP . '/var/cache/api_platform';
+    }
+
+    public static function hasCompiledContainer(): bool
+    {
+        return is_dir(self::cacheRoot() . '/prod');
+    }
+
+    /**
+     * Build the prod container, its routes and its resource metadata in a new directory, then
+     * put that directory in place of the cache root. Requests use the old container until the
+     * rename, so the API never runs without a container and never compiles one on a request.
+     *
+     * The tree that the rename replaces stays until the next rebuild, because requests that
+     * started before the rename still load service files from it. A failed build throws and
+     * leaves the current container in place.
+     */
+    public static function rebuildCache(): void
+    {
+        $root = self::cacheRoot();
+        if (!is_dir(dirname($root))) {
+            mkdir(dirname($root), 0777, true);
+        }
+
+        $lock = fopen($root . '.lock', 'c');
+        if ($lock === false || !flock($lock, LOCK_EX)) {
+            throw new \RuntimeException('Cannot lock ' . $root . '.lock');
+        }
+
+        try {
+            // Only one rebuild holds the lock, so every tree that matches is left over
+            foreach (glob($root . '.{old,new}.*', GLOB_BRACE | GLOB_ONLYDIR) ?: [] as $leftover) {
+                \Maho\Io\File::rmdirRecursive($leftover);
+            }
+
+            $build = $root . '.new.' . uniqid();
+            try {
+                ModuleApiDiscovery::clearCache();
+                $kernel = new self('prod', false);
+                $kernel->cacheRoot = $build;
+                $kernel->boot();
+
+                // The kernel runs only the required warmers when it compiles. The optional
+                // ones include the router, which builds the metadata of every resource.
+                $warmer = $kernel->getContainer()->get('cache_warmer');
+                $warmer->enableOptionalWarmers();
+                $warmer->warmUp($kernel->getCacheDir(), $kernel->getBuildDir());
+                $kernel->shutdown();
+            } catch (\Throwable $e) {
+                \Maho\Io\File::rmdirRecursive($build);
+                throw $e;
+            }
+
+            if (is_dir($root) && !rename($root, $root . '.old.' . uniqid())) {
+                \Maho\Io\File::rmdirRecursive($build);
+                throw new \RuntimeException('Cannot move ' . $root . ' away');
+            }
+            // A request between the two renames compiles its own container into $root.
+            // That one is as fresh as the build, so the build is dropped.
+            if (!@rename($build, $root)) {
+                \Maho\Io\File::rmdirRecursive($build);
+            }
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+
+    /**
+     * The CLI can compile the container that the web server then runs, so the test switch
+     * MAHO_GRAPHQL_INTROSPECTION is read when the GraphQL executor is created, not at compile time.
+     */
+    #[\Override]
+    public function process(ContainerBuilder $container): void
+    {
+        if (!$this->isDebug() && $container->hasDefinition('api_platform.graphql.executor')) {
+            $container->getDefinition('api_platform.graphql.executor')
+                ->replaceArgument(0, '%env(bool:MAHO_GRAPHQL_INTROSPECTION)%');
+        }
     }
 
     #[\Override]
@@ -251,10 +337,10 @@ class Kernel extends BaseKernel
                 'graphiql' => ['enabled' => $twigAvailable && $this->isDebug()],
                 // Introspection lets any unauthenticated client enumerate the
                 // full schema. Enable it in dev (kernel debug) and under the test
-                // harness (MAHO_GRAPHQL_INTROSPECTION) so GraphQL tooling and the
-                // integration suite work, but keep it off in production to
-                // minimise the attack surface.
-                'introspection' => ['enabled' => $this->isDebug() || (bool) getenv('MAHO_GRAPHQL_INTROSPECTION')],
+                // harness (MAHO_GRAPHQL_INTROSPECTION, see process()) so GraphQL
+                // tooling and the integration suite work, but keep it off in
+                // production to minimise the attack surface.
+                'introspection' => ['enabled' => $this->isDebug()],
                 'max_query_depth' => 12,
                 'max_query_complexity' => 500,
             ],
@@ -395,6 +481,8 @@ class Kernel extends BaseKernel
                 ['path' => '^/api', 'roles' => 'PUBLIC_ACCESS'],
             ],
         ]);
+
+        $container->parameters()->set('env(MAHO_GRAPHQL_INTROSPECTION)', '0');
 
         $services = $container->services();
 
@@ -594,8 +682,8 @@ class Kernel extends BaseKernel
      * package as unavailable while symfony/framework-bundle is a prod require, so
      * making it optional disables MCP even where it is installed.
      *
-     * Result is baked into the compiled container: clear var/cache/api_platform
-     * after installing or removing any of them.
+     * Result is baked into the compiled container: flush the cache storage
+     * after you install or remove any of them.
      */
     private function isMcpAvailable(): bool
     {
@@ -614,7 +702,7 @@ class Kernel extends BaseKernel
     /**
      * The SDK's DNS-rebinding protection defaults to localhost only, rejecting every
      * remote call, so the store's hosts are listed explicitly. Baked in at compile
-     * time like the CORS allowlist: clear var/cache/api_platform after a base-URL
+     * time like the CORS allowlist: flush the cache storage after a base-URL
      * change. Null, not [], when nothing can be derived, since an empty allowlist
      * rejects even localhost.
      *

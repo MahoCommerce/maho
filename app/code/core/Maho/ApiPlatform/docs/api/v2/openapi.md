@@ -27,10 +27,9 @@ composer require symfony/twig-bundle symfony/asset
 - `symfony/twig-bundle` renders the page (also enables ReDoc and the GraphiQL explorer at `/api/graphql`).
 - `symfony/asset` provides the `asset()` Twig function the Swagger UI template calls.
 
-Both are required: with neither, `/api/docs` serves the JSON-LD document instead; with Twig but not `symfony/asset`, the page errors because its template can't resolve `asset()`. After installing, clear the compiled kernel so it picks up the new bundles:
+Both are required: with neither, `/api/docs` serves the JSON-LD document instead; with Twig but not `symfony/asset`, the page errors because its template can't resolve `asset()`. After installing, flush the cache so that the compiled kernel picks up the new bundles:
 
 ```bash
-rm -rf var/cache/api_platform/*
 ./maho cache:flush
 ```
 

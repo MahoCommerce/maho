@@ -260,34 +260,45 @@ class Maho_ApiPlatform_Model_Observer
 
     /**
      * The compiled Symfony container lives outside the Maho cache backend and
-     * bakes in expression function names, so a full flush must remove it too.
-     * A flush that an API request runs, such as the cache-types/flush-all
-     * operation, removes it when the request ends: the running container still
-     * loads its service files from that directory.
+     * bakes in code and configuration, so a full flush builds it again. The new
+     * container replaces the old one only when it is complete, see
+     * {@see \Maho\ApiPlatform\Kernel::rebuildCache()}. Without a container there is
+     * nothing to replace: the first API request compiles one.
+     *
+     * The CLI builds at once. A web request builds after it sent its response, so
+     * the admin and the API client do not wait. A flush that an API request runs,
+     * such as the cache-types/flush-all operation, also waits for that request to
+     * end: its container still loads service files from the cache directory.
      */
     #[Maho\Config\Observer('adminhtml_cache_flush_all')]
     public function flushCompiledApiContainer(\Maho\Event\Observer $_observer): void
     {
-        if (\Maho\ApiPlatform\Kernel::isHandlingRequest()) {
-            register_shutdown_function(self::removeCompiledApiContainer(...));
+        if (!\Maho\ApiPlatform\Kernel::hasCompiledContainer()) {
             return;
         }
 
-        self::removeCompiledApiContainer();
+        if (PHP_SAPI === 'cli' && !\Maho\ApiPlatform\Kernel::isHandlingRequest()) {
+            self::rebuildCompiledApiContainer();
+            return;
+        }
+
+        register_shutdown_function(static function (): void {
+            if (!\Maho\ApiPlatform\Kernel::hasCompiledContainer()) {
+                return;
+            }
+            Mage_Core_Controller_Response_Http::finishRequest();
+            ignore_user_abort(true);
+            set_time_limit(0);
+            self::rebuildCompiledApiContainer();
+        });
     }
 
-    /**
-     * Renaming first keeps the swap atomic for in-flight requests in other processes.
-     * The renamed tree, and any leftover from an interrupted flush, is deleted afterwards.
-     */
-    public static function removeCompiledApiContainer(): void
+    public static function rebuildCompiledApiContainer(): void
     {
-        $dir = BP . '/var/cache/api_platform';
-        if (is_dir($dir) && !@rename($dir, $dir . '.old.' . uniqid())) {
-            \Maho\Io\File::rmdirRecursive($dir);
-        }
-        foreach (glob($dir . '.old.*') ?: [] as $doomed) {
-            \Maho\Io\File::rmdirRecursive($doomed);
+        try {
+            \Maho\ApiPlatform\Kernel::rebuildCache();
+        } catch (\Throwable $e) {
+            Mage::logException($e);
         }
     }
 
