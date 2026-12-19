@@ -260,83 +260,34 @@ class Maho_ApiPlatform_Model_Observer
 
     /**
      * The compiled Symfony container lives outside the Maho cache backend and
-     * bakes in code and configuration, so a full flush builds it again. The new
-     * container replaces the old one only when it is complete, see
-     * {@see \Maho\ApiPlatform\Kernel::rebuildCache()}. Without a container there is
-     * nothing to replace: the first API request compiles one.
-     *
-     * The CLI builds at once. A CLI that runs as another user than the owner of the
-     * container, such as root, deletes it instead: the web server could not write
-     * to a container of that user. The next API request then builds it.
-     *
-     * A web request builds after it sent its response, so the admin and the API
-     * client do not wait. A flush that an API request runs, such as the
-     * cache-types/flush-all operation, also waits for that request to end: its
-     * container still loads service files from the cache directory.
+     * bakes in expression function names, so a full flush must remove it too.
+     * A flush that an API request runs, such as the cache-types/flush-all
+     * operation, removes it when the request ends: the running container still
+     * loads its service files from that directory.
      */
     #[Maho\Config\Observer('adminhtml_cache_flush_all')]
     public function flushCompiledApiContainer(\Maho\Event\Observer $_observer): void
     {
-        if (!\Maho\ApiPlatform\Kernel::hasCompiledContainer()) {
+        if (\Maho\ApiPlatform\Kernel::isHandlingRequest()) {
+            register_shutdown_function(self::removeCompiledApiContainer(...));
             return;
         }
 
-        if (PHP_SAPI === 'cli' && !\Maho\ApiPlatform\Kernel::isHandlingRequest()) {
-            if (self::ownsCompiledApiContainer()) {
-                self::rebuildCompiledApiContainer();
-            } else {
-                self::removeCompiledApiContainer();
-            }
-            return;
-        }
-
-        register_shutdown_function(static function (): void {
-            if (!\Maho\ApiPlatform\Kernel::hasCompiledContainer()) {
-                return;
-            }
-            Mage_Core_Controller_Response_Http::finishRequest();
-            ignore_user_abort(true);
-            set_time_limit(0);
-            self::rebuildCompiledApiContainer();
-        });
+        self::removeCompiledApiContainer();
     }
 
     /**
-     * Tell if this process runs as the owner of the API container. A new file always
-     * belongs to the user of the process, so no extension such as posix is needed.
+     * Renaming first keeps the swap atomic for in-flight requests in other processes.
+     * The renamed tree, and any leftover from an interrupted flush, is deleted afterwards.
      */
-    private static function ownsCompiledApiContainer(): bool
+    public static function removeCompiledApiContainer(): void
     {
-        $root = \Maho\ApiPlatform\Kernel::cacheRoot();
-        $probe = @tempnam(dirname($root), 'owner');
-        if ($probe === false) {
-            return false;
-        }
-        $uid = fileowner($probe);
-        unlink($probe);
-
-        return $uid !== false && $uid === fileowner($root . '/prod');
-    }
-
-    /**
-     * Move the API container away in one rename, so that a new request finds the whole
-     * container or none. The next build deletes the moved tree: requests that started
-     * before the rename still load service files from it.
-     */
-    private static function removeCompiledApiContainer(): void
-    {
-        $dir = \Maho\ApiPlatform\Kernel::cacheRoot();
+        $dir = BP . '/var/cache/api_platform';
         if (is_dir($dir) && !@rename($dir, $dir . '.old.' . uniqid())) {
-            Mage::log('Cannot move ' . $dir . ' away, the API keeps its current container', Mage::LOG_ERROR);
+            \Maho\Io\File::rmdirRecursive($dir);
         }
-    }
-
-    public static function rebuildCompiledApiContainer(): void
-    {
-        try {
-            \Maho\ApiPlatform\Kernel::rebuildCache();
-        } catch (\Throwable $e) {
-            Mage::logException($e);
+        foreach (glob($dir . '.old.*') ?: [] as $doomed) {
+            \Maho\Io\File::rmdirRecursive($doomed);
         }
     }
 

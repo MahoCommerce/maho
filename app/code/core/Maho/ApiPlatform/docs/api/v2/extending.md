@@ -248,21 +248,19 @@ chown -R www-data:www-data var/cache var/log
 
 ### Cache pre-warm
 
-Without a compiled container, the first API request compiles one and builds the metadata of every resource. The other requests on the same server wait for that build, for up to 120 seconds. The build takes several seconds, and longer on a store with many modules. To keep that out of the critical path, build the container during deployment:
+Without a compiled container, the first API request compiles one, then builds the routes and the metadata of every resource. This takes a few seconds, and longer on a store with many modules. The other API requests on the same server wait for that request, then use its result. To keep the wait out of the critical path, build the container during deployment:
 
 ```bash
 # As the web user, after `composer install` and before flipping the load balancer:
-php -r 'require "vendor/autoload.php"; Mage::app("admin"); Maho\ApiPlatform\Kernel::rebuildCache();'
+php -r 'require "vendor/autoload.php"; Mage::app(); $k = new Maho\ApiPlatform\Kernel("prod", false); $k->boot();'
 ```
 
-When a container already exists, `./maho cache:flush` does the same, see below.
+Run it as the web user: the files belong to the user who builds them.
 
 ### Cache invalidation
 
-In production the compiled container is never invalidated automatically: `public/rest.php` boots the kernel with debug off, and in that mode Symfony reuses an existing compiled container without any freshness check, it does not compare file mtimes. A full cache flush builds it again: `./maho cache:flush`, Flush Cache Storage in System > Cache Management, or `POST /api/rest/v2/cache-types/flush-all`. Run one in every deploy that changes API resources (new or changed `#[ApiResource]` classes), after `composer dump-autoload`.
+In production the compiled container is never invalidated automatically: `public/rest.php` boots the kernel with debug off, and in that mode Symfony reuses an existing compiled container without any freshness check, it does not compare file mtimes. A full cache flush deletes it: `./maho cache:flush`, Flush Cache Storage in System > Cache Management, or `POST /api/rest/v2/cache-types/flush-all`. Run one in every deploy that changes API resources (new or changed `#[ApiResource]` classes), after `composer dump-autoload`. The next API request, or the pre-warm above, builds the container again.
 
-The flush builds the new container, its routes and its resource metadata in a new directory, then puts that directory in place of `var/cache/api_platform/`. Requests use the old container until then, so the API keeps answering during the build. The CLI builds at once, so run it as the web user: the new directory belongs to the user who builds it. A CLI that runs as another user, such as root, deletes the container instead, and the next API request builds it. The admin and the API build after they sent their response, with no PHP time limit; a timeout of the web server or of the PHP-FPM pool (`request_terminate_timeout`) still applies, so on a slow server flush from the CLI. When the build fails, the old container stays and the error goes to `var/log/exception.log`.
-
-Each server keeps its own container in `var/cache/api_platform/`. On a store with more than one web server, flush on each server: a flush in the admin or through the API builds only on the server that answered it.
+Each server keeps its own container in `var/cache/api_platform/`. On a store with more than one web server, flush on each server: a flush in the admin or through the API deletes only the container of the server that answered it.
 
 A few values are baked into the compiled container from store configuration rather than read per request: the CORS allowlist (`apiplatform/general/cors_origins`, falling back to the store's own origin) and the [MCP host allowlist](mcp.md), both derived from your base URLs. Changing a base URL, adding a store, or editing the CORS origins therefore needs the same flush, even though no code changed.

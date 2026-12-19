@@ -127,10 +127,8 @@ class PestTestRunner
             $this->startServer();
             $exitCode = $this->runPest($pestArgs);
 
-            // Flush cache after tests complete. The API container holds the base URLs of the
-            // test store: removed first, so the flush does not build it again for that store.
+            // Flush cache after tests complete
             echo "\nFlushing cache after tests...\n";
-            $this->executeCommand('rm -rf var/cache/api_platform');
             $this->executeCommand('./maho cache:flush --ansi');
             echo "✓ Cache flushed\n";
 
@@ -458,12 +456,12 @@ class PestTestRunner
             './maho config:set apiplatform/oauth2/secret %s --encrypt --scope default --scope-id 0 --silent',
             escapeshellarg(str_repeat('0123456789abcdef', 4)),
         ));
-
-        // The API Platform container (routes, resource metadata) in var/cache/api_platform
-        // can come from another store or another checkout. It is removed before the flush,
-        // so the flush does not build it again and the server compiles its own.
-        $this->executeCommand('rm -rf var/cache/api_platform');
         $this->executeCommand('./maho cache:flush --ansi');
+
+        // The API Platform container (routes, resource metadata) is compiled once
+        // into var/cache/api_platform and never invalidated by cache:flush, so a
+        // change to any Api resource would otherwise be served stale.
+        $this->executeCommand('rm -rf var/cache/api_platform');
 
         putenv("API_BASE_URL={$baseUrl}");
 

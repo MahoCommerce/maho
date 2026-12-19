@@ -15,7 +15,6 @@ use Maho\ApiPlatform\Discovery\ModuleApiDiscovery;
 use Maho\ApiPlatform\EventListener\CurrencyContextListener;
 use Maho\ApiPlatform\EventListener\StoreContextListener;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\DependencyInjection\Definition;
@@ -29,22 +28,20 @@ use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\tagged_locator;
 
-class Kernel extends BaseKernel implements CompilerPassInterface
+class Kernel extends BaseKernel
 {
     use MicroKernelTrait;
 
     private bool $moduleAutoloaderRegistered = false;
 
-    private const string BUILD_LOCK = 'api_platform_container';
+    private const string WARMUP_LOCK = 'api_platform_warmup';
 
     /**
-     * Seconds that a process waits for the build of another process
+     * File in the cache directory that tells that the warm-up is complete
      */
-    private const int BUILD_LOCK_WAIT = 120;
+    private const string WARMUP_MARKER = 'warmup.done';
 
     private static int $activeRequests = 0;
-
-    private ?string $cacheRoot = null;
 
     public function __construct(string $environment = 'prod', bool $debug = false)
     {
@@ -139,117 +136,58 @@ class Kernel extends BaseKernel implements CompilerPassInterface
     #[\Override]
     public function getCacheDir(): string
     {
-        return ($this->cacheRoot ?? self::cacheRoot()) . '/' . $this->environment;
-    }
-
-    public static function cacheRoot(): string
-    {
-        return BP . '/var/cache/api_platform';
-    }
-
-    public static function hasCompiledContainer(): bool
-    {
-        return is_dir(self::cacheRoot() . '/prod');
+        return BP . '/var/cache/api_platform/' . $this->environment;
     }
 
     /**
-     * Build the prod container, its routes and its resource metadata in a new directory, then
-     * put that directory in place of the cache root. Requests use the old container until the
-     * rename, so the API never runs without a container.
-     *
-     * One build runs at a time on this server. With $onlyIfMissing, a process that waited for
-     * another build uses the container of that build and does not build again.
-     *
-     * The tree that the rename replaces stays until the next rebuild, because requests that
-     * started before the rename still load service files from it. A failed build throws and
-     * leaves the current container in place.
-     */
-    public static function rebuildCache(bool $onlyIfMissing = false): void
-    {
-        $root = self::cacheRoot();
-        if (!is_dir(dirname($root))) {
-            mkdir(dirname($root), 0777, true);
-        }
-
-        $lock = \Mage::getSingleton('core/lock');
-        $giveUpAt = time() + self::BUILD_LOCK_WAIT;
-        while (!$lock->acquire(self::BUILD_LOCK, machineLocal: true)) {
-            if ($onlyIfMissing && self::hasCompiledContainer()) {
-                return;
-            }
-            if (time() >= $giveUpAt) {
-                throw new \RuntimeException('Another process builds the API container');
-            }
-            usleep(250_000);
-        }
-
-        try {
-            if ($onlyIfMissing && self::hasCompiledContainer()) {
-                return;
-            }
-
-            // Only one rebuild holds the lock, so every tree that matches is left over
-            foreach (glob($root . '.{old,new}.*', GLOB_BRACE | GLOB_ONLYDIR) ?: [] as $leftover) {
-                \Maho\Io\File::rmdirRecursive($leftover);
-            }
-
-            $build = $root . '.new.' . uniqid();
-            try {
-                ModuleApiDiscovery::clearCache();
-                $kernel = new self('prod', false);
-                $kernel->cacheRoot = $build;
-                $kernel->boot();
-
-                // The kernel runs only the required warmers when it compiles. The optional
-                // ones include the router, which builds the metadata of every resource.
-                $warmer = $kernel->getContainer()->get('cache_warmer');
-                $warmer->enableOptionalWarmers();
-                $warmer->warmUp($kernel->getCacheDir(), $kernel->getBuildDir());
-                $kernel->shutdown();
-            } catch (\Throwable $e) {
-                \Maho\Io\File::rmdirRecursive($build);
-                throw $e;
-            }
-
-            if (is_dir($root) && !rename($root, $root . '.old.' . uniqid())) {
-                \Maho\Io\File::rmdirRecursive($build);
-                throw new \RuntimeException('Cannot move ' . $root . ' away');
-            }
-            // A request that booted before the first rename can compile its own container
-            // into $root. That one is as fresh as the build, so the build is dropped.
-            if (!@rename($build, $root)) {
-                \Maho\Io\File::rmdirRecursive($build);
-            }
-        } finally {
-            $lock->release(self::BUILD_LOCK);
-        }
-    }
-
-    /**
-     * Without a prod container, the first process builds it and the others wait for it. Each
-     * process would otherwise build the metadata of every resource again: Symfony locks the
-     * compile of the container, but API Platform does not lock the metadata.
+     * After a cache flush, one process compiles the container and builds the routes and the
+     * metadata of every resource. The other processes on this server wait for it. Symfony locks
+     * only the compile, and API Platform does not lock the metadata, so each process would
+     * otherwise build all the metadata at the same time.
      */
     #[\Override]
     protected function initializeContainer(): void
     {
-        if ($this->cacheRoot === null && $this->environment === 'prod' && !$this->debug && !self::hasCompiledContainer()) {
-            self::rebuildCache(onlyIfMissing: true);
+        $marker = $this->getCacheDir() . '/' . self::WARMUP_MARKER;
+        if ($this->debug || is_file($marker)) {
+            parent::initializeContainer();
+            return;
         }
 
-        parent::initializeContainer();
+        $lock = \Mage::getSingleton('core/lock');
+        try {
+            $locked = $lock->acquire(self::WARMUP_LOCK, blocking: true, machineLocal: true);
+        } catch (\Mage_Core_Exception $e) {
+            \Mage::logException($e);
+            $locked = false;
+        }
+
+        try {
+            parent::initializeContainer();
+            if ($locked && !is_file($marker)) {
+                $this->warmUpOptionalCaches();
+                touch($marker);
+            }
+        } finally {
+            if ($locked) {
+                $lock->release(self::WARMUP_LOCK);
+            }
+        }
     }
 
     /**
-     * The CLI can compile the container that the web server then runs, so the test switch
-     * MAHO_GRAPHQL_INTROSPECTION is read when the GraphQL executor is created, not at compile time.
+     * Symfony runs only the required warmers when it compiles the container. The optional
+     * warmers include the router, which builds the metadata of every resource. A warmer
+     * that fails does not stop the API: each request then builds what it needs.
      */
-    #[\Override]
-    public function process(ContainerBuilder $container): void
+    private function warmUpOptionalCaches(): void
     {
-        if (!$this->isDebug() && $container->hasDefinition('api_platform.graphql.executor')) {
-            $container->getDefinition('api_platform.graphql.executor')
-                ->replaceArgument(0, '%env(bool:MAHO_GRAPHQL_INTROSPECTION)%');
+        try {
+            $warmer = $this->container->get('cache_warmer');
+            $warmer->enableOptionalWarmers();
+            $warmer->warmUp($this->getCacheDir(), $this->getBuildDir());
+        } catch (\Throwable $e) {
+            \Mage::logException($e);
         }
     }
 
@@ -288,6 +226,10 @@ class Kernel extends BaseKernel implements CompilerPassInterface
 
     protected function configureContainer(ContainerConfigurator $container): void
     {
+        // One file holds every service, so a request that started before a cache flush
+        // does not load a service file that the flush deleted.
+        $container->parameters()->set('.container.dumper.inline_factories', true);
+
         // Decode CORS_ALLOW_ORIGIN here rather than relying on Symfony's
         // %env(json:...)% resolver. Extension load() callbacks (e.g.
         // NelmioCorsExtension) run before env placeholders are expanded,
@@ -372,10 +314,10 @@ class Kernel extends BaseKernel implements CompilerPassInterface
                 'graphiql' => ['enabled' => $twigAvailable && $this->isDebug()],
                 // Introspection lets any unauthenticated client enumerate the
                 // full schema. Enable it in dev (kernel debug) and under the test
-                // harness (MAHO_GRAPHQL_INTROSPECTION, see process()) so GraphQL
-                // tooling and the integration suite work, but keep it off in
-                // production to minimise the attack surface.
-                'introspection' => ['enabled' => $this->isDebug()],
+                // harness (MAHO_GRAPHQL_INTROSPECTION) so GraphQL tooling and the
+                // integration suite work, but keep it off in production to
+                // minimise the attack surface.
+                'introspection' => ['enabled' => $this->isDebug() || (bool) getenv('MAHO_GRAPHQL_INTROSPECTION')],
                 'max_query_depth' => 12,
                 'max_query_complexity' => 500,
             ],
@@ -516,8 +458,6 @@ class Kernel extends BaseKernel implements CompilerPassInterface
                 ['path' => '^/api', 'roles' => 'PUBLIC_ACCESS'],
             ],
         ]);
-
-        $container->parameters()->set('env(MAHO_GRAPHQL_INTROSPECTION)', '0');
 
         $services = $container->services();
 
