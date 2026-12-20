@@ -256,7 +256,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
                 'frontend_input' => $helper->__('The input type cannot change after the attribute is created.'),
             ];
             foreach ($fixed as $field => $message) {
-                if ($this->hasChangedStoredValue($field)) {
+                if (($field !== 'attribute_code' || !$isNewCode) && $this->hasChangedStoredValue($field)) {
                     $errors->addError($field, $message);
                 }
             }
