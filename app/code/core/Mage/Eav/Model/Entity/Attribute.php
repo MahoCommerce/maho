@@ -159,9 +159,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     protected function _beforeSave(): static
     {
         $code = $this->_data['attribute_code'] ?? null;
-        $isCodeSet = $code !== null || $this->isObjectNew() || array_key_exists('attribute_code', $this->_data);
-        if ($isCodeSet && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_IDENTIFIER_PATTERN, $code))
-            && ($this->isObjectNew() || (string) $code !== (string) $this->getStoredAttributeCode())
+        $mustCheckCode = $this->isObjectNew() || array_key_exists('attribute_code', $this->_data);
+        if ($mustCheckCode && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_IDENTIFIER_PATTERN, $code))
+            && ($this->isObjectNew() || ($code ?? '') !== (string) $this->getStoredAttributeCode())
         ) {
             throw Mage::exception('Mage_Eav', Mage::helper('eav')->__('The attribute code can contain only letters (a-z, A-Z), digits (0-9) and underscores (_). The first character must be a letter.'));
         }
@@ -243,7 +243,8 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
         $isNew = !$this->getId();
 
         $code = $this->getData('attribute_code');
-        if ($isNew && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_PATTERN, $code))) {
+        $isNewCode = $isNew || (string) $this->getStoredAttributeCode() === '';
+        if ($isNewCode && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_PATTERN, $code))) {
             $errors->addError('attribute_code', $helper->__('Attribute code is invalid. Please use only letters (a-z), numbers (0-9) or underscore(_) in this field, first character should be a letter. Do not use "event" for an attribute code.'));
         } elseif (is_string($code) && !Mage::helper('core')->isValidLength($code, null, self::ATTRIBUTE_CODE_MAX_LENGTH)) {
             $errors->addError('attribute_code', $helper->__('Maximum length of attribute code must be less then %s symbols', self::ATTRIBUTE_CODE_MAX_LENGTH));

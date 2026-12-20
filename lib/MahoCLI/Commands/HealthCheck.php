@@ -266,8 +266,8 @@ class HealthCheck extends BaseMahoCommand
      */
     public static function findAttributesWithoutCode(): array
     {
-        $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
         $resource = Mage::getSingleton('core/resource');
+        $adapter = $resource->getConnection('core_read');
         $select = $adapter->select()
             ->from(['a' => $resource->getTableName('eav/attribute')], ['attribute_id', 'frontend_label'])
             ->join(['t' => $resource->getTableName('eav/entity_type')], 't.entity_type_id = a.entity_type_id', ['entity_type_code'])

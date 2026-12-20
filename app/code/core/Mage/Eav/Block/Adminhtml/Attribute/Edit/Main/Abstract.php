@@ -128,7 +128,7 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
 
         if ($attributeObject->getId()) {
             // An attribute without a code is broken data: the form lets the admin give it one.
-            if ((string) $attributeObject->getAttributeCode() !== '') {
+            if ((string) $attributeObject->getOrigData('attribute_code') !== '') {
                 $form->getElement('attribute_code')->setDisabled(true);
             }
             $form->getElement('frontend_input')->setDisabled(true);
