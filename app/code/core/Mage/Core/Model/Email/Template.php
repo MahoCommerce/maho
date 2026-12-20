@@ -203,13 +203,15 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     }
 
     /**
-     * Return true if this template can be used for sending queue as main template
+     * Return true if this template can be used for sending queue as main template. A template of a part of the
+     * builder frame, such as a header, is not a whole email.
      */
     public function isValidForSend(): bool
     {
         return $this->getSenderName()
             && $this->getSenderEmail()
-            && $this->getTemplateSubject();
+            && $this->getTemplateSubject()
+            && $this->getOwnBuilderPart() === null;
     }
 
     /**

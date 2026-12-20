@@ -148,6 +148,23 @@ describe('A builder email template', function () {
         'newsletter footer' => [Mage_Core_Model_Email_Template_Abstract::BUILDER_NEWSLETTER_FOOTER, 'The content of the email shows here.', 'Draft Part'],
     ]);
 
+    test('refuses to send a template of a frame part as an email', function (?string $origCode, bool $expected) {
+        $template = Mage::getModel('core/email_template')
+            ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
+            ->setTemplateSubject('Subject')
+            ->setTemplateText('<p>Text</p>')
+            ->setOrigTemplateCode($origCode)
+            ->setSenderName('Store')
+            ->setSenderEmail('store@example.com');
+
+        expect($template->isValidForSend())->toBe($expected);
+    })->with([
+        'header' => ['design_email_builder_header', false],
+        'newsletter footer' => ['design_email_builder_newsletter_footer', false],
+        'order email' => ['sales_email_order_template', true],
+        'new template' => [null, true],
+    ]);
+
     test('lists a template of a frame part only in the config field of that part', function () {
         $template = Mage::getModel('core/email_template')
             ->setTemplateCode('Pest email footer')

@@ -313,13 +313,13 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     }
 
     /**
-     * The part of the frame that this template holds, when it starts from the default template of a part.
+     * The part of the frame that this template holds, when it is the default template of a part or starts from it.
      */
     protected function getOwnBuilderPart(): ?string
     {
-        $code = (string) $this->getData('orig_template_code');
+        $codes = [(string) $this->getData('orig_template_code'), (string) $this->getId()];
         foreach (self::BUILDER_PARTS as $part) {
-            if ($code === sprintf(self::BUILDER_PART_TEMPLATE_CODE, $part)) {
+            if (in_array(sprintf(self::BUILDER_PART_TEMPLATE_CODE, $part), $codes, true)) {
                 return $part;
             }
         }
