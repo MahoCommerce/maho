@@ -100,6 +100,7 @@
         <input type="hidden" id="preview_type" name="type" value="<?= $this->isTextType() ? 1 : 2 ?>">
         <input type="hidden" id="preview_text" name="text" value="">
         <input type="hidden" id="preview_styles" name="styles" value="">
+        <input type="hidden" id="preview_orig_template_code" name="orig_template_code" value="">
     </div>
 </form>
 <script>
@@ -120,6 +121,8 @@ const templateControl = new EmailTemplateEditForm({
         previewType: 'preview_type',
         previewText: 'preview_text',
         previewStyles: 'preview_styles',
+        origTemplateCode: 'orig_template_code',
+        previewOrigTemplateCode: 'preview_orig_template_code',
     },
     paths: {
         used_default_for: <?= $this->getUsedDefaultForPaths() ?>,

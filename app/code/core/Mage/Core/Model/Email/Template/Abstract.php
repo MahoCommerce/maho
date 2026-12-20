@@ -18,8 +18,11 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     public const string XML_PATH_DESIGN_EMAIL_LOGO_HEIGHT     = 'design/email/logo_height';
     public const string XML_PATH_CSS_NON_INLINE_FILES         = 'design/email/css_non_inline';
 
-    /** The config path of the CMS block that replaces the default file of a part of the builder frame. %s is the part. */
-    public const string XML_PATH_DESIGN_EMAIL_BUILDER_BLOCK = 'design/email/builder_%s_block';
+    /** The config path of the email template of a part of the builder frame. %s is the part. */
+    public const string XML_PATH_DESIGN_EMAIL_BUILDER_PART = 'design/email/builder_%s';
+
+    /** The code of the default template of a part of the builder frame. %s is the part. */
+    public const string BUILDER_PART_TEMPLATE_CODE = 'design_email_builder_%s';
 
     /** The parts of the frame of a builder email. The default content of part X is the file template/email/builder/X.html of the locale. */
     public const string BUILDER_HEADER = 'header';
@@ -123,8 +126,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     }
 
     /**
-     * The email logo as a link to the store. The header of the email builder prints it with {{var logo_html}}, because
-     * the save sanitizer of a CMS block does not keep a {{var}} directive inside an attribute.
+     * The email logo as a link to the store, with the size from the config. The default header of the email builder
+     * prints it with {{var logo_html}}.
      */
     protected function getLogoHtml(Mage_Core_Model_Store $store, string $url, string $alt, int $width, int $height): string
     {
@@ -291,30 +294,51 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
         if ($isInclude) {
             return $this->getEmailRenderer()->renderContent((string) $this->getTemplateText());
         }
+        $text = (string) $this->getTemplateText();
+        $ownPart = $this->getOwnBuilderPart();
+        if ($ownPart === null) {
+            $header = $this->getBuilderFrameText(self::BUILDER_HEADER);
+            $footer = $this->getBuilderFrameText($this->getBuilderFooterPart());
+        } else {
+            // The preview of a part shows the part in its place, around a sample content
+            $header = $ownPart === self::BUILDER_HEADER ? $text : $this->getBuilderFrameText(self::BUILDER_HEADER);
+            $footer = $ownPart === self::BUILDER_HEADER ? $this->getBuilderFrameText($this->getBuilderFooterPart()) : $text;
+            $helper = Mage::helper('core');
+            $text = '<p>' . $helper->escapeHtml($helper->__('The content of the email shows here.')) . '</p>';
+        }
         $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE);
-        return $this->getEmailRenderer()->render(
-            (string) $this->getTemplateText(),
-            str_replace('_', '-', $locale),
-            $this->getBuilderFrameText(self::BUILDER_HEADER),
-            $this->getBuilderFrameText($this->getBuilderFooterPart()),
-        );
+        return $this->getEmailRenderer()->render($text, str_replace('_', '-', $locale), $header, $footer);
     }
 
     /**
-     * The content of the part $part of the frame for the current store: the active CMS block that the config selects,
-     * else the default file of the locale.
+     * The part of the frame that this template holds, when it starts from the default template of a part.
+     */
+    protected function getOwnBuilderPart(): ?string
+    {
+        $code = (string) $this->getData('orig_template_code');
+        foreach ([self::BUILDER_HEADER, self::BUILDER_FOOTER, self::BUILDER_NEWSLETTER_FOOTER] as $part) {
+            if ($code === sprintf(self::BUILDER_PART_TEMPLATE_CODE, $part)) {
+                return $part;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * The content of the part $part of the frame for the current store: the email template that the config selects,
+     * else the default template of the part.
      */
     protected function getBuilderFrameText(string $part): string
     {
-        $store = Mage::app()->getStore();
-        $identifier = (string) Mage::getStoreConfig(sprintf(self::XML_PATH_DESIGN_EMAIL_BUILDER_BLOCK, $part), $store);
-        if ($identifier !== '') {
-            $block = Mage::getModel('cms/block')->setStoreId((int) $store->getId())->load($identifier);
-            if ($block->getIsActive()) {
-                return (string) $block->getContent();
-            }
+        $template = Mage::getModel('core/email_template');
+        $templateId = Mage::getStoreConfig(sprintf(self::XML_PATH_DESIGN_EMAIL_BUILDER_PART, $part));
+        if (is_numeric($templateId)) {
+            $template->load((int) $templateId);
         }
-        return Mage::app()->getTranslator()->getTemplateFile("builder/{$part}.html", 'email');
+        if (!$template->getId()) {
+            $template->loadDefault(sprintf(self::BUILDER_PART_TEMPLATE_CODE, $part));
+        }
+        return (string) $template->getTemplateText();
     }
 
     /**

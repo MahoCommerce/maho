@@ -281,6 +281,21 @@ SPDX-License-Identifier: AFL-3.0
                     <file>html/footer.html</file>
                     <type>text</type>
                 </design_email_footer>
+                <design_email_builder_header translate="label" module="core">
+                    <label>Email Builder - Header</label>
+                    <file>builder/header.html</file>
+                    <type>html</type>
+                </design_email_builder_header>
+                <design_email_builder_footer translate="label" module="core">
+                    <label>Email Builder - Footer</label>
+                    <file>builder/footer.html</file>
+                    <type>html</type>
+                </design_email_builder_footer>
+                <design_email_builder_newsletter_footer translate="label" module="core">
+                    <label>Email Builder - Newsletter Footer</label>
+                    <file>builder/newsletter_footer.html</file>
+                    <type>html</type>
+                </design_email_builder_newsletter_footer>
             </email>
             <!--
                 The methods that a {{var}}, {{depend}} or {{if}} expression can call with arguments.
@@ -412,6 +427,9 @@ SPDX-License-Identifier: AFL-3.0
                 <css_non_inline>email-non-inline.css</css_non_inline>
                 <header>design_email_header</header>
                 <footer>design_email_footer</footer>
+                <builder_header>design_email_builder_header</builder_header>
+                <builder_footer>design_email_builder_footer</builder_footer>
+                <builder_newsletter_footer>design_email_builder_newsletter_footer</builder_newsletter_footer>
             </email>
         </design>
         <dev>

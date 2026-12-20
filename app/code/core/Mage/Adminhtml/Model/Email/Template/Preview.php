@@ -16,7 +16,7 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview_Provider_Abstract
 {
-    public const array FIELDS = ['template_subject', 'template_text'];
+    public const array FIELDS = ['template_subject', 'template_text', 'orig_template_code'];
 
     /** The items of the sample order: a SKU, a quantity and a price. */
     public const array SAMPLE_ITEMS = [
@@ -72,6 +72,7 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
             ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
             ->setTemplateText($text)
             ->setTemplateSubject((string) ($draft['data']['template_subject'] ?? ''))
+            ->setOrigTemplateCode($draft['data']['orig_template_code'] ?? null)
             ->setDesignConfig(['area' => Mage_Core_Model_App_Area::AREA_FRONTEND, 'store' => (int) $store->getId()]);
 
         $variables = $this->getSampleVariables($store);

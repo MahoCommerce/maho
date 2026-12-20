@@ -33,23 +33,25 @@ The frame has two parts:
 `Mage_Core_Model_Email_Template_Abstract::getBuilderFrameText()` gets the content of a part for the current
 store, in this order:
 
-1. The active CMS block whose identifier is in the config path `design/email/builder_<part>_block`. The backend
-   model `adminhtml/system_config_backend_cms_block` refuses an identifier that no block has. The fields are under
+1. The email template whose ID is in the config path `design/email/builder_<part>`. The fields are under
    **System → Configuration → Design → Transactional Emails**, with a store view scope.
-2. The file `template/email/builder/<part>.html` of the locale of the store, for example
+2. The default template `design_email_builder_<part>`, when the config has no ID or the template no longer
+   exists. Its file is `template/email/builder/<part>.html` of the locale of the store, for example
    `app/locale/en_US/template/email/builder/footer.html`. A locale package translates these files, and a module
    or a theme package can replace them like any other email template file.
+
+The three default templates are in `global/template/email` of the config, so **Load default template** of the
+template page lists them. A template that starts from one of them keeps its code in `orig_template_code`.
+`getOwnBuilderPart()` reads that code: the preview of such a template shows the part in its place in the frame,
+around a sample content.
 
 An empty block gives an empty row, and the renderer leaves an empty row out. The footer renders in 13px text, in
 the `footerText` color and on the `footerBackground` of the theme. A template that another template includes
 with `{{template config_path=...}}` or `{{include template=...}}` renders without the frame:
 `getProcessedInclude()` of the email template and of the newsletter template gives its content only.
 
-The save sanitizer of a CMS block keeps a directive inside an attribute only when the CMS filter has that
-directive, and `{{var}}` is not one of them. So the default header prints the logo with `{{var logo_html}}`,
-which `getLogoHtml()` builds from `logo_url`, `logo_alt`, `logo_width` and `logo_height`, and the links of the
-default footers use `{{config path="..."}}` and `{{store url="..."}}`. A block that starts from a copy of a
-default file keeps its links.
+The default header prints the logo with `{{var logo_html}}`, which `getLogoHtml()` builds from `logo_url`,
+`logo_alt`, `logo_width` and `logo_height`.
 
 The config paths `design/email/header` and `design/email/footer` apply only to HTML templates, which include
 them with `{{template config_path="..."}}`, because their templates open and close the whole document. The

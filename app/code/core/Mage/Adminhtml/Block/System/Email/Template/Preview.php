@@ -34,6 +34,8 @@ class Mage_Adminhtml_Block_System_Email_Template_Preview extends Mage_Adminhtml_
             $template->setTemplateType($type === null ? null : (int) $type);
             $template->setTemplateText($this->getRequest()->getParam('text'));
             $template->setTemplateStyles($this->getRequest()->getParam('styles'));
+            $origTemplateCode = $this->getRequest()->getParam('orig_template_code');
+            $template->setOrigTemplateCode(is_string($origTemplateCode) ? $origTemplateCode : null);
         }
 
         \Maho\Profiler::start('email_template_proccessing');

@@ -185,6 +185,9 @@ class EmailTemplateEditForm {
         if (this.elements.previewStyles) {
             this.elements.previewStyles.value = this.elements.templateStyles?.value;
         }
+        if (this.elements.previewOrigTemplateCode) {
+            this.elements.previewOrigTemplateCode.value = this.elements.origTemplateCode?.value ?? '';
+        }
         if (this.elements.previewId) {
             this.elements.previewId.value = this.elements.templateId?.value;
         }
