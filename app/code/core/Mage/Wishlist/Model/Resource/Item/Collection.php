@@ -22,7 +22,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Collection wishlist instance
      */
-    protected Mage_Wishlist_Model_Wishlist $wishlist;
+    protected ?Mage_Wishlist_Model_Wishlist $wishlist = null;
 
     /**
      * Product Visibility Filter to product collection flag
@@ -190,7 +190,10 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      */
     public function getStoreId(): int
     {
-        return (int) $this->wishlist->getStoreId();
+        if ($this->wishlist instanceof Mage_Wishlist_Model_Wishlist) {
+            return (int) $this->wishlist->getStoreId();
+        }
+        return (int) Mage::app()->getStore()->getId();
     }
 
     /**
