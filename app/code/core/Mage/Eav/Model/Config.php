@@ -224,7 +224,10 @@ class Mage_Eav_Model_Config
 
         foreach ($entityAttributes as $entityAttributeData) {
             $attributeId = $entityAttributeData['attribute_id'];
-            $attributeCode = $entityAttributeData['attribute_code'];
+            $attributeCode = (string) ($entityAttributeData['attribute_code'] ?? '');
+            if ($attributeCode === '') {
+                continue;
+            }
 
             // workaround for newAttributeCollection()->getData() returning all columns as string
             foreach (self::NUMERIC_ATTRIBUTE_COLUMNS as $key) {
@@ -275,11 +278,19 @@ class Mage_Eav_Model_Config
             $this->_entityTypeByCode[$entityType->getEntityTypeCode()] = $entityType;
         }
 
+        $this->_entityTypeAttributes ??= [];
         $this->_entityTypeAttributes[$storeId] = [];
+        $this->_entityTypeAttributeIdByCode ??= [];
+        $this->_entityTypeAttributeIdByCode[$storeId] = [];
         foreach ($cacheData['_entityTypeAttributes'] as $entityTypeId => $entityTypeAttributes) {
+            $this->_entityTypeAttributes[$storeId][$entityTypeId] = [];
+            $this->_entityTypeAttributeIdByCode[$storeId][$entityTypeId] = [];
             foreach ($entityTypeAttributes as $attributeData) {
                 $attributeId = $attributeData['attribute_id'];
-                $attributeCode = $attributeData['attribute_code'];
+                $attributeCode = (string) ($attributeData['attribute_code'] ?? '');
+                if ($attributeCode === '') {
+                    continue;
+                }
                 $this->_entityTypeAttributes[$storeId][$entityTypeId][$attributeId] = $attributeData;
                 $this->_entityTypeAttributeIdByCode[$storeId][$entityTypeId][$attributeCode] = $attributeId;
             }
