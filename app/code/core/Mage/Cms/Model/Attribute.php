@@ -124,15 +124,15 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
     }
 
     /**
-     * @throws Mage_Core_Exception when the code of a new attribute is a column of cms_page, or a reserved code
+     * @throws Mage_Core_Exception when the code of a new attribute, or the first code of an attribute, is a column of cms_page, or a reserved code
      */
     #[\Override]
     protected function _beforeSave(): static
     {
         $code = (string) $this->getAttributeCode();
         $resource = Mage::getSingleton('core/resource');
-        // isObjectNew() stays true after the first save of an attribute, so a second save looks new too
-        if (!$this->getId()
+        // A save that gives a code to an attribute without one checks the code like a new attribute
+        if ((string) $this->getStoredAttributeCode() === ''
             && (in_array($code, [...\Maho\Db\Schema\Collector::declaredColumns('cms_page'), ...self::RESERVED_CODES], true)
                 || $resource->getConnection('core_read')->tableColumnExists($resource->getTableName('cms/page'), $code))
         ) {

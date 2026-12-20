@@ -67,6 +67,7 @@ it('refuses a new code that is not an identifier in a direct save of the model',
     'leading underscore' => ['_pest_fmt'],
     'trailing newline' => ["pest_fmt\n"],
     'not a text' => [['pest_fmt']],
+    'missing' => [null],
 ]);
 
 it('saves a new code that is an identifier in a direct save of the model', function (string $code): void {
@@ -86,6 +87,16 @@ it('refuses a change of a stored code to a code that is not an identifier', func
 
     $loaded = Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId());
     $loaded->setAttributeCode('pest_fmt` = 1');
+
+    expect(fn() => $loaded->save())->toThrow(Mage_Eav_Exception::class);
+});
+
+it('refuses a change of a stored code to no code', function (): void {
+    $attribute = attributeCodeFormatNew('pest_fmt_removed');
+    $attribute->save();
+
+    $loaded = Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId());
+    $loaded->setData('attribute_code', null);
 
     expect(fn() => $loaded->save())->toThrow(Mage_Eav_Exception::class);
 });

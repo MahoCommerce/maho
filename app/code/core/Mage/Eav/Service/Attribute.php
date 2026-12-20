@@ -79,9 +79,8 @@ class Mage_Eav_Service_Attribute
         $errors->throwIfErrors();
 
         $code = (string) $attribute->getAttributeCode();
-        if (!$attribute->getId()
-            && Mage::getResourceSingleton('eav/entity_attribute')->getIdByCode($attribute->getEntityType()->getEntityTypeCode(), $code)
-        ) {
+        $codeOwnerId = Mage::getResourceSingleton('eav/entity_attribute')->getIdByCode($attribute->getEntityType()->getEntityTypeCode(), $code);
+        if ($codeOwnerId && (int) $codeOwnerId !== (int) $attribute->getId()) {
             throw new Mage_Core_Exception_Conflict(Mage::helper('eav')->__('Attribute with the same code already exists'));
         }
     }

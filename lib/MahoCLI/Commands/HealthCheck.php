@@ -60,6 +60,10 @@ class HealthCheck extends BaseMahoCommand
         . 'Encryption works, but that module is a migration aid: run "./maho sys:encryptionkey:regenerate" to '
         . 'move to a libsodium key, then remove it.';
 
+    private const string ATTRIBUTE_CODE_ADVICE = 'Open each attribute in the attribute page of its entity type in the '
+        . 'admin, for example Catalog > Attributes > Manage Attributes, enter a code and save. If the entity type has '
+        . 'no attribute page, set eav_attribute.attribute_code in the database or delete the row.';
+
     /** Blowfish, the cipher module-mcrypt-compat defaults to, takes no longer key. */
     private const int MCRYPT_MAX_KEY_LENGTH = 56;
 
@@ -253,6 +257,32 @@ class HealthCheck extends BaseMahoCommand
     public static function findStaleRegistrations(): array
     {
         return \MahoCLI\Helper\StaleRegistrationScanner::scan();
+    }
+
+    /**
+     * EAV attributes with no attribute code. Mage_Eav_Model_Config ignores them.
+     *
+     * @return list<array{id: int, entity_type: string, label: string}>
+     */
+    public static function findAttributesWithoutCode(): array
+    {
+        $resource = Mage::getSingleton('core/resource');
+        $adapter = $resource->getConnection('core_read');
+        $select = $adapter->select()
+            ->from(['a' => $resource->getTableName('eav/attribute')], ['attribute_id', 'frontend_label'])
+            ->join(['t' => $resource->getTableName('eav/entity_type')], 't.entity_type_id = a.entity_type_id', ['entity_type_code'])
+            ->where("a.attribute_code IS NULL OR a.attribute_code = ''")
+            ->order('a.attribute_id');
+
+        $attributes = [];
+        foreach ($adapter->fetchAll($select) as $row) {
+            $attributes[] = [
+                'id' => (int) $row['attribute_id'],
+                'entity_type' => (string) $row['entity_type_code'],
+                'label' => (string) $row['frontend_label'],
+            ];
+        }
+        return $attributes;
     }
 
     /**
@@ -1187,6 +1217,23 @@ class HealthCheck extends BaseMahoCommand
     }
 
     /**
+     * @param list<array{id: int, entity_type: string, label: string}> $attributes
+     */
+    private static function formatAttributesWithoutCodeSummary(array $attributes): string
+    {
+        $names = [];
+        foreach ($attributes as $attribute) {
+            $names[] = sprintf('%s attribute %d "%s"', $attribute['entity_type'], $attribute['id'], $attribute['label']);
+        }
+
+        return sprintf(
+            '%d EAV attribute(s) have no attribute code, so Maho ignores them: %s. ' . self::ATTRIBUTE_CODE_ADVICE,
+            count($attributes),
+            implode(', ', $names),
+        );
+    }
+
+    /**
      * @return array<int, array{check: string, severity: string, details: string}>
      */
     public static function getCheckResults(): array
@@ -1420,6 +1467,21 @@ class HealthCheck extends BaseMahoCommand
                 'check' => 'Compiled Attribute Registry',
                 'severity' => 'error',
                 'details' => 'Unable to check the compiled attribute registry.',
+            ];
+        }
+
+        try {
+            $attributesWithoutCode = self::findAttributesWithoutCode();
+            $checks[] = [
+                'check' => 'EAV Attribute Codes',
+                'severity' => $attributesWithoutCode === [] ? 'ok' : 'error',
+                'details' => $attributesWithoutCode === [] ? '' : self::formatAttributesWithoutCodeSummary($attributesWithoutCode),
+            ];
+        } catch (\Throwable) {
+            $checks[] = [
+                'check' => 'EAV Attribute Codes',
+                'severity' => 'error',
+                'details' => 'Unable to check the EAV attribute codes.',
             ];
         }
 
@@ -2180,6 +2242,9 @@ class HealthCheck extends BaseMahoCommand
         $this->checkUnclaimedConfigSections($output);
         $this->checkUnclaimedTables($output);
         $this->checkStaleRegistrations($output);
+        if ($this->checkAttributeCodes($output)) {
+            $hasErrors = true;
+        }
 
         $this->checkZeroDates($output, $checkZeroDates);
         $this->checkTableEngines($output);
@@ -2851,5 +2916,31 @@ class HealthCheck extends BaseMahoCommand
         }
         $output->writeln('The compiled registry is out of date. Run: composer dump-autoload');
         $output->writeln('');
+    }
+
+    /**
+     * Return true when an attribute has no code.
+     */
+    private function checkAttributeCodes(OutputInterface $output): bool
+    {
+        $output->write('Checking EAV attribute codes... ');
+
+        $attributes = self::findAttributesWithoutCode();
+        if ($attributes === []) {
+            $output->writeln('<info>OK</info>');
+            return false;
+        }
+
+        $output->writeln('');
+        $output->writeln(sprintf(
+            '<error>Error: %d EAV attribute(s) have no attribute code, so Maho ignores them:</error>',
+            count($attributes),
+        ));
+        foreach ($attributes as $attribute) {
+            $output->writeln(sprintf('- %s attribute %d "%s"', $attribute['entity_type'], $attribute['id'], $attribute['label']));
+        }
+        $output->writeln(self::ATTRIBUTE_CODE_ADVICE);
+        $output->writeln('');
+        return true;
     }
 }

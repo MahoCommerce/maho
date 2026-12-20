@@ -224,7 +224,15 @@ class Mage_Eav_Model_Config
 
         foreach ($entityAttributes as $entityAttributeData) {
             $attributeId = $entityAttributeData['attribute_id'];
-            $attributeCode = $entityAttributeData['attribute_code'];
+            $attributeCode = (string) $entityAttributeData['attribute_code'];
+            if ($attributeCode === '') {
+                Mage::log(sprintf(
+                    'EAV attribute %s of entity type %s has no attribute code. Maho ignores it. Run "./maho health-check" for the fix.',
+                    $attributeId,
+                    $entityType->getEntityTypeCode(),
+                ), Mage::LOG_WARNING);
+                continue;
+            }
 
             // workaround for newAttributeCollection()->getData() returning all columns as string
             foreach (self::NUMERIC_ATTRIBUTE_COLUMNS as $key) {
@@ -279,7 +287,10 @@ class Mage_Eav_Model_Config
         foreach ($cacheData['_entityTypeAttributes'] as $entityTypeId => $entityTypeAttributes) {
             foreach ($entityTypeAttributes as $attributeData) {
                 $attributeId = $attributeData['attribute_id'];
-                $attributeCode = $attributeData['attribute_code'];
+                $attributeCode = (string) ($attributeData['attribute_code'] ?? '');
+                if ($attributeCode === '') {
+                    continue;
+                }
                 $this->_entityTypeAttributes[$storeId][$entityTypeId][$attributeId] = $attributeData;
                 $this->_entityTypeAttributeIdByCode[$storeId][$entityTypeId][$attributeCode] = $attributeId;
             }
@@ -529,7 +540,7 @@ class Mage_Eav_Model_Config
                 $attribute = $this->getAttribute($entityType, $attributeId, $storeId);
                 // need to verify attribute actually exists to avoid problems
                 // with deleted attributes that left behind some remnants
-                if ($attribute) {
+                if ($attribute && (string) $attribute->getAttributeCode() !== '') {
                     $attributeCodes[] = $attribute->getAttributeCode();
                 }
             }
