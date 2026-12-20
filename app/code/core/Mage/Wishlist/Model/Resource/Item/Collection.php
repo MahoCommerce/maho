@@ -21,7 +21,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Collection wishlist instance
      */
-    protected Mage_Wishlist_Model_Wishlist $wishlist;
+    protected ?Mage_Wishlist_Model_Wishlist $wishlist = null;
 
     /**
      * Product Visibility Filter to product collection flag
@@ -158,8 +158,11 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
         }
         $this->_productIds = array_merge($this->_productIds, $productIds);
 
-        $productCollection = Mage::getModel('catalog/product')->getCollection()
-            ->setStoreId($this->getStoreId())
+        $productCollection = Mage::getModel('catalog/product')->getCollection();
+        if ($this->getStoreId() !== null) {
+            $productCollection->setStoreId($this->getStoreId());
+        }
+        $productCollection
             ->addIdFilter($this->_productIds)
             ->addAttributeToSelect(Mage::getSingleton('wishlist/config')->getProductAttributes())
             ->addOptionsToResult()
@@ -205,11 +208,11 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     }
 
     /**
-     * Retrieve Store ID (from wishlist)
+     * Return the store of the wishlist, or null when the collection has no wishlist.
      */
-    public function getStoreId(): int
+    public function getStoreId(): ?int
     {
-        return (int) $this->wishlist->getStoreId();
+        return $this->wishlist?->getStoreId();
     }
 
     /**
