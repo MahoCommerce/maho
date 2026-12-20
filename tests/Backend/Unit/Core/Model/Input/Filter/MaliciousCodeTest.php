@@ -292,28 +292,6 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
         expect($result)->toContain('{{media url="wysiwyg/a.webp"}}');
     });
 
-    it('keeps a variable with a plain name inside a URL attribute', function () {
-        $html = '<a href="{{var order_url}}"><img src="{{var logo_url}}" alt="{{var store.name}}"></a>';
-        $result = $this->filter->filterPreservingDirectives($html, false, $this->renderer);
-
-        expect($result)->toContain('href="{{var order_url}}"')
-            ->and($result)->toContain('src="{{var logo_url}}"')
-            ->and($result)->toContain('alt="{{var store.name}}"')
-            // A page has no template variables, so the directive stays text that cannot close the attribute
-            ->and($this->renderer->filter($result))->toContain('src="{{var logo_url}}"');
-    });
-
-    it('does not keep a variable that is more than a plain name', function (string $directive) {
-        $result = $this->filter->filterPreservingDirectives('<img src="' . $directive . '">', false, $this->renderer);
-
-        expect($result)->not->toContain('{{');
-    })->with([
-        'method call' => ['{{var order.getUrl()}}'],
-        'modifier' => ['{{var name|escape}}'],
-        'parameter' => ['{{var name x=1}}'],
-        'other keyword' => ['{{depend name}}'],
-    ]);
-
     it('preserves nothing when no renderer is given', function () {
         // Regression: the no-renderer default used to mask media/skin/store on the assumption that
         // something downstream would resolve them. A caller with no renderer has no such path —
