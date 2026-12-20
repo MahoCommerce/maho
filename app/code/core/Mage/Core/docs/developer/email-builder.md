@@ -45,11 +45,12 @@ the `footerText` color and on the `footerBackground` of the theme. A template th
 with `{{template config_path=...}}` or `{{include template=...}}` renders without the frame:
 `getProcessedInclude()` of the email template and of the newsletter template gives its content only.
 
-The save sanitizer of a CMS block keeps a directive inside an attribute only when the CMS filter has that
-directive, and `{{var}}` is not one of them. So the default header prints the logo with `{{var logo_html}}`,
-which `getLogoHtml()` builds from `logo_url`, `logo_alt`, `logo_width` and `logo_height`, and the links of the
-default footers use `{{config path="..."}}` and `{{store url="..."}}`. A block that starts from a copy of a
-default file keeps its links.
+The save sanitizer of a CMS block keeps a directive inside an attribute when the CMS filter has that directive,
+such as `{{config path="..."}}` and `{{store url="..."}}`. It also keeps `{{var name}}` when the name has only
+letters, digits, underscores and dots, so a block can hold `href="{{var order_url}}"`. It does not keep a
+variable with a method call or a modifier inside a URL attribute. The default header prints the logo with
+`{{var logo_html}}`, which `getLogoHtml()` builds from `logo_url`, `logo_alt`, `logo_width` and `logo_height`.
+A block that starts from a copy of a default file keeps its links.
 
 The config paths `design/email/header` and `design/email/footer` apply only to HTML templates, which include
 them with `{{template config_path="..."}}`, because their templates open and close the whole document. The

@@ -123,8 +123,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     }
 
     /**
-     * The email logo as a link to the store. The header of the email builder prints it with {{var logo_html}}, because
-     * the save sanitizer of a CMS block does not keep a {{var}} directive inside an attribute.
+     * The email logo as a link to the store, with the size from the config. The header of the email builder prints it
+     * with {{var logo_html}}.
      */
     protected function getLogoHtml(Mage_Core_Model_Store $store, string $url, string $alt, int $width, int $height): string
     {

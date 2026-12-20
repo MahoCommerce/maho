@@ -66,6 +66,16 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
     private const string EVENT_HANDLER_NAME = '/^on[a-z]+$/i';
 
     /**
+     * Matches {{var name}} with a plain name: letters, digits, underscores and dots. No method call, no modifier.
+     *
+     * filterPreservingDirectives() keeps it, so that the content of an email, such as the header block of the email
+     * builder, can hold href="{{var url}}". Without that, the filter writes the space as %20 in a URL attribute.
+     * A page with no template variables prints the directive as written. That is safe only because this text
+     * has no quote, no < and no >. Do not widen the pattern.
+     */
+    private const string VARIABLE_PATTERN = '/\{\{var\s+[a-z_][a-z0-9_]*(?:\.[a-z_][a-z0-9_]*)*\s*\}\}/i';
+
+    /**
      * Matches a template directive ({{media url="..."}}, {{widget ...}}, {{store ...}}, …) so it
      * can be masked while the malicious-code filter runs — see filterPreservingDirectives().
      *
@@ -186,7 +196,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * Only a directive $renderer can resolve is masked (see getDirectivePattern()); anything else
      * in braces stays in the filter's hands. The masked text is restored without sanitization, so
      * the invariant that keeps this safe is that a masked directive always resolves at render time
-     * and never reaches the browser as written.
+     * and never reaches the browser as written. The one exception is {{var name}}, see VARIABLE_PATTERN.
      * Each { of the author text is stored as &#123;, so a stray {{ cannot join a directive at
      * render, also when the API puts a CMS block into a page. The page shows the same text.
      *
@@ -213,18 +223,26 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
             // The nonce keeps author text that happens to spell a token from being rewritten
             // into a directive at restore time.
             $prefix = 'MAHODIRECTIVE' . bin2hex(random_bytes(8)) . 'X';
+            $mask = static function (string $directive) use (&$directives, $prefix): string {
+                $token = $prefix . count($directives) . 'X';
+                $directives[$token] = $directive;
+                return $token;
+            };
             $masked = (string) preg_replace_callback(
                 self::getDirectivePattern($renderer),
-                function (array $match) use (&$directives, $prefix): string {
+                static function (array $match) use ($mask): string {
                     $tokenizer = new \Maho\Filter\Template\Tokenizer\Parameter();
                     $tokenizer->setString($match[1]);
                     if (preg_grep(self::EVENT_HANDLER_NAME, array_keys($tokenizer->tokenize())) !== []) {
                         return $match[0];
                     }
-                    $token = $prefix . count($directives) . 'X';
-                    $directives[$token] = $match[0];
-                    return $token;
+                    return $mask($match[0]);
                 },
+                $masked,
+            );
+            $masked = (string) preg_replace_callback(
+                self::VARIABLE_PATTERN,
+                static fn(array $match): string => $mask($match[0]),
                 $masked,
             );
         }
