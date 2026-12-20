@@ -127,7 +127,10 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
         ]);
 
         if ($attributeObject->getId()) {
-            $form->getElement('attribute_code')->setDisabled(true);
+            // An attribute without a code is broken data: the form lets the admin give it one.
+            if ((string) $attributeObject->getAttributeCode() !== '') {
+                $form->getElement('attribute_code')->setDisabled(true);
+            }
             $form->getElement('frontend_input')->setDisabled(true);
             if (!$attributeObject->getIsUserDefined()) {
                 $form->getElement('is_unique')->setDisabled(true);
@@ -160,8 +163,9 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
             $form = $this->getForm();
             $disableAttributeFields = Mage::helper('eav')
                 ->getAttributeLockedFields($attributeObject->getEntityType()->getEntityTypeCode());
-            if (isset($disableAttributeFields[$attributeObject->getAttributeCode()])) {
-                foreach ($disableAttributeFields[$attributeObject->getAttributeCode()] as $field) {
+            $attributeCode = (string) $attributeObject->getAttributeCode();
+            if (isset($disableAttributeFields[$attributeCode])) {
+                foreach ($disableAttributeFields[$attributeCode] as $field) {
                     if ($elm = $form->getElement($field)) {
                         $elm->setDisabled(true);
                         $elm->setReadonly(true);

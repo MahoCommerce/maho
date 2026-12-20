@@ -149,8 +149,8 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     }
 
     /**
-     * The column limits the length of the code. A new code, and a code that changed since the load, must match
-     * ATTRIBUTE_CODE_IDENTIFIER_PATTERN. Mage_Eav_Service_Attribute checks the rules of the admin form and of the
+     * The column limits the length of the code. A new attribute needs a code. A new code, and a code that changed
+     * since the load, must match ATTRIBUTE_CODE_IDENTIFIER_PATTERN. Mage_Eav_Service_Attribute checks the rules of the admin form and of the
      * API with getValidationErrors(), so a setup script can save a code that the form refuses.
      *
      * @throws Mage_Eav_Exception
@@ -159,8 +159,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     protected function _beforeSave(): static
     {
         $code = $this->_data['attribute_code'] ?? null;
-        if ($code !== null && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_IDENTIFIER_PATTERN, $code))
-            && ($this->isObjectNew() || $code !== $this->getStoredAttributeCode())
+        $isCodeSet = $code !== null || $this->isObjectNew() || array_key_exists('attribute_code', $this->_data);
+        if ($isCodeSet && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_IDENTIFIER_PATTERN, $code))
+            && ($this->isObjectNew() || (string) $code !== (string) $this->getStoredAttributeCode())
         ) {
             throw Mage::exception('Mage_Eav', Mage::helper('eav')->__('The attribute code can contain only letters (a-z, A-Z), digits (0-9) and underscores (_). The first character must be a letter.'));
         }

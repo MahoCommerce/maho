@@ -84,6 +84,7 @@ remove it for good and rerun the check.
 | Orphaned role resources | Admin and API role rules that point to ACL resources that no longer exist | The CLI offers to delete them |
 | Legacy zero dates | `0000-00-00` values and column defaults that fail under strict `SQL_MODE`. Only with `--check-zero-dates` | See [the database layer](../developer/database-layer.md#upgrading-legacy-stores-zero-dates-and-the-escape-hatch) |
 | Table storage engines <span class="version-badge">v26.9+</span> | MySQL tables that are not InnoDB. Writing them inside a transaction fails on MySQL 8.4+, where `enforce_gtid_consistency` defaults to on | `./maho migrate` converts them |
+| EAV attribute codes | Attributes with no attribute code, for example after a direct database write or an import. The store ignores them | Open the attribute in the admin, enter a code and save. Without an admin page, set `eav_attribute.attribute_code` in the database or delete the row |
 | Table optimization <span class="version-badge">v26.9+</span> | Tables that hold enough reclaimable free space to be worth a rebuild | `./maho db:optimize`, see below |
 
 ### Cleanup prompts

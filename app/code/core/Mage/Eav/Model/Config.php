@@ -224,8 +224,13 @@ class Mage_Eav_Model_Config
 
         foreach ($entityAttributes as $entityAttributeData) {
             $attributeId = $entityAttributeData['attribute_id'];
-            $attributeCode = (string) ($entityAttributeData['attribute_code'] ?? '');
+            $attributeCode = (string) $entityAttributeData['attribute_code'];
             if ($attributeCode === '') {
+                Mage::log(sprintf(
+                    'EAV attribute %s of entity type %s has no attribute code. Maho ignores it. Run "./maho health-check" for the fix.',
+                    $attributeId,
+                    $entityType->getEntityTypeCode(),
+                ), Mage::LOG_WARNING);
                 continue;
             }
 
@@ -278,13 +283,8 @@ class Mage_Eav_Model_Config
             $this->_entityTypeByCode[$entityType->getEntityTypeCode()] = $entityType;
         }
 
-        $this->_entityTypeAttributes ??= [];
         $this->_entityTypeAttributes[$storeId] = [];
-        $this->_entityTypeAttributeIdByCode ??= [];
-        $this->_entityTypeAttributeIdByCode[$storeId] = [];
         foreach ($cacheData['_entityTypeAttributes'] as $entityTypeId => $entityTypeAttributes) {
-            $this->_entityTypeAttributes[$storeId][$entityTypeId] = [];
-            $this->_entityTypeAttributeIdByCode[$storeId][$entityTypeId] = [];
             foreach ($entityTypeAttributes as $attributeData) {
                 $attributeId = $attributeData['attribute_id'];
                 $attributeCode = (string) ($attributeData['attribute_code'] ?? '');
@@ -540,7 +540,7 @@ class Mage_Eav_Model_Config
                 $attribute = $this->getAttribute($entityType, $attributeId, $storeId);
                 // need to verify attribute actually exists to avoid problems
                 // with deleted attributes that left behind some remnants
-                if ($attribute) {
+                if ($attribute && (string) $attribute->getAttributeCode() !== '') {
                     $attributeCodes[] = $attribute->getAttributeCode();
                 }
             }
