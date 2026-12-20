@@ -173,9 +173,6 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
         return $this->getUrl($this->_gridNavigationRoute, [$this->_objectId => $entityId]);
     }
 
-    /**
-     * Add the form block of $_blockGroup, $_controller and $_mode, unless a subclass already set a form child.
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
