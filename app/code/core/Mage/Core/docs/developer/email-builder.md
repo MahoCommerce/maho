@@ -43,7 +43,8 @@ store, in this order:
 The three default templates are in `global/template/email` of the config, so **Load default template** of the
 template page lists them. A template that starts from one of them keeps its code in `orig_template_code`.
 `getOwnBuilderPart()` reads that code: the preview of such a template shows the part in its place in the frame,
-around a sample content.
+around a sample content. The source model `adminhtml/system_config_source_email_template` lists such a template
+only in the config field of its part, and leaves it out of every other email template field.
 
 An empty block gives an empty row, and the renderer leaves an empty row out. The footer renders in 13px text, in
 the `footerText` color and on the `footerBackground` of the theme. A template that another template includes

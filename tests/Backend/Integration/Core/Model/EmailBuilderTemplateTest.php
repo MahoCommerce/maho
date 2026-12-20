@@ -148,6 +148,30 @@ describe('A builder email template', function () {
         'newsletter footer' => [Mage_Core_Model_Email_Template_Abstract::BUILDER_NEWSLETTER_FOOTER, 'The content of the email shows here.', 'Draft Part'],
     ]);
 
+    test('lists a template of a frame part only in the config field of that part', function () {
+        $template = Mage::getModel('core/email_template')
+            ->setTemplateCode('Pest email footer')
+            ->setTemplateSubject('Footer')
+            ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
+            ->setTemplateText('<p>Footer</p>')
+            ->setOrigTemplateCode('design_email_builder_footer')
+            ->save();
+        Mage::unregister('config_system_email_template');
+        $values = fn(string $path): array => array_map(strval(...), array_column(
+            Mage::getModel('adminhtml/system_config_source_email_template')->setPath($path)->toOptionArray(),
+            'value',
+        ));
+
+        try {
+            expect($values('design/email/builder_footer'))->toContain((string) $template->getId())
+                ->and($values('design/email/builder_header'))->not->toContain((string) $template->getId())
+                ->and($values('sales_email/order/template'))->not->toContain((string) $template->getId());
+        } finally {
+            Mage::unregister('config_system_email_template');
+            $template->delete();
+        }
+    });
+
     test('takes the type of a default template from the type header of its file', function () {
         $template = Mage::getModel('core/email_template')->loadDefault('sales_email_order_template', 'en_US');
 

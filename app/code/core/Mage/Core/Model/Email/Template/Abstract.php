@@ -29,6 +29,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     public const string BUILDER_FOOTER = 'footer';
     public const string BUILDER_NEWSLETTER_FOOTER = 'newsletter_footer';
 
+    public const array BUILDER_PARTS = [self::BUILDER_HEADER, self::BUILDER_FOOTER, self::BUILDER_NEWSLETTER_FOOTER];
+
     /** @var array<string, string> the CSS of the files that each config path lists, by config path */
     protected array $_cssFileCache = [];
 
@@ -316,7 +318,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     protected function getOwnBuilderPart(): ?string
     {
         $code = (string) $this->getData('orig_template_code');
-        foreach ([self::BUILDER_HEADER, self::BUILDER_FOOTER, self::BUILDER_NEWSLETTER_FOOTER] as $part) {
+        foreach (self::BUILDER_PARTS as $part) {
             if ($code === sprintf(self::BUILDER_PART_TEMPLATE_CODE, $part)) {
                 return $part;
             }

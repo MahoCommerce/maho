@@ -127,6 +127,8 @@ To use your own header or footer, do these steps:
 - To give a store view its own header or footer, change the scope to that store view, and select another template.
 - To remove the header or the footer, use a template that has only an empty paragraph.
 - If you delete the template, the email shows the default.
+- Each of the three fields lists only the templates that start from its default. A header or footer template does
+  not show in the template field of another email, such as **New Order Confirmation Template**.
 - The footer shows its text smaller, in the footer colors of the theme.
 - A newsletter footer of your own needs a link to unsubscribe. Set the URL of the link to
   `{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}`.
