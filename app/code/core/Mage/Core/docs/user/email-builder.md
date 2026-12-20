@@ -129,6 +129,7 @@ To use your own header or footer, do these steps:
 - If you delete the template, the email shows the default.
 - Each of the three fields lists only the templates that start from its default. A header or footer template does
   not show in the template field of another email, such as **New Order Confirmation Template**.
+- Maho does not send a header or footer template as an email of its own.
 - The footer shows its text smaller, in the footer colors of the theme.
 - A newsletter footer of your own needs a link to unsubscribe. Set the URL of the link to
   `{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}`.
