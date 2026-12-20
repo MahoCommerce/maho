@@ -69,7 +69,7 @@
         "nelmio/cors-bundle": "^2.6",
         "symfony/framework-bundle": "^8.1",
         "symfony/security-bundle": "^8.1",
-        "webonyx/graphql-php": "^15.31",
+        "webonyx/graphql-php": "^15.54",
         "lcobucci/jwt": "^5.7",
         "symfony/html-sanitizer": "^8.1",
         "symfony/object-mapper": "^8.1",
@@ -147,7 +147,7 @@
         "colinmollenhour/cache-backend-redis": "*",
         "colinmollenhour/magento-redis-session": "*"
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "beta",
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
