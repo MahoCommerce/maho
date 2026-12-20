@@ -61,6 +61,15 @@ it('assigns the product to an item that has no options', function (): void {
         ->and((int) $item->getProduct()->getId())->toBe($this->productIds[0]);
 });
 
+it('assigns the product to an item that is loaded by customer, with no wishlist', function (): void {
+    $item = Mage::getModel('wishlist/item')->getCollection()
+        ->addCustomerIdFilter((int) $this->customer->getId())
+        ->getItemById($this->plainItem->getId());
+
+    expect($item->isDeleted())->toBeFalse()
+        ->and((int) $item->getProduct()->getId())->toBe($this->productIds[0]);
+});
+
 it('keeps an item that has no options when another product is added to the wishlist', function (): void {
     $wishlist = Mage::getModel('wishlist/wishlist')->load($this->wishlist->getId());
     $wishlist->addNewItem($this->productIds[1]);
