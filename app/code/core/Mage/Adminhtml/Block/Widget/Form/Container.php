@@ -174,17 +174,12 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
     }
 
     /**
-     * Add the form block of $_blockGroup, $_controller and $_mode. Keep a form child that a subclass or a caller set before.
+     * Add the form block of $_blockGroup, $_controller and $_mode, unless a subclass already set a form child.
      */
     #[\Override]
     protected function _prepareLayout(): static
     {
-        $form = $this->getChild('form');
-        if ($form instanceof Mage_Core_Block_Abstract) {
-            if (!$form->getLayout()) {
-                $form->setLayout($this->getLayout());
-            }
-        } elseif ($this->_blockGroup && $this->_controller && $this->_mode) {
+        if ($this->_blockGroup && $this->_controller && $this->_mode && !$this->getChild('form')) {
             $this->setChild('form', $this->getLayout()->createBlock($this->_blockGroup
                 . '/'
                 . $this->_controller

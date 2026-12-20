@@ -26,17 +26,3 @@ it('keeps the form that a subclass sets before it prepares the layout of the par
     expect($container->getChild('form'))->toBeInstanceOf(Mage_Core_Block_Text::class)
         ->and($container->getFormHtml())->toBe('custom form');
 });
-
-it('gives the layout of the container to a form that a caller set without a layout', function () {
-    $container = new class extends Mage_Adminhtml_Block_Widget_Form_Container {
-        protected string $_controller = 'cms_page';
-    };
-    $form = new Mage_Core_Block_Text();
-    $container->setChild('form', $form);
-
-    $layout = Mage::app()->getLayout();
-    $layout->createBlock($container, 'form_container_test');
-
-    expect($container->getChild('form'))->toBe($form)
-        ->and($form->getLayout())->toBe($layout);
-});
