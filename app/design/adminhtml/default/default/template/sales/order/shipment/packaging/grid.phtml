@@ -49,7 +49,7 @@
                         <td class="a-right nobr last">
                             <input type="hidden" name="price" value="<?= $item->getPrice() ?>">
                             <input type="text" name="qty" value="<?= $item->getQty() * 1 ?>" class="input-text qty<?= $item->getOrderItem()->getIsQtyDecimal() ? ' qty-decimal' : '' ?>">
-                            <button type="button" class="delete icon-btn no-display" onclick="packaging.deleteItem(this);">
+                            <button type="button" class="delete no-display" onclick="packaging.deleteItem(this);">
                                 <span><?= Mage::helper('sales')->__('Delete') ?></span>
                             </button>
                         </td>
