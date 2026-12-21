@@ -12,7 +12,6 @@ declare(strict_types=1);
 class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const string XML_PATH_ENABLED = 'catalog/price_history/enabled';
-    public const string XML_PATH_RULE = 'catalog/price_history/rule';
     public const string XML_PATH_PERIOD_DAYS = 'catalog/price_history/period_days';
     public const string XML_PATH_CUSTOMER_GROUPS = 'catalog/price_history/customer_groups';
     public const string XML_PATH_DISPLAY_MODE = 'catalog/price_history/display_mode';
@@ -21,9 +20,7 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_NOTICE_SHOWS_AMOUNT = 'catalog/price_history/notice_shows_amount';
     public const string XML_PATH_RETENTION_DAYS = 'catalog/price_history/retention_days';
 
-    public const string RULE_EU_OMNIBUS = 'eu_omnibus';
-    public const string RULE_CUSTOM = 'custom';
-    public const int EU_OMNIBUS_PERIOD_DAYS = 30;
+    public const int DEFAULT_PERIOD_DAYS = 30;
 
     public const string DISPLAY_MODE_OVERRIDE = 'override';
     public const string DISPLAY_MODE_REPORT_ONLY = 'report_only';
@@ -76,11 +73,8 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
 
     public function getPeriodDays(int $websiteId): int
     {
-        $website = Mage::app()->getWebsite($websiteId);
-        if ((string) $website->getConfig(self::XML_PATH_RULE) !== self::RULE_CUSTOM) {
-            return self::EU_OMNIBUS_PERIOD_DAYS;
-        }
-        return max(1, (int) $website->getConfig(self::XML_PATH_PERIOD_DAYS));
+        $periodDays = (int) Mage::app()->getWebsite($websiteId)->getConfig(self::XML_PATH_PERIOD_DAYS);
+        return $periodDays > 0 ? $periodDays : self::DEFAULT_PERIOD_DAYS;
     }
 
     /**
@@ -112,7 +106,7 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getRetentionDays(): int
     {
-        $longestPeriod = self::EU_OMNIBUS_PERIOD_DAYS;
+        $longestPeriod = self::DEFAULT_PERIOD_DAYS;
         foreach (Mage::app()->getWebsites() as $website) {
             $longestPeriod = max($longestPeriod, $this->getPeriodDays((int) $website->getId()));
         }

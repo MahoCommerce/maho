@@ -92,7 +92,6 @@ SPDX-License-Identifier: AFL-3.0
         <catalog>
             <price_history>
                 <enabled>0</enabled>
-                <rule>eu_omnibus</rule>
                 <period_days>30</period_days>
                 <customer_groups>0,1</customer_groups>
                 <display_mode>override</display_mode>

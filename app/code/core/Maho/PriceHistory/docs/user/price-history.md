@@ -48,8 +48,7 @@ The history starts when you enable it. Until a product has a full period of hist
 | Setting | Scope | Default | What it does |
 |---|---|---|---|
 | **Enable** | Store view | No | Records the prices of the website of the store view and changes the prices that it shows. |
-| **Rule** | Website | EU Omnibus Directive | **EU Omnibus Directive** uses a period of 30 days. **Custom period** uses **Period (days)**. |
-| **Period (days)** | Website | 30 | The number of days before a reduction in which the store finds the lowest price. |
+| **Period (days)** | Website | 30 | The number of days before a reduction in which the store finds the lowest price. The EU Omnibus Directive requires 30. |
 | **Customer Groups** | Website | NOT LOGGED IN, General | The groups that see public prices. The store records a history for each one. Other groups, such as wholesale, keep the regular crossed-out price. |
 | **Crossed-Out Price** | Store view | Cross out the lowest price of the period | **Record and report only** keeps the prices of the store and only fills the history and the report. |
 | **When the History Is Shorter Than the Period** | Website | Show no crossed-out price | See below. |
@@ -57,7 +56,7 @@ The history starts when you enable it. Until a product has a full period of hist
 | **Show the Amount in the Notice** | Store view | No | Adds the amount: "Lowest price in the last 30 days: €90.00". |
 | **Keep the History (days)** | Global | 365 | The store deletes older rows every night. It always keeps two periods, and the price in effect at the start of the kept history. |
 
-A change of **Rule**, **Period (days)**, **Customer Groups** or **When the History Is Shorter Than the Period** marks the **Reference Prices** index as outdated. Until you reindex it, the store shows no crossed-out price on the websites that the change affects.
+A change of **Period (days)**, **Customer Groups** or **When the History Is Shorter Than the Period** marks the **Reference Prices** index as outdated. Until you reindex it, the store shows no crossed-out price on the websites that the change affects.
 
 ### When the history is shorter than the period
 

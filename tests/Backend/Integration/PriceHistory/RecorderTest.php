@@ -186,14 +186,12 @@ it('rebuilds the reference rows from the history after a change of the period', 
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
     expect(priceHistoryReference($id)->getCoverageComplete())->toBeFalse();
 
-    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_RULE, 'custom');
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS, '7');
     try {
         Mage::getSingleton('pricehistory/indexer_reference')->reindexAll();
         expect(priceHistoryReference($id)->getCoverageComplete())->toBeTrue()
             ->and(priceHistoryReference($id)->getReferencePrice())->toBe(100.0);
     } finally {
-        priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_RULE, null);
         priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS, null);
     }
 });
