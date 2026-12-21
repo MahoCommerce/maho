@@ -55,8 +55,10 @@ class Maho_PriceHistory_Model_Recorder
         $fingerprints = $helper->getSettingsFingerprints();
         $computed = (array) $this->getSettingsFlag()->getFlagData();
         if (array_diff_key($fingerprints, $computed) !== []) {
-            $this->saveComputedFingerprints(array_replace($fingerprints, $computed));
+            $computed = array_replace($fingerprints, $computed);
+            $this->saveComputedFingerprints($computed);
         }
+        $changedIds = [];
 
         foreach ($recorded as $websiteId => $customerGroupIds) {
             if ($customerGroupIds === []) {
@@ -68,6 +70,11 @@ class Maho_PriceHistory_Model_Recorder
                 if ($changed === []) {
                     continue;
                 }
+                if ($computed[$websiteId] !== '' && $computed[$websiteId] !== $fingerprints[$websiteId]) {
+                    // The rows of this website now follow two settings, so only a rebuild makes them valid again
+                    $computed[$websiteId] = '';
+                    $this->saveComputedFingerprints($computed);
+                }
                 $rows = array_map(static fn(array $row): array => $row + ['recorded_at' => $recordedAt], $changed);
                 $resource->beginTransaction();
                 try {
@@ -78,8 +85,25 @@ class Maho_PriceHistory_Model_Recorder
                     $resource->rollBack();
                     throw $e;
                 }
+                $changedIds += array_flip(array_column($changed, 'product_id'));
             }
         }
+        if ($changedIds !== []) {
+            $this->cleanCache($productIds === null ? null : array_keys($changedIds));
+        }
+    }
+
+    /**
+     * Pages, widgets and API responses in the cache still show the previous reference prices.
+     *
+     * @param list<int>|null $productIds null cleans every product
+     */
+    protected function cleanCache(?array $productIds): void
+    {
+        $tags = $productIds === null
+            ? [Mage_Catalog_Model_Product::CACHE_TAG]
+            : array_map(static fn(int $id): string => Mage_Catalog_Model_Product::CACHE_TAG . '_' . $id, $productIds);
+        Mage::app()->cleanCache([...$tags, 'API_PRODUCTS']);
     }
 
     /**
@@ -123,15 +147,26 @@ class Maho_PriceHistory_Model_Recorder
             }
         }
         $this->saveComputedFingerprints(Mage::helper('pricehistory')->getSettingsFingerprints());
+        $this->cleanCache(null);
     }
 
     /**
-     * Ask for a rebuild in Index Management when a setting changed that the reference prices depend on.
+     * Ask for a rebuild in Index Management when a setting changed that the reference prices depend on, or when a
+     * website or a customer group has no recorded price yet.
      */
     #[Maho\Config\Observer('admin_system_config_changed_section_catalog', area: 'adminhtml', id: 'pricehistory_settings_changed')]
     public function checkSettings(): void
     {
-        if ($this->getSettingsFlag()->getFlagData() === Mage::helper('pricehistory')->getSettingsFingerprints()) {
+        $helper = Mage::helper('pricehistory');
+        $websiteIds = $helper->getRecordedWebsiteIds();
+        if ($websiteIds === []) {
+            return;
+        }
+        $isRecorded = fn(int $websiteId): bool => array_diff(
+            $helper->getCustomerGroupIds($websiteId),
+            $this->getHistoryResource()->getReferenceGroupIds($websiteId),
+        ) === [];
+        if ($this->getSettingsFlag()->getFlagData() === $helper->getSettingsFingerprints() && array_all($websiteIds, $isRecorded)) {
             return;
         }
         $process = Mage::getSingleton('index/indexer')->getProcessByCode('price_history');

@@ -46,12 +46,12 @@ class Maho_PriceHistory_Model_Observer
         if (!$block instanceof Mage_Catalog_Block_Product_Price || $block->getIdSuffix()) {
             return;
         }
-        $product = $block->getProduct();
-        if (!$product instanceof Mage_Catalog_Model_Product) {
+        // A tier price, an MSRP and the price template of an older theme do not show the price of the history
+        if (!$block->getData('shows_crossed_out_price')) {
             return;
         }
-        $crossedOutPrice = $product->getCrossedOutPrice();
-        if ($crossedOutPrice === null || $crossedOutPrice <= (float) $product->getFinalPrice()) {
+        $product = $block->getProduct();
+        if (!$product instanceof Mage_Catalog_Model_Product) {
             return;
         }
         $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
@@ -59,16 +59,28 @@ class Maho_PriceHistory_Model_Observer
             return;
         }
 
-        // The tier price block is a price block too, so only a block that printed a crossed-out price gets the notice
         $transport = $observer->getEvent()->getData('transport');
         $html = (string) $transport->getHtml();
-        if (!str_contains($html, 'old-price') || str_contains($html, 'price-history-notice')) {
+        if (str_contains($html, 'price-history-notice')) {
             return;
         }
         $notice = $block->getLayout()->createBlock('pricehistory/notice')
             ->setProduct($product)
             ->setReference($reference);
         $transport->setHtml($html . $notice->toHtml());
+    }
+
+    #[Maho\Config\Observer('rss_catalog_special_collection_prepare', area: 'frontend', id: 'pricehistory_rss_special_collection')]
+    public function joinRssReferencePrice(\Maho\Event\Observer $observer): void
+    {
+        $collection = $observer->getEvent()->getData('collection');
+        if ($collection instanceof Mage_Catalog_Model_Resource_Product_Collection) {
+            Mage::getSingleton('pricehistory/applier')->joinReferencePrice(
+                $collection,
+                Mage::app()->getStore((int) $observer->getEvent()->getData('store_id')),
+                (int) $observer->getEvent()->getData('customer_group_id'),
+            );
+        }
     }
 
     /**
@@ -88,12 +100,16 @@ class Maho_PriceHistory_Model_Observer
         }
         // A product whose reduction the store hides is not a special price, so the feed leaves it out
         $product = $observer->getEvent()->getData('product');
-        $referencePrice = $applier->getReference((int) $row['entity_id'], $store, $groupId)?->getReferencePrice();
+        $key = Maho_PriceHistory_Model_Applier::ROW_KEY_REFERENCE_PRICE;
+        $referencePrice = array_key_exists($key, $row)
+            ? ($row[$key] === null ? null : (float) $row[$key])
+            : $applier->getReference((int) $row['entity_id'], $store, $groupId)?->getReferencePrice();
         if ($referencePrice === null) {
             $product->setData('allowed_in_rss', false);
             return;
         }
         $product->setData('crossed_out_price', $referencePrice);
+        $product->setData('crossed_out_price_period_days', Mage::helper('pricehistory')->getPeriodDays((int) $store->getWebsiteId()));
     }
 
     /**
@@ -133,7 +149,8 @@ class Maho_PriceHistory_Model_Observer
         }
 
         $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
-        $reference = $reference instanceof Maho_PriceHistory_Model_Reference ? $reference : null;
+        // A row of the previous price says nothing about the current price
+        $reference = $reference instanceof Maho_PriceHistory_Model_Reference && $product->isCrossedOutPriceCurrent() ? $reference : null;
         $referencePrice = $reference?->getReferencePrice();
         $announced = $referencePrice !== null && $dto->finalPrice !== null && $dto->finalPrice < $referencePrice;
         $dto->referencePrice = $announced ? $referencePrice : null;

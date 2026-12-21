@@ -94,10 +94,13 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
         }
 
         $final = $this->displayPrice($product, (float) $product->getFinalPrice());
-        $regular = $this->displayPrice($product, (float) $product->getPrice());
+        $crossedOut = $this->displayPrice($product, (float) ($product->getCrossedOutPrice() ?? $product->getFinalPrice()));
         $price = $this->formatPrice($final);
-        if ($regular > $final) {
-            $price .= ' (' . $this->__('regular price %s', $this->formatPrice($regular)) . ')';
+        if ($crossedOut > $final) {
+            $periodDays = $product->getCrossedOutPricePeriodDays();
+            $price .= ' (' . ($periodDays === null
+                ? $this->__('regular price %s', $this->formatPrice($crossedOut))
+                : $this->__('lowest price in the %d days before the reduction: %s', $periodDays, $this->formatPrice($crossedOut))) . ')';
         }
 
         return $price;

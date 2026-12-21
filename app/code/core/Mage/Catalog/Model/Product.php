@@ -377,12 +377,50 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
             return $this->getPrice();
         }
         $value = $this->getData('crossed_out_price');
-        return $value === null ? null : (float) $value;
+        return $value === null || !$this->isCrossedOutPriceCurrent() ? null : (float) $value;
+    }
+
+    /**
+     * A dated price starts at midnight, but the price index follows some hours later. Until then, the crossed-out
+     * price belongs to the previous final price, and the store must not show it.
+     */
+    public function isCrossedOutPriceCurrent(): bool
+    {
+        $finalPrice = $this->getCrossedOutFinalPrice();
+        return $finalPrice === null || abs($finalPrice - (float) $this->getFinalPrice()) < 0.005;
     }
 
     public function setCrossedOutPrice(?float $value): static
     {
         return $this->setData('crossed_out_price', $value);
+    }
+
+    /**
+     * The final price that the crossed-out price was computed for
+     */
+    public function getCrossedOutFinalPrice(): ?float
+    {
+        $value = $this->getData('crossed_out_final_price');
+        return $value === null ? null : (float) $value;
+    }
+
+    public function setCrossedOutFinalPrice(?float $value): static
+    {
+        return $this->setData('crossed_out_final_price', $value);
+    }
+
+    /**
+     * The days before the reduction in which the crossed-out price was the lowest price, or null for a regular price
+     */
+    public function getCrossedOutPricePeriodDays(): ?int
+    {
+        $value = $this->getData('crossed_out_price_period_days');
+        return $value === null ? null : (int) $value;
+    }
+
+    public function setCrossedOutPricePeriodDays(?int $value): static
+    {
+        return $this->setData('crossed_out_price_period_days', $value);
     }
 
     public function getPriceAttributeValue(string $code): ?float

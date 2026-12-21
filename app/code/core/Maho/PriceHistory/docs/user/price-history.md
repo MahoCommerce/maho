@@ -1,6 +1,6 @@
 ---
 title: Price history and reduced prices (EU Omnibus Directive)
-description: Record the prices that shoppers see, and cross out the lowest price of the last 30 days next to a reduced price, as the EU Omnibus Directive and ECJ C-330/23 require.
+description: Record the prices that shoppers see, and cross out the lowest price of the 30 days before a reduction, as the EU Omnibus Directive and ECJ C-330/23 require.
 admin_pages: [catalog_pricehistory, catalog_product/edit, system_config/edit]
 ---
 
@@ -26,9 +26,9 @@ With the history on, a product with a special price or a catalog price rule show
 
 Example: a product costs €100 for months. On 1 March its special price is €90. On 10 March the special price goes down to €80. The page crosses out **€90**, not €100, and the badge shows **-11%**.
 
-A note **"Lowest price in the last 30 days."** follows the crossed-out price. You can add the amount to the note.
+A note follows the crossed-out price: **"Lowest price in the 30 days before the reduction: €90.00"**. The note has no amount for a product with options, because an option changes the crossed-out price on the page.
 
-The same price shows on the product page, in the category and search lists, in widgets, in the related products, in the price alert email, in the RSS feed of special prices, in the product page script that updates the price when the shopper selects an option, in the [REST and GraphQL API](#api) and in the [Feed Manager](feed-manager.md) feeds.
+The same price shows on the product page and its Markdown version, in the category and search lists, in widgets, in the related products, in the price alert and stock alert emails, in the RSS feed of special prices, in the product page script that updates the price when the shopper selects an option, in the [REST and GraphQL API](#api) and in the [Feed Manager](feed-manager.md) feeds.
 
 ## Enable the history
 
@@ -38,7 +38,10 @@ The same price shows on the product page, in the category and search lists, in w
 4. Click **Save**.
 5. Go to **System > Index Management** and reindex **Reference Prices**. The store records the current price of every product.
 
-The history starts when you enable it. Until a product has a full period of history, the store shows no crossed-out price for it, unless you change [When the History Is Shorter Than the Period](#when-the-history-is-shorter-than-the-period).
+!!! tip "Fill the history first"
+    With **Enable** on, the store hides almost every reduction until the history covers the period. To prevent this, set **Crossed-Out Price** to **Record and report only** for the first 30 days, then change it to **Cross out the lowest price of the period**. In these 30 days, the store keeps its regular crossed-out prices, and you stay responsible for them.
+
+The history starts when you enable it. A product that is already reduced at that moment shows no crossed-out price until its final price changes, because the store does not know the price before the reduction. For any other product, the store shows no crossed-out price until the product has a full period of history, unless you change [When the History Is Shorter Than the Period](#when-the-history-is-shorter-than-the-period).
 
 !!! tip
     Keep the **Product Prices** index on **Update on Save**. The history records a price when the price index changes. When the index waits for a manual update, the product page can show a price that the history does not have yet. The configuration page shows a warning in that case.
@@ -48,12 +51,12 @@ The history starts when you enable it. Until a product has a full period of hist
 | Setting | Scope | Default | What it does |
 |---|---|---|---|
 | **Enable** | Store view | No | Records the prices of the website of the store view and changes the prices that it shows. |
-| **Period (days)** | Website | 30 | The number of days before a reduction in which the store finds the lowest price. The EU Omnibus Directive requires 30. |
-| **Customer Groups** | Website | NOT LOGGED IN, General | The groups that see public prices. The store records a history for each one. Other groups, such as wholesale, keep the regular crossed-out price. |
+| **Period (days)** | Website | 30 | The number of days before a reduction in which the store finds the lowest price. The EU Omnibus Directive requires at least 30. The configuration page shows a warning for a shorter period. |
+| **Customer Groups** | Website | NOT LOGGED IN, General | Select every group of consumers. The store records a history for each one. A group that you do not select, such as wholesale, keeps the regular crossed-out price, which the directive does not allow for consumers. |
 | **Crossed-Out Price** | Store view | Cross out the lowest price of the period | **Record and report only** keeps the prices of the store and only fills the history and the report. |
 | **When the History Is Shorter Than the Period** | Website | Show no crossed-out price | See below. |
-| **Show the Lowest Price Notice** | Store view | Yes | Shows "Lowest price in the last 30 days." after a crossed-out price. |
-| **Show the Amount in the Notice** | Store view | No | Adds the amount: "Lowest price in the last 30 days: €90.00". |
+| **Show the Lowest Price Notice** | Store view | Yes | Shows "Lowest price in the 30 days before the reduction" after a crossed-out price. |
+| **Show the Amount in the Notice** | Store view | Yes | Adds the amount: "Lowest price in the 30 days before the reduction: €90.00". The Polish authority requires the amount next to the note. |
 | **Keep the History (days)** | Global | 365 | The store deletes older rows every night. It always keeps two periods, and the price in effect at the start of the kept history. |
 
 A change of **Period (days)**, **Customer Groups** or **When the History Is Shorter Than the Period** marks the **Reference Prices** index as outdated. Until you reindex it, the store shows no crossed-out price on the websites that the change affects.
@@ -71,15 +74,17 @@ The directive applies to every announcement of a reduction, not only to the pric
 
 - The **Catalog On Sale Products** widget and the RSS feed of special prices leave out a product whose reduction the store hides.
 - A "Sale" category, a banner such as "Black Friday -30%" and the name of a catalog price rule that shoppers see are also announcements. The store cannot check them. Use the [Reductions](#reductions) report to find each hidden reduction, and remove the product from those places, or remove the reduction.
+- A **coupon code for everyone**, such as "20% off with code XYZ", is also an announcement. The store does not record the price with a coupon, so it cannot check it. Compare the discount with the lowest price of the period yourself. The price with the code can also count as the lowest price for a later reduction.
 
 ## How the store finds the lowest price
 
 - The store records the prices of the **product price index** for each website and each customer group in **Customer Groups**. These prices already include the dates of the special price and the catalog price rules.
 - It adds a row only when a price changes. A product save, a mass update, an import, a catalog price rule and the nightly price reindex all update the index.
-- A special price that starts or ends on a date changes the index at the nightly reindex. The history records the change at that time.
+- A special price that starts or ends on a date changes the index at the nightly reindex. The history records the change at that time. Between midnight and that reindex, the page shows the new price with no crossed-out price.
 - The reduction starts when the store starts to show the current final price below the regular price. A change of the regular price alone does not start a new reduction. The period is the number of days before that time, in UTC. The lowest price is the lowest final price that was in effect at any moment of the period, the price that was in effect when the period started included.
 - When the store stops recording a website or a customer group, and a price changes in that time, the history of that product starts again. The history cannot show a price that the store did not record.
 - A **configurable product** uses the price of the parent. The crossed-out price of an option is the crossed-out price of the parent plus the price of the option. The history does not keep the changes of the option prices.
+- When a website calculates its prices with a **currency rate** (**Catalog Price Scope** set to **Website**), a change of the rate changes the final price. For the history, this is a new price, so a running reduction can disappear. Set the prices of the website by hand to prevent this.
 - A **bundle** and a **grouped product** show no crossed-out price, so their display does not change. Each product of a grouped product shows its own price box with its own history.
 
 ## Reports
@@ -89,7 +94,7 @@ The directive applies to every announcement of a reduction, not only to the pric
 **Catalog > Price History > Reductions** lists each product, website and customer group whose final price is below its regular price. For each row:
 
 - **Lowest Price of the Period** and **Crossed-Out Price**.
-- **Rule Result**: **Allowed, from the lowest price**, **Not allowed: not below the lowest price** or **Not allowed: history shorter than the period**.
+- **Rule Result**: **Allowed, from the lowest price**, **Not allowed: not below the lowest price**, **Not allowed: reduced since the history started** or **Not allowed: history shorter than the period**.
 - With **Record and report only**, **Rule Result** is what the rule allows. The store keeps its own crossed-out price.
 - **Regular Price Above the Lowest Price**: **Yes** when the regular price is above the lowest price. Without the history, the store would cross out a price that the directive does not allow.
 
@@ -97,7 +102,10 @@ Click a row to open the **Price History** tab of the product. Export the list as
 
 ### All prices
 
-**Catalog > Price History > All Prices** lists every recorded row, the audit trail for a regulator. Export it as CSV or Excel XML.
+**Catalog > Price History > All Prices** lists every recorded row. Export it as CSV or Excel XML.
+
+!!! warning "Export the history before you delete"
+    The store deletes the history of a product, a website or a customer group when you delete that product, website or customer group. It also deletes the rows that are older than **Keep the History (days)**. If you need the history as evidence for a regulator, export it first.
 
 ### Product tab
 
@@ -120,7 +128,7 @@ The product resource of the REST and GraphQL API has four fields:
 | `lowestPrice` | The lowest price of the period before the current price. |
 | `lowestPricePeriodDays` | The length of the period, in days. It is absent when the history is off. |
 
-Without the history, `referencePrice` is the regular price when the product has a reduction. A headless storefront must cross out `referencePrice`, never `price`.
+Without the history, `referencePrice` is the regular price when the product has a reduction. The grouped products and the related, up-sell and cross-sell products have `referencePrice` too. A headless storefront must cross out `referencePrice`, never `price`.
 
 Two endpoints are for admins and API tokens with the **Price History** permissions:
 

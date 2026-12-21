@@ -68,6 +68,12 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
             ->addAttributeToSort('name', 'asc')
         ;
 
+        Mage::dispatchEvent('rss_catalog_special_collection_prepare', [
+            'collection' => $specials,
+            'store_id' => $storeId,
+            'customer_group_id' => $customerGroupId,
+        ]);
+
         $newurl = Mage::getUrl('rss/catalog/special/store_id/' . $storeId);
         $title = Mage::helper('rss')->__('%s - Special Products', Mage::app()->getStore()->getFrontendName());
         $lang = Mage::getStoreConfig('general/locale/code');
@@ -132,9 +138,12 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
                             $special = '<br>' . Mage::helper('catalog')->__('Special Expires On: %s', $this->formatDate($result['special_to_date'], Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM));
                         }
                         if ((float) $result['final_price'] < (float) $result['price']) {
+                            $crossedOutPrice = Mage::helper('core')->currency($result['price']);
                             $html .= sprintf(
                                 '<p>%s %s%s</p>',
-                                Mage::helper('catalog')->__('Price: %s', Mage::helper('core')->currency($result['price'])),
+                                $product->getCrossedOutPricePeriodDays() === null
+                                    ? Mage::helper('catalog')->__('Price: %s', $crossedOutPrice)
+                                    : Mage::helper('catalog/product')->getCrossedOutPriceLabel($product) . ' ' . $crossedOutPrice,
                                 Mage::helper('catalog')->__('Special Price: %s', Mage::helper('core')->currency($result['final_price'])),
                                 $special,
                             );
@@ -181,6 +190,7 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         // The price history sets the price that the store crosses out
         if ($product->getData('crossed_out_price') !== null) {
             $row['price'] = $product->getData('crossed_out_price');
+            $row['crossed_out_price_period_days'] = $product->getData('crossed_out_price_period_days');
         }
         if (isset($row['special_to_date']) && $row['final_price'] <= $row['special_price']
             && $row['allowed_price_in_rss']

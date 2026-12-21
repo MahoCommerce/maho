@@ -1342,7 +1342,7 @@
      * Price box
      * ============================================ */
 
-    /* "Lowest price in the last 30 days" under a crossed-out price */
+    /* "Lowest price in the 30 days before the reduction" under a crossed-out price */
     .price-history-notice {
         @apply mt-1 text-xs leading-snug text-base-content/70;
     }

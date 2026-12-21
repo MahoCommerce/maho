@@ -16,6 +16,7 @@ declare(strict_types=1);
 class Maho_PriceHistory_Model_Applier
 {
     public const string DATA_KEY_REFERENCE = 'price_reference';
+    public const string ROW_KEY_REFERENCE_PRICE = 'price_history_reference_price';
 
     /**
      * The types whose price template crosses out a price. A bundle and a grouped product show none.
@@ -53,16 +54,22 @@ class Maho_PriceHistory_Model_Applier
             if (!$helper->isCustomerGroupTracked($websiteId, $groupId)) {
                 foreach ($productsById as $sameProducts) {
                     foreach ($sameProducts as $product) {
-                        $product->unsetData('crossed_out_price')->unsetData(self::DATA_KEY_REFERENCE);
+                        $product->unsetData('crossed_out_price')
+                            ->unsetData('crossed_out_final_price')
+                            ->unsetData('crossed_out_price_period_days')
+                            ->unsetData(self::DATA_KEY_REFERENCE);
                     }
                 }
                 continue;
             }
             $references = $this->loadReferences($websiteId, $groupId, array_keys($productsById));
+            $periodDays = $helper->getPeriodDays($websiteId);
             foreach ($productsById as $productId => $sameProducts) {
                 $reference = $references[$productId] ?? null;
                 foreach ($sameProducts as $product) {
-                    $product->setCrossedOutPrice($reference?->getReferencePrice());
+                    $product->setCrossedOutPrice($reference?->getReferencePrice())
+                        ->setCrossedOutFinalPrice($reference?->getFinalPrice())
+                        ->setCrossedOutPricePeriodDays($periodDays);
                     $product->setData(self::DATA_KEY_REFERENCE, $reference);
                 }
             }
@@ -86,6 +93,26 @@ class Maho_PriceHistory_Model_Applier
     public function getReference(int $productId, Mage_Core_Model_Store $store, int $customerGroupId): ?Maho_PriceHistory_Model_Reference
     {
         return $this->loadReferences((int) $store->getWebsiteId(), $customerGroupId, [$productId])[$productId] ?? null;
+    }
+
+    /**
+     * Read the reference price in the query of the collection, so that a long list needs no query for each row.
+     */
+    public function joinReferencePrice(Mage_Catalog_Model_Resource_Product_Collection $collection, Mage_Core_Model_Store $store, int $customerGroupId): void
+    {
+        $websiteId = (int) $store->getWebsiteId();
+        if (!$this->isApplicable($store, $customerGroupId) || !$this->areReferencesCurrent($websiteId)) {
+            return;
+        }
+        $collection->getSelect()->joinLeft(
+            ['price_history_reference' => $collection->getTable('pricehistory/reference')],
+            implode(' AND ', [
+                'price_history_reference.product_id = e.entity_id',
+                "price_history_reference.website_id = {$websiteId}",
+                "price_history_reference.customer_group_id = {$customerGroupId}",
+            ]),
+            [self::ROW_KEY_REFERENCE_PRICE => 'price_history_reference.reference_price'],
+        );
     }
 
     /**
@@ -117,11 +144,16 @@ class Maho_PriceHistory_Model_Applier
      */
     protected function loadReferences(int $websiteId, int $customerGroupId, array $productIds): array
     {
-        $computed = Mage::getSingleton('pricehistory/recorder')->getComputedFingerprints();
-        $current = Mage::helper('pricehistory')->getSettingsFingerprints()[$websiteId] ?? null;
-        if ($current === null || ($computed[$websiteId] ?? null) !== $current) {
+        if (!$this->areReferencesCurrent($websiteId)) {
             return [];
         }
         return Mage::getResourceSingleton('pricehistory/reference')->loadForProducts($websiteId, $customerGroupId, $productIds);
+    }
+
+    protected function areReferencesCurrent(int $websiteId): bool
+    {
+        $computed = Mage::getSingleton('pricehistory/recorder')->getComputedFingerprints();
+        $current = Mage::helper('pricehistory')->getSettingsFingerprints()[$websiteId] ?? null;
+        return $current !== null && ($computed[$websiteId] ?? null) === $current;
     }
 }

@@ -38,6 +38,7 @@ use Maho\Config\ApiResource;
                 . 'customerGroupId (default 0, NOT LOGGED IN), page and itemsPerPage (default 100, max 500).',
         ),
     ],
+    graphQlOperations: [],
 )]
 class NonCompliantProduct extends \Maho\ApiPlatform\Resource
 {

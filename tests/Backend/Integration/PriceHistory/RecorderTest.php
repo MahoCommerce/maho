@@ -234,6 +234,7 @@ it('gives a product that a store view loads the crossed-out price of the history
     $collection = Mage::getResourceModel('catalog/product_collection')
         ->setStoreId(1)
         ->addIdFilter([(int) $this->product->getId()])
+        ->addPriceData(0, 1)
         ->load();
     expect($collection->getFirstItem()->getCrossedOutPrice())->toBe(100.0);
 });
@@ -438,4 +439,129 @@ it('keeps the rows older than the retention while the period of the current redu
 
     expect(priceHistoryRows($id))->toHaveCount(2)
         ->and(priceHistoryReference($id)->getReferencePrice())->toBe(100.0);
+});
+
+/**
+ * Change the special price with no reindex, as when a dated price starts at midnight.
+ */
+function priceHistorySetLiveSpecialPrice(int $productId, float $price): void
+{
+    $attribute = Mage::getSingleton('eav/config')->getAttribute('catalog_product', 'special_price');
+    Mage::getSingleton('core/resource')->getConnection('core_write')->update(
+        $attribute->getBackendTable(),
+        ['value' => $price],
+        ['entity_id = ?' => $productId, 'attribute_id = ?' => (int) $attribute->getId()],
+    );
+}
+
+it('crosses out no price while the reference belongs to the previous final price', function () {
+    $id = (int) $this->product->getId();
+    priceHistoryAge($id, 40);
+    priceHistorySetPrices($this->product, ['special_price' => 90.0]);
+    expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBe(100.0);
+
+    priceHistorySetLiveSpecialPrice($id, 80.0);
+    expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBeNull();
+
+    Mage::getResourceSingleton('catalog/product_indexer_price')->reindexProductIds([$id]);
+    expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBe(90.0);
+});
+
+it('records the prices of a full reindex, as the nightly job runs it', function () {
+    $id = (int) $this->product->getId();
+    priceHistorySetPrices($this->product, ['special_price' => 90.0]);
+    priceHistorySetLiveSpecialPrice($id, 80.0);
+
+    Mage::getResourceSingleton('catalog/product_indexer_price')->reindexAll();
+
+    $rows = priceHistoryRows($id);
+    expect($rows)->toHaveCount(3)
+        ->and((float) $rows[2]['final_price'])->toBe(80.0);
+});
+
+it('trusts no reference after a price change under a setting that the admin takes back', function () {
+    $id = (int) $this->product->getId();
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known', rebuilt: false);
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    expect(priceHistoryReference($id)->getReferencePrice())->toBe(100.0);
+
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'hide', rebuilt: false);
+    expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBeNull();
+});
+
+it('deletes the history of a product whose price changes while the store records nothing', function () {
+    $id = (int) $this->product->getId();
+    priceHistoryEnable(false);
+    priceHistorySetPrices($this->product, ['special_price' => 50.0]);
+
+    expect(priceHistoryRows($id))->toBe([]);
+});
+
+it('says that a product was already reduced when its history started', function () {
+    $product = createPriceWebsiteProduct('price-history-reduced', 100.0);
+    $id = (int) $product->getId();
+    try {
+        priceHistoryEnable(false);
+        priceHistorySetPrices($product, ['special_price' => 80.0]);
+        priceHistoryEnable(true);
+        Mage::getSingleton('pricehistory/recorder')->record([$id]);
+        priceHistoryAge($id, 400);
+        Mage::getSingleton('pricehistory/recorder')->recalculate(1, [$id]);
+
+        $collection = Mage::getResourceModel('pricehistory/reference_collection')
+            ->addFieldToFilter('main_table.product_id', $id)
+            ->addFieldToFilter('main_table.customer_group_id', 0);
+        $collection->getSelect()->columns(['status' => Maho_PriceHistory_Model_Source_Status::getExpression()]);
+        $row = $collection->getFirstItem();
+        expect($row->getData('status'))->toBe(Maho_PriceHistory_Model_Source_Status::HIDDEN_NO_PRIOR_PRICE)
+            ->and(Maho_PriceHistory_Model_Source_Status::getStatus($row))->toBe(Maho_PriceHistory_Model_Source_Status::HIDDEN_NO_PRIOR_PRICE);
+    } finally {
+        Mage::getModel('catalog/product')->load($id)->delete();
+    }
+});
+
+it('asks for a rebuild when the store records a customer group that has no price yet', function () {
+    $process = static fn(): Mage_Index_Model_Process => Mage::getModel('index/process')->load('price_history', 'indexer_code');
+    $recorder = Mage::getSingleton('pricehistory/recorder');
+    $process()->changeStatus(Mage_Index_Model_Process::STATUS_PENDING);
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_CUSTOMER_GROUPS, '0,1,3');
+
+    priceHistoryEnable(false);
+    $recorder->checkSettings();
+    expect($process()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_PENDING);
+
+    priceHistoryEnable(true);
+    $recorder->checkSettings();
+    expect($process()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
+
+    $process()->changeStatus(Mage_Index_Model_Process::STATUS_PENDING);
+});
+
+it('clears the product cache after a recorded price change and after a rebuild', function () {
+    $id = (int) $this->product->getId();
+    $cache = Mage::app()->getCache();
+    $isKept = static fn(string $key): bool => $cache->load($key) !== false;
+    $recorder = Mage::getSingleton('pricehistory/recorder');
+
+    $cache->save('page', 'price_history_test_product', [Mage_Catalog_Model_Product::CACHE_TAG . '_' . $id]);
+    $recorder->record([$id]);
+    expect($isKept('price_history_test_product'))->toBeTrue();
+
+    priceHistorySetLiveSpecialPrice($id, 70.0);
+    priceHistorySetPrices($this->product, ['special_price' => 70.0]);
+    $cache->save('widget', 'price_history_test_widget', [Mage_Catalog_Model_Product::CACHE_TAG]);
+    $recorder->rebuild();
+    expect($isKept('price_history_test_widget'))->toBeFalse();
+});
+
+it('reads the reference price of the RSS feed in the query of the collection', function () {
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    $id = (int) $this->product->getId();
+    $collection = Mage::getResourceModel('catalog/product_collection')->setStoreId(1)->addIdFilter([$id]);
+
+    Mage::getSingleton('pricehistory/applier')->joinReferencePrice($collection, Mage::app()->getStore(1), 0);
+
+    $row = $collection->getConnection()->fetchRow($collection->getSelect());
+    expect((float) $row[Maho_PriceHistory_Model_Applier::ROW_KEY_REFERENCE_PRICE])->toBe(100.0);
 });

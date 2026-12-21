@@ -131,8 +131,7 @@ it('announces no reduction from the first row alone', function () {
         ->and($result['is_noncompliant'])->toBeFalse();
 });
 
-it('measures the period in UTC, so a change of the clocks moves no edge', function () {
-    // Europe moves its clocks on 29 March 2026. The period still starts exactly 30 x 24 hours earlier.
+it('leaves out a row that ends exactly when the period starts', function () {
     $rows = [
         priceHistoryRow('2026-02-27 00:59:00', 100.0, 70.0),
         priceHistoryRow('2026-02-27 01:00:00', 100.0, 100.0),

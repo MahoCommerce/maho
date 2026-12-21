@@ -54,7 +54,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
  * One child product of a grouped product.
  * - stockQty: the quantity in stock, null when the store hides it from this client
  * - defaultQty: the quantity that the product page shows for the child
- * @phpstan-type GroupedProductRow array{id: int, sku: string, name: string|null, price: float, finalPrice: float, imageUrl: string|null, inStock: bool, stockQty: float|null, defaultQty: float, position: int}
+ * @phpstan-type GroupedProductRow array{id: int, sku: string, name: string|null, price: float, finalPrice: float, referencePrice: float|null, imageUrl: string|null, inStock: bool, stockQty: float|null, defaultQty: float, position: int}
  * One selection of a bundle option.
  * - id: the selection ID
  * - productId: the ID of the product of the selection

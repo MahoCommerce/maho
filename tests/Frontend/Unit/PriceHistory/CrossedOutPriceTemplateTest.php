@@ -93,22 +93,23 @@ it('renders the lowest price notice, with the amount when the store shows it', f
         ->setProduct($product()->setCrossedOutPrice(90.0))
         ->toHtml();
 
-    expect($notice())->toContain('Lowest price in the last 30 days.')
-        ->not->toContain($money(90.0));
+    expect($notice())->toContain('Lowest price in the 30 days before the reduction: ' . $money(90.0));
 
-    $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_NOTICE_SHOWS_AMOUNT, '1');
+    $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_NOTICE_SHOWS_AMOUNT, '0');
     try {
-        expect($notice())->toContain('Lowest price in the last 30 days: ' . $money(90.0));
+        expect($notice())->toContain('Lowest price in the 30 days before the reduction.')
+            ->not->toContain($money(90.0));
     } finally {
-        $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_NOTICE_SHOWS_AMOUNT, '0');
+        $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_NOTICE_SHOWS_AMOUNT, '1');
     }
 });
 
 it('appends the notice after a price box that crosses out the price of the history', function () use ($product) {
     $store = Mage::app()->getStore();
     $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, '1');
-    $append = static function (Mage_Catalog_Model_Product $product, string $idSuffix = '', string $html = '<div class="price-box"><p class="old-price"></p></div>'): string {
-        $block = Mage::app()->getLayout()->createBlock('catalog/product_price')->setProduct($product)->setIdSuffix($idSuffix);
+    $append = static function (Mage_Catalog_Model_Product $product, string $idSuffix = '', string $html = '<p class="old-price"></p>', bool $showsCrossedOutPrice = true): string {
+        $block = Mage::app()->getLayout()->createBlock('catalog/product_price')->setProduct($product)->setIdSuffix($idSuffix)
+            ->setData('shows_crossed_out_price', $showsCrossedOutPrice);
         $transport = new \Maho\DataObject(['html' => $html]);
         $event = new \Maho\Event\Observer();
         $event->setEvent(new \Maho\Event(['block' => $block, 'transport' => $transport]));
@@ -122,9 +123,8 @@ it('appends the notice after a price box that crosses out the price of the histo
     try {
         expect($append($withReference(90.0)))->toContain('price-history-notice')
             ->and($append($withReference(90.0), '_clone'))->not->toContain('price-history-notice')
-            ->and($append($withReference(90.0), '', ''))->not->toContain('price-history-notice')
+            ->and($append($withReference(90.0), showsCrossedOutPrice: false))->not->toContain('price-history-notice')
             ->and(substr_count($append($withReference(90.0), '', '<p class="old-price"></p><p class="price-history-notice"></p>'), 'price-history-notice'))->toBe(1)
-            ->and($append($withReference(null)))->not->toContain('price-history-notice')
             ->and($append($product()))->not->toContain('price-history-notice');
 
         $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_SHOW_NOTICE, '0');
@@ -142,9 +142,51 @@ it('crosses out the price of the history in the price alert and the stock alert 
         return $alert->toHtml();
     };
 
-    expect($render($product()->setCrossedOutPrice(90.0)))->toContain('line-through')
+    expect($render($product()->setCrossedOutPrice(90.0)->setCrossedOutPricePeriodDays(30)))->toContain('line-through')
+        ->toContain('Lowest price in the 30 days before the reduction:')
+        ->not->toContain('Regular Price:')
         ->toContain($money(90.0))
         ->and($render($product()->setCrossedOutPrice(null)))->not->toContain('line-through')
         ->toContain($money(80.0))
         ->not->toContain($money(100.0));
 })->with(['productalert/email_price', 'productalert/email_stock']);
+
+it('shows no reduction when the crossed-out price belongs to another final price', function () use ($product, $render) {
+    $current = $product()->setCrossedOutPrice(90.0)->setCrossedOutFinalPrice(80.0);
+    $outdated = $product()->setCrossedOutPrice(100.0)->setCrossedOutFinalPrice(90.0);
+
+    expect($render($current))->toContain('old-price')
+        ->and($outdated->getCrossedOutPrice())->toBeNull()
+        ->and($render($outdated))->not->toContain('old-price');
+});
+
+it('adds the notice to the price template, but not to an MSRP', function (string $template, bool $hasNotice) use ($product) {
+    Mage::app()->loadAreaPart(Mage_Core_Model_App_Area::AREA_FRONTEND, Mage_Core_Model_App_Area::PART_EVENTS);
+    $store = Mage::app()->getStore();
+    $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, '1');
+    try {
+        $html = Mage::app()->getLayout()->createBlock('catalog/product_price')
+            ->setTemplate($template)
+            ->setProduct($product()->setData('msrp', 150.0)->setCrossedOutPrice(90.0)
+                ->setData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE, Mage::getModel('pricehistory/reference')))
+            ->toHtml();
+        expect($html)->toContain('old-price')
+            ->and(str_contains($html, 'price-history-notice'))->toBe($hasNotice);
+    } finally {
+        $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, '0');
+    }
+})->with([
+    'price' => ['catalog/product/price.phtml', true],
+    'MSRP' => ['catalog/product/price_msrp_noform.phtml', false],
+]);
+
+it('gives the Markdown product page the crossed-out price', function () use ($product, $money) {
+    $price = static fn(Mage_Catalog_Model_Product $product): string => new ReflectionMethod(Maho_ContentNegotiation_Model_Renderer_Product::class, 'price')
+        ->invoke(new Maho_ContentNegotiation_Model_Renderer_Product(), $product);
+
+    expect($price($product()))->toContain('regular price')
+        ->and($price($product()->setCrossedOutPrice(90.0)->setCrossedOutPricePeriodDays(30)))
+        ->toContain('lowest price in the 30 days before the reduction: ')
+        ->not->toContain('regular price')
+        ->and($price($product()->setCrossedOutPrice(null)))->not->toContain('(');
+});

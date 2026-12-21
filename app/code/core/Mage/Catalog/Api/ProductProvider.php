@@ -190,6 +190,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         foreach ($dto->groupedProducts as &$child) {
             $child['price'] = $convertAmount($child['price']);
             $child['finalPrice'] = $convertAmount($child['finalPrice']);
+            $child['referencePrice'] = $convert($child['referencePrice']);
         }
         unset($child);
 
@@ -1034,12 +1035,14 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                     $si = $stockByChild[(int) $child->getId()] ?? null;
                     $img = $child->getImage();
                     $imgUrl = $img && $img !== 'no_selection' ? $mediaConfig->getMediaUrl($img) : null;
+                    $crossedOutPrice = $child->getCrossedOutPrice();
                     $dto->groupedProducts[] = [
                         'id' => (int) $child->getId(),
                         'sku' => $child->getSku(),
                         'name' => $child->getName(),
                         'price' => (float) $child->getPrice(),
                         'finalPrice' => (float) $child->getFinalPrice(),
+                        'referencePrice' => $crossedOutPrice > (float) $child->getFinalPrice() ? $crossedOutPrice : null,
                         'imageUrl' => $imgUrl,
                         'inStock' => $si ? (bool) $si->getIsInStock() : false,
                         'stockQty' => $si ? $this->stockQtyFor($si) : 0.0,
@@ -1318,6 +1321,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             'price'        => $p->price,
             'specialPrice' => $p->specialPrice,
             'finalPrice'   => $p->finalPrice,
+            'referencePrice' => $p->referencePrice,
             'stockStatus'  => $p->stockStatus,
             'imageUrl'     => $p->imageUrl,
             'smallImageUrl' => $p->smallImageUrl,

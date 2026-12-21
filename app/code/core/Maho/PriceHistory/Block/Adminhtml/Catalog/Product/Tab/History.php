@@ -46,6 +46,21 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
         return $this->__('Price History');
     }
 
+    public function getTabUrl(): string
+    {
+        return $this->getUrl('*/catalog_pricehistory/historyProduct', ['id' => $this->getProductId()]);
+    }
+
+    public function getTabClass(): string
+    {
+        return 'ajax';
+    }
+
+    public function getSkipGenerateContent(): bool
+    {
+        return true;
+    }
+
     #[\Override]
     public function canShowTab(): bool
     {
@@ -62,7 +77,11 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
     public function getProductId(): ?int
     {
         $product = Mage::registry('current_product');
-        return $product instanceof Mage_Catalog_Model_Product && $product->getId() ? (int) $product->getId() : null;
+        if ($product instanceof Mage_Catalog_Model_Product) {
+            return $product->getId() ? (int) $product->getId() : null;
+        }
+        // The AJAX request of the tab loads no product
+        return (int) $this->getRequest()->getParam('id') ?: null;
     }
 
     /**
@@ -116,6 +135,7 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
                 $currency->formatTxt((float) $reference->getFinalPrice()),
                 $currency->formatTxt((float) $reference->getLowestPrice()),
             ),
+            $reference->getLowestPrice() === null => $this->__('The rule does not allow this reduction: the product is reduced since the history started, so the store does not know the earlier price. The next change of the final price ends this state.'),
             default => $this->__('The rule does not allow this reduction: the history is shorter than the period.'),
         };
     }

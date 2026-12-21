@@ -25,7 +25,7 @@ SPDX-License-Identifier: AFL-3.0
                         </warnings>
                         <enabled translate="label comment">
                             <label>Enable</label>
-                            <comment>The history starts when you enable it. Products need a full period of history before the store crosses out a price.</comment>
+                            <comment>The history starts when you enable it. Until a product has a full period of history, the store crosses out no price. To fill the history first, set Crossed-Out Price to "Record and report only".</comment>
                             <frontend_type>select</frontend_type>
                             <source_model>adminhtml/system_config_source_yesno</source_model>
                             <sort_order>10</sort_order>
@@ -45,7 +45,7 @@ SPDX-License-Identifier: AFL-3.0
                         </period_days>
                         <customer_groups translate="label comment">
                             <label>Customer Groups</label>
-                            <comment>The groups that see public prices. Other groups, such as wholesale, keep the regular crossed-out price.</comment>
+                            <comment>Select every group of consumers. A group that you do not select, such as wholesale, keeps the regular crossed-out price, which the directive does not allow for consumers.</comment>
                             <frontend_type>multiselect</frontend_type>
                             <source_model>pricehistory/source_customerGroup</source_model>
                             <can_be_empty>1</can_be_empty>
@@ -76,7 +76,7 @@ SPDX-License-Identifier: AFL-3.0
                         </incomplete_history>
                         <show_notice translate="label comment">
                             <label>Show the Lowest Price Notice</label>
-                            <comment>Shows "Lowest price in the last 30 days" under a crossed-out price.</comment>
+                            <comment>Shows "Lowest price in the 30 days before the reduction" under a crossed-out price.</comment>
                             <frontend_type>select</frontend_type>
                             <source_model>adminhtml/system_config_source_yesno</source_model>
                             <sort_order>70</sort_order>

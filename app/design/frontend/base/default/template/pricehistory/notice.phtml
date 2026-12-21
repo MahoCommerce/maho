@@ -13,8 +13,8 @@ $amountHtml = $this->getAmountHtml();
 ?>
 <p class="price-history-notice">
     <?php if ($amountHtml !== null): ?>
-        <?= $this->__('Lowest price in the last %d days: %s', $days, $amountHtml) ?>
+        <?= $this->__('Lowest price in the %d days before the reduction: %s', $days, $amountHtml) ?>
     <?php else: ?>
-        <?= $this->__('Lowest price in the last %d days.', $days) ?>
+        <?= $this->__('Lowest price in the %d days before the reduction.', $days) ?>
     <?php endif ?>
 </p>

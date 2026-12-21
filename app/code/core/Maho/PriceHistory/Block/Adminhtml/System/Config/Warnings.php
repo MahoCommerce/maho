@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 /**
- * Warn when a store in the EU does not record its prices, and when the price index does not update on save.
+ * Warn when a store in the EU does not record its prices, when the period is too short, and when the price index does not update on save.
  */
 class Maho_PriceHistory_Block_Adminhtml_System_Config_Warnings extends Mage_Adminhtml_Block_Abstract implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
@@ -39,7 +39,12 @@ class Maho_PriceHistory_Block_Adminhtml_System_Config_Warnings extends Mage_Admi
 
         $country = (string) $this->getScopeConfig(Mage_Core_Helper_Data::XML_PATH_DEFAULT_COUNTRY);
         if (!$enabled && Mage::helper('core')->isCountryInEU($country, (int) $this->getRequest()->getParam('store'))) {
-            $warnings[] = $helper->__('The default country of this scope is in the EU. The EU Omnibus Directive requires that a reduced price is compared with the lowest price of the last 30 days.');
+            $warnings[] = $helper->__('The default country of this scope is in the EU. The EU Omnibus Directive requires that a reduced price is compared with the lowest price of the 30 days before the reduction.');
+        }
+
+        $periodDays = (int) $this->getScopeConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS);
+        if ($enabled && $periodDays > 0 && $periodDays < Maho_PriceHistory_Helper_Data::DEFAULT_PERIOD_DAYS) {
+            $warnings[] = $helper->__('The period is shorter than 30 days. The EU Omnibus Directive requires at least 30 days. Some countries allow a shorter period, for example for a new product.');
         }
 
         $process = Mage::getSingleton('index/indexer')->getProcessByCode('catalog_product_price');

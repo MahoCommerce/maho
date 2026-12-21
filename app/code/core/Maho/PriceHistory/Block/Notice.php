@@ -10,7 +10,7 @@
 declare(strict_types=1);
 
 /**
- * The "Lowest price in the last 30 days" notice under a crossed-out price.
+ * The "Lowest price in the 30 days before the reduction" notice under a crossed-out price.
  */
 class Maho_PriceHistory_Block_Notice extends Mage_Core_Block_Template
 {

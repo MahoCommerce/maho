@@ -57,6 +57,12 @@ class Maho_PriceHistory_Adminhtml_Catalog_PricehistoryController extends Mage_Ad
         $this->getResponse()->setBody($this->getLayout()->createBlock('pricehistory/adminhtml_history_grid')->toHtml());
     }
 
+    #[Maho\Config\Route('/admin/catalog_pricehistory/historyProduct')]
+    public function historyProductAction(): void
+    {
+        $this->getResponse()->setBody($this->getLayout()->createBlock('pricehistory/adminhtml_catalog_product_tab_history')->toHtml());
+    }
+
     #[Maho\Config\Route('/admin/catalog_pricehistory/historyExportCsv')]
     public function historyExportCsvAction(): void
     {
