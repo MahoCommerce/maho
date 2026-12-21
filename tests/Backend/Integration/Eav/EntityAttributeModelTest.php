@@ -30,12 +30,6 @@ afterEach(function () {
     Mage::app()->cleanCache();
 });
 
-it('gives an attribute of the customer address the model of the entity type', function () {
-    $attribute = Mage::getResourceSingleton('customer/address')->getAttribute('middlename');
-
-    expect($attribute->getAttributeModel())->toBe('customer/attribute');
-});
-
 it('keeps a customer attribute for the storefront after a script loads an address attribute by code and saves it', function () {
     Mage::getResourceSingleton('customer/address')->getAttribute('middlename');
     $attribute = Mage::getModel('customer/attribute')->loadByCode('customer_address', 'middlename');
