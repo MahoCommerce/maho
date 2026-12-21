@@ -712,6 +712,7 @@ class Maho_FeedManager_Model_Mapper
             return false;
         }
 
+        unset($prices['catalog_price']);
         $data = array_replace($data, $prices);
         return true;
     }
@@ -766,7 +767,7 @@ class Maho_FeedManager_Model_Mapper
         }
 
         return (clone $model)->addData([
-            'price' => $prices['regular_price'],
+            'price' => $prices['catalog_price'],
             'final_price' => $prices['final_price'],
             'special_price' => $prices['special_price'],
             'special_from_date' => $prices['special_from_date'],
@@ -794,12 +795,15 @@ class Maho_FeedManager_Model_Mapper
         $priceModel = Mage_Catalog_Model_Product_Type::priceFactory(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
         $finalPrice = (float) $parent->getFinalPrice();
         $crossedOutPrice = $parent->getCrossedOutPrice();
+        $catalogPrice = (float) $parent->getPrice();
         $specialPrice = $parent->getSpecialPrice();
         // Only the final price takes the catalog price rules, as at checkout
         $finalBase = [$finalPrice, $priceModel->getVariantPriceDeltas($attributes, $finalPrice, $parent)];
 
         return $this->_variantPriceBasesCache[$parentId] = [
             'final_price' => $finalBase,
+            // A dynamic rule reads the price of the catalog, which the crossed-out price does not change
+            'catalog_price' => [$catalogPrice, $priceModel->getVariantPriceDeltas($attributes, $catalogPrice)],
             // With no crossed-out price, a variant shows no reduction either
             'regular_price' => $crossedOutPrice === null
                 ? $finalBase

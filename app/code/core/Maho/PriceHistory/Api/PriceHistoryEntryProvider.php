@@ -13,9 +13,12 @@ namespace Maho\PriceHistory\Api;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\Pagination\TraversablePaginator;
 use Maho\ApiPlatform\Provider;
+use Maho\ApiPlatform\Trait\ProductLoaderTrait;
 
 final class PriceHistoryEntryProvider extends Provider
 {
+    use ProductLoaderTrait;
+
     /**
      * @return TraversablePaginator<PriceHistoryEntry>
      */
@@ -23,9 +26,7 @@ final class PriceHistoryEntryProvider extends Provider
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): TraversablePaginator
     {
         $productId = (int) ($uriVariables['productId'] ?? 0);
-        if (!\Mage::getModel('catalog/product')->load($productId)->getId()) {
-            throw new \Mage_Core_Exception_NoSuchEntity(\Mage::helper('pricehistory')->__('The product does not exist.'));
-        }
+        $this->loadProduct($productId);
 
         ['page' => $page, 'pageSize' => $pageSize] = $this->extractPagination($context, 100, 500);
         $filters = $context['filters'] ?? [];

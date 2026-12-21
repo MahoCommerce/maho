@@ -85,8 +85,14 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         // The iterator loads one row at a time, so a large catalog does not fill the memory.
         Mage::getSingleton('core/resource_iterator')->walk(
             $specials->getSelect(),
-            [function (array $args) use (&$results, $rssObj): void {
-                $row = $this->addSpecialXmlCallback(['rssObj' => $rssObj, 'row' => $args['row'], 'idx' => $args['idx']]);
+            [function (array $args) use (&$results, $rssObj, $storeId, $customerGroupId): void {
+                $row = $this->addSpecialXmlCallback([
+                    'rssObj' => $rssObj,
+                    'row' => $args['row'],
+                    'idx' => $args['idx'],
+                    'store_id' => $storeId,
+                    'customer_group_id' => $customerGroupId,
+                ]);
                 if ($row !== null) {
                     $results[] = $row;
                 }
@@ -153,7 +159,7 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
     /**
      * Return the row of a special price product for the feed, or null if an observer excludes the product.
      *
-     * @param array{rssObj: Mage_Rss_Model_Rss, row: array<string, DbValue>, idx: int} $args
+     * @param array{rssObj: Mage_Rss_Model_Rss, row: array<string, DbValue>, idx: int, store_id: int, customer_group_id: int} $args
      * @return array<string, DbValue>|null
      */
     public function addSpecialXmlCallback(array $args): ?array

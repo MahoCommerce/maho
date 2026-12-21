@@ -14,15 +14,10 @@ declare(strict_types=1);
 $installer = $this;
 $installer->startSetup();
 
-$connection = $installer->getConnection();
-$table = $installer->getTable('index/process');
-$exists = (bool) $connection->fetchOne(
-    $connection->select()->from($table, ['process_id'])->where('indexer_code = ?', 'price_history'),
+$installer->getConnection()->update(
+    $installer->getTable('index/process'),
+    ['status' => Mage_Index_Model_Process::STATUS_PENDING],
+    ['indexer_code = ?' => 'price_history'],
 );
-if ($exists) {
-    $connection->update($table, ['status' => Mage_Index_Model_Process::STATUS_PENDING], ['indexer_code = ?' => 'price_history']);
-} else {
-    $connection->insert($table, ['indexer_code' => 'price_history', 'status' => Mage_Index_Model_Process::STATUS_PENDING]);
-}
 
 $installer->endSetup();

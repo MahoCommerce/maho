@@ -104,7 +104,7 @@ Click a row to open the **Price History** tab of the product. Export the list as
 
 The **Price History** tab of the product edit page shows, for each website and customer group:
 
-- What the store shows now, for example "The store crosses out €90.00, the lowest price of the period, next to €80.00."
+- What the store shows now, for example "The rule allows the store to cross out €90.00, the lowest price of the period, next to €80.00."
 - A chart of the last 90 days with the final price, the regular price and the lowest price of the period.
 - The last 100 recorded rows.
 

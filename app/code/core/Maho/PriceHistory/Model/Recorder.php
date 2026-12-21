@@ -22,6 +22,9 @@ class Maho_PriceHistory_Model_Recorder
     public const int CHUNK_SIZE = 500;
     public const string FLAG_SETTINGS = 'price_history_settings';
 
+    /** @var array<int, string>|null */
+    protected ?array $computedFingerprints = null;
+
     /**
      * The price indexer dispatches the event inside its transaction, so the history rolls back with the index.
      */
@@ -49,9 +52,10 @@ class Maho_PriceHistory_Model_Recorder
         if ($recorded === []) {
             return;
         }
-        $flag = $this->getSettingsFlag();
-        if ($flag->getFlagData() === null) {
-            $flag->setFlagData($helper->getSettingsFingerprints())->save();
+        $fingerprints = $helper->getSettingsFingerprints();
+        $computed = $this->getComputedFingerprints();
+        if (array_diff_key($fingerprints, $computed) !== []) {
+            $this->saveComputedFingerprints(array_replace($fingerprints, $computed));
         }
 
         foreach ($recorded as $websiteId => $customerGroupIds) {
@@ -118,7 +122,7 @@ class Maho_PriceHistory_Model_Recorder
                 $this->recalculate($websiteId, $chunk);
             }
         }
-        $this->getSettingsFlag()->setFlagData(Mage::helper('pricehistory')->getSettingsFingerprints())->save();
+        $this->saveComputedFingerprints(Mage::helper('pricehistory')->getSettingsFingerprints());
     }
 
     /**
@@ -139,6 +143,26 @@ class Maho_PriceHistory_Model_Recorder
     public function getSettingsFlag(): Mage_Core_Model_Flag
     {
         return Mage::getModel('core/flag', ['flag_code' => self::FLAG_SETTINGS])->loadSelf();
+    }
+
+    /**
+     * The settings fingerprints of the last computation of the reference rows, keyed by website ID. A page reads the
+     * flag once.
+     *
+     * @return array<int, string>
+     */
+    public function getComputedFingerprints(): array
+    {
+        return $this->computedFingerprints ??= (array) $this->getSettingsFlag()->getFlagData();
+    }
+
+    /**
+     * @param array<int, string> $fingerprints
+     */
+    public function saveComputedFingerprints(array $fingerprints): void
+    {
+        $this->getSettingsFlag()->setFlagData($fingerprints)->save();
+        $this->computedFingerprints = null;
     }
 
     /**

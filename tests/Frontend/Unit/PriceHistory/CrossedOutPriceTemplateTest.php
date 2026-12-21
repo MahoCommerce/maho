@@ -134,3 +134,17 @@ it('appends the notice after a price box that crosses out the price of the histo
         $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_SHOW_NOTICE, '1');
     }
 });
+
+it('crosses out the price of the history in the price alert and the stock alert emails', function (string $block) use ($product, $money) {
+    $render = static function (Mage_Catalog_Model_Product $product) use ($block): string {
+        $alert = Mage::app()->getLayout()->createBlock($block);
+        $alert->addProduct($product->setName('Alert Product'));
+        return $alert->toHtml();
+    };
+
+    expect($render($product()->setCrossedOutPrice(90.0)))->toContain('line-through')
+        ->toContain($money(90.0))
+        ->and($render($product()->setCrossedOutPrice(null)))->not->toContain('line-through')
+        ->toContain($money(80.0))
+        ->not->toContain($money(100.0));
+})->with(['productalert/email_price', 'productalert/email_stock']);

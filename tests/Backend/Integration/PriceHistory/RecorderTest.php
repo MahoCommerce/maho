@@ -20,8 +20,7 @@ function priceHistoryWebsiteConfig(string $path, ?string $value, bool $rebuilt =
     Mage::getConfig()->setNode('websites/' . $website->getCode() . '/' . $path, $value);
     new ReflectionProperty($website, '_configCache')->setValue($website, []);
     if ($rebuilt) {
-        Mage::getSingleton('pricehistory/recorder')->getSettingsFlag()
-            ->setFlagData(Mage::helper('pricehistory')->getSettingsFingerprints())->save();
+        Mage::getSingleton('pricehistory/recorder')->saveComputedFingerprints(Mage::helper('pricehistory')->getSettingsFingerprints());
     }
 }
 
@@ -350,4 +349,96 @@ it('leaves a hidden reduction out of the lists of reduced products', function ()
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
     Mage::getSingleton('pricehistory/recorder')->recalculate(1, [$id]);
     expect($filter(0))->toBe([$id]);
+});
+
+it('deletes the history of a customer group that the store stops recording when its price changes', function () {
+    $id = (int) $this->product->getId();
+    expect(priceHistoryRows($id, 1))->toHaveCount(1);
+
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_CUSTOMER_GROUPS, '0');
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+
+    expect(priceHistoryRows($id, 1))->toBe([])
+        ->and(priceHistoryRows($id, 0))->toHaveCount(2);
+});
+
+it('shows no reduction while the settings changed after the last computation of the reference rows', function () {
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    $id = (int) $this->product->getId();
+    expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBe(100.0);
+
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS, '7', rebuilt: false);
+    try {
+        expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBeNull();
+    } finally {
+        priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS, null);
+    }
+});
+
+it('stores the settings of a website that the recorded settings do not know yet', function () {
+    $recorder = Mage::getSingleton('pricehistory/recorder');
+    $recorder->saveComputedFingerprints([]);
+
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+
+    expect($recorder->getComputedFingerprints())->toBe(Mage::helper('pricehistory')->getSettingsFingerprints());
+});
+
+it('clears the reference price of the product API when the store hides the reduction', function () {
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    $product = priceHistoryStorefrontProduct((int) $this->product->getId(), 0);
+
+    $dto = new \Mage\Catalog\Api\Product();
+    $dto->price = 100.0;
+    $dto->finalPrice = 80.0;
+    $dto->referencePrice = 100.0;
+    $dto->discountPercent = 20;
+    $event = new \Maho\Event\Observer();
+    $event->setEvent(new \Maho\Event(['product' => $product, 'dto' => $dto, 'customer_group_id' => 0]));
+    new Maho_PriceHistory_Model_Observer()->addApiFields($event);
+
+    expect($dto->referencePrice)->toBeNull()
+        ->and($dto->discountPercent)->toBeNull()
+        ->and($dto->lowestPrice)->toBe(100.0);
+});
+
+it('leaves a hidden reduction out of the RSS feed of special prices, and gives the others their crossed-out price', function () {
+    $id = (int) $this->product->getId();
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    $observe = static function (int $customerGroupId) use ($id): \Maho\DataObject {
+        $product = new \Maho\DataObject(['allowed_in_rss' => true]);
+        $event = new \Maho\Event\Observer();
+        $event->setEvent(new \Maho\Event([
+            'row' => ['entity_id' => $id, 'type_id' => Mage_Catalog_Model_Product_Type::TYPE_SIMPLE],
+            'product' => $product,
+            'store_id' => 1,
+            'customer_group_id' => $customerGroupId,
+        ]));
+        new Maho_PriceHistory_Model_Observer()->applyToRssRow($event);
+        return $product;
+    };
+
+    expect($observe(0)->getData('allowed_in_rss'))->toBeFalse();
+
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
+    Mage::getSingleton('pricehistory/recorder')->recalculate(1, [$id]);
+    $product = $observe(0);
+    expect($product->getData('allowed_in_rss'))->toBeTrue()
+        ->and($product->getData('crossed_out_price'))->toBe(100.0);
+});
+
+it('keeps the rows older than the retention while the period of the current reduction starts before it', function () {
+    $id = (int) $this->product->getId();
+    priceHistoryAge($id, 700);
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    priceHistoryAge($id, 500);
+    $recorder = Mage::getSingleton('pricehistory/recorder');
+    $recorder->recalculate(1, [$id]);
+
+    $recorder->cleanup();
+    $recorder->recalculate(1, [$id]);
+
+    expect(priceHistoryRows($id))->toHaveCount(2)
+        ->and(priceHistoryReference($id)->getReferencePrice())->toBe(100.0);
 });

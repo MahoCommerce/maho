@@ -120,9 +120,6 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * A value that changes when a setting changes that the reference prices depend on.
-     */
-    /**
      * The settings that the reference prices of each website depend on.
      *
      * @return array<int, string> a hash of the settings, keyed by website ID

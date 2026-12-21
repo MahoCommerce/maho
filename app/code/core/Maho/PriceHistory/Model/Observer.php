@@ -78,23 +78,22 @@ class Maho_PriceHistory_Model_Observer
     public function applyToRssRow(\Maho\Event\Observer $observer): void
     {
         $applier = Mage::getSingleton('pricehistory/applier');
-        $store = Mage::app()->getStore();
-        $groupId = Mage::helper('customer')->getCurrentGroupId();
+        $store = Mage::app()->getStore((int) $observer->getEvent()->getData('store_id'));
+        $groupId = (int) $observer->getEvent()->getData('customer_group_id');
         $row = $observer->getEvent()->getData('row');
-        if (!$applier->isApplicable($store, $groupId) || !is_array($row) || empty($row['entity_id'])) {
+        if (!$applier->isApplicable($store, $groupId) || !is_array($row) || empty($row['entity_id'])
+            || !in_array($row['type_id'] ?? '', Maho_PriceHistory_Model_Applier::PRODUCT_TYPES, true)
+        ) {
             return;
         }
         // A product whose reduction the store hides is not a special price, so the feed leaves it out
-        $productId = (int) $row['entity_id'];
         $product = $observer->getEvent()->getData('product');
-        if ($applier->filterAnnouncedIds([$productId], $store, $groupId) === []) {
+        $referencePrice = $applier->getReference((int) $row['entity_id'], $store, $groupId)?->getReferencePrice();
+        if ($referencePrice === null) {
             $product->setData('allowed_in_rss', false);
             return;
         }
-        $referencePrice = $applier->getReference($productId, $store, $groupId)?->getReferencePrice();
-        if ($referencePrice !== null) {
-            $product->setData('crossed_out_price', $referencePrice);
-        }
+        $product->setData('crossed_out_price', $referencePrice);
     }
 
     /**
@@ -133,7 +132,8 @@ class Maho_PriceHistory_Model_Observer
             return;
         }
 
-        $reference = $applier->getReference((int) $product->getId(), $store, $groupId);
+        $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
+        $reference = $reference instanceof Maho_PriceHistory_Model_Reference ? $reference : null;
         $referencePrice = $reference?->getReferencePrice();
         $announced = $referencePrice !== null && $dto->finalPrice !== null && $dto->finalPrice < $referencePrice;
         $dto->referencePrice = $announced ? $referencePrice : null;

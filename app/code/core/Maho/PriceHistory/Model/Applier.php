@@ -117,7 +117,7 @@ class Maho_PriceHistory_Model_Applier
      */
     protected function loadReferences(int $websiteId, int $customerGroupId, array $productIds): array
     {
-        $computed = (array) Mage::getSingleton('pricehistory/recorder')->getSettingsFlag()->getFlagData();
+        $computed = Mage::getSingleton('pricehistory/recorder')->getComputedFingerprints();
         $current = Mage::helper('pricehistory')->getSettingsFingerprints()[$websiteId] ?? null;
         if ($current === null || ($computed[$websiteId] ?? null) !== $current) {
             return [];

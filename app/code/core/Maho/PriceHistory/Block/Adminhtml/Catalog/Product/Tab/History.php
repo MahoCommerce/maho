@@ -13,12 +13,19 @@ declare(strict_types=1);
  * The "Price History" tab of the product edit page: what the store shows for the product, a chart of the last
  * 90 days and the recorded rows.
  *
+ * @phpstan-import-type HistoryRow from Maho_PriceHistory_Model_Resource_History
  * @phpstan-type ChartData array{labels: list<string>, final: list<float|null>, price: list<float|null>, lowest: float|null}
  */
 class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage_Adminhtml_Block_Template implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     public const int CHART_DAYS = 90;
     public const int ROW_LIMIT = 100;
+
+    /** @var array<int, string>|null */
+    protected ?array $customerGroupNames = null;
+
+    /** @var array<int, list<HistoryRow>> */
+    protected array $websiteRows = [];
 
     #[\Override]
     protected function _construct(): void
@@ -120,7 +127,8 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
 
     public function getCustomerGroupName(int $customerGroupId): string
     {
-        return (string) Mage::getModel('customer/group')->load($customerGroupId)->getCustomerGroupCode();
+        $this->customerGroupNames ??= Mage::getResourceModel('customer/group_collection')->toOptionHash();
+        return (string) ($this->customerGroupNames[$customerGroupId] ?? '');
     }
 
     /**
@@ -130,9 +138,10 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
      */
     public function getChartData(Maho_PriceHistory_Model_Reference $reference): array
     {
-        $rows = Mage::getResourceSingleton('pricehistory/history')->getRows((int) $reference->getWebsiteId(), [(int) $reference->getProductId()]);
+        $websiteId = (int) $reference->getWebsiteId();
+        $this->websiteRows[$websiteId] ??= Mage::getResourceSingleton('pricehistory/history')->getRows($websiteId, [(int) $reference->getProductId()]);
         $rows = array_values(array_filter(
-            $rows,
+            $this->websiteRows[$websiteId],
             static fn(array $row): bool => $row['customer_group_id'] === $reference->getCustomerGroupId(),
         ));
 
