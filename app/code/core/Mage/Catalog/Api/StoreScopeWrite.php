@@ -17,7 +17,7 @@ namespace Mage\Catalog\Api;
  * that the store view inherits. A model save at that store writes every loaded value
  * that is not empty as a store value, so a write of one field would also store all
  * the inherited values. Before the save, this class marks each inherited attribute
- * that the request does not write with useDefaultValue(), as the "Use Default Value"
+ * that the request does not write with useDefaultValue(), as the "Use Default"
  * checkboxes of the admin forms do, so the save writes no store value for it.
  */
 final class StoreScopeWrite
@@ -48,7 +48,7 @@ final class StoreScopeWrite
     /**
      * Mark the inherited attributes that the request does not write as "use the
      * default value". An attribute is left as it is when it has a value in the store
-     * view (the admin shows it with "Use Default Value" cleared), when the request
+     * view (the admin shows it with "Use Default" cleared), when the request
      * names it, or when its value changed after the load.
      *
      * @param array<string, mixed> $loadedData the model data after the load

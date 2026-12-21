@@ -211,9 +211,12 @@ Downloadable.AbstractItems = class {
         if (!checkboxEl) {
             return;
         }
-        const inputEl = checkboxEl.parentNode.querySelector('input[type=text]');
-        checkboxEl.addEventListener('click', (event) => {
-            inputEl.disabled = checkboxEl.checked
+        const inputEl = checkboxEl.closest('td')?.querySelector('input[type=text]');
+        if (!inputEl) {
+            return;
+        }
+        checkboxEl.addEventListener('click', () => {
+            inputEl.disabled = checkboxEl.checked;
         });
         if (useDefault) {
             checkboxEl.checked = true;

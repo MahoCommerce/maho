@@ -54,6 +54,60 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Return the label of each scope of a catalog attribute, by scope value.
+     *
+     * @return array<int, string>
+     */
+    public function getAttributeScopeOptions(): array
+    {
+        return [
+            Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE => $this->__('Store View'),
+            Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE => $this->__('Website'),
+            Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL => $this->__('Global'),
+        ];
+    }
+
+    /**
+     * Return the label of the scope of $attribute: Global, Website or Store View.
+     */
+    public function getAttributeScopeLabel(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): string
+    {
+        return $this->getAttributeScopeOptions()[match (true) {
+            $attribute->isScopeGlobal() => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
+            $attribute->isScopeWebsite() => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE,
+            default => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE,
+        }];
+    }
+
+    /**
+     * Render the scope pill: the checkbox $checkboxHtml in a label, a divider, and the scope label.
+     * The label text is $checkboxLabel, or "Use Default" when it is null. Give $checkboxId when the checkbox has an id.
+     */
+    public function getScopePillHtml(
+        string $checkboxHtml = '',
+        string $scopeLabel = '',
+        string $checkboxId = '',
+        ?string $checkboxLabel = null,
+        string $title = '',
+    ): string {
+        $parts = [];
+        if ($checkboxHtml !== '') {
+            $parts[] = '<label class="scope-pill-inherit"'
+                . ($checkboxId !== '' ? ' for="' . $this->escapeHtml($checkboxId) . '"' : '')
+                . ($title !== '' ? ' title="' . $this->escapeHtml($title) . '"' : '') . '>'
+                . $checkboxHtml
+                . '<span>' . $this->escapeHtml($checkboxLabel ?? $this->__('Use Default')) . '</span></label>';
+        }
+        if ($scopeLabel !== '') {
+            $parts[] = '<span class="scope-pill-scope">' . $this->escapeHtml($scopeLabel) . '</span>';
+        }
+
+        return $parts === []
+            ? ''
+            : '<span class="scope-pill">' . implode('<span class="scope-pill-divider"></span>', $parts) . '</span>';
+    }
+
+    /**
      * Decode the base64 query string $filterString of a grid or a report filter. Keep a value only when it is
      * a string or an array of strings, as the filter forms post them.
      *

@@ -764,12 +764,6 @@
             align-items: center;
             gap: var(--maho-space-2) var(--maho-space-4);
             margin-bottom: var(--maho-space-3);
-
-            & label {
-                display: inline-flex;
-                align-items: center;
-                gap: var(--maho-space-1);
-            }
         }
 
         /* The drop zone takes the full width below the cards, so its place does not depend on the image count */
@@ -1520,11 +1514,7 @@
         padding-inline-start: 0.75rem;
     }
 
-    .config-use-default {
-        padding: var(--maho-space-2) 0 var(--maho-space-2) var(--maho-space-3);
-    }
-
-    .config-use-default .config-scope-group {
+    .scope-pill {
         display: inline-flex;
         align-items: center;
         gap: var(--maho-space-2);
@@ -1535,21 +1525,25 @@
         white-space: nowrap;
     }
 
-    .config-use-default .config-inherit-label {
+    .scope-pill-inherit {
         display: inline-flex;
         align-items: center;
         gap: 6px;
         cursor: pointer;
     }
 
-    .config-use-default .config-scope-divider {
+    .scope-pill-divider {
         align-self: stretch;
         width: 1px;
         background: var(--maho-border-soft);
     }
 
-    .config-use-default .config-scope {
+    .scope-pill-scope {
         color: var(--maho-ink-faint);
+    }
+
+    .config-use-default {
+        padding: var(--maho-space-2) 0 var(--maho-space-2) var(--maho-space-3);
     }
 
     /* The admin loads no Tailwind preflight, so an hr keeps the margin of the browser and cuts the line */

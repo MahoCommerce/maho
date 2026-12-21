@@ -54,7 +54,7 @@ Enter option prices in the base currency of the store. The admin shows this note
 
 When **Catalog Price Scope** is **Website** (see [Scope](scope.md)), you can give an option price a
 different value per website. Select a store view of that website with the store view switcher. A
-**Use Default Value** checkbox then shows next to each option price.
+**Use Default** checkbox then shows next to each option price.
 
 !!! note "There is no setting to use the child prices"
     Maho has no option that prices a configurable product from its children. To charge more for

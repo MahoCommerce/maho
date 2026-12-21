@@ -48,11 +48,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Grid extends Mage_Eav_Block
             'header' => Mage::helper('catalog')->__('Scope'),
             'index' => 'is_global',
             'type' => 'options',
-            'options' => [
-                Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE => Mage::helper('catalog')->__('Store View'),
-                Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE => Mage::helper('catalog')->__('Website'),
-                Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL => Mage::helper('catalog')->__('Global'),
-            ],
+            'options' => Mage::helper('adminhtml')->getAttributeScopeOptions(),
             'align' => 'center',
         ], 'is_visible');
 
