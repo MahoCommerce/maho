@@ -24,11 +24,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Attribute_Edit_Tab_Main extends Mage
             'label' => $helper->__('Scope'),
             'title' => $helper->__('Scope'),
             'note' => $helper->__('Declare attribute value saving scope'),
-            'values' => [
-                Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE => $helper->__('Store View'),
-                Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE => $helper->__('Website'),
-                Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL => $helper->__('Global'),
-            ],
+            'values' => Mage::helper('adminhtml')->getAttributeScopeOptions(),
         ], 'attribute_code');
 
         $front = $form->addFieldset('front_fieldset', ['legend' => $helper->__('Frontend Properties')]);

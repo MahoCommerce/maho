@@ -54,16 +54,29 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Return the label of each scope of a catalog attribute, by scope value.
+     *
+     * @return array<int, string>
+     */
+    public function getAttributeScopeOptions(): array
+    {
+        return [
+            Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE => $this->__('Store View'),
+            Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE => $this->__('Website'),
+            Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL => $this->__('Global'),
+        ];
+    }
+
+    /**
      * Return the label of the scope of $attribute: Global, Website or Store View.
      */
     public function getAttributeScopeLabel(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): string
     {
-        return match (true) {
-            $attribute->isScopeGlobal() => $this->__('Global'),
-            $attribute->isScopeWebsite() => $this->__('Website'),
-            $attribute->isScopeStore() => $this->__('Store View'),
-            default => '',
-        };
+        return $this->getAttributeScopeOptions()[match (true) {
+            $attribute->isScopeGlobal() => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
+            $attribute->isScopeWebsite() => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE,
+            default => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE,
+        }];
     }
 
     /**
