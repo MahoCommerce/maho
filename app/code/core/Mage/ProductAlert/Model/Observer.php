@@ -215,6 +215,8 @@ class Mage_ProductAlert_Model_Observer
                     }
 
                     $product->setCustomerGroupId($customer->getGroupId());
+                    // The load ran for the group of the cron, so a module that sets a price for the group sets it again
+                    Mage::dispatchEvent('catalog_product_customer_group_set_after', ['product' => $product]);
 
                     if ($product->isSalable()) {
                         $emailAlertModel->addStockProduct($product);
