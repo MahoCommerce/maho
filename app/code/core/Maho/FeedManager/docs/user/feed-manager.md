@@ -520,7 +520,7 @@ The default price fields of every platform export the current price, which is th
 | Trovaprezzi | `Price` is the current price, `OriginalPrice` is the regular price | `Price` is the current price, `OriginalPrice` is empty |
 | Idealo | `price` is the current price, `formerPrice` is the regular price | `price` is the current price, `formerPrice` is empty |
 
-These defaults use the **Current Price** transformer with the combined source `["{{regular_price}}","{{final_price}}"]`. Select the output field in **Price Field**:
+These defaults use the **Current Price** transformer with the combined source `["{{regular_price}}","{{final_price}}"]`. When the [price history](price-history.md) is on for the store of the feed, `regular_price` is the price that the store crosses out: the lowest price of the period before the reduction. A reduction that the store hides has no sale price. Select the output field in **Price Field**:
 
 | Price Field | During a sale | Without a sale |
 |---|---|---|
