@@ -130,7 +130,3 @@ Two endpoints are for admins and API tokens with the **Price History** permissio
 ## Feeds
 
 With the history on, the **regular price** of the [Feed Manager](feed-manager.md) is the price that the store crosses out. The default price fields of Google, Facebook, Bing, Pinterest, OpenAI, Idealo and Trovaprezzi then export the lowest price of the period as the price before the sale, and no sale price when the store hides the reduction.
-
-## Move from the Omnibus Price Compliance extension
-
-The core module is based on the **Omnibus Price Compliance** extension by MageMEGA. Remove the extension before you enable the core history. The core history does not import the rows of the extension: it records a price for each website, and the extension recorded one price for all websites.
