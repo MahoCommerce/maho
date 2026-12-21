@@ -93,3 +93,17 @@ describe('Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element::getScopeL
             ->and(makeFieldsetElementBlock(CatalogAttribute::SCOPE_GLOBAL, 1, 'gallery')->getScopeLabel())->toBe('');
     });
 });
+
+describe('Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element::getScopeLabel of a price', function () {
+    it('returns Global for a price attribute when the catalog price scope is Global', function () {
+        Mage::app()->getStore()->setConfig('catalog/price/scope', '0');
+
+        expect(makeFieldsetElementBlock(CatalogAttribute::SCOPE_WEBSITE, 1, 'price')->getScopeLabel())->toBe('Global');
+    });
+
+    it('returns the attribute scope for a price attribute when the catalog price scope is Website', function () {
+        Mage::app()->getStore()->setConfig('catalog/price/scope', '1');
+
+        expect(makeFieldsetElementBlock(CatalogAttribute::SCOPE_WEBSITE, 1, 'price')->getScopeLabel())->toBe('Website');
+    });
+});

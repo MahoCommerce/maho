@@ -31,4 +31,21 @@ describe('Mage_Adminhtml_Block_System_Config_Form_Field::render', function () {
             ->toContain('<span class="scope-pill-divider"></span><span class="scope-pill-scope">Store View</span></span></div>')
             ->not->toContain('config-scope-group');
     });
+
+    it('renders the Use Website label and the escaped default value as the title', function () {
+        $element = new Maho\Data\Form\Element\Text([
+            'html_id' => 'f',
+            'name' => 'groups[g][fields][f][value]',
+            'label' => 'Field',
+            'can_use_website_value' => true,
+            'default_value' => 'Yes & No',
+        ]);
+        $element->setForm(new Maho\Data\Form());
+
+        $html = Mage::app()->getLayout()->createBlock('adminhtml/system_config_form_field')->render($element);
+
+        expect($html)
+            ->toContain('<label class="scope-pill-inherit" title="Yes &amp; No">')
+            ->toContain('<span>Use Website</span></label>');
+    });
 });

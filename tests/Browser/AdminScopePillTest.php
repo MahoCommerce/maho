@@ -48,7 +48,6 @@ function deleteScopePillFixtures(): void
     }
 }
 
-
 function createScopePillProduct(): int
 {
     $product = Mage::getModel('catalog/product');

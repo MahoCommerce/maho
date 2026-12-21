@@ -125,8 +125,7 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
             return '';
         }
 
-        // A price attribute is global when the config setting 'Catalog Price Scope' is Global
-        if ($attribute->getFrontendInput() == 'price' && Mage::getStoreConfig('catalog/price/scope') == 0) {
+        if ($attribute->getFrontendInput() == 'price' && Mage::helper('catalog')->isPriceGlobal()) {
             return Mage::helper('adminhtml')->__('Global');
         }
 
