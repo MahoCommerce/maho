@@ -1110,7 +1110,7 @@ input.price {
     display: inline
 }
 
-.columns .form-list td.value input[type=checkbox][id*=use_] {
+.columns .form-list td.value input[type=checkbox][id*=use_]:not(.scope-pill input) {
     margin: var(--maho-space-2) var(--maho-space-3) 0 0;
     vertical-align: top
 }
