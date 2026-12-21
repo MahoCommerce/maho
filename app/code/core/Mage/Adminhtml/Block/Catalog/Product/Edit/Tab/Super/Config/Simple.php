@@ -25,9 +25,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Simple extends 
     {
         $form = new \Maho\Data\Form();
 
-        // The form makes a new simple product, which quick create saves in the admin store. With the stored
-        // configurable product as the data object, a store view showed "Use Default Value" boxes with
-        // simple_product_* codes, which the product save rejects, and disabled the fields.
+        // The form makes a new simple product, which quick create saves in the admin store. A stored product here
+        // makes the renderer add Use Default Value boxes and disable fields in a store view.
         $simpleProduct = Mage::getModel('catalog/product')
             ->setStoreId(Mage_Core_Model_App::ADMIN_STORE_ID)
             ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)

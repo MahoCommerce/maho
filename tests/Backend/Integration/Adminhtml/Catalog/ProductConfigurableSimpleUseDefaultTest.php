@@ -47,6 +47,7 @@ it('shows no use default box and no disabled field in the quick simple product f
     Mage::register('current_product', $product, true);
 
     try {
+        // The parent block, Tab_Attributes, sets the WYSIWYG flag on the head block in _prepareLayout().
         $layout->createBlock('page/html_head', 'head');
         $html = $layout->createBlock('adminhtml/catalog_product_edit_tab_super_config_simple')->toHtml();
     } finally {
