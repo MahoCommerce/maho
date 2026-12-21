@@ -4929,9 +4929,16 @@ div.collapseable a.open {
     margin-top: var(--maho-space-2)
 }
 
+.custom-options .option-box .border th,
+.custom-options .option-box .border td {
+    padding-left: 8px;
+    padding-right: 8px
+}
+
 .custom-options .option-header td:first-child input.input-text,
 .custom-options .option-box .border input.input-text.select-type-title {
-    width: 100%!important
+    width: 100%!important;
+    min-width: 160px
 }
 
 .bold {
