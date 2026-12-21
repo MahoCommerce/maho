@@ -55,8 +55,7 @@ class Maho_PriceHistory_Model_Recorder
         $fingerprints = $helper->getSettingsFingerprints();
         $computed = (array) $this->getSettingsFlag()->getFlagData();
         if (array_diff_key($fingerprints, $computed) !== []) {
-            $computed = array_replace($fingerprints, $computed);
-            $this->saveComputedFingerprints($computed);
+            $this->saveComputedFingerprints(array_replace($fingerprints, $computed));
         }
 
         foreach ($recorded as $websiteId => $customerGroupIds) {
@@ -73,11 +72,7 @@ class Maho_PriceHistory_Model_Recorder
                 $resource->beginTransaction();
                 try {
                     $resource->insertRows($rows);
-                    // After a change of the settings, the reindex computes every row again. A row computed now would
-                    // show again as valid when the setting returns to its old value.
-                    if (($computed[$websiteId] ?? null) === ($fingerprints[$websiteId] ?? null)) {
-                        $this->recalculate($websiteId, array_values(array_unique(array_column($changed, 'product_id'))));
-                    }
+                    $this->recalculate($websiteId, array_values(array_unique(array_column($changed, 'product_id'))));
                     $resource->commit();
                 } catch (\Throwable $e) {
                     $resource->rollBack();

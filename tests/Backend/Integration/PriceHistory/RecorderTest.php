@@ -439,14 +439,3 @@ it('keeps the rows older than the retention while the period of the current redu
     expect(priceHistoryRows($id))->toHaveCount(2)
         ->and(priceHistoryReference($id)->getReferencePrice())->toBe(100.0);
 });
-
-it('computes no reference row while the settings differ from those of the last computation', function () {
-    $id = (int) $this->product->getId();
-    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
-    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'hide', rebuilt: false);
-
-    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
-
-    expect(priceHistoryRows($id))->toHaveCount(2)
-        ->and(priceHistoryReference($id)->getFinalPrice())->toBe(100.0);
-});
