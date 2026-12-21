@@ -4921,6 +4921,19 @@ div.collapseable a.open {
     border-bottom-color: var(--maho-surface)
 }
 
+.custom-options .option-box td {
+    vertical-align: top
+}
+
+.custom-options .scope-pill {
+    margin-top: var(--maho-space-2)
+}
+
+.custom-options .option-header td:first-child input.input-text,
+.custom-options .option-box .border input.input-text.select-type-title {
+    width: 100%!important
+}
+
 .bold {
     font-weight: 600!important
 }
