@@ -98,17 +98,54 @@ class Mage_Core_Model_Design_Tokens
      */
     public function palette(?int $storeId = null): array
     {
-        // Read the configured theme directly: the design package model would apply the
-        // User-Agent exceptions of the current request, which is the admin browser here
+        [$package, $theme] = $this->skinOf($storeId);
+        $vars = self::paletteOf($package, $theme, self::PALETTE_VARS);
+
+        $vars = array_replace($vars, $this->resolve($storeId));
+        return array_intersect_key($vars, array_flip(self::PALETTE_VARS));
+    }
+
+    /**
+     * The colors, fonts and sizes of the emails of a store: the light values of its skin theme, overlaid with the
+     * tokens the store configures.
+     */
+    public function emailTheme(?int $storeId = null): \Maho\Email\Theme
+    {
+        [$package, $theme] = $this->skinOf($storeId);
+        $vars = self::variablesOf($package, $theme, \Maho\Email\Theme::VARIABLES);
+        return \Maho\Email\Theme::fromVariables(array_replace($vars, $this->resolve($storeId)));
+    }
+
+    /**
+     * The URLs of the font stylesheets of the emails of a store: the one that its skin theme declares in theme.xml,
+     * and the one that the store configures.
+     *
+     * @return list<string>
+     */
+    public function emailFontStylesheets(?int $storeId = null): array
+    {
+        [$package, $theme] = $this->skinOf($storeId);
+        $node = Mage::getSingleton('core/design_config')->getNode(implode('/', [
+            Mage_Core_Model_App_Area::AREA_FRONTEND, $package, $theme, 'fonts', 'stylesheet',
+        ]));
+        $urls = [trim((string) $node), trim((string) Mage::getStoreConfig(self::FONT_STYLESHEET_PATH, $storeId))];
+        return array_values(array_unique(array_filter($urls, self::isHttpUrl(...))));
+    }
+
+    /**
+     * The package and the skin theme that a store configures. Read the config directly: the design package model
+     * would apply the User-Agent exceptions of the current request, which is the admin browser here.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function skinOf(?int $storeId): array
+    {
         $store = $storeId ?? Mage::app()->getStore()->getId();
         $package = Mage::getStoreConfig('design/package/name', $store) ?: Mage_Core_Model_Design_Package::DEFAULT_PACKAGE;
         $theme = Mage::getStoreConfig('design/theme/skin', $store)
             ?: Mage::getStoreConfig('design/theme/default', $store)
             ?: Mage_Core_Model_Design_Package::DEFAULT_THEME;
-        $vars = self::paletteOf($package, $theme, self::PALETTE_VARS);
-
-        $vars = array_replace($vars, $this->resolve($storeId));
-        return array_intersect_key($vars, array_flip(self::PALETTE_VARS));
+        return [(string) $package, (string) $theme];
     }
 
     /**
@@ -315,7 +352,7 @@ class Mage_Core_Model_Design_Tokens
             if (count($palette) === count($wanted) || !is_file($dir . $file)) {
                 continue;
             }
-            $css = (string) file_get_contents($dir . $file);
+            $css = self::withoutComments((string) file_get_contents($dir . $file));
             foreach ($wanted as $name) {
                 if (!isset($palette[$name]) && preg_match('/' . $name . '\s*:\s*(#[0-9a-f]{3,8})/i', $css, $match)) {
                     $palette[$name] = $match[1];
@@ -324,6 +361,56 @@ class Mage_Core_Model_Design_Tokens
         }
 
         return $palette;
+    }
+
+    /**
+     * The value of each variable of $wanted that a skin theme sets on the root element, which is its light value.
+     * The theme.css of the theme wins over the variables file of its compiled styles.css, which wins over the
+     * variables file of the default theme. The theme build writes a variables file, so no code searches a compiled
+     * bundle here. A variable that a value refers to with var() is read too, so that the reference resolves.
+     *
+     * @param list<string> $wanted the variables to read
+     * @return array<string, string>
+     */
+    public static function variablesOf(string $package, string $theme, array $wanted): array
+    {
+        $skin = Mage::getBaseDir('skin') . DS . 'frontend' . DS;
+        $themeDir = $skin . $package . DS . $theme . DS . 'css' . DS;
+        $defaultDir = $skin . Mage_Core_Model_Design_Package::BASE_PACKAGE . DS . Mage_Core_Model_Design_Package::DEFAULT_THEME . DS . 'css' . DS;
+
+        $variables = self::variablesFile($defaultDir . \Maho\Email\Theme::VARIABLES_FILE);
+        if ($themeDir !== $defaultDir) {
+            $variables = array_replace($variables, self::variablesFile($themeDir . \Maho\Email\Theme::VARIABLES_FILE));
+        }
+        if (is_file($themeDir . 'theme.css')) {
+            $variables = array_replace($variables, \Maho\Email\CssVariables::ofRoot((string) file_get_contents($themeDir . 'theme.css')));
+        }
+        return \Maho\Email\CssVariables::withReferences($variables, $wanted);
+    }
+
+    /**
+     * @return array<string, string> the variables of a variables file, or none when the theme has no such file
+     */
+    private static function variablesFile(string $file): array
+    {
+        if (!is_file($file)) {
+            return [];
+        }
+        try {
+            $variables = Mage::helper('core')->jsonDecode((string) file_get_contents($file));
+        } catch (\JsonException $e) {
+            Mage::logException($e);
+            return [];
+        }
+        return is_array($variables) ? array_filter($variables, is_string(...)) : [];
+    }
+
+    /**
+     * $css without its comments, so that an example in a comment never counts as a declaration.
+     */
+    private static function withoutComments(string $css): string
+    {
+        return (string) preg_replace('#/\*.*?\*/#s', '', $css);
     }
 
     public static function isHttpUrl(string $url): bool

@@ -13,6 +13,7 @@
 <?php if ($_order): ?>
     <?php $_items = $_order->getAllItems(); ?>
     <?php $_itemCount = count($_items); ?>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
     <tr>
         <td>
             <table class="items" cellpadding="0" cellspacing="0" border="0">
@@ -50,6 +51,7 @@
             <?= $this->getChildHtml('order_totals') ?>
         </td>
     </tr>
+</table>
     <?php if ($_giftMessage = $this->getGiftMessageOrder()): ?>
         <br>
         <table cellspacing="0" cellpadding="0" border="0" width="100%" style="border:1px solid #EAEAEA;">

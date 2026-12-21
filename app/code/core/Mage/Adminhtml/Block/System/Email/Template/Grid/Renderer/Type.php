@@ -12,16 +12,22 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_System_Email_Template_Grid_Renderer_Type extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
 {
-    /** @var array<int, string> the label of each template type, by type ID */
-    protected static array $_types = [
-        Mage_Core_Model_Template::TYPE_HTML => 'HTML',
-        Mage_Core_Model_Template::TYPE_TEXT => 'Text',
-    ];
+    /**
+     * @return array<int, string> the translated label of each template type, by type ID
+     */
+    public static function getTypeLabels(): array
+    {
+        $helper = Mage::helper('adminhtml');
+        return [
+            Mage_Core_Model_Template::TYPE_BUILDER => $helper->__('Email Builder'),
+            Mage_Core_Model_Template::TYPE_HTML => $helper->__('HTML'),
+            Mage_Core_Model_Template::TYPE_TEXT => $helper->__('Text'),
+        ];
+    }
 
     #[\Override]
     public function render(\Maho\DataObject $row): string
     {
-        $str = self::$_types[$row->getTemplateType()] ?? Mage::helper('adminhtml')->__('Unknown');
-        return Mage::helper('adminhtml')->__($str);
+        return self::getTypeLabels()[(int) $row->getTemplateType()] ?? Mage::helper('adminhtml')->__('Unknown');
     }
 }

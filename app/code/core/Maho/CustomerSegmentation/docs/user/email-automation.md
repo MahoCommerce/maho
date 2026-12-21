@@ -164,6 +164,7 @@ Respects customer preferences:
 - **Subscription status**: Only sends to subscribed customers
 - **Automatic cleanup**: Stops sequences on unsubscribe
 - **Template system**: Uses Maho's newsletter template engine
+- **Store view**: Each email takes the theme, the header, the footer and the links of the store view of the subscriber
 - **Variable support**: Rich personalization options
 
 ## Configuration

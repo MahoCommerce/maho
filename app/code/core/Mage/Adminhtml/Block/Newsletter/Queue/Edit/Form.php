@@ -128,9 +128,11 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit_Form extends Mage_Adminhtml_Blo
             ),
         ]);
 
-        $widgetFilters = ['is_email_compatible' => 1];
-        $wysiwygConfig = Mage::getSingleton('cms/wysiwyg_config')
-            ->getConfig(['widget_filters' => $widgetFilters]);
+        $wysiwygConfig = $this->getLayout()->createBlock('adminhtml/newsletter_template_edit_form')->getEditorConfig($queue);
+        // The page builder of a builder newsletter reads the type
+        $fieldset->addField('template_type', 'hidden', [
+            'value' => $queue->isBuilder() ? Mage_Core_Model_Template::TYPE_BUILDER : Mage_Core_Model_Template::TYPE_HTML,
+        ]);
 
         if ($queue->isNew()) {
             $fieldset->addField('text', 'editor', [
