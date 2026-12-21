@@ -106,13 +106,17 @@ function createScopePillProduct(): int
 
 function createScopePillCategory(): int
 {
+    $root = Mage::getModel('catalog/category')
+        ->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)
+        ->load((int) Mage::app()->getStore(scopePillStoreId())->getRootCategoryId());
+
     $category = Mage::getModel('catalog/category');
     $category->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)
+        ->setPath((string) $root->getPath())
         ->setName(SCOPE_PILL_NAME_PREFIX . 'Category')
         ->setUrlKey('pest-scope-pill-' . uniqid())
         ->setIsActive(1)
         ->setDisplayMode(Mage_Catalog_Model_Category::DM_PRODUCT)
-        ->setParentId((int) Mage::app()->getStore(scopePillStoreId())->getRootCategoryId())
         ->save();
 
     return (int) $category->getId();
