@@ -120,33 +120,17 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
      */
     public function getScopeLabel(): string
     {
-        $html = '';
         $attribute = $this->getElement()->getEntityAttribute();
         if (!$attribute || Mage::app()->isSingleStoreMode() || $attribute->getFrontendInput() == 'gallery') {
-            return $html;
+            return '';
         }
 
-        /*
-         * Check if the current attribute is a 'price' attribute. If yes, check
-         * the config setting 'Catalog Price Scope' and modify the scope label.
-         */
-        $isGlobalPriceScope = false;
-        if ($attribute->getFrontendInput() == 'price') {
-            $priceScope = Mage::getStoreConfig('catalog/price/scope');
-            if ($priceScope == 0) {
-                $isGlobalPriceScope = true;
-            }
+        // A price attribute is global when the config setting 'Catalog Price Scope' is Global
+        if ($attribute->getFrontendInput() == 'price' && Mage::getStoreConfig('catalog/price/scope') == 0) {
+            return Mage::helper('adminhtml')->__('Global');
         }
 
-        if ($attribute->isScopeGlobal() || $isGlobalPriceScope) {
-            $html .= Mage::helper('adminhtml')->__('Global');
-        } elseif ($attribute->isScopeWebsite()) {
-            $html .= Mage::helper('adminhtml')->__('Website');
-        } elseif ($attribute->isScopeStore()) {
-            $html .= Mage::helper('adminhtml')->__('Store View');
-        }
-
-        return $html;
+        return Mage::helper('adminhtml')->getAttributeScopeLabel($attribute);
     }
 
     public function getElementLabelHtml(): string

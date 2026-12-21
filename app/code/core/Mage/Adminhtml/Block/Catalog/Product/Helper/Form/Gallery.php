@@ -92,19 +92,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
      */
     public function getScopeLabel(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): string
     {
-        $html = '';
-        if (Mage::app()->isSingleStoreMode()) {
-            return $html;
-        }
-
-        if ($attribute->isScopeGlobal()) {
-            $html .= Mage::helper('adminhtml')->__('Global');
-        } elseif ($attribute->isScopeWebsite()) {
-            $html .= Mage::helper('adminhtml')->__('Website');
-        } elseif ($attribute->isScopeStore()) {
-            $html .= Mage::helper('adminhtml')->__('Store View');
-        }
-        return $html;
+        return Mage::app()->isSingleStoreMode() ? '' : Mage::helper('adminhtml')->getAttributeScopeLabel($attribute);
     }
 
     /**

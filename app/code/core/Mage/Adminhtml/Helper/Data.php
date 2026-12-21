@@ -54,6 +54,19 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Return the label of the scope of $attribute: Global, Website or Store View.
+     */
+    public function getAttributeScopeLabel(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): string
+    {
+        return match (true) {
+            $attribute->isScopeGlobal() => $this->__('Global'),
+            $attribute->isScopeWebsite() => $this->__('Website'),
+            $attribute->isScopeStore() => $this->__('Store View'),
+            default => '',
+        };
+    }
+
+    /**
      * Render the scope pill: the checkbox $checkboxHtml in a label, a divider, and the scope label.
      * The label text is $checkboxLabel, or "Use Default" when it is null. Give $checkboxId when the checkbox has an id.
      */
