@@ -793,13 +793,17 @@ class Maho_FeedManager_Model_Mapper
         /** @var Mage_Catalog_Model_Product_Type_Configurable_Price $priceModel */
         $priceModel = Mage_Catalog_Model_Product_Type::priceFactory(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
         $finalPrice = (float) $parent->getFinalPrice();
-        $regularPrice = (float) ($parent->getCrossedOutPrice() ?? $parent->getFinalPrice());
+        $crossedOutPrice = $parent->getCrossedOutPrice();
         $specialPrice = $parent->getSpecialPrice();
+        // Only the final price takes the catalog price rules, as at checkout
+        $finalBase = [$finalPrice, $priceModel->getVariantPriceDeltas($attributes, $finalPrice, $parent)];
 
         return $this->_variantPriceBasesCache[$parentId] = [
-            // Only the final price takes the catalog price rules, as at checkout
-            'final_price' => [$finalPrice, $priceModel->getVariantPriceDeltas($attributes, $finalPrice, $parent)],
-            'regular_price' => [$regularPrice, $priceModel->getVariantPriceDeltas($attributes, $regularPrice)],
+            'final_price' => $finalBase,
+            // With no crossed-out price, a variant shows no reduction either
+            'regular_price' => $crossedOutPrice === null
+                ? $finalBase
+                : [(float) $crossedOutPrice, $priceModel->getVariantPriceDeltas($attributes, (float) $crossedOutPrice)],
             'special_price' => is_numeric($specialPrice)
                 ? [(float) $specialPrice, $priceModel->getVariantPriceDeltas($attributes, (float) $specialPrice)]
                 : null,

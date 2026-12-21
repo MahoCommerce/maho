@@ -41,8 +41,20 @@ class Maho_PriceHistory_Model_Recorder
         $resource = $this->getHistoryResource();
         $recordedAt = Mage::app()->getLocale()->formatDateForDb('now');
 
+        $recorded = [];
         foreach ($helper->getRecordedWebsiteIds() as $websiteId) {
-            $customerGroupIds = $helper->getCustomerGroupIds($websiteId);
+            $recorded[$websiteId] = $helper->getCustomerGroupIds($websiteId);
+        }
+        $this->deleteGaps($recorded, $productIds);
+        if ($recorded === []) {
+            return;
+        }
+        $flag = $this->getSettingsFlag();
+        if ($flag->getFlagData() === null) {
+            $flag->setFlagData($helper->getSettingsFingerprints())->save();
+        }
+
+        foreach ($recorded as $websiteId => $customerGroupIds) {
             if ($customerGroupIds === []) {
                 continue;
             }
@@ -53,8 +65,43 @@ class Maho_PriceHistory_Model_Recorder
                     continue;
                 }
                 $rows = array_map(static fn(array $row): array => $row + ['recorded_at' => $recordedAt], $changed);
-                $resource->insertRows($rows);
-                $this->recalculate($websiteId, array_values(array_unique(array_column($changed, 'product_id'))));
+                $resource->beginTransaction();
+                try {
+                    $resource->insertRows($rows);
+                    $this->recalculate($websiteId, array_values(array_unique(array_column($changed, 'product_id'))));
+                    $resource->commit();
+                } catch (\Throwable $e) {
+                    $resource->rollBack();
+                    throw $e;
+                }
+            }
+        }
+    }
+
+    /**
+     * A price that changes while the store does not record its history leaves a gap in that history. The history of
+     * such a product starts again, so that the store does not compare a price with an incomplete period.
+     *
+     * @param array<int, list<int>> $recorded the recorded customer group IDs, keyed by recorded website ID
+     * @param list<int>|null $productIds
+     */
+    protected function deleteGaps(array $recorded, ?array $productIds): void
+    {
+        $resource = $this->getHistoryResource();
+        foreach (Mage::app()->getWebsites() as $website) {
+            $websiteId = (int) $website->getId();
+            $groupIds = array_values(array_diff($resource->getReferenceGroupIds($websiteId), $recorded[$websiteId] ?? []));
+            if ($groupIds === []) {
+                continue;
+            }
+            foreach (array_chunk($productIds ?? $resource->getRecordedProductIds($websiteId), self::CHUNK_SIZE) as $chunk) {
+                $changed = [];
+                foreach ($resource->getChangedIndexRows($websiteId, $groupIds, $chunk) as $row) {
+                    $changed[(int) $row['customer_group_id']][] = (int) $row['product_id'];
+                }
+                foreach ($changed as $groupId => $ids) {
+                    $resource->deleteSeries($websiteId, $groupId, array_values(array_unique($ids)));
+                }
             }
         }
     }
@@ -71,7 +118,7 @@ class Maho_PriceHistory_Model_Recorder
                 $this->recalculate($websiteId, $chunk);
             }
         }
-        $this->getSettingsFlag()->setFlagData(Mage::helper('pricehistory')->getSettingsFingerprint())->save();
+        $this->getSettingsFlag()->setFlagData(Mage::helper('pricehistory')->getSettingsFingerprints())->save();
     }
 
     /**
@@ -80,7 +127,7 @@ class Maho_PriceHistory_Model_Recorder
     #[Maho\Config\Observer('admin_system_config_changed_section_catalog', area: 'adminhtml', id: 'pricehistory_settings_changed')]
     public function checkSettings(): void
     {
-        if ($this->getSettingsFlag()->getFlagData() === Mage::helper('pricehistory')->getSettingsFingerprint()) {
+        if ($this->getSettingsFlag()->getFlagData() === Mage::helper('pricehistory')->getSettingsFingerprints()) {
             return;
         }
         $process = Mage::getSingleton('index/indexer')->getProcessByCode('price_history');
@@ -89,7 +136,7 @@ class Maho_PriceHistory_Model_Recorder
         }
     }
 
-    protected function getSettingsFlag(): Mage_Core_Model_Flag
+    public function getSettingsFlag(): Mage_Core_Model_Flag
     {
         return Mage::getModel('core/flag', ['flag_code' => self::FLAG_SETTINGS])->loadSelf();
     }
@@ -125,6 +172,7 @@ class Maho_PriceHistory_Model_Recorder
                 'reference_price' => $result['reference_price'],
                 'discount_percent' => $result['discount_percent'],
                 'reduction_started_at' => $result['reduction_started_at'],
+                'period_started_at' => $result['period_started_at'],
                 'coverage_complete' => (int) $result['coverage_complete'],
                 'is_noncompliant' => (int) $result['is_noncompliant'],
                 'computed_at' => $computedAt,

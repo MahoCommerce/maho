@@ -35,7 +35,6 @@ class Maho_PriceHistory_Block_Adminhtml_History_Grid extends Mage_Adminhtml_Bloc
     protected function _prepareColumns(): static
     {
         $helper = Mage::helper('pricehistory');
-        $currency = (string) Mage::app()->getStore()->getBaseCurrencyCode();
 
         $this->addColumn('history_id', [
             'header' => $helper->__('ID'),
@@ -87,7 +86,7 @@ class Maho_PriceHistory_Block_Adminhtml_History_Grid extends Mage_Adminhtml_Bloc
                 'index' => $column,
                 'filter_index' => 'main_table.' . $column,
                 'type' => 'currency',
-                'currency_code' => $currency,
+                'currency' => 'base_currency_code',
             ]);
         }
 

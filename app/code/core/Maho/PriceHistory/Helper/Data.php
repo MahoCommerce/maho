@@ -122,13 +122,19 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * A value that changes when a setting changes that the reference prices depend on.
      */
-    public function getSettingsFingerprint(): string
+    /**
+     * The settings that the reference prices of each website depend on.
+     *
+     * @return array<int, string> a hash of the settings, keyed by website ID
+     */
+    public function getSettingsFingerprints(): array
     {
-        $settings = ['websites' => $this->getRecordedWebsiteIds()];
+        $fingerprints = [];
         foreach (Mage::app()->getWebsites() as $website) {
             $websiteId = (int) $website->getId();
-            $settings[$websiteId] = [$this->getPeriodDays($websiteId), $this->getCustomerGroupIds($websiteId), $this->useKnownHistory($websiteId)];
+            $settings = [$this->getPeriodDays($websiteId), $this->getCustomerGroupIds($websiteId), $this->useKnownHistory($websiteId)];
+            $fingerprints[$websiteId] = hash('sha256', Mage::helper('core')->jsonEncode($settings));
         }
-        return hash('sha256', Mage::helper('core')->jsonEncode($settings));
+        return $fingerprints;
     }
 }

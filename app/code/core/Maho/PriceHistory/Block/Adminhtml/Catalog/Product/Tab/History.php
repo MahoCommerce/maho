@@ -85,21 +85,31 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
 
     public function getStatusText(Maho_PriceHistory_Model_Reference $reference): string
     {
+        $text = $this->getRuleText($reference);
+        $store = Mage::app()->getWebsite((int) $reference->getWebsiteId())->getDefaultStore();
+        if ($store && !Mage::helper('pricehistory')->isOverrideEnabled($store)) {
+            $text .= ' ' . $this->__('The store keeps its own crossed-out price, because the Crossed-Out Price setting is "Record and report only".');
+        }
+        return $text;
+    }
+
+    protected function getRuleText(Maho_PriceHistory_Model_Reference $reference): string
+    {
         $currency = Mage::app()->getWebsite((int) $reference->getWebsiteId())->getBaseCurrency();
         return match (true) {
             $reference->getFinalPrice() === null || $reference->getPrice() === null
                 || $reference->getFinalPrice() >= $reference->getPrice() => $this->__('The product has no reduction.'),
             $reference->getReferencePrice() !== null => $this->__(
-                'The store crosses out %s, the lowest price of the period, next to %s.',
+                'The rule allows the store to cross out %s, the lowest price of the period, next to %s.',
                 $currency->formatTxt((float) $reference->getReferencePrice()),
                 $currency->formatTxt((float) $reference->getFinalPrice()),
             ),
-            (bool) $reference->getCoverageComplete() => $this->__(
-                'The store hides this reduction: %s is not below the lowest price of the period, %s.',
+            Maho_PriceHistory_Model_Source_Status::getStatus($reference) === Maho_PriceHistory_Model_Source_Status::HIDDEN_NOT_LOWER => $this->__(
+                'The rule does not allow this reduction: %s is not below the lowest price of the period, %s.',
                 $currency->formatTxt((float) $reference->getFinalPrice()),
                 $currency->formatTxt((float) $reference->getLowestPrice()),
             ),
-            default => $this->__('The store hides this reduction: the history is shorter than the period.'),
+            default => $this->__('The rule does not allow this reduction: the history is shorter than the period.'),
         };
     }
 

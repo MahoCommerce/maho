@@ -39,7 +39,6 @@ class Maho_PriceHistory_Block_Adminhtml_Report_Grid extends Mage_Adminhtml_Block
     protected function _prepareColumns(): static
     {
         $helper = Mage::helper('pricehistory');
-        $currency = (string) Mage::app()->getStore()->getBaseCurrencyCode();
 
         $this->addColumn('product_id', [
             'header' => $helper->__('ID'),
@@ -85,7 +84,7 @@ class Maho_PriceHistory_Block_Adminhtml_Report_Grid extends Mage_Adminhtml_Block
                 'index' => $column,
                 'filter_index' => 'main_table.' . $column,
                 'type' => 'currency',
-                'currency_code' => $currency,
+                'currency' => 'base_currency_code',
             ]);
         }
         $this->addColumn('discount_percent', [
@@ -96,7 +95,7 @@ class Maho_PriceHistory_Block_Adminhtml_Report_Grid extends Mage_Adminhtml_Block
             'width' => '80px',
         ]);
         $this->addColumn('status', [
-            'header' => $helper->__('Storefront'),
+            'header' => $helper->__('Rule Result'),
             'index' => 'status',
             'type' => 'options',
             'options' => Mage::getModel('pricehistory/source_status')->toOptionHash(),

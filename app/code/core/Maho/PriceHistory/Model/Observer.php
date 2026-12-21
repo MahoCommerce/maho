@@ -23,7 +23,11 @@ class Maho_PriceHistory_Model_Observer
         }
     }
 
+    /**
+     * The price alert email sets the customer group of the recipient after the load, so it asks again.
+     */
     #[Maho\Config\Observer('catalog_product_load_after', id: 'pricehistory_apply_product')]
+    #[Maho\Config\Observer('catalog_product_customer_group_set_after', id: 'pricehistory_apply_customer_group')]
     public function applyToProduct(\Maho\Event\Observer $observer): void
     {
         $product = $observer->getEvent()->getData('product');

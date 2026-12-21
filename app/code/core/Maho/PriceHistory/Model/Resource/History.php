@@ -129,8 +129,8 @@ class Maho_PriceHistory_Model_Resource_History extends Mage_Core_Model_Resource_
     }
 
     /**
-     * Delete the rows that ended before $cutoff. The row in effect at $cutoff stays, because it is the price at the
-     * start of the oldest period that the store can still look at.
+     * Delete the rows that ended before $cutoff. Keep the row in effect at $cutoff, and every row that the reference
+     * period of the current reduction needs.
      */
     public function deleteEndedBefore(string $cutoff): int
     {
@@ -142,24 +142,64 @@ class Maho_PriceHistory_Model_Resource_History extends Mage_Core_Model_Resource_
                 ->where('recorded_at < ?', $cutoff),
         );
 
+        $series = 'r.product_id = h.product_id AND r.website_id = h.website_id AND r.customer_group_id = h.customer_group_id';
+        $keepFrom = new Maho\Db\Expr($adapter->quoteInto(
+            'CASE WHEN r.period_started_at IS NOT NULL AND r.period_started_at < ? THEN r.period_started_at ELSE ? END',
+            $cutoff,
+        ));
+
         $deleted = 0;
         foreach (array_chunk(array_map(intval(...), $productIds), 500) as $chunk) {
-            $kept = $adapter->fetchCol(
-                $adapter->select()
-                    ->from($this->getMainTable(), ['history_id' => new Maho\Db\Expr('MAX(history_id)')])
-                    ->where('product_id IN (?)', $chunk)
-                    ->where('recorded_at <= ?', $cutoff)
-                    ->group(['product_id', 'website_id', 'customer_group_id']),
-            );
-            $where = [
-                'product_id IN (?)' => $chunk,
-                'recorded_at < ?' => $cutoff,
-            ];
-            if ($kept !== []) {
-                $where['history_id NOT IN (?)'] = array_map(intval(...), $kept);
+            $select = $adapter->select()
+                ->from(['h' => $this->getMainTable()], [])
+                ->joinLeft(['r' => $this->getTable('pricehistory/reference')], $series, [])
+                ->where('h.product_id IN (?)', $chunk)
+                ->where("h.recorded_at <= {$keepFrom}");
+            $kept = array_map(intval(...), $adapter->fetchCol(
+                (clone $select)
+                    ->columns(['history_id' => new Maho\Db\Expr('MAX(h.history_id)')])
+                    ->group(['h.product_id', 'h.website_id', 'h.customer_group_id']),
+            ));
+            $ended = array_diff(array_map(intval(...), $adapter->fetchCol(
+                (clone $select)->columns(['h.history_id'])->where("h.recorded_at < {$keepFrom}"),
+            )), $kept);
+            foreach (array_chunk(array_values($ended), 500) as $ids) {
+                $deleted += $adapter->delete($this->getMainTable(), ['history_id IN (?)' => $ids]);
             }
-            $deleted += $adapter->delete($this->getMainTable(), $where);
         }
         return $deleted;
+    }
+
+    /**
+     * @return list<int> the customer groups that have reference rows on the website
+     */
+    public function getReferenceGroupIds(int $websiteId): array
+    {
+        $adapter = $this->_getReadAdapter();
+        return array_map(intval(...), $adapter->fetchCol(
+            $adapter->select()
+                ->distinct()
+                ->from($this->getTable('pricehistory/reference'), ['customer_group_id'])
+                ->where('website_id = ?', $websiteId),
+        ));
+    }
+
+    /**
+     * Delete the history and the reference rows of some products, for one website and one customer group.
+     *
+     * @param list<int> $productIds
+     */
+    public function deleteSeries(int $websiteId, int $customerGroupId, array $productIds): void
+    {
+        $adapter = $this->_getWriteAdapter();
+        foreach ([$this->getMainTable(), $this->getTable('pricehistory/reference')] as $table) {
+            foreach (array_chunk($productIds, 500) as $chunk) {
+                $adapter->delete($table, [
+                    'website_id = ?' => $websiteId,
+                    'customer_group_id = ?' => $customerGroupId,
+                    'product_id IN (?)' => $chunk,
+                ]);
+            }
+        }
     }
 }

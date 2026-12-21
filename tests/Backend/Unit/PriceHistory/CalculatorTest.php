@@ -154,3 +154,21 @@ it('uses the period of the rule', function () {
     expect($this->calculator->calculate($rows, 7, false)['reference_price'])->toBe(100.0)
         ->and($this->calculator->calculate($rows, 60, false)['reference_price'])->toBeNull();
 });
+
+it('keeps the reduction when only the regular price changes, but not when the reduction starts later', function () {
+    $regularPriceRaised = $this->calculator->calculate([
+        priceHistoryRow('2026-01-01 00:00:00', 100.0, 100.0),
+        priceHistoryRow('2026-03-01 00:00:00', 100.0, 80.0),
+        priceHistoryRow('2026-03-10 00:00:00', 110.0, 80.0),
+    ], 30, false);
+    $reductionAnnouncedLater = $this->calculator->calculate([
+        priceHistoryRow('2026-01-01 00:00:00', 90.0, 90.0),
+        priceHistoryRow('2026-01-10 00:00:00', 80.0, 80.0),
+        priceHistoryRow('2026-03-10 00:00:00', 100.0, 80.0),
+    ], 30, false);
+
+    expect($regularPriceRaised['reference_price'])->toBe(100.0)
+        ->and($regularPriceRaised['reduction_started_at'])->toBe('2026-03-01 00:00:00')
+        ->and($reductionAnnouncedLater['reference_price'])->toBeNull()
+        ->and($reductionAnnouncedLater['reduction_started_at'])->toBe('2026-03-10 00:00:00');
+});

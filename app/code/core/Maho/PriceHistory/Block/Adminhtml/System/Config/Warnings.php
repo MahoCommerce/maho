@@ -33,32 +33,35 @@ class Maho_PriceHistory_Block_Adminhtml_System_Config_Warnings extends Mage_Admi
      */
     public function getWarnings(): array
     {
-        $store = $this->getScopeStore();
         $helper = Mage::helper('pricehistory');
         $warnings = [];
+        $enabled = (bool) $this->getScopeConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED);
 
-        $country = (string) Mage::getStoreConfig(Mage_Core_Helper_Data::XML_PATH_DEFAULT_COUNTRY, $store);
-        if (!$helper->isEnabled($store) && Mage::helper('core')->isCountryInEU($country, (int) $store->getId())) {
+        $country = (string) $this->getScopeConfig(Mage_Core_Helper_Data::XML_PATH_DEFAULT_COUNTRY);
+        if (!$enabled && Mage::helper('core')->isCountryInEU($country, (int) $this->getRequest()->getParam('store'))) {
             $warnings[] = $helper->__('The default country of this scope is in the EU. The EU Omnibus Directive requires that a reduced price is compared with the lowest price of the last 30 days.');
         }
 
         $process = Mage::getSingleton('index/indexer')->getProcessByCode('catalog_product_price');
-        if ($helper->isEnabled($store) && $process && $process->getMode() !== Mage_Index_Model_Process::MODE_REAL_TIME) {
+        if ($enabled && $process && $process->getMode() !== Mage_Index_Model_Process::MODE_REAL_TIME) {
             $warnings[] = $helper->__('The product price index is not set to "Update on Save". The history records a price only when the index is updated, so the product page can show a price that the history does not have yet.');
         }
 
         return $warnings;
     }
 
-    protected function getScopeStore(): Mage_Core_Model_Store
+    /**
+     * The value of $path in the scope that the configuration page shows.
+     */
+    protected function getScopeConfig(string $path): mixed
     {
         $request = $this->getRequest();
         if ($request->getParam('store')) {
-            return Mage::app()->getStore($request->getParam('store'));
+            return Mage::getStoreConfig($path, $request->getParam('store'));
         }
         if ($request->getParam('website')) {
-            return Mage::app()->getWebsite($request->getParam('website'))->getDefaultStore();
+            return Mage::app()->getWebsite($request->getParam('website'))->getConfig($path);
         }
-        return Mage::app()->getDefaultStoreView();
+        return Mage::getStoreConfig($path, Mage_Core_Model_App::ADMIN_STORE_ID);
     }
 }

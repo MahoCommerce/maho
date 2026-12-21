@@ -141,6 +141,17 @@ class Maho_PriceHistory_Model_Reference extends Mage_Core_Model_Abstract
         return $this->setData('reduction_started_at', $value);
     }
 
+    public function getPeriodStartedAt(): ?string
+    {
+        $value = $this->getData('period_started_at');
+        return $value === null ? null : (string) $value;
+    }
+
+    public function setPeriodStartedAt(?string $value): static
+    {
+        return $this->setData('period_started_at', $value);
+    }
+
     public function getCoverageComplete(): ?bool
     {
         $value = $this->getData('coverage_complete');

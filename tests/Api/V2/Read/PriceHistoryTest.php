@@ -59,10 +59,13 @@ describe('GET /api/rest/v2/price-history/noncompliant-products', function (): vo
 describe('GET /api/rest/v2/products/{id}', function (): void {
 
     it('crosses out the regular price while the price history is off', function (): void {
+        if (Mage::getStoreConfigFlag(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, Mage::app()->getDefaultStoreView())) {
+            $this->markTestSkipped('The test store records the price history');
+        }
         $response = apiGet('/api/rest/v2/products/' . fixtures('product_id'));
         $product = $response['json'];
 
-        // The API leaves out a null field. The test store does not enable the price history.
+        // The API leaves out a null field
         expect($response['status'])->toBeSuccessful();
         expect($product)->not->toHaveKey('lowestPricePeriodDays');
         if (isset($product['price'], $product['finalPrice']) && $product['finalPrice'] < $product['price']) {

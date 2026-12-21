@@ -59,11 +59,11 @@ $rows = $this->getRows();
                     const draw = () => document.querySelectorAll('#price_history canvas[data-chart]').forEach((canvas) => {
                         const data = JSON.parse(canvas.dataset.chart);
                         const datasets = [
-                            { label: <?= $this->jsQuoteEscape(Mage::helper('core')->jsonEncode($this->__('Final Price')), '\'') ?>, data: data.final, stepped: true, borderColor: '#e11d48', pointRadius: 0 },
-                            { label: <?= $this->jsQuoteEscape(Mage::helper('core')->jsonEncode($this->__('Regular Price')), '\'') ?>, data: data.price, stepped: true, borderColor: '#64748b', borderDash: [4, 4], pointRadius: 0 },
+                            { label: <?= $this->jsEscape($this->__('Final Price')) ?>, data: data.final, stepped: true, borderColor: '#e11d48', pointRadius: 0 },
+                            { label: <?= $this->jsEscape($this->__('Regular Price')) ?>, data: data.price, stepped: true, borderColor: '#64748b', borderDash: [4, 4], pointRadius: 0 },
                         ];
                         if (data.lowest !== null) {
-                            datasets.push({ label: <?= $this->jsQuoteEscape(Mage::helper('core')->jsonEncode($this->__('Lowest Price of the Period')), '\'') ?>, data: data.labels.map(() => data.lowest), borderColor: '#16a34a', pointRadius: 0 });
+                            datasets.push({ label: <?= $this->jsEscape($this->__('Lowest Price of the Period')) ?>, data: data.labels.map(() => data.lowest), borderColor: '#16a34a', pointRadius: 0 });
                         }
                         new Chart(canvas, { type: 'line', data: { labels: data.labels, datasets }, options: { responsive: true, maintainAspectRatio: false, animation: false } });
                     });

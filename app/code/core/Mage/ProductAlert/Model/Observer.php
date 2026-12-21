@@ -122,12 +122,17 @@ class Mage_ProductAlert_Model_Observer
                         continue;
                     }
                     $product->setCustomerGroupId($customer->getGroupId());
+                    // The load ran for the group of the cron, so a module that sets a price for the group sets it again
+                    Mage::dispatchEvent('catalog_product_customer_group_set_after', ['product' => $product]);
                     if ($alert->getPrice() > $product->getFinalPrice()) {
                         $productPrice = $product->getFinalPrice();
                         // The cart rounds the price to cents before it adds the tax, as the price template does.
                         $store = $website->getDefaultStore();
                         $product->setFinalPrice(Mage::helper('tax')->getPrice($product, $store->roundPrice($productPrice)));
                         $product->setPrice(Mage::helper('tax')->getPrice($product, $store->roundPrice($product->getPrice())));
+                        if ($product->getData('crossed_out_price') !== null) {
+                            $product->setCrossedOutPrice(Mage::helper('tax')->getPrice($product, $store->roundPrice((float) $product->getData('crossed_out_price'))));
+                        }
                         $emailAlertModel->addPriceProduct($product);
 
                         $alert->setPrice($productPrice);

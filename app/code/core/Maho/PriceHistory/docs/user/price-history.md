@@ -57,7 +57,7 @@ The history starts when you enable it. Until a product has a full period of hist
 | **Show the Amount in the Notice** | Store view | No | Adds the amount: "Lowest price in the last 30 days: €90.00". |
 | **Keep the History (days)** | Global | 365 | The store deletes older rows every night. It always keeps two periods, and the price in effect at the start of the kept history. |
 
-A change of **Rule**, **Period (days)**, **Customer Groups** or **When the History Is Shorter Than the Period** marks the **Reference Prices** index as outdated. Reindex it to apply the change.
+A change of **Rule**, **Period (days)**, **Customer Groups** or **When the History Is Shorter Than the Period** marks the **Reference Prices** index as outdated. Until you reindex it, the store shows no crossed-out price on the websites that the change affects.
 
 ### When the history is shorter than the period
 
@@ -78,7 +78,8 @@ The directive applies to every announcement of a reduction, not only to the pric
 - The store records the prices of the **product price index** for each website and each customer group in **Customer Groups**. These prices already include the dates of the special price and the catalog price rules.
 - It adds a row only when a price changes. A product save, a mass update, an import, a catalog price rule and the nightly price reindex all update the index.
 - A special price that starts or ends on a date changes the index at the nightly reindex. The history records the change at that time.
-- The date of the reduction is the time of the latest row. The period is the number of days before that time, in UTC. The lowest price is the lowest final price that was in effect at any moment of the period, the price that was in effect when the period started included.
+- The reduction starts when the store starts to show the current final price below the regular price. A change of the regular price alone does not start a new reduction. The period is the number of days before that time, in UTC. The lowest price is the lowest final price that was in effect at any moment of the period, the price that was in effect when the period started included.
+- When the store stops recording a website or a customer group, and a price changes in that time, the history of that product starts again. The history cannot show a price that the store did not record.
 - A **configurable product** uses the price of the parent. The crossed-out price of an option is the crossed-out price of the parent plus the price of the option. The history does not keep the changes of the option prices.
 - A **bundle** and a **grouped product** show no crossed-out price, so their display does not change. Each product of a grouped product shows its own price box with its own history.
 
@@ -89,7 +90,8 @@ The directive applies to every announcement of a reduction, not only to the pric
 **Catalog > Price History > Reductions** lists each product, website and customer group whose final price is below its regular price. For each row:
 
 - **Lowest Price of the Period** and **Crossed-Out Price**.
-- **Storefront**: **Shown with the lowest price**, **Hidden: not below the lowest price** or **Hidden: history shorter than the period**.
+- **Rule Result**: **Allowed, from the lowest price**, **Not allowed: not below the lowest price** or **Not allowed: history shorter than the period**.
+- With **Record and report only**, **Rule Result** is what the rule allows. The store keeps its own crossed-out price.
 - **Regular Price Above the Lowest Price**: **Yes** when the regular price is above the lowest price. Without the history, the store would cross out a price that the directive does not allow.
 
 Click a row to open the **Price History** tab of the product. Export the list as CSV or Excel XML.

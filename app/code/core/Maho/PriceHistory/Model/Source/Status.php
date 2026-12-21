@@ -24,9 +24,9 @@ class Maho_PriceHistory_Model_Source_Status
     {
         $helper = Mage::helper('pricehistory');
         return [
-            self::SHOWN => $helper->__('Shown with the lowest price'),
-            self::HIDDEN_NOT_LOWER => $helper->__('Hidden: not below the lowest price'),
-            self::HIDDEN_INCOMPLETE => $helper->__('Hidden: history shorter than the period'),
+            self::SHOWN => $helper->__('Allowed, from the lowest price'),
+            self::HIDDEN_NOT_LOWER => $helper->__('Not allowed: not below the lowest price'),
+            self::HIDDEN_INCOMPLETE => $helper->__('Not allowed: history shorter than the period'),
         ];
     }
 
@@ -36,7 +36,7 @@ class Maho_PriceHistory_Model_Source_Status
     public static function getExpression(string $alias = 'main_table'): Maho\Db\Expr
     {
         return new Maho\Db\Expr(sprintf(
-            "CASE WHEN %1\$s.reference_price IS NOT NULL THEN '%2\$s' WHEN %1\$s.coverage_complete = 1 THEN '%3\$s' ELSE '%4\$s' END",
+            "CASE WHEN %1\$s.reference_price IS NOT NULL THEN '%2\$s' WHEN %1\$s.lowest_price IS NOT NULL AND %1\$s.final_price >= %1\$s.lowest_price THEN '%3\$s' ELSE '%4\$s' END",
             $alias,
             self::SHOWN,
             self::HIDDEN_NOT_LOWER,
@@ -48,7 +48,8 @@ class Maho_PriceHistory_Model_Source_Status
     {
         return match (true) {
             $reference->getReferencePrice() !== null => self::SHOWN,
-            (bool) $reference->getCoverageComplete() => self::HIDDEN_NOT_LOWER,
+            $reference->getLowestPrice() !== null && $reference->getFinalPrice() !== null
+                && $reference->getFinalPrice() >= $reference->getLowestPrice() => self::HIDDEN_NOT_LOWER,
             default => self::HIDDEN_INCOMPLETE,
         };
     }

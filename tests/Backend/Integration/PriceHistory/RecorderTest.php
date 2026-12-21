@@ -11,13 +11,18 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * Set a website value in memory only, so that a test that dies leaves no configuration behind.
+ * Set a website value in memory only, so that a test that dies leaves no configuration behind. The reference rows
+ * of the test follow the new value, as after a rebuild.
  */
-function priceHistoryWebsiteConfig(string $path, ?string $value): void
+function priceHistoryWebsiteConfig(string $path, ?string $value, bool $rebuilt = true): void
 {
     $website = Mage::app()->getWebsite(1);
     Mage::getConfig()->setNode('websites/' . $website->getCode() . '/' . $path, $value);
     new ReflectionProperty($website, '_configCache')->setValue($website, []);
+    if ($rebuilt) {
+        Mage::getSingleton('pricehistory/recorder')->getSettingsFlag()
+            ->setFlagData(Mage::helper('pricehistory')->getSettingsFingerprints())->save();
+    }
 }
 
 function priceHistoryEnable(bool $enabled): void
@@ -321,7 +326,7 @@ it('asks for a rebuild only when a setting of the reference prices changed', fun
     $recorder->checkSettings();
     expect($process()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_PENDING);
 
-    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known', rebuilt: false);
     $recorder->checkSettings();
     expect($process()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
 
@@ -335,7 +340,7 @@ it('leaves a hidden reduction out of the lists of reduced products', function ()
         $transport = new \Maho\DataObject(['product_ids' => [$id]]);
         $event = new \Maho\Event\Observer();
         $event->setEvent(new \Maho\Event(['transport' => $transport, 'store' => Mage::app()->getStore(1), 'customer_group_id' => $customerGroupId]));
-        (new Maho_PriceHistory_Model_Observer())->filterReductionIds($event);
+        new Maho_PriceHistory_Model_Observer()->filterReductionIds($event);
         return $transport->getData('product_ids');
     };
 

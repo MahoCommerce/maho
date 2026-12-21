@@ -49,12 +49,16 @@ class Maho_PriceHistory_Model_Applier
             }
         }
 
-        $resource = Mage::getResourceSingleton('pricehistory/reference');
         foreach ($byGroup as $groupId => $productsById) {
             if (!$helper->isCustomerGroupTracked($websiteId, $groupId)) {
+                foreach ($productsById as $sameProducts) {
+                    foreach ($sameProducts as $product) {
+                        $product->unsetData('crossed_out_price')->unsetData(self::DATA_KEY_REFERENCE);
+                    }
+                }
                 continue;
             }
-            $references = $resource->loadForProducts($websiteId, $groupId, array_keys($productsById));
+            $references = $this->loadReferences($websiteId, $groupId, array_keys($productsById));
             foreach ($productsById as $productId => $sameProducts) {
                 $reference = $references[$productId] ?? null;
                 foreach ($sameProducts as $product) {
@@ -81,8 +85,7 @@ class Maho_PriceHistory_Model_Applier
      */
     public function getReference(int $productId, Mage_Core_Model_Store $store, int $customerGroupId): ?Maho_PriceHistory_Model_Reference
     {
-        return Mage::getResourceSingleton('pricehistory/reference')
-            ->loadForProducts((int) $store->getWebsiteId(), $customerGroupId, [$productId])[$productId] ?? null;
+        return $this->loadReferences((int) $store->getWebsiteId(), $customerGroupId, [$productId])[$productId] ?? null;
     }
 
     /**
@@ -96,13 +99,29 @@ class Maho_PriceHistory_Model_Applier
         if ($productIds === [] || !$this->isApplicable($store, $customerGroupId)) {
             return $productIds;
         }
-        $references = Mage::getResourceSingleton('pricehistory/reference')
-            ->loadForProducts((int) $store->getWebsiteId(), $customerGroupId, $productIds);
+        $references = $this->loadReferences((int) $store->getWebsiteId(), $customerGroupId, $productIds);
         $typeIds = Mage::getResourceSingleton('pricehistory/reference')->getProductTypeIds($productIds);
         return array_values(array_filter(
             $productIds,
             static fn(int $id): bool => !in_array($typeIds[$id] ?? '', self::PRODUCT_TYPES, true)
                 || ($references[$id] ?? null)?->getReferencePrice() !== null,
         ));
+    }
+
+    /**
+     * The reference rows of a website count only while they follow its current settings. After a change, the store
+     * shows no reduction on that website until the Reference Prices index computes them again.
+     *
+     * @param list<int> $productIds
+     * @return array<int, Maho_PriceHistory_Model_Reference>
+     */
+    protected function loadReferences(int $websiteId, int $customerGroupId, array $productIds): array
+    {
+        $computed = (array) Mage::getSingleton('pricehistory/recorder')->getSettingsFlag()->getFlagData();
+        $current = Mage::helper('pricehistory')->getSettingsFingerprints()[$websiteId] ?? null;
+        if ($current === null || ($computed[$websiteId] ?? null) !== $current) {
+            return [];
+        }
+        return Mage::getResourceSingleton('pricehistory/reference')->loadForProducts($websiteId, $customerGroupId, $productIds);
     }
 }

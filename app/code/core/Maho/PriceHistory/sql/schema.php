@@ -63,6 +63,7 @@ return function (SchemaEditor $schema): void {
         ->addColumn(Schema::column('reference_price', Types::DECIMAL, precision: 12, scale: 4, notNull: false))
         ->addColumn(Schema::column('discount_percent', Types::SMALLINT, unsigned: true, notNull: false))
         ->addColumn(Schema::column('reduction_started_at', Types::DATETIME_IMMUTABLE))
+        ->addColumn(Schema::column('period_started_at', Types::DATETIME_IMMUTABLE, notNull: false))
         ->addColumn(Schema::column('coverage_complete', Types::SMALLINT, unsigned: true, default: 0))
         ->addColumn(Schema::column('is_noncompliant', Types::SMALLINT, unsigned: true, default: 0))
         ->addColumn(Schema::column('computed_at', Types::DATETIME_IMMUTABLE))

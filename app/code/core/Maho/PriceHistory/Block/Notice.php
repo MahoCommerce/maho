@@ -32,19 +32,26 @@ class Maho_PriceHistory_Block_Notice extends Mage_Core_Block_Template
     }
 
     /**
-     * The crossed-out price in the currency and with the tax of the page, or null when the store hides the amount.
+     * The crossed-out price in the currency and with the tax and the FPT of the page, or null when the notice shows
+     * no amount. A product with options shows none, because an option changes the crossed-out price on the page.
      */
     public function getAmountHtml(): ?string
     {
         $product = $this->getProduct();
         $crossedOutPrice = $product?->getCrossedOutPrice();
-        if ($product === null || $crossedOutPrice === null || !Mage::helper('pricehistory')->noticeShowsAmount()) {
+        if ($product === null || $crossedOutPrice === null || $product->getHasOptions()
+            || !Mage::helper('pricehistory')->noticeShowsAmount()) {
             return null;
         }
         $store = Mage::app()->getStore();
         $taxHelper = Mage::helper('tax');
+        $weeeHelper = Mage::helper('weee');
         $includeTax = $taxHelper->displayPriceIncludingTax() || $taxHelper->displayBothPrices();
         $amount = $taxHelper->getPrice($product, $store->roundPrice($store->convertPrice($crossedOutPrice)), $includeTax);
+        if ($weeeHelper->getAmountForDisplay($product) && $weeeHelper->typeOfDisplay($product, [0, 1, 4])) {
+            $fpt = $includeTax ? $weeeHelper->getOriginalAmountInclTaxes($product) : $weeeHelper->getOriginalAmountForDisplay($product);
+            $amount += $store->roundPrice($store->convertPrice($fpt));
+        }
         return Mage::helper('core')->formatPrice($amount, false);
     }
 

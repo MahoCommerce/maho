@@ -41,4 +41,17 @@ class Maho_PriceHistory_Model_Resource_History_Collection extends Mage_Core_Mode
             );
         return $this;
     }
+
+    /**
+     * A grid shows each amount in the base currency of the website of its row.
+     */
+    #[\Override]
+    protected function _afterLoad(): static
+    {
+        parent::_afterLoad();
+        foreach ($this->_items as $item) {
+            $item->setData('base_currency_code', Mage::app()->getWebsite((int) $item->getData('website_id'))->getBaseCurrencyCode());
+        }
+        return $this;
+    }
 }
