@@ -3466,11 +3466,6 @@ img.attribute-global {
     padding-left: 0!important
 }
 
-.complex table td.use-default {
-    width: 1px;
-    white-space: nowrap
-}
-
 .section-config .section-config>.config {
     border: 1px solid var(--maho-border);
     border-top: 0;
