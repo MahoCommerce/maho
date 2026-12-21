@@ -11,7 +11,7 @@ declare(strict_types=1);
 /**
  * Find the lowest price of the reference period before a reduction, and the price that the store may cross out.
  *
- * @phpstan-type HistoryRow array{recorded_at: string, price: float|string|null, final_price: float|string|null}
+ * @phpstan-type HistoryRow array{recorded_at: string, price: float|string|null, final_price: float|string|null, ...}
  * @phpstan-type Result array{price: ?float, final_price: ?float, lowest_price: ?float, reference_price: ?float, discount_percent: ?int, reduction_started_at: string, coverage_complete: bool, is_noncompliant: bool}
  */
 class Maho_PriceHistory_Model_Calculator

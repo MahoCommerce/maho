@@ -1,0 +1,126 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package Maho_PriceHistory
+ */
+
+declare(strict_types=1);
+
+/**
+ * Record the prices of the price index as the shopper sees them, and compute the reference price of each product.
+ *
+ * The recorder reads catalog_product_index_price, which already applies the dates of the special price and the
+ * catalog price rules. It adds a row only when a price changed since the last row.
+ *
+ * @phpstan-import-type HistoryRow from Maho_PriceHistory_Model_Resource_History
+ * @phpstan-import-type ReferenceRow from Maho_PriceHistory_Model_Resource_Reference
+ */
+class Maho_PriceHistory_Model_Recorder
+{
+    public const int CHUNK_SIZE = 500;
+
+    /**
+     * The price indexer dispatches the event inside its transaction, so the history rolls back with the index.
+     */
+    #[Maho\Config\Observer('catalog_product_index_price_update_after', id: 'pricehistory_record')]
+    public function recordIndexUpdate(\Maho\Event\Observer $observer): void
+    {
+        $entityIds = $observer->getEvent()->getData('entity_ids');
+        $this->record(is_array($entityIds) ? array_values(array_map(intval(...), $entityIds)) : null);
+    }
+
+    /**
+     * @param list<int>|null $productIds null records every product of the index
+     */
+    public function record(?array $productIds = null): void
+    {
+        $helper = Mage::helper('pricehistory');
+        $resource = $this->getHistoryResource();
+        $recordedAt = Mage::app()->getLocale()->formatDateForDb('now');
+
+        foreach ($helper->getRecordedWebsiteIds() as $websiteId) {
+            $customerGroupIds = $helper->getCustomerGroupIds($websiteId);
+            if ($customerGroupIds === []) {
+                continue;
+            }
+            $ids = $productIds ?? $resource->getIndexedProductIds($websiteId);
+            foreach (array_chunk($ids, self::CHUNK_SIZE) as $chunk) {
+                $changed = $resource->getChangedIndexRows($websiteId, $customerGroupIds, $chunk);
+                if ($changed === []) {
+                    continue;
+                }
+                $rows = array_map(static fn(array $row): array => $row + ['recorded_at' => $recordedAt], $changed);
+                $resource->insertRows($rows);
+                $this->recalculate($websiteId, array_values(array_unique(array_column($changed, 'product_id'))));
+            }
+        }
+    }
+
+    /**
+     * Compute the reference rows again from the history, for example after a change of the period.
+     */
+    public function rebuild(): void
+    {
+        $resource = $this->getHistoryResource();
+        foreach (Mage::app()->getWebsites() as $website) {
+            $websiteId = (int) $website->getId();
+            foreach (array_chunk($resource->getRecordedProductIds($websiteId), self::CHUNK_SIZE) as $chunk) {
+                $this->recalculate($websiteId, $chunk);
+            }
+        }
+    }
+
+    /**
+     * @param list<int> $productIds
+     */
+    public function recalculate(int $websiteId, array $productIds): void
+    {
+        $helper = Mage::helper('pricehistory');
+        $calculator = Mage::getSingleton('pricehistory/calculator');
+        $periodDays = $helper->getPeriodDays($websiteId);
+        $useKnownHistory = $helper->useKnownHistory($websiteId);
+        $computedAt = Mage::app()->getLocale()->formatDateForDb('now');
+
+        $series = [];
+        foreach ($this->getHistoryResource()->getRows($websiteId, $productIds) as $row) {
+            $series[$row['product_id'] . '-' . $row['customer_group_id']][] = $row;
+        }
+
+        $references = [];
+        foreach ($series as $rows) {
+            $current = array_last($rows);
+            $result = $calculator->calculate($rows, $periodDays, $useKnownHistory);
+            $references[] = [
+                'product_id' => $current['product_id'],
+                'website_id' => $websiteId,
+                'customer_group_id' => $current['customer_group_id'],
+                'price' => $result['price'],
+                'final_price' => $result['final_price'],
+                'min_price' => $current['min_price'] === null ? null : (float) $current['min_price'],
+                'lowest_price' => $result['lowest_price'],
+                'reference_price' => $result['reference_price'],
+                'discount_percent' => $result['discount_percent'],
+                'reduction_started_at' => $result['reduction_started_at'],
+                'coverage_complete' => (int) $result['coverage_complete'],
+                'is_noncompliant' => (int) $result['is_noncompliant'],
+                'computed_at' => $computedAt,
+            ];
+        }
+        Mage::getResourceSingleton('pricehistory/reference')->saveRows($references);
+    }
+
+    #[Maho\Config\CronJob('price_history_cleanup', schedule: '30 3 * * *')]
+    public function cleanup(): int
+    {
+        $days = Mage::helper('pricehistory')->getRetentionDays();
+        $cutoff = Mage::app()->getLocale()->formatDateForDb(sprintf('-%d days', $days));
+        return $this->getHistoryResource()->deleteEndedBefore($cutoff);
+    }
+
+    protected function getHistoryResource(): Maho_PriceHistory_Model_Resource_History
+    {
+        return Mage::getResourceSingleton('pricehistory/history');
+    }
+}

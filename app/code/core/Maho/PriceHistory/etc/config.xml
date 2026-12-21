@@ -48,6 +48,16 @@ SPDX-License-Identifier: OSL-3.0
                 </setup>
             </pricehistory_setup>
         </resources>
+        <index>
+            <indexer>
+                <price_history>
+                    <model>pricehistory/indexer_reference</model>
+                    <depends>
+                        <catalog_product_price/>
+                    </depends>
+                </price_history>
+            </indexer>
+        </index>
     </global>
     <frontend>
         <translate>

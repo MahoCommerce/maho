@@ -1,0 +1,214 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package Maho_PriceHistory
+ */
+
+declare(strict_types=1);
+
+uses(Tests\MahoBackendTestCase::class);
+
+/**
+ * Set a website value in memory only, so that a test that dies leaves no configuration behind.
+ */
+function priceHistoryWebsiteConfig(string $path, ?string $value): void
+{
+    $website = Mage::app()->getWebsite(1);
+    Mage::getConfig()->setNode('websites/' . $website->getCode() . '/' . $path, $value);
+    new ReflectionProperty($website, '_configCache')->setValue($website, []);
+}
+
+function priceHistoryEnable(bool $enabled): void
+{
+    foreach (Mage::app()->getWebsite(1)->getStores() as $store) {
+        $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, $enabled ? '1' : '0');
+    }
+}
+
+/**
+ * @return list<array<string, mixed>>
+ */
+function priceHistoryRows(int $productId, int $customerGroupId = 0): array
+{
+    $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
+    return $adapter->fetchAll(
+        $adapter->select()
+            ->from(Mage::getSingleton('core/resource')->getTableName('pricehistory/history'))
+            ->where('product_id = ?', $productId)
+            ->where('website_id = ?', 1)
+            ->where('customer_group_id = ?', $customerGroupId)
+            ->order(['recorded_at', 'history_id']),
+    );
+}
+
+function priceHistoryReference(int $productId, int $customerGroupId = 0): Maho_PriceHistory_Model_Reference
+{
+    $references = Mage::getResourceSingleton('pricehistory/reference')->loadForProducts(1, $customerGroupId, [$productId]);
+    expect($references)->toHaveKey($productId);
+    return $references[$productId];
+}
+
+/**
+ * Move every row of the product back in time, as if the history had run for $days.
+ */
+function priceHistoryAge(int $productId, int $days): void
+{
+    $resource = Mage::getSingleton('core/resource');
+    $adapter = $resource->getConnection('core_write');
+    $table = $resource->getTableName('pricehistory/history');
+    $rows = $adapter->fetchAll($adapter->select()->from($table, ['history_id', 'recorded_at'])->where('product_id = ?', $productId));
+    foreach ($rows as $row) {
+        $recordedAt = new DateTimeImmutable((string) $row['recorded_at'], new DateTimeZone('UTC'))->modify("-{$days} days");
+        $adapter->update($table, ['recorded_at' => $recordedAt->format('Y-m-d H:i:s')], ['history_id = ?' => (int) $row['history_id']]);
+    }
+}
+
+function priceHistorySetPrices(Mage_Catalog_Model_Product $product, array $data): void
+{
+    Mage::getModel('catalog/product')->setStoreId(0)->load($product->getId())->addData($data)->save();
+}
+
+beforeEach(function () {
+    priceHistoryEnable(true);
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_CUSTOMER_GROUPS, '0,1');
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'hide');
+    $this->product = createPriceWebsiteProduct('price-history', 100.0);
+});
+
+afterEach(function () {
+    if ($this->product?->getId()) {
+        Mage::app()->setCurrentStore(Mage_Core_Model_Store::ADMIN_CODE);
+        Mage::getModel('catalog/product')->load($this->product->getId())->delete();
+    }
+    priceHistoryEnable(false);
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_CUSTOMER_GROUPS, null);
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, null);
+});
+
+it('records the indexed price of a new product for each tracked customer group', function () {
+    $id = (int) $this->product->getId();
+
+    expect(priceHistoryRows($id, 0))->toHaveCount(1)
+        ->and(priceHistoryRows($id, 1))->toHaveCount(1)
+        ->and((float) priceHistoryRows($id, 0)[0]['final_price'])->toBe(100.0)
+        ->and(priceHistoryReference($id)->getReferencePrice())->toBeNull();
+});
+
+it('records nothing for a customer group that is not tracked', function () {
+    expect(priceHistoryRows((int) $this->product->getId(), 2))->toBe([]);
+});
+
+it('adds a row only when a price changes', function () {
+    $id = (int) $this->product->getId();
+    priceHistorySetPrices($this->product, ['name' => 'Renamed Price History Product']);
+    expect(priceHistoryRows($id))->toHaveCount(1);
+
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    $rows = priceHistoryRows($id);
+    expect($rows)->toHaveCount(2)
+        ->and((float) $rows[1]['final_price'])->toBe(80.0)
+        ->and((float) $rows[1]['price'])->toBe(100.0);
+});
+
+it('hides the reduction until the history covers the period, then crosses out the lowest price', function () {
+    $id = (int) $this->product->getId();
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+
+    $reference = priceHistoryReference($id);
+    expect($reference->getCoverageComplete())->toBeFalse()
+        ->and($reference->getLowestPrice())->toBe(100.0)
+        ->and($reference->getReferencePrice())->toBeNull();
+
+    // The 100 row ended 40 days ago. The 80 row was in effect for the whole period before the new reduction.
+    priceHistoryAge($id, 40);
+    priceHistorySetPrices($this->product, ['special_price' => 70.0]);
+    $reference = priceHistoryReference($id);
+    expect($reference->getCoverageComplete())->toBeTrue()
+        ->and($reference->getLowestPrice())->toBe(80.0)
+        ->and($reference->getReferencePrice())->toBe(80.0)
+        ->and($reference->getDiscountPercent())->toBe(13)
+        ->and($reference->getIsNoncompliant())->toBeTrue();
+});
+
+it('uses the recorded part of the period when the store allows it', function () {
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+
+    $reference = priceHistoryReference((int) $this->product->getId());
+    expect($reference->getReferencePrice())->toBe(100.0)
+        ->and($reference->getDiscountPercent())->toBe(20);
+});
+
+it('records a special price when its start date arrives and the index runs again', function () {
+    $id = (int) $this->product->getId();
+    $tomorrow = Mage::app()->getLocale()->utcToStore()->modify('+1 day')->format('Y-m-d');
+    priceHistorySetPrices($this->product, ['special_price' => 80.0, 'special_from_date' => $tomorrow]);
+    expect(priceHistoryRows($id))->toHaveCount(1);
+
+    $resource = Mage::getSingleton('core/resource');
+    $attribute = Mage::getSingleton('eav/config')->getAttribute('catalog_product', 'special_from_date');
+    $resource->getConnection('core_write')->update(
+        $attribute->getBackendTable(),
+        ['value' => Mage::app()->getLocale()->utcToStore()->modify('-1 day')->format('Y-m-d 00:00:00')],
+        ['entity_id = ?' => $id, 'attribute_id = ?' => (int) $attribute->getId()],
+    );
+    Mage::getResourceSingleton('catalog/product_indexer_price')->reindexProductIds([$id]);
+
+    $rows = priceHistoryRows($id);
+    expect($rows)->toHaveCount(2)
+        ->and((float) $rows[1]['final_price'])->toBe(80.0);
+});
+
+it('records a mass update of the price', function () {
+    $id = (int) $this->product->getId();
+    Mage::getSingleton('catalog/product_action')->updateAttributes([$id], ['price' => 120.0], 0);
+
+    $rows = priceHistoryRows($id);
+    expect($rows)->toHaveCount(2)
+        ->and((float) $rows[1]['price'])->toBe(120.0);
+});
+
+it('records nothing while the history is off', function () {
+    priceHistoryEnable(false);
+    $product = createPriceWebsiteProduct('price-history-off', 50.0);
+    try {
+        expect(priceHistoryRows((int) $product->getId()))->toBe([]);
+    } finally {
+        Mage::getModel('catalog/product')->load($product->getId())->delete();
+    }
+});
+
+it('rebuilds the reference rows from the history after a change of the period', function () {
+    $id = (int) $this->product->getId();
+    priceHistoryAge($id, 10);
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    expect(priceHistoryReference($id)->getCoverageComplete())->toBeFalse();
+
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_RULE, 'custom');
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS, '7');
+    try {
+        Mage::getSingleton('pricehistory/indexer_reference')->reindexAll();
+        expect(priceHistoryReference($id)->getCoverageComplete())->toBeTrue()
+            ->and(priceHistoryReference($id)->getReferencePrice())->toBe(100.0);
+    } finally {
+        priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_RULE, null);
+        priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS, null);
+    }
+});
+
+it('deletes old rows but keeps the row in effect at the start of the kept history', function () {
+    $id = (int) $this->product->getId();
+    priceHistorySetPrices($this->product, ['special_price' => 90.0]);
+    priceHistoryAge($id, 1000);
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    expect(priceHistoryRows($id))->toHaveCount(3);
+
+    Mage::getSingleton('pricehistory/recorder')->cleanup();
+
+    $rows = priceHistoryRows($id);
+    expect($rows)->toHaveCount(2)
+        ->and((float) $rows[0]['final_price'])->toBe(90.0)
+        ->and((float) $rows[1]['final_price'])->toBe(80.0);
+});
