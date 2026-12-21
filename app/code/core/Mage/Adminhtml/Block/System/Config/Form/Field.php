@@ -89,21 +89,19 @@ class Mage_Adminhtml_Block_System_Config_Form_Field extends Mage_Adminhtml_Block
                 $defText = implode(', ', $defTextArr);
             }
 
-            $inheritHtml = '<label class="config-inherit-label" title="' . htmlspecialchars($defText) . '">'
+            $inheritHtml = '<label class="scope-pill-inherit" title="' . htmlspecialchars($defText) . '">'
                 . '<input id="' . $id . '_inherit" name="' . $namePrefix . '[inherit]" type="checkbox" value="1"'
                 . ' class="checkbox config-inherit" ' . $inherit
                 . ' onclick="toggleValueElements(this, this.closest(\'.config-use-default\').previousElementSibling)" />'
                 . '<span>' . $checkboxLabel . '</span></label>';
         }
 
-        $scopeHtml = $element->getScope() && $element->getScopeLabel()
-            ? '<span class="config-scope">' . $element->getScopeLabel() . '</span>'
+        $scopeLabel = $element->getScope() && $element->getScopeLabel()
+            ? $element->getScopeLabel()
             : '';
-        if ($inheritHtml !== '' || $scopeHtml !== '') {
-            $html .= '<div class="config-use-default"><span class="config-scope-group">'
-                . $inheritHtml
-                . ($inheritHtml !== '' && $scopeHtml !== '' ? '<span class="config-scope-divider"></span>' : '')
-                . $scopeHtml . '</span></div>';
+        $pillHtml = Mage::helper('adminhtml')->getScopePillHtml($inheritHtml, $scopeLabel);
+        if ($pillHtml !== '') {
+            $html .= '<div class="config-use-default">' . $pillHtml . '</div>';
         }
 
         return $this->_decorateRowHtml($element, $html);

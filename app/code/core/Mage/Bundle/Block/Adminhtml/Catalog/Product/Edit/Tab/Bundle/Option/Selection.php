@@ -111,11 +111,13 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
             $id = $this->getFieldId() . '_{{index}}_price_scope';
             $name = $this->getFieldName() . '[{{parentIndex}}][{{index}}][default_price_scope]';
             $class = 'bundle-option-price-scope-checkbox';
-            $label = Mage::helper('bundle')->__('Use Default Value');
+            $label = Mage::helper('adminhtml')->__('Use Default');
             $disabled = ($this->getCanEditPrice() === false) ? ' disabled="disabled"' : '';
-            $checkboxHtml = '<input type="checkbox" id="' . $id . '" class="' . $class . '" name="' . $name
-                . '"' . $disabled . ' value="1">';
-            $checkboxHtml .= '<label class="normal" for="' . $id . '">' . $label . '</label>';
+            $checkboxHtml = '<label class="scope-pill-inherit" for="' . $id . '">'
+                . '<input type="checkbox" id="' . $id . '" class="' . $class . '" name="' . $name
+                . '"' . $disabled . ' value="1">'
+                . '<span>' . $label . '</span></label>';
+            $checkboxHtml = Mage::helper('adminhtml')->getScopePillHtml($checkboxHtml);
         }
         return $checkboxHtml;
     }

@@ -15,10 +15,14 @@ uses(Tests\MahoBackendTestCase::class);
  * Build the element graph the block reads through:
  * block->getElement()->getEntityAttribute() and ->getForm()->getDataObject().
  */
-function makeFieldsetElementBlock(int $isGlobal, int $storeId): Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element
-{
+function makeFieldsetElementBlock(
+    int $isGlobal,
+    int $storeId,
+    string $frontendInput = 'text',
+): Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element {
     $attribute = Mage::getModel('catalog/resource_eav_attribute');
     $attribute->setData('is_global', $isGlobal);
+    $attribute->setData('frontend_input', $frontendInput);
 
     $dataObject = Mage::getModel('catalog/product');
     $dataObject->setStoreId($storeId);
@@ -61,5 +65,31 @@ describe('Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element::isGlobalA
         $block = makeFieldsetElementBlock(CatalogAttribute::SCOPE_STORE, 1);
 
         expect($block->isGlobalAttributeEditedInStoreScope())->toBeFalse();
+    });
+});
+
+describe('Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element::getScopeLabel', function () {
+    it('returns the plain translated label of each scope', function () {
+        expect(makeFieldsetElementBlock(CatalogAttribute::SCOPE_GLOBAL, 1)->getScopeLabel())->toBe('Global')
+            ->and(makeFieldsetElementBlock(CatalogAttribute::SCOPE_WEBSITE, 1)->getScopeLabel())->toBe('Website')
+            ->and(makeFieldsetElementBlock(CatalogAttribute::SCOPE_STORE, 1)->getScopeLabel())->toBe('Store View');
+    });
+
+    it('returns no label in single store mode', function () {
+        $property = new ReflectionProperty(Mage_Core_Model_App::class, '_isSingleStore');
+        $original = $property->getValue(Mage::app());
+        $property->setValue(Mage::app(), true);
+
+        try {
+            expect(makeFieldsetElementBlock(CatalogAttribute::SCOPE_STORE, 1)->getScopeLabel())->toBe('')
+                ->and(makeFieldsetElementBlock(CatalogAttribute::SCOPE_GLOBAL, 1)->getScopeLabel())->toBe('');
+        } finally {
+            $property->setValue(Mage::app(), $original);
+        }
+    });
+
+    it('returns no label for the gallery input', function () {
+        expect(makeFieldsetElementBlock(CatalogAttribute::SCOPE_STORE, 1, 'gallery')->getScopeLabel())->toBe('')
+            ->and(makeFieldsetElementBlock(CatalogAttribute::SCOPE_GLOBAL, 1, 'gallery')->getScopeLabel())->toBe('');
     });
 });

@@ -11,6 +11,7 @@
 ?>
 <?php $product = $this->getProduct() ?>
 <?php $helper = Mage::helper('downloadable') ?>
+<?php $scopeLabel = Mage::app()->isSingleStoreMode() ? '' : Mage::helper('adminhtml')->__('Store View') ?>
 <div class="fieldset">
 <table cellspacing="0" class="form-list">
     <tbody>
@@ -21,16 +22,18 @@
             <td class="value">
                 <input type="text" class="input-text" name="product[samples_title]" value="<?= $this->escapeHtml($product->getId() ? $product->getSamplesTitle() : $this->getSamplesTitle()) ?>" <?= ($product->getStoreId() && $this->getUsedDefault()) ? 'disabled' : '' ?>>
             </td>
-            <td class="scope-label">
-            <?php if (!Mage::app()->isSingleStoreMode()): ?>
-                <?= Mage::helper('adminhtml')->__('[STORE VIEW]') ?>
-            <?php endif ?>
-            </td>
-            <td class="value use-default">
-            <?php if ($product->getStoreId()): ?>
-                <input id="sample_title_default" type="checkbox" name="use_default[]" value="samples_title" onclick="toggleValueElements(this, this.parentNode.parentNode)" <?= $this->getUsedDefault() ? 'checked' : '' ?>>
-                <label class="normal" for="sample_title_default"><?= $helper->__('Use Default Value') ?></label>
-            <?php endif ?>
+            <td class="scope-cell">
+            <?php
+            $inheritHtml = '';
+            if ($product->getStoreId()) {
+                $inheritHtml = '<label class="scope-pill-inherit" for="sample_title_default">'
+                    . '<input id="sample_title_default" type="checkbox" name="use_default[]" value="samples_title"'
+                    . ' onclick="toggleValueElements(this, this.closest(\'tr\'))"'
+                    . ($this->getUsedDefault() ? ' checked' : '') . '>'
+                    . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>';
+            }
+            echo Mage::helper('adminhtml')->getScopePillHtml($inheritHtml, $scopeLabel);
+            ?>
             </td>
         </tr>
     </tbody>
@@ -71,8 +74,11 @@
             <input type="text" class="required-entry input-text" name="downloadable[sample][{{id}}][title]" value="{{title}}">
             <?php if ($product->getStoreId()): ?>
             <br>
-            <input type="checkbox" id="downloadable_sample_{{id}}_title" name="downloadable[sample][{{id}}][use_default_title]" value="1">
-            <label class="normal" for="downloadable_sample_{{id}}_title"><?= $helper->__('Use Default Value') ?></label>
+            <?= Mage::helper('adminhtml')->getScopePillHtml(
+                '<label class="scope-pill-inherit" for="downloadable_sample_{{id}}_title">'
+                . '<input type="checkbox" id="downloadable_sample_{{id}}_title" name="downloadable[sample][{{id}}][use_default_title]" value="1">'
+                . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>',
+            ) ?>
             <?php endif ?>
         </td>
         <td>

@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Helper_Pricestep extends \Maho\Data\
     public function getToggleCode(): string
     {
         $htmlId = 'use_config_' . $this->getHtmlId();
-        return 'toggleValueElements(this, this.parentNode.parentNode);'
+        return 'toggleValueElements(this, this.closest(\'tr\'));'
             . "if (!this.checked) toggleValueElements(document.getElementById('$htmlId'), document.getElementById('$htmlId').parentNode);";
     }
 

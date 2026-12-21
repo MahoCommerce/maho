@@ -1031,7 +1031,7 @@ input.price {
     border: 0!important
 }
 
-.form-list td.label,.form-list td.value,.form-list td.value2,.form-list td.note,.form-list td.scope-label,.form-list td.use-default {
+.form-list td.label,.form-list td.value,.form-list td.value2,.form-list td.note,.form-list td.scope-label,.form-list td.scope-cell,.form-list td.use-default {
     border: 0!important;
     padding-top: var(--maho-space-2)!important;
     padding-bottom: var(--maho-space-2)!important;
@@ -1047,12 +1047,6 @@ input.price {
 
 .form-list td.label {
     width: 220px
-}
-
-.form-list td.use-default label {
-    display: inline-block;
-    vertical-align: middle;
-    padding: 0 var(--maho-space-1)
 }
 
 .form-list td.label label {
@@ -1139,7 +1133,7 @@ input.price {
     width: 98%!important
 }
 
-.fieldset-wide .form-list td.scope-label {
+.fieldset-wide .form-list td.scope-label,.fieldset-wide .form-list td.scope-cell {
     white-space: nowrap;
     width: 1px
 }

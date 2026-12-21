@@ -17,7 +17,7 @@ use Maho\ApiPlatform\Service\StoreContext;
  *
  * The data comes from the "exists store value" flags that the catalog EAV load sets
  * for each value row of the store view (a row with a NULL value included). The admin
- * "Use Default Value" checkboxes use the same flags.
+ * "Use Default" checkboxes use the same flags.
  */
 final class StoreOverrides
 {

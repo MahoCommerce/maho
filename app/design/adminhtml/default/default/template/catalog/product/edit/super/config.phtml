@@ -58,8 +58,11 @@
     <div class="values-container right">
         <label for="__id___label" class="bold"><?= Mage::helper('catalog')->__('Attribute Name:') ?></label>
         <input id="__id___label" type="text" <?php if ($this->isAttributesConfigurationReadonly()): ?> disabled="disabled" <?php endif ?> class="input-text attribute-label required-entry template no-display" value="{{label}}" readonly="label">
-        <input id="__id___label_use_default" type="checkbox" value="1" " checked="use_default" class="attribute-use-default-label">
-        <label for="__id___label_use_default"><?= Mage::helper('catalog')->__('Use default') ?> ('{{store_label}}')</label>
+        <?= Mage::helper('adminhtml')->getScopePillHtml(
+            '<label class="scope-pill-inherit" for="__id___label_use_default">'
+            . '<input id="__id___label_use_default" type="checkbox" value="1" checked="use_default" class="attribute-use-default-label">'
+            . '<span>' . Mage::helper('adminhtml')->__('Use Default') . " ('{{store_label}}')</span></label>",
+        ) ?>
         <ul class="attribute-values">
         </ul>
     </div>
@@ -82,7 +85,13 @@
 </div>
 <?php if ($this->getShowUseDefaultPrice()): ?>
 <div class="attribute-values-container">
-    &nbsp;<input id="__id___default" type="checkbox" <?php if ($this->isAttributesPricesReadonly() || $this->getCanEditPrice() === false): ?> disabled="disabled" <?php endif ?> class="attribute-use-default-value"> <label for="__id___default" class="normal"><?= Mage::helper('catalog')->__('Use Default Value') ?></label>
+    <?= Mage::helper('adminhtml')->getScopePillHtml(
+        '<label class="scope-pill-inherit" for="__id___default">'
+        . '<input id="__id___default" type="checkbox"'
+        . ($this->isAttributesPricesReadonly() || $this->getCanEditPrice() === false ? ' disabled="disabled"' : '')
+        . ' class="attribute-use-default-value">'
+        . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>',
+    ) ?>
 </div>
 <?php endif ?>
 <?php else: ?>
@@ -95,7 +104,11 @@
 </div>
 <?php if ($this->getShowUseDefaultPrice()): ?>
 <div class="attribute-values-container no-display">
-    <input id="__id___default" type="checkbox" <?php if ($this->isReadonly() || $this->getCanEditPrice() === false): ?> disabled="disabled" <?php endif ?> class="attribute-use-default-value">
+    <?= Mage::helper('adminhtml')->getScopePillHtml(
+        '<input id="__id___default" type="checkbox"'
+        . ($this->isReadonly() || $this->getCanEditPrice() === false ? ' disabled="disabled"' : '')
+        . ' class="attribute-use-default-value">',
+    ) ?>
 </div>
 <?php endif ?>
 <?php endif ?>

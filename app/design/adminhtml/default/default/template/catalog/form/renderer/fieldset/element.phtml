@@ -13,7 +13,22 @@
 <?php $this->checkFieldDisable() ?>
 <?php
     $elementToggleCode = $_element->getToggleCode() ? $_element->getToggleCode()
-        : 'toggleValueElements(this, this.parentNode.parentNode)';
+        : "toggleValueElements(this, this.closest('tr'))";
+?>
+<?php
+$scopePillHtml = '';
+if ($this->canDisplayUseDefault()) {
+    $inheritHtml = '<label class="scope-pill-inherit" for="' . $_element->getHtmlId() . '_default">'
+        . '<input ' . ($_element->getReadonly() ? 'disabled="disabled" ' : '')
+        . 'type="checkbox" name="use_default[]" id="' . $_element->getHtmlId() . '_default"'
+        . ($this->usedDefault() ? ' checked="checked"' : '')
+        . ' onclick="' . $elementToggleCode . '"'
+        . ' value="' . $this->getAttributeCode() . '">'
+        . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>';
+    $scopePillHtml = Mage::helper('adminhtml')->getScopePillHtml($inheritHtml, $this->getScopeLabel());
+} else {
+    $scopePillHtml = Mage::helper('adminhtml')->getScopePillHtml('', $this->getScopeLabel());
+}
 ?>
 
 <?php if ($_element->getType() == 'hidden'): ?>
@@ -29,12 +44,6 @@
             <p class="note"><?= $this->__($_element->getNote()) ?></p>
         <?php endif ?>
     </td>
-    <td class="scope-label"><span class="nobr"><?= $this->getScopeLabel() ?></span></td>
-    <?php if ($this->canDisplayUseDefault()): ?>
-    <td class="value use-default">
-        <input <?php if ($_element->getReadonly()): ?> disabled="disabled"<?php endif ?> type="checkbox" name="use_default[]" id="<?= $_element->getHtmlId() ?>_default"<?php if ($this->usedDefault()): ?> checked="checked"<?php endif ?> onclick="<?= $elementToggleCode ?>" value="<?= $this->getAttributeCode() ?>">
-        <label for="<?= $_element->getHtmlId() ?>_default" class="normal"><?= $this->__('Use Default Value') ?></label>
-    </td>
-    <?php endif ?>
+    <td class="scope-cell"><?= $scopePillHtml ?></td>
 </tr>
 <?php endif ?>

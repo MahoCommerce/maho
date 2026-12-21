@@ -40,7 +40,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
     }
 
     /**
-     * Check "Use default" checkbox display availability
+     * Check "Use Default" checkbox display availability
      */
     public function canDisplayUseDefault(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool
     {
@@ -98,11 +98,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
         }
 
         if ($attribute->isScopeGlobal()) {
-            $html .= '<br>' . Mage::helper('adminhtml')->__('[GLOBAL]');
+            $html .= Mage::helper('adminhtml')->__('Global');
         } elseif ($attribute->isScopeWebsite()) {
-            $html .= '<br>' . Mage::helper('adminhtml')->__('[WEBSITE]');
+            $html .= Mage::helper('adminhtml')->__('Website');
         } elseif ($attribute->isScopeStore()) {
-            $html .= '<br>' . Mage::helper('adminhtml')->__('[STORE VIEW]');
+            $html .= Mage::helper('adminhtml')->__('Store View');
         }
         return $html;
     }

@@ -118,12 +118,12 @@ character reference such as `&#39;` or `&amp;`. A `&` alone is allowed. The REST
 
 ## URL keys per store view
 
-The **URL Key** has the scope **[STORE VIEW]**. Each store view can have its own URL key for the
+The **URL Key** has the scope **Store View**. Each store view can have its own URL key for the
 same product or category, for example `summer-dress` in English and `abito-estivo` in Italian.
 
 1. Open the product or category.
 2. Select the store view with the store view switcher at the top of the page.
-3. Clear **Use Default Value** next to **URL Key**, and enter the URL key for that store view.
+3. Clear **Use Default** next to **URL Key**, and enter the URL key for that store view.
 4. Save.
 
 Each store view has its own set of rewrites. A product gets URLs only in the store views of the
@@ -158,13 +158,13 @@ With 0, it keeps them forever.
 | The URL contains `catalog/product/view/id/` | The product has no rewrite in this store view | Check that the product is assigned to the website, then reindex **Catalog URL Rewrites** |
 | An old link gives "page not found" after you changed the URL key | **Create Permanent Redirect for old URL** was cleared when you saved | Add a custom rewrite from the old URL to the new one, with **Redirect** set to **Permanent (301)** |
 | An old link of a deleted product gives "410 Gone" | The store remembers the URLs of deleted products | Add a custom rewrite with a redirect to a replacement page, if you have one |
-| The Italian store view shows the English URL key | The URL Key in the Italian store view uses the default value | Select the Italian store view, clear **Use Default Value** and enter the Italian URL key |
+| The Italian store view shows the English URL key | The URL Key in the Italian store view uses the default value | Select the Italian store view, clear **Use Default** and enter the Italian URL key |
 | A new suffix such as `.html` does not show | The rewrites still use the old setting | Reindex **Catalog URL Rewrites** and flush the cache |
 
 ## Related
 
 - [404 Errors Report](404-errors.md) for the addresses that answer 404, and a redirect for each one.
 - [SEO](seo.md) for canonical tags and the other search engine settings.
-- [Scope](scope.md) for store view values and **Use Default Value**.
+- [Scope](scope.md) for store view values and **Use Default**.
 - [CMS Pages and Blocks in Store Views](cms-store-views.md) for a CMS page that has the same path as
   a rewrite.

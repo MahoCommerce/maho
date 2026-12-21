@@ -73,7 +73,7 @@ class Mage_Catalog_Service_Product_Option
      * its title as the default title and as the title of the store view, as in the admin product form.
      *
      * In a store view, the data "use_default" of an option from getById(), and the key "use_default" of an array in
-     * "values", list the fields whose store view value goes back to the default value, as the "Use Default Value"
+     * "values", list the fields whose store view value goes back to the default value, as the "Use Default"
      * checkboxes of the admin product form: only "title". It deletes the store view title and wins over a title in
      * the same data.
      *

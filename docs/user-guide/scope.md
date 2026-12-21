@@ -38,16 +38,16 @@ or at **Default Config** has no effect on that store view.
 At the top left of **System > Configuration**, the **Current Configuration Scope** dropdown selects
 the scope that you edit: **Default Config**, a website, or a store view.
 
-Each setting shows a label next to it. In the configuration, the label is after the **Use Default**
-checkbox, without the brackets. The label is the most specific scope where you can set it:
+Each setting shows a pill next to it. The pill holds the checkbox, when available, and the scope
+label after a divider. The label is the most specific scope where you can set it:
 
 | Label | Where you can set the value |
 |-------|-----------------------------|
-| [GLOBAL] | Only in **Default Config** |
-| [WEBSITE] | In **Default Config** and per website |
-| [STORE VIEW] | In **Default Config**, per website and per store view |
+| Global | Only in **Default Config** |
+| Website | In **Default Config** and per website |
+| Store View | In **Default Config**, per website and per store view |
 
-A setting that you cannot change at the selected scope does not show. For example, a [GLOBAL]
+A setting that you cannot change at the selected scope does not show. For example, a **Global**
 setting is not in the page when you select a website.
 
 ### Use Default and Use Website
@@ -97,33 +97,33 @@ and look at **Scope**.
 
 | Scope | Label on the product page | How the value works |
 |-------|---------------------------|---------------------|
-| Global | [GLOBAL] | One value for every website and store view. In a store view the field is read-only |
-| Website | [WEBSITE] | One value per website. When you save it in a store view, the store saves it for every store view of that website |
-| Store View | [STORE VIEW] | One value per store view |
+| Global | Global | One value for every website and store view. In a store view the field is read-only |
+| Website | Website | One value per website. When you save it in a store view, the store saves it for every store view of that website |
+| Store View | Store View | One value per store view |
 
-For example, the **Name** and the **URL Key** are [STORE VIEW] attributes, so each language can
-have its own. The **Status** is a [WEBSITE] attribute, so you enable or disable a product for a
+For example, the **Name** and the **URL Key** are **Store View** attributes, so each language can
+have its own. The **Status** is a **Website** attribute, so you enable or disable a product for a
 whole website.
 
 ### Which value wins
 
 For a product or category in a store view, the store looks for a value in this order:
 
-1. The value saved for that store view. For a [WEBSITE] attribute, this is the value that you saved
+1. The value saved for that store view. For a **Website** attribute, this is the value that you saved
    in any store view of the same website.
 2. The default value, saved with **All Store Views**.
 
-### Use Default Value
+### Use Default
 
-When you select a store view, each [WEBSITE] and [STORE VIEW] field has a **Use Default Value**
-checkbox.
+When you select a store view, each **Website** and **Store View** field has a **Use Default**
+checkbox in the scope pill.
 
 - Selected: the store view uses the default value. The field is read-only.
-- Cleared: you can enter a value for this store view. For a [WEBSITE] attribute, the value applies
+- Cleared: you can enter a value for this store view. For a **Website** attribute, the value applies
   to every store view of the website.
 
-When you select **Use Default Value** again and save, the store deletes the value of the store
-view. For a [WEBSITE] attribute, it deletes the value of every store view of the website.
+When you select **Use Default** again and save, the store deletes the value of the store
+view. For a **Website** attribute, it deletes the value of every store view of the website.
 
 ## Prices
 
@@ -132,8 +132,8 @@ Catalog > Price**. You can change it only in **Default Config**.
 
 | Catalog Price Scope | What it does |
 |---------------------|--------------|
-| Global | One price for all websites. Price fields show [GLOBAL] and are read-only in a store view. All websites use the base currency of **Default Config** |
-| Website | Each website can have its own prices. Price fields show [WEBSITE]. Each website can have its own base currency |
+| Global | One price for all websites. Price fields show **Global** and are read-only in a store view. All websites use the base currency of **Default Config** |
+| Website | Each website can have its own prices. Price fields show **Website**. Each website can have its own base currency |
 
 The Catalog Price Scope applies to the **Price**, **Special Price**, **Cost** and
 **Manufacturer's Suggested Retail Price** fields. It also decides if tier prices, group prices,
@@ -143,7 +143,7 @@ To set a price for one website, with **Catalog Price Scope** set to **Website**:
 
 1. Open the product.
 2. In **Choose Store View**, select a store view of that website.
-3. Clear **Use Default Value** next to the price and enter the price.
+3. Clear **Use Default** next to the price and enter the price.
 4. Save. The price applies to every store view of that website.
 
 ## Only one store view
@@ -157,13 +157,13 @@ categories and the scope labels. It saves all product and category values as def
 |--------------|-----|------------|
 | You want the original value of a setting back | **Default Config** has a saved value | Select **Default Config**, select **Use Default** and save |
 | You changed a setting in **Default Config**, but one store view does not change | The store view, or its website, has its own value | Select that store view in **Current Configuration Scope**, select **Use Website** or **Use Default**, and save. Do the same for the website |
-| A setting is missing when you select a store view | The setting is [GLOBAL] or [WEBSITE] | Select **Default Config** or the website |
+| A setting is missing when you select a store view | The setting is **Global** or **Website** | Select **Default Config** or the website |
 | You changed a setting in the admin, but the store does not use the new value | The hosting sets this value with an environment variable | Ask the hosting to change or remove the variable |
-| A product field is read-only in a store view | The attribute is [GLOBAL], or **Use Default Value** is selected | Select **All Store Views** for a [GLOBAL] attribute, or clear **Use Default Value** |
-| You changed a value in one store view, and another store view also changed | The attribute is [WEBSITE], and both store views are in the same website | Change the **Scope** of the attribute to Store View, if each store view needs its own value |
-| You disabled a product in the Italian store view, and the English store view also hides it | **Status** is a [WEBSITE] attribute | Put the store views in different websites, or accept one status per website |
+| A product field is read-only in a store view | The attribute is **Global**, or **Use Default** is selected | Select **All Store Views** for a **Global** attribute, or clear **Use Default** |
+| You changed a value in one store view, and another store view also changed | The attribute is **Website**, and both store views are in the same website | Change the **Scope** of the attribute to Store View, if each store view needs its own value |
+| You disabled a product in the Italian store view, and the English store view also hides it | **Status** is a **Website** attribute | Put the store views in different websites, or accept one status per website |
 | The price fields cannot be changed in a store view | **Catalog Price Scope** is Global | Set it to Website, if the websites need different prices |
-| A product shows the English name in the Italian store view | The Italian store view has no own value and uses the default | Select the Italian store view, clear **Use Default Value** and enter the name |
+| A product shows the English name in the Italian store view | The Italian store view has no own value and uses the default | Select the Italian store view, clear **Use Default** and enter the name |
 
 ## Related
 

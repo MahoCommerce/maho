@@ -54,6 +54,27 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Render the shared scope pill: an optional inherit checkbox and the scope label.
+     * The inherit HTML is built by the caller so it keeps its own input and label.
+     */
+    public function getScopePillHtml(string $inheritHtml = '', string $scopeLabel = ''): string
+    {
+        $scopeHtml = $scopeLabel !== ''
+            ? '<span class="scope-pill-scope">' . $this->escapeHtml($scopeLabel) . '</span>'
+            : '';
+        if ($inheritHtml === '' && $scopeHtml === '') {
+            return '';
+        }
+
+        $html = '<span class="scope-pill">' . $inheritHtml;
+        if ($inheritHtml !== '' && $scopeHtml !== '') {
+            $html .= '<span class="scope-pill-divider"></span>';
+        }
+
+        return $html . $scopeHtml . '</span>';
+    }
+
+    /**
      * Decode the base64 query string $filterString of a grid or a report filter. Keep a value only when it is
      * a string or an array of strings, as the filter forms post them.
      *

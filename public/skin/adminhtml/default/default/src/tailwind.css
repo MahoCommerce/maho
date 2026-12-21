@@ -27,6 +27,9 @@
 /* Mage_Adminhtml_Block_Page_Menu writes the main menu, and Tailwind does not scan app/code */
 @source inline("d-menu d-menu-horizontal");
 
+/* Mage_Adminhtml_Helper_Data::getScopePillHtml() writes the scope pill classes */
+@source inline("scope-pill scope-pill-inherit scope-pill-divider scope-pill-scope");
+
 /* Mage_Adminhtml_Block_System_Account_Edit_Form writes the backend font size range */
 @source inline("d-range d-range-primary");
 

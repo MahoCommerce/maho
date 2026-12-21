@@ -24,30 +24,33 @@ $_readonly = $_element->getReadonly();
 
     <?php if ($this->hasUseDefault()): ?>
         <div id="<?= $this->getHtmlId() ?>_default" class="gallery-use-default">
-            <span><?= Mage::helper('catalog')->__('Use Default Value') ?>:</span>
-            <label>
-                <input id="use_default_label" class="default-checkbox" type="checkbox" value="label"
-                    <?php if ($_element->getAttributeReadonly('label')): ?> disabled="disabled"<?php endif ?>
-                    <?php if ($_element->usedDefault('label')): ?> checked<?php endif ?>
-                       onclick="<?= $this->getJsObjectName() ?>.updateUseDefault(this)">
-                <?= Mage::helper('catalog')->__('Label') ?>
-            </label>
-            <label>
-                <input id="use_default_position" class="default-checkbox" type="checkbox" value="position"
-                    <?php if ($_element->getAttributeReadonly('position')): ?> disabled="disabled"<?php endif ?>
-                    <?php if ($_element->usedDefault('position')): ?> checked<?php endif ?>
-                       onclick="<?= $this->getJsObjectName() ?>.updateUseDefault(this)">
-                <?= Mage::helper('catalog')->__('Sort Order') ?>
-            </label>
+            <span><?= Mage::helper('adminhtml')->__('Use Default') ?>:</span>
+            <?= Mage::helper('adminhtml')->getScopePillHtml(
+                '<label class="scope-pill-inherit" for="use_default_label">'
+                . '<input id="use_default_label" class="default-checkbox" type="checkbox" value="label"'
+                . ($_element->getAttributeReadonly('label') ? ' disabled="disabled"' : '')
+                . ($_element->usedDefault('label') ? ' checked' : '')
+                . ' onclick="' . $this->getJsObjectName() . '.updateUseDefault(this)">'
+                . '<span>' . Mage::helper('catalog')->__('Label') . '</span></label>',
+            ) ?>
+            <?= Mage::helper('adminhtml')->getScopePillHtml(
+                '<label class="scope-pill-inherit" for="use_default_position">'
+                . '<input id="use_default_position" class="default-checkbox" type="checkbox" value="position"'
+                . ($_element->getAttributeReadonly('position') ? ' disabled="disabled"' : '')
+                . ($_element->usedDefault('position') ? ' checked' : '')
+                . ' onclick="' . $this->getJsObjectName() . '.updateUseDefault(this)">'
+                . '<span>' . Mage::helper('catalog')->__('Sort Order') . '</span></label>',
+            ) ?>
             <?php foreach ($this->getMediaAttributes() as $_attribute): ?>
                 <?php if ($_element->canDisplayUseDefault($_attribute)): ?>
-                    <label>
-                        <input class="default-checkbox" name="use_default[]" type="checkbox" value="<?= $_attribute->getAttributeCode() ?>"
-                            <?php if ($_element->getAttributeReadonly($_attribute->getAttributeCode())): ?> disabled="disabled"<?php endif ?>
-                            <?php if ($_element->usedDefault($_attribute)): ?> checked<?php endif ?>
-                               onclick="<?= $this->getJsObjectName() ?>.updateUseDefault()">
-                        <?= $this->escapeHtml($_attribute->getFrontend()->getLabel()) ?>
-                    </label>
+                    <?= Mage::helper('adminhtml')->getScopePillHtml(
+                '<label class="scope-pill-inherit">'
+                        . '<input class="default-checkbox" name="use_default[]" type="checkbox" value="' . $this->escapeHtml($_attribute->getAttributeCode()) . '"'
+                        . ($_element->getAttributeReadonly($_attribute->getAttributeCode()) ? ' disabled="disabled"' : '')
+                        . ($_element->usedDefault($_attribute) ? ' checked' : '')
+                        . ' onclick="' . $this->getJsObjectName() . '.updateUseDefault()">'
+                        . '<span>' . $this->escapeHtml($_attribute->getFrontend()->getLabel()) . '</span></label>',
+            ) ?>
                 <?php endif ?>
             <?php endforeach ?>
         </div>

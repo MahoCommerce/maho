@@ -44,7 +44,7 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
     }
 
     /**
-     * Check "Use default" checkbox display availability
+     * Check "Use Default" checkbox display availability
      */
     public function canDisplayUseDefault(): bool
     {
@@ -139,11 +139,11 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
         }
 
         if ($attribute->isScopeGlobal() || $isGlobalPriceScope) {
-            $html .= Mage::helper('adminhtml')->__('[GLOBAL]');
+            $html .= Mage::helper('adminhtml')->__('Global');
         } elseif ($attribute->isScopeWebsite()) {
-            $html .= Mage::helper('adminhtml')->__('[WEBSITE]');
+            $html .= Mage::helper('adminhtml')->__('Website');
         } elseif ($attribute->isScopeStore()) {
-            $html .= Mage::helper('adminhtml')->__('[STORE VIEW]');
+            $html .= Mage::helper('adminhtml')->__('Store View');
         }
 
         return $html;
