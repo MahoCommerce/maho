@@ -47,10 +47,11 @@ describe('Custom option scope checkbox in the admin form', function () {
             ->toContain('<span>Use Default</span></label>');
     });
 
-    it('leaves the select row out of the id and the name of an option field', function () {
+    it('links the scope pill label to the option field checkbox, with no select row in the id', function () {
         $html = new Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option()->getCheckboxScopeHtml(3, 'price', false);
 
         expect($html)
+            ->toContain('<label class="scope-pill-inherit" for="product_option_3_price_use_default">')
             ->toContain('id="product_option_3_price_use_default"')
             ->toContain('name="product[options][3][scope][price]"')
             ->not->toContain('checked="checked"');

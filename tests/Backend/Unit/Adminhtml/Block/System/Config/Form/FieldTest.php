@@ -32,7 +32,7 @@ describe('Mage_Adminhtml_Block_System_Config_Form_Field::render', function () {
             ->not->toContain('config-scope-group');
     });
 
-    it('renders the Use Website label and the escaped default value as the title', function () {
+    it('puts the Use Website label and the default value, escaped once, in the title of the scope pill label', function () {
         $element = new Maho\Data\Form\Element\Text([
             'html_id' => 'f',
             'name' => 'groups[g][fields][f][value]',
