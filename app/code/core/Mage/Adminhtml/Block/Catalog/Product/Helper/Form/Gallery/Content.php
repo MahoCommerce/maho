@@ -129,7 +129,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
         $imageTypes = [];
         foreach ($this->getMediaAttributes() as $attribute) {
             $name = (string) $attribute->getFrontend()->getLabel();
-            $scope = Mage::helper('catalog')->__($this->getElement()->getScopeLabel($attribute));
+            $scope = $this->getElement()->getScopeLabel($attribute);
             $imageTypes[$attribute->getAttributeCode()] = [
                 'label' => $name . ' ' . $scope,
                 'name'  => $name,

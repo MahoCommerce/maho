@@ -1031,7 +1031,7 @@ input.price {
     border: 0!important
 }
 
-.form-list td.label,.form-list td.value,.form-list td.value2,.form-list td.note,.form-list td.scope-label,.form-list td.use-default {
+.form-list td.label,.form-list td.value,.form-list td.value2,.form-list td.note,.form-list td.scope-label,.form-list td.scope-cell {
     border: 0!important;
     padding-top: var(--maho-space-2)!important;
     padding-bottom: var(--maho-space-2)!important;
@@ -1047,12 +1047,6 @@ input.price {
 
 .form-list td.label {
     width: 220px
-}
-
-.form-list td.use-default label {
-    display: inline-block;
-    vertical-align: middle;
-    padding: 0 var(--maho-space-1)
 }
 
 .form-list td.label label {
@@ -1116,7 +1110,7 @@ input.price {
     display: inline
 }
 
-.columns .form-list td.value input[type=checkbox][id*=use_] {
+.columns .form-list td.value input[type=checkbox][id*=use_]:not(.scope-pill input) {
     margin: var(--maho-space-2) var(--maho-space-3) 0 0;
     vertical-align: top
 }
@@ -1139,7 +1133,7 @@ input.price {
     width: 98%!important
 }
 
-.fieldset-wide .form-list td.scope-label {
+.fieldset-wide .form-list td.scope-label,.fieldset-wide .form-list td.scope-cell {
     white-space: nowrap;
     width: 1px
 }
@@ -1229,18 +1223,6 @@ button.grid-nav-btn {
 button::-moz-focus-inner {
     padding: 0;
     border: 0
-}
-
-button.icon-btn {
-    width: 32px!important
-}
-
-button.icon-btn span {
-    text-indent: -999em;
-    display: block;
-    width: 16px;
-    padding: 0;
-    overflow: hidden
 }
 
 .buttons-set {
@@ -3484,11 +3466,6 @@ img.attribute-global {
     padding-left: 0!important
 }
 
-.complex table td.use-default {
-    width: 1px;
-    white-space: nowrap
-}
-
 .section-config .section-config>.config {
     border: 1px solid var(--maho-border);
     border-top: 0;
@@ -4925,6 +4902,31 @@ div.collapseable a.open {
 .custom-options .option-header {
     background: var(--maho-surface);
     border-bottom-color: var(--maho-surface)
+}
+
+.custom-options .option-box td {
+    vertical-align: top
+}
+
+.custom-options .scope-pill {
+    margin-top: var(--maho-space-2)
+}
+
+.custom-options .option-box .border th,
+.custom-options .option-box .border td {
+    padding-left: 8px;
+    padding-right: 8px
+}
+
+.custom-options .option-header td:first-child input.input-text,
+.custom-options .option-box .border input.input-text.select-type-title {
+    width: 100%!important;
+    min-width: 160px
+}
+
+.custom-options .option-box .border select.product-option-price-type {
+    width: 100px!important;
+    min-width: 100px
 }
 
 .bold {

@@ -58,7 +58,7 @@ function createDefaultScopeCategory(): Mage_Catalog_Model_Category
 it('does not flag a required attribute as missing when its store value falls back to default (#994)', function () {
     $category = createDefaultScopeCategory();
 
-    // Simulate editing in store view 1 with "Use Default Value" checked for name
+    // Simulate editing in store view 1 with "Use Default" checked for name
     $storeCategory = Mage::getModel('catalog/category');
     $storeCategory->setStoreId(1);
     $storeCategory->load($category->getId());

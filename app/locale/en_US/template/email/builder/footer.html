@@ -1,0 +1,13 @@
+<!--@subject Email Builder - Footer @-->
+<!--@vars
+{"var store.getFrontendName()":"Store Name",
+"var store_email":"Store Email",
+"var store_phone":"Store Phone",
+"var store_hours":"Store Hours",
+"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
+<p style="text-align: center"><strong>{{var store.getFrontendName()}}</strong></p>
+<p style="text-align: center"><a href="mailto:{{config path="trans_email/ident_support/email"}}">{{var store_email}}</a></p>
+<p style="text-align: center">{{depend store_phone}}<a href="tel:{{config path="general/store_information/phone"}}">{{var store_phone}}</a>{{/depend}}</p>
+<p style="text-align: center">{{depend store_hours}}{{var store_hours}}{{/depend}}</p>

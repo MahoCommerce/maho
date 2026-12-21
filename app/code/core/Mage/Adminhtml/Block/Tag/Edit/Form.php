@@ -54,7 +54,7 @@ class Mage_Adminhtml_Block_Tag_Edit_Form extends Mage_Adminhtml_Block_Widget_For
             'label' => Mage::helper('tag')->__('Tag Name'),
             'title' => Mage::helper('tag')->__('Tag Name'),
             'required' => true,
-            'after_element_html' => ' ' . Mage::helper('adminhtml')->__('[GLOBAL]'),
+            'after_element_html' => ' ' . Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')),
         ]);
 
         $fieldset->addField('status', 'select', [
@@ -67,14 +67,14 @@ class Mage_Adminhtml_Block_Tag_Edit_Form extends Mage_Adminhtml_Block_Widget_For
                 Mage_Tag_Model_Tag::STATUS_PENDING  => Mage::helper('tag')->__('Pending'),
                 Mage_Tag_Model_Tag::STATUS_APPROVED => Mage::helper('tag')->__('Approved'),
             ],
-            'after_element_html' => ' ' . Mage::helper('adminhtml')->__('[GLOBAL]'),
+            'after_element_html' => ' ' . Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')),
         ]);
 
         $fieldset->addField('base_popularity', 'text', [
             'name' => 'base_popularity',
             'label' => Mage::helper('tag')->__('Base Popularity'),
             'title' => Mage::helper('tag')->__('Base Popularity'),
-            'after_element_html' => ' ' . Mage::helper('tag')->__('[STORE VIEW]'),
+            'after_element_html' => ' ' . Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Store View')),
         ]);
 
         if (!$model->getId() && !Mage::getSingleton('adminhtml/session')->getTagData()) {

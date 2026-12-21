@@ -118,7 +118,7 @@ Template authors get the same power in conditions as in `{{var}}`, no more:
 
 ## Includes: `{{include}}` and `{{template}}`
 
-`{{include template="..."}}` includes another template by code; `{{template config_path="..."}}` includes the email template referenced by a system configuration path, which is how the shared header and footer are pulled into every transactional email:
+`{{include template="..."}}` includes another template by code; `{{template config_path="..."}}` includes the email template that a system configuration path names. A builder template gets its header and footer from the frame of the email builder. A template in the HTML format includes the shared header and footer this way:
 
 ```
 {{template config_path="design/email/header"}}

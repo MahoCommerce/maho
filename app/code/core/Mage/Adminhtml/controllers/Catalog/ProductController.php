@@ -596,7 +596,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
         }
 
         /**
-         * Check "Use Default Value" checkboxes values
+         * Check "Use Default" checkboxes values
          */
         $this->_getService()->useDefault($product, array_map(strval(...), (array) $this->getRequest()->getPost('use_default', [])));
 
@@ -957,7 +957,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
         }
 
         $product->addData($this->getRequest()->getParam('simple_product', []));
-        // Empties the "Use Default Value" list that a form field can fill
+        // Empties the "Use Default" list that a form field can fill
         $this->_getService()->useDefault($product, []);
         $product->setWebsiteIds($configurableProduct->getWebsiteIds());
 

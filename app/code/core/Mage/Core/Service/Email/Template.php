@@ -39,8 +39,8 @@ class Mage_Core_Service_Email_Template
     /**
      * Save $template. The transport puts its input into the template through the setters first.
      * The name, the subject and the text must be set, and only the text may hold HTML tags. The text keeps its
-     * template directives as they are, because only an admin user writes a template. A plain text template has
-     * no styles. The original template is a default template of the config, or none. The model refuses a name that
+     * template directives as they are, because only an admin user writes a template. A plain text template and a
+     * builder template have no styles. The original template is a default template of the config, or none. The model refuses a name that
      * another template has.
      *
      * @throws Mage_Core_Exception_Conflict when another template has the name
@@ -65,9 +65,9 @@ class Mage_Core_Service_Email_Template
         // Accept a stored type, so that an old template without one can still be saved
         $type = (int) $template->getData('template_type');
         if ((!$template->getId() || $template->dataHasChangedFor('template_type'))
-            && !in_array($type, [Mage_Core_Model_Template::TYPE_TEXT, Mage_Core_Model_Template::TYPE_HTML], true)
+            && !in_array($type, [Mage_Core_Model_Template::TYPE_TEXT, Mage_Core_Model_Template::TYPE_HTML, Mage_Core_Model_Template::TYPE_BUILDER], true)
         ) {
-            $errors->addError('template_type', $helper->__('The template type must be text or html.'));
+            $errors->addError('template_type', $helper->__('The template type must be text, html or builder.'));
         }
         $senderEmail = (string) $template->getTemplateSenderEmail();
         if ($senderEmail !== '' && !$helper->isValidEmail($senderEmail)) {
@@ -80,7 +80,8 @@ class Mage_Core_Service_Email_Template
         }
         $errors->throwIfErrors();
 
-        if ($type === Mage_Core_Model_Template::TYPE_TEXT) {
+        // A text template has no styles, and the theme of the store styles a builder template
+        if ($type === Mage_Core_Model_Template::TYPE_TEXT || $type === Mage_Core_Model_Template::TYPE_BUILDER) {
             $template->setData('template_styles', '');
         }
         if (!isset(Mage_Core_Model_Email_Template::getDefaultTemplates()[(string) $template->getOrigTemplateCode()])) {

@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject You are unsubscribed from the newsletter of {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>You have been unsubscribed from the newsletter.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>You are unsubscribed</h1>
+<p>You no longer get the newsletter of {{var store.getFrontendName()}}. We are sorry to see you go.</p>
+<p>Did you change your mind? Subscribe again at any time with the newsletter form of our store.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Visit the Store</a></p>

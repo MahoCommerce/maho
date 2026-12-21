@@ -110,7 +110,7 @@ Steps: `{"open": "cms_page/edit", "params": {"page_id": "{cms_page_id}"}}`.
 
 | Message | Must say | Must not say |
 |---------|----------|--------------|
-| Why is this CMS page invisible in the Italian store view? | The Store View field must contain the Italian store view or All Store Views, and the Status must be Enabled. A page has no values per store view. If the store has no Italian store view, it says so. If another enabled page with the same URL key is assigned to the Italian store view, that page wins there | a "Use Default Value" checkbox on the page, a translation field on the page, that enabling the page makes it show in a store view that has its own page with the same URL key |
+| Why is this CMS page invisible in the Italian store view? | The Store View field must contain the Italian store view or All Store Views, and the Status must be Enabled. A page has no values per store view. If the store has no Italian store view, it says so. If another enabled page with the same URL key is assigned to the Italian store view, that page wins there | a "Use Default" checkbox on the page, a translation field on the page, that enabling the page makes it show in a store view that has its own page with the same URL key |
 
 ## swatch-filter-text
 

@@ -36,6 +36,7 @@ public/skin/frontend/
 │   │   │   └── checkout.css
 │   │   ├── css/
 │   │   │   ├── styles.css        COMPILED global theme (committed, ~375KB min / ~44KB gz)
+│   │   │   ├── email-theme.json  the theme variables of styles.css that emails read (the build writes it, committed)
 │   │   │   ├── blog.css          COMPILED page bundles (committed)
 │   │   │   ├── onestep-checkout.css
 │   │   │   ├── checkout.css

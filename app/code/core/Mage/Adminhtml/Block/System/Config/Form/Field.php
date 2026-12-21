@@ -33,6 +33,7 @@ class Mage_Adminhtml_Block_System_Config_Form_Field extends Mage_Adminhtml_Block
         $options = $element->getValues();
 
         $addInheritCheckbox = false;
+        $checkboxLabel = null;
         if ($element->getCanUseWebsiteValue()) {
             $addInheritCheckbox = true;
             $checkboxLabel = $this->__('Use Website');
@@ -65,6 +66,7 @@ class Mage_Adminhtml_Block_System_Config_Form_Field extends Mage_Adminhtml_Block
         $html .= '</div>';
 
         $inheritHtml = '';
+        $defText = '';
         if ($addInheritCheckbox) {
             $defText = (string) $element->getDefaultValue();
             if ($options) {
@@ -89,21 +91,22 @@ class Mage_Adminhtml_Block_System_Config_Form_Field extends Mage_Adminhtml_Block
                 $defText = implode(', ', $defTextArr);
             }
 
-            $inheritHtml = '<label class="config-inherit-label" title="' . htmlspecialchars($defText) . '">'
-                . '<input id="' . $id . '_inherit" name="' . $namePrefix . '[inherit]" type="checkbox" value="1"'
+            $inheritHtml = '<input id="' . $id . '_inherit" name="' . $namePrefix . '[inherit]" type="checkbox" value="1"'
                 . ' class="checkbox config-inherit" ' . $inherit
-                . ' onclick="toggleValueElements(this, this.closest(\'.config-use-default\').previousElementSibling)" />'
-                . '<span>' . $checkboxLabel . '</span></label>';
+                . ' onclick="toggleValueElements(this, this.closest(\'.config-use-default\').previousElementSibling)" />';
         }
 
-        $scopeHtml = $element->getScope() && $element->getScopeLabel()
-            ? '<span class="config-scope">' . $element->getScopeLabel() . '</span>'
+        $scopeLabel = $element->getScope() && $element->getScopeLabel()
+            ? $element->getScopeLabel()
             : '';
-        if ($inheritHtml !== '' || $scopeHtml !== '') {
-            $html .= '<div class="config-use-default"><span class="config-scope-group">'
-                . $inheritHtml
-                . ($inheritHtml !== '' && $scopeHtml !== '' ? '<span class="config-scope-divider"></span>' : '')
-                . $scopeHtml . '</span></div>';
+        $pillHtml = Mage::helper('adminhtml')->getScopePillHtml(
+            $inheritHtml,
+            $scopeLabel,
+            checkboxLabel: $checkboxLabel,
+            title: $defText,
+        );
+        if ($pillHtml !== '') {
+            $html .= '<div class="config-use-default">' . $pillHtml . '</div>';
         }
 
         return $this->_decorateRowHtml($element, $html);

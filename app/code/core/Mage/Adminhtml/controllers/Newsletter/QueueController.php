@@ -193,7 +193,8 @@ class Mage_Adminhtml_Newsletter_QueueController extends Mage_Adminhtml_Controlle
             Mage::registry('current_queue')->load($id);
         } elseif ($templateId) {
             $template = Mage::getModel('newsletter/template')->load($templateId);
-            Mage::registry('current_queue')->setTemplateId($template->getId());
+            Mage::registry('current_queue')->setTemplateId($template->getId())
+                ->setNewsletterType($template->getType());
         }
 
         $this->_title($this->__('Edit Queue'));
@@ -229,6 +230,7 @@ class Mage_Adminhtml_Newsletter_QueueController extends Mage_Adminhtml_Controlle
                 }
 
                 $queue->setTemplateId($template->getId())
+                    ->setNewsletterType($template->getType())
                     ->setQueueStatus(Queue::STATUS_NEVER);
             } else {
                 $queue->load($this->getRequest()->getParam('id'));

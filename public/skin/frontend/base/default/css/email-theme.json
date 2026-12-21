@@ -1,0 +1,18 @@
+{
+    "--color-accent": "#0d8078",
+    "--color-accent-content": "#effdfa",
+    "--color-base-100": "#fff",
+    "--color-base-200": "#f6f6f5",
+    "--color-base-300": "#e7e6e4",
+    "--color-base-content": "#1c2126",
+    "--color-neutral": "#23272c",
+    "--color-neutral-content": "#f4f4f5",
+    "--color-primary": "#0b6d9f",
+    "--color-primary-content": "#f4faff",
+    "--color-secondary": "#12303f",
+    "--color-secondary-content": "#eef6fb",
+    "--font-body": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "--font-display": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "--radius-box": "1rem",
+    "--radius-field": ".5rem"
+}

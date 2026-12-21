@@ -173,6 +173,7 @@ abstract class AbstractThemeBuild extends BaseMahoCommand
                 $this->relativePath($entry['src']),
                 $this->relativePath($entry['out']),
             ));
+            $this->afterBundle($entry, $io);
         }
 
         if ($failures > 0) {
@@ -189,6 +190,14 @@ abstract class AbstractThemeBuild extends BaseMahoCommand
         );
         return Command::SUCCESS;
     }
+
+    /**
+     * Write the files that Maho derives from a compiled bundle. The watch does not call it: its output is not the
+     * one to commit.
+     *
+     * @param array{src: string, out: string, theme: string, bundle: string} $entry
+     */
+    protected function afterBundle(array $entry, SymfonyStyle $io): void {}
 
     /**
      * @param list<array{src: string, out: string, theme: string, bundle: string}> $entries
@@ -265,7 +274,7 @@ abstract class AbstractThemeBuild extends BaseMahoCommand
         }
     }
 
-    private function relativePath(string $path): string
+    protected function relativePath(string $path): string
     {
         return str_replace(MAHO_ROOT_DIR . '/', '', $path);
     }

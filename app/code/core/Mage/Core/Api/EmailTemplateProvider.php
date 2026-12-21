@@ -58,8 +58,8 @@ final class EmailTemplateProvider extends CrudProvider
 
         $type = $this->stringFilter($filters, 'templateType');
         if ($type !== null) {
-            if (!in_array($type, [EmailTemplate::TYPE_TEXT, EmailTemplate::TYPE_HTML], true)) {
-                throw new BadRequestHttpException('templateType must be "text" or "html"');
+            if (!isset(EmailTemplate::TYPES[$type])) {
+                throw new BadRequestHttpException('templateType must be "text", "html" or "builder"');
             }
             $collection->addFieldToFilter('template_type', EmailTemplate::typeToInt($type));
         }

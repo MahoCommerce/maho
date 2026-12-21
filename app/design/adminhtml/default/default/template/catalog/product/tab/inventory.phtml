@@ -34,7 +34,7 @@
             <input type="checkbox" id="inventory_use_config_manage_stock" name="<?= $this->getFieldSuffix() ?>[stock_data][use_config_manage_stock]" value="1" <?= $_checked ?> onclick="toggleValueElements(this, this.parentNode);" class="checkbox" <?= $_readonly ?>>
             <label for="inventory_use_config_manage_stock" class="normal"><?= Mage::helper('catalog')->__('Use Config Settings') ?></label>
             <?php if (!$this->isReadonly()): ?><script>toggleValueElements(document.getElementById('inventory_use_config_manage_stock'), document.getElementById('inventory_use_config_manage_stock').parentNode);</script><?php endif ?></td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
 
 <?php if (!$this->getProduct()->isComposite()): ?>
@@ -46,7 +46,7 @@
                 <?php endif ?>
                 <input type="text" class="input-text required-entry validate-number" id="inventory_qty" name="<?= $this->getFieldSuffix() ?>[stock_data][qty]" value="<?= $this->getFieldValueAsFloat('qty') ?>" <?= $_readonly ?>>
             </td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
 
         <tr>
@@ -57,7 +57,7 @@
             <input type="checkbox" id="inventory_use_config_min_qty" name="<?= $this->getFieldSuffix() ?>[stock_data][use_config_min_qty]" value="1" <?= $_checked ?> onclick="toggleValueElements(this, this.parentNode);" <?= $_readonly ?>>
             <label for="inventory_use_config_min_qty" class="normal"><?= Mage::helper('catalog')->__('Use Config Settings') ?></label>
             <?php if (!$this->isReadonly()): ?><script>toggleValueElements(document.getElementById('inventory_use_config_min_qty'), document.getElementById('inventory_use_config_min_qty').parentNode);</script><?php endif ?></td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
 
         <tr>
@@ -68,7 +68,7 @@
             <input type="checkbox" id="inventory_use_config_min_sale_qty" name="<?= $this->getFieldSuffix() ?>[stock_data][use_config_min_sale_qty]" value="1" <?= $_checked ?> onclick="toggleValueElements(this, this.parentNode);" class="checkbox" <?= $_readonly ?>>
             <label for="inventory_use_config_min_sale_qty" class="normal"><?= Mage::helper('catalog')->__('Use Config Settings') ?></label>
             <?php if (!$this->isReadonly()): ?><script>toggleValueElements(document.getElementById('inventory_use_config_min_sale_qty'), document.getElementById('inventory_use_config_min_sale_qty').parentNode);</script><?php endif ?></td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
 
         <tr>
@@ -79,7 +79,7 @@
             <input type="checkbox" id="inventory_use_config_max_sale_qty" name="<?= $this->getFieldSuffix() ?>[stock_data][use_config_max_sale_qty]" value="1" <?= $_checked ?> onclick="toggleValueElements(this, this.parentNode);" class="checkbox" <?= $_readonly ?>>
             <label for="inventory_use_config_max_sale_qty" class="normal"><?= Mage::helper('catalog')->__('Use Config Settings') ?></label>
             <?php if (!$this->isReadonly()): ?><script>toggleValueElements(document.getElementById('inventory_use_config_max_sale_qty'), document.getElementById('inventory_use_config_max_sale_qty').parentNode);</script><?php endif ?></td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
 
         <?php if ($this->canUseQtyDecimals()): ?>
@@ -90,7 +90,7 @@
                 <option value="1"<?php if ($this->getFieldValue('is_qty_decimal') == 1): ?> selected="selected"<?php endif ?>><?= Mage::helper('catalog')->__('Yes') ?></option>
             </select>
             </td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
 
         <?php if (!$this->isVirtual()): ?>
@@ -101,7 +101,7 @@
                 <option value="1"<?php if ($this->getFieldValue('is_decimal_divided') == 1): ?> selected="selected"<?php endif ?>><?= Mage::helper('catalog')->__('Yes') ?></option>
             </select>
             </td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
         <?php endif ?>
 
@@ -120,7 +120,7 @@
             <input type="checkbox" id="inventory_use_config_backorders" name="<?= $this->getFieldSuffix() ?>[stock_data][use_config_backorders]" value="1" <?= $_checked ?> onclick="toggleValueElements(this, this.parentNode);" class="checkbox" <?= $_readonly ?>>
             <label for="inventory_use_config_backorders" class="normal"><?= Mage::helper('catalog')->__('Use Config Settings') ?></label>
             <?php if (!$this->isReadonly()): ?><script>toggleValueElements(document.getElementById('inventory_use_config_backorders'), document.getElementById('inventory_use_config_backorders').parentNode);</script><?php endif ?></td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
         <tr>
             <td class="label"><label for="inventory_notify_stock_qty"><?= Mage::helper('catalog')->__('Notify for Quantity Below') ?></label></td>
@@ -130,7 +130,7 @@
             <input type="checkbox" id="inventory_use_config_notify_stock_qty" name="<?= $this->getFieldSuffix() ?>[stock_data][use_config_notify_stock_qty]" value="1" <?= $_checked ?> onclick="toggleValueElements(this, this.parentNode);" class="checkbox" <?= $_readonly ?>>
             <label for="inventory_use_config_notify_stock_qty" class="normal"><?= Mage::helper('catalog')->__('Use Config Settings') ?></label>
             <?php if (!$this->isReadonly()): ?><script>toggleValueElements(document.getElementById('inventory_use_config_notify_stock_qty'), document.getElementById('inventory_use_config_notify_stock_qty').parentNode);</script><?php endif ?></td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
 <?php endif ?>
         <tr>
@@ -145,7 +145,7 @@
             <input type="checkbox" id="inventory_use_config_enable_qty_increments" name="<?= $this->getFieldSuffix() ?>[stock_data][use_config_enable_qty_increments]" value="1" <?= $_checked ?> onclick="toggleValueElements(this, this.parentNode);" class="checkbox" <?= $_readonly ?>>
             <label for="inventory_use_config_enable_qty_increments" class="normal"><?= Mage::helper('catalog')->__('Use Config Settings') ?></label>
             <?php if (!$this->isReadonly()): ?><script>toggleValueElements(document.getElementById('inventory_use_config_enable_qty_increments'), document.getElementById('inventory_use_config_enable_qty_increments').parentNode);</script><?php endif ?></td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
         <tr>
             <td class="label"><label for="inventory_qty_increments"><?= Mage::helper('catalog')->__('Qty Increments') ?></label></td>
@@ -155,7 +155,7 @@
                 <input type="checkbox" id="inventory_use_config_qty_increments" name="<?= $this->getFieldSuffix() ?>[stock_data][use_config_qty_increments]" value="1" <?= $_checked ?> onclick="toggleValueElements(this, this.parentNode);" class="checkbox" <?= $_readonly ?>>
                 <label for="inventory_use_config_qty_increments" class="normal"><?= Mage::helper('catalog')->__('Use Config Settings') ?></label>
                 <?php if (!$this->isReadonly()): ?><script>toggleValueElements(document.getElementById('inventory_use_config_qty_increments'), document.getElementById('inventory_use_config_qty_increments').parentNode);</script><?php endif ?></td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
         <tr>
             <td class="label"><label for="inventory_stock_availability"><?= Mage::helper('catalog')->__('Stock Availability') ?></label></td>
@@ -166,7 +166,7 @@
             <?php endforeach ?>
             </select>
             </td>
-            <td class="value scope-label"><?= Mage::helper('adminhtml')->__('[GLOBAL]') ?></td>
+            <td class="scope-cell"><?= Mage::helper('adminhtml')->getScopePillHtml('', Mage::helper('adminhtml')->__('Global')) ?></td>
         </tr>
         </table>
     </fieldset>

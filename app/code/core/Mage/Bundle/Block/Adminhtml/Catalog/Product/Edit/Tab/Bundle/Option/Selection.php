@@ -48,7 +48,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
             $this->getLayout()->createBlock('adminhtml/widget_button')
                 ->setData([
                     'label' => Mage::helper('catalog')->__('Delete'),
-                    'class' => 'delete icon-btn',
+                    'class' => 'delete',
                     'on_click' => 'bSelection.remove(event)',
                 ]),
         );
@@ -111,11 +111,11 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
             $id = $this->getFieldId() . '_{{index}}_price_scope';
             $name = $this->getFieldName() . '[{{parentIndex}}][{{index}}][default_price_scope]';
             $class = 'bundle-option-price-scope-checkbox';
-            $label = Mage::helper('bundle')->__('Use Default Value');
             $disabled = ($this->getCanEditPrice() === false) ? ' disabled="disabled"' : '';
-            $checkboxHtml = '<input type="checkbox" id="' . $id . '" class="' . $class . '" name="' . $name
-                . '"' . $disabled . ' value="1">';
-            $checkboxHtml .= '<label class="normal" for="' . $id . '">' . $label . '</label>';
+            $checkboxHtml = Mage::helper('adminhtml')->getScopePillHtml(
+                '<input type="checkbox" id="' . $id . '" class="' . $class . '" name="' . $name . '"' . $disabled . ' value="1">',
+                checkboxId: $id,
+            );
         }
         return $checkboxHtml;
     }
