@@ -43,11 +43,14 @@ class Maho_PriceHistory_Model_Observer
     public function appendNotice(\Maho\Event\Observer $observer): void
     {
         $block = $observer->getEvent()->getData('block');
-        if (!$block instanceof Mage_Catalog_Block_Product_Price || $block->getIdSuffix()) {
+        if (!$block instanceof Mage_Catalog_Block_Product_Price) {
             return;
         }
-        // A tier price, an MSRP and the price template of an older theme do not show the price of the history
-        if (!$block->getData('shows_crossed_out_price')) {
+        // A tier price, an MSRP and the price template of an older theme do not show the price of the history.
+        // One block renders the price and then the tier prices, so the value counts for one render only.
+        $showsCrossedOutPrice = $block->getData('shows_crossed_out_price');
+        $block->unsetData('shows_crossed_out_price');
+        if (!$showsCrossedOutPrice || $block->getIdSuffix()) {
             return;
         }
         $product = $block->getProduct();

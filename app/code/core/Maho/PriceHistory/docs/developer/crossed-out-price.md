@@ -34,7 +34,7 @@ A theme with its own `catalog/product/price.phtml` must do two things:
 <?php $this->setData('shows_crossed_out_price', true) ?>
 ```
 
-The block keeps its data between two products, so set the value to `false` at the start of the template. Without this value, the store does not add the lowest price note.
+The value counts for one render. Without this value, the store does not add the lowest price note.
 
 ## Events
 

@@ -190,3 +190,19 @@ it('gives the Markdown product page the crossed-out price', function () use ($pr
         ->not->toContain('regular price')
         ->and($price($product()->setCrossedOutPrice(null)))->not->toContain('(');
 });
+
+it('adds the notice one time when the same block renders the tier prices after the price', function () use ($product) {
+    Mage::app()->loadAreaPart(Mage_Core_Model_App_Area::AREA_FRONTEND, Mage_Core_Model_App_Area::PART_EVENTS);
+    $store = Mage::app()->getStore();
+    $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, '1');
+    try {
+        $block = Mage::app()->getLayout()->createBlock('catalog/product_price')
+            ->setProduct($product()->setCrossedOutPrice(90.0)
+                ->setData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE, Mage::getModel('pricehistory/reference')));
+        $html = $block->setTemplate('catalog/product/price.phtml')->toHtml()
+            . $block->setTemplate('catalog/product/view/tierprices.phtml')->toHtml();
+        expect(substr_count($html, 'price-history-notice'))->toBe(1);
+    } finally {
+        $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, '0');
+    }
+});

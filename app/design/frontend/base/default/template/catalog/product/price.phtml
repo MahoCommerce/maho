@@ -36,7 +36,6 @@ $_minimalPrice = $_taxHelper->getPrice($_product, $_minimalPriceValue, $_simpleP
 $_convertedFinalPrice = $_store->roundPrice($_store->convertPrice($_product->getFinalPrice()));
 $_specialPriceStoreLabel = $this->getProductAttribute('special_price')->getStoreLabel();
 $_crossedOutPriceLabel = Mage::helper('catalog/product')->getCrossedOutPriceLabel($_product);
-$this->setData('shows_crossed_out_price', false);
 ?>
 
 <?php if (!$_product->isGrouped()): ?>
