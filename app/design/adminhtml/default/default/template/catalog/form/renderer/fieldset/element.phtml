@@ -12,23 +12,18 @@
 <?php $_element = $this->getElement() ?>
 <?php $this->checkFieldDisable() ?>
 <?php
-    $elementToggleCode = $_element->getToggleCode() ? $_element->getToggleCode()
-        : "toggleValueElements(this, this.closest('tr'))";
-?>
-<?php
-$scopePillHtml = '';
+$elementToggleCode = $_element->getToggleCode() ? $_element->getToggleCode()
+    : "toggleValueElements(this, this.closest('tr'))";
+$checkboxId = $_element->getHtmlId() . '_default';
+$checkboxHtml = '';
 if ($this->canDisplayUseDefault()) {
-    $inheritHtml = '<label class="scope-pill-inherit" for="' . $_element->getHtmlId() . '_default">'
-        . '<input ' . ($_element->getReadonly() ? 'disabled="disabled" ' : '')
-        . 'type="checkbox" name="use_default[]" id="' . $_element->getHtmlId() . '_default"'
+    $checkboxHtml = '<input ' . ($_element->getReadonly() ? 'disabled="disabled" ' : '')
+        . 'type="checkbox" name="use_default[]" id="' . $checkboxId . '"'
         . ($this->usedDefault() ? ' checked="checked"' : '')
         . ' onclick="' . $elementToggleCode . '"'
-        . ' value="' . $this->getAttributeCode() . '">'
-        . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>';
-    $scopePillHtml = Mage::helper('adminhtml')->getScopePillHtml($inheritHtml, $this->getScopeLabel());
-} else {
-    $scopePillHtml = Mage::helper('adminhtml')->getScopePillHtml('', $this->getScopeLabel());
+        . ' value="' . $this->getAttributeCode() . '">';
 }
+$scopePillHtml = Mage::helper('adminhtml')->getScopePillHtml($checkboxHtml, $this->getScopeLabel(), $checkboxId);
 ?>
 
 <?php if ($_element->getType() == 'hidden'): ?>

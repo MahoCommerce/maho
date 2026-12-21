@@ -23,17 +23,15 @@
                 <input type="text" class="input-text" id="downloadable_links_title" name="product[links_title]" value="<?= $this->escapeHtml($product->getId() ? $product->getLinksTitle() : $this->getLinksTitle()) ?>" <?= ($product->getStoreId() && $this->getUsedDefault()) ? 'disabled' : '' ?>>
             </td>
             <td class="scope-cell">
-            <?php
-            $inheritHtml = '';
-            if ($product->getStoreId()) {
-                $inheritHtml = '<label class="scope-pill-inherit" for="link_title_default">'
-                    . '<input id="link_title_default" type="checkbox" name="use_default[]" value="links_title"'
-                    . ' onclick="toggleValueElements(this, this.closest(\'tr\'))"'
-                    . ($this->getUsedDefault() ? ' checked' : '') . '>'
-                    . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>';
-            }
-            echo Mage::helper('adminhtml')->getScopePillHtml($inheritHtml, $scopeLabel);
-            ?>
+            <?= Mage::helper('adminhtml')->getScopePillHtml(
+                $product->getStoreId()
+                    ? '<input id="link_title_default" type="checkbox" name="use_default[]" value="links_title"'
+                        . ' onclick="toggleValueElements(this, this.closest(\'tr\'))"'
+                        . ($this->getUsedDefault() ? ' checked' : '') . '>'
+                    : '',
+                $scopeLabel,
+                'link_title_default',
+            ) ?>
             </td>
         </tr>
         <tr class="headings">
@@ -96,9 +94,8 @@
             <?php if ($product->getStoreId()): ?>
             <br>
             <?= Mage::helper('adminhtml')->getScopePillHtml(
-                '<label class="scope-pill-inherit" for="downloadable_link_{{id}}_title">'
-                . '<input type="checkbox" id="downloadable_link_{{id}}_title" name="downloadable[link][{{id}}][use_default_title]" value="1">'
-                . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>',
+                '<input type="checkbox" id="downloadable_link_{{id}}_title" name="downloadable[link][{{id}}][use_default_title]" value="1">',
+                checkboxId: 'downloadable_link_{{id}}_title',
             ) ?>
             <?php endif ?>
         </td>
@@ -110,9 +107,8 @@
             <?php if ($product->getStoreId() && Mage::helper('downloadable')->getIsPriceWebsiteScope()): ?>
             <br>
             <?= Mage::helper('adminhtml')->getScopePillHtml(
-                '<label class="scope-pill-inherit" for="downloadable_link_{{id}}_price">'
-                . '<input type="checkbox" id="downloadable_link_{{id}}_price" name="downloadable[link][{{id}}][use_default_price]" value="1" ' . $disabled . '>'
-                . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>',
+                '<input type="checkbox" id="downloadable_link_{{id}}_price" name="downloadable[link][{{id}}][use_default_price]" value="1" ' . $disabled . '>',
+                checkboxId: 'downloadable_link_{{id}}_price',
             ) ?>
             <?php endif ?>
         </td>

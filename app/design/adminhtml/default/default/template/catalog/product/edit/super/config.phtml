@@ -59,9 +59,9 @@
         <label for="__id___label" class="bold"><?= Mage::helper('catalog')->__('Attribute Name:') ?></label>
         <input id="__id___label" type="text" <?php if ($this->isAttributesConfigurationReadonly()): ?> disabled="disabled" <?php endif ?> class="input-text attribute-label required-entry template no-display" value="{{label}}" readonly="label">
         <?= Mage::helper('adminhtml')->getScopePillHtml(
-            '<label class="scope-pill-inherit" for="__id___label_use_default">'
-            . '<input id="__id___label_use_default" type="checkbox" value="1" checked="use_default" class="attribute-use-default-label">'
-            . '<span>' . Mage::helper('adminhtml')->__('Use Default') . " ('{{store_label}}')</span></label>",
+            '<input id="__id___label_use_default" type="checkbox" value="1" checked="use_default" class="attribute-use-default-label">',
+            checkboxId: '__id___label_use_default',
+            checkboxLabel: Mage::helper('adminhtml')->__('Use Default') . " ('{{store_label}}')",
         ) ?>
         <ul class="attribute-values">
         </ul>
@@ -86,11 +86,10 @@
 <?php if ($this->getShowUseDefaultPrice()): ?>
 <div class="attribute-values-container">
     <?= Mage::helper('adminhtml')->getScopePillHtml(
-        '<label class="scope-pill-inherit" for="__id___default">'
-        . '<input id="__id___default" type="checkbox"'
+        '<input id="__id___default" type="checkbox"'
         . ($this->isAttributesPricesReadonly() || $this->getCanEditPrice() === false ? ' disabled="disabled"' : '')
-        . ' class="attribute-use-default-value">'
-        . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>',
+        . ' class="attribute-use-default-value">',
+        checkboxId: '__id___default',
     ) ?>
 </div>
 <?php endif ?>
@@ -104,11 +103,7 @@
 </div>
 <?php if ($this->getShowUseDefaultPrice()): ?>
 <div class="attribute-values-container no-display">
-    <?= Mage::helper('adminhtml')->getScopePillHtml(
-        '<input id="__id___default" type="checkbox"'
-        . ($this->isReadonly() || $this->getCanEditPrice() === false ? ' disabled="disabled"' : '')
-        . ' class="attribute-use-default-value">',
-    ) ?>
+    <input id="__id___default" type="checkbox" <?php if ($this->isReadonly() || $this->getCanEditPrice() === false): ?> disabled="disabled" <?php endif ?> class="attribute-use-default-value">
 </div>
 <?php endif ?>
 <?php endif ?>

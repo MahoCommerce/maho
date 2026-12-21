@@ -1031,7 +1031,7 @@ input.price {
     border: 0!important
 }
 
-.form-list td.label,.form-list td.value,.form-list td.value2,.form-list td.note,.form-list td.scope-label,.form-list td.scope-cell,.form-list td.use-default {
+.form-list td.label,.form-list td.value,.form-list td.value2,.form-list td.note,.form-list td.scope-label,.form-list td.scope-cell {
     border: 0!important;
     padding-top: var(--maho-space-2)!important;
     padding-bottom: var(--maho-space-2)!important;
@@ -1223,18 +1223,6 @@ button.grid-nav-btn {
 button::-moz-focus-inner {
     padding: 0;
     border: 0
-}
-
-button.icon-btn {
-    width: 32px!important
-}
-
-button.icon-btn span {
-    text-indent: -999em;
-    display: block;
-    width: 16px;
-    padding: 0;
-    overflow: hidden
 }
 
 .buttons-set {

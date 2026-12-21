@@ -26,30 +26,29 @@ $_readonly = $_element->getReadonly();
         <div id="<?= $this->getHtmlId() ?>_default" class="gallery-use-default">
             <span><?= Mage::helper('adminhtml')->__('Use Default') ?>:</span>
             <?= Mage::helper('adminhtml')->getScopePillHtml(
-                '<label class="scope-pill-inherit" for="use_default_label">'
-                . '<input id="use_default_label" class="default-checkbox" type="checkbox" value="label"'
+                '<input id="use_default_label" class="default-checkbox" type="checkbox" value="label"'
                 . ($_element->getAttributeReadonly('label') ? ' disabled="disabled"' : '')
                 . ($_element->usedDefault('label') ? ' checked' : '')
-                . ' onclick="' . $this->getJsObjectName() . '.updateUseDefault(this)">'
-                . '<span>' . Mage::helper('catalog')->__('Label') . '</span></label>',
+                . ' onclick="' . $this->getJsObjectName() . '.updateUseDefault(this)">',
+                checkboxId: 'use_default_label',
+                checkboxLabel: Mage::helper('catalog')->__('Label'),
             ) ?>
             <?= Mage::helper('adminhtml')->getScopePillHtml(
-                '<label class="scope-pill-inherit" for="use_default_position">'
-                . '<input id="use_default_position" class="default-checkbox" type="checkbox" value="position"'
+                '<input id="use_default_position" class="default-checkbox" type="checkbox" value="position"'
                 . ($_element->getAttributeReadonly('position') ? ' disabled="disabled"' : '')
                 . ($_element->usedDefault('position') ? ' checked' : '')
-                . ' onclick="' . $this->getJsObjectName() . '.updateUseDefault(this)">'
-                . '<span>' . Mage::helper('catalog')->__('Sort Order') . '</span></label>',
+                . ' onclick="' . $this->getJsObjectName() . '.updateUseDefault(this)">',
+                checkboxId: 'use_default_position',
+                checkboxLabel: Mage::helper('catalog')->__('Sort Order'),
             ) ?>
             <?php foreach ($this->getMediaAttributes() as $_attribute): ?>
                 <?php if ($_element->canDisplayUseDefault($_attribute)): ?>
                     <?= Mage::helper('adminhtml')->getScopePillHtml(
-                '<label class="scope-pill-inherit">'
-                        . '<input class="default-checkbox" name="use_default[]" type="checkbox" value="' . $this->escapeHtml($_attribute->getAttributeCode()) . '"'
+                '<input class="default-checkbox" name="use_default[]" type="checkbox" value="' . $this->escapeHtml($_attribute->getAttributeCode()) . '"'
                         . ($_element->getAttributeReadonly($_attribute->getAttributeCode()) ? ' disabled="disabled"' : '')
                         . ($_element->usedDefault($_attribute) ? ' checked' : '')
-                        . ' onclick="' . $this->getJsObjectName() . '.updateUseDefault()">'
-                        . '<span>' . $this->escapeHtml($_attribute->getFrontend()->getLabel()) . '</span></label>',
+                        . ' onclick="' . $this->getJsObjectName() . '.updateUseDefault()">',
+                checkboxLabel: (string) $_attribute->getFrontend()->getLabel(),
             ) ?>
                 <?php endif ?>
             <?php endforeach ?>

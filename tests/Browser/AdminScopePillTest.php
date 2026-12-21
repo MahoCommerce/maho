@@ -18,10 +18,12 @@ const SCOPE_PILL_ADMIN_PASSWORD = 'PestScopePill2026!';
 
 beforeEach(function () {
     deleteScopePillFixtures();
+    createBrowserAdmin(SCOPE_PILL_ADMIN_USERNAME, SCOPE_PILL_ADMIN_PASSWORD);
 });
 
 afterEach(function () {
     deleteScopePillFixtures();
+    deleteBrowserAdmin(SCOPE_PILL_ADMIN_USERNAME);
 });
 
 function deleteScopePillFixtures(): void
@@ -44,44 +46,8 @@ function deleteScopePillFixtures(): void
     } finally {
         Mage::unregister('isSecureArea');
     }
-
-    $user = Mage::getModel('admin/user')->loadByUsername(SCOPE_PILL_ADMIN_USERNAME);
-    if ($user->getId()) {
-        $roleId = (int) $user->getRole()->getRoleId();
-        $user->delete();
-        if ($roleId) {
-            Mage::getModel('admin/roles')->load($roleId)->delete();
-        }
-    }
 }
 
-function createScopePillAdminUser(): void
-{
-    $role = Mage::getModel('admin/roles')
-        ->setName('Pest Scope Pill')
-        ->setRoleType('G')
-        ->setParentId(0)
-        ->save();
-
-    Mage::getModel('admin/rules')
-        ->setRoleId($role->getId())
-        ->setResources(['all'])
-        ->saveRel();
-
-    $user = Mage::getModel('admin/user');
-    $user->setData([
-        'username' => SCOPE_PILL_ADMIN_USERNAME,
-        'firstname' => 'Pest',
-        'lastname' => 'Scope Pill',
-        'email' => SCOPE_PILL_ADMIN_USERNAME . '@example.test',
-        'password' => SCOPE_PILL_ADMIN_PASSWORD,
-        'is_active' => 1,
-    ])->save();
-
-    Mage::getModel('admin/user')->load($user->getId())
-        ->setRoleIds([$role->getId()])
-        ->saveRelations();
-}
 
 function createScopePillProduct(): int
 {
@@ -129,7 +95,6 @@ function scopePillStoreId(): int
 
 it('toggles a product field from its scope pill and posts use_default[]', function () {
     $productId = createScopePillProduct();
-    createScopePillAdminUser();
     $storeId = scopePillStoreId();
 
     $page = adminLoginAndVisit(
@@ -163,7 +128,6 @@ it('toggles a product field from its scope pill and posts use_default[]', functi
 
 it('toggles a category field from its scope pill and posts use_default[]', function () {
     $categoryId = createScopePillCategory();
-    createScopePillAdminUser();
     $storeId = scopePillStoreId();
 
     $page = adminLoginAndVisit(
@@ -196,4 +160,22 @@ it('toggles a category field from its scope pill and posts use_default[]', funct
     expect($page->script($checkbox . '.checked'))->toBeFalse()
         ->and($page->script($input . '.disabled'))->toBeFalse()
         ->and($page->script("Array.from(new FormData(document.getElementById('category_edit_form')).getAll('use_default[]')).includes('name')"))->toBeFalse();
+});
+
+it('shows the full label of the tier price Delete button', function () {
+    $productId = createScopePillProduct();
+
+    $page = adminLoginAndVisit(
+        SCOPE_PILL_ADMIN_USERNAME,
+        SCOPE_PILL_ADMIN_PASSWORD,
+        '/admin/catalog_product/edit/id/' . $productId,
+        'ul.tabs a[title="Prices"]',
+    );
+    $page->click('ul.tabs a[title="Prices"]');
+    waitForScript($page, "document.getElementById('tiers_table') !== null && document.getElementById('tiers_table').offsetWidth > 0", 10);
+    $page->script('tierPriceControl.addItem()');
+    $button = "document.getElementById('tier_price_row_0_delete_button')";
+
+    expect($page->script($button . '.getBoundingClientRect().width > 32'))->toBeTrue()
+        ->and($page->script($button . '.scrollWidth <= ' . $button . '.clientWidth'))->toBeTrue();
 });

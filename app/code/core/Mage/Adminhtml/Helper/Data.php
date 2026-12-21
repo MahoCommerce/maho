@@ -54,24 +54,31 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Render the shared scope pill: an optional inherit checkbox and the scope label.
-     * The inherit HTML is built by the caller so it keeps its own input and label.
+     * Render the scope pill: the checkbox $checkboxHtml in a label, a divider, and the scope label.
+     * The label text is $checkboxLabel, or "Use Default" when it is null. Give $checkboxId when the checkbox has an id.
      */
-    public function getScopePillHtml(string $inheritHtml = '', string $scopeLabel = ''): string
-    {
-        $scopeHtml = $scopeLabel !== ''
-            ? '<span class="scope-pill-scope">' . $this->escapeHtml($scopeLabel) . '</span>'
-            : '';
-        if ($inheritHtml === '' && $scopeHtml === '') {
-            return '';
+    public function getScopePillHtml(
+        string $checkboxHtml = '',
+        string $scopeLabel = '',
+        string $checkboxId = '',
+        ?string $checkboxLabel = null,
+        string $title = '',
+    ): string {
+        $parts = [];
+        if ($checkboxHtml !== '') {
+            $parts[] = '<label class="scope-pill-inherit"'
+                . ($checkboxId !== '' ? ' for="' . $this->escapeHtml($checkboxId) . '"' : '')
+                . ($title !== '' ? ' title="' . $this->escapeHtml($title) . '"' : '') . '>'
+                . $checkboxHtml
+                . '<span>' . $this->escapeHtml($checkboxLabel ?? $this->__('Use Default')) . '</span></label>';
+        }
+        if ($scopeLabel !== '') {
+            $parts[] = '<span class="scope-pill-scope">' . $this->escapeHtml($scopeLabel) . '</span>';
         }
 
-        $html = '<span class="scope-pill">' . $inheritHtml;
-        if ($inheritHtml !== '' && $scopeHtml !== '') {
-            $html .= '<span class="scope-pill-divider"></span>';
-        }
-
-        return $html . $scopeHtml . '</span>';
+        return $parts === []
+            ? ''
+            : '<span class="scope-pill">' . implode('<span class="scope-pill-divider"></span>', $parts) . '</span>';
     }
 
     /**

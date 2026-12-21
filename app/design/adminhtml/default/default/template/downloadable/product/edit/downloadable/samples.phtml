@@ -23,17 +23,15 @@
                 <input type="text" class="input-text" name="product[samples_title]" value="<?= $this->escapeHtml($product->getId() ? $product->getSamplesTitle() : $this->getSamplesTitle()) ?>" <?= ($product->getStoreId() && $this->getUsedDefault()) ? 'disabled' : '' ?>>
             </td>
             <td class="scope-cell">
-            <?php
-            $inheritHtml = '';
-            if ($product->getStoreId()) {
-                $inheritHtml = '<label class="scope-pill-inherit" for="sample_title_default">'
-                    . '<input id="sample_title_default" type="checkbox" name="use_default[]" value="samples_title"'
-                    . ' onclick="toggleValueElements(this, this.closest(\'tr\'))"'
-                    . ($this->getUsedDefault() ? ' checked' : '') . '>'
-                    . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>';
-            }
-            echo Mage::helper('adminhtml')->getScopePillHtml($inheritHtml, $scopeLabel);
-            ?>
+            <?= Mage::helper('adminhtml')->getScopePillHtml(
+                $product->getStoreId()
+                    ? '<input id="sample_title_default" type="checkbox" name="use_default[]" value="samples_title"'
+                        . ' onclick="toggleValueElements(this, this.closest(\'tr\'))"'
+                        . ($this->getUsedDefault() ? ' checked' : '') . '>'
+                    : '',
+                $scopeLabel,
+                'sample_title_default',
+            ) ?>
             </td>
         </tr>
     </tbody>
@@ -75,9 +73,8 @@
             <?php if ($product->getStoreId()): ?>
             <br>
             <?= Mage::helper('adminhtml')->getScopePillHtml(
-                '<label class="scope-pill-inherit" for="downloadable_sample_{{id}}_title">'
-                . '<input type="checkbox" id="downloadable_sample_{{id}}_title" name="downloadable[sample][{{id}}][use_default_title]" value="1">'
-                . '<span>' . Mage::helper('adminhtml')->__('Use Default') . '</span></label>',
+                '<input type="checkbox" id="downloadable_sample_{{id}}_title" name="downloadable[sample][{{id}}][use_default_title]" value="1">',
+                checkboxId: 'downloadable_sample_{{id}}_title',
             ) ?>
             <?php endif ?>
         </td>

@@ -38,8 +38,8 @@ or at **Default Config** has no effect on that store view.
 At the top left of **System > Configuration**, the **Current Configuration Scope** dropdown selects
 the scope that you edit: **Default Config**, a website, or a store view.
 
-Each setting shows a pill next to it. The pill holds the checkbox, when available, and the scope
-label after a divider. The label is the most specific scope where you can set it:
+Each setting shows a scope label next to it, after the **Use Default** or **Use Website** checkbox
+when the setting has one. The label is the most specific scope where you can set it:
 
 | Label | Where you can set the value |
 |-------|-----------------------------|
@@ -93,13 +93,13 @@ dropdown above the category tree. The dropdown has **All Store Views** and each 
 ### The scope of an attribute
 
 Each attribute has a scope. Go to **Catalog > Attributes > Manage Attributes**, open the attribute,
-and look at **Scope**.
+and look at **Scope**. The product page shows the scope as the label next to each field.
 
-| Scope | Label on the product page | How the value works |
-|-------|---------------------------|---------------------|
-| Global | Global | One value for every website and store view. In a store view the field is read-only |
-| Website | Website | One value per website. When you save it in a store view, the store saves it for every store view of that website |
-| Store View | Store View | One value per store view |
+| Scope | How the value works |
+|-------|---------------------|
+| Global | One value for every website and store view. In a store view the field is read-only |
+| Website | One value per website. When you save it in a store view, the store saves it for every store view of that website |
+| Store View | One value per store view |
 
 For example, the **Name** and the **URL Key** are **Store View** attributes, so each language can
 have its own. The **Status** is a **Website** attribute, so you enable or disable a product for a
@@ -116,7 +116,7 @@ For a product or category in a store view, the store looks for a value in this o
 ### Use Default
 
 When you select a store view, each **Website** and **Store View** field has a **Use Default**
-checkbox in the scope pill.
+checkbox next to it.
 
 - Selected: the store view uses the default value. The field is read-only.
 - Cleared: you can enter a value for this store view. For a **Website** attribute, the value applies
