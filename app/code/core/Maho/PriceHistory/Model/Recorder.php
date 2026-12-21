@@ -20,6 +20,7 @@ declare(strict_types=1);
 class Maho_PriceHistory_Model_Recorder
 {
     public const int CHUNK_SIZE = 500;
+    public const string FLAG_SETTINGS = 'price_history_settings';
 
     /**
      * The price indexer dispatches the event inside its transaction, so the history rolls back with the index.
@@ -70,6 +71,27 @@ class Maho_PriceHistory_Model_Recorder
                 $this->recalculate($websiteId, $chunk);
             }
         }
+        $this->getSettingsFlag()->setFlagData(Mage::helper('pricehistory')->getSettingsFingerprint())->save();
+    }
+
+    /**
+     * Ask for a rebuild in Index Management when a setting changed that the reference prices depend on.
+     */
+    #[Maho\Config\Observer('admin_system_config_changed_section_catalog', area: 'adminhtml', id: 'pricehistory_settings_changed')]
+    public function checkSettings(): void
+    {
+        if ($this->getSettingsFlag()->getFlagData() === Mage::helper('pricehistory')->getSettingsFingerprint()) {
+            return;
+        }
+        $process = Mage::getSingleton('index/indexer')->getProcessByCode('price_history');
+        if ($process) {
+            $process->changeStatus(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
+        }
+    }
+
+    protected function getSettingsFlag(): Mage_Core_Model_Flag
+    {
+        return Mage::getModel('core/flag', ['flag_code' => self::FLAG_SETTINGS])->loadSelf();
     }
 
     /**

@@ -118,4 +118,17 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
         }
         return max(2 * $longestPeriod, (int) Mage::getStoreConfig(self::XML_PATH_RETENTION_DAYS));
     }
+
+    /**
+     * A value that changes when a setting changes that the reference prices depend on.
+     */
+    public function getSettingsFingerprint(): string
+    {
+        $settings = ['websites' => $this->getRecordedWebsiteIds()];
+        foreach (Mage::app()->getWebsites() as $website) {
+            $websiteId = (int) $website->getId();
+            $settings[$websiteId] = [$this->getPeriodDays($websiteId), $this->getCustomerGroupIds($websiteId), $this->useKnownHistory($websiteId)];
+        }
+        return hash('sha256', Mage::helper('core')->jsonEncode($settings));
+    }
 }

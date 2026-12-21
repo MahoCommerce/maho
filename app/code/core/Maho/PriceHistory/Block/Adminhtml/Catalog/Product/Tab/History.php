@@ -1,0 +1,146 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026 Tony MageMEGA <https://magemega.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package Maho_PriceHistory
+ */
+
+declare(strict_types=1);
+
+/**
+ * The "Price History" tab of the product edit page: what the store shows for the product, a chart of the last
+ * 90 days and the recorded rows.
+ *
+ * @phpstan-type ChartData array{labels: list<string>, final: list<float|null>, price: list<float|null>, lowest: float|null}
+ */
+class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage_Adminhtml_Block_Template implements Mage_Adminhtml_Block_Widget_Tab_Interface
+{
+    public const int CHART_DAYS = 90;
+    public const int ROW_LIMIT = 100;
+
+    #[\Override]
+    protected function _construct(): void
+    {
+        parent::_construct();
+        $this->setTemplate('pricehistory/product/tab.phtml');
+    }
+
+    #[\Override]
+    public function getTabLabel(): string
+    {
+        return $this->__('Price History');
+    }
+
+    #[\Override]
+    public function getTabTitle(): string
+    {
+        return $this->__('Price History');
+    }
+
+    #[\Override]
+    public function canShowTab(): bool
+    {
+        return $this->getProductId() !== null
+            && Mage::getSingleton('admin/session')->isAllowed('catalog/price_history/history');
+    }
+
+    #[\Override]
+    public function isHidden(): bool
+    {
+        return false;
+    }
+
+    public function getProductId(): ?int
+    {
+        $product = Mage::registry('current_product');
+        return $product instanceof Mage_Catalog_Model_Product && $product->getId() ? (int) $product->getId() : null;
+    }
+
+    /**
+     * @return list<Maho_PriceHistory_Model_Reference>
+     */
+    public function getReferences(): array
+    {
+        $collection = Mage::getResourceModel('pricehistory/reference_collection')
+            ->addFieldToFilter('product_id', (int) $this->getProductId())
+            ->setOrder('website_id', 'ASC')
+            ->setOrder('customer_group_id', 'ASC');
+        return array_values($collection->getItems());
+    }
+
+    /**
+     * @return list<Maho_PriceHistory_Model_History>
+     */
+    public function getRows(): array
+    {
+        $collection = Mage::getResourceModel('pricehistory/history_collection')
+            ->addFieldToFilter('product_id', (int) $this->getProductId())
+            ->setOrder('recorded_at', 'DESC')
+            ->setOrder('history_id', 'DESC')
+            ->setPageSize(self::ROW_LIMIT);
+        return array_values($collection->getItems());
+    }
+
+    public function getStatusText(Maho_PriceHistory_Model_Reference $reference): string
+    {
+        $currency = Mage::app()->getWebsite((int) $reference->getWebsiteId())->getBaseCurrency();
+        return match (true) {
+            $reference->getFinalPrice() === null || $reference->getPrice() === null
+                || $reference->getFinalPrice() >= $reference->getPrice() => $this->__('The product has no reduction.'),
+            $reference->getReferencePrice() !== null => $this->__(
+                'The store crosses out %s, the lowest price of the period, next to %s.',
+                $currency->formatTxt((float) $reference->getReferencePrice()),
+                $currency->formatTxt((float) $reference->getFinalPrice()),
+            ),
+            (bool) $reference->getCoverageComplete() => $this->__(
+                'The store hides this reduction: %s is not below the lowest price of the period, %s.',
+                $currency->formatTxt((float) $reference->getFinalPrice()),
+                $currency->formatTxt((float) $reference->getLowestPrice()),
+            ),
+            default => $this->__('The store hides this reduction: the history is shorter than the period.'),
+        };
+    }
+
+    public function getWebsiteName(int $websiteId): string
+    {
+        return (string) Mage::app()->getWebsite($websiteId)->getName();
+    }
+
+    public function getCustomerGroupName(int $customerGroupId): string
+    {
+        return (string) Mage::getModel('customer/group')->load($customerGroupId)->getCustomerGroupCode();
+    }
+
+    /**
+     * One point a day for the last 90 days: the price in effect at the end of each day.
+     *
+     * @return ChartData
+     */
+    public function getChartData(Maho_PriceHistory_Model_Reference $reference): array
+    {
+        $rows = Mage::getResourceSingleton('pricehistory/history')->getRows((int) $reference->getWebsiteId(), [(int) $reference->getProductId()]);
+        $rows = array_values(array_filter(
+            $rows,
+            static fn(array $row): bool => $row['customer_group_id'] === $reference->getCustomerGroupId(),
+        ));
+
+        $utc = new DateTimeZone('UTC');
+        $day = new DateTimeImmutable('today', $utc)->modify(sprintf('-%d days', self::CHART_DAYS - 1));
+        $data = ['labels' => [], 'final' => [], 'price' => [], 'lowest' => $reference->getLowestPrice()];
+        $index = 0;
+        $current = null;
+        for ($i = 0; $i < self::CHART_DAYS; $i++) {
+            $endOfDay = $day->modify('+1 day');
+            while ($index < count($rows) && new DateTimeImmutable($rows[$index]['recorded_at'], $utc) < $endOfDay) {
+                $current = $rows[$index++];
+            }
+            $data['labels'][] = $day->format(Mage_Core_Model_Locale::DATE_FORMAT);
+            $data['final'][] = $current && $current['final_price'] !== null ? (float) $current['final_price'] : null;
+            $data['price'][] = $current && $current['price'] !== null ? (float) $current['price'] : null;
+            $day = $endOfDay;
+        }
+        return $data;
+    }
+}

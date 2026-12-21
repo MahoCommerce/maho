@@ -107,9 +107,9 @@ it('renders the lowest price notice, with the amount when the store shows it', f
 it('appends the notice after a price box that crosses out the price of the history', function () use ($product) {
     $store = Mage::app()->getStore();
     $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, '1');
-    $append = static function (Mage_Catalog_Model_Product $product, string $idSuffix = ''): string {
+    $append = static function (Mage_Catalog_Model_Product $product, string $idSuffix = '', string $html = '<div class="price-box"><p class="old-price"></p></div>'): string {
         $block = Mage::app()->getLayout()->createBlock('catalog/product_price')->setProduct($product)->setIdSuffix($idSuffix);
-        $transport = new \Maho\DataObject(['html' => '<div class="price-box"></div>']);
+        $transport = new \Maho\DataObject(['html' => $html]);
         $event = new \Maho\Event\Observer();
         $event->setEvent(new \Maho\Event(['block' => $block, 'transport' => $transport]));
         new Maho_PriceHistory_Model_Observer()->appendNotice($event);
@@ -122,6 +122,8 @@ it('appends the notice after a price box that crosses out the price of the histo
     try {
         expect($append($withReference(90.0)))->toContain('price-history-notice')
             ->and($append($withReference(90.0), '_clone'))->not->toContain('price-history-notice')
+            ->and($append($withReference(90.0), '', ''))->not->toContain('price-history-notice')
+            ->and(substr_count($append($withReference(90.0), '', '<p class="old-price"></p><p class="price-history-notice"></p>'), 'price-history-notice'))->toBe(1)
             ->and($append($withReference(null)))->not->toContain('price-history-notice')
             ->and($append($product()))->not->toContain('price-history-notice');
 

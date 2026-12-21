@@ -55,11 +55,16 @@ class Maho_PriceHistory_Model_Observer
             return;
         }
 
+        // The tier price block is a price block too, so only a block that printed a crossed-out price gets the notice
+        $transport = $observer->getEvent()->getData('transport');
+        $html = (string) $transport->getHtml();
+        if (!str_contains($html, 'old-price') || str_contains($html, 'price-history-notice')) {
+            return;
+        }
         $notice = $block->getLayout()->createBlock('pricehistory/notice')
             ->setProduct($product)
             ->setReference($reference);
-        $transport = $observer->getEvent()->getData('transport');
-        $transport->setHtml($transport->getHtml() . $notice->toHtml());
+        $transport->setHtml($html . $notice->toHtml());
     }
 
     /**

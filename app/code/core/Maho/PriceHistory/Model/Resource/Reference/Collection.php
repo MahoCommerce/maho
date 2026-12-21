@@ -18,4 +18,27 @@ class Maho_PriceHistory_Model_Resource_Reference_Collection extends Mage_Core_Mo
     {
         $this->_init('pricehistory/reference');
     }
+
+    /**
+     * Add the SKU, the type and the admin name of the product.
+     */
+    public function addProductData(): static
+    {
+        $nameAttribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'name');
+        $this->getSelect()
+            ->join(
+                ['product' => $this->getTable('catalog/product')],
+                'product.entity_id = main_table.product_id',
+                ['sku' => 'product.sku', 'type_id' => 'product.type_id'],
+            )
+            ->joinLeft(
+                ['product_name' => $nameAttribute->getBackendTable()],
+                $this->getConnection()->quoteInto(
+                    'product_name.entity_id = main_table.product_id AND product_name.store_id = 0 AND product_name.attribute_id = ?',
+                    (int) $nameAttribute->getId(),
+                ),
+                ['name' => 'product_name.value'],
+            );
+        return $this;
+    }
 }

@@ -287,3 +287,73 @@ it('fills the price fields of the product API from the history', function () {
     expect($dto->referencePrice)->toBe(100.0)
         ->and($dto->lowestPrice)->toBeNull();
 });
+
+it('lists a reduction in the admin report with its product, status and difference', function () {
+    $id = (int) $this->product->getId();
+    priceHistorySetPrices($this->product, ['special_price' => 90.0]);
+    priceHistoryAge($id, 40);
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+
+    $collection = Mage::getResourceModel('pricehistory/reference_collection')->addProductData();
+    $collection->getSelect()
+        ->where('main_table.final_price < main_table.price')
+        ->where(Maho_PriceHistory_Model_Source_Status::getExpression() . ' = ?', Maho_PriceHistory_Model_Source_Status::SHOWN)
+        ->columns(['status' => Maho_PriceHistory_Model_Source_Status::getExpression()]);
+    $collection->addFieldToFilter('main_table.product_id', $id)->addFieldToFilter('main_table.customer_group_id', 0);
+
+    $row = $collection->getFirstItem();
+    expect($row->getData('sku'))->toBe($this->product->getSku())
+        ->and($row->getData('name'))->toBe('Price History Product')
+        ->and($row->getData('status'))->toBe(Maho_PriceHistory_Model_Source_Status::SHOWN)
+        ->and($row->getReferencePrice())->toBe(90.0)
+        ->and($row->getIsNoncompliant())->toBeTrue()
+        ->and(Maho_PriceHistory_Model_Source_Status::getStatus($row))->toBe(Maho_PriceHistory_Model_Source_Status::SHOWN);
+
+    $history = Mage::getResourceModel('pricehistory/history_collection')->addProductData()
+        ->addFieldToFilter('main_table.product_id', $id)
+        ->addFieldToFilter('main_table.customer_group_id', 0);
+    expect($history->getSize())->toBe(3)
+        ->and($history->getFirstItem()->getData('sku'))->toBe($this->product->getSku());
+});
+
+it('gives the product tab one chart point a day, with the price in effect at the end of the day', function () {
+    $id = (int) $this->product->getId();
+    priceHistorySetPrices($this->product, ['special_price' => 90.0]);
+    priceHistoryAge($id, 10);
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+
+    Mage::register('current_product', Mage::getModel('catalog/product')->load($id));
+    try {
+        $block = Mage::app()->getLayout()->createBlock('pricehistory/adminhtml_catalog_product_tab_history');
+        $references = array_values(array_filter(
+            $block->getReferences(),
+            static fn(Maho_PriceHistory_Model_Reference $reference): bool => $reference->getCustomerGroupId() === 0,
+        ));
+        $chart = $block->getChartData($references[0]);
+
+        expect($chart['labels'])->toHaveCount(90)
+            ->and(array_last($chart['final']))->toBe(80.0)
+            ->and($chart['final'][count($chart['final']) - 12])->toBeNull()
+            ->and($chart['final'][count($chart['final']) - 5])->toBe(90.0)
+            ->and($chart['price'][count($chart['price']) - 5])->toBe(100.0)
+            ->and($block->getRows())->toHaveCount(6);
+    } finally {
+        Mage::unregister('current_product');
+    }
+});
+
+it('asks for a rebuild only when a setting of the reference prices changed', function () {
+    $process = static fn(): Mage_Index_Model_Process => Mage::getModel('index/process')->load('price_history', 'indexer_code');
+    $recorder = Mage::getSingleton('pricehistory/recorder');
+
+    Mage::getSingleton('pricehistory/indexer_reference')->reindexAll();
+    $process()->changeStatus(Mage_Index_Model_Process::STATUS_PENDING);
+    $recorder->checkSettings();
+    expect($process()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_PENDING);
+
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
+    $recorder->checkSettings();
+    expect($process()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
+
+    $process()->changeStatus(Mage_Index_Model_Process::STATUS_PENDING);
+});

@@ -1,0 +1,81 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026 Tony MageMEGA <https://magemega.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package Maho_PriceHistory
+ */
+
+declare(strict_types=1);
+
+class Maho_PriceHistory_Adminhtml_Catalog_PricehistoryController extends Mage_Adminhtml_Controller_Action
+{
+    public const string ADMIN_RESOURCE = 'catalog/price_history';
+
+    #[Maho\Config\Route('/admin/catalog_pricehistory/index')]
+    public function indexAction(): void
+    {
+        $this->_title($this->__('Catalog'))->_title($this->__('Price History'))->_title($this->__('Reductions'));
+        $this->loadLayout()->_setActiveMenu('catalog/price_history/report');
+        $this->_addContent($this->getLayout()->createBlock('pricehistory/adminhtml_report'));
+        $this->renderLayout();
+    }
+
+    #[Maho\Config\Route('/admin/catalog_pricehistory/grid')]
+    public function gridAction(): void
+    {
+        $this->getResponse()->setBody($this->getLayout()->createBlock('pricehistory/adminhtml_report_grid')->toHtml());
+    }
+
+    #[Maho\Config\Route('/admin/catalog_pricehistory/exportCsv')]
+    public function exportCsvAction(): void
+    {
+        $grid = $this->getLayout()->createBlock('pricehistory/adminhtml_report_grid');
+        $this->_prepareDownloadResponse('price_reductions.csv', $grid->getCsvFile());
+    }
+
+    #[Maho\Config\Route('/admin/catalog_pricehistory/exportExcel')]
+    public function exportExcelAction(): void
+    {
+        $grid = $this->getLayout()->createBlock('pricehistory/adminhtml_report_grid');
+        $this->_prepareDownloadResponse('price_reductions.xml', $grid->getExcelFile());
+    }
+
+    #[Maho\Config\Route('/admin/catalog_pricehistory/history')]
+    public function historyAction(): void
+    {
+        $this->_title($this->__('Catalog'))->_title($this->__('Price History'))->_title($this->__('All Prices'));
+        $this->loadLayout()->_setActiveMenu('catalog/price_history/history');
+        $this->_addContent($this->getLayout()->createBlock('pricehistory/adminhtml_history'));
+        $this->renderLayout();
+    }
+
+    #[Maho\Config\Route('/admin/catalog_pricehistory/historyGrid')]
+    public function historyGridAction(): void
+    {
+        $this->getResponse()->setBody($this->getLayout()->createBlock('pricehistory/adminhtml_history_grid')->toHtml());
+    }
+
+    #[Maho\Config\Route('/admin/catalog_pricehistory/historyExportCsv')]
+    public function historyExportCsvAction(): void
+    {
+        $grid = $this->getLayout()->createBlock('pricehistory/adminhtml_history_grid');
+        $this->_prepareDownloadResponse('price_history.csv', $grid->getCsvFile());
+    }
+
+    #[Maho\Config\Route('/admin/catalog_pricehistory/historyExportExcel')]
+    public function historyExportExcelAction(): void
+    {
+        $grid = $this->getLayout()->createBlock('pricehistory/adminhtml_history_grid');
+        $this->_prepareDownloadResponse('price_history.xml', $grid->getExcelFile());
+    }
+
+    #[\Override]
+    protected function _isAllowed(): bool
+    {
+        $action = strtolower($this->getRequest()->getActionName());
+        $resource = str_starts_with($action, 'history') ? 'catalog/price_history/history' : 'catalog/price_history/report';
+        return Mage::getSingleton('admin/session')->isAllowed($resource);
+    }
+}

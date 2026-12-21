@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
-SPDX-License-Identifier: OSL-3.0
+SPDX-License-Identifier: AFL-3.0
 -->
 <config>
     <modules>
@@ -71,6 +71,13 @@ SPDX-License-Identifier: OSL-3.0
         </translate>
     </frontend>
     <adminhtml>
+        <layout>
+            <updates>
+                <pricehistory>
+                    <file>pricehistory.xml</file>
+                </pricehistory>
+            </updates>
+        </layout>
         <translate>
             <modules>
                 <Maho_PriceHistory>

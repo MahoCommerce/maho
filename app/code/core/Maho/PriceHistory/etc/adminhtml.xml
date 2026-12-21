@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<!--
+SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+SPDX-FileCopyrightText: 2026 Tony MageMEGA <https://magemega.com>
+SPDX-License-Identifier: AFL-3.0
+-->
+<config>
+    <menu>
+        <catalog>
+            <children>
+                <price_history translate="title" module="pricehistory">
+                    <title>Price History</title>
+                    <sort_order>100</sort_order>
+                    <children>
+                        <report translate="title" module="pricehistory">
+                            <title>Reductions</title>
+                            <action>adminhtml/catalog_pricehistory/index</action>
+                            <sort_order>10</sort_order>
+                        </report>
+                        <history translate="title" module="pricehistory">
+                            <title>All Prices</title>
+                            <action>adminhtml/catalog_pricehistory/history</action>
+                            <sort_order>20</sort_order>
+                        </history>
+                    </children>
+                </price_history>
+            </children>
+        </catalog>
+    </menu>
+    <acl>
+        <resources>
+            <admin>
+                <children>
+                    <catalog>
+                        <children>
+                            <price_history translate="title" module="pricehistory">
+                                <title>Price History</title>
+                                <sort_order>100</sort_order>
+                                <children>
+                                    <report translate="title" module="pricehistory">
+                                        <title>Reductions</title>
+                                        <sort_order>10</sort_order>
+                                    </report>
+                                    <history translate="title" module="pricehistory">
+                                        <title>All Prices</title>
+                                        <sort_order>20</sort_order>
+                                    </history>
+                                </children>
+                            </price_history>
+                        </children>
+                    </catalog>
+                </children>
+            </admin>
+        </resources>
+    </acl>
+</config>

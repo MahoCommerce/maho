@@ -19,6 +19,18 @@ class Maho_PriceHistory_Model_Reference extends Mage_Core_Model_Abstract
         $this->_init('pricehistory/reference');
     }
 
+    /**
+     * The key of the row, as "product-website-group", so that a collection keeps one item for each row.
+     */
+    #[\Override]
+    public function getId(): ?string
+    {
+        if ($this->getProductId() === null) {
+            return null;
+        }
+        return sprintf('%d-%d-%d', $this->getProductId(), (int) $this->getWebsiteId(), (int) $this->getCustomerGroupId());
+    }
+
     public function getProductId(): ?int
     {
         $value = $this->getData('product_id');

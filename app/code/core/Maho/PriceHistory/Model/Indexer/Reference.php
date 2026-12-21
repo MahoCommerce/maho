@@ -10,8 +10,8 @@
 declare(strict_types=1);
 
 /**
- * Compute every reference price again from the price history. The recorder keeps the rows up to date, so this
- * indexer is for a change of the rule, the period or the customer groups.
+ * Record the current prices, then compute every reference price again from the price history. The recorder keeps
+ * the rows up to date, so this indexer is for a change of the settings, such as the period or the customer groups.
  */
 class Maho_PriceHistory_Model_Indexer_Reference extends Mage_Index_Model_Indexer_Abstract
 {
@@ -30,7 +30,9 @@ class Maho_PriceHistory_Model_Indexer_Reference extends Mage_Index_Model_Indexer
     #[\Override]
     public function reindexAll(): void
     {
-        Mage::getSingleton('pricehistory/recorder')->rebuild();
+        $recorder = Mage::getSingleton('pricehistory/recorder');
+        $recorder->record();
+        $recorder->rebuild();
     }
 
     #[\Override]

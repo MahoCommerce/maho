@@ -258,6 +258,10 @@ return [
         'changeStatusAt', 'confirmationRequired', 'customerId', 'email', 'extensions', 'isSubscribed',
         'message', 'status', 'storeId', 'subscriberId',
     ],
+    'NonCompliantProduct' => [
+        'computedAt', 'customerGroupId', 'difference', 'extensions', 'finalPrice', 'lowestPrice', 'name', 'price',
+        'productId', 'reductionStartedAt', 'referencePrice', 'sku', 'websiteId',
+    ],
     'Order' => [
         'accessToken', 'accountToken', 'appliedRuleIds', 'baseCurrencyCode', 'billingAddress',
         'couponCode', 'couponRuleName', 'createdAt', 'currency',
@@ -269,6 +273,9 @@ return [
         'paymentMethodTitle', 'prices', 'quoteId', 'shipments', 'shippingAddress',
         'shippingDescription', 'shippingMethod', 'state', 'status', 'statusHistory', 'storeId',
         'storeName', 'totalItemCount', 'totalQtyOrdered', 'updatedAt', 'weight',
+    ],
+    'PriceHistoryEntry' => [
+        'customerGroupId', 'extensions', 'finalPrice', 'id', 'minPrice', 'price', 'productId', 'recordedAt', 'websiteId',
     ],
     'PrivacyRequest' => [
         'approvedAt', 'confirmedAt', 'createdAt', 'email', 'extensions', 'id', 'processedAt', 'scheduledAt', 'status',
