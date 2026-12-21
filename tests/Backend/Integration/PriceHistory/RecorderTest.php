@@ -212,3 +212,78 @@ it('deletes old rows but keeps the row in effect at the start of the kept histor
         ->and((float) $rows[0]['final_price'])->toBe(90.0)
         ->and((float) $rows[1]['final_price'])->toBe(80.0);
 });
+
+function priceHistoryStorefrontProduct(int $productId, ?int $customerGroupId = null): Mage_Catalog_Model_Product
+{
+    $product = Mage::getModel('catalog/product')->setStoreId(1)->load($productId);
+    if ($customerGroupId !== null) {
+        // A load replaces every value, so the group is set after it and the history applied again
+        $product->unsetData('crossed_out_price')
+            ->unsetData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE)
+            ->setCustomerGroupId($customerGroupId);
+        Mage::getSingleton('pricehistory/applier')->apply([$product], Mage::app()->getStore(1));
+    }
+    return $product;
+}
+
+it('gives a product that a store view loads the crossed-out price of the history', function () {
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+
+    $product = priceHistoryStorefrontProduct((int) $this->product->getId(), 0);
+    expect($product->getCrossedOutPrice())->toBe(100.0);
+
+    $collection = Mage::getResourceModel('catalog/product_collection')
+        ->setStoreId(1)
+        ->addIdFilter([(int) $this->product->getId()])
+        ->load();
+    expect($collection->getFirstItem()->getCrossedOutPrice())->toBe(100.0);
+});
+
+it('gives no crossed-out price while the history does not cover the period', function () {
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+
+    expect(priceHistoryStorefrontProduct((int) $this->product->getId(), 0)->getCrossedOutPrice())->toBeNull();
+});
+
+it('keeps the native crossed-out price for a group that is not tracked, in report mode and in the admin', function () {
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    $id = (int) $this->product->getId();
+
+    expect(priceHistoryStorefrontProduct($id, 2)->getCrossedOutPrice())->toBe(100.0)
+        ->and(Mage::getModel('catalog/product')->setStoreId(0)->load($id)->getCrossedOutPrice())->toBe(100.0);
+
+    Mage::app()->getStore(1)->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_DISPLAY_MODE, 'report_only');
+    try {
+        expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBe(100.0);
+    } finally {
+        Mage::app()->getStore(1)->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_DISPLAY_MODE, 'override');
+    }
+});
+
+it('fills the price fields of the product API from the history', function () {
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    $product = priceHistoryStorefrontProduct((int) $this->product->getId(), 0);
+
+    $dto = new \Mage\Catalog\Api\Product();
+    $dto->price = 100.0;
+    $dto->finalPrice = 80.0;
+    $event = new \Maho\Event\Observer();
+    $event->setEvent(new \Maho\Event(['product' => $product, 'dto' => $dto, 'customer_group_id' => 0]));
+    new Maho_PriceHistory_Model_Observer()->addApiFields($event);
+
+    expect($dto->referencePrice)->toBe(100.0)
+        ->and($dto->discountPercent)->toBe(20)
+        ->and($dto->lowestPrice)->toBe(100.0)
+        ->and($dto->lowestPricePeriodDays)->toBe(30);
+
+    $dto = new \Mage\Catalog\Api\Product();
+    $dto->price = 100.0;
+    $dto->finalPrice = 80.0;
+    $dto->referencePrice = 100.0;
+    $event->setEvent(new \Maho\Event(['product' => $product, 'dto' => $dto, 'customer_group_id' => 2]));
+    new Maho_PriceHistory_Model_Observer()->addApiFields($event);
+    expect($dto->referencePrice)->toBe(100.0)
+        ->and($dto->lowestPrice)->toBeNull();
+});

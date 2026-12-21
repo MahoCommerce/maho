@@ -211,7 +211,7 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
             'attributes'        => $attributes,
             'template'          => str_replace('%s', '#{price}', $store->getCurrentCurrency()->getOutputFormat()),
             'basePrice'         => $helper->registerJsPrice($helper->convertPrice($currentProduct->getFinalPrice())),
-            'oldPrice'          => $helper->registerJsPrice($helper->convertPrice($currentProduct->getPrice())),
+            'oldPrice'          => $helper->registerJsPrice($helper->convertPrice($currentProduct->getCrossedOutPrice() ?? $currentProduct->getFinalPrice())),
             'productId'         => $currentProduct->getId(),
             'chooseText'        => Mage::helper('catalog')->__('Choose an Option...'),
             'taxConfig'         => $taxConfig,

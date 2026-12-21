@@ -482,7 +482,8 @@ class Maho_FeedManager_Model_Mapper
         $data['short_description'] = $product->getShortDescription();
         $data['price'] = $product->getFinalPrice();
         $data['final_price'] = $product->getFinalPrice();
-        $data['regular_price'] = $product->getPrice();
+        // The price that the store crosses out: the regular price, or the lowest price of the period with the price history
+        $data['regular_price'] = $product->getCrossedOutPrice() ?? $product->getFinalPrice();
         $data['special_price'] = $product->getSpecialPrice();
         $data['special_from_date'] = $product->getSpecialFromDate();
         $data['special_to_date'] = $product->getSpecialToDate();
@@ -647,7 +648,7 @@ class Maho_FeedManager_Model_Mapper
         $data['short_description'] = $parent->getShortDescription();
         $data['price'] = $parent->getFinalPrice();
         $data['final_price'] = $parent->getFinalPrice();
-        $data['regular_price'] = $parent->getPrice();
+        $data['regular_price'] = $parent->getCrossedOutPrice() ?? $parent->getFinalPrice();
         $data['special_price'] = $parent->getSpecialPrice();
         $data['special_from_date'] = $parent->getSpecialFromDate();
         $data['special_to_date'] = $parent->getSpecialToDate();
@@ -792,7 +793,7 @@ class Maho_FeedManager_Model_Mapper
         /** @var Mage_Catalog_Model_Product_Type_Configurable_Price $priceModel */
         $priceModel = Mage_Catalog_Model_Product_Type::priceFactory(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
         $finalPrice = (float) $parent->getFinalPrice();
-        $regularPrice = (float) $parent->getPrice();
+        $regularPrice = (float) ($parent->getCrossedOutPrice() ?? $parent->getFinalPrice());
         $specialPrice = $parent->getSpecialPrice();
 
         return $this->_variantPriceBasesCache[$parentId] = [

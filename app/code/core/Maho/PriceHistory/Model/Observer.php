@@ -1,0 +1,107 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026 Tony MageMEGA <https://magemega.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package Maho_PriceHistory
+ */
+
+declare(strict_types=1);
+
+class Maho_PriceHistory_Model_Observer
+{
+    /**
+     * Global, so that the price alert email of the cron and the API get the same prices as the storefront.
+     */
+    #[Maho\Config\Observer('catalog_product_collection_load_after', id: 'pricehistory_apply_collection')]
+    public function applyToCollection(\Maho\Event\Observer $observer): void
+    {
+        $collection = $observer->getEvent()->getData('collection');
+        if ($collection instanceof Mage_Catalog_Model_Resource_Product_Collection) {
+            Mage::getSingleton('pricehistory/applier')->apply($collection->getItems(), Mage::app()->getStore($collection->getStoreId()));
+        }
+    }
+
+    #[Maho\Config\Observer('catalog_product_load_after', id: 'pricehistory_apply_product')]
+    public function applyToProduct(\Maho\Event\Observer $observer): void
+    {
+        $product = $observer->getEvent()->getData('product');
+        if ($product instanceof Mage_Catalog_Model_Product) {
+            Mage::getSingleton('pricehistory/applier')->apply([$product], $product->getStore());
+        }
+    }
+
+    /**
+     * Put the notice after the price box. The price box of a product option copy (the "_clone" suffix) gets none.
+     */
+    #[Maho\Config\Observer('core_block_abstract_to_html_after', area: 'frontend', id: 'pricehistory_notice')]
+    public function appendNotice(\Maho\Event\Observer $observer): void
+    {
+        $block = $observer->getEvent()->getData('block');
+        if (!$block instanceof Mage_Catalog_Block_Product_Price || $block->getIdSuffix()) {
+            return;
+        }
+        $product = $block->getProduct();
+        if (!$product instanceof Mage_Catalog_Model_Product) {
+            return;
+        }
+        $crossedOutPrice = $product->getCrossedOutPrice();
+        if ($crossedOutPrice === null || $crossedOutPrice <= (float) $product->getFinalPrice()) {
+            return;
+        }
+        $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
+        if (!$reference instanceof Maho_PriceHistory_Model_Reference || !Mage::helper('pricehistory')->isNoticeEnabled()) {
+            return;
+        }
+
+        $notice = $block->getLayout()->createBlock('pricehistory/notice')
+            ->setProduct($product)
+            ->setReference($reference);
+        $transport = $observer->getEvent()->getData('transport');
+        $transport->setHtml($transport->getHtml() . $notice->toHtml());
+    }
+
+    /**
+     * The RSS feed of special prices builds its rows without a product load, so it asks for each row here.
+     */
+    #[Maho\Config\Observer('rss_catalog_special_xml_callback', area: 'frontend', id: 'pricehistory_rss_special')]
+    public function applyToRssRow(\Maho\Event\Observer $observer): void
+    {
+        $applier = Mage::getSingleton('pricehistory/applier');
+        $store = Mage::app()->getStore();
+        $groupId = Mage::helper('customer')->getCurrentGroupId();
+        $row = $observer->getEvent()->getData('row');
+        if (!$applier->isApplicable($store, $groupId) || !is_array($row) || empty($row['entity_id'])) {
+            return;
+        }
+        $reference = $applier->getReference((int) $row['entity_id'], $store, $groupId);
+        $observer->getEvent()->getData('product')->setData('crossed_out_price', $reference?->getReferencePrice());
+    }
+
+    #[Maho\Config\Observer('api_product_dto_build', area: 'api', id: 'pricehistory_api_product')]
+    public function addApiFields(\Maho\Event\Observer $observer): void
+    {
+        $product = $observer->getEvent()->getData('product');
+        $dto = $observer->getEvent()->getData('dto');
+        if (!$product instanceof Mage_Catalog_Model_Product || !$dto instanceof \Mage\Catalog\Api\Product
+            || !in_array($product->getTypeId(), Maho_PriceHistory_Model_Applier::PRODUCT_TYPES, true)
+        ) {
+            return;
+        }
+        $applier = Mage::getSingleton('pricehistory/applier');
+        $store = $product->getStore();
+        $groupId = (int) $observer->getEvent()->getData('customer_group_id');
+        if (!$applier->isApplicable($store, $groupId)) {
+            return;
+        }
+
+        $reference = $applier->getReference((int) $product->getId(), $store, $groupId);
+        $referencePrice = $reference?->getReferencePrice();
+        $announced = $referencePrice !== null && $dto->finalPrice !== null && $dto->finalPrice < $referencePrice;
+        $dto->referencePrice = $announced ? $referencePrice : null;
+        $dto->discountPercent = $announced ? (int) round(($referencePrice - $dto->finalPrice) / $referencePrice * 100) : null;
+        $dto->lowestPrice = $reference?->getLowestPrice();
+        $dto->lowestPricePeriodDays = Mage::helper('pricehistory')->getPeriodDays((int) $store->getWebsiteId());
+    }
+}

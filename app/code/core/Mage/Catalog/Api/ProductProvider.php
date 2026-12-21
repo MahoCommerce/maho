@@ -166,6 +166,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         $dto->price = $convert($dto->price);
         $dto->finalPrice = $convert($dto->finalPrice);
         $dto->minimalPrice = $convert($dto->minimalPrice);
+        $dto->referencePrice = $convert($dto->referencePrice);
+        $dto->lowestPrice = $convert($dto->lowestPrice);
         $dto->msrp = $convert($dto->msrp);
 
         // Bundle special_price and tier price rows are percent discounts

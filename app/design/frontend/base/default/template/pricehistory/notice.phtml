@@ -1,0 +1,20 @@
+<?php
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026 Tony MageMEGA <https://magemega.com>
+ * SPDX-License-Identifier: AFL-3.0
+ * @package base_default
+ */
+
+/** @var Maho_PriceHistory_Block_Notice $this */
+
+$days = $this->getPeriodDays();
+$amountHtml = $this->getAmountHtml();
+?>
+<p class="price-history-notice">
+    <?php if ($amountHtml !== null): ?>
+        <?= $this->__('Lowest price in the last %d days: %s', $days, $amountHtml) ?>
+    <?php else: ?>
+        <?= $this->__('Lowest price in the last %d days.', $days) ?>
+    <?php endif ?>
+</p>

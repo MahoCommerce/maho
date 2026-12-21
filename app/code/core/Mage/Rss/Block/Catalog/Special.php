@@ -125,12 +125,16 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
                         if ($result['use_special']) {
                             $special = '<br>' . Mage::helper('catalog')->__('Special Expires On: %s', $this->formatDate($result['special_to_date'], Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM));
                         }
-                        $html .= sprintf(
-                            '<p>%s %s%s</p>',
-                            Mage::helper('catalog')->__('Price: %s', Mage::helper('core')->currency($result['price'])),
-                            Mage::helper('catalog')->__('Special Price: %s', Mage::helper('core')->currency($result['final_price'])),
-                            $special,
-                        );
+                        if ((float) $result['final_price'] < (float) $result['price']) {
+                            $html .= sprintf(
+                                '<p>%s %s%s</p>',
+                                Mage::helper('catalog')->__('Price: %s', Mage::helper('core')->currency($result['price'])),
+                                Mage::helper('catalog')->__('Special Price: %s', Mage::helper('core')->currency($result['final_price'])),
+                                $special,
+                            );
+                        } else {
+                            $html .= sprintf('<p>%s</p>', Mage::helper('catalog')->__('Price: %s', Mage::helper('core')->currency($result['final_price'])));
+                        }
                     }
                 }
 
@@ -168,6 +172,10 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         $row = $args['row'];
         $row['use_special'] = false;
         $row['allowed_price_in_rss'] = (bool) $product->getAllowedPriceInRss();
+        // The price history sets the crossed-out price, or null when the store announces no reduction
+        if ($product->hasData('crossed_out_price')) {
+            $row['price'] = $product->getData('crossed_out_price') ?? $row['final_price'];
+        }
         if (isset($row['special_to_date']) && $row['final_price'] <= $row['special_price']
             && $row['allowed_price_in_rss']
         ) {

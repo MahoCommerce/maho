@@ -281,6 +281,22 @@ class Product extends CrudResource
     public ?float $minimalPrice = null;
 
     #[Groups(['product:read'])]
+    #[ApiProperty(description: 'The price that the storefront crosses out next to finalPrice, or null when the store announces no reduction. With the price history on, it is the lowest price of the period before the reduction', writable: false, extraProperties: ['computed' => true])]
+    public ?float $referencePrice = null;
+
+    #[Groups(['product:read'])]
+    #[ApiProperty(description: 'The discount that the storefront shows, in percent of referencePrice, or null when the store announces no reduction', writable: false, extraProperties: ['computed' => true])]
+    public ?int $discountPercent = null;
+
+    #[Groups(['product:read'])]
+    #[ApiProperty(description: 'The lowest price of the period before the current price, from the price history, or null when the history is off or has no earlier price', writable: false, extraProperties: ['computed' => true])]
+    public ?float $lowestPrice = null;
+
+    #[Groups(['product:read'])]
+    #[ApiProperty(description: 'The length in days of the period of lowestPrice, or null when the price history is off', writable: false, extraProperties: ['computed' => true])]
+    public ?int $lowestPricePeriodDays = null;
+
+    #[Groups(['product:read'])]
     #[ApiProperty(description: 'Currency code for all price fields except the giftcard amount fields, which stay in the website base currency', writable: false, extraProperties: ['computed' => true])]
     public string $currency = '';
 
@@ -629,6 +645,11 @@ class Product extends CrudResource
         }
         if ($minimalPrice) {
             $dto->minimalPrice = (float) $minimalPrice;
+        }
+
+        if ($dto->price !== null && $dto->finalPrice !== null && $dto->finalPrice < $dto->price) {
+            $dto->referencePrice = $dto->price;
+            $dto->discountPercent = (int) round(($dto->price - $dto->finalPrice) / $dto->price * 100);
         }
 
         $dto->barcode = $model->getData('barcode') ?: null;

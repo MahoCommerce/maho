@@ -367,6 +367,24 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getPriceAttributeValue('price');
     }
 
+    /**
+     * The price that the storefront crosses out next to the final price. Null means that the store announces no
+     * reduction. The price history sets it, and without it the store crosses out the regular price.
+     */
+    public function getCrossedOutPrice(): ?float
+    {
+        if (!$this->hasData('crossed_out_price')) {
+            return $this->getPrice();
+        }
+        $value = $this->getData('crossed_out_price');
+        return $value === null ? null : (float) $value;
+    }
+
+    public function setCrossedOutPrice(?float $value): static
+    {
+        return $this->setData('crossed_out_price', $value);
+    }
+
     public function getPriceAttributeValue(string $code): ?float
     {
         $value = $this->_getData($code);
