@@ -25,8 +25,15 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Simple extends 
     {
         $form = new \Maho\Data\Form();
 
+        // The form makes a new simple product, which quick create saves in the admin store. A stored product here
+        // makes the renderer add Use Default Value boxes and disable fields in a store view.
+        $simpleProduct = Mage::getModel('catalog/product')
+            ->setStoreId(Mage_Core_Model_App::ADMIN_STORE_ID)
+            ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
+            ->setAttributeSetId($this->_getProduct()->getAttributeSetId());
+
         $form->setFieldNameSuffix('simple_product');
-        $form->setDataObject($this->_getProduct());
+        $form->setDataObject($simpleProduct);
 
         $fieldset = $form->addFieldset('simple_product', [
             'legend' => Mage::helper('catalog')->__('Quick simple product creation'),
@@ -39,10 +46,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Simple extends 
 
         $availableTypes = ['text', 'select', 'multiselect', 'textarea', 'price', 'weight'];
 
-        $attributes = Mage::getModel('catalog/product')
-            ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
-            ->setAttributeSetId($this->_getProduct()->getAttributeSetId())
-            ->getAttributes();
+        $attributes = $simpleProduct->getAttributes();
 
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->_getProduct()->getTypeInstance(true);
