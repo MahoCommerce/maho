@@ -1481,9 +1481,12 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return $this;
     }
 
+    /**
+     * A script that loads an attribute by code and saves it stores this model, so it must be the model of the entity type.
+     */
     protected function _getDefaultAttributeModel(): string
     {
-        return Mage_Eav_Model_Entity::DEFAULT_ATTRIBUTE_MODEL;
+        return $this->getEntityType()->getAttributeModel() ?? Mage_Eav_Model_Entity::DEFAULT_ATTRIBUTE_MODEL;
     }
 
     /**
