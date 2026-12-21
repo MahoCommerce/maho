@@ -84,4 +84,25 @@ class Maho_PriceHistory_Model_Applier
         return Mage::getResourceSingleton('pricehistory/reference')
             ->loadForProducts((int) $store->getWebsiteId(), $customerGroupId, [$productId])[$productId] ?? null;
     }
+
+    /**
+     * Remove the products whose reduction the store hides, from a list of products that a page announces as reduced.
+     *
+     * @param list<int> $productIds
+     * @return list<int>
+     */
+    public function filterAnnouncedIds(array $productIds, Mage_Core_Model_Store $store, int $customerGroupId): array
+    {
+        if ($productIds === [] || !$this->isApplicable($store, $customerGroupId)) {
+            return $productIds;
+        }
+        $references = Mage::getResourceSingleton('pricehistory/reference')
+            ->loadForProducts((int) $store->getWebsiteId(), $customerGroupId, $productIds);
+        $typeIds = Mage::getResourceSingleton('pricehistory/reference')->getProductTypeIds($productIds);
+        return array_values(array_filter(
+            $productIds,
+            static fn(int $id): bool => !in_array($typeIds[$id] ?? '', self::PRODUCT_TYPES, true)
+                || ($references[$id] ?? null)?->getReferencePrice() !== null,
+        ));
+    }
 }

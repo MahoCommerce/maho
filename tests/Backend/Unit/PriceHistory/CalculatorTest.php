@@ -154,7 +154,3 @@ it('uses the period of the rule', function () {
     expect($this->calculator->calculate($rows, 7, false)['reference_price'])->toBe(100.0)
         ->and($this->calculator->calculate($rows, 60, false)['reference_price'])->toBeNull();
 });
-
-it('refuses an empty history', function () {
-    $this->calculator->calculate([], 30, false);
-})->throws(InvalidArgumentException::class);

@@ -172,9 +172,9 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         $row = $args['row'];
         $row['use_special'] = false;
         $row['allowed_price_in_rss'] = (bool) $product->getAllowedPriceInRss();
-        // The price history sets the crossed-out price, or null when the store announces no reduction
-        if ($product->hasData('crossed_out_price')) {
-            $row['price'] = $product->getData('crossed_out_price') ?? $row['final_price'];
+        // The price history sets the price that the store crosses out
+        if ($product->getData('crossed_out_price') !== null) {
+            $row['price'] = $product->getData('crossed_out_price');
         }
         if (isset($row['special_to_date']) && $row['final_price'] <= $row['special_price']
             && $row['allowed_price_in_rss']

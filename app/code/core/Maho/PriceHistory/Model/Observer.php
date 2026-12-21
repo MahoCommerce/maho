@@ -80,8 +80,36 @@ class Maho_PriceHistory_Model_Observer
         if (!$applier->isApplicable($store, $groupId) || !is_array($row) || empty($row['entity_id'])) {
             return;
         }
-        $reference = $applier->getReference((int) $row['entity_id'], $store, $groupId);
-        $observer->getEvent()->getData('product')->setData('crossed_out_price', $reference?->getReferencePrice());
+        // A product whose reduction the store hides is not a special price, so the feed leaves it out
+        $productId = (int) $row['entity_id'];
+        $product = $observer->getEvent()->getData('product');
+        if ($applier->filterAnnouncedIds([$productId], $store, $groupId) === []) {
+            $product->setData('allowed_in_rss', false);
+            return;
+        }
+        $referencePrice = $applier->getReference($productId, $store, $groupId)?->getReferencePrice();
+        if ($referencePrice !== null) {
+            $product->setData('crossed_out_price', $referencePrice);
+        }
+    }
+
+    /**
+     * A list of reduced products, such as the Catalog On Sale Products widget, leaves out a hidden reduction.
+     */
+    #[Maho\Config\Observer('catalog_product_reduction_ids_filter', id: 'pricehistory_reduction_ids_filter')]
+    public function filterReductionIds(\Maho\Event\Observer $observer): void
+    {
+        $transport = $observer->getEvent()->getData('transport');
+        $store = $observer->getEvent()->getData('store');
+        if (!$transport instanceof \Maho\DataObject || !$store instanceof Mage_Core_Model_Store) {
+            return;
+        }
+        $productIds = array_values(array_map(intval(...), (array) $transport->getData('product_ids')));
+        $transport->setData('product_ids', Mage::getSingleton('pricehistory/applier')->filterAnnouncedIds(
+            $productIds,
+            $store,
+            (int) $observer->getEvent()->getData('customer_group_id'),
+        ));
     }
 
     #[Maho\Config\Observer('api_product_dto_build', area: 'api', id: 'pricehistory_api_product')]

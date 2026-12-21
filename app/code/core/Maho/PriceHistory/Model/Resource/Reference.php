@@ -58,4 +58,26 @@ class Maho_PriceHistory_Model_Resource_Reference extends Mage_Core_Model_Resourc
         }
         return $references;
     }
+
+    /**
+     * @param list<int> $productIds
+     * @return array<int, string> the type of each product, keyed by product ID
+     */
+    public function getProductTypeIds(array $productIds): array
+    {
+        if ($productIds === []) {
+            return [];
+        }
+        $adapter = $this->_getReadAdapter();
+        $pairs = $adapter->fetchPairs(
+            $adapter->select()
+                ->from($this->getTable('catalog/product'), ['entity_id', 'type_id'])
+                ->where('entity_id IN (?)', $productIds),
+        );
+        $types = [];
+        foreach ($pairs as $productId => $typeId) {
+            $types[(int) $productId] = (string) $typeId;
+        }
+        return $types;
+    }
 }

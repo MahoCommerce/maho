@@ -66,6 +66,13 @@ A product has a short history in the first days after you enable the history, an
 - **Show no crossed-out price**: the store shows only the final price. This is the safe choice.
 - **Use the recorded part of the period**: the store crosses out the lowest price that it recorded. Some member states allow a shorter period for a product that is on the market for less than 30 days. Check the rule of your country before you use this choice.
 
+### Other announcements of a reduction
+
+The directive applies to every announcement of a reduction, not only to the price.
+
+- The **Catalog On Sale Products** widget and the RSS feed of special prices leave out a product whose reduction the store hides.
+- A "Sale" category, a banner such as "Black Friday -30%" and the name of a catalog price rule that shoppers see are also announcements. The store cannot check them. Use the [Reductions](#reductions) report to find each hidden reduction, and remove the product from those places, or remove the reduction.
+
 ## How the store finds the lowest price
 
 - The store records the prices of the **product price index** for each website and each customer group in **Customer Groups**. These prices already include the dates of the special price and the catalog price rules.

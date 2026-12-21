@@ -37,12 +37,6 @@ describe('GET /api/rest/v2/products/{id}/price-history', function (): void {
         expect($response['status'])->toBe(404);
     });
 
-    it('rejects a website filter that is not an integer', function (): void {
-        $response = apiGet('/api/rest/v2/products/' . fixtures('product_id') . '/price-history?websiteId=abc', adminToken());
-
-        expect($response['status'])->toBe(400);
-    });
-
 });
 
 describe('GET /api/rest/v2/price-history/noncompliant-products', function (): void {

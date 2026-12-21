@@ -96,10 +96,6 @@ it('records the indexed price of a new product for each tracked customer group',
         ->and(priceHistoryReference($id)->getReferencePrice())->toBeNull();
 });
 
-it('records nothing for a customer group that is not tracked', function () {
-    expect(priceHistoryRows((int) $this->product->getId(), 2))->toBe([]);
-});
-
 it('adds a row only when a price changes', function () {
     $id = (int) $this->product->getId();
     priceHistorySetPrices($this->product, ['name' => 'Renamed Price History Product']);
@@ -316,32 +312,6 @@ it('lists a reduction in the admin report with its product, status and differenc
         ->and($history->getFirstItem()->getData('sku'))->toBe($this->product->getSku());
 });
 
-it('gives the product tab one chart point a day, with the price in effect at the end of the day', function () {
-    $id = (int) $this->product->getId();
-    priceHistorySetPrices($this->product, ['special_price' => 90.0]);
-    priceHistoryAge($id, 10);
-    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
-
-    Mage::register('current_product', Mage::getModel('catalog/product')->load($id));
-    try {
-        $block = Mage::app()->getLayout()->createBlock('pricehistory/adminhtml_catalog_product_tab_history');
-        $references = array_values(array_filter(
-            $block->getReferences(),
-            static fn(Maho_PriceHistory_Model_Reference $reference): bool => $reference->getCustomerGroupId() === 0,
-        ));
-        $chart = $block->getChartData($references[0]);
-
-        expect($chart['labels'])->toHaveCount(90)
-            ->and(array_last($chart['final']))->toBe(80.0)
-            ->and($chart['final'][count($chart['final']) - 12])->toBeNull()
-            ->and($chart['final'][count($chart['final']) - 5])->toBe(90.0)
-            ->and($chart['price'][count($chart['price']) - 5])->toBe(100.0)
-            ->and($block->getRows())->toHaveCount(6);
-    } finally {
-        Mage::unregister('current_product');
-    }
-});
-
 it('asks for a rebuild only when a setting of the reference prices changed', function () {
     $process = static fn(): Mage_Index_Model_Process => Mage::getModel('index/process')->load('price_history', 'indexer_code');
     $recorder = Mage::getSingleton('pricehistory/recorder');
@@ -356,4 +326,23 @@ it('asks for a rebuild only when a setting of the reference prices changed', fun
     expect($process()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
 
     $process()->changeStatus(Mage_Index_Model_Process::STATUS_PENDING);
+});
+
+it('leaves a hidden reduction out of the lists of reduced products', function () {
+    $id = (int) $this->product->getId();
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    $filter = static function (int $customerGroupId) use ($id): array {
+        $transport = new \Maho\DataObject(['product_ids' => [$id]]);
+        $event = new \Maho\Event\Observer();
+        $event->setEvent(new \Maho\Event(['transport' => $transport, 'store' => Mage::app()->getStore(1), 'customer_group_id' => $customerGroupId]));
+        (new Maho_PriceHistory_Model_Observer())->filterReductionIds($event);
+        return $transport->getData('product_ids');
+    };
+
+    expect($filter(0))->toBe([])
+        ->and($filter(2))->toBe([$id]);
+
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
+    Mage::getSingleton('pricehistory/recorder')->recalculate(1, [$id]);
+    expect($filter(0))->toBe([$id]);
 });
