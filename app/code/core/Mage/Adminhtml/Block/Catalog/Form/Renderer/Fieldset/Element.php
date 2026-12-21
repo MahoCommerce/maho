@@ -57,13 +57,7 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
             && $this->getDataObject()->getId()
             && $this->getDataObject()->getStoreId()
         ) {
-            // A form can attach a synthetic attribute code, such as simple_product_*:
-            // only a real EAV attribute has a store view default.
-            $entityTypeId = $attribute->getEntityTypeId();
-            $eavAttribute = $entityTypeId
-                ? Mage::getSingleton('eav/config')->getAttribute($entityTypeId, (string) $attribute->getAttributeCode())
-                : false;
-            return $eavAttribute !== false && (bool) $eavAttribute->getId();
+            return true;
         }
 
         return false;

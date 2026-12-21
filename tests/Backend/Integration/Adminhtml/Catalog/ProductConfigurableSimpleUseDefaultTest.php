@@ -10,22 +10,40 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * The quick simple product form of the configurable product tab uses synthetic attributes
- * (simple_product_*). They are not product attributes, so the form of a store view must not
- * post them in use_default[]: saving the configurable product would reject them.
+ * The quick simple product form of the configurable product tab makes a new simple product. In a store view, it must
+ * not show "Use Default Value" boxes: they post synthetic simple_product_* codes in use_default[], and the save of the
+ * configurable product rejects them. It must not disable its fields either.
  */
 
-it('posts no synthetic simple product attribute in use_default from the configurable tab of a store view', function () {
+beforeEach(function () {
+    $this->configurable = Mage::getModel('catalog/product');
+    $this->configurable->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)
+        ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE)
+        ->setAttributeSetId(4)
+        ->setSku('quick-create-store-view-' . uniqid())
+        ->setName('Pest Configurable')
+        ->setPrice(10.0)
+        ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
+        ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
+        ->setWebsiteIds([1])
+        ->save();
+});
+
+afterEach(function () {
+    Mage::register('isSecureArea', true, true);
+    Mage::getModel('catalog/product')->load($this->configurable->getId())->delete();
+    Mage::unregister('isSecureArea');
+});
+
+it('shows no use default box and no disabled field in the quick simple product form of a store view', function () {
+    $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
+    $product = Mage::getModel('catalog/product')->setStoreId($storeId)->load($this->configurable->getId());
+    expect((int) $product->getId())->toBeGreaterThan(0);
+
     $design = Mage::getDesign();
     [$area, $package, $theme] = [$design->getArea(), $design->getPackageName(), $design->getTheme('template')];
     $design->setArea('adminhtml')->setPackageName('default')->setTheme('default');
     $layout = Mage::app()->getLayout()->setArea('adminhtml');
-
-    $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
-    $productId = (int) Mage::getResourceModel('catalog/product_collection')
-        ->addAttributeToFilter('type_id', Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE)
-        ->getFirstItem()->getId();
-    $product = Mage::getModel('catalog/product')->setStoreId($storeId)->load($productId);
     Mage::register('current_product', $product, true);
 
     try {
@@ -36,14 +54,17 @@ it('posts no synthetic simple product attribute in use_default from the configur
         $design->setArea($area)->setPackageName($package)->setTheme($theme);
     }
 
-    preg_match_all('/<input\b[^>]*\bname="use_default\[\]"[^>]*>/', $html, $inputs);
-    $codes = array_map(
-        fn(string $input): string => preg_match('/\bvalue="([^"]*)"/', $input, $value) ? $value[1] : '',
-        $inputs[0],
-    );
+    expect($html)->toContain('name="simple_product[status]"')
+        ->and($html)->toContain('name="simple_product[visibility]"')
+        ->and($html)->not->toContain('name="use_default[]"');
 
-    expect($html)->toContain('name="simple_product[name]"')
-        ->and($codes)->toBe([])
-        ->and(Mage::helper('catalog')->getStoreScopeAttributes(Mage_Catalog_Model_Product::ENTITY, $codes, $storeId))
-        ->toBe([]);
+    // Name and SKU start disabled on purpose, for their "Autogenerate" box.
+    preg_match_all('/<(?:input|select|textarea)\b[^>]*\bname="simple_product\[(\w+)\]"[^>]*>/', $html, $fields, PREG_SET_ORDER);
+    $disabled = [];
+    foreach ($fields as [$tag, $code]) {
+        if (!in_array($code, ['name', 'sku'], true) && preg_match('/\bdisabled\b/', $tag)) {
+            $disabled[] = $code;
+        }
+    }
+    expect($disabled)->toBe([]);
 });
