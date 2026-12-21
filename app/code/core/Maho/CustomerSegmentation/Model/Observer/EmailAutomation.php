@@ -396,9 +396,11 @@ class Maho_CustomerSegmentation_Model_Observer_EmailAutomation
             }
         }
 
-        // Process template with variables to get the HTML content
-        $processedText = $template->getProcessedTemplate($variables);
-        $processedSubject = $template->getProcessedTemplateSubject($variables);
+        // Render in the store of the subscriber, so that the email has the theme and the links of that store
+        [$processedText, $processedSubject] = Mage::app()->emulate(
+            (int) $subscriber->getStoreId(),
+            static fn(): array => [$template->getProcessedTemplate($variables), $template->getProcessedTemplateSubject($variables)],
+        );
 
         // Create newsletter queue with processed content
         $queue = Mage::getModel('newsletter/queue');

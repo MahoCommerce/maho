@@ -83,6 +83,23 @@
         background-repeat: no-repeat;
     }
 
+    /* A field with suggestions shows the chevron of a select. The indicator of the browser stays invisible on top of it, so that a click opens the list */
+    input[list] {
+        padding-inline-end: calc(var(--maho-space-2) * 2 + 10px);
+        background-image: var(--maho-select-chevron);
+        background-position: right var(--maho-space-2) center;
+        background-size: 10px;
+        background-repeat: no-repeat;
+
+        &::-webkit-calendar-picker-indicator {
+            width: calc(var(--maho-space-2) * 2 + 10px);
+            margin: 0 calc(-2 * var(--maho-space-2)) 0 0;
+            padding: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+    }
+
     input.input-text, input:is([type=date], [type=time], [type=datetime-local]), textarea, select {
         width: auto;
     }

@@ -89,7 +89,7 @@ describe('Default email templates', function (): void {
         expect($response['status'])->toBe(200);
         expect($response['json']['id'] ?? null)->toBeNull();
         expect($response['json']['templateCode'])->toBe('sales_email_order_template');
-        expect($response['json']['templateType'])->toBe('html');
+        expect($response['json']['templateType'])->toBe('builder');
         expect($response['json']['templateText'])->toBeString()->not->toBe('');
         expect($response['json']['templateSubject'])->toBeString()->not->toBe('');
     });

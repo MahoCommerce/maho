@@ -13,6 +13,8 @@ SPDX-License-Identifier: AFL-3.0
     </modules>
     <global>
         <docs>
+            <user>docs/user</user>
+            <developer>docs/developer</developer>
             <sysadmin>docs/sysadmin</sysadmin>
         </docs>
         <!-- Named lock backend: "file" or "db" (see local.xml.template) -->
@@ -238,6 +240,35 @@ SPDX-License-Identifier: AFL-3.0
                 <class>Mage_Core_Service</class>
             </core>
         </services>
+        <!--
+            The blocks of the email builder. data_type is the data-type of the element that the page builder writes,
+            and renderer is the Maho\Email\BlockRenderer that turns it into the HTML of an email. editor_section is
+            the section of the Blocks pane that the editor shows for an email, and editor_presets limits its items.
+            A block with no renderer is one that Maho\Email\Renderer reads by its HTML tag.
+        -->
+        <email_builder>
+            <blocks>
+                <columns>
+                    <data_type>maho-columns</data_type>
+                    <renderer>Maho\Email\Block\Columns</renderer>
+                    <editor_section>columns</editor_section>
+                    <editor_presets>2-equal,3-equal,sidebar-left,sidebar-right,wide-center</editor_presets>
+                </columns>
+                <bento_grid>
+                    <data_type>maho-bento-grid</data_type>
+                    <renderer>Maho\Email\Block\BentoGrid</renderer>
+                </bento_grid>
+                <image>
+                    <editor_section>media</editor_section>
+                </image>
+                <directive>
+                    <editor_section>dynamic</editor_section>
+                </directive>
+                <text>
+                    <editor_section>text</editor_section>
+                </text>
+            </blocks>
+        </email_builder>
         <template>
             <email>
                 <design_email_header translate="label" module="core">
@@ -250,6 +281,21 @@ SPDX-License-Identifier: AFL-3.0
                     <file>html/footer.html</file>
                     <type>text</type>
                 </design_email_footer>
+                <design_email_builder_header translate="label" module="core">
+                    <label>Email Builder - Header</label>
+                    <file>builder/header.html</file>
+                    <type>html</type>
+                </design_email_builder_header>
+                <design_email_builder_footer translate="label" module="core">
+                    <label>Email Builder - Footer</label>
+                    <file>builder/footer.html</file>
+                    <type>html</type>
+                </design_email_builder_footer>
+                <design_email_builder_newsletter_footer translate="label" module="core">
+                    <label>Email Builder - Newsletter Footer</label>
+                    <file>builder/newsletter_footer.html</file>
+                    <type>html</type>
+                </design_email_builder_newsletter_footer>
             </email>
             <!--
                 The methods that a {{var}}, {{depend}} or {{if}} expression can call with arguments.
@@ -381,6 +427,9 @@ SPDX-License-Identifier: AFL-3.0
                 <css_non_inline>email-non-inline.css</css_non_inline>
                 <header>design_email_header</header>
                 <footer>design_email_footer</footer>
+                <builder_header>design_email_builder_header</builder_header>
+                <builder_footer>design_email_builder_footer</builder_footer>
+                <builder_newsletter_footer>design_email_builder_newsletter_footer</builder_newsletter_footer>
             </email>
         </design>
         <dev>
