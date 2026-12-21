@@ -53,7 +53,7 @@ class Maho_PriceHistory_Model_Recorder
             return;
         }
         $fingerprints = $helper->getSettingsFingerprints();
-        $computed = $this->getComputedFingerprints();
+        $computed = (array) $this->getSettingsFlag()->getFlagData();
         if (array_diff_key($fingerprints, $computed) !== []) {
             $this->saveComputedFingerprints(array_replace($fingerprints, $computed));
         }

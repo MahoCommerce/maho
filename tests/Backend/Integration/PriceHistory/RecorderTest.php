@@ -368,12 +368,8 @@ it('shows no reduction while the settings changed after the last computation of 
     $id = (int) $this->product->getId();
     expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBe(100.0);
 
-    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS, '7', rebuilt: false);
-    try {
-        expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBeNull();
-    } finally {
-        priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS, null);
-    }
+    priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'hide', rebuilt: false);
+    expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBeNull();
 });
 
 it('stores the settings of a website that the recorded settings do not know yet', function () {
@@ -406,11 +402,11 @@ it('clears the reference price of the product API when the store hides the reduc
 it('leaves a hidden reduction out of the RSS feed of special prices, and gives the others their crossed-out price', function () {
     $id = (int) $this->product->getId();
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
-    $observe = static function (int $customerGroupId) use ($id): \Maho\DataObject {
+    $observe = static function (int $customerGroupId, string $typeId = Mage_Catalog_Model_Product_Type::TYPE_SIMPLE) use ($id): \Maho\DataObject {
         $product = new \Maho\DataObject(['allowed_in_rss' => true]);
         $event = new \Maho\Event\Observer();
         $event->setEvent(new \Maho\Event([
-            'row' => ['entity_id' => $id, 'type_id' => Mage_Catalog_Model_Product_Type::TYPE_SIMPLE],
+            'row' => ['entity_id' => $id, 'type_id' => $typeId],
             'product' => $product,
             'store_id' => 1,
             'customer_group_id' => $customerGroupId,
@@ -419,7 +415,10 @@ it('leaves a hidden reduction out of the RSS feed of special prices, and gives t
         return $product;
     };
 
-    expect($observe(0)->getData('allowed_in_rss'))->toBeFalse();
+    expect($observe(0)->getData('allowed_in_rss'))->toBeFalse()
+        ->and($observe(2)->getData('allowed_in_rss'))->toBeTrue()
+        ->and($observe(2)->getData('crossed_out_price'))->toBeNull()
+        ->and($observe(0, Mage_Catalog_Model_Product_Type::TYPE_BUNDLE)->getData('allowed_in_rss'))->toBeTrue();
 
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
     Mage::getSingleton('pricehistory/recorder')->recalculate(1, [$id]);
