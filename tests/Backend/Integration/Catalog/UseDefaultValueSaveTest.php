@@ -10,7 +10,7 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * "Use Default Value" puts the default value into the model and deletes the store view value at the save (#1857).
+ * "Use Default" puts the default value into the model and deletes the store view value at the save (#1857).
  * The model never holds false, so the observers of the save read the default value.
  */
 

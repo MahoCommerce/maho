@@ -289,13 +289,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
             $selectNameHtml = '[values][' . $selectId . ']';
             $selectIdHtml = 'select_' . $selectId . '_';
         }
-        $checkbox = '<input type="checkbox" id="' . $this->getFieldId() . '_' . $id . '_'
-            . $selectIdHtml . $name . '_use_default" class="product-option-scope-checkbox" name="'
+        $checkboxId = $this->getFieldId() . '_' . $id . '_' . $selectIdHtml . $name . '_use_default';
+        $checkbox = '<input type="checkbox" id="' . $checkboxId . '" class="product-option-scope-checkbox" name="'
             . $this->getFieldName() . '[' . $id . ']' . $selectNameHtml . '[scope][' . $name . ']" value="1" '
             . $checkedHtml . '>';
-        $checkbox .= '<label class="normal" for="' . $this->getFieldId() . '_' . $id . '_'
-            . $selectIdHtml . $name . '_use_default">' . $this->__('Use Default Value') . '</label>';
-        return $checkbox;
+        return Mage::helper('adminhtml')->getScopePillHtml($checkbox, checkboxId: $checkboxId);
     }
 
     public function getPriceValue(?float $value, ?string $type): ?string

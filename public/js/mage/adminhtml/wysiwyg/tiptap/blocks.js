@@ -6,6 +6,22 @@ import { COLUMN_PRESETS, BENTO_PRESETS, ACCORDION_STYLES } from './extensions.js
 const columnIcon = (key) => key.endsWith('-equal') ? `columns-${COLUMN_PRESETS[key].columns}` : `columns-${key}`;
 
 /**
+ * The items of a section that an email can use. `config.email_builder.sections` comes from the blocks that the
+ * store declares for the email builder: a section is true for all its items, or lists the presets that it offers.
+ * A section that is not there is left out. Any other editor uses every item.
+ */
+const emailItems = (config, id, items) => {
+    if (!config.email_builder) {
+        return items;
+    }
+    const allowed = config.email_builder.sections?.[id];
+    if (Array.isArray(allowed)) {
+        return items.filter((item) => allowed.includes(item.args?.[0]));
+    }
+    return allowed ? items : [];
+};
+
+/**
  * The blocks that the editor inserts, in sections. The toolbar dropdowns and the
  * Blocks pane of the page builder both read this list, so a new preset shows in both.
  *
@@ -68,7 +84,7 @@ export const blockRegistry = (setup) => {
     ];
 
     return sections
-        .map((section) => ({ ...section, items: section.items.filter((item) => item.enabled ?? true) }))
+        .map((section) => ({ ...section, items: emailItems(config, section.id, section.items).filter((item) => item.enabled ?? true) }))
         .filter((section) => section.items.length > 0);
 };
 

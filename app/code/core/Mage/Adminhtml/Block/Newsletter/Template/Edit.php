@@ -28,9 +28,12 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
     #[\Override]
     protected function _prepareLayout(): static
     {
-        // Load Wysiwyg on demand and Prepare layout
-        if (Mage::getSingleton('cms/wysiwyg_config')->isEnabled() && ($block = $this->getLayout()->getBlock('head'))) {
-            $block->setCanLoadWysiwyg(true);
+        // The page builder edits a builder template, whatever the setting of the CMS editor
+        $head = $this->getLayout()->getBlock('head');
+        if ($head instanceof Mage_Page_Block_Html_Head
+            && (Mage::getSingleton('cms/wysiwyg_config')->isEnabled() || $this->getModel()?->isBuilder())
+        ) {
+            $head->setCanLoadWysiwyg(true);
         }
 
         $this->setChild(
@@ -60,6 +63,17 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
                     'onclick'   => 'templateControl.stripTags();',
                     'id'        => 'convert_button',
                     'class'     => 'task',
+                ]),
+        );
+
+        $this->setChild(
+            'to_builder_button',
+            $this->getLayout()->createBlock('adminhtml/widget_button')
+                ->setData([
+                    'label'     => Mage::helper('adminhtml')->__('Convert to Email Builder'),
+                    'onclick'   => 'templateControl.convertToBuilder();',
+                    'id'        => 'convert_to_builder_button',
+                    'style'     => 'display:none',
                 ]),
         );
 
@@ -142,6 +156,11 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
     public function getToHtmlButtonHtml(): string
     {
         return $this->getChildHtml('to_html_button');
+    }
+
+    public function getToBuilderButtonHtml(): string
+    {
+        return $this->getChildHtml('to_builder_button');
     }
 
     public function getSaveButtonHtml(): string
@@ -233,6 +252,14 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
     public function isTextType(): bool
     {
         return $this->getModel()->isPlain();
+    }
+
+    /**
+     * The template type that the Preview Template window renders, before a type change in the form.
+     */
+    public function getPreviewType(): int
+    {
+        return $this->getModel()->getType() ?? Mage_Core_Model_Template::TYPE_HTML;
     }
 
     /**

@@ -295,7 +295,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
     }
 
     /**
-     * Show "Use default price" checkbox
+     * Show "Use Default" price checkbox
      */
     public function getShowUseDefaultPrice(): bool
     {

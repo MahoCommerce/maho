@@ -62,8 +62,8 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
     #[\Override]
     protected function _prepareLayout(): static
     {
-        // Load Wysiwyg on demand and Prepare layout
-        if (Mage::getSingleton('cms/wysiwyg_config')->isEnabled()) {
+        // The page builder edits a builder newsletter, whatever the setting of the CMS editor
+        if (Mage::getSingleton('cms/wysiwyg_config')->isEnabled() || $this->getQueue()?->isBuilder()) {
             $this->getLayout()->getBlock('head')->setCanLoadWysiwyg(true);
         }
 
@@ -189,6 +189,14 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
     public function getIsTextType(): bool
     {
         return $this->getQueue()->isPlain();
+    }
+
+    /**
+     * The template type that the Preview Template window renders.
+     */
+    public function getPreviewType(): int
+    {
+        return $this->getQueue()->getType() ?? Mage_Core_Model_Template::TYPE_HTML;
     }
 
     /**

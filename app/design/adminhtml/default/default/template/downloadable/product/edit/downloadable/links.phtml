@@ -11,6 +11,7 @@
 ?>
 <?php $product = $this->getProduct() ?>
 <?php $helper = Mage::helper('downloadable') ?>
+<?php $scopeLabel = Mage::app()->isSingleStoreMode() ? '' : Mage::helper('adminhtml')->__('Store View') ?>
 <div class="fieldset">
 <table cellspacing="0" class="form-list">
     <tbody>
@@ -21,16 +22,16 @@
             <td class="value">
                 <input type="text" class="input-text" id="downloadable_links_title" name="product[links_title]" value="<?= $this->escapeHtml($product->getId() ? $product->getLinksTitle() : $this->getLinksTitle()) ?>" <?= ($product->getStoreId() && $this->getUsedDefault()) ? 'disabled' : '' ?>>
             </td>
-            <td class="scope-label">
-            <?php if (!Mage::app()->isSingleStoreMode()): ?>
-                <?= Mage::helper('adminhtml')->__('[STORE VIEW]') ?>
-            <?php endif ?>
-            </td>
-            <td class="value use-default">
-            <?php if ($product->getStoreId()): ?>
-                <input id="link_title_default" type="checkbox" name="use_default[]" value="links_title" onclick="toggleValueElements(this, this.parentNode.parentNode)" <?= $this->getUsedDefault() ? 'checked' : '' ?>>
-                <label class="normal" for="link_title_default"><?= $helper->__('Use Default Value') ?></label>
-            <?php endif ?>
+            <td class="scope-cell">
+            <?= Mage::helper('adminhtml')->getScopePillHtml(
+                $product->getStoreId()
+                    ? '<input id="link_title_default" type="checkbox" name="use_default[]" value="links_title"'
+                        . ' onclick="toggleValueElements(this, this.closest(\'tr\'))"'
+                        . ($this->getUsedDefault() ? ' checked' : '') . '>'
+                    : '',
+                $scopeLabel,
+                'link_title_default',
+            ) ?>
             </td>
         </tr>
         <tr class="headings">
@@ -40,13 +41,8 @@
             <td class="value">
                 <?= $this->getPurchasedSeparatelySelect() ?>
             </td>
-            <td class="scope-label">
-            <?php if (!Mage::app()->isSingleStoreMode()): ?>
-                <?= Mage::helper('adminhtml')->__('[STORE VIEW]') ?>
-            <?php endif ?>
-            </td>
-            <td>
-                <small>&nbsp;</small>
+            <td class="scope-cell">
+            <?= Mage::helper('adminhtml')->getScopePillHtml('', $scopeLabel) ?>
             </td>
         </tr>
     </tbody>
@@ -97,8 +93,10 @@
             <input type="text" class="required-entry input-text" name="downloadable[link][{{id}}][title]" value="{{title}}">
             <?php if ($product->getStoreId()): ?>
             <br>
-            <input type="checkbox" id="downloadable_link_{{id}}_title" name="downloadable[link][{{id}}][use_default_title]" value="1">
-            <label class="normal" for="downloadable_link_{{id}}_title"><?= $helper->__('Use Default Value') ?></label>
+            <?= Mage::helper('adminhtml')->getScopePillHtml(
+                '<input type="checkbox" id="downloadable_link_{{id}}_title" name="downloadable[link][{{id}}][use_default_title]" value="1">',
+                checkboxId: 'downloadable_link_{{id}}_title',
+            ) ?>
             <?php endif ?>
         </td>
         <?php if ($this->getCanReadPrice() !== false): ?>
@@ -108,7 +106,10 @@
             <label>[<?= Mage::app()->getStore($product->getStoreId())->getBaseCurrencyCode() ?>]</label>
             <?php if ($product->getStoreId() && Mage::helper('downloadable')->getIsPriceWebsiteScope()): ?>
             <br>
-            <input type="checkbox" id="downloadable_link_{{id}}_price" name="downloadable[link][{{id}}][use_default_price]" value="1" <?= $disabled ?>> <label for="downloadable_link_{{id}}_price"><?= $helper->__('Use Default Value') ?></label>
+            <?= Mage::helper('adminhtml')->getScopePillHtml(
+                '<input type="checkbox" id="downloadable_link_{{id}}_price" name="downloadable[link][{{id}}][use_default_price]" value="1" ' . $disabled . '>',
+                checkboxId: 'downloadable_link_{{id}}_price',
+            ) ?>
             <?php endif ?>
         </td>
         <?php else: ?>
@@ -192,7 +193,7 @@
             <input type="text" name="downloadable[link][{{id}}][sort_order]" value="{{sort_order}}" class="input-text sort">
         </td>
         <td>
-            <button id="downloadable_link_{{id}}_delete_button" type="button" class="scalable delete icon-btn delete-link-item"><span><?= $helper->__('Delete') ?></span></button>
+            <button id="downloadable_link_{{id}}_delete_button" type="button" class="scalable delete delete-link-item"><span><?= $helper->__('Delete') ?></span></button>
         </td>
     </tr>
 </template>

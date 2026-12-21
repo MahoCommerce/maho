@@ -5,6 +5,10 @@
  * Class to control transactional email and newsletter templates
  */
 class EmailTemplateEditForm {
+    static TYPE_TEXT = 1;
+    static TYPE_HTML = 2;
+    static TYPE_BUILDER = 3;
+
     templateName = null;
     typeChange = false;
     unconvertedText = '';
@@ -16,6 +20,7 @@ class EmailTemplateEditForm {
         this.elements = {
             convertButton: document.getElementById('convert_button'),
             convertButtonBack: document.getElementById('convert_button_back'),
+            convertToBuilderButton: document.getElementById('convert_to_builder_button'),
         };
 
         for (const [ key, id ] of Object.entries(config.elements)) {
@@ -28,7 +33,27 @@ class EmailTemplateEditForm {
             }
         }
 
-        this.toggleEditMode('html');
+        // A transactional email opens its HTML in the source view, and its builder content in the page builder
+        this.htmlMode = config.htmlMode ?? 'html';
+        // The editor starts when the page is ready, so the mode waits for it
+        mahoOnReady(() => this.toggleEditMode(this.isBuilder() ? 'builder' : this.htmlMode));
+    }
+
+    isBuilder() {
+        return this.elements.templateType?.value === String(EmailTemplateEditForm.TYPE_BUILDER);
+    }
+
+    convertToBuilder() {
+        if (!this.elements.templateType) {
+            return false;
+        }
+        if (this.elements.templateText?.value.trim()
+            && !window.confirm(Translator.translate('The email builder keeps only the content that it can edit, and the email takes the colors and fonts of the storefront theme. Continue?'))) {
+            return false;
+        }
+        this.elements.templateType.value = String(EmailTemplateEditForm.TYPE_BUILDER);
+        this.toggleEditMode('builder');
+        return false;
     }
 
     getEditorInstance() {
@@ -45,23 +70,30 @@ class EmailTemplateEditForm {
             } else if (mode === 'plain') {
                 toggleVis(this.elements.convertButton, false);
                 toggleVis(this.elements.convertButtonBack, true);
-            } else if (mode === 'html') {
+            } else if (mode === 'html' || mode === 'source') {
                 toggleVis(this.elements.convertButton, true);
+                toggleVis(this.elements.convertButtonBack, false);
+            } else if (mode === 'builder') {
+                toggleVis(this.elements.convertButton, false);
                 toggleVis(this.elements.convertButtonBack, false);
             }
         }
-        // A plain text template stays in the source view, with no way to the rich text editor
+        // A plain text template and an HTML email stay in the source view, with no way to the rich text editor
         const editor = this.getEditorInstance();
-        if (mode === 'html') {
+        if (mode === 'html' || mode === 'builder') {
             editor?.turnOn();
         } else {
             editor?.turnOff();
         }
-        editor?.lockSource(mode === 'plainonly');
+        editor?.lockSource(mode === 'plainonly' || mode === 'source');
 
+        if (this.elements.convertToBuilderButton) {
+            toggleVis(this.elements.convertToBuilderButton, !!this.elements.templateType && (mode === 'html' || mode === 'source'));
+        }
+        // The theme of the store styles a builder template
         const templateStylesRow = this.elements.templateStyles?.closest('tr');
         if (templateStylesRow) {
-            toggleVis(templateStylesRow, mode === 'html');
+            toggleVis(templateStylesRow, mode === 'html' || mode === 'source');
         }
     }
 
@@ -87,7 +119,7 @@ class EmailTemplateEditForm {
         this.elements.templateText.value = this.unconvertedText;
         this.getEditorInstance()?.syncPlainToWysiwyg();
 
-        this.toggleEditMode('html');
+        this.toggleEditMode(this.htmlMode);
         this.typeChange = false;
 
         return false;
@@ -141,13 +173,20 @@ class EmailTemplateEditForm {
 
     preview() {
         if (this.elements.previewType) {
-            this.elements.previewType.value = this.typeChange ? 1 : 2;
+            this.elements.previewType.value = this.typeChange ? 1 : (this.elements.templateType?.value ?? 2);
         }
         if (this.elements.previewText) {
+            const editor = this.getEditorInstance();
+            if (editor?.isTiptapActive()) {
+                editor.syncWysiwygToPlain();
+            }
             this.elements.previewText.value = this.elements.templateText?.value;
         }
         if (this.elements.previewStyles) {
             this.elements.previewStyles.value = this.elements.templateStyles?.value;
+        }
+        if (this.elements.previewOrigTemplateCode) {
+            this.elements.previewOrigTemplateCode.value = this.elements.origTemplateCode?.value ?? '';
         }
         if (this.elements.previewId) {
             this.elements.previewId.value = this.elements.templateId?.value;
@@ -175,20 +214,18 @@ class EmailTemplateEditForm {
                 body: formData,
             });
 
+            // Leave the rich text editor first, so that it does not write its old content over the new one
+            const type = Number(result.template_type);
+            this.typeChange = type === EmailTemplateEditForm.TYPE_TEXT;
+            this.toggleEditMode(this.typeChange ? 'plainonly' : this.htmlMode === 'html' ? 'html' : 'source');
+
             for (const [ key, value ] of Object.entries(result)) {
                 const element = document.getElementById(key);
-                if (element) {
+                if (element && key !== 'template_type') {
                     element.value = typeof value === 'string' ? value.trim() : value;
                 }
-
-                if (key === 'template_type') {
-                    if (value == 1) {
-                        this.typeChange = true;
-                        this.toggleEditMode('plainonly')
-                    } else {
-                        this.typeChange = false;
-                        this.toggleEditMode('html')
-                    }
+                if (key === 'template_type' && this.elements.templateType && !this.typeChange) {
+                    this.elements.templateType.value = String(type === EmailTemplateEditForm.TYPE_BUILDER ? type : EmailTemplateEditForm.TYPE_HTML);
                 }
 
                 if (key === 'orig_template_used_default_for') {
@@ -204,6 +241,9 @@ class EmailTemplateEditForm {
 
             this.getEditorInstance()?.syncPlainToWysiwyg();
             this.elements.templateStyles?.mahoCodeEditor?.load();
+            if (type === EmailTemplateEditForm.TYPE_BUILDER) {
+                this.toggleEditMode('builder');
+            }
 
         } catch (error) {
             alert(`Failed to load template: ${error.message}`);

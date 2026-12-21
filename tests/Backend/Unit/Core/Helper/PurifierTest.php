@@ -43,6 +43,15 @@ describe('Mage_Core_Helper_Purifier HTML5 support', function () {
             ->toContain('loading="lazy"');
     });
 
+    it('keeps the border of a table, and gives it to the editor for tables only', function () {
+        expect($this->purifier->purify('<table cellpadding="0" cellspacing="0" border="0"><tr><td align="center">x</td></tr></table>'))
+            ->toContain('border="0"')
+            ->toContain('align="center"');
+        expect(Mage_Core_Helper_Purifier::forEditor())
+            ->elementAttributes->table->toContain('border')
+            ->attributes->not->toContain('border');
+    });
+
     it('keeps fetchpriority on an image', function () {
         expect($this->purifier->purify('<img src="/a.jpg" alt="x" fetchpriority="high" />'))
             ->toContain('fetchpriority="high"');

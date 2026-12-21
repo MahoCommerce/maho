@@ -222,7 +222,7 @@ On the **Display Settings** tab of the category:
 | Available Product Listing Sort By | The sort orders that the **Sort By** list of the category offers. With **Use All Available Attributes**, it offers every attribute that is used for sorting |
 | Default Product Listing Sort By | The sort order of the category page before the customer picks one. With **Use Config Settings**, it is the value of **Product Listing Sort by** in the configuration |
 
-Both fields have the scope **[STORE VIEW]**: a store view can have its own value (see
+Both fields have the scope **Store View**: a store view can have its own value (see
 [Scope](scope.md)). If **Default Product Listing Sort By** is not in the available sort orders of
 the category, the store uses the configuration value instead.
 

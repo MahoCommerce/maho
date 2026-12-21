@@ -1,36 +1,13 @@
 <!--@subject Take a look at {{var customer.name}}'s wishlist @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
-"var logo_url":"Email Logo Image Url",
-"var logo_alt":"Email Logo Image Alt",
 "var message":"Wishlist Message",
-"var items":"Wishlist Items"}
+"var items":"Wishlist Items",
+"var viewOnSiteLink":"Wishlist Url"}
 @-->
-<!--@styles
-@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td>
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="action-content">
-                        <h1>Hey, take a look at my wishlist from {{var store.getFrontendName()}}.</h1>
-                        <table cellspacing="0" cellpadding="0" class="message-container">
-                            <tr>
-                                <td>{{var message}}</td>
-                            </tr>
-                        </table>
-                        {{var items}}
-                        <p><strong><a href="{{var viewOnSiteLink}}">View all wishlist items</a></strong></p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Take a look at my wishlist from {{var store.getFrontendName()}}</h1>
+<blockquote><p>{{var message}}</p></blockquote>
+{{var items}}
+<p style="text-align: center"><a class="btn btn-primary" href="{{var viewOnSiteLink}}">View All Wishlist Items</a></p>

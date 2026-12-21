@@ -43,7 +43,11 @@
         <?php endforeach ?>
 
         <tfoot>
-            <?= $this->getChildHtml('invoice_totals') ?>
+            <tr>
+                <td colspan="3">
+                    <?= $this->getChildHtml('invoice_totals') ?>
+                </td>
+            </tr>
         </tfoot>
     </table>
 <?php endif ?>
