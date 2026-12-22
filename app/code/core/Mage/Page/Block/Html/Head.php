@@ -542,7 +542,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
         if (empty($this->_data['hreflang'])) {
             $this->_data['hreflang'] = [];
             $currentStoreId = Mage::app()->getStore()->getId();
-            $activeStores = Mage::app()->getWebsite()->getStoreCollection()->addFieldToFilter('is_active', 1);
+            $activeStores = array_filter(Mage::app()->getWebsite()->getStores(), fn(Mage_Core_Model_Store $store): bool => (bool) $store->getIsActive());
             if (count($activeStores) > 1) {
                 $currentUrl = Mage::app()->getRequest()->getQuery('resource') ?? '';
                 $currentIdPath = Mage::getModel('core/url_rewrite')
@@ -550,7 +550,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
                     ->loadByRequestPath($currentUrl)
                     ->getIdPathForOtherStores();
 
-                /** @var Mage_Core_Model_Store $store */
                 foreach ($activeStores as $store) {
                     if ($store->getId() === $currentStoreId) {
                         continue;

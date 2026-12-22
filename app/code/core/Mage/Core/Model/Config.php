@@ -561,6 +561,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         }
         $this->_cachePartsForSave = [];
 
+        // It holds values of the configuration that these entries just replaced
+        $this->_removeCache(Mage_Core_Model_Resource_Store_Collection::CONFIG_CACHE_ID);
+
         return $this;
     }
 

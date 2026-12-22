@@ -199,6 +199,13 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
             self::XML_PATH_UNSECURE_BASE_LINK_URL,
             self::XML_PATH_SECURE_BASE_LINK_URL,
             'general/locale/code',
+            // The language switcher builds a URL of each store view
+            'web/url/trailing_slash_behavior',
+            // Each session start reads the lifetimes of every store view
+            Mage_Core_Model_Session_Abstract::XML_PATH_COOKIE_LIFETIME,
+            Mage_Core_Model_Session_Abstract::XML_PATH_REMEMBER_ENABLED,
+            Mage_Core_Model_Session_Abstract::XML_PATH_REMEMBER_LIFETIME,
+            Mage_Core_Model_Session_Abstract::XML_PATH_ADMIN_LIFETIME,
         ];
     }
 
