@@ -73,7 +73,7 @@ A product has a short history in the first days after you enable the history, an
 The directive applies to every announcement of a reduction, not only to the price.
 
 - The **Catalog On Sale Products** widget and the RSS feed of special prices leave out a product whose reduction the store hides.
-- A "Sale" category, a banner such as "Black Friday -30%" and the name of a catalog price rule that shoppers see are also announcements. The store cannot check them. Use the [Reductions](#reductions) report to find each hidden reduction, and remove the product from those places, or remove the reduction.
+- A "Sale" category, a banner such as "Black Friday -30%" and the name of a catalog price rule that shoppers see are also announcements. The store cannot check them. Use the [Reductions](#price-reductions) report to find each hidden reduction, and remove the product from those places, or remove the reduction.
 - A **coupon code for everyone**, such as "20% off with code XYZ", is also an announcement. The store does not record the price with a coupon, so it cannot check it. Compare the discount with the lowest price of the period yourself. The price with the code can also count as the lowest price for a later reduction.
 
 ## How the store finds the lowest price
