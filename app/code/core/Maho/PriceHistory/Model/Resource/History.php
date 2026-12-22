@@ -9,8 +9,8 @@
 declare(strict_types=1);
 
 /**
- * @phpstan-type IndexRow array{product_id: int, website_id: int, customer_group_id: int, price: ?string, final_price: ?string, min_price: ?string}
- * @phpstan-type HistoryRow array{product_id: int, website_id: int, customer_group_id: int, price: ?string, final_price: ?string, min_price: ?string, recorded_at: string}
+ * @phpstan-type IndexRow array{product_id: int, website_id: int, customer_group_id: int, price: ?string, final_price: ?string, min_price: ?string, is_reduced: int}
+ * @phpstan-type HistoryRow array{product_id: int, website_id: int, customer_group_id: int, price: ?string, final_price: ?string, min_price: ?string, is_reduced: int, recorded_at: string}
  */
 class Maho_PriceHistory_Model_Resource_History extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -53,14 +53,22 @@ class Maho_PriceHistory_Model_Resource_History extends Mage_Core_Model_Resource_
      *
      * @param list<int> $customerGroupIds
      * @param list<int> $productIds
+     * @param array<int, bool> $bundles whether the special price of each bundle is active, keyed by product ID. The
+     *     price index does not say it for a bundle with a dynamic price
      * @return list<IndexRow>
      */
-    public function getChangedIndexRows(int $websiteId, array $customerGroupIds, array $productIds): array
+    public function getChangedIndexRows(int $websiteId, array $customerGroupIds, array $productIds, array $bundles = []): array
     {
         $adapter = $this->_getWriteAdapter();
         $changed = ['r.product_id IS NULL'];
         foreach (['price', 'final_price', 'min_price'] as $column) {
             $changed[] = 'NOT ' . $adapter->getNullSafeEqualsSql("i.{$column}", "r.{$column}");
+        }
+
+        foreach ([1 => array_keys($bundles, true, true), 0 => array_keys($bundles, false, true)] as $isReduced => $ids) {
+            if ($ids !== []) {
+                $changed[] = $adapter->quoteInto('(i.entity_id IN (?)', $ids) . " AND r.is_reduced <> {$isReduced})";
+            }
         }
 
         $select = $adapter->select()
@@ -89,7 +97,54 @@ class Maho_PriceHistory_Model_Resource_History extends Mage_Core_Model_Resource_
             'price' => $row['price'] === null ? null : (string) $row['price'],
             'final_price' => $row['final_price'] === null ? null : (string) $row['final_price'],
             'min_price' => $row['min_price'] === null ? null : (string) $row['min_price'],
+            'is_reduced' => (int) ($bundles[(int) $row['product_id']]
+                ?? ($row['price'] !== null && $row['final_price'] !== null && (float) $row['final_price'] < (float) $row['price'])),
         ], $adapter->fetchAll($select));
+    }
+
+    /**
+     * Whether the special price of each bundle is active today on the website. Other products are left out.
+     *
+     * @param list<int> $productIds
+     * @return array<int, bool> keyed by product ID
+     */
+    public function getBundles(int $websiteId, array $productIds): array
+    {
+        $types = Mage::getResourceSingleton('pricehistory/reference')->getProductTypeIds($productIds);
+        $bundleIds = array_keys($types, Mage_Catalog_Model_Product_Type::TYPE_BUNDLE, true);
+        if ($bundleIds === []) {
+            return [];
+        }
+        $store = Mage::app()->getWebsite($websiteId)->getDefaultStore() ?: Mage::app()->getStore(Mage_Core_Model_App::ADMIN_STORE_ID);
+        $specialPrices = $this->getAttributeValues('special_price', (int) $store->getId(), $bundleIds);
+        $fromDates = $this->getAttributeValues('special_from_date', (int) $store->getId(), $bundleIds);
+        $toDates = $this->getAttributeValues('special_to_date', (int) $store->getId(), $bundleIds);
+        $bundles = [];
+        foreach ($bundleIds as $id) {
+            $percent = (float) ($specialPrices[$id] ?? 0);
+            $bundles[$id] = $percent > 0 && $percent < 100
+                && Mage::app()->getLocale()->isStoreDateInInterval($store, $fromDates[$id] ?? null, $toDates[$id] ?? null);
+        }
+        return $bundles;
+    }
+
+    /**
+     * @param list<int> $productIds
+     * @return array<int, string|null> keyed by product ID
+     */
+    protected function getAttributeValues(string $code, int $storeId, array $productIds): array
+    {
+        $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $code);
+        $adapter = $this->_getWriteAdapter();
+        // The row of the store view comes last, so it replaces the default value
+        return $adapter->fetchPairs(
+            $adapter->select()
+                ->from($attribute->getBackendTable(), ['entity_id', 'value'])
+                ->where('attribute_id = ?', (int) $attribute->getId())
+                ->where('store_id IN (?)', [0, $storeId])
+                ->where('entity_id IN (?)', $productIds)
+                ->order('store_id'),
+        );
     }
 
     /**
@@ -112,7 +167,7 @@ class Maho_PriceHistory_Model_Resource_History extends Mage_Core_Model_Resource_
     {
         $adapter = $this->_getWriteAdapter();
         $select = $adapter->select()
-            ->from($this->getMainTable(), ['product_id', 'website_id', 'customer_group_id', 'price', 'final_price', 'min_price', 'recorded_at'])
+            ->from($this->getMainTable(), ['product_id', 'website_id', 'customer_group_id', 'price', 'final_price', 'min_price', 'is_reduced', 'recorded_at'])
             ->where('website_id = ?', $websiteId)
             ->where('product_id IN (?)', $productIds)
             ->order(['product_id', 'customer_group_id', 'recorded_at', 'history_id']);
@@ -124,6 +179,7 @@ class Maho_PriceHistory_Model_Resource_History extends Mage_Core_Model_Resource_
             'price' => $row['price'] === null ? null : (string) $row['price'],
             'final_price' => $row['final_price'] === null ? null : (string) $row['final_price'],
             'min_price' => $row['min_price'] === null ? null : (string) $row['min_price'],
+            'is_reduced' => (int) $row['is_reduced'],
             'recorded_at' => (string) $row['recorded_at'],
         ], $adapter->fetchAll($select));
     }
@@ -192,7 +248,7 @@ class Maho_PriceHistory_Model_Resource_History extends Mage_Core_Model_Resource_
     public function deleteSeries(int $websiteId, int $customerGroupId, array $productIds): void
     {
         $adapter = $this->_getWriteAdapter();
-        foreach ([$this->getMainTable(), $this->getTable('pricehistory/reference')] as $table) {
+        foreach ([$this->getMainTable(), $this->getTable('pricehistory/option'), $this->getTable('pricehistory/reference')] as $table) {
             foreach (array_chunk($productIds, 500) as $chunk) {
                 $adapter->delete($table, [
                     'website_id = ?' => $websiteId,

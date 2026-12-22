@@ -61,11 +61,13 @@ function priceHistoryAge(int $productId, int $days): void
 {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
-    $table = $resource->getTableName('pricehistory/history');
-    $rows = $adapter->fetchAll($adapter->select()->from($table, ['history_id', 'recorded_at'])->where('product_id = ?', $productId));
-    foreach ($rows as $row) {
-        $recordedAt = new DateTimeImmutable((string) $row['recorded_at'], new DateTimeZone('UTC'))->modify("-{$days} days");
-        $adapter->update($table, ['recorded_at' => $recordedAt->format('Y-m-d H:i:s')], ['history_id = ?' => (int) $row['history_id']]);
+    foreach (['pricehistory/history' => 'history_id', 'pricehistory/option' => 'option_history_id'] as $entity => $key) {
+        $table = $resource->getTableName($entity);
+        $rows = $adapter->fetchAll($adapter->select()->from($table, [$key, 'recorded_at'])->where('product_id = ?', $productId));
+        foreach ($rows as $row) {
+            $recordedAt = new DateTimeImmutable((string) $row['recorded_at'], new DateTimeZone('UTC'))->modify("-{$days} days");
+            $adapter->update($table, ['recorded_at' => $recordedAt->format('Y-m-d H:i:s')], ["{$key} = ?" => (int) $row[$key]]);
+        }
     }
 }
 
@@ -275,7 +277,8 @@ it('fills the price fields of the product API from the history', function () {
     expect($dto->referencePrice)->toBe(100.0)
         ->and($dto->discountPercent)->toBe(20)
         ->and($dto->lowestPrice)->toBe(100.0)
-        ->and($dto->lowestPricePeriodDays)->toBe(30);
+        // The history is shorter than the period, so the API must not name 30 days
+        ->and($dto->lowestPricePeriodDays)->toBeNull();
 
     $dto = new \Mage\Catalog\Api\Product();
     $dto->price = 100.0;
@@ -417,7 +420,7 @@ it('leaves a hidden reduction out of the RSS feed of special prices, and gives t
     expect($observe(0)->getData('allowed_in_rss'))->toBeFalse()
         ->and($observe(2)->getData('allowed_in_rss'))->toBeTrue()
         ->and($observe(2)->getData('crossed_out_price'))->toBeNull()
-        ->and($observe(0, Mage_Catalog_Model_Product_Type::TYPE_BUNDLE)->getData('allowed_in_rss'))->toBeTrue();
+        ->and($observe(0, Mage_Catalog_Model_Product_Type::TYPE_GROUPED)->getData('allowed_in_rss'))->toBeTrue();
 
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
     Mage::getSingleton('pricehistory/recorder')->recalculate(1, [$id]);
@@ -564,4 +567,199 @@ it('reads the reference price of the RSS feed in the query of the collection', f
 
     $row = $collection->getConnection()->fetchRow($collection->getSelect());
     expect((float) $row[Maho_PriceHistory_Model_Applier::ROW_KEY_REFERENCE_PRICE])->toBe(100.0);
+});
+
+/**
+ * A configurable product of 100 with two variants. The first option value has the price $optionPrice, the second is free.
+ *
+ * @return array{parent: Mage_Catalog_Model_Product, children: list<Mage_Catalog_Model_Product>, super_attribute_id: int, value: int, code: string}
+ */
+function priceHistoryConfigurable(float $optionPrice): array
+{
+    $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
+    $sample = Mage::getResourceModel('catalog/product_collection')
+        ->addAttributeToFilter('type_id', Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE)->setPageSize(1)->getFirstItem();
+    if (!$sample->getId()) {
+        test()->markTestSkipped('The store has no configurable product to copy the attribute from');
+    }
+    $sample = Mage::getModel('catalog/product')->load($sample->getId());
+    $attributeId = (int) $sample->getTypeInstance(true)->getConfigurableAttributesAsArray($sample)[0]['attribute_id'];
+    $attribute = Mage::getModel('catalog/resource_eav_attribute')->load($attributeId);
+    $values = array_slice(array_values(array_filter(array_column($attribute->getSource()->getAllOptions(false), 'value'))), 0, 2);
+
+    $create = static fn(string $type, array $data): Mage_Catalog_Model_Product => Mage::getModel('catalog/product')
+        ->addData($data + ['weight' => 1, 'tax_class_id' => 0, 'stock_data' => ['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1]])
+        ->setStoreId(0)->setTypeId($type)->setAttributeSetId((int) $sample->getAttributeSetId())->setWebsiteIds([1])
+        ->setSku('price-history-' . $type . '-' . uniqid())->setName('Price History ' . $type)->setPrice(100.0)
+        ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
+        ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
+        ->save();
+    $children = array_map(static fn(mixed $value): Mage_Catalog_Model_Product => $create('simple', [$attribute->getAttributeCode() => $value]), $values);
+    $parent = $create('configurable', [
+        'can_save_configurable_attributes' => true,
+        'configurable_attributes_data' => [[
+            'id' => null, 'label' => 'Option', 'use_default' => 1, 'position' => 0, 'attribute_id' => $attributeId,
+            'attribute_code' => $attribute->getAttributeCode(), 'values' => [],
+        ]],
+        'configurable_products_data' => array_fill_keys(array_map(static fn($child): int => (int) $child->getId(), $children), []),
+    ]);
+    $resource = Mage::getSingleton('core/resource');
+    $superAttributeId = (int) $adapter->fetchOne(
+        $adapter->select()->from($resource->getTableName('catalog/product_super_attribute'), ['product_super_attribute_id'])
+            ->where('product_id = ?', (int) $parent->getId()),
+    );
+    $adapter->insert($resource->getTableName('catalog/product_super_attribute_pricing'), [
+        'product_super_attribute_id' => $superAttributeId, 'value_index' => $values[0], 'is_percent' => 0,
+        'pricing_value' => $optionPrice, 'website_id' => 0,
+    ]);
+    $adapter->delete($resource->getTableName('pricehistory/option'), ['product_id = ?' => (int) $parent->getId()]);
+    Mage::getSingleton('pricehistory/recorder')->record([(int) $parent->getId()]);
+    return ['parent' => $parent, 'children' => $children, 'super_attribute_id' => $superAttributeId, 'value' => (int) $values[0], 'code' => $attribute->getAttributeCode()];
+}
+
+it('finds the crossed-out price of each variant from the history of its option price', function () {
+    $setup = priceHistoryConfigurable(10.0);
+    $id = (int) $setup['parent']->getId();
+    [$first, $second] = array_map(static fn($child): int => (int) $child->getId(), $setup['children']);
+    $prices = static function () use ($id, $setup): array {
+        $parent = priceHistoryStorefrontProduct($id, 0);
+        return $parent->getPriceModel()->getVariantCrossedOutPrices($parent, $setup['children']);
+    };
+    try {
+        // 40 days ago the first variant cost 110. 5 days ago its option price went up, so it cost 130.
+        priceHistoryAge($id, 35);
+        $resource = Mage::getSingleton('core/resource');
+        $resource->getConnection('core_write')->update(
+            $resource->getTableName('catalog/product_super_attribute_pricing'),
+            ['pricing_value' => 30.0],
+            ['product_super_attribute_id = ?' => $setup['super_attribute_id'], 'value_index = ?' => $setup['value']],
+        );
+        Mage::getSingleton('pricehistory/recorder')->record([$id]);
+        priceHistoryAge($id, 5);
+
+        // The reduction of 20 brings the first variant back to 110, which is not below its lowest price
+        priceHistorySetPrices($setup['parent'], ['special_price' => 80.0]);
+        expect(priceHistoryReference($id)->getReferencePrice())->toBe(100.0)
+            ->and($prices())->toBe([$first => null, $second => 100.0]);
+
+        // The first variant now costs 90
+        priceHistoryAge($id, 1);
+        priceHistorySetPrices($setup['parent'], ['special_price' => 60.0]);
+        expect($prices())->toBe([$first => 110.0, $second => 80.0]);
+
+        $block = Mage::app()->getLayout()->createBlock('catalog/product_view_type_configurable')
+            ->setProduct(priceHistoryStorefrontProduct($id, 0));
+        expect(Mage::helper('core')->jsonDecode($block->getJsonConfig())['variantOldPrices'])->toEqual([$first => '110', $second => '80']);
+
+        expect(priceHistoryStorefrontProduct($id, 2)->getPriceModel()->getVariantCrossedOutPrices(priceHistoryStorefrontProduct($id, 2), $setup['children']))->toBe([]);
+    } finally {
+        foreach ([$setup['parent'], ...$setup['children']] as $product) {
+            Mage::getModel('catalog/product')->load($product->getId())->delete();
+        }
+    }
+});
+
+it('records an option price only when it changes, and deletes the rows that the cleanup no longer needs', function () {
+    $setup = priceHistoryConfigurable(10.0);
+    $id = (int) $setup['parent']->getId();
+    $rows = static fn(): array => Mage::getResourceSingleton('pricehistory/option')->getRows(1, [$id], 0);
+    try {
+        expect($rows())->toHaveCount(2);
+        Mage::getSingleton('pricehistory/recorder')->record([$id]);
+        expect($rows())->toHaveCount(2);
+
+        priceHistoryAge($id, 1000);
+        $resource = Mage::getSingleton('core/resource');
+        $resource->getConnection('core_write')->update(
+            $resource->getTableName('catalog/product_super_attribute_pricing'),
+            ['pricing_value' => 30.0],
+            ['product_super_attribute_id = ?' => $setup['super_attribute_id'], 'value_index = ?' => $setup['value']],
+        );
+        Mage::getSingleton('pricehistory/recorder')->record([$id]);
+        expect($rows())->toHaveCount(3);
+
+        priceHistoryAge($id, 900);
+        priceHistorySetPrices($setup['parent'], ['price' => 120.0]);
+        priceHistoryAge($id, 800);
+        priceHistorySetPrices($setup['parent'], ['price' => 130.0]);
+        Mage::getSingleton('pricehistory/recorder')->cleanup();
+        expect($rows())->toHaveCount(2)
+            ->and(max(array_column($rows(), 'final_price')))->toBe(30.0);
+    } finally {
+        foreach ([$setup['parent'], ...$setup['children']] as $product) {
+            Mage::getModel('catalog/product')->load($product->getId())->delete();
+        }
+    }
+});
+
+it('crosses out the lowest configuration price of a bundle while its special price runs', function (int $priceType) {
+    $child = createPriceWebsiteProduct('price-history-selection', 50.0, data: ['stock_data' => ['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1]]);
+    $isFixed = $priceType === Mage_Bundle_Model_Product_Price::PRICE_TYPE_FIXED;
+    $bundle = Mage::getModel('catalog/product')->addData([
+        'price' => $isFixed ? 30.0 : null, 'price_type' => $priceType, 'sku_type' => 0, 'weight_type' => 0, 'shipment_type' => 0, 'price_view' => 0,
+        'tax_class_id' => 0, 'can_save_bundle_selections' => true, 'stock_data' => ['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1],
+        'bundle_options_data' => [['title' => 'Option', 'option_id' => '', 'delete' => '', 'type' => 'select', 'required' => 1, 'position' => 0]],
+        'bundle_selections_data' => [[[
+            'product_id' => (int) $child->getId(), 'delete' => '', 'selection_price_value' => $isFixed ? 20.0 : 0, 'selection_price_type' => 0,
+            'selection_qty' => 1, 'selection_can_change_qty' => 0, 'position' => 0, 'is_default' => 1,
+        ]]],
+    ])->setStoreId(0)->setTypeId('bundle')->setAttributeSetId(4)->setWebsiteIds([1])->setSku('price-history-bundle-' . uniqid())->setName('Price History Bundle')
+        ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
+        ->save();
+    $id = (int) $bundle->getId();
+    try {
+        expect((float) priceHistoryRows($id)[0]['min_price'])->toBe(50.0)
+            ->and(priceHistoryReference($id)->getIsReduced())->toBeFalse();
+        priceHistoryAge($id, 40);
+        Mage::unregister('product');
+        priceHistorySetPrices($bundle, ['special_price' => 80.0]);
+
+        $reference = priceHistoryReference($id);
+        expect($reference->getIsReduced())->toBeTrue()
+            ->and($reference->getComparedPrice())->toBe(40.0)
+            ->and($reference->getReferencePrice())->toBe(50.0)
+            ->and($reference->getIsNoncompliant())->toBeFalse();
+
+        $product = priceHistoryStorefrontProduct($id, 0);
+        expect($product->getCrossedOutMinimalPrice())->toBe(50.0)
+            ->and($product->getCrossedOutPrice())->toBeNull();
+
+        $originalStore = Mage::app()->getStore();
+        Mage::app()->setCurrentStore(1);
+        try {
+            $html = Mage::app()->getLayout()->createBlock('bundle/catalog_product_price')
+                ->setTemplate('bundle/catalog/product/price.phtml')->setProduct($product);
+            Mage::getDesign()->setArea('frontend');
+            $html = $html->toHtml();
+        } finally {
+            Mage::getDesign()->setArea('adminhtml');
+            Mage::app()->setCurrentStore($originalStore);
+        }
+        expect($html)->toContain('old-price')->toContain('-20%');
+    } finally {
+        Mage::getModel('catalog/product')->load($id)->delete();
+        Mage::getModel('catalog/product')->load($child->getId())->delete();
+    }
+})->with(['dynamic price' => [0], 'fixed price' => [1]]);
+
+it('warns about a special price that gives no reduction', function () {
+    $id = (int) $this->product->getId();
+    priceHistoryAge($id, 40);
+    priceHistorySetPrices($this->product, ['special_price' => 90.0]);
+    priceHistoryAge($id, 10);
+    priceHistorySetPrices($this->product, ['special_price' => null]);
+    $limits = static fn(): array => Mage::app()->getLayout()->createBlock('pricehistory/adminhtml_catalog_product_specialPrice')
+        ->setProduct(Mage::getModel('catalog/product')->load($id))->getLimits();
+
+    expect(array_column($limits(), 'limit'))->toBe([90.0])
+        ->and($limits()[0]['message'])->toContain('Enter a lower price');
+
+    // The history is now shorter than the period, so no price gives a reduction
+    $product = createPriceWebsiteProduct('price-history-new', 50.0);
+    try {
+        $block = Mage::app()->getLayout()->createBlock('pricehistory/adminhtml_catalog_product_specialPrice')->setProduct($product);
+        expect(array_column($block->getLimits(), 'limit'))->toBe([0.0]);
+    } finally {
+        Mage::getModel('catalog/product')->load($product->getId())->delete();
+    }
 });

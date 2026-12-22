@@ -155,6 +155,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             foreach ($dto->variants as &$variant) {
                 $variant['price'] = (float) $store->roundPrice($variant['price']);
                 $variant['finalPrice'] = (float) $store->roundPrice($variant['finalPrice']);
+                $variant['referencePrice'] = $variant['referencePrice'] === null ? null : (float) $store->roundPrice($variant['referencePrice']);
             }
             unset($variant);
             return;
@@ -184,6 +185,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         foreach ($dto->variants as &$variant) {
             $variant['price'] = $convertAmount($variant['price']);
             $variant['finalPrice'] = $convertAmount($variant['finalPrice']);
+            $variant['referencePrice'] = $convert($variant['referencePrice']);
         }
         unset($variant);
 
@@ -958,6 +960,10 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             // Load the group prices once, as each variant is priced on a clone of the parent
             $product->getPriceModel()->getGroupPrice($product);
 
+            /** @var \Mage_Catalog_Model_Product_Type_Configurable_Price $priceModel */
+            $priceModel = $product->getPriceModel();
+            $crossedOutPrices = $priceModel->getVariantCrossedOutPrices($product, $childProducts);
+
             $dto->variants = [];
             foreach ($childProducts as $child) {
                 $attrs = [];
@@ -966,11 +972,15 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 }
                 $si = $stockByChild[$child->getId()] ?? null;
                 $prices = $this->getVariantPrices($product, $configAttributes, $child);
+                $crossedOutPrice = array_key_exists((int) $child->getId(), $crossedOutPrices)
+                    ? $crossedOutPrices[(int) $child->getId()]
+                    : $prices['price'];
                 $variant = [
                     'id' => (int) $child->getId(),
                     'sku' => $child->getSku(),
                     'price' => $prices['price'],
                     'finalPrice' => $prices['finalPrice'],
+                    'referencePrice' => $crossedOutPrice > $prices['finalPrice'] ? $crossedOutPrice : null,
                     'stockQty' => $si ? $this->stockQtyFor($si) : 0.0,
                     'inStock' => $si ? (bool) $si->getIsInStock() : false,
                     'attributes' => $attrs,

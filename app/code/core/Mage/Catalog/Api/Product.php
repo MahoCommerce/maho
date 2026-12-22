@@ -40,7 +40,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
  * One child product of a configurable product.
  * - stockQty: the quantity in stock, null when the store hides it from this client
  * - attributes: the option ID of the child for each configurable attribute, by attribute code
- * @phpstan-type VariantRow array{id: int, sku: string, price: float, finalPrice: float, stockQty: float|null, inStock: bool, attributes: array<string, int>, barcode?: string, imageUrl?: string}
+ * @phpstan-type VariantRow array{id: int, sku: string, price: float, finalPrice: float, referencePrice: float|null, stockQty: float|null, inStock: bool, attributes: array<string, int>, barcode?: string, imageUrl?: string}
  * One value of a custom option of the select group.
  * - priceType: fixed or percent
  * @phpstan-type CustomOptionValueRow array{id: int, title: string|null, price: float, priceType: string|null, sortOrder: int}
@@ -281,7 +281,7 @@ class Product extends CrudResource
     public ?float $minimalPrice = null;
 
     #[Groups(['product:read'])]
-    #[ApiProperty(description: 'The price that the storefront crosses out next to finalPrice, or null when the store announces no reduction. With the price history on, it is the lowest price of the period before the reduction', writable: false, extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'The price that the storefront crosses out next to finalPrice, or null when the store announces no reduction. With the price history on, it is the lowest price of the period before the reduction. For a bundle, it goes next to minimalPrice', writable: false, extraProperties: ['computed' => true])]
     public ?float $referencePrice = null;
 
     #[Groups(['product:read'])]
@@ -293,7 +293,7 @@ class Product extends CrudResource
     public ?float $lowestPrice = null;
 
     #[Groups(['product:read'])]
-    #[ApiProperty(description: 'The length in days of the period of lowestPrice, or null when the price history is off', writable: false, extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'The length in days of the period of lowestPrice, or null when the price history is off or shorter than the period', writable: false, extraProperties: ['computed' => true])]
     public ?int $lowestPricePeriodDays = null;
 
     #[Groups(['product:read'])]

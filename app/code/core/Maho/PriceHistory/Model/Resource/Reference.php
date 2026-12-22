@@ -12,7 +12,7 @@ declare(strict_types=1);
  * The key of a row is (product_id, website_id, customer_group_id). The recorder writes the rows in bulk, so a
  * model reads a row and never saves it.
  *
- * @phpstan-type ReferenceRow array{product_id: int, website_id: int, customer_group_id: int, price: ?float, final_price: ?float, min_price: ?float, lowest_price: ?float, reference_price: ?float, discount_percent: ?int, reduction_started_at: string, period_started_at: string, coverage_complete: int, is_noncompliant: int, computed_at: string}
+ * @phpstan-type ReferenceRow array{product_id: int, website_id: int, customer_group_id: int, price: ?float, final_price: ?float, min_price: ?float, is_reduced: int, compared_price: ?float, lowest_price: ?float, reference_price: ?float, discount_percent: ?int, reduction_started_at: string, period_started_at: string, coverage_complete: int, is_noncompliant: int, computed_at: string}
  */
 class Maho_PriceHistory_Model_Resource_Reference extends Mage_Core_Model_Resource_Db_Abstract
 {
@@ -31,7 +31,7 @@ class Maho_PriceHistory_Model_Resource_Reference extends Mage_Core_Model_Resourc
             return;
         }
         $this->_getWriteAdapter()->insertOnDuplicate($this->getMainTable(), $rows, [
-            'price', 'final_price', 'min_price', 'lowest_price', 'reference_price', 'discount_percent',
+            'price', 'final_price', 'min_price', 'is_reduced', 'compared_price', 'lowest_price', 'reference_price', 'discount_percent',
             'reduction_started_at', 'period_started_at', 'coverage_complete', 'is_noncompliant', 'computed_at',
         ]);
     }

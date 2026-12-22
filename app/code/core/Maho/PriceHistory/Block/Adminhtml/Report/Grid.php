@@ -29,8 +29,12 @@ class Maho_PriceHistory_Block_Adminhtml_Report_Grid extends Mage_Adminhtml_Block
     {
         $collection = Mage::getResourceModel('pricehistory/reference_collection')->addProductData();
         $collection->getSelect()
-            ->where('main_table.final_price < main_table.price')
-            ->columns(['status' => Maho_PriceHistory_Model_Source_Status::getExpression()]);
+            ->where('main_table.is_reduced = 1')
+            ->columns([
+                'status' => Maho_PriceHistory_Model_Source_Status::getExpression(),
+                // The index has no regular price for a configuration of a bundle
+                'regular_price' => new Maho\Db\Expr("CASE WHEN product.type_id = 'bundle' THEN NULL ELSE main_table.price END"),
+            ]);
         $this->setCollection($collection);
         return parent::_prepareCollection();
     }
@@ -74,14 +78,14 @@ class Maho_PriceHistory_Block_Adminhtml_Report_Grid extends Mage_Adminhtml_Block
             'options' => Mage::getResourceModel('customer/group_collection')->toOptionHash(),
         ]);
         foreach ([
-            'price' => $helper->__('Regular Price'),
-            'final_price' => $helper->__('Final Price'),
-            'lowest_price' => $helper->__('Lowest Price of the Period'),
-            'reference_price' => $helper->__('Crossed-Out Price'),
-        ] as $column => $header) {
+            'price' => [$helper->__('Regular Price'), 'regular_price'],
+            'compared_price' => [$helper->__('Final Price'), 'compared_price'],
+            'lowest_price' => [$helper->__('Lowest Price of the Period'), 'lowest_price'],
+            'reference_price' => [$helper->__('Crossed-Out Price'), 'reference_price'],
+        ] as $column => [$header, $index]) {
             $this->addColumn($column, [
                 'header' => $header,
-                'index' => $column,
+                'index' => $index,
                 'filter_index' => 'main_table.' . $column,
                 'type' => 'currency',
                 'currency' => 'base_currency_code',

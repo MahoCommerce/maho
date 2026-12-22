@@ -28,6 +28,13 @@ $_priceModel  = Mage::helper('bundle')->getPriceModel($_product);
 list($_minimalPriceTax, $_maximalPriceTax) = $_priceModel->getTotalPrices($_product, null, null, false);
 list($_minimalPriceInclTax, $_maximalPriceInclTax) = $_priceModel->getTotalPrices($_product, null, true, false);
 
+$_showIncludingTax = $_taxHelper->displayPriceIncludingTax() || $this->displayBothPrices();
+$_shownMinimalPrice = $_showIncludingTax ? $_minimalPriceInclTax : $_minimalPriceTax;
+$_crossedOutPrice = $this->getCrossedOutMinimalPrice(
+    (float) $_shownMinimalPrice,
+    (float) ($_taxHelper->priceIncludesTax() ? $_minimalPriceInclTax : $_minimalPriceTax),
+);
+
 $_weeeTaxAmount = 0;
 ?>
 <?php
@@ -57,6 +64,22 @@ if ($_product->getPriceType() == 1) {
 ?>
 
 <div class="price-box">
+        <?php if ($_crossedOutPrice !== null): ?>
+            <?php
+            $this->setData('shows_crossed_out_price', true);
+            // Both sides of the discount carry the same FPT
+            $_shownWeee = ($_showIncludingTax ? $_minimalPriceInclTax : $_minimalPriceTax) - $_shownMinimalPrice;
+            $_crossedOutPrice += $_shownWeee;
+            $_discountPercent = (int) round(($_crossedOutPrice - $_shownMinimalPrice - $_shownWeee) / $_crossedOutPrice * 100);
+            ?>
+            <p class="old-price">
+                <span class="price-label"><?= Mage::helper('catalog/product')->getCrossedOutPriceLabel($_product) ?></span>
+                <span class="price"><?= $_coreHelper->currency($_crossedOutPrice, true, false) ?></span>
+                <?php if ($_discountPercent > 0): ?>
+                    <span class="discount-percent">-<?= $_discountPercent ?>%</span>
+                <?php endif ?>
+            </p>
+        <?php endif ?>
         <?php if ($_product->getPriceView()): ?>
             <p class="minimal-price">
                 <span class="price-label"><?= $this->__('From') ?></span>

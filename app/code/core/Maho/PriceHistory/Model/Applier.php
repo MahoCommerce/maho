@@ -17,9 +17,11 @@ class Maho_PriceHistory_Model_Applier
 {
     public const string DATA_KEY_REFERENCE = 'price_reference';
     public const string ROW_KEY_REFERENCE_PRICE = 'price_history_reference_price';
+    public const string ROW_KEY_COVERAGE_COMPLETE = 'price_history_coverage_complete';
 
     /**
-     * The types whose price template crosses out a price. A bundle and a grouped product show none.
+     * The types that have one final price. A bundle crosses out its lowest configuration price, and a grouped product
+     * crosses out nothing.
      *
      * @var list<string>
      */
@@ -44,7 +46,7 @@ class Maho_PriceHistory_Model_Applier
         $websiteId = (int) $store->getWebsiteId();
         $byGroup = [];
         foreach ($products as $product) {
-            if ($product->getId() && in_array($product->getTypeId(), self::PRODUCT_TYPES, true)) {
+            if ($product->getId() && self::hasHistoryPrice($product->getTypeId())) {
                 $groupId = $product->getCustomerGroupId() ?? Mage::helper('customer')->getCurrentGroupId();
                 $byGroup[$groupId][(int) $product->getId()][] = $product;
             }
@@ -56,6 +58,7 @@ class Maho_PriceHistory_Model_Applier
                     foreach ($sameProducts as $product) {
                         $product->unsetData('crossed_out_price')
                             ->unsetData('crossed_out_final_price')
+                            ->unsetData('crossed_out_minimal_price')
                             ->unsetData('crossed_out_price_period_days')
                             ->unsetData(self::DATA_KEY_REFERENCE);
                     }
@@ -67,13 +70,21 @@ class Maho_PriceHistory_Model_Applier
             foreach ($productsById as $productId => $sameProducts) {
                 $reference = $references[$productId] ?? null;
                 foreach ($sameProducts as $product) {
-                    $product->setCrossedOutPrice($reference?->getReferencePrice())
-                        ->setCrossedOutFinalPrice($reference?->getFinalPrice())
-                        ->setCrossedOutPricePeriodDays($periodDays);
+                    // The final price of a bundle has no options, so the store must not compare it with the history
+                    $isBundle = $product->getTypeId() === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE;
+                    $product->setCrossedOutPrice($isBundle ? null : $reference?->getReferencePrice())
+                        ->setCrossedOutFinalPrice($isBundle ? null : $reference?->getFinalPrice())
+                        ->setCrossedOutMinimalPrice($isBundle ? $reference?->getReferencePrice() : null)
+                        ->setCrossedOutPricePeriodDays($reference?->getCoverageComplete() ? $periodDays : 0);
                     $product->setData(self::DATA_KEY_REFERENCE, $reference);
                 }
             }
         }
+    }
+
+    public static function hasHistoryPrice(?string $typeId): bool
+    {
+        return $typeId === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE || in_array($typeId, self::PRODUCT_TYPES, true);
     }
 
     /**
@@ -111,7 +122,10 @@ class Maho_PriceHistory_Model_Applier
                 "price_history_reference.website_id = {$websiteId}",
                 "price_history_reference.customer_group_id = {$customerGroupId}",
             ]),
-            [self::ROW_KEY_REFERENCE_PRICE => 'price_history_reference.reference_price'],
+            [
+                self::ROW_KEY_REFERENCE_PRICE => 'price_history_reference.reference_price',
+                self::ROW_KEY_COVERAGE_COMPLETE => 'price_history_reference.coverage_complete',
+            ],
         );
     }
 
@@ -130,7 +144,7 @@ class Maho_PriceHistory_Model_Applier
         $typeIds = Mage::getResourceSingleton('pricehistory/reference')->getProductTypeIds($productIds);
         return array_values(array_filter(
             $productIds,
-            static fn(int $id): bool => !in_array($typeIds[$id] ?? '', self::PRODUCT_TYPES, true)
+            static fn(int $id): bool => !self::hasHistoryPrice($typeIds[$id] ?? '')
                 || ($references[$id] ?? null)?->getReferencePrice() !== null,
         ));
     }

@@ -97,22 +97,31 @@ class Maho_PriceHistory_Model_Observer
         $groupId = (int) $observer->getEvent()->getData('customer_group_id');
         $row = $observer->getEvent()->getData('row');
         if (!$applier->isApplicable($store, $groupId) || !is_array($row) || empty($row['entity_id'])
-            || !in_array($row['type_id'] ?? '', Maho_PriceHistory_Model_Applier::PRODUCT_TYPES, true)
+            || !Maho_PriceHistory_Model_Applier::hasHistoryPrice($row['type_id'] ?? '')
         ) {
             return;
         }
         // A product whose reduction the store hides is not a special price, so the feed leaves it out
         $product = $observer->getEvent()->getData('product');
         $key = Maho_PriceHistory_Model_Applier::ROW_KEY_REFERENCE_PRICE;
-        $referencePrice = array_key_exists($key, $row)
-            ? ($row[$key] === null ? null : (float) $row[$key])
-            : $applier->getReference((int) $row['entity_id'], $store, $groupId)?->getReferencePrice();
+        if (array_key_exists($key, $row)) {
+            $referencePrice = $row[$key] === null ? null : (float) $row[$key];
+            $isComplete = (bool) $row[Maho_PriceHistory_Model_Applier::ROW_KEY_COVERAGE_COMPLETE];
+        } else {
+            $reference = $applier->getReference((int) $row['entity_id'], $store, $groupId);
+            $referencePrice = $reference?->getReferencePrice();
+            $isComplete = (bool) $reference?->getCoverageComplete();
+        }
         if ($referencePrice === null) {
             $product->setData('allowed_in_rss', false);
             return;
         }
         $product->setData('crossed_out_price', $referencePrice);
-        $product->setData('crossed_out_price_period_days', Mage::helper('pricehistory')->getPeriodDays((int) $store->getWebsiteId()));
+        $product->setData('crossed_out_price_period_days', $isComplete ? Mage::helper('pricehistory')->getPeriodDays((int) $store->getWebsiteId()) : 0);
+        if ($row['type_id'] === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE) {
+            // The history of a bundle compares its lowest configuration price
+            $product->setData('reduced_price', (float) $row['min_price']);
+        }
     }
 
     /**
@@ -140,7 +149,7 @@ class Maho_PriceHistory_Model_Observer
         $product = $observer->getEvent()->getData('product');
         $dto = $observer->getEvent()->getData('dto');
         if (!$product instanceof Mage_Catalog_Model_Product || !$dto instanceof \Mage\Catalog\Api\Product
-            || !in_array($product->getTypeId(), Maho_PriceHistory_Model_Applier::PRODUCT_TYPES, true)
+            || !Maho_PriceHistory_Model_Applier::hasHistoryPrice($product->getTypeId())
         ) {
             return;
         }
@@ -155,10 +164,50 @@ class Maho_PriceHistory_Model_Observer
         // A row of the previous price says nothing about the current price
         $reference = $reference instanceof Maho_PriceHistory_Model_Reference && $product->isCrossedOutPriceCurrent() ? $reference : null;
         $referencePrice = $reference?->getReferencePrice();
-        $announced = $referencePrice !== null && $dto->finalPrice !== null && $dto->finalPrice < $referencePrice;
+        $reducedPrice = $product->getTypeId() === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE ? $dto->minimalPrice : $dto->finalPrice;
+        $announced = $referencePrice !== null && $reducedPrice !== null && $reducedPrice < $referencePrice;
         $dto->referencePrice = $announced ? $referencePrice : null;
-        $dto->discountPercent = $announced ? (int) round(($referencePrice - $dto->finalPrice) / $referencePrice * 100) : null;
+        $dto->discountPercent = $announced ? (int) round(($referencePrice - $reducedPrice) / $referencePrice * 100) : null;
         $dto->lowestPrice = $reference?->getLowestPrice();
-        $dto->lowestPricePeriodDays = Mage::helper('pricehistory')->getPeriodDays((int) $store->getWebsiteId());
+        $dto->lowestPricePeriodDays = $reference?->getCoverageComplete() ? Mage::helper('pricehistory')->getPeriodDays((int) $store->getWebsiteId()) : null;
+    }
+
+    #[Maho\Config\Observer('catalog_product_variant_crossed_out_prices', id: 'pricehistory_variants')]
+    public function setVariantPrices(\Maho\Event\Observer $observer): void
+    {
+        $product = $observer->getEvent()->getData('product');
+        $transport = $observer->getEvent()->getData('transport');
+        if (!$product instanceof Mage_Catalog_Model_Product || !$transport instanceof \Maho\DataObject) {
+            return;
+        }
+        $store = $product->getStore();
+        $groupId = $product->getCustomerGroupId() ?? Mage::helper('customer')->getCurrentGroupId();
+        if (Mage::getSingleton('pricehistory/applier')->isApplicable($store, $groupId)) {
+            $transport->setData('prices', Mage::getSingleton('pricehistory/variant')->getCrossedOutPrices(
+                $product,
+                $observer->getEvent()->getData('children'),
+                $store,
+                $groupId,
+            ));
+        }
+    }
+
+    /**
+     * Warn next to the special price when the store will announce no reduction for it.
+     */
+    #[Maho\Config\Observer('adminhtml_catalog_product_edit_prepare_form', area: 'adminhtml', id: 'pricehistory_special_price')]
+    public function addSpecialPriceWarning(\Maho\Event\Observer $observer): void
+    {
+        $form = $observer->getEvent()->getData('form');
+        $element = $form instanceof \Maho\Data\Form ? $form->getElement('special_price') : null;
+        $product = Mage::registry('product');
+        if ($element && $product instanceof Mage_Catalog_Model_Product && $product->getId()
+            && in_array($product->getTypeId(), Maho_PriceHistory_Model_Applier::PRODUCT_TYPES, true)
+        ) {
+            $block = Mage::app()->getLayout()->createBlock('pricehistory/adminhtml_catalog_product_specialPrice')
+                ->setProduct($product)
+                ->setElementId($element->getHtmlId());
+            $element->setAfterElementHtml($element->getData('after_element_html') . $block->toHtml());
+        }
     }
 }

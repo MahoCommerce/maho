@@ -26,7 +26,7 @@ With the history on, a product with a special price or a catalog price rule show
 
 Example: a product costs €100 for months. On 1 March its special price is €90. On 10 March the special price goes down to €80. The page crosses out **€90**, not €100, and the badge shows **-11%**.
 
-A note follows the crossed-out price: **"Lowest price in the 30 days before the reduction: €90.00"**. The note has no amount for a product with options, because an option changes the crossed-out price on the page.
+A note follows the crossed-out price: **"Lowest price in the 30 days before the reduction: €90.00"**. When the history is shorter than the period, the note is **"Lowest recorded price before the reduction"**, because the store cannot name 30 days. The note has no amount for a product with options, because an option changes the crossed-out price on the page.
 
 The same price shows on the product page and its Markdown version, in the category and search lists, in widgets, in the related products, in the price alert and stock alert emails, in the RSS feed of special prices, in the product page script that updates the price when the shopper selects an option, in the [REST and GraphQL API](#api) and in the [Feed Manager](feed-manager.md) feeds.
 
@@ -83,9 +83,14 @@ The directive applies to every announcement of a reduction, not only to the pric
 - A special price that starts or ends on a date changes the index at the nightly reindex. The history records the change at that time. Between midnight and that reindex, the page shows the new price with no crossed-out price.
 - The reduction starts when the store starts to show the current final price below the regular price. A change of the regular price alone does not start a new reduction. The period is the number of days before that time, in UTC. The lowest price is the lowest final price that was in effect at any moment of the period, the price that was in effect when the period started included.
 - When the store stops recording a website or a customer group, and a price changes in that time, the history of that product starts again. The history cannot show a price that the store did not record.
-- A **configurable product** uses the price of the parent. The crossed-out price of an option is the crossed-out price of the parent plus the price of the option. The history does not keep the changes of the option prices.
+- A **configurable product** has a history for the price of the parent and for the price of each option. When the shopper selects a variant, the page crosses out the lowest price of that variant. It hides the crossed-out price, the discount and the note when the store must announce no reduction for that variant. The history of a variant starts when its last option value appears on the product.
 - When a website calculates its prices with a **currency rate** (**Catalog Price Scope** set to **Website**), a change of the rate changes the final price. For the history, this is a new price, so a running reduction can disappear. Set the prices of the website by hand to prevent this.
-- A **bundle** and a **grouped product** show no crossed-out price, so their display does not change. Each product of a grouped product shows its own price box with its own history.
+- A **bundle** crosses out the lowest price of its lowest configuration, next to the "From" price, while its **Special Price** runs. The price with the selected options shows no crossed-out price. Without the price history, a bundle never shows a crossed-out price.
+- A **grouped product** shows no crossed-out price. Each product of a grouped product shows its own price box with its own history.
+
+## The warning next to the special price
+
+On the product edit page, a warning appears under **Special Price** when you type a price that gives no reduction today: a price that is not below the lowest price of the last 30 days, or any price while the history is shorter than the period. The warning names the website and the lowest price. You can still save the product. A special price that starts on a later date has another period, so look at the **Price History** tab when it starts. The warning does not appear for a bundle, whose special price is a percentage.
 
 ## Reports
 
@@ -95,6 +100,7 @@ The directive applies to every announcement of a reduction, not only to the pric
 
 - **Lowest Price of the Period** and **Crossed-Out Price**.
 - **Rule Result**: **Allowed, from the lowest price**, **Not allowed: not below the lowest price**, **Not allowed: reduced since the history started** or **Not allowed: history shorter than the period**.
+- For a bundle, **Final Price** is the lowest configuration price, and **Regular Price** is empty. The report does not list single variants of a configurable product.
 - With **Record and report only**, **Rule Result** is what the rule allows. The store keeps its own crossed-out price.
 - **Regular Price Above the Lowest Price**: **Yes** when the regular price is above the lowest price. Without the history, the store would cross out a price that the directive does not allow.
 
@@ -123,12 +129,12 @@ The product resource of the REST and GraphQL API has four fields:
 
 | Field | Meaning |
 |---|---|
-| `referencePrice` | The price that the storefront crosses out next to `finalPrice`. It is absent (null) when the store announces no reduction. |
+| `referencePrice` | The price that the storefront crosses out next to `finalPrice`. It is absent (null) when the store announces no reduction. For a bundle, it goes next to `minimalPrice`. |
 | `discountPercent` | The discount that the storefront shows, in percent of `referencePrice`. |
 | `lowestPrice` | The lowest price of the period before the current price. |
-| `lowestPricePeriodDays` | The length of the period, in days. It is absent when the history is off. |
+| `lowestPricePeriodDays` | The length of the period, in days. It is absent when the history is off, or shorter than the period. |
 
-Without the history, `referencePrice` is the regular price when the product has a reduction. The grouped products and the related, up-sell and cross-sell products have `referencePrice` too. A headless storefront must cross out `referencePrice`, never `price`.
+Without the history, `referencePrice` is the regular price when the product has a reduction. The variants of a configurable product, the grouped products and the related, up-sell and cross-sell products have `referencePrice` too. A headless storefront must cross out `referencePrice`, never `price`.
 
 Two endpoints are for admins and API tokens with the **Price History** permissions:
 
@@ -137,4 +143,4 @@ Two endpoints are for admins and API tokens with the **Price History** permissio
 
 ## Feeds
 
-With the history on, the **regular price** of the [Feed Manager](feed-manager.md) is the price that the store crosses out. The default price fields of Google, Facebook, Bing, Pinterest, OpenAI, Idealo and Trovaprezzi then export the lowest price of the period as the price before the sale, and no sale price when the store hides the reduction.
+With the history on, the **regular price** of the [Feed Manager](feed-manager.md) is the price that the store crosses out. The default price fields of Google, Facebook, Bing, Pinterest, OpenAI, Idealo and Trovaprezzi then export the lowest price of the period as the price before the sale, and no sale price when the store hides the reduction. Each variant of a configurable product exports its own lowest price. A bundle exports no sale price.

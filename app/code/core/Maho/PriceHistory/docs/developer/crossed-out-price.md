@@ -21,7 +21,16 @@ if ($crossedOutPrice !== null && $crossedOutPrice > $finalPrice) {
 
 - `getCrossedOutPrice()` returns the regular price when the history is off. It returns `null` when the store must announce no reduction.
 - Never show `getPrice()` as an old price, and never compute a discount from it.
-- `getCrossedOutPriceLabel()` returns "Regular Price:" or "Lowest price in the 30 days before the reduction:".
+- `getCrossedOutPriceLabel()` returns "Regular Price:", "Lowest price in the 30 days before the reduction:" or, for a short history, "Lowest recorded price before the reduction:".
+- For a bundle, `getCrossedOutPrice()` returns `null` with the history on. Use `getCrossedOutMinimalPrice()` next to the lowest configuration price.
+
+## Variants of a configurable product
+
+```php
+$prices = $product->getPriceModel()->getVariantCrossedOutPrices($product, $children);
+```
+
+The result is keyed by the ID of the variant. `null` means that the store must announce no reduction for the variant. The result is empty when the history is off, and then a variant crosses out the regular price of the parent plus its option prices. The storefront script reads the same values from `variantOldPrices` in the configuration of `Product.Config`.
 
 ## Update a theme
 
@@ -41,4 +50,5 @@ The value counts for one render. Without this value, the store does not add the 
 | Event | Use |
 |---|---|
 | `catalog_product_reduction_ids_filter` | Dispatch it before you show a list of reduced products. The price history removes the products whose reduction the store hides. |
+| `catalog_product_variant_crossed_out_prices` | Listen to it to set the crossed-out price of each variant in `transport`, under `prices`. |
 | `catalog_product_customer_group_set_after` | Dispatch it after you set the customer group of a loaded product. The price history then sets the crossed-out price for that group. |

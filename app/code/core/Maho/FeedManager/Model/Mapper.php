@@ -744,6 +744,12 @@ class Maho_FeedManager_Model_Mapper
             }
             $prices[$field] = max(0.0, $price);
         }
+        /** @var Mage_Catalog_Model_Product_Type_Configurable_Price $priceModel */
+        $priceModel = Mage_Catalog_Model_Product_Type::priceFactory(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
+        $crossedOutPrices = $priceModel->getVariantCrossedOutPrices($parent, [$product]);
+        if (array_key_exists((int) $product->getId(), $crossedOutPrices)) {
+            $prices['regular_price'] = $crossedOutPrices[(int) $product->getId()] ?? $prices['final_price'];
+        }
         $prices['price'] = $prices['final_price'];
         $prices['special_from_date'] = $parent->getSpecialFromDate();
         $prices['special_to_date'] = $parent->getSpecialToDate();

@@ -410,7 +410,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * The days before the reduction in which the crossed-out price was the lowest price, or null for a regular price
+     * The days before the reduction in which the crossed-out price was the lowest price. It is 0 when the history is
+     * shorter than the period, and null for a regular price.
      */
     public function getCrossedOutPricePeriodDays(): ?int
     {
@@ -421,6 +422,21 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     public function setCrossedOutPricePeriodDays(?int $value): static
     {
         return $this->setData('crossed_out_price_period_days', $value);
+    }
+
+    /**
+     * The price that the store crosses out next to the lowest configuration price of a bundle. Null means that the
+     * store announces no reduction, which is always so without the price history.
+     */
+    public function getCrossedOutMinimalPrice(): ?float
+    {
+        $value = $this->getData('crossed_out_minimal_price');
+        return $value === null ? null : (float) $value;
+    }
+
+    public function setCrossedOutMinimalPrice(?float $value): static
+    {
+        return $this->setData('crossed_out_minimal_price', $value);
     }
 
     public function getPriceAttributeValue(string $code): ?float

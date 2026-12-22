@@ -217,6 +217,12 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
             'taxConfig'         => $taxConfig,
         ];
 
+        /** @var Mage_Catalog_Model_Product_Type_Configurable_Price $priceModel */
+        $priceModel = $currentProduct->getPriceModel();
+        foreach ($priceModel->getVariantCrossedOutPrices($currentProduct, $this->getAllowProducts()) as $productId => $price) {
+            $config['variantOldPrices'][$productId] = $price === null ? null : $helper->registerJsPrice($helper->convertPrice($price));
+        }
+
         if ($preconfiguredFlag && !empty($defaultValues)) {
             $config['defaultValues'] = $defaultValues;
         }

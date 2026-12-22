@@ -26,9 +26,12 @@ class Maho_PriceHistory_Block_Notice extends Mage_Core_Block_Template
         return $this->setData('reference', $reference);
     }
 
+    /**
+     * 0 when the history is shorter than the period
+     */
     public function getPeriodDays(): int
     {
-        return Mage::helper('pricehistory')->getPeriodDays((int) Mage::app()->getStore()->getWebsiteId());
+        return (int) $this->getProduct()?->getCrossedOutPricePeriodDays();
     }
 
     /**

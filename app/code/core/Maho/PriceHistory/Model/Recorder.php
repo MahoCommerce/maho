@@ -66,8 +66,9 @@ class Maho_PriceHistory_Model_Recorder
             }
             $ids = $productIds ?? $resource->getIndexedProductIds($websiteId);
             foreach (array_chunk($ids, self::CHUNK_SIZE) as $chunk) {
-                $changed = $resource->getChangedIndexRows($websiteId, $customerGroupIds, $chunk);
-                if ($changed === []) {
+                $changed = $resource->getChangedIndexRows($websiteId, $customerGroupIds, $chunk, $resource->getBundles($websiteId, $chunk));
+                $options = $this->getOptionResource()->getChangedRows($websiteId, $customerGroupIds, $chunk, $recordedAt);
+                if ($changed === [] && $options === []) {
                     continue;
                 }
                 if ($computed[$websiteId] !== '' && $computed[$websiteId] !== $fingerprints[$websiteId]) {
@@ -79,13 +80,16 @@ class Maho_PriceHistory_Model_Recorder
                 $resource->beginTransaction();
                 try {
                     $resource->insertRows($rows);
-                    $this->recalculate($websiteId, array_values(array_unique(array_column($changed, 'product_id'))));
+                    $this->getOptionResource()->insertRows($options);
+                    if ($changed !== []) {
+                        $this->recalculate($websiteId, array_values(array_unique(array_column($changed, 'product_id'))));
+                    }
                     $resource->commit();
                 } catch (\Throwable $e) {
                     $resource->rollBack();
                     throw $e;
                 }
-                $changedIds += array_flip(array_column($changed, 'product_id'));
+                $changedIds += array_flip([...array_column($changed, 'product_id'), ...array_column($options, 'product_id')]);
             }
         }
         if ($changedIds !== []) {
@@ -124,8 +128,11 @@ class Maho_PriceHistory_Model_Recorder
             }
             foreach (array_chunk($productIds ?? $resource->getRecordedProductIds($websiteId), self::CHUNK_SIZE) as $chunk) {
                 $changed = [];
-                foreach ($resource->getChangedIndexRows($websiteId, $groupIds, $chunk) as $row) {
-                    $changed[(int) $row['customer_group_id']][] = (int) $row['product_id'];
+                foreach ([
+                    ...$resource->getChangedIndexRows($websiteId, $groupIds, $chunk),
+                    ...$this->getOptionResource()->getChangedRows($websiteId, $groupIds, $chunk, ''),
+                ] as $row) {
+                    $changed[$row['customer_group_id']][] = $row['product_id'];
                 }
                 foreach ($changed as $groupId => $ids) {
                     $resource->deleteSeries($websiteId, $groupId, array_values(array_unique($ids)));
@@ -211,6 +218,7 @@ class Maho_PriceHistory_Model_Recorder
         $useKnownHistory = $helper->useKnownHistory($websiteId);
         $computedAt = Mage::app()->getLocale()->formatDateForDb('now');
 
+        $types = Mage::getResourceSingleton('pricehistory/reference')->getProductTypeIds($productIds);
         $series = [];
         foreach ($this->getHistoryResource()->getRows($websiteId, $productIds) as $row) {
             $series[$row['product_id'] . '-' . $row['customer_group_id']][] = $row;
@@ -219,25 +227,48 @@ class Maho_PriceHistory_Model_Recorder
         $references = [];
         foreach ($series as $rows) {
             $current = array_last($rows);
-            $result = $calculator->calculate($rows, $periodDays, $useKnownHistory);
+            $isBundle = ($types[$current['product_id']] ?? '') === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE;
+            $result = $calculator->calculate($isBundle ? $this->getBundleRows($rows) : $rows, $periodDays, $useKnownHistory);
             $references[] = [
                 'product_id' => $current['product_id'],
                 'website_id' => $websiteId,
                 'customer_group_id' => $current['customer_group_id'],
-                'price' => $result['price'],
-                'final_price' => $result['final_price'],
+                'price' => $current['price'] === null ? null : (float) $current['price'],
+                'final_price' => $current['final_price'] === null ? null : (float) $current['final_price'],
                 'min_price' => $current['min_price'] === null ? null : (float) $current['min_price'],
+                'is_reduced' => $isBundle ? $current['is_reduced'] : (int) ($result['final_price'] !== null && $result['final_price'] < (float) $result['price']),
+                'compared_price' => $result['final_price'],
                 'lowest_price' => $result['lowest_price'],
                 'reference_price' => $result['reference_price'],
                 'discount_percent' => $result['discount_percent'],
                 'reduction_started_at' => $result['reduction_started_at'],
                 'period_started_at' => $result['period_started_at'],
                 'coverage_complete' => (int) $result['coverage_complete'],
-                'is_noncompliant' => (int) $result['is_noncompliant'],
+                // The store never crosses out the regular price of a bundle
+                'is_noncompliant' => (int) (!$isBundle && $result['is_noncompliant']),
                 'computed_at' => $computedAt,
             ];
         }
         Mage::getResourceSingleton('pricehistory/reference')->saveRows($references);
+    }
+
+    /**
+     * The rule compares the lowest configuration price of a bundle. A bundle has no regular price to compare it with,
+     * so only its special price makes a reduction.
+     *
+     * @param non-empty-list<HistoryRow> $rows
+     * @return non-empty-list<array{recorded_at: string, price: ?float, final_price: ?float}>
+     */
+    protected function getBundleRows(array $rows): array
+    {
+        return array_map(static function (array $row): array {
+            $price = $row['min_price'] === null ? null : (float) $row['min_price'];
+            return [
+                'recorded_at' => $row['recorded_at'],
+                'price' => $row['is_reduced'] ? INF : $price,
+                'final_price' => $price,
+            ];
+        }, $rows);
     }
 
     #[Maho\Config\CronJob('price_history_cleanup', schedule: '30 3 * * *')]
@@ -245,11 +276,16 @@ class Maho_PriceHistory_Model_Recorder
     {
         $days = Mage::helper('pricehistory')->getRetentionDays();
         $cutoff = Mage::app()->getLocale()->formatDateForDb(sprintf('-%d days', $days));
-        return $this->getHistoryResource()->deleteEndedBefore($cutoff);
+        return $this->getHistoryResource()->deleteEndedBefore($cutoff) + $this->getOptionResource()->deleteEnded();
     }
 
     protected function getHistoryResource(): Maho_PriceHistory_Model_Resource_History
     {
         return Mage::getResourceSingleton('pricehistory/history');
+    }
+
+    protected function getOptionResource(): Maho_PriceHistory_Model_Resource_Option
+    {
+        return Mage::getResourceSingleton('pricehistory/option');
     }
 }

@@ -28,6 +28,9 @@ SPDX-License-Identifier: AFL-3.0
                     <reference>
                         <table>price_history_reference</table>
                     </reference>
+                    <option>
+                        <table>price_history_option</table>
+                    </option>
                 </entities>
             </pricehistory_resource>
         </models>

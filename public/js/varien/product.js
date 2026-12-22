@@ -243,11 +243,58 @@ Product.Config = class {
             }
         }
 
+        // The price history knows the crossed-out price of each variant, so it replaces the sum of the option prices
+        const variantOldPrice = this.getVariantOldPrice();
+        const newTotal = parseFloat(this.config.basePrice) + price;
+        if (variantOldPrice !== undefined) {
+            oldPrice = (variantOldPrice ?? newTotal) - parseFloat(this.config.oldPrice);
+        }
+
         // Assuming optionsPrice is a global object
         optionsPrice.changePrice('config', { price, oldPrice });
         optionsPrice.reload();
+        if (this.config.variantOldPrices) {
+            this.reloadReduction(variantOldPrice, newTotal);
+        }
 
         return price;
+    }
+
+    // undefined when the selection is not complete, null when the store announces no reduction for the variant
+    getVariantOldPrice() {
+        const elements = [...this.settings];
+        const last = elements.at(-1);
+        if (!this.config.variantOldPrices || !elements.every((element) => element.value)) {
+            return undefined;
+        }
+        const option = last.options[last.selectedIndex]?.config;
+        const productId = (option?.allowedProducts ?? option?.products)?.[0];
+        const oldPrice = this.config.variantOldPrices[productId];
+        return oldPrice === undefined || oldPrice === null ? oldPrice : parseFloat(oldPrice);
+    }
+
+    reloadReduction(variantOldPrice, newTotal) {
+        for (const id of [`old-price-${this.config.productId}`, `old-price-${this.config.productId}_clone`]) {
+            const container = document.getElementById(id)?.closest('.old-price');
+            if (!container) {
+                continue;
+            }
+            const badge = container.querySelector('.discount-percent');
+            const notice = container.closest('.price-box')?.parentElement.querySelector('.price-history-notice');
+            if (badge) {
+                badge.dataset.text ??= badge.textContent;
+            }
+
+            const percent = variantOldPrice ? Math.round((variantOldPrice - newTotal) / variantOldPrice * 100) : 0;
+            const isHidden = variantOldPrice !== undefined && percent <= 0;
+            container.style.display = isHidden ? 'none' : '';
+            if (notice) {
+                notice.style.display = isHidden ? 'none' : '';
+            }
+            if (badge) {
+                badge.textContent = variantOldPrice === undefined ? badge.dataset.text : `-${percent}%`;
+            }
+        }
     }
 
     reloadOldPrice() {

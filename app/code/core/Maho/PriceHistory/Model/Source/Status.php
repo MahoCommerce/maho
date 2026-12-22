@@ -38,7 +38,7 @@ class Maho_PriceHistory_Model_Source_Status
     public static function getExpression(string $alias = 'main_table'): Maho\Db\Expr
     {
         return new Maho\Db\Expr(sprintf(
-            "CASE WHEN %1\$s.reference_price IS NOT NULL THEN '%2\$s' WHEN %1\$s.lowest_price IS NOT NULL AND %1\$s.final_price >= %1\$s.lowest_price THEN '%3\$s' WHEN %1\$s.lowest_price IS NULL THEN '%4\$s' ELSE '%5\$s' END",
+            "CASE WHEN %1\$s.reference_price IS NOT NULL THEN '%2\$s' WHEN %1\$s.lowest_price IS NOT NULL AND %1\$s.compared_price >= %1\$s.lowest_price THEN '%3\$s' WHEN %1\$s.lowest_price IS NULL THEN '%4\$s' ELSE '%5\$s' END",
             $alias,
             self::SHOWN,
             self::HIDDEN_NOT_LOWER,
@@ -51,8 +51,8 @@ class Maho_PriceHistory_Model_Source_Status
     {
         return match (true) {
             $reference->getReferencePrice() !== null => self::SHOWN,
-            $reference->getLowestPrice() !== null && $reference->getFinalPrice() !== null
-                && $reference->getFinalPrice() >= $reference->getLowestPrice() => self::HIDDEN_NOT_LOWER,
+            $reference->getLowestPrice() !== null && $reference->getComparedPrice() !== null
+                && $reference->getComparedPrice() >= $reference->getLowestPrice() => self::HIDDEN_NOT_LOWER,
             $reference->getLowestPrice() === null => self::HIDDEN_NO_PRIOR_PRICE,
             default => self::HIDDEN_INCOMPLETE,
         };

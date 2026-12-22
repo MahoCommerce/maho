@@ -97,6 +97,34 @@ class Maho_PriceHistory_Model_Reference extends Mage_Core_Model_Abstract
         return $this->setData('min_price', $value);
     }
 
+    /**
+     * Whether the product has a reduction, before the rule decides if the store announces it
+     */
+    public function getIsReduced(): ?bool
+    {
+        $value = $this->getData('is_reduced');
+        return $value === null ? null : (bool) $value;
+    }
+
+    public function setIsReduced(?bool $value = true): static
+    {
+        return $this->setData('is_reduced', $value);
+    }
+
+    /**
+     * The price that the rule compares: the final price, or the lowest configuration price of a bundle
+     */
+    public function getComparedPrice(): ?float
+    {
+        $value = $this->getData('compared_price');
+        return $value === null ? null : (float) $value;
+    }
+
+    public function setComparedPrice(?float $value): static
+    {
+        return $this->setData('compared_price', $value);
+    }
+
     public function getLowestPrice(): ?float
     {
         $value = $this->getData('lowest_price');

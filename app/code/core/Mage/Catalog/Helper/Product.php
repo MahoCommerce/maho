@@ -66,9 +66,11 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     public function getCrossedOutPriceLabel(Mage_Catalog_Model_Product $product): string
     {
         $periodDays = $product->getCrossedOutPricePeriodDays();
-        return $periodDays === null
-            ? $this->__('Regular Price:')
-            : $this->__('Lowest price in the %d days before the reduction:', $periodDays);
+        return match ($periodDays) {
+            null => $this->__('Regular Price:'),
+            0 => $this->__('Lowest recorded price before the reduction:'),
+            default => $this->__('Lowest price in the %d days before the reduction:', $periodDays),
+        };
     }
 
     /**

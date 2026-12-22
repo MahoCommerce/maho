@@ -71,6 +71,27 @@ class Maho_PriceHistory_Model_Calculator
     }
 
     /**
+     * The lowest final price that was in effect at any moment since $from, the current price included.
+     *
+     * @param list<HistoryRow> $rows oldest first
+     */
+    public function getLowestPriceSince(array $rows, DateTimeImmutable $from): ?float
+    {
+        $utc = new DateTimeZone('UTC');
+        $lowest = null;
+        foreach ($rows as $i => $row) {
+            if (isset($rows[$i + 1]) && new DateTimeImmutable($rows[$i + 1]['recorded_at'], $utc) <= $from) {
+                continue;
+            }
+            $finalPrice = $this->toPrice($row['final_price']);
+            if ($finalPrice !== null && ($lowest === null || $finalPrice < $lowest)) {
+                $lowest = $finalPrice;
+            }
+        }
+        return $lowest;
+    }
+
+    /**
      * A change of the regular price or of the minimal price does not start a new reduction. The reduction starts at
      * the first row of the last rows that have the current final price, each below its regular price.
      *

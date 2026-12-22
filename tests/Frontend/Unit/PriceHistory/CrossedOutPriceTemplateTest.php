@@ -89,11 +89,14 @@ it('gives the product page script the crossed-out price as the old price', funct
 
 it('renders the lowest price notice, with the amount when the store shows it', function () use ($product, $money) {
     $store = Mage::app()->getStore();
-    $notice = static fn(): string => Mage::app()->getLayout()->createBlock('pricehistory/notice')
-        ->setProduct($product()->setCrossedOutPrice(90.0))
+    $notice = static fn(int $days = 30): string => Mage::app()->getLayout()->createBlock('pricehistory/notice')
+        ->setProduct($product()->setCrossedOutPrice(90.0)->setCrossedOutPricePeriodDays($days))
         ->toHtml();
 
-    expect($notice())->toContain('Lowest price in the 30 days before the reduction: ' . $money(90.0));
+    expect($notice())->toContain('Lowest price in the 30 days before the reduction: ' . $money(90.0))
+        // The history is shorter than the period, so the notice must not name 30 days
+        ->and($notice(0))->toContain('Lowest recorded price before the reduction: ' . $money(90.0))
+        ->not->toContain('days');
 
     $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_NOTICE_SHOWS_AMOUNT, '0');
     try {
@@ -145,6 +148,8 @@ it('crosses out the price of the history in the price alert and the stock alert 
     expect($render($product()->setCrossedOutPrice(90.0)->setCrossedOutPricePeriodDays(30)))->toContain('line-through')
         ->toContain('Lowest price in the 30 days before the reduction:')
         ->not->toContain('Regular Price:')
+        ->and($render($product()->setCrossedOutPrice(90.0)->setCrossedOutPricePeriodDays(0)))
+        ->toContain('Lowest recorded price before the reduction:')
         ->toContain($money(90.0))
         ->and($render($product()->setCrossedOutPrice(null)))->not->toContain('line-through')
         ->toContain($money(80.0))

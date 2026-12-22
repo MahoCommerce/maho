@@ -10,6 +10,7 @@
 
 $references = $this->getReferences();
 $rows = $this->getRows();
+$isBundle = $this->isBundle((int) $this->getProductId());
 ?>
 <div class="entry-edit" id="price_history">
     <div class="entry-edit-head">
@@ -47,8 +48,8 @@ $rows = $this->getRows();
                                 <td><?= $this->escapeHtml($this->formatDate($row->getRecordedAt(), Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM, true)) ?></td>
                                 <td><?= $this->escapeHtml($this->getWebsiteName((int) $row->getWebsiteId())) ?></td>
                                 <td><?= $this->escapeHtml($this->getCustomerGroupName((int) $row->getCustomerGroupId())) ?></td>
-                                <td class="a-right"><?= $row->getPrice() === null ? '' : $currency->formatTxt($row->getPrice()) ?></td>
-                                <td class="a-right"><?= $row->getFinalPrice() === null ? '' : $currency->formatTxt($row->getFinalPrice()) ?></td>
+                                <td class="a-right"><?= $isBundle || $row->getPrice() === null ? '' : $currency->formatTxt($row->getPrice()) ?></td>
+                                <td class="a-right"><?php $finalPrice = $isBundle ? $row->getMinPrice() : $row->getFinalPrice() ?><?= $finalPrice === null ? '' : $currency->formatTxt($finalPrice) ?></td>
                             </tr>
                         <?php endforeach ?>
                     </tbody>

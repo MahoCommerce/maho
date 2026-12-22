@@ -43,6 +43,7 @@ return function (SchemaEditor $schema): void {
         ->addColumn(Schema::column('price', Types::DECIMAL, precision: 12, scale: 4, notNull: false))
         ->addColumn(Schema::column('final_price', Types::DECIMAL, precision: 12, scale: 4, notNull: false))
         ->addColumn(Schema::column('min_price', Types::DECIMAL, precision: 12, scale: 4, notNull: false))
+        ->addColumn(Schema::column('is_reduced', Types::SMALLINT, unsigned: true, default: 0))
         ->addColumn(Schema::column('recorded_at', Types::DATETIME_IMMUTABLE))
         ->addPrimaryKeyConstraint(PrimaryKeyConstraint::editor()->setUnquotedColumnNames('history_id')->create())
         ->addIndex(Index::editor()->setUnquotedColumnNames('product_id', 'website_id', 'customer_group_id', 'recorded_at'))
@@ -59,6 +60,8 @@ return function (SchemaEditor $schema): void {
         ->addColumn(Schema::column('price', Types::DECIMAL, precision: 12, scale: 4, notNull: false))
         ->addColumn(Schema::column('final_price', Types::DECIMAL, precision: 12, scale: 4, notNull: false))
         ->addColumn(Schema::column('min_price', Types::DECIMAL, precision: 12, scale: 4, notNull: false))
+        ->addColumn(Schema::column('is_reduced', Types::SMALLINT, unsigned: true, default: 0))
+        ->addColumn(Schema::column('compared_price', Types::DECIMAL, precision: 12, scale: 4, notNull: false))
         ->addColumn(Schema::column('lowest_price', Types::DECIMAL, precision: 12, scale: 4, notNull: false))
         ->addColumn(Schema::column('reference_price', Types::DECIMAL, precision: 12, scale: 4, notNull: false))
         ->addColumn(Schema::column('discount_percent', Types::SMALLINT, unsigned: true, notNull: false))
@@ -74,4 +77,21 @@ return function (SchemaEditor $schema): void {
         ->setComment('Price History Reference Prices');
     $foreignKeys($reference);
     $schema->addTable($reference->create());
+
+    $option = Table::editor()
+        ->setUnquotedName('price_history_option')
+        ->addColumn(Schema::column('option_history_id', Types::INTEGER, unsigned: true, autoincrement: true))
+        ->addColumn(Schema::column('product_id', Types::INTEGER, unsigned: true))
+        ->addColumn(Schema::column('website_id', Types::SMALLINT, unsigned: true))
+        ->addColumn(Schema::column('customer_group_id', Types::SMALLINT, unsigned: true))
+        ->addColumn(Schema::column('attribute_id', Types::SMALLINT, unsigned: true))
+        ->addColumn(Schema::column('value_index', Types::INTEGER, unsigned: true))
+        ->addColumn(Schema::column('price', Types::DECIMAL, precision: 12, scale: 4, default: '0.0000'))
+        ->addColumn(Schema::column('final_price', Types::DECIMAL, precision: 12, scale: 4, default: '0.0000'))
+        ->addColumn(Schema::column('recorded_at', Types::DATETIME_IMMUTABLE))
+        ->addPrimaryKeyConstraint(PrimaryKeyConstraint::editor()->setUnquotedColumnNames('option_history_id')->create())
+        ->addIndex(Index::editor()->setUnquotedColumnNames('product_id', 'website_id', 'customer_group_id', 'recorded_at'))
+        ->setComment('Price History of Configurable Options');
+    $foreignKeys($option);
+    $schema->addTable($option->create());
 };

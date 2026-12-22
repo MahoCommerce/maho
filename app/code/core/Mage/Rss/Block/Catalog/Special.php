@@ -200,6 +200,9 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
                 $row['use_special'] = true;
             }
         }
+        if ($product->getData('reduced_price') !== null) {
+            $row['final_price'] = $product->getData('reduced_price');
+        }
 
         return $row;
     }

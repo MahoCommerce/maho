@@ -123,21 +123,29 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
     {
         $currency = Mage::app()->getWebsite((int) $reference->getWebsiteId())->getBaseCurrency();
         return match (true) {
-            $reference->getFinalPrice() === null || $reference->getPrice() === null
-                || $reference->getFinalPrice() >= $reference->getPrice() => $this->__('The product has no reduction.'),
+            !$reference->getIsReduced() => $this->__('The product has no reduction.'),
             $reference->getReferencePrice() !== null => $this->__(
                 'The rule allows the store to cross out %s, the lowest price of the period, next to %s.',
                 $currency->formatTxt((float) $reference->getReferencePrice()),
-                $currency->formatTxt((float) $reference->getFinalPrice()),
+                $currency->formatTxt((float) $reference->getComparedPrice()),
             ),
             Maho_PriceHistory_Model_Source_Status::getStatus($reference) === Maho_PriceHistory_Model_Source_Status::HIDDEN_NOT_LOWER => $this->__(
                 'The rule does not allow this reduction: %s is not below the lowest price of the period, %s.',
-                $currency->formatTxt((float) $reference->getFinalPrice()),
+                $currency->formatTxt((float) $reference->getComparedPrice()),
                 $currency->formatTxt((float) $reference->getLowestPrice()),
             ),
             $reference->getLowestPrice() === null => $this->__('The rule does not allow this reduction: the product is reduced since the history started, so the store does not know the earlier price. The next change of the final price ends this state.'),
             default => $this->__('The rule does not allow this reduction: the history is shorter than the period.'),
         };
+    }
+
+    /**
+     * The history of a bundle shows its lowest configuration price, and a bundle has no regular price to show.
+     */
+    public function isBundle(int $productId): bool
+    {
+        return (Mage::getResourceSingleton('pricehistory/reference')->getProductTypeIds([$productId])[$productId] ?? '')
+            === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE;
     }
 
     public function getWebsiteName(int $websiteId): string
@@ -165,6 +173,7 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
             static fn(array $row): bool => $row['customer_group_id'] === $reference->getCustomerGroupId(),
         ));
 
+        $priceKey = $this->isBundle((int) $reference->getProductId()) ? 'min_price' : 'final_price';
         $utc = new DateTimeZone('UTC');
         $day = new DateTimeImmutable('today', $utc)->modify(sprintf('-%d days', self::CHART_DAYS - 1));
         $data = ['labels' => [], 'final' => [], 'price' => [], 'lowest' => $reference->getLowestPrice()];
@@ -176,8 +185,8 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
                 $current = $rows[$index++];
             }
             $data['labels'][] = $day->format(Mage_Core_Model_Locale::DATE_FORMAT);
-            $data['final'][] = $current && $current['final_price'] !== null ? (float) $current['final_price'] : null;
-            $data['price'][] = $current && $current['price'] !== null ? (float) $current['price'] : null;
+            $data['final'][] = $current && $current[$priceKey] !== null ? (float) $current[$priceKey] : null;
+            $data['price'][] = $priceKey === 'final_price' && $current && $current['price'] !== null ? (float) $current['price'] : null;
             $day = $endOfDay;
         }
         return $data;

@@ -85,6 +85,20 @@ class Maho_PriceHistory_Model_History extends Mage_Core_Model_Abstract
         return $this->setData('min_price', $value);
     }
 
+    /**
+     * Whether the product has a reduction, before the rule decides if the store announces it
+     */
+    public function getIsReduced(): ?bool
+    {
+        $value = $this->getData('is_reduced');
+        return $value === null ? null : (bool) $value;
+    }
+
+    public function setIsReduced(?bool $value = true): static
+    {
+        return $this->setData('is_reduced', $value);
+    }
+
     public function getRecordedAt(): ?string
     {
         $value = $this->getData('recorded_at');
