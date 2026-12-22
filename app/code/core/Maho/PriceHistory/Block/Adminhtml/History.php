@@ -15,7 +15,7 @@ class Maho_PriceHistory_Block_Adminhtml_History extends Mage_Adminhtml_Block_Wid
     {
         $this->_blockGroup = 'pricehistory';
         $this->_controller = 'adminhtml_history';
-        $this->_headerText = Mage::helper('pricehistory')->__('All Prices');
+        $this->_headerText = Mage::helper('pricehistory')->__('Price History');
         parent::__construct();
         $this->_removeButton('add');
     }

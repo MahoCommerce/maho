@@ -10,6 +10,13 @@ SPDX-License-Identifier: AFL-3.0
         </Maho_PriceHistory>
     </modules>
     <global>
+        <reports>
+            <datasets>
+                <price_reductions>
+                    <class>pricehistory/report_dataset_reductions</class>
+                </price_reductions>
+            </datasets>
+        </reports>
         <docs>
             <user>docs/user</user>
             <developer>docs/developer</developer>

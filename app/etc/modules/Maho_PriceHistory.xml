@@ -13,6 +13,7 @@ SPDX-License-Identifier: AFL-3.0
                 <Mage_CatalogRule/>
                 <Mage_Customer/>
                 <Mage_Index/>
+                <Mage_Reports/>
             </depends>
         </Maho_PriceHistory>
     </modules>

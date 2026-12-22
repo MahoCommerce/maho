@@ -94,9 +94,9 @@ On the product edit page, a warning appears under **Special Price** when you typ
 
 ## Reports
 
-### Reductions
+### Price reductions
 
-**Catalog > Price History > Reductions** lists each product, website and customer group whose final price is below its regular price. For each row:
+**Reports > Products > Price Reductions** lists each product, website and customer group whose final price is below its regular price. For each row:
 
 - **Lowest Price of the Period** and **Crossed-Out Price**.
 - **Rule Result**: **Allowed, from the lowest price**, **Not allowed: not below the lowest price**, **Not allowed: reduced since the history started** or **Not allowed: history shorter than the period**.
@@ -106,9 +106,13 @@ On the product edit page, a warning appears under **Special Price** when you typ
 
 Click a row to open the **Price History** tab of the product. Export the list as CSV or Excel XML.
 
-### All prices
+### Analytics
 
-**Catalog > Price History > All Prices** lists every recorded row. Export it as CSV or Excel XML.
+**Reports > Analytics** has the data **Price reductions**, with two ready-made reports: **Price reductions** and **Price reductions that are not allowed**. Group the reduced products by rule result, product type, website or customer group. It shows no price amounts, because the websites can have different currencies. The page about [report metrics](report-metrics.md#price-reductions) explains each metric.
+
+### All recorded prices
+
+**Reports > Products > Price History** lists every recorded row. Export it as CSV or Excel XML.
 
 !!! warning "Export the history before you delete"
     The store deletes the history of a product, a website or a customer group when you delete that product, website or customer group. It also deletes the rows that are older than **Keep the History (days)**. If you need the history as evidence for a regulator, export it first.
@@ -121,7 +125,7 @@ The **Price History** tab of the product edit page shows, for each website and c
 - A chart of the last 90 days with the final price, the regular price and the lowest price of the period.
 - The last 100 recorded rows.
 
-The admin role needs the **Catalog > Price History > All Prices** resource to see the tab.
+The admin role needs the **Reports > Products > Price History** resource to see the tab.
 
 ## API
 

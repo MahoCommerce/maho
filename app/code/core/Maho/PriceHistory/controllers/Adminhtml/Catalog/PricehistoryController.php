@@ -11,13 +11,13 @@ declare(strict_types=1);
 
 class Maho_PriceHistory_Adminhtml_Catalog_PricehistoryController extends Mage_Adminhtml_Controller_Action
 {
-    public const string ADMIN_RESOURCE = 'catalog/price_history';
+    public const string ADMIN_RESOURCE = 'report/products';
 
     #[Maho\Config\Route('/admin/catalog_pricehistory/index')]
     public function indexAction(): void
     {
-        $this->_title($this->__('Catalog'))->_title($this->__('Price History'))->_title($this->__('Reductions'));
-        $this->loadLayout()->_setActiveMenu('catalog/price_history/report');
+        $this->_title($this->__('Reports'))->_title($this->__('Products'))->_title($this->__('Price Reductions'));
+        $this->loadLayout()->_setActiveMenu('report/products/price_reductions');
         $this->_addContent($this->getLayout()->createBlock('pricehistory/adminhtml_report'));
         $this->renderLayout();
     }
@@ -45,8 +45,8 @@ class Maho_PriceHistory_Adminhtml_Catalog_PricehistoryController extends Mage_Ad
     #[Maho\Config\Route('/admin/catalog_pricehistory/history')]
     public function historyAction(): void
     {
-        $this->_title($this->__('Catalog'))->_title($this->__('Price History'))->_title($this->__('All Prices'));
-        $this->loadLayout()->_setActiveMenu('catalog/price_history/history');
+        $this->_title($this->__('Reports'))->_title($this->__('Products'))->_title($this->__('Price History'));
+        $this->loadLayout()->_setActiveMenu('report/products/price_history');
         $this->_addContent($this->getLayout()->createBlock('pricehistory/adminhtml_history'));
         $this->renderLayout();
     }
@@ -81,7 +81,7 @@ class Maho_PriceHistory_Adminhtml_Catalog_PricehistoryController extends Mage_Ad
     protected function _isAllowed(): bool
     {
         $action = strtolower($this->getRequest()->getActionName());
-        $resource = str_starts_with($action, 'history') ? 'catalog/price_history/history' : 'catalog/price_history/report';
+        $resource = str_starts_with($action, 'history') ? 'report/products/price_history' : 'report/products/price_reductions';
         return Mage::getSingleton('admin/session')->isAllowed($resource);
     }
 }

@@ -763,3 +763,57 @@ it('warns about a special price that gives no reduction', function () {
         Mage::getModel('catalog/product')->load($product->getId())->delete();
     }
 });
+
+it('reports the reductions in Analytics and counts a product one time', function () {
+    $id = (int) $this->product->getId();
+    $run = static fn(array $data, ?array $storeIds = null): array => Mage::getService('reports/analytics')->run(Maho\Report\Request::fromArray($data + [
+        'dataset' => 'price_reductions', 'metrics' => ['products', 'allowed_products', 'not_allowed_products', 'average_discount'],
+        'filters' => [['field' => 'product_id', 'operator' => 'eq', 'value' => $id]],
+    ]), new Mage_Reports_Model_Analytics_Access(null, true, $storeIds));
+    $values = static fn(?array $storeIds = null): array => array_map(floatval(...), $run([], $storeIds)['totals']['values']);
+
+    Mage::app()->getCacheInstance()->banUse(Mage_Reports_Model_Analytics_Runner::CACHE_TYPE);
+    expect($values()['products'])->toBe(0.0);
+
+    // The history is too short, so the rule allows no reduction yet
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    expect($values())->toMatchArray(['products' => 1.0, 'allowed_products' => 0.0, 'not_allowed_products' => 1.0]);
+
+    priceHistorySetPrices($this->product, ['special_price' => null]);
+    priceHistoryAge($id, 40);
+    priceHistorySetPrices($this->product, ['special_price' => 60.0]);
+    $reference = priceHistoryReference($id);
+    expect($reference->getReferencePrice())->not->toBeNull()
+        ->and($values())->toMatchArray(['products' => 1.0, 'allowed_products' => 1.0, 'not_allowed_products' => 0.0, 'average_discount' => (float) $reference->getDiscountPercent()])
+        ->and($run(['dimensions' => ['status']])['rows'])->toHaveCount(1)
+        ->and($values([1])['products'])->toBe(1.0)
+        // A caller without a store view of the website reads nothing
+        ->and($values([999])['products'])->toBe(0.0);
+});
+
+it('runs each ready-made report of the price reductions', function () {
+    $dataset = Mage::getSingleton('reports/analytics_registry')->getDataset('price_reductions');
+    expect($dataset->getPresets())->toHaveCount(2);
+    foreach ($dataset->getPresets() as $preset) {
+        $report = Mage::getService('reports/analytics')->run(
+            Maho\Report\Request::fromArray($preset->request + ['dataset' => $dataset->code]),
+            Mage_Reports_Model_Analytics_Access::full(),
+        );
+        expect($report)->toHaveKey('rows');
+    }
+});
+
+it('guards the price history pages with the resources of the Reports menu', function (string $resource, bool $seesReductions) {
+    $user = Tests\Helpers\AdminRoleFixture::login([$resource]);
+    try {
+        $access = Mage_Reports_Model_Analytics_Access::forAdmin(Mage::getSingleton('admin/session'));
+        $dataset = Mage::getSingleton('reports/analytics_registry')->getDataset('price_reductions');
+        expect($access->allowsDataset($dataset))->toBe($seesReductions)
+            ->and(Mage::getSingleton('admin/session')->isAllowed('report/products/price_history'))->toBe(!$seesReductions);
+    } finally {
+        Tests\Helpers\AdminRoleFixture::delete($user);
+    }
+})->with([
+    'reductions only' => ['admin/report/products/price_reductions', true],
+    'history only' => ['admin/report/products/price_history', false],
+]);

@@ -6,49 +6,45 @@ SPDX-License-Identifier: AFL-3.0
 -->
 <config>
     <menu>
-        <catalog>
+        <report>
             <children>
-                <price_history translate="title" module="pricehistory">
-                    <title>Price History</title>
-                    <sort_order>100</sort_order>
+                <products>
                     <children>
-                        <report translate="title" module="pricehistory">
-                            <title>Reductions</title>
+                        <price_reductions translate="title" module="pricehistory">
+                            <title>Price Reductions</title>
                             <action>adminhtml/catalog_pricehistory/index</action>
-                            <sort_order>10</sort_order>
-                        </report>
-                        <history translate="title" module="pricehistory">
-                            <title>All Prices</title>
+                            <sort_order>100</sort_order>
+                        </price_reductions>
+                        <price_history translate="title" module="pricehistory">
+                            <title>Price History</title>
                             <action>adminhtml/catalog_pricehistory/history</action>
-                            <sort_order>20</sort_order>
-                        </history>
+                            <sort_order>110</sort_order>
+                        </price_history>
                     </children>
-                </price_history>
+                </products>
             </children>
-        </catalog>
+        </report>
     </menu>
     <acl>
         <resources>
             <admin>
                 <children>
-                    <catalog>
+                    <report>
                         <children>
-                            <price_history translate="title" module="pricehistory">
-                                <title>Price History</title>
-                                <sort_order>100</sort_order>
+                            <products>
                                 <children>
-                                    <report translate="title" module="pricehistory">
-                                        <title>Reductions</title>
-                                        <sort_order>10</sort_order>
-                                    </report>
-                                    <history translate="title" module="pricehistory">
-                                        <title>All Prices</title>
-                                        <sort_order>20</sort_order>
-                                    </history>
+                                    <price_reductions translate="title" module="pricehistory">
+                                        <title>Price Reductions</title>
+                                        <sort_order>100</sort_order>
+                                    </price_reductions>
+                                    <price_history translate="title" module="pricehistory">
+                                        <title>Price History</title>
+                                        <sort_order>110</sort_order>
+                                    </price_history>
                                 </children>
-                            </price_history>
+                            </products>
                         </children>
-                    </catalog>
+                    </report>
                 </children>
             </admin>
         </resources>

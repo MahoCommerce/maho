@@ -65,7 +65,7 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
     public function canShowTab(): bool
     {
         return $this->getProductId() !== null
-            && Mage::getSingleton('admin/session')->isAllowed('catalog/price_history/history');
+            && Mage::getSingleton('admin/session')->isAllowed('report/products/price_history');
     }
 
     #[\Override]

@@ -42,7 +42,7 @@ use Maho\Config\ApiResource;
 )]
 class NonCompliantProduct extends \Maho\ApiPlatform\Resource
 {
-    public const string ADMIN_RESOURCE = 'catalog/price_history/report';
+    public const string ADMIN_RESOURCE = 'report/products/price_reductions';
 
     #[ApiProperty(identifier: true, description: 'Product ID')]
     public int $productId = 0;
