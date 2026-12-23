@@ -63,6 +63,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
             }
         }
 
+        $rule->addData($this->_getSession()->getDynamicRuleData(true) ?: []);
         Mage::register('current_dynamic_rule', $rule);
 
         $rule->getConditions()->setJsFormObject('rule_conditions_fieldset');
@@ -123,7 +124,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
                 foreach ($validateResult as $error) {
                     $this->_getSession()->addError($error);
                 }
-                $this->_getSession()->setFormData($this->getRequest()->getPost());
+                $this->_keepFormData($rule);
                 $this->_redirect('*/*/edit', ['id' => $id]);
                 return;
             }
@@ -142,10 +143,20 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
 
         } catch (Exception $e) {
             $this->_getSession()->addError($e->getMessage());
-            $this->_getSession()->setFormData($data);
+            $this->_keepFormData($rule);
             $this->_redirect('*/*/edit', ['id' => $id]);
             return;
         }
+    }
+
+    /**
+     * Keep the values of a refused save, so that the form shows them again.
+     */
+    protected function _keepFormData(Maho_FeedManager_Model_DynamicRule $rule): void
+    {
+        $this->_getSession()->setDynamicRuleData(
+            array_intersect_key($rule->getData(), array_flip(['name', 'code', 'description', 'is_enabled', 'cases'])),
+        );
     }
 
     /**

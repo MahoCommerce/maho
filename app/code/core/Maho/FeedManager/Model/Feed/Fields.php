@@ -60,7 +60,7 @@ class Maho_FeedManager_Model_Feed_Fields
             return self::templateTags((string) $feed->getXmlItemTemplate());
         }
 
-        if ($format === 'json' && $feed->getJsonStructure()) {
+        if (in_array($format, ['json', 'jsonl'], true) && $feed->getJsonStructure()) {
             $structure = self::decode((string) $feed->getJsonStructure());
             if ($structure !== []) {
                 return self::structureProperties($structure);
@@ -85,7 +85,7 @@ class Maho_FeedManager_Model_Feed_Fields
         $definition = self::decode((string) match ($format) {
             'xml' => $feed->getXmlStructure(),
             'csv' => $feed->getCsvColumns(),
-            'json' => $feed->getJsonStructure(),
+            'json', 'jsonl' => $feed->getJsonStructure(),
             default => '',
         });
         if ($definition !== []) {

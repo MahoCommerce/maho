@@ -382,7 +382,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
             $mapper->setMappingsFromCsvColumns($columnsData);
 
             // Get sample products
-            $collection = $this->_getPreviewCollection($previewCount);
+            $collection = $this->_getPreviewProducts($feed, $previewCount);
 
             $output = [];
 
@@ -445,11 +445,13 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
             $mapper = Mage::getModel('feedmanager/mapper', $feed);
 
             // Get sample products
-            $collection = $this->_getPreviewCollection($previewCount);
+            $collection = $this->_getPreviewProducts($feed, $previewCount);
 
             $products = [];
             foreach ($collection as $product) {
-                $products[] = $mapper->mapProductToJsonStructure($product, $structureData);
+                $products[] = $feed->getFileFormat() === 'jsonl'
+                    ? $mapper->mapProductToJsonlStructure($product, $structureData)
+                    : $mapper->mapProductToJsonStructure($product, $structureData);
             }
 
             $output = [$rootKey => $products];
@@ -498,7 +500,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
             $mapper = Mage::getModel('feedmanager/mapper', $feed);
 
             // Get sample products
-            $collection = $this->_getPreviewCollection($previewCount);
+            $collection = $this->_getPreviewProducts($feed, $previewCount);
 
             $xml = '';
 
@@ -534,26 +536,15 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
     }
 
     /**
-     * Get product collection for preview with media gallery loaded
+     * @return list<Mage_Catalog_Model_Product>
      */
-    protected function _getPreviewCollection(int $limit = 3): Mage_Catalog_Model_Resource_Product_Collection
+    protected function _getPreviewProducts(Maho_FeedManager_Model_Feed $feed, int $limit): array
     {
-        $collection = Mage::getResourceModel('catalog/product_collection')
-            ->addAttributeToSelect('*')
-            ->setPageSize($limit);
-
-        // Load and attach media gallery to each product
-        $mediaGalleryAttribute = Mage::getSingleton('eav/config')
-            ->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'media_gallery');
-
-        if ($mediaGalleryAttribute && $mediaGalleryAttribute->getId()) {
-            $mediaBackend = $mediaGalleryAttribute->getBackend();
-            foreach ($collection as $product) {
-                $mediaBackend->afterLoad($product);
-            }
+        if (!$feed->getStoreId()) {
+            $feed->setStoreId((int) Mage::app()->getDefaultStoreView()->getId());
         }
 
-        return $collection;
+        return Mage::getModel('feedmanager/generator')->getSampleProducts($feed, $limit);
     }
 
     /**

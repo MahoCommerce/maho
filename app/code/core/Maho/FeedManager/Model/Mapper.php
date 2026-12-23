@@ -1683,7 +1683,7 @@ class Maho_FeedManager_Model_Mapper
             if (is_array($columns) && $columns !== []) {
                 $this->setMappingsFromCsvColumns($columns);
             }
-        } elseif ($format === 'json' && $this->_feed->getJsonStructure()) {
+        } elseif (in_array($format, ['json', 'jsonl'], true) && $this->_feed->getJsonStructure()) {
             $structure = Mage::helper('core')->jsonDecode((string) $this->_feed->getJsonStructure());
             if (is_array($structure) && $structure !== []) {
                 $this->setMappingsFromJsonStructure($structure);
@@ -1790,13 +1790,29 @@ class Maho_FeedManager_Model_Mapper
     }
 
     /**
+     * Map a product to one line of a JSONL feed.
+     *
+     * A platform transform reads an empty string as a value: OpenAI gives the gender "unisex" for it. So a missing
+     * value stays null here.
+     *
+     * @param array<string, array<string, mixed>> $structure
+     * @return array<string, mixed>
+     */
+    public function mapProductToJsonlStructure(Mage_Catalog_Model_Product $product, array $structure): array
+    {
+        $data = $this->_buildJsonObject($structure, $this->extractProductData($product), $product, true);
+
+        return $this->_platform ? $this->_platform->transformProductData($data) : $data;
+    }
+
+    /**
      * Build JSON object from structure definition
      *
      * @param array<string, array<string, mixed>> $structure
      * @param array<string, mixed> $rawData
      * @return array<string, mixed>
      */
-    protected function _buildJsonObject(array $structure, array $rawData, Mage_Catalog_Model_Product $product): array
+    protected function _buildJsonObject(array $structure, array $rawData, Mage_Catalog_Model_Product $product, bool $keepNull = false): array
     {
         $result = [];
 
@@ -1804,7 +1820,7 @@ class Maho_FeedManager_Model_Mapper
             $type = $config['type'] ?? 'string';
 
             if ($type === 'object' && isset($config['properties'])) {
-                $result[$key] = $this->_buildJsonObject($config['properties'], $rawData, $product);
+                $result[$key] = $this->_buildJsonObject($config['properties'], $rawData, $product, $keepNull);
             } elseif ($type === 'array') {
                 // For now, handle simple arrays from comma-separated values or media gallery
                 $value = $this->_getSourceValue($config['items'] ?? $config, $rawData, $product);
@@ -1829,6 +1845,8 @@ class Maho_FeedManager_Model_Mapper
                     $result[$key] = is_numeric($value) || !$isMeasure ? (float) $value : $value;
                 } elseif ($type === 'boolean') {
                     $result[$key] = (bool) $value;
+                } elseif ($keepNull && $value === null) {
+                    $result[$key] = null;
                 } else {
                     $result[$key] = (string) $value;
                 }

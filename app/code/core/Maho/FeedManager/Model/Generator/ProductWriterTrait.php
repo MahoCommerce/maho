@@ -83,8 +83,8 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
             $this->_writer = $this->_createWriter($format);
         }
 
-        // Cache parsed JSON structure for json format
-        if ($format === 'json' && $this->_feed->getJsonStructure()) {
+        // The JSON builder also defines the fields of a JSONL feed
+        if (in_array($format, ['json', 'jsonl'], true) && $this->_feed->getJsonStructure()) {
             $decoded = Mage::helper('core')->jsonDecode($this->_feed->getJsonStructure());
             if (is_array($decoded) && !empty($decoded)) {
                 $this->_jsonStructureParsed = $decoded;
@@ -291,7 +291,9 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
 
             case 'writer':
                 if ($this->_jsonStructureParsed !== null) {
-                    $mappedData = $this->_mapper->mapProductToJsonStructure($product, $this->_jsonStructureParsed);
+                    $mappedData = $this->_feed->getFileFormat() === 'jsonl'
+                        ? $this->_mapper->mapProductToJsonlStructure($product, $this->_jsonStructureParsed)
+                        : $this->_mapper->mapProductToJsonStructure($product, $this->_jsonStructureParsed);
                 } else {
                     $mappedData = $this->_mapper->mapProduct($product);
                 }
@@ -936,7 +938,8 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
 
         if ($codes !== []) {
             throw new Mage_Core_Exception_Conflict($helper->__(
-                'This feed uses dynamic rules that do not exist: %s. Create the rules, or select another source for the fields.',
+                "Feed '%s' uses dynamic rules that do not exist: %s. Create the rules, or select another source for the fields.",
+                $this->_feed->getName(),
                 implode(', ', $codes),
             ));
         }

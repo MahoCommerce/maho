@@ -159,7 +159,7 @@ describe('The generation of a feed whose dynamic rule is gone', function () {
         ($this->setRule)(null);
 
         expect(fn() => Mage::getService('feedmanager/feed')->startBatch($this->feed))
-            ->toThrow(Mage_Core_Exception_Conflict::class, 'usage_used');
+            ->toThrow(Mage_Core_Exception_Conflict::class, "Feed 'Usage feed' uses dynamic rules that do not exist: usage_used");
         expect(Maho_FeedManager_Model_Generator::isGenerating((int) $this->feed->getId()))->toBeFalse();
     });
 
@@ -179,5 +179,33 @@ describe('The generation of a feed whose dynamic rule is gone', function () {
 
         expect($log->getStatus())->toBe(Maho_FeedManager_Model_Log::STATUS_COMPLETED);
         expect(implode(' ', $log->getErrorMessagesArray()))->toContain('are disabled: usage_used');
+    });
+});
+
+describe('The form of a dynamic rule', function () {
+    it('shows the values of a refused save again, and only one time', function () {
+        usageRuleAction('save', [
+            'id' => $this->free->getId(),
+            'name' => 'Edited name',
+            'code' => 'usage_used',
+            'is_enabled' => '1',
+            'cases' => [['is_default' => '1', 'output_type' => 'static', 'output_value' => 'edited']],
+        ]);
+
+        $values = Mage::getSingleton('adminhtml/session')->getDynamicRuleData(true);
+        expect($values)->toHaveKeys(['name', 'code', 'is_enabled', 'cases'])
+            ->and($values['name'])->toBe('Edited name')
+            ->and($values['code'])->toBe('usage_used')
+            ->and($values['cases'])->toContain('edited')
+            ->and(Mage::getSingleton('adminhtml/session')->getDynamicRuleData())->toBeNull();
+    });
+
+    it('offers a new rule as enabled', function () {
+        Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
+        Mage::unregister('current_dynamic_rule');
+        $html = Mage::app()->getLayout()->createBlock('feedmanager/adminhtml_dynamicrule_edit_tab_general')->toHtml();
+        $select = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR)->querySelector('select[name=is_enabled]');
+
+        expect($select->querySelector('option[selected]')?->getAttribute('value'))->toBe('1');
     });
 });

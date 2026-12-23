@@ -24,6 +24,10 @@ class Maho_FeedManager_Model_Generator
 {
     use Maho_FeedManager_Model_Generator_ProductWriterTrait;
 
+    /** A strict filter can match few products, so a preview looks at this many pages and then stops */
+    protected const int SAMPLE_MAX_PAGES = 20;
+    protected const int SAMPLE_PAGE_SIZE = 50;
+
     protected Maho_FeedManager_Model_Feed $_feed;
     protected Maho_FeedManager_Model_Mapper $_mapper;
     protected ?Maho_FeedManager_Model_Platform_AdapterInterface $_platform = null;
@@ -224,6 +228,36 @@ class Maho_FeedManager_Model_Generator
      * @param int $limit Number of products to include in preview
      * @return string Preview output
      */
+    /**
+     * The first $limit products that the generation of $feed writes, for a preview.
+     *
+     * @return list<Mage_Catalog_Model_Product>
+     */
+    public function getSampleProducts(Maho_FeedManager_Model_Feed $feed, int $limit): array
+    {
+        $this->_feed = $feed;
+        $products = [];
+        for ($page = 1; $page <= self::SAMPLE_MAX_PAGES; $page++) {
+            $collection = $this->_getProductCollection()->setPageSize(self::SAMPLE_PAGE_SIZE)->setCurPage($page);
+            // A collection repeats its last page for a page past the end
+            if ($collection->getCurPage() !== $page) {
+                break;
+            }
+            foreach ($collection as $product) {
+                if (!$this->_validateProductConditions($product)) {
+                    continue;
+                }
+                $product->setStockItem(Mage::getModel('cataloginventory/stock_item')->loadByProduct($product));
+                $products[] = $product;
+                if (count($products) === $limit) {
+                    return $products;
+                }
+            }
+        }
+
+        return $products;
+    }
+
     public function generatePreview(Maho_FeedManager_Model_Feed $feed, int $limit = 3): string
     {
         $this->_feed = $feed;

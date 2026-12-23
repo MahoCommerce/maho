@@ -63,7 +63,8 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit_Tab_General extends Mage
             ],
         ]);
 
-        $form->setValues($rule->getData());
+        // A mapping offers only enabled rules
+        $form->setValues($rule->getData() + ['is_enabled' => 1]);
         $this->setForm($form);
 
         return parent::_prepareForm();
