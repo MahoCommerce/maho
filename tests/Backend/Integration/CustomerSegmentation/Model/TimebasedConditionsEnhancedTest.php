@@ -192,6 +192,20 @@ describe('Enhanced Time-based Customer Conditions', function () {
                 ->not->toContain($this->customers['Recent Order'])
                 ->not->toContain($this->customers['Precise Week']);
         })->with(['days_without_purchase', 'days_since_last_order']);
+
+        test('keeps a very large number of days positive', function (string $operator, string $value) {
+            $matched = createTimebasedTestSegment("Large number of days {$operator}", [
+                'type' => 'customersegmentation/segment_condition_customer_timebased',
+                'attribute' => 'days_since_last_order',
+                'operator' => $operator,
+                'value' => $value,
+            ])->getMatchingCustomerIds();
+
+            expect($matched)->toContain($this->customers['Recent Order']);
+        })->with([
+            'one number' => ['<=', '10000000000000000000'],
+            'a list' => ['()', '5, 10000000000000000000'],
+        ]);
     });
 
     describe('negative and null value handling', function () {
