@@ -379,6 +379,28 @@ it('names the stored IDs when all selected options of a multiple select are dele
     expect(ruleEditFirstCondition($saved))->toBe(['operator' => '()', 'value' => (string) $options[0]]);
 });
 
+it('keeps a deleted customer attribute and its list of values in a customer segment on an unchanged save', function (string $operator, array|string $posted) {
+    $conditions = Mage::helper('core')->jsonEncode([
+        'type' => 'customersegmentation/segment_condition_combine',
+        'aggregator' => 'all',
+        'value' => 1,
+        'conditions' => [[
+            'type' => 'customersegmentation/segment_condition_customer_attributes',
+            'attribute' => 'pest_deleted_attribute',
+            'operator' => $operator,
+            'value' => ['5', '7'],
+        ]],
+    ]);
+
+    $segment = Mage::getModel('customersegmentation/segment')->setConditionsSerialized($conditions);
+    $post = ruleEditSubmit($segment);
+
+    expect($post['conditions']['1--1'])->toMatchArray(['attribute' => 'pest_deleted_attribute', 'operator' => $operator, 'value' => $posted]);
+})->with([
+    'operator that takes one value' => ['==', ['5', '7']],
+    'operator that takes a list' => ['()', '5,7'],
+]);
+
 it('renders the same fields as before for a new condition and for an offered operator and value', function (array $condition, array $selected) {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $condition = array_map(fn(string $value): string => $value === 'linen' ? (string) $options[1] : $value, $condition);

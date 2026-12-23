@@ -472,11 +472,19 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
             }
         }
 
+        $options = $this->getAttributeSelectOptions();
+        $attribute = (string) $this->getAttribute();
+        $attributeName = $this->getAttributeName();
+        if ($attribute !== '' && !$this->_isOfferedValue($options, $attribute)) {
+            $attributeName = $this->_getStoredValueLabel($options, $attribute);
+            $options[] = ['value' => $attribute, 'label' => $attributeName];
+        }
+
         $element = $this->getForm()->addField($this->getPrefix() . '__' . $this->getId() . '__attribute', 'select', [
             'name'       => 'rule[' . $this->getPrefix() . '][' . $this->getId() . '][attribute]',
-            'values'     => $this->getAttributeSelectOptions(),
+            'values'     => $options,
             'value'      => $this->getAttribute(),
-            'value_name' => $this->getAttributeName(),
+            'value_name' => $attributeName,
         ]);
 
         $renderer = Mage::getBlockSingleton('rule/editable');
@@ -578,7 +586,17 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
                 break;
         }
 
-        $elementParams = match ($this->getValueElementType()) {
+        $elementType = $this->getValueElementType();
+        // A text field renders a list as an empty value
+        if ($elementType === 'text' && is_array($elementParams['value'])) {
+            if ($this->isArrayOperatorType()) {
+                $elementParams['value'] = implode(',', $elementParams['value']);
+            } else {
+                $elementType = 'multiselect';
+            }
+        }
+
+        $elementParams = match ($elementType) {
             'select' => $this->_keepStoredValue($elementParams),
             'multiselect' => $this->_keepStoredValues($elementParams),
             default => $elementParams,
@@ -586,7 +604,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
 
         return $this->getForm()->addField(
             $this->getPrefix() . '__' . $this->getId() . '__value',
-            $this->getValueElementType(),
+            $elementType,
             $elementParams,
         )->setRenderer($this->getValueElementRenderer());
     }
