@@ -705,6 +705,10 @@ describe('The upgrade of the shipped rules', function () {
     })->with([
         'identifier exists' => ['identifier_exists', 0, ['output_value' => 'true'], ['mpn' => 'AB-1'], 'true', ['gtin' => null, 'mpn' => null], 'no'],
         'sale price' => ['sale_price', 1, ['output_value' => '0'], ['price' => '10', 'special_price' => '9'], '9.00', ['price' => '10', 'special_price' => null], '0'],
+        'identifier exists with the special price as output' => [
+            'identifier_exists', 0, ['output_type' => 'attribute', 'output_attribute' => 'special_price'],
+            ['mpn' => 'AB-1', 'price' => '10', 'special_price' => '12'], '12', ['gtin' => null, 'mpn' => null], 'no',
+        ],
         'another sale price attribute' => [
             'sale_price', 0, ['output_attribute' => 'msrp'],
             ['price' => '10', 'special_price' => '9', 'msrp' => '7'], '7', ['price' => '10', 'special_price' => null, 'msrp' => '7'], '',

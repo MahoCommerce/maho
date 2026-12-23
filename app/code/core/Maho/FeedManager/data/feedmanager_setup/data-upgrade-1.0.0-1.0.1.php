@@ -109,7 +109,7 @@ foreach ($rules as $rule) {
     }
 
     [$formCondition, $repairedCondition] = $formConditions[$rule['code']] ?? [null, null];
-    $repairCase = static function (mixed $case) use ($replaceOldOperators, $formCondition, $repairedCondition): mixed {
+    $repairCase = static function (mixed $case) use ($rule, $replaceOldOperators, $formCondition, $repairedCondition): mixed {
         if (!is_array($case) || !is_array($case['conditions'] ?? null)) {
             return $case;
         }
@@ -119,7 +119,7 @@ foreach ($rules as $rule) {
         }
         $case['conditions'] = $repairedCondition;
         // A combined output keeps the attribute, because an empty sale price leaves only the text of the merchant
-        if ($case['output_type'] === 'attribute' && $case['output_attribute'] === 'special_price') {
+        if ($rule['code'] === 'sale_price' && $case['output_type'] === 'attribute' && $case['output_attribute'] === 'special_price') {
             $case['output_attribute'] = '_sale_price';
         }
         return $case;
