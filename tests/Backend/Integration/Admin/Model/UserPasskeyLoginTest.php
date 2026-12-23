@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 use Tests\Helpers\AdminRoleFixture;
+use Tests\Helpers\TwofaCode;
 
 uses(Tests\MahoBackendTestCase::class);
 
@@ -78,7 +79,7 @@ it('asks for the 2FA code at prelogin and signs in with the code afterwards', fu
     $this->session->prelogin($this->user->getUsername(), $payload);
     expect($this->session->getRequireTwofa())->toBeTrue();
 
-    $code = \OTPHP\TOTP::createFromSecret($secret, new \Maho\UtcClock())->now();
+    $code = TwofaCode::current($secret);
     expect(Mage::getModel('admin/user')->authenticate($this->user->getUsername(), $payload, $code))->toBeTrue();
 });
 

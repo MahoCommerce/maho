@@ -17,6 +17,7 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\TransportParity;
+use Tests\Helpers\TwofaCode;
 
 uses(Tests\MahoFrontendTestCase::class);
 
@@ -240,11 +241,11 @@ describe('magic link', function () {
         $webState = [$session->isLoggedIn(), $session->getTwofaPendingCustomerId()];
         $webWrongCode = passwordlessParityWeb('POST', 'twofaChallengePost', ['twofa_verification_code' => '000000x']);
         $isLoggedInAfterWrongCode = $session->isLoggedIn();
-        $webCode = passwordlessParityWeb('POST', 'twofaChallengePost', ['twofa_verification_code' => \OTPHP\TOTP::createFromSecret($webSecret, new \Maho\UtcClock())->now()]);
+        $webCode = passwordlessParityWeb('POST', 'twofaChallengePost', ['twofa_verification_code' => TwofaCode::current($webSecret)]);
 
         $apiNoCode = passwordlessParityToken(['grant_type' => 'magic_link', 'token' => $apiToken]);
         $apiWrongCode = passwordlessParityToken(['grant_type' => 'magic_link', 'token' => $apiToken, 'twofa_code' => '000000x']);
-        $apiCode = passwordlessParityToken(['grant_type' => 'magic_link', 'token' => $apiToken, 'twofa_code' => \OTPHP\TOTP::createFromSecret($apiSecret, new \Maho\UtcClock())->now()]);
+        $apiCode = passwordlessParityToken(['grant_type' => 'magic_link', 'token' => $apiToken, 'twofa_code' => TwofaCode::current($apiSecret)]);
 
         expect($web['errors'])->toBe([])
             ->and($webState)->toBe([false, (int) $webCustomer->getId()])
@@ -291,12 +292,7 @@ describe('account confirmation', function () {
         $webState = [$session->isLoggedIn(), $session->getTwofaPendingCustomerId()];
         $again = passwordlessParityWeb('GET', 'confirm', ['id' => $customer->getId(), 'key' => 'web-key']);
         $isLoggedInAfterSecondLink = $session->isLoggedIn();
-        $totp = \OTPHP\TOTP::createFromSecret($secret, new \Maho\UtcClock());
-        // The code must stay valid until the request checks it, so it must not come from the end of a period
-        if ($totp->expiresIn() < 5) {
-            sleep($totp->expiresIn() + 1);
-        }
-        $code = passwordlessParityWeb('POST', 'twofaChallengePost', ['twofa_verification_code' => $totp->now()]);
+        $code = passwordlessParityWeb('POST', 'twofaChallengePost', ['twofa_verification_code' => TwofaCode::current($secret)]);
 
         expect($web['errors'])->toBe([])
             ->and($webState)->toBe([false, (int) $customer->getId()])
