@@ -79,6 +79,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
     /**
      * Prepare numeric value for SQL (cast string to float for SQLite compatibility).
      * For "is one of" and "is not one of", return each number of the list, and skip an item that is not a number.
+     * A list without a number throws an exception.
      * A comma or a semicolon separates the items, as in other rule conditions.
      *
      * @param array<float|int|string>|bool|float|int|string|null $value
@@ -86,10 +87,18 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
      */
     protected function prepareNumericValue(array|bool|float|int|string|null $value, string $operator = '='): float|int|array
     {
-        $toNumber = fn(bool|float|int|string|null $item): float|int => str_contains((string) $item, '.') ? (float) $item : (int) $item;
+        $toNumber = function (bool|float|int|string|null $item): float|int {
+            $number = is_numeric($item) ? $item + 0 : (float) $item;
+            return is_finite($number) ? $number : 0;
+        };
         if (in_array($operator, ['IN', 'NOT IN'], true)) {
             $items = is_array($value) ? $value : preg_split('/[,;]/', (string) $value);
-            return array_map($toNumber, array_values(array_filter($items, is_numeric(...))));
+            $numbers = array_map($toNumber, array_values(array_filter($items, is_numeric(...))));
+            // An empty list matches nothing, so a "FALSE" group around it would match every customer
+            if (!$numbers) {
+                Mage::throwException(Mage::helper('customersegmentation')->__('A segment condition has a list without a number.'));
+            }
+            return $numbers;
         }
         return $toNumber(is_array($value) ? (reset($value) ?: 0) : $value);
     }

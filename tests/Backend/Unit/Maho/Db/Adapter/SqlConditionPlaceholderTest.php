@@ -28,7 +28,7 @@ it('does not put the value into a "?" of the field name', function () {
         ->toBe('IF(a = ?, b, c) = ' . $adapter->quote('x'));
 });
 
-it('keeps a "?" of a value when where() gets a complete condition', function (string $method) {
+it('keeps a "?" of a value when where() gets a complete condition', function (string $method): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     $condition = $adapter->prepareSqlCondition('name', ['eq' => 'Ready?']);
     $select = $adapter->select()->from('t')->{$method}($condition);

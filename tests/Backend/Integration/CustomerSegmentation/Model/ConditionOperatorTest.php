@@ -104,6 +104,18 @@ it('keeps a semicolon in an item of a text list', function () {
     expect($condition->prepareValueForSql('a;b, c', 'IN'))->toBe(['a;b', 'c']);
 });
 
+it('keeps the fraction of a number that has an exponent', function () {
+    $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes')->setAttribute('grand_total');
+
+    expect($condition->prepareValueForSql('7,15e-1', 'IN'))->toBe([7, 1.5]);
+});
+
+it('refuses a list without a number', function (string $value) {
+    $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes')->setAttribute('grand_total');
+
+    expect(fn() => $condition->prepareValueForSql($value, 'NOT IN'))->toThrow(Mage_Core_Exception::class);
+})->with(['', '50 days']);
+
 it('refuses an SQL operator that is not in the list', function (string $operator) {
     $condition = Mage::getModel('customersegmentation/segment_condition_order_items');
     $build = new ReflectionMethod($condition, 'buildSqlCondition');
