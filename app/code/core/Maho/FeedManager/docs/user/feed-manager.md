@@ -316,7 +316,9 @@ A Dynamic Rule consists of multiple **output rows**, evaluated top-to-bottom. Th
 | `stock_status` | Stock availability check | "in_stock" or "out_of_stock" |
 | `availability` | Google Shopping format | "in stock" or "out of stock" |
 | `identifier_exists` | GTIN/MPN presence check | "yes" or "no" |
-| `sale_price` | Special price when valid | special_price value or empty |
+| `sale_price` | Current price when it is lower than the regular price (see [Default Prices](#default-prices)) | The current price or empty |
+
+The `sale_price` rule uses the output attribute **Sale Price**, which you can also select in your own rules. For a price field, the default price fields of the platforms are the better choice: a Dynamic Rule gives a price as the store saves it and does not follow the **Tax Mode** of the feed.
 
 ### Conditions
 
@@ -331,6 +333,14 @@ Available condition operators include:
 | greater than / less than | Strict numeric comparison |
 | contains / does not contain | Substring match |
 | is one of / is not one of | Match against a list of values |
+
+The **Special Attributes** group of the condition list holds values that are not product attributes:
+
+| Condition | Description |
+|---|---|
+| Stock Availability | In Stock or Out of Stock, as the storefront shows it |
+| Quantity | Stock quantity |
+| Product Type, Attribute Set, Category | How the product is set up in the catalog |
 
 ### Creating Custom Rules
 
@@ -348,9 +358,9 @@ Available condition operators include:
 
     | Row | Conditions | Output |
     |---|---|---|
-    | 1 | qty greater than 10 | "in stock" |
-    | 2 | qty equals or less than 10, qty greater than 0 | "limited availability" |
-    | 3 | (default) | "out of stock" |
+    | 1 | Stock Availability is Out of Stock | "out of stock" |
+    | 2 | Quantity equals or less than 10, Quantity greater than 0 | "limited availability" |
+    | 3 | (default) | "in stock" |
 
 !!! example "Image Fallback"
     Use a specific image attribute if available, otherwise fall back to base image:
@@ -598,7 +608,7 @@ Conditions can be nested with **ALL** (AND) or **ANY** (OR) logic using the "If 
 | Exclude certain brands | brand **is not one of** Brand1, Brand2 |
 | Only visible products | visibility **is one of** Catalog, Catalog/Search |
 | Minimum price threshold | price **greater than** 10 |
-| In-stock only | quantity **greater than** 0 |
+| In-stock only | Stock Availability **is** In Stock |
 
 !!! tip "Product Types Filter"
     For filtering by product type, use the dedicated **Product Types** multiselect field in the Filters tab instead of a condition. This provides a cleaner interface for selecting simple, configurable, grouped, bundle, virtual, or downloadable products.

@@ -212,6 +212,8 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
             'type_id' => Mage::helper('feedmanager')->__('Product Type'),
             'entity_id' => Mage::helper('feedmanager')->__('Product ID'),
             'parent_id' => Mage::helper('feedmanager')->__('Parent ID'),
+            // The code of a product attribute starts with a letter, so the underscore prevents a clash
+            '_sale_price' => Mage::helper('feedmanager')->__('Sale Price'),
         ];
 
         foreach ($special as $code => $label) {
@@ -404,6 +406,14 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
 
         if ($attributeCode === 'is_in_stock') {
             return Mage::helper('cataloginventory')->isInStock($product) ? '1' : '0';
+        }
+
+        if ($attributeCode === '_sale_price') {
+            // The Current Price transformer compares at two decimals too
+            $finalPrice = round((float) $product->getFinalPrice(), 2);
+            return $finalPrice > 0 && $finalPrice < round((float) $product->getPrice(), 2)
+                ? number_format($finalPrice, 2, '.', '')
+                : '';
         }
 
         return $product->getData($attributeCode);
