@@ -27,10 +27,10 @@ function storeConfigCacheLoadedSections(): array
     return array_values(array_filter(array_keys($sections), fn(string $name): bool => str_starts_with($name, 'stores_')));
 }
 
-function storeConfigCacheSessionLifetime(): int
+function storeConfigCacheSessionLifetime(string $sessionName = Mage_Core_Controller_Front_Action::SESSION_NAMESPACE): int
 {
     return new ReflectionMethod(Mage_Core_Model_Session_Abstract::class, 'resolveStoredSessionLifetime')
-        ->invoke(null, Mage_Core_Controller_Front_Action::SESSION_NAMESPACE);
+        ->invoke(null, $sessionName);
 }
 
 beforeEach(function () {
@@ -41,7 +41,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
-    foreach (['web/cookie/cookie_lifetime', 'general/locale/code'] as $path) {
+    foreach (['web/cookie/cookie_lifetime', 'general/locale/code', 'web/unsecure/base_url'] as $path) {
         Mage::getService('core/config')->delete($path, 'stores', $this->storeId);
     }
     Mage::getService('core/config')->delete('web/cookie/cookie_lifetime', 'default', 0);
@@ -59,6 +59,15 @@ describe('a storefront page', function () {
         expect(storeConfigCacheSessionLifetime())->toBeGreaterThan(0)
             ->and(storeConfigCacheLoadedSections())->toBe($before);
     })->with(['shipped lifetime' => null, 'empty lifetime' => '']);
+
+    it('starts a session of another module without the configuration of each store view', function () {
+        storeConfigCacheNextRequest(); // fills the cache
+        storeConfigCacheNextRequest();
+        $before = storeConfigCacheLoadedSections();
+
+        expect(storeConfigCacheSessionLifetime('third_party_session'))->toBeGreaterThan(0)
+            ->and(storeConfigCacheLoadedSections())->toBe($before);
+    });
 
     it('links to the other store views without their configuration', function () {
         storeConfigCacheNextRequest(); // fills the cache
@@ -78,6 +87,21 @@ describe('a storefront page', function () {
         $links = Mage::app()->getLayout()->createBlock('page/html_head')->getHreflang();
         expect(substr_count($links, 'rel="alternate"'))->toBe(count($others))
             ->and(storeConfigCacheLoadedSections())->toBe($before);
+    });
+
+    it('does not link to an inactive store view', function () {
+        Mage::app()->setCurrentStore($this->storeId);
+        $others = array_filter(
+            Mage::app()->getWebsite()->getStores(),
+            fn(Mage_Core_Model_Store $store): bool => $store->getIsActive() && $store->getId() !== $this->storeId,
+        );
+        if ($others === []) {
+            $this->markTestSkipped('Needs a second store view');
+        }
+        array_first($others)->setIsActive(false);
+
+        $links = Mage::app()->getLayout()->createBlock('page/html_head')->getHreflang();
+        expect(substr_count($links, 'rel="alternate"'))->toBe(count($others) - 1);
     });
 });
 
@@ -102,6 +126,16 @@ describe('a setting that Maho keeps for all store views', function () {
         Mage::getService('core/config')->delete('general/locale/code', 'stores', $this->storeId);
         storeConfigCacheNextRequest();
         expect(Mage::getStoreConfig('general/locale/code', $this->storeId))->toBe($shipped);
+    });
+
+    it('keeps the host of one request out of the cache for all requests', function () {
+        Mage::getService('core/config')->save('web/unsecure/base_url', '{{base_url}}', 'stores', $this->storeId);
+        $code = Mage::app()->getStore($this->storeId)->getCode();
+        $cached = Mage::app()->loadCache(Mage_Core_Model_Resource_Store_Collection::CONFIG_CACHE_ID);
+
+        expect($cached[$code]['web/unsecure/base_url'])->toBe('{{base_url}}')
+            ->and(Mage::getStoreConfig('web/unsecure/base_url', $this->storeId))
+            ->toBe(Mage::getConfig()->substDistroServerVars('{{base_url}}'));
     });
 
     it('applies when a module writes it and reloads the configuration', function () {
