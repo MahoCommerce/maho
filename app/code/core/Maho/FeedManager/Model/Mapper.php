@@ -1555,7 +1555,7 @@ class Maho_FeedManager_Model_Mapper
      * The values that a product and its parent both have.
      *
      * @param array<string, mixed> $data Product row
-     * @return array<string, string>
+     * @return array<string, mixed>
      */
     protected static function _getComputedValues(array $data, bool $isInStock): array
     {
@@ -1563,6 +1563,9 @@ class Maho_FeedManager_Model_Mapper
             '_availability' => $isInStock ? 'in stock' : 'out of stock',
             '_availability_underscore' => $isInStock ? 'in_stock' : 'out_of_stock',
             '_identifier_exists' => self::_getIdentifierExists($data),
+            // An item template writes other values into an empty gtin and mpn
+            '_gtin' => $data['gtin'] ?? null,
+            '_mpn' => $data['mpn'] ?? null,
         ];
     }
 
@@ -1662,8 +1665,8 @@ class Maho_FeedManager_Model_Mapper
         // The text "no" is not empty, so the parent mode applies to the two values behind it
         if ($attribute === '_identifier_exists' && $useParentMode !== '') {
             return self::_getIdentifierExists([
-                'gtin' => self::getValueWithParentMode('gtin', $productData, $useParentMode),
-                'mpn' => self::getValueWithParentMode('mpn', $productData, $useParentMode),
+                'gtin' => self::getValueWithParentMode('_gtin', $productData, $useParentMode),
+                'mpn' => self::getValueWithParentMode('_mpn', $productData, $useParentMode),
             ]);
         }
 

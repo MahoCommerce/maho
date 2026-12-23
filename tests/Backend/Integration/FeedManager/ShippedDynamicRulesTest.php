@@ -747,6 +747,41 @@ describe('The upgrade of the shipped rules', function () {
         ['openai', '_availability_underscore'],
     ]);
 
+    it('keeps the underscore text for a stock field with a transformer of the merchant', function () {
+        markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
+        $table = Mage::getSingleton('core/resource')->getTableName('feedmanager/attribute_mapping');
+        $transformer = 'conditional:operator=eq,compare_value=in_stock,true_value=in stock,false_value=out of stock';
+        $feedId = insertOldFeed([
+            'platform' => 'facebook',
+            'csv_columns' => '[{"name":"stock","source_type":"rule","source_value":"stock_status","transformers":"' . $transformer . '"}]',
+        ]);
+        $this->adapter->insert($table, [
+            'feed_id' => $feedId, 'platform_attribute' => 'availability', 'source_type' => 'rule', 'source_value' => 'stock_status',
+            'transformers' => $transformer,
+        ]);
+
+        upgradeShippedRules();
+
+        expect(Mage::getModel('feedmanager/feed')->load($feedId)->getCsvColumns())
+            ->toBe('[{"name":"stock","source_type":"attribute","source_value":"_availability_underscore","transformers":"' . $transformer . '"}]')
+            ->and($this->adapter->fetchOne($this->adapter->select()->from($table, 'source_value')->where('feed_id = ?', $feedId)))
+            ->toBe('_availability_underscore');
+    });
+
+    it('gives the stock field of a Trovaprezzi feed Y or N', function () {
+        markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
+        $feedId = insertOldFeed([
+            'platform' => 'trovaprezzi',
+            'xml_structure' => '[{"tag":"Stock","source_type":"rule","source_value":"stock_status"}]',
+        ]);
+
+        upgradeShippedRules();
+
+        expect(Mage::getModel('feedmanager/feed')->load($feedId)->getXmlStructure())->toBe(
+            '[{"tag":"Stock","source_type":"attribute","source_value":"_availability_underscore","transformers":"conditional:operator=eq,compare_value=in_stock,true_value=Y,false_value=N"}]',
+        );
+    });
+
     it('changes an attribute mapping that uses a rule that nobody saved', function () {
         markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
         $table = Mage::getSingleton('core/resource')->getTableName('feedmanager/attribute_mapping');
@@ -770,7 +805,7 @@ describe('The upgrade of the shipped rules', function () {
     it('keeps a rule that the merchant saved, and the feed that uses it', function () {
         markShippedRulesAsNeverSaved('availability', 'identifier_exists', 'sale_price');
         $columns = '[{"name":"stock","source_type":"rule","source_value":"stock_status"}]';
-        $feedId = insertOldFeed(['csv_columns' => $columns]);
+        $feedId = insertOldFeed(['platform' => 'facebook', 'csv_columns' => $columns]);
 
         upgradeShippedRules();
 

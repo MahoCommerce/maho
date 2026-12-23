@@ -54,15 +54,16 @@ describe('A computed value of the feed row', function () {
     it('tells if the GTIN or the MPN that the feed exports exists', function (string $mode, array $row, string $expected) {
         expect(Maho_FeedManager_Model_Mapper::getValueWithParentMode('_identifier_exists', $row, $mode))->toBe($expected);
     })->with([
-        'the MPN of the parent' => ['if_empty', ['mpn' => '', '_identifier_exists' => 'no', 'parent_mpn' => 'P-1'], 'yes'],
-        'the MPN of the variant' => ['if_empty', ['mpn' => 'V-1', '_identifier_exists' => 'yes', 'parent_mpn' => null], 'yes'],
-        'no identifier' => ['if_empty', ['mpn' => '', '_identifier_exists' => 'no', 'parent_mpn' => ''], 'no'],
+        'the MPN of the parent' => ['if_empty', ['_mpn' => '', '_identifier_exists' => 'no', 'parent__mpn' => 'P-1'], 'yes'],
+        'a SKU that an item template writes into the MPN' => ['if_empty', ['mpn' => 'SKU-1', '_mpn' => '', '_identifier_exists' => 'no', 'parent_mpn' => 'SKU-2', 'parent__mpn' => ''], 'no'],
+        'the MPN of the variant' => ['if_empty', ['_mpn' => 'V-1', '_identifier_exists' => 'yes', 'parent__mpn' => null], 'yes'],
+        'no identifier' => ['if_empty', ['_mpn' => '', '_identifier_exists' => 'no', 'parent__mpn' => ''], 'no'],
         'the parent has none, so the feed exports that of the variant' => [
             'always',
-            ['mpn' => 'V-1', '_identifier_exists' => 'yes', 'parent_mpn' => null, 'parent__identifier_exists' => 'no'],
+            ['_mpn' => 'V-1', '_identifier_exists' => 'yes', 'parent__mpn' => null, 'parent__identifier_exists' => 'no'],
             'yes',
         ],
-        'only the variant counts' => ['', ['mpn' => '', '_identifier_exists' => 'no', 'parent_mpn' => 'P-1'], 'no'],
+        'only the variant counts' => ['', ['_mpn' => '', '_identifier_exists' => 'no', 'parent__mpn' => 'P-1'], 'no'],
     ]);
 
     it('gives no number for an empty value in a JSON feed', function (string $value, ?float $expected) {

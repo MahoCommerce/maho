@@ -113,17 +113,24 @@ $rules = $connection->fetchAll(
 $savedRules = array_filter($rules, static fn(array $rule): bool => $rule['created_at'] !== $rule['updated_at']);
 $replacements = array_diff_key($replacements, array_flip(array_column($savedRules, 'code')));
 
-// Bing, Facebook and Pinterest accept only the text with a space, as their presets give it
+// Bing, Facebook and Pinterest accept only the text with a space, as their presets give it.
+// A transformer of the merchant reads the text with an underscore, as the rule gave it, so such a field keeps it.
 $spacePlatforms = ['bing', 'facebook', 'pinterest'];
-$spaceReplacements = isset($replacements['stock_status'])
-    ? ['stock_status' => '_availability'] + $replacements
-    : $replacements;
 
-$replaceRules = static function (array|\stdClass $definition, array $replacements) use (&$replaceRules): bool {
+$replaceRules = static function (array|\stdClass $definition, string $platform) use (&$replaceRules, $replacements, $spacePlatforms): bool {
     $isChanged = false;
     if ($definition instanceof \stdClass && ($definition->source_type ?? null) === 'rule') {
-        $value = $replacements[(string) ($definition->source_value ?? '')] ?? null;
+        $code = (string) ($definition->source_value ?? '');
+        $value = $replacements[$code] ?? null;
         if ($value !== null) {
+            if ($code === 'stock_status' && empty($definition->transformers)) {
+                if (in_array($platform, $spacePlatforms, true)) {
+                    $value = '_availability';
+                } elseif ($platform === 'trovaprezzi' && ($definition->tag ?? null) === 'Stock') {
+                    // Trovaprezzi accepts Y or N, and an XML builder field does not run the platform change
+                    $definition->transformers = 'conditional:operator=eq,compare_value=in_stock,true_value=Y,false_value=N';
+                }
+            }
             $definition->source_type = 'attribute';
             $definition->source_value = $value;
             $isChanged = true;
@@ -131,7 +138,7 @@ $replaceRules = static function (array|\stdClass $definition, array $replacement
     }
     foreach ((array) $definition as $child) {
         if (is_array($child) || $child instanceof \stdClass) {
-            $isChanged = $replaceRules($child, $replacements) || $isChanged;
+            $isChanged = $replaceRules($child, $platform) || $isChanged;
         }
     }
     return $isChanged;
@@ -143,12 +150,16 @@ $feeds = $connection->fetchAll(
 );
 $mappingTable = $installer->getTable('feedmanager/attribute_mapping');
 foreach ($feeds as $feed) {
-    $feedReplacements = in_array($feed['platform'], $spacePlatforms, true) ? $spaceReplacements : $replacements;
-    foreach ($feedReplacements as $code => $value) {
+    if (isset($replacements['stock_status']) && in_array($feed['platform'], $spacePlatforms, true)) {
         $connection->update(
             $mappingTable,
-            ['source_type' => 'attribute', 'source_value' => $value],
-            ['feed_id = ?' => (int) $feed['feed_id'], 'source_type = ?' => 'rule', 'source_value = ?' => $code],
+            ['source_type' => 'attribute', 'source_value' => '_availability'],
+            [
+                'feed_id = ?' => (int) $feed['feed_id'],
+                'source_type = ?' => 'rule',
+                'source_value = ?' => 'stock_status',
+                "transformers IS NULL OR transformers IN ('', '[]')",
+            ],
         );
     }
     $data = [];
@@ -160,7 +171,7 @@ foreach ($feeds as $feed) {
             // No feed can be generated from this definition
             continue;
         }
-        if ((is_array($definition) || $definition instanceof \stdClass) && $replaceRules($definition, $feedReplacements)) {
+        if ((is_array($definition) || $definition instanceof \stdClass) && $replaceRules($definition, (string) $feed['platform'])) {
             $data[$column] = Mage::helper('core')->jsonEncode($definition);
         }
     }
@@ -169,8 +180,13 @@ foreach ($feeds as $feed) {
     }
 }
 
-if ($replacements !== []) {
-    $connection->delete($dynamicRuleTable, ['code IN (?)' => array_keys($replacements)]);
+foreach ($replacements as $code => $value) {
+    $connection->update(
+        $mappingTable,
+        ['source_type' => 'attribute', 'source_value' => $value],
+        ['source_type = ?' => 'rule', 'source_value = ?' => $code],
+    );
+    $connection->delete($dynamicRuleTable, ['code = ?' => $code]);
 }
 
 foreach ($savedRules as $rule) {
