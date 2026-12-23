@@ -520,6 +520,11 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
             }
         }
 
+        $operator = (string) $this->getOperator();
+        if ($operator !== '' && !$this->_isOfferedValue($options, $operator)) {
+            $options[] = ['value' => $operator, 'label' => $this->getOperatorName()];
+        }
+
         $elementId   = sprintf('%s__%s__operator', $this->getPrefix(), $this->getId());
         $elementName = sprintf('rule[%s][%s][operator]', $this->getPrefix(), $this->getId());
         $element     = $this->getForm()->addField($elementId, 'select', [
@@ -587,11 +592,104 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
                 break;
         }
 
+        $elementParams = match ($this->getValueElementType()) {
+            'select' => $this->_keepStoredValue($elementParams),
+            'multiselect' => $this->_keepStoredValues($elementParams),
+            default => $elementParams,
+        };
+
         return $this->getForm()->addField(
             $this->getPrefix() . '__' . $this->getId() . '__value',
             $this->getValueElementType(),
             $elementParams,
         )->setRenderer($this->getValueElementRenderer());
+    }
+
+    /**
+     * Add the stored value to a single select that does not offer it. Without a selected option, the browser submits
+     * the first one, and an unchanged save replaces the value. A single select submits one option, so a list becomes
+     * one option with the joined values.
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    protected function _keepStoredValue(array $params): array
+    {
+        $options = $params['values'] ?? [];
+        $value = $params['value'];
+        if (is_array($value)) {
+            $value = implode(',', $value);
+        }
+        if ($value === null || $value === false || $value === '' || $this->_isOfferedValue($options, $value)) {
+            return $params;
+        }
+
+        $items = $this->isArrayOperatorType() ? preg_split('#\s*[,;]\s*#', (string) $value, -1, PREG_SPLIT_NO_EMPTY) : [$value];
+        $label = implode(', ', array_map(fn(bool|float|int|string $item): string => $this->_getStoredValueLabel($options, $item), $items));
+
+        $params['value'] = $value;
+        $params['values'] = [...$options, ['value' => $value, 'label' => $label]];
+        $params['value_name'] = $label;
+        return $params;
+    }
+
+    /**
+     * Add each stored value that a multiple select does not offer, because the browser submits only offered values.
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    protected function _keepStoredValues(array $params): array
+    {
+        $options = $params['values'] ?? [];
+        $values = is_array($params['value']) ? $params['value'] : explode(',', (string) $params['value']);
+        $values = array_filter($values, fn(mixed $value): bool => (string) $value !== '');
+        $missing = array_filter($values, fn(int|string $value): bool => !$this->_isOfferedValue($options, $value));
+        if ($missing === []) {
+            return $params;
+        }
+
+        foreach ($missing as $value) {
+            $params['values'][] = ['value' => $value, 'label' => $this->_getStoredValueLabel($options, $value)];
+        }
+        $params['value_name'] = implode(', ', array_map(fn(int|string $value): string => $this->_getStoredValueLabel($options, $value), $values));
+        return $params;
+    }
+
+    /**
+     * @param list<ValueSelectOption> $options
+     */
+    protected function _isOfferedValue(array $options, bool|float|int|string $value): bool
+    {
+        return $this->_findOptionLabel($options, $value) !== null;
+    }
+
+    /**
+     * @param list<ValueSelectOption> $options
+     */
+    protected function _getStoredValueLabel(array $options, bool|float|int|string $value): string
+    {
+        return $this->_findOptionLabel($options, $value) ?? Mage::helper('rule')->__('%s (no longer available)', $value);
+    }
+
+    /**
+     * The comparison is loose, as in \Maho\Data\Form\Element\Select, which marks the selected option.
+     *
+     * @param list<ValueSelectOption> $options
+     */
+    protected function _findOptionLabel(array $options, bool|float|int|string $value): ?string
+    {
+        foreach ($options as $option) {
+            if (is_array($option['value'])) {
+                $label = $this->_findOptionLabel($option['value'], $value);
+                if ($label !== null) {
+                    return $label;
+                }
+            } elseif ($option['value'] == $value) {
+                return (string) $option['label'];
+            }
+        }
+        return null;
     }
 
     public function getValueElementHtml(): string
