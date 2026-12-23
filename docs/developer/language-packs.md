@@ -22,6 +22,17 @@ composer require mahocommerce/maho-language-xx_xx
 !!! note
     Remember to replace `xx_xx` with the code of the locale you're about to install.
 
+## Language packs for the development version
+
+A released language pack belongs to a released Maho version. If your project runs the `main` branch of Maho,
+install the development version of the pack. It has the translations of the new texts and email templates:
+
+```
+composer require mahocommerce/maho-language-xx_xx:dev-main
+```
+
+Do not use it with a released Maho version. Its email templates can need features that your version does not have.
+
 ## Contribute to a translation
 
 If your language pack has a mistake, or you want to rephrase one of the translations, head over to
