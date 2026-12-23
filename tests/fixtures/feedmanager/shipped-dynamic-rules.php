@@ -1,6 +1,8 @@
 <?php
 
 /**
+ * The dynamic rules that version 1.0.0 of Feed Manager installed.
+ *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Maho_FeedManager
@@ -21,7 +23,6 @@ $defaultRules = [
         'name' => 'Stock Status',
         'code' => 'stock_status',
         'description' => 'Returns "in_stock" or "out_of_stock" based on stock availability',
-        'is_system' => 1,
         'is_enabled' => 1,
         'sort_order' => 10,
         'cases' => Mage::helper('core')->jsonEncode([
@@ -63,7 +64,6 @@ $defaultRules = [
         'name' => 'Availability',
         'code' => 'availability',
         'description' => 'Returns "in stock" or "out of stock" (with spaces) for Google Shopping format',
-        'is_system' => 1,
         'is_enabled' => 1,
         'sort_order' => 20,
         'cases' => Mage::helper('core')->jsonEncode([
@@ -105,7 +105,6 @@ $defaultRules = [
         'name' => 'Identifier Exists',
         'code' => 'identifier_exists',
         'description' => 'Returns "yes" if product has GTIN or MPN, "no" otherwise',
-        'is_system' => 1,
         'is_enabled' => 1,
         'sort_order' => 30,
         'cases' => Mage::helper('core')->jsonEncode([
@@ -154,7 +153,6 @@ $defaultRules = [
         'name' => 'Sale Price',
         'code' => 'sale_price',
         'description' => 'Returns special_price if it exists and is less than regular price, otherwise empty',
-        'is_system' => 1,
         'is_enabled' => 1,
         'sort_order' => 40,
         'cases' => Mage::helper('core')->jsonEncode([

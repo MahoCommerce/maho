@@ -37,12 +37,16 @@ function shippedRuleOutput(string $code, array $productData): mixed
     return $rule->evaluate($product);
 }
 
-function runFeedManagerDataScript(string $file): void
+function runFeedManagerDataScript(string $script): void
 {
-    $script = Mage::getModuleDir('data', 'Maho_FeedManager') . '/feedmanager_setup/' . $file;
     (function () use ($script): void {
         include $script;
     })->call(Mage::getResourceModel('core/setup', 'feedmanager_setup'));
+}
+
+function upgradeShippedRules(): void
+{
+    runFeedManagerDataScript(Mage::getModuleDir('data', 'Maho_FeedManager') . '/feedmanager_setup/data-upgrade-1.0.0-1.0.1.php');
 }
 
 /** Insert the rules of an old release in place of the current ones, as rules that the merchant saved */
@@ -52,14 +56,14 @@ function insertShippedRules(): void
     $adapter = $resource->getConnection('core_write');
     $table = $resource->getTableName('feedmanager/dynamic_rule');
     $adapter->delete($table, ['code IN (?)' => SHIPPED_RULE_CODES]);
-    runFeedManagerDataScript('data-install-1.0.0.php');
+    runFeedManagerDataScript(dirname(__DIR__, 3) . '/fixtures/feedmanager/shipped-dynamic-rules.php');
     $adapter->update($table, ['created_at' => '2026-01-01 00:00:00'], ['code IN (?)' => SHIPPED_RULE_CODES]);
 }
 
 function insertUpgradedShippedRules(): void
 {
     insertShippedRules();
-    runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+    upgradeShippedRules();
 }
 
 function shippedRuleRow(string $code): array
@@ -642,15 +646,9 @@ describe('The upgrade of the shipped rules', function () {
     it('deletes the rules that nobody saved and no feed uses', function () {
         $this->adapter->update($this->table, ['updated_at' => '2026-01-01 00:00:00'], ['code IN (?)' => SHIPPED_RULE_CODES]);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(storedShippedRuleCodes())->toBe([]);
-    });
-
-    it('gives a rule that the merchant saved to the merchant', function () {
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
-
-        expect(array_map(fn(string $code): int => (int) shippedRuleRow($code)['is_system'], SHIPPED_RULE_CODES))->toBe([0, 0, 0, 0]);
     });
 
     it('keeps a rule that nobody saved when a feed uses it', function (array $feedData, array $kept) {
@@ -660,7 +658,7 @@ describe('The upgrade of the shipped rules', function () {
             'name' => 'Old feed', 'platform' => 'facebook', 'store_id' => 1, 'filename' => 'old-feed',
         ]);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(storedShippedRuleCodes())->toBe($kept);
     })->with([
@@ -696,7 +694,7 @@ describe('The upgrade of the shipped rules', function () {
             'source_value' => 'stock_status',
         ]);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(storedShippedRuleCodes())->toBe(['stock_status']);
     });
@@ -704,7 +702,7 @@ describe('The upgrade of the shipped rules', function () {
     it('converts the rules in the old form', function () {
         expect(shippedRuleConditions('stock_status'))->toBe([['is_in_stock', 'eq', '1']]);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(shippedRuleConditions('stock_status'))->toBe([['is_in_stock', '==', '1']])
             ->and(shippedRuleConditions('availability'))->toBe([['is_in_stock', '==', '1']])
@@ -719,7 +717,7 @@ describe('The upgrade of the shipped rules', function () {
     it('keeps a description that the merchant changed', function () {
         $this->adapter->update($this->table, ['description' => 'My sale price'], ['code = ?' => 'sale_price']);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(shippedRuleRow('sale_price')['description'])->toBe('My sale price')
             ->and(Mage::helper('core')->jsonDecode(shippedRuleRow('sale_price')['cases']))->toBe(NEW_SALE_PRICE_CASES);
@@ -730,9 +728,9 @@ describe('The upgrade of the shipped rules', function () {
         $cases[0]['conditions']['conditions'] = $change(...$cases[0]['conditions']['conditions']);
         storeShippedRuleCases('sale_price', $cases);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
         $row = shippedRuleRow('sale_price');
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         $summary = function (array $conditions) use (&$summary): array {
             return array_map(fn(array $condition): array => isset($condition['conditions'])
@@ -759,9 +757,9 @@ describe('The upgrade of the shipped rules', function () {
     ]);
 
     it('gives the same result when it runs twice', function () {
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
         $first = array_map(shippedRuleRow(...), SHIPPED_RULE_CODES);
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(array_map(shippedRuleRow(...), SHIPPED_RULE_CODES))->toBe($first);
     });
@@ -769,7 +767,7 @@ describe('The upgrade of the shipped rules', function () {
     it('converts a disabled rule and keeps its name and status', function () {
         $this->adapter->update($this->table, ['is_enabled' => 0, 'name' => 'My stock'], ['code = ?' => 'stock_status']);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         $row = shippedRuleRow('stock_status');
         expect($row['name'])->toBe('My stock')
@@ -781,9 +779,9 @@ describe('The upgrade of the shipped rules', function () {
         saveShippedRuleUnchanged($code);
         expect(shippedRuleConditions($code))->toBe($savedConditions);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
         $row = shippedRuleRow($code);
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(shippedRuleOutput($code, $match))->toBe($output)
             ->and(shippedRuleOutput($code, $noMatch))->toBe($default)
@@ -805,9 +803,9 @@ describe('The upgrade of the shipped rules', function () {
         $cases[$case] = $change + $cases[$case];
         storeShippedRuleCases($code, $cases);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
         $row = shippedRuleRow($code);
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(shippedRuleOutput($code, $match))->toBe($output)
             ->and(shippedRuleOutput($code, $noMatch))->toBe($default)
@@ -835,9 +833,9 @@ describe('The upgrade of the shipped rules', function () {
         storeShippedRuleCases($code, $cases);
         $before = shippedRuleRow($code);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
-        expect(array_diff_key(shippedRuleRow($code), ['is_system' => 0]))->toBe(array_diff_key($before, ['is_system' => 0]));
+        expect(shippedRuleRow($code))->toBe($before);
     })->with([
         'another condition value' => ['identifier_exists', function (array $cases): array {
             $cases[0]['conditions']['conditions'][0]['value'] = '123';
@@ -856,9 +854,9 @@ describe('The upgrade of the shipped rules', function () {
     it('replaces the old operators in a rule that the merchant saved with them', function (string $code, array $match, string $output, array $noMatch, string $default) {
         storeShippedRuleCases($code, saveShippedRuleWithOldOperators($code));
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
         $row = shippedRuleRow($code);
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(shippedRuleOutput($code, $match))->toBe($output)
             ->and(shippedRuleOutput($code, $noMatch))->toBe($default)
@@ -875,7 +873,7 @@ describe('The upgrade of the shipped rules', function () {
         $cases[0]['output_value'] = 'available';
         storeShippedRuleCases('stock_status', $cases);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(shippedRuleOutput('stock_status', ['is_salable' => true]))->toBe('available')
             ->and(shippedRuleOutput('stock_status', ['is_salable' => false]))->toBe('out_of_stock');
@@ -887,7 +885,7 @@ describe('The upgrade of the shipped rules', function () {
         storeShippedRuleCases('stock_status', $cases);
         $cases[0]['conditions']['conditions'][0]['conditions'][0]['operator'] = '==';
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(Mage::helper('core')->jsonDecode(shippedRuleRow('stock_status')['cases']))->toBe($cases)
             ->and(shippedRuleOutput('stock_status', ['is_salable' => true]))->toBe('in_stock')
@@ -898,7 +896,7 @@ describe('The upgrade of the shipped rules', function () {
         $this->adapter->insert($this->table, ['code' => 'my_rule', 'name' => 'My rule', 'cases' => shippedRuleRow('stock_status')['cases']]);
         $before = shippedRuleRow('my_rule');
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(shippedRuleRow('my_rule'))->toBe($before);
     });
@@ -913,7 +911,7 @@ describe('The upgrade of the shipped rules', function () {
         }
         unset($case);
 
-        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        upgradeShippedRules();
 
         expect(Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases']))->toBe($cases);
     })->with([

@@ -15,7 +15,7 @@ $installer->startSetup();
 $connection = $installer->getConnection();
 $dynamicRuleTable = $installer->getTable('feedmanager/dynamic_rule');
 
-// The rule engine does not know the operators of data-install-1.0.0.php, and no rule form offers them.
+// Version 1.0.0 installed four rules with operators that the rule engine does not know, and no rule form offers them.
 // So a stored one always comes from the installed rule, also in a rule that the merchant changed.
 // The engine cannot compare two attributes, so 'lt_attr' becomes the check for a value.
 $replaceOldOperators = static function (array $condition) use (&$replaceOldOperators): array {
@@ -175,8 +175,5 @@ foreach ($rules as $rule) {
     }
     $connection->update($dynamicRuleTable, $data, ['code = ?' => $rule['code']]);
 }
-
-// The rules that stay belong to the merchant
-$connection->update($dynamicRuleTable, ['is_system' => 0], ['is_system = ?' => 1]);
 
 $installer->endSetup();
