@@ -170,6 +170,7 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
 
         $data = [];
         $needsRefresh = false;
+        $lacksHost = false;
 
         if ($globalConfigCache !== false) {
             $data = $globalConfigCache;
@@ -185,12 +186,14 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
             if (!isset($data[$code])) {
                 $data[$code] = $store->getConfigCache();
                 $needsRefresh = true;
+                $lacksHost = $lacksHost || (!isset($_SERVER['HTTP_HOST']) && $store->hasResolvedBaseUrl());
             }
 
             $store->setConfigCache($data[$code]);
         }
 
-        if ($needsRefresh) {
+        // A command reads {{base_url}} as http://localhost/, so a web request must build the entry
+        if ($needsRefresh && !$lacksHost) {
             Mage::app()->saveCache($data, self::CONFIG_CACHE_ID, [
                 Mage_Core_Model_Store::CACHE_TAG,
                 Mage_Core_Model_Config::CACHE_TAG,

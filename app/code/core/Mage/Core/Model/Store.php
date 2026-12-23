@@ -162,7 +162,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     protected ?Mage_Core_Model_Session $_session = null;
 
-    private bool $keepBaseUrlPlaceholder = false;
+    private bool $hasResolvedBaseUrl = false;
 
     /**
      * Flag that shows that backend URLs are secure
@@ -299,16 +299,17 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     {
         $data = [];
 
-        // All hosts share these values, so {{base_url}} stays until setConfigCache()
-        $this->_configCache = [];
-        $this->keepBaseUrlPlaceholder = true;
         foreach ($this->_configCacheBaseNodes as $node) {
             $data[$node] = $this->getConfig($node);
         }
-        $this->keepBaseUrlPlaceholder = false;
-        $this->_configCache = [];
 
         return $data;
+    }
+
+    /** True when a value that this store view read holds the host of the request, from {{base_url}} */
+    public function hasResolvedBaseUrl(): bool
+    {
+        return $this->hasResolvedBaseUrl;
     }
 
     /**
@@ -318,12 +319,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     public function setConfigCache(array $data): static
     {
-        $this->_configCache = array_map(
-            fn(mixed $value): mixed => is_string($value) && str_contains($value, '{{base_url}}')
-                ? Mage::getConfig()->substDistroServerVars($value)
-                : $value,
-            $data,
-        );
+        $this->_configCache = $data;
         return $this;
     }
 
@@ -414,8 +410,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
             } elseif (str_contains($sValue, '{{secure_base_url}}')) {
                 $secureBaseUrl = $this->getConfig(self::XML_PATH_SECURE_BASE_URL);
                 $sValue = str_replace('{{secure_base_url}}', $secureBaseUrl, $sValue);
-            } elseif (!$this->keepBaseUrlPlaceholder && str_contains($sValue, '{{base_url}}')) {
+            } elseif (str_contains($sValue, '{{base_url}}')) {
                 $sValue = Mage::getConfig()->substDistroServerVars($sValue);
+                $this->hasResolvedBaseUrl = true;
             }
         }
 

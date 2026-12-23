@@ -128,14 +128,16 @@ describe('a setting that Maho keeps for all store views', function () {
         expect(Mage::getStoreConfig('general/locale/code', $this->storeId))->toBe($shipped);
     });
 
-    it('keeps the host of one request out of the cache for all requests', function () {
+    it('does not keep the host that a command has for {{base_url}}', function () {
+        $host = $_SERVER['HTTP_HOST'] ?? null;
+        unset($_SERVER['HTTP_HOST']);
         Mage::getService('core/config')->save('web/unsecure/base_url', '{{base_url}}', 'stores', $this->storeId);
-        $code = Mage::app()->getStore($this->storeId)->getCode();
         $cached = Mage::app()->loadCache(Mage_Core_Model_Resource_Store_Collection::CONFIG_CACHE_ID);
+        if ($host !== null) {
+            $_SERVER['HTTP_HOST'] = $host;
+        }
 
-        expect($cached[$code]['web/unsecure/base_url'])->toBe('{{base_url}}')
-            ->and(Mage::getStoreConfig('web/unsecure/base_url', $this->storeId))
-            ->toBe(Mage::getConfig()->substDistroServerVars('{{base_url}}'));
+        expect($cached)->toBeFalse();
     });
 
     it('applies when a module writes it and reloads the configuration', function () {
