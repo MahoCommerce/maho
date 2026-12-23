@@ -204,6 +204,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             'lifetime sales' => ['customersegmentation/segment_condition_customer_clv', 'lifetime_sales'],
             'average order amount' => ['customersegmentation/segment_condition_order_attributes', 'average_order_amount'],
             'total ordered amount' => ['customersegmentation/segment_condition_order_attributes', 'total_ordered_amount'],
+            'grand total' => ['customersegmentation/segment_condition_order_attributes', 'grand_total'],
         ])->with(['7, 150.50', '7; 150.50']);
 
         test('skips an item of a list that is not a number', function () {

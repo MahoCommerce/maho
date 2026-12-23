@@ -68,7 +68,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
         return match ($operator) {
             'LIKE', 'NOT LIKE' => '%' . (is_array($value) ? implode(',', $value) : (string) $value) . '%',
             // A number stays a number: SQLite does not find a total that is equal to the text '10.5'
-            'IN', 'NOT IN' => array_map(
+            'IN', 'NOT IN' => $this->getInputType() === 'numeric' ? $this->prepareNumericValue($value, $operator) : array_map(
                 fn(float|int|string $item): float|int|string => is_string($item) ? trim($item) : $item,
                 is_array($value) ? $value : explode(',', (string) $value),
             ),

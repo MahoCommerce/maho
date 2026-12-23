@@ -98,6 +98,12 @@ it('uses every item of a list, in every condition', function (string $operator) 
         ->and($cut)->toBe([]);
 })->with(['()', '!()']);
 
+it('keeps a semicolon in an item of a text list', function () {
+    $condition = Mage::getModel('customersegmentation/segment_condition_customer_attributes')->setAttribute('email');
+
+    expect($condition->prepareValueForSql('a;b, c', 'IN'))->toBe(['a;b', 'c']);
+});
+
 it('refuses an SQL operator that is not in the list', function (string $operator) {
     $condition = Mage::getModel('customersegmentation/segment_condition_order_items');
     $build = new ReflectionMethod($condition, 'buildSqlCondition');
