@@ -26,7 +26,8 @@ class Maho_PriceHistory_Model_Recorder
     protected ?array $computedFingerprints = null;
 
     /**
-     * The price indexer dispatches the event inside its transaction, so the history rolls back with the index.
+     * A partial reindex dispatches the event inside its transaction, so the history rolls back with the index. A full
+     * reindex commits the index first.
      */
     #[Maho\Config\Observer('catalog_product_index_price_update_after', id: 'pricehistory_record')]
     public function recordIndexUpdate(\Maho\Event\Observer $observer): void
@@ -276,7 +277,7 @@ class Maho_PriceHistory_Model_Recorder
     {
         $days = Mage::helper('pricehistory')->getRetentionDays();
         $cutoff = Mage::app()->getLocale()->formatDateForDb(sprintf('-%d days', $days));
-        return $this->getHistoryResource()->deleteEndedBefore($cutoff) + $this->getOptionResource()->deleteEnded();
+        return $this->getHistoryResource()->deleteEndedBefore($cutoff) + $this->getOptionResource()->deleteEndedBefore($cutoff);
     }
 
     protected function getHistoryResource(): Maho_PriceHistory_Model_Resource_History

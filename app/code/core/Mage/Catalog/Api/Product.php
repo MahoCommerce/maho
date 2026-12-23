@@ -629,7 +629,7 @@ class Product extends CrudResource
         if ($dto->price === null || $dto->price === 0.0) {
             $minPrice = $model->getMinimalPrice() ?: $model->getData('min_price');
             if (!$minPrice && in_array($dto->type, ['grouped', 'bundle'])) {
-                $minPrice = self::getGroupedMinPrice($model);
+                $minPrice = self::getLowestChildPrice($model);
             }
             if ($minPrice) {
                 $dto->price = (float) $minPrice;
@@ -641,13 +641,14 @@ class Product extends CrudResource
 
         $minimalPrice = $model->getMinimalPrice() ?: $model->getData('min_price');
         if (!$minimalPrice && in_array($dto->type, ['bundle', 'grouped'])) {
-            $minimalPrice = self::getGroupedMinPrice($model);
+            $minimalPrice = self::getLowestChildPrice($model);
         }
         if ($minimalPrice) {
             $dto->minimalPrice = (float) $minimalPrice;
         }
 
-        if ($dto->price !== null && $dto->finalPrice !== null && $dto->finalPrice < $dto->price) {
+        // The store crosses out no regular price for a bundle: its price leaves out the options
+        if ($dto->type !== \Mage_Catalog_Model_Product_Type::TYPE_BUNDLE && $dto->price !== null && $dto->finalPrice !== null && $dto->finalPrice < $dto->price) {
             $dto->referencePrice = $dto->price;
             $dto->discountPercent = (int) round(($dto->price - $dto->finalPrice) / $dto->price * 100);
         }
@@ -664,9 +665,12 @@ class Product extends CrudResource
         $dto->smallImageLabel = $dto->thumbnailLabel = $dto->imageLabel;
     }
 
-    private static function getGroupedMinPrice(object $product): ?float
+    private static function getLowestChildPrice(object $product): ?float
     {
         try {
+            if ($product->getTypeId() === \Mage_Catalog_Model_Product_Type::TYPE_BUNDLE) {
+                return \Mage::helper('bundle')->getPriceModel($product)->getCatalogMinimalPrice($product) ?: null;
+            }
             $typeInstance = $product->getTypeInstance(true);
             $associated = $typeInstance->getAssociatedProducts($product);
             $prices = [];

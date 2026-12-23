@@ -37,15 +37,18 @@ class Mage_Bundle_Block_Catalog_Product_Price extends Mage_Catalog_Block_Product
      * Null means that the store announces no reduction.
      *
      * @param float $minimalPrice the lowest configuration price of the page, without the FPT
-     * @param float $catalogMinimalPrice the same price with the tax mode of the catalog prices
      */
-    public function getCrossedOutMinimalPrice(float $minimalPrice, float $catalogMinimalPrice): ?float
+    public function getCrossedOutMinimalPrice(float $minimalPrice): ?float
     {
         $product = $this->getProduct();
         $crossedOutPrice = $product->getCrossedOutMinimalPrice();
         $comparedPrice = (float) $product->getData('price_reference')?->getComparedPrice();
+        if ($crossedOutPrice === null || $comparedPrice <= 0) {
+            return null;
+        }
+        $catalogMinimalPrice = Mage::helper('bundle')->getPriceModel($product)->getCatalogMinimalPrice($product);
         // The price index follows a dated price some hours later, so the history can belong to the previous price
-        if ($crossedOutPrice === null || $comparedPrice <= 0 || abs($comparedPrice - $catalogMinimalPrice) >= 0.015) {
+        if (abs($comparedPrice - $catalogMinimalPrice) >= 0.015) {
             return null;
         }
         // A dynamic bundle has no tax class, so the tax comes from the price that the page shows

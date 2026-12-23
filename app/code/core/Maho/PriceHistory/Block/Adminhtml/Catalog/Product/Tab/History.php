@@ -113,7 +113,10 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
     {
         $text = $this->getRuleText($reference);
         $store = Mage::app()->getWebsite((int) $reference->getWebsiteId())->getDefaultStore();
-        if ($store && !Mage::helper('pricehistory')->isOverrideEnabled($store)) {
+        $helper = Mage::helper('pricehistory');
+        if ($store && !$helper->isEnabled($store)) {
+            $text .= ' ' . $this->__('The store keeps its own crossed-out price, because the price history is off.');
+        } elseif ($store && !$helper->isOverrideEnabled($store)) {
             $text .= ' ' . $this->__('The store keeps its own crossed-out price, because the Crossed-Out Price setting is "Record and report only".');
         }
         return $text;

@@ -30,10 +30,7 @@ list($_minimalPriceInclTax, $_maximalPriceInclTax) = $_priceModel->getTotalPrice
 
 $_showIncludingTax = $_taxHelper->displayPriceIncludingTax() || $this->displayBothPrices();
 $_shownMinimalPrice = $_showIncludingTax ? $_minimalPriceInclTax : $_minimalPriceTax;
-$_crossedOutPrice = $this->getCrossedOutMinimalPrice(
-    (float) $_shownMinimalPrice,
-    (float) ($_taxHelper->priceIncludesTax() ? $_minimalPriceInclTax : $_minimalPriceTax),
-);
+$_crossedOutPrice = $this->getCrossedOutMinimalPrice((float) $_shownMinimalPrice);
 
 $_weeeTaxAmount = 0;
 ?>

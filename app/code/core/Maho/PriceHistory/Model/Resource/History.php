@@ -185,6 +185,18 @@ class Maho_PriceHistory_Model_Resource_History extends Mage_Core_Model_Resource_
     }
 
     /**
+     * The moment from which the cleanup keeps every row: $cutoff, or the start of the reference period of the current
+     * reduction when it is earlier. The reference table has the alias r.
+     */
+    public function getKeepFromExpression(string $cutoff): Maho\Db\Expr
+    {
+        return new Maho\Db\Expr($this->_getWriteAdapter()->quoteInto(
+            'CASE WHEN r.period_started_at IS NOT NULL AND r.period_started_at < ? THEN r.period_started_at ELSE ? END',
+            $cutoff,
+        ));
+    }
+
+    /**
      * Delete the rows that ended before $cutoff. Keep the row in effect at $cutoff, and every row that the reference
      * period of the current reduction needs.
      */
@@ -199,10 +211,7 @@ class Maho_PriceHistory_Model_Resource_History extends Mage_Core_Model_Resource_
         );
 
         $series = 'r.product_id = h.product_id AND r.website_id = h.website_id AND r.customer_group_id = h.customer_group_id';
-        $keepFrom = new Maho\Db\Expr($adapter->quoteInto(
-            'CASE WHEN r.period_started_at IS NOT NULL AND r.period_started_at < ? THEN r.period_started_at ELSE ? END',
-            $cutoff,
-        ));
+        $keepFrom = $this->getKeepFromExpression($cutoff);
 
         $deleted = 0;
         foreach (array_chunk(array_map(intval(...), $productIds), 500) as $chunk) {

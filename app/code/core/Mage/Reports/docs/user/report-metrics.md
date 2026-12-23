@@ -95,9 +95,10 @@ The stock data has no store view selector: the quantity and the sales count for 
 
 ## Price reductions
 
-The price reductions have no period: they show the reductions now. They are empty while the
-[price history](price-history.md) is off. A product has one row for each website and customer
-group, and each metric counts a product one time.
+The price reductions have no period: they show the reductions now. They are empty until
+you enable the [price history](price-history.md). After you turn it off, a product stays in the data
+until its price changes. A product has one row for each website and customer group, and each metric
+counts a product one time.
 
 | Metric | What it counts |
 |--------|----------------|

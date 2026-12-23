@@ -118,27 +118,20 @@ class Maho_PriceHistory_Model_Resource_Option extends Mage_Core_Model_Resource_D
     }
 
     /**
-     * Delete the rows that ended before the rows of the parent start.
+     * Delete the rows that ended before $cutoff, with the same limit as the rows of the parent.
      */
-    public function deleteEnded(): int
+    public function deleteEndedBefore(string $cutoff): int
     {
         $adapter = $this->_getWriteAdapter();
-        $starts = $adapter->select()
-            ->from($this->getTable('pricehistory/history'), [
-                'product_id',
-                'website_id',
-                'customer_group_id',
-                'started_at' => new Maho\Db\Expr('MIN(recorded_at)'),
-            ])
-            ->group(['product_id', 'website_id', 'customer_group_id']);
+        $keepFrom = Mage::getResourceSingleton('pricehistory/history')->getKeepFromExpression($cutoff);
         $select = $adapter->select()
             ->from(['o' => $this->getMainTable()], ['option_history_id', 'product_id', 'website_id', 'customer_group_id', 'attribute_id', 'value_index'])
-            ->join(
-                ['h' => $starts],
-                'h.product_id = o.product_id AND h.website_id = o.website_id AND h.customer_group_id = o.customer_group_id',
+            ->joinLeft(
+                ['r' => $this->getTable('pricehistory/reference')],
+                'r.product_id = o.product_id AND r.website_id = o.website_id AND r.customer_group_id = o.customer_group_id',
                 [],
             )
-            ->where('o.recorded_at <= h.started_at')
+            ->where("o.recorded_at <= {$keepFrom}")
             ->order(['o.recorded_at', 'o.option_history_id']);
 
         $kept = [];

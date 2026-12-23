@@ -69,6 +69,7 @@
 "The store always keeps at least two periods.","The store always keeps at least two periods."
 "The store has recorded no price of this product yet. Enable the price history in System > Configuration > Catalog > Catalog > Price History and Reduced Prices.","The store has recorded no price of this product yet. Enable the price history in System > Configuration > Catalog > Catalog > Price History and Reduced Prices."
 "The store keeps its own crossed-out price, because the Crossed-Out Price setting is ""Record and report only"".","The store keeps its own crossed-out price, because the Crossed-Out Price setting is ""Record and report only""."
+"The store keeps its own crossed-out price, because the price history is off.","The store keeps its own crossed-out price, because the price history is off."
 "The store records the price that shoppers see. When it announces a reduction, it crosses out the lowest price of the period before the reduction and computes the discount from that price.","The store records the price that shoppers see. When it announces a reduction, it crosses out the lowest price of the period before the reduction and computes the discount from that price."
 "Use the recorded part of the period","Use the recorded part of the period"
 "Website","Website"

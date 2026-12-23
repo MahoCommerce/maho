@@ -263,12 +263,13 @@ Product.Config = class {
     // undefined when the selection is not complete, null when the store announces no reduction for the variant
     getVariantOldPrice() {
         const elements = [...this.settings];
-        const last = elements.at(-1);
         if (!this.config.variantOldPrices || !elements.every((element) => element.value)) {
             return undefined;
         }
-        const option = last.options[last.selectedIndex]?.config;
-        const productId = (option?.allowedProducts ?? option?.products)?.[0];
+        // The swatches do not narrow allowedProducts, so find the variant that has every selected option
+        const productId = elements
+            .map((element) => element.options[element.selectedIndex]?.config?.products ?? [])
+            .reduce((ids, products) => ids.filter((id) => products.includes(id)))[0];
         const oldPrice = this.config.variantOldPrices[productId];
         return oldPrice === undefined || oldPrice === null ? oldPrice : parseFloat(oldPrice);
     }

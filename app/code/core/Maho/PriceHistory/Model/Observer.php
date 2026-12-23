@@ -164,7 +164,11 @@ class Maho_PriceHistory_Model_Observer
         // A row of the previous price says nothing about the current price
         $reference = $reference instanceof Maho_PriceHistory_Model_Reference && $product->isCrossedOutPriceCurrent() ? $reference : null;
         $referencePrice = $reference?->getReferencePrice();
-        $reducedPrice = $product->getTypeId() === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE ? $dto->minimalPrice : $dto->finalPrice;
+        $isBundle = $product->getTypeId() === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE;
+        $reducedPrice = $isBundle ? $dto->minimalPrice : $dto->finalPrice;
+        if ($isBundle && $reference && abs((float) $reference->getComparedPrice() - (float) $reducedPrice) >= 0.015) {
+            $reference = $referencePrice = null;
+        }
         $announced = $referencePrice !== null && $reducedPrice !== null && $reducedPrice < $referencePrice;
         $dto->referencePrice = $announced ? $referencePrice : null;
         $dto->discountPercent = $announced ? (int) round(($referencePrice - $reducedPrice) / $referencePrice * 100) : null;

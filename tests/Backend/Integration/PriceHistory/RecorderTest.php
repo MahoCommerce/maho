@@ -678,10 +678,8 @@ it('records an option price only when it changes, and deletes the rows that the 
         Mage::getSingleton('pricehistory/recorder')->record([$id]);
         expect($rows())->toHaveCount(3);
 
+        // The price of the parent never changes, and the old option price must go all the same
         priceHistoryAge($id, 900);
-        priceHistorySetPrices($setup['parent'], ['price' => 120.0]);
-        priceHistoryAge($id, 800);
-        priceHistorySetPrices($setup['parent'], ['price' => 130.0]);
         Mage::getSingleton('pricehistory/recorder')->cleanup();
         expect($rows())->toHaveCount(2)
             ->and(max(array_column($rows(), 'final_price')))->toBe(30.0);
@@ -723,6 +721,13 @@ it('crosses out the lowest configuration price of a bundle while its special pri
         $product = priceHistoryStorefrontProduct($id, 0);
         expect($product->getCrossedOutMinimalPrice())->toBe(50.0)
             ->and($product->getCrossedOutPrice())->toBeNull();
+
+        // A read of one product has no index price, so the API computes the lowest configuration price
+        $dto = \Mage\Catalog\Api\Product::fromModel($product);
+        Mage::getSingleton('pricehistory/observer')->addApiFields(new \Maho\Event\Observer(['event' => new \Maho\Event(['product' => $product, 'dto' => $dto, 'customer_group_id' => 0])]));
+        expect($dto->minimalPrice)->toBe(40.0)
+            ->and($dto->referencePrice)->toBe(50.0)
+            ->and($dto->discountPercent)->toBe(20);
 
         $originalStore = Mage::app()->getStore();
         Mage::app()->setCurrentStore(1);

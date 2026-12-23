@@ -55,9 +55,11 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_SpecialPrice extends Mag
             if ($lowest === null) {
                 continue;
             }
+            // For all store views, the field has the default currency, and the history has the currency of the website
+            $rate = $product->getStoreId() ? 1.0 : (Mage::helper('catalog')->getWebsitePriceRate($website->getDefaultStore()) ?: 1.0);
             $limits[] = $isShort && !$helper->useKnownHistory($websiteId)
                 ? ['limit' => 0.0, 'message' => $this->__('%s: the store announces no reduction yet, because the price history is shorter than %d days.', $website->getName(), $periodDays)]
-                : ['limit' => $lowest, 'message' => $this->__('%s: the store announces no reduction for this price, because the lowest price of the last %d days is %s. Enter a lower price.', $website->getName(), $periodDays, $website->getBaseCurrency()->formatTxt($lowest))];
+                : ['limit' => $lowest / $rate, 'message' => $this->__('%s: the store announces no reduction for this price, because the lowest price of the last %d days is %s. Enter a lower price.', $website->getName(), $periodDays, $website->getBaseCurrency()->formatTxt($lowest))];
         }
         return $limits;
     }
