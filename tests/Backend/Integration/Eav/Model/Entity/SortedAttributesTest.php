@@ -52,9 +52,13 @@ it('sorts by the position of the group, then by the position in the group', func
         'first' => ['group_sort' => '2', 'sort' => '9'],
         'same_as_second' => ['group_sort' => '2', 'sort' => '10'],
     ]);
+    $resource->addAttribute(new SortedAttributesProbe([
+        'attribute_code' => 'no_set_info',
+        'backend_type' => Mage_Eav_Model_Entity_Attribute_Abstract::TYPE_STATIC,
+    ]));
 
     expect(array_keys($resource->getSortedAttributes(SORTED_ATTRIBUTES_SET)))
-        ->toBe(['first', 'second', 'same_as_second', 'last']);
+        ->toBe(['no_set_info', 'first', 'second', 'same_as_second', 'last']);
 });
 
 it('reads each attribute the same number of times in a small and in a large set', function () {
