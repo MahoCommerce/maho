@@ -474,17 +474,15 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
 
         $options = $this->getAttributeSelectOptions();
         $attribute = (string) $this->getAttribute();
-        $attributeName = $this->getAttributeName();
         if ($attribute !== '' && !$this->_isOfferedValue($options, $attribute)) {
-            $attributeName = $this->_getStoredValueLabel($options, $attribute);
-            $options[] = ['value' => $attribute, 'label' => $attributeName];
+            $options[] = ['value' => $attribute, 'label' => $this->getAttributeName()];
         }
 
         $element = $this->getForm()->addField($this->getPrefix() . '__' . $this->getId() . '__attribute', 'select', [
             'name'       => 'rule[' . $this->getPrefix() . '][' . $this->getId() . '][attribute]',
             'values'     => $options,
             'value'      => $this->getAttribute(),
-            'value_name' => $attributeName,
+            'value_name' => $this->getAttributeName(),
         ]);
 
         $renderer = Mage::getBlockSingleton('rule/editable');

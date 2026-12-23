@@ -31,7 +31,7 @@ function ruleEditProduct(string $sku, array $data = []): Mage_Catalog_Model_Prod
 /**
  * @return array{attribute: Mage_Catalog_Model_Resource_Eav_Attribute, code: string, options: list<int>}
  */
-function ruleEditSelectAttribute(string $input = 'select'): array
+function ruleEditSelectAttribute(string $input = 'select', bool $usedForPromoRules = true): array
 {
     $code = 'pest_rule_' . substr(uniqid(), -8);
     $attribute = Mage::getModel('catalog/resource_eav_attribute');
@@ -44,7 +44,7 @@ function ruleEditSelectAttribute(string $input = 'select'): array
         'source_model' => 'eav/entity_attribute_source_table',
         'is_global' => Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
         'is_user_defined' => 1,
-        'is_used_for_promo_rules' => 1,
+        'is_used_for_promo_rules' => (int) $usedForPromoRules,
         'option' => [
             'value' => ['option_0' => ['Cotton'], 'option_1' => ['Linen'], 'option_2' => ['Wool']],
             'order' => ['option_0' => 0, 'option_1' => 1, 'option_2' => 2],
@@ -382,6 +382,21 @@ it('names the stored IDs when all selected options of a multiple select are dele
     $saved = ruleEditSaveRuleUnchanged(Mage::getModel('catalogrule/rule')->load($rule->getId()), ['conditions']);
 
     expect(ruleEditFirstCondition($saved))->toBe(['operator' => '()', 'value' => (string) $options[0]]);
+});
+
+it('shows and keeps an existing product attribute that is not used for promo rules', function () {
+    ['code' => $code, 'options' => $options] = ruleEditSelectAttribute(usedForPromoRules: false);
+    $rule = ruleEditCatalogPriceRule(['attribute' => $code, 'operator' => '==', 'value' => (string) $options[1]]);
+
+    ruleEditSetAction();
+    $condition = Mage::getModel('catalogrule/rule')->load($rule->getId())->getConditions()->getConditions()[0];
+    expect(array_key_exists($code, $condition->getAttributeOption()))->toBeFalse()
+        ->and($condition->getAttributeElement()->getHtml())->toEndWith('value="' . $code . '"/> ' . $code . '&nbsp;');
+
+    $saved = ruleEditSaveRuleUnchanged(Mage::getModel('catalogrule/rule')->load($rule->getId()), ['conditions']);
+
+    expect($saved->getConditions()->getConditions()[0]->getAttribute())->toBe($code)
+        ->and(ruleEditFirstCondition($saved))->toBe(['operator' => '==', 'value' => (string) $options[1]]);
 });
 
 it('keeps a deleted customer attribute and its list of values in a customer segment on an unchanged save', function (string $operator, array|string $posted) {
