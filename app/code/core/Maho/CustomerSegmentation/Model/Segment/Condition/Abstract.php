@@ -91,14 +91,21 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
 
         $value = $this->prepareValueForSql($value, $operator);
 
-        return match ($operator) {
-            'IN', 'NOT IN' => $adapter->quoteInto("{$field} {$operator} (?)", $value),
-            // The adapter ignores case on every engine: a plain LIKE does on MySQL and SQLite, but not on PostgreSQL.
-            'LIKE' => $adapter->prepareSqlCondition($field, ['like' => $value]),
-            'NOT LIKE' => $adapter->prepareSqlCondition($field, ['nlike' => $value]),
-            '=', '!=', '>=', '<=', '>', '<' => $adapter->quoteInto("{$field} {$operator} ?", $value),
+        // The adapter writes the operator, so $operator never becomes a part of the SQL
+        $key = match ($operator) {
+            '=' => 'eq',
+            '!=' => 'neq',
+            '>=' => 'gteq',
+            '<=' => 'lteq',
+            '>' => 'gt',
+            '<' => 'lt',
+            'LIKE' => 'like',
+            'NOT LIKE' => 'nlike',
+            'IN' => 'in',
+            'NOT IN' => 'nin',
             default => throw new UnexpectedValueException('Unknown SQL operator'),
         };
+        return $adapter->prepareSqlCondition($field, [$key => $value]);
     }
 
     protected function getCustomerTable(): string

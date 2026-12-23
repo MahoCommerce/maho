@@ -174,7 +174,8 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract
     // Normalize a value for SQL based on the operator (LIKE wildcards, IN arrays, ...)
     public function prepareValueForSql(array|bool|float|int|string|null $value, string $operator): array|bool|float|int|string|null;
 
-    // Build a quoted "field operator value" SQL fragment. It takes only the operators that getMappedSqlOperator() returns.
+    // Build a quoted "field operator value" SQL fragment with $adapter->prepareSqlCondition(). It takes only the
+    // operators that getMappedSqlOperator() returns.
     protected function buildSqlCondition(
         \Maho\Db\Adapter\AdapterInterface $adapter,
         string $field,
@@ -721,13 +722,12 @@ class My_Module_Model_Segment_Condition_Custom
         $resource = Mage::getSingleton('core/resource');
         $customTable = $resource->getTableName('my_custom_table');
 
-        return sprintf(
-            "e.entity_id IN (SELECT customer_id FROM %s WHERE %s %s %s)",
-            $adapter->quoteIdentifier($customTable),
-            $adapter->quoteIdentifier($attribute),
-            $operator,
-            $adapter->quote($value)
-        );
+        // Let buildSqlCondition() write the operator and quote the value. Never put them into the SQL yourself.
+        $select = $adapter->select()
+            ->from(['c' => $customTable], ['customer_id'])
+            ->where($this->buildSqlCondition($adapter, $adapter->quoteIdentifier("c.{$attribute}"), $operator, $value));
+
+        return "e.entity_id IN ({$select})";
     }
 }
 ```

@@ -82,3 +82,22 @@ it('refuses an SQL operator that is not in the list', function (string $operator
     expect(fn() => $build->invoke($condition, segmentConditionAdapter(), 'oi.name', $operator, 'NULL OR 1 = 1'))
         ->toThrow(UnexpectedValueException::class);
 })->with(['IS', 'IS NOT', "= 'a' OR 1 = 1 OR 'a' ="]);
+
+it('gives the adapter a key for each operator of the form, and no SQL', function (string $operator, string $key) {
+    $adapter = $this->createMock(Maho\Db\Adapter\AdapterInterface::class);
+    $adapter->expects($this->never())->method('quoteInto');
+    $adapter->expects($this->once())
+        ->method('prepareSqlCondition')
+        ->with('e.email', $this->callback(fn(array $condition): bool => array_keys($condition) === [$key]))
+        ->willReturn('sql');
+
+    $sql = Mage::getModel('customersegmentation/segment_condition_customer_attributes')
+        ->setAttribute('email')
+        ->setOperator($operator)
+        ->setValue('a')
+        ->getConditionsSql($adapter);
+    expect($sql)->toBe('sql');
+})->with([
+    ['==', 'eq'], ['!=', 'neq'], ['>=', 'gteq'], ['<=', 'lteq'], ['>', 'gt'],
+    ['<', 'lt'], ['{}', 'like'], ['!{}', 'nlike'], ['()', 'in'], ['!()', 'nin'],
+]);
