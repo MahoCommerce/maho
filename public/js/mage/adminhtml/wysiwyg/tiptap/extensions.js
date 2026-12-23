@@ -308,7 +308,7 @@ export const MahoWidgetBlock = Node.create({
                 label = node.attrs.directiveObj.params.path;
                 dblclick = () => editor.commands.insertMahoVariable(node);
             }
-            else if (node.attrs.directiveObj.type === 'customvar') {
+            else if (node.attrs.directiveObj.type?.toLowerCase() === 'customvar') {
                 icon = 'variable';
                 label = node.attrs.directiveObj.params.code;
                 dblclick = () => editor.commands.insertMahoVariable(node);
