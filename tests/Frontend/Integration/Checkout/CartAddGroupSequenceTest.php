@@ -50,5 +50,7 @@ it('adds only the selected parent items of an order to the cart, by item id', fu
             ->toMatch('/ORDER BY\W+(main_table\W+)?item_id\W+ASC/i');
     } finally {
         Mage::getSingleton('checkout/session')->getQuote()->delete();
+        // The session data stays for the next test file, and getCustomerId() reads this id first
+        Mage::getSingleton('customer/session')->unsetData('customer_id');
     }
 });
