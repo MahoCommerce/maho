@@ -142,7 +142,7 @@ A directive keeps its place:
 ## The variables of a template
 
 The editor toolbar and the **Blocks** pane offer **Insert Variable**, and a double-click on a variable in the
-content opens the same dialog with that variable selected. The email template form points the editor at the
+content opens the same dialog, with that variable selected when the list holds it. The email template form points the editor at the
 hidden fields `variables` and `template_variables` with `variable_groups_fields` in the editor config. The
 dialog reads those fields on every open, so the variables of the template loaded in **Load default template**
 (`orig_template_variables`) are available without restarting the editor, and the generic

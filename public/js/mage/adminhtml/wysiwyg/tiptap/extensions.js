@@ -318,9 +318,17 @@ export const MahoWidgetBlock = Node.create({
                 label = node.attrs.directiveObj.params.type;
                 dblclick = () => editor.commands.insertMahoWidget(node);
             }
+            else if (['htmlescape', 'store', 'layout'].includes(node.attrs.directiveObj.type)) {
+                icon = 'variable';
+                dblclick = () => editor.commands.insertMahoVariable(node);
+            }
             else if (node.attrs.directiveObj.type === 'block') {
                 icon = 'block';
                 label = node.attrs.directiveObj.params.block_id ?? node.attrs.directiveObj.params.id;
+                // A {{block type="..."}} is a template variable. A CMS block has an id.
+                if (label === undefined) {
+                    dblclick = () => editor.commands.insertMahoVariable(node);
+                }
                 // TODO: Add double-click to manage blocks
             }
 
@@ -389,6 +397,10 @@ export const MahoWidgetBlock = Node.create({
                     },
                     onOk: (dialog) => {
                         const directiveObj = parseDirective(dialog.returnValue);
+                        // Insert with no selected variable keeps the content
+                        if (!directiveObj.type) {
+                            return;
+                        }
                         editor.commands.insertContentAt({ from, to }, {
                             type,
                             attrs: { directiveObj },

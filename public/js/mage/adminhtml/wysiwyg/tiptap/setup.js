@@ -47,33 +47,10 @@ class tiptapWysiwygSetup {
         }
     }
 
-    /**
-     * The variable groups of the fields named in the config, read on every call so that a template
-     * loaded after the editor starts has its own variables. Null when the editor uses variable_window_url.
-     */
+    /** Null when the editor uses variable_window_url. Each call reads the fields again. */
     getVariableGroups() {
         const fields = this.config.variable_groups_fields;
-        if (!Array.isArray(fields) || fields.length === 0) {
-            return null;
-        }
-        const variables = [];
-        const addGroups = (value) => {
-            if (Array.isArray(value)) {
-                for (const group of value) {
-                    addGroups(group);
-                }
-            } else if (value && typeof value === 'object' && Array.isArray(value.value)) {
-                variables.push(value);
-            }
-        };
-        for (const id of fields) {
-            try {
-                addGroups(JSON.parse(document.getElementById(id)?.value ?? 'null'));
-            } catch (error) {
-                console.error(`Failed to parse ${id}:`, error);
-            }
-        }
-        return variables;
+        return fields?.length ? Variables.readFields(fields) : null;
     }
 
     bindEventListeners() {
