@@ -259,7 +259,7 @@ class Maho_FeedManager_Block_Adminhtml_Feed_Edit extends Mage_Adminhtml_Block_Wi
                                 (data.upload_status === 'failed' ? 'error-msg' : 'notice-msg');
                             entry.insertAdjacentHTML('beforeend',
                                 '<div class="' + uploadClass + ' fm-upload-status" style="margin-top:8px">' +
-                                (data.upload_message || data.upload_status) + '</div>');
+                                escapeHtml(data.upload_message || data.upload_status) + '</div>');
                         }
                     }
 
