@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 
 uses(Tests\MahoFrontendTestCase::class);
 
-it('adds the selected order items to the cart by item id', function (): void {
+it('adds only the selected parent items of an order to the cart, by item id', function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -45,7 +45,9 @@ it('adds the selected order items to the cart by item id', function (): void {
     try {
         new Mage_Checkout_CartController($request, new Mage_Core_Controller_Response_Http())->addgroupAction();
 
-        expect($spy->sql)->toMatch('/ORDER BY\W+(main_table\W+)?item_id\W+ASC/i');
+        // A child line has its own price, so it must never go to the cart without its parent
+        expect($spy->sql)->toMatch('/parent_item_id\W+IS NULL/i')
+            ->toMatch('/ORDER BY\W+(main_table\W+)?item_id\W+ASC/i');
     } finally {
         Mage::getSingleton('checkout/session')->getQuote()->delete();
     }
