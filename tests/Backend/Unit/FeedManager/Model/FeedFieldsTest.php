@@ -224,3 +224,21 @@ describe('The dynamic rules of a feed', function () {
         ]],
     ]);
 });
+
+describe('A boolean field of the JSON builder', function () {
+    it('reads the translated label of a Yes/No attribute', function () {
+        $translator = Mage::app()->getTranslator();
+        $original = (fn() => $this->_data)->call($translator);
+        (fn() => $this->_data = ['Mage_Eav::No' => 'Nein'] + $original)->call($translator);
+        $field = static fn(string $value): array => ['type' => 'boolean', 'source_type' => 'static', 'source_value' => $value];
+
+        try {
+            $data = Mage::getModel('feedmanager/mapper', fieldsFeed(['file_format' => 'json'], 'custom'))
+                ->mapProductToJsonStructure(Mage::getModel('catalog/product'), ['no' => $field('Nein'), 'yes' => $field('Ja')]);
+        } finally {
+            (fn() => $this->_data = $original)->call($translator);
+        }
+
+        expect($data)->toBe(['no' => false, 'yes' => true]);
+    });
+});
