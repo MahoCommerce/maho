@@ -193,7 +193,8 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
                 /** @var Mage_Sales_Model_Resource_Order_Item_Collection $collection */
                 $collection = Mage::getResourceModel('sales/order_item_collection');
 
-                $collection->addAttributeToFilter('order_id', $orderIds);
+                $collection->addAttributeToFilter('order_id', $orderIds)
+                    ->addOrder('item_id', Mage_Sales_Model_Resource_Order_Item_Collection::SORT_ORDER_ASC);
 
                 foreach ($collection->getItems() as $item) {
                     $items[$item->getOrderId()][] = $itemsFilter->out($item->toArray());

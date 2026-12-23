@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use Tests\Helpers\TwofaCode;
+
 uses(Tests\MahoBackendTestCase::class);
 
 function makeTwofaAdminUser(bool $enabled = false): Mage_Admin_Model_User
@@ -26,7 +28,7 @@ function makeTwofaAdminUser(bool $enabled = false): Mage_Admin_Model_User
 
 function currentTotpCode(Mage_Admin_Model_User $user): string
 {
-    return \OTPHP\TOTP::createFromSecret($user->getTwofaSecret(), new \Maho\UtcClock())->now();
+    return TwofaCode::current($user->getTwofaSecret());
 }
 
 it('refuses to turn 2FA on without a verification code', function () {

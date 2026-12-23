@@ -115,11 +115,11 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
     public function addFilterByCustomerId(int $customerId): static
     {
         $this->getSelect()->joinInner(
-            ['order' => $this->getTable('sales/order')],
-            'main_table.order_id = order.entity_id',
+            ['sales_order' => $this->getTable('sales/order')],
+            'main_table.order_id = sales_order.entity_id',
             [],
         )
-            ->where('order.customer_id = ?', $customerId);
+            ->where('sales_order.customer_id = ?', $customerId);
 
         return $this;
     }

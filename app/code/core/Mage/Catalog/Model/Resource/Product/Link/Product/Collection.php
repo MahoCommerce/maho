@@ -221,11 +221,11 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
     {
         $this->getSelect()
             ->joinLeft(
-                ['set' => $this->getTable('eav/attribute_set')],
-                'e.attribute_set_id = set.attribute_set_id',
+                ['attribute_set' => $this->getTable('eav/attribute_set')],
+                'e.attribute_set_id = attribute_set.attribute_set_id',
                 ['attribute_set_name'],
             )
-            ->order('set.attribute_set_name ' . $dir);
+            ->order('attribute_set.attribute_set_name ' . $dir);
         return $this;
     }
 
