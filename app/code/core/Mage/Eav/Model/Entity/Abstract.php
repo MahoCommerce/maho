@@ -455,7 +455,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         Mage::getSingleton('eav/entity_attribute_set')
             ->addSetInfo($this->getEntityType(), $attributes, $setId);
 
-        // Read each position once: the sort compares an attribute many times, and this runs for each product of a page
+        // Calculate each position once, before the sort: a sort compares the same attribute many times
         $positions = [];
         foreach ($attributes as $code => $attribute) {
             if (!$attribute->isInSet($setId)) {
