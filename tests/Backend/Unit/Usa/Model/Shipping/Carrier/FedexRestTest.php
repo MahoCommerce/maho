@@ -49,7 +49,7 @@ final class FedexRestProbe extends Mage_Usa_Model_Shipping_Carrier_Fedex
     public function parseTrackingResponse(string $trackingValue, array $response): Mage_Shipping_Model_Tracking_Result
     {
         $this->_parseTrackingResponse($trackingValue, $response);
-        return $this->_result;
+        return $this->_trackingResult;
     }
 
     public function useRateResult(): void

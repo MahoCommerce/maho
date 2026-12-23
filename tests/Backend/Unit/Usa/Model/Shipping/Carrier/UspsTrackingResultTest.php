@@ -11,11 +11,11 @@ uses(Tests\MahoBackendTestCase::class);
 
 it('returns a tracking result after the same USPS carrier object collected rates', function (array $response): void {
     $carrier = new class extends Mage_Usa_Model_Shipping_Carrier_Usps {
-        public function trackAfterRates(array $response): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
+        public function trackAfterRates(array $response): ?Mage_Shipping_Model_Tracking_Result
         {
             $this->_result = Mage::getModel('shipping/rate_result');
             $this->_parseRestTrackingResponse('SYNTHETIC', $response);
-            return $this->_result;
+            return $this->_trackingResult;
         }
     };
 

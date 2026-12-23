@@ -76,12 +76,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * Rate result data
      */
     #[\Override]
-    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
-
-    /**
-     * Tracking result data
-     */
-    protected ?Mage_Shipping_Model_Tracking_Result $_trackingResult = null;
+    protected ?Mage_Shipping_Model_Rate_Result $_result = null;
 
     /** @var array<string, string> */
     protected array $_defaultUrls = [

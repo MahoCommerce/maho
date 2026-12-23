@@ -75,7 +75,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * Rate result data
      */
     #[\Override]
-    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
+    protected ?Mage_Shipping_Model_Rate_Result $_result = null;
 
     /**
      * REST API client
@@ -1027,7 +1027,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * @param array<string>|string|null $trackingData
      */
-    public function getTracking(array|string|null $trackingData): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
+    public function getTracking(array|string|null $trackingData): ?Mage_Shipping_Model_Tracking_Result
     {
         $this->setTrackingRequest();
 
@@ -1037,7 +1037,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
         $this->_getRestTracking($trackingData);
 
-        return $this->_result;
+        return $this->_trackingResult;
     }
 
     protected function setTrackingRequest(): void
@@ -1074,8 +1074,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      */
     protected function _parseRestTrackingResponse(string $trackingValue, array $response): void
     {
-        if (!$this->_result instanceof Mage_Shipping_Model_Tracking_Result) {
-            $this->_result = Mage::getModel('shipping/tracking_result');
+        if (!$this->_trackingResult) {
+            $this->_trackingResult = Mage::getModel('shipping/tracking_result');
         }
 
         if (!empty($response['trackingEvents'])) {
@@ -1120,14 +1120,14 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
             $tracking->setProgressdetail($progressDetail);
 
-            $this->_result->append($tracking);
+            $this->_trackingResult->append($tracking);
         } else {
             $error = Mage::getModel('shipping/tracking_result_error');
             $error->setCarrier('usps');
             $error->setCarrierTitle($this->getConfigData('title'));
             $error->setTracking($trackingValue);
             $error->setErrorMessage(Mage::helper('usa')->__('Unable to retrieve tracking'));
-            $this->_result->append($error);
+            $this->_trackingResult->append($error);
         }
     }
 
@@ -1162,8 +1162,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     public function getResponse(): string
     {
         $statuses = '';
-        if ($this->_result instanceof Mage_Shipping_Model_Tracking_Result) {
-            if ($trackingData = $this->_result->getAllTrackings()) {
+        if ($this->_trackingResult) {
+            if ($trackingData = $this->_trackingResult->getAllTrackings()) {
                 foreach ($trackingData as $tracking) {
                     if ($data = $tracking->getAllData()) {
                         if (!empty($data['track_summary'])) {
