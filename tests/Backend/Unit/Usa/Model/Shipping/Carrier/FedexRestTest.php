@@ -52,6 +52,11 @@ final class FedexRestProbe extends Mage_Usa_Model_Shipping_Carrier_Fedex
         return $this->_result;
     }
 
+    public function useRateResult(): void
+    {
+        $this->_result = Mage::getModel('shipping/rate_result');
+    }
+
     public function formShipmentRequest(\Maho\DataObject $request): array
     {
         return $this->_formShipmentRequest($request);
@@ -486,6 +491,16 @@ describe('FedEx REST tracking response parsing', function () {
         expect($progress[0]['deliverylocation'])->toBe('Norton, VA, US');
         expect($progress[1]['activity'])->toBe('On FedEx vehicle for delivery');
         expect($progress[1]['deliverylocation'])->toBe('KINGSPORT, TN, US');
+    });
+
+    it('returns a tracking result after the same carrier object collected rates', function () {
+        $probe = fedexProbe();
+        $probe->useRateResult();
+
+        $result = $probe->parseTrackingResponse('122816215025810', fedexTrackFixture());
+
+        expect($result)->toBeInstanceOf(Mage_Shipping_Model_Tracking_Result::class)
+            ->and($result->getAllTrackings())->toHaveCount(1);
     });
 
     it('appends a tracking error when FedEx reports one for the number', function () {

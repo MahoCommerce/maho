@@ -369,6 +369,10 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
      */
     protected function _removeErrorsIfRateExist(): ?Mage_Shipping_Model_Rate_Result
     {
+        if (!$this->_result instanceof Mage_Shipping_Model_Rate_Result) {
+            return null;
+        }
+
         $rateResultExist = false;
         $rates           = [];
         foreach ($this->_result->getAllRates() as $rate) {
@@ -738,7 +742,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
             }
         }
 
-        if (!$this->_result) {
+        if (!$this->_result instanceof Mage_Shipping_Model_Tracking_Result) {
             $this->_result = Mage::getModel('shipping/tracking_result');
         }
 

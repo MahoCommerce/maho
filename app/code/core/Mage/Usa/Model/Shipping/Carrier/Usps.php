@@ -1074,7 +1074,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      */
     protected function _parseRestTrackingResponse(string $trackingValue, array $response): void
     {
-        if (!$this->_result) {
+        if (!$this->_result instanceof Mage_Shipping_Model_Tracking_Result) {
             $this->_result = Mage::getModel('shipping/tracking_result');
         }
 
