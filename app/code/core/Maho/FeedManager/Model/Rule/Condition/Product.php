@@ -47,29 +47,12 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Catalog_Model_R
     {
         $attrCode = $this->getAttribute();
 
-        if ($attrCode === 'category_ids') {
-            return $this->validateAttribute($object->getCategoryIds());
-        }
-
-        if ($attrCode === 'attribute_set_id') {
-            return $this->validateAttribute($object->getData($attrCode));
-        }
-
-        if ($attrCode === 'type_id') {
-            return $this->validateAttribute($object->getData($attrCode));
-        }
-
         // Handle stock attributes specially
         if ($attrCode === 'is_in_stock' || $attrCode === 'qty') {
             return $this->_validateStockAttribute($object);
         }
 
-        $oldAttrValue = $object->hasData($attrCode) ? $object->getData($attrCode) : null;
-        $object->setData($attrCode, $this->_getAttributeValue($object));
-        $result = $this->_validateProduct($object);
-        $this->_restoreOldAttrValue($object, $oldAttrValue);
-
-        return (bool) $result;
+        return parent::validate($object);
     }
 
     /**
