@@ -402,32 +402,18 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
             return '...';
         }
 
-        $options = $this->getValueSelectOptions();
+        $options = $this->getValueSelectOptions() ?? [];
+        if (!is_array($value)) {
+            return $this->_findOptionLabel($options, $value) ?? (string) $value;
+        }
+
         $valueArr = [];
-        if (!empty($options)) {
-            foreach ($options as $o) {
-                if (is_array($value)) {
-                    if (in_array($o['value'], $value)) {
-                        $valueArr[] = $o['label'];
-                    }
-                } else {
-                    if (is_array($o['value'])) {
-                        foreach ($o['value'] as $v) {
-                            if ($v['value'] == $value) {
-                                return $v['label'];
-                            }
-                        }
-                    }
-                    if ($o['value'] == $value) {
-                        return $o['label'];
-                    }
-                }
+        foreach ($options as $o) {
+            if (in_array($o['value'], $value)) {
+                $valueArr[] = $o['label'];
             }
         }
-        if (!empty($valueArr)) {
-            $value = implode(', ', $valueArr);
-        }
-        return (string) $value;
+        return implode(', ', $valueArr ?: $value);
     }
 
     /**

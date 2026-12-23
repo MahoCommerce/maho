@@ -366,6 +366,19 @@ it('labels a stored list and shows that a deleted option is no longer available'
         ->and($condition->getValueElement()->getValueName())->toBe($options[0] . ' (no longer available), Linen');
 });
 
+it('names the stored IDs when all selected options of a multiple select are deleted', function () {
+    ['code' => $code, 'options' => $options] = ruleEditSelectAttribute('multiselect');
+    $rule = ruleEditCatalogPriceRule(['attribute' => $code, 'operator' => '()', 'value' => [(string) $options[0]]]);
+    ruleEditDeleteOption($code, $options[0]);
+    $condition = Mage::getModel('catalogrule/rule')->load($rule->getId())->getConditions()->getConditions()[0];
+
+    expect($condition->asString())->toEndWith('is one of ' . $options[0]);
+
+    $saved = ruleEditSaveRuleUnchanged(Mage::getModel('catalogrule/rule')->load($rule->getId()), ['conditions']);
+
+    expect(ruleEditFirstCondition($saved))->toBe(['operator' => '()', 'value' => (string) $options[0]]);
+});
+
 it('renders the same fields as before for a new condition and for an offered operator and value', function (array $condition, array $selected) {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $condition = array_map(fn(string $value): string => $value === 'linen' ? (string) $options[1] : $value, $condition);
