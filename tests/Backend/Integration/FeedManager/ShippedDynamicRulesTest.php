@@ -15,20 +15,12 @@ const OLD_SALE_PRICE_DESCRIPTION = 'Returns special_price if it exists and is le
 const NEW_SALE_PRICE_DESCRIPTION = 'Returns the current price when it is lower than the regular price, otherwise empty';
 const NEW_SALE_PRICE_CASES = [
     [
-        'conditions' => null,
         'output_type' => 'attribute',
-        'output_value' => null,
+        'output_value' => '',
         'output_attribute' => '_sale_price',
         'combined_position' => 'prefix',
-        'is_default' => false,
-    ],
-    [
-        'conditions' => null,
-        'output_type' => 'static',
-        'output_value' => '',
-        'output_attribute' => null,
-        'combined_position' => 'prefix',
         'is_default' => true,
+        'conditions' => null,
     ],
 ];
 const SHIPPED_RULE_CODES = ['stock_status', 'availability', 'identifier_exists', 'sale_price'];
@@ -525,46 +517,26 @@ describe('A Quantity condition of a dynamic rule', function () {
 
 describe('The rule form', function () {
     it('shows a shipped rule, and an unchanged save keeps its conditions', function (string $code) {
-        $controller = new Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController(
-            Mage::app()->getRequest(),
-            Mage::app()->getResponse(),
-        );
-        Mage::app()->getFrontController()->setAction($controller);
-        Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
-        $rule = Mage::getModel('feedmanager/dynamicRule')->loadByCode($code);
-        Mage::register('current_dynamic_rule', $rule);
-        $html = Mage::app()->getLayout()
-            ->createBlock('feedmanager/adminhtml_dynamicrule_edit_tab_cases')
-            ->renderConditionsHtml(0, $rule->getCases()[0]['conditions']);
+        $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
+        $adapter->beginTransaction();
+        try {
+            $before = Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases'])[0]['conditions'];
+            submitShippedRuleForm($code);
+            $saved = Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases'])[0]['conditions'];
 
-        $posted = [];
-        $document = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR);
-        foreach ($document->querySelectorAll('input[name], select[name]') as $field) {
-            if (!preg_match('/^rule\[case_0_conditions\]\[([\d-]+)\]\[(\w+)\]$/', $field->getAttribute('name'), $match)
-                || $match[2] === 'new_child'
-            ) {
-                continue;
+            $pairs = fn(array $conditions): array => array_map(
+                fn(array $condition): array => [$condition['attribute'], $condition['operator']],
+                $conditions['conditions'],
+            );
+            expect($pairs($saved))->toBe($pairs($before))
+                ->and($saved['aggregator'])->toBe($before['aggregator']);
+            foreach ($before['conditions'] as $i => $condition) {
+                if ($condition['operator'] === '==') {
+                    expect((string) $saved['conditions'][$i]['value'])->toBe($condition['value']);
+                }
             }
-            $selected = $field->localName === 'select'
-                ? ($field->querySelector('option[selected]') ?? $field->querySelector('option'))
-                : $field;
-            $posted[$match[1]][$match[2]] = $selected?->getAttribute('value');
-        }
-
-        $saved = new ReflectionMethod($controller, '_buildConditionsArray')
-            ->invoke($controller, $posted, 'case_0_conditions');
-
-        $pairs = fn(array $conditions): array => array_map(
-            fn(array $condition): array => [$condition['attribute'], $condition['operator']],
-            $conditions['conditions'],
-        );
-        $before = $rule->getCases()[0]['conditions'];
-        expect($pairs($saved))->toBe($pairs($before))
-            ->and($saved['aggregator'])->toBe($before['aggregator']);
-        foreach ($before['conditions'] as $i => $condition) {
-            if ($condition['operator'] === '==') {
-                expect((string) $saved['conditions'][$i]['value'])->toBe($condition['value']);
-            }
+        } finally {
+            $adapter->rollBack();
         }
     })->with(['stock_status', 'availability', 'identifier_exists']);
 
@@ -699,6 +671,28 @@ describe('The upgrade of the shipped rules', function () {
         ],
     ]);
 
+    it('repairs the conditions of a saved rule and keeps the output that the merchant changed', function (string $code, int $case, array $change, array $match, string $output, array $noMatch, string $default) {
+        saveShippedRuleUnchanged($code);
+        $cases = Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases']);
+        $cases[$case] = $change + $cases[$case];
+        storeShippedRuleCases($code, $cases);
+
+        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+        $row = shippedRuleRow($code);
+        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+
+        expect(shippedRuleOutput($code, $match))->toBe($output)
+            ->and(shippedRuleOutput($code, $noMatch))->toBe($default)
+            ->and(shippedRuleRow($code))->toBe($row);
+    })->with([
+        'identifier exists' => ['identifier_exists', 0, ['output_value' => 'true'], ['mpn' => 'AB-1'], 'true', ['gtin' => null, 'mpn' => null], 'no'],
+        'sale price' => ['sale_price', 1, ['output_value' => '0'], ['price' => '10', 'special_price' => '9'], '9.00', ['price' => '10', 'special_price' => null], '0'],
+        'combined sale price' => [
+            'sale_price', 0, ['output_type' => 'combined', 'output_value' => ' USD', 'combined_position' => 'suffix'],
+            ['price' => '10', 'special_price' => '9'], '9 USD', ['price' => '10', 'special_price' => null], '',
+        ],
+    ]);
+
     it('leaves a rule alone that the merchant saved with a change', function (string $code, Closure $change) {
         saveShippedRuleUnchanged($code);
         $cases = $change(Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases']));
@@ -709,10 +703,6 @@ describe('The upgrade of the shipped rules', function () {
 
         expect(shippedRuleRow($code))->toBe($before);
     })->with([
-        'another output' => ['identifier_exists', function (array $cases): array {
-            $cases[0]['output_value'] = 'true';
-            return $cases;
-        }],
         'another condition value' => ['identifier_exists', function (array $cases): array {
             $cases[0]['conditions']['conditions'][0]['value'] = '123';
             return $cases;
@@ -723,10 +713,6 @@ describe('The upgrade of the shipped rules', function () {
         }],
         'one condition changed' => ['sale_price', function (array $cases): array {
             $cases[0]['conditions']['conditions'][1]['operator'] = '>';
-            return $cases;
-        }],
-        'another default output' => ['sale_price', function (array $cases): array {
-            $cases[1]['output_value'] = '0';
             return $cases;
         }],
     ]);

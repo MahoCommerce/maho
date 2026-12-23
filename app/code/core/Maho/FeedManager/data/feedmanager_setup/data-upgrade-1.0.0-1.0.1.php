@@ -65,48 +65,34 @@ $savedCase = static fn(?array $conditions, string $type, string $value, string $
     'conditions' => $conditions,
 ];
 
-// An unchanged save in the rule form stored '==' in place of the old operators, in exactly the layout of $savedCase.
+// A save in the rule form stored '==' in place of the old operators, in exactly the layout of $formConditions.
 // Stock Status and Availability are correct after such a save.
-$salePriceCases = [
-    $installedCase(null, 'attribute', null, '_sale_price'),
-    $installedCase(null, 'static', '', null),
-];
-$replacements = [
-    'identifier_exists' => [[
-        [
-            $savedCase($buildConditions('any', ['gtin', '==', ''], ['mpn', '==', '']), 'static', 'yes', ''),
-            $savedCase(null, 'static', 'no', ''),
-        ],
-        [
-            $savedCase($buildConditions('any', ['gtin', 'is_not_empty', ''], ['mpn', 'is_not_empty', '']), 'static', 'yes', ''),
-            $savedCase(null, 'static', 'no', ''),
-        ],
-    ]],
+$formConditions = [
+    'identifier_exists' => [
+        $buildConditions('any', ['gtin', '==', ''], ['mpn', '==', '']),
+        $buildConditions('any', ['gtin', 'is_not_empty', ''], ['mpn', 'is_not_empty', '']),
+    ],
     'sale_price' => [
-        [
-            [
-                $installedCase(
-                    $buildConditions('all', ['special_price', 'notnull', ''], ['special_price', 'lt_attr', 'price']),
-                    'attribute',
-                    null,
-                    'special_price',
-                ),
-                $installedCase(null, 'static', '', null),
-            ],
-            $salePriceCases,
-        ],
-        [
-            [
-                $savedCase(
-                    $buildConditions('all', ['special_price', '==', 0], ['special_price', '==', 0]),
-                    'attribute',
-                    '',
-                    'special_price',
-                ),
-                $savedCase(null, 'static', '', ''),
-            ],
-            $salePriceCases,
-        ],
+        $buildConditions('all', ['special_price', '==', 0], ['special_price', '==', 0]),
+        $buildConditions('all', ['special_price', 'is_not_empty', '']),
+    ],
+];
+
+// The only case is the Fallback row of the form, so that the merchant can add cases before it
+$salePriceCases = [$savedCase(null, 'attribute', '', '_sale_price')];
+$unchangedSalePriceCases = [
+    [
+        $installedCase(
+            $buildConditions('all', ['special_price', 'notnull', ''], ['special_price', 'lt_attr', 'price']),
+            'attribute',
+            null,
+            'special_price',
+        ),
+        $installedCase(null, 'static', '', null),
+    ],
+    [
+        $savedCase($formConditions['sale_price'][0], 'attribute', '', 'special_price'),
+        $savedCase(null, 'static', '', ''),
     ],
 ];
 
@@ -122,13 +108,25 @@ foreach ($rules as $rule) {
         continue;
     }
 
-    $replacement = array_find($replacements[$rule['code']] ?? [], static fn(array $pair): bool => $pair[0] === $stored);
-    $cases = $replacement[1] ?? array_map(static function (mixed $case) use ($replaceOldOperators): mixed {
-        if (is_array($case) && is_array($case['conditions'] ?? null)) {
+    [$formCondition, $repairedCondition] = $formConditions[$rule['code']] ?? [null, null];
+    $repairCase = static function (mixed $case) use ($replaceOldOperators, $formCondition, $repairedCondition): mixed {
+        if (!is_array($case) || !is_array($case['conditions'] ?? null)) {
+            return $case;
+        }
+        if ($case['conditions'] !== $formCondition) {
             $case['conditions'] = $replaceOldOperators($case['conditions']);
+            return $case;
+        }
+        $case['conditions'] = $repairedCondition;
+        // A combined output keeps the attribute, because an empty sale price leaves only the text of the merchant
+        if ($case['output_type'] === 'attribute' && $case['output_attribute'] === 'special_price') {
+            $case['output_attribute'] = '_sale_price';
         }
         return $case;
-    }, $stored);
+    };
+    $cases = $rule['code'] === 'sale_price' && in_array($stored, $unchangedSalePriceCases, true)
+        ? $salePriceCases
+        : array_map($repairCase, $stored);
     if ($cases === $stored) {
         continue;
     }
