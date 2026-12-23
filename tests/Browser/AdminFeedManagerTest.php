@@ -23,7 +23,7 @@ afterEach(function (): void {
 });
 
 it('starts the numbers of the rule cases at 1', function (): void {
-    $page = adminLoginAndVisit(FEED_ADMIN_USER, FEED_ADMIN_PASSWORD, '/admin/feedmanager_dynamicrule/new', '#add-case-btn:visible');
+    $page = adminLoginAndVisit(FEED_ADMIN_USER, FEED_ADMIN_PASSWORD, '/admin/feedmanager_dynamicrule/new?active_tab=cases', '#add-case-btn:visible');
 
     $page->click('#add-case-btn');
 

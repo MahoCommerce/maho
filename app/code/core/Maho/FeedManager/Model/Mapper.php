@@ -1835,8 +1835,9 @@ class Maho_FeedManager_Model_Mapper
                     $isMeasure = $this->_getUnitSpec($fieldConfig)[0] !== '';
                     $result[$key] = is_numeric($value) || !$isMeasure ? (float) $value : $value;
                 } elseif ($type === 'boolean') {
-                    // The text "false" or "no" is not true
-                    $result[$key] = filter_var($value, FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE) ?? (bool) $value;
+                    // A Yes/No attribute gives its translated label
+                    $result[$key] = $value !== Mage::helper('eav')->__('No')
+                        && (filter_var($value, FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE) ?? (bool) $value);
                 } else {
                     $result[$key] = (string) $value;
                 }
