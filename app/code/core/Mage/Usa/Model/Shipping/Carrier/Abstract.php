@@ -37,6 +37,11 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
     protected static array $_quotesCache = [];
 
     /**
+     * Tracking result data
+     */
+    protected ?Mage_Shipping_Model_Tracking_Result $_trackingResult = null;
+
+    /**
      * Flag for check carriers for activity
      */
     protected string $_activeFlag = 'active';
