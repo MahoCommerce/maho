@@ -282,6 +282,8 @@ class EmailTemplateEditForm {
                 const value = JSON.parse(field?.value ?? null);
                 if (Array.isArray(value)) {
                     variables.push(...value);
+                } else if (value && typeof value === 'object' && Array.isArray(value.value)) {
+                    variables.push(value);
                 }
             } catch (error) {
                 console.error(`Failed to parse ${fieldId}:`, error);

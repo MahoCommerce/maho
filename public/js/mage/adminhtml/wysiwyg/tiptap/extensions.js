@@ -383,8 +383,7 @@ export const MahoWidgetBlock = Node.create({
             insertMahoVariable: (node) => ({ editor, state }) => {
                 const { from, to } = state.selection;
                 const type = getWidgetTypeForSelection(state);
-
-                Variables.openDialog(this.options.variableUrl, {
+                const opts = {
                     onOpen: () => {
                         Variables.initSelected(renderDirective(node?.attrs.directiveObj));
                     },
@@ -395,7 +394,16 @@ export const MahoWidgetBlock = Node.create({
                             attrs: { directiveObj },
                         });
                     },
-                });
+                };
+                const variables = typeof this.options.getVariables === 'function' ? this.options.getVariables() : null;
+                if (Array.isArray(variables) && variables.length > 0) {
+                    Variables.openVariableChooser(variables, {
+                        ...opts,
+                        target_id: editor.options.wysiwygSetup?.id,
+                    });
+                    return;
+                }
+                Variables.openDialog(this.options.variableUrl, opts);
             },
         }
     },
