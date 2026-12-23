@@ -118,11 +118,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     protected bool $_isPartialSave = false;
 
     /**
-     * Attribute set id which used for get sorted attributes
-     */
-    protected ?int $_sortingSetId = null;
-
-    /**
      * Entity attribute values per backend table to delete
      *
      * @var array<string, list<?int>>
@@ -460,34 +455,19 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         Mage::getSingleton('eav/entity_attribute_set')
             ->addSetInfo($this->getEntityType(), $attributes, $setId);
 
+        // Calculate each position once, before the sort: a sort compares the same attribute many times
+        $positions = [];
         foreach ($attributes as $code => $attribute) {
-            /** @var Mage_Eav_Model_Entity_Attribute_Abstract $attribute */
             if (!$attribute->isInSet($setId)) {
                 unset($attributes[$code]);
+                continue;
             }
+            $setInfo = $attribute->getAttributeSetInfo()[$setId] ?? null;
+            $positions[$code] = ($setInfo['group_sort'] ?? 0) * 1000 + ($setInfo['sort'] ?? 0) * 0.0001;
         }
 
-        $this->_sortingSetId = $setId;
-        uasort($attributes, $this->attributesCompare(...));
+        uksort($attributes, fn(string $code1, string $code2): int => $positions[$code1] <=> $positions[$code2]);
         return $attributes;
-    }
-
-    public function attributesCompare(Mage_Eav_Model_Entity_Attribute_Abstract $attribute1, Mage_Eav_Model_Entity_Attribute_Abstract $attribute2): int
-    {
-        $sortPath      = sprintf('attribute_set_info/%s/sort', $this->_sortingSetId);
-        $groupSortPath = sprintf('attribute_set_info/%s/group_sort', $this->_sortingSetId);
-
-        $sort1 =  ($attribute1->getData($groupSortPath) * 1000) + ($attribute1->getData($sortPath) * 0.0001);
-        $sort2 =  ($attribute2->getData($groupSortPath) * 1000) + ($attribute2->getData($sortPath) * 0.0001);
-        if ($sort1 > $sort2) {
-            return 1;
-        }
-
-        if ($sort1 < $sort2) {
-            return -1;
-        }
-
-        return 0;
     }
 
     /**
