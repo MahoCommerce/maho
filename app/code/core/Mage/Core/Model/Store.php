@@ -162,6 +162,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     protected ?Mage_Core_Model_Session $_session = null;
 
+    private bool $hasResolvedBaseUrl = false;
+
     /**
      * Flag that shows that backend URLs are secure
      */
@@ -199,6 +201,13 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
             self::XML_PATH_UNSECURE_BASE_LINK_URL,
             self::XML_PATH_SECURE_BASE_LINK_URL,
             'general/locale/code',
+            // The language switcher builds a URL of each store view
+            'web/url/trailing_slash_behavior',
+            // Each session start reads the lifetimes of every store view
+            Mage_Core_Model_Session_Abstract::XML_PATH_COOKIE_LIFETIME,
+            Mage_Core_Model_Session_Abstract::XML_PATH_REMEMBER_ENABLED,
+            Mage_Core_Model_Session_Abstract::XML_PATH_REMEMBER_LIFETIME,
+            Mage_Core_Model_Session_Abstract::XML_PATH_ADMIN_LIFETIME,
         ];
     }
 
@@ -295,6 +304,12 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
         }
 
         return $data;
+    }
+
+    /** True when a value that this store view read holds the host of the request, from {{base_url}} */
+    public function hasResolvedBaseUrl(): bool
+    {
+        return $this->hasResolvedBaseUrl;
     }
 
     /**
@@ -397,6 +412,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
                 $sValue = str_replace('{{secure_base_url}}', $secureBaseUrl, $sValue);
             } elseif (str_contains($sValue, '{{base_url}}')) {
                 $sValue = Mage::getConfig()->substDistroServerVars($sValue);
+                $this->hasResolvedBaseUrl = true;
             }
         }
 

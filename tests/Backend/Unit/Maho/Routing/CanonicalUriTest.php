@@ -43,7 +43,6 @@ function canonicalUriConfig(string $trailingSlash = 'leave', ?string $baseUrl = 
     if ($baseUrl !== null) {
         $config->saveConfig('web/unsecure/base_url', $baseUrl);
     }
-    Mage::app()->cleanCache([Mage_Core_Model_Config::CACHE_TAG]);
     $config->reinit();
     Mage::app()->reinitStores();
     // reinitStores() creates new store objects. The current store still points to the old
@@ -58,7 +57,6 @@ function canonicalUriResetConfig(): void
     $config->deleteConfig('web/url/trailing_slash_behavior');
     $config->saveConfig('web/unsecure/base_url', canonicalUriOriginalBaseUrl());
     $config->saveConfig('web/url/use_store', canonicalUriOriginalStoreInUrl());
-    Mage::app()->cleanCache([Mage_Core_Model_Config::CACHE_TAG]);
     $config->reinit();
     Mage::app()->reinitStores();
 }

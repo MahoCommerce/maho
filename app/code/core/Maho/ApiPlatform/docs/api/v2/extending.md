@@ -257,6 +257,8 @@ php -r 'require "vendor/autoload.php"; Mage::app(); $k = new Maho\ApiPlatform\Ke
 
 Run this whenever module API resources change (new/modified `#[ApiResource]` classes), in addition to `composer dump-autoload` which refreshes the permission registry compiled file.
 
+A command does not know the host of a store that uses `{{base_url}}` as its base URL. Set real base URLs before you pre-warm such a store. Without them, the MCP endpoint accepts only `localhost`, and the CORS allowlist stays empty unless `apiplatform/general/cors_origins` is set.
+
 ### Cache invalidation
 
 In production the compiled container is never invalidated automatically: `public/rest.php` boots the kernel with debug off, and in that mode Symfony reuses an existing compiled container without any freshness check, it does not compare file mtimes. Deleting `var/cache/api_platform/{env}/` is therefore part of every deploy that changes API resources, not a fallback; the next request (or the pre-warm above) recompiles.

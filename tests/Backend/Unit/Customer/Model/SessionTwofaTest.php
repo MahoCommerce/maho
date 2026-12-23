@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use Tests\Helpers\TwofaCode;
+
 uses(Tests\MahoBackendTestCase::class);
 
 function makeEnrolledTwofaCustomer(): array
@@ -78,6 +80,6 @@ it('accepts a valid challenge code against the stored secret', function () {
     [$customer, $secret] = makeEnrolledTwofaCustomer();
 
     // The challenge verifies the live TOTP code against the decrypted secret
-    $code = \OTPHP\TOTP::createFromSecret($secret, new \Maho\UtcClock())->now();
+    $code = TwofaCode::current($secret);
     expect(Mage::helper('core/security')->verifyTotpCode($customer->getTwofaSecret() ?? '', $code))->toBeTrue();
 });

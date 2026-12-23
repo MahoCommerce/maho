@@ -79,7 +79,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Rate result data
      */
-    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
+    protected ?Mage_Shipping_Model_Rate_Result $_result = null;
 
     /**
      * Retrieve information from carrier configuration
@@ -314,7 +314,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
         }
         $freeRate = null;
 
-        if ($this->_result instanceof Mage_Shipping_Model_Rate_Result) {
+        if ($this->_result) {
             foreach ($this->_result->getAllRates() as $item) {
                 if ($item instanceof Mage_Shipping_Model_Rate_Result_Method && $item->getMethod() == $freeMethod) {
                     $freeRate = $item;

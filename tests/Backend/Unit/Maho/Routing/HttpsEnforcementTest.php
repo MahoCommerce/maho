@@ -52,9 +52,6 @@ function httpsConfig(string $unsecure, string $secure, string $useInAdmin, strin
     // Likewise `checkCanonicalUri` would 301-redirect to add/remove the
     // trailing slash before `enforceHttps` runs. Disable here.
     $config->saveConfig('web/url/trailing_slash_behavior', 'leave');
-    // Drop the `store_global_config_cache` entry so fresh store instances
-    // don't re-seed their per-instance config cache from stale values.
-    Mage::app()->cleanCache([Mage_Core_Model_Config::CACHE_TAG]);
     $config->reinit();
     Mage::app()->reinitStores();
 }
@@ -69,7 +66,6 @@ function httpsResetConfig(): void
     $config->saveConfig('web/secure/use_in_frontend', '0');
     $config->deleteConfig('web/url/redirect_to_base');
     $config->deleteConfig('web/url/trailing_slash_behavior');
-    Mage::app()->cleanCache([Mage_Core_Model_Config::CACHE_TAG]);
     $config->reinit();
     Mage::app()->reinitStores();
 }
