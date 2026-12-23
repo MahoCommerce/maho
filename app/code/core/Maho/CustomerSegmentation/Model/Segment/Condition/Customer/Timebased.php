@@ -75,8 +75,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Timebased exten
         $attribute = $this->getAttribute();
         $operator = $this->getMappedSqlOperator();
         $value = $this->prepareNumericValue($this->getValue(), $operator);
-        // A plain (int) cast can make a very large float negative
-        $toDays = fn(float|int $days): int => $days >= PHP_INT_MAX ? PHP_INT_MAX : (int) max($days, PHP_INT_MIN);
+        // PostgreSQL counts days in a 32-bit integer and refuses a larger number
+        $toDays = fn(float|int $days): int => (int) max(-2147483648, min(2147483647, $days));
         $value = is_array($value) ? array_map($toDays, $value) : $toDays($value);
 
         $resource = Mage::getSingleton('core/resource');
