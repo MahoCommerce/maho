@@ -1559,13 +1559,19 @@ class Maho_FeedManager_Model_Mapper
      */
     protected static function _getComputedValues(array $data, bool $isInStock): array
     {
-        $hasIdentifier = trim((string) ($data['gtin'] ?? '')) !== '' || trim((string) ($data['mpn'] ?? '')) !== '';
-
         return [
             '_availability' => $isInStock ? 'in stock' : 'out of stock',
             '_availability_underscore' => $isInStock ? 'in_stock' : 'out_of_stock',
-            '_identifier_exists' => $hasIdentifier ? 'yes' : 'no',
+            '_identifier_exists' => self::_getIdentifierExists($data),
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $data Product row
+     */
+    protected static function _getIdentifierExists(array $data): string
+    {
+        return trim((string) ($data['gtin'] ?? '')) !== '' || trim((string) ($data['mpn'] ?? '')) !== '' ? 'yes' : 'no';
     }
 
     /**
@@ -1651,6 +1657,14 @@ class Maho_FeedManager_Model_Mapper
         // Guard against empty attribute code
         if ($attribute === '') {
             return null;
+        }
+
+        // The text "no" is not empty, so the parent mode applies to the two values behind it
+        if ($attribute === '_identifier_exists' && $useParentMode !== '') {
+            return self::_getIdentifierExists([
+                'gtin' => self::getValueWithParentMode('gtin', $productData, $useParentMode),
+                'mpn' => self::getValueWithParentMode('mpn', $productData, $useParentMode),
+            ]);
         }
 
         $parentKey = 'parent_' . $attribute;
@@ -1833,7 +1847,12 @@ class Maho_FeedManager_Model_Mapper
                     // A measure carries its unit ("2.5 kg"), or is empty when the store declares
                     // none. A cast would strip the unit, or publish 0 for a missing value.
                     $isMeasure = $this->_getUnitSpec($fieldConfig)[0] !== '';
-                    $result[$key] = is_numeric($value) || !$isMeasure ? (float) $value : $value;
+                    $result[$key] = match (true) {
+                        is_numeric($value) => (float) $value,
+                        $isMeasure => $value,
+                        $value === null || $value === '' => null,
+                        default => (float) $value,
+                    };
                 } elseif ($type === 'boolean') {
                     // A Yes/No attribute gives its translated label
                     $result[$key] = $value !== Mage::helper('eav')->__('No')

@@ -75,7 +75,7 @@ function insertOldFeed(array $data): int
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     $table = $resource->getTableName('feedmanager/feed');
-    $adapter->insert($table, $data + ['name' => 'Old feed', 'platform' => 'facebook', 'store_id' => 1, 'filename' => 'old-feed']);
+    $adapter->insert($table, $data + ['name' => 'Old feed', 'platform' => 'google', 'store_id' => 1, 'filename' => 'old-feed']);
 
     return (int) $adapter->fetchOne($adapter->select()->from($table, ['feed_id'])->where('filename = ?', 'old-feed'));
 }
@@ -722,6 +722,31 @@ describe('The upgrade of the shipped rules', function () {
         'not in a definition that is not readable' => ['csv_columns', '[{"name":', '[{"name":'],
     ]);
 
+    it('uses the stock text of the platform', function (string $platform, string $value) {
+        markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
+        $table = Mage::getSingleton('core/resource')->getTableName('feedmanager/attribute_mapping');
+        $feedId = insertOldFeed([
+            'platform' => $platform,
+            'xml_structure' => '[{"tag":"g:availability","source_type":"rule","source_value":"stock_status"}]',
+        ]);
+        $this->adapter->insert($table, [
+            'feed_id' => $feedId, 'platform_attribute' => 'availability', 'source_type' => 'rule', 'source_value' => 'stock_status',
+        ]);
+
+        upgradeShippedRules();
+
+        expect(Mage::getModel('feedmanager/feed')->load($feedId)->getXmlStructure())
+            ->toBe('[{"tag":"g:availability","source_type":"attribute","source_value":"' . $value . '"}]')
+            ->and($this->adapter->fetchOne($this->adapter->select()->from($table, 'source_value')->where('feed_id = ?', $feedId)))
+            ->toBe($value);
+    })->with([
+        ['bing', '_availability'],
+        ['facebook', '_availability'],
+        ['pinterest', '_availability'],
+        ['google', '_availability_underscore'],
+        ['openai', '_availability_underscore'],
+    ]);
+
     it('changes an attribute mapping that uses a rule that nobody saved', function () {
         markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
         $table = Mage::getSingleton('core/resource')->getTableName('feedmanager/attribute_mapping');
@@ -777,7 +802,9 @@ describe('The upgrade of the shipped rules', function () {
                 $product,
             );
 
-            expect($resolve('attribute', $value))->toBe($resolve('rule', $code))->not->toBe('');
+            // The rule reads one product, but with a parent mode the feed exports the MPN that the other product has
+            $expected = $code === 'identifier_exists' && $useParent !== '' ? 'yes' : $resolve('rule', $code);
+            expect($resolve('attribute', $value))->toBe($expected)->not->toBe('');
         }
     })->with([
         ['stock_status', '_availability_underscore'],

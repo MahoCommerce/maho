@@ -113,7 +113,13 @@ $rules = $connection->fetchAll(
 $savedRules = array_filter($rules, static fn(array $rule): bool => $rule['created_at'] !== $rule['updated_at']);
 $replacements = array_diff_key($replacements, array_flip(array_column($savedRules, 'code')));
 
-$replaceRules = static function (array|\stdClass $definition) use (&$replaceRules, $replacements): bool {
+// Bing, Facebook and Pinterest accept only the text with a space, as their presets give it
+$spacePlatforms = ['bing', 'facebook', 'pinterest'];
+$spaceReplacements = isset($replacements['stock_status'])
+    ? ['stock_status' => '_availability'] + $replacements
+    : $replacements;
+
+$replaceRules = static function (array|\stdClass $definition, array $replacements) use (&$replaceRules): bool {
     $isChanged = false;
     if ($definition instanceof \stdClass && ($definition->source_type ?? null) === 'rule') {
         $value = $replacements[(string) ($definition->source_value ?? '')] ?? null;
@@ -125,7 +131,7 @@ $replaceRules = static function (array|\stdClass $definition) use (&$replaceRule
     }
     foreach ((array) $definition as $child) {
         if (is_array($child) || $child instanceof \stdClass) {
-            $isChanged = $replaceRules($child) || $isChanged;
+            $isChanged = $replaceRules($child, $replacements) || $isChanged;
         }
     }
     return $isChanged;
@@ -133,9 +139,18 @@ $replaceRules = static function (array|\stdClass $definition) use (&$replaceRule
 
 $feedTable = $installer->getTable('feedmanager/feed');
 $feeds = $connection->fetchAll(
-    $connection->select()->from($feedTable, ['feed_id', 'xml_structure', 'csv_columns', 'json_structure']),
+    $connection->select()->from($feedTable, ['feed_id', 'platform', 'xml_structure', 'csv_columns', 'json_structure']),
 );
+$mappingTable = $installer->getTable('feedmanager/attribute_mapping');
 foreach ($feeds as $feed) {
+    $feedReplacements = in_array($feed['platform'], $spacePlatforms, true) ? $spaceReplacements : $replacements;
+    foreach ($feedReplacements as $code => $value) {
+        $connection->update(
+            $mappingTable,
+            ['source_type' => 'attribute', 'source_value' => $value],
+            ['feed_id = ?' => (int) $feed['feed_id'], 'source_type = ?' => 'rule', 'source_value = ?' => $code],
+        );
+    }
     $data = [];
     foreach (['xml_structure', 'csv_columns', 'json_structure'] as $column) {
         try {
@@ -145,7 +160,7 @@ foreach ($feeds as $feed) {
             // No feed can be generated from this definition
             continue;
         }
-        if ((is_array($definition) || $definition instanceof \stdClass) && $replaceRules($definition)) {
+        if ((is_array($definition) || $definition instanceof \stdClass) && $replaceRules($definition, $feedReplacements)) {
             $data[$column] = Mage::helper('core')->jsonEncode($definition);
         }
     }
@@ -154,13 +169,8 @@ foreach ($feeds as $feed) {
     }
 }
 
-foreach ($replacements as $code => $value) {
-    $connection->update(
-        $installer->getTable('feedmanager/attribute_mapping'),
-        ['source_type' => 'attribute', 'source_value' => $value],
-        ['source_type = ?' => 'rule', 'source_value = ?' => $code],
-    );
-    $connection->delete($dynamicRuleTable, ['code = ?' => $code]);
+if ($replacements !== []) {
+    $connection->delete($dynamicRuleTable, ['code IN (?)' => array_keys($replacements)]);
 }
 
 foreach ($savedRules as $rule) {

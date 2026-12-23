@@ -51,6 +51,28 @@ describe('A computed value of the feed row', function () {
         'only spaces' => [' ', ' ', 'no'],
     ]);
 
+    it('tells if the GTIN or the MPN that the feed exports exists', function (string $mode, array $row, string $expected) {
+        expect(Maho_FeedManager_Model_Mapper::getValueWithParentMode('_identifier_exists', $row, $mode))->toBe($expected);
+    })->with([
+        'the MPN of the parent' => ['if_empty', ['mpn' => '', '_identifier_exists' => 'no', 'parent_mpn' => 'P-1'], 'yes'],
+        'the MPN of the variant' => ['if_empty', ['mpn' => 'V-1', '_identifier_exists' => 'yes', 'parent_mpn' => null], 'yes'],
+        'no identifier' => ['if_empty', ['mpn' => '', '_identifier_exists' => 'no', 'parent_mpn' => ''], 'no'],
+        'the parent has none, so the feed exports that of the variant' => [
+            'always',
+            ['mpn' => 'V-1', '_identifier_exists' => 'yes', 'parent_mpn' => null, 'parent__identifier_exists' => 'no'],
+            'yes',
+        ],
+        'only the variant counts' => ['', ['mpn' => '', '_identifier_exists' => 'no', 'parent_mpn' => 'P-1'], 'no'],
+    ]);
+
+    it('gives no number for an empty value in a JSON feed', function (string $value, ?float $expected) {
+        $mapper = new Maho_FeedManager_Model_Mapper(Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1));
+        $structure = ['sale_price' => ['type' => 'number', 'source_type' => 'static', 'source_value' => $value]];
+
+        expect($mapper->mapProductToJsonStructure(Mage::getModel('catalog/product')->setStoreId(1), $structure))
+            ->toBe(['sale_price' => $expected]);
+    })->with(['empty' => ['', null], 'zero' => ['0', 0.0], 'a price' => ['9.50', 9.5]]);
+
     it('gives the current price only when it is lower than the regular price', function (float $regular, float $final, string $expected) {
         expect(computedValueRow(['price' => $regular, 'final_price' => $final])['_sale_price'])->toBe($expected);
     })->with([

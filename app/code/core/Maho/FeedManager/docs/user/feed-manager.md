@@ -140,7 +140,7 @@ The **Attribute** source also lists values that Maho calculates for each product
 |---|---|---|
 | **Availability (in stock / out of stock)** | Feed Attributes | `in stock` or `out of stock`, for example for Facebook, Bing and Pinterest |
 | **Availability (in_stock / out_of_stock)** | Feed Attributes | `in_stock` or `out_of_stock`, for example for Google and OpenAI |
-| **Identifier Exists** | Feed Attributes | `yes` when the product has a value in the attribute `gtin` or `mpn`, otherwise `no` |
+| **Identifier Exists** | Feed Attributes | `yes` when the product has a value in the attribute `gtin` or `mpn`, otherwise `no`. With **Use Parent**, the values of the parent count too |
 | **Sale Price** | Price | The current price when it is lower than the regular price, otherwise empty. It follows the **Tax Mode** and the price format of the feed |
 
 !!! tip "Category Taxonomy Source"
