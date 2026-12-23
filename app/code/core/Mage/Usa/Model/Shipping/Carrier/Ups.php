@@ -72,12 +72,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     #[\Override]
     protected ?\Maho\DataObject $_rawRequest = null;
 
-    /**
-     * Rate result data
-     */
-    #[\Override]
-    protected ?Mage_Shipping_Model_Rate_Result $_result = null;
-
     /** @var array<string, string> */
     protected array $_defaultUrls = [
         'AuthUrl'         => 'https://wwwcie.ups.com/security/v1/oauth/token',

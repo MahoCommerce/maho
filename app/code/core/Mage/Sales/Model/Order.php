@@ -1144,7 +1144,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     public function getItemsCollection(array $filterByTypes = [], bool $nonChildrenOnly = false): Mage_Sales_Model_Resource_Order_Item_Collection
     {
         if (is_null($this->_items)) {
-            // Without an order, PostgreSQL can return the items in a different sequence after an update.
+            // PostgreSQL can return rows in any sequence when the query has no ORDER BY.
             $this->_items = Mage::getResourceModel('sales/order_item_collection')
                 ->setOrderFilter($this)
                 ->addOrder('item_id', Mage_Sales_Model_Resource_Order_Item_Collection::SORT_ORDER_ASC);

@@ -77,12 +77,6 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     protected ?\Maho\DataObject $_rawRequest = null;
 
     /**
-     * Rate result data
-     */
-    #[\Override]
-    protected ?Mage_Shipping_Model_Rate_Result $_result = null;
-
-    /**
      * Container types that could be customized for FedEx carrier
      *
      * @var list<string>

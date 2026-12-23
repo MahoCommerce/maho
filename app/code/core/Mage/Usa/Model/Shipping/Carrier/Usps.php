@@ -72,12 +72,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     protected ?\Maho\DataObject $_rawTrackRequest = null;
 
     /**
-     * Rate result data
-     */
-    #[\Override]
-    protected ?Mage_Shipping_Model_Rate_Result $_result = null;
-
-    /**
      * REST API client
      */
     protected ?Mage_Usa_Model_Shipping_Carrier_Usps_RestClient $_restClient = null;

@@ -52,12 +52,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     protected ?\Maho\DataObject $_rawRequest = null;
 
     /**
-     * Rate result data
-     */
-    #[\Override]
-    protected ?Mage_Shipping_Model_Rate_Result $_result = null;
-
-    /**
      * Countries parameters data
      */
     protected ?SimpleXMLElement $_countryParams = null;
