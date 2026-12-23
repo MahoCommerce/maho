@@ -177,6 +177,23 @@ describe('Enhanced Time-based Customer Conditions', function () {
         });
     });
 
+    describe('lists of days', function () {
+        test('uses every number of the list', function (string $attribute) {
+            $match = fn(string $operator): array => createTimebasedTestSegment("List {$attribute} {$operator}", [
+                'type' => 'customersegmentation/segment_condition_customer_timebased',
+                'attribute' => $attribute,
+                'operator' => $operator,
+                'value' => '5, 7',
+            ])->getMatchingCustomerIds();
+
+            expect($match('()'))->toContain($this->customers['Recent Order'], $this->customers['Precise Week'])
+                ->not->toContain($this->customers['Old Activity']);
+            expect($match('!()'))->toContain($this->customers['Old Activity'])
+                ->not->toContain($this->customers['Recent Order'])
+                ->not->toContain($this->customers['Precise Week']);
+        })->with(['days_without_purchase', 'days_since_last_order']);
+    });
+
     describe('negative and null value handling', function () {
         test('handles negative values gracefully', function () {
             $segment = createTimebasedTestSegment('Negative Value Test', [

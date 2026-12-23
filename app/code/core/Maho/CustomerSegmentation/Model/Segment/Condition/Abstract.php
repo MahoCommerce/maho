@@ -73,11 +73,20 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
     }
 
     /**
-     * Prepare numeric value for SQL (cast string to float for SQLite compatibility)
+     * Prepare numeric value for SQL (cast string to float for SQLite compatibility).
+     * For "is one of" and "is not one of", return each number of the list, and skip an item that is not a number.
+     *
+     * @param array<int|string>|bool|float|int|string|null $value
+     * @return float|int|list<float|int>
      */
-    protected function prepareNumericValue(float|int|string|null $value): float|int
+    protected function prepareNumericValue(array|bool|float|int|string|null $value, string $operator = '='): float|int|array
     {
-        return str_contains((string) $value, '.') ? (float) $value : (int) $value;
+        $toNumber = fn(bool|float|int|string|null $item): float|int => str_contains((string) $item, '.') ? (float) $item : (int) $item;
+        if (in_array($operator, ['IN', 'NOT IN'], true)) {
+            $items = is_array($value) ? $value : explode(',', (string) $value);
+            return array_map($toNumber, array_values(array_filter($items, is_numeric(...))));
+        }
+        return $toNumber(is_array($value) ? (reset($value) ?: 0) : $value);
     }
 
     /**

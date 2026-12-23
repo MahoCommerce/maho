@@ -75,6 +75,30 @@ it('runs every operator that the form offers, in every condition', function () {
     expect($failed)->toBe([]);
 });
 
+it('uses every item of a list, in every condition', function (string $operator) {
+    $adapter = segmentConditionAdapter();
+    $checked = 0;
+    $cut = [];
+    foreach (segmentMenuConditions() as $name => $condition) {
+        if (!in_array($operator, array_column($condition->getOperatorSelectOptions(), 'value'), true)) {
+            continue;
+        }
+        [$first, $both] = $condition->getInputType() === 'date' ? ['2025-01-01', '2025-01-01,2025-02-02'] : ['1', '1,2'];
+        // The SQL can contain the current time, which can change between the two calls
+        $sql = fn(string $value): string => (string) preg_replace(
+            '/\d\d:\d\d:\d\d/',
+            '',
+            (string) $condition->setOperator($operator)->setValue($value)->getConditionsSql($adapter, 1),
+        );
+        $checked++;
+        if ($sql($first) === $sql($both)) {
+            $cut[] = $name;
+        }
+    }
+    expect($checked)->toBeGreaterThan(20)
+        ->and($cut)->toBe([]);
+})->with(['()', '!()']);
+
 it('refuses an SQL operator that is not in the list', function (string $operator) {
     $condition = Mage::getModel('customersegmentation/segment_condition_order_items');
     $build = new ReflectionMethod($condition, 'buildSqlCondition');

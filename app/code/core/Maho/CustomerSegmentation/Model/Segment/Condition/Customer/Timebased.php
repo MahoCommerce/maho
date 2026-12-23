@@ -74,7 +74,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Timebased exten
     {
         $attribute = $this->getAttribute();
         $operator = $this->getMappedSqlOperator();
-        $value = (int) $this->getValue();
+        $value = $this->prepareNumericValue($this->getValue(), $operator);
+        $value = is_array($value) ? array_map(intval(...), $value) : (int) $value;
 
         $resource = Mage::getSingleton('core/resource');
         $adapter = $resource->getConnection('core_read');
