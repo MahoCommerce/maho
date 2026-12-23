@@ -690,7 +690,7 @@ foreach ($collection as $segment) {
 class My_Module_Model_Segment_Condition_Custom
     extends Maho_CustomerSegmentation_Model_Segment_Condition_Abstract
 {
-    protected $_inputType = 'string';
+    protected ?string $_inputType = 'string';
 
     public function __construct()
     {
@@ -699,7 +699,7 @@ class My_Module_Model_Segment_Condition_Custom
         $this->setValue(null);
     }
 
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'my_custom_field' => Mage::helper('mymodule')->__('My Custom Field'),
@@ -714,7 +714,12 @@ class My_Module_Model_Segment_Condition_Custom
         \Maho\Db\Adapter\AdapterInterface $adapter,
         ?int $websiteId = null
     ): string|false {
-        $attribute = $this->getAttribute();
+        // The attribute comes from the form: take the column name from a fixed list
+        $column = match ($this->getAttribute()) {
+            'my_custom_field' => 'c.my_custom_field',
+            'another_field' => 'c.another_field',
+            default => throw new UnexpectedValueException('Unknown condition attribute'),
+        };
         $operator = $this->getMappedSqlOperator();
         $value = $this->getValue();
 
@@ -725,7 +730,7 @@ class My_Module_Model_Segment_Condition_Custom
         // Let buildSqlCondition() write the operator and quote the value. Never put them into the SQL yourself.
         $select = $adapter->select()
             ->from(['c' => $customTable], ['customer_id'])
-            ->where($this->buildSqlCondition($adapter, $adapter->quoteIdentifier("c.{$attribute}"), $operator, $value));
+            ->where($this->buildSqlCondition($adapter, $column, $operator, $value));
 
         return "e.entity_id IN ({$select})";
     }

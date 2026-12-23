@@ -83,7 +83,6 @@ it('uses every item of a list, in every condition', function (string $operator) 
         if (!in_array($operator, array_column($condition->getOperatorSelectOptions(), 'value'), true)) {
             continue;
         }
-        [$first, $both] = $condition->getInputType() === 'date' ? ['2025-01-01', '2025-01-01,2025-02-02'] : ['1', '1,2'];
         // The SQL can contain the current time, which can change between the two calls
         $sql = fn(string $value): string => (string) preg_replace(
             '/\d\d:\d\d:\d\d/',
@@ -91,7 +90,7 @@ it('uses every item of a list, in every condition', function (string $operator) 
             (string) $condition->setOperator($operator)->setValue($value)->getConditionsSql($adapter, 1),
         );
         $checked++;
-        if ($sql($first) === $sql($both)) {
+        if ($sql('1') === $sql('1,2')) {
             $cut[] = $name;
         }
     }

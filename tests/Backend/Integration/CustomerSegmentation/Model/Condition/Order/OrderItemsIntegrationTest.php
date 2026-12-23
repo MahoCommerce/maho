@@ -87,7 +87,7 @@ describe('Order Items Condition Integration Tests', function () {
                 foreach ($orders as $order) {
                     $orderItems = $order->getAllItems();
                     foreach ($orderItems as $item) {
-                        if (strpos($item->getName(), 'T-Shirt') !== false && (float) $item->getQtyOrdered() >= 3) {
+                        if (str_contains($item->getName(), 'T-Shirt') && (float) $item->getQtyOrdered() >= 3) {
                             $hasHighQtyTShirt = true;
                             break 2;
                         }
@@ -174,7 +174,7 @@ function createOrderItemsTestData(): array
     // Also clean up any stray customers that might interfere
     for ($i = 1; $i <= 10; $i++) {
         $testCustomer = Mage::getModel('customer/customer')->load($i);
-        if ($testCustomer->getId() && strpos($testCustomer->getEmail() ?? '', 'orderitemstest') !== false) {
+        if ($testCustomer->getId() && str_contains($testCustomer->getEmail() ?? '', 'orderitemstest')) {
             $testCustomer->delete();
         }
     }

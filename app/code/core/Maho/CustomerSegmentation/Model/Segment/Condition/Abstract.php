@@ -60,14 +60,18 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
     }
 
     /**
-     * @param array<int|string>|bool|float|int|string|null $value
-     * @return array<int|string>|bool|float|int|string|null
+     * @param array<float|int|string>|bool|float|int|string|null $value
+     * @return array<float|int|string>|bool|float|int|string|null
      */
     public function prepareValueForSql(array|bool|float|int|string|null $value, string $operator): array|bool|float|int|string|null
     {
         return match ($operator) {
             'LIKE', 'NOT LIKE' => '%' . (is_array($value) ? implode(',', $value) : (string) $value) . '%',
-            'IN', 'NOT IN' => array_map(trim(...), is_array($value) ? $value : explode(',', (string) $value)),
+            // A number stays a number: SQLite does not find a total that is equal to the text '10.5'
+            'IN', 'NOT IN' => array_map(
+                fn(float|int|string $item): float|int|string => is_string($item) ? trim($item) : $item,
+                is_array($value) ? $value : explode(',', (string) $value),
+            ),
             default => $value,
         };
     }
@@ -75,22 +79,23 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
     /**
      * Prepare numeric value for SQL (cast string to float for SQLite compatibility).
      * For "is one of" and "is not one of", return each number of the list, and skip an item that is not a number.
+     * A comma or a semicolon separates the items, as in other rule conditions.
      *
-     * @param array<int|string>|bool|float|int|string|null $value
+     * @param array<float|int|string>|bool|float|int|string|null $value
      * @return float|int|list<float|int>
      */
     protected function prepareNumericValue(array|bool|float|int|string|null $value, string $operator = '='): float|int|array
     {
         $toNumber = fn(bool|float|int|string|null $item): float|int => str_contains((string) $item, '.') ? (float) $item : (int) $item;
         if (in_array($operator, ['IN', 'NOT IN'], true)) {
-            $items = is_array($value) ? $value : explode(',', (string) $value);
+            $items = is_array($value) ? $value : preg_split('/[,;]/', (string) $value);
             return array_map($toNumber, array_values(array_filter($items, is_numeric(...))));
         }
         return $toNumber(is_array($value) ? (reset($value) ?: 0) : $value);
     }
 
     /**
-     * @param array<int|string>|bool|float|int|string|null $value
+     * @param array<float|int|string>|bool|float|int|string|null $value
      */
     protected function buildSqlCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, array|bool|float|int|string|null $value): string
     {
