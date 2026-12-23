@@ -157,7 +157,8 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
             if (!$value) {
                 return null;
             }
-            $value = strtotime($value);
+            // A date condition holds 'Y-m-d' text, so compare the day of the product as text too
+            $value = $this->getInputType() === 'date' ? substr((string) $value, 0, 10) : strtotime($value);
         }
         return $value;
     }

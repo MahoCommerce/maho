@@ -515,6 +515,24 @@ describe('A Quantity condition of a dynamic rule', function () {
     });
 });
 
+describe('A date condition of a dynamic rule', function () {
+    it('compares the day of the product with the day of the condition', function (string $operator, ?string $date, bool $matches) {
+        $condition = Mage::getModel('feedmanager/rule_condition_product')
+            ->setAttribute('news_from_date')
+            ->setOperator($operator)
+            ->setValue('2020-01-01');
+        $product = Mage::getModel('catalog/product')->setData('news_from_date', $date)->setStoreId(1);
+
+        expect($condition->validate($product))->toBe($matches)
+            ->and($product->getData('news_from_date'))->toBe($date);
+    })->with([
+        'a later day' => ['>', '2026-01-01 00:00:00', true],
+        'an earlier day' => ['>', '2019-12-31 00:00:00', false],
+        'the same day' => ['==', '2020-01-01 00:00:00', true],
+        'no date' => ['<', null, false],
+    ]);
+});
+
 describe('The rule form', function () {
     it('shows a shipped rule, and an unchanged save keeps its conditions', function (string $code) {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
