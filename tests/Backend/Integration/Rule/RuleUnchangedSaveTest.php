@@ -88,9 +88,14 @@ function ruleEditForgetAttributes(): void
     Mage::unregister('_singleton/catalog/product');
 }
 
-/** Mage::getBlockSingleton() takes the layout from the current controller action. */
+/**
+ * Set the design and the controller action of an admin request. Mage::getBlockSingleton() takes the layout from the
+ * action. An earlier test can leave the admin form renderers set, and their templates exist only in the admin design.
+ */
 function ruleEditSetAction(): void
 {
+    Mage::getDesign()->applyAdminDesign();
+    Mage::app()->getLayout()->setArea('adminhtml');
     Mage::app()->getFrontController()->setAction(
         new Mage_Adminhtml_Controller_Action(Mage::app()->getRequest(), Mage::app()->getResponse()),
     );
