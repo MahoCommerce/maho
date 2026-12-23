@@ -119,3 +119,20 @@ it('inserts a variable of a loaded default template from the editor toolbar', fu
     expect($page->script('document.querySelector("#variables-chooser input[name=variable]:checked")?.value'))
         ->toBe('{{htmlescape var=$customer.name}}');
 });
+
+it('shows no alert when the editor has no variables', function () {
+    $page = visitEmailVariablesPage('/admin/system_email_template/edit/id/' . $this->template->getId());
+
+    // The email template editor has no variable URL, so empty fields leave it with no variables
+    $page->script(<<<'JS'
+        (() => {
+            document.getElementById("variables").value = "[]";
+            document.getElementById("template_variables").value = "[]";
+            window.variableAlerts = 0;
+            window.alert = () => window.variableAlerts++;
+            window.tiptapEditors.get("template_text").editor.commands.insertMahoVariable();
+        })()
+        JS);
+
+    expect($page->script('window.variableAlerts'))->toBe(0);
+});
