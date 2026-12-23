@@ -401,6 +401,29 @@ it('keeps a deleted customer attribute and its list of values in a customer segm
     'operator that takes a list' => ['()', '5,7'],
 ]);
 
+it('adds no second option for an offered option of a group, and keeps a shipping method that is gone', function (string $method) {
+    $rule = Mage::getModel('salesrule/rule');
+    $rule->getConditions()->loadArray([
+        'type' => 'salesrule/rule_condition_combine',
+        'aggregator' => 'all',
+        'value' => 1,
+        'conditions' => [[
+            'type' => 'salesrule/rule_condition_address',
+            'attribute' => 'shipping_method',
+            'operator' => '==',
+            'value' => $method,
+        ]],
+    ]);
+    // A form takes each field only one time, so render one time
+    ruleEditSetAction();
+    $element = new \Maho\Data\Form\Element\Text(['name' => 'conditions']);
+    $element->setRule($rule);
+    $html = Mage::getBlockSingleton('rule/conditions')->render($element);
+
+    expect(substr_count($html, 'value="' . $method . '"'))->toBe(1)
+        ->and(ruleEditFields($html)['conditions']['1--1']['value'])->toBe($method);
+})->with(['offered' => 'flatrate_flatrate', 'gone' => 'gone_express']);
+
 it('renders the same fields as before for a new condition and for an offered operator and value', function (array $condition, array $selected) {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $condition = array_map(fn(string $value): string => $value === 'linen' ? (string) $options[1] : $value, $condition);
