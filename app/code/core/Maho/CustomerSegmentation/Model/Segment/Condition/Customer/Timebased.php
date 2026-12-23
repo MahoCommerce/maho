@@ -172,7 +172,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Timebased exten
                 $dateDiff = $adapter->getDateDiffSql("'{$now}'", 'lo.last_order');
                 $select = $adapter->select()
                     ->from(['lo' => new Maho\Db\Expr("({$lastOrderSelect})")], ['customer_id'])
-                    ->where("{$dateDiff} {$operator} {$value}");
+                    ->where($this->buildSqlCondition($adapter, (string) $dateDiff, $operator, $value));
 
                 // Also include customers with no orders if operator allows
                 if (in_array($operator, ['>=', '>'])) {

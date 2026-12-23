@@ -33,7 +33,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
             '!{}' => 'NOT LIKE',
             '()' => 'IN',
             '!()' => 'NOT IN',
-            default => $operator,
+            default => throw new UnexpectedValueException('Unknown condition operator'),
         };
     }
 
@@ -96,8 +96,8 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
             // The adapter ignores case on every engine: a plain LIKE does on MySQL and SQLite, but not on PostgreSQL.
             'LIKE' => $adapter->prepareSqlCondition($field, ['like' => $value]),
             'NOT LIKE' => $adapter->prepareSqlCondition($field, ['nlike' => $value]),
-            'IS', 'IS NOT' => "{$field} {$operator} " . (is_array($value) ? '' : (string) $value),
-            default => $adapter->quoteInto("{$field} {$operator} ?", $value),
+            '=', '!=', '>=', '<=', '>', '<' => $adapter->quoteInto("{$field} {$operator} ?", $value),
+            default => throw new UnexpectedValueException('Unknown SQL operator'),
         };
     }
 

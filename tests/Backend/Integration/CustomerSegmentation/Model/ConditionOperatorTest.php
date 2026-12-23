@@ -1,0 +1,84 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ */
+
+declare(strict_types=1);
+
+uses(Tests\MahoBackendTestCase::class);
+
+/**
+ * Return one condition for each entry of the "add condition" menu, so that a new condition is tested too.
+ *
+ * @return array<string, Maho_CustomerSegmentation_Model_Segment_Condition_Abstract>
+ */
+function segmentMenuConditions(): array
+{
+    $conditions = [];
+    $options = Mage::getModel('customersegmentation/segment_condition_combine')->getNewChildSelectOptions();
+    array_walk_recursive($options, function (mixed $value, int|string $key) use (&$conditions): void {
+        if ($key !== 'value' || !str_contains((string) $value, '|')) {
+            return;
+        }
+        [$type, $attribute] = explode('|', (string) $value);
+        $condition = Mage::getModel($type);
+        $condition->setAttribute($attribute);
+        $condition->setValue(match ($condition->getInputType()) {
+            'date' => '2025-01-01',
+            'string' => 'a',
+            default => '1',
+        });
+        $conditions[$value] = $condition;
+    });
+    return $conditions;
+}
+
+function segmentConditionAdapter(): Maho\Db\Adapter\AdapterInterface
+{
+    return Mage::getSingleton('core/resource')->getConnection('core_read');
+}
+
+it('refuses an operator that is not in the list, in every condition', function (string $operator) {
+    $conditions = segmentMenuConditions();
+    expect(count($conditions))->toBeGreaterThan(50);
+
+    $accepted = [];
+    foreach ($conditions as $name => $condition) {
+        try {
+            $condition->setOperator($operator)->getConditionsSql(segmentConditionAdapter(), 1);
+            $accepted[] = $name;
+        } catch (UnexpectedValueException) {
+        }
+    }
+    expect($accepted)->toBe([]);
+})->with(["= 'a' OR 1 = 1 OR 'a' =", 'IS', 'LIKE', '=']);
+
+it('runs every operator that the form offers, in every condition', function () {
+    $adapter = segmentConditionAdapter();
+    $customers = Mage::getSingleton('core/resource')->getTableName('customer/entity');
+
+    $failed = [];
+    foreach (segmentMenuConditions() as $name => $condition) {
+        foreach (array_column($condition->getOperatorSelectOptions(), 'value') as $operator) {
+            try {
+                $sql = $condition->setOperator($operator)->getConditionsSql($adapter, 1);
+                if ($sql !== false) {
+                    $adapter->fetchCol($adapter->select()->from(['e' => $customers], ['entity_id'])->where($sql)->limit(1));
+                }
+            } catch (Throwable $e) {
+                $failed[] = "{$name} {$operator}: {$e->getMessage()}";
+            }
+        }
+    }
+    expect($failed)->toBe([]);
+});
+
+it('refuses an SQL operator that is not in the list', function (string $operator) {
+    $condition = Mage::getModel('customersegmentation/segment_condition_order_items');
+    $build = new ReflectionMethod($condition, 'buildSqlCondition');
+
+    expect(fn() => $build->invoke($condition, segmentConditionAdapter(), 'oi.name', $operator, 'NULL OR 1 = 1'))
+        ->toThrow(UnexpectedValueException::class);
+})->with(['IS', 'IS NOT', "= 'a' OR 1 = 1 OR 'a' ="]);

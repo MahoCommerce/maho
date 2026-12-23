@@ -166,7 +166,7 @@ describe('Enhanced Time-based Customer Conditions', function () {
             $segment = createTimebasedTestSegment('Precise Date Test', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => 'days_since_last_order',
-                'operator' => '=',
+                'operator' => '==',
                 'value' => '7',
             ]);
 

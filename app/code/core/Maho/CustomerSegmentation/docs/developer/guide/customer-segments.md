@@ -168,13 +168,13 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract
         ?int $websiteId = null
     ): string|false;
 
-    // Map a rule operator (==, !=, >=, {}, () ...) to a SQL operator
+    // Map a rule operator (==, !=, >=, {}, () ...) to a SQL operator. An unknown operator throws an exception.
     public function getMappedSqlOperator(): string;
 
     // Normalize a value for SQL based on the operator (LIKE wildcards, IN arrays, ...)
     public function prepareValueForSql(array|bool|float|int|string|null $value, string $operator): array|bool|float|int|string|null;
 
-    // Build a quoted "field operator value" SQL fragment
+    // Build a quoted "field operator value" SQL fragment. It takes only the operators that getMappedSqlOperator() returns.
     protected function buildSqlCondition(
         \Maho\Db\Adapter\AdapterInterface $adapter,
         string $field,
