@@ -270,6 +270,8 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
             ->getCollection()
             ->addFilterByCustomerId($customerId)
             ->addIdFilter($orderItemIds)
+            ->filterByParent()
+            ->addOrder('item_id', Mage_Sales_Model_Resource_Order_Item_Collection::SORT_ORDER_ASC)
             ->load();
         /** @var Mage_Sales_Model_Resource_Order_Item_Collection $itemsCollection */
         $cart = $this->_getCart();

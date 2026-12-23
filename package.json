@@ -43,7 +43,7 @@
         "dompurify": "^3.5.1",
         "esbuild": "^0.28.2",
         "js-beautify": "^2.0.3",
-        "playwright": "^1.66.0",
+        "playwright": "~1.65.2",
         "sortablejs": "^1.15.7",
         "tailwindcss": "^4.3.3"
     },
