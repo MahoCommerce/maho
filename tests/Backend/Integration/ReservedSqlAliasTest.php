@@ -21,7 +21,7 @@ it('sorts linked products by the attribute set name', function (): void {
     $products = Mage::getResourceModel('catalog/product_link_product_collection')->setPageSize(1);
     $products->setOrder('attribute_set_id');
 
-    expect(fn() => $products->load())->not->toThrow(Exception::class);
+    expect(fn() => $products->load())->not->toThrow(Throwable::class);
 });
 
 it('counts the products of each value of an attribute index', function (): void {
@@ -30,5 +30,5 @@ it('counts the products of each value of an attribute index', function (): void 
     $select = Mage::getSingleton('core/resource')->getConnection('core_read')->select()
         ->from(['e' => Mage::getSingleton('core/resource')->getTableName('catalog/product')]);
 
-    expect(fn() => $resource->getCount($attribute, $select))->not->toThrow(Exception::class);
+    expect(fn() => $resource->getCount($attribute, $select))->not->toThrow(Throwable::class);
 });
