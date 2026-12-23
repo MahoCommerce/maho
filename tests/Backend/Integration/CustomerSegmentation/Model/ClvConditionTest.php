@@ -185,6 +185,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
         test('matches a decimal amount of a list', function (string $type, string $attribute, string $list) {
             $order = Mage::getModel('sales/order');
             $order->setCustomerId($this->customers['No Orders']);
+            $order->setGrandTotal(150.50);
             $order->setBaseGrandTotal(150.50);
             $order->setStoreId(1);
             $order->setData('state', orderStateForStatus('complete'));
