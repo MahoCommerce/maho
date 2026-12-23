@@ -1778,31 +1778,20 @@ class Maho_FeedManager_Model_Mapper
     }
 
     /**
-     * Map product to JSON structure format
+     * Map product to JSON structure format.
+     *
+     * In a JSONL feed a missing value stays null, because a platform transform reads an empty string as a value:
+     * OpenAI gives the gender "unisex" for it.
      *
      * @param array<string, array<string, mixed>> $structure
      * @return array<string, mixed>
      */
     public function mapProductToJsonStructure(Mage_Catalog_Model_Product $product, array $structure): array
     {
-        $rawData = $this->extractProductData($product);
-        return $this->_buildJsonObject($structure, $rawData, $product);
-    }
+        $isJsonl = $this->_feed->getFileFormat() === 'jsonl';
+        $data = $this->_buildJsonObject($structure, $this->extractProductData($product), $product, $isJsonl);
 
-    /**
-     * Map a product to one line of a JSONL feed.
-     *
-     * A platform transform reads an empty string as a value: OpenAI gives the gender "unisex" for it. So a missing
-     * value stays null here.
-     *
-     * @param array<string, array<string, mixed>> $structure
-     * @return array<string, mixed>
-     */
-    public function mapProductToJsonlStructure(Mage_Catalog_Model_Product $product, array $structure): array
-    {
-        $data = $this->_buildJsonObject($structure, $this->extractProductData($product), $product, true);
-
-        return $this->_platform ? $this->_platform->transformProductData($data) : $data;
+        return $isJsonl && $this->_platform ? $this->_platform->transformProductData($data) : $data;
     }
 
     /**
@@ -1838,15 +1827,16 @@ class Maho_FeedManager_Model_Mapper
                 $value = $this->resolveFieldValue($fieldConfig, $rawData, $product);
 
                 // Cast to appropriate type
-                if ($type === 'number') {
+                if ($keepNull && ($value === null || ($value === '' && $type !== 'string'))) {
+                    $result[$key] = null;
+                } elseif ($type === 'number') {
                     // A measure carries its unit ("2.5 kg"), or is empty when the store declares
                     // none. A cast would strip the unit, or publish 0 for a missing value.
                     $isMeasure = $this->_getUnitSpec($fieldConfig)[0] !== '';
                     $result[$key] = is_numeric($value) || !$isMeasure ? (float) $value : $value;
                 } elseif ($type === 'boolean') {
-                    $result[$key] = (bool) $value;
-                } elseif ($keepNull && $value === null) {
-                    $result[$key] = null;
+                    // The text "false" or "no" is not true
+                    $result[$key] = filter_var($value, FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE) ?? (bool) $value;
                 } else {
                     $result[$key] = (string) $value;
                 }

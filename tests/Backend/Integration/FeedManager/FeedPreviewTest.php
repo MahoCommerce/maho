@@ -156,3 +156,27 @@ describe('A JSONL feed', function () {
         expect($product)->toHaveKeys(['item_id', 'availability', 'price']);
     });
 });
+
+describe('The preview of a JSONL feed', function () {
+    it('shows one line for each product, with the value types of the builder', function () {
+        $structure = Mage::helper('core')->jsonEncode([
+            'item_id' => ['type' => 'number', 'source_type' => 'static', 'source_value' => '12'],
+            'is_eligible_checkout' => ['type' => 'boolean', 'source_type' => 'static', 'source_value' => 'false'],
+            'sale_price' => ['type' => 'number', 'source_type' => 'attribute', 'source_value' => '_sale_price'],
+        ]);
+        $this->feeds[] = $feed = createPreviewFeed('jsonl', ['platform' => 'openai', 'json_structure' => $structure]);
+
+        $lines = explode("\n", feedPreview('jsonPreview', ['id' => $feed->getId(), 'structure' => $structure]));
+
+        expect($lines)->toBe(array_fill(0, 2, '{"item_id":"12","is_eligible_checkout":false,"sale_price":null}'));
+    });
+
+    it('shows the default fields when the builder is empty', function () {
+        $this->feeds[] = $feed = createPreviewFeed('jsonl', ['platform' => 'openai', 'json_structure' => '{}']);
+
+        $lines = explode("\n", feedPreview('jsonPreview', ['id' => $feed->getId(), 'structure' => '{}']));
+
+        expect($lines)->toHaveCount(2)
+            ->and(Mage::helper('core')->jsonDecode($lines[0]))->toHaveKeys(['item_id', 'availability', 'price']);
+    });
+});

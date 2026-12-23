@@ -70,6 +70,37 @@ function usageRuleAction(string $action, array $params): Mage_Core_Model_Message
     return Mage::getSingleton('adminhtml/session')->getMessages(true);
 }
 
+/** The rule that the edit form shows, without the layout of the page */
+function showUsageRuleForm(int $id): Maho_FeedManager_Model_DynamicRule
+{
+    Mage::unregister('current_dynamic_rule');
+    $request = new Mage_Core_Controller_Request_Http(
+        SymfonyRequest::create('/admin/feedmanager_dynamicrule/edit', 'GET', ['id' => $id]),
+    );
+    $controller = new class ($request, new Mage_Core_Controller_Response_Http()) extends Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController {
+        #[\Override]
+        protected function _initAction(): self
+        {
+            return $this;
+        }
+
+        #[\Override]
+        protected function _addBreadcrumb(string $label, ?string $title, ?string $link = null): static
+        {
+            return $this;
+        }
+
+        #[\Override]
+        public function renderLayout(string $output = ''): ?static
+        {
+            return null;
+        }
+    };
+    $controller->editAction();
+
+    return Mage::registry('current_dynamic_rule');
+}
+
 beforeEach(function () {
     Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
     Mage::register('isSecureArea', true, true);
@@ -192,12 +223,12 @@ describe('The form of a dynamic rule', function () {
             'cases' => [['is_default' => '1', 'output_type' => 'static', 'output_value' => 'edited']],
         ]);
 
-        $values = Mage::getSingleton('adminhtml/session')->getDynamicRuleData(true);
-        expect($values)->toHaveKeys(['name', 'code', 'is_enabled', 'cases'])
-            ->and($values['name'])->toBe('Edited name')
-            ->and($values['code'])->toBe('usage_used')
-            ->and($values['cases'])->toContain('edited')
-            ->and(Mage::getSingleton('adminhtml/session')->getDynamicRuleData())->toBeNull();
+        $shown = showUsageRuleForm((int) $this->free->getId());
+        expect($shown->getName())->toBe('Edited name')
+            ->and($shown->getCode())->toBe('usage_used')
+            ->and($shown->getData('cases'))->toContain('edited')
+            ->and(showUsageRuleForm((int) $this->free->getId())->getName())->toBe('Rule usage_free');
+        Mage::unregister('current_dynamic_rule');
     });
 
     it('offers a new rule as enabled', function () {

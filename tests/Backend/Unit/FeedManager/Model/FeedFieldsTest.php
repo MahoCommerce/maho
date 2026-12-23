@@ -218,5 +218,9 @@ describe('The dynamic rules of a feed', function () {
             'file_format' => 'json',
             'json_structure' => '{"offer":{"type":"object","properties":{"stock":{"source_type":"rule","source_value":"my_rule"}}}}',
         ]],
+        'JSONL builder' => [[
+            'file_format' => 'jsonl',
+            'json_structure' => '{"offer":{"type":"object","properties":{"stock":{"source_type":"rule","source_value":"my_rule"}}}}',
+        ]],
     ]);
 });

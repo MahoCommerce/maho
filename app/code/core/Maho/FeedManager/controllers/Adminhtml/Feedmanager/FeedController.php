@@ -430,17 +430,6 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
             }
             $structureData = $structure ? Mage::helper('core')->jsonDecode($structure) : [];
 
-            $rootKey = $feed->getJsonRootKey() ?: 'products';
-
-            if (empty($structureData)) {
-                $this->getResponse()->setBodyJson([
-                    'success' => true,
-                    'preview' => json_encode([$rootKey => []], JSON_PRETTY_PRINT),
-                    'count' => 0,
-                ]);
-                return;
-            }
-
             // Use Mapper for value extraction
             $mapper = Mage::getModel('feedmanager/mapper', $feed);
 
@@ -449,16 +438,25 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
 
             $products = [];
             foreach ($collection as $product) {
-                $products[] = $feed->getFileFormat() === 'jsonl'
-                    ? $mapper->mapProductToJsonlStructure($product, $structureData)
-                    : $mapper->mapProductToJsonStructure($product, $structureData);
+                // An empty builder gives the default fields, as the generation does
+                $products[] = $structureData
+                    ? $mapper->mapProductToJsonStructure($product, $structureData)
+                    : $mapper->mapProduct($product);
             }
 
-            $output = [$rootKey => $products];
+            // A JSONL file has one product on each line
+            $isJsonl = $feed->getFileFormat() === 'jsonl';
+            $preview = $isJsonl
+                ? implode("\n", array_map(
+                    static fn(array $row): string => json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR),
+                    $products,
+                ))
+                : json_encode([$feed->getJsonRootKey() ?: 'products' => $products], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 
             $this->getResponse()->setBodyJson([
                 'success' => true,
-                'preview' => json_encode($output, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+                'preview' => $preview,
+                'format' => $isJsonl ? 'jsonl' : 'json',
                 'count' => count($products),
             ]);
 

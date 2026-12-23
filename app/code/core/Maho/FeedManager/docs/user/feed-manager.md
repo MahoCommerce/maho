@@ -109,7 +109,7 @@ The **Mapping** tab is where you define your feed structure. See the [Mapping Bu
 
 ### Step 4: Preview & Generate
 
-Use the **Preview** button to test your feed. It shows the first products that the feed exports, with the filters and the store view of the saved feed. When satisfied, click **"Generate Now"** to create the full feed.
+Use the **Preview** button to test your feed. It shows the first products that the feed exports, with the filters and the store view of the saved feed. It looks at the first 1000 products only, so a feed with a strict filter can show an empty preview. When satisfied, click **"Generate Now"** to create the full feed.
 
 ---
 

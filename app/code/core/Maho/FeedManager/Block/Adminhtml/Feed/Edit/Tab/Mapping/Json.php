@@ -502,6 +502,7 @@ class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tab_Mapping_Json extends Maho_F
                         content.textContent = "Error: " + data.message;
                     } else {
                         content.textContent = data.preview;
+                        content.dataset.format = data.format;
                     }
                 })
                 .catch(function(err) {
@@ -519,7 +520,8 @@ class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tab_Mapping_Json extends Maho_F
             },
 
             validateJson: function() {
-                var content = document.getElementById("json-preview-content").textContent;
+                var preview = document.getElementById("json-preview-content");
+                var content = preview.textContent;
                 var status = document.getElementById("json-validation-status");
 
                 if (!content || content.trim() === "") {
@@ -528,7 +530,9 @@ class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tab_Mapping_Json extends Maho_F
                 }
 
                 try {
-                    JSON.parse(content);
+                    (preview.dataset.format === "jsonl" ? content.split("\\n") : [content]).forEach(function(part) {
+                        JSON.parse(part);
+                    });
                     status.innerHTML = \'<span style="color:#185b00">&#10004; ' . $this->__('Valid JSON') . '</span>\';
                 } catch (e) {
                     var errorMsg = e.message || "' . $this->__('Invalid JSON') . '";

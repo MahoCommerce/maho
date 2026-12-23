@@ -291,9 +291,7 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
 
             case 'writer':
                 if ($this->_jsonStructureParsed !== null) {
-                    $mappedData = $this->_feed->getFileFormat() === 'jsonl'
-                        ? $this->_mapper->mapProductToJsonlStructure($product, $this->_jsonStructureParsed)
-                        : $this->_mapper->mapProductToJsonStructure($product, $this->_jsonStructureParsed);
+                    $mappedData = $this->_mapper->mapProductToJsonStructure($product, $this->_jsonStructureParsed);
                 } else {
                     $mappedData = $this->_mapper->mapProduct($product);
                 }
