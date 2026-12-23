@@ -515,9 +515,9 @@ describe('A Quantity condition of a dynamic rule', function () {
     });
 });
 
-describe('A date condition of a dynamic rule', function () {
-    it('compares the day of the product with the day of the condition', function (string $operator, ?string $date, bool $matches) {
-        $condition = Mage::getModel('feedmanager/rule_condition_product')
+describe('A date condition of a product rule', function () {
+    it('compares the day of the product with the day of the condition', function (string $model, string $operator, ?string $date, bool $matches) {
+        $condition = Mage::getModel($model)
             ->setAttribute('news_from_date')
             ->setOperator($operator)
             ->setValue('2020-01-01');
@@ -525,7 +525,7 @@ describe('A date condition of a dynamic rule', function () {
 
         expect($condition->validate($product))->toBe($matches)
             ->and($product->getData('news_from_date'))->toBe($date);
-    })->with([
+    })->with(['feedmanager/rule_condition_product', 'catalogrule/rule_condition_product'])->with([
         'a later day' => ['>', '2026-01-01 00:00:00', true],
         'an earlier day' => ['>', '2019-12-31 00:00:00', false],
         'the same day' => ['==', '2020-01-01 00:00:00', true],
@@ -705,6 +705,10 @@ describe('The upgrade of the shipped rules', function () {
     })->with([
         'identifier exists' => ['identifier_exists', 0, ['output_value' => 'true'], ['mpn' => 'AB-1'], 'true', ['gtin' => null, 'mpn' => null], 'no'],
         'sale price' => ['sale_price', 1, ['output_value' => '0'], ['price' => '10', 'special_price' => '9'], '9.00', ['price' => '10', 'special_price' => null], '0'],
+        'another sale price attribute' => [
+            'sale_price', 0, ['output_attribute' => 'msrp'],
+            ['price' => '10', 'special_price' => '9', 'msrp' => '7'], '7', ['price' => '10', 'special_price' => null, 'msrp' => '7'], '',
+        ],
         'combined sale price' => [
             'sale_price', 0, ['output_type' => 'combined', 'output_value' => ' USD', 'combined_position' => 'suffix'],
             ['price' => '10', 'special_price' => '9'], '9 USD', ['price' => '10', 'special_price' => null], '',

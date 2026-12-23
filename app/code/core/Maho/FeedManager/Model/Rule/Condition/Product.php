@@ -8,7 +8,7 @@
 
 declare(strict_types=1);
 
-class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Condition_Product_Abstract
+class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Catalog_Model_Rule_Condition_Product
 {
     /**
      * These special attributes are not product attributes, so they have no attribute values to load.
@@ -112,67 +112,6 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
         return $stockItem?->getId()
             ? $stockItem
             : Mage::getModel('cataloginventory/stock_item')->loadByProduct((int) $object->getId());
-    }
-
-    protected function _validateProduct(\Maho\DataObject $object): bool
-    {
-        return Mage_Rule_Model_Condition_Abstract::validate($object);
-    }
-
-    /**
-     * Restore old attribute value
-     */
-    protected function _restoreOldAttrValue(\Maho\DataObject $object, mixed $oldAttrValue): void
-    {
-        $attrCode = $this->getAttribute();
-        if (is_null($oldAttrValue)) {
-            $object->unsetData($attrCode);
-        } else {
-            $object->setData($attrCode, $oldAttrValue);
-        }
-    }
-
-    protected function _getAttributeValue(\Maho\DataObject $object): mixed
-    {
-        $attrCode = $this->getAttribute();
-        $storeId = $object->getStoreId();
-        $defaultStoreId = Mage_Core_Model_App::ADMIN_STORE_ID;
-        $productValues = $this->_entityAttributeValues[$object->getId()] ?? [];
-        $defaultValue = $productValues[$defaultStoreId] ?? $object->getData($attrCode);
-        $value = $productValues[$storeId] ?? $defaultValue;
-
-        $value = $this->_prepareDatetimeValue($value, $object);
-        $value = $this->_prepareMultiselectValue($value, $object);
-
-        return $value;
-    }
-
-    /**
-     * Prepare datetime attribute value
-     */
-    protected function _prepareDatetimeValue(mixed $value, \Maho\DataObject $object): mixed
-    {
-        $attribute = $object->getResource()->getAttribute($this->getAttribute());
-        if ($attribute && $attribute->getBackendType() === 'datetime') {
-            if (!$value) {
-                return null;
-            }
-            // A date condition holds 'Y-m-d' text, so compare the day of the product as text too
-            $value = $this->getInputType() === 'date' ? substr((string) $value, 0, 10) : strtotime($value);
-        }
-        return $value;
-    }
-
-    /**
-     * Prepare multiselect attribute value
-     */
-    protected function _prepareMultiselectValue(mixed $value, \Maho\DataObject $object): mixed
-    {
-        $attribute = $object->getResource()->getAttribute($this->getAttribute());
-        if ($attribute && $attribute->getFrontendInput() === 'multiselect') {
-            $value = strlen((string) $value) ? explode(',', (string) $value) : [];
-        }
-        return $value;
     }
 
     /**
