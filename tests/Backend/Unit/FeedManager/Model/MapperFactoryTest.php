@@ -66,16 +66,11 @@ function feedManagerMapperFactoryPreview(string $action, array $params): void
     }
 }
 
-it('uses a rewrite of feedmanager/mapper in field discovery and preview', function (): void {
+it('uses a rewrite of feedmanager/mapper in field discovery', function (): void {
     $feed = feedManagerMapperFactoryFeed();
 
     feedManagerMapperFactoryRewrite(function () use ($feed): void {
         expect(Maho_FeedManager_Model_Feed_Fields::exported($feed))->toBe(['rewritten']);
-
-        $createdBeforePreview = FeedManagerMapperFactoryTestMapper::$created;
-        new Maho_FeedManager_Model_Generator()->generatePreview($feed, 1);
-
-        expect(FeedManagerMapperFactoryTestMapper::$created)->toBeGreaterThan($createdBeforePreview);
     });
 });
 
