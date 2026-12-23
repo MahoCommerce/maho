@@ -959,7 +959,7 @@ class Maho_FeedManager_Model_Mapper
 
         $resolved = $rawData;
         foreach (array_keys($rawData) as $key) {
-            if (str_starts_with((string) $key, 'parent_') || str_starts_with((string) $key, '_')) {
+            if (str_starts_with((string) $key, 'parent_')) {
                 continue;
             }
             $resolved[$key] = self::getValueWithParentMode((string) $key, $rawData, $useParentMode);

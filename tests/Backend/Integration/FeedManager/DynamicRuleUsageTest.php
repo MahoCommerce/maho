@@ -30,7 +30,7 @@ function createUsageRule(string $code): Maho_FeedManager_Model_DynamicRule
     return Mage::getModel('feedmanager/dynamicRule')->load($rule->getId());
 }
 
-function createUsageFeed(string $ruleCode): Maho_FeedManager_Model_Feed
+function createUsageFeed(string $ruleCode, string $sku = 'no-product-has-this-sku'): Maho_FeedManager_Model_Feed
 {
     $feed = Mage::getModel('feedmanager/feed')
         ->setName('Usage feed')
@@ -51,7 +51,7 @@ function createUsageFeed(string $ruleCode): Maho_FeedManager_Model_Feed
             'type' => 'feedmanager/rule_condition_product',
             'attribute' => 'sku',
             'operator' => '==',
-            'value' => 'no-product-has-this-sku',
+            'value' => $sku,
         ]],
     ]);
 
@@ -100,6 +100,18 @@ describe('A dynamic rule that a feed uses', function () {
         'disable' => [fn(Maho_FeedManager_Model_DynamicRule $rule) => $rule->setIsEnabled(0)->save()],
         'another code' => [fn(Maho_FeedManager_Model_DynamicRule $rule) => $rule->setCode('usage_renamed')->save()],
     ]);
+
+    it('is also found in the attribute mapping of a feed', function () {
+        $this->feed->setFileFormat('jsonl')->setCsvColumns(null)->save();
+        Mage::getModel('feedmanager/attributeMapping')
+            ->setFeedId((int) $this->feed->getId())
+            ->setPlatformAttribute('label')
+            ->setSourceType('rule')
+            ->setSourceValue('usage_used')
+            ->save();
+
+        expect(fn() => $this->used->delete())->toThrow(Mage_Core_Exception::class, 'Usage feed');
+    });
 
     it('accepts another name', function () {
         $this->used->setName('New name')->save();
@@ -153,8 +165,19 @@ describe('The generation of a feed whose dynamic rule is gone', function () {
 
     it('continues with a message when the rule is disabled', function () {
         ($this->setRule)(['is_enabled' => 0]);
+        // A CSV file without a product is empty, and an empty file fails
+        $product = Mage::getResourceModel('catalog/product_collection')
+            ->addAttributeToFilter('type_id', 'simple')
+            ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
+            ->addAttributeToFilter('visibility', ['neq' => Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE])
+            ->addWebsiteFilter(1)
+            ->setPageSize(1)
+            ->getFirstItem();
+        $this->feed->delete();
+        $this->feed = createUsageFeed('usage_used', $product->getSku());
         $log = Mage::getService('feedmanager/feed')->generate($this->feed);
 
+        expect($log->getStatus())->toBe(Maho_FeedManager_Model_Log::STATUS_COMPLETED);
         expect(implode(' ', $log->getErrorMessagesArray()))->toContain('are disabled: usage_used');
     });
 });

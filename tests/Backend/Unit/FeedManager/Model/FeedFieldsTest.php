@@ -205,3 +205,18 @@ describe('Item template field syntax', function () {
             ->toBe(['type' => 'attribute', 'value' => 'weight', 'length' => '50']);
     });
 });
+
+describe('The dynamic rules of a feed', function () {
+    it('reads a field below another field', function (array $data) {
+        expect(Maho_FeedManager_Model_Feed_Fields::ruleCodes(fieldsFeed($data, 'custom')))->toBe(['my_rule']);
+    })->with([
+        'XML builder' => [[
+            'file_format' => 'xml',
+            'xml_structure' => '[{"tag":"group","children":[{"tag":"stock","source_type":"rule","source_value":"my_rule"}]}]',
+        ]],
+        'JSON builder' => [[
+            'file_format' => 'json',
+            'json_structure' => '{"offer":{"type":"object","properties":{"stock":{"source_type":"rule","source_value":"my_rule"}}}}',
+        ]],
+    ]);
+});

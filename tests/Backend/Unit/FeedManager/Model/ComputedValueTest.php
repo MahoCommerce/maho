@@ -85,6 +85,14 @@ describe('A computed value of the feed row', function () {
             ->and($mapper->resolveFieldValue($config, ['_sale_price' => ''], $product))->toBe('');
     });
 
+    it('follows the parent mode in a combined field', function () {
+        $mapper = new Maho_FeedManager_Model_Mapper(Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1));
+        $config = ['source_type' => 'combined', 'source_value' => '{{_availability}}', 'use_parent' => 'always'];
+        $row = ['_availability' => 'in stock', 'parent__availability' => 'out of stock'];
+
+        expect($mapper->resolveFieldValue($config, $row, Mage::getModel('catalog/product')))->toBe('out of stock');
+    });
+
     it('is in the source list of the builders', function () {
         $block = Mage::app()->getLayout()->createBlock('feedmanager/adminhtml_feed_edit_tab_mapping_csv');
         $options = new ReflectionMethod($block, '_getProductAttributeOptionsForEditor')->invoke($block);
