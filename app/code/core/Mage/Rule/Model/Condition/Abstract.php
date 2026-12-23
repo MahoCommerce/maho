@@ -585,11 +585,12 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         }
 
         $elementType = $this->getValueElementType();
-        // A text field renders a list as an empty value
-        if ($elementType === 'text' && is_array($elementParams['value'])) {
-            if ($this->isArrayOperatorType()) {
+        // A text field and a single select submit one value. The multiple select keeps the list a list, because the
+        // joined text matches other products than the list.
+        if (is_array($elementParams['value'])) {
+            if ($elementType === 'text' && $this->isArrayOperatorType()) {
                 $elementParams['value'] = implode(',', $elementParams['value']);
-            } else {
+            } elseif (in_array($elementType, ['text', 'select'], true)) {
                 $elementType = 'multiselect';
             }
         }
@@ -609,8 +610,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
 
     /**
      * Add the stored value to a single select that does not offer it. Without a selected option, the browser submits
-     * the first one, and an unchanged save replaces the value. A single select submits one option, so a list becomes
-     * one option with the joined values.
+     * the first one, and an unchanged save replaces the value. A text with commas becomes one option.
      *
      * @param array<string, mixed> $params
      * @return array<string, mixed>
@@ -619,9 +619,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     {
         $options = $params['values'] ?? [];
         $value = $params['value'];
-        if (is_array($value)) {
-            $value = implode(',', $value);
-        }
         if ($value === null || $value === false || $value === '' || $this->_isOfferedValue($options, $value)) {
             return $params;
         }
@@ -629,7 +626,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         $items = $this->isArrayOperatorType() ? preg_split('#\s*[,;]\s*#', (string) $value, -1, PREG_SPLIT_NO_EMPTY) : [$value];
         $label = implode(', ', array_map(fn(bool|float|int|string $item): string => $this->_getStoredValueLabel($options, $item), $items));
 
-        $params['value'] = $value;
         $params['values'] = [...$options, ['value' => $value, 'label' => $label]];
         $params['value_name'] = $label;
         return $params;

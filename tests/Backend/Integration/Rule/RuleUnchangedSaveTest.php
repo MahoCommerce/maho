@@ -359,6 +359,21 @@ it('keeps a deleted customer group in a customer segment on an unchanged save', 
         ->and($condition->getValueElement()->getValueName())->toBe($groupId . ' (no longer available)');
 });
 
+it('keeps a list of a single select that the operator does not take, so that the rule still matches nothing', function (string $operator) {
+    ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
+    $product = ruleEditProduct('rule-edit-' . uniqid(), [$code => $options[2]]);
+    $list = [(string) $options[0], (string) $options[1]];
+    $rule = ruleEditCatalogPriceRule(['attribute' => $code, 'operator' => $operator, 'value' => $list]);
+    expect($rule->getConditions()->validate($product))->toBeFalse();
+
+    $saved = ruleEditSaveRuleUnchanged($rule, ['conditions']);
+    $condition = $saved->getConditions()->getConditions()[0];
+
+    expect($condition->getOperator())->toBe($operator)
+        ->and($condition->getData('value'))->toBe($list)
+        ->and($saved->getConditions()->validate($product))->toBeFalse();
+})->with(['is' => '==', 'is not' => '!=']);
+
 it('labels a stored list and shows that a deleted option is no longer available', function () {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $list = ruleEditCatalogPriceRule(['attribute' => $code, 'operator' => '()', 'value' => $options[0] . ',' . $options[1]]);
