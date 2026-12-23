@@ -42,7 +42,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
-    foreach (['web/cookie/cookie_lifetime', 'general/locale/code', 'web/unsecure/base_url'] as $path) {
+    foreach (['web/cookie/cookie_lifetime', 'general/locale/code', 'web/unsecure/base_url', 'web/secure/base_url'] as $path) {
         Mage::getService('core/config')->delete($path, 'stores', $this->storeId);
     }
     Mage::getService('core/config')->delete('web/cookie/cookie_lifetime', 'default', 0);
@@ -140,6 +140,32 @@ describe('a setting that Maho keeps for all store views', function () {
 
         expect($cached)->toBeFalse();
     });
+
+    it('gives the API the allowed origins that a command can know', function (string $secureUrl, string $expected) {
+        $host = $_SERVER['HTTP_HOST'] ?? null;
+        $origins = $_ENV['CORS_ALLOW_ORIGIN'] ?? null;
+        unset($_SERVER['HTTP_HOST'], $_ENV['CORS_ALLOW_ORIGIN']);
+        Mage::getService('core/config')->save('web/unsecure/base_url', '{{base_url}}', 'stores', $this->storeId);
+        Mage::getService('core/config')->save('web/secure/base_url', $secureUrl, 'stores', $this->storeId);
+        Mage::app()->setCurrentStore($this->storeId);
+
+        new Maho\ApiPlatform\Kernel('prod', false);
+        $allowed = $_ENV['CORS_ALLOW_ORIGIN'];
+
+        unset($_ENV['CORS_ALLOW_ORIGIN']);
+        if ($origins !== null) {
+            $_ENV['CORS_ALLOW_ORIGIN'] = $origins;
+        }
+        if ($host !== null) {
+            $_SERVER['HTTP_HOST'] = $host;
+        }
+
+        expect(Mage::helper('core')->jsonDecode($allowed))->toBe($expected === '' ? [] : [$expected]);
+    })->with([
+        'no localhost for {{base_url}}' => ['{{base_url}}', ''],
+        'a real secure URL' => ['https://shop.example.com/', 'https://shop.example.com'],
+        'a real localhost URL' => ['http://localhost/', 'http://localhost'],
+    ]);
 
     it('applies when a module writes it and reloads the configuration', function () {
         Mage::getConfig()->saveConfig('general/locale/code', 'nl_NL', 'stores', $this->storeId)->reinit();
