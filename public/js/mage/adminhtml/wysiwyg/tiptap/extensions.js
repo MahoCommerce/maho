@@ -415,7 +415,10 @@ export const MahoWidgetBlock = Node.create({
                     });
                     return;
                 }
-                Variables.openDialog(this.options.variableUrl, opts);
+                // An editor with no list and no URL has no variables to offer
+                if (this.options.variableUrl) {
+                    Variables.openDialog(this.options.variableUrl, opts);
+                }
             },
         }
     },

@@ -19,8 +19,9 @@ const EMAIL_VARIABLES_ADMIN_USER = 'email-variables-admin';
 const EMAIL_VARIABLES_ADMIN_PASSWORD = 'Password123!';
 const EMAIL_VARIABLES_NAME = '{{config path="trans_email/ident_general/name"}}';
 const EMAIL_VARIABLES_EMAIL = '{{config path="trans_email/ident_general/email"}}';
-// No list of variables holds this one
-const EMAIL_VARIABLES_UNLISTED = '{{var store.getFrontendName()}}';
+// No list of variables holds these two
+const EMAIL_VARIABLES_UNLISTED = '{{customVar code=not_in_the_list}}';
+const EMAIL_VARIABLES_BLOCK = '{{block type="core/template"}}';
 
 beforeEach(function () {
     createBrowserAdmin(EMAIL_VARIABLES_ADMIN_USER, EMAIL_VARIABLES_ADMIN_PASSWORD);
@@ -29,7 +30,7 @@ beforeEach(function () {
         ->setTemplateCode('Email variables ' . uniqid())
         ->setTemplateSubject('Variables')
         ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
-        ->setTemplateText('<p>Hi ' . EMAIL_VARIABLES_NAME . ' ' . EMAIL_VARIABLES_UNLISTED . '</p>')
+        ->setTemplateText('<p>Hi ' . EMAIL_VARIABLES_NAME . ' ' . EMAIL_VARIABLES_UNLISTED . ' ' . EMAIL_VARIABLES_BLOCK . '</p>')
         ->save();
 });
 
@@ -90,13 +91,15 @@ it('changes a variable with a double-click, and keeps it when no variable is sel
 
     doubleClickEmailVariable($page, EMAIL_VARIABLES_UNLISTED);
     confirmEmailVariable($page);
-    expect(emailVariablesDirectives($page))->toBe(EMAIL_VARIABLES_NAME . ' ' . EMAIL_VARIABLES_UNLISTED);
+    expect(emailVariablesDirectives($page))->toBe(implode(' ', [EMAIL_VARIABLES_NAME, EMAIL_VARIABLES_UNLISTED, EMAIL_VARIABLES_BLOCK]));
 
     doubleClickEmailVariable($page, EMAIL_VARIABLES_NAME);
     expect($page->script('document.querySelector("#variables-chooser input[name=variable]:checked")?.value'))
         ->toBe(EMAIL_VARIABLES_NAME);
     confirmEmailVariable($page, EMAIL_VARIABLES_EMAIL);
-    expect(emailVariablesDirectives($page))->toBe(EMAIL_VARIABLES_EMAIL . ' ' . EMAIL_VARIABLES_UNLISTED);
+    expect(emailVariablesDirectives($page))->toBe(implode(' ', [EMAIL_VARIABLES_EMAIL, EMAIL_VARIABLES_UNLISTED, EMAIL_VARIABLES_BLOCK]));
+
+    doubleClickEmailVariable($page, EMAIL_VARIABLES_BLOCK);
 });
 
 it('inserts a variable of a loaded default template from the editor toolbar', function () {
