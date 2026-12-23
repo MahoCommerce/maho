@@ -328,7 +328,7 @@ Every Dynamic Rule is yours. Maho installs no rules, and the default fields of t
 - If a feed uses a rule that does not exist, the generation stops and the message names the rule.
 - If a feed uses a rule that is disabled, the field is empty and the log of the feed names the rule.
 
-Earlier versions installed the rules `stock_status`, `availability`, `identifier_exists` and `sale_price`. The upgrade deletes each one that no feed uses and that you never saved. It keeps the others as your own rules. For a new feed, use the [computed values](#computed-values) instead.
+Earlier versions installed the rules `stock_status`, `availability`, `identifier_exists` and `sale_price`. The [computed values](#computed-values) replace them. The upgrade deletes each rule that you never saved, and changes the feeds that use it to the computed value. It keeps a rule that you saved as your own rule, and the feeds continue to use it.
 
 The output attribute **Sale Price** gives the current price when it is lower than the regular price (see [Default Prices](#default-prices)), otherwise nothing. For a price field, the default price fields of the platforms or the computed value **Sale Price** are the better choice: a Dynamic Rule gives a price as the store saves it and does not follow the **Tax Mode** of the feed.
 

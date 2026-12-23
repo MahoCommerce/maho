@@ -96,45 +96,74 @@ $unchangedSalePriceCases = [
     ],
 ];
 
-$shippedCodes = ['stock_status', 'availability', 'identifier_exists', 'sale_price'];
-
-$usedCodes = $connection->fetchCol(
-    $connection->select()
-        ->from($installer->getTable('feedmanager/attribute_mapping'), ['source_value'])
-        ->where('source_type = ?', 'rule'),
-);
-$feeds = $connection->fetchAll(
-    $connection->select()->from($installer->getTable('feedmanager/feed'), ['xml_structure', 'csv_columns', 'json_structure']),
-);
-foreach ($feeds as $feed) {
-    foreach ($feed as $definition) {
-        if ((string) $definition === '') {
-            continue;
-        }
-        try {
-            $definition = Mage::helper('core')->jsonDecode($definition);
-            $usedCodes = [...$usedCodes, ...Maho_FeedManager_Model_Feed_Fields::collectRuleCodes((array) $definition)];
-        } catch (\JsonException) {
-            // A definition that is not readable can use any rule
-            $usedCodes = $shippedCodes;
-            break 2;
-        }
-    }
-}
+// The values of the feed row that replace the rules
+$replacements = [
+    'stock_status' => '_availability_underscore',
+    'availability' => '_availability',
+    'identifier_exists' => '_identifier_exists',
+    'sale_price' => '_sale_price',
+];
 
 $rules = $connection->fetchAll(
     $connection->select()
         ->from($dynamicRuleTable, ['code', 'cases', 'description', 'created_at', 'updated_at'])
-        ->where('code IN (?)', $shippedCodes),
+        ->where('code IN (?)', array_keys($replacements)),
 );
+// The two dates are equal when nobody saved the rule. A saved rule stays, because the merchant can have changed it.
+$savedRules = array_filter($rules, static fn(array $rule): bool => $rule['created_at'] !== $rule['updated_at']);
+$replacements = array_diff_key($replacements, array_flip(array_column($savedRules, 'code')));
 
-foreach ($rules as $rule) {
-    // The presets do not use these rules any more. The two dates are equal when nobody saved the rule.
-    if ($rule['created_at'] === $rule['updated_at'] && !in_array($rule['code'], $usedCodes, true)) {
-        $connection->delete($dynamicRuleTable, ['code = ?' => $rule['code']]);
-        continue;
+$replaceRules = static function (array|\stdClass $definition) use (&$replaceRules, $replacements): bool {
+    $isChanged = false;
+    if ($definition instanceof \stdClass && ($definition->source_type ?? null) === 'rule') {
+        $value = $replacements[(string) ($definition->source_value ?? '')] ?? null;
+        if ($value !== null) {
+            $definition->source_type = 'attribute';
+            $definition->source_value = $value;
+            $isChanged = true;
+        }
     }
+    foreach ((array) $definition as $child) {
+        if (is_array($child) || $child instanceof \stdClass) {
+            $isChanged = $replaceRules($child) || $isChanged;
+        }
+    }
+    return $isChanged;
+};
 
+$feedTable = $installer->getTable('feedmanager/feed');
+$feeds = $connection->fetchAll(
+    $connection->select()->from($feedTable, ['feed_id', 'xml_structure', 'csv_columns', 'json_structure']),
+);
+foreach ($feeds as $feed) {
+    $data = [];
+    foreach (['xml_structure', 'csv_columns', 'json_structure'] as $column) {
+        try {
+            // As objects, because an array cannot tell {} from []
+            $definition = Mage::helper('core')->jsonDecode($feed[$column], false);
+        } catch (\JsonException) {
+            // No feed can be generated from this definition
+            continue;
+        }
+        if ((is_array($definition) || $definition instanceof \stdClass) && $replaceRules($definition)) {
+            $data[$column] = Mage::helper('core')->jsonEncode($definition);
+        }
+    }
+    if ($data !== []) {
+        $connection->update($feedTable, $data, ['feed_id = ?' => (int) $feed['feed_id']]);
+    }
+}
+
+foreach ($replacements as $code => $value) {
+    $connection->update(
+        $installer->getTable('feedmanager/attribute_mapping'),
+        ['source_type' => 'attribute', 'source_value' => $value],
+        ['source_type = ?' => 'rule', 'source_value = ?' => $code],
+    );
+    $connection->delete($dynamicRuleTable, ['code = ?' => $code]);
+}
+
+foreach ($savedRules as $rule) {
     $stored = Mage::helper('core/string')->unserialize($rule['cases']);
     if (!is_array($stored)) {
         continue;

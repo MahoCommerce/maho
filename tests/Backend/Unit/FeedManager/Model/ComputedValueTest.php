@@ -40,11 +40,9 @@ describe('A computed value of the feed row', function () {
     ]);
 
     it('tells if the product has a GTIN or an MPN', function (?string $gtin, ?string $mpn, string $expected) {
-        $row = computedValueRow([]);
-        $method = new ReflectionMethod(Maho_FeedManager_Model_Mapper::class, '_hasIdentifier');
+        $method = new ReflectionMethod(Maho_FeedManager_Model_Mapper::class, '_getComputedValues');
 
-        expect($row['_identifier_exists'])->toBeIn(['yes', 'no'])
-            ->and($method->invoke(null, ['gtin' => $gtin, 'mpn' => $mpn] + $row) ? 'yes' : 'no')->toBe($expected);
+        expect($method->invoke(null, ['gtin' => $gtin, 'mpn' => $mpn], true)['_identifier_exists'])->toBe($expected);
     })->with([
         'a GTIN' => ['4006381333931', null, 'yes'],
         'an MPN' => [null, 'AB-1', 'yes'],
@@ -53,10 +51,10 @@ describe('A computed value of the feed row', function () {
         'only spaces' => [' ', ' ', 'no'],
     ]);
 
-    it('gives the current price only when it is lower than the regular price', function (float $regular, float $final, float|string $expected) {
+    it('gives the current price only when it is lower than the regular price', function (float $regular, float $final, string $expected) {
         expect(computedValueRow(['price' => $regular, 'final_price' => $final])['_sale_price'])->toBe($expected);
     })->with([
-        'a sale' => [10.0, 9.0, 9.0],
+        'a sale' => [10.0, 9.0, '9.00'],
         'no sale' => [10.0, 10.0, ''],
         'a higher price' => [10.0, 12.0, ''],
         'less than a cent' => [10.004, 10.001, ''],
@@ -70,8 +68,7 @@ describe('A computed value of the feed row', function () {
         try {
             $data = ['price' => 20.0, 'final_price' => 10.0, 'tax_class_id' => 2, 'tax_percent' => 22];
             $row = computedValueRow($data, 'incl');
-            expect($row['_sale_price'])->toBe(round((float) $row['final_price'], 2))
-                ->and($row['_sale_price'])->toBe(12.2);
+            expect($row['_sale_price'])->toBe('12.20');
         } finally {
             $store->setConfig('tax/calculation/price_includes_tax', $original);
         }
@@ -84,7 +81,7 @@ describe('A computed value of the feed row', function () {
         $config = ['source_type' => 'attribute', 'source_value' => '_sale_price'];
         $product = Mage::getModel('catalog/product');
 
-        expect($mapper->resolveFieldValue($config, ['_sale_price' => 9.5], $product))->toBe('9,50 EUR')
+        expect($mapper->resolveFieldValue($config, ['_sale_price' => '9.50'], $product))->toBe('9,50 EUR')
             ->and($mapper->resolveFieldValue($config, ['_sale_price' => ''], $product))->toBe('');
     });
 

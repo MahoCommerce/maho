@@ -569,11 +569,9 @@ class Maho_FeedManager_Model_Mapper
         $this->_applyTaxMode($data, $isVariant ? $this->getParentProduct($product) : $product);
 
         // The code of a product attribute starts with a letter, so the underscore prevents a clash
-        $data['_availability'] = $isInStock ? 'in stock' : 'out of stock';
-        $data['_availability_underscore'] = $isInStock ? 'in_stock' : 'out_of_stock';
-        $data['_identifier_exists'] = self::_hasIdentifier($data) ? 'yes' : 'no';
+        $data = array_replace($data, self::_getComputedValues($data, (bool) $isInStock));
         // After the variant prices and the tax mode, which change both prices
-        $data['_sale_price'] = self::getSalePrice($data['regular_price'], $data['final_price']) ?? '';
+        $data['_sale_price'] = self::getSalePrice($data['regular_price'], $data['final_price']);
 
         // Currency from store
         $data['currency'] = Mage::app()->getStore($this->_storeId)->getCurrentCurrencyCode();
@@ -707,7 +705,7 @@ class Maho_FeedManager_Model_Mapper
         }
 
         $this->_applyTaxMode($data, $parent);
-        $data['_identifier_exists'] = self::_hasIdentifier($data) ? 'yes' : 'no';
+        $data = array_replace($data, self::_getComputedValues($data, Mage::helper('cataloginventory')->isInStock($parent)));
 
         // Cache the extracted data
         $this->_parentDataCache[$parentId] = $data;
@@ -1540,23 +1538,34 @@ class Maho_FeedManager_Model_Mapper
     }
 
     /**
-     * The current price when it is lower than the regular price, otherwise null.
+     * The current price when it is lower than the regular price, otherwise an empty string.
      *
      * Compares at two decimals, as the Current Price transformer does.
      */
-    public static function getSalePrice(float|int|string|null $regularPrice, float|int|string|null $finalPrice): ?float
+    public static function getSalePrice(float|int|string|null $regularPrice, float|int|string|null $finalPrice): string
     {
         $finalPrice = round((float) $finalPrice, 2);
 
-        return $finalPrice > 0 && $finalPrice < round((float) $regularPrice, 2) ? $finalPrice : null;
+        return $finalPrice > 0 && $finalPrice < round((float) $regularPrice, 2)
+            ? number_format($finalPrice, 2, '.', '')
+            : '';
     }
 
     /**
+     * The values that a product and its parent both have.
+     *
      * @param array<string, mixed> $data Product row
+     * @return array<string, string>
      */
-    protected static function _hasIdentifier(array $data): bool
+    protected static function _getComputedValues(array $data, bool $isInStock): array
     {
-        return trim((string) ($data['gtin'] ?? '')) !== '' || trim((string) ($data['mpn'] ?? '')) !== '';
+        $hasIdentifier = trim((string) ($data['gtin'] ?? '')) !== '' || trim((string) ($data['mpn'] ?? '')) !== '';
+
+        return [
+            '_availability' => $isInStock ? 'in stock' : 'out of stock',
+            '_availability_underscore' => $isInStock ? 'in_stock' : 'out_of_stock',
+            '_identifier_exists' => $hasIdentifier ? 'yes' : 'no',
+        ];
     }
 
     /**

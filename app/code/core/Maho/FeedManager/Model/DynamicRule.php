@@ -435,8 +435,7 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
         }
 
         if ($attributeCode === '_sale_price') {
-            $salePrice = Maho_FeedManager_Model_Mapper::getSalePrice($product->getPrice(), $product->getFinalPrice());
-            return $salePrice === null ? '' : number_format($salePrice, 2, '.', '');
+            return Maho_FeedManager_Model_Mapper::getSalePrice($product->getPrice(), $product->getFinalPrice());
         }
 
         return $product->getData($attributeCode);

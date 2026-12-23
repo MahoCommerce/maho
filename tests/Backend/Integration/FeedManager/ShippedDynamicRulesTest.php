@@ -60,6 +60,26 @@ function insertShippedRules(): void
     $adapter->update($table, ['created_at' => '2026-01-01 00:00:00'], ['code IN (?)' => SHIPPED_RULE_CODES]);
 }
 
+function markShippedRulesAsNeverSaved(string ...$codes): void
+{
+    $resource = Mage::getSingleton('core/resource');
+    $resource->getConnection('core_write')->update(
+        $resource->getTableName('feedmanager/dynamic_rule'),
+        ['updated_at' => '2026-01-01 00:00:00'],
+        ['code IN (?)' => $codes],
+    );
+}
+
+function insertOldFeed(array $data): int
+{
+    $resource = Mage::getSingleton('core/resource');
+    $adapter = $resource->getConnection('core_write');
+    $table = $resource->getTableName('feedmanager/feed');
+    $adapter->insert($table, $data + ['name' => 'Old feed', 'platform' => 'facebook', 'store_id' => 1, 'filename' => 'old-feed']);
+
+    return (int) $adapter->fetchOne($adapter->select()->from($table, ['feed_id'])->where('filename = ?', 'old-feed'));
+}
+
 function insertUpgradedShippedRules(): void
 {
     insertShippedRules();
@@ -657,61 +677,114 @@ describe('The upgrade of the shipped rules', function () {
         $this->adapter->rollBack();
     });
 
-    it('deletes the rules that nobody saved and no feed uses', function () {
-        $this->adapter->update($this->table, ['updated_at' => '2026-01-01 00:00:00'], ['code IN (?)' => SHIPPED_RULE_CODES]);
+    it('deletes the rules that nobody saved', function () {
+        markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
 
         upgradeShippedRules();
 
         expect(storedShippedRuleCodes())->toBe([]);
     });
 
-    it('keeps a rule that nobody saved when a feed uses it', function (array $feedData, array $kept) {
-        $this->adapter->update($this->table, ['updated_at' => '2026-01-01 00:00:00'], ['code IN (?)' => SHIPPED_RULE_CODES]);
-        $resource = Mage::getSingleton('core/resource');
-        $this->adapter->insert($resource->getTableName('feedmanager/feed'), $feedData + [
-            'name' => 'Old feed', 'platform' => 'facebook', 'store_id' => 1, 'filename' => 'old-feed',
-        ]);
+    it('changes a feed that uses a rule that nobody saved to the value in code', function (string $column, string $before, string $after) {
+        markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
+        $feedId = insertOldFeed([$column => $before]);
 
         upgradeShippedRules();
 
-        expect(storedShippedRuleCodes())->toBe($kept);
+        expect(storedShippedRuleCodes())->toBe([])
+            ->and(Mage::getModel('feedmanager/feed')->load($feedId)->getData($column))->toBe($after);
     })->with([
         'in a nested XML element' => [
-            ['xml_structure' => '[{"tag":"group","children":[{"tag":"g:availability","source_type":"rule","source_value":"stock_status"}]}]'],
-            ['stock_status'],
+            'xml_structure',
+            '[{"tag":"group","children":[{"tag":"stock","source_type":"rule","source_value":"stock_status","use_parent":"always"}]}]',
+            '[{"tag":"group","children":[{"tag":"stock","source_type":"attribute","source_value":"_availability_underscore","use_parent":"always"}]}]',
         ],
-        'in a CSV column' => [
-            ['csv_columns' => '[{"name":"sale","source_type":"rule","source_value":"sale_price"}]'],
-            ['sale_price'],
+        'in two CSV columns' => [
+            'csv_columns',
+            '[{"name":"sale","source_type":"rule","source_value":"sale_price"},{"name":"id","source_type":"rule","source_value":"identifier_exists"}]',
+            '[{"name":"sale","source_type":"attribute","source_value":"_sale_price"},{"name":"id","source_type":"attribute","source_value":"_identifier_exists"}]',
         ],
-        'in a nested JSON property' => [
-            ['json_structure' => '{"offer":{"type":"object","properties":{"stock":{"type":"string","source_type":"rule","source_value":"availability"}}}}'],
-            ['availability'],
+        'in a nested JSON property, next to an empty group' => [
+            'json_structure',
+            '{"empty":{"type":"object","properties":{}},"offer":{"type":"object","properties":{"stock":{"source_type":"rule","source_value":"availability"}}}}',
+            '{"empty":{"type":"object","properties":{}},"offer":{"type":"object","properties":{"stock":{"source_type":"attribute","source_value":"_availability"}}}}',
         ],
-        'as an attribute with the same name' => [
-            ['csv_columns' => '[{"name":"sale_price","source_type":"attribute","source_value":"sale_price"}]'],
-            [],
+        'not for a rule of the merchant' => [
+            'csv_columns',
+            '[ {"name":"label","source_type":"rule","source_value":"my_rule"} ]',
+            '[ {"name":"label","source_type":"rule","source_value":"my_rule"} ]',
         ],
-        'in a definition that is not readable' => [['csv_columns' => '[{"name":'], ['availability', 'identifier_exists', 'sale_price', 'stock_status']],
+        'not for an attribute with the same name' => [
+            'csv_columns',
+            '[ {"name":"sale_price","source_type":"attribute","source_value":"sale_price"} ]',
+            '[ {"name":"sale_price","source_type":"attribute","source_value":"sale_price"} ]',
+        ],
+        'not in a definition that is not readable' => ['csv_columns', '[{"name":', '[{"name":'],
     ]);
 
-    it('keeps a rule that an attribute mapping uses', function () {
-        $this->adapter->update($this->table, ['updated_at' => '2026-01-01 00:00:00'], ['code IN (?)' => SHIPPED_RULE_CODES]);
-        $resource = Mage::getSingleton('core/resource');
-        $this->adapter->insert($resource->getTableName('feedmanager/feed'), [
-            'name' => 'Old feed', 'platform' => 'facebook', 'store_id' => 1, 'filename' => 'old-feed',
-        ]);
-        $this->adapter->insert($resource->getTableName('feedmanager/attribute_mapping'), [
-            'feed_id' => (int) $this->adapter->lastInsertId($resource->getTableName('feedmanager/feed'), 'feed_id'),
-            'platform_attribute' => 'availability',
-            'source_type' => 'rule',
-            'source_value' => 'stock_status',
-        ]);
+    it('changes an attribute mapping that uses a rule that nobody saved', function () {
+        markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
+        $table = Mage::getSingleton('core/resource')->getTableName('feedmanager/attribute_mapping');
+        $feedId = insertOldFeed([]);
+        foreach (['availability' => 'stock_status', 'label' => 'my_rule'] as $attribute => $code) {
+            $this->adapter->insert($table, [
+                'feed_id' => $feedId, 'platform_attribute' => $attribute, 'source_type' => 'rule', 'source_value' => $code,
+            ]);
+        }
 
         upgradeShippedRules();
 
-        expect(storedShippedRuleCodes())->toBe(['stock_status']);
+        expect($this->adapter->fetchAll(
+            $this->adapter->select()->from($table, ['source_type', 'source_value'])->where('feed_id = ?', $feedId)->order('mapping_id'),
+        ))->toBe([
+            ['source_type' => 'attribute', 'source_value' => '_availability_underscore'],
+            ['source_type' => 'rule', 'source_value' => 'my_rule'],
+        ]);
     });
+
+    it('keeps a rule that the merchant saved, and the feed that uses it', function () {
+        markShippedRulesAsNeverSaved('availability', 'identifier_exists', 'sale_price');
+        $columns = '[{"name":"stock","source_type":"rule","source_value":"stock_status"}]';
+        $feedId = insertOldFeed(['csv_columns' => $columns]);
+
+        upgradeShippedRules();
+
+        expect(storedShippedRuleCodes())->toBe(['stock_status'])
+            ->and(shippedRuleConditions('stock_status'))->toBe([['is_in_stock', '==', '1']])
+            ->and(Mage::getModel('feedmanager/feed')->load($feedId)->getCsvColumns())->toBe($columns);
+    });
+
+    it('gives the same feed value from the code as from the repaired rule', function (string $code, string $value, string $useParent) {
+        upgradeShippedRules();
+        $links = Mage::getSingleton('core/resource')->getTableName('catalog/product_super_link');
+        $childId = (int) $this->adapter->fetchOne("SELECT product_id FROM $links GROUP BY product_id HAVING COUNT(*) = 1 ORDER BY product_id");
+        expect($childId)->toBeGreaterThan(0);
+        $product = Mage::getModel('catalog/product')->setStoreId(1)->load($childId);
+        $feed = Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1)
+            ->setTaxMode(Mage::helper('tax')->priceIncludesTax(1) ? 'incl' : 'excl');
+
+        foreach ([[true, false], [false, true]] as [$isChildInStock, $isParentInStock]) {
+            $mapper = new Maho_FeedManager_Model_Mapper($feed);
+            $mapper->getParentProduct($product)
+                ->setIsSalable($isParentInStock)
+                ->setData('mpn', $isParentInStock ? 'AB-1' : null)
+                ->setSpecialPrice(1.0)->setSpecialFromDate(null)->setSpecialToDate(null);
+            $product->setIsSalable($isChildInStock)->setData('mpn', $isChildInStock ? 'AB-1' : null);
+            $row = $mapper->extractProductData($product);
+            $resolve = fn(string $type, string $source): mixed => $mapper->resolveFieldValue(
+                ['source_type' => $type, 'source_value' => $source, 'use_parent' => $useParent],
+                $row,
+                $product,
+            );
+
+            expect($resolve('attribute', $value))->toBe($resolve('rule', $code))->not->toBe('');
+        }
+    })->with([
+        ['stock_status', '_availability_underscore'],
+        ['availability', '_availability'],
+        ['identifier_exists', '_identifier_exists'],
+        ['sale_price', '_sale_price'],
+    ])->with(['', 'if_empty', 'always']);
 
     it('converts the rules in the old form', function () {
         expect(shippedRuleConditions('stock_status'))->toBe([['is_in_stock', 'eq', '1']]);
