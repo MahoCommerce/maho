@@ -53,13 +53,13 @@ class Mage_CatalogIndex_Model_Resource_Attribute extends Mage_CatalogIndex_Model
         $select->reset(Maho\Db\Select::LIMIT_COUNT);
         $select->reset(Maho\Db\Select::LIMIT_OFFSET);
 
-        $fields = ['count' => 'COUNT(index.entity_id)', 'index.value'];
+        $fields = ['count' => 'COUNT(attr_index.entity_id)', 'attr_index.value'];
 
         $select->columns($fields)
-            ->join(['index' => $this->getMainTable()], 'index.entity_id=e.entity_id', [])
-            ->where('index.store_id = ?', $this->getStoreId())
-            ->where('index.attribute_id = ?', $attribute->getId())
-            ->group('index.value');
+            ->join(['attr_index' => $this->getMainTable()], 'attr_index.entity_id=e.entity_id', [])
+            ->where('attr_index.store_id = ?', $this->getStoreId())
+            ->where('attr_index.attribute_id = ?', $attribute->getId())
+            ->group('attr_index.value');
 
         $select = $select->__toString();
         $result = $this->_getReadAdapter()->fetchAll($select);
