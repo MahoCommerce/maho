@@ -34,10 +34,11 @@ function storeConfigCacheSessionLifetime(string $sessionName = Mage_Core_Control
 }
 
 beforeEach(function () {
+    // Before the skip: afterEach also runs after a skip, and it needs the ID
+    $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     if (!Mage::app()->useCache('config')) {
         $this->markTestSkipped('Needs the configuration cache');
     }
-    $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
 });
 
 afterEach(function () {
