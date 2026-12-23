@@ -98,14 +98,6 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Check if this is a system rule (cannot be deleted)
-     */
-    public function isSystem(): bool
-    {
-        return (bool) $this->getIsSystem();
-    }
-
-    /**
      * Check if rule is enabled
      */
     public function isEnabled(): bool
@@ -284,6 +276,12 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
             $this->setCode(strtolower($this->getCode()));
         }
 
+        $savedCode = (string) $this->getOrigData('code');
+        $isDisabledNow = $this->getOrigData('is_enabled') && !$this->isEnabled();
+        if ($savedCode !== '' && ($isDisabledNow || $savedCode !== $this->getCode())) {
+            $this->_checkNotInUse($savedCode);
+        }
+
         return $this;
     }
 
@@ -292,13 +290,41 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     {
         parent::_beforeDelete();
 
-        if ($this->isSystem()) {
-            Mage::throwException(
-                Mage::helper('feedmanager')->__('System rules cannot be deleted.'),
-            );
-        }
+        $this->_checkNotInUse((string) $this->getCode());
 
         return $this;
+    }
+
+    /**
+     * @throws Mage_Core_Exception when a feed uses the rule $code
+     */
+    protected function _checkNotInUse(string $code): void
+    {
+        $feedNames = $this->getFeedNames($code);
+        if ($feedNames !== []) {
+            Mage::throwException(Mage::helper('feedmanager')->__(
+                "The rule '%s' is in use, so you cannot delete it, disable it or change its code. Remove it from these feeds first: %s",
+                $code,
+                implode(', ', $feedNames),
+            ));
+        }
+    }
+
+    /**
+     * The names of the feeds that use the rule $code.
+     *
+     * @return list<string>
+     */
+    public function getFeedNames(string $code): array
+    {
+        $names = [];
+        foreach (Mage::getResourceModel('feedmanager/feed_collection') as $feed) {
+            if (in_array($code, Maho_FeedManager_Model_Feed_Fields::ruleCodes($feed), true)) {
+                $names[] = (string) $feed->getName();
+            }
+        }
+
+        return $names;
     }
 
     /**
@@ -467,17 +493,6 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     public function setDescription(?string $value): static
     {
         return $this->setData('description', $value);
-    }
-
-    public function getIsSystem(): ?int
-    {
-        $value = $this->getData('is_system');
-        return $value === null ? null : (int) $value;
-    }
-
-    public function setIsSystem(?int $value): static
-    {
-        return $this->setData('is_system', $value);
     }
 
     public function getIsEnabled(): ?int

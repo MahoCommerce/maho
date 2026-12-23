@@ -453,6 +453,14 @@ class Maho_FeedManager_Model_Mapper
     }
 
     /**
+     * @return list<string>
+     */
+    public function getRuleCodes(): array
+    {
+        return Maho_FeedManager_Model_Feed_Fields::collectRuleCodes($this->_mappings);
+    }
+
+    /**
      * Whether a field definition writes a value at all.
      *
      * A definition with no source and no transformer writes an empty field whatever the
@@ -1520,25 +1528,6 @@ class Maho_FeedManager_Model_Mapper
         }
 
         return $options;
-    }
-
-    /**
-     * Get available rules for dropdown
-     *
-     * @return array<string, string>
-     */
-    public static function getAvailableRules(): array
-    {
-        return [
-            '' => '-- Select Rule --',
-            'stock_status' => 'Stock Status (in_stock/out_of_stock)',
-            'availability' => 'Availability (in stock/out of stock)',
-            'sale_price' => 'Sale Price (if on sale)',
-            'has_sale' => 'Has Sale (yes/no)',
-            'category_path' => 'Category Path',
-            'identifier_exists' => 'Identifier Exists (GTIN/MPN check)',
-            'item_group_id' => 'Item Group ID (parent for variants)',
-        ];
     }
 
     /**

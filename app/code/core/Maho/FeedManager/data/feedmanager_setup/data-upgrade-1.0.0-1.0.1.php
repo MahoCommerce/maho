@@ -96,13 +96,45 @@ $unchangedSalePriceCases = [
     ],
 ];
 
+$shippedCodes = ['stock_status', 'availability', 'identifier_exists', 'sale_price'];
+
+$usedCodes = $connection->fetchCol(
+    $connection->select()
+        ->from($installer->getTable('feedmanager/attribute_mapping'), ['source_value'])
+        ->where('source_type = ?', 'rule'),
+);
+$feeds = $connection->fetchAll(
+    $connection->select()->from($installer->getTable('feedmanager/feed'), ['xml_structure', 'csv_columns', 'json_structure']),
+);
+foreach ($feeds as $feed) {
+    foreach ($feed as $definition) {
+        if ((string) $definition === '') {
+            continue;
+        }
+        try {
+            $definition = Mage::helper('core')->jsonDecode($definition);
+            $usedCodes = [...$usedCodes, ...Maho_FeedManager_Model_Feed_Fields::collectRuleCodes((array) $definition)];
+        } catch (\JsonException) {
+            // A definition that is not readable can use any rule
+            $usedCodes = $shippedCodes;
+            break 2;
+        }
+    }
+}
+
 $rules = $connection->fetchAll(
     $connection->select()
-        ->from($dynamicRuleTable, ['code', 'cases', 'description'])
-        ->where('code IN (?)', ['stock_status', 'availability', 'identifier_exists', 'sale_price']),
+        ->from($dynamicRuleTable, ['code', 'cases', 'description', 'created_at', 'updated_at'])
+        ->where('code IN (?)', $shippedCodes),
 );
 
 foreach ($rules as $rule) {
+    // The presets do not use these rules any more. The two dates are equal when nobody saved the rule.
+    if ($rule['created_at'] === $rule['updated_at'] && !in_array($rule['code'], $usedCodes, true)) {
+        $connection->delete($dynamicRuleTable, ['code = ?' => $rule['code']]);
+        continue;
+    }
+
     $stored = Mage::helper('core/string')->unserialize($rule['cases']);
     if (!is_array($stored)) {
         continue;
@@ -143,5 +175,8 @@ foreach ($rules as $rule) {
     }
     $connection->update($dynamicRuleTable, $data, ['code = ?' => $rule['code']]);
 }
+
+// The rules that stay belong to the merchant
+$connection->update($dynamicRuleTable, ['is_system' => 0], ['is_system = ?' => 1]);
 
 $installer->endSetup();

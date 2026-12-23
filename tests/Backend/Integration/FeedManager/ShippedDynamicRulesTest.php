@@ -45,6 +45,23 @@ function runFeedManagerDataScript(string $file): void
     })->call(Mage::getResourceModel('core/setup', 'feedmanager_setup'));
 }
 
+/** Insert the rules of an old release in place of the current ones, as rules that the merchant saved */
+function insertShippedRules(): void
+{
+    $resource = Mage::getSingleton('core/resource');
+    $adapter = $resource->getConnection('core_write');
+    $table = $resource->getTableName('feedmanager/dynamic_rule');
+    $adapter->delete($table, ['code IN (?)' => SHIPPED_RULE_CODES]);
+    runFeedManagerDataScript('data-install-1.0.0.php');
+    $adapter->update($table, ['created_at' => '2026-01-01 00:00:00'], ['code IN (?)' => SHIPPED_RULE_CODES]);
+}
+
+function insertUpgradedShippedRules(): void
+{
+    insertShippedRules();
+    runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+}
+
 function shippedRuleRow(string $code): array
 {
     $resource = Mage::getSingleton('core/resource');
@@ -52,6 +69,20 @@ function shippedRuleRow(string $code): array
 
     return $adapter->fetchRow(
         $adapter->select()->from($resource->getTableName('feedmanager/dynamic_rule'))->where('code = ?', $code),
+    );
+}
+
+/** @return list<string> */
+function storedShippedRuleCodes(): array
+{
+    $resource = Mage::getSingleton('core/resource');
+    $adapter = $resource->getConnection('core_write');
+
+    return $adapter->fetchCol(
+        $adapter->select()
+            ->from($resource->getTableName('feedmanager/dynamic_rule'), ['code'])
+            ->where('code IN (?)', SHIPPED_RULE_CODES)
+            ->order('code'),
     );
 }
 
@@ -282,7 +313,17 @@ function feedWithFilter(array ...$conditions): Maho_FeedManager_Model_Feed
     return $feed;
 }
 
-describe('The shipped dynamic rules', function () {
+describe('The shipped dynamic rules that a merchant keeps', function () {
+    beforeEach(function () {
+        $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
+        $this->adapter->beginTransaction();
+        insertUpgradedShippedRules();
+    });
+
+    afterEach(function () {
+        $this->adapter->rollBack();
+    });
+
     it('returns the output of the matching case', function (string $code, array $productData, string $expected) {
         expect(shippedRuleOutput($code, $productData))->toBe($expected);
     })->with([
@@ -393,9 +434,15 @@ describe('The Sale Price rule in a generated feed', function () {
         Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
         Mage::register('isSecureArea', true, true);
         $this->rules = [];
+        insertUpgradedShippedRules();
     });
 
     afterEach(function () {
+        $resource = Mage::getSingleton('core/resource');
+        $resource->getConnection('core_write')->delete(
+            $resource->getTableName('feedmanager/dynamic_rule'),
+            ['code IN (?)' => SHIPPED_RULE_CODES],
+        );
         foreach ($this->rules as $rule) {
             $rule->delete();
         }
@@ -538,6 +585,7 @@ describe('The rule form', function () {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $adapter->beginTransaction();
         try {
+            insertUpgradedShippedRules();
             $before = Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases'])[0]['conditions'];
             submitShippedRuleForm($code);
             $saved = Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases'])[0]['conditions'];
@@ -562,6 +610,7 @@ describe('The rule form', function () {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $adapter->beginTransaction();
         try {
+            insertUpgradedShippedRules();
             submitShippedRuleForm($code);
 
             expect(shippedRuleOutput($code, $match))->toBe($output)
@@ -583,12 +632,73 @@ describe('The upgrade of the shipped rules', function () {
         $this->table = $resource->getTableName('feedmanager/dynamic_rule');
         $this->adapter = $resource->getConnection('core_write');
         $this->adapter->beginTransaction();
-        $this->adapter->delete($this->table, ['code IN (?)' => SHIPPED_RULE_CODES]);
-        runFeedManagerDataScript('data-install-1.0.0.php');
+        insertShippedRules();
     });
 
     afterEach(function () {
         $this->adapter->rollBack();
+    });
+
+    it('deletes the rules that nobody saved and no feed uses', function () {
+        $this->adapter->update($this->table, ['updated_at' => '2026-01-01 00:00:00'], ['code IN (?)' => SHIPPED_RULE_CODES]);
+
+        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+
+        expect(storedShippedRuleCodes())->toBe([]);
+    });
+
+    it('gives a rule that the merchant saved to the merchant', function () {
+        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+
+        expect(array_map(fn(string $code): int => (int) shippedRuleRow($code)['is_system'], SHIPPED_RULE_CODES))->toBe([0, 0, 0, 0]);
+    });
+
+    it('keeps a rule that nobody saved when a feed uses it', function (array $feedData, array $kept) {
+        $this->adapter->update($this->table, ['updated_at' => '2026-01-01 00:00:00'], ['code IN (?)' => SHIPPED_RULE_CODES]);
+        $resource = Mage::getSingleton('core/resource');
+        $this->adapter->insert($resource->getTableName('feedmanager/feed'), $feedData + [
+            'name' => 'Old feed', 'platform' => 'facebook', 'store_id' => 1, 'filename' => 'old-feed',
+        ]);
+
+        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+
+        expect(storedShippedRuleCodes())->toBe($kept);
+    })->with([
+        'in a nested XML element' => [
+            ['xml_structure' => '[{"tag":"group","children":[{"tag":"g:availability","source_type":"rule","source_value":"stock_status"}]}]'],
+            ['stock_status'],
+        ],
+        'in a CSV column' => [
+            ['csv_columns' => '[{"name":"sale","source_type":"rule","source_value":"sale_price"}]'],
+            ['sale_price'],
+        ],
+        'in a nested JSON property' => [
+            ['json_structure' => '{"offer":{"type":"object","properties":{"stock":{"type":"string","source_type":"rule","source_value":"availability"}}}}'],
+            ['availability'],
+        ],
+        'as an attribute with the same name' => [
+            ['csv_columns' => '[{"name":"sale_price","source_type":"attribute","source_value":"sale_price"}]'],
+            [],
+        ],
+        'in a definition that is not readable' => [['csv_columns' => '[{"name":'], ['availability', 'identifier_exists', 'sale_price', 'stock_status']],
+    ]);
+
+    it('keeps a rule that an attribute mapping uses', function () {
+        $this->adapter->update($this->table, ['updated_at' => '2026-01-01 00:00:00'], ['code IN (?)' => SHIPPED_RULE_CODES]);
+        $resource = Mage::getSingleton('core/resource');
+        $this->adapter->insert($resource->getTableName('feedmanager/feed'), [
+            'name' => 'Old feed', 'platform' => 'facebook', 'store_id' => 1, 'filename' => 'old-feed',
+        ]);
+        $this->adapter->insert($resource->getTableName('feedmanager/attribute_mapping'), [
+            'feed_id' => (int) $this->adapter->lastInsertId($resource->getTableName('feedmanager/feed'), 'feed_id'),
+            'platform_attribute' => 'availability',
+            'source_type' => 'rule',
+            'source_value' => 'stock_status',
+        ]);
+
+        runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
+
+        expect(storedShippedRuleCodes())->toBe(['stock_status']);
     });
 
     it('converts the rules in the old form', function () {
@@ -727,7 +837,7 @@ describe('The upgrade of the shipped rules', function () {
 
         runFeedManagerDataScript('data-upgrade-1.0.0-1.0.1.php');
 
-        expect(shippedRuleRow($code))->toBe($before);
+        expect(array_diff_key(shippedRuleRow($code), ['is_system' => 0]))->toBe(array_diff_key($before, ['is_system' => 0]));
     })->with([
         'another condition value' => ['identifier_exists', function (array $cases): array {
             $cases[0]['conditions']['conditions'][0]['value'] = '123';

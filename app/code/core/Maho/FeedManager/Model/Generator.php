@@ -59,6 +59,7 @@ class Maho_FeedManager_Model_Generator
         }
 
         try {
+            $this->_checkDynamicRules();
             $this->_tempPath = Mage::helper('feedmanager')->createTempFile();
             $this->_openOutput($this->_tempPath);
             $this->_checkMeasureUnits();

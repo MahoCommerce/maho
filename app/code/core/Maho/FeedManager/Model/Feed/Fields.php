@@ -73,6 +73,60 @@ class Maho_FeedManager_Model_Feed_Fields
     }
 
     /**
+     * The codes of the dynamic rules this feed uses.
+     *
+     * @return list<string>
+     */
+    public static function ruleCodes(
+        Maho_FeedManager_Model_Feed $feed,
+        ?Maho_FeedManager_Model_Mapper $mapper = null,
+    ): array {
+        $format = (string) $feed->getFileFormat();
+        $definition = self::decode((string) match ($format) {
+            'xml' => $feed->getXmlStructure(),
+            'csv' => $feed->getCsvColumns(),
+            'json' => $feed->getJsonStructure(),
+            default => '',
+        });
+        if ($definition !== []) {
+            return self::collectRuleCodes($definition);
+        }
+
+        // An item template has no field type for a rule
+        if ($format === 'xml' && $feed->getXmlItemTemplate()) {
+            return [];
+        }
+
+        $mapper ??= Mage::getModel('feedmanager/mapper', $feed);
+
+        return $mapper->getRuleCodes();
+    }
+
+    /**
+     * The codes of the dynamic rules in a field definition, at every level.
+     *
+     * @param array<int|string, mixed> $definition
+     * @return list<string>
+     */
+    public static function collectRuleCodes(array $definition): array
+    {
+        $codes = [];
+        if (($definition['source_type'] ?? null) === Maho_FeedManager_Model_Mapper::SOURCE_TYPE_RULE
+            && is_string($definition['source_value'] ?? null)
+            && $definition['source_value'] !== ''
+        ) {
+            $codes[] = $definition['source_value'];
+        }
+        foreach ($definition as $child) {
+            if (is_array($child)) {
+                $codes = [...$codes, ...self::collectRuleCodes($child)];
+            }
+        }
+
+        return array_values(array_unique($codes));
+    }
+
+    /**
      * The weight fields this feed exports, as platform field name to platform label.
      *
      * @return array<string, string>

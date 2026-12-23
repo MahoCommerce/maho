@@ -100,7 +100,11 @@ class Maho_FeedManager_Model_Platform_GoogleLocalInventory extends Maho_FeedMana
     protected array $_defaultMappings = [
         'id' => ['source_type' => 'attribute', 'source_value' => 'sku'],
         'store_code' => ['source_type' => 'static', 'source_value' => ''],
-        'availability' => ['source_type' => 'rule', 'source_value' => 'stock_status'],
+        'availability' => [
+            'source_type' => 'attribute',
+            'source_value' => 'is_in_stock',
+            'transformers' => 'conditional:operator=eq,compare_value=1,true_value=in_stock,false_value=out_of_stock',
+        ],
         'price' => [
             'source_type' => 'combined',
             'source_value' => '["{{regular_price}}","{{final_price}}"]',

@@ -322,15 +322,6 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
 
         try {
             $rule = Mage::getModel('feedmanager/dynamicRule')->load($id);
-
-            if ($rule->getIsSystem()) {
-                $this->_getSession()->addError(
-                    $this->__('System rules cannot be deleted. You can disable them instead.'),
-                );
-                $this->_redirect('*/*/');
-                return;
-            }
-
             $rule->delete();
 
             $this->_getSession()->addSuccess($this->__('The rule has been deleted.'));
@@ -353,19 +344,23 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
             return;
         }
 
-        try {
-            foreach ($ruleIds as $ruleId) {
+        $updated = 0;
+        foreach ($ruleIds as $ruleId) {
+            try {
                 $rule = Mage::getModel('feedmanager/dynamicRule')->load($ruleId);
                 if ($rule->getId()) {
                     $rule->setIsEnabled($status)->save();
+                    $updated++;
                 }
+            } catch (Exception $e) {
+                $this->_getSession()->addError($e->getMessage());
             }
+        }
 
+        if ($updated) {
             $this->_getSession()->addSuccess(
-                $this->__('%d rule(s) have been updated.', count($ruleIds)),
+                $this->__('%d rule(s) have been updated.', $updated),
             );
-        } catch (Exception $e) {
-            $this->_getSession()->addError($e->getMessage());
         }
 
         $this->_redirect('*/*/');
@@ -383,35 +378,22 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
         }
 
         $deleted = 0;
-        $skipped = 0;
-
-        try {
-            foreach ($ruleIds as $ruleId) {
+        foreach ($ruleIds as $ruleId) {
+            try {
                 $rule = Mage::getModel('feedmanager/dynamicRule')->load($ruleId);
-
-                if ($rule->getIsSystem()) {
-                    $skipped++;
-                    continue;
-                }
-
                 if ($rule->getId()) {
                     $rule->delete();
                     $deleted++;
                 }
+            } catch (Exception $e) {
+                $this->_getSession()->addError($e->getMessage());
             }
+        }
 
-            if ($deleted) {
-                $this->_getSession()->addSuccess(
-                    $this->__('%d rule(s) have been deleted.', $deleted),
-                );
-            }
-            if ($skipped) {
-                $this->_getSession()->addNotice(
-                    $this->__('%d system rule(s) were skipped and cannot be deleted.', $skipped),
-                );
-            }
-        } catch (Exception $e) {
-            $this->_getSession()->addError($e->getMessage());
+        if ($deleted) {
+            $this->_getSession()->addSuccess(
+                $this->__('%d rule(s) have been deleted.', $deleted),
+            );
         }
 
         $this->_redirect('*/*/');

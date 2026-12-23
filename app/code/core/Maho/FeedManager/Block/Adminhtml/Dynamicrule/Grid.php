@@ -55,18 +55,6 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Grid extends Mage_Adminhtml_B
             'width' => '180px',
         ]);
 
-        $this->addColumn('is_system', [
-            'header' => $this->__('Type'),
-            'index' => 'is_system',
-            'width' => '100px',
-            'type' => 'options',
-            'options' => [
-                1 => $this->__('System'),
-                0 => $this->__('Custom'),
-            ],
-            'frame_callback' => $this->decorateType(...),
-        ]);
-
         $this->addColumn('is_enabled', [
             'header' => $this->__('Status'),
             'index' => 'is_enabled',
@@ -131,7 +119,7 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Grid extends Mage_Adminhtml_B
         $this->getMassactionBlock()->addItem('delete', [
             'label' => $this->__('Delete'),
             'url' => $this->getUrl('*/*/massDelete'),
-            'confirm' => $this->__('Are you sure you want to delete the selected rules? System rules cannot be deleted.'),
+            'confirm' => $this->__('Are you sure you want to delete the selected rules?'),
         ]);
 
         return $this;
@@ -141,19 +129,6 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Grid extends Mage_Adminhtml_B
     public function getRowUrl(\Maho\DataObject $row): string
     {
         return $this->getUrl('*/*/edit', ['id' => $row->getId()]);
-    }
-
-    /**
-     * Decorate type column
-     */
-    public function decorateType(string $value, Maho_FeedManager_Model_DynamicRule $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
-    {
-        if ($isExport) {
-            return $value;
-        }
-
-        $class = $row->getIsSystem() ? 'fm-status-system' : 'fm-status-custom';
-        return '<span class="' . $class . '">' . $this->escapeHtml($value) . '</span>';
     }
 
     /**

@@ -910,6 +910,45 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
     }
 
     /**
+     * Stop when the feed uses a dynamic rule that does not exist. Record an error for a disabled rule, and continue.
+     *
+     * Without this check, the channel gets an empty value for each product, and nothing tells the operator.
+     *
+     * Call after _configureMapperFromBuilder(), because the rules depend on the definition of the feed.
+     *
+     * @throws Mage_Core_Exception_Conflict
+     */
+    protected function _checkDynamicRules(): void
+    {
+        $codes = Maho_FeedManager_Model_Feed_Fields::ruleCodes($this->_feed, $this->_mapper);
+        if ($codes === []) {
+            return;
+        }
+
+        $helper = Mage::helper('feedmanager');
+        $disabled = [];
+        foreach (Mage::getResourceModel('feedmanager/dynamicRule_collection')->addFieldToFilter('code', ['in' => $codes]) as $rule) {
+            $codes = array_diff($codes, [$rule->getCode()]);
+            if (!$rule->getData('is_enabled')) {
+                $disabled[] = $rule->getCode();
+            }
+        }
+
+        if ($codes !== []) {
+            throw new Mage_Core_Exception_Conflict($helper->__(
+                'This feed uses dynamic rules that do not exist: %s. Create the rules, or select another source for the fields.',
+                implode(', ', $codes),
+            ));
+        }
+        if ($disabled !== []) {
+            $this->_errors[] = $helper->__(
+                'This feed uses dynamic rules that are disabled: %s. The fields that use them are empty.',
+                implode(', ', $disabled),
+            );
+        }
+    }
+
+    /**
      * Configure mapper from CSV/JSON builder definitions
      */
     protected function _configureMapperFromBuilder(): void
