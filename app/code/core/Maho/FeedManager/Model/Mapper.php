@@ -55,6 +55,7 @@ class Maho_FeedManager_Model_Mapper
         'tier_price',
         'group_price',
         'sale_price',
+        '_sale_price',
         'msrp',
         'cost',
     ];
@@ -567,6 +568,13 @@ class Maho_FeedManager_Model_Mapper
         // Checkout taxes a variant with the tax class of the parent
         $this->_applyTaxMode($data, $isVariant ? $this->getParentProduct($product) : $product);
 
+        // The code of a product attribute starts with a letter, so the underscore prevents a clash
+        $data['_availability'] = $isInStock ? 'in stock' : 'out of stock';
+        $data['_availability_underscore'] = $isInStock ? 'in_stock' : 'out_of_stock';
+        $data['_identifier_exists'] = self::_hasIdentifier($data) ? 'yes' : 'no';
+        // After the variant prices and the tax mode, which change both prices
+        $data['_sale_price'] = self::getSalePrice($data['regular_price'], $data['final_price']) ?? '';
+
         // Currency from store
         $data['currency'] = Mage::app()->getStore($this->_storeId)->getCurrentCurrencyCode();
 
@@ -699,6 +707,7 @@ class Maho_FeedManager_Model_Mapper
         }
 
         $this->_applyTaxMode($data, $parent);
+        $data['_identifier_exists'] = self::_hasIdentifier($data) ? 'yes' : 'no';
 
         // Cache the extracted data
         $this->_parentDataCache[$parentId] = $data;
@@ -1528,6 +1537,26 @@ class Maho_FeedManager_Model_Mapper
         }
 
         return $options;
+    }
+
+    /**
+     * The current price when it is lower than the regular price, otherwise null.
+     *
+     * Compares at two decimals, as the Current Price transformer does.
+     */
+    public static function getSalePrice(float|int|string|null $regularPrice, float|int|string|null $finalPrice): ?float
+    {
+        $finalPrice = round((float) $finalPrice, 2);
+
+        return $finalPrice > 0 && $finalPrice < round((float) $regularPrice, 2) ? $finalPrice : null;
+    }
+
+    /**
+     * @param array<string, mixed> $data Product row
+     */
+    protected static function _hasIdentifier(array $data): bool
+    {
+        return trim((string) ($data['gtin'] ?? '')) !== '' || trim((string) ($data['mpn'] ?? '')) !== '';
     }
 
     /**

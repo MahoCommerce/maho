@@ -132,6 +132,17 @@ FeedManager provides visual builders for each output format. All builders share 
 | **Combined** | Template with multiple values | `{{brand}} - {{name}}` |
 | **Category Taxonomy** | Mapped platform category from [Category Mapping](#6-category-mapping) | `google`, `facebook` |
 
+### Computed Values
+
+The **Attribute** source also lists values that Maho calculates for each product, so you do not need a Dynamic Rule for them:
+
+| Attribute | Group | Value |
+|---|---|---|
+| **Availability (in stock / out of stock)** | Feed Attributes | `in stock` or `out of stock`, for example for Facebook, Bing and Pinterest |
+| **Availability (in_stock / out_of_stock)** | Feed Attributes | `in_stock` or `out_of_stock`, for example for Google and OpenAI |
+| **Identifier Exists** | Feed Attributes | `yes` when the product has a value in the attribute `gtin` or `mpn`, otherwise `no` |
+| **Sale Price** | Price | The current price when it is lower than the regular price, otherwise empty. It follows the **Tax Mode** and the price format of the feed |
+
 !!! tip "Category Taxonomy Source"
     When you select "Category Taxonomy" as the source type, set the source value to the platform code (e.g., `google`). FeedManager will automatically look up the deepest mapped category for each product and output the platform's category path. See [Category Mapping](#6-category-mapping) for setup.
 
@@ -317,9 +328,9 @@ Every Dynamic Rule is yours. Maho installs no rules, and the default fields of t
 - If a feed uses a rule that does not exist, the generation stops and the message names the rule.
 - If a feed uses a rule that is disabled, the field is empty and the log of the feed names the rule.
 
-Earlier versions installed the rules `stock_status`, `availability`, `identifier_exists` and `sale_price`. The upgrade deletes each one that no feed uses and that you never saved. It keeps the others as your own rules.
+Earlier versions installed the rules `stock_status`, `availability`, `identifier_exists` and `sale_price`. The upgrade deletes each one that no feed uses and that you never saved. It keeps the others as your own rules. For a new feed, use the [computed values](#computed-values) instead.
 
-The output attribute **Sale Price** gives the current price when it is lower than the regular price (see [Default Prices](#default-prices)), otherwise nothing. For a price field, the default price fields of the platforms are the better choice: a Dynamic Rule gives a price as the store saves it and does not follow the **Tax Mode** of the feed.
+The output attribute **Sale Price** gives the current price when it is lower than the regular price (see [Default Prices](#default-prices)), otherwise nothing. For a price field, the default price fields of the platforms or the computed value **Sale Price** are the better choice: a Dynamic Rule gives a price as the store saves it and does not follow the **Tax Mode** of the feed.
 
 ### Conditions
 
@@ -353,14 +364,6 @@ The **Special Attributes** group of the condition list holds values that are not
     | 1 | price greater than 500 | Static | premium |
     | 2 | price greater than 100 | Static | mid-range |
     | 3 | (default) | Static | budget |
-
-!!! example "Identifier Exists"
-    Tell the platform if the product has a GTIN or an MPN. Set the conditions of row 1 to match **any** of them:
-
-    | Row | Conditions | Output Type | Output Value |
-    |---|---|---|---|
-    | 1 | gtin is not empty, mpn is not empty | Static | yes |
-    | 2 | (default) | Static | no |
 
 !!! example "Limited Stock Warning"
     Show "limited_availability" when stock is low:

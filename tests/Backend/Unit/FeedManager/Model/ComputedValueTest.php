@@ -1,0 +1,101 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ */
+
+declare(strict_types=1);
+
+uses(Tests\MahoBackendTestCase::class);
+
+/** @param array<string, mixed> $data */
+function computedValueRow(array $data, string $taxMode = 'excl'): array
+{
+    $product = Mage::getResourceModel('catalog/product_collection')
+        ->setStoreId(1)
+        ->addAttributeToSelect('*')
+        ->addAttributeToFilter('type_id', 'virtual')
+        ->setPageSize(1)
+        ->getFirstItem();
+    if (!$product->getId()) {
+        $product = Mage::getModel('catalog/product')->setTypeId('virtual')->setId(987654321)->setStoreId(1);
+    }
+    $feed = Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1)->setTaxMode($taxMode);
+    $mapper = new Maho_FeedManager_Model_Mapper($feed);
+    $mapper->setExtractGallery(false);
+
+    return $mapper->extractProductData($product->addData($data + ['tax_class_id' => 0]));
+}
+
+describe('A computed value of the feed row', function () {
+    it('gives the stock as text in both formats', function (bool $isSalable, string $text, string $underscore) {
+        $row = computedValueRow(['is_salable' => $isSalable]);
+
+        expect($row['_availability'])->toBe($text)
+            ->and($row['_availability_underscore'])->toBe($underscore);
+    })->with([
+        'in stock' => [true, 'in stock', 'in_stock'],
+        'sold out' => [false, 'out of stock', 'out_of_stock'],
+    ]);
+
+    it('tells if the product has a GTIN or an MPN', function (?string $gtin, ?string $mpn, string $expected) {
+        $row = computedValueRow([]);
+        $method = new ReflectionMethod(Maho_FeedManager_Model_Mapper::class, '_hasIdentifier');
+
+        expect($row['_identifier_exists'])->toBeIn(['yes', 'no'])
+            ->and($method->invoke(null, ['gtin' => $gtin, 'mpn' => $mpn] + $row) ? 'yes' : 'no')->toBe($expected);
+    })->with([
+        'a GTIN' => ['4006381333931', null, 'yes'],
+        'an MPN' => [null, 'AB-1', 'yes'],
+        'both' => ['4006381333931', 'AB-1', 'yes'],
+        'neither' => [null, '', 'no'],
+        'only spaces' => [' ', ' ', 'no'],
+    ]);
+
+    it('gives the current price only when it is lower than the regular price', function (float $regular, float $final, float|string $expected) {
+        expect(computedValueRow(['price' => $regular, 'final_price' => $final])['_sale_price'])->toBe($expected);
+    })->with([
+        'a sale' => [10.0, 9.0, 9.0],
+        'no sale' => [10.0, 10.0, ''],
+        'a higher price' => [10.0, 12.0, ''],
+        'less than a cent' => [10.004, 10.001, ''],
+        'a price of 0' => [10.0, 0.0, ''],
+    ]);
+
+    it('gives the sale price in the tax mode of the feed', function () {
+        $store = Mage::app()->getStore(1);
+        $original = $store->getConfig('tax/calculation/price_includes_tax');
+        $store->setConfig('tax/calculation/price_includes_tax', 0);
+        try {
+            $data = ['price' => 20.0, 'final_price' => 10.0, 'tax_class_id' => 2, 'tax_percent' => 22];
+            $row = computedValueRow($data, 'incl');
+            expect($row['_sale_price'])->toBe(round((float) $row['final_price'], 2))
+                ->and($row['_sale_price'])->toBe(12.2);
+        } finally {
+            $store->setConfig('tax/calculation/price_includes_tax', $original);
+        }
+    });
+
+    it('formats the sale price as the feed formats each other price', function () {
+        $feed = Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1)
+            ->setPriceDecimalPoint(',')->setPriceCurrency('EUR');
+        $mapper = new Maho_FeedManager_Model_Mapper($feed);
+        $config = ['source_type' => 'attribute', 'source_value' => '_sale_price'];
+        $product = Mage::getModel('catalog/product');
+
+        expect($mapper->resolveFieldValue($config, ['_sale_price' => 9.5], $product))->toBe('9,50 EUR')
+            ->and($mapper->resolveFieldValue($config, ['_sale_price' => ''], $product))->toBe('');
+    });
+
+    it('is in the source list of the builders', function () {
+        $block = Mage::app()->getLayout()->createBlock('feedmanager/adminhtml_feed_edit_tab_mapping_csv');
+        $options = new ReflectionMethod($block, '_getProductAttributeOptionsForEditor')->invoke($block);
+        $row = computedValueRow([]);
+
+        foreach (['_availability', '_availability_underscore', '_identifier_exists', '_sale_price'] as $code) {
+            expect($options)->toContain('value="' . $code . '"')
+                ->and($row)->toHaveKey($code);
+        }
+    });
+});

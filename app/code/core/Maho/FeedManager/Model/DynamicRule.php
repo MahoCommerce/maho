@@ -435,11 +435,8 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
         }
 
         if ($attributeCode === '_sale_price') {
-            // The Current Price transformer compares at two decimals too
-            $finalPrice = round((float) $product->getFinalPrice(), 2);
-            return $finalPrice > 0 && $finalPrice < round((float) $product->getPrice(), 2)
-                ? number_format($finalPrice, 2, '.', '')
-                : '';
+            $salePrice = Maho_FeedManager_Model_Mapper::getSalePrice($product->getPrice(), $product->getFinalPrice());
+            return $salePrice === null ? '' : number_format($salePrice, 2, '.', '');
         }
 
         return $product->getData($attributeCode);

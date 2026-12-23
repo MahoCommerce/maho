@@ -128,11 +128,22 @@ function submitShippedRuleForm(string $code): void
     expect(Mage::getSingleton('adminhtml/session')->getMessages(true)->getErrors())->toBe([]);
 }
 
-/** The unchanged save of an installed rule, whose old operators the form replaces */
+/**
+ * The unchanged save of an installed rule before #2186. The form of that time replaced each operator that it did not
+ * offer with "is", and gave a price condition the value 0.
+ */
 function saveShippedRuleUnchanged(string $code): void
 {
     submitShippedRuleForm($code);
-    expect(array_unique(array_column(shippedRuleConditions($code), 1)))->toBe(['==']);
+    $cases = Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases']);
+    foreach ($cases[0]['conditions']['conditions'] as &$condition) {
+        $condition['operator'] = '==';
+        if ($condition['attribute'] === 'special_price') {
+            $condition['value'] = 0;
+        }
+    }
+    unset($condition);
+    storeShippedRuleCases($code, $cases);
 }
 
 /**
@@ -155,6 +166,7 @@ function generateSalePriceFeed(array $skus): array
         ->setCsvColumns(Mage::helper('core')->jsonEncode([
             ['name' => 'id', 'source_type' => 'attribute', 'source_value' => 'sku'],
             ['name' => 'rule', 'source_type' => 'rule', 'source_value' => 'sale_price'],
+            ['name' => 'computed', 'source_type' => 'attribute', 'source_value' => '_sale_price'],
             ['name' => 'preset'] + new Maho_FeedManager_Model_Platform_Google()->getDefaultMappings()['sale_price'],
         ]));
     $feed->getConditions()->setConditions([])->loadArray([
@@ -506,6 +518,7 @@ describe('The Sale Price rule in a generated feed', function () {
         $rows = generateSalePriceFeed(array_keys($expected));
 
         expect(array_column($rows, 'rule', 'id'))->toEqual($expected)
+            ->and(array_column($rows, 'computed', 'id'))->toEqual($expected)
             ->and(array_column($rows, 'preset', 'id'))->toEqual($expected);
     });
 
@@ -536,6 +549,7 @@ describe('The Sale Price rule in a generated feed', function () {
 
         expect($child->getData('special_price'))->toBeNull()
             ->and($row['rule'])->toBe(number_format($specialPrice, 2, '.', '') . ' USD')
+            ->and($row['computed'])->toBe($row['rule'])
             ->and($row['preset'])->toBe($row['rule']);
     });
 });
