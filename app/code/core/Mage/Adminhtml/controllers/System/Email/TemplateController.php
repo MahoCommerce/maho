@@ -180,6 +180,8 @@ class Mage_Adminhtml_System_Email_TemplateController extends Mage_Adminhtml_Cont
         $template = $this->_initTemplate('id');
         $templateCode = $this->getRequest()->getParam('code');
 
+        // The form keeps each field that the response leaves out, also the variables of the last default template
+        $template->setData('orig_template_variables', '');
         $template->loadDefault($templateCode, $this->getRequest()->getParam('locale'));
         $template->setData('orig_template_code', $templateCode);
         $group = $template->getVariablesOptionArray(true);
