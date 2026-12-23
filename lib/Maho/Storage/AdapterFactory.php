@@ -162,7 +162,7 @@ final class AdapterFactory
     private function requirePackage(MountDefinition $definition, string $type): void
     {
         [$class, $package] = self::REMOTE_PACKAGES[$type];
-        if (!class_exists($class)) { // @phpstan-ignore function.impossibleType
+        if (!class_exists($class)) {
             throw AdapterNotInstalledException::forMount($definition->name, $type, $package);
         }
     }

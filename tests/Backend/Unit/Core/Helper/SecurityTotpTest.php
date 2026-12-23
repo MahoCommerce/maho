@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use Tests\Helpers\TwofaCode;
+
 uses(Tests\MahoBackendTestCase::class);
 
 /**
@@ -56,11 +58,7 @@ it('builds a TOTP QR code without triggering a clock deprecation', function () {
 
 it('verifies a TOTP code without triggering a clock deprecation', function () {
     $secret = Mage::helper('core/security')->generateTotpSecret();
-    $totp = \OTPHP\TOTP::createFromSecret($secret, new \Maho\UtcClock());
-    if ($totp->expiresIn() < 5) {
-        sleep($totp->expiresIn() + 1);
-    }
-    $validCode = $totp->now();
+    $validCode = TwofaCode::current($secret);
     $invalidCode = $validCode === '000000' ? '111111' : '000000';
 
     $validRun = captureTotpDeprecations(

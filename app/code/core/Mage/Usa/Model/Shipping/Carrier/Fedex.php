@@ -77,12 +77,6 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     protected ?\Maho\DataObject $_rawRequest = null;
 
     /**
-     * Rate result data
-     */
-    #[\Override]
-    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
-
-    /**
      * Container types that could be customized for FedEx carrier
      *
      * @var list<string>
@@ -685,7 +679,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * @param array<string>|string|null $trackings
      */
-    public function getTracking(array|string|null $trackings): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
+    public function getTracking(array|string|null $trackings): ?Mage_Shipping_Model_Tracking_Result
     {
         if (!is_array($trackings)) {
             $trackings = [$trackings];
@@ -695,7 +689,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
             $this->_doTrackingRequest((string) $tracking);
         }
 
-        return $this->_result;
+        return $this->_trackingResult;
     }
 
     /**
@@ -738,8 +732,8 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
             }
         }
 
-        if (!$this->_result) {
-            $this->_result = Mage::getModel('shipping/tracking_result');
+        if (!$this->_trackingResult) {
+            $this->_trackingResult = Mage::getModel('shipping/tracking_result');
         }
 
         if ($resultArray !== null) {
@@ -748,14 +742,14 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
             $tracking->setCarrierTitle($this->getConfigData('title'));
             $tracking->setTracking($trackingValue);
             $tracking->addData($resultArray);
-            $this->_result->append($tracking);
+            $this->_trackingResult->append($tracking);
         } else {
             $error = Mage::getModel('shipping/tracking_result_error');
             $error->setCarrier($this->_code);
             $error->setCarrierTitle($this->getConfigData('title'));
             $error->setTracking($trackingValue);
             $error->setErrorMessage($errorTitle ?: Mage::helper('usa')->__('Unable to retrieve tracking'));
-            $this->_result->append($error);
+            $this->_trackingResult->append($error);
         }
     }
 
@@ -859,8 +853,8 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     public function getResponse(): string
     {
         $statuses = '';
-        if ($this->_result instanceof Mage_Shipping_Model_Tracking_Result) {
-            if ($trackings = $this->_result->getAllTrackings()) {
+        if ($this->_trackingResult) {
+            if ($trackings = $this->_trackingResult->getAllTrackings()) {
                 foreach ($trackings as $tracking) {
                     if ($data = $tracking->getAllData()) {
                         if (!empty($data['status'])) {

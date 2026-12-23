@@ -561,6 +561,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         }
         $this->_cachePartsForSave = [];
 
+        // The cached settings of the store views come from the old configuration
+        $this->_removeCache(Mage_Core_Model_Resource_Store_Collection::CONFIG_CACHE_ID);
+
         return $this;
     }
 

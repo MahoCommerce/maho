@@ -166,24 +166,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     }
 
     /**
-     * Compare attributes sorting
-     */
-    public function attributesCompare(Mage_Catalog_Model_Entity_Attribute $attribute1, Mage_Catalog_Model_Entity_Attribute $attribute2): int
-    {
-        $sort1 =  ($attribute1->getGroupSortPath() * 1000) + ($attribute1->getSortPath() * 0.0001);
-        $sort2 =  ($attribute2->getGroupSortPath() * 1000) + ($attribute2->getSortPath() * 0.0001);
-        if ($sort1 > $sort2) {
-            return 1;
-        }
-
-        if ($sort1 < $sort2) {
-            return -1;
-        }
-
-        return 0;
-    }
-
-    /**
      * Retrieve product type attributes
      *
      * @return array<string, Mage_Catalog_Model_Resource_Eav_Attribute>

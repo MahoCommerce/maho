@@ -26,6 +26,11 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+    ignore:
+      # Playwright 1.66 stops when its stdin closes, and pest-plugin-browser starts it with a closed stdin.
+      # Remove this after https://github.com/pestphp/pest-plugin-browser/pull/350 is released.
+      - dependency-name: "playwright"
+        versions: [">=1.66.0"]
     groups:
       all-dependencies:
         patterns:
