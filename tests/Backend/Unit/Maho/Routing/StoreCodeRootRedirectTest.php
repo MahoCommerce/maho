@@ -39,7 +39,6 @@ describe('Front observer store code root redirect', function () {
     beforeEach(function (): void {
         Mage::getConfig()->saveConfig('web/url/redirect_to_base', '0');
         Mage::getConfig()->saveConfig('web/url/trailing_slash_behavior', 'leave');
-        Mage::app()->cleanCache([Mage_Core_Model_Config::CACHE_TAG]);
         Mage::getConfig()->reinit();
         Mage::app()->reinitStores();
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
@@ -50,7 +49,6 @@ describe('Front observer store code root redirect', function () {
         Mage::app()->getStore()->setConfig(Mage_Core_Model_Store::XML_PATH_STORE_IN_URL, '0');
         Mage::getConfig()->deleteConfig('web/url/redirect_to_base');
         Mage::getConfig()->deleteConfig('web/url/trailing_slash_behavior');
-        Mage::app()->cleanCache([Mage_Core_Model_Config::CACHE_TAG]);
         Mage::getConfig()->reinit();
         Mage::app()->reinitStores();
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
