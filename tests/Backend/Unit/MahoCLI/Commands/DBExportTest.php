@@ -250,13 +250,11 @@ it('passes a PostgreSQL port that is the default port', function () {
     expect($command)->toContain("-h 'db' -p '5432'");
 });
 
-it('gives the PostgreSQL tools the sslmode of the connection', function () {
+it('gives the PostgreSQL tools the sslmode of the connection, in a connection string', function () {
     $conn = dbExportConnection(['engine' => 'pgsql', 'sslmode' => 'verify-full']);
+    $command = dbExportReflect('buildExportCommand', $conn, '/tmp/dump.sql', 'none', null);
 
-    ob_start();
-    dbExportReflect('runShellCommand', 'printf %s "$PGSSLMODE"', $conn);
-
-    expect(ob_get_clean())->toBe('verify-full');
+    expect($command)->toContain(escapeshellarg("dbname='maho' sslmode='verify-full'"));
 });
 
 it('removes the first line that MariaDB writes, but not a data row with the same text', function (string $suffix) {

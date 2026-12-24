@@ -321,7 +321,7 @@ trait DatabaseDumpTrait
             default => null,
         };
         $environment = $conn['engine'] === 'pgsql'
-            ? $this->pgsqlEnvironment($conn['sslmode'] ?? '', $conn['gssencmode'] ?? '')
+            ? $this->pgsqlEnvironment($conn['gssencmode'] ?? '')
             : [];
         if ($passwordVariable !== null && $conn['password'] !== '') {
             $environment[$passwordVariable] = $conn['password'];
@@ -380,7 +380,7 @@ trait DatabaseDumpTrait
                 '--clean',
                 '--if-exists',
                 ...$this->pgsqlConnectionArguments(HostAddress::parse($conn['host'], $conn['port']), $conn['username']),
-                escapeshellarg($conn['dbname']),
+                $this->pgsqlDatabaseArgument($conn['dbname'], $conn['sslmode'] ?? ''),
             ]),
             'sqlite' => implode(' ', [
                 $binary,
@@ -416,7 +416,7 @@ trait DatabaseDumpTrait
                 'ON_ERROR_STOP=1',
                 ...$this->pgsqlConnectionArguments(HostAddress::parse($conn['host'], $conn['port']), $conn['username']),
                 '-d',
-                escapeshellarg($conn['dbname']),
+                $this->pgsqlDatabaseArgument($conn['dbname'], $conn['sslmode'] ?? ''),
             ]),
             'sqlite' => implode(' ', [
                 $this->loadBinary($conn),
@@ -450,7 +450,7 @@ trait DatabaseDumpTrait
             '-q',
             ...$this->pgsqlConnectionArguments(HostAddress::parse($conn['host'], $conn['port']), $conn['username']),
             '-d',
-            escapeshellarg($conn['dbname']),
+            $this->pgsqlDatabaseArgument($conn['dbname'], $conn['sslmode'] ?? ''),
         ]);
     }
 

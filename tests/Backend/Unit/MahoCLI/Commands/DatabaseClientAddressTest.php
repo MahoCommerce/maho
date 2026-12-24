@@ -28,7 +28,7 @@ function runWithFakeDatabaseClient(string $class, string $engine, string $connec
             for argument in "$@"; do
                 case "$argument" in --defaults-extra-file=*) cat "${argument#*=}" ;; esac
             done
-            case "$0" in *psql) echo "sslmode=$PGSSLMODE"; cat "$PGPASSFILE" ;; esac
+            case "$0" in *psql) cat "$PGPASSFILE" ;; esac
         } > "$(dirname "$0")/received"
         SH;
     foreach (['mysql', 'psql'] as $binary) {
@@ -68,10 +68,10 @@ it('gives the MySQL client the address that the application uses', function (str
         ->toContain("\n{$expected}shop\n")
         ->toEndWith("[client]\nuser=\"maho\"\npassword=\"secret\"\n");
 })->with([DBQuery::class, DBConnect::class])->with([
-    'host' => ['<host>db</host>', "-h\ndb\n-P\n3306\n"],
-    'host:port' => ['<host>127.0.0.1:3314</host>', "-h\n127.0.0.1\n-P\n3314\n"],
-    'port node' => ['<host>127.0.0.1</host><port>3314</port>', "-h\n127.0.0.1\n-P\n3314\n"],
-    'IPv6 with a port' => ['<host>[::1]:3314</host>', "-h\n::1\n-P\n3314\n"],
+    'host' => ['<host>db</host>', "-h\ndb\n-P\n3306\n--protocol=tcp\n"],
+    'host:port' => ['<host>127.0.0.1:3314</host>', "-h\n127.0.0.1\n-P\n3314\n--protocol=tcp\n"],
+    'port node' => ['<host>127.0.0.1</host><port>3314</port>', "-h\n127.0.0.1\n-P\n3314\n--protocol=tcp\n"],
+    'IPv6 with a port' => ['<host>[::1]:3314</host>', "-h\n::1\n-P\n3314\n--protocol=tcp\n"],
     'localhost ignores the port' => ['<host>localhost:3314</host>', "-h\nlocalhost\n--protocol=socket\n"],
     'socket' => ['<host>/run/mysqld/mysqld.sock</host>', "-h\nlocalhost\n--protocol=socket\n--socket=/run/mysqld/mysqld.sock\n"],
     'unix_socket node' => ['<host>localhost</host><unix_socket>/run/db.sock</unix_socket>', "-h\nlocalhost\n--protocol=socket\n--socket=/run/db.sock\n"],
@@ -91,7 +91,7 @@ it('gives psql the address that the application uses, and a password for any add
 
 it('gives psql the sslmode of the connection', function (string $class): void {
     expect(runWithFakeDatabaseClient($class, 'pgsql', '<host>db</host><sslmode>verify-full</sslmode>'))
-        ->toContain("sslmode=verify-full\n");
+        ->toContain("-d\ndbname='shop' sslmode='verify-full'\n");
 })->with([DBQuery::class, DBConnect::class]);
 
 it('keeps a colon and a backslash in the psql password', function (string $class): void {

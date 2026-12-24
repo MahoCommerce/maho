@@ -27,7 +27,10 @@ it('connects with the port in the host, which wins over the port value', functio
     }
 
     $host = str_contains($address->host, ':') ? "[{$address->host}]" : $address->host;
-    $port = $address->port ?? ($connection instanceof Pgsql ? '5432' : '3306');
+    $port = $address->port ?? ($connection instanceof Pgsql ? (getenv('PGPORT') ?: '5432') : '3306');
+    if (str_contains($address->host . $port, ',')) {
+        $this->markTestSkipped('A server list has no single port.');
+    }
     $class = $connection::class;
     $second = new $class(['host' => "{$host}:{$port}", 'port' => '1'] + $config);
 

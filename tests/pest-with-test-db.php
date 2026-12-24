@@ -356,11 +356,13 @@ class PestTestRunner
                 // MySQL and PostgreSQL use host/user/pass/name
                 $address = $this->getDbAddress();
                 $host = str_contains($address->host, ':') ? "[{$address->host}]" : $address->host;
-                $dbHost = $address->isSocket ? $address->host : $host . ($address->port !== null ? ":{$address->port}" : '');
-                // --db_host cannot hold a port next to a socket path, but libpq reads this variable.
-                if ($dbEngine === 'pgsql' && $address->isSocket && $address->port !== null) {
+                // --db_host cannot hold a port next to a socket path or a port list, but libpq reads PGPORT.
+                $usePgPort = $dbEngine === 'pgsql' && $address->port !== null
+                    && ($address->isSocket || str_contains($address->port, ','));
+                if ($usePgPort) {
                     putenv("PGPORT={$address->port}");
                 }
+                $dbHost = $address->isSocket || $usePgPort ? $address->host : $host . ($address->port !== null ? ":{$address->port}" : '');
 
                 $installCmd .= ' --db_host ' . escapeshellarg($dbHost)
                     . ' --db_name ' . escapeshellarg($this->testDbName)
@@ -394,7 +396,8 @@ class PestTestRunner
     private function getMysqlCommand(string $sql): string
     {
         $address = $this->getDbAddress();
-        $server = ($address->isSocket ? '--socket=' : '-h ') . escapeshellarg($address->host);
+        // Without -h and --protocol, a host in ~/.my.cnf wins over the socket.
+        $server = ($address->isSocket ? '-h localhost --protocol=socket --socket=' : '-h ') . escapeshellarg($address->host);
         if (!$address->isSocket && $address->host !== 'localhost' && $address->port !== null) {
             $server .= ' -P ' . escapeshellarg($address->port);
         }
