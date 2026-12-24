@@ -132,6 +132,7 @@ class AdminOrder
         const data = {
             ...this.serializeData(container),
             [el.name]: addressId,
+            ...this.untickedBoxData(),
         };
 
         if (this.isShippingField(container) && !this.isShippingMethodReseted) {
@@ -139,6 +140,11 @@ class AdminOrder
         } else {
             this.saveData(data);
         }
+    }
+
+    // Never the ticked state: an old tab must not copy billing over another delivery address
+    untickedBoxData() {
+        return this.shippingAsBilling ? {} : { shipping_as_billing: 0 };
     }
 
     isShippingField(fieldId) {
@@ -170,9 +176,10 @@ class AdminOrder
 
         const type = matchRes[1];
         const name = matchRes[2];
-        const data = this.isBillingField(field.id)
-              ? this.serializeData(this.billingAddressContainer)
-              : this.serializeData(this.shippingAddressContainer);
+        const data = {
+            ...this.serializeData(this.isBillingField(field.id) ? this.billingAddressContainer : this.shippingAddressContainer),
+            ...this.untickedBoxData(),
+        };
 
         if (type === 'billing' && this.shippingAsBilling && !this.isShippingMethodReseted) {
             data['reset_shipping'] = true;
@@ -1133,10 +1140,6 @@ class AdminOrder
         }
         if (!params.currency_id) {
             params.currency_id = this.currencyId;
-        }
-        // Only the unticked state: a stale ticked box must not copy billing over another delivery address
-        if (document.getElementById('order-shipping_as_billing')?.checked === false) {
-            params.shipping_as_billing ??= 0;
         }
         for (const [name, value] of Object.entries(this.serializeData('order-billing_method'))) {
             params[name] = value;

@@ -10,14 +10,20 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * Send a request without the "Same As Billing Address" box to the admin order create.
+ * Send a request to the admin order create.
  */
-function orderCreateRequestWithoutBox(?string $action): void
+function orderCreateRequest(?string $action, array $post = []): void
 {
-    $request = new Mage_Core_Controller_Request_Http(Symfony\Component\HttpFoundation\Request::create('/', 'POST'));
+    $request = new Mage_Core_Controller_Request_Http(Symfony\Component\HttpFoundation\Request::create('/', 'POST', $post));
     $controller = new Mage_Adminhtml_Sales_Order_CreateController($request, new Mage_Core_Controller_Response_Http());
     (fn() => $this->_processActionData($action))->call($controller);
 }
+
+beforeEach(function () {
+    $this->quote = createPlaceableQuote(loadSimplePricedProduct(), 1);
+    Mage::getSingleton('adminhtml/session_quote')->setStoreId(1);
+    Mage::getSingleton('adminhtml/sales_order_create')->setQuote($this->quote)->setShippingAsBilling(true);
+});
 
 afterEach(function () {
     Mage::unregister('_singleton/adminhtml/sales_order_create');
@@ -26,15 +32,21 @@ afterEach(function () {
 });
 
 it('keeps "Same As Billing Address" on a reload that does not send the box, and clears it when the submitted form does not', function () {
-    $this->quote = createPlaceableQuote(loadSimplePricedProduct(), 1);
-    Mage::getSingleton('adminhtml/session_quote')->setStoreId(1);
-    Mage::getSingleton('adminhtml/sales_order_create')->setQuote($this->quote)->setShippingAsBilling(true);
     $shipping = $this->quote->getShippingAddress();
     expect($shipping->getShippingMethod())->not->toBeEmpty();
 
-    orderCreateRequestWithoutBox(null);
+    orderCreateRequest(null);
     expect($shipping->getSameAsBilling())->toBeTrue();
 
-    orderCreateRequestWithoutBox('save');
+    orderCreateRequest('save');
     expect($shipping->getSameAsBilling())->toBeFalse();
+});
+
+it('keeps the delivery address when a reload sends an unticked box and a new billing address', function () {
+    $city = $this->quote->getShippingAddress()->getCity();
+
+    orderCreateRequest(null, ['shipping_as_billing' => '0', 'order' => ['billing_address' => ['city' => 'Pasadena']]]);
+
+    expect($this->quote->getBillingAddress()->getCity())->toBe('Pasadena')
+        ->and($this->quote->getShippingAddress()->getCity())->toBe($city)->not->toBe('Pasadena');
 });
