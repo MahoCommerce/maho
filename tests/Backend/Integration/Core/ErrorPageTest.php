@@ -237,6 +237,21 @@ it('writes the message, the file and the line to STDERR on the command line', fu
     'TypeError' => ['TypeError', 'strlen(): Argument #1 ($string) must be of type string, array given'],
 ]);
 
+it('ends a command with code 1 in a store that is not installed', function (string $throw, string $message): void {
+    $process = new Process(
+        [PHP_BINARY, '-d', 'display_errors=0', ERROR_PAGE_FRONT, http_build_query(['step' => 'dispatch', 'throw' => $throw, 'installed' => '0'])],
+        dirname(__DIR__, 4),
+    );
+    $process->run();
+
+    expect($process->getExitCode())->toBe(1)
+        ->and($process->getOutput())->toBe('')
+        ->and($process->getErrorOutput())->toStartWith("{$message}\n\n");
+})->with([
+    'Exception' => ['Exception', 'A private exception message'],
+    'Error' => ['Error', 'A private error message'],
+]);
+
 it('writes an Error of the command line to the PHP log', function (string $step, string $throw, int $lines): void {
     [, , $logFile] = $GLOBALS['errorPageServer'];
     file_put_contents($logFile, '');

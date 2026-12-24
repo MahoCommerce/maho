@@ -689,9 +689,9 @@ final class Mage
             }
             try {
                 self::dispatchEvent('mage_run_exception', ['exception' => $e]);
-                // Redirecting a request that already targets the installer would loop.
+                // Redirecting a request that already targets the installer would loop. The command line has no redirect.
                 $path = self::$_app?->getRequest()->getOriginalPathInfo() ?? '';
-                if (!headers_sent() && !str_starts_with($path . '/', '/install/')) {
+                if (PHP_SAPI !== 'cli' && !headers_sent() && !str_starts_with($path . '/', '/install/')) {
                     $installUrl = self::getUrl('install');
                     if ($e instanceof Error) {
                         self::_logUncaught($e);
