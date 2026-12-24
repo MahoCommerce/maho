@@ -306,6 +306,7 @@ final class Maho
 
         $description = match ($httpResponseCode) {
             404 => 'Not Found',
+            500 => 'Internal Server Error',
             503 => 'Service Unavailable',
             default => '',
         };

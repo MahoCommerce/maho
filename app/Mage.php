@@ -638,7 +638,7 @@ final class Mage
             die;
         } catch (Mage_Core_Model_Store_Exception $e) {
             self::printException($e, '', 404);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             self::printException($e);
         }
     }
@@ -674,7 +674,7 @@ final class Mage
             die();
         } catch (Mage_Core_Model_Store_Exception $e) {
             self::printException($e, '', 404);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             if (self::isInstalled()) {
                 self::dispatchEvent('mage_run_installed_exception', ['exception' => $e]);
                 self::printException($e);
@@ -688,7 +688,7 @@ final class Mage
                 } else {
                     self::printException($e);
                 }
-            } catch (Exception $ne) {
+            } catch (Throwable $ne) {
                 self::printException($ne, $e->getMessage());
             }
         }
@@ -926,16 +926,24 @@ final class Mage
     /**
      * Display exception
      */
-    public static function printException(Throwable $e, string $extra = '', int $httpResponseCode = 503): never
+    public static function printException(Throwable $e, string $extra = '', ?int $httpResponseCode = null): never
     {
+        $httpResponseCode ??= $e instanceof Error ? 500 : 503;
+        $trace = "{$e->getFile()}({$e->getLine()})\n{$e->getTraceAsString()}";
+
         if (PHP_SAPI === 'cli') {
             // STDOUT may be an active output buffer whose content exit() would silently
             // discard (e.g. under Pest/PHPUnit), so report on STDERR and exit non-zero.
             $message = (empty($extra) ? '' : $extra . "\n\n")
                 . $e->getMessage() . "\n\n"
-                . $e->getTraceAsString() . "\n";
+                . $trace . "\n";
             file_put_contents('php://stderr', $message);
             exit(1);
+        }
+
+        if ($e instanceof Error) {
+            // PHP writes an Error to its log only when nothing catches it
+            error_log("PHP Fatal error:  Uncaught {$e}");
         }
 
         if (self::$_isDeveloperMode) {
@@ -946,12 +954,12 @@ final class Mage
             }
 
             print $e->getMessage() . "\n\n";
-            print $e->getTraceAsString();
+            print $trace;
             print '</pre>';
         } else {
             $reportData = [
                 (empty($extra) ? '' : $extra . "\n\n") . $e->getMessage(),
-                $e->getTraceAsString(),
+                $trace,
             ];
 
             // retrieve server data
