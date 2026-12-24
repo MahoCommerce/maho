@@ -35,6 +35,7 @@ $_minimalPriceValue = $_store->roundPrice($_store->convertPrice($_product->getMi
 $_minimalPrice = $_taxHelper->getPrice($_product, $_minimalPriceValue, $_simplePricesTax);
 $_convertedFinalPrice = $_store->roundPrice($_store->convertPrice($_product->getFinalPrice()));
 $_specialPriceStoreLabel = $this->getProductAttribute('special_price')->getStoreLabel();
+$_crossedOutPriceLabel = Mage::helper('catalog/product')->getCrossedOutPriceLabel($_product);
 ?>
 
 <?php if (!$_product->isGrouped()): ?>
@@ -48,7 +49,8 @@ $_specialPriceStoreLabel = $this->getProductAttribute('special_price')->getStore
     <?php $_weeeTaxAmountInclTaxes = $_store->roundPrice($_store->convertPrice($_weeeTaxAmountInclTaxes)); ?>
 
     <div class="price-box">
-    <?php $_convertedPrice = $_store->roundPrice($_store->convertPrice($_product->getPrice())); ?>
+    <?php // The crossed-out price is the final price when the store announces no reduction, so the page shows none?>
+    <?php $_convertedPrice = $_store->roundPrice($_store->convertPrice($_product->getCrossedOutPrice() ?? $_product->getFinalPrice())); ?>
     <?php $_regularPrice = $_taxHelper->getPrice($_product, $_convertedPrice, $_simplePricesTax); ?>
     <?php $_finalPrice = $_taxHelper->getPrice($_product, $_convertedFinalPrice) ?>
     <?php $_finalPriceInclTax = $_taxHelper->getPrice($_product, $_convertedFinalPrice, true) ?>
@@ -188,9 +190,10 @@ $_specialPriceStoreLabel = $this->getProductAttribute('special_price')->getStore
             <?php endif ?>
         <?php endif ?>
     <?php else: /* if ($_discountPercent <= 0): */ ?>
+        <?php $this->setData('shows_crossed_out_price', true) ?>
         <?php if ($_weeeTaxAmount && $_weeeHelper->typeOfDisplay($_product, 0)): // including?>
             <p class="old-price">
-                <span class="price-label"><?= $this->__('Regular Price:') ?></span>
+                <span class="price-label"><?= $_crossedOutPriceLabel ?></span>
                 <span class="price" id="old-price-<?= $_id ?><?= $this->getIdSuffix() ?>">
                     <?= $_coreHelper->formatPrice($_oldPriceDisplay, false) ?>
                 </span>
@@ -224,7 +227,7 @@ $_specialPriceStoreLabel = $this->getProductAttribute('special_price')->getStore
 
         <?php elseif ($_weeeTaxAmount && $_weeeHelper->typeOfDisplay($_product, 1)): // incl. + weee?>
             <p class="old-price">
-                <span class="price-label"><?= $this->__('Regular Price:') ?></span>
+                <span class="price-label"><?= $_crossedOutPriceLabel ?></span>
                 <span class="price" id="old-price-<?= $_id ?><?= $this->getIdSuffix() ?>">
                     <?= $_coreHelper->formatPrice($_oldPriceDisplay, false) ?>
                 </span>
@@ -271,7 +274,7 @@ $_specialPriceStoreLabel = $this->getProductAttribute('special_price')->getStore
             </p>
         <?php elseif ($_weeeTaxAmount && $_weeeHelper->typeOfDisplay($_product, 4)): // incl. + weee?>
             <p class="old-price">
-                <span class="price-label"><?= $this->__('Regular Price:') ?></span>
+                <span class="price-label"><?= $_crossedOutPriceLabel ?></span>
                 <span class="price" id="old-price-<?= $_id ?><?= $this->getIdSuffix() ?>">
                     <?= $_coreHelper->formatPrice($_oldPriceDisplay, false) ?>
                 </span>
@@ -302,7 +305,7 @@ $_specialPriceStoreLabel = $this->getProductAttribute('special_price')->getStore
             </p>
         <?php elseif ($_weeeTaxAmount && $_weeeHelper->typeOfDisplay($_product, 2)): // excl. + weee + final?>
             <p class="old-price">
-                <span class="price-label"><?= $this->__('Regular Price:') ?></span>
+                <span class="price-label"><?= $_crossedOutPriceLabel ?></span>
                 <span class="price" id="old-price-<?= $_id ?><?= $this->getIdSuffix() ?>">
                     <?= $_coreHelper->formatPrice($_oldPriceDisplay, false) ?>
                 </span>
@@ -332,7 +335,7 @@ $_specialPriceStoreLabel = $this->getProductAttribute('special_price')->getStore
             </p>
         <?php else: // excl.?>
             <p class="old-price">
-                <span class="price-label"><?= $this->__('Regular Price:') ?></span>
+                <span class="price-label"><?= $_crossedOutPriceLabel ?></span>
                 <span class="price" id="old-price-<?= $_id ?><?= $this->getIdSuffix() ?>">
                     <?= $_coreHelper->formatPrice($_oldPriceDisplay, false) ?>
                 </span>

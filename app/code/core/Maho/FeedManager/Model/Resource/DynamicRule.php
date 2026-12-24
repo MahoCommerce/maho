@@ -32,7 +32,7 @@ class Maho_FeedManager_Model_Resource_DynamicRule extends Mage_Core_Model_Resour
         $data = $adapter->fetchRow($select);
 
         if ($data) {
-            $rule->setData($data);
+            $rule->setData($data)->setOrigData();
         }
 
         return $this;

@@ -33,7 +33,8 @@ class Mage_Cron_Helper_Data extends Mage_Core_Helper_Abstract
             $jobs = array_merge($jobs, $cronNode->asArray());
         }
         if ($defaultCronNode) {
-            $jobs = array_merge($jobs, $defaultCronNode->asArray());
+            // A saved setting holds one node of a job, not its whole declaration.
+            $jobs = array_replace_recursive($jobs, $defaultCronNode->asArray());
         }
         ksort($jobs, SORT_NATURAL | SORT_FLAG_CASE);
 

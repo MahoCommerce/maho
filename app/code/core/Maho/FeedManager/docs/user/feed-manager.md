@@ -29,7 +29,7 @@ Welcome to **Maho FeedManager** - a powerful module for exporting your product c
 
 - **Visual Mapping Builders** - Drag-and-drop interface for XML, CSV, and JSON feeds
 - **Category Taxonomy Mapping** - Map store categories to platform taxonomies (e.g., Google Product Categories)
-- **Dynamic Rules** - Conditional logic for computed values (stock status, sale prices, etc.)
+- **Dynamic Rules** - Conditional logic for computed values (price tiers, stock labels, etc.)
 - **Configurable Variant Handling** - "Use Parent" attribute resolution lets simple children of configurables inherit values from the parent (bundle, grouped, virtual, and downloadable products are exported as standalone entries)
 - **Transformers** - Modify data on-the-fly (price adjustments, text formatting)
 - **Formats & Regional Settings** - Per-feed price formatting, currency, and tax configuration
@@ -109,7 +109,7 @@ The **Mapping** tab is where you define your feed structure. See the [Mapping Bu
 
 ### Step 4: Preview & Generate
 
-Use the **Preview** tab to test your feed with a sample of products. When satisfied, click **"Generate Now"** to create the full feed.
+Use the **Preview** button to test your feed. It shows the first products that the feed exports, with the filters and the store view of the saved feed. It looks at the first 1000 products only, so a feed with a strict filter can show an empty preview. When satisfied, click **"Generate Now"** to create the full feed.
 
 ---
 
@@ -128,9 +128,20 @@ FeedManager provides visual builders for each output format. All builders share 
 |---|---|---|
 | **Attribute** | Product attribute value | `name`, `price`, `sku` |
 | **Static** | Fixed text value | `new`, `AU`, `in stock` |
-| **Rule** | Dynamic Rule reference | `stock_status`, `sale_price` |
+| **Rule** | Code of one of your [Dynamic Rules](#7-dynamic-rules) | `price_tier` |
 | **Combined** | Template with multiple values | `{{brand}} - {{name}}` |
 | **Category Taxonomy** | Mapped platform category from [Category Mapping](#6-category-mapping) | `google`, `facebook` |
+
+### Computed Values
+
+The **Attribute** source also lists values that Maho calculates for each product, so you do not need a Dynamic Rule for them:
+
+| Attribute | Group | Value |
+|---|---|---|
+| **Availability (in stock / out of stock)** | Feed Attributes | `in stock` or `out of stock`, for example for Facebook, Bing and Pinterest |
+| **Availability (in_stock / out_of_stock)** | Feed Attributes | `in_stock` or `out_of_stock`, for example for Google and OpenAI |
+| **Identifier Exists** | Feed Attributes | `yes` when the product has a value in the attribute `gtin` or `mpn`, otherwise `no`. With **Use Parent**, the values of the parent count too |
+| **Sale Price** | Price | The current price when it is lower than the regular price, otherwise empty. It follows the **Tax Mode** and the price format of the feed |
 
 !!! tip "Category Taxonomy Source"
     When you select "Category Taxonomy" as the source type, set the source value to the platform code (e.g., `google`). FeedManager will automatically look up the deepest mapped category for each product and output the platform's category path. See [Category Mapping](#6-category-mapping) for setup.
@@ -227,7 +238,7 @@ The store does not use the price of a child of a configurable product. Checkout 
 - `price`, `final_price`, `regular_price` and `special_price` are the same field of the parent, plus the option prices of the values of the child.
 - `special_from_date`, `special_to_date` and `sale_price_effective_date` come from the parent.
 - The **Tax Mode** of the feed uses the tax class of the parent, as checkout does.
-- A Dynamic Rule such as `sale_price` reads the same prices.
+- A Dynamic Rule reads the same prices.
 
 The price, the special price and the dates of the child have no effect. **Use Parent** has no effect on these fields either: every mode gives the same value.
 
@@ -309,14 +320,17 @@ Dynamic Rules let you create conditional, computed values based on product attri
 
 A Dynamic Rule consists of multiple **output rows**, evaluated top-to-bottom. The first row whose conditions match determines the output. If no conditions match, the last row (usually a default) is used.
 
-### Pre-Built Rules
+### Rules and Feeds
 
-| Rule Code | Description | Output |
-|---|---|---|
-| `stock_status` | Stock availability check | "in_stock" or "out_of_stock" |
-| `availability` | Google Shopping format | "in stock" or "out of stock" |
-| `identifier_exists` | GTIN/MPN presence check | "yes" or "no" |
-| `sale_price` | Special price when valid | special_price value or empty |
+Every Dynamic Rule is yours. Maho installs no rules, and the default fields of the platforms do not use one. The default stock field of each platform reads the **In Stock** value of the product.
+
+- You cannot delete a rule that a feed uses, disable it or change its code. The message names the feeds.
+- If a feed uses a rule that does not exist, the generation stops and the message names the rule.
+- If a feed uses a rule that is disabled, the field is empty and the log of the feed names the rule.
+
+Earlier versions installed the rules `stock_status`, `availability`, `identifier_exists` and `sale_price`. The [computed values](#computed-values) replace them. The upgrade deletes each rule that you never saved, and changes the feeds that use it to the computed value. It keeps a rule that you saved as your own rule, and the feeds continue to use it.
+
+The output attribute **Sale Price** gives the current price when it is lower than the regular price (see [Default Prices](#default-prices)), otherwise nothing. For a price field, the default price fields of the platforms or the computed value **Sale Price** are the better choice: a Dynamic Rule gives a price as the store saves it and does not follow the **Tax Mode** of the feed.
 
 ### Conditions
 
@@ -331,6 +345,14 @@ Available condition operators include:
 | greater than / less than | Strict numeric comparison |
 | contains / does not contain | Substring match |
 | is one of / is not one of | Match against a list of values |
+
+The **Special Attributes** group of the condition list holds values that are not product attributes:
+
+| Condition | Description |
+|---|---|
+| Stock Availability | In Stock or Out of Stock, as the storefront shows it |
+| Quantity | Stock quantity |
+| Product Type, Attribute Set, Category | How the product is set up in the catalog |
 
 ### Creating Custom Rules
 
@@ -348,9 +370,9 @@ Available condition operators include:
 
     | Row | Conditions | Output |
     |---|---|---|
-    | 1 | qty greater than 10 | "in stock" |
-    | 2 | qty equals or less than 10, qty greater than 0 | "limited availability" |
-    | 3 | (default) | "out of stock" |
+    | 1 | Stock Availability is Out of Stock | "out of stock" |
+    | 2 | Quantity equals or less than 10, Quantity greater than 0 | "limited availability" |
+    | 3 | (default) | "in stock" |
 
 !!! example "Image Fallback"
     Use a specific image attribute if available, otherwise fall back to base image:
@@ -520,7 +542,7 @@ The default price fields of every platform export the current price, which is th
 | Trovaprezzi | `Price` is the current price, `OriginalPrice` is the regular price | `Price` is the current price, `OriginalPrice` is empty |
 | Idealo | `price` is the current price, `formerPrice` is the regular price | `price` is the current price, `formerPrice` is empty |
 
-These defaults use the **Current Price** transformer with the combined source `["{{regular_price}}","{{final_price}}"]`. Select the output field in **Price Field**:
+These defaults use the **Current Price** transformer with the combined source `["{{regular_price}}","{{final_price}}"]`. When the [price history](price-history.md) is on for the store of the feed, `regular_price` is the price that the store crosses out: the lowest price of the period before the reduction. A reduction that the store hides has no sale price. Select the output field in **Price Field**:
 
 | Price Field | During a sale | Without a sale |
 |---|---|---|
@@ -598,7 +620,7 @@ Conditions can be nested with **ALL** (AND) or **ANY** (OR) logic using the "If 
 | Exclude certain brands | brand **is not one of** Brand1, Brand2 |
 | Only visible products | visibility **is one of** Catalog, Catalog/Search |
 | Minimum price threshold | price **greater than** 10 |
-| In-stock only | quantity **greater than** 0 |
+| In-stock only | Stock Availability **is** In Stock |
 
 !!! tip "Product Types Filter"
     For filtering by product type, use the dedicated **Product Types** multiselect field in the Filters tab instead of a condition. This provides a cleaner interface for selecting simple, configurable, grouped, bundle, virtual, or downloadable products.
@@ -758,7 +780,7 @@ A feed that is already being generated, from the admin, the cron or another comm
     - Check PHP has required extensions (ssh2 for SFTP)
 
 !!! warning "Dynamic Rule not working"
-    - Verify rule is enabled
+    - Verify that the rule is enabled
     - Check condition operators and values
     - Use Preview to test with sample products
     - Ensure attribute code matches exactly (case-sensitive)
