@@ -239,9 +239,9 @@ it('splits a host:port value for PostgreSQL', function (string $host, string $ex
 ]);
 
 it('connects mysqldump to the socket of the unix_socket value', function () {
-    $command = dbExportReflect('buildExportCommand', dbExportConnection(['unix_socket' => '/run/db.sock']), '/tmp/dump.sql', 'none', null);
+    $command = dbExportReflect('buildExportCommand', dbExportConnection(['port' => '3307', 'unix_socket' => '/run/db.sock']), '/tmp/dump.sql', 'none', null);
 
-    expect($command)->toContain("--socket='/run/db.sock'");
+    expect($command)->toContain("--socket='/run/db.sock'")->not->toContain('-P ');
 });
 
 it('removes the first line that MariaDB writes, but not a data row with the same text', function (string $suffix) {

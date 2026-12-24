@@ -468,7 +468,8 @@ trait DatabaseDumpTrait
             $arguments[] = '-h';
             $arguments[] = escapeshellarg($address->host);
         }
-        if ($address->port !== null && $address->port !== $defaultPort) {
+        // With -P after --socket, the MariaDB tools connect over the network.
+        if (!$address->isSocket && $address->port !== null && $address->port !== $defaultPort) {
             $arguments[] = '-P';
             $arguments[] = escapeshellarg($address->port);
         }

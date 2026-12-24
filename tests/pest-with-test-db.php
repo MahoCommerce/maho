@@ -357,6 +357,10 @@ class PestTestRunner
                 $address = $this->getDbAddress();
                 $host = str_contains($address->host, ':') ? "[{$address->host}]" : $address->host;
                 $dbHost = $address->isSocket ? $address->host : $host . ($address->port !== null ? ":{$address->port}" : '');
+                // --db_host cannot hold a port next to a socket path, but libpq reads this variable.
+                if ($dbEngine === 'pgsql' && $address->isSocket && $address->port !== null) {
+                    putenv("PGPORT={$address->port}");
+                }
 
                 $installCmd .= ' --db_host ' . escapeshellarg($dbHost)
                     . ' --db_name ' . escapeshellarg($this->testDbName)
@@ -391,7 +395,7 @@ class PestTestRunner
     {
         $address = $this->getDbAddress();
         $server = ($address->isSocket ? '--socket=' : '-h ') . escapeshellarg($address->host);
-        if ($address->port !== null) {
+        if (!$address->isSocket && $address->port !== null) {
             $server .= ' -P ' . escapeshellarg($address->port);
         }
         $cmd = 'mysql ' . $server . ' -u ' . escapeshellarg($this->dbConfig['user']);
