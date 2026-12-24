@@ -23,30 +23,29 @@ class Maho_Paypal_Model_Webhook_Handler_CaptureCompleted extends Maho_Paypal_Mod
             return;
         }
 
-        // Skip if this capture was already registered during order placement
-        $existing = Mage::getModel('sales/order_payment_transaction');
-        $existing->load($captureId, 'txn_id');
-        if ($existing->getId()) {
-            $this->_log("CaptureCompleted: capture {$captureId} already registered for order {$order->getIncrementId()}, skipping");
-            return;
-        }
-
         $payment = $order->getPayment();
 
-        $payment->setAdditionalInformation('paypal_capture_id', $captureId);
-        $payment->setTransactionId($captureId);
-        $payment->setIsTransactionClosed(true);
-
         // An observer of the paid invoice can already save data, such as a new gift card
-        $resource = $order->getResource();
-        $resource->beginTransaction();
+        $orderResource = $order->getResource();
+        $orderResource->beginTransaction();
         try {
+            // Skip if this capture was already registered during order placement.
+            // The lookup reads the write connection, because a replica can be late.
+            if ($payment->lookupTransaction($captureId)) {
+                $orderResource->commit();
+                $this->_log("CaptureCompleted: capture {$captureId} already registered for order {$order->getIncrementId()}, skipping");
+                return;
+            }
+
+            $payment->setAdditionalInformation('paypal_capture_id', $captureId);
+            $payment->setTransactionId($captureId);
+            $payment->setIsTransactionClosed(true);
             $payment->registerCaptureNotification($amount);
             $order->save();
             $payment->getCreatedInvoice()?->save();
-            $resource->commit();
+            $orderResource->commit();
         } catch (Throwable $e) {
-            $resource->rollBack();
+            $orderResource->rollBack();
             throw $e;
         }
 

@@ -9,6 +9,8 @@
 declare(strict_types=1);
 
 /**
+ * @phpstan-import-type PaypalOrder from Maho_Paypal_Model_Api_Client
+ *
  * Failsafe handler for CHECKOUT.ORDER.APPROVED webhook.
  *
  * If the buyer approved payment in the PayPal popup but the browser died
@@ -66,8 +68,11 @@ class Maho_Paypal_Model_Webhook_Handler_OrderApproved extends Maho_Paypal_Model_
             $helper->prepareQuoteForPaypalOrder($quote, $paypalResult, $methodCode);
 
             try {
-                // The buyer has already paid when an earlier delivery failed after the payment
-                if (($paypalResult['status'] ?? '') !== 'COMPLETED') {
+                if (($paypalResult['status'] ?? '') === 'COMPLETED') {
+                    // The buyer has already paid: an earlier delivery failed after the payment
+                    $helper->assertPaypalOrderMatchesQuoteOrOrder($paypalResult, $quote);
+                    $this->_assertPaymentSucceeded($paypalResult, $intent);
+                } else {
                     $paypalResult = $intent === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE
                         ? $client->captureOrder($paypalOrderId)
                         : $client->authorizeOrder($paypalOrderId);
@@ -91,6 +96,22 @@ class Maho_Paypal_Model_Webhook_Handler_OrderApproved extends Maho_Paypal_Model_
             $this->_log("OrderApproved: placed order from webhook for PayPal order {$paypalOrderId}");
         } finally {
             $this->_releaseLock($paypalOrderId);
+        }
+    }
+
+    /**
+     * A completed PayPal order can hold a declined payment
+     *
+     * @param PaypalOrder $paypalResult
+     */
+    protected function _assertPaymentSucceeded(array $paypalResult, string $intent): void
+    {
+        $payments = $paypalResult['purchase_units'][0]['payments'] ?? [];
+        $isPaid = $intent === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE
+            ? ($payments['captures'][0]['status'] ?? '') === 'COMPLETED'
+            : in_array($payments['authorizations'][0]['status'] ?? '', ['CREATED', 'CAPTURED'], true);
+        if (!$isPaid) {
+            Mage::throwException("The PayPal order has no successful payment for the payment action '{$intent}'.");
         }
     }
 }
