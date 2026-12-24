@@ -23,7 +23,7 @@ function validatorImagePixels(GdImage $image): array
     return $pixels;
 }
 
-it('keeps the palette and the colors of an image, and drops the appended data', function (string $extension) {
+it('keeps the palette and the colors of an image, and drops the appended data', function (string $extension): void {
     $image = imagecreate(64, 64);
     imagecolorallocatealpha($image, 0, 0, 0, 127);
     imagecolorallocatealpha($image, 200, 100, 50, 64);
@@ -73,13 +73,13 @@ function validatorImagePng(int $colorType, string $row, string $chunkType, strin
         . $chunk($chunkType, $chunkData) . $chunk('IDAT', (string) gzcompress("\0" . $row)) . $chunk('IEND', '');
 }
 
-it('keeps the transparent color of a grayscale PNG', function () {
+it('keeps the transparent color of a grayscale PNG', function (): void {
     $result = imagecreatefromstring(validatorImageResult(validatorImagePng(0, "\x00\x01\x7f\xff", 'tRNS', pack('n', 1))));
 
     expect(array_column(validatorImagePixels($result), 'alpha'))->toBe([0, 127, 0, 0]);
 });
 
-it('keeps the size of a GIF with a frame that is smaller than the image', function () {
+it('keeps the size of a GIF with a frame that is smaller than the image', function (): void {
     $image = imagecreate(2, 2);
     imagecolorallocate($image, 255, 0, 0);
     imagefill($image, 0, 0, imagecolorallocate($image, 0, 255, 0));
@@ -96,7 +96,7 @@ it('keeps the size of a GIF with a frame that is smaller than the image', functi
         ->and(imagecolorat($result, 3, 2))->toBe(imagecolortransparent($result));
 });
 
-it('refuses a palette PNG with pixels outside its color table', function () {
+it('refuses a palette PNG with pixels outside its color table', function (): void {
     $bytes = validatorImagePng(3, "\x05\x05\x05\x05", 'PLTE', "\xff\x00\x00\x00\xff\x00");
 
     // GD reports the broken color table as warnings
