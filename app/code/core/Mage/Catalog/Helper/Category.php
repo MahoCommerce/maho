@@ -43,8 +43,9 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
      */
     public function getStoreCategories(bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true): \Maho\Data\Collection|\Maho\Data\Tree\Node\Collection
     {
-        $parent     = Mage::app()->getStore()->getRootCategoryId();
-        $cacheKey   = sprintf('%d-%d-%d-%d', $parent, (int) $sorted, (int) $asCollection, (int) $toLoad);
+        $store      = Mage::app()->getStore();
+        $parent     = $store->getRootCategoryId();
+        $cacheKey   = sprintf('%d-%d-%s-%d-%d', $store->getId(), $parent, (string) $sorted, (int) $asCollection, (int) $toLoad);
         if (isset($this->_storeCategories[$cacheKey])) {
             return $this->_storeCategories[$cacheKey];
         }
@@ -61,7 +62,7 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
             return new \Maho\Data\Tree\Node\Collection(new \Maho\Data\Tree());
         }
 
-        $recursionLevel  = max(0, (int) Mage::app()->getStore()->getConfig('catalog/navigation/max_depth'));
+        $recursionLevel  = max(0, (int) $store->getConfig('catalog/navigation/max_depth'));
         $storeCategories = $category->getCategories($parent, $recursionLevel, $sorted, $asCollection, $toLoad);
 
         $this->_storeCategories[$cacheKey] = $storeCategories;
