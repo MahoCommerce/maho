@@ -50,9 +50,7 @@ final class ErrorPageFixture
         }
         match (self::param('throw')) {
             'Exception' => throw new RuntimeException('A private exception message'),
-            'Error' => throw new Error('A private error message'),
             'TypeError' => strlen([]),
-            'Store' => throw new Mage_Core_Model_Store_Exception('A private store message'),
             'Markup' => throw new Error('<script>alert(1)</script>'),
             default => null,
         };
@@ -102,19 +100,9 @@ final class ErrorPageConfig extends Mage_Core_Model_Config
 
 final class ErrorPageObserver
 {
-    public function log(\Maho\Event\Observer $observer): void
-    {
-        error_log("{$observer->getEvent()->getName()} got " . $observer->getEvent()->getException()::class);
-    }
-
     public function fail(\Maho\Event\Observer $observer): never
     {
         throw new RuntimeException('The observer failed');
-    }
-
-    public function takeException(\Maho\Event\Observer $observer): void
-    {
-        (static fn(Exception $exception): string => $exception->getMessage())($observer->getEvent()->getException());
     }
 }
 
@@ -128,8 +116,8 @@ final class ErrorPageResponse extends Mage_Core_Controller_Response_Http
     }
 }
 
-ini_set('display_errors', ErrorPageFixture::param('display_errors', '1'));
-ini_set('log_errors', ErrorPageFixture::param('log_errors', '1'));
+ini_set('display_errors', '1');
+ini_set('log_errors', '1');
 set_time_limit(10);
 Mage::setIsDeveloperMode(ErrorPageFixture::param('developer') === '1');
 
