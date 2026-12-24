@@ -228,6 +228,16 @@ it('splits a host in brackets, with or without a port', function (string $host, 
     ['::1', "-h '::1'"],
 ]);
 
+it('splits a host:port value for PostgreSQL', function (string $host, string $expected) {
+    $command = dbExportReflect('buildExportCommand', dbExportConnection(['engine' => 'pgsql', 'host' => $host]), '/tmp/dump.sql', 'none', null);
+
+    expect($command)->toContain($expected);
+})->with([
+    ['db:5433', "-h 'db' -p '5433'"],
+    ['[::1]:5433', "-h '::1' -p '5433'"],
+    ['/run/postgresql', "-h '/run/postgresql'"],
+]);
+
 it('removes the first line that MariaDB writes, but not a data row with the same text', function (string $suffix) {
     $pipeline = dbExportReflect('buildExportCommand', dbExportConnection(), '/tmp/dump.sql', 'none', null);
     $sed = current(array_filter(explode(' | ', $pipeline), static fn(string $step): bool => str_starts_with($step, 'LANG=C')));

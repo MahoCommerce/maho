@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace MahoCLI\Commands;
 
+use Maho\Db\HostAddress;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
@@ -458,25 +459,17 @@ trait DatabaseDumpTrait
         $arguments = [];
         $defaultPort = $this->engineDumpSettings('mysql')[1];
 
-        // Like the framework adapter: a host with a slash is a socket, and "host:port" or "[ipv6]:port" holds the port.
-        $host = $conn['host'];
-        $port = $conn['port'];
-        if (preg_match('/^\[([^\]]+)\](?::(\d+))?$/', $host, $matches) === 1) {
-            $host = $matches[1];
-            $port = $matches[2] ?? $port;
-        } elseif (!str_contains($host, '/') && substr_count($host, ':') === 1) {
-            [$host, $port] = explode(':', $host);
-        }
+        $address = HostAddress::parse($conn['host'], $conn['port']);
 
-        if (str_contains($host, '/')) {
-            $arguments[] = '--socket=' . escapeshellarg($host);
-        } elseif ($host !== '') {
+        if ($address->isSocket) {
+            $arguments[] = '--socket=' . escapeshellarg($address->host);
+        } elseif ($address->host !== '') {
             $arguments[] = '-h';
-            $arguments[] = escapeshellarg($host);
+            $arguments[] = escapeshellarg($address->host);
         }
-        if ($port !== '' && $port !== $defaultPort) {
+        if ($address->port !== null && (string) $address->port !== $defaultPort) {
             $arguments[] = '-P';
-            $arguments[] = escapeshellarg($port);
+            $arguments[] = escapeshellarg((string) $address->port);
         }
         if ($conn['username'] !== '') {
             $arguments[] = '-u' . escapeshellarg($conn['username']);
@@ -494,13 +487,15 @@ trait DatabaseDumpTrait
         $arguments = [];
         $defaultPort = $this->engineDumpSettings('pgsql')[1];
 
-        if ($conn['host'] !== '') {
+        $address = HostAddress::parse($conn['host'], $conn['port']);
+
+        if ($address->host !== '') {
             $arguments[] = '-h';
-            $arguments[] = escapeshellarg($conn['host']);
+            $arguments[] = escapeshellarg($address->host);
         }
-        if ($conn['port'] !== '' && $conn['port'] !== $defaultPort) {
+        if ($address->port !== null && (string) $address->port !== $defaultPort) {
             $arguments[] = '-p';
-            $arguments[] = escapeshellarg($conn['port']);
+            $arguments[] = escapeshellarg((string) $address->port);
         }
         if ($conn['username'] !== '') {
             $arguments[] = '-U';

@@ -1,0 +1,86 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package MahoCLI
+ */
+
+declare(strict_types=1);
+
+use Maho\Simplexml\Element;
+use MahoCLI\Commands\DBConnect;
+use MahoCLI\Commands\DBQuery;
+
+/**
+ * Run db:query or db:connect with a fake client on PATH, and return what the client received:
+ * its arguments, then the content of its option file or password file.
+ */
+function runWithFakeDatabaseClient(string $class, string $engine, string $connection): string
+{
+    $directory = sys_get_temp_dir() . '/maho_dbclient_' . uniqid();
+    mkdir($directory);
+    $script = <<<'SH'
+        #!/bin/sh
+        {
+            printf '%s\n' "$@"
+            for argument in "$@"; do
+                case "$argument" in --defaults-extra-file=*) cat "${argument#*=}" ;; esac
+            done
+            if [ -n "$PGPASSFILE" ]; then cat "$PGPASSFILE"; fi
+        } > "$(dirname "$0")/received"
+        SH;
+    foreach (['mysql', 'psql'] as $binary) {
+        file_put_contents("{$directory}/{$binary}", $script);
+        chmod("{$directory}/{$binary}", 0755);
+    }
+    $path = (string) getenv('PATH');
+    putenv("PATH={$directory}:{$path}");
+
+    $method = match ([$class, $engine]) {
+        [DBQuery::class, 'mysql'] => 'executeMysql',
+        [DBQuery::class, 'pgsql'] => 'executePgsql',
+        [DBConnect::class, 'mysql'] => 'connectMysql',
+        [DBConnect::class, 'pgsql'] => 'connectPgsql',
+    };
+    $arguments = [new Element(
+        "<connection>{$connection}<username>maho</username><password>secret</password><dbname>shop</dbname></connection>",
+    )];
+    if ($class === DBQuery::class) {
+        $arguments[] = 'SELECT 1';
+    }
+
+    try {
+        $exitCode = new ReflectionMethod($class, $method)->invoke(new $class(), ...$arguments);
+        expect($exitCode)->toBe(0);
+
+        return (string) file_get_contents("{$directory}/received");
+    } finally {
+        putenv("PATH={$path}");
+        array_map(unlink(...), glob("{$directory}/*") ?: []);
+        rmdir($directory);
+    }
+}
+
+it('gives the MySQL client the address that the application uses', function (string $class, string $connection, string $expected): void {
+    expect(runWithFakeDatabaseClient($class, 'mysql', $connection))
+        ->toContain("[client]\n{$expected}user=\"maho\"\npassword=\"secret\"\n");
+})->with([DBQuery::class, DBConnect::class])->with([
+    'host' => ['<host>db</host>', "host=\"db\"\n"],
+    'host:port' => ['<host>127.0.0.1:3314</host>', "host=\"127.0.0.1\"\nport=3314\n"],
+    'port node' => ['<host>127.0.0.1</host><port>3314</port>', "host=\"127.0.0.1\"\nport=3314\n"],
+    'IPv6 with a port' => ['<host>[::1]:3314</host>', "host=\"::1\"\nport=3314\n"],
+    'socket' => ['<host>/run/mysqld/mysqld.sock</host>', "socket=\"/run/mysqld/mysqld.sock\"\n"],
+]);
+
+it('gives psql the address that the application uses, and a password for any address', function (string $class, string $connection, string $host, string $port): void {
+    expect(runWithFakeDatabaseClient($class, 'pgsql', $connection))
+        ->toStartWith("-h\n{$host}\n-p\n{$port}\n-U\nmaho\n-d\nshop\n")
+        ->toEndWith("*:*:*:*:secret\n");
+})->with([DBQuery::class, DBConnect::class])->with([
+    'host' => ['<host>db</host>', 'db', '5432'],
+    'host:port' => ['<host>127.0.0.1:5433</host>', '127.0.0.1', '5433'],
+    'port node' => ['<host>127.0.0.1</host><port>5433</port>', '127.0.0.1', '5433'],
+    'IPv6 with a port' => ['<host>[::1]:5433</host>', '::1', '5433'],
+    'socket directory' => ['<host>/run/postgresql</host><port>5433</port>', '/run/postgresql', '5433'],
+]);

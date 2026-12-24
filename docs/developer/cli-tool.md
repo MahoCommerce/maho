@@ -152,6 +152,12 @@ within our GitHub repository.
 
 All commands should be self-explanatory, also thanks to the inline descriptions.
 
+### Database client
+
+`db:connect` opens the native client of the configured engine (`mysql` or `mariadb`, `psql` or
+`sqlite3`), and `db:query` runs one query with it. Both use the
+[database connection](../hosting/database-connection.md) in `app/etc/local.xml`.
+
 ### Database dumps
 
 <span class="version-badge">v26.11+</span> `db:export` and `db:import` write and load a database

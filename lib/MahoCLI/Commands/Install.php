@@ -40,7 +40,7 @@ class Install extends BaseMahoCommand
         ?string $timezone = null,
         #[Option(description: 'Default currency', name: 'default_currency')]
         ?string $defaultCurrency = null,
-        #[Option(description: 'You can specify server port (localhost:3307) or UNIX socket (/var/run/mysqld/mysqld.sock)', name: 'db_host')]
+        #[Option(description: 'You can specify server port (127.0.0.1:3307) or UNIX socket (/var/run/mysqld/mysqld.sock)', name: 'db_host')]
         ?string $dbHost = null,
         #[Option(description: 'Database name', name: 'db_name')]
         ?string $dbName = null,

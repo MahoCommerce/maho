@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 namespace MahoCLI\Commands;
 
+use Maho\Db\HostAddress;
+use Maho\Simplexml\Element;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Output\ConsoleOutputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -94,15 +96,65 @@ trait DatabaseCliTrait
         return count(\Maho\Db\Sql\StatementSplitter::split($sql, $engine, $sqlMode)) > 1;
     }
 
+    /**
+     * The native MySQL client with the address, the credentials and the database of the connection.
+     */
+    private function mysqlClientCommand(Element|false $connConfig): string
+    {
+        $configFile = $this->createTempMySQLConfig(
+            HostAddress::parse((string) $connConfig->host, (string) $connConfig->port),
+            (string) $connConfig->username,
+            (string) $connConfig->password,
+        );
+
+        // Prefer whichever client is installed: "mariadb" on modern MariaDB, "mysql" elsewhere
+        // (and as the MariaDB compat symlink). Both accept the same flags.
+        $binary = $this->resolveClientBinary('mysql') ?? 'mysql';
+
+        return sprintf(
+            '%s --defaults-extra-file=%s %s',
+            escapeshellarg($binary),
+            escapeshellarg($configFile),
+            escapeshellarg((string) $connConfig->dbname),
+        );
+    }
+
+    /**
+     * The native PostgreSQL client with the address, the credentials and the database of the connection.
+     */
+    private function pgsqlClientCommand(Element|false $connConfig): string
+    {
+        $address = HostAddress::parse((string) $connConfig->host, (string) $connConfig->port);
+        $configFile = $this->createTempPgpassFile((string) $connConfig->password);
+
+        return sprintf(
+            'PGPASSFILE=%s psql -h %s -p %s -U %s -d %s',
+            escapeshellarg($configFile),
+            escapeshellarg($address->host),
+            escapeshellarg((string) ($address->port ?? 5432)),
+            escapeshellarg((string) $connConfig->username),
+            escapeshellarg((string) $connConfig->dbname),
+        );
+    }
+
     private function createTempMySQLConfig(
         #[\SensitiveParameter]
-        string $host,
+        HostAddress $address,
         #[\SensitiveParameter]
         string $user,
         #[\SensitiveParameter]
         string $password,
     ): string {
-        $configContent = "[client]\nhost=\"$host\"\nuser=\"$user\"\npassword=\"$password\"\n";
+        $configContent = "[client]\n";
+        if ($address->isSocket) {
+            $configContent .= "socket=\"{$address->host}\"\n";
+        } else {
+            $configContent .= "host=\"{$address->host}\"\n";
+            if ($address->port !== null) {
+                $configContent .= "port={$address->port}\n";
+            }
+        }
+        $configContent .= "user=\"$user\"\npassword=\"$password\"\n";
         $configFile = tempnam(sys_get_temp_dir(), '.maho_temp_config_');
         chmod($configFile, 0600);
         file_put_contents($configFile, $configContent);
@@ -114,18 +166,11 @@ trait DatabaseCliTrait
 
     private function createTempPgpassFile(
         #[\SensitiveParameter]
-        string $host,
-        #[\SensitiveParameter]
-        string $port,
-        #[\SensitiveParameter]
-        string $dbname,
-        #[\SensitiveParameter]
-        string $user,
-        #[\SensitiveParameter]
         string $password,
     ): string {
-        // pgpass format: hostname:port:database:username:password
-        $configContent = sprintf("%s:%s:%s:%s:%s\n", $host, $port, $dbname, $user, $password);
+        // The file serves one connection, so it matches any address. A colon in an IPv6 address would
+        // end the host field, and libpq looks for the default socket directory under "localhost".
+        $configContent = "*:*:*:*:{$password}\n";
         $configFile = tempnam(sys_get_temp_dir(), '.maho_pgpass_');
         chmod($configFile, 0600);
         file_put_contents($configFile, $configContent);

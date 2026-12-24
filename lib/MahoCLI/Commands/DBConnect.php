@@ -40,46 +40,12 @@ class DBConnect extends BaseMahoCommand
 
     private function connectMysql(\Maho\Simplexml\Element|false $connConfig): int
     {
-        $host = (string) $connConfig->host;
-        $dbname = (string) $connConfig->dbname;
-        $user = (string) $connConfig->username;
-        $password = (string) $connConfig->password;
-
-        $configFile = $this->createTempMySQLConfig($host, $user, $password);
-
-        // Prefer "mariadb" on modern MariaDB, falling back to "mysql"; both accept the same flags.
-        $binary = $this->resolveClientBinary('mysql') ?? 'mysql';
-
-        $command = sprintf(
-            '%s --defaults-extra-file=%s %s',
-            escapeshellarg($binary),
-            escapeshellarg($configFile),
-            escapeshellarg($dbname),
-        );
-
-        return $this->runInteractiveCommand($command);
+        return $this->runInteractiveCommand($this->mysqlClientCommand($connConfig));
     }
 
     private function connectPgsql(\Maho\Simplexml\Element|false $connConfig): int
     {
-        $host = (string) $connConfig->host;
-        $dbname = (string) $connConfig->dbname;
-        $user = (string) $connConfig->username;
-        $password = (string) $connConfig->password;
-        $port = empty($connConfig->port) ? '5432' : (string) $connConfig->port;
-
-        $configFile = $this->createTempPgpassFile($host, $port, $dbname, $user, $password);
-
-        $command = sprintf(
-            'PGPASSFILE=%s psql -h %s -p %s -U %s -d %s',
-            escapeshellarg($configFile),
-            escapeshellarg($host),
-            escapeshellarg($port),
-            escapeshellarg($user),
-            escapeshellarg($dbname),
-        );
-
-        return $this->runInteractiveCommand($command);
+        return $this->runInteractiveCommand($this->pgsqlClientCommand($connConfig));
     }
 
     private function connectSqlite(\Maho\Simplexml\Element|false $connConfig): int
