@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use Symfony\Component\HtmlSanitizer\Visitor\AttributeSanitizer\UrlAttributeSanitizer;
+
 uses(Tests\MahoBackendTestCase::class);
 
 class PurifierTestPaintFilter extends Mage_Core_Model_Input_Filter_SvgPaint {}
@@ -96,6 +98,27 @@ describe('Mage_Core_Helper_Purifier removes active content', function () {
     it('rejects non-transport schemes in media sources', function () {
         expect($this->purifier->purify('<img src="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=" />'))
             ->not->toContain('data:');
+    });
+
+    it('removes a data: URL from every URL attribute that keeps a normal URL', function () {
+        $attributes = new UrlAttributeSanitizer()->getSupportedAttributes() ?? [];
+        $keepsUrl = [];
+        $keepsData = [];
+        foreach (Mage_Core_Helper_Purifier::buildConfig()->getAllowedElements() as $element => $allowed) {
+            foreach (array_intersect($attributes, array_keys($allowed)) as $attribute) {
+                $markup = "<{$element} {$attribute}=\"%s\">x</{$element}>";
+                if (str_contains($this->purifier->purify(sprintf($markup, 'https://example.com/ZZZ')), 'ZZZ')) {
+                    $keepsUrl[] = "{$element} {$attribute}";
+                }
+                if (str_contains($this->purifier->purify(sprintf($markup, 'data:text/html,ZZZ')), 'ZZZ')) {
+                    $keepsData[] = "{$element} {$attribute}";
+                }
+            }
+        }
+
+        // Without these, the loop could pass because it tested nothing
+        expect($keepsUrl)->toContain('a href', 'img src', 'img srcset', 'video poster', 'source src', 'blockquote cite')
+            ->and($keepsData)->toBe([]);
     });
 
     it('accepts arrays, purifying each entry', function () {

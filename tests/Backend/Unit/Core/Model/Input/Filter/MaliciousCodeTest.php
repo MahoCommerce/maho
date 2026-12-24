@@ -48,6 +48,53 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::linkFilter', function () {
     });
 });
 
+describe('Mage_Core_Model_Input_Filter_MaliciousCode::filter with data:', function () {
+    beforeEach(function () {
+        $this->filter = new Mage_Core_Model_Input_Filter_MaliciousCode();
+    });
+
+    // Regression: an expression removed everything from "data:" to the next quote, across tags
+    it('keeps the text after data:', function (string $html) {
+        $result = $this->filter->filter($html);
+
+        expect(html_entity_decode($result, ENT_QUOTES | ENT_HTML5))->toBe($html);
+    })->with([
+        'quote in a later tag' => ['<p>Your personal data: name and phone.</p><p>More text.</p><p><a href="x">link</a></p>'],
+        'word that ends in data' => ['<p>Metadata: see "notes".</p>'],
+        'apostrophe' => ["<p>Data: the customer's name.</p>"],
+        'code sample' => ['<pre><code>src="data:image/png"</code></pre>'],
+        'image in a style' => ['<p style="background:url(data:image/png;base64,AA)">x</p>'],
+    ]);
+
+    it('keeps the text after data: next to a directive', function () {
+        $html = '<p>Personal data: name.</p><p><a href="{{store url="contacts"}}">Contact</a></p>';
+
+        expect($this->filter->filterPreservingDirectives($html, false, Mage::helper('cms')->getPageTemplateProcessor()))
+            ->toBe($html);
+    });
+
+    it('removes a data: URL from a link, however it is written', function (string $attribute) {
+        expect($this->filter->filter("<a {$attribute}>x</a>"))->toBe('<a>x</a>');
+    })->with([
+        'double quotes' => ['href="data:text/html,ZZZ"'],
+        'single quotes' => ["href='data:text/html,ZZZ'"],
+        'no quotes' => ['href=data:text/html,ZZZ'],
+        'mixed case' => ['href="DaTa:text/html,ZZZ"'],
+        'leading space' => ['href=" data:text/html,ZZZ"'],
+        'leading control character' => ["href=\"\x01data:text/html,ZZZ\""],
+        'line break in the scheme' => ["href=\"da\nta:text/html,ZZZ\""],
+        'encoded tab in the scheme' => ['href="da&#9;ta:text/html,ZZZ"'],
+        'encoded letter' => ['href="&#100;ata:text/html,ZZZ"'],
+        'encoded colon' => ['href="data&colon;text/html,ZZZ"'],
+        'CSS escape' => ['href="data\x3atext/html,ZZZ"'],
+    ]);
+
+    it('removes only the data: URL from a srcset', function () {
+        expect($this->filter->filter('<img srcset="data:image/png,ZZZ 1x, /b.png 2x">'))
+            ->toBe('<img srcset="/b.png 2x" />');
+    });
+});
+
 describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives', function () {
     beforeEach(function () {
         $this->filter = new Mage_Core_Model_Input_Filter_MaliciousCode();
