@@ -27,6 +27,10 @@
 
 declare(strict_types=1);
 
+use Maho\Db\HostAddress;
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
 class PestTestRunner
 {
     private const string LOCAL_XML_PATH = 'app/etc/local.xml';
@@ -205,6 +209,8 @@ class PestTestRunner
 
         $this->dbConfig = [
             'host' => (string) $connection->host,
+            'port' => (string) $connection->port,
+            'socket' => (string) $connection->unix_socket,
             'user' => (string) $connection->username,
             'pass' => (string) $connection->password,
             'name' => (string) $connection->dbname,
@@ -348,7 +354,11 @@ class PestTestRunner
                 $installCmd .= ' --db_name ' . escapeshellarg($this->getSqliteTestDbPath());
             } else {
                 // MySQL and PostgreSQL use host/user/pass/name
-                $installCmd .= ' --db_host ' . escapeshellarg($this->dbConfig['host'])
+                $address = $this->getDbAddress();
+                $host = str_contains($address->host, ':') ? "[{$address->host}]" : $address->host;
+                $dbHost = $address->isSocket ? $address->host : $host . ($address->port !== null ? ":{$address->port}" : '');
+
+                $installCmd .= ' --db_host ' . escapeshellarg($dbHost)
                     . ' --db_name ' . escapeshellarg($this->testDbName)
                     . ' --db_user ' . escapeshellarg($this->dbConfig['user'])
                     . ' --db_pass ' . escapeshellarg($this->dbConfig['pass']);
@@ -372,10 +382,19 @@ class PestTestRunner
         }
     }
 
+    private function getDbAddress(): HostAddress
+    {
+        return HostAddress::parse($this->dbConfig['host'], $this->dbConfig['port'] ?? '', $this->dbConfig['socket'] ?? '');
+    }
+
     private function getMysqlCommand(string $sql): string
     {
-        $cmd = 'mysql -h ' . escapeshellarg($this->dbConfig['host'])
-               . ' -u ' . escapeshellarg($this->dbConfig['user']);
+        $address = $this->getDbAddress();
+        $server = ($address->isSocket ? '--socket=' : '-h ') . escapeshellarg($address->host);
+        if ($address->port !== null) {
+            $server .= ' -P ' . escapeshellarg($address->port);
+        }
+        $cmd = 'mysql ' . $server . ' -u ' . escapeshellarg($this->dbConfig['user']);
 
         if (!empty($this->dbConfig['pass'])) {
             $cmd .= ' -p' . escapeshellarg($this->dbConfig['pass']);
@@ -414,8 +433,10 @@ class PestTestRunner
     {
         $db = $database ?? $this->testDbName;
         $psql = $this->getPsqlBinary();
+        $address = $this->getDbAddress();
         $cmd = 'PGPASSWORD=' . escapeshellarg($this->dbConfig['pass'])
-               . ' ' . $psql . ' -h ' . escapeshellarg($this->dbConfig['host'])
+               . ' ' . $psql . ' -h ' . escapeshellarg($address->host)
+               . ($address->port !== null ? ' -p ' . escapeshellarg($address->port) : '')
                . ' -U ' . escapeshellarg($this->dbConfig['user'])
                . ' -d ' . escapeshellarg($db);
 
