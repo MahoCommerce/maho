@@ -303,7 +303,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                 ->from(['cc' => $this->getTable('catalog/category')], [])
                 ->join(
                     ['i' => $this->getMainTable()],
-                    'i.category_id = cc.entity_id and i.store_id = 1',
+                    'i.category_id = cc.entity_id AND i.store_id = ' . $storeId,
                     [],
                 )
                 ->joinLeft(
