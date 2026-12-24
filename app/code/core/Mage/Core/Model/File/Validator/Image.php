@@ -90,13 +90,21 @@ class Mage_Core_Model_File_Validator_Image
         $fileType = \Maho\Io::getImageSize($filePath)[2] ?? null;
         if ($fileType && $this->isImageType((int) $fileType)) {
             try {
-                // The new encode removes malicious data from the file
-                $encoded = (string) Maho::getImageManager()
-                    ->decodeBinary((string) file_get_contents($filePath))
-                    ->encodeUsingMediaType(
-                        image_type_to_mime_type((int) $fileType),
-                        quality: Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality'),
-                    );
+                $bytes = (string) file_get_contents($filePath);
+                try {
+                    $image = Maho::getImageManager()->decodeBinary($bytes);
+                } catch (\Intervention\Image\Exceptions\ImageException $e) {
+                    if ((int) $fileType !== IMAGETYPE_GIF) {
+                        throw $e;
+                    }
+                    // Browsers show some GIF files that the animation reader refuses: keep their first frame.
+                    $image = Maho::getImageManager(['decodeAnimation' => false])->decodeBinary($bytes);
+                }
+                // Encode the image again to remove malicious data. The library refuses the lossless WebP value 101.
+                $encoded = (string) $image->encodeUsingMediaType(
+                    image_type_to_mime_type((int) $fileType),
+                    quality: min(100, Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality')),
+                );
             } catch (\Intervention\Image\Exceptions\ImageException) {
                 throw Mage::exception('Mage_Core', Mage::helper('core')->__('Invalid image.'));
             }

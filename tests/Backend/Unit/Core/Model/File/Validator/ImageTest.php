@@ -47,3 +47,20 @@ it('refuses a file that has only the header of an image', function (): void {
 
     expect(fn() => validatorImageResult(substr($bytes, 0, 33)))->toThrow(Mage_Core_Exception::class, 'Invalid image.');
 });
+
+it('keeps the first frame of a GIF that the animation reader refuses', function (): void {
+    $bytes = (string) Maho::getImageManager()->createImage(4, 4)->fill('c86432')->encodeUsingFileExtension('gif');
+
+    // The last byte is the end marker of a GIF
+    $result = validatorImageResult(substr($bytes, 0, -1) . '<?php echo 1;');
+
+    expect($result)->not->toContain('<?php')
+        ->and(getimagesizefromstring($result)[2])->toBe(IMAGETYPE_GIF);
+});
+
+it('accepts a WebP when the image quality is 101', function (): void {
+    $bytes = (string) Maho::getImageManager()->createImage(4, 4)->fill('c86432')->encodeUsingFileExtension('webp');
+    Mage::app()->getStore()->setConfig('system/media_storage_configuration/image_quality', '101');
+
+    expect(getimagesizefromstring(validatorImageResult($bytes))[2])->toBe(IMAGETYPE_WEBP);
+});
