@@ -17,7 +17,7 @@ it('shows the whole checkbox text in the label and in the title', function (bool
         ->setCheckboxText($text);
 
     $html = Mage::app()->getLayout()->createBlock('checkout/agreements')
-        ->setTemplate('checkout/agreements/form.phtml')
+        ->setTemplate('checkout/onepage/agreements.phtml')
         ->setAgreements([$agreement])
         ->toHtml();
 
@@ -45,7 +45,7 @@ it('keeps a content height with a quote inside the style attribute', function ()
         ->setContentHeight('"onclick="alert(1)');
 
     $html = Mage::app()->getLayout()->createBlock('checkout/agreements')
-        ->setTemplate('checkout/agreements/form.phtml')
+        ->setTemplate('checkout/onepage/agreements.phtml')
         ->setAgreements([$agreement])
         ->toHtml();
 
