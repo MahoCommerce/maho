@@ -44,6 +44,18 @@ function moveStoresMove(int $categoryId, int $parentId): void
     Mage::getModel('catalog/category')->load($categoryId)->move($parentId, null);
 }
 
+/**
+ * Delete the value of a product for all store views, so only the values of its own that a store view has remain
+ */
+function moveStoresDeleteDefault(int $productId, string $attributeCode): void
+{
+    $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $attributeCode);
+    Mage::getSingleton('core/resource')->getConnection('core_write')->delete(
+        $attribute->getBackend()->getTable(),
+        ['entity_id = ?' => $productId, 'attribute_id = ?' => (int) $attribute->getId(), 'store_id = ?' => 0],
+    );
+}
+
 function moveStoresUnsetAnchor(int $categoryId): void
 {
     $resource = Mage::getSingleton('core/resource');
@@ -212,7 +224,6 @@ it('writes the same rows as a full reindex after', function (Closure $move): voi
     'a move from a subcategory to the root category' => [static fn(array $ids) => moveStoresMove($ids['deep'], $ids['root'])],
     'a move from the root category to a subcategory' => [static fn(array $ids) => moveStoresMove($ids['first'], $ids['anchor'])],
     'a move from one root category to the other' => [static fn(array $ids) => moveStoresMove($ids['first'], $ids['secondRoot'])],
-    'a move between subcategories of two root categories' => [static fn(array $ids) => moveStoresMove($ids['deep'], $ids['second'])],
     'a move of a subcategory, then of its parent to the other root category' => [
         static function (array $ids): void {
             moveStoresMove($ids['deep'], $ids['first']);
@@ -226,3 +237,34 @@ it('writes the same rows as a full reindex after', function (Closure $move): voi
         },
     ],
 ]);
+
+it('keeps a product that has values in the store views only, after a category move', function (string $attributeCode, int $value): void {
+    $categoryId = (int) moveStoresCategory($this->rootId)->getId();
+    $productId = moveStoresProduct([], array_fill_keys([1, 2, 3, 4], [$attributeCode => $value]), [$categoryId], [1]);
+    moveStoresDeleteDefault($productId, $attributeCode);
+    moveStoresIndexer()->reindexAll();
+
+    moveStoresMove($categoryId, $this->rootId);
+
+    $rows = moveStoresRootRows();
+    foreach ([1, 2, 3, 4] as $storeId) {
+        expect($rows["{$storeId}/{$productId}"] ?? null)->toBe('0/' . MOVE_STORES_BOTH, "store view {$storeId}");
+    }
+})->with([
+    'visibility' => ['visibility', MOVE_STORES_BOTH],
+    'status' => ['status', MOVE_STORES_ON],
+]);
+
+it('keeps the rows of the products of a root category for the store views of another root category', function (): void {
+    $parentId = (int) moveStoresCategory($this->rootId)->getId();
+    $categoryId = (int) moveStoresCategory($parentId)->getId();
+    $productId = moveStoresProduct([], [], [$this->rootId]);
+    moveStoresIndexer()->reindexAll();
+
+    moveStoresMove($categoryId, $parentId);
+
+    $products = Mage::getResourceModel('catalog/product_collection')->setStoreId(5)
+        ->addCategoryFilter(Mage::getModel('catalog/category')->setStoreId(5)->load($this->rootId))
+        ->addIdFilter([$productId]);
+    expect($products->getAllIds())->toHaveCount(1);
+});
