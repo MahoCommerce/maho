@@ -103,6 +103,28 @@ class Mage_Core_Model_File_Validator_Image
                         imagecopyresampled($img, $image, 0, 0, 0, 0, $imageWidth, $imageHeight, $imageWidth, $imageHeight);
                         imagesavealpha($img, true);
                         $image = $img;
+                    } else {
+                        // A grayscale PNG has its transparent color outside the color table, and imagepng() reads the table only.
+                        $transparent = imagecolortransparent($image);
+                        if ($transparent >= 0 && $transparent < imagecolorstotal($image)) {
+                            ['red' => $red, 'green' => $green, 'blue' => $blue] = imagecolorsforindex($image, $transparent);
+                            imagecolorset($image, $transparent, $red, $green, $blue, 127);
+                        }
+                        // A GIF frame can be smaller than the image: keep the size from the file header.
+                        $width = max(imagesx($image), (int) $imageWidth);
+                        $height = max(imagesy($image), (int) $imageHeight);
+                        if ($width !== imagesx($image) || $height !== imagesy($image)) {
+                            $img = imagecreate($width, $height);
+                            imagepalettecopy($img, $image);
+                            // GD drops the unused colors at the end of a GIF color table, also the transparent one.
+                            while ($transparent >= imagecolorstotal($img)) {
+                                imagecolorallocatealpha($img, 0, 0, 0, 127);
+                            }
+                            imagecolortransparent($img, $transparent);
+                            imagefill($img, 0, 0, max(0, $transparent));
+                            imagecopy($img, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
+                            $image = $img;
+                        }
                     }
 
                     switch ($fileType) {
@@ -125,7 +147,10 @@ class Mage_Core_Model_File_Validator_Image
                             break;
                     }
 
-                    return;
+                    // imagepng() writes a broken file when a pixel points outside the color table.
+                    if (imageistruecolor($image) || @imagecreatefromstring((string) file_get_contents($filePath)) !== false) {
+                        return;
+                    }
                 }
                 throw Mage::exception('Mage_Core', Mage::helper('core')->__('Invalid image.'));
             }
