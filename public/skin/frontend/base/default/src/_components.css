@@ -311,7 +311,11 @@
 
     /* Keeps a checkbox text with a paragraph beside its box, and the error message below both */
     .checkout-agreements .agree {
-        @apply grid grid-cols-[auto_1fr] items-start;
+        @apply grid grid-cols-[auto_1fr] items-start gap-x-2;
+
+        label {
+            @apply leading-6;
+        }
 
         > .validation-advice {
             @apply col-span-full;
