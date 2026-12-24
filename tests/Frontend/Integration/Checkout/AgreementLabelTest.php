@@ -10,10 +10,10 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class);
 
-it('keeps a checkbox text with a paragraph inside its label', function (): void {
+it('shows the whole checkbox text in the label and in the title', function (bool $isHtml, string $text, string $label, string $title): void {
     $agreement = Mage::getModel('checkout/agreement')
-        ->setIsHtml(true)
-        ->setCheckboxText('<p>I agree to the <a href="/terms">terms</a>.</p>');
+        ->setIsHtml($isHtml)
+        ->setCheckboxText($text);
 
     $html = Mage::app()->getLayout()->createBlock('checkout/agreements')
         ->setTemplate('checkout/agreements/form.phtml')
@@ -23,6 +23,11 @@ it('keeps a checkbox text with a paragraph inside its label', function (): void 
     // An HTML parser closes an open <p>, and the <label> in it, at the next <p>
     $document = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8');
 
-    expect(trim((string) $document->querySelector('label')?->textContent))->toBe('I agree to the terms.')
-        ->and($document->querySelector('input[type="checkbox"]')?->getAttribute('title'))->toBe('I agree to the terms.');
-});
+    expect(trim((string) $document->querySelector('label')?->textContent))->toBe($label)
+        ->and($document->querySelector('input[type="checkbox"]')?->getAttribute('title'))->toBe($title);
+})->with([
+    'HTML with a paragraph' => [true, '<p>I agree to the <a href="/terms">terms</a>.</p>', 'I agree to the terms.', 'I agree to the terms.'],
+    'HTML with two paragraphs' => [true, '<p>I agree.</p><p>I am 18.</p>', 'I agree.I am 18.', 'I agree. I am 18.'],
+    'HTML with a line break' => [true, 'I agree<br>to the terms.', 'I agreeto the terms.', 'I agree to the terms.'],
+    'text with angle brackets' => [false, 'I accept the terms of <Company>.', 'I accept the terms of <Company>.', 'I accept the terms of <Company>.'],
+]);
