@@ -31,6 +31,11 @@ class Maho_Paypal_Model_Webhook_Processor
     ];
 
     /**
+     * Seconds after which an event that is still in progress has lost its process, for example in a PHP fatal error.
+     */
+    protected const int PROCESSING_TIMEOUT = 600;
+
+    /**
      * @param WebhookEvent $payload
      */
     public function process(array $payload): void
@@ -43,7 +48,7 @@ class Maho_Paypal_Model_Webhook_Processor
             return;
         }
 
-        $event = $this->_createEventRecord($payload);
+        $event = $this->_createEventRecord($payload) ?? $this->_retryEventRecord($eventId);
         if ($event === null) {
             Mage::log("Duplicate webhook event: {$eventId}", Mage::LOG_INFO, 'paypal.log');
             return;
@@ -110,5 +115,30 @@ class Maho_Paypal_Model_Webhook_Processor
         }
 
         return $event;
+    }
+
+    /**
+     * Return the record of an event that PayPal sends again after a delivery that failed, or null when Maho
+     * already handled the event.
+     *
+     * @throws RuntimeException when another delivery handles the event now. PayPal sends the event again later,
+     *                          so the event is not lost if that delivery fails.
+     */
+    protected function _retryEventRecord(string $eventId): ?Maho_Paypal_Model_Webhook_Event
+    {
+        /** @var Maho_Paypal_Model_Resource_Webhook_Event $resource */
+        $resource = Mage::getResourceSingleton('paypal/webhook_event');
+        $isRetry = $resource->startRetry($eventId, self::PROCESSING_TIMEOUT);
+
+        /** @var Maho_Paypal_Model_Webhook_Event $event */
+        $event = Mage::getModel('paypal/webhook_event')->load($eventId, 'paypal_event_id');
+        if ($isRetry) {
+            return $event;
+        }
+        if (in_array($event->getStatus(), ['processed', 'skipped'], true)) {
+            return null;
+        }
+
+        throw new RuntimeException("PayPal webhook event {$eventId} is already in progress");
     }
 }
