@@ -63,6 +63,7 @@ it('keeps the translated first option of the region dropdown when the country ch
     $withRegions = regionDropdownFor($page, 'US');
     expect($withRegions['count'])->toBeGreaterThan(1)
         ->and($withRegions['placeholder'])->toBe(REGION_PLACEHOLDER_TRANSLATION);
+    expect(regionDropdownFor($page, 'US'))->toBe($withRegions);
 
     expect(regionDropdownFor($page, 'GB'))->toBe(['placeholder' => REGION_PLACEHOLDER_TRANSLATION, 'count' => 1]);
 });
