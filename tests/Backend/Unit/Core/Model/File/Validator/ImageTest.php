@@ -64,3 +64,23 @@ it('accepts a WebP when the image quality is 101', function (): void {
 
     expect(getimagesizefromstring(validatorImageResult($bytes))[2])->toBe(IMAGETYPE_WEBP);
 });
+
+it('refuses an image when it cannot write the encoded file', function (): void {
+    if (posix_geteuid() === 0) {
+        $this->markTestSkipped('root writes every file');
+    }
+    $path = Mage::getBaseDir('var') . '/validator-image-readonly.tmp';
+    file_put_contents($path, (string) Maho::getImageManager()->createImage(4, 4)->encodeUsingFileExtension('png'));
+    chmod($path, 0444);
+    // Outside developer mode, a failed write is only a warning in the log
+    $developerMode = Mage::getIsDeveloperMode();
+    Mage::setIsDeveloperMode(false);
+
+    try {
+        expect(fn() => Mage::getModel('core/file_validator_image')->validate($path))
+            ->toThrow(Mage_Core_Exception::class, 'Could not write the image file.');
+    } finally {
+        Mage::setIsDeveloperMode($developerMode);
+        unlink($path);
+    }
+});
