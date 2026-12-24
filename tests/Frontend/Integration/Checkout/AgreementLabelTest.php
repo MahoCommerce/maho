@@ -29,6 +29,7 @@ it('shows the whole checkbox text in the label and in the title', function (bool
     'HTML with a paragraph' => [true, '<p>I agree to the <a href="/terms">terms</a>.</p>', 'I agree to the terms.', 'I agree to the terms.'],
     'HTML with two paragraphs' => [true, '<p>I agree.</p><p>I am 18.</p>', 'I agree.I am 18.', 'I agree. I am 18.'],
     'HTML with a line break' => [true, 'I agree<br>to the terms.', 'I agreeto the terms.', 'I agree to the terms.'],
+    'HTML with a list' => [true, 'I accept:<ul><li>the <b>terms</b></li><li>the policy</li></ul>', 'I accept:the termsthe policy', 'I accept: the terms the policy'],
     'text with angle brackets' => [false, 'I accept the terms of <Company>.', 'I accept the terms of <Company>.', 'I accept the terms of <Company>.'],
 ]);
 
