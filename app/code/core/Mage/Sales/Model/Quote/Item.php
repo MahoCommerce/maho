@@ -137,7 +137,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
          * We can't modify quontity of existing items which have parent
          * This qty declared just once duering add process and is not editable
          */
-        if (!$this->getParentItem() || !$this->getId()) {
+        if (!$this->getParentItem() || (!$this->getId() && !$oldQty)) {
             $this->setQtyToAdd($qty);
             $this->setQty($oldQty + $qty);
         }

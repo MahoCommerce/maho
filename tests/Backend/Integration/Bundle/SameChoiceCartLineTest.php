@@ -120,7 +120,6 @@ function sameChoiceAdd(int $cartId, int $productId, array $buyRequest): Mage_Sal
     $quote = $service->getById($cartId);
     $storeId = (int) Mage::app()->getStore()->getId() ?: 1;
     $service->addProduct($quote, $service->getProductById($productId, $storeId), new \Maho\DataObject($buyRequest));
-    $service->collectAndSave($quote);
 
     return $service->getById($cartId);
 }
@@ -172,7 +171,7 @@ beforeEach(function (): void {
 
 afterEach(function (): void {
     Mage::getSingleton('core/resource')->getConnection('core_write')->rollBack();
-    Mage::app()->getStore(1)->setCurrentCurrencyCode('USD');
+    resetCurrencyState();
     Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
 });
 
@@ -355,10 +354,36 @@ it('merges the guest cart into the customer cart', function (bool $sameChoice, i
     'another choice' => [false, 2],
 ]);
 
+it('keeps the qty of the child items when the cart is saved after two adds of', function (int $priceType, Closure $change, float $unitPrice): void {
+    $fixture = sameChoiceBundle($priceType);
+    $service = Mage::getService('checkout/cart');
+    $quote = $service->getById($this->cartId);
+    $add = static fn() => $service
+        ->addProduct($quote, $service->getProductById($fixture['bundle'], 1), new \Maho\DataObject($fixture['buyRequest']), save: false);
+
+    $add();
+    $change($fixture);
+    $add();
+    $service->collectAndSave($quote);
+
+    $quote = $service->getById($this->cartId);
+    expect(sameChoiceLines($quote))->toBe([['qty' => 2.0, 'children' => sameChoiceChildren($fixture)]])
+        ->and((float) $quote->getBaseSubtotal())->toBe(2 * $unitPrice);
+})->with([
+    'a bundle' => [SAME_CHOICE_DYNAMIC, static function (array $fixture): void {}, 18.0],
+    'a fixed price bundle' => [SAME_CHOICE_FIXED, static function (array $fixture): void {}, 38.0],
+    'a bundle with a new price' => [
+        SAME_CHOICE_DYNAMIC,
+        static fn(array $fixture) => sameChoiceSetPrice($fixture['products'][0], 12.0),
+        20.0,
+    ],
+]);
+
 it('orders each selected product once per bundle', function (): void {
     $fixture = sameChoiceBundle(SAME_CHOICE_DYNAMIC);
     sameChoiceAdd($this->cartId, $fixture['bundle'], $fixture['buyRequest']);
     sameChoiceSetPrice($fixture['products'][0], 12.0);
+    sameChoiceSetOptionTitle($fixture['options']['frame'], 0, 'Choose a frame');
     $quote = sameChoiceAdd($this->cartId, $fixture['bundle'], $fixture['buyRequest']);
 
     $service = Mage::getService('checkout/cart');
@@ -375,11 +400,18 @@ it('orders each selected product once per bundle', function (): void {
     $order = Mage::getService('sales/order')->place($quote, 'buyer@example.com')['order'];
 
     $ordered = [];
+    $shown = [];
     foreach (Mage::getModel('sales/order')->load($order->getId())->getAllItems() as $item) {
         $ordered[] = [(int) $item->getProductId(), (float) $item->getQtyOrdered()];
+        $attributes = $item->getProductOptions()['bundle_selection_attributes'] ?? null;
+        if ($attributes !== null) {
+            $attributes = Mage::helper('core')->jsonDecode($attributes);
+            $shown[] = [$attributes['option_label'], (float) $attributes['price']];
+        }
     }
     [$frame, , $pedals] = $fixture['products'];
     expect($ordered)->toBe([[$fixture['bundle'], 2.0], [$frame, 2.0], [$pedals, 4.0]])
+        ->and($shown)->toBe([['Choose a frame', 12.0], ['Pedals', 8.0]])
         ->and((float) $order->getBaseSubtotal())->toBe(40.0);
 
     $stock = static fn(int $productId): float => (float) Mage::getModel('cataloginventory/stock_item')->loadByProduct($productId)->getQty();

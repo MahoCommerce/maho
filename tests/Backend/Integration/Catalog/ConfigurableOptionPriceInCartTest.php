@@ -170,3 +170,19 @@ it('keeps a configurable surcharge at zero when a later catalog rule applies', f
         $connection->rollBack();
     }
 })->with(['catalog listing first' => [true, 20.0], 'cart first' => [false, 24.0]]);
+
+it('keeps one child item with a qty of 1 when the same configurable product is added twice before the save', function (): void {
+    $setup = configurableWithTwoChildren();
+    if ($setup === null) {
+        $this->markTestSkipped('No configurable product with two saleable children');
+    }
+
+    $quote = Mage::getModel('sales/quote')->setStoreId(1);
+    foreach ([1, 2] as $qty) {
+        $product = Mage::getModel('catalog/product')->setStoreId(1)->load($setup['product_id']);
+        $quote->addProduct($product, new \Maho\DataObject(['qty' => $qty, 'super_attribute' => $setup['buy_requests'][0]]));
+    }
+
+    $qtys = array_map(static fn(Mage_Sales_Model_Quote_Item $item): float => (float) $item->getQty(), $quote->getAllItems());
+    expect(array_values($qtys))->toBe([3.0, 1.0]);
+});
