@@ -34,7 +34,8 @@ const READS_FORMER_TABLE = 'applier_reads_former';
 const READS_LATTER_TABLE = 'applier_reads_latter';
 const READS_UNKNOWN_TABLE = 'applier_reads_unknown_type';
 const READS_CASE_TABLE = 'Applier_Reads_Case';
-const READS_OTHER_SCHEMA = 'applier_reads_other';
+// Sorts after "public", so that a table taken from this schema by mistake replaces the correct one
+const READS_OTHER_SCHEMA = 'zz_applier_reads_other';
 
 /** The probe tables as they are in the database, or as a later version of a module declares them. */
 function readsProbeSchema(bool $later): Schema
