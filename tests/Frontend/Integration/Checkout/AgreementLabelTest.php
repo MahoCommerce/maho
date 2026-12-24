@@ -31,3 +31,20 @@ it('shows the whole checkbox text in the label and in the title', function (bool
     'HTML with a line break' => [true, 'I agree<br>to the terms.', 'I agreeto the terms.', 'I agree to the terms.'],
     'text with angle brackets' => [false, 'I accept the terms of <Company>.', 'I accept the terms of <Company>.', 'I accept the terms of <Company>.'],
 ]);
+
+it('keeps a content height with a quote inside the style attribute', function (): void {
+    $agreement = Mage::getModel('checkout/agreement')
+        ->setIsHtml(false)
+        ->setContent('Terms')
+        ->setContentHeight('"onclick="alert(1)');
+
+    $html = Mage::app()->getLayout()->createBlock('checkout/agreements')
+        ->setTemplate('checkout/agreements/form.phtml')
+        ->setAgreements([$agreement])
+        ->toHtml();
+
+    $content = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8')->querySelector('.agreement-content');
+
+    expect($content?->hasAttribute('onclick'))->toBeFalse()
+        ->and($content?->getAttribute('style'))->toBe('height:"onclick="alert(1)');
+});

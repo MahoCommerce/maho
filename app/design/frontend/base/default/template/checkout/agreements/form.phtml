@@ -15,7 +15,7 @@ return;
     <?php $checkboxText = $this->getProcessedCheckboxText($_a) ?>
     <li>
         <?php if ($_a->getContent()): ?>
-            <div class="agreement-content"<?= ($_a->getContentHeight() ? ' style="height:' . $_a->getContentHeight() . '"' : '') ?>>
+            <div class="agreement-content"<?= ($_a->getContentHeight() ? ' style="height:' . $this->escapeHtml($_a->getContentHeight()) . '"' : '') ?>>
                 <?php if ($_a->getIsHtml()): ?>
                     <?= $this->getProcessedContent($_a) ?>
                 <?php else: ?>
