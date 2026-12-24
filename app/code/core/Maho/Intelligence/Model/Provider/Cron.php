@@ -33,7 +33,8 @@ class Maho_Intelligence_Model_Provider_Cron
             $jobs = array_merge($jobs, $cronNode->asArray());
         }
         if ($defaultCronNode) {
-            $jobs = array_merge($jobs, $defaultCronNode->asArray());
+            // A saved setting holds one node of a job, not its whole declaration.
+            $jobs = array_replace_recursive($jobs, $defaultCronNode->asArray());
         }
 
         $result = [];
