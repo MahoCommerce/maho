@@ -11,7 +11,7 @@ uses(Tests\MahoBackendTestCase::class);
 
 describe('Enhanced Time-based Customer Conditions', function () {
     beforeEach(function () {
-        createEnhancedTimebasedTestData();
+        $this->customers = createEnhancedTimebasedTestData();
     });
 
     describe('complex fallback logic tests', function () {
@@ -239,13 +239,8 @@ describe('Enhanced Time-based Customer Conditions', function () {
             $segment = createTimebasedTestSegment('Precise Date Test', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => 'days_since_last_order',
-<<<<<<< HEAD
-                'operator' => '=',
-                'value' => '7', // Exactly 7 days
-=======
                 'operator' => '==',
                 'value' => '7',
->>>>>>> 1ae9cb37 (Fixed customer segments accepting an operator that the form does not offer, and "is one of" lists of numbers failing or using only one number (#2194))
             ]);
 
             $matchedCustomers = $segment->getMatchingCustomerIds();
@@ -413,7 +408,10 @@ describe('Enhanced Time-based Customer Conditions', function () {
     });
 
     // Helper functions
-    function createEnhancedTimebasedTestData(): void
+    /**
+     * @return array<string, int>
+     */
+    function createEnhancedTimebasedTestData(): array
     {
         $uniqueId = uniqid('enhanced_', true);
         $baseTime = time();
@@ -525,6 +523,7 @@ describe('Enhanced Time-based Customer Conditions', function () {
             ],
         ];
 
+        $ids = [];
         foreach ($customers as $customerData) {
             $customer = Mage::getModel('customer/customer');
             $customer->setFirstname($customerData['firstname']);
@@ -534,7 +533,7 @@ describe('Enhanced Time-based Customer Conditions', function () {
             $customer->setWebsiteId($customerData['website_id']);
             $customer->setCreatedAt($customerData['created_at']);
             $customer->save();
-
+            $ids[$customerData['firstname'] . ' ' . $customerData['lastname']] = (int) $customer->getId();
 
             // Create login record if specified
             if (isset($customerData['login_days_ago']) && $customerData['login_days_ago'] !== null) {
@@ -570,6 +569,8 @@ describe('Enhanced Time-based Customer Conditions', function () {
 
             }
         }
+
+        return $ids;
     }
 
 });

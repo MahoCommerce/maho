@@ -689,7 +689,6 @@ class My_Module_Model_Segment_Condition_Custom
         $this->setValue(null);
     }
 
-<<<<<<< HEAD
     public function getNewChildSelectOptions(): array
     {
         return [
@@ -698,10 +697,7 @@ class My_Module_Model_Segment_Condition_Custom
         ];
     }
 
-    public function loadAttributeOptions(): self
-=======
     public function loadAttributeOptions(): static
->>>>>>> 1ae9cb37 (Fixed customer segments accepting an operator that the form does not offer, and "is one of" lists of numbers failing or using only one number (#2194))
     {
         $attributes = [
             'my_custom_field' => Mage::helper('mymodule')->__('My Custom Field'),

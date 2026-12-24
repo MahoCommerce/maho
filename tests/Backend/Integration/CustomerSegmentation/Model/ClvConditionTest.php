@@ -11,7 +11,7 @@ uses(Tests\MahoBackendTestCase::class);
 
 describe('CLV Condition Tests - Profit and Refunds Focus', function () {
     beforeEach(function () {
-        createClvConditionTestData();
+        $this->customers = createClvConditionTestData();
     });
 
     describe('Lifetime Profit Calculations', function () {
@@ -320,7 +320,6 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
         });
     });
 
-<<<<<<< HEAD
     describe('Edge Cases and Error Handling', function () {
         test('handles customers with no orders for profit calculations', function () {
             $segment = createClvConditionTestSegment('Zero Profit No Orders', [
@@ -392,7 +391,9 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
 
                 expect($profit)->toBeGreaterThanOrEqual(99.99);
             }
-=======
+        });
+    });
+
     describe('Lists of numbers', function () {
         test('matches a decimal amount of a list', function (string $type, string $attribute, string $list) {
             $order = Mage::getModel('sales/order');
@@ -430,7 +431,6 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
 
             expect($matched)->toContain($this->customers['Zero Profit'])
                 ->not->toContain($this->customers['No Orders']);
->>>>>>> 1ae9cb37 (Fixed customer segments accepting an operator that the form does not offer, and "is one of" lists of numbers failing or using only one number (#2194))
         });
     });
 
@@ -503,7 +503,10 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
     });
 
     // Helper functions for test data creation and calculations
-    function createClvConditionTestData(): void
+    /**
+     * @return array<string, int>
+     */
+    function createClvConditionTestData(): array
     {
         $uniqueId = uniqid('clv_test_', true);
 
@@ -612,6 +615,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             ],
         ];
 
+        $ids = [];
         foreach ($customers as $customerData) {
             $customer = Mage::getModel('customer/customer');
             $customer->setFirstname($customerData['firstname']);
@@ -620,7 +624,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             $customer->setGroupId($customerData['group_id']);
             $customer->setWebsiteId($customerData['website_id']);
             $customer->save();
-
+            $ids[$customerData['firstname'] . ' ' . $customerData['lastname']] = (int) $customer->getId();
 
             // Create orders and credit memos
             foreach ($customerData['orders'] as $orderData) {
@@ -652,6 +656,8 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
                 }
             }
         }
+
+        return $ids;
     }
 
     function calculateCustomerLifetimeSales(int|string $customerId): float
