@@ -49,6 +49,8 @@ it('adds only the selected parent items of an order to the cart, by item id', fu
         expect($spy->sql)->toMatch('/parent_item_id\W+IS NULL/i')
             ->toMatch('/ORDER BY\W+(main_table\W+)?item_id\W+ASC/i');
     } finally {
+        // The session data stays in $_SESSION for the next tests of the process
+        Mage::getSingleton('customer/session')->setCustomerId(null);
         Mage::getSingleton('checkout/session')->getQuote()->delete();
     }
 });
