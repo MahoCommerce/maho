@@ -960,6 +960,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
             // Re-render image via GD to strip any embedded malicious payloads (polyglot defense)
             $srcImage = imagecreatefromstring($decodedData);
             if ($srcImage !== false) {
+                // Byte 25 of a PNG is its color type: the bit 4 says that the image has an alpha channel.
+                if ($fileExtension === 'png' && $imageInfo[2] === IMAGETYPE_PNG && (ord(($decodedData[25] ?? "\0")[0]) & 4) !== 0) {
+                    imagesavealpha($srcImage, true);
+                }
                 ob_start();
                 match ($fileExtension) {
                     'png' => imagepng($srcImage),

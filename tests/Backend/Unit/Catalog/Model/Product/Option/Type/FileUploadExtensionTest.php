@@ -82,6 +82,28 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
         ]))->toThrow(Mage_Core_Exception::class, 'text/html');
     });
 
+    it('keeps the transparency of a truecolor PNG', function () {
+        $image = imagecreatetruecolor(2, 2);
+        imagealphablending($image, false);
+        imagefill($image, 0, 0, imagecolorallocatealpha($image, 200, 100, 50, 100));
+        imagesavealpha($image, true);
+        ob_start();
+        imagepng($image);
+        $model = fileOptionType('png');
+
+        callFileOptionMethod($model, '_validateApiFileData', [
+            'name' => 'artwork.png',
+            'base64_encoded_data' => base64_encode((string) ob_get_clean()),
+        ]);
+
+        $value = $model->getUserValue();
+        $path = $model->resolveStoragePath($value, 'quote_path');
+        $stored = imagecreatefromstring(Mage::getStorage('custom_options')->read($path));
+        Mage::getStorage('custom_options')->delete($path);
+
+        expect(imagecolorsforindex($stored, imagecolorat($stored, 0, 0))['alpha'])->toBe(100);
+    });
+
     it('refuses a protected extension even when the option lists it', function () {
         $model = fileOptionType('png, phtml');
 
