@@ -108,7 +108,9 @@ class Mage_Core_Model_File_Validator_Image
             } catch (\Intervention\Image\Exceptions\ImageException) {
                 throw Mage::exception('Mage_Core', Mage::helper('core')->__('Invalid image.'));
             }
-            file_put_contents($filePath, $encoded);
+            if (file_put_contents($filePath, $encoded) !== strlen($encoded)) {
+                throw Mage::exception('Mage_Core', Mage::helper('core')->__('Could not write the image file.'));
+            }
             return;
         }
         throw Mage::exception('Mage_Core', Mage::helper('core')->__('Invalid MIME type.'));
