@@ -91,45 +91,35 @@ class Mage_Core_Model_File_Validator_Image
         if ($fileType) {
             if ($this->isImageType((int) $fileType)) {
                 $imageQuality = Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality');
-                //replace tmp image with re-sampled copy to exclude images with malicious data
+                //replace tmp image with a re-encoded copy to exclude images with malicious data
                 $image = imagecreatefromstring((string) file_get_contents($filePath));
                 if ($image !== false) {
-                    $imageWidth = max(1, (int) $imageWidth);
-                    $imageHeight = max(1, (int) $imageHeight);
-                    $img = imagecreatetruecolor($imageWidth, $imageHeight);
-                    imagealphablending($img, false);
-                    imagecopyresampled($img, $image, 0, 0, 0, 0, $imageWidth, $imageHeight, $imageWidth, $imageHeight);
-                    imagesavealpha($img, true);
+                    // A palette image keeps its pixels: a truecolor canvas enlarges a PNG and changes the colors of a GIF.
+                    if (imageistruecolor($image)) {
+                        $imageWidth = max(1, (int) $imageWidth);
+                        $imageHeight = max(1, (int) $imageHeight);
+                        $img = imagecreatetruecolor($imageWidth, $imageHeight);
+                        imagealphablending($img, false);
+                        imagecopyresampled($img, $image, 0, 0, 0, 0, $imageWidth, $imageHeight, $imageWidth, $imageHeight);
+                        imagesavealpha($img, true);
+                        $image = $img;
+                    }
 
                     switch ($fileType) {
                         case IMAGETYPE_GIF:
-                            $transparencyIndex = imagecolortransparent($image);
-                            if ($transparencyIndex >= 0) {
-                                imagecolortransparent($img, $transparencyIndex);
-                                for ($y = 0; $y < $imageHeight; ++$y) {
-                                    for ($x = 0; $x < $imageWidth; ++$x) {
-                                        if (((imagecolorat($img, $x, $y) >> 24) & 0x7F)) {
-                                            imagesetpixel($img, $x, $y, $transparencyIndex);
-                                        }
-                                    }
-                                }
-                            }
-                            if (!imageistruecolor($image)) {
-                                imagetruecolortopalette($img, false, imagecolorstotal($image));
-                            }
-                            imagegif($img, $filePath);
+                            imagegif($image, $filePath);
                             break;
                         case IMAGETYPE_JPEG:
-                            imagejpeg($img, $filePath, $imageQuality);
+                            imagejpeg($image, $filePath, $imageQuality);
                             break;
                         case IMAGETYPE_WEBP:
-                            imagewebp($img, $filePath, $imageQuality);
+                            imagewebp($image, $filePath, $imageQuality);
                             break;
                         case IMAGETYPE_AVIF:
-                            imageavif($img, $filePath, $imageQuality);
+                            imageavif($image, $filePath, $imageQuality);
                             break;
                         case IMAGETYPE_PNG:
-                            imagepng($img, $filePath);
+                            imagepng($image, $filePath);
                             break;
                         default:
                             break;
