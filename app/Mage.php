@@ -675,8 +675,16 @@ final class Mage
         } catch (Mage_Core_Model_Store_Exception $e) {
             self::printException($e, '', 404);
         } catch (Throwable $e) {
+            if (self::$_config === null) {
+                // The events below need the configuration
+                self::printException($e);
+            }
             if (self::isInstalled()) {
-                self::dispatchEvent('mage_run_installed_exception', ['exception' => $e]);
+                try {
+                    self::dispatchEvent('mage_run_installed_exception', ['exception' => $e]);
+                } catch (Throwable $ne) {
+                    self::_logUncaught($ne);
+                }
                 self::printException($e);
             }
             try {
@@ -689,7 +697,8 @@ final class Mage
                     self::printException($e);
                 }
             } catch (Throwable $ne) {
-                self::printException($ne, $e->getMessage());
+                self::_logUncaught($ne);
+                self::printException($e);
             }
         }
     }
@@ -941,9 +950,13 @@ final class Mage
             exit(1);
         }
 
+        if (self::$_config === null && !self::$_isDeveloperMode) {
+            // The report needs the configuration to find its folder
+            throw $e;
+        }
+
         if ($e instanceof Error) {
-            // PHP writes an Error to its log only when nothing catches it
-            error_log("PHP Fatal error:  Uncaught {$e}");
+            self::_logUncaught($e);
         }
 
         if (self::$_isDeveloperMode) {
@@ -975,10 +988,20 @@ final class Mage
 
         // Deliver any buffered output before terminating, so the error page
         // cannot be discarded by an open output buffer.
-        while (ob_get_level() > 0) {
-            ob_end_flush();
+        // PHP itself delivers a buffer that cannot be removed.
+        while (ob_get_level() > 0 && @ob_end_flush()) {
         }
         die();
+    }
+
+    /**
+     * Write an error to the PHP log, as PHP does for an error that nothing catches
+     */
+    private static function _logUncaught(Throwable $e): void
+    {
+        if (filter_var(ini_get('log_errors'), FILTER_VALIDATE_BOOLEAN)) {
+            error_log("PHP Fatal error:  Uncaught {$e}");
+        }
     }
 
     /**

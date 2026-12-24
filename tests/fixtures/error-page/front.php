@@ -18,13 +18,16 @@ if (PHP_SAPI === 'cli') {
     parse_str($argv[1] ?? '', $_GET);
 }
 
+// The query string sets the developer mode, not the environment of the test run
+unset($_SERVER['MAGE_IS_DEVELOPER_MODE'], $_ENV['MAGE_IS_DEVELOPER_MODE']);
+
 require MAHO_ROOT_DIR . '/vendor/autoload.php';
 
 final class ErrorPageFixture
 {
-    public static function param(string $name): string
+    public static function param(string $name, string $default = ''): string
     {
-        return is_string($_GET[$name] ?? null) ? $_GET[$name] : '';
+        return is_string($_GET[$name] ?? null) ? $_GET[$name] : $default;
     }
 
     public static function failAt(string $step): void
@@ -34,6 +37,10 @@ final class ErrorPageFixture
         }
         if (self::param('output') === 'buffered') {
             ob_start();
+            echo 'START OF THE PAGE';
+        } elseif (self::param('output') === 'locked') {
+            // PHP code cannot remove this buffer
+            ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS ^ PHP_OUTPUT_HANDLER_REMOVABLE);
             echo 'START OF THE PAGE';
         } elseif (self::param('output') === 'sent') {
             echo 'START OF THE PAGE';
@@ -50,6 +57,15 @@ final class ErrorPageFixture
 
 final class ErrorPageConfig extends Mage_Core_Model_Config
 {
+    /**
+     * @param array<string, mixed>|null $sourceData
+     */
+    public function __construct(?array $sourceData = null)
+    {
+        ErrorPageFixture::failAt('construct');
+        parent::__construct($sourceData);
+    }
+
     #[\Override]
     public function loadBase(): static
     {
@@ -57,14 +73,25 @@ final class ErrorPageConfig extends Mage_Core_Model_Config
         return parent::loadBase();
     }
 
+    /**
+     * @param list<string>|null $tags
+     */
+    #[\Override]
+    public function saveCache(?array $tags = []): static
+    {
+        // The store of the test run must not read the configuration of a store that is not installed
+        return ErrorPageFixture::param('installed') === '0' ? $this : parent::saveCache($tags);
+    }
+
     #[\Override]
     public function getEventConfig(string $area, string $eventName): ?Mage_Core_Model_Config_Element
     {
-        if ($area !== 'global' || $eventName !== 'mage_run_installed_exception' || ErrorPageFixture::param('observer') !== '1') {
+        $method = ErrorPageFixture::param('observer');
+        if ($area !== 'global' || !str_starts_with($eventName, 'mage_run_') || $method === '') {
             return parent::getEventConfig($area, $eventName);
         }
         return new Mage_Core_Model_Config_Element(
-            '<event><observers><test><class>ErrorPageObserver</class><method>log</method></test></observers></event>',
+            "<event><observers><test><class>ErrorPageObserver</class><method>{$method}</method></test></observers></event>",
         );
     }
 }
@@ -73,7 +100,17 @@ final class ErrorPageObserver
 {
     public function log(\Maho\Event\Observer $observer): void
     {
-        error_log('The observer got ' . $observer->getEvent()->getException()::class);
+        error_log("{$observer->getEvent()->getName()} got " . $observer->getEvent()->getException()::class);
+    }
+
+    public function fail(\Maho\Event\Observer $observer): never
+    {
+        throw new RuntimeException('The observer failed');
+    }
+
+    public function takeException(\Maho\Event\Observer $observer): void
+    {
+        (static fn(Exception $exception): string => $exception->getMessage())($observer->getEvent()->getException());
     }
 }
 
@@ -87,9 +124,10 @@ final class ErrorPageResponse extends Mage_Core_Controller_Response_Http
     }
 }
 
-if (ErrorPageFixture::param('developer') === '1') {
-    Mage::setIsDeveloperMode(true);
-}
+ini_set('display_errors', ErrorPageFixture::param('display_errors', '1'));
+ini_set('log_errors', ErrorPageFixture::param('log_errors', '1'));
+set_time_limit(10);
+Mage::setIsDeveloperMode(ErrorPageFixture::param('developer') === '1');
 
 $options = ['config_model' => ErrorPageConfig::class, 'response' => new ErrorPageResponse()];
 if (ErrorPageFixture::param('installed') === '0') {

@@ -16,7 +16,7 @@ uses(Tests\MahoBackendTestCase::class);
  * A PHP Error (a TypeError, a call to a method that does not exist) that stops a page must give the visitor the same
  * error page as an Exception. The tests ask a real PHP server for the page, since the page ends the PHP process.
  *
- * The server has display_errors on, which is the value of PHP itself when there is no php.ini.
+ * The page has display_errors on by default, which is the value of PHP itself when there is no php.ini.
  */
 
 const ERROR_PAGE_TEXT = 'There has been an error processing your request';
@@ -49,8 +49,7 @@ beforeAll(function (): void {
     fclose($socket);
     $logFile = (string) tempnam(sys_get_temp_dir(), 'error-page');
     $server = new Process([
-        PHP_BINARY, '-d', 'display_errors=1', '-d', 'log_errors=1', '-d', "error_log={$logFile}",
-        '-S', $address, ERROR_PAGE_FRONT,
+        PHP_BINARY, '-d', "error_log={$logFile}", '-S', $address, ERROR_PAGE_FRONT,
     ], dirname(__DIR__, 4));
     $server->setTimeout(null);
     $server->start();
@@ -70,8 +69,15 @@ beforeEach(function (): void {
     $this->ask = static fn(array $params, string $path = '/'): array => errorPageRequest($address, $logFile, $params, $path);
 });
 
-it('shows the error page and writes a report', function (string $entry, string $step, string $throw, int $status, string $message): void {
-    $response = ($this->ask)(['entry' => $entry, 'step' => $step, 'throw' => $throw]);
+it('shows the error page and writes a report', function (
+    string $entry,
+    string $step,
+    string $throw,
+    int $status,
+    string $message,
+    string $displayErrors,
+): void {
+    $response = ($this->ask)(['entry' => $entry, 'step' => $step, 'throw' => $throw, 'display_errors' => $displayErrors]);
 
     expect($response['status'])->toBe($status)
         ->and($response['body'])->toContain(ERROR_PAGE_TEXT)
@@ -92,6 +98,20 @@ it('shows the error page and writes a report', function (string $entry, string $
     'Exception' => ['Exception', 503, 'A private exception message'],
     'Error' => ['Error', 500, 'A private error message'],
     'TypeError' => ['TypeError', 500, 'strlen(): Argument #1 ($string) must be of type string, array given'],
+])->with([
+    'display_errors on' => ['1'],
+    'display_errors off' => ['0'],
+]);
+
+it('writes nothing to the PHP log when log_errors is off', function (string $observer): void {
+    $response = ($this->ask)(['step' => 'dispatch', 'throw' => 'Error', 'log_errors' => '0', 'observer' => $observer]);
+
+    expect($response['status'])->toBe(500)
+        ->and($response['report'][0] ?? null)->toBe('A private error message')
+        ->and($response['log'])->toBe('');
+})->with([
+    'no observer' => [''],
+    'an observer that fails' => ['fail'],
 ]);
 
 it('ends a page that has already started with the error page', function (string $output, string $throw, int $status): void {
@@ -100,10 +120,12 @@ it('ends a page that has already started with the error page', function (string 
     expect($response['status'])->toBe($status)
         ->and($response['body'])->toStartWith('START OF THE PAGE<html>')
         ->and($response['body'])->toContain(ERROR_PAGE_TEXT)
-        ->and($response['report'])->not->toBeNull();
+        ->and($response['report'])->not->toBeNull()
+        ->and(substr_count($response['log'], 'PHP Fatal error:'))->toBe($throw === 'Error' ? 1 : 0);
 })->with([
     'an Exception, with the start of the page in a buffer' => ['buffered', 'Exception', 503],
     'an Error, with the start of the page in a buffer' => ['buffered', 'Error', 500],
+    'an Error, with a buffer that cannot be removed' => ['locked', 'Error', 500],
     // The visitor already has the status of the page
     'an Exception, with the start of the page sent' => ['sent', 'Exception', 200],
     'an Error, with the start of the page sent' => ['sent', 'Error', 200],
@@ -112,7 +134,9 @@ it('ends a page that has already started with the error page', function (string 
 it('shows the message, the file and the line in developer mode', function (string $throw, string $message): void {
     $response = ($this->ask)(['step' => 'dispatch', 'throw' => $throw, 'developer' => '1']);
 
-    expect($response['body'])->toStartWith("<pre>{$message}\n\n")
+    // The status of the page does not change, for an Error as for an Exception
+    expect($response['status'])->toBe(200)
+        ->and($response['body'])->toStartWith("<pre>{$message}\n\n")
         ->and($response['body'])->toMatch('#/front\.php\(\d+\)\n\#0 #')
         ->and($response['report'])->toBeNull();
 })->with([
@@ -131,14 +155,49 @@ it('shows the error page when the installer fails', function (string $throw, int
     'Error' => ['Error', 500],
 ]);
 
-it('gives the error to the observers of mage_run_installed_exception', function (string $throw, string $class): void {
-    $response = ($this->ask)(['step' => 'dispatch', 'throw' => $throw, 'observer' => '1']);
+it('gives the error to the observers', function (string $installed, string $event, string $throw, string $class): void {
+    $response = ($this->ask)(
+        ['step' => 'dispatch', 'throw' => $throw, 'observer' => 'log', 'installed' => $installed],
+        $installed === '1' ? '/' : '/install/',
+    );
 
-    expect($response['log'])->toContain("The observer got {$class}\n")
+    expect($response['log'])->toContain("{$event} got {$class}\n")
         ->and($response['body'])->toContain(ERROR_PAGE_TEXT);
 })->with([
+    'an installed store' => ['1', 'mage_run_installed_exception'],
+    'the installer' => ['0', 'mage_run_exception'],
+])->with([
     'Exception' => ['Exception', 'RuntimeException'],
     'TypeError' => ['TypeError', 'TypeError'],
+]);
+
+it('keeps the first error when an observer fails', function (string $installed, string $throw, string $observer, string $secondError): void {
+    $response = ($this->ask)(['step' => 'dispatch', 'throw' => $throw, 'observer' => $observer, 'installed' => $installed]);
+
+    $message = $throw === 'Exception' ? 'A private exception message' : 'strlen(): Argument #1 ($string) must be of type string, array given';
+    expect($response['status'])->toBe($throw === 'Exception' ? 503 : 500)
+        ->and($response['body'])->toContain(ERROR_PAGE_TEXT)
+        ->and($response['report'][0] ?? null)->toBe($message)
+        ->and($response['log'])->toContain($secondError);
+})->with([
+    'an installed store' => ['1'],
+    'a store that is not installed' => ['0'],
+])->with([
+    'an observer that throws, after an Exception' => ['Exception', 'fail', 'PHP Fatal error:  Uncaught RuntimeException: The observer failed in '],
+    'an observer that throws, after a TypeError' => ['TypeError', 'fail', 'PHP Fatal error:  Uncaught RuntimeException: The observer failed in '],
+    'an observer that takes an Exception only, after a TypeError' => ['TypeError', 'takeException', 'must be of type Exception, TypeError given'],
+]);
+
+it('leaves the first error to PHP when there is no configuration yet', function (string $entry, string $throw, string $message): void {
+    $response = ($this->ask)(['entry' => $entry, 'step' => 'construct', 'throw' => $throw, 'display_errors' => '0']);
+
+    expect($response['status'])->toBe(500)
+        ->and($response['body'])->toBe('')
+        ->and($response['log'])->toContain($message)
+        ->and(substr_count($response['log'], 'PHP Fatal error:'))->toBe(1);
+})->with(['run', 'init'])->with([
+    'Exception' => ['Exception', 'Uncaught RuntimeException: A private exception message in '],
+    'Error' => ['Error', 'Uncaught Error: A private error message in '],
 ]);
 
 it('leaves a page without an error alone', function (string $entry): void {
