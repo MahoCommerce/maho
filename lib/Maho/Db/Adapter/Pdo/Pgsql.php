@@ -12,6 +12,7 @@ namespace Maho\Db\Adapter\Pdo;
 use Doctrine\DBAL\Exception\DriverException;
 use Maho\Db\Adapter\AbstractPdoAdapter;
 use Maho\Db\Helper;
+use Maho\Db\HostAddress;
 
 /**
  * PostgreSQL database adapter
@@ -171,6 +172,8 @@ class Pgsql extends AbstractPdoAdapter
             throw new \RuntimeException('pdo_pgsql extension is not installed');
         }
 
+        $address = HostAddress::parse($this->_config['host'] ?? 'localhost', (string) ($this->_config['port'] ?? ''));
+
         $this->_debugTimer();
 
         // Create Doctrine DBAL connection
@@ -179,12 +182,12 @@ class Pgsql extends AbstractPdoAdapter
             'user' => $this->_config['username'] ?? '',
             'password' => $this->_config['password'] ?? '',
             'dbname' => $this->_config['dbname'] ?? '',
-            'host' => $this->_config['host'] ?? 'localhost',
+            'host' => $address->host,
             'charset' => $this->_config['charset'] ?? 'utf8',
         ];
 
-        if (isset($this->_config['port'])) {
-            $params['port'] = $this->_config['port'];
+        if ($address->port !== null) {
+            $params['port'] = $address->port;
         }
 
         // PostgreSQL-specific: sslmode
@@ -199,7 +202,8 @@ class Pgsql extends AbstractPdoAdapter
         $config = new \Doctrine\DBAL\Configuration()
             ->setMiddlewares([new \Maho\Db\Driver\Pgsql\Middleware()]);
 
-        $this->_connection = \Doctrine\DBAL\DriverManager::getConnection($params, $config);
+        // DBAL types the port as an int, but libpq also takes a list such as "5432,5433".
+        $this->_connection = \Doctrine\DBAL\DriverManager::getConnection($params, $config); // @phpstan-ignore argument.type
         $this->_debugStat(self::DEBUG_CONNECT, '');
 
         $this->_initConnection();
