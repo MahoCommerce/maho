@@ -136,6 +136,41 @@ it('shows every attribute in the admin and only the storefront ones in the docum
         ->and($documents)->toBe(['Business Type' => 'Wholesale (old label)']);
 });
 
+it('shows attributes with the same sort order in the sequence of their IDs', function () {
+    $resource = Mage::getSingleton('core/resource');
+    $table = $resource->getTableName('eav/attribute');
+    $config = Mage::getSingleton('eav/config');
+    $typeId = (int) $config->getEntityType('customer')->getId();
+    $maxId = (int) $this->connection->fetchOne("SELECT MAX(attribute_id) FROM {$table}");
+
+    // MariaDB compares the bytes of the IDs of equal rows, so it puts 512 before 511
+    $secondId = (intdiv($maxId + 1, 256) + 1) * 256;
+    $order = Mage::getModel('sales/order');
+    $this->connection->beginTransaction();
+    try {
+        foreach ([$secondId - 1 => 'First', $secondId => 'Second'] as $id => $label) {
+            $code = 'pest_' . strtolower($label);
+            $this->connection->insert($table, [
+                'attribute_id' => $id,
+                'entity_type_id' => $typeId,
+                'attribute_code' => $code,
+                'backend_type' => 'varchar',
+                'frontend_input' => 'text',
+                'frontend_label' => $label,
+                'is_user_defined' => 1,
+            ]);
+            $this->connection->insert($resource->getTableName('customer/eav_attribute'), ['attribute_id' => $id, 'is_visible' => 1]);
+            $order->setData('customer_' . $code, 'X-42');
+        }
+        $config->clear();
+        $rows = customerCopyTestObserver()->getDisplayValues($order, false);
+    } finally {
+        $this->connection->rollBack();
+    }
+
+    expect(array_column($rows, 'label'))->toBe(['First', 'Second']);
+});
+
 it('reads the customer values of an order in the shape of the API', function () {
     $order = Mage::getModel('sales/order')
         ->setData('customer_' . $this->selectCode, $this->wholesaler)
