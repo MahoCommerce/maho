@@ -942,6 +942,7 @@ final class Mage
     public static function printException(Throwable $e, string $extra = '', ?int $httpResponseCode = null): never
     {
         $httpResponseCode ??= $e instanceof Error ? 500 : 503;
+        $message = (empty($extra) ? '' : $extra . "\n\n") . $e->getMessage();
         $trace = "{$e->getFile()}({$e->getLine()})\n{$e->getTraceAsString()}";
 
         $isCli = PHP_SAPI === 'cli';
@@ -964,26 +965,15 @@ final class Mage
         if ($isCli) {
             // STDOUT may be an active output buffer whose content exit() would silently
             // discard (e.g. under Pest/PHPUnit), so report on STDERR and exit non-zero.
-            $message = (empty($extra) ? '' : $extra . "\n\n")
-                . $e->getMessage() . "\n\n"
-                . $trace . "\n";
-            file_put_contents('php://stderr', $message);
+            file_put_contents('php://stderr', "{$message}\n\n{$trace}\n");
             exit(1);
         }
 
         if (self::$_isDeveloperMode) {
-            print '<pre>';
-
-            if (!empty($extra)) {
-                print $extra . "\n\n";
-            }
-
-            print $e->getMessage() . "\n\n";
-            print $trace;
-            print '</pre>';
+            print '<pre>' . htmlspecialchars("{$message}\n\n{$trace}") . '</pre>';
         } else {
             $reportData = [
-                (empty($extra) ? '' : $extra . "\n\n") . $e->getMessage(),
+                $message,
                 $trace,
             ];
 

@@ -50,6 +50,8 @@ final class ErrorPageFixture
             'Exception' => throw new RuntimeException('A private exception message'),
             'Error' => throw new Error('A private error message'),
             'TypeError' => strlen([]),
+            'Store' => throw new Mage_Core_Model_Store_Exception('A private store message'),
+            'Markup' => throw new Error('<script>alert(1)</script>'),
             default => null,
         };
     }

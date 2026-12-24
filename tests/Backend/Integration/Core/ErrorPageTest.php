@@ -44,17 +44,22 @@ function errorPageRequest(string $address, string $logFile, array $params, strin
 }
 
 beforeAll(function (): void {
-    $socket = stream_socket_server('tcp://127.0.0.1:0');
-    $address = (string) stream_socket_get_name($socket, false);
-    fclose($socket);
     $logFile = (string) tempnam(sys_get_temp_dir(), 'error-page');
     $server = new Process([
-        PHP_BINARY, '-d', "error_log={$logFile}", '-S', $address, ERROR_PAGE_FRONT,
+        PHP_BINARY, '-d', "error_log={$logFile}", '-d', 'error_reporting=-1', '-d', 'output_buffering=0',
+        '-S', '127.0.0.1:0', ERROR_PAGE_FRONT,
     ], dirname(__DIR__, 4));
     $server->setTimeout(null);
     $server->start();
-    $server->waitUntil(static fn(string $type, string $output): bool => str_contains($output, 'started'));
-    $GLOBALS['errorPageServer'] = [$server, $address, $logFile];
+    $output = '';
+    $server->waitUntil(static function (string $type, string $data) use (&$output): bool {
+        $output .= $data;
+        return str_contains($output, 'started');
+    });
+    if (!preg_match('#http://(127\.0\.0\.1:\d+)#', $output, $match)) {
+        throw new RuntimeException("The PHP server did not start: {$output}");
+    }
+    $GLOBALS['errorPageServer'] = [$server, $match[1], $logFile];
 });
 
 afterAll(function (): void {
@@ -141,15 +146,35 @@ it('shows the message, the file and the line in developer mode', function (strin
 })->with([
     'Exception' => ['Exception', 503, 'A private exception message'],
     'TypeError' => ['TypeError', 500, 'strlen(): Argument #1 ($string) must be of type string, array given'],
+    'a store that does not exist' => ['Store', 404, 'A private store message'],
 ]);
 
-it('shows the error page when the installer fails', function (string $throw, int $status): void {
-    $response = ($this->ask)(['step' => 'config', 'throw' => $throw, 'installed' => '0'], '/install/');
+it('shows HTML in the message as text in developer mode', function (): void {
+    $response = ($this->ask)(['step' => 'dispatch', 'throw' => 'Markup', 'developer' => '1']);
+
+    expect($response['body'])->toStartWith("<pre>&lt;script&gt;alert(1)&lt;/script&gt;\n\n")
+        ->and($response['body'])->not->toContain('<script>');
+});
+
+it('shows the message in developer mode when there is no configuration yet', function (string $entry, string $throw, int $status, string $message): void {
+    $response = ($this->ask)(['entry' => $entry, 'step' => 'construct', 'throw' => $throw, 'developer' => '1']);
+
+    expect($response['status'])->toBe($status)
+        ->and($response['body'])->toStartWith("<pre>{$message}\n\n")
+        ->and($response['report'])->toBeNull();
+})->with([
+    'run, Exception' => ['run', 'Exception', 503, 'A private exception message'],
+    'run, Error' => ['run', 'Error', 500, 'A private error message'],
+    'init, Error' => ['init', 'Error', 500, 'A private error message'],
+]);
+
+it('shows the error page when the installer fails', function (string $step, string $throw, int $status): void {
+    $response = ($this->ask)(['step' => $step, 'throw' => $throw, 'installed' => '0'], '/install/');
 
     expect($response['status'])->toBe($status)
         ->and($response['body'])->toContain(ERROR_PAGE_TEXT)
         ->and($response['report'])->not->toBeNull();
-})->with([
+})->with(['config', 'dispatch'])->with([
     'Exception' => ['Exception', 503],
     'Error' => ['Error', 500],
 ]);
@@ -232,7 +257,7 @@ it('leaves a page without an error alone', function (string $entry): void {
 
 it('writes the message, the file and the line to STDERR on the command line', function (string $entry, string $throw, string $message): void {
     $process = new Process(
-        [PHP_BINARY, '-d', 'display_errors=0', ERROR_PAGE_FRONT, http_build_query(['entry' => $entry, 'step' => 'config', 'throw' => $throw])],
+        [PHP_BINARY, '-d', 'display_errors=0', '-d', 'error_log=', ERROR_PAGE_FRONT, http_build_query(['entry' => $entry, 'step' => 'config', 'throw' => $throw])],
         dirname(__DIR__, 4),
     );
     $process->run();
@@ -249,7 +274,7 @@ it('writes the message, the file and the line to STDERR on the command line', fu
 
 it('ends a command with code 1 in a store that is not installed', function (string $throw, string $message): void {
     $process = new Process(
-        [PHP_BINARY, '-d', 'display_errors=0', ERROR_PAGE_FRONT, http_build_query(['step' => 'dispatch', 'throw' => $throw, 'installed' => '0'])],
+        [PHP_BINARY, '-d', 'display_errors=0', '-d', 'error_log=', ERROR_PAGE_FRONT, http_build_query(['step' => 'dispatch', 'throw' => $throw, 'installed' => '0'])],
         dirname(__DIR__, 4),
     );
     $process->run();
