@@ -31,6 +31,12 @@ class Maho_Paypal_Model_Webhook_Processor
     ];
 
     /**
+     * Events that place an order. A second attempt would first need a new check of the cart and of the payment, so
+     * Maho handles these events only once.
+     */
+    protected const array NOT_RETRIED = ['CHECKOUT.ORDER.APPROVED', 'CHECKOUT.ORDER.COMPLETED'];
+
+    /**
      * Seconds after which an event that is still in progress has lost its process, for example in a PHP fatal error.
      */
     protected const int PROCESSING_TIMEOUT = 3600;
@@ -48,7 +54,10 @@ class Maho_Paypal_Model_Webhook_Processor
             return;
         }
 
-        $event = $this->_createEventRecord($payload) ?? $this->_retryEventRecord($eventId);
+        $event = $this->_createEventRecord($payload);
+        if ($event === null && !in_array($eventType, self::NOT_RETRIED, true)) {
+            $event = $this->_retryEventRecord($eventId);
+        }
         if ($event === null) {
             Mage::log("Duplicate webhook event: {$eventId}", Mage::LOG_INFO, 'paypal.log');
             return;
@@ -124,12 +133,13 @@ class Maho_Paypal_Model_Webhook_Processor
     {
         /** @var Maho_Paypal_Model_Resource_Webhook_Event $resource */
         $resource = Mage::getResourceSingleton('paypal/webhook_event');
-        $isRetry = $resource->startRetry($eventId, self::PROCESSING_TIMEOUT);
+        $start = $resource->startRetry($eventId, self::PROCESSING_TIMEOUT);
 
         /** @var Maho_Paypal_Model_Webhook_Event $event */
         $event = Mage::getModel('paypal/webhook_event');
         $resource->loadCurrent($event, $eventId);
-        if ($isRetry) {
+        // A later attempt can have started since
+        if ($start !== null && $event->getStatus() === 'processing' && $event->getProcessedAt() === $start) {
             return $event;
         }
         if (in_array($event->getStatus(), ['processed', 'skipped'], true)) {

@@ -16,11 +16,12 @@ uses(Tests\MahoBackendTestCase::class)->group('backend', 'paypal');
  * these deliveries, and only once.
  */
 
-// Registers a capture, and runs a step of the test before and after this work.
+// Registers a capture, and runs a step of the test before this work, after the search for the order, and after this work.
 class WebhookRedeliveryHandler extends Maho_Paypal_Model_Webhook_Handler_CaptureCompleted
 {
     public static int $calls = 0;
     public static ?Closure $before = null;
+    public static ?Closure $afterSearch = null;
     public static ?Closure $after = null;
 
     #[\Override]
@@ -30,6 +31,14 @@ class WebhookRedeliveryHandler extends Maho_Paypal_Model_Webhook_Handler_Capture
         self::$before?->__invoke($payload);
         parent::handle($payload);
         self::$after?->__invoke($payload);
+    }
+
+    #[\Override]
+    protected function _findOrder(array $payload): ?Mage_Sales_Model_Order
+    {
+        $order = parent::_findOrder($payload);
+        self::$afterSearch?->__invoke($payload);
+        return $order;
     }
 }
 
@@ -65,63 +74,36 @@ class WebhookRedeliveryLateTransaction extends Mage_Sales_Model_Order_Payment_Tr
     }
 }
 
-class WebhookRedeliveryLateEvents extends Maho_Paypal_Model_Resource_Webhook_Event_Collection
+// The events in a store with a late replica: a read of the replica fails
+class WebhookRedeliveryEventResource extends Maho_Paypal_Model_Resource_Webhook_Event
 {
-    #[\Override]
-    public function getSize(): int
-    {
-        return 0;
-    }
-}
-
-// A PayPal order that the buyer approved: a charge completes it, and PayPal refuses a second charge
-class WebhookRedeliveryClient extends Maho_Paypal_Model_Api_Client
-{
-    public static string $status = 'APPROVED';
-    public static ?string $paymentStatus = null;
-
-    /** @var array<string, mixed> */
-    public static array $unit = [];
-
-    /** @var list<string> */
-    public static array $calls = [];
+    public static ?Closure $afterStart = null;
+    private bool $isSaving = false;
 
     #[\Override]
-    public function getOrder(string $orderId, ?string $fields = null): array
+    public function startRetry(string $paypalEventId, int $timeout): ?string
     {
-        return self::order($orderId);
+        $start = parent::startRetry($paypalEventId, $timeout);
+        self::$afterStart?->__invoke();
+        return $start;
     }
 
     #[\Override]
-    public function captureOrder(string $orderId): array
+    public function save(Mage_Core_Model_Abstract $object): static
     {
-        return self::charge($orderId, 'capture');
-    }
-
-    #[\Override]
-    public function authorizeOrder(string $orderId): array
-    {
-        return self::charge($orderId, 'authorize');
-    }
-
-    private static function charge(string $orderId, string $call): array
-    {
-        self::$calls[] = $call;
-        if (self::$status === 'COMPLETED') {
-            throw new RuntimeException('ORDER_ALREADY_CAPTURED');
+        $this->isSaving = true;
+        try {
+            return parent::save($object);
+        } finally {
+            $this->isSaving = false;
         }
-        self::$status = 'COMPLETED';
-        return self::order($orderId);
     }
 
-    private static function order(string $orderId): array
+    #[\Override]
+    protected function _getReadAdapter(): Maho\Db\Adapter\AdapterInterface|false
     {
-        $payments = [];
-        if (self::$status === 'COMPLETED') {
-            [$kind, $status] = self::$calls[0] === 'capture' ? ['captures', 'COMPLETED'] : ['authorizations', 'CREATED'];
-            $payments = [$kind => [['id' => "PAY{$orderId}", 'status' => self::$paymentStatus ?? $status]]];
-        }
-        return ['id' => $orderId, 'status' => self::$status, 'purchase_units' => [self::$unit + ['payments' => $payments]]];
+        // A save reads the columns of the table here
+        return $this->isSaving ? parent::_getReadAdapter() : throw new LogicException('Read from the replica');
     }
 }
 
@@ -130,41 +112,6 @@ function webhookRedeliveryObserve(string $eventName): void
     $node = "global/events/{$eventName}/observers/webhook_redelivery/";
     Mage::getConfig()->setNode($node . 'class', WebhookRedeliveryObserver::class);
     Mage::getConfig()->setNode($node . 'method', 'fail');
-}
-
-/**
- * Prepare a cart whose buyer approved a PayPal order
- */
-function webhookRedeliveryCart(string $paymentAction): Mage_Sales_Model_Quote
-{
-    Mage::getConfig()->setNode('global/models/paypal/rewrite/api_client', WebhookRedeliveryClient::class);
-    $method = Maho_Paypal_Model_Config::METHOD_STANDARD_CHECKOUT;
-    foreach ([
-        'carriers/flatrate/active' => '1', "payment/{$method}/active" => '1', "payment/{$method}/payment_action" => $paymentAction,
-        'paypal/credentials/client_id' => 'test', 'paypal/credentials/client_secret' => 'test', 'sales_email/order/enabled' => '0',
-    ] as $path => $value) {
-        Mage::app()->getStore(1)->setConfig($path, $value);
-    }
-    $paypalOrderId = 'PP' . strtoupper(bin2hex(random_bytes(6)));
-    $quote = createPlaceableQuote(loadSimplePricedProduct());
-    $quote->getPayment()->setMethod($method)->setAdditionalInformation('paypal_order_id', $paypalOrderId)
-        ->setData('paypal_order_id', $paypalOrderId)->save();
-    $quote->reserveOrderId()->save();
-
-    WebhookRedeliveryClient::$status = 'APPROVED';
-    WebhookRedeliveryClient::$paymentStatus = null;
-    WebhookRedeliveryClient::$calls = [];
-    WebhookRedeliveryClient::$unit = [
-        'invoice_id' => $quote->getReservedOrderId(),
-        'amount' => ['currency_code' => $quote->getBaseCurrencyCode(), 'value' => sprintf('%.2F', $quote->getBaseGrandTotal())],
-    ];
-
-    return $quote;
-}
-
-function webhookRedeliveryOrders(Mage_Sales_Model_Quote $quote): Mage_Sales_Model_Resource_Order_Collection
-{
-    return Mage::getResourceModel('sales/order_collection')->addFieldToFilter('quote_id', $quote->getId());
 }
 
 function webhookRedeliveryOrder(): Mage_Sales_Model_Order
@@ -225,6 +172,21 @@ function webhookRedeliveryStatus(array $payload): int
 
 /**
  * @param array<string, mixed> $payload
+ */
+function webhookRedeliveryStatusWithReplica(array $payload): int
+{
+    $key = '_resource_singleton/paypal/webhook_event';
+    Mage::unregister($key);
+    Mage::register($key, new WebhookRedeliveryEventResource());
+    try {
+        return webhookRedeliveryStatus($payload);
+    } finally {
+        Mage::unregister($key);
+    }
+}
+
+/**
+ * @param array<string, mixed> $payload
  * @param array<string, mixed> $data
  */
 function webhookRedeliveryRecord(array $payload, array $data): Maho_Paypal_Model_Webhook_Event
@@ -250,7 +212,9 @@ function webhookRedeliveryAgo(int $minutes): string
 beforeEach(function (): void {
     WebhookRedeliveryHandler::$calls = 0;
     WebhookRedeliveryHandler::$before = null;
+    WebhookRedeliveryHandler::$afterSearch = null;
     WebhookRedeliveryHandler::$after = null;
+    WebhookRedeliveryEventResource::$afterStart = null;
     WebhookRedeliveryObserver::$fails = false;
     Mage::getConfig()->setNode('global/models/paypal/rewrite/webhook_handler_captureCompleted', WebhookRedeliveryHandler::class);
     Mage::getConfig()->setNode('global/models/paypal/rewrite/webhook_verifier', WebhookRedeliveryVerifier::class);
@@ -379,9 +343,70 @@ it('gives a failed event to only one of two deliveries', function (): void {
     webhookRedeliveryRecord($this->payload, ['status' => 'error', 'error_message' => 'Failure']);
     $resource = Mage::getResourceModel('paypal/webhook_event');
 
-    expect($resource->startRetry($this->payload['id'], 3600))->toBeTrue()
-        ->and($resource->startRetry($this->payload['id'], 3600))->toBeFalse();
+    $start = $resource->startRetry($this->payload['id'], 3600);
+    expect($start)->toBe(webhookRedeliveryLoad($this->payload)->getProcessedAt())
+        ->and($start)->not->toBeNull()
+        ->and($resource->startRetry($this->payload['id'], 3600))->toBeNull();
 });
+
+it('does not run the handler when a later attempt has started since the start of a retry', function (string $status, int $code): void {
+    webhookRedeliveryRecord($this->payload, ['status' => 'error', 'error_message' => 'Failure']);
+    WebhookRedeliveryEventResource::$afterStart = function () use ($status): void {
+        $resource = Mage::getSingleton('core/resource');
+        $resource->getConnection('core_write')->update(
+            $resource->getTableName('paypal/webhook_event'),
+            ['status' => $status, 'processed_at' => Mage::app()->getLocale()->formatDateForDb('+61 minutes')],
+            ['paypal_event_id = ?' => $this->payload['id']],
+        );
+    };
+
+    expect(webhookRedeliveryStatusWithReplica($this->payload))->toBe($code)
+        ->and(WebhookRedeliveryHandler::$calls)->toBe(0)
+        ->and(webhookRedeliveryLoad($this->payload)->getStatus())->toBe($status);
+})->with([
+    'the later attempt is in progress' => ['processing', 500],
+    'the later attempt has ended' => ['processed', 200],
+]);
+
+it('registers the capture only when no other request changes the order', function (): void {
+    $connection = Mage::getSingleton('core/resource')->createUnsharedConnection();
+    $lock = "maho_order_mutate:{$this->order->getId()}";
+    expect($connection->getLock($lock))->toBeTrue();
+    try {
+        $status = webhookRedeliveryStatus($this->payload);
+    } finally {
+        $connection->releaseLock($lock);
+        $connection->closeConnection();
+    }
+    expect($status)->toBe(500)
+        ->and(webhookRedeliveryLoad($this->payload)->getStatus())->toBe('error')
+        ->and(($this->invoices)())->toBe(0);
+
+    expect(webhookRedeliveryStatus($this->payload))->toBe(200)
+        ->and(($this->captures)())->toBe(1)
+        ->and(($this->invoices)())->toBe(1);
+});
+
+it('keeps a change that another request makes to the order before the capture', function (): void {
+    WebhookRedeliveryHandler::$afterSearch = function (): void {
+        Mage::getModel('sales/order')->load($this->order->getId())->setCustomerEmail('changed@example.com')->save();
+    };
+
+    expect(webhookRedeliveryStatus($this->payload))->toBe(200)
+        ->and(($this->invoices)())->toBe(1)
+        ->and(Mage::getModel('sales/order')->load($this->order->getId())->getCustomerEmail())->toBe('changed@example.com');
+});
+
+it('does not place an order in a second delivery', function (string $eventType, array $record): void {
+    $this->payload['event_type'] = $eventType;
+    webhookRedeliveryRecord($this->payload, $record + ['created_at' => webhookRedeliveryAgo(61)]);
+
+    expect(webhookRedeliveryStatus($this->payload))->toBe(200)
+        ->and(webhookRedeliveryLoad($this->payload)->getStatus())->toBe($record['status']);
+})->with(['CHECKOUT.ORDER.APPROVED', 'CHECKOUT.ORDER.COMPLETED'])->with([
+    'failed' => [['status' => 'error', 'error_message' => 'Failure']],
+    'dead' => [['status' => 'processing']],
+]);
 
 it('keeps the result of the later attempt when an attempt ends after the timeout', function (?array $record, bool $fails): void {
     if ($record !== null) {
@@ -423,7 +448,7 @@ it('ignores the result of an attempt while a later attempt is in progress', func
         $record,
     ));
     $resource = Mage::getResourceModel('paypal/webhook_event');
-    expect($resource->startRetry($this->payload['id'], 3600))->toBeTrue();
+    expect($resource->startRetry($this->payload['id'], 3600))->not->toBeNull();
     $second = webhookRedeliveryLoad($this->payload);
 
     $resource->finish($first, 'error', ['error_message' => 'Late failure']);
@@ -439,22 +464,9 @@ it('ignores the result of an attempt while a later attempt is in progress', func
 
 it('reads the event on the write connection, because a replica can be late', function (): void {
     webhookRedeliveryRecord($this->payload, ['status' => 'error', 'error_message' => 'Failure']);
-    $key = '_resource_singleton/paypal/webhook_event';
-    Mage::unregister($key);
-    Mage::register($key, new class extends Maho_Paypal_Model_Resource_Webhook_Event {
-        #[\Override]
-        public function load(Mage_Core_Model_Abstract $object, int|string|null $value, ?string $field = null): static
-        {
-            throw new LogicException('Read from the replica');
-        }
-    });
 
-    try {
-        expect(webhookRedeliveryStatus($this->payload))->toBe(200);
-    } finally {
-        Mage::unregister($key);
-    }
-    expect(webhookRedeliveryLoad($this->payload)->getStatus())->toBe('processed');
+    expect(webhookRedeliveryStatusWithReplica($this->payload))->toBe(200)
+        ->and(webhookRedeliveryLoad($this->payload)->getStatus())->toBe('processed');
 });
 
 it('leaves the other events alone when it retries one', function (): void {
@@ -520,114 +532,7 @@ it('creates one gift card when an observer of the paid invoice fails in the firs
     queueAdapter()->delete(\Maho\Queue\QueueManager::tableName(), ['message_id = ?' => $email['message_id']]);
 });
 
-describe('a PayPal order that the buyer approved', function (): void {
-    beforeEach(function (): void {
-        // The order takes stock, and later tests need this product in stock
-        $this->stock = Mage::getModel('cataloginventory/stock_item')->loadByProduct(loadSimplePricedProduct());
-        $this->stockData = ['qty' => $this->stock->getQty(), 'is_in_stock' => $this->stock->getIsInStock()];
-        $this->quote = null;
-        webhookRedeliveryObserve('sales_order_place_before');
-    });
-
-    afterEach(function (): void {
-        if ($this->quote !== null) {
-            Mage::register('isSecureArea', true, true);
-            webhookRedeliveryOrders($this->quote)->walk('delete');
-            Mage::unregister('isSecureArea');
-            $this->quote->delete();
-        }
-        $this->stock->addData($this->stockData)->save();
-    });
-
-    it('charges the buyer once when the order fails after the payment', function (string $action, string $call): void {
-        $this->quote = webhookRedeliveryCart($action);
-        $paypalOrderId = $this->quote->getPayment()->getData('paypal_order_id');
-        $this->payload = webhookRedeliveryEvent('', 'CHECKOUT.ORDER.APPROVED');
-        $this->payload['resource'] = ['id' => $paypalOrderId];
-
-        WebhookRedeliveryObserver::$fails = true;
-        expect(webhookRedeliveryStatus($this->payload))->toBe(500)
-            ->and(webhookRedeliveryLoad($this->payload)->getErrorMessage())->toBe('An observer failed')
-            ->and(webhookRedeliveryOrders($this->quote)->getSize())->toBe(0)
-            ->and(WebhookRedeliveryClient::$calls)->toBe([$call]);
-
-        WebhookRedeliveryObserver::$fails = false;
-        expect(webhookRedeliveryStatus($this->payload))->toBe(200)
-            ->and(webhookRedeliveryOrders($this->quote)->getSize())->toBe(1)
-            ->and(WebhookRedeliveryClient::$calls)->toBe([$call])
-            ->and(webhookRedeliveryOrders($this->quote)->getFirstItem()->getPayment()->getLastTransId())->toBe("PAY{$paypalOrderId}");
-    })->with([
-        'capture' => [Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE, 'capture'],
-        'authorization' => [Maho_Paypal_Model_Config::PAYMENT_ACTION_AUTHORIZE, 'authorize'],
-    ]);
-
-    it('places no order in a retry when the payment is not good for the cart', function (string $action, Closure $change, string $message): void {
-        $this->quote = webhookRedeliveryCart($action);
-        $this->payload = webhookRedeliveryEvent('', 'CHECKOUT.ORDER.APPROVED');
-        $this->payload['resource'] = ['id' => $this->quote->getPayment()->getData('paypal_order_id')];
-        WebhookRedeliveryObserver::$fails = true;
-        expect(webhookRedeliveryStatus($this->payload))->toBe(500);
-        WebhookRedeliveryObserver::$fails = false;
-        $change((int) $this->quote->getId());
-
-        expect(webhookRedeliveryStatus($this->payload))->toBe(500)
-            ->and(webhookRedeliveryLoad($this->payload)->getStatus())->toBe('error')
-            ->and(webhookRedeliveryLoad($this->payload)->getErrorMessage())->toContain($message)
-            ->and(webhookRedeliveryOrders($this->quote)->getSize())->toBe(0)
-            ->and(WebhookRedeliveryClient::$calls)->toHaveCount(1);
-    })->with([
-        'the buyer changed the quantity' => [
-            Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE,
-            function (int $quoteId): void {
-                $quote = Mage::getModel('sales/quote')->setStoreId(1)->load($quoteId);
-                $quote->getItemsCollection()->getFirstItem()->setQty(3);
-                $quote->collectTotals()->save();
-            },
-            'PayPal order amount does not match this cart.',
-        ],
-        'the payment is for another cart' => [
-            Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE,
-            function (): void {
-                WebhookRedeliveryClient::$unit['invoice_id'] = 'ANOTHER-CART';
-            },
-            'PayPal order does not belong to this cart.',
-        ],
-        'PayPal declined the capture' => [
-            Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE,
-            function (): void {
-                WebhookRedeliveryClient::$paymentStatus = 'DECLINED';
-            },
-            'no successful payment',
-        ],
-        'the capture is pending' => [
-            Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE,
-            function (): void {
-                WebhookRedeliveryClient::$paymentStatus = 'PENDING';
-            },
-            'no successful payment',
-        ],
-        'the authorization is voided' => [
-            Maho_Paypal_Model_Config::PAYMENT_ACTION_AUTHORIZE,
-            function (): void {
-                WebhookRedeliveryClient::$paymentStatus = 'VOIDED';
-            },
-            'no successful payment',
-        ],
-        'the store now captures, and the payment is an authorization' => [
-            Maho_Paypal_Model_Config::PAYMENT_ACTION_AUTHORIZE,
-            function (): void {
-                $path = 'payment/' . Maho_Paypal_Model_Config::METHOD_STANDARD_CHECKOUT . '/payment_action';
-                Mage::app()->getStore(1)->setConfig($path, Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE);
-            },
-            'no successful payment',
-        ],
-    ]);
-});
-
-it('does not save a payment token again after its deletion', function (bool $isDeleted, bool $isReplicaLate, int $tokens): void {
-    if ($isReplicaLate) {
-        Mage::getConfig()->setNode('global/models/paypal_resource/rewrite/webhook_event_collection', WebhookRedeliveryLateEvents::class);
-    }
+it('does not save a payment token again after its deletion', function (bool $isDeleted, int $tokens): void {
     $customer = Mage::getModel('customer/customer')->setWebsiteId(1)->setEmail(uniqid('vault-') . '@example.com')
         ->setFirstname('Vault')->setLastname('Test')->save();
     $this->payload = webhookRedeliveryEvent('', 'VAULT.PAYMENT-TOKEN.CREATED');
@@ -639,7 +544,8 @@ it('does not save a payment token again after its deletion', function (bool $isD
 
     try {
         expect(webhookRedeliveryStatus($deletion))->toBe(200)
-            ->and(webhookRedeliveryStatus($this->payload))->toBe(200)
+            ->and(webhookRedeliveryStatusWithReplica($this->payload))->toBe(200)
+            ->and(webhookRedeliveryLoad($this->payload)->getStatus())->toBe('processed')
             ->and(Mage::getResourceModel('paypal/vault_token_collection')->addPaypalTokenFilter($tokenId)->getSize())->toBe($tokens);
     } finally {
         webhookRedeliveryLoad($deletion)->delete();
@@ -648,7 +554,6 @@ it('does not save a payment token again after its deletion', function (bool $isD
         Mage::unregister('isSecureArea');
     }
 })->with([
-    'the token of the event' => [true, false, 0],
-    'the token of the event, with a late replica' => [true, true, 0],
-    'another token' => [false, false, 1],
+    'the token of the event' => [true, 0],
+    'another token' => [false, 1],
 ]);

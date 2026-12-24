@@ -49,11 +49,10 @@ class Maho_Paypal_Model_Webhook_Handler_VaultTokenCreated extends Maho_Paypal_Mo
             return;
         }
 
-        // This event can come again after the buyer has deleted the token. A replica can miss the deletion.
-        $deletions = Mage::getResourceModel('paypal/webhook_event_collection')
-            ->addFieldToFilter('event_type', 'VAULT.PAYMENT-TOKEN.DELETED')
-            ->addFieldToFilter('resource_id', $paypalTokenId);
-        if ((int) Mage::getSingleton('core/resource')->getConnection('core_write')->fetchOne($deletions->getSelectCountSql()) > 0) {
+        // This event can come again after the buyer has deleted the token
+        /** @var Maho_Paypal_Model_Resource_Webhook_Event $events */
+        $events = Mage::getResourceSingleton('paypal/webhook_event');
+        if ($events->hasEvent('VAULT.PAYMENT-TOKEN.DELETED', $paypalTokenId)) {
             $this->_log("VaultTokenCreated: token {$paypalTokenId} is deleted, skipping");
             return;
         }
