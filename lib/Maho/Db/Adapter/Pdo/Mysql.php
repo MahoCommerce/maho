@@ -17,6 +17,7 @@ use Doctrine\DBAL\Schema\Exception\TableDoesNotExist;
 use Doctrine\DBAL\Schema\Name\OptionallyQualifiedName;
 use Maho\Db\Adapter\AbstractPdoAdapter;
 use Maho\Db\Helper;
+use Maho\Db\HostAddress;
 
 /**
  * @phpstan-import-type BindValue from \Maho\Db\Adapter\AdapterInterface
@@ -86,46 +87,6 @@ class Mysql extends AbstractPdoAdapter
     // =========================================================================
     // MySQL-Specific Helper Methods
     // =========================================================================
-
-    /**
-     * Parse a source hostname and generate a host info
-     */
-    protected function _getHostInfo(string $hostName): \Maho\DataObject
-    {
-        $hostInfo = new \Maho\DataObject();
-        $matches = [];
-        if (str_contains($hostName, '/')) {
-            $hostInfo->setAddressType(self::ADDRESS_TYPE_UNIX_SOCKET)
-                ->setUnixSocket($hostName);
-        } elseif (preg_match('/^\[(([0-9a-f]{1,4})?(:([0-9a-f]{1,4})?){1,}:([0-9a-f]{1,4}))(%[0-9a-z]+)?\](:([0-9]+))?$/i', $hostName, $matches)) {
-            $hostName = $matches[1];
-            $hostName .= $matches[6] ?? '';
-            $hostInfo->setAddressType(self::ADDRESS_TYPE_IPV6_ADDRESS)
-                ->setHostName($hostName)
-                ->setPort($matches[8] ?? null);
-        } elseif (preg_match('/^(([0-9a-f]{1,4})?(:([0-9a-f]{1,4})?){1,}:([0-9a-f]{1,4}))(%[0-9a-z]+)?$/i', $hostName, $matches)) {
-            $hostName = $matches[1];
-            $hostName .= $matches[6] ?? '';
-            $hostInfo->setAddressType(self::ADDRESS_TYPE_IPV6_ADDRESS)
-                ->setHostName($hostName);
-        } elseif (str_contains($hostName, ':')) {
-            [$hostAddress, $hostPort] = explode(':', $hostName);
-            $hostInfo->setAddressType(
-                filter_var($hostAddress, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)
-                    ? self::ADDRESS_TYPE_IPV4_ADDRESS
-                    : self::ADDRESS_TYPE_HOSTNAME,
-            )->setHostName($hostAddress)
-                ->setPort($hostPort);
-        } else {
-            $hostInfo->setAddressType(
-                filter_var($hostName, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)
-                    ? self::ADDRESS_TYPE_IPV4_ADDRESS
-                    : self::ADDRESS_TYPE_HOSTNAME,
-            )->setHostName($hostName);
-        }
-
-        return $hostInfo;
-    }
 
     // =========================================================================
     // Abstract Method Implementations from AbstractPdoAdapter
@@ -197,24 +158,11 @@ class Mysql extends AbstractPdoAdapter
             throw new \RuntimeException('pdo_mysql extension is not installed');
         }
 
-        $hostInfo = $this->_getHostInfo($this->_config['host'] ?? $this->_config['unix_socket'] ?? 'localhost');
-
-        switch ($hostInfo->getAddressType()) {
-            case self::ADDRESS_TYPE_UNIX_SOCKET:
-                $this->_config['unix_socket'] = $hostInfo->getUnixSocket();
-                unset($this->_config['host']);
-                break;
-            case self::ADDRESS_TYPE_IPV6_ADDRESS: // break intentionally omitted
-            case self::ADDRESS_TYPE_IPV4_ADDRESS: // break intentionally omitted
-            case self::ADDRESS_TYPE_HOSTNAME:
-                $this->_config['host'] = $hostInfo->getHostName();
-                if ($hostInfo->getPort()) {
-                    $this->_config['port'] = $hostInfo->getPort();
-                }
-                break;
-            default:
-                break;
-        }
+        $address = HostAddress::parse(
+            $this->_config['host'] ?? 'localhost',
+            (string) ($this->_config['port'] ?? ''),
+            (string) ($this->_config['unix_socket'] ?? ''),
+        );
 
         $this->_debugTimer();
 
@@ -227,12 +175,12 @@ class Mysql extends AbstractPdoAdapter
             'charset' => $this->_config['charset'] ?? self::DEFAULT_CHARSET,
         ];
 
-        if (isset($this->_config['unix_socket'])) {
-            $params['unix_socket'] = $this->_config['unix_socket'];
+        if ($address->isSocket) {
+            $params['unix_socket'] = $address->host;
         } else {
-            $params['host'] = $this->_config['host'] ?? 'localhost';
-            if (isset($this->_config['port'])) {
-                $params['port'] = $this->_config['port'];
+            $params['host'] = $address->host;
+            if ($address->port !== null) {
+                $params['port'] = $address->port;
             }
         }
 

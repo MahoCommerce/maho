@@ -63,6 +63,12 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
             }
         }
 
+        $refused = $this->_getSession()->getDynamicRuleData();
+        if ($refused && $refused['rule_id'] === $id) {
+            unset($refused['rule_id']);
+            $rule->addData($refused);
+            $this->_getSession()->unsetData('dynamic_rule_data');
+        }
         Mage::register('current_dynamic_rule', $rule);
 
         $rule->getConditions()->setJsFormObject('rule_conditions_fieldset');
@@ -123,7 +129,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
                 foreach ($validateResult as $error) {
                     $this->_getSession()->addError($error);
                 }
-                $this->_getSession()->setFormData($this->getRequest()->getPost());
+                $this->_keepFormData($rule);
                 $this->_redirect('*/*/edit', ['id' => $id]);
                 return;
             }
@@ -142,10 +148,21 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
 
         } catch (Exception $e) {
             $this->_getSession()->addError($e->getMessage());
-            $this->_getSession()->setFormData($data);
+            $this->_keepFormData($rule);
             $this->_redirect('*/*/edit', ['id' => $id]);
             return;
         }
+    }
+
+    /**
+     * Keep the values of a refused save, so that the form of the same rule shows them again.
+     */
+    protected function _keepFormData(Maho_FeedManager_Model_DynamicRule $rule): void
+    {
+        $this->_getSession()->setDynamicRuleData(
+            ['rule_id' => (int) $rule->getId()]
+            + array_intersect_key($rule->getData(), array_flip(['name', 'code', 'description', 'is_enabled', 'cases'])),
+        );
     }
 
     /**
@@ -322,15 +339,6 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
 
         try {
             $rule = Mage::getModel('feedmanager/dynamicRule')->load($id);
-
-            if ($rule->getIsSystem()) {
-                $this->_getSession()->addError(
-                    $this->__('System rules cannot be deleted. You can disable them instead.'),
-                );
-                $this->_redirect('*/*/');
-                return;
-            }
-
             $rule->delete();
 
             $this->_getSession()->addSuccess($this->__('The rule has been deleted.'));
@@ -353,19 +361,23 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
             return;
         }
 
-        try {
-            foreach ($ruleIds as $ruleId) {
+        $updated = 0;
+        foreach ($ruleIds as $ruleId) {
+            try {
                 $rule = Mage::getModel('feedmanager/dynamicRule')->load($ruleId);
                 if ($rule->getId()) {
                     $rule->setIsEnabled($status)->save();
+                    $updated++;
                 }
+            } catch (Exception $e) {
+                $this->_getSession()->addError($e->getMessage());
             }
+        }
 
+        if ($updated) {
             $this->_getSession()->addSuccess(
-                $this->__('%d rule(s) have been updated.', count($ruleIds)),
+                $this->__('%d rule(s) have been updated.', $updated),
             );
-        } catch (Exception $e) {
-            $this->_getSession()->addError($e->getMessage());
         }
 
         $this->_redirect('*/*/');
@@ -383,35 +395,22 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
         }
 
         $deleted = 0;
-        $skipped = 0;
-
-        try {
-            foreach ($ruleIds as $ruleId) {
+        foreach ($ruleIds as $ruleId) {
+            try {
                 $rule = Mage::getModel('feedmanager/dynamicRule')->load($ruleId);
-
-                if ($rule->getIsSystem()) {
-                    $skipped++;
-                    continue;
-                }
-
                 if ($rule->getId()) {
                     $rule->delete();
                     $deleted++;
                 }
+            } catch (Exception $e) {
+                $this->_getSession()->addError($e->getMessage());
             }
+        }
 
-            if ($deleted) {
-                $this->_getSession()->addSuccess(
-                    $this->__('%d rule(s) have been deleted.', $deleted),
-                );
-            }
-            if ($skipped) {
-                $this->_getSession()->addNotice(
-                    $this->__('%d system rule(s) were skipped and cannot be deleted.', $skipped),
-                );
-            }
-        } catch (Exception $e) {
-            $this->_getSession()->addError($e->getMessage());
+        if ($deleted) {
+            $this->_getSession()->addSuccess(
+                $this->__('%d rule(s) have been deleted.', $deleted),
+            );
         }
 
         $this->_redirect('*/*/');

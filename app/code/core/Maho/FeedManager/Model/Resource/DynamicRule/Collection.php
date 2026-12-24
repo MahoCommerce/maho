@@ -29,24 +29,6 @@ class Maho_FeedManager_Model_Resource_DynamicRule_Collection extends Mage_Core_M
     }
 
     /**
-     * Filter by system rules only
-     */
-    public function addSystemFilter(): self
-    {
-        $this->addFieldToFilter('is_system', 1);
-        return $this;
-    }
-
-    /**
-     * Filter by custom (non-system) rules only
-     */
-    public function addCustomFilter(): self
-    {
-        $this->addFieldToFilter('is_system', 0);
-        return $this;
-    }
-
-    /**
      * Convert collection to option array for dropdowns
      */
     #[\Override]
