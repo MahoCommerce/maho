@@ -149,6 +149,36 @@ describe('Provider_Cron XML-defined jobs', function () {
         expect($job['schedule'])->toBe('*/15 * * * *');
     });
 
+    it('shows the same schedule as the cron helper for an XML job with a saved schedule', function () {
+        $path = 'crontab/jobs/test_saved_cron/schedule/cron_expr';
+        injectCronConfig("
+            <crontab>
+                <jobs>
+                    <test_saved_cron>
+                        <schedule><config_path>{$path}</config_path></schedule>
+                        <run><model>core/observer::cleanCache</model></run>
+                    </test_saved_cron>
+                </jobs>
+            </crontab>
+            <default>
+                <crontab>
+                    <jobs>
+                        <test_saved_cron>
+                            <schedule><cron_expr>0 4 * * *</cron_expr></schedule>
+                        </test_saved_cron>
+                    </jobs>
+                </crontab>
+            </default>
+        ");
+        Mage::app()->getStore()->setConfig($path, '0 5 * * *');
+
+        $job = Mage::getModel('intelligence/provider_cron')->getAllJobs()['test_saved_cron'];
+
+        expect($job['schedule'])->toBe('0 5 * * *')
+            ->toBe(Mage::helper('cron')->getConfiguredJobs()['test_saved_cron']['cron_expr']);
+        expect($job['config_path'])->toBe($path);
+    });
+
     it('captures config_path when schedule uses a configurable path', function () {
         injectCronConfig('
             <default>

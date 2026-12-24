@@ -39,11 +39,12 @@ class Maho_Intelligence_Model_Provider_Cron
 
         $result = [];
         foreach ($jobs as $jobName => $jobConfig) {
-            $cronExpr = $jobConfig['schedule']['cron_expr'] ?? null;
+            // The configuration path comes first, as in Mage_Cron_Helper_Data::getConfiguredJobs()
             $configPath = $jobConfig['schedule']['config_path'] ?? null;
+            $cronExpr = empty($configPath) ? null : Mage::getStoreConfig($configPath);
 
-            if (!$cronExpr && !empty($configPath)) {
-                $cronExpr = Mage::getStoreConfig($configPath);
+            if (!$cronExpr) {
+                $cronExpr = $jobConfig['schedule']['cron_expr'] ?? null;
             }
 
             $result[$jobName] = [

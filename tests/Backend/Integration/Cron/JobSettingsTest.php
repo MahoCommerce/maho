@@ -70,11 +70,13 @@ it('keeps the callback of an XML job when its schedule is saved under crontab/jo
     Mage::getConfig()->reinit();
     Mage::app()->reinitStores();
     cronSettingsDeclareJob('config_path', CRON_SETTINGS_PATH . '/schedule/cron_expr');
+    // A value of its own for the store, to see that the schedule comes from config_path
+    Mage::app()->getStore()->setConfig(CRON_SETTINGS_PATH . '/schedule/cron_expr', '0 5 * * *');
 
     expect(Mage::helper('cron')->getConfiguredJobs()[CRON_SETTINGS_JOB])->toBe([
         'job_code' => CRON_SETTINGS_JOB,
         'model_method' => 'cronsettings/job::execute',
-        'cron_expr' => '0 4 * * *',
+        'cron_expr' => '0 5 * * *',
         'config_path' => CRON_SETTINGS_PATH . '/schedule/cron_expr',
         'enabled' => true,
     ]);
