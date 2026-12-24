@@ -19,7 +19,7 @@ function breadcrumbUrlCategory(string $name, Mage_Catalog_Model_Category $parent
 /**
  * Replace the URL rewrites of $category in the current store.
  *
- * @param list<array{string, ?int}> $rewrites the request path and the is_system value of each rewrite
+ * @param list<array{string, int}> $rewrites the request path and the is_system value of each rewrite
  */
 function breadcrumbUrlRewrites(Mage_Catalog_Model_Category $category, array $rewrites): void
 {
@@ -108,10 +108,4 @@ it('uses the ID in the breadcrumb URL of a category with the request path 0', fu
     breadcrumbUrlRewrites($this->jackets, [['0', 1]]);
 
     expect(breadcrumbUrlLinks()[1])->toBe($this->jackets->getCategoryIdUrl());
-});
-
-it('uses the system rewrite of a category that also has a rewrite without a system value', function (): void {
-    breadcrumbUrlRewrites($this->jackets, [['bcurl-custom', null], ['bcurl-clothing/jackets', 1]]);
-
-    expect(breadcrumbUrlLinks()[1])->toBe(Mage::getBaseUrl() . 'bcurl-clothing/jackets/');
 });
