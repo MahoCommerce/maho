@@ -314,7 +314,9 @@ true when the customer bought, also after the customer changes the value:
 
 The **Account Information** part of the order page in the admin shows each customer attribute that
 has a value. The invoice, shipment and credit memo PDFs show only the attributes that a form of the
-storefront shows, because the documents go to the customer.
+storefront shows, because the documents go to the customer. The order page and the PDFs sort these
+attributes by **Sort Order**. When some have the same **Sort Order**, the attribute that was created
+first shows first.
 
 Each customer attribute adds a column `customer_` + its **Attribute Code** to the carts and the orders.
 So the code of a customer attribute cannot make the name of a field that orders already have, such
