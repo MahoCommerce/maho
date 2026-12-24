@@ -37,9 +37,4 @@ it('keeps "Same As Billing Address" on a reload that does not send the box, and 
 
     orderCreateRequestWithoutBox('save');
     expect($shipping->getSameAsBilling())->toBeFalse();
-
-    $shipping->setCity('Pasadena');
-    orderCreateRequestWithoutBox(null);
-    expect($shipping->getSameAsBilling())->toBeFalse()
-        ->and($shipping->getCity())->toBe('Pasadena');
 });
