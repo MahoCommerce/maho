@@ -72,9 +72,9 @@ it('gives the MySQL client the address that the application uses', function (str
     'host:port' => ['<host>127.0.0.1:3314</host>', "-h\n127.0.0.1\n-P\n3314\n"],
     'port node' => ['<host>127.0.0.1</host><port>3314</port>', "-h\n127.0.0.1\n-P\n3314\n"],
     'IPv6 with a port' => ['<host>[::1]:3314</host>', "-h\n::1\n-P\n3314\n"],
-    'localhost ignores the port' => ['<host>localhost:3314</host>', "-h\nlocalhost\n"],
-    'socket' => ['<host>/run/mysqld/mysqld.sock</host>', "--protocol=socket\n--socket=/run/mysqld/mysqld.sock\n"],
-    'unix_socket node' => ['<host>localhost</host><unix_socket>/run/db.sock</unix_socket>', "--protocol=socket\n--socket=/run/db.sock\n"],
+    'localhost ignores the port' => ['<host>localhost:3314</host>', "-h\nlocalhost\n--protocol=socket\n"],
+    'socket' => ['<host>/run/mysqld/mysqld.sock</host>', "-h\nlocalhost\n--protocol=socket\n--socket=/run/mysqld/mysqld.sock\n"],
+    'unix_socket node' => ['<host>localhost</host><unix_socket>/run/db.sock</unix_socket>', "-h\nlocalhost\n--protocol=socket\n--socket=/run/db.sock\n"],
 ]);
 
 it('gives psql the address that the application uses, and a password for any address', function (string $class, string $connection, string $address): void {

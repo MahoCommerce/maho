@@ -214,8 +214,8 @@ it('splits a host:port value and sends a socket path to --socket', function () {
     $socket = dbExportReflect('buildExportCommand', dbExportConnection(['host' => '/run/mysqld/mysqld.sock']), '/tmp/dump.sql', 'none', null);
 
     expect($split)->toContain("-h 'db' -P '3307'")
-        ->and($socket)->toContain("--socket='/run/mysqld/mysqld.sock'")
-        ->not->toContain('-h ');
+        ->and($socket)->toContain("-h 'localhost' --protocol=socket --socket='/run/mysqld/mysqld.sock'")
+        ->not->toContain('-P ');
 });
 
 it('splits a host in brackets, with or without a port', function (string $host, string $expected) {

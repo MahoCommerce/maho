@@ -151,18 +151,20 @@ trait DatabaseCliTrait
     private function mysqlConnectionArguments(HostAddress $address, string $user): array
     {
         $arguments = [];
-        if ($address->isSocket) {
-            // Without --protocol, a host from ~/.my.cnf wins over the socket.
+        // Except on Windows, the application uses the socket for "localhost".
+        if ($address->isSocket || ($address->host === 'localhost' && PHP_OS_FAMILY !== 'Windows')) {
+            // Without these, a host or a protocol in ~/.my.cnf moves the client to the network.
+            $arguments[] = '-h';
+            $arguments[] = escapeshellarg('localhost');
             $arguments[] = '--protocol=socket';
-            $arguments[] = '--socket=' . escapeshellarg($address->host);
+            if ($address->isSocket) {
+                $arguments[] = '--socket=' . escapeshellarg($address->host);
+            }
         } elseif ($address->host !== '') {
             $arguments[] = '-h';
             $arguments[] = escapeshellarg($address->host);
-            // The application ignores the port of "localhost", and -P makes MariaDB use the network.
-            if ($address->host !== 'localhost') {
-                $arguments[] = '-P';
-                $arguments[] = escapeshellarg($address->port ?? '3306');
-            }
+            $arguments[] = '-P';
+            $arguments[] = escapeshellarg($address->port ?? '3306');
         }
         if ($user !== '') {
             $arguments[] = '-u' . escapeshellarg($user);
