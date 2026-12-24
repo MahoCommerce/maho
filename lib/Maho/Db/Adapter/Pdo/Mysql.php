@@ -1234,7 +1234,11 @@ class Mysql extends AbstractPdoAdapter
 
         if ($this->_cacheAdapter) {
             $cacheId = $this->_getCacheId($tableCacheKey, $ddlType);
-            return $this->_cacheAdapter->load($cacheId);
+            $data = $this->_cacheAdapter->load($cacheId);
+            if ($data !== false) {
+                $this->_ddlCache[$ddlType][$tableCacheKey] = $data;
+            }
+            return $data;
         }
 
         return false;
