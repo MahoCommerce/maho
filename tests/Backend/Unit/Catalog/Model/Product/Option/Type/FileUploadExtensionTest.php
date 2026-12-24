@@ -82,6 +82,70 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
         ]))->toThrow(Mage_Core_Exception::class, 'text/html');
     });
 
+    it('keeps the transparency of a truecolor PNG', function () {
+        $bytes = (string) Maho::getImageManager()->createImage(2, 2)->fill('c8643280')->encodeUsingFileExtension('png');
+        $model = fileOptionType('png');
+
+        callFileOptionMethod($model, '_validateApiFileData', [
+            'name' => 'artwork.png',
+            'base64_encoded_data' => base64_encode($bytes . '<?php echo 1;'),
+        ]);
+
+        $value = $model->getUserValue();
+        $path = $model->resolveStoragePath($value, 'quote_path');
+        $content = Mage::getStorage('custom_options')->read($path);
+        Mage::getStorage('custom_options')->delete($path);
+
+        expect($content)->not->toContain('<?php')
+            ->and(Maho::getImageManager()->decodeBinary($content)->colorAt(0, 0)->isTransparent())->toBeTrue();
+    });
+
+    it('stores a BMP as a BMP', function () {
+        $bytes = (string) Maho::getImageManager()->createImage(2, 2)->fill('c86432')->encodeUsingFileExtension('bmp');
+        $model = fileOptionType('bmp');
+
+        callFileOptionMethod($model, '_validateApiFileData', [
+            'name' => 'artwork.bmp',
+            'base64_encoded_data' => base64_encode($bytes . '<?php echo 1;'),
+        ]);
+
+        $value = $model->getUserValue();
+        $path = $model->resolveStoragePath($value, 'quote_path');
+        $content = Mage::getStorage('custom_options')->read($path);
+        Mage::getStorage('custom_options')->delete($path);
+
+        expect($content)->not->toContain('<?php')
+            ->and(getimagesizefromstring($content)[2])->toBe(IMAGETYPE_BMP);
+    });
+
+    it('records the type of the stored file', function () {
+        $bytes = (string) Maho::getImageManager()->createImage(2, 2)->fill('c86432')->encodeUsingFileExtension('jpg');
+        $model = fileOptionType('png');
+
+        callFileOptionMethod($model, '_validateApiFileData', [
+            'name' => 'artwork.png',
+            'base64_encoded_data' => base64_encode($bytes),
+        ]);
+
+        $value = $model->getUserValue();
+        $path = $model->resolveStoragePath($value, 'quote_path');
+        $content = Mage::getStorage('custom_options')->read($path);
+        Mage::getStorage('custom_options')->delete($path);
+
+        expect(getimagesizefromstring($content)[2])->toBe(IMAGETYPE_PNG)
+            ->and($value['type'])->toBe('image/png');
+    });
+
+    it('refuses image data that it cannot encode again', function () {
+        // A WBMP image with the name of a JPEG
+        $model = fileOptionType('jpg');
+
+        expect(fn() => callFileOptionMethod($model, '_validateApiFileData', [
+            'name' => 'artwork.jpg',
+            'base64_encoded_data' => base64_encode("\x00\x00\x08\x01\xff<?php echo 1;"),
+        ]))->toThrow(Mage_Core_Exception::class, 'does not contain valid image data');
+    });
+
     it('refuses a protected extension even when the option lists it', function () {
         $model = fileOptionType('png, phtml');
 

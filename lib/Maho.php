@@ -364,6 +364,14 @@ final class Maho
     }
 
     /**
+     * Return the system-configured image quality. The image library refuses 101, the lossless WebP value, and 100 is lossless too.
+     */
+    public static function getConfiguredImageQuality(): int
+    {
+        return min(100, \Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality'));
+    }
+
+    /**
      * Return the dot-prefixed file extension for the system-configured image format (e.g. '.webp', '.jpg')
      */
     public static function getConfiguredImageExtension(): string

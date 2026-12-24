@@ -179,7 +179,7 @@ class Mage_Core_Model_Image_Config
             fit: ($entityNode['fit'] ?? '') === Mage_Core_Model_Image_Settings::FIT_COVER
                 ? Mage_Core_Model_Image_Settings::FIT_COVER
                 : Mage_Core_Model_Image_Settings::FIT_CONTAIN,
-            quality: (int) Mage::getStoreConfig('system/media_storage_configuration/image_quality') ?: 85,
+            quality: Maho::getConfiguredImageQuality() ?: 85,
             background: preg_match('/^[0-9a-f]{6}$/i', $background) ? strtolower($background) : 'ffffff',
             extension: Maho::getConfiguredImageExtension(),
             watermark: $watermarkPrefix === '' ? null : $this->getWatermark($entity, $watermarkPrefix, $storeId),

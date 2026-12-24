@@ -957,23 +957,27 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
                     Mage::helper('catalog')->__('The file claims to be an image but does not contain valid image data.'),
                 );
             }
-            // Re-render image via GD to strip any embedded malicious payloads (polyglot defense)
-            $srcImage = imagecreatefromstring($decodedData);
-            if ($srcImage !== false) {
-                ob_start();
-                match ($fileExtension) {
-                    'png' => imagepng($srcImage),
-                    'gif' => imagegif($srcImage),
-                    'webp' => imagewebp($srcImage),
-                    default => imagejpeg($srcImage, null, 90),
-                };
-                $reRendered = ob_get_clean();
-                // imagedestroy() is a no-op since PHP 8.0 (GdImage is GC-managed)
-                // and is deprecated as of 8.5, where it would surface as a fatal
-                // in strict error handlers; unset the handle instead.
-                unset($srcImage);
-                if (!empty($reRendered)) {
-                    $decodedData = $reRendered;
+            // The vips driver reads a TIFF and writes a JPEG, so a TIFF file is not encoded again
+            $isTiff = in_array($imageInfo[2], [IMAGETYPE_TIFF_II, IMAGETYPE_TIFF_MM], true);
+            if (!$isTiff || !in_array($fileExtension, ['tif', 'tiff'], true)) {
+                // Encode the image again to remove embedded malicious payloads (polyglot defense)
+                try {
+                    // One frame only: the frames of a small GIF can use all the memory of the request
+                    $encoded = (string) Maho::getImageManager(['decodeAnimation' => false])
+                        ->decodeBinary($decodedData)
+                        ->encodeUsingFileExtension(in_array($fileExtension, ['png', 'gif', 'webp', 'bmp'], true) ? $fileExtension : 'jpg', quality: 90);
+                } catch (\Intervention\Image\Exceptions\ImageException) {
+                    $encoded = '';
+                }
+                if ($encoded !== '') {
+                    $decodedData = $encoded;
+                    // The encode can change the file type, for example a JPEG with a .png name
+                    $detectedMime = (string) $finfo->buffer($encoded);
+                } elseif (!$isTiff) {
+                    // The GD driver cannot decode a TIFF, so that file stays as it is
+                    Mage::throwException(
+                        Mage::helper('catalog')->__('The file claims to be an image but does not contain valid image data.'),
+                    );
                 }
             }
         }
