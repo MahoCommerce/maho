@@ -131,17 +131,16 @@ it('ends a page that has already started with the error page', function (string 
     'an Error, with the start of the page sent' => ['sent', 'Error', 200],
 ]);
 
-it('shows the message, the file and the line in developer mode', function (string $throw, string $message): void {
+it('shows the message, the file and the line in developer mode', function (string $throw, int $status, string $message): void {
     $response = ($this->ask)(['step' => 'dispatch', 'throw' => $throw, 'developer' => '1']);
 
-    // The status of the page does not change, for an Error as for an Exception
-    expect($response['status'])->toBe(200)
+    expect($response['status'])->toBe($status)
         ->and($response['body'])->toStartWith("<pre>{$message}\n\n")
         ->and($response['body'])->toMatch('#/front\.php\(\d+\)\n\#0 #')
         ->and($response['report'])->toBeNull();
 })->with([
-    'Exception' => ['Exception', 'A private exception message'],
-    'TypeError' => ['TypeError', 'strlen(): Argument #1 ($string) must be of type string, array given'],
+    'Exception' => ['Exception', 503, 'A private exception message'],
+    'TypeError' => ['TypeError', 500, 'strlen(): Argument #1 ($string) must be of type string, array given'],
 ]);
 
 it('shows the error page when the installer fails', function (string $throw, int $status): void {
@@ -200,16 +199,27 @@ it('sends a store that is not installed to the installer, and writes an Error to
     'Error' => ['Error', 1],
 ]);
 
-it('leaves the first error to PHP when there is no configuration yet', function (string $entry, string $throw, string $message): void {
-    $response = ($this->ask)(['entry' => $entry, 'step' => 'construct', 'throw' => $throw, 'display_errors' => '0']);
+it('leaves the first error to PHP when there is no configuration yet', function (
+    string $entry,
+    string $throw,
+    int $status,
+    string $message,
+    string $displayErrors,
+): void {
+    $response = ($this->ask)(['entry' => $entry, 'step' => 'construct', 'throw' => $throw, 'display_errors' => $displayErrors]);
 
-    expect($response['status'])->toBe(500)
-        ->and($response['body'])->toBe('')
+    expect($response['status'])->toBe($status)
         ->and($response['log'])->toContain($message)
         ->and(substr_count($response['log'], 'PHP Fatal error:'))->toBe(1);
+    if ($displayErrors === '0') {
+        expect($response['body'])->toBe('');
+    }
 })->with(['run', 'init'])->with([
-    'Exception' => ['Exception', 'Uncaught RuntimeException: A private exception message in '],
-    'Error' => ['Error', 'Uncaught Error: A private error message in '],
+    'Exception' => ['Exception', 503, 'Uncaught RuntimeException: A private exception message in '],
+    'Error' => ['Error', 500, 'Uncaught Error: A private error message in '],
+])->with([
+    'display_errors on' => ['1'],
+    'display_errors off' => ['0'],
 ]);
 
 it('leaves a page without an error alone', function (string $entry): void {

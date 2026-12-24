@@ -946,6 +946,11 @@ final class Mage
 
         $isCli = PHP_SAPI === 'cli';
 
+        if (!$isCli && !headers_sent()) {
+            // Without this, the developer mode and an error that PHP displays give status 200
+            http_response_code($httpResponseCode);
+        }
+
         if (!$isCli && self::$_config === null && !self::$_isDeveloperMode) {
             // The report needs the configuration to find its folder
             throw $e;
