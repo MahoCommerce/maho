@@ -121,7 +121,7 @@ class Mage_Core_Model_File_Validator_Image
                                 imagecolorallocatealpha($img, 0, 0, 0, 127);
                             }
                             imagecolortransparent($img, $transparent);
-                            imagefill($img, 0, 0, max(0, $transparent));
+                            imagefilledrectangle($img, 0, 0, $width - 1, $height - 1, max(0, $transparent));
                             imagecopy($img, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
                             $image = $img;
                         }

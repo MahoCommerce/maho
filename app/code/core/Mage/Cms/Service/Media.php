@@ -130,9 +130,9 @@ class Mage_Cms_Service_Media
         }
         $targetPath = $directory . '/' . $targetFile;
 
-        // A second encode changes a palette image. The image validator does not check a file with the name .svg.
+        // A second encode changes a palette image.
         $info = getimagesizefromstring($bytes);
-        if ($info !== false && $info[2] === $targetType && !str_ends_with(strtolower((string) $replacePath), '.svg')) {
+        if ($info !== false && $info[2] === $targetType) {
             [$width, $height] = $info;
             $encoded = $bytes;
         } else {
