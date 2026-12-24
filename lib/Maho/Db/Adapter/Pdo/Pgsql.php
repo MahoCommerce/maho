@@ -202,7 +202,8 @@ class Pgsql extends AbstractPdoAdapter
         $config = new \Doctrine\DBAL\Configuration()
             ->setMiddlewares([new \Maho\Db\Driver\Pgsql\Middleware()]);
 
-        $this->_connection = \Doctrine\DBAL\DriverManager::getConnection($params, $config);
+        // DBAL types the port as an int, but libpq also takes a list such as "5432,5433".
+        $this->_connection = \Doctrine\DBAL\DriverManager::getConnection($params, $config); // @phpstan-ignore argument.type
         $this->_debugStat(self::DEBUG_CONNECT, '');
 
         $this->_initConnection();

@@ -131,7 +131,7 @@ trait DatabaseCliTrait
             'PGPASSFILE=%s psql -h %s -p %s -U %s -d %s',
             escapeshellarg($configFile),
             escapeshellarg($address->host),
-            escapeshellarg((string) ($address->port ?? 5432)),
+            escapeshellarg($address->port ?? '5432'),
             escapeshellarg((string) $connConfig->username),
             escapeshellarg((string) $connConfig->dbname),
         );
@@ -170,7 +170,7 @@ trait DatabaseCliTrait
     ): string {
         // The file serves one connection, so it matches any address. A colon in an IPv6 address would
         // end the host field, and libpq looks for the default socket directory under "localhost".
-        $configContent = "*:*:*:*:{$password}\n";
+        $configContent = '*:*:*:*:' . addcslashes($password, '\\:') . "\n";
         $configFile = tempnam(sys_get_temp_dir(), '.maho_pgpass_');
         chmod($configFile, 0600);
         file_put_contents($configFile, $configContent);

@@ -16,7 +16,7 @@ final readonly class HostAddress
 {
     private function __construct(
         public string $host,
-        public ?int $port,
+        public ?string $port,
         public bool $isSocket,
     ) {}
 
@@ -35,6 +35,6 @@ final readonly class HostAddress
             $port = ($matches[2] ?? '') !== '' ? $matches[2] : $port;
         }
 
-        return new self($host, $port !== '' ? (int) $port : null, $isSocket);
+        return new self($host, $port !== '' ? $port : null, $isSocket);
     }
 }

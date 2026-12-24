@@ -467,9 +467,9 @@ trait DatabaseDumpTrait
             $arguments[] = '-h';
             $arguments[] = escapeshellarg($address->host);
         }
-        if ($address->port !== null && (string) $address->port !== $defaultPort) {
+        if ($address->port !== null && $address->port !== $defaultPort) {
             $arguments[] = '-P';
-            $arguments[] = escapeshellarg((string) $address->port);
+            $arguments[] = escapeshellarg($address->port);
         }
         if ($conn['username'] !== '') {
             $arguments[] = '-u' . escapeshellarg($conn['username']);
@@ -493,9 +493,9 @@ trait DatabaseDumpTrait
             $arguments[] = '-h';
             $arguments[] = escapeshellarg($address->host);
         }
-        if ($address->port !== null && (string) $address->port !== $defaultPort) {
+        if ($address->port !== null && $address->port !== $defaultPort) {
             $arguments[] = '-p';
-            $arguments[] = escapeshellarg((string) $address->port);
+            $arguments[] = escapeshellarg($address->port);
         }
         if ($conn['username'] !== '') {
             $arguments[] = '-U';

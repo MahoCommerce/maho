@@ -16,7 +16,8 @@ use MahoCLI\Commands\DBQuery;
  * Run db:query or db:connect with a fake client on PATH, and return what the client received:
  * its arguments, then the content of its option file or password file.
  */
-function runWithFakeDatabaseClient(string $class, string $engine, string $connection): string
+function runWithFakeDatabaseClient(string $class, string $engine, string $connection, #[\SensitiveParameter]
+    string $password = 'secret'): string
 {
     $directory = sys_get_temp_dir() . '/maho_dbclient_' . uniqid();
     mkdir($directory);
@@ -44,7 +45,7 @@ function runWithFakeDatabaseClient(string $class, string $engine, string $connec
         [DBConnect::class, 'pgsql'] => 'connectPgsql',
     };
     $arguments = [new Element(
-        "<connection>{$connection}<username>maho</username><password>secret</password><dbname>shop</dbname></connection>",
+        "<connection>{$connection}<username>maho</username><password>{$password}</password><dbname>shop</dbname></connection>",
     )];
     if ($class === DBQuery::class) {
         $arguments[] = 'SELECT 1';
@@ -84,3 +85,8 @@ it('gives psql the address that the application uses, and a password for any add
     'IPv6 with a port' => ['<host>[::1]:5433</host>', '::1', '5433'],
     'socket directory' => ['<host>/run/postgresql</host><port>5433</port>', '/run/postgresql', '5433'],
 ]);
+
+it('keeps a colon and a backslash in the psql password', function (string $class): void {
+    expect(runWithFakeDatabaseClient($class, 'pgsql', '<host>db</host>', 'pa:ss\\word'))
+        ->toEndWith("*:*:*:*:pa\\:ss\\\\word\n");
+})->with([DBQuery::class, DBConnect::class]);

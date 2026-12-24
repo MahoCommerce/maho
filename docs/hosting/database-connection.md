@@ -39,6 +39,8 @@ same values as the **Host** field of the installer and the `--db_host` option of
 - <span class="version-badge">v27.1+</span> PostgreSQL accepts a port in `<host>`. Before this
   version, use `<port>`.
 - The `db:connect`, `db:query`, `db:export` and `db:import` commands read the same values.
+  <span class="version-badge">v27.1+</span> Before this version, `db:connect` and `db:query` on MySQL
+  and MariaDB accept no port and no socket.
 
 !!! warning "MySQL and MariaDB: `localhost` ignores the port"
     PHP and the MySQL client connect to `localhost` through the default socket, and ignore the
