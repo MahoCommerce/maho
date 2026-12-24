@@ -103,23 +103,36 @@ class Maho_FeedManager_Model_Feed_Fields
     }
 
     /**
-     * The codes of the dynamic rules in a field definition, at every level.
+     * The codes of the dynamic rules that the fields of a definition use, at every level.
      *
-     * @param array<int|string, mixed> $definition
+     * The builder keeps the old settings of a field whose type changed. The mapper does not read them, so they stay out.
+     *
+     * @param array<int|string, mixed> $fields
      * @return list<string>
      */
-    public static function collectRuleCodes(array $definition): array
+    public static function collectRuleCodes(array $fields): array
     {
         $codes = [];
-        if (($definition['source_type'] ?? null) === Maho_FeedManager_Model_Mapper::SOURCE_TYPE_RULE
-            && is_string($definition['source_value'] ?? null)
-            && $definition['source_value'] !== ''
-        ) {
-            $codes[] = $definition['source_value'];
-        }
-        foreach ($definition as $child) {
-            if (is_array($child)) {
-                $codes = [...$codes, ...self::collectRuleCodes($child)];
+        foreach ($fields as $config) {
+            if (!is_array($config)) {
+                continue;
+            }
+
+            $type = $config['type'] ?? 'string';
+            $children = $type === 'object' ? ($config['properties'] ?? null) : ($config['children'] ?? null);
+            if (is_array($children) && ($children !== [] || $type === 'object')) {
+                $codes = [...$codes, ...self::collectRuleCodes($children)];
+                continue;
+            }
+
+            if ($type === 'array' && is_array($config['items'] ?? null)) {
+                $config = $config['items'];
+            }
+            if (($config['source_type'] ?? null) === Maho_FeedManager_Model_Mapper::SOURCE_TYPE_RULE
+                && is_string($config['source_value'] ?? null)
+                && $config['source_value'] !== ''
+            ) {
+                $codes[] = $config['source_value'];
             }
         }
 

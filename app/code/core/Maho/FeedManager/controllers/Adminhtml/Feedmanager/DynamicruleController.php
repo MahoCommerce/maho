@@ -63,7 +63,12 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
             }
         }
 
-        $rule->addData($this->_getSession()->getDynamicRuleData(true) ?: []);
+        $refused = $this->_getSession()->getDynamicRuleData();
+        if ($refused && $refused['rule_id'] === $id) {
+            unset($refused['rule_id']);
+            $rule->addData($refused);
+            $this->_getSession()->unsetData('dynamic_rule_data');
+        }
         Mage::register('current_dynamic_rule', $rule);
 
         $rule->getConditions()->setJsFormObject('rule_conditions_fieldset');
@@ -150,12 +155,13 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
     }
 
     /**
-     * Keep the values of a refused save, so that the form shows them again.
+     * Keep the values of a refused save, so that the form of the same rule shows them again.
      */
     protected function _keepFormData(Maho_FeedManager_Model_DynamicRule $rule): void
     {
         $this->_getSession()->setDynamicRuleData(
-            array_intersect_key($rule->getData(), array_flip(['name', 'code', 'description', 'is_enabled', 'cases'])),
+            ['rule_id' => (int) $rule->getId()]
+            + array_intersect_key($rule->getData(), array_flip(['name', 'code', 'description', 'is_enabled', 'cases'])),
         );
     }
 

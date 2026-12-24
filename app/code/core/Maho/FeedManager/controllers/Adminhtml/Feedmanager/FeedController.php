@@ -429,6 +429,11 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
                 $feed->load($feedId);
             }
             $structureData = $structure ? Mage::helper('core')->jsonDecode($structure) : [];
+            // The format that the form shows, which can differ from the saved one
+            $format = $this->getRequest()->getParam('file_format');
+            if (in_array($format, ['json', 'jsonl'], true)) {
+                $feed->setFileFormat($format);
+            }
 
             // Use Mapper for value extraction
             $mapper = Mage::getModel('feedmanager/mapper', $feed);

@@ -108,6 +108,15 @@ describe('A computed value of the feed row', function () {
             ->and($mapper->resolveFieldValue($config, ['_sale_price' => ''], $product))->toBe('');
     });
 
+    it('keeps the decimals of a price in a Number field', function (string $value, float $expected) {
+        $feed = Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1)
+            ->setPriceDecimalPoint(',')->setPriceThousandsSep('.')->setPriceCurrency('EUR');
+        $config = ['type' => 'number', 'source_type' => 'attribute', 'source_value' => 'regular_price'];
+
+        expect(new Maho_FeedManager_Model_Mapper($feed)
+            ->resolveFieldValue($config, ['regular_price' => $value], Mage::getModel('catalog/product')))->toBe($expected);
+    })->with([['9.5000', 9.5], ['1234.5', 1234.5], ['7.4963', 7.5]]);
+
     it('follows the parent mode in a combined field', function () {
         $mapper = new Maho_FeedManager_Model_Mapper(Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1));
         $config = ['source_type' => 'combined', 'source_value' => '{{_availability}}', 'use_parent' => 'always'];

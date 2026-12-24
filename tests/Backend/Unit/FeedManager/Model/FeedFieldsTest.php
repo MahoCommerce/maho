@@ -222,6 +222,22 @@ describe('The dynamic rules of a feed', function () {
             'file_format' => 'jsonl',
             'json_structure' => '{"offer":{"type":"object","properties":{"stock":{"source_type":"rule","source_value":"my_rule"}}}}',
         ]],
+        'JSON array' => [[
+            'file_format' => 'json',
+            'json_structure' => '{"labels":{"type":"array","items":{"source_type":"rule","source_value":"my_rule"}}}',
+        ]],
+    ]);
+
+    it('leaves out the old settings of a field whose type changed', function (string $field) {
+        $data = ['file_format' => 'json', 'json_structure' => '{"offer":' . $field . '}'];
+
+        expect(Maho_FeedManager_Model_Feed_Fields::ruleCodes(fieldsFeed($data, 'custom')))->toBe([]);
+    })->with([
+        'object to string' => '{"type":"string","source_type":"static","source_value":"a",'
+            . '"properties":{"stock":{"source_type":"rule","source_value":"my_rule"}}}',
+        'array to string' => '{"type":"string","source_type":"static","source_value":"a",'
+            . '"items":{"source_type":"rule","source_value":"my_rule"}}',
+        'string to object' => '{"type":"object","source_type":"rule","source_value":"my_rule","properties":{}}',
     ]);
 });
 

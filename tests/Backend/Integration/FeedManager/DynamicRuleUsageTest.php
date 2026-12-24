@@ -231,6 +231,19 @@ describe('The form of a dynamic rule', function () {
         Mage::unregister('current_dynamic_rule');
     });
 
+    it('does not show the values of a refused save in the form of another rule', function () {
+        usageRuleAction('save', [
+            'id' => $this->free->getId(),
+            'name' => 'Edited name',
+            'code' => 'usage_used',
+            'is_enabled' => '1',
+        ]);
+
+        expect(showUsageRuleForm((int) $this->used->getId())->getName())->toBe('Rule usage_used')
+            ->and(showUsageRuleForm((int) $this->free->getId())->getName())->toBe('Edited name');
+        Mage::unregister('current_dynamic_rule');
+    });
+
     it('offers a new rule as enabled', function () {
         Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
         Mage::unregister('current_dynamic_rule');

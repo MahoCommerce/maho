@@ -303,7 +303,10 @@ class Maho_FeedManager_Model_Mapper
 
             $value = Maho_FeedManager_Model_Transformer::pipeline($value, $transformers, $rawData);
         } elseif ($this->_isPriceField($sourceValue) && is_numeric($value)) {
-            $value = $this->_formatPrice($value);
+            // A cast of "9,50 EUR" to a number gives 9
+            $value = ($config['type'] ?? '') === 'number'
+                ? round((float) $value, $this->_priceDecimals)
+                : $this->_formatPrice($value);
         }
 
         return $this->_applyUnitOfMeasure($value, $config);

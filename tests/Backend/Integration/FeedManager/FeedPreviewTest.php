@@ -171,6 +171,16 @@ describe('The preview of a JSONL feed', function () {
         expect($lines)->toBe(array_fill(0, 2, '{"item_id":"12","is_eligible_checkout":false,"sale_price":null}'));
     });
 
+    it('uses the format that the form shows, before the feed is saved', function (string $saved, string $selected, int $lines) {
+        $structure = '{"id":{"type":"string","source_type":"static","source_value":"1"}}';
+        $this->feeds[] = $feed = createPreviewFeed($saved, ['json_structure' => $structure]);
+
+        $preview = feedPreview('jsonPreview', ['id' => $feed->getId(), 'structure' => $structure, 'file_format' => $selected]);
+
+        expect(substr_count($preview, '{"id":"1"}'))->toBe($lines)
+            ->and(str_contains($preview, '"products"'))->toBe($selected === 'json');
+    })->with([['json', 'jsonl', 2], ['jsonl', 'json', 0]]);
+
     it('shows the default fields when the builder is empty', function () {
         $this->feeds[] = $feed = createPreviewFeed('jsonl', ['platform' => 'openai', 'json_structure' => '{}']);
 

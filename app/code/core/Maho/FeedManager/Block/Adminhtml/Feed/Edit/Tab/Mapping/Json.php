@@ -492,6 +492,7 @@ class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tab_Mapping_Json extends Maho_F
                     body: new URLSearchParams({
                         id: this.feedId,
                         structure: JSON.stringify(this.structure),
+                        file_format: document.getElementById("feed_file_format")?.value || "",
                         preview_count: previewCount,
                         form_key: FORM_KEY
                     }),
