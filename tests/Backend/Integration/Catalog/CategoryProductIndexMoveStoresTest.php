@@ -255,6 +255,44 @@ it('keeps a product that has values in the store views only, after a category mo
     'status' => ['status', MOVE_STORES_ON],
 ]);
 
+it('keeps a product that has values in the store views only, after a move to the other root category', function (string $attributeCode, int $value): void {
+    $parentId = (int) moveStoresCategory($this->rootId)->getId();
+    $categoryId = (int) moveStoresCategory($parentId)->getId();
+    $productId = moveStoresProduct([], array_fill_keys([1, 2, 3, 4, 5], [$attributeCode => $value]), [$categoryId]);
+    moveStoresDeleteDefault($productId, $attributeCode);
+    moveStoresIndexer()->reindexAll();
+
+    // The first move leaves the category without rows for store view 5
+    moveStoresMove($categoryId, $parentId);
+    moveStoresMove($parentId, $this->secondRootId);
+    $partial = moveStoresRootRows();
+    moveStoresIndexer()->reindexAll();
+
+    expect($partial["5/{$productId}"] ?? null)->toBe('0/' . MOVE_STORES_BOTH)
+        ->and($partial)->toBe(moveStoresRootRows());
+})->with([
+    'visibility' => ['visibility', MOVE_STORES_BOTH],
+    'status' => ['status', MOVE_STORES_ON],
+]);
+
+it('rebuilds the rows of the other products when a product has no visibility value at all', function (): void {
+    $categoryId = (int) moveStoresCategory($this->rootId)->getId();
+    $otherId = moveStoresProduct([], [], [$categoryId], [1]);
+    $productId = moveStoresProduct([], [], [], [1]);
+    moveStoresDeleteDefault($productId, 'visibility');
+    $resource = Mage::getSingleton('core/resource');
+    $resource->getConnection('core_write')
+        ->delete($resource->getTableName('catalog/category_product_index'), ['product_id = ?' => $productId]);
+
+    moveStoresMove($categoryId, $this->rootId);
+
+    $rows = moveStoresRootRows();
+    foreach ([1, 2, 3, 4] as $storeId) {
+        expect($rows["{$storeId}/{$otherId}"] ?? null)->toBe('0/' . MOVE_STORES_BOTH, "store view {$storeId}")
+            ->and($rows)->not->toHaveKey("{$storeId}/{$productId}");
+    }
+});
+
 it('keeps the rows of the products of a root category for the store views of another root category', function (): void {
     $parentId = (int) moveStoresCategory($this->rootId)->getId();
     $categoryId = (int) moveStoresCategory($parentId)->getId();
