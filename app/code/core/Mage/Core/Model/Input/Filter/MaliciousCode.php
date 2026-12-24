@@ -144,8 +144,8 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
         '/style=[^<]*((expression\s*?\([^<]*?\))|(behavior\s*:))[^<]*(?=\>)/Uis',
         //js attributes
         '/(ondblclick|onclick|onkeydown|onkeypress|onkeyup|onmousedown|onmousemove|onmouseout|onmouseover|onmouseup|onload|onunload|onerror|onanimationstart|onfocus|onloadstart|ontoggle)\s*=[^>]*(?=\>)/Uis',
-        //tags
-        '/<\/?(script|meta|link|frame|iframe|object).*>/Uis',
+        //tags, without script: the purifier removes a script together with its content
+        '/<\/?(meta|link|frame|iframe|object).*>/Uis',
         //scripts
         '/<\?\s*?(php|=).*>/Uis',
         //base64 usage
