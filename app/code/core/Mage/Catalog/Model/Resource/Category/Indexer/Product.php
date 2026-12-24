@@ -278,12 +278,8 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
 
         $adapter = $this->_getWriteAdapter();
 
-        // remove anchor relations
-        $where = [
-            'category_id IN(?)' => $categoryIds,
-            'is_parent=?'       => 0,
-        ];
-        $adapter->delete($this->getMainTable(), $where);
+        $adapter->delete($this->getMainTable(), ['category_id IN(?)' => $categoryIds]);
+        $this->_refreshDirectRelations($categoryIds);
 
         $stores = $this->_getStoresInfo();
         /**
@@ -298,32 +294,11 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                 continue;
             }
 
-            $select = $adapter->select()
+            $subcategoryProducts = $adapter->select()
                 ->distinct()
-                ->from(['cc' => $this->getTable('catalog/category')], [])
-                ->join(
-                    ['i' => $this->getMainTable()],
-                    'i.category_id = cc.entity_id AND i.store_id = ' . $storeId,
-                    [],
-                )
-                ->joinLeft(
-                    ['ie' => $this->getMainTable()],
-                    'ie.category_id = ' . $rootId
-                        . ' AND ie.product_id=i.product_id AND ie.store_id = ' . $storeId,
-                    [],
-                )
-                ->where('cc.path LIKE ?', $rootPath . '/%')
-                ->where('ie.category_id IS NULL')
-                ->columns([
-                    'category_id'   => new Maho\Db\Expr((string) $rootId),
-                    'product_id'    => 'i.product_id',
-                    'position'      => new Maho\Db\Expr('0'),
-                    'is_parent'     => new Maho\Db\Expr('0'),
-                    'store_id'      => new Maho\Db\Expr((string) $storeId),
-                    'visibility'    => 'i.visibility',
-                ]);
-            $query = $select->insertFromSelect($this->getMainTable());
-            $adapter->query($query);
+                ->from(['cc' => $this->_categoryTable], [])
+                ->join(['cp' => $this->_categoryProductTable], 'cp.category_id = cc.entity_id', ['product_id'])
+                ->where('cc.path LIKE ?', $rootPath . '/%');
 
             $visibilityInfo = $this->_getVisibilityAttributeInfo();
             $statusInfo     = $this->_getStatusAttributeInfo();
@@ -358,6 +333,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                         . ' AND ss.store_id = ' . $storeId,
                     [],
                 )
+                ->joinLeft(['sp' => $subcategoryProducts], 'sp.product_id = pw.product_id', [])
                 ->where('i.product_id IS NULL')
                 ->where('pw.website_id=?', $websiteId)
                 ->where(
@@ -368,7 +344,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                     'category_id'   => new Maho\Db\Expr((string) $rootId),
                     'product_id'    => 'pw.product_id',
                     'position'      => new Maho\Db\Expr('0'),
-                    'is_parent'     => new Maho\Db\Expr('1'),
+                    'is_parent'     => $adapter->getCheckSql('sp.product_id IS NULL', '1', '0'),
                     'store_id'      => new Maho\Db\Expr((string) $storeId),
                     'visibility'    => $adapter->getCheckSql('sv.value_id IS NOT NULL', 'sv.value', 'dv.value'),
                 ]);

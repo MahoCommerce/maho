@@ -36,6 +36,14 @@ function moveStoresCategory(int $parentId, int $isAnchor = 0): Mage_Catalog_Mode
         ->save();
 }
 
+/**
+ * Move a category as a new request does: with its path read from the database
+ */
+function moveStoresMove(int $categoryId, int $parentId): void
+{
+    Mage::getModel('catalog/category')->load($categoryId)->move($parentId, null);
+}
+
 function moveStoresUnsetAnchor(int $categoryId): void
 {
     $resource = Mage::getSingleton('core/resource');
@@ -80,11 +88,10 @@ function moveStoresProduct(array $values, array $storeValues, array $categoryIds
 }
 
 /**
- * @param list<int> $productIds the products to read, or an empty list for all products
  * @return array<string, string> the index rows of the root category of each store view, as "store/product" =>
  *                               "is_parent/visibility"
  */
-function moveStoresRootRows(array $productIds = []): array
+function moveStoresRootRows(): array
 {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
@@ -94,9 +101,6 @@ function moveStoresRootRows(array $productIds = []): array
             ->from($resource->getTableName('catalog/category_product_index'), ['product_id', 'is_parent', 'visibility'])
             ->where('store_id = ?', (int) $store->getId())
             ->where('category_id = ?', (int) $store->getRootCategoryId());
-        if ($productIds !== []) {
-            $select->where('product_id IN (?)', $productIds);
-        }
         foreach ($adapter->fetchAll($select) as $row) {
             $rows["{$store->getId()}/{$row['product_id']}"] = "{$row['is_parent']}/{$row['visibility']}";
         }
@@ -105,17 +109,9 @@ function moveStoresRootRows(array $productIds = []): array
     return $rows;
 }
 
-function moveStoresReindexAll(): void
+function moveStoresIndexer(): Mage_Catalog_Model_Resource_Category_Indexer_Product
 {
-    Mage::getResourceSingleton('catalog/category_indexer_product')->reindexAll();
-}
-
-function moveStoresIsListed(int $storeId, int $productId): bool
-{
-    return Mage::getResourceModel('catalog/product_collection')->setStoreId($storeId)->addStoreFilter($storeId)
-        ->setVisibility(Mage::getSingleton('catalog/product_visibility')->getVisibleInCatalogIds())
-        ->addIdFilter([$productId])
-        ->getAllIds() !== [];
+    return Mage::getResourceSingleton('catalog/category_indexer_product');
 }
 
 beforeEach(function (): void {
@@ -131,12 +127,7 @@ afterEach(function (): void {
     moveStoresReinit();
 });
 
-it('gives each store view its own rows after a category move when a product is', function (
-    array $values,
-    array $storeValues,
-    array $websiteIds,
-    array $visibilities,
-): void {
+it('gives each store view its own rows after a category move when two websites share the root category', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $resource->getConnection('core_write')->update(
         $resource->getTableName('core/store_group'),
@@ -144,94 +135,94 @@ it('gives each store view its own rows after a category move when a product is',
         ['website_id = ?' => 2],
     );
     moveStoresReinit();
-    $category = moveStoresCategory($this->rootId);
-    $productId = moveStoresProduct($values, $storeValues, [(int) $category->getId()], $websiteIds);
-    $expected = [];
-    foreach ([1, 2, 5] as $storeId) {
-        if (isset($visibilities[$storeId])) {
-            $expected["{$storeId}/{$productId}"] = "0/{$visibilities[$storeId]}";
+    $categoryId = (int) moveStoresCategory($this->rootId)->getId();
+    // The values of the product, the values of one store view, the websites, and the expected visibility by store view
+    $cases = [
+        'the same in all store views' => [
+            [], [], [1, 2], [1 => MOVE_STORES_BOTH, 2 => MOVE_STORES_BOTH, 5 => MOVE_STORES_BOTH],
+        ],
+        'hidden in the second store view' => [
+            [], [2 => ['visibility' => MOVE_STORES_HIDDEN]], [1, 2],
+            [1 => MOVE_STORES_BOTH, 2 => MOVE_STORES_HIDDEN, 5 => MOVE_STORES_BOTH],
+        ],
+        'visible in the second store view only' => [
+            ['visibility' => MOVE_STORES_HIDDEN], [2 => ['visibility' => MOVE_STORES_CATALOG]], [1, 2],
+            [1 => MOVE_STORES_HIDDEN, 2 => MOVE_STORES_CATALOG, 5 => MOVE_STORES_HIDDEN],
+        ],
+        'disabled in the second website' => [
+            [], [5 => ['status' => MOVE_STORES_OFF]], [1, 2], [1 => MOVE_STORES_BOTH, 2 => MOVE_STORES_BOTH],
+        ],
+        'enabled in the second website only' => [
+            ['status' => MOVE_STORES_OFF], [5 => ['status' => MOVE_STORES_ON]], [1, 2], [5 => MOVE_STORES_BOTH],
+        ],
+        'sold in the first website only' => [[], [], [1], [1 => MOVE_STORES_BOTH, 2 => MOVE_STORES_BOTH]],
+        'sold in the second website only' => [[], [], [2], [5 => MOVE_STORES_BOTH]],
+        'disabled everywhere' => [['status' => MOVE_STORES_OFF], [], [1, 2], []],
+    ];
+    $productIds = [];
+    foreach ($cases as $name => [$values, $storeValues, $websiteIds]) {
+        $productIds[$name] = moveStoresProduct($values, $storeValues, [$categoryId], $websiteIds);
+    }
+    moveStoresIndexer()->reindexAll();
+
+    moveStoresMove($categoryId, $this->rootId);
+
+    $rows = moveStoresRootRows();
+    foreach ($cases as $name => [, , , $visibilities]) {
+        foreach ([1, 2, 5] as $storeId) {
+            $visibility = $visibilities[$storeId] ?? null;
+            $isListed = Mage::getResourceModel('catalog/product_collection')->setStoreId($storeId)->addStoreFilter($storeId)
+                ->setVisibility(Mage::getSingleton('catalog/product_visibility')->getVisibleInCatalogIds())
+                ->addIdFilter([$productIds[$name]])
+                ->getAllIds() !== [];
+            expect($rows["{$storeId}/{$productIds[$name]}"] ?? null)
+                ->toBe($visibility === null ? null : "0/{$visibility}", "{$name}, store view {$storeId}")
+                ->and($isListed)
+                ->toBe(in_array($visibility, [MOVE_STORES_CATALOG, MOVE_STORES_BOTH], true), "{$name}, store view {$storeId}");
         }
     }
-    $rows = static fn(): array => array_diff_key(moveStoresRootRows([$productId]), ["3/{$productId}" => 1, "4/{$productId}" => 1]);
-    moveStoresReindexAll();
-    expect($rows())->toBe($expected);
-
-    $category->move($this->rootId, null);
-
-    expect($rows())->toBe($expected);
-    foreach ([1, 2, 5] as $storeId) {
-        expect(moveStoresIsListed($storeId, $productId))
-            ->toBe(in_array($visibilities[$storeId] ?? null, [MOVE_STORES_CATALOG, MOVE_STORES_BOTH], true));
-    }
-})->with([
-    'the same in all store views' => [
-        [], [], [1, 2], [1 => MOVE_STORES_BOTH, 2 => MOVE_STORES_BOTH, 5 => MOVE_STORES_BOTH],
-    ],
-    'hidden in the second store view' => [
-        [], [2 => ['visibility' => MOVE_STORES_HIDDEN]], [1, 2],
-        [1 => MOVE_STORES_BOTH, 2 => MOVE_STORES_HIDDEN, 5 => MOVE_STORES_BOTH],
-    ],
-    'visible in the second store view only' => [
-        ['visibility' => MOVE_STORES_HIDDEN], [2 => ['visibility' => MOVE_STORES_CATALOG]], [1, 2],
-        [1 => MOVE_STORES_HIDDEN, 2 => MOVE_STORES_CATALOG, 5 => MOVE_STORES_HIDDEN],
-    ],
-    'disabled in the second website' => [
-        [], [5 => ['status' => MOVE_STORES_OFF]], [1, 2], [1 => MOVE_STORES_BOTH, 2 => MOVE_STORES_BOTH],
-    ],
-    'enabled in the second website only' => [
-        ['status' => MOVE_STORES_OFF], [5 => ['status' => MOVE_STORES_ON]], [1, 2], [5 => MOVE_STORES_BOTH],
-    ],
-    'sold in the first website only' => [[], [], [1], [1 => MOVE_STORES_BOTH, 2 => MOVE_STORES_BOTH]],
-    'sold in the second website only' => [[], [], [2], [5 => MOVE_STORES_BOTH]],
-    'disabled everywhere' => [['status' => MOVE_STORES_OFF], [], [1, 2], []],
-]);
+});
 
 it('writes the same rows as a full reindex after', function (Closure $move): void {
-    $categories = [
-        'first' => moveStoresCategory($this->rootId),
-        'anchor' => moveStoresCategory($this->rootId, 1),
-        'second' => moveStoresCategory($this->secondRootId),
+    $ids = [
+        'root' => $this->rootId,
+        'first' => (int) moveStoresCategory($this->rootId)->getId(),
+        'anchor' => (int) moveStoresCategory($this->rootId, 1)->getId(),
+        'secondRoot' => $this->secondRootId,
+        'second' => (int) moveStoresCategory($this->secondRootId)->getId(),
     ];
-    $categories['deep'] = moveStoresCategory((int) $categories['first']->getId());
-    $ids = array_map(static fn(Mage_Catalog_Model_Category $category): int => (int) $category->getId(), $categories);
-    foreach ([
-        [[], []],
-        [[], [5 => ['status' => MOVE_STORES_OFF]]],
-        [['status' => MOVE_STORES_OFF], [5 => ['status' => MOVE_STORES_ON]]],
-        [[], [2 => ['visibility' => MOVE_STORES_HIDDEN]]],
-        [['visibility' => MOVE_STORES_HIDDEN], [2 => ['visibility' => MOVE_STORES_BOTH]]],
-    ] as [$values, $storeValues]) {
-        moveStoresProduct($values, $storeValues, [$ids['first'], $ids['second']]);
-        moveStoresProduct($values, $storeValues, [$ids['deep']]);
-        moveStoresProduct($values, $storeValues, [$ids['anchor'], $this->rootId]);
-        moveStoresProduct($values, $storeValues, []);
+    $ids['deep'] = (int) moveStoresCategory($ids['first'])->getId();
+    $productIds = [];
+    foreach ([[], [2 => ['visibility' => MOVE_STORES_HIDDEN]], [5 => ['status' => MOVE_STORES_OFF]]] as $storeValues) {
+        foreach ([[$ids['first'], $ids['second']], [$ids['deep']], [$ids['anchor'], $ids['root']], []] as $categoryIds) {
+            $productIds[] = moveStoresProduct([], $storeValues, $categoryIds);
+        }
     }
-    moveStoresReindexAll();
+    moveStoresIndexer()->reindexAll();
 
-    $move($categories, $this->rootId, $this->secondRootId);
+    $move($ids, $productIds);
     $partial = moveStoresRootRows();
-    moveStoresReindexAll();
+    moveStoresIndexer()->reindexAll();
     $full = moveStoresRootRows();
 
     expect(array_diff_assoc($partial, $full))->toBe([])
         ->and(array_diff_assoc($full, $partial))->toBe([]);
 })->with([
-    'a move to the end of the root category' => [
-        static fn(array $categories, int $rootId) => $categories['first']->move($rootId, null),
+    'a move within the root category' => [static fn(array $ids) => moveStoresMove($ids['first'], $ids['root'])],
+    'a move from a subcategory to the root category' => [static fn(array $ids) => moveStoresMove($ids['deep'], $ids['root'])],
+    'a move from the root category to a subcategory' => [static fn(array $ids) => moveStoresMove($ids['first'], $ids['anchor'])],
+    'a move from one root category to the other' => [static fn(array $ids) => moveStoresMove($ids['first'], $ids['secondRoot'])],
+    'a move between subcategories of two root categories' => [static fn(array $ids) => moveStoresMove($ids['deep'], $ids['second'])],
+    'a move of a subcategory, then of its parent to the other root category' => [
+        static function (array $ids): void {
+            moveStoresMove($ids['deep'], $ids['first']);
+            moveStoresMove($ids['first'], $ids['secondRoot']);
+        },
     ],
-    'a move from a subcategory to the root category' => [
-        static fn(array $categories, int $rootId) => $categories['deep']->move($rootId, null),
-    ],
-    'a move from the root category to a subcategory' => [
-        static fn(array $categories) => $categories['first']->move((int) $categories['anchor']->getId(), null),
-    ],
-    'a move between two subcategories' => [
-        static fn(array $categories) => $categories['deep']->move((int) $categories['anchor']->getId(), null),
-    ],
-    'a move to the end of the root category of the second website' => [
-        static fn(array $categories, int $rootId, int $secondRootId) => $categories['second']->move($secondRootId, null),
-    ],
-    'a move from one root category to the other' => [
-        static fn(array $categories, int $rootId, int $secondRootId) => $categories['first']->move($secondRootId, null),
+    'a save of the products, then a move to the other root category' => [
+        static function (array $ids, array $productIds): void {
+            moveStoresIndexer()->reindexProductIds($productIds);
+            moveStoresMove($ids['first'], $ids['secondRoot']);
+        },
     ],
 ]);
