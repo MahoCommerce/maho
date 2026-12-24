@@ -19,8 +19,8 @@ describe('Order Items Condition Integration Tests', function () {
             $segment = createOrderItemsTestSegment('Bought T-Shirt', [
                 'type' => 'customersegmentation/segment_condition_order_items',
                 'attribute' => 'product_name',
-                'operator' => 'like',
-                'value' => '%T-Shirt%',
+                'operator' => '{}',
+                'value' => 'T-Shirt',
             ]);
 
             $matchedCustomers = $segment->getMatchingCustomerIds();
@@ -216,8 +216,8 @@ describe('Order Items Condition Integration Tests', function () {
                     [
                         'type' => 'customersegmentation/segment_condition_order_items',
                         'attribute' => 'product_name',
-                        'operator' => 'like',
-                        'value' => '%T-Shirt%',
+                        'operator' => '{}',
+                        'value' => 'T-Shirt',
                     ],
                     [
                         'type' => 'customersegmentation/segment_condition_order_items',
@@ -241,7 +241,7 @@ describe('Order Items Condition Integration Tests', function () {
                 foreach ($orders as $order) {
                     $orderItems = $order->getAllItems();
                     foreach ($orderItems as $item) {
-                        if (strpos($item->getName(), 'T-Shirt') !== false && (float) $item->getQtyOrdered() >= 3) {
+                        if (str_contains($item->getName(), 'T-Shirt') && (float) $item->getQtyOrdered() >= 3) {
                             $hasHighQtyTShirt = true;
                             break 2;
                         }
@@ -346,7 +346,7 @@ function createOrderItemsTestData(): void
     // Also clean up any stray customers that might interfere
     for ($i = 1; $i <= 10; $i++) {
         $testCustomer = Mage::getModel('customer/customer')->load($i);
-        if ($testCustomer->getId() && strpos($testCustomer->getEmail() ?? '', 'orderitemstest') !== false) {
+        if ($testCustomer->getId() && str_contains($testCustomer->getEmail() ?? '', 'orderitemstest')) {
             $testCustomer->delete();
         }
     }
