@@ -53,3 +53,37 @@ describe('Feed stock status of a composite product with all children sold out', 
             ->toBe('0');
     });
 });
+
+describe('The stock field of a platform preset', function () {
+    // The XML and JSON builders write this value without the transform of the platform
+    it('gives the value that the platform accepts', function (string $platform, string $field, string $inStock, string $outOfStock) {
+        $config = Maho_FeedManager_Model_Platform::getAdapter($platform)->getDefaultMappings()[$field];
+        $mapper = new Maho_FeedManager_Model_Mapper(Mage::getModel('feedmanager/feed')->setPlatform($platform)->setStoreId(1));
+        $product = Mage::getModel('catalog/product');
+
+        expect($mapper->resolveFieldValue($config, ['is_in_stock' => 1], $product))->toBe($inStock)
+            ->and($mapper->resolveFieldValue($config, ['is_in_stock' => 0], $product))->toBe($outOfStock);
+    })->with([
+        'google' => ['google', 'availability', 'in_stock', 'out_of_stock'],
+        'google_local_inventory' => ['google_local_inventory', 'availability', 'in_stock', 'out_of_stock'],
+        'openai' => ['openai', 'availability', 'in_stock', 'out_of_stock'],
+        'facebook' => ['facebook', 'availability', 'in stock', 'out of stock'],
+        'bing' => ['bing', 'availability', 'in stock', 'out of stock'],
+        'pinterest' => ['pinterest', 'availability', 'in stock', 'out of stock'],
+        'trovaprezzi' => ['trovaprezzi', 'Stock', 'Y', 'N'],
+    ]);
+
+    it('has the same value after the transform of the platform', function (string $platform, string $field) {
+        $adapter = Maho_FeedManager_Model_Platform::getAdapter($platform);
+        $config = $adapter->getDefaultMappings()[$field];
+        $mapper = new Maho_FeedManager_Model_Mapper(Mage::getModel('feedmanager/feed')->setPlatform($platform)->setStoreId(1));
+
+        foreach ([1, 0] as $isInStock) {
+            $value = $mapper->resolveFieldValue($config, ['is_in_stock' => $isInStock], Mage::getModel('catalog/product'));
+            expect($adapter->transformProductData([$field => $value])[$field])->toBe($value);
+        }
+    })->with([
+        ['google', 'availability'], ['google_local_inventory', 'availability'], ['openai', 'availability'],
+        ['facebook', 'availability'], ['bing', 'availability'], ['pinterest', 'availability'], ['trovaprezzi', 'Stock'],
+    ]);
+});

@@ -50,7 +50,7 @@ it('adds only the selected parent items of an order to the cart, by item id', fu
             ->toMatch('/ORDER BY\W+(main_table\W+)?item_id\W+ASC/i');
     } finally {
         Mage::getSingleton('checkout/session')->getQuote()->delete();
-        // Session data stays in $_SESSION, so the next test would see this customer
+        // The next test of this process must not get the fake customer id
         Mage::getSingleton('customer/session')->unsetData('customer_id');
     }
 });

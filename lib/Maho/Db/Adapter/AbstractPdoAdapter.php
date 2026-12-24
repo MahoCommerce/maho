@@ -61,14 +61,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     public const int LENGTH_FOREIGN_NAME   = 64;
 
     /**
-     * Address type constants for host parsing
-     */
-    public const string ADDRESS_TYPE_HOSTNAME     = 'hostname';
-    public const string ADDRESS_TYPE_UNIX_SOCKET  = 'unix_socket';
-    public const string ADDRESS_TYPE_IPV4_ADDRESS = 'ipv4';
-    public const string ADDRESS_TYPE_IPV6_ADDRESS = 'ipv6';
-
-    /**
      * Doctrine DBAL Connection
      */
     protected ?Connection $_connection = null;
