@@ -236,7 +236,7 @@ A **preview** that is never persisted has no save step to hook into. Resolve the
     |-------|------------|
     | `<script>`, `<iframe>` (Vimeo and other embeds, maps), `<object>`, `<embed>` | removed with contents |
     | `<form>`, `<input>`, `<select>`, `<textarea>` | removed with contents |
-    | `data:` URIs in a media `src` | dropped |
+    | `data:` URIs in a URL attribute (`href`, `src`, `srcset`, `poster`, ...) | dropped. `data:` in text and in a `style` attribute stays |
     | event handler attributes (`onclick`, `onerror`, ...) | dropped |
 
     YouTube embeds have the widget above as a replacement. To put a form on a page, use a block or a widget rather than markup in a content field: a form in stored content posts wherever its `action` says, under the merchant's own domain and certificate.

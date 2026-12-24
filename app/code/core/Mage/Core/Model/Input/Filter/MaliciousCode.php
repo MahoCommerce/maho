@@ -143,8 +143,6 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
         '/<\?\s*?(php|=).*>/Uis',
         //base64 usage
         '/src\s*=[^<]*base64[^<]*(?=\>)/Uis',
-        //data attribute
-        '/(data(\\\\x3a|:|%3A)(.+?(?=")|.+?(?=\')))/is',
     ];
 
     /**
