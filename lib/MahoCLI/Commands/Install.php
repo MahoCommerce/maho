@@ -15,6 +15,7 @@ use Locale;
 use Mage;
 use Mage_Install_Model_Installer_Console;
 use Maho\Db\Adapter\Pdo\Mysql;
+use Maho\Db\HostAddress;
 use Maho\Import\SampleData\Installer as SampleDataInstaller;
 use Maho\Import\SampleData\Package;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -231,10 +232,13 @@ class Install extends BaseMahoCommand
         } elseif ($dbHost && $dbName && $dbUser !== null) {
             try {
                 $isPostgres = ($dbEngine === 'pgsql');
+                $address = HostAddress::parse($dbHost);
+                $server = 'host=' . $address->host . ($address->port !== null ? ";port={$address->port}" : '');
                 if ($isPostgres) {
-                    $dsn = "pgsql:host={$dbHost};dbname={$dbName}";
+                    $dsn = "pgsql:{$server};dbname={$dbName}";
                 } else {
-                    $dsn = "mysql:host={$dbHost};dbname={$dbName};charset=" . Mysql::DEFAULT_CHARSET;
+                    $server = $address->isSocket ? "unix_socket={$address->host}" : $server;
+                    $dsn = "mysql:{$server};dbname={$dbName};charset=" . Mysql::DEFAULT_CHARSET;
                 }
                 $pdo = new \PDO($dsn, $dbUser, $dbPass);
                 $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
