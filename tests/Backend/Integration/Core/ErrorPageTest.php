@@ -188,6 +188,18 @@ it('keeps the first error when an observer fails', function (string $installed, 
     'an observer that takes an Exception only, after a TypeError' => ['TypeError', 'takeException', 'must be of type Exception, TypeError given'],
 ]);
 
+it('sends a store that is not installed to the installer, and writes an Error to the PHP log', function (string $throw, int $lines): void {
+    $response = ($this->ask)(['step' => 'dispatch', 'throw' => $throw, 'installed' => '0', 'display_errors' => '0']);
+
+    expect($response['status'])->toBe(302)
+        ->and($response['report'])->toBeNull()
+        ->and(substr_count($response['log'], 'PHP Fatal error:  Uncaught Error: A private error message in '))->toBe($lines)
+        ->and(substr_count($response['log'], 'PHP Fatal error:'))->toBe($lines);
+})->with([
+    'Exception' => ['Exception', 0],
+    'Error' => ['Error', 1],
+]);
+
 it('leaves the first error to PHP when there is no configuration yet', function (string $entry, string $throw, string $message): void {
     $response = ($this->ask)(['entry' => $entry, 'step' => 'construct', 'throw' => $throw, 'display_errors' => '0']);
 
@@ -218,8 +230,26 @@ it('writes the message, the file and the line to STDERR on the command line', fu
     expect($process->getExitCode())->toBe(1)
         ->and($process->getOutput())->toBe('')
         ->and($process->getErrorOutput())->toStartWith("{$message}\n\n")
+        ->and(substr_count($process->getErrorOutput(), $message))->toBe(1)
         ->and($process->getErrorOutput())->toMatch('#/front\.php\(\d+\)\n\#0 #');
 })->with(['run', 'init'])->with([
     'Exception' => ['Exception', 'A private exception message'],
     'TypeError' => ['TypeError', 'strlen(): Argument #1 ($string) must be of type string, array given'],
+]);
+
+it('writes an Error of the command line to the PHP log', function (string $step, string $throw, int $lines): void {
+    [, , $logFile] = $GLOBALS['errorPageServer'];
+    file_put_contents($logFile, '');
+    $process = new Process(
+        [PHP_BINARY, '-d', "error_log={$logFile}", ERROR_PAGE_FRONT, http_build_query(['step' => $step, 'throw' => $throw])],
+        dirname(__DIR__, 4),
+    );
+    $process->run();
+
+    expect($process->getExitCode())->toBe(1)
+        ->and($process->getErrorOutput())->toStartWith('A private ')
+        ->and(substr_count((string) file_get_contents($logFile), 'PHP Fatal error:  Uncaught Error: A private error message in '))->toBe($lines);
+})->with(['construct', 'config', 'dispatch'])->with([
+    'Exception' => ['Exception', 0],
+    'Error' => ['Error', 1],
 ]);

@@ -692,7 +692,11 @@ final class Mage
                 // Redirecting a request that already targets the installer would loop.
                 $path = self::$_app?->getRequest()->getOriginalPathInfo() ?? '';
                 if (!headers_sent() && !str_starts_with($path . '/', '/install/')) {
-                    header('Location:' . self::getUrl('install'));
+                    $installUrl = self::getUrl('install');
+                    if ($e instanceof Error) {
+                        self::_logUncaught($e);
+                    }
+                    header('Location:' . $installUrl);
                 } else {
                     self::printException($e);
                 }
@@ -940,7 +944,19 @@ final class Mage
         $httpResponseCode ??= $e instanceof Error ? 500 : 503;
         $trace = "{$e->getFile()}({$e->getLine()})\n{$e->getTraceAsString()}";
 
-        if (PHP_SAPI === 'cli') {
+        $isCli = PHP_SAPI === 'cli';
+
+        if (!$isCli && self::$_config === null && !self::$_isDeveloperMode) {
+            // The report needs the configuration to find its folder
+            throw $e;
+        }
+
+        // On the command line, the PHP log is STDERR when error_log is not set, and STDERR gets the message below
+        if ($e instanceof Error && (!$isCli || (string) ini_get('error_log') !== '')) {
+            self::_logUncaught($e);
+        }
+
+        if ($isCli) {
             // STDOUT may be an active output buffer whose content exit() would silently
             // discard (e.g. under Pest/PHPUnit), so report on STDERR and exit non-zero.
             $message = (empty($extra) ? '' : $extra . "\n\n")
@@ -948,15 +964,6 @@ final class Mage
                 . $trace . "\n";
             file_put_contents('php://stderr', $message);
             exit(1);
-        }
-
-        if (self::$_config === null && !self::$_isDeveloperMode) {
-            // The report needs the configuration to find its folder
-            throw $e;
-        }
-
-        if ($e instanceof Error) {
-            self::_logUncaught($e);
         }
 
         if (self::$_isDeveloperMode) {
