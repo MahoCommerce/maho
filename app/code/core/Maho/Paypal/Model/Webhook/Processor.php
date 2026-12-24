@@ -33,7 +33,7 @@ class Maho_Paypal_Model_Webhook_Processor
     /**
      * Seconds after which an event that is still in progress has lost its process, for example in a PHP fatal error.
      */
-    protected const int PROCESSING_TIMEOUT = 600;
+    protected const int PROCESSING_TIMEOUT = 3600;
 
     /**
      * @param WebhookEvent $payload
@@ -54,26 +54,22 @@ class Maho_Paypal_Model_Webhook_Processor
             return;
         }
 
+        /** @var Maho_Paypal_Model_Resource_Webhook_Event $resource */
+        $resource = Mage::getResourceSingleton('paypal/webhook_event');
         try {
             $handlerClass = self::HANDLER_MAP[$eventType] ?? null;
             if (!$handlerClass) {
                 Mage::log("No handler for webhook event type: {$eventType}", Mage::LOG_INFO, 'paypal.log');
-                $event->setStatus('skipped')->save();
+                $resource->finish($event, 'skipped');
                 return;
             }
 
             $handler = Mage::getModel($handlerClass);
             $handler->handle($payload);
 
-            $event->setStatus('processed');
-            $event->setPayload(null);
-            $event->setProcessedAt(Mage::app()->getLocale()->formatDateForDb('now'));
-            $event->save();
+            $resource->finish($event, 'processed', ['payload' => null]);
         } catch (\Throwable $e) {
-            $event->setStatus('error');
-            $event->setErrorMessage($e->getMessage());
-            $event->setProcessedAt(Mage::app()->getLocale()->formatDateForDb('now'));
-            $event->save();
+            $resource->finish($event, 'error', ['error_message' => $e->getMessage()]);
             throw $e;
         }
     }
@@ -131,7 +127,8 @@ class Maho_Paypal_Model_Webhook_Processor
         $isRetry = $resource->startRetry($eventId, self::PROCESSING_TIMEOUT);
 
         /** @var Maho_Paypal_Model_Webhook_Event $event */
-        $event = Mage::getModel('paypal/webhook_event')->load($eventId, 'paypal_event_id');
+        $event = Mage::getModel('paypal/webhook_event');
+        $resource->loadCurrent($event, $eventId);
         if ($isRetry) {
             return $event;
         }

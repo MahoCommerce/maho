@@ -36,16 +36,19 @@ class Maho_Paypal_Model_Webhook_Handler_CaptureCompleted extends Maho_Paypal_Mod
         $payment->setAdditionalInformation('paypal_capture_id', $captureId);
         $payment->setTransactionId($captureId);
         $payment->setIsTransactionClosed(true);
-        $payment->registerCaptureNotification($amount);
 
-        $invoice = $payment->getCreatedInvoice();
-
-        $transactionSave = Mage::getModel('core/resource_transaction')
-            ->addObject($order);
-        if ($invoice) {
-            $transactionSave->addObject($invoice);
+        // An observer of the paid invoice can already save data, such as a new gift card
+        $resource = $order->getResource();
+        $resource->beginTransaction();
+        try {
+            $payment->registerCaptureNotification($amount);
+            $order->save();
+            $payment->getCreatedInvoice()?->save();
+            $resource->commit();
+        } catch (Throwable $e) {
+            $resource->rollBack();
+            throw $e;
         }
-        $transactionSave->save();
 
         $this->_log("CaptureCompleted: processed for order {$order->getIncrementId()}");
     }

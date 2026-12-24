@@ -62,13 +62,16 @@ class Maho_Paypal_Model_Webhook_Handler_OrderApproved extends Maho_Paypal_Model_
 
             // Prepare and validate the quote BEFORE capturing, so an unplaceable
             // quote (e.g. missing shipping method) fails before money moves.
-            $paypalOrder = $client->getOrder($paypalOrderId);
-            $helper->prepareQuoteForPaypalOrder($quote, $paypalOrder, $methodCode);
+            $paypalResult = $client->getOrder($paypalOrderId);
+            $helper->prepareQuoteForPaypalOrder($quote, $paypalResult, $methodCode);
 
             try {
-                $paypalResult = $intent === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE
-                    ? $client->captureOrder($paypalOrderId)
-                    : $client->authorizeOrder($paypalOrderId);
+                // The buyer has already paid when an earlier delivery failed after the payment
+                if (($paypalResult['status'] ?? '') !== 'COMPLETED') {
+                    $paypalResult = $intent === Maho_Paypal_Model_Config::PAYMENT_ACTION_CAPTURE
+                        ? $client->captureOrder($paypalOrderId)
+                        : $client->authorizeOrder($paypalOrderId);
+                }
             } catch (Maho_Paypal_Model_Api_Exception $e) {
                 if (!$e->isInstrumentDeclined()) {
                     throw $e;
