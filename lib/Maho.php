@@ -310,7 +310,9 @@ final class Maho
             503 => 'Service Unavailable',
             default => '',
         };
-        header("HTTP/1.1 {$httpResponseCode} {$description}", true, $httpResponseCode);
+        if (!headers_sent()) {
+            header("HTTP/1.1 {$httpResponseCode} {$description}", true, $httpResponseCode);
+        }
         echo "<html><body><h1>There has been an error processing your request</h1>{$reportIdMessage}</body></html>";
     }
 
