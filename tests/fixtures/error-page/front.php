@@ -45,6 +45,8 @@ final class ErrorPageFixture
         } elseif (self::param('output') === 'sent') {
             echo 'START OF THE PAGE';
             flush();
+            // PHP must show its warnings on the page, where the test sees them
+            set_error_handler(null);
         }
         match (self::param('throw')) {
             'Exception' => throw new RuntimeException('A private exception message'),
