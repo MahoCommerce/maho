@@ -47,6 +47,12 @@ class tiptapWysiwygSetup {
         }
     }
 
+    /** Null when the editor uses variable_window_url. Each call reads the fields again. */
+    getVariableGroups() {
+        const fields = this.config.variable_groups_fields;
+        return fields?.length ? Variables.readFields(fields) : null;
+    }
+
     bindEventListeners() {
         this.syncHandler = () => {
             if (this.isTiptapActive()) {
@@ -628,6 +634,7 @@ class tiptapWysiwygSetup {
                     variableUrl: setRouteParams(this.config.variable_window_url, {
                         variable_target_id: this.id,
                     }),
+                    getVariables: () => this.getVariableGroups(),
                 }),
                 TiptapModules.MahoWidgetInline.configure({
                     widgetUrl: setRouteParams(this.config.widget_window_url, {
@@ -636,6 +643,7 @@ class tiptapWysiwygSetup {
                     variableUrl: setRouteParams(this.config.variable_window_url, {
                         variable_target_id: this.id,
                     }),
+                    getVariables: () => this.getVariableGroups(),
                 }),
                 TiptapModules.MahoSvgBlock.configure({
                     allowlist: this.config.svg_allowlist ?? {},
