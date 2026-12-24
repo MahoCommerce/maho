@@ -957,22 +957,26 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
                     Mage::helper('catalog')->__('The file claims to be an image but does not contain valid image data.'),
                 );
             }
-            // Encode the image again to remove embedded malicious payloads (polyglot defense)
-            try {
-                // One frame only: the frames of a small GIF can use all the memory of the request
-                $encoded = (string) Maho::getImageManager(['decodeAnimation' => false])
-                    ->decodeBinary($decodedData)
-                    ->encodeUsingFileExtension(in_array($fileExtension, ['png', 'gif', 'webp'], true) ? $fileExtension : 'jpg', quality: 90);
-            } catch (\Intervention\Image\Exceptions\ImageException) {
-                $encoded = '';
-            }
-            if ($encoded !== '') {
-                $decodedData = $encoded;
-            } elseif (!in_array($imageInfo[2], [IMAGETYPE_TIFF_II, IMAGETYPE_TIFF_MM], true)) {
-                // The image driver cannot decode a TIFF, so that file stays as it is
-                Mage::throwException(
-                    Mage::helper('catalog')->__('The file claims to be an image but does not contain valid image data.'),
-                );
+            // The vips driver reads a TIFF and writes a JPEG, so a TIFF file is not encoded again
+            $isTiff = in_array($imageInfo[2], [IMAGETYPE_TIFF_II, IMAGETYPE_TIFF_MM], true);
+            if (!$isTiff || !in_array($fileExtension, ['tif', 'tiff'], true)) {
+                // Encode the image again to remove embedded malicious payloads (polyglot defense)
+                try {
+                    // One frame only: the frames of a small GIF can use all the memory of the request
+                    $encoded = (string) Maho::getImageManager(['decodeAnimation' => false])
+                        ->decodeBinary($decodedData)
+                        ->encodeUsingFileExtension(in_array($fileExtension, ['png', 'gif', 'webp'], true) ? $fileExtension : 'jpg', quality: 90);
+                } catch (\Intervention\Image\Exceptions\ImageException) {
+                    $encoded = '';
+                }
+                if ($encoded !== '') {
+                    $decodedData = $encoded;
+                } elseif (!$isTiff) {
+                    // The GD driver cannot decode a TIFF, so that file stays as it is
+                    Mage::throwException(
+                        Mage::helper('catalog')->__('The file claims to be an image but does not contain valid image data.'),
+                    );
+                }
             }
         }
 
