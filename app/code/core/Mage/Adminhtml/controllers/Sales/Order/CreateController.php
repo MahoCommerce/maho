@@ -153,16 +153,12 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
          * Flag for using billing address for shipping
          */
         if (!$this->_getOrderCreateModel()->getQuote()->isVirtual()) {
-            $syncFlag = $this->getRequest()->getPost('shipping_as_billing');
-            $shippingMethod = $this->_getOrderCreateModel()->getShippingAddress()->getShippingMethod();
-            if (is_null($syncFlag)
-                && $this->_getOrderCreateModel()->getShippingAddress()->getSameAsBilling()
-                && empty($shippingMethod)
-            ) {
-                $this->_getOrderCreateModel()->setShippingAsBilling(true);
-            } else {
-                $this->_getOrderCreateModel()->setShippingAsBilling((bool) $syncFlag);
+            $shippingAsBilling = $this->getRequest()->getPost('shipping_as_billing');
+            // The submitted form leaves out an unticked box. A reload leaves out a box that the user did not change.
+            if ($shippingAsBilling === null && $action !== 'save') {
+                $shippingAsBilling = $this->_getOrderCreateModel()->getShippingAddress()->getSameAsBilling();
             }
+            $this->_getOrderCreateModel()->setShippingAsBilling((bool) $shippingAsBilling);
         }
 
         /**

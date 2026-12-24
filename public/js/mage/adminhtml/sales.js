@@ -27,7 +27,6 @@ class AdminOrder
             store_id: false,
             currency_symbol: '',
             addresses: {},
-            shippingAsBilling: false,
             shipping_method_reseted: false,
             ...data,
         }
@@ -39,10 +38,13 @@ class AdminOrder
         this.currencyId              = false;
         this.currencySymbol          = data.currency_symbol;
         this.addresses               = data.addresses;
-        this.shippingAsBilling       = data.shippingAsBilling;
         this.isShippingMethodReseted = data.shipping_method_reseted;
 
         document.addEventListener('DOMContentLoaded', this.initAreas.bind(this));
+    }
+
+    get shippingAsBilling() {
+        return document.getElementById('order-shipping_as_billing')?.checked ?? false;
     }
 
     initAreas() {
@@ -260,8 +262,6 @@ class AdminOrder
     }
 
     disableShippingAddress(flag) {
-        this.shippingAsBilling = flag;
-
         const addressSelectEl = document.getElementById('order-shipping_address_customer_address_id');
         if (addressSelectEl) {
             addressSelectEl.disabled = flag;
