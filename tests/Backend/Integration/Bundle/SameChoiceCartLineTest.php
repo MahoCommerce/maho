@@ -142,6 +142,15 @@ function sameChoiceLines(Mage_Sales_Model_Quote $quote): array
     return $lines;
 }
 
+/**
+ * @return array{string, float} the title of the bundle option and the price of the choice that the order shows
+ */
+function sameChoiceShown(string $attributes): array
+{
+    $attributes = Mage::helper('core')->jsonDecode($attributes);
+    return [$attributes['option_label'], (float) $attributes['price']];
+}
+
 function sameChoiceSetOptionTitle(int $optionId, int $storeId, string $title): void
 {
     $resource = Mage::getSingleton('core/resource');
@@ -176,28 +185,32 @@ afterEach(function (): void {
 });
 
 dataset('changes between two adds of the same choice', [
-    'nothing' => [SAME_CHOICE_DYNAMIC, static function (array $fixture): void {}, 18.0],
-    'nothing, fixed price' => [SAME_CHOICE_FIXED, static function (array $fixture): void {}, 38.0],
+    'nothing' => [SAME_CHOICE_DYNAMIC, static function (array $fixture): void {}, 18.0, ['Frame', 10.0]],
+    'nothing, fixed price' => [SAME_CHOICE_FIXED, static function (array $fixture): void {}, 38.0, ['Frame', 10.0]],
     'a new option title' => [
         SAME_CHOICE_DYNAMIC,
         static fn(array $fixture) => sameChoiceSetOptionTitle($fixture['options']['frame'], 0, 'Choose a frame'),
         18.0,
+        ['Choose a frame', 10.0],
     ],
     'a new option title, fixed price' => [
         SAME_CHOICE_FIXED,
         static fn(array $fixture) => sameChoiceSetOptionTitle($fixture['options']['frame'], 0, 'Choose a frame'),
         38.0,
+        ['Choose a frame', 10.0],
     ],
     'a new price of a selected product' => [
         SAME_CHOICE_DYNAMIC,
         static fn(array $fixture) => sameChoiceSetPrice($fixture['products'][0], 12.0),
         20.0,
+        ['Frame', 12.0],
     ],
     'a new price of a selection, fixed price' => [
         SAME_CHOICE_FIXED,
         static fn(array $fixture) => Mage::getModel('bundle/selection')->load($fixture['frameSelections'][0])
             ->setSelectionPriceValue(12.0)->save(),
         40.0,
+        ['Frame', 12.0],
     ],
     'another store view with its own option title' => [
         SAME_CHOICE_DYNAMIC,
@@ -206,6 +219,7 @@ dataset('changes between two adds of the same choice', [
             Mage::app()->setCurrentStore(2);
         },
         18.0,
+        ['Cadre', 10.0],
     ],
     'another currency' => [
         SAME_CHOICE_DYNAMIC,
@@ -214,6 +228,7 @@ dataset('changes between two adds of the same choice', [
             setStoreDisplayCurrency('USD', 'USD,EUR')->setCurrentCurrencyCode('EUR');
         },
         18.0,
+        ['Frame', 8.0],
     ],
 ]);
 
@@ -221,6 +236,7 @@ it('keeps one line with one set of child items when the same choice comes again 
     int $priceType,
     Closure $change,
     float $unitPrice,
+    array $frame,
 ): void {
     $fixture = sameChoiceBundle($priceType);
     $quote = sameChoiceAdd($this->cartId, $fixture['bundle'], $fixture['buyRequest']);
@@ -232,7 +248,9 @@ it('keeps one line with one set of child items when the same choice comes again 
 
     expect(sameChoiceLines($quote))->toBe([['qty' => 2.0, 'children' => $children]])
         ->and((float) $quote->getBaseSubtotal())->toBe(2 * $unitPrice)
-        ->and($quote->getItemsCollection()->count())->toBe(3);
+        ->and($quote->getItemsCollection()->count())->toBe(3)
+        ->and(sameChoiceShown($quote->getAllVisibleItems()[0]->getChildren()[0]->getOptionByCode('bundle_selection_attributes')->getValue()))
+        ->toBe($frame);
 })->with('changes between two adds of the same choice');
 
 it('keeps two lines when the second add has', function (Closure $request, array $secondChildren): void {
@@ -379,6 +397,20 @@ it('keeps the qty of the child items when the cart is saved after two adds of', 
     ],
 ]);
 
+it('uses the new price when the same quote object gets the choice again', function (): void {
+    $fixture = sameChoiceBundle(SAME_CHOICE_DYNAMIC);
+    $service = Mage::getService('checkout/cart');
+    $quote = $service->getById($this->cartId);
+    foreach ([10.0, 12.0] as $price) {
+        sameChoiceSetPrice($fixture['products'][0], $price);
+        $service->addProduct($quote, $service->getProductById($fixture['bundle'], 1), new \Maho\DataObject($fixture['buyRequest']));
+    }
+
+    expect(sameChoiceLines($quote))->toBe([['qty' => 2.0, 'children' => sameChoiceChildren($fixture)]])
+        ->and((float) $quote->getBaseSubtotal())->toBe(40.0)
+        ->and((float) $service->getById($this->cartId)->getBaseSubtotal())->toBe(40.0);
+});
+
 it('orders each selected product once per bundle', function (): void {
     $fixture = sameChoiceBundle(SAME_CHOICE_DYNAMIC);
     sameChoiceAdd($this->cartId, $fixture['bundle'], $fixture['buyRequest']);
@@ -405,8 +437,7 @@ it('orders each selected product once per bundle', function (): void {
         $ordered[] = [(int) $item->getProductId(), (float) $item->getQtyOrdered()];
         $attributes = $item->getProductOptions()['bundle_selection_attributes'] ?? null;
         if ($attributes !== null) {
-            $attributes = Mage::helper('core')->jsonDecode($attributes);
-            $shown[] = [$attributes['option_label'], (float) $attributes['price']];
+            $shown[] = sameChoiceShown($attributes);
         }
     }
     [$frame, , $pedals] = $fixture['products'];

@@ -884,12 +884,12 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         }
 
         /**
-         * We can't modify existing child items
+         * We can't modify the qty of existing child items
          */
         if ($item->getId() && $product->getParentProductId()) {
-            // The order shows this price and title
+            // The totals use the price of this product, and the order shows the price and the title of this option
             if ($attributes = $product->getCustomOption('bundle_selection_attributes')) {
-                $item->addOption($attributes);
+                $item->addOption($attributes)->setProduct($product);
             }
             return $item;
         }
