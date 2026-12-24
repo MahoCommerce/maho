@@ -25,7 +25,7 @@ return;
         <?php endif ?>
         <?php // A div, because the checkbox text of an HTML agreement can hold a paragraph?>
         <div class="agree">
-            <input type="checkbox" id="agreement-<?= $this->getLocation() ?>-<?= $_a->getId() ?>" name="agreement[<?= $_a->getId() ?>]" value="1" title="<?= $this->escapeHtml($_a->getIsHtml() ? Mage::helper('core/string')->htmlToText($checkboxText) : $checkboxText) ?>" class="checkbox required-entry" required aria-required="true"><label for="agreement-<?= $this->getLocation() ?>-<?= $_a->getId() ?>"><?= $_a->getIsHtml() ? $checkboxText : $this->escapeHtml($checkboxText) ?></label>
+            <input type="checkbox" id="agreement-<?= $this->getLocation() ?>-<?= $_a->getId() ?>" name="agreement[<?= $_a->getId() ?>]" value="1" title="<?= $_a->getIsHtml() ? htmlspecialchars(Mage::helper('core/string')->htmlToText($checkboxText)) : $this->escapeHtml($checkboxText) ?>" class="checkbox required-entry" required aria-required="true"><label for="agreement-<?= $this->getLocation() ?>-<?= $_a->getId() ?>"><?= $_a->getIsHtml() ? $checkboxText : $this->escapeHtml($checkboxText) ?></label>
         </div>
     </li>
 <?php endforeach ?>
