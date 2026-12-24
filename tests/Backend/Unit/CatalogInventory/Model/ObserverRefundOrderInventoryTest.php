@@ -10,44 +10,54 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * The items of a credit memo go back to stock when the credit memo is created. Each later save, such as a cancel,
- * returned them to stock again.
+ * The items of a credit memo go back to stock in the save that creates it, and in no later save. The test saves a
+ * real credit memo, because the resource model changes the state of the object during the save.
  */
-afterEach(function (): void {
-    Mage::unregister('_singleton/cataloginventory/stock');
+function refundStockQty(Mage_Catalog_Model_Product $product): float
+{
+    return (float) Mage::getModel('cataloginventory/stock_item')->loadByProduct((int) $product->getId())->getQty();
+}
+
+beforeEach(function (): void {
+    $this->product = Mage::getModel('catalog/product')->setStoreId(0)
+        ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
+        ->setAttributeSetId(Mage::getModel('catalog/product')->getDefaultAttributeSetId())
+        ->setSku('pest-refund-stock-' . uniqid())->setName('Pest refund stock product')->setPrice(10.0)->setWeight(1)
+        ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
+        ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
+        ->setTaxClassId(0)->setWebsiteIds([1])
+        ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 1, 'use_config_backorders' => 0, 'backorders' => 0, 'is_in_stock' => 1, 'qty' => 10]);
+    $this->product->save();
+    $this->quote = createPlaceableQuote(Mage::getModel('catalog/product')->setStoreId(1)->load($this->product->getId()), 2);
 });
 
-it('returns the items to stock only in the save that creates the credit memo', function (bool $isNew, int $returns): void {
-    $stock = $this->createMock(Mage_CatalogInventory_Model_Stock::class);
-    $stock->expects($this->exactly($returns))->method('revertProductsSale');
-    Mage::unregister('_singleton/cataloginventory/stock');
-    Mage::register('_singleton/cataloginventory/stock', $stock);
-    $creditmemo = $this->createPartialMock(Mage_Sales_Model_Order_Creditmemo::class, ['getAllItems']);
-    $creditmemo->method('getAllItems')->willReturn([]);
-    $creditmemo->setData('entity_id', 8);
-    $creditmemo->isObjectNew($isNew);
+afterEach(function (): void {
+    Mage::register('isSecureArea', true, true);
+    $order = Mage::getModel('sales/order')->load($this->quote->getId(), 'quote_id');
+    if ($order->getId()) {
+        $order->delete();
+    }
+    $this->quote->delete();
+    Mage::getModel('catalog/product')->load($this->product->getId())->delete();
+    Mage::unregister('isSecureArea');
+});
 
-    Mage::getModel('cataloginventory/observer')->refundOrderInventory(
-        new \Maho\Event\Observer(['event' => new \Maho\Event(['creditmemo' => $creditmemo])]),
-    );
-})->with([
-    'new credit memo' => [true, 1],
-    'later save' => [false, 0],
-]);
+it('returns the items to stock once, when the credit memo is created', function (): void {
+    $order = new Mage_Sales_Model_Service_Quote($this->quote)->submitOrder();
+    $invoice = $order->prepareInvoice();
+    $invoice->register();
+    Mage::getModel('core/resource_transaction')->addObject($invoice)->addObject($order)->save();
+    expect(refundStockQty($this->product))->toBe(8.0);
 
-it('returns the items to stock once when the same credit memo is saved twice', function (): void {
-    $stock = $this->createMock(Mage_CatalogInventory_Model_Stock::class);
-    $stock->expects($this->once())->method('revertProductsSale');
-    Mage::unregister('_singleton/cataloginventory/stock');
-    Mage::register('_singleton/cataloginventory/stock', $stock);
-    $creditmemo = $this->createPartialMock(Mage_Sales_Model_Order_Creditmemo::class, ['getAllItems']);
-    $creditmemo->method('getAllItems')->willReturn([]);
-    $creditmemo->setData('entity_id', 8);
-    $creditmemo->isObjectNew(true);
-    $afterSave = new ReflectionMethod($creditmemo, '_afterSave');
+    $order = Mage::getModel('sales/order')->load($order->getId());
+    $creditmemo = Mage::getModel('sales/service_order', $order)->prepareCreditmemo();
+    foreach ($creditmemo->getAllItems() as $item) {
+        $item->setBackToStock(true);
+    }
+    $creditmemo->register();
+    Mage::getModel('core/resource_transaction')->addObject($creditmemo)->addObject($order)->save();
+    expect(refundStockQty($this->product))->toBe(10.0);
 
-    $afterSave->invoke($creditmemo);
-    $afterSave->invoke($creditmemo);
-
-    expect($creditmemo->isObjectNew())->toBeFalse();
+    $creditmemo->setDataChanges(true)->save();
+    expect(refundStockQty($this->product))->toBe(10.0);
 });

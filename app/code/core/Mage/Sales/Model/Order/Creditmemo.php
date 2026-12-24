@@ -77,6 +77,16 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     #[\Override]
     protected string $_eventObject = 'creditmemo';
 
+    private bool $_isCreatedInCurrentSave = false;
+
+    /**
+     * True from the start to the end of the save that creates the credit memo, so also in its save_after observers
+     */
+    public function isCreatedInCurrentSave(): bool
+    {
+        return $this->_isCreatedInCurrentSave;
+    }
+
     /**
      * Initialize creditmemo resource model
      */
@@ -763,8 +773,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
         }
 
         parent::_afterSave();
-        // The save_after observers see a new credit memo once, so a later save of this instance does not register it again
-        $this->isObjectNew(false);
+        $this->_isCreatedInCurrentSave = false;
         return $this;
     }
 
@@ -775,6 +784,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     protected function _beforeSave(): static
     {
         parent::_beforeSave();
+        // The resource model clears isObjectNew() before the save_after event
+        $this->_isCreatedInCurrentSave = $this->isObjectNew();
 
         if (!$this->getOrderId()) {
             $this->setOrderId($this->getOrder()->getId());
