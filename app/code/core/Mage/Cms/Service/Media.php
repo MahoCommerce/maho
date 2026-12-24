@@ -130,21 +130,13 @@ class Mage_Cms_Service_Media
         }
         $targetPath = $directory . '/' . $targetFile;
 
-        // A second encode changes a palette image.
-        $info = getimagesizefromstring($bytes);
-        if ($info !== false && $info[2] === $targetType) {
-            [$width, $height] = $info;
-            $encoded = $bytes;
-        } else {
-            $image = \Maho::getImageManager()->decodeBinary($bytes);
-            $encoded = (string) $image->encodeUsingPath($targetPath, quality: Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality'));
-            [$width, $height] = [$image->width(), $image->height()];
-        }
+        $image = \Maho::getImageManager()->decodeBinary($bytes);
+        $encoded = (string) $image->encodeUsingPath($targetPath, quality: Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality'));
         $mount->write($targetPath, $encoded);
         if ($replacePath !== null && $replacePath !== $targetPath) {
             $mount->delete($replacePath);
         }
 
-        return ['path' => $targetPath, 'file' => $targetFile, 'size' => strlen($encoded), 'width' => $width, 'height' => $height];
+        return ['path' => $targetPath, 'file' => $targetFile, 'size' => strlen($encoded), 'width' => $image->width(), 'height' => $image->height()];
     }
 }

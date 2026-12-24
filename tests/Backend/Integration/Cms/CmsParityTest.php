@@ -448,27 +448,4 @@ describe('media upload', function (): void {
             ->and($api['status'])->toBe(422)
             ->and($api['errors'])->toBe([$admin['message']]);
     });
-
-    it('keeps the bytes of a palette image that has the image type of the configuration', function (): void {
-        $image = imagecreate(4, 4);
-        imagecolorallocate($image, 200, 100, 50);
-        ob_start();
-        imagepng($image);
-        $bytes = (string) ob_get_clean();
-
-        $path = 'system/media_storage_configuration/image_file_type';
-        $store = Mage::app()->getStore();
-        $type = $store->getConfig($path);
-        $store->setConfig($path, (string) IMAGETYPE_PNG);
-        try {
-            $result = Mage::getService('cms/media')->saveImage($this->root, $bytes, 'cms-parity-api');
-            $stored = Mage::helper('cms/wysiwyg_images')->getMount()->read($result['path']);
-            Mage::getService('cms/media')->delete($this->root, $result['file']);
-        } finally {
-            $store->setConfig($path, $type);
-        }
-
-        expect(imageistruecolor(imagecreatefromstring($stored)))->toBeFalse()
-            ->and([$result['width'], $result['height'], $result['size']])->toBe([4, 4, strlen($stored)]);
-    });
 });

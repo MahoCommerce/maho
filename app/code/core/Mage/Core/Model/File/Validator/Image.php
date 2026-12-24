@@ -87,73 +87,21 @@ class Mage_Core_Model_File_Validator_Image
             return;
         }
 
-        [$imageWidth, $imageHeight, $fileType] = \Maho\Io::getImageSize($filePath);
-        if ($fileType) {
-            if ($this->isImageType((int) $fileType)) {
-                $imageQuality = Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality');
-                //replace tmp image with a re-encoded copy to exclude images with malicious data
-                $image = imagecreatefromstring((string) file_get_contents($filePath));
-                if ($image !== false) {
-                    // A palette image keeps its pixels: a truecolor canvas enlarges a PNG and changes the colors of a GIF.
-                    if (imageistruecolor($image)) {
-                        $imageWidth = max(1, (int) $imageWidth);
-                        $imageHeight = max(1, (int) $imageHeight);
-                        $img = imagecreatetruecolor($imageWidth, $imageHeight);
-                        imagealphablending($img, false);
-                        imagecopyresampled($img, $image, 0, 0, 0, 0, $imageWidth, $imageHeight, $imageWidth, $imageHeight);
-                        imagesavealpha($img, true);
-                        $image = $img;
-                    } else {
-                        // A grayscale PNG has its transparent color outside the color table, and imagepng() reads the table only.
-                        $transparent = imagecolortransparent($image);
-                        if ($transparent >= 0 && $transparent < imagecolorstotal($image)) {
-                            ['red' => $red, 'green' => $green, 'blue' => $blue] = imagecolorsforindex($image, $transparent);
-                            imagecolorset($image, $transparent, $red, $green, $blue, 127);
-                        }
-                        // A GIF frame can be smaller than the image: keep the size from the file header.
-                        $width = max(imagesx($image), (int) $imageWidth);
-                        $height = max(imagesy($image), (int) $imageHeight);
-                        if ($width !== imagesx($image) || $height !== imagesy($image)) {
-                            $img = imagecreate($width, $height);
-                            imagepalettecopy($img, $image);
-                            // GD drops the unused colors at the end of a GIF color table, also the transparent one.
-                            while ($transparent >= imagecolorstotal($img)) {
-                                imagecolorallocatealpha($img, 0, 0, 0, 127);
-                            }
-                            imagecolortransparent($img, $transparent);
-                            imagefilledrectangle($img, 0, 0, $width - 1, $height - 1, max(0, $transparent));
-                            imagecopy($img, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
-                            $image = $img;
-                        }
-                    }
-
-                    switch ($fileType) {
-                        case IMAGETYPE_GIF:
-                            imagegif($image, $filePath);
-                            break;
-                        case IMAGETYPE_JPEG:
-                            imagejpeg($image, $filePath, $imageQuality);
-                            break;
-                        case IMAGETYPE_WEBP:
-                            imagewebp($image, $filePath, $imageQuality);
-                            break;
-                        case IMAGETYPE_AVIF:
-                            imageavif($image, $filePath, $imageQuality);
-                            break;
-                        case IMAGETYPE_PNG:
-                            imagepng($image, $filePath);
-                            break;
-                        default:
-                            break;
-                    }
-
-                    // imagepng() writes a broken file when a pixel points outside the color table.
-                    if (imageistruecolor($image) || @imagecreatefromstring((string) file_get_contents($filePath)) !== false) {
-                        return;
-                    }
-                }
+        $fileType = \Maho\Io::getImageSize($filePath)[2] ?? null;
+        if ($fileType && $this->isImageType((int) $fileType)) {
+            try {
+                // The new encode removes malicious data from the file
+                $encoded = (string) Maho::getImageManager()
+                    ->decodeBinary((string) file_get_contents($filePath))
+                    ->encodeUsingMediaType(
+                        image_type_to_mime_type((int) $fileType),
+                        quality: Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality'),
+                    );
+            } catch (\Intervention\Image\Exceptions\ImageException) {
                 throw Mage::exception('Mage_Core', Mage::helper('core')->__('Invalid image.'));
             }
+            file_put_contents($filePath, $encoded);
+            return;
         }
         throw Mage::exception('Mage_Core', Mage::helper('core')->__('Invalid MIME type.'));
     }

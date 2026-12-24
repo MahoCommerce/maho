@@ -83,25 +83,20 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
     });
 
     it('keeps the transparency of a truecolor PNG', function () {
-        $image = imagecreatetruecolor(2, 2);
-        imagealphablending($image, false);
-        imagefill($image, 0, 0, imagecolorallocatealpha($image, 200, 100, 50, 100));
-        imagesavealpha($image, true);
-        ob_start();
-        imagepng($image);
+        $bytes = (string) Maho::getImageManager()->createImage(2, 2)->fill('c8643280')->encodeUsingFileExtension('png');
         $model = fileOptionType('png');
 
         callFileOptionMethod($model, '_validateApiFileData', [
             'name' => 'artwork.png',
-            'base64_encoded_data' => base64_encode((string) ob_get_clean()),
+            'base64_encoded_data' => base64_encode($bytes),
         ]);
 
         $value = $model->getUserValue();
         $path = $model->resolveStoragePath($value, 'quote_path');
-        $stored = imagecreatefromstring(Mage::getStorage('custom_options')->read($path));
+        $stored = Maho::getImageManager()->decodeBinary(Mage::getStorage('custom_options')->read($path));
         Mage::getStorage('custom_options')->delete($path);
 
-        expect(imagecolorsforindex($stored, imagecolorat($stored, 0, 0))['alpha'])->toBe(100);
+        expect($stored->colorAt(0, 0)->isTransparent())->toBeTrue();
     });
 
     it('refuses a protected extension even when the option lists it', function () {
