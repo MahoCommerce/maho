@@ -123,7 +123,9 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * Regular expressions for cutting malicious code
      */
     protected array $_expressions = [
-        //comments, must be first
+        //a script with its content, must be first: another expression can remove its closing tag
+        '/<script\b(?:[^<]++|<(?!\/script\b))*+<\/script\b[^>]*+>/i',
+        //comments, must be before the other tags
         '/(\/\*.*\*\/)/Us',
         //tabs
         '/(\t)/',
