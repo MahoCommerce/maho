@@ -206,7 +206,6 @@ return function (SchemaEditor $schema): void {
             ->addColumn(Schema::column('name', Types::STRING, length: 255))
             ->addColumn(Schema::column('code', Types::STRING, length: 100))
             ->addColumn(Schema::column('description', Types::TEXT, length: 65535, notNull: false))
-            ->addColumn(Schema::column('is_system', Types::SMALLINT, unsigned: true, default: 0))
             ->addColumn(Schema::column('is_enabled', Types::SMALLINT, unsigned: true, default: 1))
             ->addColumn(Schema::column('cases', Types::TEXT, length: 16777215, notNull: false))
             ->addColumn(Schema::column('sort_order', Types::INTEGER, unsigned: true, default: 0))

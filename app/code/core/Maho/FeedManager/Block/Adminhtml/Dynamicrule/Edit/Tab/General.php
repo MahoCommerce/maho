@@ -36,7 +36,7 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit_Tab_General extends Mage
             'note' => $this->__('A friendly name for this rule'),
         ]);
 
-        $codeField = $fieldset->addField('code', 'text', [
+        $fieldset->addField('code', 'text', [
             'name' => 'code',
             'label' => $this->__('Code'),
             'title' => $this->__('Code'),
@@ -44,12 +44,6 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit_Tab_General extends Mage
             'class' => 'validate-code',
             'note' => $this->__('Unique identifier used in mappings (lowercase, underscores allowed)'),
         ]);
-
-        // Make code read-only for system rules
-        if ($rule->getId() && $rule->getIsSystem()) {
-            $codeField->setReadonly(true);
-            $codeField->setNote($this->__('System rule code cannot be changed'));
-        }
 
         $fieldset->addField('description', 'textarea', [
             'name' => 'description',
@@ -69,15 +63,8 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit_Tab_General extends Mage
             ],
         ]);
 
-        if ($rule->getId() && $rule->getIsSystem()) {
-            $fieldset->addField('is_system_note', 'note', [
-                'label' => $this->__('Type'),
-                'text' => '<span class="fm-status-system">' . $this->__('System Rule') . '</span>'
-                          . '<br><small>' . $this->__('System rules can be modified but not deleted.') . '</small>',
-            ]);
-        }
-
-        $form->setValues($rule->getData());
+        // A mapping offers only enabled rules
+        $form->setValues($rule->getData() + ['is_enabled' => 1]);
         $this->setForm($form);
 
         return parent::_prepareForm();
