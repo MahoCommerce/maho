@@ -168,13 +168,14 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract
         ?int $websiteId = null
     ): string|false;
 
-    // Map a rule operator (==, !=, >=, {}, () ...) to a SQL operator
+    // Map a rule operator (==, !=, >=, {}, () ...) to a SQL operator. An unknown operator throws an exception.
     public function getMappedSqlOperator(): string;
 
     // Normalize a value for SQL based on the operator (LIKE wildcards, IN arrays, ...)
     public function prepareValueForSql(mixed $value, string $operator): mixed;
 
-    // Build a quoted "field operator value" SQL fragment
+    // Build a quoted "field operator value" SQL fragment with $adapter->prepareSqlCondition(). It takes only the
+    // operators that getMappedSqlOperator() returns.
     protected function buildSqlCondition(
         \Maho\Db\Adapter\AdapterInterface $adapter,
         string $field,
@@ -679,7 +680,7 @@ foreach ($collection as $segment) {
 class My_Module_Model_Segment_Condition_Custom
     extends Maho_CustomerSegmentation_Model_Segment_Condition_Abstract
 {
-    protected $_inputType = 'string';
+    protected ?string $_inputType = 'string';
 
     public function __construct()
     {
@@ -688,6 +689,7 @@ class My_Module_Model_Segment_Condition_Custom
         $this->setValue(null);
     }
 
+<<<<<<< HEAD
     public function getNewChildSelectOptions(): array
     {
         return [
@@ -697,6 +699,9 @@ class My_Module_Model_Segment_Condition_Custom
     }
 
     public function loadAttributeOptions(): self
+=======
+    public function loadAttributeOptions(): static
+>>>>>>> 1ae9cb37 (Fixed customer segments accepting an operator that the form does not offer, and "is one of" lists of numbers failing or using only one number (#2194))
     {
         $attributes = [
             'my_custom_field' => Mage::helper('mymodule')->__('My Custom Field'),
@@ -711,7 +716,12 @@ class My_Module_Model_Segment_Condition_Custom
         \Maho\Db\Adapter\AdapterInterface $adapter,
         ?int $websiteId = null
     ): string|false {
-        $attribute = $this->getAttribute();
+        // The attribute comes from the form: take the column name from a fixed list
+        $column = match ($this->getAttribute()) {
+            'my_custom_field' => 'c.my_custom_field',
+            'another_field' => 'c.another_field',
+            default => throw new UnexpectedValueException('Unknown condition attribute'),
+        };
         $operator = $this->getMappedSqlOperator();
         $value = $this->getValue();
 
@@ -719,13 +729,12 @@ class My_Module_Model_Segment_Condition_Custom
         $resource = Mage::getSingleton('core/resource');
         $customTable = $resource->getTableName('my_custom_table');
 
-        return sprintf(
-            "e.entity_id IN (SELECT customer_id FROM %s WHERE %s %s %s)",
-            $adapter->quoteIdentifier($customTable),
-            $adapter->quoteIdentifier($attribute),
-            $operator,
-            $adapter->quote($value)
-        );
+        // Let buildSqlCondition() write the operator and quote the value. Never put them into the SQL yourself.
+        $select = $adapter->select()
+            ->from(['c' => $customTable], ['customer_id'])
+            ->where($this->buildSqlCondition($adapter, $column, $operator, $value));
+
+        return "e.entity_id IN ({$select})";
     }
 }
 ```
