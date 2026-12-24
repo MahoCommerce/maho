@@ -638,7 +638,7 @@ final class Mage
             die;
         } catch (Mage_Core_Model_Store_Exception $e) {
             self::printException($e, '', 404);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             self::printException($e);
         }
     }
@@ -674,22 +674,35 @@ final class Mage
             die();
         } catch (Mage_Core_Model_Store_Exception $e) {
             self::printException($e, '', 404);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
+            if (self::$_config === null) {
+                // The events below need the configuration
+                self::printException($e);
+            }
             if (self::isInstalled()) {
-                self::dispatchEvent('mage_run_installed_exception', ['exception' => $e]);
+                try {
+                    self::dispatchEvent('mage_run_installed_exception', ['exception' => $e]);
+                } catch (Throwable $ne) {
+                    self::_logUncaught($ne);
+                }
                 self::printException($e);
             }
             try {
                 self::dispatchEvent('mage_run_exception', ['exception' => $e]);
-                // Redirecting a request that already targets the installer would loop.
+                // Redirecting a request that already targets the installer would loop. The command line has no redirect.
                 $path = self::$_app?->getRequest()->getOriginalPathInfo() ?? '';
-                if (!headers_sent() && !str_starts_with($path . '/', '/install/')) {
-                    header('Location:' . self::getUrl('install'));
+                if (PHP_SAPI !== 'cli' && !headers_sent() && !str_starts_with($path . '/', '/install/')) {
+                    $installUrl = self::getUrl('install');
+                    if ($e instanceof Error) {
+                        self::_logUncaught($e);
+                    }
+                    header('Location:' . $installUrl);
                 } else {
                     self::printException($e);
                 }
-            } catch (Exception $ne) {
-                self::printException($ne, $e->getMessage());
+            } catch (Throwable $ne) {
+                self::_logUncaught($ne);
+                self::printException($e);
             }
         }
     }
@@ -926,32 +939,42 @@ final class Mage
     /**
      * Display exception
      */
-    public static function printException(Throwable $e, string $extra = '', int $httpResponseCode = 503): never
+    public static function printException(Throwable $e, string $extra = '', ?int $httpResponseCode = null): never
     {
-        if (PHP_SAPI === 'cli') {
+        $httpResponseCode ??= $e instanceof Error ? 500 : 503;
+        $message = (empty($extra) ? '' : $extra . "\n\n") . $e->getMessage();
+        $trace = "{$e->getFile()}({$e->getLine()})\n{$e->getTraceAsString()}";
+
+        $isCli = PHP_SAPI === 'cli';
+
+        if (!$isCli && !headers_sent()) {
+            // Without this, the developer mode and an error that PHP displays give status 200
+            http_response_code($httpResponseCode);
+        }
+
+        if (!$isCli && self::$_config === null && !self::$_isDeveloperMode) {
+            // The report needs the configuration to find its folder
+            throw $e;
+        }
+
+        // On the command line, the PHP log is STDERR when error_log is not set, and STDERR gets the message below
+        if ($e instanceof Error && (!$isCli || (string) ini_get('error_log') !== '')) {
+            self::_logUncaught($e);
+        }
+
+        if ($isCli) {
             // STDOUT may be an active output buffer whose content exit() would silently
             // discard (e.g. under Pest/PHPUnit), so report on STDERR and exit non-zero.
-            $message = (empty($extra) ? '' : $extra . "\n\n")
-                . $e->getMessage() . "\n\n"
-                . $e->getTraceAsString() . "\n";
-            file_put_contents('php://stderr', $message);
+            file_put_contents('php://stderr', "{$message}\n\n{$trace}\n");
             exit(1);
         }
 
         if (self::$_isDeveloperMode) {
-            print '<pre>';
-
-            if (!empty($extra)) {
-                print $extra . "\n\n";
-            }
-
-            print $e->getMessage() . "\n\n";
-            print $e->getTraceAsString();
-            print '</pre>';
+            print '<pre>' . htmlspecialchars("{$message}\n\n{$trace}") . '</pre>';
         } else {
             $reportData = [
-                (empty($extra) ? '' : $extra . "\n\n") . $e->getMessage(),
-                $e->getTraceAsString(),
+                $message,
+                $trace,
             ];
 
             // retrieve server data
@@ -967,10 +990,20 @@ final class Mage
 
         // Deliver any buffered output before terminating, so the error page
         // cannot be discarded by an open output buffer.
-        while (ob_get_level() > 0) {
-            ob_end_flush();
+        // PHP itself delivers a buffer that cannot be removed.
+        while (ob_get_level() > 0 && @ob_end_flush()) {
         }
         die();
+    }
+
+    /**
+     * Write an error to the PHP log, as PHP does for an error that nothing catches
+     */
+    private static function _logUncaught(Throwable $e): void
+    {
+        if (filter_var(ini_get('log_errors'), FILTER_VALIDATE_BOOLEAN)) {
+            error_log("PHP Fatal error:  Uncaught {$e}");
+        }
     }
 
     /**

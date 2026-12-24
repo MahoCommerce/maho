@@ -231,7 +231,11 @@ class Maho_FeedManager_Model_Platform_Bing extends Maho_FeedManager_Model_Platfo
             'transformers' => 'current_price:part=sale_price',
         ],
         'sale_price_effective_date' => ['source_type' => 'static', 'source_value' => ''],
-        'availability' => ['source_type' => 'rule', 'source_value' => 'stock_status'],
+        'availability' => [
+            'source_type' => 'attribute',
+            'source_value' => 'is_in_stock',
+            'transformers' => 'conditional:operator=eq,compare_value=1,true_value=in stock,false_value=out of stock',
+        ],
         'brand' => ['source_type' => 'attribute', 'source_value' => 'manufacturer', 'use_parent' => 'if_empty'],
         'gtin' => ['source_type' => 'attribute', 'source_value' => 'gtin'],
         'mpn' => ['source_type' => 'attribute', 'source_value' => 'mpn'],

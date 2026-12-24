@@ -18,13 +18,6 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit extends Mage_Adminhtml_B
 
         parent::__construct();
 
-        $rule = $this->_getRule();
-
-        // Only show delete button for non-system rules
-        if ($rule->getId() && $rule->getIsSystem()) {
-            $this->_removeButton('delete');
-        }
-
         $this->_addButton('saveandcontinue', [
             'label' => $this->__('Save and Continue'),
             'onclick' => 'saveAndContinueEdit()',
@@ -47,8 +40,7 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit extends Mage_Adminhtml_B
     {
         $rule = $this->_getRule();
         if ($rule->getId()) {
-            $suffix = $rule->getIsSystem() ? ' <small>(' . $this->__('System Rule') . ')</small>' : '';
-            return $this->__("Edit Rule '%s'", $this->escapeHtml($rule->getName())) . $suffix;
+            return $this->__("Edit Rule '%s'", $this->escapeHtml($rule->getName()));
         }
         return $this->__('New Dynamic Rule');
     }

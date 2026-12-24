@@ -117,7 +117,7 @@ class RegionUpdater {
                 this.regionTextEl.value = '';
             }
 
-            this.regionSelectEl.innerHTML = '<option value="">Please select a region, state or province.</option>';
+            this.regionSelectEl.options.length = 1;
             for (let regionId in this.regions[this.countryEl.value]) {
                 const region = this.regions[this.countryEl.value][regionId];
                 const option = document.createElement('option');
@@ -148,7 +148,7 @@ class RegionUpdater {
             }
             this.setMarkDisplay(this.regionSelectEl, true);
         } else {
-            this.regionSelectEl.innerHTML = '<option value="">Please select a region, state or province.</option>';
+            this.regionSelectEl.options.length = 1;
             this.sortSelect();
             if (this.disableAction == 'hide') {
                 if (this.regionTextEl) {
@@ -164,7 +164,6 @@ class RegionUpdater {
                 }
                 this.regionSelectEl.disabled = true;
             } else if (this.disableAction == 'nullify') {
-                this.regionSelectEl.innerHTML = '<option value="">Please select a region, state or province.</option>';
                 this.regionSelectEl.value = '';
                 this.lastCountryId = '';
             }
@@ -204,7 +203,7 @@ class RegionUpdater {
             .sort((a, b) => a[0].localeCompare(b[0]));
 
         const currentVal = elem.value;
-        elem.innerHTML = '<option value="">Please select a region, state or province.</option>';
+        elem.options.length = 1;
         tmpArray.forEach(([text, value]) => {
             const option = new Option(text, value);
             elem.add(option);

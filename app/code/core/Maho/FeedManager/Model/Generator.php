@@ -24,6 +24,10 @@ class Maho_FeedManager_Model_Generator
 {
     use Maho_FeedManager_Model_Generator_ProductWriterTrait;
 
+    /** A strict filter can match few products, so a preview looks at this many pages and then stops */
+    protected const int SAMPLE_MAX_PAGES = 20;
+    protected const int SAMPLE_PAGE_SIZE = 50;
+
     protected Maho_FeedManager_Model_Feed $_feed;
     protected Maho_FeedManager_Model_Mapper $_mapper;
     protected ?Maho_FeedManager_Model_Platform_AdapterInterface $_platform = null;
@@ -59,6 +63,7 @@ class Maho_FeedManager_Model_Generator
         }
 
         try {
+            $this->_checkDynamicRules();
             $this->_tempPath = Mage::helper('feedmanager')->createTempFile();
             $this->_openOutput($this->_tempPath);
             $this->_checkMeasureUnits();
@@ -217,183 +222,32 @@ class Maho_FeedManager_Model_Generator
     }
 
     /**
-     * Generate a preview of the feed with limited products
+     * The first $limit products that the generation of $feed writes, for a preview.
      *
-     * @param Maho_FeedManager_Model_Feed $feed Feed to preview
-     * @param int $limit Number of products to include in preview
-     * @return string Preview output
+     * @return list<Mage_Catalog_Model_Product>
      */
-    public function generatePreview(Maho_FeedManager_Model_Feed $feed, int $limit = 3): string
+    public function getSampleProducts(Maho_FeedManager_Model_Feed $feed, int $limit): array
     {
         $this->_feed = $feed;
-        $this->_platform = Maho_FeedManager_Model_Platform::getAdapter($feed->getPlatform());
-        $this->_mapper = Mage::getModel('feedmanager/mapper', $feed);
-
-        // Check XML preview mode
-        $xmlStructure = $feed->getXmlStructure();
-        $xmlTemplate = $feed->getXmlItemTemplate();
-        if (!empty($xmlStructure) && $feed->getFileFormat() === 'xml') {
-            return $this->_generateXmlStructurePreview($feed, $limit);
-        }
-
-        if (!empty($xmlTemplate) && $feed->getFileFormat() === 'xml') {
-            return $this->_generateXmlTemplatePreview($feed, $limit);
-        }
-
-        // Use standard writer for preview
-        $output = '';
-        $this->_writer = $this->_createWriter($feed->getFileFormat() ?: 'xml');
-
-        // Create temp file for preview
-        $tempFile = sys_get_temp_dir() . '/feedmanager_preview_' . uniqid() . '.' . $this->_writer->getFileExtension();
-
-        try {
-            $this->_writer->open($tempFile, $this->_platform);
-
-            // Get limited product collection
-            $collection = $this->_getProductCollectionForPreview($limit);
-
+        $products = [];
+        for ($page = 1; $page <= self::SAMPLE_MAX_PAGES; $page++) {
+            $collection = $this->_getProductCollection()->setPageSize(self::SAMPLE_PAGE_SIZE)->setCurPage($page);
+            // A collection repeats its last page for a page past the end
+            if ($collection->getCurPage() !== $page) {
+                break;
+            }
             foreach ($collection as $product) {
-                // Load stock item
-                $stockItem = Mage::getModel('cataloginventory/stock_item')->loadByProduct($product);
-                $product->setStockItem($stockItem);
-
-                // Map product data
-                $mappedData = $this->_mapper->mapProduct($product);
-
-                // Write to output
-                $this->_writer->writeProduct($mappedData);
-            }
-
-            $this->_writer->close();
-
-            // Read the generated file
-            if (file_exists($tempFile)) {
-                $output = file_get_contents($tempFile);
-                unlink($tempFile);
-            }
-
-        } catch (Exception $e) {
-            if (file_exists($tempFile)) {
-                unlink($tempFile);
-            }
-            throw $e;
-        }
-
-        return $output;
-    }
-
-    /**
-     * Generate XML preview using visual builder structure
-     */
-    protected function _generateXmlStructurePreview(Maho_FeedManager_Model_Feed $feed, int $limit): string
-    {
-        $output = '';
-
-        // Render header
-        $header = $feed->getXmlHeader();
-        if (!empty($header)) {
-            $output .= $this->_renderHeaderFooter($header, $feed) . "\n";
-        }
-
-        // Get limited product collection
-        $collection = $this->_getProductCollectionForPreview($limit);
-
-        // Parse the XML structure
-        $structureJson = $feed->getXmlStructure();
-        $structure = Mage::helper('core')->jsonDecode($structureJson);
-        $itemTag = trim($feed->getXmlItemTag() ?: 'item');
-
-        foreach ($collection as $product) {
-            // Load stock item
-            $stockItem = Mage::getModel('cataloginventory/stock_item')->loadByProduct($product);
-            $product->setStockItem($stockItem);
-
-            // Generate XML using Mapper
-            $output .= $this->_mapper->mapProductToXmlStructure($product, $structure, $itemTag, 1);
-        }
-
-        // Render footer
-        $footer = $feed->getXmlFooter();
-        if (!empty($footer)) {
-            $output .= $this->_renderHeaderFooter($footer, $feed);
-        }
-
-        return $output;
-    }
-
-    /**
-     * Generate XML preview using legacy template
-     */
-    protected function _generateXmlTemplatePreview(Maho_FeedManager_Model_Feed $feed, int $limit): string
-    {
-        $output = '';
-
-        // Render header
-        $header = $feed->getXmlHeader();
-        if (!empty($header)) {
-            $output .= $this->_renderHeaderFooter($header, $feed) . "\n";
-        }
-
-        // Get limited product collection
-        $collection = $this->_getProductCollectionForPreview($limit);
-
-        // Render each product
-        $itemTemplate = $feed->getXmlItemTemplate();
-        $itemTag = trim($feed->getXmlItemTag() ?: '');
-
-        foreach ($collection as $product) {
-            // Load stock item
-            $stockItem = Mage::getModel('cataloginventory/stock_item')->loadByProduct($product);
-            $product->setStockItem($stockItem);
-
-            $itemXml = $this->_renderItemTemplate($itemTemplate, $product, $feed);
-
-            // Wrap with item tag if configured
-            if ($itemTag !== '') {
-                $output .= "  <{$itemTag}>\n";
-                $output .= '    ' . str_replace("\n", "\n    ", trim($itemXml)) . "\n";
-                $output .= "  </{$itemTag}>\n";
-            } else {
-                $output .= $itemXml . "\n";
+                if (!$this->_validateProductConditions($product)) {
+                    continue;
+                }
+                $product->setStockItem(Mage::getModel('cataloginventory/stock_item')->loadByProduct($product));
+                $products[] = $product;
+                if (count($products) === $limit) {
+                    return $products;
+                }
             }
         }
 
-        // Render footer
-        $footer = $feed->getXmlFooter();
-        if (!empty($footer)) {
-            $output .= $this->_renderHeaderFooter($footer, $feed);
-        }
-
-        return $output;
-    }
-
-    /**
-     * Get limited product collection for preview
-     */
-    protected function _getProductCollectionForPreview(int $limit): Mage_Catalog_Model_Resource_Product_Collection
-    {
-        $collection = Mage::getResourceModel('catalog/product_collection');
-        $collection->setStoreId($this->_feed->getStoreId() ?: 0);
-        $collection->addAttributeToSelect('*');
-
-        // Only enabled products
-        $collection->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
-
-        // Apply product type filter if set
-        $includeTypes = $this->_feed->getData('include_product_types');
-        if (!empty($includeTypes)) {
-            $types = array_map(trim(...), explode(',', $includeTypes));
-            $collection->addAttributeToFilter('type_id', ['in' => $types]);
-        }
-
-        // Always exclude products with zero final price (invalid for any feed)
-        $collection->addPriceData();
-        $collection->getSelect()->where('price_index.final_price > 0');
-
-        $collection->setPageSize($limit);
-        $collection->setCurPage(1);
-
-        return $collection;
+        return $products;
     }
 }

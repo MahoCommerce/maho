@@ -15,9 +15,12 @@ use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Platforms\MariaDBPlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\DBAL\Platforms\SQLitePlatform;
+use Doctrine\DBAL\Schema\AbstractSchemaManager;
 use Doctrine\DBAL\Schema\Column;
 use Doctrine\DBAL\Schema\Comparator;
 use Doctrine\DBAL\Schema\DefaultExpression;
+use Doctrine\DBAL\Schema\Name\OptionallyQualifiedName;
+use Doctrine\DBAL\Schema\Name\UnqualifiedName;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Types\TypeProvider;
@@ -77,6 +80,7 @@ final class Applier
         $tableRenames = Renamer::planTableRenames($platform, $target, $existing);
         $columnRenames = [];
 
+        $liveTables = null;
         $introspectedTables = [];
         $existingTables = [];
         $tablesToCreate = [];
@@ -86,7 +90,8 @@ final class Applier
             // A table awaiting a rename is still stored under its former name.
             $liveName = $tableRenames['sources'][$name] ?? $name;
             if (isset($existing[$liveName])) {
-                $liveTable = $schemaManager->introspectTableByUnquotedName($liveName);
+                $liveTables ??= self::introspectAllTables($connection, $platform);
+                [$liveTable, $physicalIndexNames] = $liveTables[$liveName] ?? self::introspectOneTable($schemaManager, $liveName);
                 // A clone: reconcile() below strips the comments, and the charset pass must keep them.
                 $introspectedTables[$liveName] = clone $liveTable;
                 if ($liveName !== $name) {
@@ -106,10 +111,6 @@ final class Applier
                 // float precision, phantom FK indexes) that never converges. The
                 // physical index list distinguishes a real index from one DBAL
                 // synthesizes for a foreign key. See Canonicalizer.
-                $physicalIndexNames = [];
-                foreach ($schemaManager->introspectTableIndexesByUnquotedName($liveName) as $index) {
-                    $physicalIndexNames[] = $index->getObjectName()->toString();
-                }
                 [$liveTable, $targetTable] = Canonicalizer::reconcile($liveTable, $targetTable, $physicalIndexNames);
                 $existingTables[] = $liveTable;
                 $tablesToAlter[] = $targetTable;
@@ -182,6 +183,64 @@ final class Applier
         // statements name the tables as they still stand. An undeclared table goes
         // last, so a conversion that fails there does not stop the declared changes.
         return array_merge($conversions, $tableRenames['sql'], $columnRenames, $creates, $alters, $lastCharsets);
+    }
+
+    /**
+     * Read every live table, with the names of its physical indexes, in a few queries. A read of one table
+     * takes up to 13 queries, and Maho declares more than 300 tables.
+     *
+     * SQLite answers inside the PHP process, so the number of queries costs little. DBAL also cannot read
+     * sqlite_stat1, the table that ANALYZE adds: its columns have no type.
+     *
+     * @return array<string, array{Table, list<string>}> by live name; plan() reads alone each table that is not here
+     */
+    private static function introspectAllTables(Connection $connection, AbstractPlatform $platform): array
+    {
+        if ($platform instanceof SQLitePlatform) {
+            return [];
+        }
+
+        // MySQL has no schemas inside a database, and DBAL gives null there.
+        $currentSchema = $platform instanceof PostgreSQLPlatform ? $connection->fetchOne('SELECT current_schema()') : null;
+        try {
+            $indexNames = [];
+            foreach ($platform->createMetadataProvider($connection)->getIndexColumnsForAllTables() as $row) {
+                if ($row->getSchemaName() === $currentSchema) {
+                    $indexNames[$row->getTableName()][$row->getIndexName()] = UnqualifiedName::quoted($row->getIndexName())->toString();
+                }
+            }
+
+            $tables = [];
+            $folding = $platform->getUnquotedIdentifierFolding();
+            foreach ($connection->createSchemaManager()->introspectTables() as $table) {
+                $name = self::tableName($table);
+                // A declared name has no quotes. On PostgreSQL, Probe is the table "probe", and never the table "Probe".
+                if ($table->getObjectName()->getQualifier() === null && $folding->foldUnquotedIdentifier($name) === $name) {
+                    // Unquoted, as introspectOneTable() returns it: the name goes into the statements.
+                    $table = $table->edit()->setName(OptionallyQualifiedName::unquoted($name))->create();
+                    $tables[$name] = [$table, array_values($indexNames[$name] ?? [])];
+                }
+            }
+
+            return $tables;
+        } catch (\Throwable) {
+            // DBAL cannot read some undeclared tables: a POINT column, or a functional index of MySQL. plan() does not need them.
+            return [];
+        }
+    }
+
+    /**
+     * @param AbstractSchemaManager<AbstractPlatform> $schemaManager
+     * @return array{Table, list<string>} the table, then the names of its physical indexes
+     */
+    private static function introspectOneTable(AbstractSchemaManager $schemaManager, string $name): array
+    {
+        $indexNames = [];
+        foreach ($schemaManager->introspectTableIndexesByUnquotedName($name) as $index) {
+            $indexNames[] = $index->getObjectName()->toString();
+        }
+
+        return [$schemaManager->introspectTableByUnquotedName($name), $indexNames];
     }
 
     /**
