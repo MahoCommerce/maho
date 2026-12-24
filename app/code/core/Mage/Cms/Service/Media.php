@@ -130,13 +130,21 @@ class Mage_Cms_Service_Media
         }
         $targetPath = $directory . '/' . $targetFile;
 
-        $image = \Maho::getImageManager()->decodeBinary($bytes);
-        $encoded = (string) $image->encodeUsingPath($targetPath, quality: Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality'));
+        // A second encode changes a palette image. The image validator does not check a file with the name .svg.
+        $info = getimagesizefromstring($bytes);
+        if ($info !== false && $info[2] === $targetType && !str_ends_with(strtolower((string) $replacePath), '.svg')) {
+            [$width, $height] = $info;
+            $encoded = $bytes;
+        } else {
+            $image = \Maho::getImageManager()->decodeBinary($bytes);
+            $encoded = (string) $image->encodeUsingPath($targetPath, quality: Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality'));
+            [$width, $height] = [$image->width(), $image->height()];
+        }
         $mount->write($targetPath, $encoded);
         if ($replacePath !== null && $replacePath !== $targetPath) {
             $mount->delete($replacePath);
         }
 
-        return ['path' => $targetPath, 'file' => $targetFile, 'size' => strlen($encoded), 'width' => $image->width(), 'height' => $image->height()];
+        return ['path' => $targetPath, 'file' => $targetFile, 'size' => strlen($encoded), 'width' => $width, 'height' => $height];
     }
 }
