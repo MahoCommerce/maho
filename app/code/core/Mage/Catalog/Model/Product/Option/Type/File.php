@@ -965,7 +965,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
                     // One frame only: the frames of a small GIF can use all the memory of the request
                     $encoded = (string) Maho::getImageManager(['decodeAnimation' => false])
                         ->decodeBinary($decodedData)
-                        ->encodeUsingFileExtension(in_array($fileExtension, ['png', 'gif', 'webp'], true) ? $fileExtension : 'jpg', quality: 90);
+                        ->encodeUsingFileExtension(in_array($fileExtension, ['png', 'gif', 'webp', 'bmp'], true) ? $fileExtension : 'jpg', quality: 90);
                 } catch (\Intervention\Image\Exceptions\ImageException) {
                     $encoded = '';
                 }
