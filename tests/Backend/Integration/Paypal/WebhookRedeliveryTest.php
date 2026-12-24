@@ -497,6 +497,32 @@ it('cancels the order when PayPal sends a voided authorization again after a del
     }
 });
 
+it('cancels the order in the next delivery when another request holds the order', function (string $eventType): void {
+    $payload = webhookRedeliveryEvent($this->order->getIncrementId(), $eventType);
+    $connection = Mage::getSingleton('core/resource')->createUnsharedConnection();
+    $lock = "maho_order_mutate:{$this->order->getId()}";
+    expect($connection->getLock($lock))->toBeTrue();
+    try {
+        $status = webhookRedeliveryStatus($payload);
+    } finally {
+        $connection->releaseLock($lock);
+        $connection->closeConnection();
+    }
+    expect($status)->toBe(500)
+        ->and(webhookRedeliveryLoad($payload)->getStatus())->toBe('error')
+        ->and(webhookRedeliveryStatus($payload))->toBe(200)
+        ->and(Mage::getModel('sales/order')->load($this->order->getId())->getState())->toBe(Mage_Sales_Model_Order::STATE_CANCELED);
+})->with(['PAYMENT.AUTHORIZATION.VOIDED', 'PAYMENT.CAPTURE.DECLINED']);
+
+it('leaves an order that cannot be canceled as it is', function (): void {
+    expect(webhookRedeliveryStatus($this->payload))->toBe(200);
+    $payload = webhookRedeliveryEvent($this->order->getIncrementId(), 'PAYMENT.AUTHORIZATION.VOIDED');
+
+    expect(webhookRedeliveryStatus($payload))->toBe(200)
+        ->and(webhookRedeliveryLoad($payload)->getStatus())->toBe('processed')
+        ->and(Mage::getModel('sales/order')->load($this->order->getId())->getState())->toBe(Mage_Sales_Model_Order::STATE_PROCESSING);
+});
+
 it('skips an event type that Maho does not know, in each delivery', function (): void {
     $this->payload['event_type'] = 'BILLING.PLAN.CREATED';
 

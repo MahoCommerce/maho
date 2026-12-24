@@ -103,12 +103,17 @@ abstract class Maho_Paypal_Model_Webhook_Handler_AbstractHandler
     /**
      * Cancel $order through the order service, which holds the order lock. An order that cannot be canceled, such as
      * an order that an admin invoiced, stays as it is.
+     *
+     * @throws Mage_Core_Exception_Conflict when another request holds the order lock, so that PayPal sends the event again
      */
     protected function _cancelOrder(Mage_Sales_Model_Order $order): void
     {
         try {
             Mage::getService('sales/order')->cancel($order);
         } catch (Mage_Core_Exception_Conflict $e) {
+            if ($order->load((int) $order->getId())->canCancel()) {
+                throw $e;
+            }
             $this->_log("Order {$order->getIncrementId()} not canceled: {$e->getMessage()}");
         }
     }
