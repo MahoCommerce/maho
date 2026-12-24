@@ -33,7 +33,7 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
     public function prepareOldPrice(Mage_Catalog_Model_Product $product, ?float $price, ?bool $isPercent = false, ?int $storeId = null): string
     {
         if ($isPercent && !empty($price)) {
-            $price = $product->getPrice() * $price / 100;
+            $price = ($product->getCrossedOutPrice() ?? $product->getFinalPrice()) * $price / 100;
         }
 
         return $this->registerJsPrice($this->convertPrice($price, true, $storeId));
@@ -109,8 +109,8 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
         $_request->setProductClassId($product->getTaxClassId());
         $currentTax = Mage::getSingleton('tax/calculation')->getRate($_request);
 
-        $_regularPrice = $product->getPrice();
         $_finalPrice = $product->getFinalPrice();
+        $_regularPrice = $product->getCrossedOutPrice() ?? $_finalPrice;
         $isBundle = $product->getTypeId() == Mage_Catalog_Model_Product_Type::TYPE_BUNDLE;
         $store = Mage::app()->getStore();
         // The cart rounds the price to cents before it adds the tax, as the price template does. A bundle

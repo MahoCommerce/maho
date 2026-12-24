@@ -292,7 +292,6 @@ final class Maho
         $reportIdMessage = '';
         if ($reportData) {
             $reportId   = abs((int) (microtime(true) * random_int(100, 1000)));
-            $reportIdMessage = "<p>Error log record number: {$reportId}</p>";
             $reportDir = Mage::getBaseDir('var') . '/report';
             if (!file_exists($reportDir)) {
                 @mkdir($reportDir, 0750, true);
@@ -300,16 +299,21 @@ final class Maho
 
             $reportFile = "{$reportDir}/$reportId";
             $reportData = array_map(strip_tags(...), $reportData);
-            @file_put_contents($reportFile, serialize($reportData));
+            if (@file_put_contents($reportFile, serialize($reportData)) !== false) {
+                $reportIdMessage = "<p>Error log record number: {$reportId}</p>";
+            }
             @chmod($reportFile, 0640);
         }
 
         $description = match ($httpResponseCode) {
             404 => 'Not Found',
+            500 => 'Internal Server Error',
             503 => 'Service Unavailable',
             default => '',
         };
-        header("HTTP/1.1 {$httpResponseCode} {$description}", true, $httpResponseCode);
+        if (!headers_sent()) {
+            header("HTTP/1.1 {$httpResponseCode} {$description}", true, $httpResponseCode);
+        }
         echo "<html><body><h1>There has been an error processing your request</h1>{$reportIdMessage}</body></html>";
     }
 

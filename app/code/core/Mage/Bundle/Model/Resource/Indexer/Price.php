@@ -168,14 +168,14 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
         $specialPrice   = $this->_addAttributeToSelect($select, 'special_price', 'e.entity_id', 'cs.store_id');
         $specialFrom    = $this->_addAttributeToSelect($select, 'special_from_date', 'e.entity_id', 'cs.store_id');
         $specialTo      = $this->_addAttributeToSelect($select, 'special_to_date', 'e.entity_id', 'cs.store_id');
-        $curentDate     = new Maho\Db\Expr('cwd.website_date');
+        $curentDate     = $write->getDatePartSql('cwd.website_date');
 
         $specialExpr    = $write->getCheckSql(
             $write->getCheckSql(
                 $specialFrom . ' IS NULL',
                 '1',
                 $write->getCheckSql(
-                    $specialFrom . ' <= ' . $curentDate,
+                    $write->getDatePartSql($specialFrom) . ' <= ' . $curentDate,
                     '1',
                     '0',
                 ),
@@ -184,7 +184,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
                 $specialTo . ' IS NULL',
                 '1',
                 $write->getCheckSql(
-                    $specialTo . ' >= ' . $curentDate,
+                    $write->getDatePartSql($specialTo) . ' >= ' . $curentDate,
                     '1',
                     '0',
                 ),
@@ -205,17 +205,17 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
         if ($priceType == Mage_Bundle_Model_Product_Price::PRICE_TYPE_FIXED) {
             $finalPrice = $write->getCheckSql(
                 $specialExpr . ' > 0',
-                $write->getRoundSql($price . ' * (' . $specialExpr . '  / 100)', 2),
+                $write->getRoundSql($price . ' * (' . $specialExpr . '  / 100.0)', 2),
                 $price,
             );
             $tierPrice = $write->getCheckSql(
                 $tierExpr . ' IS NOT NULL',
-                $write->getRoundSql($price . ' - ' . '(' . $price . ' * (' . $tierExpr . ' / 100))', 2),
+                $write->getRoundSql($price . ' - ' . '(' . $price . ' * (' . $tierExpr . ' / 100.0))', 2),
                 'NULL',
             );
             $groupPrice = $write->getCheckSql(
                 $groupPriceExpr . ' > 0',
-                $write->getRoundSql($price . ' - ' . '(' . $price . ' * (' . $groupPriceExpr . ' / 100))', 2),
+                $write->getRoundSql($price . ' - ' . '(' . $price . ' * (' . $groupPriceExpr . ' / 100.0))', 2),
                 'NULL',
             );
             $finalPrice = $write->getCheckSql(
@@ -374,10 +374,10 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
             $priceExpr = new Maho\Db\Expr(
                 $write->getCheckSql(
                     $selectionPriceType . ' = 1',
-                    $write->getRoundSql('i.price * (' . $selectionPriceValue . ' / 100)', 2),
+                    $write->getRoundSql('i.price * (' . $selectionPriceValue . ' / 100.0)', 2),
                     $write->getCheckSql(
                         'i.special_price > 0 AND i.special_price < 100',
-                        $write->getRoundSql($selectionPriceValue . ' * (i.special_price / 100)', 2),
+                        $write->getRoundSql($selectionPriceValue . ' * (i.special_price / 100.0)', 2),
                         $selectionPriceValue,
                     ),
                 ) . '* bs.selection_qty',
@@ -387,11 +387,11 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
                 'i.base_tier IS NOT NULL',
                 $write->getCheckSql(
                     $selectionPriceType . ' = 1',
-                    $write->getRoundSql('i.base_tier - (i.base_tier * (' . $selectionPriceValue . ' / 100))', 2),
+                    $write->getRoundSql('i.base_tier - (i.base_tier * (' . $selectionPriceValue . ' / 100.0))', 2),
                     $write->getCheckSql(
                         'i.tier_percent > 0',
                         $write->getRoundSql($selectionPriceValue
-                        . ' - (' . $selectionPriceValue . ' * (i.tier_percent / 100))', 2),
+                        . ' - (' . $selectionPriceValue . ' * (i.tier_percent / 100.0))', 2),
                         $selectionPriceValue,
                     ),
                 ) . ' * bs.selection_qty',
@@ -406,7 +406,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
                     $write->getCheckSql(
                         'i.group_price_percent > 0',
                         $write->getRoundSql($selectionPriceValue
-                        . ' - (' . $selectionPriceValue . ' * (i.group_price_percent / 100))', 2),
+                        . ' - (' . $selectionPriceValue . ' * (i.group_price_percent / 100.0))', 2),
                         $selectionPriceValue,
                     ),
                 ) . ' * bs.selection_qty',
@@ -417,24 +417,24 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
             $priceExpr = new Maho\Db\Expr(
                 $write->getCheckSql(
                     'i.special_price > 0 AND i.special_price < 100',
-                    $write->getRoundSql('idx.min_price * (i.special_price / 100)', 2),
+                    $write->getRoundSql('idx.min_price * (i.special_price / 100.0)', 2),
                     'idx.min_price',
                 ) . ' * bs.selection_qty',
             );
             $tierExpr = $write->getCheckSql(
                 'i.base_tier IS NOT NULL',
-                $write->getRoundSql('idx.min_price * (i.base_tier / 100)', 2) . '* bs.selection_qty',
+                $write->getRoundSql('idx.min_price * (i.base_tier / 100.0)', 2) . '* bs.selection_qty',
                 'NULL',
             );
             $groupExpr = $write->getCheckSql(
                 'i.base_group_price IS NOT NULL',
-                $write->getRoundSql('idx.min_price * (i.base_group_price / 100)', 2) . '* bs.selection_qty',
+                $write->getRoundSql('idx.min_price * (i.base_group_price / 100.0)', 2) . '* bs.selection_qty',
                 'NULL',
             );
             $groupPriceExpr = new Maho\Db\Expr(
                 $write->getCheckSql(
                     'i.base_group_price IS NOT NULL AND i.base_group_price > 0 AND i.base_group_price < 100',
-                    $write->getRoundSql('idx.min_price - idx.min_price * (i.base_group_price / 100)', 2),
+                    $write->getRoundSql('idx.min_price - idx.min_price * (i.base_group_price / 100.0)', 2),
                     'idx.min_price',
                 ) . ' * bs.selection_qty',
             );
