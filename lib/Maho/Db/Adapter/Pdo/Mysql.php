@@ -161,8 +161,8 @@ class Mysql extends AbstractPdoAdapter
         $address = HostAddress::parse(
             $this->_config['host'] ?? $this->_config['unix_socket'] ?? 'localhost',
             (string) ($this->_config['port'] ?? ''),
+            (string) ($this->_config['unix_socket'] ?? ''),
         );
-        $socket = $address->isSocket ? $address->host : ($this->_config['unix_socket'] ?? '');
 
         $this->_debugTimer();
 
@@ -175,8 +175,8 @@ class Mysql extends AbstractPdoAdapter
             'charset' => $this->_config['charset'] ?? self::DEFAULT_CHARSET,
         ];
 
-        if ($socket !== '') {
-            $params['unix_socket'] = $socket;
+        if ($address->isSocket) {
+            $params['unix_socket'] = $address->host;
         } else {
             $params['host'] = $address->host;
             if ($address->port !== null) {

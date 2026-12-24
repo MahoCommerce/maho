@@ -72,6 +72,7 @@ it('gives the MySQL client the address that the application uses', function (str
     'port node' => ['<host>127.0.0.1</host><port>3314</port>', "host=\"127.0.0.1\"\nport=3314\n"],
     'IPv6 with a port' => ['<host>[::1]:3314</host>', "host=\"::1\"\nport=3314\n"],
     'socket' => ['<host>/run/mysqld/mysqld.sock</host>', "socket=\"/run/mysqld/mysqld.sock\"\n"],
+    'unix_socket node' => ['<host>localhost</host><unix_socket>/run/db.sock</unix_socket>', "socket=\"/run/db.sock\"\n"],
 ]);
 
 it('gives psql the address that the application uses, and a password for any address', function (string $class, string $connection, string $host, string $port): void {

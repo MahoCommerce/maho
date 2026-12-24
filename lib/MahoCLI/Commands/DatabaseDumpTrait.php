@@ -58,7 +58,7 @@ trait DatabaseDumpTrait
     /**
      * Connection settings from local.xml, with the engine resolved.
      *
-     * @return array{engine: string, host: string, port: string, dbname: string, username: string, password: string}
+     * @return array{engine: string, host: string, port: string, dbname: string, username: string, password: string, unix_socket: string}
      * @throws \RuntimeException when local.xml is missing, unreadable or unparsable
      */
     protected function readConnectionConfig(): array
@@ -84,6 +84,7 @@ trait DatabaseDumpTrait
             'dbname' => (string) $node->dbname,
             'username' => (string) $node->username,
             'password' => (string) $node->password,
+            'unix_socket' => (string) $node->unix_socket,
         ];
     }
 
@@ -459,7 +460,7 @@ trait DatabaseDumpTrait
         $arguments = [];
         $defaultPort = $this->engineDumpSettings('mysql')[1];
 
-        $address = HostAddress::parse($conn['host'], $conn['port']);
+        $address = HostAddress::parse($conn['host'], $conn['port'], $conn['unix_socket'] ?? '');
 
         if ($address->isSocket) {
             $arguments[] = '--socket=' . escapeshellarg($address->host);

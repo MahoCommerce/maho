@@ -33,3 +33,8 @@ it('reads the host, the port and the socket path', function (string $value, stri
     'a PostgreSQL server list keeps every port' => ['db1,db2', '5432,5433', 'db1,db2', '5432,5433', false],
     'empty' => ['', '', '', null, false],
 ]);
+
+it('uses the socket value for a host name, but not for a socket path in the host', function (): void {
+    expect(HostAddress::parse('localhost', '', '/run/db.sock'))->host->toBe('/run/db.sock')->isSocket->toBeTrue()
+        ->and(HostAddress::parse('/run/a.sock', '', '/run/b.sock'))->host->toBe('/run/a.sock');
+});

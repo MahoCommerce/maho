@@ -102,7 +102,7 @@ trait DatabaseCliTrait
     private function mysqlClientCommand(Element|false $connConfig): string
     {
         $configFile = $this->createTempMySQLConfig(
-            HostAddress::parse((string) $connConfig->host, (string) $connConfig->port),
+            HostAddress::parse((string) $connConfig->host, (string) $connConfig->port, (string) $connConfig->unix_socket),
             (string) $connConfig->username,
             (string) $connConfig->password,
         );

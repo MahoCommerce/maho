@@ -22,12 +22,16 @@ final readonly class HostAddress
 
     /**
      * Accepts "host", "host:port", "ipv6", "[ipv6]", "[ipv6]:port" and a socket path.
-     * A port in $value wins over $port.
+     * A port in $value wins over $port. A $socket (the <unix_socket> value) wins over a host name.
      */
-    public static function parse(string $value, string $port = ''): self
+    public static function parse(string $value, string $port = '', string $socket = ''): self
     {
         $isSocket = str_contains($value, '/');
         $host = $value;
+
+        if (!$isSocket && $socket !== '') {
+            return new self($socket, $port !== '' ? $port : null, true);
+        }
 
         // An IPv6 address without brackets has two colons or more, and holds no port.
         if (!$isSocket && preg_match('/^(?|\[([^\]]+)\](?::(\d*))?|([^:]*):(\d*))$/', $value, $matches) === 1) {
