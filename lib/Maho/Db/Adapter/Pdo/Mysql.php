@@ -159,7 +159,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         $address = HostAddress::parse(
-            $this->_config['host'] ?? $this->_config['unix_socket'] ?? 'localhost',
+            $this->_config['host'] ?? 'localhost',
             (string) ($this->_config['port'] ?? ''),
             (string) ($this->_config['unix_socket'] ?? ''),
         );
