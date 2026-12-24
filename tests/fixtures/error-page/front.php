@@ -130,4 +130,3 @@ if (ErrorPageFixture::param('entry') === 'init') {
 } else {
     Mage::run(options: $options);
 }
-echo 'END OF THE PAGE';

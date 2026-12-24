@@ -16,7 +16,7 @@ uses(Tests\MahoBackendTestCase::class);
  * A PHP Error (a TypeError, a call to a method that does not exist) that stops a page must give the visitor the same
  * error page as an Exception. The tests ask a real PHP server for the page, since the page ends the PHP process.
  *
- * The page has display_errors on by default, which is the value of PHP itself when there is no php.ini.
+ * The page has display_errors on, which is the value of PHP itself when there is no php.ini.
  */
 
 const ERROR_PAGE_TEXT = 'There has been an error processing your request';
