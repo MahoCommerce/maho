@@ -71,8 +71,12 @@ class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
      */
     public function getBreadcrumbs(Mage_Core_Controller_Front_Action $controller): void
     {
-        /** @var Mage_Page_Block_Html_Breadcrumbs $breadcrumbs */
+        /** @var Mage_Page_Block_Html_Breadcrumbs|false $breadcrumbs */
         $breadcrumbs = $controller->getLayout()->getBlock('breadcrumbs');
+        if (!$breadcrumbs) {
+            return;
+        }
+
         $breadcrumbs->addCrumb(
             'home',
             [
