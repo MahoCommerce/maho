@@ -90,3 +90,8 @@ it('keeps a colon and a backslash in the psql password', function (string $class
     expect(runWithFakeDatabaseClient($class, 'pgsql', '<host>db</host>', 'pa:ss\\word'))
         ->toEndWith("*:*:*:*:pa\\:ss\\\\word\n");
 })->with([DBQuery::class, DBConnect::class]);
+
+it('keeps a quote and a backslash in the MySQL password', function (string $class): void {
+    expect(runWithFakeDatabaseClient($class, 'mysql', '<host>db</host>', 'a\\sb"#c'))
+        ->toContain('password="a\\\\sb\\"#c"' . "\n");
+})->with([DBQuery::class, DBConnect::class]);

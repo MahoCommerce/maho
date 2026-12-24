@@ -154,7 +154,9 @@ trait DatabaseCliTrait
                 $configContent .= "port={$address->port}\n";
             }
         }
-        $configContent .= "user=\"$user\"\npassword=\"$password\"\n";
+        // The client reads "\s" as a space, and a quote can end the value.
+        $configContent .= 'user="' . addcslashes($user, '\\"') . "\"\n";
+        $configContent .= 'password="' . addcslashes($password, '\\"') . "\"\n";
         $configFile = tempnam(sys_get_temp_dir(), '.maho_temp_config_');
         chmod($configFile, 0600);
         file_put_contents($configFile, $configContent);
