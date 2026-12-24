@@ -309,6 +309,19 @@
         @apply mt-1 text-13 text-error;
     }
 
+    /* Keeps a checkbox text with a paragraph beside its box, and the error message below both */
+    .checkout-agreements .agree {
+        @apply grid grid-cols-[auto_1fr] items-start gap-x-2;
+
+        label {
+            @apply leading-6 wrap-anywhere;
+        }
+
+        > .validation-advice {
+            @apply col-span-full;
+        }
+    }
+
     .form-list {
         @apply mb-4 flex list-none flex-col gap-4 p-0;
 
