@@ -244,6 +244,21 @@ it('connects mysqldump to the socket of the unix_socket value', function () {
     expect($command)->toContain("--socket='/run/db.sock'")->not->toContain('-P ');
 });
 
+it('passes a PostgreSQL port that is the default port', function () {
+    $command = dbExportReflect('buildExportCommand', dbExportConnection(['engine' => 'pgsql', 'host' => 'db:5432']), '/tmp/dump.sql', 'none', null);
+
+    expect($command)->toContain("-h 'db' -p '5432'");
+});
+
+it('gives the PostgreSQL tools the sslmode of the connection', function () {
+    $conn = dbExportConnection(['engine' => 'pgsql', 'sslmode' => 'verify-full']);
+
+    ob_start();
+    dbExportReflect('runShellCommand', 'printf %s "$PGSSLMODE"', $conn);
+
+    expect(ob_get_clean())->toBe('verify-full');
+});
+
 it('removes the first line that MariaDB writes, but not a data row with the same text', function (string $suffix) {
     $pipeline = dbExportReflect('buildExportCommand', dbExportConnection(), '/tmp/dump.sql', 'none', null);
     $sed = current(array_filter(explode(' | ', $pipeline), static fn(string $step): bool => str_starts_with($step, 'LANG=C')));

@@ -155,8 +155,9 @@ All commands should be self-explanatory, also thanks to the inline descriptions.
 ### Database client
 
 `db:connect` opens the native client of the configured engine (`mysql` or `mariadb`, `psql` or
-`sqlite3`), and `db:query` runs one query with it. Both use the
-[database connection](../hosting/database-connection.md) in `app/etc/local.xml`.
+`sqlite3`). `db:query` runs one query with that client. If the client is not installed, `db:query`
+uses the Maho database connection. The `--driver=adapter` option always uses that connection. Both
+commands use the [database connection](../hosting/database-connection.md) in `app/etc/local.xml`.
 
 ### Database dumps
 

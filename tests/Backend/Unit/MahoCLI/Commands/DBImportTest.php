@@ -152,7 +152,7 @@ it('loads a plain dump through a redirect when no progress viewer is available',
 
     $client = dbImportReflect('loadBinary', dbImportConnection());
 
-    expect($command)->toBe("{$client} -h 'db' -u'maho' 'maho' < '/tmp/dump.sql'");
+    expect($command)->toBe("{$client} -h 'db' -P '3306' -u'maho' 'maho' < '/tmp/dump.sql'");
 });
 
 it('streams a compressed dump through pv exactly once', function () {
@@ -169,7 +169,7 @@ it('streams a plain dump through pv without reading the file twice', function ()
 
     $client = dbImportReflect('loadBinary', dbImportConnection());
 
-    expect($command)->toBe("pv '/tmp/dump.sql' | {$client} -h 'db' -u'maho' 'maho'");
+    expect($command)->toBe("pv '/tmp/dump.sql' | {$client} -h 'db' -P '3306' -u'maho' 'maho'");
 });
 
 it('builds a PostgreSQL load command that stops on the first error', function () {

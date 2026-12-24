@@ -395,7 +395,7 @@ class PestTestRunner
     {
         $address = $this->getDbAddress();
         $server = ($address->isSocket ? '--socket=' : '-h ') . escapeshellarg($address->host);
-        if (!$address->isSocket && $address->port !== null) {
+        if (!$address->isSocket && $address->host !== 'localhost' && $address->port !== null) {
             $server .= ' -P ' . escapeshellarg($address->port);
         }
         $cmd = 'mysql ' . $server . ' -u ' . escapeshellarg($this->dbConfig['user']);

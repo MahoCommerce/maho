@@ -28,7 +28,7 @@ function runWithFakeDatabaseClient(string $class, string $engine, string $connec
             for argument in "$@"; do
                 case "$argument" in --defaults-extra-file=*) cat "${argument#*=}" ;; esac
             done
-            if [ -n "$PGPASSFILE" ]; then cat "$PGPASSFILE"; fi
+            case "$0" in *psql) echo "sslmode=$PGSSLMODE"; cat "$PGPASSFILE" ;; esac
         } > "$(dirname "$0")/received"
         SH;
     foreach (['mysql', 'psql'] as $binary) {
@@ -65,27 +65,34 @@ function runWithFakeDatabaseClient(string $class, string $engine, string $connec
 
 it('gives the MySQL client the address that the application uses', function (string $class, string $connection, string $expected): void {
     expect(runWithFakeDatabaseClient($class, 'mysql', $connection))
-        ->toContain("[client]\n{$expected}user=\"maho\"\npassword=\"secret\"\n");
+        ->toContain("\n{$expected}shop\n")
+        ->toEndWith("[client]\nuser=\"maho\"\npassword=\"secret\"\n");
 })->with([DBQuery::class, DBConnect::class])->with([
-    'host' => ['<host>db</host>', "host=\"db\"\n"],
-    'host:port' => ['<host>127.0.0.1:3314</host>', "host=\"127.0.0.1\"\nport=3314\n"],
-    'port node' => ['<host>127.0.0.1</host><port>3314</port>', "host=\"127.0.0.1\"\nport=3314\n"],
-    'IPv6 with a port' => ['<host>[::1]:3314</host>', "host=\"::1\"\nport=3314\n"],
-    'socket' => ['<host>/run/mysqld/mysqld.sock</host>', "socket=\"/run/mysqld/mysqld.sock\"\n"],
-    'unix_socket node' => ['<host>localhost</host><unix_socket>/run/db.sock</unix_socket>', "socket=\"/run/db.sock\"\n"],
+    'host' => ['<host>db</host>', "-h\ndb\n-P\n3306\n"],
+    'host:port' => ['<host>127.0.0.1:3314</host>', "-h\n127.0.0.1\n-P\n3314\n"],
+    'port node' => ['<host>127.0.0.1</host><port>3314</port>', "-h\n127.0.0.1\n-P\n3314\n"],
+    'IPv6 with a port' => ['<host>[::1]:3314</host>', "-h\n::1\n-P\n3314\n"],
+    'localhost ignores the port' => ['<host>localhost:3314</host>', "-h\nlocalhost\n"],
+    'socket' => ['<host>/run/mysqld/mysqld.sock</host>', "--protocol=socket\n--socket=/run/mysqld/mysqld.sock\n"],
+    'unix_socket node' => ['<host>localhost</host><unix_socket>/run/db.sock</unix_socket>', "--protocol=socket\n--socket=/run/db.sock\n"],
 ]);
 
-it('gives psql the address that the application uses, and a password for any address', function (string $class, string $connection, string $host, string $port): void {
+it('gives psql the address that the application uses, and a password for any address', function (string $class, string $connection, string $address): void {
     expect(runWithFakeDatabaseClient($class, 'pgsql', $connection))
-        ->toStartWith("-h\n{$host}\n-p\n{$port}\n-U\nmaho\n-d\nshop\n")
+        ->toStartWith("{$address}-U\nmaho\n-d\nshop\n")
         ->toEndWith("*:*:*:*:secret\n");
 })->with([DBQuery::class, DBConnect::class])->with([
-    'host' => ['<host>db</host>', 'db', '5432'],
-    'host:port' => ['<host>127.0.0.1:5433</host>', '127.0.0.1', '5433'],
-    'port node' => ['<host>127.0.0.1</host><port>5433</port>', '127.0.0.1', '5433'],
-    'IPv6 with a port' => ['<host>[::1]:5433</host>', '::1', '5433'],
-    'socket directory' => ['<host>/run/postgresql</host><port>5433</port>', '/run/postgresql', '5433'],
+    'host without a port' => ['<host>db</host>', "-h\ndb\n"],
+    'host:port' => ['<host>127.0.0.1:5433</host>', "-h\n127.0.0.1\n-p\n5433\n"],
+    'port node' => ['<host>127.0.0.1</host><port>5433</port>', "-h\n127.0.0.1\n-p\n5433\n"],
+    'IPv6 with a port' => ['<host>[::1]:5433</host>', "-h\n::1\n-p\n5433\n"],
+    'socket directory' => ['<host>/run/postgresql</host><port>5433</port>', "-h\n/run/postgresql\n-p\n5433\n"],
 ]);
+
+it('gives psql the sslmode of the connection', function (string $class): void {
+    expect(runWithFakeDatabaseClient($class, 'pgsql', '<host>db</host><sslmode>verify-full</sslmode>'))
+        ->toContain("sslmode=verify-full\n");
+})->with([DBQuery::class, DBConnect::class]);
 
 it('keeps a colon and a backslash in the psql password', function (string $class): void {
     expect(runWithFakeDatabaseClient($class, 'pgsql', '<host>db</host>', 'pa:ss\\word'))

@@ -35,21 +35,6 @@ trait DatabaseDumpTrait
     private const string MAGIC_GZIP = "\x1f\x8b";
     private const string MAGIC_ZSTD = "\x28\xb5\x2f\xfd";
 
-    /**
-     * Dump tool and default port for each engine.
-     *
-     * @return array{0: string, 1: string}
-     */
-    private function engineDumpSettings(string $engine): array
-    {
-        return match ($engine) {
-            'mysql' => ['mysqldump', '3306'],
-            'pgsql' => ['pg_dump', '5432'],
-            'sqlite' => ['sqlite3', ''],
-            default => ['', ''],
-        };
-    }
-
     protected function localXmlPath(): string
     {
         return MAHO_ROOT_DIR . '/app/etc/local.xml';
@@ -58,7 +43,7 @@ trait DatabaseDumpTrait
     /**
      * Connection settings from local.xml, with the engine resolved.
      *
-     * @return array{engine: string, host: string, port: string, dbname: string, username: string, password: string, unix_socket: string}
+     * @return array{engine: string, host: string, port: string, dbname: string, username: string, password: string, unix_socket: string, sslmode: string, gssencmode: string}
      * @throws \RuntimeException when local.xml is missing, unreadable or unparsable
      */
     protected function readConnectionConfig(): array
@@ -85,6 +70,8 @@ trait DatabaseDumpTrait
             'username' => (string) $node->username,
             'password' => (string) $node->password,
             'unix_socket' => (string) $node->unix_socket,
+            'sslmode' => (string) $node->sslmode,
+            'gssencmode' => (string) $node->gssencmode,
         ];
     }
 
@@ -99,7 +86,12 @@ trait DatabaseDumpTrait
             return 'mariadb-dump';
         }
 
-        return $this->engineDumpSettings($conn['engine'])[0];
+        return match ($conn['engine']) {
+            'mysql' => 'mysqldump',
+            'pgsql' => 'pg_dump',
+            'sqlite' => 'sqlite3',
+            default => '',
+        };
     }
 
     /**
@@ -328,18 +320,21 @@ trait DatabaseDumpTrait
             'pgsql' => 'PGPASSWORD',
             default => null,
         };
-        if ($conn['password'] === '') {
-            $passwordVariable = null;
+        $environment = $conn['engine'] === 'pgsql'
+            ? $this->pgsqlEnvironment($conn['sslmode'] ?? '', $conn['gssencmode'] ?? '')
+            : [];
+        if ($passwordVariable !== null && $conn['password'] !== '') {
+            $environment[$passwordVariable] = $conn['password'];
         }
-        if ($passwordVariable !== null) {
-            putenv("{$passwordVariable}={$conn['password']}");
+        foreach ($environment as $name => $value) {
+            putenv("{$name}={$value}");
         }
 
         $wrapped = sprintf('%s -o pipefail -c %s', escapeshellarg(\Mage::findExecutable('bash') ?? 'bash'), escapeshellarg($command));
 
         passthru($wrapped, $exitCode);
-        if ($passwordVariable !== null) {
-            putenv($passwordVariable);
+        foreach (array_keys($environment) as $name) {
+            putenv($name);
         }
 
         return $exitCode;
@@ -372,7 +367,10 @@ trait DatabaseDumpTrait
                 // The MySQL tool writes GTID statements that need extra rights to load, and it reads a table that MariaDB lacks.
                 ...(str_contains($help, '--set-gtid-purged') ? ['--set-gtid-purged=OFF'] : []),
                 ...(str_contains($help, '--column-statistics') ? ['--column-statistics=0'] : []),
-                ...$this->mysqlConnectionArguments($conn),
+                ...$this->mysqlConnectionArguments(
+                    HostAddress::parse($conn['host'], $conn['port'], $conn['unix_socket'] ?? ''),
+                    $conn['username'],
+                ),
                 escapeshellarg($conn['dbname']),
             ]),
             'pgsql' => implode(' ', [
@@ -381,7 +379,7 @@ trait DatabaseDumpTrait
                 '--no-privileges',
                 '--clean',
                 '--if-exists',
-                ...$this->pgsqlConnectionArguments($conn),
+                ...$this->pgsqlConnectionArguments(HostAddress::parse($conn['host'], $conn['port']), $conn['username']),
                 escapeshellarg($conn['dbname']),
             ]),
             'sqlite' => implode(' ', [
@@ -401,7 +399,10 @@ trait DatabaseDumpTrait
         return match ($conn['engine']) {
             'mysql' => implode(' ', [
                 $this->loadBinary($conn),
-                ...$this->mysqlConnectionArguments($conn),
+                ...$this->mysqlConnectionArguments(
+                    HostAddress::parse($conn['host'], $conn['port'], $conn['unix_socket'] ?? ''),
+                    $conn['username'],
+                ),
                 escapeshellarg($conn['dbname']),
             ]),
             'pgsql' => implode(' ', [
@@ -413,7 +414,7 @@ trait DatabaseDumpTrait
                 '/dev/null',
                 '-v',
                 'ON_ERROR_STOP=1',
-                ...$this->pgsqlConnectionArguments($conn),
+                ...$this->pgsqlConnectionArguments(HostAddress::parse($conn['host'], $conn['port']), $conn['username']),
                 '-d',
                 escapeshellarg($conn['dbname']),
             ]),
@@ -434,7 +435,9 @@ trait DatabaseDumpTrait
      */
     private function buildMysqlClient(array $conn): string
     {
-        return implode(' ', [$this->loadBinary($conn), ...$this->mysqlConnectionArguments($conn)]);
+        $address = HostAddress::parse($conn['host'], $conn['port'], $conn['unix_socket'] ?? '');
+
+        return implode(' ', [$this->loadBinary($conn), ...$this->mysqlConnectionArguments($address, $conn['username'])]);
     }
 
     /**
@@ -445,66 +448,10 @@ trait DatabaseDumpTrait
         return implode(' ', [
             $this->loadBinary($conn),
             '-q',
-            ...$this->pgsqlConnectionArguments($conn),
+            ...$this->pgsqlConnectionArguments(HostAddress::parse($conn['host'], $conn['port']), $conn['username']),
             '-d',
             escapeshellarg($conn['dbname']),
         ]);
-    }
-
-    /**
-     * @param array<string, string> $conn
-     * @return list<string>
-     */
-    private function mysqlConnectionArguments(array $conn): array
-    {
-        $arguments = [];
-        $defaultPort = $this->engineDumpSettings('mysql')[1];
-
-        $address = HostAddress::parse($conn['host'], $conn['port'], $conn['unix_socket'] ?? '');
-
-        if ($address->isSocket) {
-            $arguments[] = '--socket=' . escapeshellarg($address->host);
-        } elseif ($address->host !== '') {
-            $arguments[] = '-h';
-            $arguments[] = escapeshellarg($address->host);
-        }
-        // With -P after --socket, the MariaDB tools connect over the network.
-        if (!$address->isSocket && $address->port !== null && $address->port !== $defaultPort) {
-            $arguments[] = '-P';
-            $arguments[] = escapeshellarg($address->port);
-        }
-        if ($conn['username'] !== '') {
-            $arguments[] = '-u' . escapeshellarg($conn['username']);
-        }
-
-        return $arguments;
-    }
-
-    /**
-     * @param array<string, string> $conn
-     * @return list<string>
-     */
-    private function pgsqlConnectionArguments(array $conn): array
-    {
-        $arguments = [];
-        $defaultPort = $this->engineDumpSettings('pgsql')[1];
-
-        $address = HostAddress::parse($conn['host'], $conn['port']);
-
-        if ($address->host !== '') {
-            $arguments[] = '-h';
-            $arguments[] = escapeshellarg($address->host);
-        }
-        if ($address->port !== null && $address->port !== $defaultPort) {
-            $arguments[] = '-p';
-            $arguments[] = escapeshellarg($address->port);
-        }
-        if ($conn['username'] !== '') {
-            $arguments[] = '-U';
-            $arguments[] = escapeshellarg($conn['username']);
-        }
-
-        return $arguments;
     }
 
     /**
