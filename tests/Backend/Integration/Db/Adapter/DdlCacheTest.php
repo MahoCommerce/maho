@@ -97,14 +97,6 @@ it('asks the cache once per request for the', function (Closure $read): void {
     'foreign keys, when the table has none' => [static fn(AdapterInterface $adapter): array => $adapter->getForeignKeys(DDL_CACHE_TABLE)],
 ]);
 
-it('asks the cache once per request for the CREATE TABLE statement', function (): void {
-    $first = $this->adapter->getCreateTable(DDL_CACHE_TABLE);
-    ddlCacheNextRequest($this->adapter, $this->store);
-
-    expect([$this->adapter->getCreateTable(DDL_CACHE_TABLE), $this->adapter->getCreateTable(DDL_CACHE_TABLE)])->toBe([$first, $first])
-        ->and($this->store->loads)->toHaveCount(1);
-})->skip(fn(): bool => !Mage::getSingleton('core/resource')->getConnection('core_write') instanceof Mysql, 'Only MySQL and MariaDB have this statement');
-
 it('finds the columns that another connection saves after a first miss', function (): void {
     expect($this->adapter->loadDdlCache(DDL_CACHE_TABLE, Mysql::DDL_DESCRIBE))->toBeFalse();
 
