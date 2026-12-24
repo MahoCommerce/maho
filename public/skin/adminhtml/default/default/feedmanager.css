@@ -232,6 +232,7 @@
   align-items: baseline;
   gap: var(--maho-space-3);
   margin-bottom: var(--maho-space-2);
+  flex-wrap: wrap;
 }
 .feed-generator-dialog .gen-feed-name {
   font-weight: 600;
@@ -239,7 +240,7 @@
 .feed-generator-dialog .gen-feed-status {
   font-size: var(--maho-text-sm);
   color: var(--maho-ink-muted);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .feed-generator-dialog .gen-status-ok {
   color: var(--maho-success);

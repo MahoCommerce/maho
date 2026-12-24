@@ -131,7 +131,7 @@ class Mage_Cms_Service_Media
         $targetPath = $directory . '/' . $targetFile;
 
         $image = \Maho::getImageManager()->decodeBinary($bytes);
-        $encoded = (string) $image->encodeUsingPath($targetPath, quality: Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality'));
+        $encoded = (string) $image->encodeUsingPath($targetPath, quality: \Maho::getConfiguredImageQuality());
         $mount->write($targetPath, $encoded);
         if ($replacePath !== null && $replacePath !== $targetPath) {
             $mount->delete($replacePath);

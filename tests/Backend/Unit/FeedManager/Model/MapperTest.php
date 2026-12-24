@@ -149,6 +149,15 @@ describe('One resolver for every output engine', function () {
         $template = renderItemTemplate($this->feed, $product, '{type="attribute" value="price"}');
         expect(trim($template))->toStartWith('80.00');
     });
+
+    test('the regular price is the price that the store crosses out, as the price history sets it', function () {
+        $product = firstSimpleProduct();
+        $product->setPrice(100.00)->setFinalPrice(80.00)->setTaxClassId(0);
+        $mapper = new Maho_FeedManager_Model_Mapper($this->feed);
+
+        expect((float) $mapper->extractProductData((clone $product)->setCrossedOutPrice(90.00))['regular_price'])->toBe(90.00)
+            ->and((float) $mapper->extractProductData((clone $product)->setCrossedOutPrice(null))['regular_price'])->toBe(80.00);
+    });
 });
 
 test('builds the image URLs from the media URL of the feed store', function () {

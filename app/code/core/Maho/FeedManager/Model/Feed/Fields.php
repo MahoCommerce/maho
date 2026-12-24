@@ -60,7 +60,7 @@ class Maho_FeedManager_Model_Feed_Fields
             return self::templateTags((string) $feed->getXmlItemTemplate());
         }
 
-        if ($format === 'json' && $feed->getJsonStructure()) {
+        if (in_array($format, ['json', 'jsonl'], true) && $feed->getJsonStructure()) {
             $structure = self::decode((string) $feed->getJsonStructure());
             if ($structure !== []) {
                 return self::structureProperties($structure);
@@ -70,6 +70,73 @@ class Maho_FeedManager_Model_Feed_Fields
         $mapper ??= Mage::getModel('feedmanager/mapper', $feed)->applyBuilderDefinitions();
 
         return $mapper->getMappedFieldNames();
+    }
+
+    /**
+     * The codes of the dynamic rules this feed uses.
+     *
+     * @return list<string>
+     */
+    public static function ruleCodes(
+        Maho_FeedManager_Model_Feed $feed,
+        ?Maho_FeedManager_Model_Mapper $mapper = null,
+    ): array {
+        $format = (string) $feed->getFileFormat();
+        $definition = self::decode((string) match ($format) {
+            'xml' => $feed->getXmlStructure(),
+            'csv' => $feed->getCsvColumns(),
+            'json', 'jsonl' => $feed->getJsonStructure(),
+            default => '',
+        });
+        if ($definition !== []) {
+            return self::collectRuleCodes($definition);
+        }
+
+        // An item template has no field type for a rule
+        if ($format === 'xml' && $feed->getXmlItemTemplate()) {
+            return [];
+        }
+
+        $mapper ??= Mage::getModel('feedmanager/mapper', $feed);
+
+        return $mapper->getRuleCodes();
+    }
+
+    /**
+     * The codes of the dynamic rules that the fields of a definition use, at every level.
+     *
+     * The builder keeps the old settings of a field whose type changed. The mapper does not read them, so they stay out.
+     *
+     * @param array<int|string, mixed> $fields
+     * @return list<string>
+     */
+    public static function collectRuleCodes(array $fields): array
+    {
+        $codes = [];
+        foreach ($fields as $config) {
+            if (!is_array($config)) {
+                continue;
+            }
+
+            $type = $config['type'] ?? 'string';
+            $children = $type === 'object' ? ($config['properties'] ?? null) : ($config['children'] ?? null);
+            if (is_array($children) && ($children !== [] || $type === 'object')) {
+                $codes = [...$codes, ...self::collectRuleCodes($children)];
+                continue;
+            }
+
+            if ($type === 'array' && is_array($config['items'] ?? null)) {
+                $config = $config['items'];
+            }
+            if (($config['source_type'] ?? null) === Maho_FeedManager_Model_Mapper::SOURCE_TYPE_RULE
+                && is_string($config['source_value'] ?? null)
+                && $config['source_value'] !== ''
+            ) {
+                $codes[] = $config['source_value'];
+            }
+        }
+
+        return array_values(array_unique($codes));
     }
 
     /**

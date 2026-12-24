@@ -160,7 +160,11 @@ class Maho_FeedManager_Model_Platform_Trovaprezzi extends Maho_FeedManager_Model
         'ShippingCost' => ['source_type' => 'static', 'source_value' => '0'],
         'EanCode' => ['source_type' => 'attribute', 'source_value' => 'gtin'],
         'PartNumber' => ['source_type' => 'attribute', 'source_value' => 'mpn'],
-        'Stock' => ['source_type' => 'rule', 'source_value' => 'stock_status'],
+        'Stock' => [
+            'source_type' => 'attribute',
+            'source_value' => 'is_in_stock',
+            'transformers' => 'conditional:operator=eq,compare_value=1,true_value=Y,false_value=N',
+        ],
         'Categories' => ['source_type' => 'attribute', 'source_value' => 'category_path'],
         'Weight' => ['source_type' => 'attribute', 'source_value' => 'weight'],
         'DeliveryTime' => ['source_type' => 'static', 'source_value' => '2-5 giorni lavorativi'],
