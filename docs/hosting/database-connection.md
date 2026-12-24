@@ -35,7 +35,8 @@ same values as the **Host** field of the installer and the `--db_host` option of
 
 - The port can also be in a separate node: `<port>3307</port>`. If `<host>` also has a port, Maho
   uses the port in `<host>`.
-- Without a port, Maho uses the default port: 3306 for MySQL and MariaDB, 5432 for PostgreSQL.
+- Without a port, Maho uses the default port: 3306 for MySQL and MariaDB, 5432 for PostgreSQL. For
+  PostgreSQL, the `PGPORT` environment variable changes this default.
 - <span class="version-badge">v27.1+</span> PostgreSQL accepts a port in `<host>`. Before this
   version, use `<port>`.
 - The `db:connect`, `db:query`, `db:export` and `db:import` commands read the same values.
