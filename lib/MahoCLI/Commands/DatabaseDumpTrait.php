@@ -320,21 +320,18 @@ trait DatabaseDumpTrait
             'pgsql' => 'PGPASSWORD',
             default => null,
         };
-        $environment = $conn['engine'] === 'pgsql'
-            ? $this->pgsqlEnvironment($conn['gssencmode'] ?? '')
-            : [];
-        if ($passwordVariable !== null && $conn['password'] !== '') {
-            $environment[$passwordVariable] = $conn['password'];
+        if ($conn['password'] === '') {
+            $passwordVariable = null;
         }
-        foreach ($environment as $name => $value) {
-            putenv("{$name}={$value}");
+        if ($passwordVariable !== null) {
+            putenv("{$passwordVariable}={$conn['password']}");
         }
 
         $wrapped = sprintf('%s -o pipefail -c %s', escapeshellarg(\Mage::findExecutable('bash') ?? 'bash'), escapeshellarg($command));
 
         passthru($wrapped, $exitCode);
-        foreach (array_keys($environment) as $name) {
-            putenv($name);
+        if ($passwordVariable !== null) {
+            putenv($passwordVariable);
         }
 
         return $exitCode;
@@ -380,7 +377,7 @@ trait DatabaseDumpTrait
                 '--clean',
                 '--if-exists',
                 ...$this->pgsqlConnectionArguments(HostAddress::parse($conn['host'], $conn['port']), $conn['username']),
-                $this->pgsqlDatabaseArgument($conn['dbname'], $conn['sslmode'] ?? ''),
+                $this->pgsqlDatabaseArgument($conn['dbname'], $conn['sslmode'] ?? '', $conn['gssencmode'] ?? ''),
             ]),
             'sqlite' => implode(' ', [
                 $binary,
@@ -416,7 +413,7 @@ trait DatabaseDumpTrait
                 'ON_ERROR_STOP=1',
                 ...$this->pgsqlConnectionArguments(HostAddress::parse($conn['host'], $conn['port']), $conn['username']),
                 '-d',
-                $this->pgsqlDatabaseArgument($conn['dbname'], $conn['sslmode'] ?? ''),
+                $this->pgsqlDatabaseArgument($conn['dbname'], $conn['sslmode'] ?? '', $conn['gssencmode'] ?? ''),
             ]),
             'sqlite' => implode(' ', [
                 $this->loadBinary($conn),
@@ -450,7 +447,7 @@ trait DatabaseDumpTrait
             '-q',
             ...$this->pgsqlConnectionArguments(HostAddress::parse($conn['host'], $conn['port']), $conn['username']),
             '-d',
-            $this->pgsqlDatabaseArgument($conn['dbname'], $conn['sslmode'] ?? ''),
+            $this->pgsqlDatabaseArgument($conn['dbname'], $conn['sslmode'] ?? '', $conn['gssencmode'] ?? ''),
         ]);
     }
 

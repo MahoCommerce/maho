@@ -26,6 +26,10 @@ it('connects with the port in the host, which wins over the port value', functio
         $this->markTestSkipped('A socket connection has no host and port.');
     }
 
+    if ($connection instanceof Pgsql && $address->port === null && getenv('PGSERVICE')) {
+        $this->markTestSkipped('The service file can set the port.');
+    }
+
     $host = str_contains($address->host, ':') ? "[{$address->host}]" : $address->host;
     $port = $address->port ?? ($connection instanceof Pgsql ? (getenv('PGPORT') ?: '5432') : '3306');
     if (str_contains($address->host . $port, ',')) {

@@ -179,7 +179,7 @@ it('builds a PostgreSQL load command that stops on the first error', function ()
 
     expect($command)->toBe(
         "zstd -dc '/tmp/dump.sql.zst' | psql -q -o /dev/null -v ON_ERROR_STOP=1"
-            . " -h 'db' -U 'maho' -d 'maho'",
+            . " -h 'db' -U 'maho' -d " . escapeshellarg("dbname='maho' gssencmode='disable'"),
     );
 });
 

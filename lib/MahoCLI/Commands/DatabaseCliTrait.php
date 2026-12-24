@@ -125,23 +125,17 @@ trait DatabaseCliTrait
      */
     private function pgsqlClientCommand(Element|false $connConfig): string
     {
-        $environment = $this->pgsqlEnvironment((string) $connConfig->gssencmode);
-        $environment['PGPASSFILE'] = $this->createTempPgpassFile((string) $connConfig->password);
-
-        $command = [];
-        foreach ($environment as $name => $value) {
-            $command[] = $name . '=' . escapeshellarg($value);
-        }
+        $configFile = $this->createTempPgpassFile((string) $connConfig->password);
 
         return implode(' ', [
-            ...$command,
+            'PGPASSFILE=' . escapeshellarg($configFile),
             'psql',
             ...$this->pgsqlConnectionArguments(
                 HostAddress::parse((string) $connConfig->host, (string) $connConfig->port),
                 (string) $connConfig->username,
             ),
             '-d',
-            $this->pgsqlDatabaseArgument((string) $connConfig->dbname, (string) $connConfig->sslmode),
+            $this->pgsqlDatabaseArgument((string) $connConfig->dbname, (string) $connConfig->sslmode, (string) $connConfig->gssencmode),
         ]);
     }
 
@@ -200,26 +194,22 @@ trait DatabaseCliTrait
     }
 
     /**
-     * The GSS setting of the PostgreSQL adapter, as the environment variable of libpq.
-     *
-     * @return array<string, string>
+     * The database argument of psql and pg_dump: a connection string with the settings of the PostgreSQL adapter.
      */
-    private function pgsqlEnvironment(string $gssencmode): array
+    private function pgsqlDatabaseArgument(string $dbname, string $sslmode, string $gssencmode): string
     {
-        return ['PGGSSENCMODE' => $gssencmode ?: 'disable'];
-    }
-
-    /**
-     * The database argument of psql and pg_dump, with the sslmode of the connection.
-     */
-    private function pgsqlDatabaseArgument(string $dbname, string $sslmode): string
-    {
-        // In a connection string, sslmode wins over a PGSERVICE file. PGSSLMODE does not.
-        if ($sslmode !== '') {
-            $dbname = sprintf("dbname='%s' sslmode='%s'", addcslashes($dbname, "'\\"), addcslashes($sslmode, "'\\"));
+        // A setting in the connection string wins over a PGSERVICE file. An environment variable does not.
+        $settings = ['dbname' => $dbname, 'sslmode' => $sslmode, 'gssencmode' => $gssencmode ?: 'disable'];
+        if ($sslmode === '') {
+            unset($settings['sslmode']);
         }
 
-        return escapeshellarg($dbname);
+        $connectionString = [];
+        foreach ($settings as $name => $value) {
+            $connectionString[] = sprintf("%s='%s'", $name, addcslashes($value, "'\\"));
+        }
+
+        return escapeshellarg(implode(' ', $connectionString));
     }
 
     private function createTempMySQLConfig(

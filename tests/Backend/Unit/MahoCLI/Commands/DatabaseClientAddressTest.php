@@ -79,7 +79,7 @@ it('gives the MySQL client the address that the application uses', function (str
 
 it('gives psql the address that the application uses, and a password for any address', function (string $class, string $connection, string $address): void {
     expect(runWithFakeDatabaseClient($class, 'pgsql', $connection))
-        ->toStartWith("{$address}-U\nmaho\n-d\nshop\n")
+        ->toStartWith("{$address}-U\nmaho\n-d\ndbname='shop' gssencmode='disable'\n")
         ->toEndWith("*:*:*:*:secret\n");
 })->with([DBQuery::class, DBConnect::class])->with([
     'host without a port' => ['<host>db</host>', "-h\ndb\n"],
@@ -91,7 +91,7 @@ it('gives psql the address that the application uses, and a password for any add
 
 it('gives psql the sslmode of the connection', function (string $class): void {
     expect(runWithFakeDatabaseClient($class, 'pgsql', '<host>db</host><sslmode>verify-full</sslmode>'))
-        ->toContain("-d\ndbname='shop' sslmode='verify-full'\n");
+        ->toContain("-d\ndbname='shop' sslmode='verify-full' gssencmode='disable'\n");
 })->with([DBQuery::class, DBConnect::class]);
 
 it('keeps a colon and a backslash in the psql password', function (string $class): void {

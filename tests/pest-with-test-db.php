@@ -398,6 +398,10 @@ class PestTestRunner
         $address = $this->getDbAddress();
         // Without -h and --protocol, a host in ~/.my.cnf wins over the socket.
         $server = ($address->isSocket ? '-h localhost --protocol=socket --socket=' : '-h ') . escapeshellarg($address->host);
+        // Without this, "protocol=tcp" in ~/.my.cnf moves "localhost" to the network.
+        if (!$address->isSocket && $address->host === 'localhost' && PHP_OS_FAMILY !== 'Windows') {
+            $server .= ' --protocol=socket';
+        }
         if (!$address->isSocket && $address->host !== 'localhost' && $address->port !== null) {
             $server .= ' -P ' . escapeshellarg($address->port);
         }
