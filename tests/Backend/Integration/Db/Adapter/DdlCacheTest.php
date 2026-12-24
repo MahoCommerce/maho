@@ -15,10 +15,6 @@ use Maho\Db\Ddl\Table;
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * The adapter keeps the description of a table in the cache for the next requests, and in its own memory until a reset.
- */
-
-/**
  * A cache that lives in memory and records the IDs that it is asked for
  */
 final class DdlCacheTestStore extends Mage_Core_Model_Cache
@@ -108,6 +104,15 @@ it('asks the cache once per request for the CREATE TABLE statement', function ()
     expect([$this->adapter->getCreateTable(DDL_CACHE_TABLE), $this->adapter->getCreateTable(DDL_CACHE_TABLE)])->toBe([$first, $first])
         ->and($this->store->loads)->toHaveCount(1);
 })->skip(fn(): bool => !Mage::getSingleton('core/resource')->getConnection('core_write') instanceof Mysql, 'Only MySQL and MariaDB have this statement');
+
+it('finds the columns that another connection saves after a first miss', function (): void {
+    expect($this->adapter->loadDdlCache(DDL_CACHE_TABLE, Mysql::DDL_DESCRIBE))->toBeFalse();
+
+    $other = clone $this->adapter;
+    $columns = $other->describeTable(DDL_CACHE_TABLE);
+
+    expect($this->adapter->loadDdlCache(DDL_CACHE_TABLE, Mysql::DDL_DESCRIBE))->toBe($columns);
+});
 
 it('reads the table again after', function (Closure $change, array $columns): void {
     $this->adapter->describeTable(DDL_CACHE_TABLE);
