@@ -118,6 +118,24 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
             ->and(getimagesizefromstring($content)[2])->toBe(IMAGETYPE_BMP);
     });
 
+    it('records the type of the stored file', function () {
+        $bytes = (string) Maho::getImageManager()->createImage(2, 2)->fill('c86432')->encodeUsingFileExtension('jpg');
+        $model = fileOptionType('png');
+
+        callFileOptionMethod($model, '_validateApiFileData', [
+            'name' => 'artwork.png',
+            'base64_encoded_data' => base64_encode($bytes),
+        ]);
+
+        $value = $model->getUserValue();
+        $path = $model->resolveStoragePath($value, 'quote_path');
+        $content = Mage::getStorage('custom_options')->read($path);
+        Mage::getStorage('custom_options')->delete($path);
+
+        expect(getimagesizefromstring($content)[2])->toBe(IMAGETYPE_PNG)
+            ->and($value['type'])->toBe('image/png');
+    });
+
     it('refuses image data that it cannot encode again', function () {
         // A WBMP image with the name of a JPEG
         $model = fileOptionType('jpg');

@@ -971,6 +971,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
                 }
                 if ($encoded !== '') {
                     $decodedData = $encoded;
+                    // The encode can change the file type, for example a JPEG with a .png name
+                    $detectedMime = (string) $finfo->buffer($encoded);
                 } elseif (!$isTiff) {
                     // The GD driver cannot decode a TIFF, so that file stays as it is
                     Mage::throwException(
