@@ -126,6 +126,11 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
         Mage::dispatchEvent('adminhtml_sales_order_create_process_data_before', $eventData);
 
+        // Before importPostData(), which copies the billing address while the quote has the box ticked
+        if ($this->getRequest()->getPost('shipping_as_billing') === '0') {
+            $this->_getOrderCreateModel()->setShippingAsBilling(false);
+        }
+
         /**
          * Saving order data
          */
@@ -154,7 +159,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
          */
         if (!$this->_getOrderCreateModel()->getQuote()->isVirtual()) {
             $shippingAsBilling = $this->getRequest()->getPost('shipping_as_billing');
-            // The submitted form leaves out an unticked box. A reload leaves out a box that the user did not change.
+            // The submitted form leaves out an unticked box. A reload without the box keeps the choice of the quote.
             if ($shippingAsBilling === null && $action !== 'save') {
                 $shippingAsBilling = $this->_getOrderCreateModel()->getShippingAddress()->getSameAsBilling();
             }

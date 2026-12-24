@@ -1134,6 +1134,10 @@ class AdminOrder
         if (!params.currency_id) {
             params.currency_id = this.currencyId;
         }
+        // Only the unticked state: a stale ticked box must not copy billing over another delivery address
+        if (document.getElementById('order-shipping_as_billing')?.checked === false) {
+            params.shipping_as_billing ??= 0;
+        }
         for (const [name, value] of Object.entries(this.serializeData('order-billing_method'))) {
             params[name] = value;
         }
