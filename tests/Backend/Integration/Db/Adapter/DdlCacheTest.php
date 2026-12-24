@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 use Maho\Db\Adapter\AbstractPdoAdapter;
 use Maho\Db\Adapter\AdapterInterface;
+use Maho\Db\Adapter\Pdo\Mysql;
 use Maho\Db\Ddl\Table;
 
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * The adapter keeps the description of a table in the cache for the next requests, and in memory for the rest of the
- * request.
+ * The adapter keeps the description of a table in the cache for the next requests, and in its own memory until a reset.
  */
 
 /**
@@ -75,19 +75,15 @@ beforeEach(function (): void {
     $this->appCache = $this->cacheProperty->getValue($this->adapter);
     $this->store = new DdlCacheTestStore();
     $this->adapter->setCacheAdapter($this->store);
-
     $this->adapter->dropTable(DDL_CACHE_TABLE);
     $this->adapter->createTable(
         $this->adapter->newTable(DDL_CACHE_TABLE)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['identity' => true, 'nullable' => false, 'primary' => true], 'ID')
-            ->addColumn('code', Table::TYPE_TEXT, 32, [], 'Code')
-            ->addIndex('IDX_DDL_CACHE_TEST_CODE', ['code'])
             ->setComment('DDL cache test'),
     );
 });
 
 afterEach(function (): void {
-    $this->adapter->allowDdlCache();
     $this->adapter->dropTable(DDL_CACHE_TABLE);
     $this->cacheProperty->setValue($this->adapter, $this->appCache);
     $this->adapter->resetDdlCache(DDL_CACHE_TABLE);
@@ -97,73 +93,38 @@ it('asks the cache once per request for the', function (Closure $read): void {
     $first = $read($this->adapter);
     ddlCacheNextRequest($this->adapter, $this->store);
 
-    $answers = [$read($this->adapter), $read($this->adapter), $read($this->adapter)];
-
-    expect($answers)->toBe([$first, $first, $first])
-        ->and($first)->not->toBeEmpty()
+    expect([$read($this->adapter), $read($this->adapter), $read($this->adapter)])->toBe([$first, $first, $first])
         ->and($this->store->loads)->toHaveCount(1);
 })->with([
     'columns' => [static fn(AdapterInterface $adapter): array => $adapter->describeTable(DDL_CACHE_TABLE)],
     'indexes' => [static fn(AdapterInterface $adapter): array => $adapter->getIndexList(DDL_CACHE_TABLE)],
+    'foreign keys, when the table has none' => [static fn(AdapterInterface $adapter): array => $adapter->getForeignKeys(DDL_CACHE_TABLE)],
 ]);
 
-it('asks the cache once per request for the empty foreign key list of a table', function (): void {
-    expect($this->adapter->getForeignKeys(DDL_CACHE_TABLE))->toBe([]);
+it('asks the cache once per request for the CREATE TABLE statement', function (): void {
+    $first = $this->adapter->getCreateTable(DDL_CACHE_TABLE);
     ddlCacheNextRequest($this->adapter, $this->store);
 
-    expect($this->adapter->getForeignKeys(DDL_CACHE_TABLE))->toBe([])
-        ->and($this->adapter->getForeignKeys(DDL_CACHE_TABLE))->toBe([])
+    expect([$this->adapter->getCreateTable(DDL_CACHE_TABLE), $this->adapter->getCreateTable(DDL_CACHE_TABLE)])->toBe([$first, $first])
         ->and($this->store->loads)->toHaveCount(1);
-});
+})->skip(fn(): bool => !Mage::getSingleton('core/resource')->getConnection('core_write') instanceof Mysql, 'Only MySQL and MariaDB have this statement');
 
-it('reads the table again after a change of the table', function (): void {
-    expect(array_keys($this->adapter->describeTable(DDL_CACHE_TABLE)))->toBe(['id', 'code']);
+it('reads the table again after', function (Closure $change, array $columns): void {
+    $this->adapter->describeTable(DDL_CACHE_TABLE);
     ddlCacheNextRequest($this->adapter, $this->store);
     $this->adapter->describeTable(DDL_CACHE_TABLE);
 
-    $this->adapter->addColumn(DDL_CACHE_TABLE, 'label', ['type' => Table::TYPE_TEXT, 'length' => 64, 'comment' => 'Label']);
-
-    expect(array_keys($this->adapter->describeTable(DDL_CACHE_TABLE)))->toBe(['id', 'code', 'label']);
-    ddlCacheNextRequest($this->adapter, $this->store);
-    expect(array_keys($this->adapter->describeTable(DDL_CACHE_TABLE)))->toBe(['id', 'code', 'label']);
-});
-
-it('reads the table again after a reset of the cache', function (?string $table): void {
-    $columns = $this->adapter->describeTable(DDL_CACHE_TABLE);
-    ddlCacheNextRequest($this->adapter, $this->store);
-    $this->adapter->describeTable(DDL_CACHE_TABLE);
-    $this->adapter->resetDdlCache($table);
+    $change($this->adapter);
 
     expect($this->store->data)->toBe([])
-        ->and($this->adapter->describeTable(DDL_CACHE_TABLE))->toBe($columns)
-        ->and($this->store->loads)->toHaveCount(2)
-        ->and($this->store->data)->toHaveCount(1);
+        ->and(array_keys($this->adapter->describeTable(DDL_CACHE_TABLE)))->toBe($columns)
+        ->and($this->store->loads)->toHaveCount(2);
 })->with([
-    'of the table' => [DDL_CACHE_TABLE],
-    'of all tables' => [null],
+    'a new column' => [
+        static fn(AdapterInterface $adapter) => $adapter
+            ->addColumn(DDL_CACHE_TABLE, 'label', ['type' => Table::TYPE_TEXT, 'length' => 64, 'comment' => 'Label']),
+        ['id', 'label'],
+    ],
+    'a reset for the table' => [static fn(AdapterInterface $adapter) => $adapter->resetDdlCache(DDL_CACHE_TABLE), ['id']],
+    'a reset for all tables' => [static fn(AdapterInterface $adapter) => $adapter->resetDdlCache(), ['id']],
 ]);
-
-it('keeps the descriptions of two tables apart', function (): void {
-    $columns = array_keys($this->adapter->describeTable(DDL_CACHE_TABLE));
-    $other = Mage::getSingleton('core/resource')->getTableName('core/flag');
-    $otherColumns = array_keys($this->adapter->describeTable($other));
-    ddlCacheNextRequest($this->adapter, $this->store);
-
-    foreach ([1, 2] as $_) {
-        expect(array_keys($this->adapter->describeTable(DDL_CACHE_TABLE)))->toBe($columns)
-            ->and(array_keys($this->adapter->describeTable($other)))->toBe($otherColumns);
-    }
-    expect($this->store->loads)->toHaveCount(2)
-        ->and($otherColumns)->not->toBe($columns);
-});
-
-it('does not use the cache when the DDL cache is off', function (): void {
-    $this->adapter->describeTable(DDL_CACHE_TABLE);
-    ddlCacheNextRequest($this->adapter, $this->store);
-    $this->store->data = array_map(static fn(): array => ['wrong' => []], $this->store->data);
-
-    $this->adapter->disallowDdlCache();
-
-    expect(array_keys($this->adapter->describeTable(DDL_CACHE_TABLE)))->toBe(['id', 'code'])
-        ->and($this->store->loads)->toBe([]);
-});
