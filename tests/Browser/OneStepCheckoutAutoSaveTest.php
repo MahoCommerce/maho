@@ -26,6 +26,7 @@ const ONESTEP_AUTOSAVE_CONFIG = [
     'carriers/freeshipping/free_shipping_subtotal',
     'carriers/flatrate/active',
     'carriers/flatrate/price',
+    'sales/gift_options/allow_order',
 ];
 
 beforeEach(function () {
@@ -215,7 +216,7 @@ it('places the order with the shipping address that the form shows', function ()
     $page->script("document.getElementById('billing:use_for_shipping_no').click()");
     settleOneStepSaves($page);
 
-    expect(placeOneStepOrder($page)['saves'])->toBe(['saveBilling', 'saveShipping: 2 Old Street', 'saveOrder']);
+    expect(placeOneStepOrder($page)['saves'])->toBe(['saveBilling', 'saveShipping: 2 Old Street', 'saveShippingMethod', 'saveOrder']);
 
     // A click right after an edit does not wait for the auto-save
     $page->script(<<<'JS'
@@ -226,10 +227,45 @@ it('places the order with the shipping address that the form shows', function ()
         })()
         JS);
 
-    expect(placeOneStepOrder($page)['saves'])->toBe(['saveBilling', 'saveShipping: 3 New Street', 'saveOrder']);
+    expect(placeOneStepOrder($page)['saves'])->toBe(['saveBilling', 'saveShipping: 3 New Street', 'saveShippingMethod', 'saveOrder']);
 });
 
-it('stops the order when an address save fails, and places it on the next click', function (string $failing, array $saves, string $message) {
+it('saves a gift message that the customer types after the save of the shipping method', function () {
+    saveOneStepAutoSaveConfig(['sales/gift_options/allow_order' => '1']);
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+
+    $page->script(<<<'JS'
+        document.getElementById('allow_gift_messages').click();
+        document.getElementById('allow_gift_messages_for_order').click();
+        for (const [name, value] of Object.entries({ from: 'Alice', to: 'Bob', message: 'Happy birthday' })) {
+            const field = document.getElementById(`gift-message-whole-${name}`);
+            field.value = value;
+            field.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        JS);
+    settleOneStepSaves($page);
+
+    // A message without a sender shows an error, and the order does not start
+    expect($page->script(<<<'JS'
+        (() => {
+            const from = document.getElementById('gift-message-whole-from');
+            from.value = '';
+            document.querySelector('.btn-checkout').click();
+            return [window.checkout.loadWaiting, from.classList.contains('validation-failed')];
+        })()
+        JS))->toBe([false, true]);
+
+    $page->script("document.getElementById('gift-message-whole-from').value = 'Alice'");
+    $order = placeOneStepOrder($page);
+
+    $quote = Mage::getModel('sales/quote')->getCollection()->setOrder('entity_id', 'DESC')->setPageSize(1)->getFirstItem();
+    $message = Mage::getModel('giftmessage/message')->load((int) $quote->getGiftMessageId());
+    expect($order['alerts'])->toBe(['Refused by the test'])
+        ->and([$message->getSender(), $message->getRecipient(), $message->getMessage()])->toBe(['Alice', 'Bob', 'Happy birthday']);
+});
+
+it('stops the order when a save fails, and places it on the next click', function (string $failing, array $saves, string $message) {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
     if ($failing === 'saveShipping') {
@@ -242,6 +278,7 @@ it('stops the order when an address save fails, and places it on the next click'
 })->with([
     'billing' => ['saveBilling', ['saveBilling'], 'Failed to save billing address. Please try again.'],
     'shipping' => ['saveShipping', ['saveBilling', 'saveShipping: 2 Old Street'], 'Failed to save shipping address. Please try again.'],
+    'shipping method' => ['saveShippingMethod', ['saveBilling', 'saveShippingMethod'], 'An error occurred while placing your order. Please try again.'],
 ]);
 
 it('shows each reason when the server refuses an address', function () {
@@ -384,7 +421,7 @@ it('saves the addresses before a PayPal card payment', function () {
         })()
         JS);
 
-    expect(placeOneStepOrder($page))->toBe(['saves' => ['saveBilling'], 'alerts' => ['Card submitted']])
+    expect(placeOneStepOrder($page))->toBe(['saves' => ['saveBilling', 'saveShippingMethod'], 'alerts' => ['Card submitted']])
         ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
 });
 
@@ -433,11 +470,11 @@ it('saves the addresses before the payment with the PayPal button', function (ar
     expect($sent)->toBe($expected)
         ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
 })->with([
-    'a changed street' => [[], ['street1' => '3 New Street'], ['saveBilling', 'saveShipping: 3 New Street', 'createOrder']],
+    'a changed street' => [[], ['street1' => '3 New Street'], ['saveBilling', 'saveShipping: 3 New Street', 'saveShippingMethod', 'createOrder']],
     'a missing last name' => [[], ['lastname' => ''], []],
     // PayPal gives the name and the address
-    'no billing name' => [['firstname' => ''], [], ['createOrder']],
-    'a billing name without an address' => [['street1' => '', 'city' => '', 'postcode' => ''], [], ['createOrder']],
+    'no billing name' => [['firstname' => ''], [], ['saveShippingMethod', 'createOrder']],
+    'a billing name without an address' => [['street1' => '', 'city' => '', 'postcode' => ''], [], ['saveShippingMethod', 'createOrder']],
 ]);
 
 it('asks for the terms and conditions before a PayPal card payment', function () {
@@ -580,7 +617,7 @@ it('locks the addresses and the shipping method while the order is in progress',
 
     // No auto-save follows the order
     settleOneStepSaves($page);
-    expect($page->script('window.editsDuringSaves'))->toBe(array_fill(0, 6, false))
+    expect($page->script('window.editsDuringSaves'))->toBe(array_fill(0, 9, false))
         ->and($page->script('window.canEdit()'))->toBe([true, true, true]);
 });
 

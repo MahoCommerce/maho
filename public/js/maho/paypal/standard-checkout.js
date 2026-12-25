@@ -21,7 +21,7 @@ class MahoPaypalStandardCheckout {
         // The buttons of the cart and of a product have no terms and conditions
         this._inCheckout = typeof Review !== 'undefined';
         this._agreementIds = null;
-        this._addressError = null;
+        this._saveError = null;
         this._approvedOrderId = null;
         this._mounted = false;
         this._paymentSession = null;
@@ -78,7 +78,7 @@ class MahoPaypalStandardCheckout {
             if (this._inCheckout && !this._acceptAgreements()) {
                 return;
             }
-            if (this._usesAddressForms() && !checkout.validateAddresses()) {
+            if (this._inCheckout && !this.reviewMode && !checkout.validateForms(this._usesAddressForms())) {
                 return;
             }
             try {
@@ -90,10 +90,10 @@ class MahoPaypalStandardCheckout {
             } catch (err) {
                 this.handleError(err);
                 this._createPaymentSession();
-                if (this._addressError) {
+                if (this._saveError) {
                     // The page can load the payment section again, which deletes the text of handleError()
-                    alert(this._addressError);
-                    this._addressError = null;
+                    alert(this._saveError);
+                    this._saveError = null;
                 }
             }
         });
@@ -113,8 +113,8 @@ class MahoPaypalStandardCheckout {
         if (this.addToCartFormId) {
             await this._addToCart();
         }
-        if (this._usesAddressForms()) {
-            await this._saveAddresses();
+        if (this._inCheckout && !this.reviewMode) {
+            await this._saveForms();
         }
 
         const saveVault = this.formDiv.querySelector('input[name="payment[save_vault]"]')?.checked || false;
@@ -137,19 +137,18 @@ class MahoPaypalStandardCheckout {
      * customer holds the name of the account, also when the customer has no address.
      */
     _usesAddressForms() {
-        if (!this._inCheckout || this.reviewMode) return false;
         const billing = new FormData(checkout.billingForm);
         const isFilled = (name) => Boolean(billing.get(name)?.trim());
         return isFilled('billing_address_id')
             || (isFilled('billing[firstname]') && ['billing[street][]', 'billing[city]', 'billing[postcode]'].some(isFilled));
     }
 
-    async _saveAddresses() {
+    async _saveForms() {
         checkout.setLoadWaiting('review');
         try {
-            await checkout.saveAddresses();
+            await checkout.saveForms(this._usesAddressForms());
         } catch (err) {
-            this._addressError = err.message;
+            this._saveError = err.message;
             throw new MahoPaypalCheckoutError(err.message);
         } finally {
             checkout.setLoadWaiting(false);

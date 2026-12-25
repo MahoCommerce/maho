@@ -259,9 +259,12 @@ class OneStepCheckout {
         return request;
     }
 
-    validateAddresses() {
-        const forms = [this.billingForm];
-        if (document.getElementById('billing:use_for_shipping_no')?.checked) {
+    validateForms(withAddresses = true) {
+        const forms = [this.shippingMethodForm];
+        if (withAddresses) {
+            forms.push(this.billingForm);
+        }
+        if (withAddresses && document.getElementById('billing:use_for_shipping_no')?.checked) {
             forms.push(this.shippingForm);
         }
         // Validate each form, so that each one shows its errors
@@ -269,29 +272,33 @@ class OneStepCheckout {
     }
 
     /**
-     * Save the addresses that the forms show now, after the requests that are already in the queue.
+     * Save the addresses and the shipping method form, with its gift message, after the requests that are already in
+     * the queue.
      * An auto-save can be pending, can fail, or can miss a change, so the order does not depend on it.
+     * @param {boolean} withAddresses - False when the order takes the address from PayPal
      * @returns {Promise} Rejects with the message for the customer when the order must stop.
      */
-    saveAddresses() {
-        this.debouncedSaveBilling.cancel();
-        this.debouncedSaveShipping.cancel();
+    saveForms(withAddresses = true) {
+        if (withAddresses) {
+            this.debouncedSaveBilling.cancel();
+            this.debouncedSaveShipping.cancel();
+        }
 
         const messages = this.config.messages;
         const saves = [];
-        if (this.billingForm) {
+        if (withAddresses && this.billingForm) {
             // estimateBilling copies only the address. This save gives the quote the customer fields
             // (email, date of birth, custom fields) and checks them.
             saves.push([this.urls.saveBilling, new FormData(this.billingForm), messages.saveBillingError]);
         }
-        if (this.shippingForm && document.getElementById('billing:use_for_shipping_no')?.checked) {
+        if (withAddresses && this.shippingForm && document.getElementById('billing:use_for_shipping_no')?.checked) {
             saves.push([this.urls.saveShipping, new FormData(this.shippingForm), messages.saveShippingError]);
         }
         const shippingMethod = document.querySelector('input[name="shipping_method"]:checked')?.value;
+        const shippingMethodData = shippingMethod && new FormData(this.shippingMethodForm);
 
         return this.queueRequest(async () => {
-            let shippingMethodsHtml = null;
-            for (const [url, body, errorMessage] of saves) {
+            const save = async (url, body, errorMessage) => {
                 let result;
                 try {
                     result = await mahoFetch(url, { method: 'POST', body, loaderArea: false, rejectOnError: false });
@@ -301,6 +308,12 @@ class OneStepCheckout {
                 if (result.error) {
                     throw new Error([result.message || errorMessage].flat().join('\n'));
                 }
+                return result;
+            };
+
+            let shippingMethodsHtml = null;
+            for (const [url, body, errorMessage] of saves) {
+                const result = await save(url, body, errorMessage);
                 if (result.update_section?.name === 'shipping-method') {
                     shippingMethodsHtml = result.update_section.html;
                 }
@@ -313,6 +326,9 @@ class OneStepCheckout {
                     this.autoSelectSingleShippingMethod();
                     throw new Error(messages.selectShippingMethodError);
                 }
+            }
+            if (shippingMethod) {
+                await save(this.urls.saveShippingMethod, shippingMethodData, messages.genericError);
             }
         });
     }
@@ -683,7 +699,7 @@ class OneStepCheckout {
             // Clear previous error messages
             self.clearErrors();
 
-            let isValid = self.validateAddresses();
+            let isValid = self.validateForms();
 
             // Validate shipping method is selected (for non-virtual orders)
             if (!self.isVirtual) {
@@ -728,7 +744,7 @@ class OneStepCheckout {
 
             const shownTotal = document.getElementById('checkout-review-total')?.value;
             self.setLoadWaiting('review');
-            self.saveAddresses().then(async () => {
+            self.saveForms().then(async () => {
                 // A review that loaded during the saves can hold a total that the customer did not see
                 const totalField = document.getElementById('checkout-review-total');
                 if (totalField && shownTotal !== undefined) {
