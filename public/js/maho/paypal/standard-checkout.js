@@ -18,6 +18,9 @@ class MahoPaypalStandardCheckout {
         // source. The native "Place Order" button stays the terminal action and runs
         // placeApprovedOrder() (capture + placement). onApprove does not redirect here.
         this.reviewMode = formDiv.dataset.reviewMode === '1';
+        // The buttons of the cart and of a product have no terms and conditions
+        this._inCheckout = typeof Review !== 'undefined';
+        this._agreementIds = null;
         this._approvedOrderId = null;
         this._mounted = false;
         this._paymentSession = null;
@@ -71,7 +74,7 @@ class MahoPaypalStandardCheckout {
         button._mahoPaypalBound = true;
 
         button.addEventListener('click', async () => {
-            if (this.reviewMode && !this._validateAgreements()) {
+            if (this._inCheckout && !this._acceptAgreements()) {
                 return;
             }
             try {
@@ -157,7 +160,7 @@ class MahoPaypalStandardCheckout {
      * approved PayPal order id, then redirect to success.
      */
     async placeApprovedOrder() {
-        if (!this._validateAgreements()) {
+        if (!this._acceptAgreements()) {
             return;
         }
         const orderId = this._approvedOrderId
@@ -176,7 +179,7 @@ class MahoPaypalStandardCheckout {
             body: JSON.stringify({
                 paypal_order_id: orderId,
                 method: this.methodCode,
-                ...(this.reviewMode ? { agreement_ids: this._checkedAgreementIds() } : {}),
+                agreement_ids: this._agreementIds,
             }),
             loaderArea: this.formDiv,
         });
@@ -188,21 +191,9 @@ class MahoPaypalStandardCheckout {
         }
     }
 
-    _checkedAgreementIds() {
-        return [...document.querySelectorAll('.checkout-agreements input[type="checkbox"]:checked')]
-            .map((box) => parseInt(box.name.match(/^agreement\[(\d+)\]$/)?.[1], 10))
-            .filter((id) => !Number.isNaN(id));
-    }
-
-    _validateAgreements() {
-        const boxes = document.querySelectorAll('.checkout-agreements input[type="checkbox"]');
-        for (const box of boxes) {
-            if (!box.checked) {
-                this.handleError(new MahoPaypalCheckoutError('Please agree to all the terms and conditions before placing the order.'));
-                return false;
-            }
-        }
-        return true;
+    _acceptAgreements() {
+        this._agreementIds = Review.acceptedAgreementIds();
+        return this._agreementIds !== null;
     }
 
     handleError(err) {

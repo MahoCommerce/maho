@@ -350,6 +350,37 @@ it('saves the addresses before a PayPal card payment', function () {
         ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
 });
 
+it('asks for the terms and conditions before a PayPal card payment', function () {
+    saveOneStepAutoSaveConfig(['payment/paypal_advanced_checkout/active' => '1']);
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+
+    // The step-by-step checkout calls this save() with no check of its own
+    $result = $page->script(<<<'JS'
+        (async () => {
+            const alerts = [];
+            const submitted = [];
+            window.alert = (message) => alerts.push(String(message));
+            document.body.insertAdjacentHTML('beforeend',
+                '<ol class="checkout-agreements"><li><input type="checkbox" name="agreement[7]"></li></ol>');
+            const id = 'payment_form_paypal_advanced_checkout';
+            const form = document.getElementById(id) ?? document.body.appendChild(Object.assign(document.createElement('div'), { id }));
+            form._paypalAdvanced = { async submitCard() { submitted.push(this.agreementIds); return false; } };
+            payment.currentMethod = 'paypal_advanced_checkout';
+
+            await Review.prototype.save.call(review);
+            document.querySelector('input[name="agreement[7]"]').checked = true;
+            await Review.prototype.save.call(review);
+            return { alerts, submitted };
+        })()
+        JS);
+
+    expect($result)->toBe([
+        'alerts' => ['Please agree to all the terms and conditions before placing the order.'],
+        'submitted' => [[7]],
+    ]);
+});
+
 it('sends the shown total with a PayPal payment, and shows the reason of a refusal', function (string $method, string $property, string $class) {
     saveOneStepAutoSaveConfig(["payment/{$method}/active" => '1']);
     $page = openOneStepCheckoutWithBilling();

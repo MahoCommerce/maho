@@ -23,5 +23,8 @@ SPDX-License-Identifier: AFL-3.0
         <validate-payment-methods-required translate="message">
             <message>Please specify payment method.</message>
         </validate-payment-methods-required>
+        <validate-agreements-required translate="message">
+            <message>Please agree to all the terms and conditions before placing the order.</message>
+        </validate-agreements-required>
     </script>
 </jstranslator>

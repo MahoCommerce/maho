@@ -135,6 +135,7 @@ class MahoPaypalAdvancedCheckout {
             body: JSON.stringify({
                 paypal_order_id: data.orderId,
                 method: this.methodCode,
+                agreement_ids: this.agreementIds,
             }),
             loaderArea: this.formDiv,
         });
@@ -177,6 +178,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return _origReviewSave.call(this);
         }
         if (checkout.loadWaiting) return;
+
+        card.agreementIds = Review.acceptedAgreementIds();
+        if (!card.agreementIds) return;
 
         checkout.setLoadWaiting('review');
         if (!await card.submitCard()) {
