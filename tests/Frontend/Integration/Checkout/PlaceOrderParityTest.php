@@ -656,5 +656,6 @@ it('places no order when another order spends a part of the gift card after the 
         ->and($refused['error_messages'])->toBe('The total of your order is now ' . $cart->getStore()->formatPrice($newTotal, false) . '. Check it and place the order again.')
         ->and($refused['update_section']['name'])->toBe('review')
         ->and($refused['update_section']['html'])->toContain('id="checkout-review-total" value="' . $newTotal . '"')
+        ->and($this->spy->paymentFailedEmails)->toBe([])
         ->and(placeOrderOf($cart)->getId())->toBeNull();
 });

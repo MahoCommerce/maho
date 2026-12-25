@@ -572,17 +572,18 @@ class Mage_Sales_Service_Order
             Mage::dispatchEvent('sales_quote_submit_validate', ['quote' => $quote]);
             // The conversion copies the currency of the quote, and the totals were just converted at the live rate
             $quote->collectTotals()->refreshCurrencyStamp();
-            if (!$this->isTotalUnchanged($quote)) {
-                throw new Mage_Core_Exception_Conflict($this->getTotalChangedMessage($quote));
+            if ($this->isTotalUnchanged($quote)) {
+                return $this->saveOrder($quote, $orderData, $convertor);
             }
-
-            return $this->saveOrder($quote, $orderData, $convertor);
         } catch (Throwable $e) {
             if ($actor === Actor::Customer && !$e instanceof Mage_Payment_Model_Info_Exception) {
                 $this->sendPaymentFailedEmail($quote, $e->getMessage());
             }
             throw $e;
         }
+
+        // No payment failed, so the store gets no email about it
+        throw new Mage_Core_Exception_Conflict($this->getTotalChangedMessage($quote));
     }
 
     /**
