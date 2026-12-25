@@ -579,3 +579,37 @@ it('places no order in the one page checkout when the total is not the one that 
     expect(placeOrderViaWeb($cart, ['shown_total' => (string) $total])['success'])->toBeTrue()
         ->and((float) placeOrderOf($cart)->getGrandTotal())->toBe($total);
 });
+
+it('compares the shown total with the total of the payment method that the order uses', function () {
+    $cart = $this->carts[0];
+    $shownTotal = (float) $cart->getGrandTotal();
+    Mage::app()->getStore()->setConfig('payment/banktransfer/active', '1');
+    $rule = Mage::getModel('salesrule/rule')
+        ->setName('Bank transfer discount ' . uniqid())
+        ->setIsActive(true)
+        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setCustomerGroupIds([0])
+        ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_NO_COUPON)
+        ->setSimpleAction(Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION)
+        ->setDiscountAmount(10);
+    $rule->loadPost(['conditions' => [
+        '1' => ['type' => 'salesrule/rule_condition_combine', 'aggregator' => 'all', 'value' => '1'],
+        '1--1' => ['type' => 'salesrule/rule_condition_address', 'attribute' => 'payment_method', 'operator' => '==', 'value' => 'banktransfer'],
+    ]]);
+    $rule->save();
+    // beforeEach already loaded the list of rules, without the new one
+    Mage::unregister('_singleton/sales/quote_address_total_collector');
+    Mage::unregister('_singleton/salesrule/validator');
+
+    try {
+        $refused = placeOrderViaWeb($cart, ['payment' => ['method' => 'banktransfer'], 'shown_total' => (string) $shownTotal]);
+    } finally {
+        $rule->delete();
+        Mage::app()->getStore()->setConfig('payment/banktransfer/active', '0');
+    }
+
+    expect($refused['success'])->toBeFalse()
+        ->and($refused['error_messages'])->toContain('The total of your order is now')
+        ->and((float) placeOrderReload($cart)->getGrandTotal())->toBeLessThan($shownTotal)
+        ->and(placeOrderOf($cart)->getId())->toBeNull();
+});

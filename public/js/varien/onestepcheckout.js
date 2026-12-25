@@ -60,6 +60,9 @@ class OneStepCheckout {
         // Queue for serializing checkout requests to prevent race conditions
         this.requestQueue = Promise.resolve();
 
+        // True from an edit of an address until the page loads the payment methods again
+        this.addressEdited = false;
+
         this.init();
     }
 
@@ -191,6 +194,7 @@ class OneStepCheckout {
             // of the forms moves the focus out of a field, which sends a change event.
             if (this.loadWaiting) return;
 
+            this.addressEdited = true;
             clearTimeout(timeout);
             timeout = setTimeout(() => func(...args), wait);
         };
@@ -287,19 +291,13 @@ class OneStepCheckout {
             }
 
             if (shippingMethodsHtml !== null) {
+                this.updateShippingMethods(shippingMethodsHtml);
                 // The server drops the shipping method when the saved address has no rate for it
-                const isAvailable = this.hasShippingMethod(shippingMethodsHtml, shippingMethod);
-                this.updateShippingMethods(shippingMethodsHtml, !isAvailable);
-                if (!isAvailable) {
+                if (document.querySelector('input[name="shipping_method"]:checked')?.value !== shippingMethod) {
                     throw new Error(messages.selectShippingMethodError);
                 }
             }
         });
-    }
-
-    hasShippingMethod(html, code) {
-        const methods = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('input[name="shipping_method"]');
-        return [...methods].some((method) => method.value === code);
     }
 
     saveBilling() {
@@ -436,6 +434,7 @@ class OneStepCheckout {
         if (!shippingMethodForm) return;
 
         const formData = new FormData(shippingMethodForm);
+        this.addressEdited = false;
 
         // Show loading on both sections that will be updated
         this.setLoading('onestep-payment', true);
@@ -506,7 +505,7 @@ class OneStepCheckout {
         this.loadReview();
     }
 
-    updateShippingMethods(html, autoSave = true) {
+    updateShippingMethods(html) {
         const container = document.getElementById('checkout-shipping-method-load');
         const placeholder = document.getElementById('shipping-method-placeholder');
 
@@ -517,9 +516,7 @@ class OneStepCheckout {
                 placeholder.style.display = 'none';
             }
             // If only one shipping method, trigger save to load payment methods
-            if (autoSave) {
-                this.autoSelectSingleShippingMethod();
-            }
+            this.autoSelectSingleShippingMethod();
         }
     }
 
@@ -722,6 +719,10 @@ class OneStepCheckout {
                 await originalSave();
                 // A refused order can replace the review section, which creates a new review object
                 self.wrapReviewSave();
+                // The click stopped the auto-save that loads the payment methods of the new address
+                if (self.addressEdited && !self.loadWaiting && !review.isSuccess) {
+                    self.saveShippingMethod();
+                }
             }, (error) => {
                 self.setLoadWaiting(false);
                 alert(error.message);

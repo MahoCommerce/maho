@@ -609,8 +609,9 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
                 // A custom theme can send no total
                 $shownTotal = $this->getRequest()->getPost('shown_total');
                 if (is_numeric($shownTotal) && !$this->getOnepage()->isCurrentGrandTotal((float) $shownTotal)) {
-                    $this->_prepareTotalChangedResponse();
-                    return;
+                    $this->loadLayout('checkout_onepage_review');
+                    $this->getOnepage()->getCheckout()->setUpdateSection('review');
+                    Mage::throwException($this->getOnepage()->getTotalChangedMessage());
                 }
 
                 $this->getOnepage()->saveOrder(array_keys((array) $this->getRequest()->getPost('agreement', [])));
@@ -680,27 +681,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     }
 
     /**
-     * Place no order, and show the new total to the customer
-     */
-    protected function _prepareTotalChangedResponse(): void
-    {
-        $quote = $this->getOnepage()->getQuote();
-        $this->loadLayout('checkout_onepage_review');
-        $this->_prepareDataJSON([
-            'success' => false,
-            'error' => true,
-            'error_messages' => $this->__(
-                'The total of your order is now %s. Check it and place the order again.',
-                $quote->getStore()->formatPrice($quote->getGrandTotal(), false),
-            ),
-            'update_section' => [
-                'name' => 'review',
-                'html' => $this->_getReviewHtml(),
-            ],
-        ]);
-    }
-
-    /**
      * Check can page show for unregistered users
      */
     protected function _canShowForUnregisteredUsers(): bool
@@ -713,7 +693,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     /**
      * Prepare JSON formatted data for response to client
      *
-     * @param array<string, array<int|string, string>|bool|int|string> $response
+     * @param array<string, int|list<string>|string>|array<string, array<int|string, string>|int|string>|array<string, array<string, string>|true> $response
      */
     protected function _prepareDataJSON(array $response): \Mage_Core_Controller_Response_Http
     {

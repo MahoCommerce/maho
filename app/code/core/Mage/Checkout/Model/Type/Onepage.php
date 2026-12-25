@@ -504,6 +504,16 @@ class Mage_Checkout_Model_Type_Onepage
         return $store->roundPrice($quote->getGrandTotal()) === $store->roundPrice($shownTotal);
     }
 
+    public function getTotalChangedMessage(): string
+    {
+        $quote = $this->getQuote();
+
+        return Mage::helper('checkout')->__(
+            'The total of your order is now %s. Check it and place the order again.',
+            $quote->getStore()->formatPrice($quote->getGrandTotal(), false),
+        );
+    }
+
     /**
      * Create order based on checkout type. Create customer if necessary.
      *

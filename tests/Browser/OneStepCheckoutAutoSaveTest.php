@@ -14,8 +14,10 @@ uses(MahoBrowserTestCase::class)->group('browser');
 
 const ONESTEP_AUTOSAVE_CONFIG = [
     'payment/banktransfer/active',
+    'payment/checkmo/active',
     'carriers/freeshipping/active',
     'carriers/freeshipping/free_shipping_subtotal',
+    'carriers/flatrate/active',
     'carriers/flatrate/price',
 ];
 
@@ -106,12 +108,14 @@ function settleOneStepSaves(object $page): void
 }
 
 /**
- * Click "Place Order" and return the saves that the page sent, with the shipping street, and the messages that it
- * showed. The order request gets a refusal from the test, so the cart stays. A save named $failing gets a 500.
+ * Click "Place Order" and return the saves that the page sent before its first message, with the shipping street, and
+ * the messages. The order request gets a refusal from the test, so the cart stays. A save named $failing gets $answer,
+ * or a 500 without one.
  *
+ * @param array<string, mixed>|null $answer
  * @return array{saves: list<string>, alerts: list<string>}
  */
-function placeOneStepOrder(object $page, string $failing = ''): array
+function placeOneStepOrder(object $page, string $failing = '', ?array $answer = null): array
 {
     return $page->script(sprintf(<<<'JS'
         (async () => {
@@ -119,13 +123,18 @@ function placeOneStepOrder(object $page, string $failing = ''): array
             const originalAlert = window.alert;
             const saves = [];
             const alerts = [];
+            const answer = %s;
             window.alert = (message) => alerts.push(String(message));
             window.fetch = async (url, options) => {
                 const action = String(url).match(/onepage\/(\w+)/)?.[1];
                 const street = options?.body instanceof FormData ? options.body.get('shipping[street][]') : null;
-                saves.push(street ? `${action}: ${street}` : action);
+                if (alerts.length === 0) {
+                    saves.push(street ? `${action}: ${street}` : action);
+                }
                 if (action === %s) {
-                    return new Response('', { status: 500 });
+                    return answer
+                        ? new Response(JSON.stringify(answer), { headers: { 'Content-Type': 'application/json' } })
+                        : new Response('', { status: 500 });
                 }
                 if (action === 'saveOrder') {
                     return new Response(JSON.stringify({ success: false, error: true, error_messages: 'Refused by the test' }),
@@ -144,7 +153,7 @@ function placeOneStepOrder(object $page, string $failing = ''): array
             }
             return { saves, alerts };
         })()
-        JS, json_encode($failing)));
+        JS, json_encode($answer), json_encode($failing)));
 }
 
 it('saves the payment method once per click after the payment section reloads', function () {
@@ -209,6 +218,73 @@ it('stops the order when an address save fails, and places it on the next click'
     'shipping' => ['saveShipping', ['saveBilling', 'saveShipping: 2 Old Street'], 'Failed to save shipping address. Please try again.'],
 ]);
 
+it('shows each reason when the server refuses an address', function () {
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+
+    expect(placeOneStepOrder($page, 'saveBilling', ['error' => 1, 'message' => ['First reason.', 'Second reason.']]))
+        ->toBe(['saves' => ['saveBilling'], 'alerts' => ["First reason.\nSecond reason."]]);
+});
+
+it('stops the order when the selected shipping method has no rate for the saved address', function () {
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+    saveOneStepAutoSaveConfig([
+        'carriers/flatrate/active' => '0',
+        'carriers/freeshipping/active' => '1',
+        'carriers/freeshipping/free_shipping_subtotal' => '0',
+    ]);
+
+    expect(placeOneStepOrder($page))
+        ->toBe(['saves' => ['saveBilling'], 'alerts' => ['Please select a shipping method.']]);
+
+    // The page selects the only method that is left, and saves it
+    settleOneStepSaves($page);
+    expect(placeOneStepOrder($page)['saves'])->toContain('saveOrder');
+});
+
+it('stops the order when the save of the selected shipping method failed', function () {
+    saveOneStepAutoSaveConfig(['carriers/freeshipping/active' => '1', 'carriers/freeshipping/free_shipping_subtotal' => '0']);
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+    $page->script("document.querySelector('input[value=\"flatrate_flatrate\"]').click()");
+    settleOneStepSaves($page);
+
+    // The page shows free shipping, and the cart keeps flat rate
+    $page->script(<<<'JS'
+        (async () => {
+            const originalFetch = window.fetch;
+            window.fetch = async () => new Response('', { status: 500 });
+            document.querySelector('input[value="freeshipping_freeshipping"]').click();
+            await window.checkout.requestQueue;
+            window.fetch = originalFetch;
+        })()
+        JS);
+
+    expect(placeOneStepOrder($page))
+        ->toBe(['saves' => ['saveBilling'], 'alerts' => ['Please select a shipping method.']]);
+});
+
+it('shows the payment methods of the new address when the server refuses an order right after an edit', function () {
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+    saveOneStepAutoSaveConfig(['payment/checkmo/active' => '0', 'payment/banktransfer/active' => '1']);
+
+    $page->script(<<<'JS'
+        (() => {
+            window.alerts = [];
+            window.alert = (message) => window.alerts.push(String(message));
+            const street = document.getElementById('billing:street1');
+            street.value = '3 New Street';
+            street.dispatchEvent(new Event('change', { bubbles: true }));
+            document.querySelector('.btn-checkout').click();
+        })()
+        JS);
+
+    waitForScript($page, "document.querySelector('#checkout-payment-method-load input[value=\"banktransfer\"]') !== null", 15);
+    expect($page->script('window.alerts'))->toHaveCount(1);
+});
+
 it('locks the address forms while the order is in progress', function () {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
@@ -239,7 +315,7 @@ it('locks the address forms while the order is in progress', function () {
         ->and($page->script('window.canEditAddress()'))->toBe([true, true]);
 });
 
-it('asks the customer to check a total that changed since the page showed it', function () {
+it('asks the customer to check a total that changed since the page showed it', function (string $beforeClick) {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
     $shownTotal = (float) $page->script("document.getElementById('checkout-review-total').value");
@@ -247,13 +323,14 @@ it('asks the customer to check a total that changed since the page showed it', f
     saveOneStepAutoSaveConfig(['carriers/flatrate/price' => '12']);
 
     // A click places the order or gives a message. The page changes when it places the order.
-    $page->script(<<<'JS'
+    $page->script(sprintf(<<<'JS'
         (async () => {
             window.alerts = [];
             window.alert = (message) => window.alerts.push(String(message));
+            %s
             document.querySelector('.btn-checkout').click();
         })()
-        JS);
+        JS, $beforeClick));
     waitForScript($page, 'window.alerts.length === 1 && window.checkout.loadWaiting === false', 15);
 
     $newTotal = (float) $page->script("document.getElementById('checkout-review-total').value");
@@ -265,4 +342,7 @@ it('asks the customer to check a total that changed since the page showed it', f
 
     $page->script("document.querySelector('.btn-checkout').click()");
     $page->waitForText('Your order has been received');
-});
+})->with([
+    'no review loads after the click' => [''],
+    'a review with the new total loads after the click' => ['window.checkout.saveBilling(); window.checkout.loadReview();'],
+]);
