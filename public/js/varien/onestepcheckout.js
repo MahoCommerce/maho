@@ -407,6 +407,33 @@ class OneStepCheckout {
         this.loadReview();
     }
 
+    /**
+     * Save the shipping method form right before the order is placed.
+     * The form also contains the additional fields (for example the gift
+     * message), which are not part of the billing or payment form and would
+     * otherwise be lost when edited after the shipping method was saved.
+     * @returns {Promise}
+     */
+    saveShippingMethodBeforeOrder() {
+        if (this.isVirtual) return Promise.resolve();
+
+        const shippingMethodForm = document.getElementById('co-shipping-method-form');
+        const selected = document.querySelector('input[name="shipping_method"]:checked');
+        if (!shippingMethodForm || !selected) return Promise.resolve();
+
+        const formData = new FormData(shippingMethodForm);
+        return mahoFetch(this.urls.saveShippingMethod, {
+            method: 'POST',
+            body: formData,
+            loaderArea: false
+        }).then((result) => {
+            if (result && result.error) {
+                throw new Error(result.message || this.config.messages.genericError);
+            }
+            return result;
+        });
+    }
+
     initPaymentMethodAutoSave() {
         // Listen for payment method selection changes
         const container = document.getElementById('checkout-payment-method-load');
@@ -663,15 +690,20 @@ class OneStepCheckout {
                         alert(result.message || self.config.messages.saveBillingError);
                         return;
                     }
-                    originalSave();
+                    return self.saveShippingMethodBeforeOrder().then(originalSave).catch((error) => {
+                        alert(error?.message || self.config.messages.genericError);
+                    });
                 }).catch((error) => {
                     alert(error?.message || self.config.messages.saveBillingError);
                 });
                 return;
             }
 
-            // Call original save
-            return originalSave();
+            // Save the shipping method form (additional fields such as the gift
+            // message) before the order, then call original save.
+            return self.saveShippingMethodBeforeOrder().then(originalSave).catch((error) => {
+                alert(error?.message || self.config.messages.genericError);
+            });
         };
     }
 
