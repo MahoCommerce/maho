@@ -298,9 +298,10 @@ class OneStepCheckout {
             }
 
             if (shippingMethodsHtml !== null) {
-                this.updateShippingMethods(shippingMethodsHtml);
+                this.updateShippingMethods(shippingMethodsHtml, false);
                 // The server drops the shipping method when the saved address has no rate for it
                 if (document.querySelector('input[name="shipping_method"]:checked')?.value !== shippingMethod) {
+                    this.autoSelectSingleShippingMethod();
                     throw new Error(messages.selectShippingMethodError);
                 }
             }
@@ -520,7 +521,7 @@ class OneStepCheckout {
         this.loadReview();
     }
 
-    updateShippingMethods(html) {
+    updateShippingMethods(html, autoSave = true) {
         const container = document.getElementById('checkout-shipping-method-load');
         const placeholder = document.getElementById('shipping-method-placeholder');
 
@@ -531,7 +532,9 @@ class OneStepCheckout {
                 placeholder.style.display = 'none';
             }
             // If only one shipping method, trigger save to load payment methods
-            this.autoSelectSingleShippingMethod();
+            if (autoSave) {
+                this.autoSelectSingleShippingMethod();
+            }
         }
     }
 
