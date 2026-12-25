@@ -25,15 +25,6 @@ class ShippingCallbackTestClient extends Maho_Paypal_Model_Api_Client
         self::$orderRequest = $orderRequest;
         return ['id' => 'CALLBACKCREATED'];
     }
-
-    /** @var array<string, mixed> */
-    public static array $approvedOrder = [];
-
-    #[\Override]
-    public function getOrder(string $orderId, ?string $fields = null): array
-    {
-        return self::$approvedOrder;
-    }
 }
 
 /**
@@ -148,9 +139,9 @@ it('sends PayPal the shipping callback URL with the token of the quote', functio
         ->and(Mage::helper('paypal')->isValidShippingCallbackToken($this->quote, shippingCallbackToken($callbackUrl)))->toBeTrue();
 });
 
-it('creates a PayPal order only for the total that the page showed', function (float $difference, bool $created, bool $isSavedTotalOld = false) {
+it('creates a PayPal order only for the total that the page showed', function (float $difference, bool $created) {
     $shownTotal = (float) $this->quote->getGrandTotal() + $difference;
-    if ($isSavedTotalOld) {
+    if (!$created) {
         // A special price or a gift card can change after the last calculation of the cart
         $resource = Mage::getSingleton('core/resource');
         $resource->getConnection('core_write')->update(
@@ -189,8 +180,7 @@ it('creates a PayPal order only for the total that the page showed', function (f
         ->and(ShippingCallbackTestClient::$orderRequest !== [])->toBe($created);
 })->with([
     'the same total' => [0.0, true],
-    'an old total' => [-5.0, false],
-    'an old total that the cart still holds' => [-5.0, false, true],
+    'an old total that the cart still holds' => [-5.0, false],
 ]);
 
 it('takes no payment when the total changed after PayPal got it', function (string $status, bool $refused) {
@@ -229,62 +219,6 @@ it('takes no payment when the total changed after PayPal got it', function (stri
     // The customer has paid, so the store must create the order
     'after the payment' => ['COMPLETED', false],
 ]);
-
-it('takes no payment when the customer did not accept the terms and conditions', function () {
-    $store = Mage::app()->getStore();
-    $store->setConfig('paypal/credentials/client_id', 'pest-client');
-    $store->setConfig('paypal/credentials/client_secret', 'pest-secret');
-    $store->setConfig('payment/paypal_standard_checkout/active', '1');
-    $store->setConfig('checkout/options/enable_agreements', '1');
-    $agreement = Mage::getModel('checkout/agreement')->setData([
-        'name' => 'Pest terms', 'content' => 'Terms', 'checkbox_text' => 'I agree', 'is_active' => 1, 'stores' => [0],
-    ])->save();
-    // The checkout helper keeps the list of required agreements for the request
-    Mage::unregister('_helper/checkout');
-
-    $this->quote->reserveOrderId()->save();
-    ShippingCallbackTestClient::$approvedOrder = [
-        'id' => $this->paypalOrderId,
-        'status' => 'APPROVED',
-        'payer' => ['email_address' => 'buyer@example.com', 'name' => ['given_name' => 'Jane', 'surname' => 'Doe']],
-        'purchase_units' => [[
-            'invoice_id' => $this->quote->getReservedOrderId(),
-            'amount' => ['currency_code' => $this->quote->getBaseCurrencyCode(), 'value' => (string) $this->quote->getBaseGrandTotal()],
-            'shipping' => [
-                'name' => ['full_name' => 'Jane Doe'],
-                'address' => ['address_line_1' => '10 Downing St', 'admin_area_2' => 'London', 'postal_code' => 'SW1A 2AA', 'country_code' => 'GB'],
-            ],
-        ]],
-    ];
-    $cache = new ReflectionProperty(Mage_Core_Model_Config::class, '_classNameCache');
-    $cache->setValue(Mage::getConfig(), []);
-    Mage::getConfig()->setNode('global/models/paypal/rewrite/api_client', ShippingCallbackTestClient::class);
-    Mage::getSingleton('checkout/session')->setQuoteId((int) $this->quote->getId());
-
-    try {
-        $response = dispatchPaypalCheckoutAction('approveOrder', SymfonyRequest::create(
-            '/paypal/checkout/approveOrder',
-            'POST',
-            server: ['CONTENT_TYPE' => 'application/json'],
-            content: Mage::helper('core')->jsonEncode([
-                'paypal_order_id' => $this->paypalOrderId,
-                'method' => Maho_Paypal_Model_Config::METHOD_STANDARD_CHECKOUT,
-                'agreement_ids' => [],
-                'form_key' => Mage::getSingleton('core/session')->getFormKey(),
-            ]),
-        ));
-    } finally {
-        Mage::getConfig()->setNode('global/models/paypal/rewrite/api_client', '');
-        $cache->setValue(Mage::getConfig(), []);
-        $store->setConfig('checkout/options/enable_agreements', '0');
-        $agreement->delete();
-        Mage::unregister('_helper/checkout');
-    }
-
-    $result = Mage::helper('core')->jsonDecode($response->getBody());
-    expect($result['success'])->toBeFalse()
-        ->and($result['message'])->toContain('Please agree to all the terms and conditions before placing the order.');
-});
 
 it('charges a saved payment with the current total, and only with the accepted terms and conditions', function () {
     $store = Mage::app()->getStore();

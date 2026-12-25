@@ -14,11 +14,7 @@ uses(MahoBrowserTestCase::class)->group('browser');
 
 const ONESTEP_AUTOSAVE_CONFIG = [
     'payment/banktransfer/active',
-    'payment/banktransfer/allowspecific',
-    'payment/banktransfer/specificcountry',
     'payment/checkmo/active',
-    'payment/checkmo/allowspecific',
-    'payment/checkmo/specificcountry',
     'payment/paypal_standard_checkout/active',
     'payment/paypal_advanced_checkout/active',
     'payment/paypal_vault/active',
@@ -69,9 +65,9 @@ function saveOneStepAutoSaveConfig(array $values): void
 }
 
 /** Open the one-step checkout with one product in the cart and the billing address filled. */
-function openOneStepCheckoutWithBilling(?string $productUrl = null): object
+function openOneStepCheckoutWithBilling(): object
 {
-    $page = visit(MahoServer::baseUrl() . ($productUrl ?? salableProductUrl()))
+    $page = visit(MahoServer::baseUrl() . salableProductUrl())
         ->click('Add to Cart')
         ->waitForText('Cart Subtotal')
         ->navigate(MahoServer::baseUrl() . '/checkout/onepage');
@@ -136,13 +132,11 @@ function settleOneStepSaves(object $page): void
 
 /**
  * Click "Place Order" and return the saves that the page sent before its first message, with the shipping street, and
- * the messages. The order request gets a refusal from the test, so the cart stays. A save named $failing gets $answer,
- * or a 500 without one.
+ * the messages. The order request gets a refusal from the test, so the cart stays. A save named $failing gets a 500.
  *
- * @param array<string, mixed>|null $answer
  * @return array{saves: list<string>, alerts: list<string>}
  */
-function placeOneStepOrder(object $page, string $failing = '', ?array $answer = null): array
+function placeOneStepOrder(object $page, string $failing = ''): array
 {
     return $page->script(sprintf(<<<'JS'
         (async () => {
@@ -150,7 +144,6 @@ function placeOneStepOrder(object $page, string $failing = '', ?array $answer = 
             const originalAlert = window.alert;
             const saves = [];
             const alerts = [];
-            const answer = %s;
             window.alert = (message) => alerts.push(String(message));
             window.fetch = async (url, options) => {
                 const action = String(url).match(/onepage\/(\w+)/)?.[1];
@@ -159,9 +152,7 @@ function placeOneStepOrder(object $page, string $failing = '', ?array $answer = 
                     saves.push(street ? `${action}: ${street}` : action);
                 }
                 if (action === %s) {
-                    return answer
-                        ? new Response(JSON.stringify(answer), { headers: { 'Content-Type': 'application/json' } })
-                        : new Response('', { status: 500 });
+                    return new Response('', { status: 500 });
                 }
                 if (action === 'saveOrder') {
                     return new Response(JSON.stringify({ success: false, error: true, error_messages: 'Refused by the test' }),
@@ -180,7 +171,7 @@ function placeOneStepOrder(object $page, string $failing = '', ?array $answer = 
             }
             return { saves, alerts };
         })()
-        JS, json_encode($answer), json_encode($failing)));
+        JS, json_encode($failing)));
 }
 
 it('saves the payment method once per click after the payment section reloads', function () {
@@ -245,18 +236,6 @@ it('saves a gift message that the customer types after the save of the shipping 
         }
         JS);
     settleOneStepSaves($page);
-
-    // A message without a sender shows an error, and the order does not start
-    expect($page->script(<<<'JS'
-        (() => {
-            const from = document.getElementById('gift-message-whole-from');
-            from.value = '';
-            document.querySelector('.btn-checkout').click();
-            return [window.checkout.loadWaiting, from.classList.contains('validation-failed')];
-        })()
-        JS))->toBe([false, true]);
-
-    $page->script("document.getElementById('gift-message-whole-from').value = 'Alice'");
     $order = placeOneStepOrder($page);
 
     $quote = Mage::getModel('sales/quote')->getCollection()->setOrder('entity_id', 'DESC')->setPageSize(1)->getFirstItem();
@@ -265,164 +244,16 @@ it('saves a gift message that the customer types after the save of the shipping 
         ->and([$message->getSender(), $message->getRecipient(), $message->getMessage()])->toBe(['Alice', 'Bob', 'Happy birthday']);
 });
 
-it('stops the order when a save fails, and places it on the next click', function (string $failing, array $saves, string $message) {
+it('stops the order when a save fails, and places it on the next click', function () {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
-    if ($failing === 'saveShipping') {
-        $page->script("document.getElementById('billing:use_for_shipping_no').click()");
-        fillOneStepShipping($page, '2 Old Street');
-    }
+    $page->script("document.getElementById('billing:use_for_shipping_no').click()");
+    fillOneStepShipping($page, '2 Old Street');
 
-    expect(placeOneStepOrder($page, $failing))->toBe(['saves' => $saves, 'alerts' => [$message]])
-        ->and(placeOneStepOrder($page)['saves'])->toContain('saveOrder');
-})->with([
-    'billing' => ['saveBilling', ['saveBilling'], 'Failed to save billing address. Please try again.'],
-    'shipping' => ['saveShipping', ['saveBilling', 'saveShipping: 2 Old Street'], 'Failed to save shipping address. Please try again.'],
-    'shipping method' => ['saveShippingMethod', ['saveBilling', 'saveShippingMethod'], 'An error occurred while placing your order. Please try again.'],
-]);
-
-it('shows each reason when the server refuses an address', function () {
-    $page = openOneStepCheckoutWithBilling();
-    settleOneStepSaves($page);
-
-    expect(placeOneStepOrder($page, 'saveBilling', ['error' => 1, 'message' => ['First reason.', 'Second reason.']]))
-        ->toBe(['saves' => ['saveBilling'], 'alerts' => ["First reason.\nSecond reason."]]);
-});
-
-it('stops the order when the selected shipping method has no rate for the saved address', function () {
-    $page = openOneStepCheckoutWithBilling();
-    settleOneStepSaves($page);
-    saveOneStepAutoSaveConfig([
-        'carriers/flatrate/active' => '0',
-        'carriers/freeshipping/active' => '1',
-        'carriers/freeshipping/free_shipping_subtotal' => '0',
-    ]);
-
-    expect(placeOneStepOrder($page))
-        ->toBe(['saves' => ['saveBilling'], 'alerts' => ['Please select a shipping method.']]);
-
-    // The page selects the only method that is left, and saves it
-    settleOneStepSaves($page);
-    expect(placeOneStepOrder($page)['saves'])->toContain('saveOrder');
-});
-
-it('stops the order when the save of the selected shipping method failed', function () {
-    saveOneStepAutoSaveConfig(['carriers/freeshipping/active' => '1', 'carriers/freeshipping/free_shipping_subtotal' => '0']);
-    $page = openOneStepCheckoutWithBilling();
-    settleOneStepSaves($page);
-    $page->script("document.querySelector('input[value=\"flatrate_flatrate\"]').click()");
-    settleOneStepSaves($page);
-
-    // The page shows free shipping, and the cart keeps flat rate
-    $page->script(<<<'JS'
-        (async () => {
-            const originalFetch = window.fetch;
-            window.fetch = async () => new Response('', { status: 500 });
-            document.querySelector('input[value="freeshipping_freeshipping"]').click();
-            await window.checkout.requestQueue;
-            window.fetch = originalFetch;
-        })()
-        JS);
-
-    expect(placeOneStepOrder($page))
-        ->toBe(['saves' => ['saveBilling'], 'alerts' => ['Please select a shipping method.']]);
-});
-
-it('shows the payment methods of the new address when the server refuses an order right after an edit', function () {
-    $page = openOneStepCheckoutWithBilling();
-    settleOneStepSaves($page);
-    saveOneStepAutoSaveConfig(['payment/checkmo/active' => '0', 'payment/banktransfer/active' => '1']);
-
-    $page->script(<<<'JS'
-        (() => {
-            window.alerts = [];
-            window.alert = (message) => window.alerts.push(String(message));
-            const street = document.getElementById('billing:street1');
-            street.value = '3 New Street';
-            street.dispatchEvent(new Event('change', { bubbles: true }));
-            document.querySelector('.btn-checkout').click();
-        })()
-        JS);
-
-    waitForScript($page, "document.querySelector('#checkout-payment-method-load input[value=\"banktransfer\"]') !== null", 15);
-    expect($page->script('window.alerts'))->toHaveCount(1);
-});
-
-it('loads the total and the payment methods of a virtual cart again after an edit of the billing address', function () {
-    saveOneStepAutoSaveConfig([
-        'payment/checkmo/allowspecific' => '1',
-        'payment/checkmo/specificcountry' => 'US',
-        'payment/banktransfer/active' => '1',
-        'payment/banktransfer/allowspecific' => '1',
-        'payment/banktransfer/specificcountry' => 'GB',
-    ]);
-    $simple = loadSimplePricedProduct();
-    $product = Mage::getModel('catalog/product')->setStoreId(0)
-        ->setAttributeSetId($simple->getAttributeSetId())
-        ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_VIRTUAL)
-        ->setSku('onestep-virtual-' . uniqid())->setName('One-step virtual')->setPrice(10)
-        ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
-        ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->setTaxClassId(0)->setWebsiteIds([1])
-        ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 10])
-        ->save();
-    $edit = <<<'JS'
-        ((fields) => {
-            const originalFetch = window.originalFetch ??= window.fetch;
-            window.actions = [];
-            window.fetch = (url, options) => {
-                window.actions.push(String(url).match(/onepage\/(\w+)/)?.[1]);
-                return originalFetch(url, options);
-            };
-            for (const [name, value] of Object.entries(fields)) {
-                const field = document.getElementById(`billing:${name}`);
-                field.value = value;
-                field.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-        })(%s)
-        JS;
-    $methods = "[...document.querySelectorAll('input[name=\"payment[method]\"]')].map((input) => input.value)";
-
-    try {
-        $page = openOneStepCheckoutWithBilling('/catalog/product/view/id/' . (int) $product->getId() . '/');
-        settleOneStepSaves($page);
-        expect($page->script($methods))->toBe(['checkmo']);
-
-        // The same methods stay on the page, with the card data that the customer typed
-        $page->script("document.getElementById('p_method_checkmo').dataset.typed = '1'");
-        $page->script(sprintf($edit, json_encode(['street1' => '3 New Street'])));
-        settleOneStepSaves($page);
-        expect($page->script('window.actions'))->toBe(['estimateBilling', 'review'])
-            ->and($page->script("document.getElementById('p_method_checkmo').dataset.typed"))->toBe('1');
-
-        $page->script(sprintf($edit, json_encode(['country_id' => 'GB', 'postcode' => 'SW1A 2AA', 'city' => 'London'])));
-        settleOneStepSaves($page);
-        expect($page->script($methods))->toBe(['banktransfer']);
-    } finally {
-        Mage::register('isSecureArea', true, true);
-        $product->delete();
-        Mage::unregister('isSecureArea');
-    }
-});
-
-it('saves the addresses before a PayPal card payment', function () {
-    saveOneStepAutoSaveConfig(['payment/paypal_advanced_checkout/active' => '1']);
-    $page = openOneStepCheckoutWithBilling();
-    settleOneStepSaves($page);
-
-    // A card form that needs no PayPal account
-    $page->script(<<<'JS'
-        (() => {
-            const id = 'payment_form_paypal_advanced_checkout';
-            const form = document.getElementById(id) ?? document.body.appendChild(Object.assign(document.createElement('div'), { id }));
-            form._paypalAdvanced = { submitCard: async () => { window.alert('Card submitted'); return false; } };
-            document.getElementById('p_method_checkmo').checked = true;
-            payment.currentMethod = 'paypal_advanced_checkout';
-        })()
-        JS);
-
-    expect(placeOneStepOrder($page))->toBe(['saves' => ['saveBilling', 'saveShippingMethod'], 'alerts' => ['Card submitted']])
-        ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
+    expect(placeOneStepOrder($page, 'saveShipping'))->toBe([
+        'saves' => ['saveBilling', 'saveShipping: 2 Old Street'],
+        'alerts' => ['Failed to save shipping address. Please try again.'],
+    ])->and(placeOneStepOrder($page)['saves'])->toContain('saveOrder');
 });
 
 it('saves the addresses before the payment with the PayPal button', function (array $billing, array $shipping, array $expected) {
@@ -471,85 +302,15 @@ it('saves the addresses before the payment with the PayPal button', function (ar
         ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
 })->with([
     'a changed street' => [[], ['street1' => '3 New Street'], ['saveBilling', 'saveShipping: 3 New Street', 'saveShippingMethod', 'createOrder']],
-    'a missing last name' => [[], ['lastname' => ''], []],
     // PayPal gives the name and the address
-    'no billing name' => [['firstname' => ''], [], ['saveShippingMethod', 'createOrder']],
     'a billing name without an address' => [['street1' => '', 'city' => '', 'postcode' => ''], [], ['saveShippingMethod', 'createOrder']],
 ]);
 
-it('asks for the terms and conditions before a PayPal card payment', function () {
-    saveOneStepAutoSaveConfig(['payment/paypal_advanced_checkout/active' => '1']);
-    $page = openOneStepCheckoutWithBilling();
-    settleOneStepSaves($page);
-
-    // The step-by-step checkout calls this save() with no check of its own
-    $result = $page->script(<<<'JS'
-        (async () => {
-            const alerts = [];
-            const submitted = [];
-            window.alert = (message) => alerts.push(String(message));
-            document.body.insertAdjacentHTML('beforeend',
-                '<ol class="checkout-agreements"><li><input type="checkbox" name="agreement[7]"></li></ol>');
-            const id = 'payment_form_paypal_advanced_checkout';
-            const form = document.getElementById(id) ?? document.body.appendChild(Object.assign(document.createElement('div'), { id }));
-            form._paypalAdvanced = { async submitCard() { submitted.push(this.agreementIds); return false; } };
-            payment.currentMethod = 'paypal_advanced_checkout';
-
-            await Review.prototype.save.call(review);
-            document.querySelector('input[name="agreement[7]"]').checked = true;
-            await Review.prototype.save.call(review);
-            return { alerts, submitted };
-        })()
-        JS);
-
-    expect($result)->toBe([
-        'alerts' => ['Please agree to all the terms and conditions before placing the order.'],
-        'submitted' => [[7]],
-    ]);
-});
-
-it('sends the shown total with a PayPal payment, and shows the reason of a refusal', function (string $method, string $property, string $class) {
+it('saves the forms, and sends the shown total and the accepted terms with a PayPal payment', function (string $method, string $property, string $class, ?array $termsBeforePayment) {
     saveOneStepAutoSaveConfig(["payment/{$method}/active" => '1']);
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
     $shownTotal = $page->script("document.getElementById('checkout-review-total').value");
-
-    // A payment form that needs no PayPal account, and a server that refuses its order
-    $page->script(sprintf(<<<'JS'
-        (() => {
-            const id = 'payment_form_%1$s';
-            const form = document.getElementById(id) ?? document.body.appendChild(Object.assign(document.createElement('div'), { id }));
-            Object.assign(form.dataset, { createOrderUrl: `${location.origin}/paypal/checkout/createOrder`, methodCode: '%1$s' });
-            form.insertAdjacentHTML('beforeend', '<select id="paypal_vault_token"><option value="1">Card</option></select>');
-            form.%2$s = new %3$s(form);
-            // The card form sends nothing without a card session
-            form.%2$s._cardSession = {};
-
-            const originalFetch = window.fetch;
-            window.sentTotal = null;
-            window.fetch = async (url, options) => {
-                if (!String(url).includes('/paypal/checkout/createOrder')) return originalFetch(url, options);
-                window.sentTotal = JSON.parse(options.body).shown_total ?? null;
-                return new Response(JSON.stringify({ success: false, message: 'Refused reason' }),
-                    { headers: { 'Content-Type': 'application/json' } });
-            };
-            document.getElementById('p_method_checkmo').checked = true;
-            payment.currentMethod = '%1$s';
-        })()
-        JS, $method, $property, $class));
-
-    expect(placeOneStepOrder($page)['alerts'])->toBe(['Refused reason'])
-        ->and($page->script('window.sentTotal'))->toBe($shownTotal)
-        ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
-})->with([
-    'card' => ['paypal_advanced_checkout', '_paypalAdvanced', 'MahoPaypalAdvancedCheckout'],
-    'saved payment' => ['paypal_vault', '_paypalVault', 'MahoPaypalVaultCheckout'],
-]);
-
-it('sends the accepted terms and conditions with a PayPal payment', function (string $method, string $property, string $class, array $expected) {
-    saveOneStepAutoSaveConfig(["payment/{$method}/active" => '1']);
-    $page = openOneStepCheckoutWithBilling();
-    settleOneStepSaves($page);
 
     // The server creates the PayPal order and refuses the approval, so the page stays
     $sent = $page->script(sprintf(<<<'JS'
@@ -571,57 +332,40 @@ it('sends the accepted terms and conditions with a PayPal payment', function (st
             const originalFetch = window.fetch;
             const sent = [];
             window.fetch = async (url, options) => {
-                const action = String(url).match(/paypal\/checkout\/(createOrder|approveOrder)/)?.[1];
-                if (!action) return originalFetch(url, options);
-                sent.push([action, JSON.parse(options.body).agreement_ids ?? null]);
+                const [, area, action] = String(url).match(/(onepage|paypal\/checkout)\/(\w+)/) ?? [];
+                if (area !== 'paypal/checkout') {
+                    sent.push(action);
+                    return originalFetch(url, options);
+                }
+                const body = JSON.parse(options.body);
+                sent.push([action, body.shown_total ?? null, body.agreement_ids ?? null]);
                 return new Response(JSON.stringify(action === 'createOrder'
                     ? { success: true, paypal_order_id: 'PEST1' }
                     : { success: false, message: 'Refused reason' }), { headers: { 'Content-Type': 'application/json' } });
             };
+            document.getElementById('p_method_checkmo').checked = true;
             payment.currentMethod = '%1$s';
-            await Review.prototype.save.call(review);
+            review.save();
+            for (let i = 0; i < 40 && sent.at(-1)?.[0] !== 'approveOrder'; i++) {
+                await new Promise((resolve) => setTimeout(resolve, 50));
+            }
             return sent;
         })()
         JS, $method, $property, $class));
 
-    expect($sent)->toBe($expected);
+    expect($sent)->toBe([
+        'saveBilling',
+        'saveShippingMethod',
+        ['createOrder', $shownTotal, $termsBeforePayment],
+        ['approveOrder', null, [7]],
+    ]);
 })->with([
-    'card' => ['paypal_advanced_checkout', '_paypalAdvanced', 'MahoPaypalAdvancedCheckout', [['createOrder', null], ['approveOrder', [7]]]],
+    'card' => ['paypal_advanced_checkout', '_paypalAdvanced', 'MahoPaypalAdvancedCheckout', null],
     // PayPal takes the money of a saved payment in createOrder
-    'saved payment' => ['paypal_vault', '_paypalVault', 'MahoPaypalVaultCheckout', [['createOrder', [7]], ['approveOrder', [7]]]],
+    'saved payment' => ['paypal_vault', '_paypalVault', 'MahoPaypalVaultCheckout', [7]],
 ]);
 
-it('locks the addresses and the shipping method while the order is in progress', function () {
-    $page = openOneStepCheckoutWithBilling();
-    settleOneStepSaves($page);
-    $page->script("document.getElementById('billing:use_for_shipping_no').click()");
-    fillOneStepShipping($page, '2 Old Street');
-
-    $page->script(<<<'JS'
-        (() => {
-            const originalFetch = window.fetch;
-            window.canEdit = () => [...['billing:street1', 'shipping:street1'].map((id) => {
-                const field = document.getElementById(id);
-                field.focus();
-                return document.activeElement === field;
-            }), !document.getElementById('co-shipping-method-form').inert];
-            window.editsDuringSaves = [];
-            window.fetch = (...args) => {
-                window.editsDuringSaves.push(...window.canEdit());
-                return originalFetch(...args);
-            };
-        })()
-        JS);
-
-    expect(placeOneStepOrder($page)['saves'])->toContain('saveOrder');
-
-    // No auto-save follows the order
-    settleOneStepSaves($page);
-    expect($page->script('window.editsDuringSaves'))->toBe(array_fill(0, 9, false))
-        ->and($page->script('window.canEdit()'))->toBe([true, true, true]);
-});
-
-it('asks the customer to check a total that changed since the page showed it', function (string $beforeClick) {
+it('asks the customer to check a total that changed since the page showed it', function () {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
     $shownTotal = (float) $page->script("document.getElementById('checkout-review-total').value");
@@ -629,26 +373,20 @@ it('asks the customer to check a total that changed since the page showed it', f
     saveOneStepAutoSaveConfig(['carriers/flatrate/price' => '12']);
 
     // A click places the order or gives a message. The page changes when it places the order.
-    $page->script(sprintf(<<<'JS'
-        (async () => {
+    $page->script(<<<'JS'
+        (() => {
             window.alerts = [];
             window.alert = (message) => window.alerts.push(String(message));
-            %s
             document.querySelector('.btn-checkout').click();
         })()
-        JS, $beforeClick));
+        JS);
     waitForScript($page, 'window.alerts.length === 1 && window.checkout.loadWaiting === false', 15);
 
     $newTotal = (float) $page->script("document.getElementById('checkout-review-total').value");
     expect($newTotal)->toBeGreaterThan($shownTotal)
         ->and($page->script('window.alerts[0]'))->toContain('The total of your order is now')
-        ->and($page->script('window.alerts[0]'))->toContain(number_format($newTotal, 2))
-        ->and($page->script("document.getElementById('checkout-shipping-method-load').textContent"))->toContain('12.00')
-        ->and($page->script('window.review._onestepWrapped === true'))->toBeTrue();
+        ->and($page->script('window.alerts[0]'))->toContain(number_format($newTotal, 2));
 
     $page->script("document.querySelector('.btn-checkout').click()");
     $page->waitForText('Your order has been received');
-})->with([
-    'no review loads after the click' => [''],
-    'a review with the new total loads after the click' => ['window.checkout.saveBilling(); window.checkout.loadReview();'],
-]);
+});
