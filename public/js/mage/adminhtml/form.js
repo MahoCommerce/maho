@@ -740,19 +740,25 @@ function onAddressCountryChanged(countryElement) {
 
 function setPostcodeOptional(zipElement, country) {
     setPostcodeFormat(zipElement, country);
-    var spanElement = zipElement.parentElement?.querySelector('label > span.required');
-    if (!spanElement || (typeof optionalZipCountries == 'undefined')) {
+    if (!zipElement || (typeof optionalZipCountries == 'undefined')) {
         return; // nothing to do (for example in system config)
     }
+    // The label can sit in a sibling table cell (no wrapper around both) or inside parentElement.
+    const spanElement = zipElement.parentElement?.querySelector('label > span.required')
+        || (zipElement.id ? document.querySelector(`label[for="${CSS.escape(zipElement.id)}"] > span.required`) : null);
     if (optionalZipCountries.indexOf(country) != -1) {
         Validation.reset(zipElement);
         while (zipElement.classList.contains('required-entry')) {
             zipElement.classList.remove('required-entry');
         }
-        spanElement.style.display = 'none';
+        if (spanElement) {
+            spanElement.style.display = 'none';
+        }
     } else {
         zipElement.classList.add('required-entry');
-        spanElement.style.display = '';
+        if (spanElement) {
+            spanElement.style.display = '';
+        }
     }
 }
 
