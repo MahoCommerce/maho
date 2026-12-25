@@ -231,8 +231,11 @@ it('locks the address forms while the order is in progress', function () {
         })()
         JS);
 
-    expect(placeOneStepOrder($page)['saves'])->toContain('saveOrder')
-        ->and($page->script('window.editsDuringSaves'))->toBe([false, false, false, false])
+    expect(placeOneStepOrder($page)['saves'])->toContain('saveOrder');
+
+    // No auto-save follows the order
+    settleOneStepSaves($page);
+    expect($page->script('window.editsDuringSaves'))->toBe([false, false, false, false])
         ->and($page->script('window.canEditAddress()'))->toBe([true, true]);
 });
 

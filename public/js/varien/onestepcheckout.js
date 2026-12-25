@@ -187,13 +187,12 @@ class OneStepCheckout {
     debounce(func, wait) {
         let timeout;
         const executedFunction = (...args) => {
+            // The order saves the addresses itself, and an auto-save can reach the server after the order. The lock
+            // of the forms moves the focus out of a field, which sends a change event.
+            if (this.loadWaiting) return;
+
             clearTimeout(timeout);
-            timeout = setTimeout(() => {
-                // The order saves the addresses itself. A save beside it can reach the server after the order.
-                if (!this.loadWaiting) {
-                    func(...args);
-                }
-            }, wait);
+            timeout = setTimeout(() => func(...args), wait);
         };
         executedFunction.cancel = () => clearTimeout(timeout);
         return executedFunction;
