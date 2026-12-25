@@ -285,6 +285,29 @@ it('shows the payment methods of the new address when the server refuses an orde
     expect($page->script('window.alerts'))->toHaveCount(1);
 });
 
+it('loads the review again after an edit of the billing address of a virtual cart', function () {
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+
+    $page->script(<<<'JS'
+        (() => {
+            const originalFetch = window.fetch;
+            window.actions = [];
+            window.fetch = (url, options) => {
+                window.actions.push(String(url).match(/onepage\/(\w+)/)?.[1]);
+                return originalFetch(url, options);
+            };
+            window.checkout.isVirtual = true;
+            const street = document.getElementById('billing:street1');
+            street.value = '3 New Street';
+            street.dispatchEvent(new Event('change', { bubbles: true }));
+        })()
+        JS);
+    settleOneStepSaves($page);
+
+    expect($page->script('window.actions'))->toBe(['estimateBilling', 'review']);
+});
+
 it('locks the address forms while the order is in progress', function () {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);

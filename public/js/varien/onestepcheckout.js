@@ -349,6 +349,11 @@ class OneStepCheckout {
                 }
             }
         });
+
+        // Without a shipping method, no other save loads the new total
+        if (this.isVirtual) {
+            this.loadReview();
+        }
     }
 
     saveShipping() {
@@ -571,11 +576,8 @@ class OneStepCheckout {
         // Save billing to recalculate totals
         this.saveBilling();
 
-        if (this.isVirtual) {
-            // Virtual products: just refresh review
-            this.loadReview();
-            return;
-        }
+        // saveBilling already refreshes the review of a virtual cart
+        if (this.isVirtual) return;
 
         // Then refresh payment and review (saveShippingMethod includes loadReview)
         const selectedShipping = document.querySelector('input[name="shipping_method"]:checked');
