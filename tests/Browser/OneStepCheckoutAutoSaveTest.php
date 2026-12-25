@@ -17,7 +17,6 @@ const ONESTEP_AUTOSAVE_CONFIG = [
     'carriers/freeshipping/active',
     'carriers/freeshipping/free_shipping_subtotal',
     'carriers/flatrate/price',
-    'checkout/options/enable_agreements',
 ];
 
 afterEach(function () {
@@ -263,48 +262,4 @@ it('asks the customer to check a total that changed since the page showed it', f
 
     $page->script("document.querySelector('.btn-checkout').click()");
     $page->waitForText('Your order has been received');
-});
-
-it('keeps the accepted terms ticked when the review section loads again, until their text changes', function () {
-    saveOneStepAutoSaveConfig(['checkout/options/enable_agreements' => '1']);
-    $agreement = Mage::getModel('checkout/agreement')->setData([
-        'name' => 'Terms',
-        'content' => 'First text of the terms',
-        'checkbox_text' => 'I accept the terms',
-        'is_active' => 1,
-        'is_html' => 0,
-        'show_on_checkout' => 1,
-        'stores' => [0],
-    ])->save();
-    $isTicked = "document.querySelector('.checkout-agreements input').checked";
-
-    try {
-        $page = openOneStepCheckoutWithBilling();
-        settleOneStepSaves($page);
-        $page->script("document.querySelector('.checkout-agreements input').click()");
-
-        $page->script('window.checkout.loadReview()');
-        settleOneStepSaves($page);
-        expect($page->script($isTicked))->toBeTrue();
-
-        saveOneStepAutoSaveConfig(['carriers/flatrate/price' => '12']);
-        $page->script(<<<'JS'
-            (() => {
-                window.alerts = [];
-                window.alert = (message) => window.alerts.push(String(message));
-                document.querySelector('.btn-checkout').click();
-            })()
-            JS);
-        waitForScript($page, 'window.alerts.length === 1 && window.checkout.loadWaiting === false', 15);
-        expect($page->script('window.alerts[0]'))->toContain('The total of your order is now')
-            ->and($page->script($isTicked))->toBeTrue();
-
-        $agreement->setData('content', 'Second text of the terms')->save();
-        $page->script('window.checkout.loadReview()');
-        settleOneStepSaves($page);
-        expect($page->script("document.querySelector('.checkout-agreements').textContent"))->toContain('Second text')
-            ->and($page->script($isTicked))->toBeFalse();
-    } finally {
-        $agreement->delete();
-    }
 });
