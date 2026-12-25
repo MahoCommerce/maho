@@ -388,7 +388,7 @@ it('sends the shown total with a PayPal payment, and shows the reason of a refus
     'saved payment' => ['paypal_vault', '_paypalVault', 'MahoPaypalVaultCheckout'],
 ]);
 
-it('locks the address forms while the order is in progress', function () {
+it('locks the addresses and the shipping method while the order is in progress', function () {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
     $page->script("document.getElementById('billing:use_for_shipping_no').click()");
@@ -397,14 +397,14 @@ it('locks the address forms while the order is in progress', function () {
     $page->script(<<<'JS'
         (() => {
             const originalFetch = window.fetch;
-            window.canEditAddress = () => ['billing:street1', 'shipping:street1'].map((id) => {
+            window.canEdit = () => [...['billing:street1', 'shipping:street1'].map((id) => {
                 const field = document.getElementById(id);
                 field.focus();
                 return document.activeElement === field;
-            });
+            }), !document.getElementById('co-shipping-method-form').inert];
             window.editsDuringSaves = [];
             window.fetch = (...args) => {
-                window.editsDuringSaves.push(...window.canEditAddress());
+                window.editsDuringSaves.push(...window.canEdit());
                 return originalFetch(...args);
             };
         })()
@@ -414,8 +414,8 @@ it('locks the address forms while the order is in progress', function () {
 
     // No auto-save follows the order
     settleOneStepSaves($page);
-    expect($page->script('window.editsDuringSaves'))->toBe([false, false, false, false])
-        ->and($page->script('window.canEditAddress()'))->toBe([true, true]);
+    expect($page->script('window.editsDuringSaves'))->toBe(array_fill(0, 6, false))
+        ->and($page->script('window.canEdit()'))->toBe([true, true, true]);
 });
 
 it('asks the customer to check a total that changed since the page showed it', function (string $beforeClick) {

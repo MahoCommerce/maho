@@ -933,8 +933,8 @@ class OneStepCheckout {
 
         this.loadWaiting = step;
 
-        // The order uses the addresses of the click, so an edit after it must not be possible
-        for (const form of [this.billingForm, this.shippingForm]) {
+        // The order uses the addresses and the shipping method of the click, so an edit after it must not be possible
+        for (const form of [this.billingForm, this.shippingForm, this.shippingMethodForm]) {
             form?.toggleAttribute('inert', Boolean(step));
         }
     }
