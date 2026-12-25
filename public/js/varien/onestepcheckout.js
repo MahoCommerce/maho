@@ -649,6 +649,7 @@ class OneStepCheckout {
         if (review._onestepWrapped) return;
         review._onestepWrapped = true;
 
+        const wrappedReview = review;
         const originalSave = review.save.bind(review);
         const self = this;
 
@@ -732,7 +733,7 @@ class OneStepCheckout {
                 // A refused order can replace the review section, which creates a new review object
                 self.wrapReviewSave();
                 // The click stopped the auto-save that loads the payment methods of the new address
-                if (self.paymentMethodsOutdated && !self.loadWaiting && !review.isSuccess) {
+                if (self.paymentMethodsOutdated && !self.loadWaiting && !wrappedReview.isSuccess) {
                     self.saveShippingMethod();
                 }
             }, (error) => {

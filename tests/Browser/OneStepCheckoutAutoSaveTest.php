@@ -17,6 +17,7 @@ const ONESTEP_AUTOSAVE_CONFIG = [
     'payment/checkmo/active',
     'payment/paypal_standard_checkout/active',
     'payment/paypal_advanced_checkout/active',
+    'payment/paypal_vault/active',
     'carriers/freeshipping/active',
     'carriers/freeshipping/free_shipping_subtotal',
     'carriers/flatrate/active',
@@ -348,6 +349,44 @@ it('saves the addresses before a PayPal card payment', function () {
     expect(placeOneStepOrder($page))->toBe(['saves' => ['saveBilling'], 'alerts' => ['Card submitted']])
         ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
 });
+
+it('sends the shown total with a PayPal payment, and shows the reason of a refusal', function (string $method, string $property, string $class) {
+    saveOneStepAutoSaveConfig(["payment/{$method}/active" => '1']);
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+    $shownTotal = $page->script("document.getElementById('checkout-review-total').value");
+
+    // A payment form that needs no PayPal account, and a server that refuses its order
+    $page->script(sprintf(<<<'JS'
+        (() => {
+            const id = 'payment_form_%1$s';
+            const form = document.getElementById(id) ?? document.body.appendChild(Object.assign(document.createElement('div'), { id }));
+            Object.assign(form.dataset, { createOrderUrl: `${location.origin}/paypal/checkout/createOrder`, methodCode: '%1$s' });
+            form.insertAdjacentHTML('beforeend', '<select id="paypal_vault_token"><option value="1">Card</option></select>');
+            form.%2$s = new %3$s(form);
+            // The card form sends nothing without a card session
+            form.%2$s._cardSession = {};
+
+            const originalFetch = window.fetch;
+            window.sentTotal = null;
+            window.fetch = async (url, options) => {
+                if (!String(url).includes('/paypal/checkout/createOrder')) return originalFetch(url, options);
+                window.sentTotal = JSON.parse(options.body).shown_total ?? null;
+                return new Response(JSON.stringify({ success: false, message: 'Refused reason' }),
+                    { headers: { 'Content-Type': 'application/json' } });
+            };
+            document.getElementById('p_method_checkmo').checked = true;
+            payment.currentMethod = '%1$s';
+        })()
+        JS, $method, $property, $class));
+
+    expect(placeOneStepOrder($page)['alerts'])->toBe(['Refused reason'])
+        ->and($page->script('window.sentTotal'))->toBe($shownTotal)
+        ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
+})->with([
+    'card' => ['paypal_advanced_checkout', '_paypalAdvanced', 'MahoPaypalAdvancedCheckout'],
+    'saved payment' => ['paypal_vault', '_paypalVault', 'MahoPaypalVaultCheckout'],
+]);
 
 it('locks the address forms while the order is in progress', function () {
     $page = openOneStepCheckoutWithBilling();
