@@ -333,10 +333,8 @@ class OneStepCheckout {
 
         const formData = new FormData(this.billingForm);
 
-        // Show loading immediately for better UX
-        if (!this.isVirtual) {
-            this.setLoading('onestep-shipping-method', true);
-        }
+        // Show loading immediately on the section that the save updates
+        this.setLoading(this.isVirtual ? 'onestep-review' : 'onestep-shipping-method', true);
 
         this.queueRequest(async () => {
             try {

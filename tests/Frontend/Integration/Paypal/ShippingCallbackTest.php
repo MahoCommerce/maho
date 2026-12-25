@@ -238,6 +238,88 @@ it('takes no payment when the customer did not accept the terms and conditions',
         ->and($result['message'])->toContain('Please agree to all the terms and conditions before placing the order.');
 });
 
+it('charges a saved payment with the current total, and only with the accepted terms and conditions', function () {
+    $store = Mage::app()->getStore();
+    $store->setConfig('paypal/credentials/client_id', 'pest-client');
+    $store->setConfig('paypal/credentials/client_secret', 'pest-secret');
+    $store->setConfig('payment/paypal_vault/active', '1');
+    $store->setConfig('checkout/options/enable_agreements', '1');
+
+    $quote = createPlaceableQuote(loadSimplePricedProduct());
+    $customer = Mage::getModel('customer/customer')->setWebsiteId(1)->setGroupId(1)
+        ->setFirstname('Vault')->setLastname('Owner')
+        ->setEmail('vault-create-' . bin2hex(random_bytes(4)) . '@example.com');
+    $customer->save();
+    $token = Mage::getModel('paypal/vault_token')->setData([
+        'customer_id' => (int) $customer->getId(),
+        'paypal_token_id' => 'pest-token-' . bin2hex(random_bytes(8)),
+        'payment_source_type' => 'card',
+        'is_active' => 1,
+    ])->save();
+    $agreement = Mage::getModel('checkout/agreement')->setData([
+        'name' => 'Pest terms', 'content' => 'Terms', 'checkbox_text' => 'I agree', 'is_active' => 1, 'stores' => [0],
+    ])->save();
+    Mage::unregister('_helper/checkout');
+
+    // The saved total is old. The selection of the payment method collects the current one.
+    $resource = Mage::getSingleton('core/resource');
+    $resource->getConnection('core_write')->update(
+        $resource->getTableName('sales/quote'),
+        ['customer_id' => (int) $customer->getId(), 'grand_total' => 0.01, 'base_grand_total' => 0.01],
+        ['entity_id = ?' => (int) $quote->getId()],
+    );
+
+    $cache = new ReflectionProperty(Mage_Core_Model_Config::class, '_classNameCache');
+    $cache->setValue(Mage::getConfig(), []);
+    Mage::getConfig()->setNode('global/models/paypal/rewrite/api_client', ShippingCallbackTestClient::class);
+    Mage::getSingleton('checkout/session')->setQuoteId((int) $quote->getId());
+
+    $createOrder = function (array $agreementIds) use ($token): array {
+        ShippingCallbackTestClient::$orderRequest = [];
+        $response = dispatchPaypalCheckoutAction('createOrder', SymfonyRequest::create(
+            '/paypal/checkout/createOrder',
+            'POST',
+            server: ['CONTENT_TYPE' => 'application/json'],
+            content: Mage::helper('core')->jsonEncode([
+                'method' => Maho_Paypal_Model_Config::METHOD_VAULT,
+                'vault_token_id' => (int) $token->getId(),
+                'agreement_ids' => $agreementIds,
+                'form_key' => Mage::getSingleton('core/session')->getFormKey(),
+            ]),
+        ));
+        return Mage::helper('core')->jsonDecode($response->getBody());
+    };
+
+    try {
+        // The accepted request runs first, because each request saves the current total
+        $accepted = $createOrder([(int) $agreement->getId()]);
+        $sent = ShippingCallbackTestClient::$orderRequest;
+        $currentTotal = round((float) Mage::getModel('sales/quote')->loadByIdWithoutStore($quote->getId())->getBaseGrandTotal(), 2);
+
+        $refused = $createOrder([]);
+        $sentAfterRefusal = ShippingCallbackTestClient::$orderRequest;
+    } finally {
+        Mage::getConfig()->setNode('global/models/paypal/rewrite/api_client', '');
+        $cache->setValue(Mage::getConfig(), []);
+        $store->setConfig('checkout/options/enable_agreements', '0');
+        Mage::unregister('_helper/checkout');
+        Mage::register('isSecureArea', true, true);
+        $quote->delete();
+        $token->delete();
+        $agreement->delete();
+        $customer->delete();
+        Mage::unregister('isSecureArea');
+    }
+
+    expect($accepted['message'] ?? '')->toBe('')
+        ->and($accepted['success'])->toBeTrue()
+        ->and($currentTotal)->toBeGreaterThan(0.01)
+        ->and((float) $sent['body']['purchase_units'][0]['amount']['value'])->toBe($currentTotal)
+        ->and($refused['success'])->toBeFalse()
+        ->and($refused['message'])->toContain('Please agree to all the terms and conditions before placing the order.')
+        ->and($sentAfterRefusal)->toBe([]);
+});
+
 it('answers a callback that carries the token of the quote', function () {
     $token = shippingCallbackToken(Mage::helper('paypal')->getShippingCallbackUrl($this->quote));
     $response = shippingCallbackDispatch($this->paypalOrderId, ['token' => $token]);

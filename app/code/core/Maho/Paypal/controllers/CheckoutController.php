@@ -116,6 +116,8 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
             // moves, just as the standard flow validates before its capture.
             // The selection collects the totals again, so it runs before the amount is built.
             if ($vaultPaypalTokenId) {
+                // The selection saves the quote, so a second try sends PayPal the same invoice ID
+                $quote->reserveOrderId();
                 Mage::getService('checkout/cart')->selectPaymentMethod($quote, ['method' => $methodCode]);
                 Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer, $this->_getAgreementIds());
             }

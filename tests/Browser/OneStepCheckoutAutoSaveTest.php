@@ -419,6 +419,51 @@ it('sends the shown total with a PayPal payment, and shows the reason of a refus
     'saved payment' => ['paypal_vault', '_paypalVault', 'MahoPaypalVaultCheckout'],
 ]);
 
+it('sends the accepted terms and conditions with a PayPal payment', function (string $method, string $property, string $class, array $expected) {
+    saveOneStepAutoSaveConfig(["payment/{$method}/active" => '1']);
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+
+    // The server creates the PayPal order and refuses the approval, so the page stays
+    $sent = $page->script(sprintf(<<<'JS'
+        (async () => {
+            window.alert = () => {};
+            document.body.insertAdjacentHTML('beforeend',
+                '<ol class="checkout-agreements"><li><input type="checkbox" name="agreement[7]" checked></li></ol>');
+            const id = 'payment_form_%1$s';
+            const form = document.getElementById(id) ?? document.body.appendChild(Object.assign(document.createElement('div'), { id }));
+            Object.assign(form.dataset, {
+                createOrderUrl: `${location.origin}/paypal/checkout/createOrder`,
+                approveOrderUrl: `${location.origin}/paypal/checkout/approveOrder`,
+                methodCode: '%1$s',
+            });
+            form.insertAdjacentHTML('beforeend', '<select id="paypal_vault_token"><option value="1">Card</option></select>');
+            form.%2$s = new %3$s(form);
+            form.%2$s._cardSession = { submit: async () => ({ state: 'succeeded' }) };
+
+            const originalFetch = window.fetch;
+            const sent = [];
+            window.fetch = async (url, options) => {
+                const action = String(url).match(/paypal\/checkout\/(createOrder|approveOrder)/)?.[1];
+                if (!action) return originalFetch(url, options);
+                sent.push([action, JSON.parse(options.body).agreement_ids ?? null]);
+                return new Response(JSON.stringify(action === 'createOrder'
+                    ? { success: true, paypal_order_id: 'PEST1' }
+                    : { success: false, message: 'Refused reason' }), { headers: { 'Content-Type': 'application/json' } });
+            };
+            payment.currentMethod = '%1$s';
+            await Review.prototype.save.call(review);
+            return sent;
+        })()
+        JS, $method, $property, $class));
+
+    expect($sent)->toBe($expected);
+})->with([
+    'card' => ['paypal_advanced_checkout', '_paypalAdvanced', 'MahoPaypalAdvancedCheckout', [['createOrder', null], ['approveOrder', [7]]]],
+    // PayPal takes the money of a saved payment in createOrder
+    'saved payment' => ['paypal_vault', '_paypalVault', 'MahoPaypalVaultCheckout', [['createOrder', [7]], ['approveOrder', [7]]]],
+]);
+
 it('locks the addresses and the shipping method while the order is in progress', function () {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
