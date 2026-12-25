@@ -139,6 +139,40 @@ it('sends PayPal the shipping callback URL with the token of the quote', functio
         ->and(Mage::helper('paypal')->isValidShippingCallbackToken($this->quote, shippingCallbackToken($callbackUrl)))->toBeTrue();
 });
 
+it('creates a PayPal order only for the total that the page showed', function (float $difference, bool $created) {
+    $cache = new ReflectionProperty(Mage_Core_Model_Config::class, '_classNameCache');
+    $cache->setValue(Mage::getConfig(), []);
+    Mage::getConfig()->setNode('global/models/paypal/rewrite/api_client', ShippingCallbackTestClient::class);
+    ShippingCallbackTestClient::$orderRequest = [];
+    Mage::unregister('_singleton/checkout/type_onepage');
+    Mage::getSingleton('checkout/session')->setQuoteId((int) $this->quote->getId());
+
+    try {
+        $response = dispatchPaypalCheckoutAction('createOrder', SymfonyRequest::create(
+            '/paypal/checkout/createOrder',
+            'POST',
+            server: ['CONTENT_TYPE' => 'application/json'],
+            content: Mage::helper('core')->jsonEncode([
+                'method' => Maho_Paypal_Model_Config::METHOD_ADVANCED_CHECKOUT,
+                'form_key' => Mage::getSingleton('core/session')->getFormKey(),
+                'shown_total' => (string) ((float) $this->quote->getGrandTotal() + $difference),
+            ]),
+        ));
+    } finally {
+        Mage::getConfig()->setNode('global/models/paypal/rewrite/api_client', '');
+        $cache->setValue(Mage::getConfig(), []);
+        Mage::unregister('_singleton/checkout/type_onepage');
+    }
+
+    $result = Mage::helper('core')->jsonDecode($response->getBody());
+    expect($result['success'])->toBe($created)
+        ->and($result['total_changed'] ?? false)->toBe(!$created)
+        ->and(ShippingCallbackTestClient::$orderRequest !== [])->toBe($created);
+})->with([
+    'the same total' => [0.0, true],
+    'an old total' => [-5.0, false],
+]);
+
 it('answers a callback that carries the token of the quote', function () {
     $token = shippingCallbackToken(Mage::helper('paypal')->getShippingCallbackUrl($this->quote));
     $response = shippingCallbackDispatch($this->paypalOrderId, ['token' => $token]);

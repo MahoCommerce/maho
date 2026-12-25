@@ -15,6 +15,7 @@ uses(MahoBrowserTestCase::class)->group('browser');
 const ONESTEP_AUTOSAVE_CONFIG = [
     'payment/banktransfer/active',
     'payment/checkmo/active',
+    'payment/paypal_advanced_checkout/active',
     'carriers/freeshipping/active',
     'carriers/freeshipping/free_shipping_subtotal',
     'carriers/flatrate/active',
@@ -306,6 +307,25 @@ it('loads the review again after an edit of the billing address of a virtual car
     settleOneStepSaves($page);
 
     expect($page->script('window.actions'))->toBe(['estimateBilling', 'review']);
+});
+
+it('saves the addresses before a PayPal card payment', function () {
+    saveOneStepAutoSaveConfig(['payment/paypal_advanced_checkout/active' => '1']);
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+
+    // A card form that needs no PayPal account
+    $page->script(<<<'JS'
+        (() => {
+            const id = 'payment_form_paypal_advanced_checkout';
+            const form = document.getElementById(id) ?? document.body.appendChild(Object.assign(document.createElement('div'), { id }));
+            form._paypalAdvanced = { submitCard: async () => { window.alert('Card submitted'); return false; } };
+            payment.currentMethod = 'paypal_advanced_checkout';
+        })()
+        JS);
+
+    expect(placeOneStepOrder($page))->toBe(['saves' => ['saveBilling'], 'alerts' => ['Card submitted']])
+        ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
 });
 
 it('locks the address forms while the order is in progress', function () {

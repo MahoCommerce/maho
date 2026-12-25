@@ -80,9 +80,19 @@ class MahoPaypalAdvancedCheckout {
             const response = await mahoFetch(this.createOrderUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ method: this.methodCode, save_vault: saveVault }),
+                body: JSON.stringify({
+                    method: this.methodCode,
+                    save_vault: saveVault,
+                    shown_total: document.getElementById('checkout-review-total')?.value,
+                }),
                 loaderArea: this.formDiv,
             });
+
+            if (response.total_changed) {
+                alert(response.message);
+                checkout.reloadReviewBlock();
+                return false;
+            }
 
             if (!response.success || !response.paypal_order_id) {
                 throw new Error(response.message || 'Failed to create PayPal order');
@@ -112,6 +122,8 @@ class MahoPaypalAdvancedCheckout {
             return false;
         } catch (err) {
             this.handleError(err);
+            // The one-step checkout can load the payment section again, which deletes the text of handleError()
+            alert(err.message || 'Card payment failed. Please try again.');
             return false;
         }
     }
@@ -130,7 +142,7 @@ class MahoPaypalAdvancedCheckout {
         if (response.success && response.redirect_url) {
             window.location.href = response.redirect_url;
         } else {
-            this.handleError(new Error(response.message || 'Payment failed'));
+            throw new Error(response.message || 'Payment failed');
         }
     }
 
@@ -154,15 +166,21 @@ document.addEventListener('payment-method:switched', function(e) {
     checkout.loadSdkAndMount();
 }, true);
 
-document.addEventListener('click', function(e) {
-    const btn = e.target.closest('.btn-checkout');
-    if (!btn) return;
-    if (typeof payment === 'undefined' || payment.currentMethod !== 'paypal_advanced_checkout') return;
+// Intercept Review.save() to handle card payments, so that the one-step checkout validates and saves its forms first
+document.addEventListener('DOMContentLoaded', () => {
+    if (typeof Review === 'undefined') return;
+    const _origReviewSave = Review.prototype.save;
+    Review.prototype.save = async function() {
+        const card = payment?.currentMethod === 'paypal_advanced_checkout'
+            && document.getElementById('payment_form_paypal_advanced_checkout')?._paypalAdvanced;
+        if (!card) {
+            return _origReviewSave.call(this);
+        }
+        if (checkout.loadWaiting) return;
 
-    const formDiv = document.getElementById('payment_form_paypal_advanced_checkout');
-    if (!formDiv || !formDiv._paypalAdvanced) return;
-
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    formDiv._paypalAdvanced.submitCard();
-}, true);
+        checkout.setLoadWaiting('review');
+        if (!await card.submitCard()) {
+            checkout.setLoadWaiting(false);
+        }
+    };
+});

@@ -34,7 +34,7 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
             if ($body) {
                 $data = Mage::helper('core')->jsonDecode($body);
                 if (is_array($data)) {
-                    $allowed = ['method', 'save_vault', 'vault_token_id', 'paypal_order_id', 'form_key'];
+                    $allowed = ['method', 'save_vault', 'vault_token_id', 'paypal_order_id', 'shown_total', 'form_key'];
                     $this->getRequest()->setParams(array_intersect_key($data, array_flip($allowed)));
                 }
             }
@@ -140,6 +140,15 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
             if ($vaultPaypalTokenId) {
                 Mage::getService('checkout/cart')->selectPaymentMethod($quote, ['method' => $methodCode]);
                 Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer);
+            }
+
+            // The PayPal buttons send no total, because the PayPal window shows it
+            $shownTotal = $this->getRequest()->getParam('shown_total');
+            /** @var Mage_Checkout_Model_Type_Onepage $onepage */
+            $onepage = Mage::getSingleton('checkout/type_onepage');
+            if (is_numeric($shownTotal) && !$onepage->isCurrentGrandTotal((float) $shownTotal)) {
+                $result['total_changed'] = true;
+                Mage::throwException($onepage->getTotalChangedMessage());
             }
 
             /** @var Maho_Paypal_Model_Api_Client $client */

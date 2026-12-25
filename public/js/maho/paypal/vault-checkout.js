@@ -29,8 +29,13 @@ class MahoPaypalVaultCheckout {
                 body: JSON.stringify({
                     method: this.methodCode,
                     vault_token_id: tokenSelect.value,
+                    shown_total: document.getElementById('checkout-review-total')?.value,
                 }),
             });
+
+            if (createResponse.total_changed) {
+                checkout.reloadReviewBlock();
+            }
 
             if (!createResponse.success || !createResponse.paypal_order_id) {
                 throw new Error(createResponse.message || 'Failed to create order');
@@ -81,8 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
     Review.prototype.save = function() {
         const vault = MahoPaypalVaultCheckout.getActiveInstance();
         if (vault) {
-            vault.submit();
-            return;
+            return vault.submit();
         }
         return _origReviewSave.call(this);
     };
