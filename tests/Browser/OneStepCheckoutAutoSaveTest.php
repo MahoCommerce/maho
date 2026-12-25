@@ -14,7 +14,11 @@ uses(MahoBrowserTestCase::class)->group('browser');
 
 const ONESTEP_AUTOSAVE_CONFIG = [
     'payment/banktransfer/active',
+    'payment/banktransfer/allowspecific',
+    'payment/banktransfer/specificcountry',
     'payment/checkmo/active',
+    'payment/checkmo/allowspecific',
+    'payment/checkmo/specificcountry',
     'payment/paypal_standard_checkout/active',
     'payment/paypal_advanced_checkout/active',
     'payment/paypal_vault/active',
@@ -64,9 +68,9 @@ function saveOneStepAutoSaveConfig(array $values): void
 }
 
 /** Open the one-step checkout with one product in the cart and the billing address filled. */
-function openOneStepCheckoutWithBilling(): object
+function openOneStepCheckoutWithBilling(?string $productUrl = null): object
 {
-    $page = visit(MahoServer::baseUrl() . salableProductUrl())
+    $page = visit(MahoServer::baseUrl() . ($productUrl ?? salableProductUrl()))
         ->click('Add to Cart')
         ->waitForText('Cart Subtotal')
         ->navigate(MahoServer::baseUrl() . '/checkout/onepage');
@@ -307,27 +311,61 @@ it('shows the payment methods of the new address when the server refuses an orde
     expect($page->script('window.alerts'))->toHaveCount(1);
 });
 
-it('loads the review again after an edit of the billing address of a virtual cart', function () {
-    $page = openOneStepCheckoutWithBilling();
-    settleOneStepSaves($page);
-
-    $page->script(<<<'JS'
-        (() => {
-            const originalFetch = window.fetch;
+it('loads the total and the payment methods of a virtual cart again after an edit of the billing address', function () {
+    saveOneStepAutoSaveConfig([
+        'payment/checkmo/allowspecific' => '1',
+        'payment/checkmo/specificcountry' => 'US',
+        'payment/banktransfer/active' => '1',
+        'payment/banktransfer/allowspecific' => '1',
+        'payment/banktransfer/specificcountry' => 'GB',
+    ]);
+    $simple = loadSimplePricedProduct();
+    $product = Mage::getModel('catalog/product')->setStoreId(0)
+        ->setAttributeSetId($simple->getAttributeSetId())
+        ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_VIRTUAL)
+        ->setSku('onestep-virtual-' . uniqid())->setName('One-step virtual')->setPrice(10)
+        ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
+        ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
+        ->setTaxClassId(0)->setWebsiteIds([1])
+        ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 10])
+        ->save();
+    $edit = <<<'JS'
+        ((fields) => {
+            const originalFetch = window.originalFetch ??= window.fetch;
             window.actions = [];
             window.fetch = (url, options) => {
                 window.actions.push(String(url).match(/onepage\/(\w+)/)?.[1]);
                 return originalFetch(url, options);
             };
-            window.checkout.isVirtual = true;
-            const street = document.getElementById('billing:street1');
-            street.value = '3 New Street';
-            street.dispatchEvent(new Event('change', { bubbles: true }));
-        })()
-        JS);
-    settleOneStepSaves($page);
+            for (const [name, value] of Object.entries(fields)) {
+                const field = document.getElementById(`billing:${name}`);
+                field.value = value;
+                field.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        })(%s)
+        JS;
+    $methods = "[...document.querySelectorAll('input[name=\"payment[method]\"]')].map((input) => input.value)";
 
-    expect($page->script('window.actions'))->toBe(['estimateBilling', 'review']);
+    try {
+        $page = openOneStepCheckoutWithBilling('/catalog/product/view/id/' . (int) $product->getId() . '/');
+        settleOneStepSaves($page);
+        expect($page->script($methods))->toBe(['checkmo']);
+
+        // The same methods stay on the page, with the card data that the customer typed
+        $page->script("document.getElementById('p_method_checkmo').dataset.typed = '1'");
+        $page->script(sprintf($edit, json_encode(['street1' => '3 New Street'])));
+        settleOneStepSaves($page);
+        expect($page->script('window.actions'))->toBe(['estimateBilling', 'review'])
+            ->and($page->script("document.getElementById('p_method_checkmo').dataset.typed"))->toBe('1');
+
+        $page->script(sprintf($edit, json_encode(['country_id' => 'GB', 'postcode' => 'SW1A 2AA', 'city' => 'London'])));
+        settleOneStepSaves($page);
+        expect($page->script($methods))->toBe(['banktransfer']);
+    } finally {
+        Mage::register('isSecureArea', true, true);
+        $product->delete();
+        Mage::unregister('isSecureArea');
+    }
 });
 
 it('saves the addresses before a PayPal card payment', function () {

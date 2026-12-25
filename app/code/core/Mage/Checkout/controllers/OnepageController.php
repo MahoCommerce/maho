@@ -432,12 +432,12 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
             $cartService->collectAndSave($quote);
         }
 
+        // The billing country can change the payment methods. A cart with shipping loads them after its shipping method.
         $result = [
             'success' => true,
-            'update_section' => [
-                'name' => 'shipping-method',
-                'html' => $this->_getShippingMethodsHtml(),
-            ],
+            'update_section' => $quote->isVirtual()
+                ? ['name' => 'payment-method', 'html' => $this->_getPaymentMethodsHtml()]
+                : ['name' => 'shipping-method', 'html' => $this->_getShippingMethodsHtml()],
         ];
 
         $this->_prepareDataJSON($result);

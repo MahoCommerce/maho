@@ -337,6 +337,7 @@ class OneStepCheckout {
         this.setLoading(this.isVirtual ? 'onestep-review' : 'onestep-shipping-method', true);
 
         this.queueRequest(async () => {
+            let outdated = true;
             try {
                 const result = await mahoFetch(this.urls.estimateBilling, {
                     method: 'POST',
@@ -344,13 +345,16 @@ class OneStepCheckout {
                     loaderArea: false
                 });
 
-                if (!this.isVirtual && result.success && result.update_section) {
+                if (result.update_section?.name === 'shipping-method') {
                     this.updateShippingMethods(result.update_section.html);
+                } else if (result.update_section?.name === 'payment-method' && !this.loadWaiting) {
+                    this.updateChangedPaymentMethods(result.update_section.html);
+                    outdated = false;
                 }
             } catch (error) {
                 // Silently handle errors during auto-save
             } finally {
-                this.paymentMethodsOutdated = true;
+                this.paymentMethodsOutdated = outdated;
                 if (!this.isVirtual) {
                     this.setLoading('onestep-shipping-method', false);
                 }
@@ -570,6 +574,16 @@ class OneStepCheckout {
     }
 
     /**
+     * Show the payment methods of html only when they are not the ones of the page, so that typed card data stays
+     */
+    updateChangedPaymentMethods(html) {
+        const codes = (root) => [...root.querySelectorAll('input[name="payment[method]"]')].map((input) => input.value).join();
+        if (codes(new DOMParser().parseFromString(html, 'text/html')) !== codes(document)) {
+            this.updatePaymentMethods(html);
+        }
+    }
+
+    /**
      * Auto-select payment method if only one is available and trigger save
      */
     autoSelectSinglePaymentMethod() {
@@ -735,7 +749,7 @@ class OneStepCheckout {
                 self.wrapReviewSave();
                 // The click stopped the auto-save that loads the payment methods of the new address
                 if (self.paymentMethodsOutdated && !self.loadWaiting && !wrappedReview.isSuccess) {
-                    self.saveShippingMethod();
+                    self.isVirtual ? self.saveBilling() : self.saveShippingMethod();
                 }
             }, (error) => {
                 self.setLoadWaiting(false);
