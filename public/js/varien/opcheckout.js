@@ -989,12 +989,27 @@ class Review
 
             if (response.update_section) {
                 const element = document.getElementById(`checkout-${response.update_section.name}-load`);
-                updateElementHtmlAndExecuteScripts(element, response.update_section.html);
+                Review.replaceSection(element, response.update_section.html);
             }
 
             if (response.goto_section) {
                 checkout.gotoSection(response.goto_section, true);
             }
+        }
+    }
+
+    /**
+     * Put html into element. An agreement that the customer ticked stays ticked while its text is the same.
+     */
+    static replaceSection(element, html) {
+        const agreements = () => [...element.querySelectorAll('.checkout-agreements input[type="checkbox"]')];
+        const getKey = (checkbox) => `${checkbox.name} ${checkbox.closest('li')?.textContent.trim()}`;
+        const accepted = agreements().filter((checkbox) => checkbox.checked).map(getKey);
+
+        updateElementHtmlAndExecuteScripts(element, html);
+
+        for (const checkbox of agreements().filter((checkbox) => accepted.includes(getKey(checkbox)))) {
+            checkbox.checked = true;
         }
     }
 }

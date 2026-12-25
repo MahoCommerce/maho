@@ -605,14 +605,8 @@ class OneStepCheckout {
                     loaderArea: false
                 });
 
-                // Insert HTML and execute any inline scripts
-                // This allows the Review object from opcheckout.js to be created
-                if (typeof updateElementHtmlAndExecuteScripts === 'function') {
-                    updateElementHtmlAndExecuteScripts(container, html);
-                } else {
-                    container.innerHTML = html;
-                    this.executeScripts(container);
-                }
+                // The inline script of the section creates the Review object of opcheckout.js
+                Review.replaceSection(container, html);
 
                 // Wrap review.save() to add billing form validation
                 this.wrapReviewSave();
@@ -730,21 +724,6 @@ class OneStepCheckout {
         };
     }
 
-    /**
-     * Execute script tags within a container (since innerHTML doesn't run them)
-     */
-    executeScripts(container) {
-        const scripts = container.querySelectorAll('script');
-        scripts.forEach(oldScript => {
-            const newScript = document.createElement('script');
-            if (oldScript.src) {
-                newScript.src = oldScript.src;
-            } else {
-                newScript.textContent = oldScript.textContent;
-            }
-            oldScript.parentNode.replaceChild(newScript, oldScript);
-        });
-    }
     setLoading(sectionId, loading) {
         const section = document.getElementById(sectionId);
         if (section) {
