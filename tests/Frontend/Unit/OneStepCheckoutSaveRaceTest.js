@@ -221,4 +221,92 @@ describe('one-step checkout save race (#2208)', () => {
         await checkout.queueRequest(async () => { ran = true; });
         assert.equal(ran, true);
     });
+
+    it('retries a shipping save that failed before the first click and places the order', async () => {
+        let failOnce = true;
+        const { checkout, sandbox } = makeCheckout({
+            alerts,
+            mahoFetch: async (url) => {
+                events.push(`${url}:start`);
+                if (url === 'saveShipping' && failOnce) {
+                    failOnce = false;
+                    throw new Error('Server returned status 500');
+                }
+                return {};
+            },
+        });
+
+        // Autosave fails before any click. The rejection is recorded in
+        // lastSaveError, so the setup only needs to let the queue settle.
+        checkout.debouncedSaveShipping();
+        await checkout.debouncedSaveShipping.flush().catch(() => {});
+        assert.ok(checkout.lastSaveError, 'failure must be recorded');
+
+        placeOrder(checkout, sandbox, events);
+
+        await waitFor(() => events.includes('originalSave'));
+        assert.deepEqual(events, [
+            'saveShipping:start',
+            'saveShipping:start',
+            'saveBilling:start',
+            'originalSave',
+        ]);
+        assert.deepEqual(alerts, []);
+    });
+
+    it('stops with a message when the retry after a failed save fails again', async () => {
+        const { checkout, sandbox } = makeCheckout({
+            alerts,
+            mahoFetch: async (url) => {
+                events.push(`${url}:start`);
+                if (url === 'saveShipping') {
+                    throw new Error('Server returned status 500');
+                }
+                return {};
+            },
+        });
+
+        checkout.debouncedSaveShipping();
+        await checkout.debouncedSaveShipping.flush().catch(() => {});
+
+        placeOrder(checkout, sandbox, events);
+
+        await waitFor(() => alerts.length > 0);
+        assert.ok(!events.includes('originalSave'), 'order must not be placed');
+        assert.ok(!events.includes('saveBilling:start'), 'billing save must not run');
+        assert.equal(alerts[0], 'Server returned status 500');
+    });
+
+    it('waits for a shipping edit made while the first click waits on the queue', async () => {
+        const { checkout, sandbox } = makeCheckout({
+            alerts,
+            mahoFetch: async (url) => {
+                events.push(`${url}:start`);
+                if (url === 'saveShipping') {
+                    await new Promise((resolve) => setTimeout(resolve, 30));
+                    events.push('saveShipping:resolved');
+                }
+                return {};
+            },
+        });
+
+        // First click: the shipping save is in flight.
+        checkout.debouncedSaveShipping();
+        checkout.debouncedSaveShipping.flush();
+        placeOrder(checkout, sandbox, events);
+
+        // Edit the shipping address while the first chain waits.
+        checkout.debouncedSaveShipping();
+
+        await waitFor(() => events.includes('originalSave'));
+        assert.deepEqual(events, [
+            'saveShipping:start',
+            'saveShipping:resolved',
+            'saveShipping:start',
+            'saveShipping:resolved',
+            'saveBilling:start',
+            'originalSave',
+        ]);
+        assert.deepEqual(alerts, []);
+    });
 });
