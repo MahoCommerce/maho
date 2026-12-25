@@ -193,6 +193,43 @@ it('creates a PayPal order only for the total that the page showed', function (f
     'an old total that the cart still holds' => [-5.0, false, true],
 ]);
 
+it('takes no payment when the total changed after PayPal got it', function (string $status, bool $refused) {
+    $quote = createPlaceableQuote(loadSimplePricedProduct());
+    $oldTotal = round((float) $quote->getBaseGrandTotal() - 1, 2);
+    $quote->reserveOrderId()->save();
+    $resource = Mage::getSingleton('core/resource');
+    $resource->getConnection('core_write')->update(
+        $resource->getTableName('sales/quote'),
+        ['grand_total' => $oldTotal, 'base_grand_total' => $oldTotal],
+        ['entity_id = ?' => (int) $quote->getId()],
+    );
+    $quote = Mage::getModel('sales/quote')->loadByIdWithoutStore($quote->getId());
+
+    $message = null;
+    try {
+        Mage::helper('paypal')->prepareQuoteForPaypalOrder($quote, [
+            'id' => $this->paypalOrderId,
+            'status' => $status,
+            'purchase_units' => [[
+                'invoice_id' => $quote->getReservedOrderId(),
+                'amount' => ['currency_code' => $quote->getBaseCurrencyCode(), 'value' => (string) $oldTotal],
+            ]],
+        ], (string) $quote->getPayment()->getMethod());
+    } catch (Mage_Core_Exception $e) {
+        $message = $e->getMessage();
+    } finally {
+        Mage::register('isSecureArea', true, true);
+        $quote->delete();
+        Mage::unregister('isSecureArea');
+    }
+
+    expect($message)->toBe($refused ? 'PayPal order amount does not match this cart.' : null);
+})->with([
+    'before the payment' => ['APPROVED', true],
+    // The customer has paid, so the store must create the order
+    'after the payment' => ['COMPLETED', false],
+]);
+
 it('takes no payment when the customer did not accept the terms and conditions', function () {
     $store = Mage::app()->getStore();
     $store->setConfig('paypal/credentials/client_id', 'pest-client');
