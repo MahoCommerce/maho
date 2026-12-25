@@ -207,3 +207,30 @@ it('stops the order when an address save fails, and places it on the next click'
     'billing' => ['saveBilling', ['saveBilling'], 'Failed to save billing address. Please try again.'],
     'shipping' => ['saveShipping', ['saveBilling', 'saveShipping: 2 Old Street'], 'Failed to save shipping address. Please try again.'],
 ]);
+
+it('locks the address forms while the order is in progress', function () {
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+    $page->script("document.getElementById('billing:use_for_shipping_no').click()");
+    fillOneStepShipping($page, '2 Old Street');
+
+    $page->script(<<<'JS'
+        (() => {
+            const originalFetch = window.fetch;
+            window.canEditAddress = () => ['billing:street1', 'shipping:street1'].map((id) => {
+                const field = document.getElementById(id);
+                field.focus();
+                return document.activeElement === field;
+            });
+            window.editsDuringSaves = [];
+            window.fetch = (...args) => {
+                window.editsDuringSaves.push(...window.canEditAddress());
+                return originalFetch(...args);
+            };
+        })()
+        JS);
+
+    expect(placeOneStepOrder($page)['saves'])->toContain('saveOrder')
+        ->and($page->script('window.editsDuringSaves'))->toBe([false, false, false, false])
+        ->and($page->script('window.canEditAddress()'))->toBe([true, true]);
+});
