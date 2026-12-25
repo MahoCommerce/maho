@@ -120,11 +120,11 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
                 $quote->reserveOrderId();
                 Mage::getService('checkout/cart')->selectPaymentMethod($quote, ['method' => $methodCode]);
                 Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer, $this->_getAgreementIds());
+            } else {
+                // The saved total can be old: a special price or a gift card can change after the last calculation
+                $quote->getShippingAddress()->setCollectShippingRates(true);
+                Mage::getService('checkout/cart')->collectAndSave($quote);
             }
-
-            // The saved total can be old: a special price or a gift card can change after the last calculation
-            $quote->getShippingAddress()->setCollectShippingRates(true);
-            Mage::getService('checkout/cart')->collectAndSave($quote);
 
             // The PayPal buttons send no total, because the PayPal window shows it
             $shownTotal = $this->getRequest()->getParam('shown_total');
