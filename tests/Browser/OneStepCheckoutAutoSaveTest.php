@@ -74,6 +74,78 @@ function countOneStepSaves(object $page, string $selector, string $action): int
         JS, json_encode($action), json_encode($selector)));
 }
 
+/** Fill the separate shipping address and wait until the page saved it. */
+function fillOneStepShipping(object $page, string $street): void
+{
+    $page->script(sprintf(<<<'JS'
+        (async () => {
+            const fields = { firstname: 'Test', lastname: 'Buyer', country_id: 'US', region_id: '12',
+                postcode: '95014', city: 'Cupertino', street1: %s, telephone: '5551234567' };
+            for (const [name, value] of Object.entries(fields)) {
+                const field = document.getElementById(`shipping:${name}`);
+                field.value = value;
+                field.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        })()
+        JS, json_encode($street)));
+    settleOneStepSaves($page);
+}
+
+/** Wait until the auto-saves, and the saves that they start, are done. */
+function settleOneStepSaves(object $page): void
+{
+    $page->script(<<<'JS'
+        (async () => {
+            for (let i = 0; i < 4; i++) {
+                await new Promise((resolve) => setTimeout(resolve, 600));
+                await window.checkout.requestQueue;
+            }
+        })()
+        JS);
+}
+
+/**
+ * Click "Place Order" and return the saves that the page sent, with the shipping street, and the messages that it
+ * showed. The order request gets a refusal from the test, so the cart stays. A save named $failing gets a 500.
+ *
+ * @return array{saves: list<string>, alerts: list<string>}
+ */
+function placeOneStepOrder(object $page, string $failing = ''): array
+{
+    return $page->script(sprintf(<<<'JS'
+        (async () => {
+            const originalFetch = window.fetch;
+            const originalAlert = window.alert;
+            const saves = [];
+            const alerts = [];
+            window.alert = (message) => alerts.push(String(message));
+            window.fetch = async (url, options) => {
+                const action = String(url).match(/onepage\/(\w+)/)?.[1];
+                const street = options?.body instanceof FormData ? options.body.get('shipping[street][]') : null;
+                saves.push(street ? `${action}: ${street}` : action);
+                if (action === %s) {
+                    return new Response('', { status: 500 });
+                }
+                if (action === 'saveOrder') {
+                    return new Response(JSON.stringify({ success: false, error: true, error_messages: 'Refused by the test' }),
+                        { headers: { 'Content-Type': 'application/json' } });
+                }
+                return originalFetch(url, options);
+            };
+            try {
+                document.querySelector('.btn-checkout').click();
+                for (let i = 0; i < 100 && alerts.length === 0; i++) {
+                    await new Promise((resolve) => setTimeout(resolve, 100));
+                }
+            } finally {
+                window.fetch = originalFetch;
+                window.alert = originalAlert;
+            }
+            return { saves, alerts };
+        })()
+        JS, json_encode($failing)));
+}
+
 it('saves the payment method once per click after the payment section reloads', function () {
     saveOneStepAutoSaveConfig(['payment/banktransfer/active' => '1']);
 
@@ -94,3 +166,44 @@ it('saves the shipping method once per click after the shipping section reloads'
     expect(countOneStepSaves($page, '#checkout-shipping-method-load input[value="freeshipping_freeshipping"]', 'saveShippingMethod'))
         ->toBe(1);
 });
+
+it('places the order with the shipping address that the form shows', function () {
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+    $page->script("document.getElementById('billing:use_for_shipping_no').click()");
+    fillOneStepShipping($page, '2 Old Street');
+
+    // The server copies the billing address, and the way back changes no field of the shipping form
+    $page->script("document.getElementById('billing:use_for_shipping_yes').click()");
+    settleOneStepSaves($page);
+    $page->script("document.getElementById('billing:use_for_shipping_no').click()");
+    settleOneStepSaves($page);
+
+    expect(placeOneStepOrder($page)['saves'])->toBe(['saveBilling', 'saveShipping: 2 Old Street', 'saveOrder']);
+
+    // A click right after an edit does not wait for the auto-save
+    $page->script(<<<'JS'
+        (() => {
+            const street = document.getElementById('shipping:street1');
+            street.value = '3 New Street';
+            street.dispatchEvent(new Event('change', { bubbles: true }));
+        })()
+        JS);
+
+    expect(placeOneStepOrder($page)['saves'])->toBe(['saveBilling', 'saveShipping: 3 New Street', 'saveOrder']);
+});
+
+it('stops the order when an address save fails, and places it on the next click', function (string $failing, array $saves, string $message) {
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+    if ($failing === 'saveShipping') {
+        $page->script("document.getElementById('billing:use_for_shipping_no').click()");
+        fillOneStepShipping($page, '2 Old Street');
+    }
+
+    expect(placeOneStepOrder($page, $failing))->toBe(['saves' => $saves, 'alerts' => [$message]])
+        ->and(placeOneStepOrder($page)['saves'])->toContain('saveOrder');
+})->with([
+    'billing' => ['saveBilling', ['saveBilling'], 'Failed to save billing address. Please try again.'],
+    'shipping' => ['saveShipping', ['saveBilling', 'saveShipping: 2 Old Street'], 'Failed to save shipping address. Please try again.'],
+]);

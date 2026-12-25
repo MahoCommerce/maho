@@ -115,6 +115,7 @@
 "Estimate Shipping and Tax","Estimate Shipping and Tax"
 "Excl. Tax","Excl. Tax"
 "Failed to save billing address. Please try again.","Failed to save billing address. Please try again."
+"Failed to save shipping address. Please try again.","Failed to save shipping address. Please try again."
 "File option %s requires 'name' and 'base64_encoded_data'","File option %s requires 'name' and 'base64_encoded_data'"
 "Forgot your password?","Forgot your password?"
 "Get list of available payment methods","Get list of available payment methods"
