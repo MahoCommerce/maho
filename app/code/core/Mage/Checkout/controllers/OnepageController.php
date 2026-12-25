@@ -608,8 +608,10 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
                 // A custom theme can send no total
                 $shownTotal = $this->getRequest()->getPost('shown_total');
-                $this->getOnepage()->getQuote()->setShownTotal(is_numeric($shownTotal) ? (float) $shownTotal : null);
-                Mage::getService('sales/order')->assertShownTotal($this->getOnepage()->getQuote());
+                $quote = $this->getOnepage()->getQuote()->setShownTotal(is_numeric($shownTotal) ? (float) $shownTotal : null);
+                if (!Mage::getService('sales/order')->isTotalUnchanged($quote)) {
+                    Mage::throwException(Mage::getService('sales/order')->getTotalChangedMessage($quote));
+                }
 
                 $this->getOnepage()->saveOrder(array_keys((array) $this->getRequest()->getPost('agreement', [])));
 
@@ -631,7 +633,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
                 $result['error'] = true;
                 $result['error_messages'] = $e->getMessage();
 
-                if (!Mage::getService('sales/order')->isShownTotalCurrent($this->getOnepage()->getQuote())) {
+                if (!Mage::getService('sales/order')->isTotalUnchanged($this->getOnepage()->getQuote())) {
                     $this->loadLayout('checkout_onepage_review');
                     $this->getOnepage()->getCheckout()->setUpdateSection('review');
                 }

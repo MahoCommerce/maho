@@ -324,7 +324,10 @@ class Mage_Sales_Service_Order
             ?: Mage::helper('checkout')->__('Subtotal must exceed minimum order amount');
     }
 
-    public function isShownTotalCurrent(\Mage_Sales_Model_Quote $quote): bool
+    /**
+     * Return true when the grand total of $quote is the one that the page showed, or when the page showed none.
+     */
+    public function isTotalUnchanged(\Mage_Sales_Model_Quote $quote): bool
     {
         $shownTotal = $quote->getShownTotal();
         $store = $quote->getStore();
@@ -332,17 +335,12 @@ class Mage_Sales_Service_Order
         return $shownTotal === null || $store->roundPrice($quote->getGrandTotal()) === $store->roundPrice($shownTotal);
     }
 
-    /**
-     * @throws Mage_Core_Exception_Conflict when the page showed another grand total than the one of $quote
-     */
-    public function assertShownTotal(\Mage_Sales_Model_Quote $quote): void
+    public function getTotalChangedMessage(\Mage_Sales_Model_Quote $quote): string
     {
-        if (!$this->isShownTotalCurrent($quote)) {
-            throw new Mage_Core_Exception_Conflict(Mage::helper('checkout')->__(
-                'The total of your order is now %s. Check it and place the order again.',
-                $quote->getStore()->formatPrice($quote->getGrandTotal(), false),
-            ));
-        }
+        return Mage::helper('checkout')->__(
+            'The total of your order is now %s. Check it and place the order again.',
+            $quote->getStore()->formatPrice($quote->getGrandTotal(), false),
+        );
     }
 
     /**
@@ -574,7 +572,9 @@ class Mage_Sales_Service_Order
             Mage::dispatchEvent('sales_quote_submit_validate', ['quote' => $quote]);
             // The conversion copies the currency of the quote, and the totals were just converted at the live rate
             $quote->collectTotals()->refreshCurrencyStamp();
-            $this->assertShownTotal($quote);
+            if (!$this->isTotalUnchanged($quote)) {
+                throw new Mage_Core_Exception_Conflict($this->getTotalChangedMessage($quote));
+            }
 
             return $this->saveOrder($quote, $orderData, $convertor);
         } catch (Throwable $e) {

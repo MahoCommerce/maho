@@ -125,8 +125,10 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
             // The PayPal buttons send no total, because the PayPal window shows it
             $shownTotal = $this->getRequest()->getParam('shown_total');
             $quote->setShownTotal(is_numeric($shownTotal) ? (float) $shownTotal : null);
-            $result['total_changed'] = !Mage::getService('sales/order')->isShownTotalCurrent($quote);
-            Mage::getService('sales/order')->assertShownTotal($quote);
+            if (!Mage::getService('sales/order')->isTotalUnchanged($quote)) {
+                $result['total_changed'] = true;
+                Mage::throwException(Mage::getService('sales/order')->getTotalChangedMessage($quote));
+            }
 
             /** @var Maho_Paypal_Model_Api_OrderBuilder $builder */
             $builder = Mage::getModel('paypal/api_orderBuilder');
