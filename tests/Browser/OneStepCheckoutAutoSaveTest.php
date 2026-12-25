@@ -388,6 +388,58 @@ it('saves the addresses before a PayPal card payment', function () {
         ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
 });
 
+it('saves the addresses before the payment with the PayPal button', function (array $billing, array $shipping, array $expected) {
+    saveOneStepAutoSaveConfig(['payment/paypal_standard_checkout/active' => '1']);
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+    // The browser reports the last typed field when it loses the focus
+    $page->script("document.activeElement.blur(); document.getElementById('billing:use_for_shipping_no').click()");
+    fillOneStepShipping($page, '2 Old Street');
+
+    // A PayPal library that opens no window, and a server that refuses the PayPal order
+    $sent = $page->script(sprintf(<<<'JS'
+        (async () => {
+            const originalFetch = window.fetch;
+            const sent = [];
+            window.fetch = async (url, options) => {
+                const action = String(url).match(/(?:onepage|paypal\/checkout)\/(\w+)/)?.[1];
+                const street = options?.body instanceof FormData ? options.body.get('shipping[street][]') : null;
+                sent.push(street ? `${action}: ${street}` : action);
+                return action === 'createOrder'
+                    ? new Response(JSON.stringify({ success: false, message: 'Refused reason' }), { headers: { 'Content-Type': 'application/json' } })
+                    : originalFetch(url, options);
+            };
+            document.body.insertAdjacentHTML('beforeend',
+                '<div id="paypal-test"></div><div id="paypal-test-button"><paypal-button hidden></paypal-button></div>');
+            const form = document.getElementById('paypal-test');
+            Object.assign(form.dataset, { createOrderUrl: `${location.origin}/paypal/checkout/createOrder`, containerId: 'paypal-test-button' });
+            await new MahoPaypalStandardCheckout(form)._renderButton({
+                findEligibleMethods: async () => ({ isEligible: () => true }),
+                createPayPalOneTimePaymentSession: () => ({ start: async (options, order) => { await order; } }),
+            });
+            for (const [prefix, fields] of Object.entries({ billing: %s, shipping: %s })) {
+                for (const [name, value] of Object.entries(fields)) {
+                    document.getElementById(`${prefix}:${name}`).value = value;
+                }
+            }
+            document.querySelector('#paypal-test-button paypal-button').click();
+            for (let i = 0; i < 40 && !form.querySelector('.paypal-standard-errors'); i++) {
+                await new Promise((resolve) => setTimeout(resolve, 50));
+            }
+            return sent;
+        })()
+        JS, json_encode((object) $billing), json_encode((object) $shipping)));
+
+    expect($sent)->toBe($expected)
+        ->and($page->script('window.checkout.loadWaiting'))->toBeFalse();
+})->with([
+    'a changed street' => [[], ['street1' => '3 New Street'], ['saveBilling', 'saveShipping: 3 New Street', 'createOrder']],
+    'a missing last name' => [[], ['lastname' => ''], []],
+    // PayPal gives the name and the address
+    'no billing name' => [['firstname' => ''], [], ['createOrder']],
+    'a billing name without an address' => [['street1' => '', 'city' => '', 'postcode' => ''], [], ['createOrder']],
+]);
+
 it('asks for the terms and conditions before a PayPal card payment', function () {
     saveOneStepAutoSaveConfig(['payment/paypal_advanced_checkout/active' => '1']);
     $page = openOneStepCheckoutWithBilling();

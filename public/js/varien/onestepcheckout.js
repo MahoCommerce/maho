@@ -259,6 +259,15 @@ class OneStepCheckout {
         return request;
     }
 
+    validateAddresses() {
+        const forms = [this.billingForm];
+        if (document.getElementById('billing:use_for_shipping_no')?.checked) {
+            forms.push(this.shippingForm);
+        }
+        // Validate each form, so that each one shows its errors
+        return forms.filter((form) => form && !new Validation(form).validate()).length === 0;
+    }
+
     /**
      * Save the addresses that the forms show now, after the requests that are already in the queue.
      * An auto-save can be pending, can fail, or can miss a change, so the order does not depend on it.
@@ -674,24 +683,7 @@ class OneStepCheckout {
             // Clear previous error messages
             self.clearErrors();
 
-            let isValid = true;
-
-            // Validate billing form
-            if (self.billingForm) {
-                const billingValidator = new Validation(self.billingForm);
-                if (!billingValidator.validate()) {
-                    isValid = false;
-                }
-            }
-
-            // Validate shipping form if visible and using different address
-            const useForShippingNo = document.getElementById('billing:use_for_shipping_no');
-            if (useForShippingNo && useForShippingNo.checked && self.shippingForm) {
-                const shippingValidator = new Validation(self.shippingForm);
-                if (!shippingValidator.validate()) {
-                    isValid = false;
-                }
-            }
+            let isValid = self.validateAddresses();
 
             // Validate shipping method is selected (for non-virtual orders)
             if (!self.isVirtual) {
