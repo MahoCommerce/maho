@@ -111,6 +111,24 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
                 }
             }
 
+            // Vault payments capture synchronously inside createOrder (there is no
+            // popup/approve round-trip), so validate the quote here, before the money
+            // moves, just as the standard flow validates before its capture.
+            // The selection collects the totals again, so it runs before the amount is built.
+            if ($vaultPaypalTokenId) {
+                Mage::getService('checkout/cart')->selectPaymentMethod($quote, ['method' => $methodCode]);
+                Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer);
+            }
+
+            // The PayPal buttons send no total, because the PayPal window shows it
+            $shownTotal = $this->getRequest()->getParam('shown_total');
+            /** @var Mage_Checkout_Model_Type_Onepage $onepage */
+            $onepage = Mage::getSingleton('checkout/type_onepage');
+            if (is_numeric($shownTotal) && !$onepage->isCurrentGrandTotal((float) $shownTotal)) {
+                $result['total_changed'] = true;
+                Mage::throwException($onepage->getTotalChangedMessage());
+            }
+
             /** @var Maho_Paypal_Model_Api_OrderBuilder $builder */
             $builder = Mage::getModel('paypal/api_orderBuilder');
 
@@ -133,23 +151,6 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
                 vaultSourceType: $vaultSourceType,
                 shippingCallbackUrl: $shippingCallbackUrl,
             );
-
-            // Vault payments capture synchronously inside createOrder (there is no
-            // popup/approve round-trip), so validate the quote here, before the money
-            // moves, just as the standard flow validates before its capture.
-            if ($vaultPaypalTokenId) {
-                Mage::getService('checkout/cart')->selectPaymentMethod($quote, ['method' => $methodCode]);
-                Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer);
-            }
-
-            // The PayPal buttons send no total, because the PayPal window shows it
-            $shownTotal = $this->getRequest()->getParam('shown_total');
-            /** @var Mage_Checkout_Model_Type_Onepage $onepage */
-            $onepage = Mage::getSingleton('checkout/type_onepage');
-            if (is_numeric($shownTotal) && !$onepage->isCurrentGrandTotal((float) $shownTotal)) {
-                $result['total_changed'] = true;
-                Mage::throwException($onepage->getTotalChangedMessage());
-            }
 
             /** @var Maho_Paypal_Model_Api_Client $client */
             $client = Mage::getModel('paypal/api_client', ['store_id' => (int) $quote->getStoreId()]);
