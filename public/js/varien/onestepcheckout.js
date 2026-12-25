@@ -210,10 +210,19 @@ class OneStepCheckout {
         }
 
         const country = document.getElementById(`${prefix}:country_id`)?.value;
-        const postcode = document.getElementById(`${prefix}:postcode`)?.value;
+        const postcodeField = document.getElementById(`${prefix}:postcode`);
+        const postcode = postcodeField?.value;
         const city = document.getElementById(`${prefix}:city`)?.value;
 
-        if (!country || !postcode || !city) {
+        if (!country || !city) {
+            return false;
+        }
+
+        // Only require a postcode when the field demands one. Countries in
+        // directory/general/optional_zip_countries have no `required-entry`
+        // class, so an empty postcode must not block shipping estimation.
+        const postcodeRequired = postcodeField?.classList.contains('required-entry');
+        if (postcodeRequired && !postcode) {
             return false;
         }
 
