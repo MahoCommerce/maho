@@ -15,6 +15,7 @@ uses(MahoBrowserTestCase::class)->group('browser');
 const ONESTEP_AUTOSAVE_CONFIG = [
     'payment/banktransfer/active',
     'payment/checkmo/active',
+    'payment/paypal_standard_checkout/active',
     'payment/paypal_advanced_checkout/active',
     'carriers/freeshipping/active',
     'carriers/freeshipping/free_shipping_subtotal',
@@ -22,10 +23,29 @@ const ONESTEP_AUTOSAVE_CONFIG = [
     'carriers/flatrate/price',
 ];
 
+beforeEach(function () {
+    $resource = Mage::getSingleton('core/resource');
+    $adapter = $resource->getConnection('core_read');
+    $this->savedConfig = $adapter->fetchPairs($adapter->select()
+        ->from($resource->getTableName('core/config_data'), ['path', 'value'])
+        ->where('scope = ?', 'default')
+        ->where('path IN (?)', ONESTEP_AUTOSAVE_CONFIG));
+
+    // On a store with PayPal credentials, the page shows several payment methods and selects none
+    saveOneStepAutoSaveConfig([
+        'payment/paypal_standard_checkout/active' => '0',
+        'payment/paypal_advanced_checkout/active' => '0',
+    ]);
+});
+
 afterEach(function () {
     $config = Mage::getModel('core/config');
     foreach (ONESTEP_AUTOSAVE_CONFIG as $path) {
-        $config->deleteConfig($path);
+        if (isset($this->savedConfig[$path])) {
+            $config->saveConfig($path, $this->savedConfig[$path]);
+        } else {
+            $config->deleteConfig($path);
+        }
     }
     Mage::app()->getStore()->resetConfig();
     Mage::app()->cleanCache();
@@ -320,6 +340,7 @@ it('saves the addresses before a PayPal card payment', function () {
             const id = 'payment_form_paypal_advanced_checkout';
             const form = document.getElementById(id) ?? document.body.appendChild(Object.assign(document.createElement('div'), { id }));
             form._paypalAdvanced = { submitCard: async () => { window.alert('Card submitted'); return false; } };
+            document.getElementById('p_method_checkmo').checked = true;
             payment.currentMethod = 'paypal_advanced_checkout';
         })()
         JS);
