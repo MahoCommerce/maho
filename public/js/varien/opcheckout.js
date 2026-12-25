@@ -925,6 +925,10 @@ class Review
             }
         }
         formData.append('save', true);
+        const shownTotal = document.getElementById('checkout-review-total');
+        if (shownTotal) {
+            formData.append('shown_total', shownTotal.value);
+        }
 
         try {
             const response = await fetch(this.saveUrl, {

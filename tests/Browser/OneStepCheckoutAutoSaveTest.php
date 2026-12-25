@@ -16,6 +16,7 @@ const ONESTEP_AUTOSAVE_CONFIG = [
     'payment/banktransfer/active',
     'carriers/freeshipping/active',
     'carriers/freeshipping/free_shipping_subtotal',
+    'carriers/flatrate/price',
 ];
 
 afterEach(function () {
@@ -233,4 +234,32 @@ it('locks the address forms while the order is in progress', function () {
     expect(placeOneStepOrder($page)['saves'])->toContain('saveOrder')
         ->and($page->script('window.editsDuringSaves'))->toBe([false, false, false, false])
         ->and($page->script('window.canEditAddress()'))->toBe([true, true]);
+});
+
+it('asks the customer to check a total that changed since the page showed it', function () {
+    $page = openOneStepCheckoutWithBilling();
+    settleOneStepSaves($page);
+    $shownTotal = (float) $page->script("document.getElementById('checkout-review-total').value");
+
+    saveOneStepAutoSaveConfig(['carriers/flatrate/price' => '12']);
+
+    // A click places the order or gives a message. The page changes when it places the order.
+    $page->script(<<<'JS'
+        (async () => {
+            window.alerts = [];
+            window.alert = (message) => window.alerts.push(String(message));
+            document.querySelector('.btn-checkout').click();
+        })()
+        JS);
+    waitForScript($page, 'window.alerts.length === 1 && window.checkout.loadWaiting === false', 15);
+
+    $newTotal = (float) $page->script("document.getElementById('checkout-review-total').value");
+    expect($newTotal)->toBeGreaterThan($shownTotal)
+        ->and($page->script('window.alerts[0]'))->toContain('The total of your order is now')
+        ->and($page->script('window.alerts[0]'))->toContain(number_format($newTotal, 2))
+        ->and($page->script("document.getElementById('checkout-shipping-method-load').textContent"))->toContain('12.00')
+        ->and($page->script('window.review._onestepWrapped === true'))->toBeTrue();
+
+    $page->script("document.querySelector('.btn-checkout').click()");
+    $page->waitForText('Your order has been received');
 });

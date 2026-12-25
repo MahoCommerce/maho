@@ -562,3 +562,20 @@ describe('the REST API and the admin GraphQL API', function () {
             ->and(placeOrderOf($staffCart)->getId())->not->toBeNull();
     });
 });
+
+it('places no order in the one page checkout when the total is not the one that the page showed', function () {
+    $cart = $this->carts[0];
+    $total = (float) $cart->getGrandTotal();
+
+    $refused = placeOrderViaWeb($cart, ['shown_total' => (string) ($total - 5)]);
+
+    expect($refused['success'])->toBeFalse()
+        ->and($refused['error_messages'])->toBe('The total of your order is now ' . $cart->getStore()->formatPrice($total, false) . '. Check it and place the order again.')
+        ->and($refused['update_section']['name'])->toBe('review')
+        ->and($refused['update_section']['html'])->toContain('id="checkout-review-total" value="' . $total . '"')
+        ->and(placeOrderOf($cart)->getId())->toBeNull()
+        ->and(placeOrderReload($cart)->getIsActive())->toBeTrue();
+
+    expect(placeOrderViaWeb($cart, ['shown_total' => (string) $total])['success'])->toBeTrue()
+        ->and((float) placeOrderOf($cart)->getGrandTotal())->toBe($total);
+});

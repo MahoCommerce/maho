@@ -494,6 +494,17 @@ class Mage_Checkout_Model_Type_Onepage
     }
 
     /**
+     * Return true when $shownTotal, the grand total that the page showed to the customer, is the one of the cart.
+     */
+    public function isCurrentGrandTotal(float $shownTotal): bool
+    {
+        $quote = $this->getQuote();
+        $store = $quote->getStore();
+
+        return $store->roundPrice($quote->getGrandTotal()) === $store->roundPrice($shownTotal);
+    }
+
+    /**
      * Create order based on checkout type. Create customer if necessary.
      *
      * @param list<int|string>|null $agreementIds the agreements that the customer accepted, or null when the flow

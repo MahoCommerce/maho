@@ -282,6 +282,7 @@
 "The onepage checkout is disabled.","The onepage checkout is disabled."
 "The product could not be found.","The product could not be found."
 "The quote is set to register a new customer but is assigned to an existing customer.","The quote is set to register a new customer but is assigned to an existing customer."
+"The total of your order is now %s. Check it and place the order again.","The total of your order is now %s. Check it and place the order again."
 "There is already a customer registered using this email address. Please login using this email address or enter a different email address to register your account.","There is already a customer registered using this email address. Please login using this email address or enter a different email address to register your account."
 "There was an error processing your order. Please contact us or try again later.","There was an error processing your order. Please contact us or try again later."
 "This condition no longer exists.","This condition no longer exists."

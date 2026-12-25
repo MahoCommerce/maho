@@ -287,10 +287,13 @@ class OneStepCheckout {
                 }
             }
 
-            // The server drops the shipping method when the saved address has no rate for it
-            if (shippingMethodsHtml !== null && !this.hasShippingMethod(shippingMethodsHtml, shippingMethod)) {
-                this.updateShippingMethods(shippingMethodsHtml);
-                throw new Error(messages.selectShippingMethodError);
+            if (shippingMethodsHtml !== null) {
+                // The server drops the shipping method when the saved address has no rate for it
+                const isAvailable = this.hasShippingMethod(shippingMethodsHtml, shippingMethod);
+                this.updateShippingMethods(shippingMethodsHtml, !isAvailable);
+                if (!isAvailable) {
+                    throw new Error(messages.selectShippingMethodError);
+                }
             }
         });
     }
@@ -504,7 +507,7 @@ class OneStepCheckout {
         this.loadReview();
     }
 
-    updateShippingMethods(html) {
+    updateShippingMethods(html, autoSave = true) {
         const container = document.getElementById('checkout-shipping-method-load');
         const placeholder = document.getElementById('shipping-method-placeholder');
 
@@ -515,7 +518,9 @@ class OneStepCheckout {
                 placeholder.style.display = 'none';
             }
             // If only one shipping method, trigger save to load payment methods
-            this.autoSelectSingleShippingMethod();
+            if (autoSave) {
+                this.autoSelectSingleShippingMethod();
+            }
         }
     }
 
@@ -705,11 +710,19 @@ class OneStepCheckout {
                 return false;
             }
 
+            const shownTotal = document.getElementById('checkout-review-total')?.value;
             self.setLoadWaiting('review');
-            self.saveAddresses().then(() => {
+            self.saveAddresses().then(async () => {
+                // A review that loaded during the saves can hold a total that the customer did not see
+                const totalField = document.getElementById('checkout-review-total');
+                if (totalField && shownTotal !== undefined) {
+                    totalField.value = shownTotal;
+                }
                 // The original save() returns at once while loadWaiting is set, and sets it itself
                 self.setLoadWaiting(false);
-                originalSave();
+                await originalSave();
+                // A refused order can replace the review section, which creates a new review object
+                self.wrapReviewSave();
             }, (error) => {
                 self.setLoadWaiting(false);
                 alert(error.message);
