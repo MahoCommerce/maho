@@ -1136,6 +1136,11 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
             $addressForm->restoreData($addressData);
         }
 
+        // The form sends no region_id for a country without regions. The quote merges the address, so clear the old one
+        if (isset($data['country_id']) && !isset($data['region_id'])) {
+            $address->setRegionId(null);
+        }
+
         return $this;
     }
 
