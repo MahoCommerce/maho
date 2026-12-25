@@ -613,3 +613,48 @@ it('compares the shown total with the total of the payment method that the order
         ->and((float) placeOrderReload($cart)->getGrandTotal())->toBeLessThan($shownTotal)
         ->and(placeOrderOf($cart)->getId())->toBeNull();
 });
+
+it('places no order when another order spends a part of the gift card after the check of the total', function () {
+    $cart = $this->carts[0];
+    $giftcard = Mage::getModel('giftcard/giftcard')
+        ->setCode(Mage::helper('giftcard')->generateCode())
+        ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE)
+        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setBalance(5.00)
+        ->setInitialBalance(5.00);
+    $giftcard->save();
+    Mage::getService('giftcard/giftcard')->applyToCart($cart, (string) $giftcard->getCode(), actor: Mage_Checkout_Model_Actor::Staff);
+    $total = (float) placeOrderReload($cart)->getGrandTotal();
+
+    // The selection of the payment method saves the cart just before the check
+    $listener = new class ($giftcard) {
+        public function __construct(private Maho_Giftcard_Model_Giftcard $giftcard) {}
+
+        public function spend(Maho\Event\Observer $observer): void
+        {
+            $this->giftcard->setBalance(2)->save();
+        }
+    };
+    Mage::register('_singleton/place_order_total_spender', $listener, true);
+    (function (): void {
+        $this->_events['global']['sales_quote_save_after']['observers']['place_order_total_spender']
+            = ['type' => 'singleton', 'model' => 'place_order_total_spender', 'method' => 'spend'];
+    })->call(Mage::app());
+
+    try {
+        $refused = placeOrderViaWeb($cart, ['shown_total' => (string) $total]);
+    } finally {
+        (function (): void {
+            unset($this->_events['global']['sales_quote_save_after']['observers']['place_order_total_spender']);
+        })->call(Mage::app());
+        Mage::unregister('_singleton/place_order_total_spender');
+        $giftcard->delete();
+    }
+
+    $newTotal = $total + 3;
+    expect($refused['success'])->toBeFalse()
+        ->and($refused['error_messages'])->toBe('The total of your order is now ' . $cart->getStore()->formatPrice($newTotal, false) . '. Check it and place the order again.')
+        ->and($refused['update_section']['name'])->toBe('review')
+        ->and($refused['update_section']['html'])->toContain('id="checkout-review-total" value="' . $newTotal . '"')
+        ->and(placeOrderOf($cart)->getId())->toBeNull();
+});

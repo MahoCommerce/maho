@@ -494,27 +494,6 @@ class Mage_Checkout_Model_Type_Onepage
     }
 
     /**
-     * Return true when $shownTotal, the grand total that the page showed to the customer, is the one of the cart.
-     */
-    public function isCurrentGrandTotal(float $shownTotal): bool
-    {
-        $quote = $this->getQuote();
-        $store = $quote->getStore();
-
-        return $store->roundPrice($quote->getGrandTotal()) === $store->roundPrice($shownTotal);
-    }
-
-    public function getTotalChangedMessage(): string
-    {
-        $quote = $this->getQuote();
-
-        return Mage::helper('checkout')->__(
-            'The total of your order is now %s. Check it and place the order again.',
-            $quote->getStore()->formatPrice($quote->getGrandTotal(), false),
-        );
-    }
-
-    /**
      * Create order based on checkout type. Create customer if necessary.
      *
      * @param list<int|string>|null $agreementIds the agreements that the customer accepted, or null when the flow
