@@ -148,7 +148,17 @@ it('sends PayPal the shipping callback URL with the token of the quote', functio
         ->and(Mage::helper('paypal')->isValidShippingCallbackToken($this->quote, shippingCallbackToken($callbackUrl)))->toBeTrue();
 });
 
-it('creates a PayPal order only for the total that the page showed', function (float $difference, bool $created) {
+it('creates a PayPal order only for the total that the page showed', function (float $difference, bool $created, bool $isSavedTotalOld = false) {
+    $shownTotal = (float) $this->quote->getGrandTotal() + $difference;
+    if ($isSavedTotalOld) {
+        // A special price or a gift card can change after the last calculation of the cart
+        $resource = Mage::getSingleton('core/resource');
+        $resource->getConnection('core_write')->update(
+            $resource->getTableName('sales/quote'),
+            ['grand_total' => $shownTotal, 'base_grand_total' => $shownTotal],
+            ['entity_id = ?' => (int) $this->quote->getId()],
+        );
+    }
     $cache = new ReflectionProperty(Mage_Core_Model_Config::class, '_classNameCache');
     $cache->setValue(Mage::getConfig(), []);
     Mage::getConfig()->setNode('global/models/paypal/rewrite/api_client', ShippingCallbackTestClient::class);
@@ -164,7 +174,7 @@ it('creates a PayPal order only for the total that the page showed', function (f
             content: Mage::helper('core')->jsonEncode([
                 'method' => Maho_Paypal_Model_Config::METHOD_ADVANCED_CHECKOUT,
                 'form_key' => Mage::getSingleton('core/session')->getFormKey(),
-                'shown_total' => (string) ((float) $this->quote->getGrandTotal() + $difference),
+                'shown_total' => (string) $shownTotal,
             ]),
         ));
     } finally {
@@ -180,6 +190,7 @@ it('creates a PayPal order only for the total that the page showed', function (f
 })->with([
     'the same total' => [0.0, true],
     'an old total' => [-5.0, false],
+    'an old total that the cart still holds' => [-5.0, false, true],
 ]);
 
 it('takes no payment when the customer did not accept the terms and conditions', function () {
