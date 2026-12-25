@@ -223,10 +223,12 @@ class OneStepCheckout {
         }
 
         const country = document.getElementById(`${prefix}:country_id`)?.value;
-        const postcode = document.getElementById(`${prefix}:postcode`)?.value;
+        const postcode = document.getElementById(`${prefix}:postcode`);
         const city = document.getElementById(`${prefix}:city`)?.value;
 
-        if (!country || !postcode || !city) {
+        // ZipUpdater removes `required-entry` for a country with an optional postcode
+        const postcodeMissing = !postcode?.value && postcode?.classList.contains('required-entry');
+        if (!country || !city || postcodeMissing) {
             return false;
         }
 
