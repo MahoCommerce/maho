@@ -59,6 +59,7 @@ class OneStepCheckout {
 
         // Queue for serializing checkout requests to prevent race conditions
         this.requestQueue = Promise.resolve();
+        this.lastSaveError = null;
 
         this.init();
     }
@@ -181,19 +182,32 @@ class OneStepCheckout {
     }, 500);
 
     debouncedSaveShipping = this.debounce(() => {
-        this.saveShippingEstimate();
+        return this.saveShippingEstimate();
     }, 500);
 
     debounce(func, wait) {
         let timeout;
-        return function executedFunction(...args) {
-            const later = () => {
-                clearTimeout(timeout);
-                func(...args);
-            };
+        let pendingArgs;
+        const executedFunction = (...args) => {
+            pendingArgs = args;
             clearTimeout(timeout);
-            timeout = setTimeout(later, wait);
+            timeout = setTimeout(() => {
+                pendingArgs = undefined;
+                func(...args);
+            }, wait);
         };
+        // Run a pending call now instead of waiting for the timer.
+        // Returns the result of func, or undefined when nothing is pending.
+        executedFunction.flush = () => {
+            if (pendingArgs === undefined) {
+                return undefined;
+            }
+            const args = pendingArgs;
+            pendingArgs = undefined;
+            clearTimeout(timeout);
+            return func(...args);
+        };
+        return executedFunction;
     }
 
     /**
@@ -240,11 +254,14 @@ class OneStepCheckout {
      * @returns {Promise}
      */
     queueRequest(requestFn) {
-        // Chain this request after any pending ones
-        this.requestQueue = this.requestQueue
-            .then(() => requestFn())
-            .catch(() => {}); // Ignore errors to keep queue alive
-        return this.requestQueue;
+        // Chain this request after any pending ones. The returned promise
+        // rejects when the request fails, so callers can stop on the error.
+        // The queue itself never rejects, so one failure does not block the rest.
+        const result = this.requestQueue.then(() => requestFn());
+        this.requestQueue = result.catch((error) => {
+            this.lastSaveError = error;
+        });
+        return result;
     }
 
     saveBilling() {
@@ -342,7 +359,7 @@ class OneStepCheckout {
         // Show loading immediately for better UX
         this.setLoading('onestep-shipping-method', true);
 
-        this.queueRequest(async () => {
+        return this.queueRequest(async () => {
             try {
                 const result = await mahoFetch(this.urls.saveShipping, {
                     method: 'POST',
@@ -353,8 +370,6 @@ class OneStepCheckout {
                 if (result.update_section && result.update_section.name === 'shipping-method') {
                     this.updateShippingMethods(result.update_section.html);
                 }
-            } catch (error) {
-                // Silently handle errors during auto-save
             } finally {
                 this.setLoading('onestep-shipping-method', false);
             }
@@ -650,28 +665,47 @@ class OneStepCheckout {
                 return false;
             }
 
-            // Save the billing step before the order. estimateBilling copies only the address, so this
-            // save gives the quote the customer fields (email, date of birth, custom fields) and checks them.
-            if (self.billingForm) {
-                const formData = new FormData(self.billingForm);
-                mahoFetch(self.urls.saveBilling, {
-                    method: 'POST',
-                    body: formData,
-                    loaderArea: false
-                }).then((result) => {
-                    if (result.error) {
-                        alert(result.message || self.config.messages.saveBillingError);
+            // Run a pending debounced shipping save now, then wait for every
+            // queued save to finish. A failed save stops the order, so the
+            // order never uses an address from before the last edit.
+            self.lastSaveError = null;
+            const pendingShippingSave = self.debouncedSaveShipping.flush();
+            const pendingBillingSave = self.debouncedSaveBilling.flush();
+            Promise.allSettled([pendingShippingSave, pendingBillingSave])
+                .then(() => self.requestQueue)
+                .then(() => {
+                    if (self.lastSaveError) {
+                        throw self.lastSaveError;
+                    }
+                    // Save the billing step before the order. estimateBilling copies only the address, so this
+                    // save gives the quote the customer fields (email, date of birth, custom fields) and checks them.
+                    if (self.billingForm) {
+                        const formData = new FormData(self.billingForm);
+                        self.queueRequest(async () => {
+                            const result = await mahoFetch(self.urls.saveBilling, {
+                                method: 'POST',
+                                body: formData,
+                                loaderArea: false
+                            });
+                            if (result.error) {
+                                throw new Error(result.message || self.config.messages.saveBillingError);
+                            }
+                            return result;
+                        }).then(() => {
+                            originalSave();
+                        }).catch((error) => {
+                            alert(error?.message || self.config.messages.saveBillingError);
+                        });
                         return;
                     }
-                    originalSave();
-                }).catch((error) => {
-                    alert(error?.message || self.config.messages.saveBillingError);
-                });
-                return;
-            }
 
-            // Call original save
-            return originalSave();
+                    // Call original save
+                    originalSave();
+                })
+                .catch((error) => {
+                    alert(error?.message || self.config.messages.saveShippingError);
+                });
+            return;
         };
     }
 
