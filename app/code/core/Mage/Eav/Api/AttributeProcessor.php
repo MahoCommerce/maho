@@ -84,7 +84,7 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
         }
 
         self::rejectUnknownFields($body, [...self::CREATE_FIELDS, ...array_keys(Attribute::SETTINGS), 'scope', ...self::READ_ONLY_FIELDS]);
-        if ($id > 0) {
+        if (isset($uriVariables['id'])) {
             $attribute = $this->load($id, 'write');
             $oldData = $attribute->getData();
         } else {

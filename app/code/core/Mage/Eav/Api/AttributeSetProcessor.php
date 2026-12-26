@@ -64,7 +64,7 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
                 'attribute_set_group_create' => $this->saveGroup($id, null, $body),
                 'attribute_set_group_update' => $this->saveGroup($id, (int) ($uriVariables['groupId'] ?? 0), $body),
                 'attribute_set_attribute_assign' => $this->assignAttribute($id, $body),
-                default => $id > 0 ? $this->rename($id, $body) : $this->create($body),
+                default => isset($uriVariables['id']) ? $this->rename($id, $body) : $this->create($body),
             };
         } catch (\Mage_Core_Exception_Input $e) {
             throw $e->withFieldNames(self::ERROR_FIELDS);
