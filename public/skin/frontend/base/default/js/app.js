@@ -444,12 +444,13 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.sub-menu-active').forEach(el => el.classList.remove('sub-menu-active'));
             document.querySelectorAll('.skip-active').forEach(el => el.classList.remove('skip-active'));
 
-            let minicart = document.getElementById('header-cart');
-            let mobileContainer = document.getElementById('minicart-container-mobile');
+            // A layout update or a theme can remove the mini-cart or its containers
+            const minicart = document.getElementById('header-cart');
+            if (!minicart) return;
             if (mq.matches) {
-                mobileContainer.appendChild(minicart);
+                document.getElementById('minicart-container-mobile')?.appendChild(minicart);
             } else {
-                document.querySelector('.skip-cart').after(minicart);
+                document.querySelector('.skip-cart')?.after(minicart);
             }
         };
 
