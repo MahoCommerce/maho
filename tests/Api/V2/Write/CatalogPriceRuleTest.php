@@ -171,7 +171,7 @@ describe('Catalog price rule fields', function (): void {
 
     it('stores a conditions tree and resets it with null', function (): void {
         $token = adminToken();
-        // The attribute set is always a condition attribute; a product attribute needs isUsedForPriceRules
+        // The attribute set is always a condition attribute; a product attribute needs isUsedForPromoRules
         $setId = (string) Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Product::ENTITY)->getDefaultAttributeSetId();
         $create = catrCreate([
             'conditions' => [

@@ -128,4 +128,6 @@ The CMS pages of the REST and GraphQL API have the `customAttributes` field: the
 attributes in the set, by code. Only an admin and an API token can read and write it. A Dropdown is the
 option ID, a Multiple Select a list of option IDs, and a Yes/No `true` or `false`.
 
-`GET /api/rest/v2/custom-attributes?entityType=cms_page` lists the attributes and their options.
+`GET /api/rest/v2/attributes?entityType=cms_page` lists the attributes and their options. The same path
+creates, changes and deletes an attribute. `/api/rest/v2/attribute-sets` changes the groups of the set and
+their labels for each store view. As in the admin, it cannot add or delete a set of CMS pages.

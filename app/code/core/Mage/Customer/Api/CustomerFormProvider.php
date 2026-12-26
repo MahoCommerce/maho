@@ -85,24 +85,13 @@ final class CustomerFormProvider extends \Maho\ApiPlatform\Provider
      */
     private function toField(\Mage_Customer_Model_Attribute $attribute): array
     {
-        $options = [];
-        if (in_array($attribute->getFrontendInput(), ['select', 'multiselect'], true)) {
-            foreach ($attribute->getSource()->getAllOptions() as $option) {
-                if ((string) $option['value'] !== '') {
-                    $options[] = [
-                        'value' => is_numeric($option['value']) ? (int) $option['value'] : (string) $option['value'],
-                        'label' => (string) $option['label'],
-                    ];
-                }
-            }
-        }
         return [
             'code' => (string) $attribute->getAttributeCode(),
             'label' => (string) $attribute->getStoreLabel(),
             'input' => (string) $attribute->getFrontendInput(),
             'isRequired' => (bool) $attribute->getIsRequired(),
             'sortOrder' => (int) $attribute->getSortOrder(),
-            'options' => $options,
+            'options' => \Maho\ApiPlatform\Service\CustomAttributes::options($attribute),
             'multilineCount' => $attribute->getFrontendInput() === 'multiline' ? (int) $attribute->getMultilineCount() : null,
             'validateRules' => (object) array_filter((array) $attribute->getValidateRules(), fn(mixed $value): bool => $value !== '' && $value !== null),
             'dependsOn' => $attribute->getDependsOn(),

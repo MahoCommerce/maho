@@ -38,7 +38,7 @@ class Mage_Adminhtml_Eav_AttributeController extends Mage_Adminhtml_Controller_E
     #[\Override]
     protected function canEditAttribute(Mage_Eav_Model_Entity_Attribute $model): bool
     {
-        return (bool) $model->getIsUserDefined();
+        return $this->getAttributeService()->isManaged($model);
     }
 
     #[\Override]

@@ -71,8 +71,11 @@ no set shows nowhere.
 
 The attribute model can also change the save and the texts of the set page:
 
-- `prepareAdminData()` turns the posted values into the data of the attribute.
-- `saveAdminData()` saves the posted values that the attribute does not save itself.
+- `prepareAdminData()` turns the posted values into the data of the attribute. The resource model saves
+  a value that has no column, as `website_modes` of the customer attributes.
+- `getEditableFields()` returns the data keys that the properties tab and the API can write. The API
+  refuses the setting of another type.
+- `getDefaultSettings()` returns the settings of a new attribute, for the admin page and the API.
 - `_getInputTypes()` gives the input types of the type. The event
   `eav_attribute_input_types_prepare` lets another module add or remove a type.
 - `getValidationErrors()` returns the errors of the values that the admin form and the API refuse.
@@ -99,11 +102,14 @@ The attribute model can also change the save and the texts of the set page:
 ## The attribute service
 
 `Mage::getService('eav/attribute')` returns `Mage_Eav_Service_Attribute`. The admin pages of every
-entity type, the product attribute API and the `import:attributes` command save, delete and change
+entity type, the API and the `import:attributes` command save, delete and change
 the options of an attribute through it:
 
 - `newAttribute($entityTypeCode)`, `getById($id, $entityTypeCode)` and `getByCode($code, $entityTypeCode)`
-  give the attribute model of the type. An ID or a code of another type is not found.
+  give the attribute model of the type. An ID or a code of another type is not found. A new attribute has the
+  settings of `getDefaultSettings()`.
+- `getManagedById($id)` finds the type from the record, and `isManaged($attribute)` tells whether an admin can edit
+  the attribute: a user-defined attribute, or any product attribute.
 - `save($attribute)` removes the HTML tags from the labels and checks the attribute. A new attribute
   gets the backend, source and frontend models of its input type and becomes user-defined. A new
   Dropdown or Multiple Select whose input type names no source model gets the option table,
@@ -253,7 +259,7 @@ Where the condition applies:
 | Validation | `Mage_Eav_Model_Attribute_Data_Abstract::isRequired()` is true when `isShown()` is true and the Required flag is set or `required_when` is met. Each `validateValue()` uses it, so a hidden field is not required, and a value that the client sends is still checked. |
 | Values | A condition never changes a stored value. `Mage_Eav_Helper_Data::isHidden()` tells whether a condition hides an attribute for a record, and `isRequired()` whether the record must have a value for it. The required check of `Mage_Eav_Model_Entity_Attribute_Backend_Abstract::validate()`, `Mage_Customer_Model_Customer::validate()`, the CMS page resource and the blog post importer call `isRequired()`, and the CMS page importer calls the check of the CMS page resource, so each one accepts an empty hidden field. A field that the record does not hold has no value, as in the forms, because a loaded EAV record holds no key for an empty attribute. A field that the record holds as `false` (a store view that uses the default) has no known value, so the condition does not hide the field. The API helpers decide with `isRequiredFor()`. |
 | Output | `Mage_Customer_Block_Address_Renderer_Default::render()` does not print a hidden field of an address, and `Mage_Eav_Block_Frontend_Attributes::getAttributeValues()` leaves it out of the storefront table. A template that prints a value by its code checks `Mage::helper('eav')->isHidden($record, $attribute)` first. For an image attribute, `Mage::helper('eav')->getImageSet($record, $code)` returns the resized files, or null when the condition hides the field. |
-| API | `dependsOn` and `requiredWhen` of `/custom-attributes` and of each field of `/customer-forms/{form}`. |
+| API | `dependsOn` and `requiredWhen` of `/attributes` and of each field of `/customer-forms/{form}`. |
 
 A hidden field in the browser is disabled, so the form does not send it.
 
@@ -284,10 +290,16 @@ same rules apply to every resource:
   `EnumSourceSchemaFactory` then lists each attribute as a typed property in the OpenAPI document and
   the MCP tools, with the option IDs of a dropdown as an enum.
 
-`GET /api/rest/v2/custom-attributes?entityType=<type code>` lists the user-defined attributes of
-each type that has settings: the code, the input type, the options and the sets that hold the
-attribute. `GET /api/rest/v2/custom-attributes/{id}` reads one. Product attributes are at
-`/product-attributes`.
+`/api/rest/v2/attributes` and `/api/rest/v2/attribute-sets` manage the attributes and the sets of products and of each
+type that has settings. A list and a create take `entityType=<type code>`, and the other paths find the type from the
+record. Both call the services of this page, so they follow the rules of the admin pages. The
+[endpoint list](../api/v2/endpoints.md) has the details.
+
+- An admin token needs the `acl` of the settings of the type.
+- A service token needs the permission of the type, such as `attributes/customer.write`. The role editor lists the types
+  of Maho only. A type of another module needs `attributes/all` or `attribute-sets/all`.
+- A setting that has no field in `Mage\Eav\Api\Attribute` is not in the API. A module can add its value to a read with
+  the event `api_attribute_dto_build`.
 
 ## Sets and the nightly cleanup
 

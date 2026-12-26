@@ -68,20 +68,13 @@ final class ValueLists
     }
 
     /**
-     * The entity types that System > Attributes manages.
+     * The entity types whose attributes the admin manages.
      *
      * @return list<string>
      */
-    public static function customAttributeEntityTypes(): array
+    public static function attributeEntityTypes(): array
     {
-        $codes = [];
-        foreach (\Mage::getResourceModel('eav/entity_type_collection') as $entityType) {
-            if (\Mage::helper('eav')->getAdminPageSettings($entityType)) {
-                $codes[] = (string) $entityType->getEntityTypeCode();
-            }
-        }
-        sort($codes);
-        return $codes;
+        return \Mage::helper('eav')->getManagedEntityTypeCodes();
     }
 
     /** @return list<int> */

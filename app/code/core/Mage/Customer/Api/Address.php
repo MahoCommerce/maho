@@ -265,7 +265,7 @@ class Address extends CrudResource
     public ?bool $isDefaultShipping = null;
 
     /** @var array<string, mixed>|null */
-    #[ApiProperty(description: 'Values of the user-defined address attributes, keyed by attribute code. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d, a multiline a list of lines. An admin or API token reads and writes the attributes of the Admin Customer Address form. A customer or a guest reads and writes the attributes of the Address Book and Checkout form. The set of the customer group and the mode of the website apply. GET /custom-attributes?entityType=customer_address lists the attributes and their options', extraProperties: [CustomAttributeSchema::KEY => 'customer_address'])]
+    #[ApiProperty(description: 'Values of the user-defined address attributes, keyed by attribute code. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d, a multiline a list of lines. An admin or API token reads and writes the attributes of the Admin Customer Address form. A customer or a guest reads and writes the attributes of the Address Book and Checkout form. The set of the customer group and the mode of the website apply. GET /attributes?entityType=customer_address lists the attributes and their options', extraProperties: [CustomAttributeSchema::KEY => 'customer_address'])]
     public ?array $customAttributes = null;
 
     /** @var array<string, string|list<string>>|null */

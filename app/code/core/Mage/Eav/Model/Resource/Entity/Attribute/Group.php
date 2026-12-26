@@ -40,8 +40,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
     }
 
     /**
-     * Strip the tags from the name, and refuse an empty name, a name of more than 255 characters, a negative sort
-     * order and the name of another group of the set. A group with no sort order goes after the last group.
+     * Strip the tags from the name, and refuse an empty name, a name of more than 255 characters, a sort order
+     * that the column cannot hold and the name of another group of the set. A group with no sort order goes after the last group.
      *
      * @param Mage_Eav_Model_Entity_Attribute_Group $object
      * @throws Mage_Core_Exception_Input
@@ -57,8 +57,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
         if ($name === '' || mb_strlen($name) > 255) {
             $errors->addError('attribute_group_name', $helper->__('The name of a group must have 1 to 255 characters.'));
         }
-        if ((int) $object->getSortOrder() < 0) {
-            $errors->addError('sort_order', $helper->__('The sort order must be 0 or more.'));
+        $maxSortOrder = Mage_Eav_Model_Entity_Attribute::SORT_ORDER_MAX;
+        if ((int) $object->getSortOrder() < 0 || (int) $object->getSortOrder() > $maxSortOrder) {
+            $errors->addError('sort_order', $helper->__('The sort order must be from 0 to %d.', $maxSortOrder));
         }
         $errors->throwIfErrors();
 

@@ -14,7 +14,7 @@ declare(strict_types=1);
  * @group write
  */
 
-const PATTR_PATH = '/api/rest/v2/product-attributes';
+const PATTR_PATH = '/api/rest/v2/attributes';
 
 afterAll(function (): void {
     foreach (pattrIds() as $attributeId) {
@@ -43,6 +43,7 @@ function pattrCreate(
     ?string $token = null,
 ): array {
     $response = apiPost(PATTR_PATH, $fields + [
+        'entityType' => 'catalog_product',
         'attributeCode' => pattrCode(),
         'frontendLabel' => 'Pest attribute',
     ], $token ?? adminToken());
@@ -65,28 +66,28 @@ function pattrSystemAttributeId(): int
 describe('Product attribute access', function (): void {
 
     it('denies writes without authentication', function (): void {
-        expect(apiPost(PATTR_PATH, ['attributeCode' => pattrCode(), 'frontendLabel' => 'x'])['status'])->toBe(401);
+        expect(apiPost(PATTR_PATH, ['entityType' => 'catalog_product', 'attributeCode' => pattrCode(), 'frontendLabel' => 'x'])['status'])->toBe(401);
         expect(apiDelete(PATTR_PATH . '/' . pattrSystemAttributeId())['status'])->toBe(401);
     });
 
     it('denies writes to a token without the permission', function (): void {
-        $readToken = serviceToken(['product-attributes/read']);
-        expect(apiPost(PATTR_PATH, ['attributeCode' => pattrCode(), 'frontendLabel' => 'x'], $readToken)['status'])->toBeForbidden();
-        expect(apiPut(PATTR_PATH . '/' . pattrSystemAttributeId(), ['note' => 'x'], $readToken)['status'])->toBeForbidden();
+        $readToken = serviceToken(['attributes/catalog_product.read']);
+        expect(apiPost(PATTR_PATH, ['entityType' => 'catalog_product', 'attributeCode' => pattrCode(), 'frontendLabel' => 'x'], $readToken)['status'])->toBeForbidden();
+        expect(apiPatch(PATTR_PATH . '/' . pattrSystemAttributeId(), ['note' => 'x'], $readToken)['status'])->toBeForbidden();
         expect(apiDelete(PATTR_PATH . '/' . pattrSystemAttributeId(), $readToken)['status'])->toBeForbidden();
         expect(apiPost(PATTR_PATH . '/' . pattrSystemAttributeId() . '/options', ['label' => 'x'], $readToken)['status'])->toBeForbidden();
     });
 
     it('denies an admin whose role does not allow the attributes', function (): void {
         $token = adminTokenWithAcl(['catalog/products'], 'pest_attr_acl_deny');
-        expect(apiPost(PATTR_PATH, ['attributeCode' => pattrCode(), 'frontendLabel' => 'x'], $token)['status'])->toBe(403);
+        expect(apiPost(PATTR_PATH, ['entityType' => 'catalog_product', 'attributeCode' => pattrCode(), 'frontendLabel' => 'x'], $token)['status'])->toBe(403);
     });
 });
 
 describe('Product attribute lifecycle', function (): void {
 
     it('creates, reads, updates and deletes a text attribute', function (): void {
-        $token = serviceToken(['product-attributes/write', 'product-attributes/delete', 'product-attributes/read']);
+        $token = serviceToken(['attributes/catalog_product.write', 'attributes/catalog_product.delete', 'attributes/catalog_product.read']);
         $code = pattrCode();
         $create = pattrCreate([
             'attributeCode' => $code,
@@ -131,7 +132,7 @@ describe('Product attribute lifecycle', function (): void {
             ->and($get['json']['attributeCode'])->toBe($code);
 
         // Only the fields in the body change
-        $update = apiPut(PATTR_PATH . "/{$id}", ['frontendLabel' => 'Pest text 2', 'isSearchable' => false, 'applyTo' => []], $token);
+        $update = apiPatch(PATTR_PATH . "/{$id}", ['frontendLabel' => 'Pest text 2', 'isSearchable' => false, 'applyTo' => []], $token);
         expect($update['status'])->toBe(200)
             ->and($update['json']['frontendLabel'])->toBe('Pest text 2')
             ->and($update['json']['isSearchable'])->toBeFalse()
@@ -140,14 +141,14 @@ describe('Product attribute lifecycle', function (): void {
             ->and($update['json']['scope'])->toBe('website');
 
         // A client can send back what it read
-        expect(apiPut(PATTR_PATH . "/{$id}", $update['json'], $token)['status'])->toBe(200);
+        expect(apiPatch(PATTR_PATH . "/{$id}", $update['json'], $token)['status'])->toBe(200);
 
         // The code and the input type are fixed after creation
-        $fixed = apiPut(PATTR_PATH . "/{$id}", ['attributeCode' => 'other_code', 'frontendInput' => 'select'], $token);
+        $fixed = apiPatch(PATTR_PATH . "/{$id}", ['attributeCode' => 'other_code', 'frontendInput' => 'select'], $token);
         expect($fixed['status'])->toBe(422)
             ->and(pattrFields($fixed))->toBe(['attributeCode', 'frontendInput']);
 
-        $denied = apiDelete(PATTR_PATH . "/{$id}", serviceToken(['product-attributes/write']));
+        $denied = apiDelete(PATTR_PATH . "/{$id}", serviceToken(['attributes/catalog_product.write']));
         expect($denied['status'])->toBeForbidden();
 
         expect(apiDelete(PATTR_PATH . "/{$id}", $token)['status'])->toBe(204)
@@ -164,7 +165,7 @@ describe('Product attribute lifecycle', function (): void {
     });
 
     it('lists every wrong field in one answer', function (): void {
-        $missing = apiPost(PATTR_PATH, [], adminToken());
+        $missing = apiPost(PATTR_PATH, ['entityType' => 'catalog_product'], adminToken());
         expect($missing['status'])->toBe(422)
             ->and($missing['json']['error'])->toBe('unprocessable_entity')
             ->and(pattrFields($missing))->toBe(['attributeCode', 'frontendLabel']);
@@ -213,10 +214,10 @@ describe('Product attribute lifecycle', function (): void {
         $id = pattrSystemAttributeId();
         $current = apiGet(PATTR_PATH . "/{$id}", adminToken())['json'];
 
-        $update = apiPut(PATTR_PATH . "/{$id}", ['isComparable' => $current['isComparable']], adminToken());
+        $update = apiPatch(PATTR_PATH . "/{$id}", ['isComparable' => $current['isComparable']], adminToken());
         expect($update['status'])->toBe(200);
 
-        $locked = apiPut(PATTR_PATH . "/{$id}", ['isUnique' => !$current['isUnique']], adminToken());
+        $locked = apiPatch(PATTR_PATH . "/{$id}", ['isUnique' => !$current['isUnique']], adminToken());
         expect($locked['status'])->toBe(422)
             ->and(pattrFields($locked))->toBe(['isUnique']);
     });
@@ -242,43 +243,43 @@ describe('Product attribute options', function (): void {
         $blue = apiPost(PATTR_PATH . "/{$id}/options", ['label' => 'Blue', 'sortOrder' => 1, 'isDefault' => true], $token);
         expect($blue['status'])->toBe(200)
             ->and(array_column($blue['json']['options'], 'label'))->toBe(['Blue', 'Red'])
-            ->and($blue['json']['defaultValue'])->toBe((string) $blue['json']['options'][0]['value']);
+            ->and($blue['json']['defaultValue'])->toBe($blue['json']['options'][0]['value']);
         $blueId = (int) $blue['json']['options'][0]['value'];
 
         // Only the fields in the body change, and the default moves to the other option.
         // The option labels of a response are those of the store of the request, so the admin label is checked in the table.
-        $update = apiPut(PATTR_PATH . "/{$id}/options/{$redId}", ['label' => 'Dark red', 'isDefault' => true, 'storeLabels' => ['default' => 'Dunkelrot']], $token);
+        $update = apiPatch(PATTR_PATH . "/{$id}/options/{$redId}", ['label' => 'Dark red', 'isDefault' => true, 'storeLabels' => [$storeId => 'Dunkelrot']], $token);
         expect($update['status'])->toBe(200)
-            ->and(array_column($update['json']['options'], 'value'))->toBe([(string) $blueId, (string) $redId])
-            ->and($update['json']['defaultValue'])->toBe((string) $redId);
+            ->and(array_column($update['json']['options'], 'value'))->toBe([$blueId, $redId])
+            ->and($update['json']['defaultValue'])->toBe($redId);
         $labels = $read->fetchPairs('SELECT store_id, value FROM eav_attribute_option_value WHERE option_id = ?', [$redId]);
         expect($labels[0] ?? null)->toBe('Dark red')
             ->and($labels[$storeId] ?? null)->toBe('Dunkelrot');
 
         // An empty store label removes it, and the admin label stays
-        $clear = apiPut(PATTR_PATH . "/{$id}/options/{$redId}", ['storeLabels' => ['default' => '']], $token);
+        $clear = apiPatch(PATTR_PATH . "/{$id}/options/{$redId}", ['storeLabels' => [$storeId => null]], $token);
         expect($clear['status'])->toBe(200);
         $labels = $read->fetchPairs('SELECT store_id, value FROM eav_attribute_option_value WHERE option_id = ?', [$redId]);
         expect($labels)->toBe([0 => 'Dark red']);
 
-        $wrong = apiPut(PATTR_PATH . "/{$id}/options/{$redId}", ['storeLabels' => ['no_such_store' => 'x']], $token);
+        $wrong = apiPatch(PATTR_PATH . "/{$id}/options/{$redId}", ['storeLabels' => [999999 => 'x']], $token);
         expect($wrong['status'])->toBe(422)
-            ->and(pattrFields($wrong))->toBe(['storeLabels.no_such_store']);
+            ->and(pattrFields($wrong))->toBe(['storeLabels']);
 
-        $blank = apiPut(PATTR_PATH . "/{$id}/options/{$redId}", ['label' => ''], $token);
+        $blank = apiPatch(PATTR_PATH . "/{$id}/options/{$redId}", ['label' => ''], $token);
         expect($blank['status'])->toBe(422)
             ->and(pattrFields($blank))->toBe(['label']);
 
-        $unknown = apiPut(PATTR_PATH . "/{$id}/options/{$redId}", ['label' => 'x', 'other' => 1], $token);
+        $unknown = apiPatch(PATTR_PATH . "/{$id}/options/{$redId}", ['label' => 'x', 'other' => 1], $token);
         expect($unknown['status'])->toBe(400)
             ->and(pattrFields($unknown))->toBe(['other']);
 
-        expect(apiPut(PATTR_PATH . "/{$id}/options/999999999", ['label' => 'x'], $token)['status'])->toBe(404);
+        expect(apiPatch(PATTR_PATH . "/{$id}/options/999999999", ['label' => 'x'], $token)['status'])->toBe(404);
 
         expect(apiDelete(PATTR_PATH . "/{$id}/options/{$redId}", $token)['status'])->toBe(204);
         $after = apiGet(PATTR_PATH . "/{$id}", $token)['json'];
-        expect(array_column($after['options'], 'value'))->toBe([(string) $blueId])
-            ->and($after['defaultValue'])->toBeEmpty();
+        expect(array_column($after['options'], 'value'))->toBe([$blueId])
+            ->and($after)->not->toHaveKey('defaultValue');
     });
 
     it('refuses options on an attribute without an option list', function (): void {

@@ -250,34 +250,34 @@ describe('Category attribute sets (REST)', function (): void {
 
 });
 
-describe('Custom attributes (REST)', function (): void {
+describe('Category attributes (REST)', function (): void {
 
     it('lists the custom attributes of categories with the sets that hold them', function (): void {
-        $token = serviceToken(['custom-attributes/read']);
+        $token = serviceToken(['attributes/catalog_category.read']);
         $setId = (int) $GLOBALS['_cat_set_test_set_id'];
 
-        $list = apiGet('/api/rest/v2/custom-attributes?entityType=catalog_category', $token);
+        $list = apiGet('/api/rest/v2/attributes?entityType=catalog_category', $token);
         expect($list['status'])->toBe(200);
         $items = $list['json']['member'] ?? $list['json']['hydra:member'] ?? $list['json'];
-        $attribute = array_values(array_filter($items, fn(array $item): bool => ($item['code'] ?? '') === CAT_SET_TEST_CODE))[0] ?? null;
+        $attribute = array_values(array_filter($items, fn(array $item): bool => ($item['attributeCode'] ?? '') === CAT_SET_TEST_CODE))[0] ?? null;
 
         expect($attribute)->not->toBeNull()
             ->and($attribute['entityType'])->toBe('catalog_category')
-            ->and($attribute['input'])->toBe('text')
+            ->and($attribute['frontendInput'])->toBe('text')
             ->and(array_column($attribute['attributeSets'], 'id'))->toBe([$setId])
-            ->and(array_column($items, 'code'))->not->toContain('name');
+            ->and(array_column($items, 'attributeCode'))->not->toContain('name');
 
-        $item = apiGet('/api/rest/v2/custom-attributes/' . (int) $attribute['id'], $token);
+        $item = apiGet('/api/rest/v2/attributes/' . (int) $attribute['id'], $token);
         expect($item['status'])->toBe(200)
-            ->and($item['json']['code'])->toBe(CAT_SET_TEST_CODE);
+            ->and($item['json']['attributeCode'])->toBe(CAT_SET_TEST_CODE);
     });
 
-    it('refuses a list without an entity type or with a type that has no custom attributes', function (): void {
-        $token = serviceToken(['custom-attributes/read']);
+    it('refuses a list without an entity type or with a type that the admin does not manage', function (): void {
+        $token = serviceToken(['attributes/catalog_category.read']);
 
-        expect(apiGet('/api/rest/v2/custom-attributes', $token)['status'])->toBe(400)
-            ->and(apiGet('/api/rest/v2/custom-attributes?entityType=catalog_product', $token)['status'])->toBe(400)
-            ->and(apiGet('/api/rest/v2/custom-attributes?entityType=catalog_category')['status'])->toBeIn([401, 403]);
+        expect(apiGet('/api/rest/v2/attributes', $token)['status'])->toBe(400)
+            ->and(apiGet('/api/rest/v2/attributes?entityType=order', $token)['status'])->toBe(400)
+            ->and(apiGet('/api/rest/v2/attributes?entityType=catalog_category')['status'])->toBeIn([401, 403]);
     });
 
     it('types customAttributes in the OpenAPI document with the attributes of each entity type', function (): void {

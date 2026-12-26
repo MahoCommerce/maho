@@ -20,6 +20,12 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     public const int SCOPE_GLOBAL                          = 1;
     public const int SCOPE_WEBSITE                         = 2;
 
+    public const array FILTER_OPERATIONS = ['or', 'and', 'not'];
+    public const array FILTER_SORTS = ['position', 'name', 'count'];
+
+    /** The largest value of an INTEGER column on every database */
+    public const int POSITION_MAX = 2147483647;
+
     public const string MODULE_NAME                           = 'Mage_Catalog';
     public const string ENTITY                                = 'catalog_eav_attribute';
 
@@ -186,6 +192,25 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     }
 
     /**
+     * The product forms do not apply a condition, so a product attribute has none.
+     */
+    #[\Override]
+    public function getEditableFields(): array
+    {
+        $fields = parent::getEditableFields();
+        if ($this->getEntityType()->getEntityTypeCode() !== Mage_Catalog_Model_Product::ENTITY) {
+            return [...$fields, 'is_global', 'is_wysiwyg_enabled', 'is_html_allowed_on_front', 'is_visible_on_front'];
+        }
+        return [
+            ...array_values(array_diff($fields, ['depends_on', 'required_when'])),
+            'is_global', 'apply_to', 'is_configurable', 'is_searchable', 'is_visible_in_advanced_search', 'is_comparable',
+            'is_filterable', 'is_filterable_multiple', 'filter_operation', 'filter_sort', 'is_filterable_in_search',
+            'is_used_for_promo_rules', 'is_used_for_price_rules', 'position', 'is_wysiwyg_enabled', 'is_html_allowed_on_front',
+            'is_visible_on_front', 'used_in_product_listing', 'used_for_sort_by',
+        ];
+    }
+
+    /**
      * A category adds the image type. A product takes the types of general/validator_data/input_types, with the
      * models of Mage_Catalog_Helper_Product::getAttributeInputTypes().
      */
@@ -224,7 +249,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Add the rules of a catalog attribute: a code that the product model does not reserve, a known scope and layered
-     * navigation value, a position of 0 or more, and the known product types in apply_to.
+     * navigation value, a valid position, and the known product types in apply_to.
      */
     #[\Override]
     public function getValidationErrors(): Mage_Core_Exception_Input
@@ -241,8 +266,8 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
         $choices = [
             'is_global' => [[self::SCOPE_STORE, self::SCOPE_GLOBAL, self::SCOPE_WEBSITE], $helper->__('The scope must be 0 (store view), 1 (global) or 2 (website).')],
             'is_filterable' => [[0, 1, 2], $helper->__('The layered navigation value must be 0 (no), 1 (filterable with results) or 2 (filterable with no results).')],
-            'filter_operation' => [['or', 'and', 'not'], $helper->__('The filter logic must be "or", "and" or "not".')],
-            'filter_sort' => [['position', 'name', 'count'], $helper->__('The filter values order must be "position", "name" or "count".')],
+            'filter_operation' => [self::FILTER_OPERATIONS, $helper->__('The filter logic must be "or", "and" or "not".')],
+            'filter_sort' => [self::FILTER_SORTS, $helper->__('The filter values order must be "position", "name" or "count".')],
         ];
         foreach ($choices as $field => [$allowed, $message]) {
             $value = $this->getData($field);
@@ -257,9 +282,9 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
         $position = $this->getData('position');
         if ($position !== null && $position !== '' && $this->isValueChanged('position')
-            && (!is_scalar($position) || filter_var($position, FILTER_VALIDATE_INT) === false || (int) $position < 0)
+            && filter_var($position, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => self::POSITION_MAX]]) === false
         ) {
-            $errors->addError('position', $helper->__('The position must be an integer of 0 or more.'));
+            $errors->addError('position', $helper->__('The position must be an integer from 0 to %d.', self::POSITION_MAX));
         }
 
         if ($this->getEntityTypeId() && $this->getEntityType()->getEntityTypeCode() === Mage_Catalog_Model_Product::ENTITY

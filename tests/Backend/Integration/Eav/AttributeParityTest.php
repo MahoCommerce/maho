@@ -8,16 +8,16 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
-use Mage\Catalog\Api\ProductAttributeProcessor;
-use Mage\Catalog\Api\ProductAttributeProvider;
+use Mage\Eav\Api\AttributeProcessor;
+use Mage\Eav\Api\AttributeProvider;
 use Tests\Helpers\AdminApiParity;
 
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * The admin attribute pages, the product attribute API and the attribute importer save attributes and their options
+ * The admin attribute pages, the attribute API and the attribute importer save attributes and their options
  * through Mage_Eav_Service_Attribute (#1348). Each test gives the same input to the admin page of Catalog > Attributes
  * and to the API, and compares the outcome.
  */
@@ -49,16 +49,19 @@ function attributeViaAdmin(string $action, array $fields): array
  */
 function attributeViaApi(string $method, array $body = [], ?int $id = null, ?string $name = null, ?int $optionId = null): array
 {
-    $path = '/api/rest/v2/product-attributes' . ($id ? "/{$id}" : '') . ($name !== null ? '/options' : '') . ($optionId ? "/{$optionId}" : '');
+    $path = '/api/rest/v2/attributes' . ($id ? "/{$id}" : '') . ($name !== null ? '/options' : '') . ($optionId ? "/{$optionId}" : '');
+    if ($method === 'POST' && $name === null) {
+        $body += ['entityType' => Mage_Catalog_Model_Product::ENTITY];
+    }
     $request = AdminApiParity::jsonRequest($method, $path, $body);
     $operation = match ($method) {
         'DELETE' => new Delete(name: $name),
-        'PUT' => new Put(name: $name),
+        'PATCH' => new Patch(name: $name),
         default => new Post(name: $name),
     };
     $uriVariables = array_filter(['id' => $id, 'optionId' => $optionId]);
     $security = AdminApiParity::adminSecurity();
-    return AdminApiParity::api($request, fn() => new ProductAttributeProcessor($security, new ProductAttributeProvider($security))
+    return AdminApiParity::api($request, fn() => new AttributeProcessor($security, new AttributeProvider($security))
         ->process(null, $operation, $uriVariables, ['request' => $request]));
 }
 
@@ -185,7 +188,7 @@ it('keeps the input type of a saved attribute on both transports', function () {
     $attribute = attributeParityCreate(attributeParityCode('fixed'));
 
     $admin = attributeViaAdmin('save', ['attribute_id' => $attribute->getId(), 'frontend_input' => 'select', 'frontend_label' => ['Pest']]);
-    $api = attributeViaApi('PUT', ['frontendInput' => 'select'], (int) $attribute->getId());
+    $api = attributeViaApi('PATCH', ['frontendInput' => 'select'], (int) $attribute->getId());
 
     expect($admin['errors'])->toBe(['The input type cannot change after the attribute is created.'])
         ->and($api['status'])->toBe(422)
@@ -199,7 +202,7 @@ it('keeps the unique flag of a system attribute on both transports', function ()
     $unique = !$name->getIsUnique();
 
     $admin = attributeViaAdmin('save', ['attribute_id' => $name->getId(), 'frontend_label' => [$name->getFrontendLabel()], 'is_unique' => (int) $unique]);
-    $api = attributeViaApi('PUT', ['isUnique' => $unique], (int) $name->getId());
+    $api = attributeViaApi('PATCH', ['isUnique' => $unique], (int) $name->getId());
 
     expect($admin['errors'])->toBe(['The field is_unique cannot change for this attribute.'])
         ->and($api['status'])->toBe(422)
@@ -233,7 +236,7 @@ it('deletes a user-defined attribute on both transports', function () {
         ->and(Mage::getModel('catalog/resource_eav_attribute')->load($forApi->getId())->getId())->toBeNull();
 });
 
-it('answers that an attribute of another entity type does not exist on both transports', function () {
+it('answers that a system attribute of a category does not exist on both transports', function () {
     $categoryName = Mage::getModel('catalog/resource_eav_attribute')->loadByCode(Mage_Catalog_Model_Category::ENTITY, 'name');
 
     $admin = attributeViaAdmin('delete', ['attribute_id' => (int) $categoryName->getId()]);
@@ -254,7 +257,7 @@ it('removes the tags from an option label on both transports', function () {
         'option' => ['value' => ['option_0' => ['<b>Red</b>']], 'order' => ['option_0' => 1], 'delete' => ['option_0' => '']],
     ]);
     $attribute = attributeParityCreate($apiCode, 'select');
-    $api = attributeViaApi('POST', ['label' => '<b>Red</b>', 'sortOrder' => 1], (int) $attribute->getId(), 'product_attribute_option_create');
+    $api = attributeViaApi('POST', ['label' => '<b>Red</b>', 'sortOrder' => 1], (int) $attribute->getId(), 'attribute_option_create');
 
     expect($api['status'])->toBe(200)
         ->and(attributeParityOptionLabels($adminCode))->toBe([0 => 'Red'])
@@ -270,7 +273,7 @@ it('refuses an option without an admin label on both transports', function () {
         'option' => ['value' => ['option_0' => [' ']], 'order' => ['option_0' => 1], 'delete' => ['option_0' => '']],
     ]);
     $attribute = attributeParityCreate(attributeParityCode('api'), 'select');
-    $api = attributeViaApi('POST', ['label' => ' '], (int) $attribute->getId(), 'product_attribute_option_create');
+    $api = attributeViaApi('POST', ['label' => ' '], (int) $attribute->getId(), 'attribute_option_create');
 
     expect($admin['errors'])->toBe(['An option must have an admin label.'])
         ->and($api['status'])->toBe(422)
@@ -285,7 +288,7 @@ it('keeps the default option when the API adds another option', function () {
     attributeParityService()->saveOptions($attribute, ['option_0' => ['labels' => [0 => 'Matte'], 'default' => true]]);
     $matteId = (int) array_key_first(attributeParityService()->getOptions(attributeParityLoad($code)));
 
-    $api = attributeViaApi('POST', ['label' => 'Gloss'], (int) $attribute->getId(), 'product_attribute_option_create');
+    $api = attributeViaApi('POST', ['label' => 'Gloss'], (int) $attribute->getId(), 'attribute_option_create');
 
     expect($api['status'])->toBe(200)
         ->and(attributeParityLoad($code)->getDefaultValue())->toBe((string) $matteId);

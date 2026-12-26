@@ -34,6 +34,27 @@ class Mage_Eav_Service_Attribute_Set
     }
 
     /**
+     * Load the set $id of any entity type whose sets the admin manages.
+     *
+     * @throws Mage_Core_Exception_NoSuchEntity
+     */
+    public function getManagedById(int $id): Set
+    {
+        /** @var Set $set */
+        $set = Mage::getModel('eav/entity_attribute_set');
+        $set->load($id);
+        if (!$set->getId() || !in_array($this->getEntityTypeCode($set), Mage::helper('eav')->getManagedEntityTypeCodes(withSets: true), true)) {
+            throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('eav')->__('Attribute set not found'));
+        }
+        return $set;
+    }
+
+    public function getEntityTypeCode(Set $set): string
+    {
+        return (string) Mage::getSingleton('eav/config')->getEntityType((int) $set->getEntityTypeId())->getEntityTypeCode();
+    }
+
+    /**
      * Return a new set of the entity type $entityTypeCode. The transport gives it a name, then calls save().
      */
     public function newSet(string $entityTypeCode): Set
@@ -114,16 +135,54 @@ class Mage_Eav_Service_Attribute_Set
     }
 
     /**
-     * Add the new group $group to $set. A group with no sort order goes after the last group.
+     * @throws Mage_Core_Exception_NoSuchEntity when $groupId is not a group of $set
+     */
+    public function getGroup(Set $set, int $groupId): Group
+    {
+        /** @var Group $group */
+        $group = Mage::getModel('eav/entity_attribute_group');
+        $group->load($groupId);
+        if (!$group->getId() || (int) $group->getAttributeSetId() !== (int) $set->getId()) {
+            throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('eav')->__('The group is not in this attribute set.'));
+        }
+        return $group;
+    }
+
+    /**
+     * Save a new or a loaded group of $set, with its labels for each store view. A group with no sort order goes after
+     * the last group.
      *
-     * @throws Mage_Core_Exception_Input when the name is empty or too long, or the sort order is negative
+     * @throws Mage_Core_Exception_Input when the name is empty or too long, the sort order is out of range, or a label is too
+     *                                   long or names an unknown store view
      * @throws Mage_Core_Exception_Conflict when another group of the set has the name
      */
-    public function addGroup(Set $set, Group $group): Group
+    public function saveGroup(Set $set, Group $group): Group
     {
-        $group->setId(null)->setAttributeSetId((int) $set->getId())->save();
+        $helper = Mage::helper('eav');
+        $errors = new Mage_Core_Exception_Input();
+        $labels = $group->getData('store_labels');
+        foreach (is_array($labels) ? $labels : [] as $storeId => $label) {
+            $message = $helper->getStoreLabelError($storeId, $label, withAdminStore: false);
+            if ($message !== null) {
+                $errors->addError('store_labels', $message);
+            }
+        }
+        $errors->throwIfErrors();
+
+        $group->setAttributeSetId((int) $set->getId())->save();
         $this->clearCache();
         return $group;
+    }
+
+    /**
+     * Delete the group $groupId. Its attributes leave $set.
+     *
+     * @throws Mage_Core_Exception_NoSuchEntity when $groupId is not a group of $set
+     * @throws Mage_Core_Exception_Conflict when the group holds a system attribute, or an attribute that configurable products use
+     */
+    public function deleteGroup(Set $set, int $groupId): void
+    {
+        $this->saveTree($set, ['removeGroups' => [(int) $this->getGroup($set, $groupId)->getId()]]);
     }
 
     /**
@@ -138,8 +197,9 @@ class Mage_Eav_Service_Attribute_Set
         $errors = new Mage_Core_Exception_Input();
         $attributeId = $this->findAttributeId($set, $attribute, $errors);
         $groupId = $this->findGroupId($set, $group, $errors);
-        if ($sortOrder < 0) {
-            $errors->addError('sort_order', Mage::helper('eav')->__('The sort order must be 0 or more.'));
+        $maxSortOrder = Mage_Eav_Model_Entity_Attribute::SORT_ORDER_MAX;
+        if ($sortOrder < 0 || $sortOrder > $maxSortOrder) {
+            $errors->addError('sort_order', Mage::helper('eav')->__('The sort order must be from 0 to %d.', $maxSortOrder));
         }
         $errors->throwIfErrors();
 

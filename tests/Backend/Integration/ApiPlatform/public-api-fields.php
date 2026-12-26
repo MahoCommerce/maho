@@ -49,8 +49,19 @@ return [
     'AnalyticsReport' => [
         'dataset', 'extensions',
     ],
+    'Attribute' => [
+        'applyTo', 'attributeCode', 'attributeSets', 'backendType', 'defaultValue', 'dependsOn',
+        'entityType', 'extensions', 'filterOperation', 'filterSort', 'frontendClass', 'frontendInput',
+        'frontendLabel', 'id', 'inputFilter', 'isComparable', 'isConfigurable', 'isFilterable',
+        'isFilterableInSearch', 'isFilterableMultiple', 'isGlobal', 'isHtmlAllowedOnFront', 'isRequired',
+        'isSearchable', 'isUnique', 'isUsedForPriceRules', 'isUsedForPromoRules', 'isUserDefined',
+        'isVisible', 'isVisibleInAdvancedSearch', 'isVisibleOnFront', 'isWysiwygEnabled',
+        'multilineCount', 'note', 'options', 'position', 'requiredWhen', 'scope', 'sortOrder',
+        'storeLabels', 'usedForSortBy', 'usedInForms', 'usedInProductListing', 'validateRules',
+        'websiteModes',
+    ],
     'AttributeSet' => [
-        'attributeCodes', 'attributeSetName', 'extensions', 'groups', 'id',
+        'attributeCodes', 'attributeSetName', 'entityType', 'extensions', 'groups', 'id',
     ],
     'AuthToken' => [
         'apiUser', 'cartId', 'cartItemsQty', 'cartMaskedId', 'customer', 'expiresIn', 'extensions',
@@ -165,10 +176,6 @@ return [
     ],
     'Currency' => [
         'code', 'exchangeRate', 'extensions', 'symbol',
-    ],
-    'CustomAttribute' => [
-        'attributeSets', 'code', 'defaultValue', 'dependsOn', 'entityType', 'extensions', 'id', 'input',
-        'isRequired', 'isUnique', 'label', 'options', 'requiredWhen', 'usedInForms',
     ],
     'Customer' => [
         'addresses', 'createdAt', 'createdIn', 'customAttributes', 'defaultBillingAddress', 'defaultShippingAddress',
@@ -299,14 +306,6 @@ return [
     ],
     'ProductAlert' => [
         'addedAt', 'extensions', 'id', 'price', 'productId', 'type',
-    ],
-    'ProductAttribute' => [
-        'applyTo', 'attributeCode', 'backendType', 'defaultValue', 'extensions', 'frontendClass',
-        'frontendInput', 'frontendLabel', 'id', 'isComparable', 'isConfigurable', 'isFilterable',
-        'isFilterableInSearch', 'isGlobal', 'isHtmlAllowedOnFront', 'isRequired', 'isSearchable',
-        'isUnique', 'isUsedForPriceRules', 'isUserDefined', 'isVisibleInAdvancedSearch',
-        'isVisibleOnFront', 'isWysiwygEnabled', 'note', 'options', 'position', 'scope', 'usedForSortBy',
-        'usedInProductListing',
     ],
     'ProductCustomOption' => [
         'extensions', 'fileExtensions', 'id', 'imageSizeX', 'imageSizeY', 'maxCharacters', 'price',

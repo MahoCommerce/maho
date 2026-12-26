@@ -80,23 +80,37 @@ A guest and a customer read what the storefront of the store shows. A product by
 |--------|----------|------|-------------|
 | GET | `/layered-filters` | None | Get layered navigation filters |
 
-**Attribute metadata** (read-only, scoped to the `catalog_product` entity type):
+**Attributes and attribute sets** of every entity type <span class="version-badge">v27.1+</span>:
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| GET | `/product-attributes` | Admin/API | List product attributes (code, label, input type, options, scope) |
-| GET | `/product-attributes/{id}` | Admin/API | Get one attribute's metadata |
-| GET | `/attribute-sets` | Admin/API | List product attribute sets |
-| GET | `/attribute-sets/{id}` | Admin/API | Get an attribute set and its attribute codes |
+| GET | `/attributes?entityType=…` | Admin/API | List the attributes of an entity type with their settings, their options and the attribute sets that hold them. Filters: `search` and `code` |
+| POST | `/attributes` | Admin/API | Create an attribute. Body: `entityType`, `attributeCode`, `frontendLabel`, `frontendInput` and the settings of the entity type |
+| GET / PATCH / DELETE | `/attributes/{id}` | Admin/API | Read, change or delete one attribute |
+| POST | `/attributes/{id}/options` | Admin/API | Add an option to a dropdown or a multiselect. Body: `label`, `sortOrder`, `isDefault`, `storeLabels` |
+| PATCH / DELETE | `/attributes/{id}/options/{optionId}` | Admin/API | Change or delete an option |
+| GET | `/attribute-sets?entityType=…` | Admin/API | List the attribute sets of an entity type, with their groups and attributes |
+| POST | `/attribute-sets` | Admin/API | Create a set. Body: `entityType`, `name`, `skeletonId` (the set to copy, default: the default set) |
+| GET / PATCH / DELETE | `/attribute-sets/{id}` | Admin/API | Read, rename or delete a set |
+| POST | `/attribute-sets/{id}/groups` | Admin/API | Add a group. Body: `name`, `sortOrder`, `labels` |
+| PATCH / DELETE | `/attribute-sets/{id}/groups/{groupId}` | Admin/API | Change or delete a group |
+| POST | `/attribute-sets/{id}/attributes` | Admin/API | Put an attribute into a group, or move it. Body: `attributeId` or `attributeCode`, `groupId` or `groupName`, `sortOrder` |
+| DELETE | `/attribute-sets/{id}/attributes/{attributeId}` | Admin/API | Take an attribute out of a set |
+
+- `entityType` is `catalog_product`, `catalog_category`, `customer`, `customer_address`, `cms_page`, `blog_post` or `blog_category`. A list and a create need it. The other paths take it from the record.
+- Products list every attribute. The other entity types list only the attributes that an admin added, as **System > Attributes** does. The ID of a system attribute of these types is a 404.
+- Each entity type has the settings of its admin page. A field of another entity type is a 422 that names the field, and a read leaves it out.
+- `labels` of a group, and `storeLabels` of an attribute or an option, are objects of store view ID to label: `{"2": "Farbe"}`. A PATCH changes only the store views in the object, and `null` removes a label.
+- A CMS page has one set, so a create or a delete of a CMS page set is a 409. The default set of an entity type cannot be deleted. A delete of a product set deletes its products. The categories, blog posts and blog categories of a deleted set move to the default set. The customer groups of a deleted customer or address set use the default set, and the customers keep their values.
+- A group that holds a system attribute cannot be deleted, and a system attribute cannot leave a set: 409.
+- An admin token needs the ACL resource of the admin page of the entity type. A service token needs the permission of the entity type, such as `attributes/customer.write` or `attribute-sets/catalog_product.read`. `attributes/all` and `attribute-sets/all` cover every entity type, also the types of other modules. A service token with a store restriction can read, but it gets a 403 for each write, because an attribute and a set belong to all stores.
 
 The product write endpoints additionally accept `attributeSetId`, `taxClassId`, and a `customAttributes` map (`{attribute_code: value}`) of the user-defined attributes without a dedicated field, in the attribute set of the product. A system attribute or an unknown code is a 422. A read returns the same map.
 
-**Custom attributes of other entity types** (read-only) <span class="version-badge">v27.1+</span>:
+**Fields of the storefront customer forms** <span class="version-badge">v27.1+</span>:
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| GET | `/custom-attributes?entityType=…` | Admin/API | List the attributes that an admin added to `catalog_category`, `customer`, `customer_address`, `cms_page`, `blog_post` or `blog_category`: code, input type, options and the attribute sets that hold them |
-| GET | `/custom-attributes/{id}` | Admin/API | Get one custom attribute |
 | GET | `/customer-forms/{form}` | Public | List the custom fields that a storefront form (`customer_account_create`, `customer_account_edit`, `checkout_register`, `customer_address_edit` or `customer_register_address`) shows to the customer group of the caller: label in the store view, input type, options, required flag and group title |
 
 The `customAttributes` field of products, categories, customers, addresses, CMS pages, blog posts and blog categories holds the user-defined attributes only, and a read returns the same shape that a write takes: a dropdown is an option ID, a multiselect a list of option IDs, a Yes/No a boolean, a number an integer or a float, and a date `Y-m-d`. An error of a value names the field `customAttributes.<code>`. The OpenAPI document and the MCP tools list each attribute of the entity type as a typed property of `customAttributes`, with the option IDs of a dropdown as an enum. An order address also has the read-only `customAttributeLabels`: the option labels that the customer saw. On customers, addresses and carts, a customer token or a guest reads and writes only the attributes of the storefront forms: registration, account edit, and address book and checkout. The cart address setters and the addresses in the place-order body take `customAttributes` too, and must send each required attribute of the Address Book and Checkout form.

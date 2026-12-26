@@ -192,7 +192,8 @@ A representative slice of the catalogue:
 
 | Section | Examples |
 |---|---|
-| Catalog | `catalog_products_*`, `catalog_categories_*`, `catalog_product_attributes_*`, `catalog_attribute_sets_*` |
+| Catalog | `catalog_products_*`, `catalog_categories_*` |
+| System | `system_attributes_*`, `system_attribute_sets_*` |
 | Inventory | `catalog_inventory_update`, `catalog_inventory_bulk_update` |
 | Sales | `sales_orders_*`, `sales_orders_invoices_list`, `sales_orders_credit_memos_*`, `sales_orders_shipments_*`, `sales_coupons_*` |
 | Customers | `customers_customers_*`, `customers_addresses_*`, `customers_customer_groups_*`, `customers_carts_*` |
@@ -273,7 +274,7 @@ Filters work the same way, and a list tool advertises the ones its resource decl
 
 ### Attribute filters
 
-`attributeFilters` is a JSON object of attribute codes and values: `{"manufacturer":"12","color":"49"}`. A select or multiselect attribute takes option IDs, not labels. `catalog_product_attributes_list` with `search` set to the attribute code returns the attribute with its options, and the `value` of each option is its ID. That tool needs the `product-attributes/read` permission, which an administrator has. A storefront client gets the option IDs of the filterable attributes of a category from `/layered-filters`. A value that is not a number returns a 400 error, when the options of the attribute are in the option table. In REST, the same filter is `attr_<code>=<value>`.
+`attributeFilters` is a JSON object of attribute codes and values: `{"manufacturer":"12","color":"49"}`. A select or multiselect attribute takes option IDs, not labels. `system_attributes_list` with `entityType` set to `catalog_product` and `code` set to the attribute code returns the attribute with its options, and the `value` of each option is its ID. That tool needs the `attributes/catalog_product.read` permission, which an administrator has. A storefront client gets the option IDs of the filterable attributes of a category from `/layered-filters`. A value that is not a number returns a 400 error, when the options of the attribute are in the option table. In REST, the same filter is `attr_<code>=<value>`.
 
 ### Date ranges
 

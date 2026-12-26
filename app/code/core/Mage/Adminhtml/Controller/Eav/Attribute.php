@@ -196,7 +196,6 @@ abstract class Mage_Adminhtml_Controller_Eav_Attribute extends Mage_Adminhtml_Co
         try {
             $model = $this->buildAttribute($data);
             $this->getAttributeService()->save($model);
-            $model->saveAdminData($data);
         } catch (Mage_Core_Exception_NoSuchEntity|Mage_Core_Exception_Forbidden $e) {
             $session->addError($e->getMessage());
             $this->_redirect('*/*/');
