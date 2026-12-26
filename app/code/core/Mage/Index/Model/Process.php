@@ -160,7 +160,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
                 }
                 $adapter->optimizeStatistics();
             }
-            $this->unlock();
 
             if ($this->getMode() == self::MODE_MANUAL && $eventResource->hasUnprocessedEvents($this)) {
                 $this->_getResource()->updateStatus($this, self::STATUS_REQUIRE_REINDEX);
@@ -172,9 +171,11 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
             while ($adapter->getTransactionLevel() > $transactionLevel) {
                 $adapter->rollBack();
             }
-            $this->unlock();
             $this->_getResource()->failProcess($this);
             throw $e;
+        } finally {
+            // Write the status first: another run can start when the lock is free
+            $this->unlock();
         }
         Mage::dispatchEvent('after_reindex_process_' . $this->getIndexerCode());
         return $this;

@@ -30,6 +30,18 @@ class ReindexPhpErrorIndexer extends Mage_Catalog_Model_Product_Indexer_Price
     }
 }
 
+class ReindexPhpErrorProcess extends Mage_Index_Model_Process
+{
+    public ?string $statusAtUnlock = null;
+
+    #[\Override]
+    public function unlock(): static
+    {
+        $this->statusAtUnlock = reindexPhpErrorProcess()->getStatus();
+        return parent::unlock();
+    }
+}
+
 class ReindexPhpErrorResource extends Mage_Index_Model_Resource_Abstract
 {
     #[\Override]
@@ -103,6 +115,17 @@ it('closes the transaction that an indexer left open, so that the new status is 
 
     expect(reindexPhpErrorProcess()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX)
         ->and($this->process->isLocked())->toBeFalse();
+});
+
+it('stores the new status before it releases the lock', function () {
+    $process = new ReindexPhpErrorProcess()->load($this->process->getId());
+    $process->setStatus(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
+    new ReflectionProperty(Mage_Index_Model_Process::class, '_indexer')->setValue($process, $this->indexer);
+
+    expect(fn() => $process->reindexAll())->toThrow(TypeError::class, 'reindex failed');
+
+    expect($process->statusAtUnlock)->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX)
+        ->and($process->isLocked())->toBeFalse();
 });
 
 it('releases the lock when a reindex of single entities throws a PHP error', function () {
