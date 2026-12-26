@@ -50,3 +50,16 @@ it('keeps the delivery address when a reload sends an unticked box and a new bil
     expect($this->quote->getBillingAddress()->getCity())->toBe('Pasadena')
         ->and($this->quote->getShippingAddress()->getCity())->toBe($city)->not->toBe('Pasadena');
 });
+
+it('clears the state when the request sends a country without a state, and keeps it when the request sends no country', function () {
+    $billing = $this->quote->getBillingAddress();
+    $shipping = $this->quote->getShippingAddress();
+
+    orderCreateRequest(null, ['order' => ['billing_address' => ['city' => 'Pasadena']]]);
+    expect($billing->getRegionId())->toBe(12);
+
+    // The browser leaves out the disabled state dropdown of a country that has no states
+    orderCreateRequest('save', ['shipping_as_billing' => '1', 'order' => ['billing_address' => ['country_id' => 'IE', 'region' => '']]]);
+    expect($billing->getRegionId())->toBeNull()
+        ->and($shipping->getRegionId())->toBeNull();
+});
