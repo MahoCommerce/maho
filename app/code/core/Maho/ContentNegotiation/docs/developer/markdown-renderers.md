@@ -112,6 +112,7 @@ default, and it gives you the building blocks of the core renderers:
 | `table($headers, $rows)` | A markdown table. Returns an empty string without rows. |
 | `formatPrice($price)` | The price in the display currency of the store. |
 | `displayPrice($product, $price)` | The price with the tax treatment of the structured data on the page. |
+| `hiddenPriceMessage($product)` | The text that replaces the price when the Minimum Advertised Price hides it, or an empty string. Check it before you print a price. |
 | `availabilityLabel($product)` | "In stock", "Backorder", "Limited availability" or "Out of stock". |
 | `productTable($products)` | A table with a link, SKU, price and availability for each product. |
 
@@ -182,7 +183,7 @@ Each row is an array:
 | `child` | `?Mage_Catalog_Model_Product` | The child product, or `null` for a row that an observer adds. The renderer does not read it. |
 | `sku` | `string` | The SKU cell. |
 | `attributes` | `array<string, string>` | The label of each attribute cell, by attribute code. A missing code gives an empty cell. |
-| `price` | `float` | The price in the base currency, with tax if the catalog prices include tax, without tax if not. The renderer applies `displayPrice()` and `formatPrice()`, so do not format it. |
+| `price` | `float` | The price in the base currency, with tax if the catalog prices include tax, without tax if not. The renderer applies `displayPrice()` and `formatPrice()`, so do not format it. When the Minimum Advertised Price hides the price of the parent, the cell shows a message in place of this price. |
 | `availability` | `string` | The availability cell. |
 
 ```php

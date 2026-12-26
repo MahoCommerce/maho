@@ -101,6 +101,19 @@ abstract class Maho_ContentNegotiation_Model_Renderer_AbstractRenderer implement
         return Mage::helper('structureddata')->getDisplayPrice($product, $price);
     }
 
+    /**
+     * The message that replaces the price when the Minimum Advertised Price hides it, or an empty string.
+     */
+    protected function hiddenPriceMessage(Mage_Catalog_Model_Product $product): string
+    {
+        $helper = Mage::helper('catalog');
+        if (!$helper->canApplyMsrp($product)) {
+            return '';
+        }
+
+        return $this->text($helper->getMsrpPriceMessage($product) ?: $helper->__('Click for price'));
+    }
+
     protected function availabilityLabel(Mage_Catalog_Model_Product $product): string
     {
         $url = Mage::helper('structureddata')->getAvailabilityUrl($product);
@@ -123,7 +136,8 @@ abstract class Maho_ContentNegotiation_Model_Renderer_AbstractRenderer implement
             $rows[] = [
                 $this->link((string) $product->getName(), $product->getProductUrl()),
                 $this->cell((string) $product->getSku()),
-                $this->formatPrice($this->displayPrice($product, (float) $product->getFinalPrice())),
+                $this->cell($this->hiddenPriceMessage($product))
+                    ?: $this->formatPrice($this->displayPrice($product, (float) $product->getFinalPrice())),
                 $this->availabilityLabel($product),
             ];
         }

@@ -165,6 +165,21 @@ describe('product', function () {
         }
     });
 
+    test('shows a message in place of every price that MAP hides', function () {
+        Mage::app()->getStore()->setConfig(Mage_Catalog_Helper_Data::XML_PATH_MSRP_ENABLED, '1');
+        $product = rdRegisterConfigurableProduct();
+        $price = rdMarkdownPrice($product, (float) $product->getFinalPrice());
+        expect(rdRender('contentnegotiation/renderer_product'))->toContain('- Price: ' . $price);
+
+        $product->setMsrpEnabled(1)
+            ->setMsrpDisplayActualPriceType(Mage_Catalog_Model_Product_Attribute_Source_Msrp_Type::TYPE_ON_GESTURE);
+
+        expect(rdRender('contentnegotiation/renderer_product'))
+            ->toContain('- Price: Click for price')
+            ->toContain(' | Click for price | ')
+            ->not->toContain($price);
+    });
+
     test('returns null without a product', function () {
         expect(rdRender('contentnegotiation/renderer_product'))->toBeNull();
     });

@@ -80,6 +80,11 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
             return '';
         }
 
+        $hiddenPriceMessage = $this->hiddenPriceMessage($product);
+        if ($hiddenPriceMessage !== '') {
+            return $hiddenPriceMessage;
+        }
+
         if ($product->getTypeId() === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE) {
             $priceModel = Mage::helper('bundle')->getPriceModel($product);
             $withTax = Mage::helper('structureddata')->displayPriceIncludesTax($product->getStoreId());
@@ -246,6 +251,7 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
             'variants' => $transport,
         ]);
 
+        $hiddenPriceMessage = $this->cell($this->hiddenPriceMessage($product));
         $rows = [];
         foreach ((array) $transport->getData('variants') as $variant) {
             $cells = [];
@@ -255,7 +261,7 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
             $rows[] = [
                 ...$cells,
                 $this->cell((string) $variant['sku']),
-                $this->formatPrice($this->displayPrice($product, (float) $variant['price'])),
+                $hiddenPriceMessage ?: $this->formatPrice($this->displayPrice($product, (float) $variant['price'])),
                 $this->cell((string) $variant['availability']),
             ];
         }
