@@ -39,8 +39,6 @@ class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
             Mage::getDesign()->getPackageName(),
             Mage::getDesign()->getTheme('template'),
             Mage::getSingleton('customer/session')->isLoggedIn(),
-            Mage::helper('customer')->getCurrentGroupId(),
-            Mage::app()->getStore()->getCurrentCurrencyCode(),
         ];
     }
 

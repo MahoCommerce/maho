@@ -32,9 +32,17 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     public const string CACHE_TAGS_DATA_KEY = 'cache_tags';
 
     /**
-     * How many times a block called _preventCaching() in this request
+     * Whether the cache entry of a block around this one can hold the output of this block.
+     *
+     * Set it to false when the output depends on the visitor or the request, such as a customer
+     * group, a currency or a page number. The block can still have a cache entry of its own.
      */
-    private static int $preventCachingCount = 0;
+    protected bool $_isCacheableInParent = true;
+
+    /**
+     * How many blocks with $_isCacheableInParent = false rendered in this request
+     */
+    private static int $uncacheableInParentCount = 0;
 
     /**
      * Block name in layout
@@ -746,12 +754,16 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
             }
             $html = $this->_loadCache();
             if ($html === false) {
-                $preventCachingCount = self::$preventCachingCount;
+                $uncacheableInParentCount = self::$uncacheableInParentCount;
                 $this->_beforeToHtml();
                 $html = $this->_toHtml();
-                if ($preventCachingCount === self::$preventCachingCount) {
+                if ($uncacheableInParentCount === self::$uncacheableInParentCount) {
                     $this->_saveCache($html);
                 }
+            }
+            // Also when this block comes from its own cache entry
+            if (!$this->_isCacheableInParent) {
+                self::$uncacheableInParentCount++;
             }
             $html = $this->_afterToHtml($html);
 
@@ -1236,17 +1248,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
             $session->getFormKey(),
             $cacheData,
         );
-    }
-
-    /**
-     * Do not save this block, or a block that contains it, to the cache.
-     *
-     * Call it from _toHtml() on every render, also when the output is empty, if the output
-     * belongs to one visitor.
-     */
-    protected function _preventCaching(): void
-    {
-        self::$preventCachingCount++;
     }
 
     /**
