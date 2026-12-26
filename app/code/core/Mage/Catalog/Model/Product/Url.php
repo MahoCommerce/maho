@@ -178,6 +178,7 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
         if ($categoryId) {
             $routeParams['category'] = $categoryId;
         }
+        unset($routeParams['_ignore_category']);
         return $this->getUrlInstance()->getUrl('catalog/product/view', $routeParams);
     }
 
