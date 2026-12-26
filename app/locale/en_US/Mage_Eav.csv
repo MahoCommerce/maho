@@ -180,6 +180,7 @@ Save the Set,Save the Set
 "The condition of %s reads this field, so this field cannot have a condition.","The condition of %s reads this field, so this field cannot have a condition."
 "The condition reads the field %s, which this form does not have.","The condition reads the field %s, which this form does not have."
 "The default attribute set cannot be deleted.","The default attribute set cannot be deleted."
+"The default value must be the ID of an option of the attribute.","The default value must be the ID of an option of the attribute."
 "The entity type cannot change after the attribute is created.","The entity type cannot change after the attribute is created."
 "The entity type must be one of: %s","The entity type must be one of: %s"
 "The field %s cannot change for this attribute.","The field %s cannot change for this attribute."

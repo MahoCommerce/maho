@@ -103,6 +103,7 @@ class Mage_Eav_Service_Attribute
             $errors->addError($error['field'], $error['message']);
         }
         $this->addOptionErrors($attribute, $errors);
+        $this->addDefaultOptionError($attribute, $errors);
         $errors->throwIfErrors();
 
         $code = (string) $attribute->getAttributeCode();
@@ -348,6 +349,20 @@ class Mage_Eav_Service_Attribute
             }
         }
         $attribute->setData('option', $option);
+    }
+
+    /**
+     * Refuse a new default value that is not an option ID of $attribute.
+     */
+    private function addDefaultOptionError(Attribute $attribute, Mage_Core_Exception_Input $errors): void
+    {
+        $value = (string) $attribute->getData('default_value');
+        if ($value === '' || !$this->hasOwnOptions($attribute) || $value === (string) $attribute->getOrigData('default_value')) {
+            return;
+        }
+        if (array_diff(explode(',', $value), array_keys($this->getOptions($attribute))) !== []) {
+            $errors->addError('default_value', Mage::helper('eav')->__('The default value must be the ID of an option of the attribute.'));
+        }
     }
 
     /**
