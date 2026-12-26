@@ -55,6 +55,7 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         $specials = $product->setStoreId($storeId)->getResourceCollection()
             ->addPriceDataFieldFilter('%s < %s', $fields)
             ->addPriceData($customerGroupId, $websiteId)
+            ->setVisibility(Mage_Catalog_Model_Product_Visibility::getVisibleInCatalogIds())
             ->addAttributeToSelect(
                 [
                     'name', 'short_description', 'description', 'price', 'image',
