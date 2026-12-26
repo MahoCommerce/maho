@@ -596,7 +596,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
     {
         $storeId = (int) $store->getId();
         if ($idPath !== null) {
-            $target = Mage::getModel('core/url_rewrite')->setStoreId($storeId)->loadByIdPathOfOtherStore($idPath);
+            $target = Mage::getModel('core/url_rewrite')->setStoreId($storeId)->loadByIdPathWithFallback($idPath);
             return $target->getId() && $this->_isRewriteVisibleInStore($target, $storeId) ? $target->getRequestPath() : null;
         }
 

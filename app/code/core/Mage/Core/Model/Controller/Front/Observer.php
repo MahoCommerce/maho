@@ -227,7 +227,7 @@ class Mage_Core_Model_Controller_Front_Observer
         }
 
         $currentStore = Mage::app()->getStore();
-        $rewrite->setStoreId($currentStore->getId())->loadByIdPathOfOtherStore($rewrite->getIdPathForOtherStores());
+        $rewrite->setStoreId($currentStore->getId())->loadByIdPathWithFallback($rewrite->getIdPathForOtherStores());
 
         $this->setStoreCodeCookie($currentStore->getCode());
         $response->setRedirect($currentStore->getBaseUrl() . $rewrite->getRequestPath(), 301);
