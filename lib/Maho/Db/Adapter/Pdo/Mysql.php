@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Maho\Db\Adapter\Pdo;
 
+use Doctrine\DBAL\Exception\ConnectionLost;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Schema\Exception\TableDoesNotExist;
@@ -209,13 +210,13 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Setup state tracks session settings (the relaxed SQL_MODE, the
      * OLD_FOREIGN_KEY_CHECKS session variable) that die with the connection,
-     * so a close abandons any setup still open rather than restoring it onto
+     * so a disconnect abandons any setup still open rather than restoring it onto
      * a connection that never had it.
      */
     #[\Override]
-    public function closeConnection(): void
+    protected function _disconnect(): void
     {
-        parent::closeConnection();
+        parent::_disconnect();
         $this->_setupNesting = 0;
         $this->_setupSqlMode = null;
     }
@@ -316,6 +317,7 @@ class Mysql extends AbstractPdoAdapter
 
             // A server rollback invalidates the whole transaction, including the caller's outer levels.
             if ($executing && $this->_transactionLevel > 0 && ($e instanceof DeadlockException
+                || $e instanceof ConnectionLost
                 || ($e instanceof LockWaitTimeoutException && $this->_rollsBackOnTimeout()))
             ) {
                 if ($this->_debug) {

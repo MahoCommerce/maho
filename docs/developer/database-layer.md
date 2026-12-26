@@ -310,7 +310,8 @@ try {
 ```
 
 The server can roll back the whole transaction by itself: after a deadlock on MySQL or MariaDB, after a
-lock wait timeout when `innodb_rollback_on_timeout` is on, and after any error on PostgreSQL. The adapter
+lock wait timeout when `innodb_rollback_on_timeout` is on, after any error on PostgreSQL, and when the
+connection is lost, for example after a server restart or an idle time above `wait_timeout`. The adapter
 then keeps the transaction level, so each caller still calls `rollBack()` for its own level. Until the
 level is 0, every query throws an exception. If the outer caller calls `commit()` instead, the commit throws
 an exception, because the writes of the transaction are lost.
