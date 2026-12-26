@@ -712,13 +712,6 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     }
 
     /**
-     * Save the posted values of the admin attribute form that the attribute does not save itself.
-     *
-     * @param array<string, mixed> $data The values that the admin form posts
-     */
-    public function saveAdminData(array $data): void {}
-
-    /**
      * Return the input types that the admin offers for the entity type of this attribute.
      *
      * The key is the input code. Each type has a label, and can name a backend_model, a
