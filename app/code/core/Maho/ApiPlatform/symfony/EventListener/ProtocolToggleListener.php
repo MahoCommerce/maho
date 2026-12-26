@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Maho\ApiPlatform\EventListener;
 
+use Maho\ApiPlatform\Http\ErrorResponse;
 use Maho\ApiPlatform\Http\RequestPath;
 use Maho_ApiPlatform_Helper_Data as Helper;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -48,13 +49,10 @@ class ProtocolToggleListener
         }
 
         if (!\Mage::helper('apiplatform')->isProtocolEnabled($protocol)) {
-            $event->setResponse(new Response(
-                \Mage::helper('core')->jsonEncode([
-                    'error' => 'protocol_disabled',
-                    'message' => 'This API protocol is not enabled on this Maho instance.',
-                ]),
+            $event->setResponse(new ErrorResponse(
                 Response::HTTP_NOT_FOUND,
-                ['Content-Type' => 'application/json'],
+                'protocol_disabled',
+                'This API protocol is not enabled on this Maho instance.',
             ));
         }
     }

@@ -22,7 +22,11 @@ if (!Mage::isInstalled()) {
     http_response_code(503);
     // Raw json_encode is intentional here: Mage is not initialized yet, so
     // Mage::helper('core')->jsonEncode() is unavailable at this point.
-    echo json_encode(['error' => 'Application is not installed yet.']);
+    echo json_encode([
+        'error' => 'service_unavailable',
+        'message' => 'Application is not installed yet.',
+        'code' => 503,
+    ]);
     exit;
 }
 
@@ -40,7 +44,11 @@ if (Mage::app()->isSchemaUpdatePending()) {
     header('Content-Type: application/json');
     header('Retry-After: 3600');
     http_response_code(503);
-    echo json_encode(['error' => 'The database is behind the installed code, run "./maho migrate".']);
+    echo json_encode([
+        'error' => 'service_unavailable',
+        'message' => 'The database is behind the installed code, run "./maho migrate".',
+        'code' => 503,
+    ]);
     exit;
 }
 

@@ -23,9 +23,11 @@ describe('API v2 Authentication', function (): void {
             $response = apiGet('/api/rest/v2/customers/me');
 
             expect($response['status'])->toBe(401);
-            // Returns standardized error format with 'error' and 'message'
-            expect($response['json'])->toHaveKey('error');
-            expect($response['json']['error'])->toBe('unauthorized');
+            expect($response['json'])->toBe([
+                'error' => 'unauthorized',
+                'message' => 'Authentication required',
+                'code' => 401,
+            ]);
         });
 
         // Each operation sets its own security expression, so each protected path needs its own check.
@@ -58,6 +60,11 @@ describe('API v2 Authentication', function (): void {
             $response = apiGet('/api/rest/v2/customers/me', 'not-a-valid-jwt-token');
 
             expect($response['status'])->toBeUnauthorized();
+            expect($response['json'])->toBe([
+                'error' => 'unauthorized',
+                'message' => 'Malformed token',
+                'code' => 401,
+            ]);
         });
 
         it('rejects requests with token signed by wrong secret', function (): void {
