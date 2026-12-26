@@ -27,9 +27,7 @@ class Mage_Adminhtml_Block_Customer_Attribute_Edit_Tab_Main extends Mage_Eav_Blo
         foreach ($attribute->getFormCodes() as $code => $label) {
             $forms[] = ['value' => $code, 'label' => $label];
         }
-        $usedInForms = $attribute->getId()
-            ? $attribute->getUsedInForms()
-            : [$isAddress ? 'adminhtml_customer_address' : 'adminhtml_customer'];
+        $usedInForms = $attribute->getUsedInForms();
 
         $front = $form->addFieldset('front_fieldset', ['legend' => $helper->__('Forms')]);
         $front->addField('used_in_forms', 'multiselect', [
@@ -56,7 +54,7 @@ class Mage_Adminhtml_Block_Customer_Attribute_Edit_Tab_Main extends Mage_Eav_Blo
                 'label' => $helper->__('Lines Count'),
                 'title' => $helper->__('Lines Count'),
                 'class' => 'validate-digits',
-                'value' => $attribute->getId() ? null : 2,
+                'value' => $attribute->getId() ? null : $attribute->getDefaultSettings()['multiline_count'],
             ]);
         }
 

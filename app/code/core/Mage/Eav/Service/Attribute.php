@@ -20,14 +20,13 @@ class Mage_Eav_Service_Attribute
     private const string OPTION_SOURCE_MODEL = 'eav/entity_attribute_source_table';
 
     /**
-     * Return a new attribute of the entity type $entityTypeCode, with the attribute model of the type.
+     * Return a new attribute of the entity type $entityTypeCode, with the attribute model and the default settings of
+     * the type.
      */
     public function newAttribute(string $entityTypeCode): Attribute
     {
-        $type = Mage::getSingleton('eav/config')->getEntityType($entityTypeCode);
-        /** @var Attribute $attribute */
-        $attribute = Mage::getModel($type->getAttributeModel());
-        return $attribute->setEntityTypeId((int) $type->getId());
+        $attribute = $this->createModel($entityTypeCode);
+        return $attribute->addData($attribute->getDefaultSettings());
     }
 
     /**
@@ -35,7 +34,7 @@ class Mage_Eav_Service_Attribute
      */
     public function getById(int $id, string $entityTypeCode): Attribute
     {
-        $attribute = $this->newAttribute($entityTypeCode);
+        $attribute = $this->createModel($entityTypeCode);
         $entityTypeId = (int) $attribute->getEntityTypeId();
         $attribute->load($id);
         if (!$attribute->getId() || (int) $attribute->getEntityTypeId() !== $entityTypeId) {
@@ -49,12 +48,37 @@ class Mage_Eav_Service_Attribute
      */
     public function getByCode(string $code, string $entityTypeCode): Attribute
     {
-        $attribute = $this->newAttribute($entityTypeCode);
+        $attribute = $this->createModel($entityTypeCode);
         $attribute->loadByCode((int) $attribute->getEntityTypeId(), $code);
         if (!$attribute->getId()) {
             throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('eav')->__('This attribute no longer exists.'));
         }
         return $attribute;
+    }
+
+    /**
+     * Load the attribute $id of any entity type that the admin manages.
+     *
+     * @throws Mage_Core_Exception_NoSuchEntity when no admin page manages the attribute, as isManaged() tells
+     */
+    public function getManagedById(int $id): Attribute
+    {
+        /** @var Attribute $row */
+        $row = Mage::getModel('eav/entity_attribute')->load($id);
+        $code = $row->getId() ? (string) $row->getEntityType()->getEntityTypeCode() : '';
+        if (!in_array($code, Mage::helper('eav')->getManagedEntityTypeCodes(), true) || !$this->isManaged($row)) {
+            throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('eav')->__('This attribute no longer exists.'));
+        }
+        return $this->getById($id, $code);
+    }
+
+    /**
+     * Tell whether an admin can edit $attribute. System > Attributes shows only the attributes that an admin added,
+     * because the edit pages and the templates place the system attributes themselves. Products have no such limit.
+     */
+    public function isManaged(Attribute $attribute): bool
+    {
+        return $attribute->getIsUserDefined() || $attribute->getEntityType()->getEntityTypeCode() === Mage_Catalog_Model_Product::ENTITY;
     }
 
     /**
@@ -232,6 +256,21 @@ class Mage_Eav_Service_Attribute
         $attribute->setData('option', $payload);
         $attribute->setData('default', $defaults);
         return $this->save($attribute);
+    }
+
+    /**
+     * Return an empty attribute model of the entity type. A form attribute gets the admin website, so a load and a save
+     * use the default values and not the values of the website of the current store.
+     */
+    private function createModel(string $entityTypeCode): Attribute
+    {
+        $type = Mage::getSingleton('eav/config')->getEntityType($entityTypeCode);
+        /** @var Attribute $attribute */
+        $attribute = Mage::getModel($type->getAttributeModel());
+        if ($attribute instanceof Mage_Eav_Model_Attribute) {
+            $attribute->setWebsite(0);
+        }
+        return $attribute->setEntityTypeId((int) $type->getId());
     }
 
     /**

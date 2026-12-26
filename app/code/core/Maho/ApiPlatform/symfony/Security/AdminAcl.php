@@ -38,7 +38,7 @@ final class AdminAcl
      * Throw 403 if the current request is an admin token whose ACL doesn't
      * permit the resource class's ADMIN_RESOURCE.
      *
-     * @param class-string $resourceClass A class declaring `public const ADMIN_RESOURCE = '…';`
+     * @param class-string $resourceClass A class declaring `public const ADMIN_RESOURCE = '…';`, or a list of paths
      */
     public static function checkResource(string $resourceClass): void
     {
@@ -47,8 +47,8 @@ final class AdminAcl
             return;
         }
 
-        $aclPath = OperationAccessChecker::resolveAdminResource($resourceClass);
-        if ($aclPath === null) {
+        $aclPaths = OperationAccessChecker::resolveAdminResources($resourceClass);
+        if ($aclPaths === []) {
             // Default-deny: the resource didn't declare ADMIN_RESOURCE, so
             // it isn't an admin-callable surface. Same policy as
             // AdminAclListener for the REST surface.
@@ -57,7 +57,7 @@ final class AdminAcl
             );
         }
 
-        self::checkPath($aclPath);
+        self::checkAnyPath($aclPaths);
     }
 
     /**
@@ -66,10 +66,21 @@ final class AdminAcl
      */
     public static function checkPath(string $aclPath): void
     {
+        self::checkAnyPath([$aclPath]);
+    }
+
+    /**
+     * Throw 403 if the current request is an admin token whose ACL permits no path of $aclPaths. An empty list
+     * needs no path.
+     *
+     * @param list<string> $aclPaths
+     */
+    public static function checkAnyPath(array $aclPaths): void
+    {
         $session = \Mage::getSingleton('admin/session');
-        if ($session->getUser() && !$session->isAllowed($aclPath)) {
+        if ($aclPaths !== [] && $session->getUser() && !array_any($aclPaths, static fn(string $path): bool => $session->isAllowed($path))) {
             throw new AccessDeniedHttpException(
-                sprintf('Your admin role does not grant access to "%s".', $aclPath),
+                sprintf('Your admin role does not grant access to "%s".', implode('" or "', $aclPaths)),
             );
         }
     }

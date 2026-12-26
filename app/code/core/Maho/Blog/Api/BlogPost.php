@@ -183,7 +183,7 @@ class BlogPost extends CrudResource
     public ?int $attributeSetId = null;
 
     /** @var array<string, mixed>|null */
-    #[ApiProperty(description: 'Values of the user-defined attributes, keyed by attribute code. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d. A write takes the attributes of the attribute set of the record. GET /custom-attributes?entityType=blog_post lists the attributes and their options. Admin and API tokens only', security: "has_backend_access('blog-posts')", extraProperties: [CustomAttributeSchema::KEY => 'blog_post', 'computed' => true])]
+    #[ApiProperty(description: 'Values of the user-defined attributes, keyed by attribute code. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d. A write takes the attributes of the attribute set of the record. GET /attributes?entityType=blog_post lists the attributes and their options. Admin and API tokens only', security: "has_backend_access('blog-posts')", extraProperties: [CustomAttributeSchema::KEY => 'blog_post', 'computed' => true])]
     public ?array $customAttributes = null;
 
     #[ApiProperty(writable: false)]

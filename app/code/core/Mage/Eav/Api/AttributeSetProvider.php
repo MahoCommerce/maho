@@ -3,63 +3,60 @@
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
- * @package Mage_Catalog
+ * @package Mage_Eav
  */
 
 declare(strict_types=1);
 
-namespace Mage\Catalog\Api;
+namespace Mage\Eav\Api;
 
 use ApiPlatform\State\Pagination\TraversablePaginator;
 use Maho\ApiPlatform\CrudProvider;
 use Maho\ApiPlatform\Resource;
 
 /**
- * Provider for catalog product attribute set metadata.
- *
- * Restricts every read to the catalog_product entity type and enriches the DTO
- * with the attribute codes contained in the set.
+ * Read the attribute sets of every entity type that the admin manages, with the groups and the attributes of each set.
  */
 final class AttributeSetProvider extends CrudProvider
 {
+    use EntityTypeAccessTrait;
+    use EntityTypeFilterTrait;
+
     #[\Override]
     protected array $defaultSort = ['attribute_set_name' => 'ASC'];
-
-    private ?int $productEntityTypeId = null;
 
     /** @var array<int, array<string>> */
     private array $prefetchedCodes = [];
 
-    /** @var array<int, array<array{id: int, name: string, sortOrder: int, attributes: array<array{id: int, code: string, sortOrder: int}>}>> */
+    /** @var array<int, array<array{id: int, name: string, sortOrder: int, labels: \ArrayObject<int, string>, attributes: array<array{id: int, code: string, sortOrder: int}>}>> */
     private array $prefetchedGroups = [];
 
-    private function getProductEntityTypeId(): int
+    private static function service(): \Mage_Eav_Service_Attribute_Set
     {
-        return $this->productEntityTypeId ??= (int) \Mage::getSingleton('eav/config')
-            ->getEntityType(\Mage_Catalog_Model_Product::ENTITY)
-            ->getId();
+        /** @var \Mage_Eav_Service_Attribute_Set */
+        return \Mage::getService('eav/attribute_set');
     }
 
     #[\Override]
     protected function provideItem(int|string $id): AttributeSet
     {
-        /** @var \Mage_Eav_Service_Attribute_Set $service */
-        $service = \Mage::getService('eav/attribute_set');
+        $set = self::service()->getManagedById((int) $id);
+        $this->checkEntityTypeAccess(AttributeSet::class, self::service()->getEntityTypeCode($set), 'read');
 
         /** @var AttributeSet */
-        return $this->toDto($service->getById((int) $id, \Mage_Catalog_Model_Product::ENTITY));
+        return $this->toDto($set);
     }
 
     /**
-     * List attribute sets scoped to the catalog_product entity type.
-     *
      * @return TraversablePaginator<AttributeSet>
      */
     #[\Override]
     protected function provideCollection(array $context): TraversablePaginator
     {
+        $entityTypeCode = $this->readEntityTypeFilter(($context['args'] ?? []) + ($context['filters'] ?? []), withSets: true);
+        $this->checkEntityTypeAccess(AttributeSet::class, $entityTypeCode, 'read');
         $collection = \Mage::getResourceModel('eav/entity_attribute_set_collection')
-            ->setEntityTypeFilter($this->getProductEntityTypeId());
+            ->setEntityTypeFilter((int) \Mage::getSingleton('eav/config')->getEntityType($entityTypeCode)->getId());
 
         foreach ($this->defaultSort as $field => $dir) {
             $collection->setOrder($field, $dir);
@@ -109,6 +106,9 @@ final class AttributeSetProvider extends CrudProvider
             return;
         }
 
+        if ($model instanceof \Mage_Eav_Model_Entity_Attribute_Set) {
+            $dto->entityType = self::service()->getEntityTypeCode($model);
+        }
         $setId = (int) $model->getId();
         if (!array_key_exists($setId, $this->prefetchedCodes)) {
             $this->prefetchSetData([$setId]);
@@ -118,8 +118,8 @@ final class AttributeSetProvider extends CrudProvider
     }
 
     /**
-     * Batch-load attribute codes and group structures for a page of sets in two
-     * queries instead of three per set.
+     * Batch-load attribute codes and group structures for a page of sets in three
+     * queries instead of four per set.
      *
      * @param array<int> $setIds
      */
@@ -152,6 +152,16 @@ final class AttributeSetProvider extends CrudProvider
             ];
         }
 
+        $labelsByGroup = [];
+        $labelSelect = $adapter->select()
+            ->from(['l' => $resource->getTableName('eav/attribute_group_label')], ['attribute_group_id', 'store_id', 'value'])
+            ->join(['g' => $resource->getTableName('eav/attribute_group')], 'g.attribute_group_id = l.attribute_group_id', [])
+            ->where('g.attribute_set_id IN (?)', $setIds)
+            ->order('l.store_id ASC');
+        foreach ($adapter->fetchAll($labelSelect) as $row) {
+            $labelsByGroup[(int) $row['attribute_group_id']][(int) $row['store_id']] = (string) $row['value'];
+        }
+
         $groupSelect = $adapter->select()
             ->from($resource->getTableName('eav/attribute_group'), ['attribute_set_id', 'attribute_group_id', 'attribute_group_name', 'sort_order'])
             ->where('attribute_set_id IN (?)', $setIds)
@@ -161,6 +171,7 @@ final class AttributeSetProvider extends CrudProvider
                 'id' => (int) $row['attribute_group_id'],
                 'name' => (string) $row['attribute_group_name'],
                 'sortOrder' => (int) $row['sort_order'],
+                'labels' => new \ArrayObject($labelsByGroup[(int) $row['attribute_group_id']] ?? []),
                 'attributes' => $attributesByGroup[(int) $row['attribute_group_id']] ?? [],
             ];
         }

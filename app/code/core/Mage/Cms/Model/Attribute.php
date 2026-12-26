@@ -40,6 +40,12 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
         );
     }
 
+    #[\Override]
+    public function getEditableFields(): array
+    {
+        return [...parent::getEditableFields(), 'is_html_allowed_on_front', 'is_visible_on_front'];
+    }
+
     /**
      * A condition can also read the status and the layout of the page, which are columns of cms_page.
      */

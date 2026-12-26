@@ -260,6 +260,25 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Return the codes of the entity types whose attributes the admin manages: the products, and each type of
+     * System > Attributes. With $withSets, leave out a type that has no attribute sets.
+     *
+     * @return list<string>
+     */
+    public function getManagedEntityTypeCodes(bool $withSets = false): array
+    {
+        $codes = [Mage_Catalog_Model_Product::ENTITY];
+        foreach (Mage::getResourceModel('eav/entity_type_collection') as $entityType) {
+            $settings = $this->getAdminPageSettings($entityType);
+            if ($settings !== null && (!$withSets || $settings->hasSets())) {
+                $codes[] = (string) $entityType->getEntityTypeCode();
+            }
+        }
+        sort($codes);
+        return $codes;
+    }
+
+    /**
      * Return the question that the edit page of a record asks before it moves the record from set
      * $savedSetId to each set of $sets, keyed by set ID. A set that holds every attribute of the saved
      * set gets no question.

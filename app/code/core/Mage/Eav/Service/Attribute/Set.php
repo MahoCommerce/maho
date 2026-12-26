@@ -34,6 +34,27 @@ class Mage_Eav_Service_Attribute_Set
     }
 
     /**
+     * Load the set $id of any entity type whose sets the admin manages.
+     *
+     * @throws Mage_Core_Exception_NoSuchEntity
+     */
+    public function getManagedById(int $id): Set
+    {
+        /** @var Set $set */
+        $set = Mage::getModel('eav/entity_attribute_set');
+        $set->load($id);
+        if (!$set->getId() || !in_array($this->getEntityTypeCode($set), Mage::helper('eav')->getManagedEntityTypeCodes(withSets: true), true)) {
+            throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('eav')->__('Attribute set not found'));
+        }
+        return $set;
+    }
+
+    public function getEntityTypeCode(Set $set): string
+    {
+        return (string) Mage::getSingleton('eav/config')->getEntityType((int) $set->getEntityTypeId())->getEntityTypeCode();
+    }
+
+    /**
      * Return a new set of the entity type $entityTypeCode. The transport gives it a name, then calls save().
      */
     public function newSet(string $entityTypeCode): Set
@@ -114,16 +135,66 @@ class Mage_Eav_Service_Attribute_Set
     }
 
     /**
-     * Add the new group $group to $set. A group with no sort order goes after the last group.
+     * Add the new group $group to $set, with the rules of saveGroup().
      *
-     * @throws Mage_Core_Exception_Input when the name is empty or too long, or the sort order is negative
+     * @throws Mage_Core_Exception_Input
      * @throws Mage_Core_Exception_Conflict when another group of the set has the name
      */
     public function addGroup(Set $set, Group $group): Group
     {
-        $group->setId(null)->setAttributeSetId((int) $set->getId())->save();
+        return $this->saveGroup($set, $group->setId(null));
+    }
+
+    /**
+     * @throws Mage_Core_Exception_NoSuchEntity when $groupId is not a group of $set
+     */
+    public function getGroup(Set $set, int $groupId): Group
+    {
+        /** @var Group $group */
+        $group = Mage::getModel('eav/entity_attribute_group');
+        $group->load($groupId);
+        if (!$group->getId() || (int) $group->getAttributeSetId() !== (int) $set->getId()) {
+            throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('eav')->__('The group is not in this attribute set.'));
+        }
+        return $group;
+    }
+
+    /**
+     * Save a new or a loaded group of $set, with its labels for each store view. A group with no sort order goes after
+     * the last group.
+     *
+     * @throws Mage_Core_Exception_Input when the name is empty or too long, the sort order is negative, or a label is too
+     *                                   long or names an unknown store view
+     * @throws Mage_Core_Exception_Conflict when another group of the set has the name
+     */
+    public function saveGroup(Set $set, Group $group): Group
+    {
+        $helper = Mage::helper('eav');
+        $errors = new Mage_Core_Exception_Input();
+        $labels = $group->getData('store_labels');
+        foreach (is_array($labels) ? $labels : [] as $storeId => $label) {
+            if (!isset(Mage::app()->getStores()[$storeId])) {
+                $errors->addError('store_labels', $helper->__('Store view %s does not exist.', $storeId));
+            } elseif (mb_strlen($label) > Mage_Eav_Model_Entity_Attribute::LABEL_MAX_LENGTH) {
+                $errors->addError('store_labels', $helper->__('A label can have at most %d characters.', Mage_Eav_Model_Entity_Attribute::LABEL_MAX_LENGTH));
+            }
+        }
+        $errors->throwIfErrors();
+
+        $group->setAttributeSetId((int) $set->getId())->save();
         $this->clearCache();
         return $group;
+    }
+
+    /**
+     * Delete the group $groupId. Its attributes leave $set.
+     *
+     * @throws Mage_Core_Exception_NoSuchEntity when $groupId is not a group of $set
+     * @throws Mage_Core_Exception_Conflict when the group holds a system attribute, or an attribute that configurable products use
+     */
+    public function deleteGroup(Set $set, int $groupId): void
+    {
+        $this->saveTree($set, ['removeGroups' => [(int) $this->getGroup($set, $groupId)->getId()]]);
     }
 
     /**

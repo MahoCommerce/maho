@@ -32,6 +32,20 @@ class Mage_Customer_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Att
     }
 
     /**
+     * Save the modes of the websites that the data key website_modes gives. Each other website keeps its mode.
+     */
+    #[\Override]
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
+    {
+        parent::_afterSave($object);
+        $modes = $object->getData('website_modes');
+        if (is_array($modes)) {
+            $this->saveWebsiteValues((int) $object->getId(), $modes);
+        }
+        return $this;
+    }
+
+    /**
      * Return the is_visible and is_required values of each website that has its own values.
      *
      * @return array<int, array{is_visible: ?int, is_required: ?int}>

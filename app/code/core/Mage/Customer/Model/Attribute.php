@@ -24,6 +24,12 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
 {
     public const string MODULE_NAME = 'Mage_Customer';
 
+    public const array WEBSITE_MODES = ['hidden', 'optional', 'required'];
+
+    /** The input filters and the value formats that an admin can select. A date attribute uses its own. */
+    public const array INPUT_FILTERS = ['striptags', 'escapehtml'];
+    public const array VALUE_FORMATS = ['alphanumeric', 'alpha', 'numeric', 'email', 'url'];
+
     /**
      * Prefix of model events names
      */
@@ -120,6 +126,129 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
             ),
             default => null,
         };
+    }
+
+    #[\Override]
+    public function getEditableFields(): array
+    {
+        $fields = [...parent::getEditableFields(), 'is_visible', 'used_in_forms', 'website_modes', 'sort_order', 'input_filter', 'validate_rules'];
+        return $this->isAddressAttribute() ? [...$fields, 'multiline_count'] : $fields;
+    }
+
+    #[\Override]
+    public function getDefaultSettings(): array
+    {
+        return $this->isAddressAttribute()
+            ? ['used_in_forms' => ['adminhtml_customer_address'], 'multiline_count' => 2]
+            : ['used_in_forms' => ['adminhtml_customer']];
+    }
+
+    private function isAddressAttribute(): bool
+    {
+        return $this->getEntityType()->getEntityTypeCode() === 'customer_address';
+    }
+
+    /**
+     * Add the rules of the forms, the websites and the input rules. A value that the attribute already has stays
+     * valid, because a module can set a form, a filter or a rule that the admin does not offer.
+     */
+    #[\Override]
+    public function getValidationErrors(): Mage_Core_Exception_Input
+    {
+        $errors = parent::getValidationErrors();
+        $helper = Mage::helper('customer');
+
+        $forms = $this->getData('used_in_forms');
+        if (is_array($forms)) {
+            $known = array_keys($this->getFormCodes());
+            $stored = $this->getId() ? $this->_getResource()->getUsedInForms($this) : [];
+            if (array_diff($forms, $known, $stored) !== []) {
+                $errors->addError('used_in_forms', $helper->__('The forms must be of this list: %s', implode(', ', $known)));
+            }
+        }
+
+        $filter = $this->getData('input_filter');
+        $filters = $this->getData('frontend_input') === 'date' ? [...self::INPUT_FILTERS, 'date'] : self::INPUT_FILTERS;
+        if ($filter !== null && $filter !== '' && $this->isValueChanged('input_filter') && !in_array($filter, $filters, true)) {
+            $errors->addError('input_filter', $helper->__('The input filter must be one of: %s', implode(', ', self::INPUT_FILTERS)));
+        }
+
+        $this->addValidateRuleErrors($errors);
+
+        $websiteModes = $this->getData('website_modes');
+        if (is_array($websiteModes)) {
+            $websites = Mage::app()->getWebsites();
+            foreach ($websiteModes as $websiteId => $mode) {
+                if (!isset($websites[$websiteId])) {
+                    $errors->addError('website_modes', $helper->__('Website %s does not exist.', $websiteId));
+                } elseif ($mode !== '' && !in_array($mode, self::WEBSITE_MODES, true)) {
+                    $errors->addError('website_modes', $helper->__('The mode of a website must be one of: %s', implode(', ', self::WEBSITE_MODES)));
+                }
+            }
+        }
+
+        foreach (['sort_order' => 0, 'multiline_count' => 1] as $field => $minimum) {
+            $value = $this->getData($field);
+            if ($value !== null && $value !== '' && $this->isValueChanged($field)
+                && (filter_var($value, FILTER_VALIDATE_INT) === false || (int) $value < $minimum)
+            ) {
+                $errors->addError($field, $helper->__('The value of %s must be an integer of %d or more.', $field, $minimum));
+            }
+        }
+        return $errors;
+    }
+
+    private function addValidateRuleErrors(Mage_Core_Exception_Input $errors): void
+    {
+        $helper = Mage::helper('customer');
+        $rules = $this->getValidateRules();
+        $stored = Mage::getModel('customer/attribute')->setData('validate_rules', $this->getOrigData('validate_rules'))->getValidateRules();
+        foreach ($rules as $rule => $value) {
+            if (array_key_exists($rule, $stored) && $stored[$rule] === $value) {
+                continue;
+            }
+            if ($rule === 'min_text_length' || $rule === 'max_text_length') {
+                if (filter_var($value, FILTER_VALIDATE_INT) === false || (int) $value < 1) {
+                    $errors->addError('validate_rules', $helper->__('The value of %s must be an integer of %d or more.', $rule, 1));
+                    return;
+                }
+            } elseif ($rule === 'input_validation') {
+                if (!in_array($value, self::VALUE_FORMATS, true) && !($value === 'date' && $this->getData('frontend_input') === 'date')) {
+                    $errors->addError('validate_rules', $helper->__('The value format must be one of: %s', implode(', ', self::VALUE_FORMATS)));
+                }
+            } else {
+                $errors->addError('validate_rules', $helper->__('The rule %s does not exist.', $rule));
+            }
+        }
+        if (isset($rules['min_text_length'], $rules['max_text_length']) && $rules !== $stored
+            && (int) $rules['min_text_length'] > (int) $rules['max_text_length']
+        ) {
+            $errors->addError('validate_rules', $helper->__('The minimum text length cannot be more than the maximum text length.'));
+        }
+    }
+
+    /**
+     * A date attribute checks and normalizes its value, as dob does.
+     */
+    #[\Override]
+    protected function _beforeSave(): static
+    {
+        if ($this->getData('frontend_input') === 'date') {
+            $this->setData('input_filter', 'date');
+            $this->setValidateRules([...$this->getValidateRules(), 'input_validation' => 'date']);
+        }
+        return parent::_beforeSave();
+    }
+
+    /**
+     * Return the mode of each website that does not use the default mode: hidden, optional or required, by website ID.
+     *
+     * @return array<int, string>
+     */
+    public function getWebsiteModes(): array
+    {
+        $modes = array_map(self::getWebsiteModeOverride(...), $this->getId() ? $this->getResource()->getWebsiteValues((int) $this->getId()) : []);
+        return array_filter($modes, fn(string $mode): bool => $mode !== '');
     }
 
     /**
@@ -322,7 +451,7 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
     {
         $mode = $data['default_mode'] ?? null;
         unset($data['default_mode']);
-        if (in_array($mode, ['hidden', 'optional', 'required'], true)) {
+        if (in_array($mode, self::WEBSITE_MODES, true)) {
             $data['is_visible'] = $mode === 'hidden' ? 0 : 1;
             $data['is_required'] = $mode === 'required' ? 1 : 0;
         }
@@ -334,15 +463,13 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
         }
 
         // A filter or a rule that the form does not offer, such as one that a module set, stays as it is
-        $filters = ['striptags', 'escapehtml'];
         $storedFilter = (string) $this->getInputFilter();
-        $data['input_filter'] = in_array($data['input_filter'] ?? '', $filters, true) ? $data['input_filter']
-            : ($storedFilter === '' || in_array($storedFilter, $filters, true) ? null : $storedFilter);
+        $data['input_filter'] = in_array($data['input_filter'] ?? '', self::INPUT_FILTERS, true) ? $data['input_filter']
+            : ($storedFilter === '' || in_array($storedFilter, self::INPUT_FILTERS, true) ? null : $storedFilter);
 
-        $formats = ['alphanumeric', 'alpha', 'numeric', 'email', 'url'];
         $rules = $this->getValidateRules();
         unset($rules['min_text_length'], $rules['max_text_length']);
-        if (in_array($rules['input_validation'] ?? '', $formats, true)) {
+        if (in_array($rules['input_validation'] ?? '', self::VALUE_FORMATS, true)) {
             unset($rules['input_validation']);
         }
         foreach (['min_text_length', 'max_text_length'] as $key) {
@@ -350,33 +477,19 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
                 $rules[$key] = (int) $data[$key];
             }
         }
-        if (in_array($data['input_validation'] ?? '', $formats, true)) {
+        if (in_array($data['input_validation'] ?? '', self::VALUE_FORMATS, true)) {
             $rules['input_validation'] = $data['input_validation'];
         }
-        // A date attribute checks and normalizes its value, as dob does
-        if (($data['frontend_input'] ?? $this->getFrontendInput()) === 'date') {
-            $data['input_filter'] = 'date';
-            $rules['input_validation'] = 'date';
-        }
         $data['validate_rules'] = $rules;
+        if (is_array($data['website_values'] ?? null)) {
+            $data['website_modes'] = array_intersect_key($data['website_values'], Mage::app()->getWebsites());
+        }
         unset($data['min_text_length'], $data['max_text_length'], $data['input_validation'], $data['website_values']);
 
         if (isset($data['multiline_count'])) {
             $data['multiline_count'] = max(1, (int) $data['multiline_count']);
         }
         return $data;
-    }
-
-    /**
-     * Save the hidden, optional or required mode of each website.
-     */
-    #[\Override]
-    public function saveAdminData(array $data): void
-    {
-        if (is_array($data['website_values'] ?? null)) {
-            $websiteIds = array_map(intval(...), array_keys(Mage::app()->getWebsites()));
-            $this->getResource()->saveWebsiteValues((int) $this->getId(), array_intersect_key($data['website_values'], array_flip($websiteIds)));
-        }
     }
 
     #[\Override]

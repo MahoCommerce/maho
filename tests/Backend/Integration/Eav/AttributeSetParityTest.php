@@ -10,8 +10,8 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
-use Mage\Catalog\Api\AttributeSetProcessor;
-use Mage\Catalog\Api\AttributeSetProvider;
+use Mage\Eav\Api\AttributeSetProcessor;
+use Mage\Eav\Api\AttributeSetProvider;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -106,6 +106,9 @@ function setParityGroups(Mage_Eav_Model_Entity_Attribute_Set $set): array
  */
 function setParityApi(string $method, string $path, array $body, array $uriVariables = [], ?string $operationName = null): array
 {
+    if ($method === 'POST' && $operationName === null) {
+        $body += ['entityType' => Mage_Catalog_Model_Product::ENTITY];
+    }
     $request = AdminApiParity::jsonRequest($method, $path, $body);
     $operation = $method === 'DELETE' ? new Delete(name: $operationName) : new Post(name: $operationName);
     return AdminApiParity::api($request, fn() => new AttributeSetProcessor(AdminApiParity::adminSecurity(), new AttributeSetProvider())
@@ -209,11 +212,6 @@ it('refuses to delete the default set and an unknown set on each transport', fun
         ->and($api)->toMatchArray(['status' => $status, 'errors' => [$message]]);
 })->with([
     'the default set' => [fn(): array => [setParityDefaultId(), 409, 'The default attribute set cannot be deleted.']],
-    'a set of another entity type' => [fn(): array => [
-        (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Category::ENTITY)->getDefaultAttributeSetId(),
-        404,
-        'Attribute set not found',
-    ]],
     'an unknown ID' => [fn(): array => [999999999, 404, 'Attribute set not found']],
 ]);
 

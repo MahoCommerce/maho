@@ -186,6 +186,25 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     }
 
     /**
+     * The product forms do not apply a condition, so a product attribute has none.
+     */
+    #[\Override]
+    public function getEditableFields(): array
+    {
+        $fields = parent::getEditableFields();
+        if ($this->getEntityType()->getEntityTypeCode() !== Mage_Catalog_Model_Product::ENTITY) {
+            return [...$fields, 'is_global', 'is_wysiwyg_enabled', 'is_html_allowed_on_front', 'is_visible_on_front'];
+        }
+        return [
+            ...array_values(array_diff($fields, ['depends_on', 'required_when'])),
+            'is_global', 'apply_to', 'is_configurable', 'is_searchable', 'is_visible_in_advanced_search', 'is_comparable',
+            'is_filterable', 'is_filterable_multiple', 'filter_operation', 'filter_sort', 'is_filterable_in_search',
+            'is_used_for_promo_rules', 'is_used_for_price_rules', 'position', 'is_wysiwyg_enabled', 'is_html_allowed_on_front',
+            'is_visible_on_front', 'used_in_product_listing', 'used_for_sort_by',
+        ];
+    }
+
+    /**
      * A category adds the image type. A product takes the types of general/validator_data/input_types, with the
      * models of Mage_Catalog_Helper_Product::getAttributeInputTypes().
      */

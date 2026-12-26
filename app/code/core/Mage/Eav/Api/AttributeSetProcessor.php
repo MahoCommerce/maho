@@ -1,16 +1,16 @@
 <?php
 
 /**
- * Give the writes of product attribute sets, their groups and their attributes to the attribute set service.
+ * Give the writes of attribute sets, their groups and their attributes to the attribute set service.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
- * @package Mage_Catalog
+ * @package Mage_Eav
  */
 
 declare(strict_types=1);
 
-namespace Mage\Catalog\Api;
+namespace Mage\Eav\Api;
 
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
@@ -19,10 +19,13 @@ use Symfony\Bundle\SecurityBundle\Security;
 
 final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
 {
+    use BodyFieldsTrait;
+    use EntityTypeAccessTrait;
+
     private const array IGNORED_FIELDS = ['extensions', '@context', '@id', '@type'];
 
-    /** The request body sends the name of a set or of a group as "name", so an error of that name gives this field */
-    private const array ERROR_FIELDS = ['attribute_set_name' => 'name', 'attribute_group_name' => 'name'];
+    /** The request body has shorter names for some fields of the models, so an error gives the name of the body */
+    private const array ERROR_FIELDS = ['attribute_set_name' => 'name', 'attribute_group_name' => 'name', 'store_labels' => 'labels'];
 
     public function __construct(
         Security $security,
@@ -39,10 +42,13 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         $name = (string) $operation->getName();
 
         if ($operation instanceof DeleteOperationInterface) {
-            $set = $this->setService()->getById($id, \Mage_Catalog_Model_Product::ENTITY);
+            $isPart = in_array($name, ['attribute_set_attribute_unassign', 'attribute_set_group_delete'], true);
+            $set = $this->load($id, $isPart ? 'write' : 'delete');
             $oldData = $set->getData();
-            if ($name === 'attribute_set_attribute_unassign') {
-                $this->setService()->unassignAttribute($set, (int) ($uriVariables['attributeId'] ?? 0));
+            if ($isPart) {
+                $name === 'attribute_set_group_delete'
+                    ? $this->setService()->deleteGroup($set, (int) ($uriVariables['groupId'] ?? 0))
+                    : $this->setService()->unassignAttribute($set, (int) ($uriVariables['attributeId'] ?? 0));
                 $this->logApiActivity('attribute_set', 'update', $oldData, $set);
             } else {
                 $this->setService()->delete($set);
@@ -55,7 +61,8 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
 
         try {
             return match ($name) {
-                'attribute_set_group_create' => $this->createGroup($id, $body),
+                'attribute_set_group_create' => $this->saveGroup($id, null, $body),
+                'attribute_set_group_update' => $this->saveGroup($id, (int) ($uriVariables['groupId'] ?? 0), $body),
                 'attribute_set_attribute_assign' => $this->assignAttribute($id, $body),
                 default => $id > 0 ? $this->rename($id, $body) : $this->create($body),
             };
@@ -69,9 +76,11 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
      */
     private function create(array $body): AttributeSet
     {
-        self::rejectUnknownFields($body, ['name', 'skeletonId', ...self::IGNORED_FIELDS]);
+        self::rejectUnknownFields($body, ['entityType', 'name', 'skeletonId', ...self::IGNORED_FIELDS]);
         $input = RequestInput::of($body);
-        $set = $this->setService()->newSet(\Mage_Catalog_Model_Product::ENTITY)
+        $entityType = $this->readEntityType($input, withSets: true);
+        $this->checkEntityTypeAccess(AttributeSet::class, $entityType, 'write');
+        $set = $this->setService()->newSet($entityType)
             ->setAttributeSetName($input->string('name'));
         $this->setService()->save($set, $input->int('skeletonId'));
         $this->logApiActivity('attribute_set', 'create', null, $set);
@@ -84,29 +93,45 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
      */
     private function rename(int $id, array $body): AttributeSet
     {
-        self::rejectUnknownFields($body, ['name', 'skeletonId', ...self::IGNORED_FIELDS]);
-        $set = $this->setService()->getById($id, \Mage_Catalog_Model_Product::ENTITY);
+        self::rejectUnknownFields($body, ['name', ...self::IGNORED_FIELDS]);
+        $set = $this->load($id, 'write');
         $oldData = $set->getData();
-        $this->setService()->save($set->setAttributeSetName(RequestInput::of($body)->string('name')));
+        $name = RequestInput::of($body)->string('name');
+        if ($name !== null) {
+            $set->setAttributeSetName($name);
+        }
+        $this->setService()->save($set);
         $this->logApiActivity('attribute_set', 'update', $oldData, $set);
 
         return $this->toDto($id);
     }
 
     /**
+     * Add a group to the set $id, or change its group $groupId. A field that the body leaves out does not change.
+     *
      * @param array<string, mixed> $body
      */
-    private function createGroup(int $id, array $body): AttributeSet
+    private function saveGroup(int $id, ?int $groupId, array $body): AttributeSet
     {
-        self::rejectUnknownFields($body, ['name', 'sortOrder', ...self::IGNORED_FIELDS]);
-        $set = $this->setService()->getById($id, \Mage_Catalog_Model_Product::ENTITY);
+        self::rejectUnknownFields($body, ['name', 'sortOrder', 'labels', ...self::IGNORED_FIELDS]);
+        $set = $this->load($id, 'write');
         /** @var \Mage_Eav_Model_Entity_Attribute_Group $group */
-        $group = \Mage::getModel('eav/entity_attribute_group');
+        $group = $groupId === null ? \Mage::getModel('eav/entity_attribute_group') : $this->setService()->getGroup($set, $groupId);
         $input = RequestInput::of($body);
-        $group->setAttributeGroupName($input->string('name'))
-            ->setSortOrder($input->int('sortOrder') ?? 0);
+        $name = $input->string('name');
+        if ($name !== null) {
+            $group->setAttributeGroupName($name);
+        }
+        $sortOrder = $input->int('sortOrder');
+        if ($sortOrder !== null) {
+            $group->setSortOrder($sortOrder);
+        }
+        $labels = $this->readIdMap($body, 'labels');
+        if ($labels !== null) {
+            $group->setStoreLabels($labels + $group->getStoreLabels());
+        }
         $oldData = $set->getData();
-        $this->setService()->addGroup($set, $group);
+        $this->setService()->saveGroup($set, $group);
         $this->logApiActivity('attribute_set', 'update', $oldData, $set);
 
         return $this->toDto($id);
@@ -119,7 +144,7 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
     {
         self::rejectUnknownFields($body, ['attributeId', 'attributeCode', 'groupId', 'groupName', 'sortOrder', ...self::IGNORED_FIELDS]);
         $input = RequestInput::of($body);
-        $set = $this->setService()->getById($id, \Mage_Catalog_Model_Product::ENTITY);
+        $set = $this->load($id, 'write');
         $oldData = $set->getData();
         $this->setService()->assignAttribute(
             $set,
@@ -132,9 +157,19 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         return $this->toDto($id);
     }
 
+    /**
+     * @param 'write'|'delete' $operation
+     */
+    private function load(int $id, string $operation): \Mage_Eav_Model_Entity_Attribute_Set
+    {
+        $set = $this->setService()->getManagedById($id);
+        $this->checkEntityTypeAccess(AttributeSet::class, $this->setService()->getEntityTypeCode($set), $operation);
+        return $set;
+    }
+
     private function toDto(int $id): AttributeSet
     {
-        return $this->provider->setDto($this->setService()->getById($id, \Mage_Catalog_Model_Product::ENTITY));
+        return $this->provider->setDto($this->setService()->getManagedById($id));
     }
 
     private function setService(): \Mage_Eav_Service_Attribute_Set

@@ -247,8 +247,8 @@ Replace `login()` with a token of the `client_credentials` grant, see [Authentic
 | SOAP resource | v2 |
 |---------------|----|
 | `catalog_product` | `/products`. `getSpecialPrice` and `setSpecialPrice` use the `specialPrice` field. |
-| `catalog_product_attribute` | `/product-attributes`, `/product-attributes/{id}/options` |
-| `catalog_product_attribute_set` | `/attribute-sets`, `/attribute-sets/{id}/attributes`, `/attribute-sets/{id}/groups` |
+| `catalog_product_attribute` | `/attributes?entityType=catalog_product`, `/attributes/{id}/options` |
+| `catalog_product_attribute_set` | `/attribute-sets?entityType=catalog_product`, `/attribute-sets/{id}/attributes`, `/attribute-sets/{id}/groups` |
 | `catalog_product_attribute_media` | `/products/{productId}/media` |
 | `catalog_product_attribute_tier_price` | `/products/{productId}/tier-prices` |
 | `catalog_product_link` | `/products/{productId}/links/related`, `/links/cross-sell`, `/links/up-sell`, `/products/{productId}/grouped` |
@@ -283,7 +283,7 @@ These legacy operations have no v2 counterpart in this version.
 | A list of the stock settings of all products | Read `stockItem` with `GET /products/{id}` for each product. |
 | Copy the website values to the store views: `copy_to_stores` in `POST /products/:product_id/websites` | None |
 | Product tags: SOAP `catalog_product_tag` | None |
-| The category attributes: SOAP `catalog_category_attribute` | `GET /custom-attributes?entityType=catalog_category` lists the attributes that an admin added. The system attributes have no route. |
+| The category attributes: SOAP `catalog_category_attribute` | `GET /attributes?entityType=catalog_category` lists the attributes that an admin added. The system attributes have no route. |
 | Cancel a credit memo: SOAP `sales_order_creditmemo.cancel` | None |
 | Send the shipment email: SOAP `sales_order_shipment.sendInfo` | Send it from the admin. |
 

@@ -93,9 +93,9 @@ afterAll(function (): void {
 describe('Attribute dependencies (REST)', function (): void {
 
     it('lists the condition of the attribute', function (): void {
-        $list = apiGet('/api/rest/v2/custom-attributes?entityType=customer_address', serviceToken(['custom-attributes/read']));
+        $list = apiGet('/api/rest/v2/attributes?entityType=customer_address', serviceToken(['attributes/customer_address.read']));
         $items = $list['json']['member'] ?? $list['json']['hydra:member'] ?? $list['json'];
-        $attribute = array_first(array_filter($items, fn(array $item): bool => ($item['code'] ?? '') === DEP_ATTR_CODE)) ?? null;
+        $attribute = array_first(array_filter($items, fn(array $item): bool => ($item['attributeCode'] ?? '') === DEP_ATTR_CODE)) ?? null;
 
         expect($list['status'])->toBe(200)
             ->and($attribute['dependsOn'] ?? null)->toBe([['operator' => 'AND', 'condition' => ['country_id' => ['IT']]]]);

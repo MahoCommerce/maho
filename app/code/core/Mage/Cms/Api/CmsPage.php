@@ -142,7 +142,7 @@ class CmsPage extends CrudResource
     public ?string $updatedAt = null;
 
     /** @var array<string, mixed>|null */
-    #[ApiProperty(description: 'Values of the custom attributes of the page, keyed by attribute code. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d. GET /custom-attributes?entityType=cms_page lists the attributes and their options. Admin and API tokens only', security: "has_backend_access('cms-pages')", extraProperties: [CustomAttributeSchema::KEY => 'cms_page', 'computed' => true])]
+    #[ApiProperty(description: 'Values of the custom attributes of the page, keyed by attribute code. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d. GET /attributes?entityType=cms_page lists the attributes and their options. Admin and API tokens only', security: "has_backend_access('cms-pages')", extraProperties: [CustomAttributeSchema::KEY => 'cms_page', 'computed' => true])]
     public ?array $customAttributes = null;
 
     #[\Override]
