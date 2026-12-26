@@ -111,6 +111,9 @@
 
                 // A layout update can remove the mini-cart, which shows the result of an AJAX add
                 if (typeof minicart === 'undefined') {
+                    // A double click must not add the product two times
+                    if (Date.now() - this.postedAt < 2000) return;
+                    this.postedAt = Date.now();
                     form.action = targetUrl;
                     form.submit();
                     return;
