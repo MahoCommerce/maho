@@ -9,10 +9,12 @@ declare(strict_types=1);
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\AbstractException;
+use Doctrine\DBAL\Exception\ConnectionLost;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Exception\NoActiveTransaction;
+use Doctrine\DBAL\Result;
 use Maho\Db\Adapter\AdapterInterface;
 use Maho\Db\Adapter\Pdo\Mysql;
 use Maho\Db\Adapter\Pdo\Pgsql;
@@ -29,6 +31,11 @@ class TransactionStateAdapter extends Mysql
 
     #[\Override]
     protected function _connect(): void {}
+
+    public function useConnection(Connection $connection): void
+    {
+        $this->_connection = $connection;
+    }
 
     public function markRolledBack(): void
     {
@@ -307,10 +314,59 @@ it('ends the transaction when the ROLLBACK fails', function (): void {
         $callbacks[] = 'lost';
     });
     $adapter->rollBack();
+    expect($adapter->getTransactionLevel())->toBe(0);
 
-    expect($adapter->getTransactionLevel())->toBe(0)
-        ->and($callbacks)->toBe([]);
+    $newConnection = $this->createMock(Connection::class);
+    $newConnection->method('isTransactionActive')->willReturn(true);
+    $newConnection->expects($this->once())->method('commit');
+    $adapter->useConnection($newConnection);
+    $adapter->beginTransaction()->commit();
+    expect($callbacks)->toBe([]);
 });
+
+it('starts the setup again on the connection that replaces a lost one', function (string $lostAt): void {
+    $active = true;
+    $lose = function () use (&$active): never {
+        $active = false;
+        throw new ConnectionLost(new class ('MySQL server has gone away') extends AbstractException {}, null);
+    };
+    $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturnCallback(function () use (&$active): bool {
+        return $active;
+    });
+    $connection->method('executeQuery')->willReturnCallback(
+        fn(string $sql): Result => $sql === 'SELECT 1' ? $lose() : $this->createStub(Result::class),
+    );
+    if ($lostAt === 'rollback') {
+        $connection->method('rollBack')->willReturnCallback($lose);
+    }
+    if ($lostAt === 'commit') {
+        $connection->method('commit')->willReturnCallback($lose);
+    }
+    $adapter = new TransactionStateAdapter($connection);
+
+    $adapter->startSetup();
+    $adapter->beginTransaction();
+    if ($lostAt === 'query') {
+        expect(fn() => $adapter->query('SELECT 1'))->toThrow(ConnectionLost::class);
+    }
+    if ($lostAt === 'commit') {
+        expect(fn() => $adapter->commit())->toThrow(ConnectionLost::class);
+    } else {
+        $adapter->rollBack();
+    }
+
+    $queries = [];
+    $newConnection = $this->createMock(Connection::class);
+    $newConnection->method('executeQuery')->willReturnCallback(function (string $sql) use (&$queries): Result {
+        $queries[] = $sql;
+        return $this->createStub(Result::class);
+    });
+    $adapter->useConnection($newConnection);
+    $adapter->startSetup();
+
+    expect($queries)->toContain('SELECT @@SESSION.sql_mode');
+})->with(['query', 'rollback', 'commit']);
 
 it('reports a rollback that finds no transaction and leaves the adapter ready for the next one', function (): void {
     $connection = $this->createMock(Connection::class);

@@ -210,13 +210,13 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Setup state tracks session settings (the relaxed SQL_MODE, the
      * OLD_FOREIGN_KEY_CHECKS session variable) that die with the connection,
-     * so a close abandons any setup still open rather than restoring it onto
+     * so a disconnect abandons any setup still open rather than restoring it onto
      * a connection that never had it.
      */
     #[\Override]
-    public function closeConnection(): void
+    protected function _disconnect(): void
     {
-        parent::closeConnection();
+        parent::_disconnect();
         $this->_setupNesting = 0;
         $this->_setupSqlMode = null;
     }

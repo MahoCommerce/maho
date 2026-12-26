@@ -353,9 +353,12 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             try {
                 $this->_connection->commit();
             } catch (\Throwable $e) {
+                if ($e instanceof \Doctrine\DBAL\Exception\ConnectionLost) {
+                    $this->_disconnect();
+                }
                 // DBAL forgets the transaction when the COMMIT fails, but the database can still hold it open.
                 try {
-                    $native = $this->_connection->getNativeConnection();
+                    $native = $this->_connection?->getNativeConnection();
                     if ($native instanceof \PDO && $native->inTransaction()) {
                         $native->rollBack();
                     }
@@ -424,12 +427,14 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
 
     /**
      * DBAL closes a lost connection and forgets its transaction. The next query opens a new connection
-     * with no transaction, so the adapter must refuse it.
+     * with no transaction, so the adapter must refuse it. The disconnect also clears the session state
+     * that the adapter keeps.
      */
     protected function _detectLostTransaction(): void
     {
         if ($this->_transactionLevel > 0 && !$this->_connection?->isTransactionActive()) {
             $this->_transactionRollbackCause ??= new \RuntimeException('The database connection was lost during the transaction');
+            $this->_disconnect();
         }
     }
 

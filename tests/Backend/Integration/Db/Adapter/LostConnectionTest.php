@@ -12,7 +12,7 @@ use Maho\Db\Adapter\Pdo\Sqlite;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->observer = Mage::getSingleton('core/resource')->getConnection('core_write');
     if ($this->observer instanceof Sqlite) {
         $this->markTestSkipped('SQLite has no server connection to lose.');
@@ -36,14 +36,14 @@ beforeEach(function () {
     $this->savedValues = fn(): array => $this->observer->fetchCol('SELECT value FROM test_lost_connection');
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if (isset($this->adapter)) {
         $this->adapter->closeConnection();
         $this->observer->query('DROP TABLE IF EXISTS test_lost_connection');
     }
 });
 
-it('refuses the later writes of a transaction whose connection is lost', function () {
+it('refuses the later writes of a transaction whose connection is lost', function (): void {
     $this->adapter->beginTransaction();
     $this->adapter->beginTransaction();
     $this->adapter->insert('test_lost_connection', ['value' => 'first']);
@@ -58,7 +58,7 @@ it('refuses the later writes of a transaction whose connection is lost', functio
     expect(($this->savedValues)())->toBe([]);
 });
 
-it('refuses the later writes when releaseLock() finds the lost connection', function () {
+it('refuses the later writes when releaseLock() finds the lost connection', function (): void {
     $this->adapter->beginTransaction();
     ($this->loseConnection)();
 
@@ -69,7 +69,7 @@ it('refuses the later writes when releaseLock() finds the lost connection', func
     expect(($this->savedValues)())->toBe([]);
 });
 
-it('starts a real transaction after a rollback on a lost connection', function () {
+it('starts a real transaction after a rollback on a lost connection', function (): void {
     $this->adapter->beginTransaction();
     $this->adapter->insert('test_lost_connection', ['value' => 'first']);
     ($this->loseConnection)();
