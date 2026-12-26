@@ -5967,7 +5967,8 @@ ol#cart-sidebar-reorder p.product-name {
 }
 
 /* Gift Message Card */
-.customer-account .gift-message {
+.customer-account .gift-message,
+.sales-guest-view .gift-message {
   margin-top: 12px;
   border: 1px solid var(--maho-color-border-light);
   border-radius: 6px;
