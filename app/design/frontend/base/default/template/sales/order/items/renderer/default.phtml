@@ -45,7 +45,7 @@
         <?php if ($this->canDisplayGiftmessage()): ?>
             <?php $_giftMessage = $this->helper('giftmessage/message')->getGiftMessageForEntity($_item); ?>
             <details class="gift-message">
-                <summary class="toggle">
+                <summary class="gift-message-toggle flex items-center gap-2 cursor-pointer">
                     <?= $this->getIconSvg('gift') ?>
                     <?= $this->__('Gift Message') ?>
                 </summary>
