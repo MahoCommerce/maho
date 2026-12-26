@@ -139,7 +139,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
                     try {
                         $this->_processEventsCollection($eventsCollection, false);
                         $this->_getResource()->commit();
-                    } catch (Exception $e) {
+                    } catch (Throwable $e) {
                         $this->_getResource()->rollBack();
                         throw $e;
                     }
@@ -165,7 +165,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
             } else {
                 $this->_getResource()->endProcess($this);
             }
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->unlock();
             $this->_getResource()->failProcess($this);
             throw $e;
@@ -299,7 +299,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
             $this->_processEventsCollection($eventsCollection);
             $this->unlock();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->unlock();
             throw $e;
         }
@@ -600,7 +600,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         try {
             $this->processEvent($event);
             $this->unlock();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->unlock();
             throw $e;
         }
@@ -620,7 +620,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         try {
             $this->getIndexer()->reindexEntity($entityIds);
             $this->unlock();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->unlock();
             throw $e;
         }
