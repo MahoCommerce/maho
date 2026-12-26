@@ -133,16 +133,16 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
      * Return the attributes of an entity type that the pages of System > Attributes show: the
      * attributes that an admin added. The edit pages and the storefront templates of these types
      * place the system attributes themselves, so these pages have nothing to change on them.
-     * A catalog type also leaves out the attributes with is_visible = 0.
+     * A catalog type also leaves out the attributes with is_visible = 0, unless $visibleOnly is false.
      */
-    public function getManagedAttributeCollection(Mage_Eav_Model_Entity_Type $entityType): Mage_Eav_Model_Resource_Entity_Attribute_Collection
+    public function getManagedAttributeCollection(Mage_Eav_Model_Entity_Type $entityType, bool $visibleOnly = true): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         /** @var Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection */
         $collection = Mage::getResourceModel($entityType->getEntityAttributeCollection());
         $collection->setEntityTypeFilter((int) $entityType->getId())
             ->addFieldToFilter('main_table.is_user_defined', 1);
         // A customer attribute with is_visible = 0 is one that the admin set to Hidden, so it stays
-        if (!$collection instanceof Mage_Eav_Model_Resource_Attribute_Collection && method_exists($collection, 'addVisibleFilter')) {
+        if ($visibleOnly && !$collection instanceof Mage_Eav_Model_Resource_Attribute_Collection && method_exists($collection, 'addVisibleFilter')) {
             $collection->addVisibleFilter();
         }
         return $collection;
@@ -257,6 +257,19 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
     public function getAdminPageSettings(Mage_Eav_Model_Entity_Type $entityType): ?Mage_Eav_Model_Entity_Attribute_AdminPageSettings
     {
         return $this->getAdminAttributeModel($entityType)?->getAdminPageSettings();
+    }
+
+    /**
+     * Return the error of the label of a store view, or null when the label is valid.
+     */
+    public function getStoreLabelError(int|string $storeId, mixed $label, bool $withAdminStore = true): ?string
+    {
+        if (!isset(Mage::app()->getStores($withAdminStore)[$storeId])) {
+            return $this->__('Store view %s does not exist.', $storeId);
+        }
+        return is_string($label) && mb_strlen($label) > Mage_Eav_Model_Entity_Attribute::LABEL_MAX_LENGTH
+            ? $this->__('A label can have at most %d characters.', Mage_Eav_Model_Entity_Attribute::LABEL_MAX_LENGTH)
+            : null;
     }
 
     /**

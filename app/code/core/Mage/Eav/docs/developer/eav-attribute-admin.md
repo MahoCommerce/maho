@@ -74,8 +74,8 @@ The attribute model can also change the save and the texts of the set page:
 - `prepareAdminData()` turns the posted values into the data of the attribute.
 - `saveAdminData()` saves the posted values that the attribute does not save itself. The API does not call it, so
   prefer a data key that the resource model saves, as `website_modes` of the customer attributes.
-- `getEditableFields()` returns the data keys that the properties tab edits. The API accepts the same
-  settings, and refuses the setting of another type.
+- `getEditableFields()` returns the data keys that the properties tab and the API can write. The API
+  refuses the setting of another type.
 - `getDefaultSettings()` returns the settings of a new attribute, for the admin page and the API.
 - `_getInputTypes()` gives the input types of the type. The event
   `eav_attribute_input_types_prepare` lets another module add or remove a type.

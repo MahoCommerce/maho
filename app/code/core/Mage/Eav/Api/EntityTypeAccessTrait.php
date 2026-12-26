@@ -18,11 +18,14 @@ use Maho\ApiPlatform\Security\ApiUser;
 /**
  * The security expression of an operation accepts a token that can use one entity type. This check then takes the
  * entity type of the request: an admin token needs the ACL resource of the admin page of the type, and a service
- * token needs the permission of the type, such as attributes/customer.write.
+ * token needs the permission of the type, such as attributes/customer.write. A write changes all stores, so a token
+ * with a store restriction can only read.
  */
 trait EntityTypeAccessTrait
 {
     abstract protected function requireUser(): ApiUser;
+
+    abstract protected function assertUnrestricted(ApiUser $user): void;
 
     /**
      * @param class-string<Attribute>|class-string<AttributeSet> $resourceClass
@@ -36,6 +39,9 @@ trait EntityTypeAccessTrait
             $permission = $resourceClass::PERMISSION_RESOURCE . "/{$entityTypeCode}.{$operation}";
             if (!$user->hasPermission($permission)) {
                 throw new \Mage_Core_Exception_Forbidden(sprintf('The token does not have the permission "%s".', $permission));
+            }
+            if ($operation !== 'read') {
+                $this->assertUnrestricted($user);
             }
             return;
         }

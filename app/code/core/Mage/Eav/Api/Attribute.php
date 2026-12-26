@@ -48,7 +48,7 @@ use Maho\Config\ApiResource;
             uriTemplate: '/attributes',
             security: self::SECURITY_READ,
             description: 'List the attributes of an entity type, with their options and the attribute sets that hold them. '
-                . 'Query: entityType (required): catalog_product, catalog_category, customer, customer_address, cms_page, blog_post or blog_category. '
+                . 'Query: entityType (required): ' . self::ENTITY_TYPE_LIST . '. '
                 . 'search (partial match on the attribute code or label), code (exact attribute code). '
                 . 'Products list every attribute. The other entity types list only the attributes that an admin added, which customAttributes of their records takes',
         ),
@@ -122,7 +122,7 @@ use Maho\Config\ApiResource;
             description: 'Get the attributes of an entity type (canonical)',
             security: self::SECURITY_READ,
             extraArgs: [
-                'entityType' => ['type' => 'String!', 'description' => 'catalog_product, catalog_category, customer, customer_address, cms_page, blog_post or blog_category'],
+                'entityType' => ['type' => 'String!', 'description' => self::ENTITY_TYPE_LIST],
                 'code' => ['type' => 'String', 'description' => 'Exact attribute code (returns 0 or 1 attribute)'],
                 'search' => ['type' => 'String', 'description' => 'Partial match on the attribute code or label'],
             ],
@@ -133,11 +133,13 @@ class Attribute extends \Maho\ApiPlatform\Resource
 {
     public const string PERMISSION_RESOURCE = 'attributes';
 
+    public const string ENTITY_TYPE_LIST = 'catalog_product, catalog_category, customer, customer_address, cms_page, blog_post or blog_category';
+
     /** The admin page of the products. Each other entity type gives its page in Mage_Eav_Model_Entity_Attribute_AdminPageSettings. */
-    public const string PRODUCT_ADMIN_RESOURCE = 'catalog/attributes/attributes';
+    public const string PRODUCT_ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_Product_AttributeController::ADMIN_RESOURCE;
 
     /** An admin needs one of these. The provider and the processor then check the page of the entity type. */
-    public const array ADMIN_RESOURCE = ['system/attributes', self::PRODUCT_ADMIN_RESOURCE];
+    public const array ADMIN_RESOURCE = [\Mage_Adminhtml_Eav_AttributeController::ADMIN_RESOURCE, self::PRODUCT_ADMIN_RESOURCE];
 
     public const string SECURITY_READ = "is_granted('ROLE_ADMIN')"
         . " or is_granted('attributes/blog_category.read')"
@@ -235,7 +237,11 @@ class Attribute extends \Maho\ApiPlatform\Resource
     ];
 
     /** The values of is_global by the name of the scope. */
-    public const array SCOPES = ['store' => 0, 'global' => 1, 'website' => 2];
+    public const array SCOPES = [
+        'store' => \Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_STORE,
+        'global' => \Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL,
+        'website' => \Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE,
+    ];
 
     private const array LABEL_MAP = ['type' => 'object', 'additionalProperties' => ['type' => ['string', 'null']]];
 
@@ -339,10 +345,10 @@ class Attribute extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Products: whether the layered navigation accepts more than one selected value')]
     public ?bool $isFilterableMultiple = null;
 
-    #[ApiProperty(description: 'Products: how the layered navigation joins the selected values: or, and, or not. The value and requires isFilterableMultiple', extraProperties: [EnumSource::KEY => ['or', 'and', 'not']])]
+    #[ApiProperty(description: 'Products: how the layered navigation joins the selected values: or, and, or not. The value and requires isFilterableMultiple', extraProperties: [EnumSource::KEY => \Mage_Catalog_Model_Resource_Eav_Attribute::FILTER_OPERATIONS])]
     public ?string $filterOperation = null;
 
-    #[ApiProperty(description: 'Products: the order of the values in layered navigation', extraProperties: [EnumSource::KEY => ['position', 'name', 'count']])]
+    #[ApiProperty(description: 'Products: the order of the values in layered navigation', extraProperties: [EnumSource::KEY => \Mage_Catalog_Model_Resource_Eav_Attribute::FILTER_SORTS])]
     public ?string $filterSort = null;
 
     #[ApiProperty(description: 'Products: whether the attribute is filterable in layered navigation on search results')]
@@ -351,7 +357,7 @@ class Attribute extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Products: whether the conditions of cart and catalog price rules can use the attribute')]
     public ?bool $isUsedForPromoRules = null;
 
-    #[ApiProperty(description: 'Products: whether the attribute can be used in catalog price rules')]
+    #[ApiProperty(description: 'Products: a flag for the code of other modules. Price rules read isUsedForPromoRules, not this field')]
     public ?bool $isUsedForPriceRules = null;
 
     #[ApiProperty(description: 'Products: position in layered navigation')]

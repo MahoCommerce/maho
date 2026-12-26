@@ -50,6 +50,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
     public const int LABEL_MAX_LENGTH = 255;
 
+    /** The largest value of a SMALLINT column on every database */
+    public const int SORT_ORDER_MAX = 32767;
+
     /**
      * Parameter name in event
      *
@@ -284,10 +287,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
         // A saved attribute also holds the admin label here, under the store view 0
         $storeLabels = $this->getData('store_labels');
         foreach (is_array($storeLabels) ? $storeLabels : [] as $storeId => $text) {
-            if (!isset(Mage::app()->getStores(true)[$storeId])) {
-                $errors->addError('store_labels', $helper->__('Store view %s does not exist.', $storeId));
-            } elseif (is_string($text) && mb_strlen($text) > self::LABEL_MAX_LENGTH) {
-                $errors->addError('store_labels', $helper->__('A label can have at most %d characters.', self::LABEL_MAX_LENGTH));
+            $message = $helper->getStoreLabelError($storeId, $text);
+            if ($message !== null) {
+                $errors->addError('store_labels', $message);
             }
         }
 
@@ -585,8 +587,8 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     }
 
     /**
-     * Return the fields that the admin page of this attribute edits. The API accepts the same fields, and refuses a
-     * field that belongs to another entity type. A subclass adds the fields of its entity type.
+     * Return the fields that the admin page and the API can write. The API refuses a field that belongs to another
+     * entity type. A subclass adds the fields of its entity type.
      *
      * @return list<string>
      */

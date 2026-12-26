@@ -135,17 +135,6 @@ class Mage_Eav_Service_Attribute_Set
     }
 
     /**
-     * Add the new group $group to $set, with the rules of saveGroup().
-     *
-     * @throws Mage_Core_Exception_Input
-     * @throws Mage_Core_Exception_Conflict when another group of the set has the name
-     */
-    public function addGroup(Set $set, Group $group): Group
-    {
-        return $this->saveGroup($set, $group->setId(null));
-    }
-
-    /**
      * @throws Mage_Core_Exception_NoSuchEntity when $groupId is not a group of $set
      */
     public function getGroup(Set $set, int $groupId): Group
@@ -163,7 +152,7 @@ class Mage_Eav_Service_Attribute_Set
      * Save a new or a loaded group of $set, with its labels for each store view. A group with no sort order goes after
      * the last group.
      *
-     * @throws Mage_Core_Exception_Input when the name is empty or too long, the sort order is negative, or a label is too
+     * @throws Mage_Core_Exception_Input when the name is empty or too long, the sort order is out of range, or a label is too
      *                                   long or names an unknown store view
      * @throws Mage_Core_Exception_Conflict when another group of the set has the name
      */
@@ -173,10 +162,9 @@ class Mage_Eav_Service_Attribute_Set
         $errors = new Mage_Core_Exception_Input();
         $labels = $group->getData('store_labels');
         foreach (is_array($labels) ? $labels : [] as $storeId => $label) {
-            if (!isset(Mage::app()->getStores()[$storeId])) {
-                $errors->addError('store_labels', $helper->__('Store view %s does not exist.', $storeId));
-            } elseif (mb_strlen($label) > Mage_Eav_Model_Entity_Attribute::LABEL_MAX_LENGTH) {
-                $errors->addError('store_labels', $helper->__('A label can have at most %d characters.', Mage_Eav_Model_Entity_Attribute::LABEL_MAX_LENGTH));
+            $message = $helper->getStoreLabelError($storeId, $label, withAdminStore: false);
+            if ($message !== null) {
+                $errors->addError('store_labels', $message);
             }
         }
         $errors->throwIfErrors();

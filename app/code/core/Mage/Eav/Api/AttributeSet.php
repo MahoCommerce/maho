@@ -51,7 +51,7 @@ use Maho\Config\ApiResource;
             uriTemplate: '/attribute-sets',
             security: self::SECURITY_READ,
             description: 'List the attribute sets of an entity type. '
-                . 'Query: entityType (required): catalog_product, catalog_category, customer, customer_address, cms_page, blog_post or blog_category',
+                . 'Query: entityType (required): ' . Attribute::ENTITY_TYPE_LIST,
         ),
         new Post(
             uriTemplate: '/attribute-sets',
@@ -153,7 +153,7 @@ use Maho\Config\ApiResource;
             description: 'Get the attribute sets of an entity type (canonical)',
             security: self::SECURITY_READ,
             extraArgs: [
-                'entityType' => ['type' => 'String!', 'description' => 'catalog_product, catalog_category, customer, customer_address, cms_page, blog_post or blog_category'],
+                'entityType' => ['type' => 'String!', 'description' => Attribute::ENTITY_TYPE_LIST],
             ],
         ),
     ],
@@ -166,10 +166,10 @@ class AttributeSet extends CrudResource
     public const string PERMISSION_RESOURCE = 'attribute-sets';
 
     /** The admin page of the products. Each other entity type gives its page in Mage_Eav_Model_Entity_Attribute_AdminPageSettings. */
-    public const string PRODUCT_ADMIN_RESOURCE = 'catalog/attributes/sets';
+    public const string PRODUCT_ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_Product_SetController::ADMIN_RESOURCE;
 
     /** An admin needs one of these. The provider and the processor then check the page of the entity type. */
-    public const array ADMIN_RESOURCE = ['system/attributes', self::PRODUCT_ADMIN_RESOURCE];
+    public const array ADMIN_RESOURCE = [\Mage_Adminhtml_Eav_SetController::ADMIN_RESOURCE, self::PRODUCT_ADMIN_RESOURCE];
 
     public const string SECURITY_READ = "is_granted('ROLE_ADMIN')"
         . " or is_granted('attribute-sets/blog_category.read')"

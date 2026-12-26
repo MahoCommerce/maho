@@ -54,7 +54,11 @@ final class AttributeProvider extends \Maho\ApiPlatform\Provider
         $entityType = \Mage::getSingleton('eav/config')->getEntityType($entityTypeCode);
         $collection = $entityTypeCode === \Mage_Catalog_Model_Product::ENTITY
             ? \Mage::getResourceModel('catalog/product_attribute_collection')
-            : \Mage::helper('eav')->getManagedAttributeCollection($entityType);
+            : \Mage::helper('eav')->getManagedAttributeCollection($entityType, visibleOnly: false)
+                ->setModel((string) $entityType->getAttributeModel());
+        if ($collection instanceof \Mage_Eav_Model_Resource_Attribute_Collection) {
+            $collection->setWebsite(0);
+        }
         $search = $filters['search'] ?? $filters['q'] ?? null;
         if (is_string($search) && $search !== '') {
             $collection->addFieldToFilter(
@@ -68,13 +72,7 @@ final class AttributeProvider extends \Maho\ApiPlatform\Provider
         $collection->setPageSize($pageSize);
         $collection->setCurPage($page);
 
-        $attributes = [];
-        foreach ($collection as $attribute) {
-            // Only the product collection gives the model of its entity type. The model knows the settings of the type
-            $attributes[] = $attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute
-                ? $attribute
-                : self::service()->getById((int) $attribute->getId(), $entityTypeCode);
-        }
+        $attributes = array_values($collection->getItems());
         $ids = array_map(static fn(AttributeModel $attribute): int => (int) $attribute->getId(), $attributes);
         $sets = $this->getSetsOf($ids);
         $labels = $this->getStoreLabelsOf($ids);
@@ -160,12 +158,10 @@ final class AttributeProvider extends \Maho\ApiPlatform\Provider
      */
     private static function getList(AttributeModel $attribute, string $column): array
     {
-        $values = match (true) {
-            $column === 'used_in_forms' && $attribute instanceof \Mage_Eav_Model_Attribute => $attribute->getUsedInForms(),
-            is_array($attribute->getData($column)) => $attribute->getData($column),
-            default => explode(',', (string) $attribute->getData($column)),
-        };
-        return array_values(array_filter(array_map(strval(...), (array) $values), static fn(string $value): bool => $value !== ''));
+        $values = $column === 'used_in_forms' && $attribute instanceof \Mage_Eav_Model_Attribute
+            ? $attribute->getUsedInForms()
+            : $attribute->getApplyTo();
+        return array_values(array_filter(array_map(strval(...), $values), static fn(string $value): bool => $value !== ''));
     }
 
     private static function getDefaultValue(AttributeModel $attribute): mixed

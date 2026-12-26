@@ -194,7 +194,7 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
                 $attribute->setData($column, array_values(array_unique($input->stringList($field) ?? [])));
                 break;
             case 'condition':
-                $attribute->setData($column, $input->array($field));
+                $attribute->setData($column, $input->array($field) ?: null);
                 break;
             case 'storeLabels':
                 // An empty text stays in the list: the save then deletes the label of the store view
@@ -222,7 +222,7 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
             $stored = (string) $attribute->getData('default_value');
             $current = $stored === '' ? null : CustomAttributes::toApiValue($attribute, $stored);
             // A client can send back the value that it read
-            if ($value !== null && $value !== '' && $value !== [] && $value !== $current) {
+            if (($value === '' || $value === [] ? null : $value) !== $current) {
                 throw new \Mage_Core_Exception_Input()->addError('default_value', 'The default of a select or multiselect attribute is set with isDefault on an option');
             }
             return;

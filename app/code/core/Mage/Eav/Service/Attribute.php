@@ -358,7 +358,6 @@ class Mage_Eav_Service_Attribute
             return;
         }
         $helper = Mage::helper('eav');
-        $storeIds = array_map(intval(...), array_keys(Mage::app()->getStores(true)));
         $found = [];
         foreach ($option['value'] as $key => $labels) {
             if (!empty($option['delete'][$key])) {
@@ -369,11 +368,9 @@ class Mage_Eav_Service_Attribute
                 $found['label'] = $helper->__('An option must have an admin label.');
             }
             foreach ($labels as $storeId => $label) {
-                $field = (int) $storeId === 0 ? 'label' : 'store_labels';
-                if (!in_array((int) $storeId, $storeIds, true)) {
-                    $found['store_labels'] = $helper->__('Store view %s does not exist.', $storeId);
-                } elseif (is_string($label) && mb_strlen($label) > Attribute::LABEL_MAX_LENGTH) {
-                    $found[$field] = $helper->__('A label can have at most %d characters.', Attribute::LABEL_MAX_LENGTH);
+                $message = $helper->getStoreLabelError($storeId, $label);
+                if ($message !== null) {
+                    $found[$storeId === 0 ? 'label' : 'store_labels'] = $message;
                 }
             }
             $order = $option['order'][$key] ?? null;

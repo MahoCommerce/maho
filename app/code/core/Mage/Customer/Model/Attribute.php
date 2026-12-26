@@ -189,10 +189,11 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
 
         foreach (['sort_order' => 0, 'multiline_count' => 1] as $field => $minimum) {
             $value = $this->getData($field);
+            $range = ['min_range' => $minimum, 'max_range' => self::SORT_ORDER_MAX];
             if ($value !== null && $value !== '' && $this->isValueChanged($field)
-                && (filter_var($value, FILTER_VALIDATE_INT) === false || (int) $value < $minimum)
+                && filter_var($value, FILTER_VALIDATE_INT, ['options' => $range]) === false
             ) {
-                $errors->addError($field, $helper->__('The value of %s must be an integer of %d or more.', $field, $minimum));
+                $errors->addError($field, $helper->__('The value of %s must be an integer from %d to %d.', $field, $minimum, self::SORT_ORDER_MAX));
             }
         }
         return $errors;
@@ -486,8 +487,8 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
         }
         unset($data['min_text_length'], $data['max_text_length'], $data['input_validation'], $data['website_values']);
 
-        if (isset($data['multiline_count'])) {
-            $data['multiline_count'] = max(1, (int) $data['multiline_count']);
+        if (($data['multiline_count'] ?? null) === '') {
+            $data['multiline_count'] = 1;
         }
         return $data;
     }

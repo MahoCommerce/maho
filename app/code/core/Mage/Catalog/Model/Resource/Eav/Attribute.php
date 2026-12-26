@@ -20,6 +20,9 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     public const int SCOPE_GLOBAL                          = 1;
     public const int SCOPE_WEBSITE                         = 2;
 
+    public const array FILTER_OPERATIONS = ['or', 'and', 'not'];
+    public const array FILTER_SORTS = ['position', 'name', 'count'];
+
     public const string MODULE_NAME                           = 'Mage_Catalog';
     public const string ENTITY                                = 'catalog_eav_attribute';
 
@@ -260,8 +263,8 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
         $choices = [
             'is_global' => [[self::SCOPE_STORE, self::SCOPE_GLOBAL, self::SCOPE_WEBSITE], $helper->__('The scope must be 0 (store view), 1 (global) or 2 (website).')],
             'is_filterable' => [[0, 1, 2], $helper->__('The layered navigation value must be 0 (no), 1 (filterable with results) or 2 (filterable with no results).')],
-            'filter_operation' => [['or', 'and', 'not'], $helper->__('The filter logic must be "or", "and" or "not".')],
-            'filter_sort' => [['position', 'name', 'count'], $helper->__('The filter values order must be "position", "name" or "count".')],
+            'filter_operation' => [self::FILTER_OPERATIONS, $helper->__('The filter logic must be "or", "and" or "not".')],
+            'filter_sort' => [self::FILTER_SORTS, $helper->__('The filter values order must be "position", "name" or "count".')],
         ];
         foreach ($choices as $field => [$allowed, $message]) {
             $value = $this->getData($field);

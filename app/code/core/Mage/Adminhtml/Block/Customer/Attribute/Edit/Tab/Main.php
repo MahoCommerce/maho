@@ -54,7 +54,6 @@ class Mage_Adminhtml_Block_Customer_Attribute_Edit_Tab_Main extends Mage_Eav_Blo
                 'label' => $helper->__('Lines Count'),
                 'title' => $helper->__('Lines Count'),
                 'class' => 'validate-digits',
-                'value' => $attribute->getId() ? null : $attribute->getDefaultSettings()['multiline_count'],
             ]);
         }
 

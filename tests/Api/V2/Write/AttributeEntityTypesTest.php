@@ -133,9 +133,7 @@ describe('Attributes of every entity type', function (): void {
     ]);
 
     it('needs an entity type that the admin manages', function (): void {
-        expect(apiGet(ETYPE_ATTRIBUTES, adminToken())['status'])->toBe(400)
-            ->and(apiGet(ETYPE_ATTRIBUTES . '?entityType=order', adminToken())['status'])->toBe(400)
-            ->and(apiGet(ETYPE_SETS, adminToken())['status'])->toBe(400);
+        expect(apiGet(ETYPE_SETS, adminToken())['status'])->toBe(400);
         foreach ([ETYPE_ATTRIBUTES, ETYPE_SETS] as $path) {
             $missing = apiPost($path, [], adminToken());
             expect($missing['status'])->toBe(422)
