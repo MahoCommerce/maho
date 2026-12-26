@@ -39,7 +39,7 @@ class Maho_PriceHistory_Model_Applier
     {
         $store ??= Mage::app()->getStore();
         $helper = Mage::helper('pricehistory');
-        if ($store->isAdmin() || !$helper->isOverrideEnabled($store)) {
+        if ($store->isAdmin() || !$helper->isEnabled($store)) {
             return;
         }
 
@@ -70,12 +70,14 @@ class Maho_PriceHistory_Model_Applier
             foreach ($productsById as $productId => $sameProducts) {
                 $reference = $references[$productId] ?? null;
                 foreach ($sameProducts as $product) {
-                    // The final price of a bundle has no options, so the store must not compare it with the history
-                    $isBundle = $product->getTypeId() === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE;
-                    $product->setCrossedOutPrice($isBundle ? null : $reference?->getReferencePrice())
-                        ->setCrossedOutFinalPrice($isBundle ? null : $reference?->getFinalPrice())
-                        ->setCrossedOutMinimalPrice($isBundle ? $reference?->getReferencePrice() : null)
-                        ->setCrossedOutPricePeriodDays($reference?->getCoverageComplete() ? $periodDays : 0);
+                    if ($helper->isOverrideEnabled($store)) {
+                        // The final price of a bundle has no options, so the store must not compare it with the history
+                        $isBundle = $product->getTypeId() === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE;
+                        $product->setCrossedOutPrice($isBundle ? null : $reference?->getReferencePrice())
+                            ->setCrossedOutFinalPrice($isBundle ? null : $reference?->getFinalPrice())
+                            ->setCrossedOutMinimalPrice($isBundle ? $reference?->getReferencePrice() : null)
+                            ->setCrossedOutPricePeriodDays($reference?->getCoverageComplete() ? $periodDays : 0);
+                    }
                     $product->setData(self::DATA_KEY_REFERENCE, $reference);
                 }
             }

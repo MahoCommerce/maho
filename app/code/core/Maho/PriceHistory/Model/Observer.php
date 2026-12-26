@@ -57,9 +57,17 @@ class Maho_PriceHistory_Model_Observer
         if (!$product instanceof Mage_Catalog_Model_Product) {
             return;
         }
-        $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
-        if (!$reference instanceof Maho_PriceHistory_Model_Reference || !Mage::helper('pricehistory')->isNoticeEnabled()) {
+        $helper = Mage::helper('pricehistory');
+        if (!$helper->isNoticeEnabled()) {
             return;
+        }
+        $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
+        if (!$reference instanceof Maho_PriceHistory_Model_Reference) {
+            // The store has recorded no price for the product yet, so the notice shows no amount
+            if (!$helper->noticeShowsWithoutLowestPrice()) {
+                return;
+            }
+            $reference = null;
         }
 
         $transport = $observer->getEvent()->getData('transport');
@@ -68,8 +76,10 @@ class Maho_PriceHistory_Model_Observer
             return;
         }
         $notice = $block->getLayout()->createBlock('pricehistory/notice')
-            ->setProduct($product)
-            ->setReference($reference);
+            ->setProduct($product);
+        if ($reference !== null) {
+            $notice->setReference($reference);
+        }
         $transport->setHtml($html . $notice->toHtml());
     }
 

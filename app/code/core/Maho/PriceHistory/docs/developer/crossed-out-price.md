@@ -22,6 +22,7 @@ if ($crossedOutPrice !== null && $crossedOutPrice > $finalPrice) {
 - `getCrossedOutPrice()` returns the regular price when the history is off. It returns `null` when the store must announce no reduction.
 - Never show `getPrice()` as an old price, and never compute a discount from it.
 - `getCrossedOutPriceLabel()` returns "Regular Price:", "Lowest price in the 30 days before the reduction:" or, for a short history, "Lowest recorded price before the reduction:".
+- With the history in **record and report only** mode, the store keeps its own crossed-out price and the history still sets the reference row on the product. The notice then follows a reduced price without changing the crossed-out price or the discount. `Mage::helper('pricehistory')->isNoticeEnabled()` is true for both display modes when **Show the Lowest Price Notice** is on. When the history has no lowest price for the product yet, the notice shows its text without an amount, when **Show the Notice When No Lowest Price Is Known** is on.
 - For a bundle, `getCrossedOutPrice()` returns `null` with the history on. Use `getCrossedOutMinimalPrice()` next to the lowest configuration price.
 
 ## Variants of a configurable product

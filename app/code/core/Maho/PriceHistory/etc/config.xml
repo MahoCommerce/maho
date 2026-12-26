@@ -109,6 +109,7 @@ SPDX-License-Identifier: AFL-3.0
                 <incomplete_history>hide</incomplete_history>
                 <show_notice>1</show_notice>
                 <notice_shows_amount>1</notice_shows_amount>
+                <notice_without_lowest_price>1</notice_without_lowest_price>
                 <retention_days>365</retention_days>
             </price_history>
         </catalog>

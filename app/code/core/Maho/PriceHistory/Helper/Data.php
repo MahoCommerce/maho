@@ -18,6 +18,7 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_INCOMPLETE_HISTORY = 'catalog/price_history/incomplete_history';
     public const string XML_PATH_SHOW_NOTICE = 'catalog/price_history/show_notice';
     public const string XML_PATH_NOTICE_SHOWS_AMOUNT = 'catalog/price_history/notice_shows_amount';
+    public const string XML_PATH_NOTICE_WITHOUT_LOWEST_PRICE = 'catalog/price_history/notice_without_lowest_price';
     public const string XML_PATH_RETENTION_DAYS = 'catalog/price_history/retention_days';
 
     public const int DEFAULT_PERIOD_DAYS = 30;
@@ -47,7 +48,15 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
 
     public function isNoticeEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
-        return $this->isOverrideEnabled($store) && Mage::getStoreConfigFlag(self::XML_PATH_SHOW_NOTICE, $store);
+        return $this->isEnabled($store) && Mage::getStoreConfigFlag(self::XML_PATH_SHOW_NOTICE, $store);
+    }
+
+    /**
+     * Whether the notice shows when the history has no lowest price for the product yet.
+     */
+    public function noticeShowsWithoutLowestPrice(Mage_Core_Model_Store|int|string|null $store = null): bool
+    {
+        return Mage::getStoreConfigFlag(self::XML_PATH_NOTICE_WITHOUT_LOWEST_PRICE, $store);
     }
 
     public function noticeShowsAmount(Mage_Core_Model_Store|int|string|null $store = null): bool
@@ -75,6 +84,14 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
     {
         $periodDays = (int) Mage::app()->getWebsite($websiteId)->getConfig(self::XML_PATH_PERIOD_DAYS);
         return $periodDays > 0 ? $periodDays : self::DEFAULT_PERIOD_DAYS;
+    }
+
+    /**
+     * The period of the store of the product, for a notice that names the period when the product has no value yet.
+     */
+    public function getPeriodDaysForStore(Mage_Core_Model_Store|int|string|null $store = null): int
+    {
+        return $this->getPeriodDays((int) Mage::app()->getStore($store)->getWebsiteId());
     }
 
     /**
