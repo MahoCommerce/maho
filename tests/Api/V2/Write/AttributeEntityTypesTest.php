@@ -301,6 +301,15 @@ describe('Permissions of each entity type', function (): void {
         expect(apiGet($customerPath, serviceToken(['attributes/all']))['status'])->toBe(200);
     });
 
+    it('lets a token with a store restriction read, but not write', function (): void {
+        $path = ETYPE_ATTRIBUTES . '/' . (int) etypeCreate('customer')['json']['id'];
+        $token = serviceToken(['attributes/all', 'attribute-sets/all'], [1]);
+
+        expect(apiGet($path, $token)['status'])->toBe(200)
+            ->and(apiPatch($path, ['note' => 'x'], $token)['status'])->toBe(403)
+            ->and(etypeCreateSet('customer', $token)['status'])->toBe(403);
+    });
+
     it('separates the read, the write and the delete of one entity type', function (): void {
         $path = ETYPE_ATTRIBUTES . '/' . (int) etypeCreate('customer')['json']['id'];
         // Each token has a write or a delete of another entity type, so the security expression lets it through
