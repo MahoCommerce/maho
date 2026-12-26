@@ -1,13 +1,13 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2021-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2021-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package base_default
  */
 
-/** @var Mage_Catalog_Block_Layer_Filter_Attribute $this */
+/** @var Mage_Catalog_Block_Layer_Filter_Abstract $this */
 ?>
 <?php $addNofollow = $this->helper('catalog/category')->shouldAddNofollowToFilterLinks() ?>
 <?php if ($this->isExcluding()): ?>
@@ -18,14 +18,14 @@
     <li>
         <?php if ($_item->getCount() > 0): ?>
             <a href="<?= $this->escapeUrl($_item->getUrl()) ?>"<?php if ($addNofollow): ?> rel="nofollow"<?php endif ?>>
-                <?= $_item->getLabel() ?>
+                <?= $this->getItemLabelHtml($_item) ?>
                 <?php if ($this->shouldDisplayProductCount()): ?>
                 <span class="count">(<?= $_item->getCount() ?>)</span>
                 <?php endif ?>
             </a>
         <?php else: ?>
             <span>
-                <?= $_item->getLabel() ?>
+                <?= $this->getItemLabelHtml($_item) ?>
                 <?php if ($this->shouldDisplayProductCount()): ?>
                     <span class="count">(<?= $_item->getCount() ?>)</span>
                 <?php endif ?>

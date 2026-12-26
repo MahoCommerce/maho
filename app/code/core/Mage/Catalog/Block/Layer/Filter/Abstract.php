@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -96,6 +96,14 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
     public function getItems(): array
     {
         return $this->_filter->getItems();
+    }
+
+    /**
+     * Label of a filter item, as HTML
+     */
+    public function getItemLabelHtml(Mage_Catalog_Model_Layer_Filter_Item $item): string
+    {
+        return (string) $this->escapeHtml($item->getLabel());
     }
 
     /**

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -66,6 +66,15 @@ class Mage_Catalog_Block_Layer_Filter_Price extends Mage_Catalog_Block_Layer_Fil
     public function getCurrencySymbol(): string
     {
         return Mage::app()->getLocale()->getCurrencySymbol(Mage::app()->getStore()->getCurrentCurrencyCode());
+    }
+
+    /**
+     * The model already builds this label as HTML, from formatted prices.
+     */
+    #[\Override]
+    public function getItemLabelHtml(Mage_Catalog_Model_Layer_Filter_Item $item): string
+    {
+        return (string) $item->getLabel();
     }
 
     /**
