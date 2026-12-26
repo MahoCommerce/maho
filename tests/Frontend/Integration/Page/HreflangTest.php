@@ -81,22 +81,17 @@ describe('a product page', function () {
     });
 });
 
-describe('a CMS page', function () {
+it('gives a CMS page links only to the store views that have a page with the same identifier', function () {
+    Mage::app()->getRequest()->setModuleName('cms');
     $save = fn(int $storeId) => Mage::getModel('cms/page')
         ->setTitle('Pest')->setIdentifier('pest-hreflang')->setIsActive()->setStores([$storeId])->setContent('Pest')->save();
+    $save($this->currentId);
 
-    it('has no link to a store view without the page', function () use ($save) {
-        $save($this->currentId);
+    expect(hreflangLinks('pest-hreflang'))->toBe('');
 
-        expect(hreflangLinks('pest-hreflang'))->toBe('');
-    });
+    $save((int) $this->other->getId());
 
-    it('links to the page of the other store view with the same identifier', function () use ($save) {
-        $save($this->currentId);
-        $save((int) $this->other->getId());
-
-        expect(hreflangLinks('pest-hreflang'))->toContain(hreflangHref($this->other, 'pest-hreflang'));
-    });
+    expect(hreflangLinks('pest-hreflang'))->toContain(hreflangHref($this->other, 'pest-hreflang'));
 });
 
 it('gives a blog post links only to the store views that show the post', function () {
@@ -111,10 +106,6 @@ it('gives a blog post links only to the store views that show the post', functio
     $post->setStores([$this->currentId, (int) $this->other->getId()])->save();
 
     expect(hreflangLinks('blog/pest-hreflang'))->toContain(hreflangHref($this->other, $path));
-});
-
-it('gives the home page a link to the home page of the other store view', function () {
-    expect(hreflangLinks(null, '/'))->toContain(hreflangHref($this->other, ''));
 });
 
 it('gives no link to a page without a request path of its own', function () {

@@ -105,6 +105,19 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
         );
     }
 
+    /**
+     * Load the rewrite of the page that another store view has at $idPath, the result of getIdPathForOtherStores().
+     * A store view can have the product without the category in its URL.
+     */
+    public function loadByIdPathOfOtherStore(?string $idPath): static
+    {
+        $this->loadByIdPath($idPath);
+        if (!$this->getId() && preg_match('#^(product/\d+)/\d+$#', (string) $idPath, $matches)) {
+            $this->loadByIdPath($matches[1]);
+        }
+        return $this;
+    }
+
     public function hasOption(string $key): bool
     {
         $optArr = explode(',', (string) $this->getOptions());

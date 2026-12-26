@@ -89,7 +89,8 @@ class Maho_Blog_Model_Observer
         if ($post = Mage::registry('current_blog_post')) {
             // Another post can have the same URL key in the other store view
             $postId = $post->getPostIdByUrlKey((string) $post->getUrlKey(), $storeId);
-            if (!$postId || !Mage::getModel('blog/post')->load($postId)->isVisibleInStore($storeId)) {
+            $target = $postId === (int) $post->getId() ? $post : Mage::getModel('blog/post')->load($postId);
+            if (!$postId || !$target->isVisibleInStore($storeId)) {
                 return;
             }
             $path .= '/' . $post->getUrlKey();

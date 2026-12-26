@@ -209,8 +209,9 @@ A page gets a tag for another store view only when that store view shows the pag
 
 - **Products and categories**: the product is enabled and visible there, or the category is active
   there. The tag uses the URL key of that store view.
-- **CMS pages and blog pages**: a page, post or blog category with the same URL key is assigned to
-  that store view.
+- **CMS pages and blog pages**: a page, post or blog category with the same URL key is enabled and
+  assigned to that store view. A post must also be published.
+- **Main blog page**: the blog is enabled in that store view.
 - **Home page**: always.
 
 Other pages, such as the cart, the customer account and the search results, get no tags.

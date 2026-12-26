@@ -549,13 +549,14 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
                 if ($requestPath) {
                     $rewrite->loadByRequestPath($requestPath);
                 }
+                $idPath = $rewrite->getId() ? $rewrite->getIdPathForOtherStores() : null;
 
                 foreach ($activeStores as $store) {
                     if ($store->getId() === $currentStoreId) {
                         continue;
                     }
 
-                    $targetPath = $requestPath === '' ? '' : $this->_getHreflangPathInStore($requestPath, $rewrite, $store);
+                    $targetPath = $requestPath === '' ? '' : $this->_getHreflangPathInStore($requestPath, $idPath, $store);
                     if ($targetPath === null) {
                         continue;
                     }
@@ -589,17 +590,18 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
 
     /**
      * Return the request path of the current page in the store view $store, or null when $store does not show the page.
+     * $idPath is the ID path of the page in the other store views, or null when the page has no rewrite.
      */
-    protected function _getHreflangPathInStore(string $requestPath, Mage_Core_Model_Url_Rewrite $rewrite, Mage_Core_Model_Store $store): ?string
+    protected function _getHreflangPathInStore(string $requestPath, ?string $idPath, Mage_Core_Model_Store $store): ?string
     {
         $storeId = (int) $store->getId();
-        if ($rewrite->getId()) {
-            $target = Mage::getModel('core/url_rewrite')->setStoreId($storeId)->loadByIdPath($rewrite->getIdPathForOtherStores());
+        if ($idPath !== null) {
+            $target = Mage::getModel('core/url_rewrite')->setStoreId($storeId)->loadByIdPathOfOtherStore($idPath);
             return $target->getId() && $this->_isRewriteVisibleInStore($target, $storeId) ? $target->getRequestPath() : null;
         }
 
-        if (Mage::getModel('cms/page')->checkIdentifier($requestPath, $storeId)) {
-            return $requestPath;
+        if (Mage::app()->getRequest()->getModuleName() === 'cms') {
+            return Mage::getModel('cms/page')->checkIdentifier($requestPath, $storeId) ? $requestPath : null;
         }
 
         $transport = new \Maho\DataObject();
@@ -608,7 +610,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
     }
 
     /**
-     * Only the attributes that decide the visibility are read, because this runs for each other store view on each page.
+     * Read only the attributes that decide the visibility: each page calls this method for each other store view.
      */
     protected function _isRewriteVisibleInStore(Mage_Core_Model_Url_Rewrite $rewrite, int $storeId): bool
     {
