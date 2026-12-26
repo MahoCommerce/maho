@@ -249,7 +249,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Add the rules of a catalog attribute: a code that the product model does not reserve, a known scope and layered
-     * navigation value, a position of 0 or more, and the known product types in apply_to.
+     * navigation value, a valid position, and the known product types in apply_to.
      */
     #[\Override]
     public function getValidationErrors(): Mage_Core_Exception_Input

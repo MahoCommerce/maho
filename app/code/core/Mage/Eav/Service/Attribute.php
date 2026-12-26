@@ -367,7 +367,7 @@ class Mage_Eav_Service_Attribute
 
     /**
      * Check the options of the option data of the admin form: an admin label for each option that stays, labels
-     * of known store views with at most 255 characters, and a position of 0 or more.
+     * of known store views with at most 255 characters, and a valid position.
      */
     private function addOptionErrors(Attribute $attribute, Mage_Core_Exception_Input $errors): void
     {
