@@ -32,7 +32,7 @@ function minicartTestPage(string $layoutUpdateXml): Mage_Cms_Model_Page
 }
 
 /** A catalog-only store removes the mini-cart from the header with a layout update. */
-it('opens the mobile menu when the header has no mini-cart', function () {
+it('opens the mobile menu when the header has no mini-cart', function (): void {
     $cmsPage = minicartTestPage('<remove name="minicart_head"/>');
 
     try {
@@ -48,7 +48,7 @@ it('opens the mobile menu when the header has no mini-cart', function () {
 });
 
 /** A theme can override the header or the mini-cart template and leave out a target of the move. */
-it('opens the mobile menu when a target of the mini-cart is missing', function (string $selector, bool $loadOnPhone) {
+it('opens the mobile menu when a target of the mini-cart is missing', function (string $selector, bool $loadOnPhone): void {
     // The script runs before app.js handles DOMContentLoaded
     $cmsPage = minicartTestPage(<<<XML
         <reference name="before_body_end">
@@ -100,13 +100,13 @@ function minicartTestProductPage(): object
     return $page;
 }
 
-it('adds a product to the cart from its page when there is no mini-cart', function () {
+it('adds a product to the cart from its page when there is no mini-cart', function (): void {
     minicartTestProductPage()
         ->click('.btn-cart')
         ->assertSee('was added to your shopping cart');
 });
 
-it('sends the add to cart form one time on a double click', function () {
+it('sends the add to cart form one time on a double click', function (): void {
     // The script counts the posts and moves the clock, so that the page does not change
     $sent = minicartTestProductPage()->script(<<<'JS'
         (() => {
