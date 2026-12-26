@@ -82,7 +82,8 @@ it('returns the items to stock once when an observer saves the credit memo again
     Mage::getConfig()->setNode("$node/class", RefundStockSecondSaveObserver::class);
     Mage::getConfig()->setNode("$node/method", 'saveCreditmemoAgain');
 
-    refundWithBackToStock($this->quote, $this->product);
+    $creditmemo = refundWithBackToStock($this->quote, $this->product);
 
+    expect($creditmemo->getData('saved_again'))->toBeTrue();
     expect(refundStockQty($this->product))->toBe(10.0);
 });
