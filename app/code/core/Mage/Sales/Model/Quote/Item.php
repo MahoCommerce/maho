@@ -133,11 +133,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
         $oldQty = $this->getQty();
         $qty = $this->_prepareQty($qty);
 
-        /**
-         * We can't modify quontity of existing items which have parent
-         * This qty declared just once duering add process and is not editable
-         */
-        if (!$this->getParentItem() || (!$this->getId() && !$oldQty)) {
+        // A child item gets its qty on the first add. A later add does not change it
+        if (!$this->getParentItem() || !$oldQty) {
             $this->setQtyToAdd($qty);
             $this->setQty($oldQty + $qty);
         }
