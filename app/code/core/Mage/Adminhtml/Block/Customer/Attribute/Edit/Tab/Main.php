@@ -109,11 +109,7 @@ class Mage_Adminhtml_Block_Customer_Attribute_Edit_Tab_Main extends Mage_Eav_Blo
     protected function getDefaultModeConfig(Mage_Customer_Model_Attribute $attribute): array
     {
         $helper = Mage::helper('customer');
-        $modes = [
-            'hidden' => $helper->__('Hidden'),
-            'optional' => $helper->__('Optional'),
-            'required' => $helper->__('Required'),
-        ];
+        $modes = Mage_Customer_Model_Attribute::getWebsiteModeLabels();
         $options = [];
         foreach ($modes as $value => $label) {
             $options[] = ['value' => $value, 'label' => $label];
@@ -160,11 +156,7 @@ class Mage_Adminhtml_Block_Customer_Attribute_Edit_Tab_Main extends Mage_Eav_Blo
         }
         $values = $attribute->getId() ? $attribute->getResource()->getWebsiteValues((int) $attribute->getId()) : [];
         $helper = Mage::helper('customer');
-        $modes = [
-            'hidden' => $helper->__('Hidden'),
-            'optional' => $helper->__('Optional'),
-            'required' => $helper->__('Required'),
-        ];
+        $modes = Mage_Customer_Model_Attribute::getWebsiteModeLabels();
         $options = [['value' => '', 'label' => $helper->__('Use Default (%s)', $modes[$attribute->getDefaultWebsiteMode()])]];
         foreach ($modes as $value => $label) {
             $options[] = ['value' => $value, 'label' => $label];

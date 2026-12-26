@@ -50,6 +50,26 @@ final class CustomAttributes
     }
 
     /**
+     * Return the options of a select or multiselect attribute, without the empty option.
+     *
+     * @return list<array{value: int|string, label: string}>
+     */
+    public static function options(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute): array
+    {
+        if (!in_array($attribute->getFrontendInput(), \Mage_Eav_Service_Attribute::OPTION_INPUT_TYPES, true)) {
+            return [];
+        }
+        $options = [];
+        foreach ($attribute->getSource()->getAllOptions() as $option) {
+            $value = $option['value'] ?? '';
+            if (!is_array($value) && (string) $value !== '') {
+                $options[] = ['value' => is_numeric($value) ? (int) $value : (string) $value, 'label' => (string) ($option['label'] ?? '')];
+            }
+        }
+        return $options;
+    }
+
+    /**
      * Return a stored value in its API shape: a list of option IDs for a multiselect, a list of lines
      * for a multiline, a bool for a boolean, an int or a float for a number, Y-m-d for a date.
      *

@@ -182,25 +182,13 @@ final class AttributeProvider extends \Maho\ApiPlatform\Provider
      */
     private function getOptions(AttributeModel $attribute): array
     {
-        if (!in_array($attribute->getFrontendInput(), \Mage_Eav_Service_Attribute::OPTION_INPUT_TYPES, true)) {
-            return [];
-        }
         try {
-            $all = $attribute->getSource()->getAllOptions();
+            return CustomAttributes::options($attribute);
         } catch (\Throwable $e) {
             // A source model of a module that is no longer installed must not hide the attribute
             \Mage::logException($e);
             return [];
         }
-        $options = [];
-        foreach ($all as $option) {
-            $value = $option['value'] ?? '';
-            if (is_array($value) || (string) $value === '') {
-                continue;
-            }
-            $options[] = ['value' => is_numeric($value) ? (int) $value : (string) $value, 'label' => (string) ($option['label'] ?? '')];
-        }
-        return $options;
     }
 
     /**

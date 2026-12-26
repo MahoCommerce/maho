@@ -24,8 +24,6 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
 {
     public const string MODULE_NAME = 'Mage_Customer';
 
-    public const array WEBSITE_MODES = ['hidden', 'optional', 'required'];
-
     /** The input filters and the value formats that an admin can select. A date attribute uses its own. */
     public const array INPUT_FILTERS = ['striptags', 'escapehtml'];
     public const array VALUE_FORMATS = ['alphanumeric', 'alpha', 'numeric', 'email', 'url'];
@@ -178,11 +176,12 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
         $websiteModes = $this->getData('website_modes');
         if (is_array($websiteModes)) {
             $websites = Mage::app()->getWebsites();
+            $modes = array_keys(self::getWebsiteModeLabels());
             foreach ($websiteModes as $websiteId => $mode) {
                 if (!isset($websites[$websiteId])) {
                     $errors->addError('website_modes', $helper->__('Website %s does not exist.', $websiteId));
-                } elseif ($mode !== '' && !in_array($mode, self::WEBSITE_MODES, true)) {
-                    $errors->addError('website_modes', $helper->__('The mode of a website must be one of: %s', implode(', ', self::WEBSITE_MODES)));
+                } elseif ($mode !== '' && !in_array($mode, $modes, true)) {
+                    $errors->addError('website_modes', $helper->__('The mode of a website must be one of: %s', implode(', ', $modes)));
                 }
             }
         }
@@ -239,6 +238,19 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
             $this->setValidateRules([...$this->getValidateRules(), 'input_validation' => 'date']);
         }
         return parent::_beforeSave();
+    }
+
+    /**
+     * @return array<string, string> the label of each mode of a website, by code
+     */
+    public static function getWebsiteModeLabels(): array
+    {
+        $helper = Mage::helper('customer');
+        return [
+            'hidden' => $helper->__('Hidden'),
+            'optional' => $helper->__('Optional'),
+            'required' => $helper->__('Required'),
+        ];
     }
 
     /**
@@ -361,11 +373,7 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
                 : $helper->__('The attribute is in no set, so no customer group sees it. Add it to a set in Attribute Sets.'),
         ];
 
-        $modes = [
-            'hidden' => $helper->__('Hidden'),
-            'optional' => $helper->__('Optional'),
-            'required' => $helper->__('Required'),
-        ];
+        $modes = self::getWebsiteModeLabels();
         $websiteValues = $this->getResource()->getWebsiteValues((int) $this->getId());
         $websiteModes = [];
         foreach (Mage::app()->getWebsites() as $website) {
@@ -452,7 +460,7 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
     {
         $mode = $data['default_mode'] ?? null;
         unset($data['default_mode']);
-        if (in_array($mode, self::WEBSITE_MODES, true)) {
+        if (in_array($mode, array_keys(self::getWebsiteModeLabels()), true)) {
             $data['is_visible'] = $mode === 'hidden' ? 0 : 1;
             $data['is_required'] = $mode === 'required' ? 1 : 0;
         }
