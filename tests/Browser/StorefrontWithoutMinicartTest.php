@@ -79,7 +79,11 @@ it('opens the mobile menu when a target of the mini-cart is missing', function (
     'the cart link' => ['.skip-cart', false],
 ]);
 
-it('adds a product to the cart from its page when there is no mini-cart', function () {
+/**
+ * A product page without window.minicart, as when the layout removes the mini-cart.
+ */
+function minicartTestProductPage(): object
+{
     $products = Mage::getResourceModel('catalog/product_collection')
         ->addAttributeToFilter('type_id', 'simple')
         ->addAttributeToFilter('status', 1)
@@ -91,10 +95,34 @@ it('adds a product to the cart from its page when there is no mini-cart', functi
 
     $page = visit(MahoServer::baseUrl() . '/catalog/product/view/id/' . (int) $products->getFirstItem()->getId() . '/');
     waitForPageLoad($page, '.btn-cart');
-
-    // The page has no window.minicart when the layout removes the mini-cart
     $page->script('delete window.minicart');
 
-    $page->click('.btn-cart')
+    return $page;
+}
+
+it('adds a product to the cart from its page when there is no mini-cart', function () {
+    minicartTestProductPage()
+        ->click('.btn-cart')
         ->assertSee('was added to your shopping cart');
+});
+
+it('sends the add to cart form one time on a double click', function () {
+    // The script counts the posts and moves the clock, so that the page does not change
+    $sent = minicartTestProductPage()->script(<<<'JS'
+        (() => {
+            let now = Date.now();
+            Date.now = () => now;
+            let sent = 0;
+            productAddToCartForm.form.submit = () => sent++;
+            const button = document.querySelector('.btn-cart');
+            button.click();
+            button.click();
+            const afterDoubleClick = sent;
+            now += 2000;
+            button.click();
+            return [afterDoubleClick, sent];
+        })()
+        JS);
+
+    expect($sent)->toBe([1, 2]);
 });
