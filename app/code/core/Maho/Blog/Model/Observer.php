@@ -74,6 +74,38 @@ class Maho_Blog_Model_Observer
     }
 
     /**
+     * Give the path of the current blog page in another store view to the hreflang links
+     */
+    #[Maho\Config\Observer('page_html_head_hreflang_path', id: 'blog_set_hreflang_path')]
+    public function setHreflangPath(\Maho\Event\Observer $observer): void
+    {
+        $storeId = (int) $observer->getEvent()->getStore()->getId();
+        $helper = Mage::helper('blog');
+        if (Mage::app()->getRequest()->getModuleName() !== 'blog' || !$helper->isEnabled($storeId)) {
+            return;
+        }
+
+        $path = $helper->getBlogUrlPrefix($storeId);
+        if ($post = Mage::registry('current_blog_post')) {
+            // Another post can have the same URL key in the other store view
+            $postId = $post->getPostIdByUrlKey((string) $post->getUrlKey(), $storeId);
+            if (!$postId || !Mage::getModel('blog/post')->load($postId)->isVisibleInStore($storeId)) {
+                return;
+            }
+            $path .= '/' . $post->getUrlKey();
+        } elseif ($category = Mage::registry('current_blog_category')) {
+            $categoryPath = $helper->getCategoryUrlPath($category);
+            if (!$helper->areCategoriesEnabled($storeId)
+                || !Mage::getResourceSingleton('blog/category')->getCategoryIdByFullPath(explode('/', $categoryPath), $storeId)
+            ) {
+                return;
+            }
+            $path .= '/' . $helper->getCategoryUrlPrefix($storeId) . '/' . $categoryPath;
+        }
+        $observer->getEvent()->getTransport()->setData('path', $path);
+    }
+
+    /**
      * Add blog content to sitemap generation
      */
     #[Maho\Config\Observer('sitemap_urlset_generating_before', id: 'blog_add_to_sitemap')]
