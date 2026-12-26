@@ -6036,7 +6036,7 @@ ol#cart-sidebar-reorder p.product-name {
   &.order-level {
     margin: 30px 0;
     width: fit-content;
-    min-width: 380px;
+    min-width: min(380px, 100%);
 
     @media (max-width: 767px) {
       width: 100%;
