@@ -19,6 +19,9 @@ class Mage_Eav_Service_Attribute
 
     private const string OPTION_SOURCE_MODEL = 'eav/entity_attribute_source_table';
 
+    /** The largest value of the unsigned SMALLINT column on MySQL. A stored position must stay valid */
+    private const int OPTION_POSITION_MAX = 65535;
+
     /**
      * Return a new attribute of the entity type $entityTypeCode, with the attribute model and the default settings of
      * the type.
@@ -374,8 +377,9 @@ class Mage_Eav_Service_Attribute
                 }
             }
             $order = $option['order'][$key] ?? null;
-            if ($order !== null && $order !== '' && (!is_scalar($order) || filter_var($order, FILTER_VALIDATE_INT) === false || (int) $order < 0)) {
-                $found['sort_order'] = $helper->__('The position of an option must be an integer of 0 or more.');
+            $range = ['min_range' => 0, 'max_range' => self::OPTION_POSITION_MAX];
+            if ($order !== null && $order !== '' && filter_var($order, FILTER_VALIDATE_INT, ['options' => $range]) === false) {
+                $found['sort_order'] = $helper->__('The position of an option must be an integer from 0 to %d.', self::OPTION_POSITION_MAX);
             }
         }
         foreach ($found as $field => $message) {

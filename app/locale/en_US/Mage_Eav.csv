@@ -189,12 +189,11 @@ Save the Set,Save the Set
 "The input validation must be one of: %s","The input validation must be one of: %s"
 "The name of a group must have 1 to 255 characters.","The name of a group must have 1 to 255 characters."
 "The name of an attribute set must have 1 to 255 characters.","The name of an attribute set must have 1 to 255 characters."
-"The position of an option must be an integer of 0 or more.","The position of an option must be an integer of 0 or more."
+"The position of an option must be an integer from 0 to %d.","The position of an option must be an integer from 0 to %d."
 "The records of this set will move to the default set.","The records of this set will move to the default set."
 "The records of this set will move to the default set. Delete the set?","The records of this set will move to the default set. Delete the set?"
 These attributes leave the set: %s.,These attributes leave the set: %s.
 "The skeleton must be an attribute set of the same entity type.","The skeleton must be an attribute set of the same entity type."
-"The sort order must be 0 or more.","The sort order must be 0 or more."
 "The sort order must be from 0 to %d.","The sort order must be from 0 to %d."
 "The store always requires this field, so it cannot have a condition.","The store always requires this field, so it cannot have a condition."
 "The value of ""%s"" is too large.","The value of ""%s"" is too large."

@@ -197,8 +197,9 @@ class Mage_Eav_Service_Attribute_Set
         $errors = new Mage_Core_Exception_Input();
         $attributeId = $this->findAttributeId($set, $attribute, $errors);
         $groupId = $this->findGroupId($set, $group, $errors);
-        if ($sortOrder < 0) {
-            $errors->addError('sort_order', Mage::helper('eav')->__('The sort order must be 0 or more.'));
+        $maxSortOrder = Mage_Eav_Model_Entity_Attribute::SORT_ORDER_MAX;
+        if ($sortOrder < 0 || $sortOrder > $maxSortOrder) {
+            $errors->addError('sort_order', Mage::helper('eav')->__('The sort order must be from 0 to %d.', $maxSortOrder));
         }
         $errors->throwIfErrors();
 

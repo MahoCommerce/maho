@@ -23,6 +23,9 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     public const array FILTER_OPERATIONS = ['or', 'and', 'not'];
     public const array FILTER_SORTS = ['position', 'name', 'count'];
 
+    /** The largest value of an INTEGER column on every database */
+    public const int POSITION_MAX = 2147483647;
+
     public const string MODULE_NAME                           = 'Mage_Catalog';
     public const string ENTITY                                = 'catalog_eav_attribute';
 
@@ -279,9 +282,9 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
         $position = $this->getData('position');
         if ($position !== null && $position !== '' && $this->isValueChanged('position')
-            && (!is_scalar($position) || filter_var($position, FILTER_VALIDATE_INT) === false || (int) $position < 0)
+            && filter_var($position, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => self::POSITION_MAX]]) === false
         ) {
-            $errors->addError('position', $helper->__('The position must be an integer of 0 or more.'));
+            $errors->addError('position', $helper->__('The position must be an integer from 0 to %d.', self::POSITION_MAX));
         }
 
         if ($this->getEntityTypeId() && $this->getEntityType()->getEntityTypeCode() === Mage_Catalog_Model_Product::ENTITY
