@@ -51,7 +51,11 @@ class Mage_Adminhtml_Block_System_Email_Template_Preview extends Mage_Adminhtml_
             // Sanitize the resolved output (directives are now real URLs/values).
             // Sanitizing before directive resolution would mangle {{...}}
             // directives and leave their content unsanitized.
-            $templateProcessed = $this->maliciousCodeFilter($templateProcessed);
+            // A script element carries no content of the email, only metadata such as the Gmail
+            // Actions JSON-LD markup: it goes whole, or the filter leaves its payload as text.
+            $templateProcessed = $this->maliciousCodeFilter(
+                Mage_Adminhtml_Model_Email_Template_Preview::stripScriptElements($templateProcessed),
+            );
         }
 
         \Maho\Profiler::stop('email_template_proccessing');

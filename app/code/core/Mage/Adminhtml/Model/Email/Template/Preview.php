@@ -52,6 +52,16 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
 
     public const string SAMPLE_TRACK_NUMBER = 'SAMPLE-TRACK-1234';
 
+    /**
+     * A complete script element and its content, as the malicious-code filter of the core reads it.
+     *
+     * The Gmail Actions markup is a script element in the head of the email, and its JSON-LD
+     * payload is metadata of the sent email, not content. A sanitizer that knows only the tags of
+     * the element leaves the JSON text behind in the document, where the browser shows it in
+     * front of the email content.
+     */
+    private const string SCRIPT_ELEMENT_PATTERN = '/<script\b(?:[^<]++|<(?!\/script\b))*+<\/script\b[^>]*+>/i';
+
     #[\Override]
     public function prepare(array $post): array
     {
@@ -287,11 +297,23 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
     }
 
     /**
+     * Remove every complete script element of $html, with its content.
+     */
+    public static function stripScriptElements(string $html): string
+    {
+        return (string) preg_replace(self::SCRIPT_ELEMENT_PATTERN, '', $html);
+    }
+
+    /**
      * Sanitize the body of $html, and add the subject, the markers of the content and the script
      * that keeps the scroll position of the editor and of the preview together.
      */
     protected function toPreviewDocument(string $html, string $subject): string
     {
+        // The script payloads of the email are not content: drop them whole, while they are still
+        // script elements, so no JSON-LD text of the Gmail Actions markup shows in the preview.
+        $html = self::stripScriptElements($html);
+
         if (!preg_match('/^(.*?<body\b[^>]*>)(.*)(<\/body>.*)$/is', $html, $parts)) {
             $parts = ['', '', $html, ''];
         }
