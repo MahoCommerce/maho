@@ -130,3 +130,14 @@ it('gives the product URL without category inside a category when the store does
     expect($product->getProductUrl())
         ->toBe(Mage::getModel('core/url')->setStore($this->storeId)->getDirectUrl($this->productPath));
 });
+
+it('writes neither the category nor the internal flag in the canonical URL of a product without a URL rewrite', function (): void {
+    $productId = (int) $this->product->getId();
+    Mage::getSingleton('core/resource')->getConnection('core_write')
+        ->delete(Mage::getSingleton('core/resource')->getTableName('core/url_rewrite'), ['product_id = ?' => $productId]);
+    Mage::register('current_category', $this->category);
+    $product = Mage::getModel('catalog/product')->setStoreId($this->storeId)->load($productId);
+
+    expect($product->getUrlModel()->getUrl($product, ['_ignore_category' => true]))
+        ->toEndWith("/catalog/product/view/{$productId}/?s=categorypath-product");
+});
