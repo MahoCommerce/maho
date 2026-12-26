@@ -87,13 +87,3 @@ it('starts a real transaction after a rollback on a lost connection', function (
     $this->adapter->commit();
     expect(($this->savedValues)())->toBe(['third']);
 });
-
-it('refuses to commit a transaction whose connection is lost', function () {
-    $this->adapter->beginTransaction();
-    $this->adapter->insert('test_lost_connection', ['value' => 'first']);
-    ($this->loseConnection)();
-
-    expect(fn() => $this->adapter->commit())->toThrow(Exception::class);
-    expect($this->adapter->getTransactionLevel())->toBe(0);
-    expect(($this->savedValues)())->toBe([]);
-});

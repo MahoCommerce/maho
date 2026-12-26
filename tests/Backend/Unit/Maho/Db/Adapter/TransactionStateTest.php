@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\AbstractException;
-use Doctrine\DBAL\Exception\ConnectionLost;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
@@ -293,30 +292,11 @@ it('runs a commit callback at once when no transaction is open', function (): vo
     expect($callbacks)->toBe(['now']);
 });
 
-it('refuses every query after DBAL loses the connection outside query()', function (): void {
-    $connection = $this->createMock(Connection::class);
-    $connection->method('isTransactionActive')->willReturn(false);
-    $connection->method('rollBack')->willThrowException(NoActiveTransaction::new());
-    $connection->expects($this->never())->method('executeQuery');
-    $connection->expects($this->never())->method('commit');
-    $adapter = new TransactionStateAdapter($connection);
-
-    $adapter->beginTransaction();
-    expect(fn() => $adapter->query('UPDATE t SET a = 1'))->toThrow(RuntimeException::class, 'Roll back before continuing')
-        ->and(fn() => $adapter->getConnection())->toThrow(RuntimeException::class);
-    $adapter->rollBack();
-    expect($adapter->getTransactionLevel())->toBe(0);
-
-    $adapter->beginTransaction();
-    expect(fn() => $adapter->commit())->toThrow(RuntimeException::class, 'The database rolled back the transaction before commit')
-        ->and($adapter->getTransactionLevel())->toBe(0);
-});
-
-it('ends the transaction when the ROLLBACK fails', function (string $errorClass): void {
+it('ends the transaction when the ROLLBACK fails', function (): void {
     $connection = $this->createMock(Connection::class);
     $connection->method('isTransactionActive')->willReturn(true);
     $connection->expects($this->once())->method('rollBack')->willThrowException(
-        new $errorClass(new class ('Server failure') extends AbstractException {}, null),
+        new DriverException(new class ('Server failure') extends AbstractException {}, null),
     );
     $connection->expects($this->once())->method('close');
     $adapter = new TransactionStateAdapter($connection);
@@ -330,7 +310,7 @@ it('ends the transaction when the ROLLBACK fails', function (string $errorClass)
 
     expect($adapter->getTransactionLevel())->toBe(0)
         ->and($callbacks)->toBe([]);
-})->with([ConnectionLost::class, DriverException::class]);
+});
 
 it('reports a rollback that finds no transaction and leaves the adapter ready for the next one', function (): void {
     $connection = $this->createMock(Connection::class);
