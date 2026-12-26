@@ -10,8 +10,7 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class)->group('backend', 'paypal');
 
 /**
- * The PayPal webhooks cancel an order through Mage_Sales_Service_Order::cancel(), which reads the order again under
- * the order lock (#1348).
+ * The PayPal webhooks read the order again under the order lock before they cancel it (#1348).
  */
 
 // One item of 100, not invoiced, so the order can be canceled.
