@@ -472,6 +472,20 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     }
 
     /**
+     * Get the SQL expression of the position that an anchor category gives to a product of a subcategory.
+     * The full and the partial reindex both use it, so that they write the same order.
+     */
+    protected function _getSubcategoryProductPositionSql(Maho\Db\Adapter\AdapterInterface $adapter, string $categoryAlias): string
+    {
+        return sprintf(
+            '(%s + 1) * (%s + 1) * 10000 + %s',
+            $adapter->quoteIdentifier("{$categoryAlias}.position"),
+            $adapter->quoteIdentifier("{$categoryAlias}.level"),
+            $adapter->quoteIdentifier('cp.position'),
+        );
+    }
+
+    /**
      * Rebuild index for anchor categories and associated to child categories products
      *
      * @param array<int>|null $categoryIds
@@ -496,7 +510,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
             . $adapter->getCheckSql(
                 'cp.category_id = ce.entity_id',
                 'cp.position',
-                '(cc.position + 1) * (' . $adapter->quoteIdentifier('cc.level') . ' + 1) * 10000 + cp.position',
+                $this->_getSubcategoryProductPositionSql($adapter, 'cc'),
             )
         . ')';
 
@@ -846,11 +860,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                     ->joinInner(
                         ['pv' => $enabledTable],
                         'pv.product_id = cp.product_id',
-                        ['position' => new Maho\Db\Expr(
-                            '(' . $idxAdapter->quoteIdentifier('ce.position') . ' + 1) * '
-                            . '(' . $idxAdapter->quoteIdentifier('ce.level') . ' + 1 * 10000)'
-                            . ' + ' . $idxAdapter->quoteIdentifier('cp.position'),
-                        )],
+                        ['position' => new Maho\Db\Expr($this->_getSubcategoryProductPositionSql($idxAdapter, 'ce'))],
                     );
 
                 $select = $idxAdapter->select()
