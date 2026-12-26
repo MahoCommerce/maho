@@ -327,14 +327,6 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
 
             $visibilityInfo = $this->_getVisibilityAttributeInfo();
             $statusInfo     = $this->_getStatusAttributeInfo();
-            $visibility     = $adapter->getCheckSql('sv.value_id IS NOT NULL', 'sv.value', 'dv.value');
-
-            // A subcategory can lack rows for this store after a partial reindex
-            $inSubcategory = $adapter->select()
-                ->from(['cp' => $this->_categoryProductTable], [new Maho\Db\Expr('1')])
-                ->join(['cc' => $this->_categoryTable], 'cc.entity_id = cp.category_id', [])
-                ->where('cp.product_id = pw.product_id')
-                ->where('cc.path LIKE ?', $rootPath . '/%');
 
             $select = $this->_getReadAdapter()->select()
                 ->from(['pw' => $this->_productWebsiteTable], [])
@@ -344,7 +336,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                         . ' AND i.store_id = ' . $storeId,
                     [],
                 )
-                ->joinLeft(
+                ->join(
                     ['dv' => $visibilityInfo['table']],
                     "dv.entity_id = pw.product_id AND dv.attribute_id = {$visibilityInfo['id']} AND dv.store_id = 0",
                     [],
@@ -355,7 +347,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                         . ' AND sv.store_id = ' . $storeId,
                     [],
                 )
-                ->joinLeft(
+                ->join(
                     ['ds' => $statusInfo['table']],
                     "ds.entity_id = pw.product_id AND ds.attribute_id = {$statusInfo['id']} AND ds.store_id = 0",
                     [],
@@ -368,8 +360,6 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                 )
                 ->where('i.product_id IS NULL')
                 ->where('pw.website_id=?', $websiteId)
-                // The index cannot store a product that has no visibility value at all
-                ->where("{$visibility} IS NOT NULL")
                 ->where(
                     $this->_getWriteAdapter()->getCheckSql('ss.value_id IS NOT NULL', 'ss.value', 'ds.value') . ' = ?',
                     Mage_Catalog_Model_Product_Status::STATUS_ENABLED,
@@ -378,9 +368,9 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                     'category_id'   => new Maho\Db\Expr((string) $rootId),
                     'product_id'    => 'pw.product_id',
                     'position'      => new Maho\Db\Expr('0'),
-                    'is_parent'     => $adapter->getCheckSql("EXISTS ({$inSubcategory})", '0', '1'),
+                    'is_parent'     => new Maho\Db\Expr('1'),
                     'store_id'      => new Maho\Db\Expr((string) $storeId),
-                    'visibility'    => $visibility,
+                    'visibility'    => $adapter->getCheckSql('sv.value_id IS NOT NULL', 'sv.value', 'dv.value'),
                 ]);
 
             $query = $select->insertFromSelect($this->getMainTable());
