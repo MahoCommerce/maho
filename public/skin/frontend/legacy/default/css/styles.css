@@ -5973,7 +5973,7 @@ ol#cart-sidebar-reorder p.product-name {
   border-radius: 6px;
   background: var(--maho-color-background-alt);
 
-  .toggle {
+  .gift-message-toggle {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -6003,7 +6003,7 @@ ol#cart-sidebar-reorder p.product-name {
     }
   }
 
-  &[open] .toggle::after {
+  &[open] .gift-message-toggle::after {
     transform: rotate(180deg);
   }
 

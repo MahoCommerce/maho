@@ -22,7 +22,7 @@
     <?php if ($this->canDisplayGiftmessageOrder()): ?>
         <?php $_giftMessage = $this->helper('giftmessage/message')->getGiftMessageForEntity($_order); ?>
         <details class="gift-message order-level">
-            <summary class="toggle">
+            <summary class="gift-message-toggle flex items-center gap-2 cursor-pointer">
                 <?= $this->getIconSvg('gift') ?>
                 <?= $this->__('Gift Message for This Order') ?>
             </summary>
