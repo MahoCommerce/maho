@@ -884,9 +884,17 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         }
 
         /**
-         * We can't modify existing child items
+         * We can't modify the qty of existing child items
          */
         if ($item->getId() && $product->getParentProductId()) {
+            // The totals use the price of this product, and the order shows the price and the title of this option
+            if ($attributes = $product->getCustomOption('bundle_selection_attributes')) {
+                $item->addOption($attributes)->setProduct($product);
+            }
+            // The order gives the customer the files of the last add
+            if ($links = $product->getCustomOption('downloadable_link_ids')) {
+                $item->addOption($links);
+            }
             return $item;
         }
 
