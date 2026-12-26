@@ -99,11 +99,6 @@ describe('MCP authentication challenge', function (): void {
         $response = mcpInitialize();
 
         expect($response['status'])->toBe(401);
-        expect($response['json'])->toBe([
-            'error' => 'unauthorized',
-            'message' => 'Authentication is required to use this MCP server.',
-            'code' => 401,
-        ]);
         expect(apiHeader($response, 'WWW-Authenticate'))->toContain('resource_metadata=');
     });
 

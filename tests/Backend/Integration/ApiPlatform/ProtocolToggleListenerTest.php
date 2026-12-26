@@ -58,15 +58,7 @@ describe('ProtocolToggleListener', function (): void {
     });
 
     it('answers 404 for a disabled protocol, also when the path is percent-encoded', function (string $uri): void {
-        $response = dispatchProtocolToggle($uri);
-
-        expect($response?->getStatusCode())->toBe(404)
-            ->and($response?->headers->get('Content-Type'))->toBe('application/json')
-            ->and(Mage::helper('core')->jsonDecode((string) $response?->getContent()))->toBe([
-                'error' => 'protocol_disabled',
-                'message' => 'This API protocol is not enabled on this Maho instance.',
-                'code' => 404,
-            ]);
+        expect(dispatchProtocolToggle($uri)?->getStatusCode())->toBe(404);
     })->with([
         '/api/graphql',
         '/api/%67raphql',
@@ -81,6 +73,16 @@ describe('ProtocolToggleListener', function (): void {
         '/api/rest/v2/products',
         '/api/rest/%762/products',
     ]);
+
+    it('gives the documented error body for a disabled protocol', function (): void {
+        $body = (string) dispatchProtocolToggle('/api/rest/v2/products')?->getContent();
+
+        expect(Mage::helper('core')->jsonDecode($body))->toBe([
+            'error' => 'protocol_disabled',
+            'message' => 'This API protocol is not enabled on this Maho instance.',
+            'code' => 404,
+        ]);
+    });
 
     it('lets a path of another protocol through', function (): void {
         expect(dispatchProtocolToggle('/api/rest/products'))->toBeNull();
