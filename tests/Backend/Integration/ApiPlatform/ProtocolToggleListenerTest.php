@@ -58,7 +58,15 @@ describe('ProtocolToggleListener', function (): void {
     });
 
     it('answers 404 for a disabled protocol, also when the path is percent-encoded', function (string $uri): void {
-        expect(dispatchProtocolToggle($uri)?->getStatusCode())->toBe(404);
+        $response = dispatchProtocolToggle($uri);
+
+        expect($response?->getStatusCode())->toBe(404)
+            ->and($response?->headers->get('Content-Type'))->toBe('application/json')
+            ->and(Mage::helper('core')->jsonDecode((string) $response?->getContent()))->toBe([
+                'error' => 'protocol_disabled',
+                'message' => 'This API protocol is not enabled on this Maho instance.',
+                'code' => 404,
+            ]);
     })->with([
         '/api/graphql',
         '/api/%67raphql',

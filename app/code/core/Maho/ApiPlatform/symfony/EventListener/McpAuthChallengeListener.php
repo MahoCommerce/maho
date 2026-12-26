@@ -12,10 +12,10 @@ declare(strict_types=1);
 
 namespace Maho\ApiPlatform\EventListener;
 
+use Maho\ApiPlatform\Http\ErrorResponse;
 use Maho\ApiPlatform\Http\RequestPath;
 use Maho\ApiPlatform\Security\OperationAccessChecker;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -87,11 +87,12 @@ final class McpAuthChallengeListener
         $response->headers->set('WWW-Authenticate', $this->challengeHeader());
     }
 
-    private function challenge(string $message): JsonResponse
+    private function challenge(string $message): ErrorResponse
     {
-        return new JsonResponse(
-            ['error' => 'unauthorized', 'message' => $message],
+        return new ErrorResponse(
             Response::HTTP_UNAUTHORIZED,
+            'unauthorized',
+            $message,
             ['WWW-Authenticate' => $this->challengeHeader()],
         );
     }

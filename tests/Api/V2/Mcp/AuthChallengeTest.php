@@ -99,7 +99,22 @@ describe('MCP authentication challenge', function (): void {
         $response = mcpInitialize();
 
         expect($response['status'])->toBe(401);
+        expect($response['json'])->toBe([
+            'error' => 'unauthorized',
+            'message' => 'Authentication is required to use this MCP server.',
+            'code' => 401,
+        ]);
         expect(apiHeader($response, 'WWW-Authenticate'))->toContain('resource_metadata=');
+    });
+
+    it('points the challenge for a rejected token at the document of the MCP endpoint', function (): void {
+        setMcpAuth(true, false);
+
+        $response = mcpInitialize('not-a-valid-jwt-token');
+
+        expect($response['status'])->toBe(401);
+        expect($response['json']['error'])->toBe('unauthorized');
+        expect(apiHeader($response, 'WWW-Authenticate'))->toContain('/.well-known/oauth-protected-resource/api/mcp');
     });
 
     it('lets an authenticated caller connect while that setting is on', function (): void {
