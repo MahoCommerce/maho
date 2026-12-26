@@ -186,3 +186,61 @@ it('keeps one child item with a qty of 1 when the same configurable product is a
     $qtys = array_map(static fn(Mage_Sales_Model_Quote_Item $item): float => (float) $item->getQty(), $quote->getAllItems());
     expect(array_values($qtys))->toBe([3.0, 1.0]);
 });
+
+it('keeps one child item when a downloadable variant gets a new file before the same add', function (): void {
+    $setup = configurableWithTwoChildren();
+    if ($setup === null) {
+        $this->markTestSkipped('No configurable product with two saleable children');
+    }
+
+    $resource = Mage::getSingleton('core/resource');
+    $connection = $resource->getConnection('core_write');
+    $connection->beginTransaction();
+
+    try {
+        $product = Mage::getModel('catalog/product')->setStoreId(1)->load($setup['product_id']);
+        $childId = (int) $product->getTypeInstance(true)->getProductByAttributes($setup['buy_requests'][0], $product)->getId();
+        $connection->update(
+            $resource->getTableName('catalog/product'),
+            ['type_id' => Mage_Downloadable_Model_Product_Type::TYPE_DOWNLOADABLE],
+            ['entity_id = ?' => $childId],
+        );
+        $addFile = static function (string $name) use ($childId): int {
+            $link = Mage::getModel('downloadable/link')
+                ->setProductId($childId)
+                ->setSortOrder(0)
+                ->setNumberOfDownloads(0)
+                ->setIsShareable(Mage_Downloadable_Model_Link::LINK_SHAREABLE_CONFIG)
+                ->setLinkType(Mage_Downloadable_Helper_Download::LINK_TYPE_URL)
+                ->setLinkUrl("https://example.com/{$name}")
+                ->setTitle($name)
+                ->setStoreId(0)
+                ->setWebsiteId(0)
+                ->setPrice(0.0);
+            $link->save();
+            Mage::getResourceSingleton('downloadable/link')->saveItemTitleAndPrice($link);
+            return (int) $link->getId();
+        };
+
+        $service = Mage::getService('checkout/cart');
+        $cartId = (int) $service->create(null, 1)->getId();
+        $add = static function () use ($service, $cartId, $setup): void {
+            $service->addProduct(
+                $service->getById($cartId),
+                $service->getProductById($setup['product_id'], 1),
+                new \Maho\DataObject(['qty' => 1, 'super_attribute' => $setup['buy_requests'][0]]),
+            );
+        };
+
+        $linkIds = [$addFile('first')];
+        $add();
+        $linkIds[] = $addFile('second');
+        $add();
+
+        $items = array_values($service->getById($cartId)->getAllItems());
+        expect(array_map(static fn(Mage_Sales_Model_Quote_Item $item): float => (float) $item->getQty(), $items))->toBe([2.0, 1.0])
+            ->and($items[1]->getOptionByCode('downloadable_link_ids')->getValue())->toBe(implode(',', $linkIds));
+    } finally {
+        $connection->rollBack();
+    }
+});

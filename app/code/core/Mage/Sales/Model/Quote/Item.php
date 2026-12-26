@@ -302,6 +302,11 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
         $itemOptions = $this->getOptionsByCode();
         $productOptions = $product->getCustomOptions();
 
+        // A child item stays the same item when the merchant adds a file to its downloadable product
+        if ($product->getParentProductId()) {
+            unset($itemOptions['downloadable_link_ids'], $productOptions['downloadable_link_ids']);
+        }
+
         if (!$this->compareOptions($itemOptions, $productOptions)) {
             return false;
         }
