@@ -95,7 +95,7 @@ $_crossedOutPriceLabel = Mage::helper('catalog/product')->getCrossedOutPriceLabe
                 <span class="weee">(
                     <?php foreach ($_weeeTaxAttributes as $_weeeTaxAttribute): ?>
                         <?= $_weeeSeparator ?>
-                        <?= $_weeeTaxAttribute->getName() ?>: <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount(), true, true) ?>
+                        <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount(), true, true) ?>
                         <?php $_weeeSeparator = ' + '; ?>
                     <?php endforeach ?>
                     )</span>
@@ -120,7 +120,7 @@ $_crossedOutPriceLabel = Mage::helper('catalog/product')->getCrossedOutPriceLabe
                     <span class="weee">(
                         <?php foreach ($_weeeTaxAttributes as $_weeeTaxAttribute): ?>
                             <?= $_weeeSeparator ?>
-                            <?= $_weeeTaxAttribute->getName() ?>: <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount() + $_weeeTaxAttribute->getTaxAmount(), true, true) ?>
+                            <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount() + $_weeeTaxAttribute->getTaxAmount(), true, true) ?>
                             <?php $_weeeSeparator = ' + '; ?>
                         <?php endforeach ?>
                         )</span>
@@ -134,7 +134,7 @@ $_crossedOutPriceLabel = Mage::helper('catalog/product')->getCrossedOutPriceLabe
                 </span>
                 <?php foreach ($_weeeTaxAttributes as $_weeeTaxAttribute): ?>
                     <span class="weee">
-                        <?= $_weeeTaxAttribute->getName() ?>
+                        <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>
                         : <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount() + $_weeeTaxAttribute->getTaxAmount(), true, true) ?>
                     </span>
                 <?php endforeach ?>
@@ -174,7 +174,7 @@ $_crossedOutPriceLabel = Mage::helper('catalog/product')->getCrossedOutPriceLabe
                 <span class="weee">(
                     <?php foreach ($_weeeTaxAttributes as $_weeeTaxAttribute): ?>
                         <?= $_weeeSeparator ?>
-                        <?= $_weeeTaxAttribute->getName() ?>: <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount() + $_weeeTaxAttribute->getTaxAmount(), true, true) ?>
+                        <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount() + $_weeeTaxAttribute->getTaxAmount(), true, true) ?>
                         <?php $_weeeSeparator = ' + '; ?>
                     <?php endforeach ?>
                     )</span>
@@ -246,7 +246,7 @@ $_crossedOutPriceLabel = Mage::helper('catalog/product')->getCrossedOutPriceLabe
                 <span class="weee">(
                     <?php foreach ($_weeeTaxAttributes as $_weeeTaxAttribute): ?>
                         <?= $_weeeSeparator ?>
-                        <?= $_weeeTaxAttribute->getName() ?>
+                        <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>
                         : <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount(), true, true) ?>
                         <?php $_weeeSeparator = ' + '; ?>
                     <?php endforeach ?>
@@ -265,7 +265,7 @@ $_crossedOutPriceLabel = Mage::helper('catalog/product')->getCrossedOutPriceLabe
                 <span class="weee">(
                     <?php foreach ($_weeeTaxAttributes as $_weeeTaxAttribute): ?>
                         <?= $_weeeSeparator ?>
-                        <?= $_weeeTaxAttribute->getName() ?>
+                        <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>
                         : <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount() + ($_taxHelper->displayPriceIncludingTax() ? $_weeeTaxAttribute->getTaxAmount() : 0), true, true) ?>
                         <?php $_weeeSeparator = ' + '; ?>
                     <?php endforeach ?>
@@ -292,7 +292,7 @@ $_crossedOutPriceLabel = Mage::helper('catalog/product')->getCrossedOutPriceLabe
             <span class="weee">(
                 <?php foreach ($_weeeTaxAttributes as $_weeeTaxAttribute): ?>
                     <?= $_weeeSeparator ?>
-                    <?= $_weeeTaxAttribute->getName() ?>: <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount() + $_weeeTaxAttribute->getTaxAmount(), true, true) ?>
+                    <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount() + $_weeeTaxAttribute->getTaxAmount(), true, true) ?>
                     <?php $_weeeSeparator = ' + '; ?>
                 <?php endforeach ?>
                 )</span>
@@ -322,7 +322,7 @@ $_crossedOutPriceLabel = Mage::helper('catalog/product')->getCrossedOutPriceLabe
                 </span>
                 <?php foreach ($_weeeTaxAttributes as $_weeeTaxAttribute): ?>
                     <span class="weee">
-                        <?= $_weeeTaxAttribute->getName() ?>
+                        <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>
                         : <?= $_coreHelper->currency($_weeeTaxAttribute->getAmount(), true, true) ?>
                     </span>
                 <?php endforeach ?>

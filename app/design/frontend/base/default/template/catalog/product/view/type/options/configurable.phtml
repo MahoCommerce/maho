@@ -1,7 +1,7 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2021-2025 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2021-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package base_default
@@ -18,7 +18,7 @@ $jsonConfig = $this->getJsonConfig();
     <?php if ($html = $this->renderAttributeBlock($attribute)): ?>
         <?= $html ?>
     <?php else: ?>
-        <dt><label class="required" for="attribute<?= $attribute->getAttributeId() ?>"><?= $attribute->getLabel() ?></label></dt>
+        <dt><label class="required" for="attribute<?= $attribute->getAttributeId() ?>"><?= $this->escapeHtml($attribute->getLabel()) ?></label></dt>
         <dd>
             <div class="input-box">
                 <select name="super_attribute[<?= $attribute->getAttributeId() ?>]" id="attribute<?= $attribute->getAttributeId() ?>" class="required-entry super-attribute-select">

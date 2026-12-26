@@ -1,7 +1,7 @@
 <?php
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2021-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2021-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
  * @package base_default
@@ -28,7 +28,7 @@ $_swatchArray = $_config->attributes->$_id;
 ?>
 <dt class="swatch-attr">
     <label id="<?= $_attrCode ?>_label" class="required">
-        <?= $_attribute->getLabel() ?>:
+        <?= $this->escapeHtml($_attribute->getLabel()) ?>:
         <span id="select_label_<?= $_attrCode ?>" class="select-label"></span>
     </label>
 </dt>

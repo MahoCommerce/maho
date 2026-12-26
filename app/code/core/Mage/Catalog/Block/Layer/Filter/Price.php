@@ -69,6 +69,15 @@ class Mage_Catalog_Block_Layer_Filter_Price extends Mage_Catalog_Block_Layer_Fil
     }
 
     /**
+     * The model already builds this label as HTML, from formatted prices.
+     */
+    #[\Override]
+    public function getItemLabelHtml(Mage_Catalog_Model_Layer_Filter_Item $item): string
+    {
+        return (string) $item->getLabel();
+    }
+
+    /**
      * Prepare filter process
      */
     #[\Override]

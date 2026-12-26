@@ -96,7 +96,7 @@ if ($_product->getPriceType() == 1) {
                                 <?php endif ?>
 
                                 <?= $_weeeSeparator ?>
-                                <?= $_weeeTaxAttribute->getName() ?>: <?= $_coreHelper->currency($amount, true, true) ?>
+                                <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= $_coreHelper->currency($amount, true, true) ?>
                                 <?php $_weeeSeparator = ' + '; ?>
                             <?php endforeach ?>
                         </small>)</span>
@@ -122,7 +122,7 @@ if ($_product->getPriceType() == 1) {
                             <?php endif ?>
 
                             <?= $_weeeSeparator ?>
-                            <?= $_weeeTaxAttribute->getName() ?>: <?= $_coreHelper->currency($amount, true, true) ?>
+                            <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= $_coreHelper->currency($amount, true, true) ?>
                             <?php $_weeeSeparator = ' + '; ?>
                         <?php endforeach ?>
                     </small>)</span>
@@ -152,7 +152,7 @@ if ($_product->getPriceType() == 1) {
                                 <?php endif ?>
 
                                 <?= $_weeeSeparator ?>
-                                <?= $_weeeTaxAttribute->getName() ?>: <?= $_coreHelper->currency($amount, true, true) ?>
+                                <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= $_coreHelper->currency($amount, true, true) ?>
                                 <?php $_weeeSeparator = ' + '; ?>
                             <?php endforeach ?>
                         </small>)</span>
@@ -178,7 +178,7 @@ if ($_product->getPriceType() == 1) {
                                 <?php endif ?>
 
                                 <?= $_weeeSeparator ?>
-                                <?= $_weeeTaxAttribute->getName() ?>: <?= $_coreHelper->currency($amount, true, true) ?>
+                                <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= $_coreHelper->currency($amount, true, true) ?>
                                 <?php $_weeeSeparator = ' + '; ?>
                             <?php endforeach ?>
                         </small>)</span>
@@ -205,7 +205,7 @@ if ($_product->getPriceType() == 1) {
                                 <?php endif ?>
 
                                 <?= $_weeeSeparator ?>
-                                <?= $_weeeTaxAttribute->getName() ?>: <?= $_coreHelper->currency($amount, true, true) ?>
+                                <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= $_coreHelper->currency($amount, true, true) ?>
                                 <?php $_weeeSeparator = ' + '; ?>
                             <?php endforeach ?>
                         </small>)</span>
@@ -227,7 +227,7 @@ if ($_product->getPriceType() == 1) {
                                 <?php endif ?>
 
                                 <?= $_weeeSeparator ?>
-                                <?= $_weeeTaxAttribute->getName() ?>: <?= $_coreHelper->currency($amount, true, true) ?>
+                                <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= $_coreHelper->currency($amount, true, true) ?>
                                 <?php $_weeeSeparator = ' + '; ?>
                             <?php endforeach ?>
                         </small>)</span>
