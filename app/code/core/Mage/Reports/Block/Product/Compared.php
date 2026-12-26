@@ -42,6 +42,7 @@ class Mage_Reports_Block_Product_Compared extends Mage_Reports_Block_Product_Abs
         if (!Mage::helper('reports')->isProductCompareEnabled()) {
             return '';
         }
+        $this->_preventCaching();
         if (!$this->getCount()) {
             return '';
         }

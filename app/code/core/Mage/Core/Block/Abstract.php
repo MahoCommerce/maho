@@ -32,6 +32,11 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     public const string CACHE_TAGS_DATA_KEY = 'cache_tags';
 
     /**
+     * How many times a block called _preventCaching() in this request
+     */
+    private static int $preventCachingCount = 0;
+
+    /**
      * Block name in layout
      */
     protected string $_nameInLayout = '';
@@ -741,9 +746,12 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
             }
             $html = $this->_loadCache();
             if ($html === false) {
+                $preventCachingCount = self::$preventCachingCount;
                 $this->_beforeToHtml();
                 $html = $this->_toHtml();
-                $this->_saveCache($html);
+                if ($preventCachingCount === self::$preventCachingCount) {
+                    $this->_saveCache($html);
+                }
             }
             $html = $this->_afterToHtml($html);
 
@@ -1228,6 +1236,17 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
             $session->getFormKey(),
             $cacheData,
         );
+    }
+
+    /**
+     * Do not save this block, or a block that contains it, to the cache.
+     *
+     * Call it from _toHtml() on every render, also when the output is empty, if the output
+     * belongs to one visitor.
+     */
+    protected function _preventCaching(): void
+    {
+        self::$preventCachingCount++;
     }
 
     /**

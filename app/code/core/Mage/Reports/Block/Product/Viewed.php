@@ -55,6 +55,7 @@ class Mage_Reports_Block_Product_Viewed extends Mage_Reports_Block_Product_Abstr
         if (!Mage::helper('reports')->isRecentlyViewedEnabled()) {
             return '';
         }
+        $this->_preventCaching();
         if (!$this->getCount()) {
             return '';
         }

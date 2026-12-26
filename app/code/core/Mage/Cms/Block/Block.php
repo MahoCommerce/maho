@@ -66,6 +66,8 @@ class Mage_Cms_Block_Block extends Mage_Core_Block_Abstract
                 'CMS_BLOCK',
                 $blockId,
                 Mage::app()->getStore()->getCode(),
+                Mage::helper('customer')->getCurrentGroupId(),
+                Mage::app()->getStore()->getCurrentCurrencyCode(),
             ];
         } else {
             $result = parent::getCacheKeyInfo();

@@ -80,6 +80,8 @@ class Mage_Cms_Block_Widget_Block extends Mage_Core_Block_Template implements Ma
         $blockId = $this->getBlockId();
         if ($blockId) {
             $result[] = $blockId;
+            $result[] = Mage::helper('customer')->getCurrentGroupId();
+            $result[] = Mage::app()->getStore()->getCurrentCurrencyCode();
         }
         return $result;
     }
