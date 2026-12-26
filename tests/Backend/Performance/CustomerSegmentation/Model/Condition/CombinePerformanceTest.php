@@ -15,7 +15,6 @@ describe('Combine Condition Performance Tests', function () {
     });
 
     test('builds the SQL of 10 nested combines with 5 conditions each in less than 0.1 seconds', function () {
-        // A new combine has no prefix, and addCondition() drops a child of a combine without a prefix
         $rootCombine = Mage::getModel('customersegmentation/segment_condition_combine');
         $rootCombine->setPrefix('conditions')->setAggregator('all')->setValue(1);
 

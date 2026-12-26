@@ -325,6 +325,25 @@ class Mage_Sales_Service_Order
     }
 
     /**
+     * Return true when the grand total of $quote is the one that the page showed, or when the page showed none.
+     */
+    public function isTotalUnchanged(\Mage_Sales_Model_Quote $quote): bool
+    {
+        $shownTotal = $quote->getShownTotal();
+        $store = $quote->getStore();
+
+        return $shownTotal === null || $store->roundPrice($quote->getGrandTotal()) === $store->roundPrice($shownTotal);
+    }
+
+    public function getTotalChangedMessage(\Mage_Sales_Model_Quote $quote): string
+    {
+        return Mage::helper('checkout')->__(
+            'The total of your order is now %s. Check it and place the order again.',
+            $quote->getStore()->formatPrice($quote->getGrandTotal(), false),
+        );
+    }
+
+    /**
      * Place the order of $quote in the store scope of the caller. A caller whose scope is not the store of $quote
      * and is not the admin scope calls this method through Mage_Checkout_Service_Cart::inQuoteStoreScope(). The
      * admin scope places a backend order, so that a payment method applies MOTO handling (issue #1337). The checks
@@ -341,7 +360,8 @@ class Mage_Sales_Service_Order
      *                                    method does not redirect to a third party and the order allows the email
      * @param (callable(Order): void)|null $afterSave the step of the caller between the save and the email, such as
      *                                                 an event of its own, whose observer can stop the email
-     * @throws Mage_Core_Exception_Conflict another placement of $quote is in progress, or $quote has an order
+     * @throws Mage_Core_Exception_Conflict another placement of $quote is in progress, $quote has an order, or its
+     *                                      total is not the one that the page showed
      * @throws Mage_Core_Exception_Input see validateQuote()
      * @throws Mage_Core_Exception
      */
@@ -552,14 +572,18 @@ class Mage_Sales_Service_Order
             Mage::dispatchEvent('sales_quote_submit_validate', ['quote' => $quote]);
             // The conversion copies the currency of the quote, and the totals were just converted at the live rate
             $quote->collectTotals()->refreshCurrencyStamp();
-
-            return $this->saveOrder($quote, $orderData, $convertor);
+            if ($this->isTotalUnchanged($quote)) {
+                return $this->saveOrder($quote, $orderData, $convertor);
+            }
         } catch (Throwable $e) {
             if ($actor === Actor::Customer && !$e instanceof Mage_Payment_Model_Info_Exception) {
                 $this->sendPaymentFailedEmail($quote, $e->getMessage());
             }
             throw $e;
         }
+
+        // No payment failed, so the store gets no email about it
+        throw new Mage_Core_Exception_Conflict($this->getTotalChangedMessage($quote));
     }
 
     /**

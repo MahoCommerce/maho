@@ -60,6 +60,9 @@ class OneStepCheckout {
         // Queue for serializing checkout requests to prevent race conditions
         this.requestQueue = Promise.resolve();
 
+        // True from a save of an address until the page loads the payment methods again
+        this.paymentMethodsOutdated = false;
+
         this.init();
     }
 
@@ -186,14 +189,24 @@ class OneStepCheckout {
 
     debounce(func, wait) {
         let timeout;
-        return function executedFunction(...args) {
-            const later = () => {
-                clearTimeout(timeout);
-                func(...args);
-            };
+        const executedFunction = (...args) => {
+            // The order saves the addresses itself, and an auto-save can reach the server after the order. The lock
+            // of the forms moves the focus out of a field, which sends a change event.
+            if (this.loadWaiting) return;
+
             clearTimeout(timeout);
-            timeout = setTimeout(later, wait);
+            timeout = setTimeout(() => {
+                timeout = null;
+                this.paymentMethodsOutdated = true;
+                func(...args);
+            }, wait);
         };
+        executedFunction.cancel = () => {
+            if (timeout) this.paymentMethodsOutdated = true;
+            clearTimeout(timeout);
+            timeout = null;
+        };
+        return executedFunction;
     }
 
     /**
@@ -210,10 +223,12 @@ class OneStepCheckout {
         }
 
         const country = document.getElementById(`${prefix}:country_id`)?.value;
-        const postcode = document.getElementById(`${prefix}:postcode`)?.value;
+        const postcode = document.getElementById(`${prefix}:postcode`);
         const city = document.getElementById(`${prefix}:city`)?.value;
 
-        if (!country || !postcode || !city) {
+        // ZipUpdater removes `required-entry` for a country with an optional postcode
+        const postcodeMissing = !postcode?.value && postcode?.classList.contains('required-entry');
+        if (!country || !city || postcodeMissing) {
             return false;
         }
 
@@ -237,14 +252,87 @@ class OneStepCheckout {
      * Queue a request to serialize checkout operations.
      * Prevents race conditions and ensures requests complete in order.
      * @param {Function} requestFn - Async function that performs the request
-     * @returns {Promise}
+     * @returns {Promise} Rejects when requestFn fails. The queue itself continues.
      */
     queueRequest(requestFn) {
         // Chain this request after any pending ones
-        this.requestQueue = this.requestQueue
-            .then(() => requestFn())
-            .catch(() => {}); // Ignore errors to keep queue alive
-        return this.requestQueue;
+        const request = this.requestQueue.then(() => requestFn());
+        this.requestQueue = request.catch(() => {}); // Ignore errors to keep queue alive
+        return request;
+    }
+
+    validateForms(withAddresses = true) {
+        const forms = [this.shippingMethodForm];
+        if (withAddresses) {
+            forms.push(this.billingForm);
+        }
+        if (withAddresses && document.getElementById('billing:use_for_shipping_no')?.checked) {
+            forms.push(this.shippingForm);
+        }
+        // Validate each form, so that each one shows its errors
+        return forms.filter((form) => form && !new Validation(form).validate()).length === 0;
+    }
+
+    /**
+     * Save the addresses and the shipping method form, with its gift message, after the requests that are already in
+     * the queue.
+     * An auto-save can be pending, can fail, or can miss a change, so the order does not depend on it.
+     * @param {boolean} withAddresses - False when the order takes the address from PayPal
+     * @returns {Promise} Rejects with the message for the customer when the order must stop.
+     */
+    saveForms(withAddresses = true) {
+        if (withAddresses) {
+            this.debouncedSaveBilling.cancel();
+            this.debouncedSaveShipping.cancel();
+        }
+
+        const messages = this.config.messages;
+        const saves = [];
+        if (withAddresses && this.billingForm) {
+            // estimateBilling copies only the address. This save gives the quote the customer fields
+            // (email, date of birth, custom fields) and checks them.
+            saves.push([this.urls.saveBilling, new FormData(this.billingForm), messages.saveBillingError]);
+        }
+        if (withAddresses && this.shippingForm && document.getElementById('billing:use_for_shipping_no')?.checked) {
+            saves.push([this.urls.saveShipping, new FormData(this.shippingForm), messages.saveShippingError]);
+        }
+        const shippingMethod = document.querySelector('input[name="shipping_method"]:checked')?.value;
+        const shippingMethodData = shippingMethod && new FormData(this.shippingMethodForm);
+
+        return this.queueRequest(async () => {
+            const save = async (url, body, errorMessage) => {
+                let result;
+                try {
+                    result = await mahoFetch(url, { method: 'POST', body, loaderArea: false, rejectOnError: false });
+                } catch {
+                    throw new Error(errorMessage);
+                }
+                if (result.error) {
+                    throw new Error([result.message || errorMessage].flat().join('\n'));
+                }
+                return result;
+            };
+
+            let shippingMethodsHtml = null;
+            for (const [url, body, errorMessage] of saves) {
+                const result = await save(url, body, errorMessage);
+                if (result.update_section?.name === 'shipping-method') {
+                    shippingMethodsHtml = result.update_section.html;
+                }
+            }
+
+            if (shippingMethodsHtml !== null) {
+                this.updateShippingMethods(shippingMethodsHtml, false);
+                // The server drops the shipping method when the saved address has no rate for it
+                if (document.querySelector('input[name="shipping_method"]:checked')?.value !== shippingMethod) {
+                    this.autoSelectSingleShippingMethod();
+                    throw new Error(messages.selectShippingMethodError);
+                }
+            }
+            if (shippingMethod) {
+                await save(this.urls.saveShippingMethod, shippingMethodData, messages.genericError);
+            }
+        });
     }
 
     saveBilling() {
@@ -272,12 +360,11 @@ class OneStepCheckout {
 
         const formData = new FormData(this.billingForm);
 
-        // Show loading immediately for better UX
-        if (!this.isVirtual) {
-            this.setLoading('onestep-shipping-method', true);
-        }
+        // Show loading immediately on the section that the save updates
+        this.setLoading(this.isVirtual ? 'onestep-review' : 'onestep-shipping-method', true);
 
         this.queueRequest(async () => {
+            let outdated = true;
             try {
                 const result = await mahoFetch(this.urls.estimateBilling, {
                     method: 'POST',
@@ -285,17 +372,26 @@ class OneStepCheckout {
                     loaderArea: false
                 });
 
-                if (!this.isVirtual && result.success && result.update_section) {
+                if (result.update_section?.name === 'shipping-method') {
                     this.updateShippingMethods(result.update_section.html);
+                } else if (result.update_section?.name === 'payment-method' && !this.loadWaiting) {
+                    this.updateChangedPaymentMethods(result.update_section.html);
+                    outdated = false;
                 }
             } catch (error) {
                 // Silently handle errors during auto-save
             } finally {
+                this.paymentMethodsOutdated = outdated;
                 if (!this.isVirtual) {
                     this.setLoading('onestep-shipping-method', false);
                 }
             }
         });
+
+        // Without a shipping method, no other save loads the new total
+        if (this.isVirtual) {
+            this.loadReview();
+        }
     }
 
     saveShipping() {
@@ -356,6 +452,7 @@ class OneStepCheckout {
             } catch (error) {
                 // Silently handle errors during auto-save
             } finally {
+                this.paymentMethodsOutdated = true;
                 this.setLoading('onestep-shipping-method', false);
             }
         });
@@ -381,6 +478,7 @@ class OneStepCheckout {
         if (!shippingMethodForm) return;
 
         const formData = new FormData(shippingMethodForm);
+        this.paymentMethodsOutdated = false;
 
         // Show loading on both sections that will be updated
         this.setLoading('onestep-payment', true);
@@ -399,6 +497,7 @@ class OneStepCheckout {
                 }
             } catch (error) {
                 // Silently handle errors
+                this.paymentMethodsOutdated = true;
             } finally {
                 this.setLoading('onestep-payment', false);
             }
@@ -451,7 +550,7 @@ class OneStepCheckout {
         this.loadReview();
     }
 
-    updateShippingMethods(html) {
+    updateShippingMethods(html, autoSave = true) {
         const container = document.getElementById('checkout-shipping-method-load');
         const placeholder = document.getElementById('shipping-method-placeholder');
 
@@ -462,7 +561,9 @@ class OneStepCheckout {
                 placeholder.style.display = 'none';
             }
             // If only one shipping method, trigger save to load payment methods
-            this.autoSelectSingleShippingMethod();
+            if (autoSave) {
+                this.autoSelectSingleShippingMethod();
+            }
         }
     }
 
@@ -472,7 +573,7 @@ class OneStepCheckout {
     autoSelectSingleShippingMethod() {
         const selected = document.querySelector('input[name="shipping_method"]:checked');
         if (selected) {
-            setTimeout(() => this.saveShippingMethod(), 50);
+            setTimeout(() => this.loadWaiting || this.saveShippingMethod(), 50);
         }
     }
 
@@ -500,13 +601,23 @@ class OneStepCheckout {
     }
 
     /**
+     * Show the payment methods of html only when they are not the ones of the page, so that typed card data stays
+     */
+    updateChangedPaymentMethods(html) {
+        const codes = (root) => [...root.querySelectorAll('input[name="payment[method]"]')].map((input) => input.value).join();
+        if (codes(new DOMParser().parseFromString(html, 'text/html')) !== codes(document)) {
+            this.updatePaymentMethods(html);
+        }
+    }
+
+    /**
      * Auto-select payment method if only one is available and trigger save
      */
     autoSelectSinglePaymentMethod() {
         const paymentMethods = document.querySelectorAll('input[name="payment[method]"]');
         if (paymentMethods.length === 1 && paymentMethods[0].checked) {
             // payment.init() already showed the form, just trigger save to update review
-            setTimeout(() => this.savePayment(), 50);
+            setTimeout(() => this.loadWaiting || this.savePayment(), 50);
         }
     }
 
@@ -517,11 +628,8 @@ class OneStepCheckout {
         // Save billing to recalculate totals
         this.saveBilling();
 
-        if (this.isVirtual) {
-            // Virtual products: just refresh review
-            this.loadReview();
-            return;
-        }
+        // saveBilling already refreshes the review of a virtual cart
+        if (this.isVirtual) return;
 
         // Then refresh payment and review (saveShippingMethod includes loadReview)
         const selectedShipping = document.querySelector('input[name="shipping_method"]:checked');
@@ -583,31 +691,17 @@ class OneStepCheckout {
         if (review._onestepWrapped) return;
         review._onestepWrapped = true;
 
+        const wrappedReview = review;
         const originalSave = review.save.bind(review);
         const self = this;
 
         review.save = function() {
+            if (self.loadWaiting) return;
+
             // Clear previous error messages
             self.clearErrors();
 
-            let isValid = true;
-
-            // Validate billing form
-            if (self.billingForm) {
-                const billingValidator = new Validation(self.billingForm);
-                if (!billingValidator.validate()) {
-                    isValid = false;
-                }
-            }
-
-            // Validate shipping form if visible and using different address
-            const useForShippingNo = document.getElementById('billing:use_for_shipping_no');
-            if (useForShippingNo && useForShippingNo.checked && self.shippingForm) {
-                const shippingValidator = new Validation(self.shippingForm);
-                if (!shippingValidator.validate()) {
-                    isValid = false;
-                }
-            }
+            let isValid = self.validateForms();
 
             // Validate shipping method is selected (for non-virtual orders)
             if (!self.isVirtual) {
@@ -650,28 +744,27 @@ class OneStepCheckout {
                 return false;
             }
 
-            // Save the billing step before the order. estimateBilling copies only the address, so this
-            // save gives the quote the customer fields (email, date of birth, custom fields) and checks them.
-            if (self.billingForm) {
-                const formData = new FormData(self.billingForm);
-                mahoFetch(self.urls.saveBilling, {
-                    method: 'POST',
-                    body: formData,
-                    loaderArea: false
-                }).then((result) => {
-                    if (result.error) {
-                        alert(result.message || self.config.messages.saveBillingError);
-                        return;
-                    }
-                    originalSave();
-                }).catch((error) => {
-                    alert(error?.message || self.config.messages.saveBillingError);
-                });
-                return;
-            }
-
-            // Call original save
-            return originalSave();
+            const shownTotal = document.getElementById('checkout-review-total')?.value;
+            self.setLoadWaiting('review');
+            self.saveForms().then(async () => {
+                // A review that loaded during the saves can hold a total that the customer did not see
+                const totalField = document.getElementById('checkout-review-total');
+                if (totalField && shownTotal !== undefined) {
+                    totalField.value = shownTotal;
+                }
+                // The original save() returns at once while loadWaiting is set, and sets it itself
+                self.setLoadWaiting(false);
+                await originalSave();
+                // A refused order can replace the review section, which creates a new review object
+                self.wrapReviewSave();
+                // The click stopped the auto-save that loads the payment methods of the new address
+                if (self.paymentMethodsOutdated && !self.loadWaiting && !wrappedReview.isSuccess) {
+                    self.isVirtual ? self.saveBilling() : self.saveShippingMethod();
+                }
+            }, (error) => {
+                self.setLoadWaiting(false);
+                alert(error.message);
+            });
         };
     }
 
@@ -861,6 +954,11 @@ class OneStepCheckout {
         }
 
         this.loadWaiting = step;
+
+        // The order uses the addresses and the shipping method of the click, so an edit after it must not be possible
+        for (const form of [this.billingForm, this.shippingForm, this.shippingMethodForm]) {
+            form?.toggleAttribute('inert', Boolean(step));
+        }
     }
 
     /**

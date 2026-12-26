@@ -68,7 +68,7 @@ export const blockRegistry = (setup) => {
             title: 'Dynamic',
             items: [
                 { title: 'Insert Widget', icon: 'widget', command: 'insertMahoWidget', enabled: Boolean(config.add_widgets) },
-                { title: 'Insert Variable', icon: 'variable', command: 'insertMahoVariable', enabled: Boolean(config.add_variables) },
+                { title: 'Insert Variable', icon: 'variable', command: 'insertMahoVariable', enabled: Boolean(config.add_variables || config.variable_groups_fields?.length) },
             ],
         },
         {

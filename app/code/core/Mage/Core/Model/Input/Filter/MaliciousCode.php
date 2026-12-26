@@ -132,7 +132,9 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * @var list<string>
      */
     protected array $_expressions = [
-        //comments, must be first
+        //a script with its content, must be first: another expression can remove its closing tag
+        '/<script\b(?:[^<]++|<(?!\/script\b))*+<\/script\b[^>]*+>/i',
+        //comments, must be before the other tags
         '/(\/\*.*\*\/)/Us',
         //tabs
         '/(\t)/',
@@ -150,8 +152,6 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
         '/<\?\s*?(php|=).*>/Uis',
         //base64 usage
         '/src\s*=[^<]*base64[^<]*(?=\>)/Uis',
-        //data attribute
-        '/(data(\\\\x3a|:|%3A)(.+?(?=")|.+?(?=\')))/is',
     ];
 
     /**

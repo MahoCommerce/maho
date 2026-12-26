@@ -99,6 +99,14 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
     }
 
     /**
+     * Label of a filter item, as HTML
+     */
+    public function getItemLabelHtml(Mage_Catalog_Model_Layer_Filter_Item $item): string
+    {
+        return (string) $this->escapeHtml($item->getLabel());
+    }
+
+    /**
      * Retrieve filter items count
      */
     public function getItemsCount(): int

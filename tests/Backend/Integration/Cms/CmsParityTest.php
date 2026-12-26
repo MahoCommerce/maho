@@ -448,4 +448,13 @@ describe('media upload', function (): void {
             ->and($api['status'])->toBe(422)
             ->and($api['errors'])->toBe([$admin['message']]);
     });
+
+    it('saves an image when the image quality is 101', function (): void {
+        Mage::app()->getStore()->setConfig('system/media_storage_configuration/image_quality', '101');
+        $bytes = (string) Maho::getImageManager()->createImage(4, 4)->encodeUsingFileExtension('png');
+
+        $result = Mage::getService('cms/media')->saveImage($this->root, $bytes, 'cms-parity-api');
+
+        expect($result['file'])->toBe('cms-parity-api' . cmsParityImageExtension());
+    });
 });

@@ -211,6 +211,8 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
             ? $validUntil
             : $helper->getFallbackPriceValidUntil($product->getStoreId());
 
+        $hidesPrice = Mage::helper('catalog')->canApplyMsrp($product);
+
         $variants = [];
         foreach ($this->_getVariantProducts($product, $attributeCodes) as $child) {
             // Checkout charges the parent's price plus the selected options' price deltas; the
@@ -222,6 +224,9 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
 
             $variant = $this->_getVariantData($child, $product, $attributeCodes, $sharedOffer, $price, $currency, $priceValidUntil);
             if ($variant !== []) {
+                if ($hidesPrice) {
+                    unset($variant['offers']);
+                }
                 $variants[] = $variant;
                 if (count($variants) >= self::VARIANTS_LIMIT) {
                     break;
@@ -404,12 +409,17 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
     }
 
     /**
-     * Build the offers node, choosing Offer vs AggregateOffer by product type.
+     * Build the offers node, choosing Offer vs AggregateOffer by product type. Empty when the
+     * Minimum Advertised Price hides the price, because Google rejects an offer without a price.
      *
      * @return array<string, mixed>
      */
     protected function _getOffers(Mage_Catalog_Model_Product $product): array
     {
+        if (Mage::helper('catalog')->canApplyMsrp($product)) {
+            return [];
+        }
+
         $helper = Mage::helper('structureddata');
         $currency = $helper->getCurrencyCode($product->getStoreId());
 
@@ -504,7 +514,15 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
         if ($typeInstance instanceof Mage_Catalog_Model_Product_Type_Configurable) {
             $children = $typeInstance->getUsedProducts(null, $product);
         } elseif ($typeInstance instanceof Mage_Catalog_Model_Product_Type_Grouped) {
-            $children = $typeInstance->getAssociatedProducts($product);
+            // MAP never applies to the grouped product itself, only to each associated product.
+            $associatedProducts = $typeInstance->getAssociatedProducts($product);
+            $children = array_filter(
+                $associatedProducts,
+                static fn(Mage_Catalog_Model_Product $child): bool => !Mage::helper('catalog')->canApplyMsrp($child),
+            );
+            if ($associatedProducts !== [] && $children === []) {
+                return [];
+            }
         }
 
         if ($children) {

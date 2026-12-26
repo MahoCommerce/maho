@@ -35,6 +35,7 @@ nav:
 - Frontend & theming:
   - Theme development: theme-development.md
   - Theme commands: theme-commands.md
+  - Crossed-out price: crossed-out-price.md
   - Admin theme: admin-theme.md
   - Template directives: template-directives.md
   - Email builder: email-builder.md

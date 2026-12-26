@@ -141,6 +141,8 @@ it('prepareQuoteForPaypalOrder refuses a quote when the buyer did not accept the
         expect(fn() => $helper->prepareQuoteForPaypalOrder($quote, $paypalResult, 'paypal_standard_checkout', []))
             ->toThrow(Mage_Core_Exception_Input::class);
 
+        $paypalResult['purchase_units'][0]['invoice_id'] = $quote->reserveOrderId()->getReservedOrderId();
+        $paypalResult['purchase_units'][0]['amount'] = ['currency_code' => $quote->getBaseCurrencyCode(), 'value' => (string) $quote->getBaseGrandTotal()];
         $helper->prepareQuoteForPaypalOrder($quote, $paypalResult, 'paypal_standard_checkout', [(int) $agreement->getId()]);
         expect($quote->getShippingAddress()->getShippingMethod())->not->toBeEmpty();
     } finally {

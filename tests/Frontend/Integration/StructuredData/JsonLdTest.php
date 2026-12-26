@@ -826,6 +826,54 @@ describe('offer completeness', function () {
     });
 });
 
+describe('minimum advertised price', function () {
+    beforeEach(function () {
+        Mage::app()->getStore()->setConfig(Mage_Catalog_Helper_Data::XML_PATH_MSRP_ENABLED, '1');
+    });
+
+    test('a product with a hidden price publishes no offer', function (string $typeId) {
+        $product = sdLoadProduct($typeId);
+        if (!$product) {
+            $this->markTestSkipped("No {$typeId} product in catalog.");
+        }
+        $graph = sdRenderProductJsonLd($product);
+        expect(json_encode($graph))->toContain('"offers"');
+
+        $product->setMsrpEnabled(1);
+
+        $hidden = sdRenderProductJsonLd($product);
+        expect(json_encode($hidden))->not->toContain('"offers"');
+        expect($hidden['@type'])->toBe($graph['@type']);
+        expect(count($hidden['hasVariant'] ?? []))->toBe(count($graph['hasVariant'] ?? []));
+    })->with(['simple', 'configurable']);
+
+    test('a grouped product offers only the prices that are not hidden', function () {
+        $product = sdLoadProduct('grouped');
+        if (!$product) {
+            $this->markTestSkipped('No grouped product in catalog.');
+        }
+        /** @var Mage_Catalog_Model_Product_Type_Grouped $type */
+        $type = $product->getTypeInstance(true);
+        $children = array_values($type->getAssociatedProducts($product));
+        if (count($children) < 2) {
+            $this->markTestSkipped('The grouped product has fewer than two associated products.');
+        }
+
+        foreach ($children as $index => $child) {
+            $child->setMsrpEnabled($index === 0 ? 0 : 1);
+        }
+        $visiblePrice = $this->helper->formatPrice(
+            $this->helper->getDisplayPrice($children[0], (float) $children[0]->getFinalPrice()),
+        );
+        $offers = sdRenderProductJsonLd($product)['offers'];
+        expect($offers['@type'])->toBe('Offer');
+        expect($offers['price'])->toBe($visiblePrice);
+
+        $children[0]->setMsrpEnabled(1);
+        expect(sdRenderProductJsonLd($product))->not->toHaveKey('offers');
+    });
+});
+
 describe('return policy', function () {
     test('auto mode emits nothing when the withdrawal channel is off', function () {
         $store = Mage::app()->getStore();

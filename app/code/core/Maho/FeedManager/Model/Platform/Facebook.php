@@ -259,7 +259,11 @@ class Maho_FeedManager_Model_Platform_Facebook extends Maho_FeedManager_Model_Pl
         'gtin' => ['source_type' => 'attribute', 'source_value' => 'gtin'],
         'mpn' => ['source_type' => 'attribute', 'source_value' => 'mpn'],
         'condition' => ['source_type' => 'static', 'source_value' => 'new'],
-        'availability' => ['source_type' => 'rule', 'source_value' => 'stock_status'],
+        'availability' => [
+            'source_type' => 'attribute',
+            'source_value' => 'is_in_stock',
+            'transformers' => 'conditional:operator=eq,compare_value=1,true_value=in stock,false_value=out of stock',
+        ],
         'google_product_category' => ['source_type' => 'taxonomy', 'source_value' => 'facebook', 'use_parent' => 'if_empty'],
         'fb_product_category' => ['source_type' => 'static', 'source_value' => ''],
         'product_type' => ['source_type' => 'attribute', 'source_value' => 'category_path', 'use_parent' => 'if_empty'],

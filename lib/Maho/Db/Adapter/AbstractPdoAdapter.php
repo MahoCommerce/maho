@@ -61,14 +61,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     public const int LENGTH_FOREIGN_NAME   = 64;
 
     /**
-     * Address type constants for host parsing
-     */
-    public const string ADDRESS_TYPE_HOSTNAME     = 'hostname';
-    public const string ADDRESS_TYPE_UNIX_SOCKET  = 'unix_socket';
-    public const string ADDRESS_TYPE_IPV4_ADDRESS = 'ipv4';
-    public const string ADDRESS_TYPE_IPV6_ADDRESS = 'ipv6';
-
-    /**
      * Doctrine DBAL Connection
      */
     protected ?Connection $_connection = null;
@@ -350,6 +342,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     public function commit(): static
     {
         $callbacks = [];
+        $this->_detectLostTransaction();
         if ($this->_transactionLevel === 1) {
             if ($this->_transactionRollbackCause !== null) {
                 $cause = $this->_transactionRollbackCause;
@@ -360,9 +353,12 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             try {
                 $this->_connection->commit();
             } catch (\Throwable $e) {
+                if ($e instanceof \Doctrine\DBAL\Exception\ConnectionLost) {
+                    $this->_disconnect();
+                }
                 // DBAL forgets the transaction when the COMMIT fails, but the database can still hold it open.
                 try {
-                    $native = $this->_connection->getNativeConnection();
+                    $native = $this->_connection?->getNativeConnection();
                     if ($native instanceof \PDO && $native->inTransaction()) {
                         $native->rollBack();
                     }
@@ -388,13 +384,26 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     #[\Override]
     public function rollBack(): static
     {
+        $this->_detectLostTransaction();
         if ($this->_transactionLevel === 1) {
             if ($this->_transactionRollbackCause !== null) {
                 $this->_finishImplicitRollback();
                 return $this;
             }
             $this->_debugTimer();
-            $this->_connection->rollBack();
+            try {
+                $this->_connection->rollBack();
+            } catch (\Throwable $e) {
+                if ($this->_isNoActiveTransaction($e)) {
+                    $this->_finishImplicitRollback();
+                    throw $e;
+                }
+                // The server rolls back an open transaction when its connection closes.
+                \Mage::log('The ROLLBACK failed, closing the connection: ' . $e->getMessage(), \Mage::LOG_WARNING);
+                $this->_disconnect();
+                $this->_finishImplicitRollback();
+                return $this;
+            }
             $this->_debugStat(self::DEBUG_TRANSACTION, 'ROLLBACK');
         }
         if ($this->_transactionLevel > 0) {
@@ -416,8 +425,22 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
         }
     }
 
+    /**
+     * DBAL closes a lost connection and forgets its transaction. The next query opens a new connection
+     * with no transaction, so the adapter must refuse it. The disconnect also clears the session state
+     * that the adapter keeps.
+     */
+    protected function _detectLostTransaction(): void
+    {
+        if ($this->_transactionLevel > 0 && !$this->_connection?->isTransactionActive()) {
+            $this->_transactionRollbackCause ??= new \RuntimeException('The database connection was lost during the transaction');
+            $this->_disconnect();
+        }
+    }
+
     protected function _assertTransactionUsable(): void
     {
+        $this->_detectLostTransaction();
         if ($this->_transactionRollbackCause !== null) {
             throw new \RuntimeException('The database rolled back the transaction. Roll back before continuing.', 0, $this->_transactionRollbackCause);
         }

@@ -349,6 +349,7 @@ function formatCurrency(price, format, showPlus){
     var decimalSymbol = format.decimalSymbol == undefined ? "," : format.decimalSymbol;
     var groupSymbol = format.groupSymbol == undefined ? "." : format.groupSymbol;
     var groupLength = format.groupLength == undefined ? 3 : format.groupLength;
+    var secondaryGroupLength = format.secondaryGroupLength || groupLength;
 
     var s = '';
 
@@ -361,15 +362,14 @@ function formatCurrency(price, format, showPlus){
     var i = parseInt(price = Math.abs(+price || 0).toFixed(precision)) + "";
     var pad = (i.length < integerRequired) ? (integerRequired - i.length) : 0;
     while (pad) { i = '0' + i; pad--; }
-    j = (j = i.length) > groupLength ? j % groupLength : 0;
-    re = new RegExp("(\\d{" + groupLength + "})(?=\\d)", "g");
+    var groupStart = new RegExp("\\B(?=(\\d{" + secondaryGroupLength + "})*\\d{" + groupLength + "}$)", "g");
 
     /**
      * replace(/-/, 0) is only for fixing Safari bug which appears
      * when Math.abs(0).toFixed() executed on "0" number.
      * Result is "0.-0" :(
      */
-    var r = (j ? i.substr(0, j) + groupSymbol : "") + i.substr(j).replace(re, "$1" + groupSymbol) + (precision ? decimalSymbol + Math.abs(price - i).toFixed(precision).replace(/-/, 0).slice(2) : "");
+    var r = i.replace(groupStart, groupSymbol) + (precision ? decimalSymbol + Math.abs(price - i).toFixed(precision).replace(/-/, 0).slice(2) : "");
     var pattern = '';
     if (format.pattern.indexOf('{sign}') == -1) {
         pattern = s + format.pattern;

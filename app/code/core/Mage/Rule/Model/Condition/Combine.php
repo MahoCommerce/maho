@@ -163,8 +163,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
             $condition->setId($this->getId() . '--' . count($conditions));
         }
 
-        $this->setData($this->getPrefix(), $conditions);
-        return $this;
+        return $this->setConditions($conditions);
     }
 
     #[\Override]

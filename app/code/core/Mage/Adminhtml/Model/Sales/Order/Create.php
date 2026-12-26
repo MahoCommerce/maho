@@ -1136,6 +1136,11 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
             $addressForm->restoreData($addressData);
         }
 
+        // The form sends no region_id for a country without regions. The quote merges the address, so clear the old one
+        if (isset($data['country_id']) && !isset($data['region_id'])) {
+            $address->setRegionId(null);
+        }
+
         return $this;
     }
 
@@ -1169,7 +1174,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     {
         /** @var Mage_Checkout_Service_Cart $cartService */
         $cartService = Mage::getService('checkout/cart');
-        // The form sends the flag on each reload, and a copy without a change needs no save of the cart
+        // A copy without a change needs no save of the cart
         if ($flag && !$cartService->isShippingSameAsBilling($this->getQuote())) {
             $cartService->useBillingForShipping($this->getQuote());
         } elseif (!$flag) {

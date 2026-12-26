@@ -249,7 +249,7 @@ class Mage_Catalog_Model_Indexer_Url extends Mage_Index_Model_Indexer_Abstract
             try {
                 $urlModel->refreshRewrites($storeId);
                 $resourceModel->commit();
-            } catch (Exception $e) {
+            } catch (Throwable $e) {
                 $resourceModel->rollBack();
                 throw $e;
             }
