@@ -1127,7 +1127,11 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
         $lastComma = strrpos($integerPart, ',');
         if ($lastComma !== false) {
             $afterComma = substr($integerPart, $lastComma + 1);
-            $groupLength = strlen((string) preg_replace('/[^0#¤]/', '', $afterComma));
+            // Count only the digit placeholders: the pattern is read byte by byte
+            // (no `u` modifier), so listing the currency sign as a placeholder kept
+            // the bytes of ¤ and of the space before it. "#,##0\u{a0}¤" (vi_VN/VND,
+            // de_DE/JPY) came out as a group of 6 digits instead of 3.
+            $groupLength = strlen((string) preg_replace('/[^0#]/', '', $afterComma));
         }
 
         // Count required integer digits from currency pattern
