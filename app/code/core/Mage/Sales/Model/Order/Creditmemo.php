@@ -80,11 +80,23 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     private bool $_isCreatedInCurrentSave = false;
 
     /**
-     * True from the start to the end of the save that creates the credit memo, so also in its save_after observers
+     * True in the save_after observers of the save that creates the credit memo
      */
     public function isCreatedInCurrentSave(): bool
     {
         return $this->_isCreatedInCurrentSave;
+    }
+
+    #[\Override]
+    public function save(): static
+    {
+        // An observer can save the credit memo again during the first save, which then needs its own value back
+        $previous = $this->_isCreatedInCurrentSave;
+        try {
+            return parent::save();
+        } finally {
+            $this->_isCreatedInCurrentSave = $previous;
+        }
     }
 
     /**
@@ -772,9 +784,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
             }
         }
 
-        parent::_afterSave();
-        $this->_isCreatedInCurrentSave = false;
-        return $this;
+        return parent::_afterSave();
     }
 
     /**

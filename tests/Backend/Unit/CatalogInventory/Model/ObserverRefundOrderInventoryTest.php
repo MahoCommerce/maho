@@ -9,13 +9,39 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-/**
- * The items of a credit memo go back to stock in the save that creates it, and in no later save. The test saves a
- * real credit memo, because the resource model changes the state of the object during the save.
- */
 function refundStockQty(Mage_Catalog_Model_Product $product): float
 {
     return (float) Mage::getModel('cataloginventory/stock_item')->loadByProduct((int) $product->getId())->getQty();
+}
+
+/** Orders and invoices the quote, then saves a credit memo that returns all items to stock. */
+function refundWithBackToStock(Mage_Sales_Model_Quote $quote, Mage_Catalog_Model_Product $product): Mage_Sales_Model_Order_Creditmemo
+{
+    $order = new Mage_Sales_Model_Service_Quote($quote)->submitOrder();
+    $invoice = $order->prepareInvoice();
+    $invoice->register();
+    Mage::getModel('core/resource_transaction')->addObject($invoice)->addObject($order)->save();
+    expect(refundStockQty($product))->toBe(8.0);
+
+    $order = Mage::getModel('sales/order')->load($order->getId());
+    $creditmemo = Mage::getModel('sales/service_order', $order)->prepareCreditmemo();
+    foreach ($creditmemo->getAllItems() as $item) {
+        $item->setBackToStock(true);
+    }
+    $creditmemo->register();
+    Mage::getModel('core/resource_transaction')->addObject($creditmemo)->addObject($order)->save();
+    return $creditmemo;
+}
+
+class RefundStockSecondSaveObserver
+{
+    public function saveCreditmemoAgain(\Maho\Event\Observer $observer): void
+    {
+        $creditmemo = $observer->getEvent()->getDataObject()->getCreditmemo();
+        if (!$creditmemo->getData('saved_again')) {
+            $creditmemo->setData('saved_again', true)->save();
+        }
+    }
 }
 
 beforeEach(function (): void {
@@ -42,22 +68,21 @@ afterEach(function (): void {
     Mage::unregister('isSecureArea');
 });
 
+// The test saves a real credit memo, because the resource model changes the state of the object during the save.
 it('returns the items to stock once, when the credit memo is created', function (): void {
-    $order = new Mage_Sales_Model_Service_Quote($this->quote)->submitOrder();
-    $invoice = $order->prepareInvoice();
-    $invoice->register();
-    Mage::getModel('core/resource_transaction')->addObject($invoice)->addObject($order)->save();
-    expect(refundStockQty($this->product))->toBe(8.0);
-
-    $order = Mage::getModel('sales/order')->load($order->getId());
-    $creditmemo = Mage::getModel('sales/service_order', $order)->prepareCreditmemo();
-    foreach ($creditmemo->getAllItems() as $item) {
-        $item->setBackToStock(true);
-    }
-    $creditmemo->register();
-    Mage::getModel('core/resource_transaction')->addObject($creditmemo)->addObject($order)->save();
+    $creditmemo = refundWithBackToStock($this->quote, $this->product);
     expect(refundStockQty($this->product))->toBe(10.0);
 
     $creditmemo->setDataChanges(true)->save();
+    expect(refundStockQty($this->product))->toBe(10.0);
+});
+
+it('returns the items to stock once when an observer saves the credit memo again during the first save', function (): void {
+    $node = 'global/events/sales_creditmemo_item_save_after/observers/pest_second_save';
+    Mage::getConfig()->setNode("$node/class", RefundStockSecondSaveObserver::class);
+    Mage::getConfig()->setNode("$node/method", 'saveCreditmemoAgain');
+
+    refundWithBackToStock($this->quote, $this->product);
+
     expect(refundStockQty($this->product))->toBe(10.0);
 });
