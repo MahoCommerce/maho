@@ -342,6 +342,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     public function commit(): static
     {
         $callbacks = [];
+        $this->_detectLostTransaction();
         if ($this->_transactionLevel === 1) {
             if ($this->_transactionRollbackCause !== null) {
                 $cause = $this->_transactionRollbackCause;
@@ -380,13 +381,26 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     #[\Override]
     public function rollBack(): static
     {
+        $this->_detectLostTransaction();
         if ($this->_transactionLevel === 1) {
             if ($this->_transactionRollbackCause !== null) {
                 $this->_finishImplicitRollback();
                 return $this;
             }
             $this->_debugTimer();
-            $this->_connection->rollBack();
+            try {
+                $this->_connection->rollBack();
+            } catch (\Throwable $e) {
+                if ($this->_isNoActiveTransaction($e)) {
+                    $this->_finishImplicitRollback();
+                    throw $e;
+                }
+                // The server rolls back an open transaction when its connection closes.
+                \Mage::log('The ROLLBACK failed, closing the connection: ' . $e->getMessage(), \Mage::LOG_WARNING);
+                $this->_disconnect();
+                $this->_finishImplicitRollback();
+                return $this;
+            }
             $this->_debugStat(self::DEBUG_TRANSACTION, 'ROLLBACK');
         }
         if ($this->_transactionLevel > 0) {
@@ -408,8 +422,20 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
         }
     }
 
+    /**
+     * DBAL closes a lost connection and forgets its transaction. The next query opens a new connection
+     * with no transaction, so the adapter must refuse it.
+     */
+    protected function _detectLostTransaction(): void
+    {
+        if ($this->_transactionLevel > 0 && !$this->_connection?->isTransactionActive()) {
+            $this->_transactionRollbackCause ??= new \RuntimeException('The database connection was lost during the transaction');
+        }
+    }
+
     protected function _assertTransactionUsable(): void
     {
+        $this->_detectLostTransaction();
         if ($this->_transactionRollbackCause !== null) {
             throw new \RuntimeException('The database rolled back the transaction. Roll back before continuing.', 0, $this->_transactionRollbackCause);
         }

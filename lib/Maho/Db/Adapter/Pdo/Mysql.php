@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Maho\Db\Adapter\Pdo;
 
+use Doctrine\DBAL\Exception\ConnectionLost;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Schema\Exception\TableDoesNotExist;
@@ -316,6 +317,7 @@ class Mysql extends AbstractPdoAdapter
 
             // A server rollback invalidates the whole transaction, including the caller's outer levels.
             if ($executing && $this->_transactionLevel > 0 && ($e instanceof DeadlockException
+                || $e instanceof ConnectionLost
                 || ($e instanceof LockWaitTimeoutException && $this->_rollsBackOnTimeout()))
             ) {
                 if ($this->_debug) {

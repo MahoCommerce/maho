@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\AbstractException;
+use Doctrine\DBAL\Exception\ConnectionLost;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
@@ -57,6 +58,7 @@ it('reads whether the database rolls back a transaction on timeout', function (i
 
 it('refuses to commit an invalidated transaction and leaves the adapter ready for the next transaction', function (bool $alreadyRolledBack): void {
     $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
     $connection->expects($this->exactly(2))->method('beginTransaction');
     $rollback = $connection->expects($this->once())->method('rollBack');
     if ($alreadyRolledBack) {
@@ -80,6 +82,7 @@ it('refuses to commit an invalidated transaction and leaves the adapter ready fo
 
 it('retains the caller transaction levels after a PostgreSQL driver error', function (): void {
     $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
     $error = new DriverException(new class ('Driver failure') extends AbstractException {}, null);
     $connection->expects($this->once())->method('executeQuery')->willThrowException($error);
     $connection->expects($this->exactly(2))->method('rollBack')->willReturnCallback(static function (): void {});
@@ -106,6 +109,7 @@ it('retains the caller transaction levels after a PostgreSQL driver error', func
 
 it('keeps the PostgreSQL transaction after a bind error that PDO raises itself', function (): void {
     $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
     $error = new DriverException(new class ('Invalid parameter number', 'HY093') extends AbstractException {}, null);
     $connection->expects($this->once())->method('executeQuery')->willThrowException($error);
     $connection->expects($this->never())->method('rollBack');
@@ -151,6 +155,7 @@ function transactionStateResource(AdapterInterface $adapter): Mage_Core_Model_Re
 
 it('clears only the callbacks of an outer transaction that rolls back', function (): void {
     $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
     $adapter = new TransactionStateAdapter($connection);
     $resource = transactionStateResource($adapter);
     $callbacks = [];
@@ -190,6 +195,7 @@ it('keeps resource callbacks compatible with adapters implementing only AdapterI
 
 it('marks the transaction as rolled back after a lock wait timeout only when the server rolls back on timeout', function (string $setting, bool $rolledBack): void {
     $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
     $connection->method('executeQuery')->willThrowException(
         new LockWaitTimeoutException(new class ('Lock wait timeout') extends AbstractException {}, null),
     );
@@ -209,6 +215,7 @@ it('marks the transaction as rolled back after a lock wait timeout only when the
 
 it('never runs the commit callbacks of a transaction that a deadlock rolled back', function (): void {
     $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
     $connection->method('executeQuery')->willThrowException(
         new DeadlockException(new class ('Deadlock') extends AbstractException {}, null),
     );
@@ -233,6 +240,7 @@ it('never runs the commit callbacks of a transaction that a deadlock rolled back
 
 it('ends the transaction when the COMMIT fails', function (): void {
     $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
     $connection->expects($this->exactly(2))->method('beginTransaction');
     $connection->method('commit')->willThrowException(
         new DeadlockException(new class ('Deadlock at commit') extends AbstractException {}, null),
@@ -259,6 +267,7 @@ it('ends the transaction when the COMMIT fails', function (): void {
 
 it('runs the commit callbacks when the outer transaction commits through the adapter', function (): void {
     $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
     $adapter = new TransactionStateAdapter($connection);
     $resource = transactionStateResource($adapter);
     $callbacks = [];
@@ -282,4 +291,55 @@ it('runs a commit callback at once when no transaction is open', function (): vo
     });
 
     expect($callbacks)->toBe(['now']);
+});
+
+it('refuses every query after DBAL loses the connection outside query()', function (): void {
+    $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(false);
+    $connection->method('rollBack')->willThrowException(NoActiveTransaction::new());
+    $connection->expects($this->never())->method('executeQuery');
+    $connection->expects($this->never())->method('commit');
+    $adapter = new TransactionStateAdapter($connection);
+
+    $adapter->beginTransaction();
+    expect(fn() => $adapter->query('UPDATE t SET a = 1'))->toThrow(RuntimeException::class, 'Roll back before continuing')
+        ->and(fn() => $adapter->getConnection())->toThrow(RuntimeException::class);
+    $adapter->rollBack();
+    expect($adapter->getTransactionLevel())->toBe(0);
+
+    $adapter->beginTransaction();
+    expect(fn() => $adapter->commit())->toThrow(RuntimeException::class, 'The database rolled back the transaction before commit')
+        ->and($adapter->getTransactionLevel())->toBe(0);
+});
+
+it('ends the transaction when the ROLLBACK fails', function (string $errorClass): void {
+    $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
+    $connection->expects($this->once())->method('rollBack')->willThrowException(
+        new $errorClass(new class ('Server failure') extends AbstractException {}, null),
+    );
+    $connection->expects($this->once())->method('close');
+    $adapter = new TransactionStateAdapter($connection);
+    $callbacks = [];
+
+    $adapter->beginTransaction();
+    $adapter->addCommitCallback(function () use (&$callbacks): void {
+        $callbacks[] = 'lost';
+    });
+    $adapter->rollBack();
+
+    expect($adapter->getTransactionLevel())->toBe(0)
+        ->and($callbacks)->toBe([]);
+})->with([ConnectionLost::class, DriverException::class]);
+
+it('reports a rollback that finds no transaction and leaves the adapter ready for the next one', function (): void {
+    $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
+    $connection->method('rollBack')->willThrowException(new PDOException('There is no active transaction'));
+    $connection->expects($this->never())->method('close');
+    $adapter = new TransactionStateAdapter($connection);
+
+    $adapter->beginTransaction();
+    expect(fn() => $adapter->rollBack())->toThrow(PDOException::class)
+        ->and($adapter->getTransactionLevel())->toBe(0);
 });
