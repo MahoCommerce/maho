@@ -42,3 +42,11 @@ it('returns the gift message of a quote item to the gift options form', function
 
     expect($block->getMessage($item)?->getMessage())->toBe('Happy new year');
 });
+
+it('returns an empty gift message to the gift options form for an item without one', function (): void {
+    $block = Mage::app()->getLayout()->createBlock('giftmessage/message_inline')->setEntity(Mage::getModel('sales/quote'));
+    $message = $block->getMessage(Mage::getModel('sales/quote_item'));
+
+    expect($message)->toBeInstanceOf(Mage_GiftMessage_Model_Message::class)
+        ->and($message->getMessage())->toBeNull();
+});
