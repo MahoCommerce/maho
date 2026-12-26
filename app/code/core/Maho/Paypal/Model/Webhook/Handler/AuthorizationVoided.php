@@ -22,6 +22,12 @@ class Maho_Paypal_Model_Webhook_Handler_AuthorizationVoided extends Maho_Paypal_
             return;
         }
 
+        // The cancel asks PayPal to void an open authorization, and PayPal has already voided this one
+        $authorization = $order->getPayment()->lookupTransaction($authId);
+        if ($authorization) {
+            $authorization->close();
+        }
+
         $this->_cancelOrder($order);
 
         $order->addStatusHistoryComment("PayPal authorization voided: {$authId}");

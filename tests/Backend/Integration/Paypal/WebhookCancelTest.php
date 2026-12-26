@@ -85,3 +85,18 @@ it('keeps an order that an admin put on hold after the webhook read it, and reco
     expect($reloaded->getState())->toBe(Mage_Sales_Model_Order::STATE_HOLDED)
         ->and(webhookCancelComments($reloaded))->toContain('PayPal authorization voided: AUTH-1');
 });
+
+it('cancels the order of an authorization that was voided in the PayPal dashboard, without a call to PayPal', function (): void {
+    $payment = $this->order->getPayment()->setMethod(Maho_Paypal_Model_Config::METHOD_STANDARD_CHECKOUT);
+    $payment->setTransactionId('AUTH-2')->setIsTransactionClosed(false);
+    $payment->addTransaction(Mage_Sales_Model_Order_Payment_Transaction::TYPE_AUTH);
+    $this->order->setCustomerEmail('webhook-cancel@example.com')->save();
+
+    Mage::getModel('paypal/webhook_handler_authorizationVoided')->handle([
+        'resource' => ['id' => 'AUTH-2', 'invoice_id' => $this->order->getIncrementId()],
+    ]);
+
+    $reloaded = Mage::getModel('sales/order')->load($this->order->getId());
+    expect($reloaded->getState())->toBe(Mage_Sales_Model_Order::STATE_CANCELED)
+        ->and((bool) $reloaded->getPayment()->lookupTransaction('AUTH-2')->getIsClosed())->toBeTrue();
+});
