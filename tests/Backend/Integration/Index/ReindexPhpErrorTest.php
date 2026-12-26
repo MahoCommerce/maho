@@ -12,9 +12,14 @@ uses(Tests\MahoBackendTestCase::class);
 
 class ReindexPhpErrorIndexer extends Mage_Catalog_Model_Product_Indexer_Price
 {
+    public bool $opensTransaction = false;
+
     #[\Override]
     public function reindexAll(): void
     {
+        if ($this->opensTransaction) {
+            Mage::getSingleton('core/resource')->getConnection('core_write')->beginTransaction()->beginTransaction();
+        }
         throw new TypeError('reindex failed');
     }
 
@@ -64,7 +69,10 @@ function reindexPhpErrorPriceRows(): int
 beforeEach(function () {
     $this->process = reindexPhpErrorProcess();
     $this->status = $this->process->getStatus();
-    new ReflectionProperty($this->process, '_indexer')->setValue($this->process, new ReindexPhpErrorIndexer());
+    // With this status, reindexAll() calls the indexer even when the index has unprocessed events
+    $this->process->setStatus(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
+    $this->indexer = new ReindexPhpErrorIndexer();
+    new ReflectionProperty($this->process, '_indexer')->setValue($this->process, $this->indexer);
 });
 
 afterEach(function () {
@@ -74,6 +82,24 @@ afterEach(function () {
 
 it('marks the index as "Reindex required" and releases its lock when the indexer throws a PHP error', function () {
     expect(fn() => $this->process->reindexAll())->toThrow(TypeError::class, 'reindex failed');
+
+    expect(reindexPhpErrorProcess()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX)
+        ->and($this->process->isLocked())->toBeFalse();
+});
+
+it('closes the transaction that an indexer left open, so that the new status is stored', function () {
+    $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
+    $level = $adapter->getTransactionLevel();
+    $this->indexer->opensTransaction = true;
+
+    try {
+        expect(fn() => $this->process->reindexAll())->toThrow(TypeError::class, 'reindex failed');
+        expect($adapter->getTransactionLevel())->toBe($level);
+    } finally {
+        while ($adapter->getTransactionLevel() > $level) {
+            $adapter->rollBack();
+        }
+    }
 
     expect(reindexPhpErrorProcess()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX)
         ->and($this->process->isLocked())->toBeFalse();

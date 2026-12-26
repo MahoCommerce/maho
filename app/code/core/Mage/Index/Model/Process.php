@@ -122,6 +122,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         }
 
         $processStatus = $this->getStatus();
+        $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
+        $transactionLevel = $adapter->getTransactionLevel();
 
         $this->_getResource()->startProcess($this);
         $this->lock();
@@ -156,7 +158,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
                 } finally {
                     \Maho\Profiler::stop('index.reindex');
                 }
-                Mage::getSingleton('core/resource')->getConnection('core_write')->optimizeStatistics();
+                $adapter->optimizeStatistics();
             }
             $this->unlock();
 
@@ -166,6 +168,10 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
                 $this->_getResource()->endProcess($this);
             }
         } catch (Throwable $e) {
+            // An indexer can leave its transaction open, and the new status would be lost with that transaction
+            while ($adapter->getTransactionLevel() > $transactionLevel) {
+                $adapter->rollBack();
+            }
             $this->unlock();
             $this->_getResource()->failProcess($this);
             throw $e;
