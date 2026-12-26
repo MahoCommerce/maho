@@ -90,7 +90,8 @@ class Maho_Blog_Model_Observer
             // Another post can have the same URL key in the other store view
             $postId = $post->getPostIdByUrlKey((string) $post->getUrlKey(), $storeId);
             $target = $postId === (int) $post->getId() ? $post : Mage::getModel('blog/post')->load($postId);
-            if (!$postId || !$target->isVisibleInStore($storeId)) {
+            // The blog router sends the path of the category prefix to the main blog page
+            if (!$postId || !$target->isVisibleInStore($storeId) || $post->getUrlKey() === $helper->getCategoryUrlPrefix($storeId)) {
                 return;
             }
             $path .= '/' . $post->getUrlKey();
