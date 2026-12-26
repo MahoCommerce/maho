@@ -11,7 +11,7 @@
 ?>
 <?php
 $_filter = $this->getFilter();
-$_label = $this->stripTags($_filter->getLabel(), null, true);
+$_label = $this->escapeHtml($_filter->getLabel());
 
 $_swatchInnerWidth = $this->getSwatchInnerWidth();
 $_swatchInnerHeight = $this->getSwatchInnerHeight();

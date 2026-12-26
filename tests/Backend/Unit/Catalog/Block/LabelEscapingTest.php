@@ -71,8 +71,32 @@ it('escapes the name and the value of an active swatch filter', function (): voi
 
     expect($block->toHtml())
         ->toContain('<span class="filter-tag-label">' . CATALOG_LABEL_ESCAPED . '</span>')
-        ->toContain('alt="Storage &quot;A&quot; &amp; more"');
+        ->toContain('alt="' . CATALOG_LABEL_ESCAPED . '"');
 });
+
+it('shows the value of an active filter as text', function (string $filterClass, string $label, string $expected): void {
+    $item = catalogLabelFilterItem($label);
+    $filter = $this->createPartialMock($filterClass, ['getName', 'isExcluding']);
+    $filter->method('getName')->willReturn(CATALOG_LABEL);
+    $filter->method('isExcluding')->willReturn(false);
+    $item->setFilter($filter);
+    $renderers = $this->createPartialMock(Mage_Core_Block_Text_List::class, ['getSortedChildren']);
+    $renderers->method('getSortedChildren')->willReturn([]);
+    $parent = $this->createPartialMock(Mage_Catalog_Block_Layer_View::class, ['getChild']);
+    $parent->method('getChild')->willReturn($renderers);
+    $block = $this->createPartialMock(Mage_Catalog_Block_Layer_State::class, ['getActiveFilters', 'getParentBlock']);
+    $block->method('getActiveFilters')->willReturn([$item]);
+    $block->method('getParentBlock')->willReturn($parent);
+    $block->setArea('frontend')->setTemplate('catalog/layer/state.phtml');
+
+    expect($block->toHtml())
+        ->toContain('<span class="filter-tag-label">' . CATALOG_LABEL_ESCAPED . '</span>')
+        ->toContain('<span class="filter-tag-value">' . $expected . '</span>')
+        ->toContain('title="Remove filter: ' . $expected . '"');
+})->with([
+    'option label' => [Mage_Catalog_Model_Layer_Filter_Attribute::class, CATALOG_LABEL, CATALOG_LABEL_ESCAPED],
+    'price range' => [Mage_Catalog_Model_Layer_Filter_Price::class, '<span class="price">$0.00</span> - <span class="price">$99.99</span>', '$0.00 - $99.99'],
+]);
 
 it('escapes the attribute label of a configurable product', function (): void {
     $attribute = $this->createPartialMock(Mage_Catalog_Model_Product_Type_Configurable_Attribute::class, ['getLabel', 'getAttributeId']);

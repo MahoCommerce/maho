@@ -29,11 +29,15 @@ $_renderers = $this->getParentBlock()->getChild('state_renderers')->getSortedChi
         endforeach;
 
         if (!$_rendered):
+            // Only the label of a price range is HTML
+            $_label = $_filter->getFilter() instanceof Mage_Catalog_Model_Layer_Filter_Price
+                ? $this->stripTags($_filter->getLabel(), null, true)
+                : $this->escapeHtml($_filter->getLabel());
         ?>
         <li class="filter-tag">
-            <a href="<?= $_filter->getRemoveUrl() ?>" class="filter-tag-link" title="<?= $this->quoteEscape($this->__('Remove filter: %s', $_filter->getLabel())) ?>">
+            <a href="<?= $_filter->getRemoveUrl() ?>" class="filter-tag-link" title="<?= $this->quoteEscape($this->__('Remove filter: %s', $_label)) ?>">
                 <span class="filter-tag-label"><?= $this->escapeHtml($this->__($_filter->getName())) ?></span>
-                <span class="filter-tag-value"><?php if ($_filter->getFilter()->isExcluding()): ?><?= $this->getIconSvg('ban') ?><span class="visually-hidden"><?= $this->__('Excluded') ?></span><?php endif ?><?= $this->stripTags($_filter->getLabel(), null, true) ?></span>
+                <span class="filter-tag-value"><?php if ($_filter->getFilter()->isExcluding()): ?><?= $this->getIconSvg('ban') ?><span class="visually-hidden"><?= $this->__('Excluded') ?></span><?php endif ?><?= $_label ?></span>
                 <?= $this->getIconSvg('x') ?>
             </a>
         </li>
