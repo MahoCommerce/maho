@@ -101,15 +101,47 @@ abstract class Maho_Paypal_Model_Webhook_Handler_AbstractHandler
     }
 
     /**
-     * Cancel $order through the order service, which holds the order lock. An order that cannot be canceled, such as
-     * an order that an admin invoiced, stays as it is.
+     * Load $order again and run $change in one transaction, while this request holds the order lock. The observers of
+     * a paid invoice or of a cancel can save data before the order, such as a gift card.
+     *
+     * @template TResult
+     * @param callable(): TResult $change
+     * @return TResult
+     * @throws Mage_Core_Exception_Conflict when another request holds the order lock, so that PayPal sends the event again
+     */
+    protected function _changeOrder(Mage_Sales_Model_Order $order, callable $change): mixed
+    {
+        $orderId = (int) $order->getId();
+        return Mage::getService('sales/order')->withOrderLock($orderId, function () use ($order, $orderId, $change): mixed {
+            $resource = $order->getResource();
+            $resource->beginTransaction();
+            try {
+                // Another request can have changed the order. In the transaction, this reads the write connection.
+                $order->reset()->load($orderId);
+                $result = $change();
+                $resource->commit();
+            } catch (Throwable $e) {
+                $resource->rollBack();
+                throw $e;
+            }
+            return $result;
+        });
+    }
+
+    /**
+     * Cancel $order. An order that cannot be canceled, such as an order that an admin invoiced, stays as it is.
      */
     protected function _cancelOrder(Mage_Sales_Model_Order $order): void
     {
-        try {
-            Mage::getService('sales/order')->cancel($order);
-        } catch (Mage_Core_Exception_Conflict $e) {
-            $this->_log("Order {$order->getIncrementId()} not canceled: {$e->getMessage()}");
+        $isCanceled = $this->_changeOrder($order, function () use ($order): bool {
+            if (!$order->canCancel()) {
+                return false;
+            }
+            $order->cancel()->save();
+            return true;
+        });
+        if (!$isCanceled) {
+            $this->_log("Order {$order->getIncrementId()} cannot be canceled");
         }
     }
 
