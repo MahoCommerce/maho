@@ -59,9 +59,13 @@ class Maho_PriceHistory_Block_Notice extends Mage_Core_Block_Template
             return null;
         }
         $reference = $this->getData('reference');
-        $amount = $reference instanceof Maho_PriceHistory_Model_Reference && !Mage::helper('pricehistory')->isOverrideEnabled($product->getStore())
-            ? ($product->isCrossedOutPriceCurrent() ? $reference->getReferencePrice() : null)
-            : $product->getCrossedOutPrice();
+        if (!Mage::helper('pricehistory')->isOverrideEnabled($product->getStore())) {
+            $amount = $reference instanceof Maho_PriceHistory_Model_Reference && $product->isCrossedOutPriceCurrent()
+                ? $reference->getLowestPrice()
+                : null;
+        } else {
+            $amount = $product->getCrossedOutPrice();
+        }
         if ($amount === null) {
             return null;
         }

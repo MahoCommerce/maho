@@ -68,6 +68,11 @@ class Maho_PriceHistory_Model_Observer
                 return;
             }
             $reference = null;
+        } elseif (!$helper->isOverrideEnabled($product->getStore())
+            && $reference->getLowestPrice() === null
+            && !$helper->noticeShowsWithoutLowestPrice()
+        ) {
+            return;
         }
 
         $transport = $observer->getEvent()->getData('transport');
