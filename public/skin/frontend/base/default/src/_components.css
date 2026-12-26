@@ -2103,6 +2103,23 @@
             dd {
                 @apply mb-2;
             }
+
+            /* Custom options, bundle options and downloadable links */
+            .options-list {
+                @apply flex flex-col gap-2;
+
+                li {
+                    @apply flex items-start gap-2.5;
+                }
+
+                input {
+                    @apply shrink-0;
+                }
+
+                label {
+                    @apply cursor-pointer;
+                }
+            }
         }
 
         /* Reviews section: full width below the essential block */
@@ -4308,6 +4325,12 @@ th.label {
    table cell and its bottom border ends above a value with many lines */
 th.label {
     display: table-cell;
+}
+
+/* Unlayered: the DaisyUI label stays on one line, so the title of a long product
+   option leaves the screen on a phone */
+.options-list .label {
+    white-space: normal;
 }
 
 /* Unlayered: the 2FA enable form lays out QR left / fields right on desktop.

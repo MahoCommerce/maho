@@ -1052,17 +1052,21 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     /**
      * Functions returns array with price formatting info for js function
      * formatCurrency in js/varien/js.js
+<<<<<<< HEAD
+=======
+     *
+     * @return array{pattern: string, precision: int, requiredPrecision: int, decimalSymbol: string|false, groupSymbol: string|false, groupLength: int, secondaryGroupLength: int, integerRequired: int}
+>>>>>>> 4ac86efd (Fixed prices getting the wrong thousands and decimal separators when the customer selects a product option (#2264))
      */
     public function getJsPriceFormat(): array
     {
-        $formatter = new NumberFormatter($this->getLocaleCode(), NumberFormatter::DECIMAL);
-
-        // Extract decimal and grouping separators
-        $decimalSymbol = $formatter->getSymbol(NumberFormatter::DECIMAL_SEPARATOR_SYMBOL);
-        $groupSymbol = $formatter->getSymbol(NumberFormatter::GROUPING_SEPARATOR_SYMBOL);
-
         $currencyCode = Mage::app()->getStore()->getCurrentCurrencyCode();
-        $currencyPattern = $this->currency($currencyCode)->getPattern();
+        $formatter = $this->currency($currencyCode);
+        $currencyPattern = $formatter->getPattern();
+
+        // Some locales, such as de_AT, separate prices and plain numbers with different symbols
+        $decimalSymbol = $formatter->getSymbol(NumberFormatter::MONETARY_SEPARATOR_SYMBOL);
+        $groupSymbol = $formatter->getSymbol(NumberFormatter::MONETARY_GROUPING_SEPARATOR_SYMBOL);
 
         // Parse the CURRENCY pattern to determine precision (not decimal pattern)
         $pos = strpos($currencyPattern, ';');
@@ -1083,6 +1087,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             $requiredPrecision = strlen(preg_replace('/[^0]/', '', $decimalPart));
         }
 
+<<<<<<< HEAD
         // Determine grouping length from currency pattern
         $groupLength = 3; // Default
         $integerPart = $decimalPos !== false ? substr($currencyPattern, 0, $decimalPos) : $currencyPattern;
@@ -1091,8 +1096,14 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             $afterComma = substr($integerPart, $lastComma + 1);
             $groupLength = strlen(preg_replace('/[^0#¤]/', '', $afterComma));
         }
+=======
+        // The secondary size applies to every group after the first, as in the Indian 14,90,000
+        $groupLength = (int) $formatter->getAttribute(NumberFormatter::GROUPING_SIZE) ?: 3;
+        $secondaryGroupLength = (int) $formatter->getAttribute(NumberFormatter::SECONDARY_GROUPING_SIZE) ?: $groupLength;
+>>>>>>> 4ac86efd (Fixed prices getting the wrong thousands and decimal separators when the customer selects a product option (#2264))
 
         // Count required integer digits from currency pattern
+        $integerPart = $decimalPos !== false ? substr($currencyPattern, 0, $decimalPos) : $currencyPattern;
         $integerRequired = substr_count($integerPart, '0');
 
         return [
@@ -1102,6 +1113,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             'decimalSymbol' => $decimalSymbol,
             'groupSymbol' => $groupSymbol,
             'groupLength' => $groupLength,
+            'secondaryGroupLength' => $secondaryGroupLength,
             'integerRequired' => $integerRequired,
         ];
     }
