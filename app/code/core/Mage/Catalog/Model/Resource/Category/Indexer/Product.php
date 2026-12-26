@@ -472,6 +472,22 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
     }
 
     /**
+     * Get the SQL expression of the position of a product in an anchor category, for a select that groups by both.
+     * An own product keeps its position. A product of a subcategory gets its lowest position there plus 10000, so
+     * that it comes after the own products. The full and the partial reindex both use this rule.
+     */
+    protected function _getAnchorPositionSql(
+        Maho\Db\Adapter\AdapterInterface $adapter,
+        string $isOwnProduct,
+        string $position,
+    ): Maho\Db\Expr {
+        return $adapter->getIfNullSql(
+            'MIN(' . $adapter->getCheckSql($isOwnProduct, $position, 'NULL') . ')',
+            "MIN({$position}) + 10000",
+        );
+    }
+
+    /**
      * Rebuild index for anchor categories and associated to child categories products
      *
      * @param array<int>|null $categoryIds
@@ -492,13 +508,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
          */
         $adapter = $this->_getReadAdapter();
         $isParent = $adapter->getCheckSql('MIN(cp.category_id)=ce.entity_id', '1', '0');
-        $position = 'MIN('
-            . $adapter->getCheckSql(
-                'cp.category_id = ce.entity_id',
-                'cp.position',
-                '(cc.position + 1) * (' . $adapter->quoteIdentifier('cc.level') . ' + 1) * 10000 + cp.position',
-            )
-        . ')';
+        $position = $this->_getAnchorPositionSql($adapter, 'cp.category_id = ce.entity_id', 'cp.position');
 
         $select = $adapter->select()
             ->distinct()
@@ -832,7 +842,11 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                     ->from(['ca' => $anchorTable], ['category_id'])
                     ->joinInner(['ce' => $this->_categoryTable], 'ce.entity_id = ca.category_id', [])
                     ->joinInner(['cp' => $this->_categoryProductTable], 'cp.category_id = ce.entity_id', ['product_id'])
-                    ->joinInner(['pv' => $enabledTable], 'pv.product_id = cp.product_id', ['position' => 'cp.position']);
+                    ->joinInner(
+                        ['pv' => $enabledTable],
+                        'pv.product_id = cp.product_id',
+                        ['position' => 'cp.position', 'is_own' => new Maho\Db\Expr('1')],
+                    );
 
                 $childProductsSelect = $idxAdapter->select()
                     ->useStraightJoin(true)
@@ -846,11 +860,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                     ->joinInner(
                         ['pv' => $enabledTable],
                         'pv.product_id = cp.product_id',
-                        ['position' => new Maho\Db\Expr(
-                            '(' . $idxAdapter->quoteIdentifier('ce.position') . ' + 1) * '
-                            . '(' . $idxAdapter->quoteIdentifier('ce.level') . ' + 1 * 10000)'
-                            . ' + ' . $idxAdapter->quoteIdentifier('cp.position'),
-                        )],
+                        ['position' => 'cp.position', 'is_own' => new Maho\Db\Expr('0')],
                     );
 
                 $select = $idxAdapter->select()
@@ -862,7 +872,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
                         [
                             'category_id',
                             'product_id',
-                            'position' => new Maho\Db\Expr('MIN(' . $idxAdapter->quoteIdentifier('u.position') . ')'),
+                            'position' => $this->_getAnchorPositionSql($idxAdapter, 'u.is_own = 1', 'u.position'),
                         ],
                     )
                     ->group(['u.category_id', 'u.product_id']);

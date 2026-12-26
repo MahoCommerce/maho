@@ -156,8 +156,7 @@ it('prefers a product assigned directly to an anchor category over one inherited
     $childProduct = cifCreateProduct('cif-anchor-inh-' . uniqid(), '/c/i/cif-anchor-inherited.jpg');
     $directProduct = cifCreateProduct('cif-anchor-dir-' . uniqid(), '/c/i/cif-anchor-direct.jpg');
 
-    // The indexer offsets inherited positions by (child position + 1) * (level + 1) * 10000,
-    // so a directly assigned product sorts first whatever its own position
+    // The indexer adds 10000 to an inherited position, so a directly assigned product sorts first
     $anchor = cifCreateCategory('CIF Anchor Direct', [$directProduct => 99], null, null, true);
     cifCreateCategory('CIF Anchor Direct Child', [$childProduct => 0], null, $anchor->getPath());
 
