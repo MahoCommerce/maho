@@ -78,3 +78,23 @@ it('opens the mobile menu when a target of the mini-cart is missing', function (
     'the mobile container' => ['#minicart-container-mobile', true],
     'the cart link' => ['.skip-cart', false],
 ]);
+
+it('adds a product to the cart from its page when there is no mini-cart', function () {
+    $products = Mage::getResourceModel('catalog/product_collection')
+        ->addAttributeToFilter('type_id', 'simple')
+        ->addAttributeToFilter('status', 1)
+        ->addAttributeToFilter('visibility', ['in' => [3, 4]])
+        ->addAttributeToFilter('has_options', 0)
+        ->addAttributeToFilter('price', ['gt' => 0])
+        ->setPageSize(1);
+    Mage::getSingleton('cataloginventory/stock')->addInStockFilterToCollection($products);
+
+    $page = visit(MahoServer::baseUrl() . '/catalog/product/view/id/' . (int) $products->getFirstItem()->getId() . '/');
+    waitForPageLoad($page, '.btn-cart');
+
+    // The page has no window.minicart when the layout removes the mini-cart
+    $page->script('delete window.minicart');
+
+    $page->click('.btn-cart')
+        ->assertSee('was added to your shopping cart');
+});

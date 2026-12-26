@@ -109,6 +109,13 @@
                 const form = this.form;
                 const targetUrl = url || form.action;
 
+                // A layout update can remove the mini-cart, which shows the result of an AJAX add
+                if (typeof minicart === 'undefined') {
+                    form.action = targetUrl;
+                    form.submit();
+                    return;
+                }
+
                 if (button && button !== 'undefined') {
                     button.disabled = true;
                 }
@@ -120,7 +127,7 @@
                         loaderArea: form.closest('.product-view')
                     });
 
-                    if (result.success && typeof minicart !== 'undefined') {
+                    if (result.success) {
                         minicart.updateCartQty(result.qty);
                         minicart.updateContent(result);
                         minicart.init();
