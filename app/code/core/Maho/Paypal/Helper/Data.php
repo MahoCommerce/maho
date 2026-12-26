@@ -337,7 +337,8 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
         string $methodCode,
         ?array $agreementIds = null,
     ): void {
-        if (!$quote->getBillingAddress()->getFirstname()) {
+        $hasAddress = (bool) $quote->getBillingAddress()->getFirstname();
+        if (!$hasAddress) {
             $this->importPaypalAddress($paypalResult, $quote);
         }
 
@@ -355,6 +356,11 @@ class Maho_Paypal_Helper_Data extends Mage_Core_Helper_Abstract
         }
 
         Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer, $agreementIds);
+
+        // The total can change while the PayPal window is open. An address from PayPal can also change the tax.
+        if ($hasAddress && ($paypalResult['status'] ?? '') !== 'COMPLETED') {
+            $this->assertPaypalOrderMatchesQuoteOrOrder($paypalResult, $quote);
+        }
     }
 
     /**

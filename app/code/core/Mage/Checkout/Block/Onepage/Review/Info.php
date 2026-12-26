@@ -27,4 +27,9 @@ class Mage_Checkout_Block_Onepage_Review_Info extends Mage_Sales_Block_Items_Abs
     {
         return Mage::getSingleton('checkout/session')->getQuote()->getTotals();
     }
+
+    public function getGrandTotal(): float
+    {
+        return (float) Mage::getSingleton('checkout/session')->getQuote()->getGrandTotal();
+    }
 }

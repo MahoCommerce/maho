@@ -34,7 +34,7 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
             if ($body) {
                 $data = Mage::helper('core')->jsonDecode($body);
                 if (is_array($data)) {
-                    $allowed = ['method', 'save_vault', 'vault_token_id', 'paypal_order_id', 'form_key'];
+                    $allowed = ['method', 'save_vault', 'vault_token_id', 'paypal_order_id', 'agreement_ids', 'shown_total', 'form_key'];
                     $this->getRequest()->setParams(array_intersect_key($data, array_flip($allowed)));
                 }
             }
@@ -111,6 +111,29 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
                 }
             }
 
+            // Vault payments capture synchronously inside createOrder (there is no
+            // popup/approve round-trip), so validate the quote here, before the money
+            // moves, just as the standard flow validates before its capture.
+            // The selection collects the totals again, so it runs before the amount is built.
+            if ($vaultPaypalTokenId) {
+                // The selection saves the quote, so a second try sends PayPal the same invoice ID
+                $quote->reserveOrderId();
+                Mage::getService('checkout/cart')->selectPaymentMethod($quote, ['method' => $methodCode]);
+                Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer, $this->_getAgreementIds());
+            } else {
+                // The saved total can be old: a special price or a gift card can change after the last calculation
+                $quote->getShippingAddress()->setCollectShippingRates(true);
+                Mage::getService('checkout/cart')->collectAndSave($quote);
+            }
+
+            // The PayPal buttons send no total, because the PayPal window shows it
+            $shownTotal = $this->getRequest()->getParam('shown_total');
+            $quote->setShownTotal(is_numeric($shownTotal) ? (float) $shownTotal : null);
+            if (!Mage::getService('sales/order')->isTotalUnchanged($quote)) {
+                $result['total_changed'] = true;
+                Mage::throwException(Mage::getService('sales/order')->getTotalChangedMessage($quote));
+            }
+
             /** @var Maho_Paypal_Model_Api_OrderBuilder $builder */
             $builder = Mage::getModel('paypal/api_orderBuilder');
 
@@ -133,14 +156,6 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
                 vaultSourceType: $vaultSourceType,
                 shippingCallbackUrl: $shippingCallbackUrl,
             );
-
-            // Vault payments capture synchronously inside createOrder (there is no
-            // popup/approve round-trip), so validate the quote here, before the money
-            // moves, just as the standard flow validates before its capture.
-            if ($vaultPaypalTokenId) {
-                Mage::getService('checkout/cart')->selectPaymentMethod($quote, ['method' => $methodCode]);
-                Mage::getService('sales/order')->validateQuote($quote, Mage_Checkout_Model_Actor::Customer);
-            }
 
             /** @var Maho_Paypal_Model_Api_Client $client */
             $client = Mage::getModel('paypal/api_client', ['store_id' => (int) $quote->getStoreId()]);
@@ -187,6 +202,19 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
     }
 
     /**
+     * The terms and conditions that the customer accepted in the checkout, or null for the buttons of the cart, which
+     * have no such step.
+     *
+     * @return list<int>|null
+     */
+    protected function _getAgreementIds(): ?array
+    {
+        $agreementIds = $this->getRequest()->getParam('agreement_ids');
+
+        return is_array($agreementIds) ? array_values(array_map(intval(...), array_filter($agreementIds, is_numeric(...)))) : null;
+    }
+
+    /**
      * Approve (authorize or capture) a PayPal order and place the Mage order
      */
     #[Maho\Config\Route('/paypal/checkout/approveOrder', methods: ['POST'])]
@@ -230,9 +258,7 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
             $methodCode = $this->_validateMethodCode(
                 $this->getRequest()->getParam('method', Maho_Paypal_Model_Config::METHOD_STANDARD_CHECKOUT),
             );
-            // The review step of the checkout sends the accepted agreements. The buttons of the cart have no such step.
-            $agreementIds = $this->getRequest()->getParam('agreement_ids');
-            $agreementIds = is_array($agreementIds) ? array_values(array_map(intval(...), array_filter($agreementIds, is_numeric(...)))) : null;
+            $agreementIds = $this->_getAgreementIds();
 
             // Acquire lock to prevent concurrent order placement with webhook handlers
             /** @var Maho_Paypal_Helper_Data $paypalHelper */

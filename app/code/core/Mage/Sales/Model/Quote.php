@@ -1399,6 +1399,21 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
+     * The grand total that the page showed to the customer, or null when the flow shows none. Mage_Sales_Service_Order
+     * refuses the order when the total is a different one. This value is not saved.
+     */
+    public function getShownTotal(): ?float
+    {
+        $value = $this->getData('shown_total');
+        return $value === null ? null : (float) $value;
+    }
+
+    public function setShownTotal(?float $value): static
+    {
+        return $this->setData('shown_total', $value);
+    }
+
+    /**
      * Generate new increment order id and associate it with current quote
      */
     public function reserveOrderId(): static
