@@ -195,6 +195,27 @@ describe('Attribute set groups and attributes', function (): void {
         expect(apiDelete(ASET_PATH . "/{$setId}/attributes/{$attribute['id']}", $token)['status'])->toBe(404);
     });
 
+    it('writes the changed groups and the ID of the set to the admin activity log', function (): void {
+        if (!Mage::helper('adminactivitylog')->isEnabled()) {
+            $this->markTestSkipped('The admin activity log is off');
+        }
+        $token = adminToken();
+        $id = (int) asetCreate()['json']['id'];
+        apiPost(ASET_PATH . "/{$id}/groups", ['name' => 'Pest group'], $token);
+        apiDelete(ASET_PATH . "/{$id}", $token);
+
+        $activities = array_values(Mage::getResourceModel('adminactivitylog/activity_collection')
+            ->addFieldToFilter('entity_type', 'attribute_set')
+            ->addFieldToFilter('entity_id', $id)
+            ->setOrder('activity_id', 'ASC')
+            ->getItems());
+        expect(array_map(static fn(Maho_AdminActivityLog_Model_Activity $activity): string => $activity->getActionType(), $activities))
+            ->toBe(['create', 'update', 'delete'])
+            ->and($activities[1]->getOldData()['groups'])->not->toContain('Pest group')
+            ->and($activities[1]->getNewData()['groups'])->toContain('Pest group')
+            ->and($activities[2]->getOldData()['groups'])->toContain('Pest group');
+    });
+
     it('refuses to remove a system attribute from a set', function (): void {
         $create = asetCreate();
         $nameId = (int) Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'name')->getId();

@@ -67,7 +67,7 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
                 $this->logApiActivity('attribute', 'update', $oldData, $attribute);
             } else {
                 $service->delete($attribute);
-                $this->logApiActivity('attribute', 'delete', $oldData, null);
+                $this->logApiActivity('attribute', 'delete', $oldData, null, $id);
             }
             return null;
         }

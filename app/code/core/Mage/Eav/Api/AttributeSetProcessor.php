@@ -15,6 +15,7 @@ namespace Mage\Eav\Api;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use Maho\ApiPlatform\Http\RequestInput;
+use Maho\DataObject;
 use Symfony\Bundle\SecurityBundle\Security;
 
 final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
@@ -44,15 +45,15 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         if ($operation instanceof DeleteOperationInterface) {
             $isPart = in_array($name, ['attribute_set_attribute_unassign', 'attribute_set_group_delete'], true);
             $set = $this->load($id, $isPart ? 'write' : 'delete');
-            $oldData = $set->getData();
+            $oldData = $this->snapshot($set);
             if ($isPart) {
                 $name === 'attribute_set_group_delete'
                     ? $this->setService()->deleteGroup($set, (int) ($uriVariables['groupId'] ?? 0))
                     : $this->setService()->unassignAttribute($set, (int) ($uriVariables['attributeId'] ?? 0));
-                $this->logApiActivity('attribute_set', 'update', $oldData, $set);
+                $this->logUpdate($set, $oldData);
             } else {
                 $this->setService()->delete($set);
-                $this->logApiActivity('attribute_set', 'delete', $oldData, null);
+                $this->logApiActivity('attribute_set', 'delete', $oldData, null, $id);
             }
             return null;
         }
@@ -83,7 +84,7 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         $set = $this->setService()->newSet($entityType)
             ->setAttributeSetName($input->string('name'));
         $this->setService()->save($set, $input->int('skeletonId'));
-        $this->logApiActivity('attribute_set', 'create', null, $set);
+        $this->logApiActivity('attribute_set', 'create', null, new DataObject($this->snapshot($set)), (int) $set->getId());
 
         return $this->toDto((int) $set->getId());
     }
@@ -95,13 +96,13 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
     {
         self::rejectUnknownFields($body, ['name', ...self::IGNORED_FIELDS]);
         $set = $this->load($id, 'write');
-        $oldData = $set->getData();
+        $oldData = $this->snapshot($set);
         $name = RequestInput::of($body)->string('name');
         if ($name !== null) {
             $set->setAttributeSetName($name);
         }
         $this->setService()->save($set);
-        $this->logApiActivity('attribute_set', 'update', $oldData, $set);
+        $this->logUpdate($set, $oldData);
 
         return $this->toDto($id);
     }
@@ -130,9 +131,9 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         if ($labels !== null) {
             $group->setStoreLabels($labels + $group->getStoreLabels());
         }
-        $oldData = $set->getData();
+        $oldData = $this->snapshot($set);
         $this->setService()->saveGroup($set, $group);
-        $this->logApiActivity('attribute_set', 'update', $oldData, $set);
+        $this->logUpdate($set, $oldData);
 
         return $this->toDto($id);
     }
@@ -145,14 +146,14 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         self::rejectUnknownFields($body, ['attributeId', 'attributeCode', 'groupId', 'groupName', 'sortOrder', ...self::IGNORED_FIELDS]);
         $input = RequestInput::of($body);
         $set = $this->load($id, 'write');
-        $oldData = $set->getData();
+        $oldData = $this->snapshot($set);
         $this->setService()->assignAttribute(
             $set,
             $input->int('attributeId') ?? $input->string('attributeCode'),
             $input->int('groupId') ?? $input->string('groupName'),
             $input->int('sortOrder') ?? 0,
         );
-        $this->logApiActivity('attribute_set', 'update', $oldData, $set);
+        $this->logUpdate($set, $oldData);
 
         return $this->toDto($id);
     }
@@ -165,6 +166,35 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         $set = $this->setService()->getManagedById($id);
         $this->checkEntityTypeAccess(AttributeSet::class, $this->setService()->getEntityTypeCode($set), $operation);
         return $set;
+    }
+
+    /**
+     * Return the fields of $set for the activity log. The groups are text with one value on each line, so that the
+     * log marks the lines that change.
+     *
+     * @return array<string, mixed>
+     */
+    private function snapshot(\Mage_Eav_Model_Entity_Attribute_Set $set): array
+    {
+        $dto = $this->provider->setDto($set);
+        return [
+            'attribute_set_id' => $dto->id,
+            'entity_type' => $dto->entityType,
+            'attribute_set_name' => $dto->attributeSetName,
+            'groups' => json_encode($dto->groups, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $oldData the snapshot of $set before the change
+     */
+    private function logUpdate(\Mage_Eav_Model_Entity_Attribute_Set $set, array $oldData): void
+    {
+        $newData = $this->snapshot($set);
+        if ($newData['groups'] === $oldData['groups']) {
+            unset($newData['groups'], $oldData['groups']);
+        }
+        $this->logApiActivity('attribute_set', 'update', $oldData, new DataObject($newData), (int) $set->getId());
     }
 
     private function toDto(int $id): AttributeSet

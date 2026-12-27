@@ -15,6 +15,8 @@ use Maho\DataObject;
 trait ActivityLogTrait
 {
     /**
+     * $entityId is the ID of the record. Give it when $model has no ID, and for a delete.
+     *
      * @param array<string, mixed>|null $oldData
      */
     protected function logApiActivity(
@@ -22,6 +24,7 @@ trait ActivityLogTrait
         string $action,
         ?array $oldData,
         ?DataObject $model,
+        ?int $entityId = null,
     ): void {
         try {
             /** @var \Maho_AdminActivityLog_Model_Activity $activity */
@@ -29,7 +32,7 @@ trait ActivityLogTrait
             $activity->logActivity([
                 'entity_type' => $entityType,
                 'action_type' => $action,
-                'entity_id' => $model ? (int) $model->getId() : ($oldData['entity_id'] ?? $oldData['page_id'] ?? $oldData['block_id'] ?? 0),
+                'entity_id' => $entityId ?? ($model ? (int) $model->getId() : ($oldData['entity_id'] ?? $oldData['page_id'] ?? $oldData['block_id'] ?? 0)),
                 'old_data' => $oldData,
                 'new_data' => $model?->getData(),
             ]);
