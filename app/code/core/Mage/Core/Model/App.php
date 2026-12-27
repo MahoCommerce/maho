@@ -305,7 +305,7 @@ class Mage_Core_Model_App
         $rootSpan = $tracer ? Maho_OpenTelemetry_Model_Request::start($tracer) : null;
         if ($rootSpan) {
             // Actions that exit() skip the finally below
-            register_shutdown_function([Maho_OpenTelemetry_Model_Request::class, 'finishAtShutdown'], $tracer, $rootSpan);
+            register_shutdown_function(Maho_OpenTelemetry_Model_Request::finishAtShutdown(...), $tracer, $rootSpan);
         }
 
         $dispatchError = false;

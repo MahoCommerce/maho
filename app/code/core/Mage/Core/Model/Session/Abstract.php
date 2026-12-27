@@ -451,7 +451,7 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
 
         // Actions that exit() and failed dispatches skip finishRequest()
         if (!self::$closeAtShutdown) {
-            register_shutdown_function([self::class, 'closeSession']);
+            register_shutdown_function(self::closeSession(...));
             self::$closeAtShutdown = true;
         }
 
