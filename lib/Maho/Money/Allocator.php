@@ -30,9 +30,8 @@ final class Allocator
      * weights each get their exact share of the total, then each share is split over its own weights.
      * When the weights add up to zero, the last weight gets the total.
      *
-     * @template TKey of array-key
-     * @param array<TKey, float|int> $weights
-     * @return array<TKey, float> The parts, with the keys and in the order of $weights.
+     * @param array<int|string, float|int> $weights
+     * @return array<int|string, float> The parts, with the keys and in the order of $weights.
      */
     public static function allocate(float $total, array $weights, int $precision = 2): array
     {

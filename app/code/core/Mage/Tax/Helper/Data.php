@@ -757,9 +757,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Round the exact tax amounts of each group, so that the rounded amounts of a group add up to its rounded sum.
      *
-     * @template TKey of array-key
-     * @param array<string, array<TKey, float>> $groups
-     * @return array<string, array<TKey, float>>
+     * @param array<string, array<int|string, float>> $groups
+     * @return array<string, array<int|string, float>>
      */
     public function roundTaxGroups(array $groups, int $precision): array
     {
@@ -772,9 +771,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * +1.00 and -1.00 do not become two zeros. A $total above the rounded sum adds to the positive amounts,
      * and a $total below it adds to the negative amounts, so that no amount changes its sign.
      *
-     * @template TKey of array-key
-     * @param array<TKey, float> $amounts
-     * @return array<TKey, float>
+     * @param array<int|string, float> $amounts
+     * @return array<int|string, float>
      */
     public function roundTaxAmounts(array $amounts, int $precision, ?float $total = null): array
     {
