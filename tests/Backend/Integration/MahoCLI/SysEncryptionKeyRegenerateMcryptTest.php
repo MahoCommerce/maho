@@ -103,7 +103,7 @@ function mcryptCompatRunSubprocess(object $test, string $name, string $script): 
     file_put_contents($scriptPath, $script);
 
     exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($scriptPath) . ' 2>&1', $output, $code);
-    $resultLine = array_values(array_filter($output, fn(string $line): bool => str_starts_with($line, 'RESULT:')))[0] ?? null;
+    $resultLine = array_first(array_filter($output, fn(string $line): bool => str_starts_with($line, 'RESULT:')));
 
     if ($code !== 0 || $resultLine === null) {
         $test->fail("$name subprocess failed (exit $code):\n" . implode("\n", $output));
@@ -184,7 +184,7 @@ test('M1 blowfish-encrypted data decrypts and re-encrypts to sodium', function (
     file_put_contents($scriptPath, $script);
 
     exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($scriptPath) . ' 2>&1', $output, $code);
-    $resultLine = array_values(array_filter($output, fn(string $line): bool => str_starts_with($line, 'RESULT:')))[0] ?? null;
+    $resultLine = array_first(array_filter($output, fn(string $line): bool => str_starts_with($line, 'RESULT:')));
 
     if ($code !== 0 || $resultLine === null) {
         $this->fail("mcrypt round-trip subprocess failed (exit $code):\n" . implode("\n", $output));
