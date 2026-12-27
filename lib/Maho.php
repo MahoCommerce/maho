@@ -88,7 +88,7 @@ final class Maho
                 \Maho\ComposerPlugin\ApiPermissionCompiler::compileRuntime($outputDir, $log);
             }
         } catch (\Throwable $e) {
-            return [false, $e->getMessage() . (empty($messages) ? '' : "\n" . implode("\n", $messages))];
+            return [false, $e->getMessage() . ($messages === [] ? '' : "\n" . implode("\n", $messages))];
         }
 
         // Drop the cached attributes singleton so the next call re-reads the new file.

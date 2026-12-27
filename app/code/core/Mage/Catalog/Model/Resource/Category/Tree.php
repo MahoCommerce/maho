@@ -394,7 +394,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
         }
 
         // collect paths of specified IDs and build query to collect their parents, children, and siblings
-        if (!empty($ids)) {
+        if ($ids !== []) {
             $select = $this->_conn->select()
                 ->from($this->_table, ['path', 'level'])
                 ->where('entity_id IN (?)', $ids);

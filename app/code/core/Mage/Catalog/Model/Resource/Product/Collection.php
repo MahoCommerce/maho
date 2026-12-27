@@ -1573,7 +1573,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
         foreach ($this->getItems() as $item) {
             $data = $tierPrices[$item->getId()];
-            if (!empty($data) && $websiteId) {
+            if ($data !== [] && $websiteId) {
                 $data = $backend->preparePriceData($data, $item->getTypeId(), $websiteId);
             }
             $item->setData('tier_price', $data);

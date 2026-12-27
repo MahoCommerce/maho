@@ -875,7 +875,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
         // Prepare scripts for bottom insertion
         $scriptsHtml = '';
-        if (!empty($scripts)) {
+        if ($scripts !== []) {
             $scriptsHtml = implode("\n", $scripts);
 
             // Add loader for load on intent mode

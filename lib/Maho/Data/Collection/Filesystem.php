@@ -292,7 +292,7 @@ class Filesystem extends Collection
         }
 
         // apply filters on generated data
-        if (!empty($this->_filters)) {
+        if ($this->_filters !== []) {
             foreach ($this->$attributeName as $key => $row) {
                 if (!$this->_filterRow($row)) {
                     unset($this->{$attributeName}[$key]);
@@ -301,7 +301,7 @@ class Filesystem extends Collection
         }
 
         // sort (keys are lost!)
-        if (!empty($this->_orders)) {
+        if ($this->_orders !== []) {
             usort($this->$attributeName, $this->_usort(...));
         }
     }

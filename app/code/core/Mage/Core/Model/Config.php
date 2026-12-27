@@ -543,7 +543,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
             $tags[] = self::CACHE_TAG;
         }
 
-        if (!empty($this->_cacheSections)) {
+        if ($this->_cacheSections !== []) {
             /** @var Mage_Core_Model_Config_Element $xml */
             $xml = clone $this->_xml;
             foreach ($this->_cacheSections as $sectionName => $level) {
@@ -824,7 +824,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      */
     protected function _isAllowedModule(string $moduleName): bool
     {
-        if (empty($this->_allowedModules)) {
+        if ($this->_allowedModules === []) {
             return true;
         }
         return in_array($moduleName, $this->_allowedModules);

@@ -634,7 +634,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
         }
 
         if (is_array($value)) {
-            if (empty($value)) {
+            if ($value === []) {
                 return 'NULL'; // Makes IN(NULL) which is always false
             }
             foreach ($value as &$val) {

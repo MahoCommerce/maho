@@ -205,7 +205,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
             while (($csvLine = $io->streamReadCsv()) !== false) {
                 $rowNumber++;
 
-                if (empty($csvLine)) {
+                if ($csvLine === []) {
                     continue;
                 }
 

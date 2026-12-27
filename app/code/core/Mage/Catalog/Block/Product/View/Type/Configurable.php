@@ -223,7 +223,7 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
             $config['variantOldPrices'][$productId] = $price === null ? null : $helper->registerJsPrice($helper->convertPrice($price));
         }
 
-        if ($preconfiguredFlag && !empty($defaultValues)) {
+        if ($preconfiguredFlag && $defaultValues !== []) {
             $config['defaultValues'] = $defaultValues;
         }
 
