@@ -19,7 +19,6 @@ use Maho\Data\Form\Element\AbstractElement;
 class File extends AbstractElement
 {
     /**
-     * File constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

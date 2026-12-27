@@ -82,9 +82,6 @@ class Maho_Giftcard_Model_Observer
         Mage::getService('giftcard/giftcard')->sendToRecipient($giftcard, (int) $order->getStoreId());
     }
 
-    /**
-     * Create a gift card
-     */
     protected function _createGiftcard(
         float $amount,
         Mage_Sales_Model_Order $order,

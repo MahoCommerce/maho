@@ -42,9 +42,6 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      */
     protected ?array $_inactiveCategoryIds = null;
 
-    /**
-     * store id
-     */
     protected ?int $_storeId                          = null;
 
     /**

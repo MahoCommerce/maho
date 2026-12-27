@@ -19,7 +19,6 @@ use Maho\Data\Form\Element\AbstractElement;
 class Link extends AbstractElement
 {
     /**
-     * Link constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

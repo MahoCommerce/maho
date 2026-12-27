@@ -16,8 +16,6 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
     protected ?string $_moduleName = 'Mage_Shipping';
 
     /**
-     * Allowed hash keys
-     *
      * @var list<string>
      */
     protected array $_allowedHashKeys = ['ship_id', 'order_id', 'track_id'];

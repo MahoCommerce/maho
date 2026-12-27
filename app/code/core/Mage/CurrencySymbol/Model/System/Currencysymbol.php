@@ -22,14 +22,8 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      */
     protected array $_symbolsData = [];
 
-    /**
-     * Store id
-     */
     protected ?int $_storeId = null;
 
-    /**
-     * Website id
-     */
     protected ?int $_websiteId = null;
     /**
      * Cache types which should be invalidated

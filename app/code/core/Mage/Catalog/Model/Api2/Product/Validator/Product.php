@@ -33,7 +33,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
     protected mixed $_operation = null;
 
     /**
-     * Mage_Catalog_Model_Api2_Product_Validator_Product constructor.
      * @param array $options
      * @throws Exception
      */

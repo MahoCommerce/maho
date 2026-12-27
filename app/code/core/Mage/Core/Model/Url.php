@@ -450,7 +450,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     }
 
     /**
-     * Set Action name
      * Reset route path if action name has changed
      */
     public function setActionName(?string $data): static

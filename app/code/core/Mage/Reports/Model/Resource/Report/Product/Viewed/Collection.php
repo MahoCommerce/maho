@@ -12,14 +12,9 @@ declare(strict_types=1);
 
 class Mage_Reports_Model_Resource_Report_Product_Viewed_Collection extends Mage_Reports_Model_Resource_Report_Collection_Abstract
 {
-    /**
-     * Rating limit
-     */
     protected int $_ratingLimit        = 5;
 
     /**
-     * Selected columns
-     *
      * @var array<string, string|\Maho\Db\Expr>
      */
     protected array $_selectedColumns = [];

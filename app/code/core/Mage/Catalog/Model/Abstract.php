@@ -41,8 +41,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     protected array $_storeValuesFlags = [];
 
     /**
-     * Locked attributes
-     *
      * @var array<string, true>
      */
     protected array $_lockedAttributes = [];

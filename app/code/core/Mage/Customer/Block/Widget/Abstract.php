@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_Customer_Block_Widget_Abstract
- *
  * @package    Mage_Customer
  */
 class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template

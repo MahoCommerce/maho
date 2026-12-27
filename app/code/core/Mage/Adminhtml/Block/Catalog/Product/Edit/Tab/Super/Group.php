@@ -19,9 +19,6 @@ declare(strict_types=1);
  */
 class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adminhtml_Block_Widget_Grid implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
-    /**
-     * Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group constructor.
-     */
     public function __construct()
     {
         parent::__construct();

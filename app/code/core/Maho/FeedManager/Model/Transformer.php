@@ -72,8 +72,6 @@ class Maho_FeedManager_Model_Transformer
     ];
 
     /**
-     * Category labels
-     *
      * @var array<string, string>
      */
     protected static array $_categoryLabels = [

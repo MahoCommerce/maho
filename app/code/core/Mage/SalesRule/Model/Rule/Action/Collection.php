@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_SalesRule_Model_Rule_Action_Collection
- *
  * @package    Mage_SalesRule
  *
  * @phpstan-import-type SelectOption from Mage_Rule_Model_Condition_Abstract

@@ -151,7 +151,6 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
     }
 
     /**
-     * Prepare store ids.
      * If one of store id is default (0) return all store ids
      *
      * @param list<int> $storeIds

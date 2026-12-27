@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_System_Store_Edit_Form extends Mage_Adminhtml_Block_Widget_Form
 {
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         parent::__construct();

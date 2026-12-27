@@ -19,9 +19,6 @@ declare(strict_types=1);
  */
 class Mage_Adminhtml_Block_Catalog_Category_Tab_Product extends Mage_Adminhtml_Block_Widget_Grid
 {
-    /**
-     * Mage_Adminhtml_Block_Catalog_Category_Tab_Product constructor.
-     */
     public function __construct()
     {
         parent::__construct();

@@ -65,9 +65,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
      */
     protected ?array $_filterValues = null;
 
-    /**
-     * Mage_Adminhtml_Block_Report_Grid constructor.
-     */
     public function __construct()
     {
         parent::__construct();

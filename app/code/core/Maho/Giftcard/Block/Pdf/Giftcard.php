@@ -49,8 +49,6 @@ class Maho_Giftcard_Block_Pdf_Giftcard extends Mage_Core_Block_Pdf
     }
 
     /**
-     * Get gift cards
-     *
      * @return array<Maho_Giftcard_Model_Giftcard>
      */
     public function getGiftcards(): array

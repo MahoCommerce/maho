@@ -30,9 +30,6 @@ class Mage_Api2_Model_Acl_Filter
      */
     protected ?Mage_Api2_Model_Resource $_resource = null;
 
-    /**
-     * Object constructor
-     */
     public function __construct(Mage_Api2_Model_Resource $resource)
     {
         $this->_resource = $resource;

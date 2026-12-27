@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Core_Model_Message_Notice extends Mage_Core_Model_Message_Abstract
 {
-    /**
-     * Mage_Core_Model_Message_Notice constructor.
-     */
     public function __construct(string $code)
     {
         parent::__construct(Mage_Core_Model_Message::NOTICE, $code);

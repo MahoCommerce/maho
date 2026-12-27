@@ -25,9 +25,6 @@ class Mage_Dataflow_Model_Batch_Io
      */
     protected ?string $_path = null;
 
-    /**
-     * Filename
-     */
     protected ?string $_filename = null;
 
     /**

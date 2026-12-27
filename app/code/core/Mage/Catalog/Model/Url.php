@@ -26,9 +26,6 @@ class Mage_Catalog_Model_Url
      */
     public const int ALLOWED_REQUEST_PATH_OVERFLOW = 10;
 
-    /**
-     * Resource model
-     */
     protected ?Mage_Catalog_Model_Resource_Url $_resourceModel = null;
 
     /**

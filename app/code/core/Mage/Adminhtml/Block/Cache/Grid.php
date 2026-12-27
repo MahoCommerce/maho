@@ -18,9 +18,6 @@ class Mage_Adminhtml_Block_Cache_Grid extends Mage_Adminhtml_Block_Widget_Grid
      * @var array<string, \Maho\DataObject>
      */
     protected array $_invalidatedTypes = [];
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         parent::__construct();

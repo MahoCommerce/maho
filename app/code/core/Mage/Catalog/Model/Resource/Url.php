@@ -538,9 +538,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         return $attributes;
     }
 
-    /**
-     * Prepare category parentId
-     */
     protected function _prepareCategoryParentId(\Maho\DataObject $category): static
     {
         if ($category->getPath() != $category->getId()) {

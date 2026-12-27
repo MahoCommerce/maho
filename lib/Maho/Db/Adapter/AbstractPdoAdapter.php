@@ -72,9 +72,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
      */
     protected array $_config = [];
 
-    /**
-     * Fetch mode
-     */
     protected int $_fetchMode = Statement::FETCH_ASSOC;
 
     /**
@@ -209,8 +206,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     protected bool $_autoQuoteIdentifiers = true;
 
     /**
-     * Constructor
-     *
      * @param ConnectionConfig $config
      */
     public function __construct(array $config)
@@ -2069,7 +2064,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     }
 
     /**
-     * Parse text size
      * Returns max allowed size if value is greater than max
      */
     protected function _parseTextSize(string|int $size): int

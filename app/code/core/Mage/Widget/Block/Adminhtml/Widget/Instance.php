@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Widget_Block_Adminhtml_Widget_Instance extends Mage_Adminhtml_Block_Widget_Grid_Container
 {
-    /**
-     * Block constructor
-     */
     public function __construct()
     {
         $this->_blockGroup = 'widget';

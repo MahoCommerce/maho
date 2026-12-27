@@ -72,8 +72,6 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
     protected ?string $_type = null;
 
     /**
-     * Object constructor.
-     *
      * @param array{0: Mage_ImportExport_Model_Import_Entity_Product, 1: string, attributes?: array<string, array<string, ProductAttributeParams>>} $params
      * @throws Exception
      */

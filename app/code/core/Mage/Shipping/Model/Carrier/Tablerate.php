@@ -24,14 +24,9 @@ class Mage_Shipping_Model_Carrier_Tablerate extends Mage_Shipping_Model_Carrier_
     #[\Override]
     protected bool $_isFixed = true;
 
-    /**
-     * Default condition name
-     */
     protected string $_default_condition_name = 'package_weight';
 
     /**
-     * Condition names
-     *
      * @var list<string>
      */
     protected array $_conditionNames = [];

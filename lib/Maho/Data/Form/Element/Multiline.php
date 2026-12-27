@@ -21,7 +21,6 @@ use Maho\Data\Form\Element\AbstractElement;
 class Multiline extends AbstractElement
 {
     /**
-     * Multiline constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

@@ -19,9 +19,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      */
     protected ?string $_productEntityId = null;
 
-    /**
-     * Product entity table name
-     */
     protected ?string $_productEntityTableName = null;
 
     /**

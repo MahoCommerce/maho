@@ -36,9 +36,6 @@ class Mage_Core_Controller_Request_Http
      */
     protected SymfonyRequest $symfonyRequest;
 
-    /**
-     * ORIGINAL_PATH_INFO
-     */
     protected string $_originalPathInfo = '';
     protected ?string $_storeCode = null;
     protected bool $_storeCodeInPath = false;
@@ -103,30 +100,16 @@ class Mage_Core_Controller_Request_Http
     protected array $_params = [];
 
     /**
-     * Aliases
-     *
      * @var array<string, string>
      */
     protected array $_aliases = [];
 
-    /**
-     * PATH_INFO
-     */
     protected string $_pathInfo = '';
 
-    /**
-     * Base URL
-     */
     protected ?string $_baseUrl = null;
 
-    /**
-     * Base path
-     */
     protected ?string $_basePath = null;
 
-    /**
-     * REQUEST_URI
-     */
     protected ?string $_requestUri = null;
 
     /**

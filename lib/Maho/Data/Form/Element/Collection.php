@@ -36,9 +36,6 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
      */
     private ?AbstractForm $_container = null;
 
-    /**
-     * Class constructor
-     */
     public function __construct(AbstractForm $container)
     {
         $this->_elements = [];
