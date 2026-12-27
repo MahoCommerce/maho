@@ -545,7 +545,7 @@ function createAndImportBehaviorCsv(array $data, string $behavior): void
     $handle = fopen($tmpFile, 'w');
 
     foreach ($data as $row) {
-        fputcsv($handle, $row);
+        fputcsv($handle, $row, escape: '\\');
     }
     fclose($handle);
 

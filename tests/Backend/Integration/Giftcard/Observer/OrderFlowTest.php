@@ -524,7 +524,6 @@ describe('Observer: Gift Card Creation on Invoice Paid', function (): void {
         // This tests the core functionality without needing to mock getAllItems
         $reflection = new ReflectionClass($this->observer);
         $method = $reflection->getMethod('_createGiftcard');
-        $method->setAccessible(true);
 
         $createdCard = $method->invoke(
             $this->observer,
@@ -627,7 +626,6 @@ describe('Observer: Gift Card Creation on Invoice Paid', function (): void {
         // Test creating 3 gift cards directly
         $reflection = new ReflectionClass($this->observer);
         $method = $reflection->getMethod('_createGiftcard');
-        $method->setAccessible(true);
 
         $codes = [];
         for ($i = 0; $i < 3; $i++) {

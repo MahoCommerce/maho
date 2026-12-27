@@ -97,7 +97,7 @@ it('generates correct parent-child relationships', function (): void {
 
     // Parse CSV to check parent-child relationships
     $categories = [];
-    $header = str_getcsv($lines[0]);
+    $header = str_getcsv($lines[0], escape: '\\');
     $categoryIdIndex = array_search('category_id', $header);
     $parentIdIndex = array_search('parent_id', $header);
     $nameIndex = array_search('name', $header);
@@ -108,7 +108,7 @@ it('generates correct parent-child relationships', function (): void {
             continue;
         }
 
-        $row = str_getcsv($lines[$i]);
+        $row = str_getcsv($lines[$i], escape: '\\');
         if (count($row) > max($categoryIdIndex, $parentIdIndex, $nameIndex)) {
             $categories[$row[$categoryIdIndex]] = [
                 'parent_id' => $row[$parentIdIndex],
@@ -152,7 +152,7 @@ it('exports multi-store data correctly', function (): void {
         foreach ($lines as $line) {
             // Look for lines that contain our test category
             if (str_contains($line, (string) $tempCategoryId)) {
-                $columns = str_getcsv($line);
+                $columns = str_getcsv($line, escape: '\\');
                 if (count($columns) >= 3) {
                     $storeCode = $columns[2];
 
@@ -195,7 +195,7 @@ it('maintains hierarchical order in export', function (): void {
 
     // Parse CSV to find parent-child relationships - limit processing for performance
     $categories = [];
-    $header = str_getcsv($lines[0]);
+    $header = str_getcsv($lines[0], escape: '\\');
     $categoryIdIndex = array_search('category_id', $header);
     $parentIdIndex = array_search('parent_id', $header);
 
@@ -205,7 +205,7 @@ it('maintains hierarchical order in export', function (): void {
             continue;
         }
 
-        $row = str_getcsv($lines[$i]);
+        $row = str_getcsv($lines[$i], escape: '\\');
         if (count($row) > max($categoryIdIndex, $parentIdIndex)) {
             $categoryId = (int) $row[$categoryIdIndex];
             $parentId = (int) $row[$parentIdIndex];

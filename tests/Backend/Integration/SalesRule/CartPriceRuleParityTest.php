@@ -242,7 +242,7 @@ it('generates in the admin only with auto generation on, and with the configured
         Mage_SalesRule_Helper_Coupon::XML_PATH_SALES_RULE_COUPON_SUFFIX => '-END',
         Mage_SalesRule_Helper_Coupon::XML_PATH_SALES_RULE_COUPON_DASH_INTERVAL => '2',
     ];
-    $before = array_map(fn(string $path): mixed => $store->getConfig($path), array_combine(array_keys($paths), array_keys($paths)));
+    $before = array_map($store->getConfig(...), array_combine(array_keys($paths), array_keys($paths)));
 
     $message = 'Only a rule with generated coupons can generate coupons.';
     $refused = $adminGenerate(['qty' => '1', 'length' => '4', 'format' => 'num']);

@@ -39,13 +39,13 @@ describe('CSV Writer', function (): void {
             $lines = file($tempFile, FILE_IGNORE_NEW_LINES);
             expect($lines)->toHaveCount(3); // header + 2 data rows
 
-            $header = str_getcsv($lines[0]);
+            $header = str_getcsv($lines[0], escape: '\\');
             expect($header)->toBe(['id', 'title', 'price']);
 
-            $row1 = str_getcsv($lines[1]);
+            $row1 = str_getcsv($lines[1], escape: '\\');
             expect($row1)->toBe(['1', 'Test Product', '19.99']);
 
-            $row2 = str_getcsv($lines[2]);
+            $row2 = str_getcsv($lines[2], escape: '\\');
             expect($row2)->toBe(['2', 'Another Product', '29.99']);
         } finally {
             @unlink($tempFile);
@@ -64,7 +64,7 @@ describe('CSV Writer', function (): void {
 
             $lines = file($tempFile, FILE_IGNORE_NEW_LINES);
             expect($lines)->toHaveCount(1); // no header, just data
-            expect(str_getcsv($lines[0]))->toBe(['1', 'Product']);
+            expect(str_getcsv($lines[0], escape: '\\'))->toBe(['1', 'Product']);
         } finally {
             @unlink($tempFile);
         }
@@ -96,7 +96,7 @@ describe('CSV Writer', function (): void {
             $writer->close();
 
             $lines = file($tempFile, FILE_IGNORE_NEW_LINES);
-            $row = str_getcsv($lines[1]);
+            $row = str_getcsv($lines[1], escape: '\\');
             expect($row[1])->toBe('red,blue,green');
         } finally {
             @unlink($tempFile);

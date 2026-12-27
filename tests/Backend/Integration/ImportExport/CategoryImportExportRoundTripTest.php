@@ -255,7 +255,7 @@ function importFromCsvStringRoundTrip(string $csvContent): void
         throw new Exception('CSV content is too short');
     }
 
-    $header = str_getcsv($lines[0]);
+    $header = str_getcsv($lines[0], escape: '\\');
 
     // Find required column positions
     $categoryIdPos = array_search('category_id', $header);
@@ -280,7 +280,7 @@ function importFromCsvStringRoundTrip(string $csvContent): void
             continue;
         }
 
-        $cols = str_getcsv($line);
+        $cols = str_getcsv($line, escape: '\\');
         if (count($cols) <= max($categoryIdPos, $parentIdPos, $storePos, $namePos)) {
             continue;
         }

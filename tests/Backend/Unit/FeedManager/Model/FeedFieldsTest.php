@@ -14,8 +14,11 @@ uses(Tests\MahoBackendTestCase::class);
  */
 class MixedUnitPlatformAdapter extends Maho_FeedManager_Model_Platform_AbstractAdapter
 {
+    #[\Override]
     protected string $_code = 'mixedunit';
+    #[\Override]
     protected string $_name = 'Mixed Unit';
+    #[\Override]
     protected array $_optionalAttributes = [
         'id' => ['label' => 'Id', 'required' => false],
         'shipping_weight' => ['label' => 'Shipping Weight', 'required' => false, 'unit' => 'weight'],

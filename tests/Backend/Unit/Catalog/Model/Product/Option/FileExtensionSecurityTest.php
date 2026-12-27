@@ -18,7 +18,6 @@ describe('Product Option File Extension Security Validation', function (): void 
         // Use reflection to access protected method
         $this->reflection = new ReflectionClass($this->option);
         $this->validateMethod = $this->reflection->getMethod('validateFileExtensions');
-        $this->validateMethod->setAccessible(true);
     });
 
     afterEach(function (): void {

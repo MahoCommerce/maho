@@ -50,7 +50,6 @@ function multiSelectFilterStub(bool $multiple, array $appliedValues): Maho\DataO
 function invokeProtected(object $object, string $method): mixed
 {
     $ref = new ReflectionMethod($object, $method);
-    $ref->setAccessible(true);
     return $ref->invoke($object);
 }
 
@@ -91,7 +90,6 @@ describe('request value parsing', function (): void {
     beforeEach(function (): void {
         $this->filter = Mage::getModel('catalog/layer_filter_attribute');
         $this->parse = new ReflectionMethod($this->filter, '_parseRequestValues');
-        $this->parse->setAccessible(true);
     });
 
     test('the comma-separated form is split into values', function (): void {
@@ -123,7 +121,6 @@ describe('applied value canonicalisation', function (): void {
         $this->filter = Mage::getModel('catalog/layer_filter_attribute')
             ->setAttributeModel(multiSelectAttributeStub([4, 7]));
         $this->canonicalise = new ReflectionMethod($this->filter, '_getCanonicalOptionValue');
-        $this->canonicalise->setAccessible(true);
     });
 
     test('an exact option value resolves to itself', function (): void {
