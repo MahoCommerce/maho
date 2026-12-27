@@ -186,7 +186,7 @@ it('copies the gift messages of the cart and of a cart line to the order, and th
     expect(Mage::getModel('giftmessage/message')->load($order->getGiftMessageId())->getMessage())->toBe('Order message')
         ->and(Mage::getModel('giftmessage/message')->load($order->getAllVisibleItems()[0]->getGiftMessageId())->getMessage())->toBe('Line message');
 
-    Mage::register('current_order', $order);
+    // The order service registered the order as current_order, and the block reads it from there
     expect(Mage::app()->getLayout()->createBlock('sales/order_view')->toHtml())->toContain('Order message');
 });
 
