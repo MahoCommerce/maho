@@ -177,7 +177,7 @@ class DBQuery extends BaseMahoCommand
 
     private function executeSqlite(\Maho\Simplexml\Element|false $connConfig, string $query): int
     {
-        $dbPath = BP . DS . 'var' . DS . 'db' . DS . (string) $connConfig->dbname;
+        $dbPath = BP . DS . 'var' . DS . 'db' . DS . $connConfig->dbname;
 
         $command = sprintf(
             'sqlite3 -header -column %s %s',

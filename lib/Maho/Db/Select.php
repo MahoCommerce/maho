@@ -266,7 +266,7 @@ class Select implements \Stringable
         }
 
         for ($i = 2; array_key_exists((string) $name, $this->_parts[self::FROM]); ++$i) {
-            $name = $name . '_' . (string) $i;
+            $name = $name . '_' . $i;
         }
 
         return $name;
