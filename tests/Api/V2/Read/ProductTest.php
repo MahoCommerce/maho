@@ -56,13 +56,7 @@ describe('GET /api/rest/v2/products - Basic', function (): void {
 
         expect($response['status'])->toBe(200);
 
-        $productWithImage = null;
-        foreach (getItems($response) as $p) {
-            if (!empty($p['imageUrl'])) {
-                $productWithImage = $p;
-                break;
-            }
-        }
+        $productWithImage = array_find(getItems($response), fn($p) => !empty($p['imageUrl']));
 
         expect($productWithImage)->not->toBeNull();
         expect($productWithImage['imageUrl'])->toContain('media/catalog/product');
