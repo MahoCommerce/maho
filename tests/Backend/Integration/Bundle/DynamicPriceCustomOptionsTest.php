@@ -32,7 +32,7 @@ function dynamicBundleProductId(): int
 function dynamicBundleStoredOptionIds(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_option'), ['option_id'])
             ->where('product_id = ?', $productId)

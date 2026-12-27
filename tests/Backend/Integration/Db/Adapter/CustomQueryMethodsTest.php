@@ -188,7 +188,7 @@ describe('updateFromSelect', function (): void {
 
             $this->adapter->query($this->adapter->updateFromSelect($select, ['t' => $this->tempTableTarget]));
 
-            expect(array_map('intval', ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 0]);
+            expect(array_map(intval(...), ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 0]);
         });
 
         it('keeps an orWhere() condition after the join conditions', function (): void {
@@ -199,7 +199,7 @@ describe('updateFromSelect', function (): void {
 
             $this->adapter->query($this->adapter->updateFromSelect($select, ['t' => $this->tempTableTarget]));
 
-            expect(array_map('intval', ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 300]);
+            expect(array_map(intval(...), ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 300]);
         });
     });
 });

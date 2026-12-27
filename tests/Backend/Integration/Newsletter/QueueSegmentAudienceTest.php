@@ -146,7 +146,7 @@ function segmentAudienceLinkedIds(int $queueId): array
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     $table = Mage::getSingleton('core/resource')->getTableName('newsletter/queue_link');
 
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()->from($table, 'subscriber_id')->where('queue_id = ?', $queueId),
     ));
 }
@@ -253,7 +253,7 @@ it('counts the segmented audience in the grid, column and filter alike', functio
 
     $filtered = Mage::getResourceModel('newsletter/queue_collection')
         ->addFieldToFilter('subscribers_total', ['eq' => 1]);
-    expect(array_map('intval', array_keys($filtered->getItems())))->toContain((int) $queue->getId());
+    expect(array_map(intval(...), array_keys($filtered->getItems())))->toContain((int) $queue->getId());
 });
 
 it('names the segments that cover none of the selected stores', function (): void {

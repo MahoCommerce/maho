@@ -29,7 +29,7 @@ function storeOrderGridNavigation(string $column, string $direction): array
 
     $select = clone $collection->getSelect();
     $select->reset(Maho\Db\Select::COLUMNS)->columns(['entity_id'])->order("entity_id {$direction}");
-    return array_map('intval', Mage::getSingleton('core/resource')->getConnection('core_read')->fetchCol($select));
+    return array_map(intval(...), Mage::getSingleton('core/resource')->getConnection('core_read')->fetchCol($select));
 }
 
 /** @return array{prev_id: ?int, next_id: ?int, position: int, total: int}|null */

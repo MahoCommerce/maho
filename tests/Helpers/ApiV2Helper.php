@@ -58,7 +58,7 @@ class ApiV2Helper
         // Delete quotes (carts) and related records
         if (!empty(self::$createdEntities['quote'])) {
             $ids = self::$createdEntities['quote'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM sales_flat_quote_item WHERE quote_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_quote_address WHERE quote_id IN ({$idList})");
@@ -72,7 +72,7 @@ class ApiV2Helper
         // Delete reviews
         if (!empty(self::$createdEntities['review'])) {
             $ids = self::$createdEntities['review'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM review_detail WHERE review_id IN ({$idList})");
                 $write->query("DELETE FROM review_entity_summary WHERE entity_pk_value IN (SELECT entity_pk_value FROM review WHERE review_id IN ({$idList}))");
@@ -86,7 +86,7 @@ class ApiV2Helper
         // Delete wishlist items
         if (!empty(self::$createdEntities['wishlist_item'])) {
             $ids = self::$createdEntities['wishlist_item'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM wishlist_item WHERE wishlist_item_id IN ({$idList})");
             } catch (\Exception) {
@@ -97,7 +97,7 @@ class ApiV2Helper
         // Delete CMS pages
         if (!empty(self::$createdEntities['cms_page'])) {
             $ids = self::$createdEntities['cms_page'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM cms_page_store WHERE page_id IN ({$idList})");
                 $write->query("DELETE FROM cms_page WHERE page_id IN ({$idList})");
@@ -109,7 +109,7 @@ class ApiV2Helper
         // Delete CMS blocks
         if (!empty(self::$createdEntities['cms_block'])) {
             $ids = self::$createdEntities['cms_block'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM cms_block_store WHERE block_id IN ({$idList})");
                 $write->query("DELETE FROM cms_block WHERE block_id IN ({$idList})");
@@ -121,7 +121,7 @@ class ApiV2Helper
         // Delete blog posts
         if (!empty(self::$createdEntities['blog_post'])) {
             $ids = self::$createdEntities['blog_post'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM blog_post_store WHERE post_id IN ({$idList})");
                 $write->query("DELETE FROM blog_post_category WHERE post_id IN ({$idList})");
@@ -134,7 +134,7 @@ class ApiV2Helper
         // Delete categories
         if (!empty(self::$createdEntities['category'])) {
             $ids = self::$createdEntities['category'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM catalog_category_entity WHERE entity_id IN ({$idList})");
             } catch (\Exception) {
@@ -145,7 +145,7 @@ class ApiV2Helper
         // Delete revocation requests
         if (!empty(self::$createdEntities['revocation_request'])) {
             $ids = self::$createdEntities['revocation_request'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM revocation_request WHERE request_id IN ({$idList})");
             } catch (\Exception) {
@@ -156,7 +156,7 @@ class ApiV2Helper
         // Delete orders and related records
         if (!empty(self::$createdEntities['order'])) {
             $ids = self::$createdEntities['order'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM sales_flat_order_item WHERE order_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_order_address WHERE parent_id IN ({$idList})");
@@ -192,7 +192,7 @@ class ApiV2Helper
 
         // Delete admin users (and their role-assignment rows in admin_role)
         if (!empty(self::$createdEntities['admin_user'])) {
-            $idList = implode(',', array_map('intval', self::$createdEntities['admin_user']));
+            $idList = implode(',', array_map(intval(...), self::$createdEntities['admin_user']));
             try {
                 $write->query("DELETE FROM admin_role WHERE user_id IN ({$idList})");
                 $write->query("DELETE FROM admin_user WHERE user_id IN ({$idList})");
@@ -203,7 +203,7 @@ class ApiV2Helper
 
         // Delete admin roles (group rows) and any ACL rules attached to them
         if (!empty(self::$createdEntities['admin_role'])) {
-            $idList = implode(',', array_map('intval', self::$createdEntities['admin_role']));
+            $idList = implode(',', array_map(intval(...), self::$createdEntities['admin_role']));
             try {
                 $write->query("DELETE FROM admin_rule WHERE role_id IN ({$idList})");
                 $write->query("DELETE FROM admin_role WHERE role_id IN ({$idList})");
@@ -223,7 +223,7 @@ class ApiV2Helper
         ];
         foreach ($simpleTables as $type => [$table, $pk]) {
             if (!empty(self::$createdEntities[$type])) {
-                $idList = implode(',', array_map('intval', self::$createdEntities[$type]));
+                $idList = implode(',', array_map(intval(...), self::$createdEntities[$type]));
                 try {
                     $write->query("DELETE FROM {$table} WHERE {$pk} IN ({$idList})");
                 } catch (\Exception) {
@@ -241,7 +241,7 @@ class ApiV2Helper
      */
     public static function getTrackedCounts(): array
     {
-        return array_map('count', self::$createdEntities);
+        return array_map(count(...), self::$createdEntities);
     }
 
     /**

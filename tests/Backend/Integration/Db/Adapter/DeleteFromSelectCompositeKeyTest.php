@@ -21,7 +21,7 @@ function deleteFromSelectTable(): string
 function deleteFromSelectStores(): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()
             ->from(deleteFromSelectTable(), ['store_id'])
             ->where('entity_id = ?', DELETE_FROM_SELECT_ENTITY)

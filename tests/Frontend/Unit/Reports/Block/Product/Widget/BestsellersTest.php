@@ -122,7 +122,7 @@ describe('Bestsellers widget block', function (): void {
             ->addStoreFilter()
             ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
             ->getAllIds();
-        $ids = array_values(array_map('intval', $ids));
+        $ids = array_values(array_map(intval(...), $ids));
 
         if (count($ids) < 2) {
             $this->markTestSkipped('Not enough enabled products to assert ordering.');
