@@ -75,7 +75,7 @@ describe('Time-based Customer Conditions', function (): void {
             }
 
             // Should include at least one customer with no orders
-            expect($hasCustomerWithNoOrders)->toBe(true);
+            expect($hasCustomerWithNoOrders)->toBeTrue();
         });
 
         test('excludes customers with no orders when using <= operator', function (): void {

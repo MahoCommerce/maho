@@ -242,6 +242,6 @@ describe('SalesRule Observer Integration', function (): void {
         Mage::dispatchEvent('sales_order_place_before', ['order' => $order]);
 
         // Nothing to verify except no errors occurred
-        expect(true)->toBe(true);
+        expect(true)->toBeTrue();
     });
 });

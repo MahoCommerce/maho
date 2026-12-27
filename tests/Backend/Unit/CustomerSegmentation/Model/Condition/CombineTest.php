@@ -29,7 +29,7 @@ describe('Segment Condition Combine', function (): void {
                 break;
             }
         }
-        expect($hasConditionsGroup)->toBe(true);
+        expect($hasConditionsGroup)->toBeTrue();
     });
 
     test('can generate SQL conditions for database queries', function (): void {
@@ -41,7 +41,7 @@ describe('Segment Condition Combine', function (): void {
         $sql = $this->combine->getConditionsSql($adapter, 1);
 
         // Empty conditions should return false
-        expect($sql)->toBe(false);
+        expect($sql)->toBeFalse();
     });
 
     test('handles negation in SQL generation', function (): void {
@@ -52,7 +52,7 @@ describe('Segment Condition Combine', function (): void {
         $sql = $this->combine->getConditionsSql($adapter, 1);
 
         // Empty conditions with negation should still return false
-        expect($sql)->toBe(false);
+        expect($sql)->toBeFalse();
 
         // Test that aggregator can be set
         expect($this->combine->getAggregator())->toBe('any');
@@ -132,7 +132,7 @@ describe('Segment Condition Combine', function (): void {
                 break;
             }
         }
-        expect($hasCartAttributes)->toBe(true);
+        expect($hasCartAttributes)->toBeTrue();
 
         // Should have cart-specific attributes
         $hasQtyCondition = false;
@@ -142,7 +142,7 @@ describe('Segment Condition Combine', function (): void {
                 break;
             }
         }
-        expect($hasQtyCondition)->toBe(true);
+        expect($hasQtyCondition)->toBeTrue();
     });
 
     test('handles complex SQL generation with nested conditions', function (): void {

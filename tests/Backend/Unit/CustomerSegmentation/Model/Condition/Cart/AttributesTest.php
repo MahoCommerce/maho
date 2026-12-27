@@ -162,7 +162,7 @@ describe('Cart Attributes Condition', function (): void {
         $this->condition->setAttribute('unsupported_attribute');
         $sql = $this->condition->getConditionsSql($adapter);
 
-        expect($sql)->toBe(false);
+        expect($sql)->toBeFalse();
     });
 
     test('formats attribute name with Cart prefix', function (): void {

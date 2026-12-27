@@ -230,7 +230,7 @@ describe('Customer Attributes Integration Tests', function (): void {
                 $sql = $condition->getConditionsSql($adapter);
 
                 expect($sql)->toBeString();
-                expect($sql)->not()->toBe(false);
+                expect($sql)->not()->toBeFalse();
             }
         });
 

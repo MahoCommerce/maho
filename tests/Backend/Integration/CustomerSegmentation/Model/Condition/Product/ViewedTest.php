@@ -201,7 +201,7 @@ describe('Product Viewed Condition Integration Tests', function (): void {
 
             $sql = $this->condition->getConditionsSql($this->adapter);
 
-            expect($sql)->toBe(false);
+            expect($sql)->toBeFalse();
         });
 
         test('handles empty values correctly', function (): void {

@@ -39,7 +39,7 @@ describe('Order Items Condition Integration Tests', function (): void {
                         }
                     }
                 }
-                expect($hasMatchingItem)->toBe(true, "Customer {$customerId} has no item with {$attribute} {$operator} {$value}");
+                expect($hasMatchingItem)->toBeTrue("Customer {$customerId} has no item with {$attribute} {$operator} {$value}");
             }
         })->with([
             // LIKE ignores case, so a "T-shirt" matches too
@@ -93,7 +93,7 @@ describe('Order Items Condition Integration Tests', function (): void {
                         }
                     }
                 }
-                expect($hasHighQtyTShirt)->toBe(true);
+                expect($hasHighQtyTShirt)->toBeTrue();
             }
         });
     });
@@ -115,7 +115,7 @@ describe('Order Items Condition Integration Tests', function (): void {
             expect(count($matchedCustomers))->toBe(0);
 
             // Verify no exceptions were thrown - if we get here, error handling worked
-            expect(true)->toBe(true);
+            expect(true)->toBeTrue();
         });
 
         test('excludes canceled orders', function (): void {

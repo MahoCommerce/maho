@@ -43,10 +43,10 @@ describe('Order Attributes Condition', function (): void {
         $this->condition->setValue('complete');
 
         $orderData = new \Maho\DataObject(['status' => 'complete']);
-        expect($this->condition->validate($orderData))->toBe(true);
+        expect($this->condition->validate($orderData))->toBeTrue();
 
         $orderData->setStatus('pending');
-        expect($this->condition->validate($orderData))->toBe(false);
+        expect($this->condition->validate($orderData))->toBeFalse();
     });
 
     test('can handle multiple value conditions', function (): void {
@@ -54,8 +54,8 @@ describe('Order Attributes Condition', function (): void {
         $this->condition->setOperator('()');
         $this->condition->setValue('complete,processing,shipped');
 
-        expect($this->condition->validate(new \Maho\DataObject(['status' => 'complete'])))->toBe(true);
-        expect($this->condition->validate(new \Maho\DataObject(['status' => 'processing'])))->toBe(true);
-        expect($this->condition->validate(new \Maho\DataObject(['status' => 'cancelled'])))->toBe(false);
+        expect($this->condition->validate(new \Maho\DataObject(['status' => 'complete'])))->toBeTrue();
+        expect($this->condition->validate(new \Maho\DataObject(['status' => 'processing'])))->toBeTrue();
+        expect($this->condition->validate(new \Maho\DataObject(['status' => 'cancelled'])))->toBeFalse();
     });
 });

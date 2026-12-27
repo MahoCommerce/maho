@@ -65,7 +65,7 @@ describe('Flag model reads legacy serialized flag_data', function (): void {
 
         $result = $flag->getFlagData();
         expect($result['stats']['products'])->toBe(500)
-            ->and($result['state']['running'])->toBe(false);
+            ->and($result['state']['running'])->toBeFalse();
     });
 });
 

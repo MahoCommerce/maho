@@ -139,7 +139,7 @@ describe('Resource model _unserializeField empty() edge cases', function (): voi
 
         // "false" is a non-empty string, so it goes to json_validate path
         // json_validate("false") = true, jsonDecode("false") = false (bool)
-        expect($payment->getData('additional_information'))->toBe(false);
+        expect($payment->getData('additional_information'))->toBeFalse();
     });
 
     it('decodes JSON-encoded empty array "[]"', function (): void {

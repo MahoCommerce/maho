@@ -191,7 +191,7 @@ it('imports a path that no field declares, and refuses it with its line when the
 
     $result = (new Config())->import($path);
     expect($result->updated)->toBe(2)
-        ->and(Mage::getConfig()->getNode('default/catalog/frontend/imp_undeclared'))->not->toBe(false);
+        ->and(Mage::getConfig()->getNode('default/catalog/frontend/imp_undeclared'))->not->toBeFalse();
 
     Mage::getConfig()->deleteConfig('catalog/frontend/imp_undeclared');
     unlink($path);

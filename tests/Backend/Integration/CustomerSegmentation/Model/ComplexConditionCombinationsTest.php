@@ -87,7 +87,7 @@ describe('Complex Condition Combinations', function (): void {
                 }
             }
 
-            expect($firstCondition || $secondCondition)->toBe(true);
+            expect($firstCondition || $secondCondition)->toBeTrue();
         }
     });
 
@@ -202,8 +202,8 @@ describe('Complex Condition Combinations', function (): void {
             $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
             $groupMatch = (int) $customer->getGroupId() === 1;
 
-            expect($firstNameMatch)->toBe(true);
-            expect($emailMatch && $groupMatch)->toBe(true);
+            expect($firstNameMatch)->toBeTrue();
+            expect($emailMatch && $groupMatch)->toBeTrue();
         }
     });
 
@@ -312,7 +312,7 @@ describe('Complex Condition Combinations', function (): void {
             $newsletterMatch = $subscriber->isSubscribed();
 
             $secondCondition = $emailMatch || $newsletterMatch;
-            expect($secondCondition)->toBe(true);
+            expect($secondCondition)->toBeTrue();
         }
     });
 

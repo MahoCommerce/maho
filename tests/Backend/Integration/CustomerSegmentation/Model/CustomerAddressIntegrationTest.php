@@ -34,7 +34,7 @@ describe('Customer Address Integration Tests', function (): void {
                         break;
                     }
                 }
-                expect($hasMatchingAddress)->toBe(true, "Customer {$customerId} has no address with {$attribute} {$operator} {$value}");
+                expect($hasMatchingAddress)->toBeTrue("Customer {$customerId} has no address with {$attribute} {$operator} {$value}");
             }
         })->with([
             'first name' => ['firstname', '==', 'John', 'Single', fn($a): bool => $a->getFirstname() === 'John'],
@@ -94,7 +94,7 @@ describe('Customer Address Integration Tests', function (): void {
                         break;
                     }
                 }
-                expect($hasMatchingAddress)->toBe(true);
+                expect($hasMatchingAddress)->toBeTrue();
             }
         });
 
@@ -180,7 +180,7 @@ describe('Customer Address Integration Tests', function (): void {
                         break;
                     }
                 }
-                expect($hasNonEmptyCompany)->toBe(true);
+                expect($hasNonEmptyCompany)->toBeTrue();
             }
         });
 
@@ -272,7 +272,7 @@ describe('Customer Address Integration Tests', function (): void {
             ];
 
             foreach ($expectedAttributes as $attr) {
-                expect(isset($options[$attr]))->toBe(true);
+                expect(isset($options[$attr]))->toBeTrue();
                 expect($options[$attr])->toBeString();
                 expect(strlen($options[$attr]))->toBeGreaterThan(0);
             }
