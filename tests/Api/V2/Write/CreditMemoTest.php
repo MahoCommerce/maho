@@ -372,7 +372,7 @@ function seedRefundableOrder(string $shippingMethod = 'freeshipping_freeshipping
             ->save();
 
         return $order->canCreditmemo() ? $orderId : null;
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         return null;
     }
 }

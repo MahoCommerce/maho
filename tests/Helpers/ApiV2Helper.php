@@ -51,7 +51,7 @@ class ApiV2Helper
     {
         try {
             $write = \Mage::getSingleton('core/resource')->getConnection('core_write');
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return; // DB not available
         }
 
@@ -64,7 +64,7 @@ class ApiV2Helper
                 $write->query("DELETE FROM sales_flat_quote_address WHERE quote_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_quote_payment WHERE quote_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_quote WHERE entity_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -78,7 +78,7 @@ class ApiV2Helper
                 $write->query("DELETE FROM review_entity_summary WHERE entity_pk_value IN (SELECT entity_pk_value FROM review WHERE review_id IN ({$idList}))");
                 $write->query("DELETE FROM review_store WHERE review_id IN ({$idList})");
                 $write->query("DELETE FROM review WHERE review_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -89,7 +89,7 @@ class ApiV2Helper
             $idList = implode(',', array_map('intval', $ids));
             try {
                 $write->query("DELETE FROM wishlist_item WHERE wishlist_item_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -101,7 +101,7 @@ class ApiV2Helper
             try {
                 $write->query("DELETE FROM cms_page_store WHERE page_id IN ({$idList})");
                 $write->query("DELETE FROM cms_page WHERE page_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -113,7 +113,7 @@ class ApiV2Helper
             try {
                 $write->query("DELETE FROM cms_block_store WHERE block_id IN ({$idList})");
                 $write->query("DELETE FROM cms_block WHERE block_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -126,7 +126,7 @@ class ApiV2Helper
                 $write->query("DELETE FROM blog_post_store WHERE post_id IN ({$idList})");
                 $write->query("DELETE FROM blog_post_category WHERE post_id IN ({$idList})");
                 $write->query("DELETE FROM blog_post_entity WHERE entity_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -137,7 +137,7 @@ class ApiV2Helper
             $idList = implode(',', array_map('intval', $ids));
             try {
                 $write->query("DELETE FROM catalog_category_entity WHERE entity_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -148,7 +148,7 @@ class ApiV2Helper
             $idList = implode(',', array_map('intval', $ids));
             try {
                 $write->query("DELETE FROM revocation_request WHERE request_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -164,7 +164,7 @@ class ApiV2Helper
                 $write->query("DELETE FROM sales_flat_order_status_history WHERE parent_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_order_grid WHERE entity_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_order WHERE entity_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -180,12 +180,12 @@ class ApiV2Helper
                             if ($product->getId()) {
                                 $product->delete();
                             }
-                        } catch (\Exception $e) {
+                        } catch (\Exception) {
                             $write->query('DELETE FROM catalog_product_entity WHERE entity_id = ' . (int) $id);
                         }
                     }
                 }, \Mage_Core_Model_App_Area::AREA_ADMINHTML);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -196,7 +196,7 @@ class ApiV2Helper
             try {
                 $write->query("DELETE FROM admin_role WHERE user_id IN ({$idList})");
                 $write->query("DELETE FROM admin_user WHERE user_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -207,7 +207,7 @@ class ApiV2Helper
             try {
                 $write->query("DELETE FROM admin_rule WHERE role_id IN ({$idList})");
                 $write->query("DELETE FROM admin_role WHERE role_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -226,7 +226,7 @@ class ApiV2Helper
                 $idList = implode(',', array_map('intval', self::$createdEntities[$type]));
                 try {
                     $write->query("DELETE FROM {$table} WHERE {$pk} IN ({$idList})");
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     // Ignore cleanup errors
                 }
             }
@@ -849,7 +849,7 @@ class ApiV2Helper
             try {
                 \Mage::app();
                 $bootstrapped = true;
-            } catch (\Throwable $e) {
+            } catch (\Throwable) {
                 // Unable to bootstrap, DB lookups will use fallbacks
             }
         }
@@ -946,7 +946,7 @@ class ApiV2Helper
             if ($sku) {
                 self::post("/api/rest/v2/guest-carts/{$maskedId}/items", ['sku' => $sku, 'qty' => 1]);
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             $maskedId = null;
         }
 
@@ -1106,7 +1106,7 @@ class ApiV2Helper
                 self::$baseUrl = rtrim($baseUrl, '/');
                 return self::$baseUrl;
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Fall through to default
         }
 
@@ -1193,7 +1193,7 @@ class ApiV2Helper
                 ->save();
 
             return (int) $customer->getId();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1218,7 +1218,7 @@ class ApiV2Helper
             if ($product->getId()) {
                 return ['id' => (int) $product->getId(), 'sku' => $product->getSku()];
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
         }
         return ['id' => null, 'sku' => null];
     }
@@ -1233,7 +1233,7 @@ class ApiV2Helper
                 ->setPageSize(1)
                 ->getFirstItem();
             return $product->getId() ? $product->getSku() : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1250,7 +1250,7 @@ class ApiV2Helper
                 ->setPageSize(1)
                 ->getFirstItem();
             return $category->getId() ? (int) $category->getId() : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1263,7 +1263,7 @@ class ApiV2Helper
                 ->setPageSize(1)
                 ->getFirstItem();
             return $order->getId() ? (int) $order->getId() : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1274,7 +1274,7 @@ class ApiV2Helper
             $read = \Mage::getSingleton('core/resource')->getConnection('core_read');
             $id = $read->fetchOne('SELECT entity_id FROM sales_flat_invoice ORDER BY entity_id ASC LIMIT 1');
             return $id ? (int) $id : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1321,7 +1321,7 @@ class ApiV2Helper
             if ($row) {
                 return ['orderId' => (int) $row['order_id'], 'invoiceId' => (int) $row['invoice_id']];
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Fall through to null.
         }
         return null;
@@ -1381,7 +1381,7 @@ class ApiV2Helper
             if ($guest) {
                 self::invoiceSeedOrder($guest);
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Best effort - dependent tests skip if an order couldn't be seeded.
         }
 
@@ -1413,7 +1413,7 @@ class ApiV2Helper
                 ->setVerified(0)
                 ->setReceivedAt((string) \Mage::app()->getLocale()->formatDateForDb(time()))
                 ->save();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // best effort
         }
     }
@@ -1473,7 +1473,7 @@ class ApiV2Helper
             $order = $service->getOrder();
 
             return $order && $order->getId() ? $order : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1494,7 +1494,7 @@ class ApiV2Helper
                 ->addObject($invoice)
                 ->addObject($order)
                 ->save();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // best effort
         }
     }
@@ -1514,7 +1514,7 @@ class ApiV2Helper
                 ->addObject($shipment)
                 ->addObject($order)
                 ->save();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // best effort
         }
     }
@@ -1537,7 +1537,7 @@ class ApiV2Helper
                 ->setInitialBalance(100.00);
             $giftcard->save();
             return ['code' => $code, 'id' => (int) $giftcard->getId()];
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return ['code' => null, 'id' => null];
         }
     }
@@ -1562,7 +1562,7 @@ class ApiV2Helper
                 ->save();
             $review->aggregate();
             return $productId;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1572,7 +1572,7 @@ class ApiV2Helper
         try {
             $customer = \Mage::getModel('customer/customer')->load($customerId);
             return $customer->getEmail() ?: 'test@example.com';
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return 'test@example.com';
         }
     }

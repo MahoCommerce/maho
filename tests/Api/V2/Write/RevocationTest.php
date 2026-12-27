@@ -175,7 +175,7 @@ function restoreRevocationConfig(): void
             $config->saveConfig($path, (string) ($value ?? ''), 'default', 0);
         }
         \Mage::app()->getCache()->cleanType('config');
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         // DB not available; nothing to restore.
     }
 }
@@ -195,7 +195,7 @@ function enableRevocation(): void
         $config->saveConfig('revocation/general/enabled', '1', 'default', 0);
         $config->saveConfig('revocation/general/cooling_off_days', '0', 'default', 0);
         \Mage::app()->getCache()->cleanType('config');
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         // DB not available, the test will skip on the availability check.
     }
 }
@@ -221,7 +221,7 @@ function findCustomerOwnedOrder(): ?array
             'customerId' => (int) $order->getCustomerId(),
             'incrementId' => (string) $order->getIncrementId(),
         ];
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         return null;
     }
 }
@@ -247,7 +247,7 @@ function createRevocationRequest(): ?int
             trackCreated('revocation_request', $id);
             return $id;
         }
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         // fall through
     }
 

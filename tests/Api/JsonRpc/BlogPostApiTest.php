@@ -36,7 +36,7 @@ describe('Blog Post JSON-RPC API', function (): void {
             foreach ($this->testPostIds as $postId) {
                 try {
                     $this->authenticatedCall('blog_post.delete', [$postId]);
-                } catch (Exception $e) {
+                } catch (Exception) {
                     // Ignore cleanup errors
                 }
             }
@@ -227,7 +227,7 @@ describe('Blog Post JSON-RPC API', function (): void {
             foreach ($this->testPostIds as $postId) {
                 try {
                     $this->authenticatedCall('blog_post.delete', [$postId]);
-                } catch (Exception $e) {
+                } catch (Exception) {
                     // Ignore cleanup errors
                 }
             }

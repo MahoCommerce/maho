@@ -91,7 +91,7 @@ afterAll(function (): void {
         try {
             Mage::getSingleton('core/resource')->getConnection('core_write')
                 ->delete('giftcard', ['code = ?' => $code]);
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Ignore cleanup errors
         }
     }
@@ -108,7 +108,7 @@ afterAll(function (): void {
         if ($group->getId()) {
             $group->delete();
         }
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         // Ignore cleanup errors
     } finally {
         Mage::unregister('isSecureArea');

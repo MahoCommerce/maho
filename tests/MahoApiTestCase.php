@@ -64,7 +64,7 @@ abstract class MahoApiTestCase extends \Tests\MahoBackendTestCase
         if ($this->sessionId) {
             try {
                 $this->apiClient->call('endSession', [], $this->sessionId);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore session cleanup errors
             }
             $this->sessionId = null;
