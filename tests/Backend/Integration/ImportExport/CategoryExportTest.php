@@ -65,9 +65,7 @@ beforeEach(function (): void {
     // Cache export result for tests that don't modify data
     static $cachedExport = null;
     $this->getCachedExport = function () use (&$cachedExport) {
-        if ($cachedExport === null) {
-            $cachedExport = $this->exportModel->exportFile();
-        }
+        $cachedExport ??= $this->exportModel->exportFile();
         return $cachedExport;
     };
 });
