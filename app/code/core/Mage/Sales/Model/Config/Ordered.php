@@ -124,12 +124,9 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
                         $configArray[$code]['before'],
                         $configArray[$beforeCode]['before'],
                     ));
-                    $configArray[$beforeCode]['after'] = array_merge(
-                        $configArray[$beforeCode]['after'],
-                        [$code],
-                        $data['after'],
-                    );
-                    $configArray[$beforeCode]['after'] = array_unique($configArray[$beforeCode]['after']);
+                    $other = $configArray[$beforeCode];
+                    $other['after'] = array_unique(array_merge($other['after'], [$code], $data['after']));
+                    $configArray[$beforeCode] = $other;
                 }
                 foreach ($data['after'] as $afterCode) {
                     if (!isset($configArray[$afterCode])) {
@@ -139,12 +136,9 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
                         $configArray[$code]['after'],
                         $configArray[$afterCode]['after'],
                     ));
-                    $configArray[$afterCode]['before'] = array_merge(
-                        $configArray[$afterCode]['before'],
-                        [$code],
-                        $data['before'],
-                    );
-                    $configArray[$afterCode]['before'] = array_unique($configArray[$afterCode]['before']);
+                    $other = $configArray[$afterCode];
+                    $other['before'] = array_unique(array_merge($other['before'], [$code], $data['before']));
+                    $configArray[$afterCode] = $other;
                 }
             }
             uasort($configArray, $this->_compareTotals(...));
