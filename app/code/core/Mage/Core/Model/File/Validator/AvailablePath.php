@@ -212,10 +212,7 @@ class Mage_Core_Model_File_Validator_AvailablePath
                 return true;
             }
         }
-        if ($protected) {
-            return true;
-        }
-        //return false because no one match with available path mask
-        return false;
+        //no path mask matched: fine for protected paths, an error for available ones
+        return $protected;
     }
 }

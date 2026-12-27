@@ -553,11 +553,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      */
     protected function _isCallableAttributeInstance(Mage_Eav_Model_Entity_Attribute_Abstract|Mage_Eav_Model_Entity_Attribute_Backend_Abstract|Mage_Eav_Model_Entity_Attribute_Frontend_Abstract|Mage_Eav_Model_Entity_Attribute_Source_Abstract $instance, string $method, array $args): bool
     {
-        if (!method_exists($instance, $method)) {
-            return false;
-        }
-
-        return true;
+        return method_exists($instance, $method);
     }
 
     /**

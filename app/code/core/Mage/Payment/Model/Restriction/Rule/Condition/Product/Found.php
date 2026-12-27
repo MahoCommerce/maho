@@ -144,9 +144,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
             return true;
         }
         // not found and we're making sure it doesn't exist
-        if (!$found && !$true) {
-            return true;
-        }
-        return false;
+        return !$found && !$true;
     }
 }

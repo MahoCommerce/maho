@@ -44,11 +44,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
      */
     public function canDisplayUseDefault(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool
     {
-        if (!$attribute->isScopeGlobal() && $this->getDataObject()->getStoreId()) {
-            return true;
-        }
-
-        return false;
+        return !$attribute->isScopeGlobal() && $this->getDataObject()->getStoreId();
     }
 
     /**
@@ -121,12 +117,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
         if (is_object($attribute)) {
             $attribute = $attribute->getAttributeCode();
         }
-
-        if ($this->getDataObject()->isLockedAttribute($attribute)) {
-            return true;
-        }
-
-        return false;
+        return (bool) $this->getDataObject()->isLockedAttribute($attribute);
     }
 
     #[\Override]

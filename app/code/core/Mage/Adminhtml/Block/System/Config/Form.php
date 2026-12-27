@@ -563,10 +563,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
         if ($this->getScope() == self::SCOPE_STORES && $showInDefault) {
             return true;
         }
-        if ($this->getScope() == self::SCOPE_WEBSITES && $showInDefault) {
-            return true;
-        }
-        return false;
+        return $this->getScope() == self::SCOPE_WEBSITES && $showInDefault;
     }
 
     /**
@@ -590,10 +587,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      */
     public function canUseWebsiteValue(bool $showInWebsite): bool
     {
-        if ($this->getScope() == self::SCOPE_STORES && $showInWebsite) {
-            return true;
-        }
-        return false;
+        return $this->getScope() == self::SCOPE_STORES && $showInWebsite;
     }
 
     /**

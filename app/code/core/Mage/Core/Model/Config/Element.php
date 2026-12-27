@@ -18,10 +18,7 @@ class Mage_Core_Model_Config_Element extends \Maho\Simplexml\Element
 
         if ($value === true) {
             $flag = strtolower((string) $flag);
-            if (!empty($flag) && $flag !== 'false' && $flag !== 'off') {
-                return true;
-            }
-            return false;
+            return !empty($flag) && $flag !== 'false' && $flag !== 'off';
         }
 
         return !empty($flag) && (strcasecmp($value, (string) $flag) === 0);

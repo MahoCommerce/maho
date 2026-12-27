@@ -29,11 +29,7 @@ class Mage_Adminhtml_Model_Email_PathValidator
         if (is_int($pathNode) || is_float($pathNode)) {
             $pathNode = (string) $pathNode;
         }
-        if (!$this->isEncryptedNodePath($pathNode)) {
-            return false;
-        }
-
-        return true;
+        return $this->isEncryptedNodePath($pathNode);
     }
 
     /**

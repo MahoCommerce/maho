@@ -82,10 +82,7 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
      */
     public function isMultiSelection(): bool
     {
-        if ($this->getType() == 'checkbox' || $this->getType() == 'multi') {
-            return true;
-        }
-        return false;
+        return $this->getType() == 'checkbox' || $this->getType() == 'multi';
     }
 
     /**

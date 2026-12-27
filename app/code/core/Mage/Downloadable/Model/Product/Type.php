@@ -84,10 +84,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     #[\Override]
     public function hasRequiredOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
-        if (parent::hasRequiredOptions($product) || $this->getProduct($product)->getLinksPurchasedSeparately()) {
-            return true;
-        }
-        return false;
+        return parent::hasRequiredOptions($product) || $this->getProduct($product)->getLinksPurchasedSeparately();
     }
 
     /**

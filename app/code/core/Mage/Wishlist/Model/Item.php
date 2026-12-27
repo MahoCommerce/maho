@@ -385,10 +385,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
             return false;
         }
         if (empty($selfOptions) && !empty($buyRequest)) {
-            if (!$product->isComposite()) {
-                return true;
-            }
-            return false;
+            return !$product->isComposite();
         }
 
         $requestArray = $buyRequest->getData();
@@ -396,10 +393,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
         if (!$this->_compareOptions($requestArray, $selfOptions)) {
             return false;
         }
-        if (!$this->_compareOptions($selfOptions, $requestArray)) {
-            return false;
-        }
-        return true;
+        return (bool) $this->_compareOptions($selfOptions, $requestArray);
     }
 
     /**
@@ -418,10 +412,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
         if (!$this->compareOptions($itemOptions, $productOptions)) {
             return false;
         }
-        if (!$this->compareOptions($productOptions, $itemOptions)) {
-            return false;
-        }
-        return true;
+        return (bool) $this->compareOptions($productOptions, $itemOptions);
     }
 
     /**

@@ -77,11 +77,7 @@ class ApiExceptionListener implements EventSubscriberInterface
 
         // Check Accept header
         $accept = $request->headers->get('Accept', '');
-        if (str_contains($accept, 'application/json')) {
-            return true;
-        }
-
-        return false;
+        return str_contains($accept, 'application/json');
     }
 
     private function createErrorResponse(\Throwable $exception, ?\Symfony\Component\HttpFoundation\Request $request = null): JsonResponse

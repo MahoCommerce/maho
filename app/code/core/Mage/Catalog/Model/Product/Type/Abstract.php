@@ -733,10 +733,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      */
     public function hasRequiredOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
-        if ($this->getProduct($product)->getRequiredOptions()) {
-            return true;
-        }
-        return false;
+        return (bool) $this->getProduct($product)->getRequiredOptions();
     }
 
     /**

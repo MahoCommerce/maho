@@ -451,9 +451,6 @@ abstract class Mage_Eav_Model_Form
      */
     protected function _isAttributeOmitted(Mage_Eav_Model_Attribute $attribute): bool
     {
-        if ($this->_ignoreInvisible && !$attribute->getIsVisible()) {
-            return true;
-        }
-        return false;
+        return $this->_ignoreInvisible && !$attribute->getIsVisible();
     }
 }

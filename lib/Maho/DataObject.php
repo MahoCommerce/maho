@@ -615,10 +615,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      */
     public function isEmpty(): bool
     {
-        if (empty($this->_data)) {
-            return true;
-        }
-        return false;
+        return empty($this->_data);
     }
 
     /**

@@ -432,10 +432,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     public function hasProductUrl(Mage_Catalog_Model_Product $product): bool
     {
-        if ($product->getVisibleInSiteVisibilities()) {
-            return true;
-        }
-        return false;
+        return (bool) $product->getVisibleInSiteVisibilities();
     }
 
     /**

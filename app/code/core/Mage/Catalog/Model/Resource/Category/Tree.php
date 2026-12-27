@@ -268,10 +268,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      */
     protected function _getItemIsActive(int $id): bool
     {
-        if (!in_array($id, $this->_inactiveItems)) {
-            return true;
-        }
-        return false;
+        return !in_array($id, $this->_inactiveItems);
     }
 
     /**

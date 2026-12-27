@@ -181,10 +181,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      */
     public function getIsItemRowTotalCompoundable(Mage_Sales_Model_Quote_Item_Abstract $item): bool
     {
-        if ($item->getData("skip_compound_{$this->_itemRowTotalKey}")) {
-            return false;
-        }
-        return true;
+        return !$item->getData("skip_compound_{$this->_itemRowTotalKey}");
     }
 
     /**

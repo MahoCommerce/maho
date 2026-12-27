@@ -441,11 +441,7 @@ class File extends \Maho\Io
             // If it's not a valid path, file_exists() will return a falsey value, and the @ will keep it from complaining about the bad string.
             return !(@file_exists($src) && str_contains($src, chr(0)));
         }
-        if (is_resource($src)) {
-            return true;
-        }
-
-        return false;
+        return is_resource($src);
     }
 
     /**

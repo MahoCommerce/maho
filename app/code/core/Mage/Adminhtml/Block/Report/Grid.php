@@ -534,10 +534,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     public function getCountTotals(): bool
     {
         $totals = $this->getGrandTotals()->getData();
-        if (parent::getCountTotals() && count($totals)) {
-            return true;
-        }
-        return false;
+        return parent::getCountTotals() && count($totals);
     }
 
     /**

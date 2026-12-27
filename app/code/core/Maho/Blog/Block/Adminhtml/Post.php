@@ -31,9 +31,6 @@ class Maho_Blog_Block_Adminhtml_Post extends Mage_Adminhtml_Block_Widget_Contain
 
     public function isSingleStoreMode(): bool
     {
-        if (!Mage::app()->isSingleStoreMode()) {
-            return false;
-        }
-        return true;
+        return (bool) Mage::app()->isSingleStoreMode();
     }
 }

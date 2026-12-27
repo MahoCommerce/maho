@@ -950,12 +950,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         $product    = $this->getProduct($product);
         $this->setStoreFilter($product->getStoreId(), $product);
         $collection = $this->getSelectionsCollection($this->getOptionsIds($product), $product);
-
-        if (count($collection) > 0 || $product->getOptions()) {
-            return true;
-        }
-
-        return false;
+        return count($collection) > 0 || $product->getOptions();
     }
 
     /**

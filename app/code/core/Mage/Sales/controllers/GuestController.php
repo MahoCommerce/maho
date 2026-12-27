@@ -28,10 +28,7 @@ class Mage_Sales_GuestController extends Mage_Sales_Controller_Abstract
     protected function _canViewOrder(Mage_Sales_Model_Order $order): bool
     {
         $currentOrder = Mage::registry('current_order');
-        if ($order->getId() && ($order->getId() === $currentOrder->getId())) {
-            return true;
-        }
-        return false;
+        return $order->getId() && ($order->getId() === $currentOrder->getId());
     }
 
     #[\Override]

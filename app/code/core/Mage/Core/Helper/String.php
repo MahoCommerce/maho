@@ -578,11 +578,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         if (json_validate((string) $str)) {
             return true;
         }
-
-        if (!unserialize((string) $str, ['allowed_classes' => false])) {
-            return false;
-        }
-
-        return true;
+        return (bool) unserialize((string) $str, ['allowed_classes' => false]);
     }
 }

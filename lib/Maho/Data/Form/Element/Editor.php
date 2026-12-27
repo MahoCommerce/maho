@@ -169,10 +169,7 @@ class Editor extends Textarea
      */
     protected function _checkPluginButtonOptions(?array $pluginOptions): bool
     {
-        if (!isset($pluginOptions['title'])) {
-            return false;
-        }
-        return true;
+        return isset($pluginOptions['title']);
     }
 
     /**

@@ -283,10 +283,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         if ($this->isCanceled() || $state === self::STATE_COMPLETE || $state === self::STATE_CLOSED) {
             return false;
         }
-
-        if ($this->getActionFlag(self::ACTION_FLAG_CANCEL) === false) {
-            return false;
-        }
         /**
          * Use only state for availability detect
          */
@@ -296,7 +292,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
             }
         }
         return false;*/
-        return true;
+        return $this->getActionFlag(self::ACTION_FLAG_CANCEL) !== false;
     }
 
     /**
@@ -378,11 +374,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         if (!$hasPaymentToRefund && !$hasGiftcardToRefund) {
             return false;
         }
-
-        if ($this->getActionFlag(self::ACTION_FLAG_EDIT) === false) {
-            return false;
-        }
-        return true;
+        return $this->getActionFlag(self::ACTION_FLAG_EDIT) !== false;
     }
 
     /**
@@ -396,11 +388,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         ) {
             return false;
         }
-
-        if ($this->getActionFlag(self::ACTION_FLAG_HOLD) === false) {
-            return false;
-        }
-        return true;
+        return $this->getActionFlag(self::ACTION_FLAG_HOLD) !== false;
     }
 
     /**
@@ -419,10 +407,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      */
     public function canComment(): bool
     {
-        if ($this->getActionFlag(self::ACTION_FLAG_COMMENT) === false) {
-            return false;
-        }
-        return true;
+        return $this->getActionFlag(self::ACTION_FLAG_COMMENT) !== false;
     }
 
     /**
@@ -473,12 +458,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         if (!$payment->getMethodInstance()->canEdit()) {
             return false;
         }
-
-        if ($this->getActionFlag(self::ACTION_FLAG_EDIT) === false) {
-            return false;
-        }
-
-        return true;
+        return $this->getActionFlag(self::ACTION_FLAG_EDIT) !== false;
     }
 
     /**

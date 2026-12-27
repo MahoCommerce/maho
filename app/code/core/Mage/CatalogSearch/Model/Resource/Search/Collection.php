@@ -44,25 +44,16 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
 
     protected function _isAttributeTextAndSearchable(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool
     {
-        if (($attribute->getIsSearchable()
+        return ($attribute->getIsSearchable()
             && !in_array($attribute->getFrontendInput(), ['select', 'multiselect']))
             && (in_array($attribute->getBackendType(), ['varchar', 'text'])
-                || $attribute->getBackendType() == 'static')
-        ) {
-            return true;
-        }
-        return false;
+                || $attribute->getBackendType() == 'static');
     }
 
     protected function _hasAttributeOptionsAndSearchable(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool
     {
-        if ($attribute->getIsSearchable()
-            && in_array($attribute->getFrontendInput(), ['select', 'multiselect'])
-        ) {
-            return true;
-        }
-
-        return false;
+        return $attribute->getIsSearchable()
+            && in_array($attribute->getFrontendInput(), ['select', 'multiselect']);
     }
 
     /**

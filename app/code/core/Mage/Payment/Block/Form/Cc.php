@@ -98,10 +98,7 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
         $availableTypes = explode(',', (string) $this->getMethod()->getConfigData('cctypes'))
         ;
         $ssPresenations = array_intersect(['SS', 'SM', 'SO'], $availableTypes);
-        if ($availableTypes && count($ssPresenations) > 0) {
-            return true;
-        }
-        return false;
+        return $availableTypes && count($ssPresenations) > 0;
     }
 
     /**

@@ -470,11 +470,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         } else {
             $calculate = $this->getProduct()->getPriceType();
         }
-
-        if (($calculate !== null) && $calculate === Mage_Catalog_Model_Product_Type_Abstract::CALCULATE_CHILD) {
-            return true;
-        }
-        return false;
+        return ($calculate !== null) && $calculate === Mage_Catalog_Model_Product_Type_Abstract::CALCULATE_CHILD;
     }
 
     /**
@@ -488,13 +484,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         } else {
             $shipmentType = $this->getProduct()->getShipmentType();
         }
-
-        if (($shipmentType !== null)
-            && $shipmentType === Mage_Catalog_Model_Product_Type_Abstract::SHIPMENT_SEPARATELY
-        ) {
-            return true;
-        }
-        return false;
+        return ($shipmentType !== null)
+            && $shipmentType === Mage_Catalog_Model_Product_Type_Abstract::SHIPMENT_SEPARATELY;
     }
 
     /**

@@ -126,11 +126,7 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
     #[\Override]
     protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
-        if ($attribute->getAttributeCode() != 'minimal_price') {
-            return false;
-        }
-
-        return true;
+        return $attribute->getAttributeCode() == 'minimal_price';
     }
 
     public function getCustomerGroupId(): ?int

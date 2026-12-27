@@ -2434,11 +2434,7 @@ class Mysql extends AbstractPdoAdapter
             $fromDbName,
         );
         $ddl = $this->raw_fetchRow($sql, 'tbl_exists');
-        if ($ddl) {
-            return true;
-        }
-
-        return false;
+        return (bool) $ddl;
     }
 
     /**

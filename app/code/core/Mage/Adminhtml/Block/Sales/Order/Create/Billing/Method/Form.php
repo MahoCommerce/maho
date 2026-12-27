@@ -66,9 +66,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_P
     {
         $availableTypes = explode(',', (string) $this->getQuote()->getPayment()->getMethodInstance()->getConfigData('cctypes'));
         $ssPresenations = array_intersect(['SS', 'SM', 'SO'], $availableTypes);
-        if ($availableTypes && count($ssPresenations) > 0) {
-            return true;
-        }
-        return false;
+        return $availableTypes && count($ssPresenations) > 0;
     }
 }
