@@ -176,7 +176,7 @@ it('collapses each action group to its latest activity with the correct activity
         $collection->load();
 
         // 3 grouped rows collapse to 1 representative; 2 standalone rows stay.
-        expect(count($collection->getItems()))->toBe(3);
+        expect($collection->getItems())->toHaveCount(3);
 
         $groupedItem = null;
         foreach ($collection as $item) {
@@ -245,7 +245,7 @@ it('returns a non-representative activity when the grid is filtered by its id', 
         $collection->load();
 
         $items = $collection->getItems();
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
 
         $item = array_first($items);
         expect((int) $item->getActivityId())->toBe($nonRepresentativeId);

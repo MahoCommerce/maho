@@ -106,7 +106,7 @@ it('creates a set, attributes with options and swatches, assigns them, and rerun
     expect($again->created)->toBe(0);
     expect($again->updated)->toBe(5);
     $finish = Mage::getModel('catalog/resource_eav_attribute')->loadByCode('catalog_product', 'imp_finish');
-    expect(count($finish->getSource()->getAllOptions(false)))->toBe(2);
+    expect($finish->getSource()->getAllOptions(false))->toHaveCount(2);
     expect($finish->getStoreLabel(1))->toBe('Finitura');
 
     unlink($sets);

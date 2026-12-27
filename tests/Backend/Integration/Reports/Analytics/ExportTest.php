@@ -39,7 +39,7 @@ it('writes the export file of the queue to the private mount and sends a notice 
         $lines = explode("\n", trim($export->getStorage()->read($path)));
         // The days of the period fill the empty buckets, so the file has one line for each day after the header
         expect($lines[0])->toBe('"Order date",Orders,"Net sales"')
-            ->and(count($lines))->toBe(31)
+            ->and($lines)->toHaveCount(31)
             ->and($export->getStoragePath((string) $match[0], $adminUserId + 1))->toBeNull()
             ->and($export->getStoragePath('../' . $match[0], $adminUserId))->toBeNull();
     } finally {

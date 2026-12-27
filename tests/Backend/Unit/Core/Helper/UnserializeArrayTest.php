@@ -82,7 +82,7 @@ describe('UnserializeArray helper with JSON scalar edge cases', function (): voi
 
     it('returns bool when given JSON "true"', function (): void {
         $result = $this->helper->unserialize('true');
-        expect($result)->toBeBool()->toBe(true);
+        expect($result)->toBeBool()->toBeTrue();
     });
 
     it('returns null when given JSON "null"', function (): void {

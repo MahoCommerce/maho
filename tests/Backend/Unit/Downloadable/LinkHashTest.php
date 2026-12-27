@@ -20,5 +20,5 @@ it('generates a random link hash that carries no purchase data', function (): vo
     foreach ($hashes as $hash) {
         expect($hash)->toMatch('/^[A-Za-z0-9]{40}$/');
     }
-    expect(count(array_unique($hashes)))->toBe(50);
+    expect(array_unique($hashes))->toHaveCount(50);
 });

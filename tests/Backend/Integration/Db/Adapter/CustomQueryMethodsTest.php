@@ -454,7 +454,7 @@ describe('insertMultiple', function (): void {
             "SELECT name, value FROM {$this->tempTableTarget} WHERE name LIKE 'multi%' ORDER BY value",
         );
 
-        expect(count($results))->toBe(3);
+        expect($results)->toHaveCount(3);
         expect($results[0]['name'])->toBe('multi1');
         expect((int) $results[0]['value'])->toBe(111);
     });

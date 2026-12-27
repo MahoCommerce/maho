@@ -141,7 +141,7 @@ describe('Blog Post JSON-RPC API', function (): void {
 
             $updateResponse = $this->authenticatedCall('blog_post.update', [$postId, $updateData]);
             $this->assertSuccessfulResponse($updateResponse, 'Failed to update blog post');
-            expect($updateResponse->getResult())->toBe(true);
+            expect($updateResponse->getResult())->toBeTrue();
 
             // Verify the update
             $infoResponse = $this->authenticatedCall('blog_post.info', [$postId]);
@@ -169,7 +169,7 @@ describe('Blog Post JSON-RPC API', function (): void {
             // Delete the post
             $deleteResponse = $this->authenticatedCall('blog_post.delete', [$postId]);
             $this->assertSuccessfulResponse($deleteResponse, 'Failed to delete blog post');
-            expect($deleteResponse->getResult())->toBe(true);
+            expect($deleteResponse->getResult())->toBeTrue();
 
             // Verify it's deleted (should return error)
             $infoResponse = $this->authenticatedCall('blog_post.info', [$postId]);

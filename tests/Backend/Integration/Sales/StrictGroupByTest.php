@@ -324,7 +324,7 @@ it('builds the Api2 order select with payment, gift message, and tax info withou
         // Both subqueries order by tax_id, so tax_name AND tax_rate must come
         // from the same, first tax row (the old grouped join was arbitrary).
         expect($row['tax_name'])->toBe('First Tax');
-        expect((float) $row['tax_rate'])->toEqual(10.0);
+        expect((float) $row['tax_rate'])->toBe(10.0);
     } finally {
         salesGroupByCleanApi2OrderFixture($fixture);
     }
@@ -346,7 +346,7 @@ it('loads and counts the Api2 order collection through the regular collection pa
         expect((int) $order->getId())->toBe($fixture['order_id']);
         expect($order->getPaymentMethod())->toBe('checkmo');
         expect($order->getTaxName())->toBe('First Tax');
-        expect((float) $order->getTaxRate())->toEqual(10.0);
+        expect((float) $order->getTaxRate())->toBe(10.0);
     } finally {
         salesGroupByCleanApi2OrderFixture($fixture);
     }
@@ -411,12 +411,12 @@ it('aggregates the bestsellers report without strict GROUP BY errors and preserv
 
         // Per-store row from aggregate()
         expect($byStore)->toHaveKey(1);
-        expect((float) $byStore[1]['qty_ordered'])->toEqual(3.0);
+        expect((float) $byStore[1]['qty_ordered'])->toBe(3.0);
         expect($byStore[1]['product_type_id'])->toBe($product['type_id']);
 
         // Default-store row from _aggregateDefault()
         expect($byStore)->toHaveKey(0);
-        expect((float) $byStore[0]['qty_ordered'])->toEqual(3.0);
+        expect((float) $byStore[0]['qty_ordered'])->toBe(3.0);
         expect($byStore[0]['product_type_id'])->toBe($product['type_id']);
     } finally {
         // Order items / payments / taxes cascade with the order.
@@ -464,14 +464,14 @@ it('loads the monthly bestsellers collection with a mid-month boundary range wit
         }
         expect($item)->not->toBeNull();
         expect((string) $item->getPeriod())->toBe('2026-03');
-        expect((float) $item->getQtyOrdered())->toEqual(5.0);
+        expect((float) $item->getQtyOrdered())->toBe(5.0);
 
         // Re-execute the assembled union under a guaranteed-strict adapter and
         // check the boundary rows keep the correct period label and summed qty.
         $matched = array_find(salesGroupByRunInStrictMode($collection->getSelect()), fn($row) => (int) $row['product_id'] === $product['id']);
         expect($matched)->not->toBeNull();
         expect((string) $matched['period'])->toBe('2026-03');
-        expect((float) $matched['qty_ordered'])->toEqual(5.0);
+        expect((float) $matched['qty_ordered'])->toBe(5.0);
     } finally {
         salesGroupByCleanBestsellerDailyRows($product['id'], array_keys($periods));
     }
@@ -499,12 +499,12 @@ it('loads the yearly bestsellers collection with a mid-year boundary range witho
         }
         expect($item)->not->toBeNull();
         expect((string) $item->getPeriod())->toBe('2026');
-        expect((float) $item->getQtyOrdered())->toEqual(5.0);
+        expect((float) $item->getQtyOrdered())->toBe(5.0);
 
         $matched = array_find(salesGroupByRunInStrictMode($collection->getSelect()), fn($row) => (int) $row['product_id'] === $product['id']);
         expect($matched)->not->toBeNull();
         expect((string) $matched['period'])->toBe('2026');
-        expect((float) $matched['qty_ordered'])->toEqual(5.0);
+        expect((float) $matched['qty_ordered'])->toBe(5.0);
     } finally {
         salesGroupByCleanBestsellerDailyRows($product['id'], array_keys($periods));
     }

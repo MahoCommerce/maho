@@ -844,7 +844,7 @@ describe('minimum advertised price', function (): void {
         $hidden = sdRenderProductJsonLd($product);
         expect(json_encode($hidden))->not->toContain('"offers"');
         expect($hidden['@type'])->toBe($graph['@type']);
-        expect(count($hidden['hasVariant'] ?? []))->toBe(count($graph['hasVariant'] ?? []));
+        expect($hidden['hasVariant'] ?? [])->toHaveCount(count($graph['hasVariant'] ?? []));
     })->with(['simple', 'configurable']);
 
     test('a grouped product offers only the prices that are not hidden', function (): void {

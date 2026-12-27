@@ -87,7 +87,7 @@ describe('Complex Condition Combinations', function (): void {
                 }
             }
 
-            expect($firstCondition || $secondCondition)->toBe(true);
+            expect($firstCondition || $secondCondition)->toBeTrue();
         }
     });
 
@@ -202,8 +202,8 @@ describe('Complex Condition Combinations', function (): void {
             $emailMatch = str_contains($customer->getEmail(), '@test.com');
             $groupMatch = (int) $customer->getGroupId() === 1;
 
-            expect($firstNameMatch)->toBe(true);
-            expect($emailMatch && $groupMatch)->toBe(true);
+            expect($firstNameMatch)->toBeTrue();
+            expect($emailMatch && $groupMatch)->toBeTrue();
         }
     });
 
@@ -312,7 +312,7 @@ describe('Complex Condition Combinations', function (): void {
             $newsletterMatch = $subscriber->isSubscribed();
 
             $secondCondition = $emailMatch || $newsletterMatch;
-            expect($secondCondition)->toBe(true);
+            expect($secondCondition)->toBeTrue();
         }
     });
 
@@ -461,7 +461,7 @@ describe('Complex Condition Combinations', function (): void {
         expect($exportedArray)->toBeArray();
         expect($exportedArray['type'])->toBe('customersegmentation/segment_condition_combine');
         expect($exportedArray['aggregator'])->toBe('any');
-        expect(count($exportedArray['conditions']))->toBe(2);
+        expect($exportedArray['conditions'])->toHaveCount(2);
 
         // Import conditions to new segment
         $newSegment = Mage::getModel('customersegmentation/segment');
@@ -475,7 +475,7 @@ describe('Complex Condition Combinations', function (): void {
 
         expect($reimportedArray['type'])->toBe($exportedArray['type']);
         expect($reimportedArray['aggregator'])->toBe($exportedArray['aggregator']);
-        expect(count($reimportedArray['conditions']))->toBe(count($exportedArray['conditions']));
+        expect($reimportedArray['conditions'])->toHaveCount(count($exportedArray['conditions']));
     });
 
     // Helper methods

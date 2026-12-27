@@ -105,7 +105,7 @@ it('spreads a monthly target over the days and adds the days of each bucket', fu
     expect($days)->toBe(['buckets' => ['2026-11-29' => 100.0, '2026-11-30' => 100.0, '2026-12-01' => 100.0], 'total' => 300.0])
         ->and($months)->toBe(['buckets' => ['2026-11' => 1500.0, '2026-12' => 3100.0], 'total' => 4600.0])
         ->and($weeks['total'])->toBe(700.0)
-        ->and(count($weeks['buckets']))->toBe(1)
+        ->and($weeks['buckets'])->toHaveCount(1)
         ->and(Targets::spread([], Granularity::Day, new DateTimeImmutable('2026-11-01', $zone), new DateTimeImmutable('2026-11-02', $zone)))->toBeNull()
         ->and(Targets::spread($monthly, Granularity::HourOfDay, new DateTimeImmutable('2026-11-01', $zone), new DateTimeImmutable('2026-11-02', $zone)))->toBeNull();
 });

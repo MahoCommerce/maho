@@ -23,7 +23,7 @@ describe('Product Viewed Condition Integration Tests', function (): void {
         $options = $this->condition->getAttributeOption();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(7);
+        expect($options)->toHaveCount(7);
 
         // Check all required attributes exist
         $expectedAttributes = [
@@ -201,7 +201,7 @@ describe('Product Viewed Condition Integration Tests', function (): void {
 
             $sql = $this->condition->getConditionsSql($this->adapter);
 
-            expect($sql)->toBe(false);
+            expect($sql)->toBeFalse();
         });
 
         test('handles empty values correctly', function (): void {

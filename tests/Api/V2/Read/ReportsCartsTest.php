@@ -78,7 +78,7 @@ describe('Shopping cart reports', function (): void {
         expect($rows)->toHaveKey((int) $guest->getId())
             ->and($rows[(int) $guest->getId()]['customerId'])->toBeNull()
             ->and($rows[(int) $guest->getId()]['itemsQty'])->toBe(2)
-            ->and((float) $rows[(int) $guest->getId()]['subtotal'])->toEqual(24.0)
+            ->and((float) $rows[(int) $guest->getId()]['subtotal'])->toBe(24.0)
             ->and($rows[(int) $customerCart->getId()]['customerId'])->toBe((int) $customer->getId())
             ->and($rows[(int) $customerCart->getId()]['customerName'])->toBe('Report Carts')
             ->and($rows[(int) $customerCart->getId()]['customerEmail'])->toBe($customer->getEmail());

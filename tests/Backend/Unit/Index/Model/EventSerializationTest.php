@@ -67,7 +67,7 @@ describe('Index Event addNewData round-trip', function (): void {
 
         $data = $event->getNewData(false);
         expect($data['product_ids'])->toBe([42, 99])
-            ->and($data['reindex_all'])->toBe(true);
+            ->and($data['reindex_all'])->toBeTrue();
     });
 
     it('accumulates data with namespace', function (): void {
@@ -80,7 +80,7 @@ describe('Index Event addNewData round-trip', function (): void {
         // With namespace
         $namespaced = $event->getNewData(true);
         expect($namespaced['product_ids'])->toBe([42])
-            ->and($namespaced['reindex_all'])->toBe(true);
+            ->and($namespaced['reindex_all'])->toBeTrue();
 
         // Without namespace
         $full = $event->getNewData(false);

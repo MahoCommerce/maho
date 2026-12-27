@@ -126,7 +126,7 @@ it('installs the fixture package end to end and reruns without duplicates', func
     expect(array_map(intval(...), $chair->getWebsiteIds()))->toBe([(int) $alpha->getWebsiteId()]);
     expect($chair->getAttributeSetId())->toBe(Mage::getModel('eav/entity_attribute_set')->load('Fixture Alpha', 'attribute_set_name')->getId());
     $children = $chair->getTypeInstance(true)->getUsedProductIds($chair);
-    expect(count($children))->toBe(2);
+    expect($children)->toHaveCount(2);
     expect($chair->getImage())->toBe('/c/h/chair.webp');
     $finish = Mage::getModel('catalog/resource_eav_attribute')->loadByCode('catalog_product', 'fix_finish');
     expect(array_column($finish->getSource()->getAllOptions(false), 'label'))->toBe(['Matte', 'Gloss']);
@@ -157,7 +157,7 @@ it('installs the fixture package end to end and reruns without duplicates', func
     expect(Mage::getResourceModel('catalog/category_collection')->addAttributeToFilter('level', 1)->addAttributeToFilter('name', 'Fixture Alpha')->count())->toBe(1);
     expect(Mage::getModel('review/review')->getCollection()->addFieldToFilter('nickname', 'Fixture Fan')->count())->toBe(1);
     expect(Mage::getModel('cms/page')->getCollection()->addStoreFilter((int) $alpha->getId(), false)->addFieldToFilter('identifier', 'about')->count())->toBe(1);
-    expect(count(Mage::getModel('catalog/product')->load($chair->getId())->getMediaGalleryImages()))->toBe(1);
+    expect(Mage::getModel('catalog/product')->load($chair->getId())->getMediaGalleryImages())->toHaveCount(1);
     expect(Mage::getResourceModel('sales/order_collection')->addFieldToFilter('ext_order_id', ['like' => 'fixture-%'])->getSize())->toBe(2);
     expect(fixtureViews((int) $chair->getId(), (int) $alpha->getId()))->toBe(5);
     expect(Mage::getResourceModel('catalogsearch/query_collection')->addFieldToFilter('query_text', 'fixture chair')->count())->toBe(1);

@@ -93,7 +93,7 @@ it('handles very deep category hierarchies', function (): void {
 
     // Check path integrity
     $pathIds = explode('/', $deepestCategory->getPath());
-    expect(count($pathIds))->toBe(12); // 1 (root) + 1 (default) + 10 levels
+    expect($pathIds)->toHaveCount(12); // 1 (root) + 1 (default) + 10 levels
 });
 
 it('handles unicode characters in category names', function (): void {

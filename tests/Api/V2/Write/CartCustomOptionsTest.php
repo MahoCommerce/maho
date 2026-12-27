@@ -456,6 +456,6 @@ describe('Cart Custom Options, Combined', function (): void {
 
         expect($response['status'])->toBe(200);
         expect($response['json']['items'])->not->toBeEmpty();
-        expect(count($response['json']['items']))->toBe(1);
+        expect($response['json']['items'])->toHaveCount(1);
     });
 });
