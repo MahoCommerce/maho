@@ -312,7 +312,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      */
     public function getCurrencyRates(self|array|string $currency, array|string $toCurrencies): array
     {
-        if ($currency instanceof Mage_Directory_Model_Currency) {
+        if ($currency instanceof self) {
             $currency = $currency->getCode();
         }
         return $this->_getResource()->getCurrencyRates($currency, $toCurrencies);

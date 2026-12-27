@@ -256,7 +256,7 @@ class Select implements \Stringable
         }
 
         // Extract just the table name if it includes a Expr or Select (subquery)
-        if ($name instanceof Expr || $name instanceof Select) {
+        if ($name instanceof Expr || $name instanceof self) {
             $name = (string) $name;
         }
 
@@ -302,7 +302,7 @@ class Select implements \Stringable
             if ($col instanceof Expr) {
                 // Keep Expr as-is, use empty correlation name so it's not modified
                 $columnValues[] = ['', $col, is_string($alias) ? $alias : null];
-            } elseif ($col instanceof Select) {
+            } elseif ($col instanceof self) {
                 // Convert Select to Expr
                 $col = new Expr(sprintf('(%s)', $col->assemble()));
                 $columnValues[] = ['', $col, is_string($alias) ? $alias : null];
@@ -641,7 +641,7 @@ class Select implements \Stringable
         }
 
         foreach ($cols as $alias => $col) {
-            if ($col instanceof Select) {
+            if ($col instanceof self) {
                 // Convert subselects to expressions
                 $cols[$alias] = new Expr(sprintf('(%s)', $col->assemble()));
             }
@@ -952,7 +952,7 @@ class Select implements \Stringable
                     $tableNameStr = implode('.', array_map(fn(string|\Maho\Db\Expr $part): string => $this->_adapter->quoteIdentifier($part), $tableNameStr));
                 } elseif ($tableNameStr instanceof Expr) {
                     $tableNameStr = (string) $tableNameStr;
-                } elseif ($tableNameStr instanceof Select) {
+                } elseif ($tableNameStr instanceof self) {
                     $tableNameStr = '(' . $tableNameStr->assemble() . ')';
                 } else {
                     $tableNameStr = $this->_adapter->quoteIdentifier($tableNameStr);
@@ -1102,7 +1102,7 @@ class Select implements \Stringable
             $isFirstUnion = !$hasBaseQuery;
             foreach ($this->_parts[self::UNION] as $union) {
                 $target = $union['target'];
-                if ($target instanceof Select) {
+                if ($target instanceof self) {
                     // Set flag so child Select adds explicit column aliases for SQLite compatibility
                     $target->_forceExplicitAliases = true;
                     $target = $target->assemble();
@@ -1218,7 +1218,7 @@ class Select implements \Stringable
             $firstSelect = $select[0];
             // Only use the first select as base if it's a Select object
             // If it's a string (raw SQL), we need to keep this select empty and add all as unions
-            if ($firstSelect instanceof Select) {
+            if ($firstSelect instanceof self) {
                 // Take the first select and make it the base query
                 array_shift($select);
                 // Copy all parts from the first select, and keep its unions before the unions of this select

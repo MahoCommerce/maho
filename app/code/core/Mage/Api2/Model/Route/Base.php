@@ -272,7 +272,7 @@ class Mage_Api2_Model_Route_Base
     {
         // If route is a string pattern, convert it to a route object
         if (is_string($route)) {
-            $route = new Mage_Api2_Model_Route_Base($route);
+            $route = new self($route);
         }
 
         return new Mage_Api2_Model_Route_Chain($this, $separator, $route);

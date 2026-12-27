@@ -44,7 +44,7 @@ class Mage_Shipping_Model_Tracking_Result
     {
         if ($result instanceof Mage_Shipping_Model_Tracking_Result_Abstract) {
             $this->_trackings[] = $result;
-        } elseif ($result instanceof Mage_Shipping_Model_Tracking_Result) {
+        } elseif ($result instanceof self) {
             $trackings = $result->getAllTrackings();
             foreach ($trackings as $track) {
                 $this->append($track);

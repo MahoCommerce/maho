@@ -469,7 +469,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
             $mapping = array_merge_recursive(...array_values($product->getChildAttributeLabelMapping()));
             $filters = array_unique($mapping['labels'] ?? []);
             foreach ($filters as $label) {
-                $filters[] = $label . Mage_ConfigurableSwatches_Helper_Productimg::SWATCH_LABEL_SUFFIX;
+                $filters[] = $label . self::SWATCH_LABEL_SUFFIX;
             }
             $this->_productImageFilters[$product->getId()] = $filters;
         }

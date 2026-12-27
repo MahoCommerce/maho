@@ -18,6 +18,8 @@ return $config
         'logical_operators' => true,
         // RISKY: Replaces intval, floatval, doubleval, strval and boolval function calls with according type casting operator.
         'modernize_types_casting' => true,
+        // RISKY: Use self instead of the name of the same class.
+        'self_accessor' => true,
         // PHP84: Adds or removes ? before single type declarations or |null at the end of union types when parameters have a default null value.
         'nullable_type_declaration_for_default_null_value' => true,
         // Convert double quotes to single quotes for simple strings.
