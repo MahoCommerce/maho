@@ -936,7 +936,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
 
         foreach (parent::filterAttributeCollection($collection) as $attribute) {
             $attrApplyTo = $attribute->getApplyTo();
-            $attrApplyTo = $attrApplyTo ? array_intersect($attrApplyTo, $validTypes) : $validTypes;
+            $attrApplyTo = $attrApplyTo !== [] ? array_intersect($attrApplyTo, $validTypes) : $validTypes;
 
             if ($attrApplyTo !== []) {
                 foreach ($attrApplyTo as $productType) { // override attributes by its product type model

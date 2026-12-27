@@ -890,7 +890,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     protected function _getMinimalCustomOptionPrice(Mage_Catalog_Model_Product_Option $option): float
     {
         $prices = $this->_getCustomOptionValuesPrices($option);
-        $minimalOptionPrice = ($prices) ? min($prices) : (float) $option->getPrice(true);
+        $minimalOptionPrice = ($prices !== []) ? min($prices) : (float) $option->getPrice(true);
         return ($option->getIsRequire()) ? $minimalOptionPrice : 0;
     }
 
