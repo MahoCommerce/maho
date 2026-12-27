@@ -392,7 +392,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     {
         $result = $this->_isPartialLoad;
         if ($flag !== null) {
-            $this->_isPartialLoad = (bool) $flag;
+            $this->_isPartialLoad = $flag;
         }
         return $result;
     }
@@ -404,7 +404,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     {
         $result = $this->_isPartialSave;
         if ($flag !== null) {
-            $this->_isPartialSave = (bool) $flag;
+            $this->_isPartialSave = $flag;
         }
         return $result;
     }

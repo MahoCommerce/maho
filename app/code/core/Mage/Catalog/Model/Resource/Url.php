@@ -102,7 +102,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             ->where('store_id = :store_id')
             ->where('id_path = :id_path');
         $bind = [
-            'store_id' => (int) $storeId,
+            'store_id' => $storeId,
             'id_path'  => $idPath,
         ];
         $row = $adapter->fetchRow($select, $bind);
@@ -164,7 +164,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
                 'regexp' => '^' . preg_quote($prefix) . '[0-9]*' . preg_quote($suffix) . '$',
             ]));
         $bind = [
-            'store_id'            => (int) $storeId,
+            'store_id'            => $storeId,
             'request_path'        => $prefix . '%' . $suffix,
         ];
 
@@ -774,8 +774,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         $websiteId  = Mage::app()->getStore($storeId)->getWebsiteId();
         $adapter    = $this->_getReadAdapter();
         $bind = [
-            'website_id' => (int) $websiteId,
-            'entity_id'  => (int) $entityId,
+            'website_id' => $websiteId,
+            'entity_id'  => $entityId,
         ];
         $select = $adapter->select()
             ->useStraightJoin(true)
@@ -1002,7 +1002,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             return $this;
         }
 
-        $rootCategoryId = (int) $store->getRootCategoryId();
+        $rootCategoryId = $store->getRootCategoryId();
         $rootCategoryPath = (string) $store->getRootCategoryPath();
         // Without the root path, NOT LIKE matches every category
         if (!$rootCategoryId || $rootCategoryPath === '') {
@@ -1014,7 +1014,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         $select = $adapter->select()
             ->from(['rewrite' => $this->getMainTable()], ['rewrite.' . $this->getIdFieldName()])
             ->join(['category' => $this->getTable('catalog/category')], 'category.entity_id = rewrite.category_id', [])
-            ->where('rewrite.store_id = ?', (int) $storeId)
+            ->where('rewrite.store_id = ?', $storeId)
             ->where('category.entity_id <> ?', $rootCategoryId)
             ->where('category.path NOT LIKE ?', $rootCategoryPath . '/%');
 
@@ -1044,8 +1044,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
         $adapter = $this->_getReadAdapter();
         $bind    = [
-            'website_id' => (int) $store->getWebsiteId(),
-            'store_id'   => (int) $storeId,
+            'website_id' => $store->getWebsiteId(),
+            'store_id'   => $storeId,
         ];
         $select = $adapter->select()
             ->from(['rewrite' => $this->getMainTable()], $this->getIdFieldName())

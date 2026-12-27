@@ -103,7 +103,7 @@ class Maho_PrivacyCenter_Service_Request
         )->attemptOrThrow($helper->__('Too many requests. Please try again later.'));
 
         $customer = Mage::getModel('customer/customer')
-            ->setWebsiteId((int) Mage::app()->getStore($storeId)->getWebsiteId())
+            ->setWebsiteId(Mage::app()->getStore($storeId)->getWebsiteId())
             ->loadByEmail($email);
 
         $request = $this->newRequest($type, $email, $storeId, $input)

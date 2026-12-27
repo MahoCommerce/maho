@@ -74,7 +74,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
         );
         $this->getSelect()->joinLeft(
             ['price' => $this->getTable('bundle/selection_price')],
-            'selection.selection_id = price.selection_id AND price.website_id = ' . (int) $websiteId,
+            'selection.selection_id = price.selection_id AND price.website_id = ' . $websiteId,
             [
                 'selection_price_type' => $priceType,
                 'selection_price_value' => $priceValue,

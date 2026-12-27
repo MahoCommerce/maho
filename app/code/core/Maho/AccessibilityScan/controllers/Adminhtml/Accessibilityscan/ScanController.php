@@ -124,7 +124,7 @@ class Maho_AccessibilityScan_Adminhtml_Accessibilityscan_ScanController extends 
         } else {
             $this->getResponse()->setBodyJson([
                 'success' => true,
-                'status' => (string) $scan->getStatus(),
+                'status' => $scan->getStatus(),
             ]);
         }
     }

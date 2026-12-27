@@ -86,6 +86,6 @@ class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_A
 
     public function formatPrice(?float $price): string
     {
-        return (string) $this->getQuote()->getStore()->formatPrice($price);
+        return $this->getQuote()->getStore()->formatPrice($price);
     }
 }

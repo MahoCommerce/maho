@@ -491,7 +491,7 @@ class Uploader
     public function setValidMimeTypes(array $mimeTypes = []): static
     {
         $this->_validMimeTypes = [];
-        foreach ((array) $mimeTypes as $mimeType) {
+        foreach ($mimeTypes as $mimeType) {
             $this->_validMimeTypes[] = $mimeType;
         }
         return $this;

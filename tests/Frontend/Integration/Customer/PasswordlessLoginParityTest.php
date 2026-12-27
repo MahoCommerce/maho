@@ -68,7 +68,7 @@ function passwordlessParityCustomer(bool $twofa = false): array
 {
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setEmail(passwordlessParityEmail())
         ->setFirstname('Passwordless')
@@ -451,7 +451,7 @@ describe('a store without passwords', function (): void {
             'password' => PASSWORDLESS_PARITY_PASSWORD,
             'confirmation' => PASSWORDLESS_PARITY_PASSWORD,
         ]);
-        $customer = Mage::getModel('customer/customer')->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())->loadByEmail($email);
+        $customer = Mage::getModel('customer/customer')->setWebsiteId(Mage::app()->getStore()->getWebsiteId())->loadByEmail($email);
 
         expect($web['errors'])->toBe([])
             ->and($customer->getId())->not->toBeNull()
@@ -461,7 +461,7 @@ describe('a store without passwords', function (): void {
     it('sends no link to set a password to a customer that the staff creates', function (): void {
         $storeId = (int) Mage::app()->getStore()->getId();
         $customer = Mage::getModel('customer/customer')
-            ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+            ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
             ->setEmail(passwordlessParityEmail())
             ->setFirstname('Passwordless')
             ->setLastname('Parity')

@@ -150,7 +150,7 @@ class Mage_Adminhtml_Service_GlobalSearch
         $websiteIds = [];
         foreach ($storeIds as $storeId) {
             try {
-                $websiteIds[] = (int) Mage::app()->getStore($storeId)->getWebsiteId();
+                $websiteIds[] = Mage::app()->getStore($storeId)->getWebsiteId();
             } catch (Mage_Core_Model_Store_Exception) {
             }
         }

@@ -69,7 +69,7 @@ class Maho_Ai_Model_Chat_SystemPrompt
             $name === '' ? null : sprintf('- Store: %s.', $name),
             sprintf('- Administrator: %s (%s).', (string) $admin->getUsername(), trim((string) $admin->getFirstname() . ' ' . (string) $admin->getLastname())),
             $roleName === '' ? null : sprintf('- Admin role: %s. Tools the role does not grant are not offered.', $roleName),
-            sprintf('- Admin locale: %s.', (string) $locale->getLocaleCode()),
+            sprintf('- Admin locale: %s.', $locale->getLocaleCode()),
             $this->timezone($timezone),
             $this->storeViews(),
         ], boolval(...)));

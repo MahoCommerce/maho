@@ -45,7 +45,7 @@ function customerAddressArguments(array $more = []): array
 function customerAddressCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getStore(1)->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore(1)->getWebsiteId())
         ->loadByEmail(CUSTOMER_ADDRESS_EMAIL);
     return Mage::getModel('customer/customer')->load($customer->getId());
 }
@@ -68,7 +68,7 @@ beforeEach(function (): void {
     $this->california = (int) Mage::getModel('directory/region')->loadByCode('CA', 'US')->getId();
 
     Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getStore(1)->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore(1)->getWebsiteId())
         ->setEmail(CUSTOMER_ADDRESS_EMAIL)
         ->setFirstname('Cli')
         ->setLastname('Address')

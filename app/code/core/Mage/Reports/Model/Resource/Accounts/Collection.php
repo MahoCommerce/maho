@@ -43,7 +43,7 @@ class Mage_Reports_Model_Resource_Accounts_Collection extends Mage_Reports_Model
     public function setStoreIds(?array $storeIds): static
     {
         if ($storeIds) {
-            $this->addAttributeToFilter('store_id', ['in' => (array) $storeIds]);
+            $this->addAttributeToFilter('store_id', ['in' => $storeIds]);
         }
         return $this;
     }

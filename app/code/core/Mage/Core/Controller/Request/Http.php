@@ -192,7 +192,7 @@ class Mage_Core_Controller_Request_Http
 
     public function setModuleKey(string $key): self
     {
-        $this->_moduleKey = (string) $key;
+        $this->_moduleKey = $key;
         return $this;
     }
 
@@ -203,7 +203,7 @@ class Mage_Core_Controller_Request_Http
 
     public function setControllerKey(string $key): self
     {
-        $this->_controllerKey = (string) $key;
+        $this->_controllerKey = $key;
         return $this;
     }
 
@@ -214,7 +214,7 @@ class Mage_Core_Controller_Request_Http
 
     public function setActionKey(string $key): self
     {
-        $this->_actionKey = (string) $key;
+        $this->_actionKey = $key;
         return $this;
     }
 
@@ -298,7 +298,7 @@ class Mage_Core_Controller_Request_Http
 
     public function setDispatched(bool $flag = true): self
     {
-        $this->_dispatched = (bool) $flag;
+        $this->_dispatched = $flag;
         return $this;
     }
 
@@ -524,11 +524,11 @@ class Mage_Core_Controller_Request_Http
                 }
             }
 
-            $this->_originalPathInfo = (string) $pathInfo;
+            $this->_originalPathInfo = $pathInfo;
             $this->_requestString = $pathInfo . ($pos !== false ? substr($requestUri, $pos) : '');
         }
 
-        $this->_pathInfo = (string) $pathInfo;
+        $this->_pathInfo = $pathInfo;
         return $this;
     }
 
@@ -1001,7 +1001,7 @@ class Mage_Core_Controller_Request_Http
      */
     public function setInternallyForwarded(bool $flag = true): self
     {
-        $this->_internallyForwarded = (bool) $flag;
+        $this->_internallyForwarded = $flag;
         return $this;
     }
 

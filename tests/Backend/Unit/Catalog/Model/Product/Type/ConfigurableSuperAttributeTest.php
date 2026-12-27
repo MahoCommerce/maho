@@ -72,7 +72,7 @@ describe('Mage_Catalog_Model_Product_Type_Configurable::prepareForCartAdvanced()
 
         expect($result)->toBeArray()->toHaveCount(2)
             ->and(Mage::helper('core')->jsonDecode((string) $product->getCustomOption('attributes')?->getValue()))->toBe([134 => '4'])
-            ->and((float) new Mage_Catalog_Model_Product_Type_Configurable_Price()->getTotalConfigurableItemsPrice($product, 20.0))
+            ->and(new Mage_Catalog_Model_Product_Type_Configurable_Price()->getTotalConfigurableItemsPrice($product, 20.0))
             ->toBe(5.0);
     })->with([
         'plain ID' => ['4'],

@@ -243,7 +243,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     public function useIdxTable(?bool $value = null): bool
     {
         if (!is_null($value)) {
-            $this->_isNeedUseIdxTable = (bool) $value;
+            $this->_isNeedUseIdxTable = $value;
         }
         return $this->_isNeedUseIdxTable;
     }
@@ -254,7 +254,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     public function useDisableKeys(?bool $value = null): bool
     {
         if (!is_null($value)) {
-            $this->_isDisableKeys = (bool) $value;
+            $this->_isDisableKeys = $value;
         }
         return $this->_isDisableKeys;
     }

@@ -169,7 +169,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
         /** @var \Mage_Customer_Service_Authentication $service */
         $service = \Mage::getService('customer/authentication');
 
-        return $service->authenticate($email, $password, (int) \Mage::app()->getStore()->getWebsiteId(), $twofaCode);
+        return $service->authenticate($email, $password, \Mage::app()->getStore()->getWebsiteId(), $twofaCode);
     }
 
     /**

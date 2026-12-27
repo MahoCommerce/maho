@@ -58,7 +58,7 @@ class Maho_Paypal_Model_Config extends Maho\DataObject
 
     public function isNewMethodActive(string $methodCode, ?int $storeId = null): bool
     {
-        return (bool) Mage::getStoreConfigFlag("payment/{$methodCode}/active", $storeId);
+        return Mage::getStoreConfigFlag("payment/{$methodCode}/active", $storeId);
     }
 
     public function isVaultEnabled(?int $storeId = null): bool

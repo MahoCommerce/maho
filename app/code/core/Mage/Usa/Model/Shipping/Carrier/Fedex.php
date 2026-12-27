@@ -206,7 +206,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     protected function _getRestClient(): Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient
     {
         if ($this->_restClient === null) {
-            $sandbox = (bool) $this->getConfigFlag('sandbox_mode');
+            $sandbox = $this->getConfigFlag('sandbox_mode');
             $oauthClient = new Mage_Usa_Model_Shipping_Carrier_Fedex_OAuthClient(
                 (string) $this->getConfigData('client_id'),
                 (string) $this->getConfigData('client_secret'),
@@ -215,7 +215,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
             $this->_restClient = new Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient(
                 $oauthClient,
                 $sandbox,
-                (bool) $this->getConfigFlag('debug'),
+                $this->getConfigFlag('debug'),
                 (string) ($this->getConfigData('rate_endpoint') ?: self::RATE_ENDPOINT_STANDARD),
             );
         }

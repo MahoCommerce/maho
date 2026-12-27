@@ -265,7 +265,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      */
     public function addSetInfo(bool $flag = true): static
     {
-        $this->_addSetInfoFlag = (bool) $flag;
+        $this->_addSetInfoFlag = $flag;
         return $this;
     }
 

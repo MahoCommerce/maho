@@ -123,7 +123,7 @@ it('keeps a configurable surcharge at zero when a later catalog rule applies', f
     try {
         $app->setCurrentStore(1);
         $app->loadAreaPart(Mage_Core_Model_App_Area::AREA_FRONTEND, Mage_Core_Model_App_Area::PART_EVENTS);
-        $websiteId = (int) $app->getStore()->getWebsiteId();
+        $websiteId = $app->getStore()->getWebsiteId();
         $product = Mage::getModel('catalog/product')->setStoreId(1)->load($setup['product_id']);
         $selection = $setup['buy_requests'][0];
         $pricing = $resource->getTableName('catalog/product_super_attribute_pricing');

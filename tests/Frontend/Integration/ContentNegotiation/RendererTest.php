@@ -119,7 +119,7 @@ function rdWithVariantsObserver(object $observer, callable $render): mixed
 function rdMarkdownPrice(Mage_Catalog_Model_Product $product, float $price): string
 {
     $display = Mage::helper('structureddata')->getDisplayPrice($product, $price);
-    $formatted = (string) Mage::app()->getStore()->formatPrice($display, false);
+    $formatted = Mage::app()->getStore()->formatPrice($display, false);
     return str_replace(['<', '>'], ['&lt;', '&gt;'], Mage::helper('core/string')->htmlToText($formatted));
 }
 

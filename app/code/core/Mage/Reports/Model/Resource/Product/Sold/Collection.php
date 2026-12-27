@@ -41,7 +41,7 @@ class Mage_Reports_Model_Resource_Product_Sold_Collection extends Mage_Reports_M
     public function setStoreIds(?array $storeIds): static
     {
         if ($storeIds) {
-            $this->getSelect()->where('order_items.store_id IN (?)', (array) $storeIds);
+            $this->getSelect()->where('order_items.store_id IN (?)', $storeIds);
         }
         return $this;
     }

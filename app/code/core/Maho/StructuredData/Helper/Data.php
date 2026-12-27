@@ -142,7 +142,7 @@ class Maho_StructuredData_Helper_Data extends Mage_Core_Helper_Abstract
     {
         $logoSrc = (string) Mage::getStoreConfig('design/header/logo_src', $store);
         if ($logoSrc !== '') {
-            return (string) Mage::getDesign()->getSkinUrl($logoSrc);
+            return Mage::getDesign()->getSkinUrl($logoSrc);
         }
 
         return '';
@@ -217,7 +217,7 @@ class Maho_StructuredData_Helper_Data extends Mage_Core_Helper_Abstract
     {
         $images = [];
         if ($product->getImage() && $product->getImage() !== 'no_selection') {
-            $images[] = (string) $product->getMediaConfig()->getMediaUrl($product->getImage());
+            $images[] = $product->getMediaConfig()->getMediaUrl($product->getImage());
         }
 
         $gallery = $product->getMediaGalleryImages();
@@ -404,7 +404,7 @@ class Maho_StructuredData_Helper_Data extends Mage_Core_Helper_Abstract
             ->setLimitCarrier(array_values($carriers))
             ->setAllItems([])
             ->setStoreId((int) $store->getId())
-            ->setWebsiteId((int) $store->getWebsiteId())
+            ->setWebsiteId($store->getWebsiteId())
             ->setBaseCurrency($store->getBaseCurrency())
             ->setPackageCurrency($store->getCurrentCurrency())
             ->setPackageQty(1.0)
@@ -645,7 +645,7 @@ class Maho_StructuredData_Helper_Data extends Mage_Core_Helper_Abstract
 
         // Reuse the inventory low-stock threshold (cataloginventory/item_options/notify_stock_qty),
         // which the stock item resolves per-product with fallback to the global default.
-        $threshold = (float) $stockItem->getNotifyStockQty();
+        $threshold = $stockItem->getNotifyStockQty();
         if ($threshold > 0 && $qty <= $threshold) {
             return self::SCHEMA . 'LimitedAvailability';
         }

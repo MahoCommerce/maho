@@ -55,7 +55,7 @@ it('keeps a discount on taxable fixed product tax on the line that earned it', f
         $feeAttribute = 'signed_fpt_' . uniqid();
         WeeeDiscountFixture::createFeeAttribute($feeAttribute);
         $storeId = (int) $store->getId();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $cart = Mage::getService('checkout/cart');
         $quote = $cart->create(null, $storeId)->setCustomerIsGuest(true)->setCustomerGroupId((int) $group->getId())
             ->setCustomerEmail('customer@example.test')->setCustomerFirstname('Sample')->setCustomerLastname('Customer');

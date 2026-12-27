@@ -92,7 +92,7 @@ it('leaves a website with no rate out of the group price rates', function (): vo
  */
 it('leaves a website with no rate out of the website table every price indexer joins', function (): void {
     $websiteId = (int) missingRateWebsite()->getId();
-    $baseWebsiteId = (int) Mage::app()->getStore(1)->getWebsiteId();
+    $baseWebsiteId = Mage::app()->getStore(1)->getWebsiteId();
 
     $resource = Mage::getResourceSingleton('catalog/product_indexer_price');
     (new ReflectionMethod($resource, '_prepareWebsiteDateTable'))->invoke($resource);

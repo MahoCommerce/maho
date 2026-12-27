@@ -52,7 +52,7 @@ class Mage_Reports_Model_NotFound extends Mage_Core_Model_Abstract
             return false;
         }
 
-        $path = $this->normalizePath((string) $request->getOriginalPathInfo());
+        $path = $this->normalizePath($request->getOriginalPathInfo());
         if ($path === null) {
             return false;
         }

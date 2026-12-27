@@ -90,7 +90,7 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
 
         // The root category of the store has no page
         $store = Mage::app()->getStore();
-        if ((int) $category->getId() === (int) $store->getRootCategoryId()) {
+        if ((int) $category->getId() === $store->getRootCategoryId()) {
             return false;
         }
 

@@ -75,7 +75,7 @@ beforeAll(function (): void {
         $group = Mage::getModel('core/store_group')
             ->setWebsiteId((int) $website->getId())
             ->setName(CUSTOMER_SCOPE_WEBSITE_CODE)
-            ->setRootCategoryId((int) $defaultStore->getRootCategoryId())
+            ->setRootCategoryId($defaultStore->getRootCategoryId())
             ->save();
         $store = Mage::getModel('core/store')
             ->setCode(CUSTOMER_SCOPE_STORE_CODE)

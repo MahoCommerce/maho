@@ -139,9 +139,9 @@ it('creates the customer of the admin GraphQL createCustomer on the store of the
         'street' => '1 Main St', 'city' => 'Los Angeles', 'regionId' => 12, 'postcode' => '90210', 'countryId' => 'US', 'telephone' => '5550100',
     ], ['store_id' => (int) $fashion->getId()]);
 
-    $customer = Mage::getModel('customer/customer')->setWebsiteId((int) $fashion->getWebsiteId())->loadByEmail($email);
+    $customer = Mage::getModel('customer/customer')->setWebsiteId($fashion->getWebsiteId())->loadByEmail($email);
     $address = $customer->getDefaultBillingAddress();
-    expect((int) $customer->getWebsiteId())->toBe((int) $fashion->getWebsiteId())
+    expect((int) $customer->getWebsiteId())->toBe($fashion->getWebsiteId())
         ->and((int) $customer->getStoreId())->toBe((int) $fashion->getId())
         ->and((int) $customer->getDefaultShipping())->toBe((int) $address->getId())
         ->and($address->getName())->toBe('Staff Create')
@@ -158,7 +158,7 @@ it('refuses an address that is not complete in the admin GraphQL createCustomer,
     expect(fn(): array => staffCreateViaAdminGraphQl(['email' => $email, 'firstName' => 'Staff', 'lastName' => 'Create', 'telephone' => '5550100']))
         ->toThrow(Mage_Core_Exception_Input::class);
 
-    $customer = Mage::getModel('customer/customer')->setWebsiteId((int) Mage::app()->getStore(1)->getWebsiteId())->loadByEmail($email);
+    $customer = Mage::getModel('customer/customer')->setWebsiteId(Mage::app()->getStore(1)->getWebsiteId())->loadByEmail($email);
     expect($customer->getId())->toBeNull()
         ->and($this->spy->emails)->toBe([]);
 });

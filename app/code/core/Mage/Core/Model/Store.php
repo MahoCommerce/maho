@@ -266,7 +266,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     public function getConfig(string $path): array|false|string|null
     {
-        if (isset($this->_configCache[$path]) && !$this->isConfigValueHidden((string) $path)) {
+        if (isset($this->_configCache[$path]) && !$this->isConfigValueHidden($path)) {
             return $this->_configCache[$path];
         }
 
@@ -479,7 +479,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
         if (!isset($this->_baseUrlCache[$cacheKey])) {
             switch ($type) {
                 case self::URL_TYPE_WEB:
-                    $secure = is_null($secure) ? Mage::app()->isCurrentlySecure() : (bool) $secure;
+                    $secure = is_null($secure) ? Mage::app()->isCurrentlySecure() : $secure;
                     $url = $this->getConfig('web/' . ($secure ? 'secure' : 'unsecure') . '/base_url');
                     break;
 
@@ -497,7 +497,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
                 case self::URL_TYPE_SKIN:
                 case self::URL_TYPE_JS:
                 case self::URL_TYPE_MEDIA:
-                    $secure = is_null($secure) ? Mage::app()->isCurrentlySecure() : (bool) $secure;
+                    $secure = is_null($secure) ? Mage::app()->isCurrentlySecure() : $secure;
                     $url = $this->getConfig('web/' . ($secure ? 'secure' : 'unsecure') . '/base_' . $type . '_url');
                     break;
 
@@ -652,7 +652,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     public function setCurrentCurrencyCode(string $code): static
     {
-        $code = $this->_normalizeCurrencyCode((string) $code);
+        $code = $this->_normalizeCurrencyCode($code);
         if (in_array($code, $this->getAvailableCurrencyCodes())) {
             $this->setRequestedCurrencyCode($code);
             $this->_getSession()->setCurrencyCode($code);
@@ -1113,7 +1113,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     public function isReadOnly(?bool $value = null): bool
     {
         if ($value !== null) {
-            $this->_isReadOnly = (bool) $value;
+            $this->_isReadOnly = $value;
         }
         return $this->_isReadOnly;
     }

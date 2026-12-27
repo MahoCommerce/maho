@@ -415,7 +415,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
         if ($ratingIds) {
             $where = [
-                'entity_pk_value = ?' => (int) $productId,
+                'entity_pk_value = ?' => $productId,
                 'rating_id IN(?)'     => $ratingIds,
             ];
             $adapter->delete($this->getTable('rating/rating_vote_aggregated'), $where);

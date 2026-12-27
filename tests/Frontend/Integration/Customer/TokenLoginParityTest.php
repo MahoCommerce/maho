@@ -31,7 +31,7 @@ const TOKEN_LOGIN_WEBSITE = 'token_login';
 
 function tokenLoginCustomer(?int $websiteId = null): Mage_Customer_Model_Customer
 {
-    $websiteId ??= (int) Mage::app()->getStore()->getWebsiteId();
+    $websiteId ??= Mage::app()->getStore()->getWebsiteId();
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
         ->setWebsiteId($websiteId)
@@ -153,7 +153,7 @@ it('does not find the customer of another website when the accounts are per webs
     /** @var Mage_Customer_Service_Authentication $service */
     $service = Mage::getService('customer/authentication');
 
-    expect(fn() => $service->authenticate($customer->getEmail(), TOKEN_LOGIN_PASSWORD, (int) Mage::app()->getStore()->getWebsiteId()))
+    expect(fn() => $service->authenticate($customer->getEmail(), TOKEN_LOGIN_PASSWORD, Mage::app()->getStore()->getWebsiteId()))
         ->toThrow(Mage_Core_Exception::class, Mage::helper('customer')->__('Invalid login or password.'))
         ->and((int) $service->authenticate($customer->getEmail(), TOKEN_LOGIN_PASSWORD, (int) $website->getId())->getId())
         ->toBe((int) $customer->getId());

@@ -20,7 +20,7 @@ declare(strict_types=1);
 /** Id of a category by its url key path below the root of store 1, for example "women/tops-blouses". */
 function apiCategoryId(string $path): int
 {
-    $parentId = (int) Mage::app()->getStore(1)->getRootCategoryId();
+    $parentId = Mage::app()->getStore(1)->getRootCategoryId();
     foreach (explode('/', $path) as $urlKey) {
         $parentId = (int) Mage::getResourceModel('catalog/category_collection')
             ->addAttributeToFilter('url_key', $urlKey)

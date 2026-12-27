@@ -99,7 +99,7 @@ function customerParityCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setEmail(customerParityEmail())
         ->setFirstname('Parity')
@@ -387,7 +387,7 @@ describe('login', function (): void {
 
     it('does not find the account of another website on GraphQL, as the token endpoint does not', function (): void {
         $customer = customerParityCustomer();
-        $customer->setWebsiteId((int) Mage::app()->getStore('fashion')->getWebsiteId())->save();
+        $customer->setWebsiteId(Mage::app()->getStore('fashion')->getWebsiteId())->save();
         $store = Mage::app()->getStore();
         $shareScope = (string) $store->getConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE);
         $store->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, (string) Mage_Customer_Model_Config_Share::SHARE_WEBSITE);

@@ -70,7 +70,7 @@ function readGateCategory(string $name, bool $active): Mage_Catalog_Model_Catego
 {
     /** @var Mage_Catalog_Service_Category $service */
     $service = Mage::getService('catalog/category');
-    $category = $service->newCategory((int) Mage::app()->getStore(1)->getRootCategoryId());
+    $category = $service->newCategory(Mage::app()->getStore(1)->getRootCategoryId());
     $category->setName('Pest Read Gate ' . $name)
         ->setUrlKey(READ_GATE_PREFIX . $name . '-' . uniqid())
         ->setIsActive($active ? 1 : 0)

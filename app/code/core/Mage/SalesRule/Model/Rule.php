@@ -174,7 +174,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
             $this->_addRecordError($errors, 'simple_free_shipping', $helper->__('The free shipping option must be 0, 1 or 2.'));
         }
 
-        if (!in_array((int) ($this->getCouponType() ?? self::COUPON_TYPE_NO_COUPON), [self::COUPON_TYPE_NO_COUPON, self::COUPON_TYPE_SPECIFIC, self::COUPON_TYPE_AUTO], true)) {
+        if (!in_array($this->getCouponType() ?? self::COUPON_TYPE_NO_COUPON, [self::COUPON_TYPE_NO_COUPON, self::COUPON_TYPE_SPECIFIC, self::COUPON_TYPE_AUTO], true)) {
             $this->_addRecordError($errors, 'coupon_type', $helper->__('The coupon type is not valid.'));
         }
         return $errors;

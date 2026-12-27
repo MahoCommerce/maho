@@ -25,7 +25,7 @@ final class CheckoutAgreementProvider extends \Maho\ApiPlatform\Provider
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): array
     {
         StoreContext::ensureStore();
-        $storeId = (int) StoreContext::getStoreId();
+        $storeId = StoreContext::getStoreId();
         $service = \Mage::getService('checkout/agreement');
 
         if ($operation->getName() === 'my_pending_checkout_agreements') {

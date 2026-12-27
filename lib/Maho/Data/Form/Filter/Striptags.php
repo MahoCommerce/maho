@@ -21,7 +21,7 @@ class Striptags implements FilterInterface
     #[\Override]
     public function inputFilter(string $value): string
     {
-        return strip_tags((string) $value);
+        return strip_tags($value);
     }
 
     /**

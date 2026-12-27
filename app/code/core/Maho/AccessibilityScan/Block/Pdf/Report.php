@@ -104,7 +104,7 @@ class Maho_AccessibilityScan_Block_Pdf_Report extends Mage_Core_Block_Pdf
 
             foreach ($this->getViolationsByImpact() as $impact => $violations) {
                 foreach ($violations as $violation) {
-                    $rect = $violation->getElementRect((string) $page->getViewport());
+                    $rect = $violation->getElementRect($page->getViewport());
                     if ($rect === null) {
                         continue;
                     }

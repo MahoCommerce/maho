@@ -100,7 +100,7 @@ class Collection
             if (!$containerNode['name'] || !$containerNode['type']) {
                 continue;
             }
-            $class = (string) $this->getClassNameByType((string) $containerNode['type']);
+            $class = $this->getClassNameByType((string) $containerNode['type']);
             AbstractAction::validateContainerClass($class);
             $container = $this->addContainer((string) $containerNode['name'], new $class());
             foreach ($containerNode->var as $varNode) {

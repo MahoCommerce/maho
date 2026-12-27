@@ -470,7 +470,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      */
     public function setIsDeleteable(bool $value): Mage_Rule_Model_Abstract
     {
-        $this->_isDeleteable = (bool) $value;
+        $this->_isDeleteable = $value;
         return $this;
     }
 
@@ -487,7 +487,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      */
     public function setIsReadonly(bool $value): Mage_Rule_Model_Abstract
     {
-        $this->_isReadonly = (bool) $value;
+        $this->_isReadonly = $value;
         return $this;
     }
 
@@ -520,7 +520,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      */
     public function isInWebsites(array $websiteIds): bool
     {
-        return array_intersect(array_map(intval(...), (array) $this->getWebsiteIds()), array_map(intval(...), $websiteIds)) !== [];
+        return array_intersect(array_map(intval(...), $this->getWebsiteIds()), array_map(intval(...), $websiteIds)) !== [];
     }
 
     /**

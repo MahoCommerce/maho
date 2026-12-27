@@ -39,7 +39,7 @@ it('puts the products of the child categories in an anchor category', function (
     $indexTable = $resource->getTableName('catalog/category_product_index');
     $store = Mage::app()->getDefaultStoreView();
     $storeId = (int) $store->getId();
-    $rootId = (int) $store->getRootCategoryId();
+    $rootId = $store->getRootCategoryId();
 
     $isAnchor = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Category::ENTITY, 'is_anchor');
     $anchors = $adapter->fetchPairs(

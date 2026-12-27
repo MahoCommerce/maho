@@ -71,7 +71,7 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
                 }
             } else { // load children of specified category id
                 $storeId = $this->_getStoreId($store);
-                $ids = (int) $categoryId;
+                $ids = $categoryId;
             }
         } else { // load all root categories
             $ids = $categoryId ?? Mage_Catalog_Model_Category::TREE_ROOT_ID;

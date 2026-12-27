@@ -447,7 +447,7 @@ it('refuses a gift card that another order spends during the placement, and send
         $giftcard = Mage::getModel('giftcard/giftcard')
             ->setCode(Mage::helper('giftcard')->generateCode())
             ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE)
-            ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+            ->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
             ->setBalance(5.00)
             ->setInitialBalance(5.00);
         $giftcard->save();
@@ -586,7 +586,7 @@ it('places no order when another order spends a part of the gift card after the 
     $giftcard = Mage::getModel('giftcard/giftcard')
         ->setCode(Mage::helper('giftcard')->generateCode())
         ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE)
-        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setBalance(5.00)
         ->setInitialBalance(5.00);
     $giftcard->save();

@@ -123,7 +123,7 @@ it('installs the fixture package end to end and reruns without duplicates', func
 
     $chair = Mage::getModel('catalog/product')->load(Mage::getModel('catalog/product')->getIdBySku('FIX-CHAIR'));
     expect($chair->getTypeId())->toBe('configurable');
-    expect(array_map('intval', $chair->getWebsiteIds()))->toBe([(int) $alpha->getWebsiteId()]);
+    expect(array_map('intval', $chair->getWebsiteIds()))->toBe([$alpha->getWebsiteId()]);
     expect($chair->getAttributeSetId())->toBe(Mage::getModel('eav/entity_attribute_set')->load('Fixture Alpha', 'attribute_set_name')->getId());
     $children = $chair->getTypeInstance(true)->getUsedProductIds($chair);
     expect(count($children))->toBe(2);

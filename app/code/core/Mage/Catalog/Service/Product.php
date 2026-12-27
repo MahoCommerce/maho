@@ -113,7 +113,7 @@ class Mage_Catalog_Service_Product
      */
     public function getDefaultWebsiteIds(int $storeId, ?array $storeIds = null): array
     {
-        $websiteId = (int) Mage::app()->getStore($storeId)->getWebsiteId();
+        $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
         $defaults = [$websiteId ?: 1];
         $allowed = $this->getWebsiteIds($storeIds);
         if ($allowed === null) {

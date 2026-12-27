@@ -388,7 +388,7 @@ class Mage_Core_Model_Layout_Validator
             return '';
         }
 
-        return ltrim((string) Mage::getConfig()->getBlockClassName($blockType), '\\');
+        return ltrim(Mage::getConfig()->getBlockClassName($blockType), '\\');
     }
 
     /**

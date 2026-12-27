@@ -92,7 +92,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
     public function setQty(float $qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
-            $qty = (float) $qty;
         } else {
             $qty = (int) $qty;
         }

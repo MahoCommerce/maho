@@ -37,7 +37,7 @@ beforeEach(function (): void {
     // The CLI runs in the admin store, as Mage::app('admin') in initMaho() sets it.
     $this->previousStore = Mage::app()->getStore()->getId();
     Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
-    $this->website = Mage::app()->getWebsite((int) Mage::app()->getStore(1)->getWebsiteId());
+    $this->website = Mage::app()->getWebsite(Mage::app()->getStore(1)->getWebsiteId());
     $this->store = $this->website->getDefaultStore();
     $this->defaultGroupId = $this->store->getConfig(Mage_Customer_Model_Group::XML_PATH_DEFAULT_ID);
     $this->store->setConfig(Mage_Customer_Model_Group::XML_PATH_DEFAULT_ID, '3');

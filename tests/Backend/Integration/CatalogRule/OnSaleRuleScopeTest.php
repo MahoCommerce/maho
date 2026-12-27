@@ -36,7 +36,7 @@ it('lists products for the selected On Sale rule only while it applies in the st
         $view->setConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_DEFAULT, 'USD');
     }
 
-    $firstWebsiteId = (int) $store->getWebsiteId();
+    $firstWebsiteId = $store->getWebsiteId();
     $product = Mage::getModel('catalog/product')->setStoreId(0);
     $product->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
         ->setAttributeSetId($product->getDefaultAttributeSetId())

@@ -448,7 +448,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      */
     public function setIsAdminScopeAllowed(bool $value): static
     {
-        $this->_isAdminScopeAllowed = (bool) $value;
+        $this->_isAdminScopeAllowed = $value;
         return $this;
     }
 }

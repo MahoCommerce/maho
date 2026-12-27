@@ -289,7 +289,7 @@ class Maho_ApiPlatform_Model_Oauth_Server
 
         $name = trim($this->stringParam($metadata, 'client_name'));
         if ($name === '') {
-            $name = (string) $this->helper()->__('Unnamed client');
+            $name = $this->helper()->__('Unnamed client');
         }
 
         $clientId = bin2hex(random_bytes(16));

@@ -92,7 +92,7 @@ abstract class AbstractImportExportImporter extends AbstractImporter
             }
             $import->invalidateIndex();
             $result = new Result();
-            $result->created = (int) $import->getProcessedEntitiesCount();
+            $result->created = $import->getProcessedEntitiesCount();
             foreach ($import->getNotices() as $notice) {
                 $result->notices[] = (string) $notice;
             }

@@ -978,7 +978,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         $ids = $this->_getData('shared_store_ids');
         if ($ids === null) {
             $ids = [];
-            if ((bool) $this->getSharingConfig()->isWebsiteScope()) {
+            if ($this->getSharingConfig()->isWebsiteScope()) {
                 $ids = Mage::app()->getWebsite($this->getWebsiteId())->getStoreIds();
             } else {
                 foreach (Mage::app()->getStores() as $store) {
@@ -999,7 +999,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         $ids = $this->_getData('shared_website_ids');
         if ($ids === null) {
             $ids = [];
-            if ((bool) $this->getSharingConfig()->isWebsiteScope()) {
+            if ($this->getSharingConfig()->isWebsiteScope()) {
                 $ids[] = $this->getWebsiteId();
             } else {
                 foreach (Mage::app()->getWebsites() as $website) {
@@ -1509,7 +1509,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      */
     public function setIsDeleteable(bool $value): static
     {
-        $this->_isDeleteable = (bool) $value;
+        $this->_isDeleteable = $value;
         return $this;
     }
 
@@ -1526,7 +1526,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      */
     public function setIsReadonly(bool $value): static
     {
-        $this->_isReadonly = (bool) $value;
+        $this->_isReadonly = $value;
         return $this;
     }
 

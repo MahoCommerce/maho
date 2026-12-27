@@ -212,7 +212,7 @@ abstract class Mage_Core_Helper_Abstract
     public function escapeUrl(string $data): string
     {
         return htmlspecialchars(
-            $this->escapeScriptIdentifiers((string) $data),
+            $this->escapeScriptIdentifiers($data),
             ENT_QUOTES | ENT_HTML5,
             'UTF-8',
         );

@@ -147,7 +147,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
     protected function _renderRangeLabel(float|string $fromPrice, float|string $toPrice): string
     {
         $store      = Mage::app()->getStore();
-        $formattedFromPrice  = (string) $store->formatPrice($fromPrice);
+        $formattedFromPrice  = $store->formatPrice($fromPrice);
         if ($toPrice === '') {
             return Mage::helper('catalog')->__('%s and above', $formattedFromPrice);
         }

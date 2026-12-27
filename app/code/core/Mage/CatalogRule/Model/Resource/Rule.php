@@ -73,8 +73,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
-        $object->setData('customer_group_ids', (array) $this->getCustomerGroupIds((int) $object->getId()));
-        $object->setData('website_ids', (array) $this->getWebsiteIds((int) $object->getId()));
+        $object->setData('customer_group_ids', $this->getCustomerGroupIds((int) $object->getId()));
+        $object->setData('website_ids', $this->getWebsiteIds((int) $object->getId()));
 
         return parent::_afterLoad($object);
     }

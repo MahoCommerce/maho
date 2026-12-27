@@ -40,7 +40,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
     #[\Override]
     public function reindexEntity(array $entityIds): static
     {
-        $this->_prepareBundlePrice(array_values(array_map(intval(...), (array) $entityIds)));
+        $this->_prepareBundlePrice(array_values(array_map(intval(...), $entityIds)));
 
         return $this;
     }

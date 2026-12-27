@@ -137,7 +137,7 @@ class CartMapper
                 // element agrees with prices['giftcardAmount']. The GraphQL
                 // cart handler maps through here too.
                 $store = $quote->getStore();
-                $websiteId = (int) $store->getWebsiteId();
+                $websiteId = $store->getWebsiteId();
                 foreach ($giftcardCodes as $code => $appliedAmount) {
                     /** @var \Maho_Giftcard_Model_Giftcard $giftcard */
                     $giftcard = \Mage::getModel('giftcard/giftcard')->loadByCode((string) $code);
@@ -150,8 +150,8 @@ class CartMapper
                     $balance = $giftcard->getBalance();
                     $cart->appliedGiftcards[] = [
                         'code' => (string) $code,
-                        'balance' => (float) $store->roundPrice($store->convertPrice($balance, false)),
-                        'appliedAmount' => (float) $store->roundPrice($store->convertPrice((float) $appliedAmount, false)),
+                        'balance' => $store->roundPrice($store->convertPrice($balance, false)),
+                        'appliedAmount' => $store->roundPrice($store->convertPrice((float) $appliedAmount, false)),
                     ];
                 }
             }
@@ -187,7 +187,7 @@ class CartMapper
         // equal to rowTotal. Tax-inclusive Row/Total calculation derives the
         // unit price from an already-rounded row total, so there the two can
         // still differ by up to one cent.
-        $dto->price = (float) $item->getStore()->roundPrice($item->getCalculationPrice());
+        $dto->price = $item->getStore()->roundPrice($item->getCalculationPrice());
         $dto->priceInclTax = (float) $item->getPriceInclTax();
         $dto->rowTotal = (float) $item->getRowTotal();
         $dto->rowTotalInclTax = (float) $item->getRowTotalInclTax();

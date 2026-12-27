@@ -45,7 +45,7 @@ it('offers the order store its own base currency, allowed or not', function (): 
     }
 
     expect(orderCreateDataBlock($store)->getAvailableCurrencies())
-        ->toBe(['EUR', (string) $store->getBaseCurrencyCode()]);
+        ->toBe(['EUR', $store->getBaseCurrencyCode()]);
 });
 
 // With base excluded and nothing else convertible, the select would otherwise render empty.
@@ -54,5 +54,5 @@ it('offers the base currency when the store can serve nothing else', function ()
 
     expect($store->getServeableCurrencyRates())->toBe([]);
     expect(orderCreateDataBlock($store)->getAvailableCurrencies())
-        ->toBe([(string) $store->getBaseCurrencyCode()]);
+        ->toBe([$store->getBaseCurrencyCode()]);
 });

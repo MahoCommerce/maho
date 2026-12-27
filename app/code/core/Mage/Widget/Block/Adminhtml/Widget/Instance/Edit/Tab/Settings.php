@@ -46,7 +46,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Settings extends Mage
     #[\Override]
     public function canShowTab(): bool
     {
-        return !(bool) $this->getWidgetInstance()->isCompleteToCreate();
+        return !$this->getWidgetInstance()->isCompleteToCreate();
     }
 
     /**

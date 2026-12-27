@@ -88,7 +88,7 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
     {
         $adapter    = $this->_getWriteAdapter();
 
-        $bindValues = ['group_id' => (int) $groupId];
+        $bindValues = ['group_id' => $groupId];
         $select = $adapter->select()
             ->from($this->getMainTable(), ['count' => 'COUNT(*)'])
             ->where('group_id = :group_id');
@@ -96,7 +96,7 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
 
         if ($count == 1) {
             $bind  = ['default_store_id' => (int) $storeId];
-            $where = ['group_id = ?' => (int) $groupId];
+            $where = ['group_id = ?' => $groupId];
             $adapter->update($this->getTable('core/store_group'), $bind, $where);
         }
 

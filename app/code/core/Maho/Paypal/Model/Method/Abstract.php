@@ -178,7 +178,7 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
                 $isFinalCapture = !$order->canInvoice() && !$this->_hasOtherPendingInvoices($payment);
                 $body = [
                     'amount' => [
-                        'value' => number_format((float) $amount, 2, '.', ''),
+                        'value' => number_format($amount, 2, '.', ''),
                         'currency_code' => $order->getBaseCurrencyCode(),
                     ],
                     'final_capture' => $isFinalCapture,
@@ -226,7 +226,7 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
 
         $body = [
             'amount' => [
-                'value' => number_format((float) $amount, 2, '.', ''),
+                'value' => number_format($amount, 2, '.', ''),
                 'currency_code' => $payment->getOrder()->getBaseCurrencyCode(),
             ],
         ];

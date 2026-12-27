@@ -49,7 +49,7 @@ class Maho_CustomerSegmentation_Helper_Data extends Mage_Core_Helper_Abstract
 
         $websiteIds = [];
         foreach ($storeIds as $storeId) {
-            $websiteIds[] = (int) Mage::app()->getStore($storeId)->getWebsiteId();
+            $websiteIds[] = Mage::app()->getStore($storeId)->getWebsiteId();
         }
 
         $collection = Mage::getResourceModel('customersegmentation/segment_collection')

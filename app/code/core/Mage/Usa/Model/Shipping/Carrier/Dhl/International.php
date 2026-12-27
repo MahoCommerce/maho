@@ -513,7 +513,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         $roundWeights = $this->roundWeights;
         $this->roundWeights = false;
         try {
-            return (float) $this->_getWeight($weight, $maxWeight);
+            return $this->_getWeight($weight, $maxWeight);
         } finally {
             $this->roundWeights = $roundWeights;
         }
@@ -854,7 +854,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
                         $code = isset($nodeCondition->ConditionCode) ? (string) $nodeCondition->ConditionCode : 0;
                         $data = isset($nodeCondition->ConditionData) ? (string) $nodeCondition->ConditionData : '';
-                        $this->_errors[$code] = Mage::helper('usa')->__('Error #%s : %s', trim((string) $code), trim((string) $data));
+                        $this->_errors[$code] = Mage::helper('usa')->__('Error #%s : %s', trim((string) $code), trim($data));
                     } else {
                         if (isset($xml->GetQuoteResponse->BkgDetails->QtdShp)) {
                             foreach ($xml->GetQuoteResponse->BkgDetails->QtdShp as $quotedShipment) {

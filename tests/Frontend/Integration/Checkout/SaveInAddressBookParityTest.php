@@ -59,7 +59,7 @@ function saveInAddressBookAdminAddress(string $street): array
 function saveInAddressBookCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())->setStoreId((int) Mage::app()->getStore()->getId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())->setStoreId((int) Mage::app()->getStore()->getId())
         ->setGroupId(1)->setFirstname('Address')->setLastname('Book')
         ->setEmail('pest.save.address.book.' . uniqid() . '@example.com');
     $customer->save();

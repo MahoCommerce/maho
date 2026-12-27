@@ -32,7 +32,7 @@ final class OrderCurrency
         $storeId = $document->getStoreId();
         if (isset($storeId) && $storeId !== 0 && $storeId !== true) {
             try {
-                return (string) \Mage::app()->getStore($storeId)->getBaseCurrencyCode();
+                return \Mage::app()->getStore($storeId)->getBaseCurrencyCode();
             } catch (\Mage_Core_Model_Store_Exception) {
                 // The store was deleted since the order was placed.
             }

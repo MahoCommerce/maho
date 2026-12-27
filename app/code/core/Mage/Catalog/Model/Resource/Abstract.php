@@ -346,7 +346,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
                 'entity_type_id'    => (int) $object->getEntityTypeId(),
                 'attribute_id'      => (int) $attribute->getId(),
                 'value'             => $this->_prepareValueForSave($value, $attribute),
-                'store_id'          => (int) $storeId,
+                'store_id'          => $storeId,
             ];
 
             $adapter->insert($table, $bind);

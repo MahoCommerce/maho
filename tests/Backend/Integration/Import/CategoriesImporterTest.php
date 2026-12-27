@@ -76,7 +76,7 @@ it('creates a tree below the root, applies store overrides and reruns without du
 
     $parent = categoriesFind('imp-cat');
     expect($parent->getName())->toBe('Imp Cat');
-    expect((int) $parent->getLevel())->toBe(2);
+    expect($parent->getLevel())->toBe(2);
     expect((int) $parent->getPosition())->toBe(7);
     expect($parent->getDisplayMode())->toBe(Mage_Catalog_Model_Category::DM_MIXED);
     expect($parent->getImage())->toBe('imp-cat.png');

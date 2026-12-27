@@ -17,7 +17,7 @@ beforeEach(function (): void {
     $this->connection->beginTransaction();
     $store = setStoreDisplayCurrency('USD', 'USD');
     $this->storeId = (int) $store->getId();
-    $this->websiteId = (int) $store->getWebsiteId();
+    $this->websiteId = $store->getWebsiteId();
     Mage::app()->setCurrentStore($this->storeId);
     $store->setConfig(Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED, '1');
     $store->setConfig('tax/weee/discount', '1');
@@ -96,7 +96,7 @@ function addCartFeeEligibilityProduct(
     $fixture = WeeeDiscountFixture::createProduct(
         'eligible-fee-' . uniqid(),
         $feeAttribute,
-        [(int) $store->getWebsiteId()],
+        [$store->getWebsiteId()],
         price: $price,
     );
     $product = Mage::getModel('catalog/product')->setStoreId((int) $store->getId())->load($fixture['product']->getId());

@@ -132,7 +132,7 @@ class Mage_Eav_Model_Config
             $storeId = $this->_storeId();
         } else {
             // ensure store id is consistent
-            $storeId = (int) $storeId;
+            $storeId = $storeId;
         }
         if (isset($this->_storeInitialized[$storeId]) && $this->_storeInitialized[$storeId]) {
             return;

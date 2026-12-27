@@ -59,7 +59,7 @@ abstract class ReportProviderBase extends \Maho\ApiPlatform\Provider
      */
     public static function currency(): string
     {
-        return (string) \Mage::app()->getBaseCurrencyCode();
+        return \Mage::app()->getBaseCurrencyCode();
     }
 
     /**

@@ -199,7 +199,7 @@ class Mage_Sitemap_Model_Llms
      */
     public function getCategoryLinks(Mage_Core_Model_Store $store): array
     {
-        $rootId = (int) $store->getRootCategoryId();
+        $rootId = $store->getRootCategoryId();
         if ($rootId === 0) {
             return [];
         }
@@ -300,7 +300,7 @@ class Mage_Sitemap_Model_Llms
             if ((int) $other->getId() === (int) $store->getId() || !$other->getIsActive() || !$this->isEnabled($other)) {
                 continue;
             }
-            if ((int) $other->getWebsiteId() !== (int) $store->getWebsiteId()) {
+            if ((int) $other->getWebsiteId() !== $store->getWebsiteId()) {
                 continue;
             }
 

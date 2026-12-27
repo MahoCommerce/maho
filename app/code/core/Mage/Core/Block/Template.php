@@ -357,7 +357,7 @@ HTML;
 
     public function getObjectData(\Maho\DataObject $object, string $key): mixed
     {
-        return $object->getDataUsingMethod((string) $key);
+        return $object->getDataUsingMethod($key);
     }
 
     /**

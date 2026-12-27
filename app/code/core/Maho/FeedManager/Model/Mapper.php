@@ -168,11 +168,11 @@ class Maho_FeedManager_Model_Mapper
      */
     protected function _loadPriceSettings(): void
     {
-        $this->_priceDecimals = (int) ($this->_feed->getPriceDecimals() ?? 2);
-        $this->_priceDecimalPoint = (string) ($this->_feed->getPriceDecimalPoint() ?: '.');
-        $this->_priceThousandsSep = (string) ($this->_feed->getPriceThousandsSep() ?? '');
-        $this->_priceCurrency = (string) ($this->_feed->getPriceCurrency()
-            ?: Mage::app()->getStore($this->_storeId)->getBaseCurrencyCode());
+        $this->_priceDecimals = $this->_feed->getPriceDecimals() ?? 2;
+        $this->_priceDecimalPoint = $this->_feed->getPriceDecimalPoint() ?: '.';
+        $this->_priceThousandsSep = $this->_feed->getPriceThousandsSep() ?? '';
+        $this->_priceCurrency = $this->_feed->getPriceCurrency()
+            ?: Mage::app()->getStore($this->_storeId)->getBaseCurrencyCode();
         $this->_priceCurrencySuffix = (bool) ($this->_feed->getPriceCurrencySuffix() ?? true);
     }
 
@@ -831,7 +831,7 @@ class Maho_FeedManager_Model_Mapper
             // With no crossed-out price, a variant shows no reduction either
             'regular_price' => $crossedOutPrice === null
                 ? $finalBase
-                : [(float) $crossedOutPrice, $priceModel->getVariantPriceDeltas($attributes, (float) $crossedOutPrice)],
+                : [$crossedOutPrice, $priceModel->getVariantPriceDeltas($attributes, $crossedOutPrice)],
             'special_price' => is_numeric($specialPrice)
                 ? [(float) $specialPrice, $priceModel->getVariantPriceDeltas($attributes, (float) $specialPrice)]
                 : null,
@@ -1194,7 +1194,7 @@ class Maho_FeedManager_Model_Mapper
             ->joinLeft(
                 ['cv_store' => $varcharTable],
                 $adapter->quoteInto(
-                    'cv_store.entity_id = c.entity_id AND cv_store.attribute_id = ? AND cv_store.store_id = ' . (int) $storeId,
+                    'cv_store.entity_id = c.entity_id AND cv_store.attribute_id = ? AND cv_store.store_id = ' . $storeId,
                     $nameAttributeId,
                 ),
                 [],
@@ -1983,7 +1983,7 @@ class Maho_FeedManager_Model_Mapper
     protected function _formatPrice(float|int|string $value): string
     {
         if (!is_numeric($value)) {
-            return (string) $value;
+            return $value;
         }
 
         $formatted = number_format(

@@ -65,7 +65,7 @@ class Mage_Core_Model_Resource_Url_Rewrite extends Mage_Core_Model_Resource_Db_A
         if ($store instanceof Mage_Core_Model_Store) {
             $storeId = (int) $store->getId();
         } else {
-            $storeId = (int) $store;
+            $storeId = $store;
         }
 
         $select = $this->_getReadAdapter()->select();

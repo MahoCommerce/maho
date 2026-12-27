@@ -415,7 +415,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
             ->from($this->_storeTable, 'store_id')
-            ->where('category_id = ?', (int) $categoryId);
+            ->where('category_id = ?', $categoryId);
 
         return $adapter->fetchCol($select);
     }
@@ -428,7 +428,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
             ->from($this->_postCategoryTable, 'post_id')
-            ->where('category_id = ?', (int) $categoryId);
+            ->where('category_id = ?', $categoryId);
 
         return $adapter->fetchCol($select);
     }

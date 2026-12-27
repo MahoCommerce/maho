@@ -159,7 +159,7 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
      */
     public function setIsStatusChanged(bool $value): static
     {
-        $this->_isStatusChanged = (bool) $value;
+        $this->_isStatusChanged = $value;
         return $this;
     }
 
@@ -235,7 +235,7 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
     {
         $customerSession = Mage::getSingleton('customer/session');
         $customerId = $customerSession->isLoggedIn() ? (int) $customerSession->getCustomerId() : null;
-        return $this->subscribeEmail((string) $email, (int) Mage::app()->getStore()->getId(), $customerId);
+        return $this->subscribeEmail($email, (int) Mage::app()->getStore()->getId(), $customerId);
     }
 
     /**

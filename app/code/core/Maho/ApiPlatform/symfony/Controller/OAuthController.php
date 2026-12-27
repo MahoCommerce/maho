@@ -293,7 +293,7 @@ class OAuthController
             Mage::logException($e);
             return $this->redirectToClient($validated, [
                 'error' => OauthException::ERROR_SERVER_ERROR,
-                'error_description' => (string) $this->helper()->__('The authorization could not be completed.'),
+                'error_description' => $this->helper()->__('The authorization could not be completed.'),
             ]);
         }
 
@@ -364,9 +364,9 @@ class OAuthController
         $adminHelper = Mage::helper('admin');
 
         if (!$session->isAllowed(OauthServer::CONNECT_RESOURCE)) {
-            $message = (string) $this->helper()->__('Your admin role may not approve API connections.');
+            $message = $this->helper()->__('Your admin role may not approve API connections.');
         } elseif ($adminHelper->getTwofaEnforcementState($session->getUser()) === \Mage_Admin_Helper_Data::TWOFA_STATE_BLOCK) {
-            $message = (string) $this->helper()->__('Set up 2FA for your admin account before you approve API connections.');
+            $message = $this->helper()->__('Set up 2FA for your admin account before you approve API connections.');
         } else {
             return null;
         }
@@ -383,7 +383,7 @@ class OAuthController
     {
         return [
             'error' => OauthException::ERROR_ACCESS_DENIED,
-            'error_description' => $message ?? (string) $this->helper()->__('You denied the connection.'),
+            'error_description' => $message ?? $this->helper()->__('You denied the connection.'),
         ];
     }
 

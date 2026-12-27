@@ -61,7 +61,7 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
             ]);
             $websiteIds = $input->intList('websiteIds');
         }
-        $giftcard->setWebsiteIds($websiteIds ?? [(int) StoreContext::getStore()->getWebsiteId()]);
+        $giftcard->setWebsiteIds($websiteIds ?? [StoreContext::getStore()->getWebsiteId()]);
         $this->assertAllWebsitesAllowed($giftcard->getWebsiteIds(), $user, 'gift card');
 
         /** @var \Maho_Giftcard_Service_Giftcard $service */

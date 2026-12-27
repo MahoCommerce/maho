@@ -3692,8 +3692,6 @@ class Mysql extends AbstractPdoAdapter
      */
     protected function _convertFloat(float $value): float
     {
-        $value = (float) $value;
-
         if (is_infinite($value)) {
             $value = ($value > 0)
                 ? 99999999.9999

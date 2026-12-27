@@ -621,7 +621,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         }
 
         if ($this->getRequest()->getParam('remove') == 1) {
-            $this->_removePromoCode('coupon', (string) $this->_getQuote()->getCouponCode(), $isAjax);
+            $this->_removePromoCode('coupon', $this->_getQuote()->getCouponCode(), $isAjax);
             return;
         }
 

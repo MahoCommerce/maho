@@ -167,7 +167,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
     public function getEscaped(?string $value, string $defaultValue = ''): ?string
     {
         if ($value === null || strlen($value) == 0) {
-            return $this->escapeHtml((string) $defaultValue);
+            return $this->escapeHtml($defaultValue);
         }
         return $this->escapeHtml(trim($value));
     }

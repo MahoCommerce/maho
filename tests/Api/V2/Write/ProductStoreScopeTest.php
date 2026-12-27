@@ -358,8 +358,8 @@ describe('Store override flags (storeOverrides)', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write', 'products/read']);
         $siblingStoreId = 1;
-        expect((int) Mage::app()->getStore($siblingStoreId)->getWebsiteId())
-            ->toBe((int) Mage::app()->getStore(scopeTestStoreId())->getWebsiteId());
+        expect(Mage::app()->getStore($siblingStoreId)->getWebsiteId())
+            ->toBe(Mage::app()->getStore(scopeTestStoreId())->getWebsiteId());
 
         // A website-scope value that only the other store view has, as after a
         // store view was added to the website later.

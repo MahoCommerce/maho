@@ -60,7 +60,7 @@ it('shows the tax amounts in the configured price of an unavailable fixed bundle
                 ->setSku('bundle-tax-' . $type . '-' . $suffix)->setName('Bundle tax test ' . $type)
                 ->setWeight(1)->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
                 ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-                ->setWebsiteIds([(int) $store->getWebsiteId()])->addData($data);
+                ->setWebsiteIds([$store->getWebsiteId()])->addData($data);
             Mage::register('product', $product);
             try {
                 $product->save();
@@ -77,7 +77,7 @@ it('shows the tax amounts in the configured price of an unavailable fixed bundle
             'price' => 100, 'price_type' => Mage_Bundle_Model_Product_Price::PRICE_TYPE_FIXED,
             'tax_class_id' => (int) $taxClass->getId(), 'sku_type' => 0, 'weight_type' => 0,
             'shipment_type' => 0, 'price_view' => 0, 'can_save_bundle_selections' => true,
-            $feeCode => [['website_id' => (int) $store->getWebsiteId(), 'country' => 'AT', 'state' => '*', 'price' => 5.0]],
+            $feeCode => [['website_id' => $store->getWebsiteId(), 'country' => 'AT', 'state' => '*', 'price' => 5.0]],
             'stock_data' => ['use_config_manage_stock' => 0, 'manage_stock' => 1, 'is_in_stock' => 0, 'qty' => 0],
             'bundle_options_data' => [[
                 'title' => 'Selection', 'default_title' => 'Selection', 'type' => 'select',
@@ -146,7 +146,7 @@ it('shows the tax amounts in the configured price of an unavailable fixed bundle
         $captureWithFpt = static function (int $fptDisplay, int $displayType, bool $fptTaxed = false) use ($store, $capture): array {
             $store->setConfig('tax/weee/enable', '1');
             $store->setConfig('tax/weee/display', (string) $fptDisplay);
-            $store->setConfig('tax/weee/apply_vat', $fptTaxed ? (string) Mage_Weee_Helper_Data::TAXED : '0');
+            $store->setConfig('tax/weee/apply_vat', $fptTaxed ? Mage_Weee_Helper_Data::TAXED : '0');
             try {
                 return $capture('AT', false, $displayType);
             } finally {

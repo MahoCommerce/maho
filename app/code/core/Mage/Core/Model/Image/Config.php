@@ -270,7 +270,7 @@ class Mage_Core_Model_Image_Config
         $mount = Mage::getStorage('media');
         $baseDir = $this->getSource($entity) . '/watermark';
         $file = '/' . ltrim($file, '/');
-        $websiteId = (int) Mage::app()->getStore($storeId)->getWebsiteId();
+        $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
         foreach (["/stores/{$storeId}{$file}", "/websites/{$websiteId}{$file}", "/default{$file}", $file] as $candidate) {
             $path = \Maho\Io::getPathWithinMount($mount, $baseDir, $candidate);
             if ($path === null || !$mount->fileExists($path)) {

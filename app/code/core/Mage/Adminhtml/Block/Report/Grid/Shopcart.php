@@ -54,7 +54,7 @@ class Mage_Adminhtml_Block_Report_Grid_Shopcart extends Mage_Adminhtml_Block_Wid
     {
         return Mage::helper('directory')->getRate(
             Mage::app()->getStore()->getBaseCurrencyCode(),
-            $toCurrency instanceof Mage_Directory_Model_Currency ? (string) $toCurrency->getCode() : (string) $toCurrency,
+            $toCurrency instanceof Mage_Directory_Model_Currency ? (string) $toCurrency->getCode() : $toCurrency,
         );
     }
 }

@@ -15,7 +15,7 @@ beforeEach(function (): void {
     $this->adapter = $resource->getConnection('core_write');
     $this->websiteTable = $resource->getTableName('catalog/product_website');
     $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
-    $this->websiteIds = [(int) Mage::app()->getDefaultStoreView()->getWebsiteId(), 0];
+    $this->websiteIds = [Mage::app()->getDefaultStoreView()->getWebsiteId(), 0];
 
     $this->productIds = array_map(intval(...), $this->adapter->fetchCol(
         $this->adapter->select()

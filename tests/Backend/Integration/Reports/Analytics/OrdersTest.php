@@ -266,7 +266,7 @@ describe('the access of the caller', function (): void {
 describe('the order items, the taxes, the downloads and the stock', function (): void {
     it('counts an order line once when its product is in two categories', function (): void {
         $pid = (int) analyticsOrders()['orders'][1]->getAllItems()[0]->getProductId();
-        $categories = [Mage_Catalog_Model_Category::TREE_ROOT_ID, (int) Mage::app()->getStore(1)->getRootCategoryId()];
+        $categories = [Mage_Catalog_Model_Category::TREE_ROOT_ID, Mage::app()->getStore(1)->getRootCategoryId()];
         $table = ReportFixture::table('catalog/category_product');
         foreach ($categories as $id) {
             ReportFixture::adapter()->insert($table, ['category_id' => $id, 'product_id' => $pid, 'position' => 0]);

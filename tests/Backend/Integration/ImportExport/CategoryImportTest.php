@@ -255,9 +255,9 @@ it('maintains category tree integrity', function (): void {
         ->and($level3->getParentId())->toBe((int) $level2->getId());
 
     // Check levels are correct
-    expect((int) $level1->getLevel())->toBe(2) // Root is level 1, so first level is 2
-        ->and((int) $level2->getLevel())->toBe(3)
-        ->and((int) $level3->getLevel())->toBe(4);
+    expect($level1->getLevel())->toBe(2) // Root is level 1, so first level is 2
+        ->and($level2->getLevel())->toBe(3)
+        ->and($level3->getLevel())->toBe(4);
 
     // Check paths are correct
     expect($level1->getPath())->toContain('1/2/' . $level1->getId()) // Under default category

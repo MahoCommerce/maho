@@ -188,7 +188,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
      */
     public function setEditMode(bool $value = true): static
     {
-        $this->_editMode = (bool) $value;
+        $this->_editMode = $value;
         return $this;
     }
 

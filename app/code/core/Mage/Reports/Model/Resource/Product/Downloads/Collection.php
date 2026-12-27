@@ -44,7 +44,7 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
             )
             ->joinLeft(
                 ['l_store' => $this->getTable('downloadable/link_title')],
-                $adapter->quoteInto('l.link_id = l_store.link_id AND l_store.store_id = ?', (int) $this->getStoreId()),
+                $adapter->quoteInto('l.link_id = l_store.link_id AND l_store.store_id = ?', $this->getStoreId()),
                 ['link_title' => new Maho\Db\Expr(sprintf('MAX(%s)', $linkExpr))],
             )
             ->where(implode(' OR ', [

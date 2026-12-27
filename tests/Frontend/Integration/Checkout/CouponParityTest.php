@@ -35,7 +35,7 @@ function couponParityRule(?string $toDate = null): Mage_SalesRule_Model_Rule
     $rule = Mage::getModel('salesrule/rule');
     $rule->setName('Coupon parity ' . uniqid())
         ->setIsActive()
-        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setCustomerGroupIds([0, 1])
         ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_SPECIFIC)
         ->setCouponCode('PARITY-' . strtoupper(uniqid()))
@@ -169,7 +169,7 @@ it('keeps the coupon of the cart when the promo code box applies a gift card', f
     $giftcard = Mage::getModel('giftcard/giftcard')
         ->setCode(Mage::helper('giftcard')->generateCode())
         ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE)
-        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setBalance(5.00)
         ->setInitialBalance(5.00);
     $giftcard->save();
@@ -192,7 +192,7 @@ it('applies the coupon of a code that is also a gift card, on the cart page and 
     $giftcard = Mage::getModel('giftcard/giftcard')
         ->setCode($code)
         ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE)
-        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setBalance(5.00)
         ->setInitialBalance(5.00);
     $giftcard->save();

@@ -171,7 +171,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
             if ($this->getHelper()->isPriceGlobal()) {
                 $websiteId = 0;
             } else {
-                $websiteId = (int) Mage::app()->getStore($this->getStoreId())->getWebsiteId();
+                $websiteId = Mage::app()->getStore($this->getStoreId())->getWebsiteId();
                 $pricings[$websiteId] = [];
             }
 

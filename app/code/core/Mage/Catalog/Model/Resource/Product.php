@@ -460,7 +460,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/category_product_index'), 'product_id')
             ->where('product_id = ?', (int) $product->getId())
-            ->where('category_id = ?', (int) $categoryId);
+            ->where('category_id = ?', $categoryId);
 
         $productId = $this->_getReadAdapter()->fetchOne($select);
         return $productId === null ? null : (string) $productId;
@@ -476,7 +476,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     public function getPrimaryCategoryId(Mage_Catalog_Model_Product $product, int $storeId): ?int
     {
         $adapter = $this->_getReadAdapter();
-        $rootPath = Mage_Catalog_Model_Category::TREE_ROOT_ID . '/' . (int) Mage::app()->getStore($storeId)->getRootCategoryId();
+        $rootPath = Mage_Catalog_Model_Category::TREE_ROOT_ID . '/' . Mage::app()->getStore($storeId)->getRootCategoryId();
         $paths = $adapter->fetchPairs(
             $adapter->select()
                 ->from(['cp' => $this->_productCategoryTable], ['category_id'])

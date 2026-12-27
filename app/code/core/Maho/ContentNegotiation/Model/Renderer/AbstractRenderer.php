@@ -90,7 +90,7 @@ abstract class Maho_ContentNegotiation_Model_Renderer_AbstractRenderer implement
 
     protected function formatPrice(float $price): string
     {
-        return $this->text((string) Mage::app()->getStore()->formatPrice($price, false));
+        return $this->text(Mage::app()->getStore()->formatPrice($price, false));
     }
 
     /**

@@ -924,7 +924,7 @@ final class Mage
      */
     public static function setIsDeveloperMode(bool $mode): bool
     {
-        self::$_isDeveloperMode = (bool) $mode;
+        self::$_isDeveloperMode = $mode;
         return self::$_isDeveloperMode;
     }
 

@@ -165,7 +165,7 @@ final class CartPriceRuleProvider extends \Maho\ApiPlatform\Provider
     public function loadWritableRule(int $id, ApiUser $user): \Mage_SalesRule_Model_Rule
     {
         $rule = $this->loadRule($id, $user);
-        $this->assertAllWebsitesAllowed((array) $rule->getWebsiteIds(), $user, 'cart price rule');
+        $this->assertAllWebsitesAllowed($rule->getWebsiteIds(), $user, 'cart price rule');
         return $rule;
     }
 
@@ -179,8 +179,8 @@ final class CartPriceRuleProvider extends \Maho\ApiPlatform\Provider
         $dto->name = $rule->getName();
         $dto->description = $rule->getDescription();
         $dto->isActive = (bool) $rule->getIsActive();
-        $dto->websiteIds = array_values(array_map(intval(...), (array) $rule->getWebsiteIds()));
-        $dto->customerGroupIds = array_values(array_map(intval(...), (array) $rule->getCustomerGroupIds()));
+        $dto->websiteIds = array_values(array_map(intval(...), $rule->getWebsiteIds()));
+        $dto->customerGroupIds = array_values(array_map(intval(...), $rule->getCustomerGroupIds()));
         $dto->couponType = self::couponTypeOf($rule);
         $dto->couponCode = $dto->couponType === CartPriceRule::COUPON_TYPE_SPECIFIC ? $rule->getCouponCode() : null;
         $dto->usesPerCoupon = (int) $rule->getUsesPerCoupon();

@@ -489,7 +489,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     {
         return Mage::helper('directory')->getRateOrWarn(
             Mage::app()->getStore()->getBaseCurrencyCode(),
-            (string) $code,
+            $code,
             'catalog index price filter',
         );
     }

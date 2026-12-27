@@ -553,7 +553,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     {
         $result = $node->getAttribute('module');
         if ($result) {
-            return (string) $result;
+            return $result;
         }
         /** @var \Maho\Simplexml\Element $element */
         foreach (array_reverse($node->xpath('ancestor::*[@module]')) as $element) {

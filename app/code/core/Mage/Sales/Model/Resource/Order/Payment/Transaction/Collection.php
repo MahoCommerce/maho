@@ -102,7 +102,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      */
     public function addOrderIdFilter(int $orderId): static
     {
-        $this->_orderId = (int) $orderId;
+        $this->_orderId = $orderId;
         return $this;
     }
 
@@ -125,7 +125,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      */
     public function addParentIdFilter(int $parentId): static
     {
-        $this->_parentId = (int) $parentId;
+        $this->_parentId = $parentId;
         return $this;
     }
 

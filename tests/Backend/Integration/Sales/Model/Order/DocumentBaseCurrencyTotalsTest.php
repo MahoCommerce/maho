@@ -68,7 +68,7 @@ it('keeps document amounts in the base currency after the order currency amount 
                 ->setSku($sku)->setName($fixture)->setPrice($price)
                 ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
                 ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-                ->setTaxClassId($classId)->setWebsiteIds([(int) $store->getWebsiteId()])
+                ->setTaxClassId($classId)->setWebsiteIds([$store->getWebsiteId()])
                 ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 20])
                 ->save();
             $product = Mage::getModel('catalog/product')->setStoreId($store->getId())->load($product->getId());
@@ -78,7 +78,7 @@ it('keeps document amounts in the base currency after the order currency amount 
         if ($useCoupon) {
             $coupon = 'BASE-ONLY-' . uniqid();
             $rule = Mage::getModel('salesrule/rule')->setName($fixture)->setIsActive(true)
-                ->setWebsiteIds([(int) $store->getWebsiteId()])->setCustomerGroupIds([$groupId])
+                ->setWebsiteIds([$store->getWebsiteId()])->setCustomerGroupIds([$groupId])
                 ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_SPECIFIC)->setCouponCode($coupon)
                 ->setSimpleAction(Mage_SalesRule_Model_Rule::BY_FIXED_ACTION)->setDiscountAmount(0.01);
             $rule->loadPost(['actions' => [

@@ -103,7 +103,7 @@ function segmentAudienceForeignStore(): Mage_Core_Model_Store
     $group = Mage::getModel('core/store_group')
         ->setWebsiteId((int) $website->getId())
         ->setName(SEGMENT_AUDIENCE_FOREIGN_CODE)
-        ->setRootCategoryId((int) Mage::app()->getStore(1)->getRootCategoryId())
+        ->setRootCategoryId(Mage::app()->getStore(1)->getRootCategoryId())
         ->save();
 
     $store = Mage::getModel('core/store')

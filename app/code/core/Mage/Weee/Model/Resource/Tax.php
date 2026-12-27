@@ -134,9 +134,9 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
     {
         $select = $this->_getReadAdapter()->select();
         $select->from($this->getTable('weee/discount'), 'value')
-            ->where('website_id = ?', (int) $websiteId)
-            ->where('entity_id = ?', (int) $productId)
-            ->where('customer_group_id = ?', (int) $customerGroupId);
+            ->where('website_id = ?', $websiteId)
+            ->where('entity_id = ?', $productId)
+            ->where('customer_group_id = ?', $customerGroupId);
 
         $value = $this->_getReadAdapter()->fetchOne($select);
         return $value === null ? null : (string) $value;

@@ -30,6 +30,6 @@ class Escapehtml implements FilterInterface
     #[\Override]
     public function outputFilter(string $value): string
     {
-        return htmlspecialchars((string) $value);
+        return htmlspecialchars($value);
     }
 }

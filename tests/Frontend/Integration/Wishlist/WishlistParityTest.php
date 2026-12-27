@@ -111,7 +111,7 @@ function wishlistParityCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setEmail('wishlist-parity-' . uniqid() . '@example.com')
         ->setFirstname('Jane')
         ->setLastname('Doe')
@@ -136,7 +136,7 @@ beforeEach(function (): void {
         ->addAttributeToFilter('type_id', 'simple')
         ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->addAttributeToFilter('visibility', Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->addWebsiteFilter((int) Mage::app()->getStore()->getWebsiteId())
+        ->addWebsiteFilter(Mage::app()->getStore()->getWebsiteId())
         ->setPageSize(1)
         ->getFirstItem();
     if (!$this->product->getId()) {

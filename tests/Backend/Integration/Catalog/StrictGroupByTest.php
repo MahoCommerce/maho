@@ -205,7 +205,7 @@ it('computes MAX over the full filtered set in getMaxAttributeValue despite stac
     expect((float) $max)->toBe(35.0);
 
     // The method works on a clone: the source collection stays intact.
-    expect((int) $collection->getSize())->toBe(3);
+    expect($collection->getSize())->toBe(3);
 });
 
 it('returns null from getMaxAttributeValue when the collection matches nothing', function (): void {

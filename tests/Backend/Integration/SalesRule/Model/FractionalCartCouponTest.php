@@ -27,7 +27,7 @@ it('applies a fixed coupon up to the billable value of fractional lines', functi
         Mage::getModel('directory/currency')->saveRates(['USD' => ['EUR' => $rate]]);
         $store = setStoreDisplayCurrency($currency, 'USD,EUR');
         $storeId = (int) $store->getId();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $group = Mage::getModel('customer/group')
             ->setCode('Billable coupon ' . uniqid())
             ->setTaxClassId((int) Mage::getModel('customer/group')->getTaxClassId(Mage_Customer_Model_Group::NOT_LOGGED_IN_ID))

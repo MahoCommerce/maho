@@ -73,7 +73,7 @@ describe('generated file', function (): void {
         $sibling = Mage::getModel('core/store')
             ->setCode('llms_sibling')
             ->setWebsiteId((int) $website->getId())
-            ->setGroupId((int) $store->getGroupId())
+            ->setGroupId($store->getGroupId())
             ->setName('Llms Sibling')
             ->setIsActive()
             ->save();

@@ -271,7 +271,7 @@ it('counts each 2FA code of both transports against the login limit of the email
     $sub = 'twofa-sub-' . uniqid();
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setStoreId((int) $store->getId())
         ->setEmail($email)
         ->setFirstname('Social')
@@ -311,7 +311,7 @@ function socialParityTwofaCustomer(string $email): array
     $secret = Mage::helper('core/security')->generateTotpSecret();
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setStoreId((int) $store->getId())
         ->setEmail($email)
         ->setFirstname('Social')

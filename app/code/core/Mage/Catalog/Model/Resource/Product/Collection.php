@@ -1080,7 +1080,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
             return $this;
         }
         if ($attribute === Mage_Catalog_Model_Config::SORT_NEWEST) {
-            $dir = strtoupper((string) $dir) === self::SORT_ORDER_DESC ? 'DESC' : 'ASC';
+            $dir = strtoupper($dir) === self::SORT_ORDER_DESC ? 'DESC' : 'ASC';
             $this->getSelect()->order(['e.created_at ' . $dir, 'e.entity_id ' . $dir]);
             return $this;
         }
@@ -1120,7 +1120,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         if (!array_key_exists($alias, $select->getPart(Maho\Db\Select::FROM))) {
             $select->joinLeft(
                 [$alias => $this->getTable($table)],
-                "{$alias}.product_id = e.entity_id AND {$alias}.store_id = " . (int) $this->getStoreId(),
+                "{$alias}.product_id = e.entity_id AND {$alias}.store_id = " . $this->getStoreId(),
                 [],
             );
         }
@@ -1139,7 +1139,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      */
     public function addOutOfStockLastSort(): static
     {
-        $websiteId = Mage::getResourceSingleton('cataloginventory/stock_status')->getWebsiteIdOfStore((int) $this->getStoreId());
+        $websiteId = Mage::getResourceSingleton('cataloginventory/stock_status')->getWebsiteIdOfStore($this->getStoreId());
         $this->getSelect()
             ->joinLeft(
                 ['stock_status_sort' => $this->getTable('cataloginventory/stock_status')],

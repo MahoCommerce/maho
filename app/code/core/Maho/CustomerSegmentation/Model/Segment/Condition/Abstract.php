@@ -407,7 +407,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
         if ($rule instanceof Maho_CustomerSegmentation_Model_Segment && $rule->getWebsiteIds() !== []) {
             $websites = array_intersect_key($websites, array_flip($rule->getWebsiteIds()));
         }
-        $codes = array_unique(array_map(fn(Mage_Core_Model_Website $website): string => (string) $website->getBaseCurrencyCode(), $websites));
+        $codes = array_unique(array_map(fn(Mage_Core_Model_Website $website): string => $website->getBaseCurrencyCode(), $websites));
         return count($codes) === 1 ? $valueName . ' ' . reset($codes) : $valueName;
     }
 

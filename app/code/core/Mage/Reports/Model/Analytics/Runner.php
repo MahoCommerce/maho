@@ -154,7 +154,7 @@ class Mage_Reports_Model_Analytics_Runner
                 'routeAclResource' => $records->routeAclResource,
                 'routeTitle' => $records->routeTitle,
                 'period' => $local === null ? null : ['from' => $local[0], 'to' => $local[1], 'timezone' => $plan->timezone],
-                'currency' => (string) Mage::app()->getBaseCurrencyCode(),
+                'currency' => Mage::app()->getBaseCurrencyCode(),
             ];
         });
     }
@@ -415,7 +415,7 @@ class Mage_Reports_Model_Analytics_Runner
             'warnings' => $warnings,
             'period' => $local === null ? null : ['from' => $local[0], 'to' => $local[1], 'timezone' => $plan->timezone],
             'comparePeriod' => $compare === null ? null : ['from' => $compare[0], 'to' => $compare[1]],
-            'currency' => (string) Mage::app()->getBaseCurrencyCode(),
+            'currency' => Mage::app()->getBaseCurrencyCode(),
             'generatedAt' => gmdate('Y-m-d\TH:i:s\Z'),
         ];
     }

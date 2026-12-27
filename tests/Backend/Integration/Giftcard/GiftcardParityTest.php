@@ -67,7 +67,7 @@ function giftcardParityCartBalance(string $code): array
 function giftcardParityCard(string $suffix, array $data = []): Maho_Giftcard_Model_Giftcard
 {
     $giftcard = Mage::getModel('giftcard/giftcard')->addData(['code' => GIFTCARD_PARITY_PREFIX . $suffix] + $data + ['balance' => 25.0]);
-    $giftcard->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()]);
+    $giftcard->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()]);
     return Mage::getService('giftcard/giftcard')->save($giftcard);
 }
 
@@ -90,7 +90,7 @@ beforeEach(function (): void {
     foreach (Mage::getModel('giftcard/giftcard')->getCollection()->addFieldToFilter('code', ['like' => GIFTCARD_PARITY_PREFIX . '%']) as $giftcard) {
         $giftcard->delete();
     }
-    $this->websiteId = (int) Mage::app()->getStore()->getWebsiteId();
+    $this->websiteId = Mage::app()->getStore()->getWebsiteId();
     giftcardParityMaxBalance('10000');
 });
 

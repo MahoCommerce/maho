@@ -259,7 +259,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
             }
             $original = (string) $object->getData($field);
             $source = $renderer === null ? self::stripDirectives($original) : $original;
-            $filtered = (string) $this->filterPreservingDirectives($source, $applyLinkFilter, $renderer);
+            $filtered = $this->filterPreservingDirectives($source, $applyLinkFilter, $renderer);
 
             $object->setData($field, $filtered);
             $removed = array_merge($removed, self::describeRemoved($original, $filtered));

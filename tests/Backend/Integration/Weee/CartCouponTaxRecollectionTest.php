@@ -34,7 +34,7 @@ it('recalculates tax and fixed product tax discounts when the cart loses its dis
 
         $store = setStoreDisplayCurrency('USD', 'USD');
         $storeId = (int) $store->getId();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         Mage::app()->setCurrentStore($storeId);
         foreach ([
             Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED => '1',
@@ -102,8 +102,8 @@ it('recalculates tax and fixed product tax discounts when the cart loses its dis
                 'base_total' => round((float) $quote->getBaseGrandTotal(), 4),
                 'tax' => round((float) $address->getTaxAmount(), 4),
                 'base_tax' => round((float) $address->getBaseTaxAmount(), 4),
-                'hidden_tax' => round((float) $address->getTotalAmount('hidden_tax'), 4),
-                'base_hidden_tax' => round((float) $address->getBaseTotalAmount('hidden_tax'), 4),
+                'hidden_tax' => round($address->getTotalAmount('hidden_tax'), 4),
+                'base_hidden_tax' => round($address->getBaseTotalAmount('hidden_tax'), 4),
                 'item_discount' => round((float) $item->getDiscountAmount(), 4),
                 'base_item_discount' => round((float) $item->getBaseDiscountAmount(), 4),
                 'item_fee_discount' => round((float) $item->getWeeeDiscount(), 4),

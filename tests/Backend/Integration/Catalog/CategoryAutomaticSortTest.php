@@ -110,7 +110,7 @@ it('sorts by the views of the store for Most viewed, and a product with no row g
 
 it('sorts the products that are out of stock last with every sort', function (): void {
     [$a, $b, $c] = $this->ids;
-    $websiteId = (int) Mage::app()->getStore($this->storeId)->getWebsiteId();
+    $websiteId = Mage::app()->getStore($this->storeId)->getWebsiteId();
     foreach ([$a => 0, $b => 1, $c => 1] as $productId => $status) {
         $this->db->insertOnDuplicate($this->tables['stock'], [
             'product_id' => $productId, 'website_id' => $websiteId, 'stock_id' => 1, 'qty' => $status, 'stock_status' => $status,

@@ -298,7 +298,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      */
     public function getDataByPath(string $path): mixed
     {
-        $keys = explode('/', (string) $path);
+        $keys = explode('/', $path);
 
         $data = $this->_data;
         foreach ($keys as $key) {
@@ -672,7 +672,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      */
     public function setDataChanges(bool $value): static
     {
-        $this->_hasDataChanges = (bool) $value;
+        $this->_hasDataChanges = $value;
         return $this;
     }
 

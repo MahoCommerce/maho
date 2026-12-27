@@ -30,7 +30,7 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
      */
     public function setLoadDefault(bool $loadDefault): static
     {
-        $this->setFlag('load_default_store', (bool) $loadDefault);
+        $this->setFlag('load_default_store', $loadDefault);
         return $this;
     }
 

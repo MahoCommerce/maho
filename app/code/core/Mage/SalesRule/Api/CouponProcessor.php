@@ -76,7 +76,7 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
         $rule = $service->newRule()->setIsActive()->setName($description ?? mb_substr("Coupon: {$code}", 0, 255))->setDescription($description ?? '');
         // Without scope fields, a coupon is for all groups and for the website of the current store only
         $rule->setCustomerGroupIds(\Mage::getResourceModel('customer/group_collection')->getAllIds())
-            ->setWebsiteIds([(int) \Maho\ApiPlatform\Service\StoreContext::getStore()->getWebsiteId()]);
+            ->setWebsiteIds([\Maho\ApiPlatform\Service\StoreContext::getStore()->getWebsiteId()]);
         $this->readFields($rule, $data + ['discountType' => ''], $errors);
         $rule->setDiscountAmount($input->float('discountAmount') ?? 0.0);
 
@@ -142,7 +142,7 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
         $user = $this->requireUser();
         $coupon = $service->getCouponById($id, $this->allowedWebsiteIds($user));
         $rule = $service->getById((int) $coupon->getRuleId());
-        $this->assertAllWebsitesAllowed((array) $rule->getWebsiteIds(), $user, 'coupon');
+        $this->assertAllWebsitesAllowed($rule->getWebsiteIds(), $user, 'coupon');
         return [$coupon, $rule];
     }
 

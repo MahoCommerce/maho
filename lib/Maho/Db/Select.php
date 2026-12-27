@@ -116,7 +116,7 @@ class Select implements \Stringable
      */
     public function distinct(bool $flag = true): self
     {
-        $this->_parts[self::DISTINCT] = (bool) $flag;
+        $this->_parts[self::DISTINCT] = $flag;
         return $this;
     }
 
@@ -553,13 +553,13 @@ class Select implements \Stringable
         if ($count === null) {
             $this->_parts[self::LIMIT_COUNT] = null;
         } else {
-            $this->_parts[self::LIMIT_COUNT] = (int) $count;
+            $this->_parts[self::LIMIT_COUNT] = $count;
         }
 
         if ($offset === null) {
             $this->_parts[self::LIMIT_OFFSET] = null;
         } else {
-            $this->_parts[self::LIMIT_OFFSET] = (int) $offset;
+            $this->_parts[self::LIMIT_OFFSET] = $offset;
         }
 
         return $this;
@@ -575,8 +575,8 @@ class Select implements \Stringable
     {
         $page     = ($page > 0) ? $page : 1;
         $rowCount = ($rowCount > 0) ? $rowCount : 1;
-        $this->_parts[self::LIMIT_COUNT]  = (int) $rowCount;
-        $this->_parts[self::LIMIT_OFFSET] = (int) $rowCount * ($page - 1);
+        $this->_parts[self::LIMIT_COUNT]  = $rowCount;
+        $this->_parts[self::LIMIT_OFFSET] = $rowCount * ($page - 1);
         return $this;
     }
 
@@ -587,7 +587,7 @@ class Select implements \Stringable
      */
     public function forUpdate(bool $flag = true): static
     {
-        $this->_parts[self::FOR_UPDATE] = (bool) $flag;
+        $this->_parts[self::FOR_UPDATE] = $flag;
         return $this;
     }
 
@@ -689,7 +689,7 @@ class Select implements \Stringable
      */
     public function useStraightJoin(bool $flag = true): static
     {
-        $this->_parts[self::STRAIGHT_JOIN] = (bool) $flag;
+        $this->_parts[self::STRAIGHT_JOIN] = $flag;
         return $this;
     }
 
@@ -873,7 +873,7 @@ class Select implements \Stringable
         $result   = 0;
         $needle   = [];
         while (is_int($result)) {
-            $result = strpos($cond, (string) ($table . '.'), $position);
+            $result = strpos($cond, $table . '.', $position);
             if (is_int($result)) {
                 $needle[] = $result;
                 $position = ($result + strlen($table) + 1);

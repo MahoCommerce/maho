@@ -24,7 +24,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Title extends Mage_Core_Model_Res
     public function deleteByRateId(int $rateId): static
     {
         $conn = $this->_getWriteAdapter();
-        $where = $conn->quoteInto('tax_calculation_rate_id = ?', (int) $rateId);
+        $where = $conn->quoteInto('tax_calculation_rate_id = ?', $rateId);
         $conn->delete($this->getMainTable(), $where);
 
         return $this;

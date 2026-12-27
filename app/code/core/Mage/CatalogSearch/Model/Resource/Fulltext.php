@@ -413,7 +413,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
                 'e.entity_id = s.product_id',
                 [],
             )
-            ->where($mainTableAlias . '.store_id = ?', (int) $query->getStoreId());
+            ->where($mainTableAlias . '.store_id = ?', $query->getStoreId());
 
         $where = '';
         if ($searchType == Mage_CatalogSearch_Model_Fulltext::SEARCH_TYPE_FULLTEXT

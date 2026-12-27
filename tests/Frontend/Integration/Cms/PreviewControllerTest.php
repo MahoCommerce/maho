@@ -264,8 +264,8 @@ describe('block draft', function (): void {
         $default = Mage::app()->getDefaultStoreView();
         $other = Mage::getModel('core/store')
             ->setCode('preview_' . substr(uniqid(), -8))
-            ->setWebsiteId((int) $default->getWebsiteId())
-            ->setGroupId((int) $default->getGroupId())
+            ->setWebsiteId($default->getWebsiteId())
+            ->setGroupId($default->getGroupId())
             ->setName('Preview other store')
             ->setIsActive()
             ->save();

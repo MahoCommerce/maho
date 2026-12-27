@@ -477,7 +477,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
         if (is_numeric($attribute)) {
             $model->load((int) $attribute);
         } else {
-            $model->loadByCode($this->_entityTypeId, (string) $attribute);
+            $model->loadByCode($this->_entityTypeId, $attribute);
         }
 
         if (!$model->getId() || (int) $model->getEntityTypeId() !== (int) $this->_entityTypeId) {

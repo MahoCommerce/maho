@@ -31,7 +31,7 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Design_Skin extends Mage_Adm
 
         $config = Mage::helper('core')->jsonEncode([
             'selectId' => $element->getHtmlId(),
-            'packageId' => str_replace('theme_skin', 'package_name', (string) $element->getHtmlId()),
+            'packageId' => str_replace('theme_skin', 'package_name', $element->getHtmlId()),
             'palettes' => $palettes,
         ]);
 
