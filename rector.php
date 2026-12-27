@@ -40,6 +40,7 @@ return RectorConfig::configure()
         SecureUnserializeRector::class,
         SplitBetweenBindRector::class,
         CodeQuality\BooleanNot\ReplaceMultipleBooleanNotRector::class,
+        CodeQuality\Equal\UseIdenticalOverEqualWithSameTypeRector::class,
         CodeQuality\FuncCall\ChangeArrayPushToArrayAssignRector::class,
         CodeQuality\FuncCall\CompactToVariablesRector::class,
         CodeQuality\Identical\SimplifyArraySearchRector::class,
