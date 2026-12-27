@@ -29,7 +29,7 @@ final class UrlRewriteProcessor extends \Maho\ApiPlatform\Processor
 
         if ($operation instanceof DeleteOperationInterface) {
             $service->delete($rewrite);
-            $this->logApiActivity('url_rewrite', 'delete', $oldData, null);
+            $this->logApiActivity('url_rewrite', 'delete', $oldData, null, (int) $uriVariables['id']);
             return null;
         }
 

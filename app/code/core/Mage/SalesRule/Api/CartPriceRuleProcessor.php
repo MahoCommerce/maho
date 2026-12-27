@@ -71,7 +71,7 @@ final class CartPriceRuleProcessor extends \Maho\ApiPlatform\Processor
 
             if ($operation instanceof DeleteOperationInterface) {
                 $service->delete($rule);
-                $this->logApiActivity('cart_price_rule', 'delete', $oldData, null);
+                $this->logApiActivity('cart_price_rule', 'delete', $oldData, null, (int) $uriVariables['id']);
                 return null;
             }
 

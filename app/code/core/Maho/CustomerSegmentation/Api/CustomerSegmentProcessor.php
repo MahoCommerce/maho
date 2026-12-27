@@ -39,7 +39,7 @@ final class CustomerSegmentProcessor extends \Maho\ApiPlatform\Processor
         if ($operation instanceof DeleteOperationInterface) {
             AdminAcl::checkPath(CustomerSegment::ACL_DELETE);
             $this->segmentService()->delete($data, $this->allowedWebsiteIds($user));
-            $this->logApiActivity('customer_segment', 'delete', $oldData, null);
+            $this->logApiActivity('customer_segment', 'delete', $oldData, null, (int) $uriVariables['id']);
             return null;
         }
 
