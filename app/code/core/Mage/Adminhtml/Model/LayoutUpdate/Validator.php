@@ -44,8 +44,6 @@ class Mage_Adminhtml_Model_LayoutUpdate_Validator
     protected ?Mage_Core_Model_Layout_Validator $_validator = null;
 
     /**
-     * Protected expressions
-     *
      * @var array<string, string> the XPath expressions, by error code
      */
     protected array $_protectedExpressions = [];

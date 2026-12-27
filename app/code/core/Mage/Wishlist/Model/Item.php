@@ -61,8 +61,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     protected array $_optionsByCode = [];
 
     /**
-     * Not Represent options
-     *
      * @var list<string>
      */
     protected array $_notRepresentOptions = ['info_buyRequest'];

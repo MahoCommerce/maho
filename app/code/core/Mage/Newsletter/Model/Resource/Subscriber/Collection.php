@@ -22,9 +22,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
      */
     protected ?string $_storeTable = null;
 
-    /**
-     * Queue joined flag
-     */
     protected bool $_queueJoinedFlag    = false;
 
     /**

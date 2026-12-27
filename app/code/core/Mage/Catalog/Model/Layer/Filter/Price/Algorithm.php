@@ -63,9 +63,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      */
     protected int $_count = 0;
 
-    /**
-     * Prices model
-     */
     protected ?Mage_Catalog_Model_Layer_Filter_Price $_pricesModel = null;
 
     /**
@@ -82,14 +79,8 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      */
     protected array $_prices = [];
 
-    /**
-     * Max price
-     */
     protected float $_maxPrice = 0;
 
-    /**
-     * Min price
-     */
     protected float $_minPrice = 0;
 
     /**

@@ -213,7 +213,6 @@ class Mage_Shipping_Model_Shipping
     }
 
     /**
-     * Compose Packages For Carrier.
      * Divides order into items and items into parts if it's necessary
      *
      * @return array<int|string, int> The count of packages, keyed by the weight of one package
@@ -307,7 +306,6 @@ class Mage_Shipping_Model_Shipping
     }
 
     /**
-     * Make pieces
      * Compose packeges list based on given items, so that each package is as heavy as possible
      *
      * @param list<float|int|null> $items The weight of each item, in ascending order

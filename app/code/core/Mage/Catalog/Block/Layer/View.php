@@ -12,29 +12,14 @@ declare(strict_types=1);
 
 class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 {
-    /**
-     * State block name
-     */
     protected ?string $_stateBlockName = null;
 
-    /**
-     * Category Block Name
-     */
     protected ?string $_categoryBlockName = null;
 
-    /**
-     * Attribute Filter Block Name
-     */
     protected ?string $_attributeFilterBlockName = null;
 
-    /**
-     * Price Filter Block Name
-     */
     protected ?string $_priceFilterBlockName = null;
 
-    /**
-     * Decimal Filter Block Name
-     */
     protected ?string $_decimalFilterBlockName = null;
 
     /**

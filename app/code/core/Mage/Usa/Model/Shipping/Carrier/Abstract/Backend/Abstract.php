@@ -33,9 +33,6 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract_Backend_Abstract extends
      */
     abstract protected function _setNameErrorField(): void;
 
-    /**
-     * Mage_Usa_Model_Shipping_Carrier_Ups_Backend_Abstract constructor.
-     */
     public function __construct()
     {
         parent::__construct();

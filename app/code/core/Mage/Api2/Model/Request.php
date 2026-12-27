@@ -35,14 +35,9 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
      */
     protected ?Mage_Api2_Model_Request_Interpreter_Interface $_interpreter = null;
 
-    /**
-     * Body params
-     */
     protected ?array $_bodyParams = null;
 
     /**
-     * Constructor
-     *
      * If a $uri is passed, the object will attempt to populate itself using
      * that information.
      * Override parent class to allow object instance get via Mage::getSingleton()

@@ -36,9 +36,6 @@ class Sqlite implements StatementInterface
      */
     protected \Maho\Db\Adapter\Pdo\Sqlite $_adapter;
 
-    /**
-     * Constructor
-     */
     public function __construct(\Maho\Db\Adapter\Pdo\Sqlite $adapter, \Doctrine\DBAL\Result $result)
     {
         $this->_adapter = $adapter;

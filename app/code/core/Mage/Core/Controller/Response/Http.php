@@ -62,9 +62,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     protected array $_bodyOrder = [];
 
-    /**
-     * Output callback
-     */
     protected ?\Closure $_outputCallback = null;
 
     /**

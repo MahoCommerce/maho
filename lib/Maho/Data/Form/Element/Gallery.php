@@ -19,7 +19,6 @@ use Maho\Data\Form\Element\AbstractElement;
 class Gallery extends AbstractElement
 {
     /**
-     * Gallery constructor.
      * @param ElementConfig $data
      */
     public function __construct(array $data)

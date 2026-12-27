@@ -25,9 +25,6 @@ class Mage_Api2_Model_Renderer_Xml_Writer
      */
     protected array $config;
 
-    /**
-     * Constructor
-     */
     public function __construct(array $options = [])
     {
         if (isset($options['config'])) {

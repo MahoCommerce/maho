@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Review_Model_Resource_Review_Status_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
-    /**
-     * Review status table
-     */
     protected ?string $_reviewStatusTable = null;
 
     /**

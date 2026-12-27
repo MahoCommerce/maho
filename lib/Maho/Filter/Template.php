@@ -58,14 +58,8 @@ class Template
      */
     protected array $_templateVars = [];
 
-    /**
-     * Template processor
-     */
     protected ?\Closure $_templateProcessor = null;
 
-    /**
-     * Include processor
-     */
     protected ?\Closure $_includeProcessor = null;
 
     /**

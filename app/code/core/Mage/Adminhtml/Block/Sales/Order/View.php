@@ -13,7 +13,6 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_Form_Container
 {
     /**
-     * Mage_Adminhtml_Block_Sales_Order_View constructor.
      * @throws Mage_Core_Exception
      */
     public function __construct()

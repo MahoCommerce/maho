@@ -38,9 +38,6 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      */
     protected string $_defaultGroupName         = 'Default';
 
-    /**
-     * Default attribute set name
-     */
     protected string $_defaultAttributeSetName  = 'Default';
 
     public function cleanCache(): static

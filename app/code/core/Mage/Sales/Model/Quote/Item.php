@@ -50,8 +50,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     protected array $_options = [];
 
     /**
-     * Not Represent options
-     *
      * @var list<string>
      */
     protected array $_notRepresentOptions = ['info_buyRequest', 'bundle_selection_attributes'];

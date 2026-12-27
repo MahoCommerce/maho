@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_ConfigurableSwatches_Block_Catalog_Product_List_Price
- *
  * @package    Mage_ConfigurableSwatches
  */
 class Mage_ConfigurableSwatches_Block_Catalog_Product_List_Price extends Mage_Core_Block_Template

@@ -16,20 +16,12 @@ declare(strict_types=1);
 class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     /**
-     * Entities alias
-     *
      * @var array<string, string>
      */
     protected array $_entitiesAlias = [];
 
-    /**
-     * Review store table
-     */
     protected ?string $_reviewStoreTable = null;
 
-    /**
-     * Add store data flag
-     */
     protected bool $_addStoreDataFlag     = false;
 
     /**

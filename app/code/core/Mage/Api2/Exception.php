@@ -15,9 +15,6 @@ declare(strict_types=1);
  */
 class Mage_Api2_Exception extends Exception
 {
-    /**
-     * Exception constructor
-     */
     public function __construct(string $message, int $code, protected bool $shouldLog = true)
     {
         if ($code <= 100 || $code >= 599) {

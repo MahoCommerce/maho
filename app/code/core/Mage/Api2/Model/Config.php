@@ -27,7 +27,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
     protected bool $_resourcesGrouped = false;
 
     /**
-     * Constructor
      * Initializes XML for this configuration
      * Local cache configuration
      */

@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_ConfigurableSwatches_Block_Catalog_Product_View_Type_Configurable_Swatches
- *
  * @package    Mage_ConfigurableSwatches
  */
 class Mage_ConfigurableSwatches_Block_Catalog_Product_View_Type_Configurable_Swatches extends Mage_Core_Block_Template

@@ -35,8 +35,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     protected ?array $_websites = null;
 
     /**
-     * Public constructor
-     *
      * @param array<string, mixed> $args
      */
     public function __construct(array $args = [])

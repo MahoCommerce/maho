@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_Adminhtml_Block_Api_User_Edit_Tab_Roles
- *
  * @package    Mage_Adminhtml
  *
  * @method Mage_Api_Model_Resource_Role_Collection getCollection()

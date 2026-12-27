@@ -16,9 +16,6 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
     public const string XML_PATH_EMAIL_STOCK_TEMPLATE = 'catalog/productalert/email_stock_template';
     public const string XML_PATH_EMAIL_IDENTITY       = 'catalog/productalert/email_identity';
 
-    /**
-     * Type
-     */
     protected string $_type = 'price';
 
     /**
@@ -45,14 +42,8 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
      */
     protected array $_stockProducts = [];
 
-    /**
-     * Price block
-     */
     protected ?Mage_ProductAlert_Block_Email_Price $_priceBlock = null;
 
-    /**
-     * Stock block
-     */
     protected ?Mage_ProductAlert_Block_Email_Stock $_stockBlock = null;
 
     /**

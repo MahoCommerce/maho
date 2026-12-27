@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_Customer_Block_Widget_Taxvat
- *
  * @package    Mage_Customer
  */
 class Mage_Customer_Block_Widget_Taxvat extends Mage_Customer_Block_Widget_Abstract

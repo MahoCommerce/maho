@@ -12,14 +12,8 @@ declare(strict_types=1);
 
 class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 {
-    /**
-     * Category instance
-     */
     protected ?Mage_Catalog_Model_Category $_categoryInstance = null;
 
-    /**
-     * Current category key
-     */
     protected ?string $_currentCategoryKey = null;
 
     /**

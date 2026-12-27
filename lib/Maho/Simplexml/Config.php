@@ -55,8 +55,6 @@ class Config
     protected string $_xpathExtends = '//*[@extends]';
 
     /**
-     * Constructor
-     *
      * Initializes XML for this configuration
      *
      * @see self::setXml

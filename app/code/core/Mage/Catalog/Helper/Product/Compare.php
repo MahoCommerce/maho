@@ -32,9 +32,6 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      */
     protected ?bool $_hasItems = null;
 
-    /**
-     * Customer id
-     */
     protected ?int $_customerId = null;
 
     protected ?Mage_Log_Helper_Data $_logCondition = null;

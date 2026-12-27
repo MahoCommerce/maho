@@ -57,9 +57,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
             ['block' => 'Mage_Core_Block_Template', 'method' => 'fetchview'],
         ];
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         $this->_elementClass = Mage::getConfig()->getModelClassName('core/layout_element');
@@ -331,8 +328,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     }
 
     /**
-     * Translate layout node
-     *
      * @param array<string, mixed> $args
      **/
     protected function _translateLayoutNode(\Maho\Simplexml\Element $node, array &$args): void

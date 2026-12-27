@@ -15,46 +15,23 @@ declare(strict_types=1);
  */
 class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_Db_Abstract
 {
-    /**
-     * Review table
-     */
     protected ?string $_reviewTable = null;
 
-    /**
-     * Rating option table
-     */
     protected ?string $_ratingOptionTable = null;
 
-    /**
-     * Rating vote table
-     */
     protected ?string $_ratingVoteTable = null;
 
-    /**
-     * Aggregate table
-     */
     protected ?string $_aggregateTable = null;
 
-    /**
-     * Review store table
-     */
     protected ?string $_reviewStoreTable = null;
 
-    /**
-     * Rating store table
-     */
     protected ?string $_ratingStoreTable = null;
 
     /**
-     * Option data
-     *
      * @var array<string, DbValue>|null
      */
     protected ?array $_optionData = null;
 
-    /**
-     * Option id
-     */
     protected int|string|null $_optionId = null;
 
     #[\Override]

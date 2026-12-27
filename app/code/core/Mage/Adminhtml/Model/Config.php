@@ -21,9 +21,6 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
 
     protected false|Maho\Simplexml\Element|null $_sections = null;
 
-    /**
-     * Tabs
-     */
     protected false|Maho\Simplexml\Element|null $_tabs = null;
 
     /**

@@ -79,8 +79,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     protected array $_attributes = [];
 
     /**
-     * MultiSelect Attributes
-     *
      * @var array<string, CustomerAttributeParams>
      */
     protected array $_multiSelectAttributes = [];
@@ -182,15 +180,11 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     protected array $_storeCodeToId = [];
 
     /**
-     * Website code-to-ID
-     *
      * @var array<string, int>
      */
     protected array $_websiteCodeToId = [];
 
     /**
-     * Website ID-to-code
-     *
      * @var array<int, string>
      */
     protected array $_websiteIdToCode = [];

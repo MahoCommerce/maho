@@ -78,8 +78,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     protected bool $_addTaxPercents               = false;
 
     /**
-     * Product limitation filters
-     *
      * @var LimitationFilters
      */
     protected array $_productLimitationFilters     = [];

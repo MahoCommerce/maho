@@ -30,8 +30,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     protected ?Mage_Reports_Model_Report $_model = null;
 
     /**
-     * Intervals
-     *
      * @var array<int|string, array{title: string, start: string, end: string}>|null
      */
     protected ?array $_intervals = null;

@@ -72,9 +72,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      */
     protected ?Mage_Catalog_Model_Product $_productInstance = null;
 
-    /**
-     * Customer group id
-     */
     protected ?int $_customerGroupId = null;
 
     /**

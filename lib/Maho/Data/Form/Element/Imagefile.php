@@ -17,7 +17,6 @@ namespace Maho\Data\Form\Element;
 class Imagefile extends AbstractElement
 {
     /**
-     * Imagefile constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

@@ -31,7 +31,6 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
     public const string DEFAULT_FILE_TYPE = 'application/octet-stream';
 
     /**
-     * Mage_ImportExport_Model_Import_Uploader constructor.
      * @param array<mixed>|string|null $filePath
      */
     public function __construct(array|string|null $filePath = null)

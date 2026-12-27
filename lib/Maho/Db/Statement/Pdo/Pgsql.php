@@ -36,9 +36,6 @@ class Pgsql implements StatementInterface
      */
     protected \Maho\Db\Adapter\Pdo\Pgsql $_adapter;
 
-    /**
-     * Constructor
-     */
     public function __construct(\Maho\Db\Adapter\Pdo\Pgsql $adapter, \Doctrine\DBAL\Result $result)
     {
         $this->_adapter = $adapter;

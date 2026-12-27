@@ -12,14 +12,8 @@ declare(strict_types=1);
 
 abstract class Mage_Core_Model_Resource_Type_Abstract
 {
-    /**
-     * Name
-     */
     protected string $_name = '';
 
-    /**
-     * Entity class
-     */
     protected string $_entityClass = 'Mage_Core_Model_Resource_Entity_Abstract';
 
     /**

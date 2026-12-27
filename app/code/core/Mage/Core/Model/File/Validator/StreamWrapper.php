@@ -13,15 +13,11 @@ declare(strict_types=1);
 class Mage_Core_Model_File_Validator_StreamWrapper
 {
     /**
-     * Allowed stream wrappers
-     *
      * @var list<string>
      */
     protected array $_allowedStreamWrappers = [];
 
     /**
-     * Mage_Core_Model_File_Validator_StreamWrapper constructor.
-     *
      * @param list<string> $allowedStreamWrappers
      */
     public function __construct(array $allowedStreamWrappers = [])

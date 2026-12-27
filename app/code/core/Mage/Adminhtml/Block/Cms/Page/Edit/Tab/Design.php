@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Design extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
-    /**
-     * Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Design constructor.
-     */
     public function __construct()
     {
         parent::__construct();

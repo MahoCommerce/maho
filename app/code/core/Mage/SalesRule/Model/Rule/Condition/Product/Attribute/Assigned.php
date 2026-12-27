@@ -28,7 +28,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
     public const string DEFAULT_OPERATOR = self::OPERATOR_ATTRIBUTE_IS_ASSIGNED;
 
     /**
-     * Operator select options hash
      * @var array<string, string>
      */
     protected array $_operatorSelectOptionsHash = [];

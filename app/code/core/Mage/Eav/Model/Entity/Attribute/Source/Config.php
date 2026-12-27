@@ -16,9 +16,6 @@ declare(strict_types=1);
  */
 class Mage_Eav_Model_Entity_Attribute_Source_Config extends Mage_Eav_Model_Entity_Attribute_Source_Abstract
 {
-    /**
-     * Config Node Path
-     */
     protected ?string $_configNodePath = null;
 
     #[\Override]

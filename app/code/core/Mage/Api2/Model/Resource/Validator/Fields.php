@@ -20,9 +20,6 @@ class Mage_Api2_Model_Resource_Validator_Fields extends Mage_Api2_Model_Resource
      */
     public const string CONFIG_NODE_KEY = 'fields';
 
-    /**
-     * Resource
-     */
     protected ?Mage_Api2_Model_Resource $_resource = null;
 
     /**
@@ -96,7 +93,6 @@ class Mage_Api2_Model_Resource_Validator_Fields extends Mage_Api2_Model_Resource
     }
 
     /**
-     * Validate a value
      * Converts validation types to Core Helper validation calls
      *
      * @throws Mage_Core_Exception If validator type is not supported

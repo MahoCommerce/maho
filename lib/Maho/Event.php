@@ -22,8 +22,6 @@ class Event extends DataObject
     protected ?ObserverCollection $_observers = null;
 
     /**
-     * Constructor
-     *
      * Initializes observers collection
      *
      * @param array<string, mixed> $data

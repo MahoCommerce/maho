@@ -104,7 +104,6 @@ abstract class AbstractElement extends AbstractForm
     protected ?RendererInterface $_renderer = null;
 
     /**
-     * AbstractElement constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])
