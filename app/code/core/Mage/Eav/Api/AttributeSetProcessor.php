@@ -120,7 +120,7 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         $input = RequestInput::of($body);
         $name = $input->string('name');
         if ($name !== null) {
-            $group->setAttributeGroupName($name);
+            $group->setAttributeGroupName(\Mage_Eav_Model_Entity_Attribute_Group::encodeName($name));
         }
         $sortOrder = $input->int('sortOrder');
         if ($sortOrder !== null) {

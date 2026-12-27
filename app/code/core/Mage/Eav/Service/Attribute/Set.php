@@ -515,7 +515,7 @@ class Mage_Eav_Service_Attribute_Set
         $select = $adapter->select()
             ->from($resource->getTableName('eav/attribute_group'), ['attribute_group_id'])
             ->where('attribute_set_id = ?', (int) $set->getId());
-        is_int($group) ? $select->where('attribute_group_id = ?', $group) : $select->where('attribute_group_name = ?', $group);
+        is_int($group) ? $select->where('attribute_group_id = ?', $group) : $select->where('attribute_group_name IN (?)', Group::getSavedNames($group));
         $id = is_int($group) && !$this->canColumnHoldId('eav/attribute_group', 'attribute_group_id', $group) ? 0 : (int) $adapter->fetchOne($select);
         if ($id === 0) {
             is_int($group)

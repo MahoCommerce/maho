@@ -218,7 +218,7 @@ final class AttributeProvider extends \Maho\ApiPlatform\Provider
                 'id' => (int) $row['attribute_set_id'],
                 'name' => (string) $row['attribute_set_name'],
                 'groupId' => (int) $row['attribute_group_id'],
-                'groupName' => (string) $row['attribute_group_name'],
+                'groupName' => \Mage_Eav_Model_Entity_Attribute_Group::decodeName((string) $row['attribute_group_name']),
             ];
         }
         return $sets;

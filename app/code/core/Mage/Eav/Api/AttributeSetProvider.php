@@ -169,7 +169,7 @@ final class AttributeSetProvider extends CrudProvider
         foreach ($adapter->fetchAll($groupSelect) as $row) {
             $this->prefetchedGroups[(int) $row['attribute_set_id']][] = [
                 'id' => (int) $row['attribute_group_id'],
-                'name' => (string) $row['attribute_group_name'],
+                'name' => \Mage_Eav_Model_Entity_Attribute_Group::decodeName((string) $row['attribute_group_name']),
                 'sortOrder' => (int) $row['sort_order'],
                 'labels' => new \ArrayObject($labelsByGroup[(int) $row['attribute_group_id']] ?? []),
                 'attributes' => $attributesByGroup[(int) $row['attribute_group_id']] ?? [],

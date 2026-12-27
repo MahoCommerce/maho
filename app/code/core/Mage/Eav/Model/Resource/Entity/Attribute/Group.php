@@ -40,8 +40,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
     }
 
     /**
-     * Strip the tags from the name, and refuse an empty name, a name of more than 255 characters, a sort order
-     * that the column cannot hold and the name of another group of the set. A group with no sort order goes after the last group.
+     * Strip the tags from the name, and put &, < and > into it as HTML entities. Refuse an empty name, a name of more
+     * than 255 characters, a sort order that the column cannot hold and the name of another group of the set. A group
+     * with no sort order goes after the last group.
      *
      * @param Mage_Eav_Model_Entity_Attribute_Group $object
      * @throws Mage_Core_Exception_Input
@@ -51,7 +52,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
     protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $helper = Mage::helper('eav');
-        $name = trim(strip_tags((string) $object->getAttributeGroupName()));
+        $name = $object::encodeName(trim(strip_tags((string) $object->getAttributeGroupName())));
         $object->setAttributeGroupName($name);
         $errors = new Mage_Core_Exception_Input();
         if ($name === '' || mb_strlen($name) > 255) {
@@ -67,12 +68,12 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
         $select = $adapter->select()
             ->from($this->getMainTable(), [$this->getIdFieldName()])
             ->where('attribute_set_id = ?', (int) $object->getAttributeSetId())
-            ->where('attribute_group_name = ?', $name);
+            ->where('attribute_group_name IN (?)', $object::getSavedNames($name));
         if ($object->getId()) {
             $select->where($this->getIdFieldName() . ' != ?', (int) $object->getId());
         }
         if ($adapter->fetchOne($select)) {
-            throw new Mage_Core_Exception_Conflict($helper->__('Attribute group with the "%s" name already exists', $name));
+            throw new Mage_Core_Exception_Conflict($helper->__('Attribute group with the "%s" name already exists', $object::decodeName($name)));
         }
 
         if (!$object->getSortOrder()) {
