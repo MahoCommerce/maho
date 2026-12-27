@@ -27,18 +27,8 @@ beforeEach(function (): void {
 });
 
 it('rejects a billing postcode that does not match the format of the country', function (): void {
-    $product = Mage::getResourceModel('catalog/product_collection')
-        ->addAttributeToFilter('type_id', 'simple')
-        ->addAttributeToFilter('status', 1)
-        ->addAttributeToSelect(['price', 'name'])
-        ->setPageSize(1)
-        ->getFirstItem();
-    if (!$product->getId()) {
-        $this->markTestSkipped('No simple product available for testing');
-    }
-
     $quote = Mage::getModel('sales/quote')->setStoreId((int) Mage::app()->getStore()->getId());
-    $quote->addProduct($product, 1);
+    $quote->addProduct(loadSimplePricedProduct(), 1);
     $quote->collectTotals()->save();
     Mage::getSingleton('checkout/session')->setQuoteId($quote->getId());
 
