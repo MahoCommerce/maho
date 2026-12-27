@@ -41,11 +41,11 @@ use Maho\ApiPlatform\Mcp\SourceOperationResolver;
  * back to the operation it mirrors, so a tool result carries the same `@id` the
  * equivalent REST response does.
  */
-final class TolerantIriConverter implements IriConverterInterface
+final readonly class TolerantIriConverter implements IriConverterInterface
 {
     public function __construct(
-        private readonly IriConverterInterface $inner,
-        private readonly SourceOperationResolver $operationResolver,
+        private IriConverterInterface $inner,
+        private SourceOperationResolver $operationResolver,
     ) {}
 
     #[\Override]

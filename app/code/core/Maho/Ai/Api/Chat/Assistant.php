@@ -46,7 +46,7 @@ use Symfony\AI\Platform\TokenUsage\TokenUsageInterface;
  * `tool_result`, `confirm` (write calls that wait for the administrator), `replace`
  * (the sanitized final text when it differs from the streamed one), `error`, `done`.
  */
-final class Assistant
+final readonly class Assistant
 {
     public const string USAGE_CONSUMER = Maho_Ai_Model_Conversation::USAGE_CONSUMER;
 
@@ -56,8 +56,8 @@ final class Assistant
         . 'Say what you could not check, and suggest how the administrator can make the request narrower.';
 
     public function __construct(
-        private readonly AgentFactory $agentFactory,
-        private readonly McpToolbox $toolbox,
+        private AgentFactory $agentFactory,
+        private McpToolbox $toolbox,
     ) {}
 
     /**

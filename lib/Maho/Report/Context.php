@@ -13,7 +13,7 @@ namespace Maho\Report;
 
 use Maho\Db\Adapter\AdapterInterface;
 
-final class Context
+final readonly class Context
 {
     /**
      * @param \Closure(string): string $localTime turns a UTC datetime column into the same moment in local time
@@ -28,17 +28,17 @@ final class Context
      *                                                           queried range, such as the first order of a customer
      */
     public function __construct(
-        public readonly AdapterInterface $adapter,
-        private readonly \Closure $localTime,
-        public readonly \DateTimeImmutable $now,
-        public readonly string $timezone,
-        public readonly int $firstDayOfWeek = 0,
-        public readonly ?string $utcFrom = null,
-        public readonly ?string $utcTo = null,
-        public readonly array $settings = [],
-        public readonly ?string $dateField = null,
-        public readonly ?array $storeIds = null,
-        private readonly ?\Closure $localTimeOfAnyDate = null,
+        public AdapterInterface $adapter,
+        private \Closure $localTime,
+        public \DateTimeImmutable $now,
+        public string $timezone,
+        public int $firstDayOfWeek = 0,
+        public ?string $utcFrom = null,
+        public ?string $utcTo = null,
+        public array $settings = [],
+        public ?string $dateField = null,
+        public ?array $storeIds = null,
+        private ?\Closure $localTimeOfAnyDate = null,
     ) {}
 
     /** The local time of a column whose dates are in the queried range. It knows the clock changes of that range only. */

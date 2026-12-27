@@ -13,7 +13,7 @@ namespace Maho\Security;
 
 use Uri\WhatWg\Url;
 
-final class OutboundUrl
+final readonly class OutboundUrl
 {
     public const array SCHEMES = ['http', 'https'];
 
@@ -40,7 +40,7 @@ final class OutboundUrl
     ];
 
     /** @var \Closure(string): list<string> */
-    private readonly \Closure $resolver;
+    private \Closure $resolver;
 
     /**
      * @param \Closure(string): list<string>|null $resolver returns every A and AAAA address of a host name

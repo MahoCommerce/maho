@@ -16,25 +16,25 @@ use Maho\Report\Definition\Field;
 use Maho\Report\Definition\Metric;
 use Maho\Report\Definition\Scope;
 
-final class Plan
+final readonly class Plan
 {
     /**
      * @param list<Metric> $metrics
      * @param list<PlannedDimension> $dimensions
      */
     public function __construct(
-        public readonly Dataset $dataset,
-        public readonly Request $request,
-        public readonly ?Scope $scope,
-        public readonly ?Field $dateField,
-        public readonly array $metrics,
-        public readonly array $dimensions,
-        public readonly ?\DateTimeImmutable $localFrom,
-        public readonly ?\DateTimeImmutable $localTo,
-        public readonly ?\DateTimeImmutable $compareFrom,
-        public readonly ?\DateTimeImmutable $compareTo,
-        public readonly string $timezone,
-        public readonly int $firstDayOfWeek,
+        public Dataset $dataset,
+        public Request $request,
+        public ?Scope $scope,
+        public ?Field $dateField,
+        public array $metrics,
+        public array $dimensions,
+        public ?\DateTimeImmutable $localFrom,
+        public ?\DateTimeImmutable $localTo,
+        public ?\DateTimeImmutable $compareFrom,
+        public ?\DateTimeImmutable $compareTo,
+        public string $timezone,
+        public int $firstDayOfWeek,
     ) {}
 
     public function periodDimension(): ?PlannedDimension

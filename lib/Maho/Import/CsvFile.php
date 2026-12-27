@@ -15,15 +15,15 @@ namespace Maho\Import;
 /**
  * @implements \IteratorAggregate<int, array<string, string>>
  */
-final class CsvFile implements \IteratorAggregate
+final readonly class CsvFile implements \IteratorAggregate
 {
     /** @var list<string> */
-    private readonly array $columns;
+    private array $columns;
 
     /**
      * @param list<string> $required
      */
-    private function __construct(private readonly string $path, array $required)
+    private function __construct(private string $path, array $required)
     {
         if (!is_readable($path)) {
             throw new RowException($path, 0, 'file is missing or not readable');

@@ -25,12 +25,12 @@ use Maho\ApiPlatform\Security\OperationAccessChecker;
  * checker, which evaluates the operation `security` expression and stays optimistic
  * when the verdict needs the entity loaded.
  */
-final class PermissionElementAccessChecker implements ElementAccessCheckerInterface
+final readonly class PermissionElementAccessChecker implements ElementAccessCheckerInterface
 {
     public function __construct(
-        private readonly ElementAccessCheckerInterface $decorated,
-        private readonly OperationMetadataFactoryInterface $operationMetadataFactory,
-        private readonly OperationAccessChecker $accessChecker,
+        private ElementAccessCheckerInterface $decorated,
+        private OperationMetadataFactoryInterface $operationMetadataFactory,
+        private OperationAccessChecker $accessChecker,
     ) {}
 
     #[\Override]

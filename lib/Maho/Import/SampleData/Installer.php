@@ -34,7 +34,7 @@ use Maho\Import\NullReporter;
 use Maho\Import\Reporter;
 use Maho\Import\Result;
 
-final class Installer
+final readonly class Installer
 {
     /** Files of one pack in import order; blocks run twice, since blocks and categories point at each other. */
     private const array PACK_FILES = ['cms_blocks.csv', 'categories.csv', 'products.csv', 'reviews.csv', 'cms_blocks.csv', 'cms_pages.csv', 'blog_posts.csv'];
@@ -42,7 +42,7 @@ final class Installer
     /** Files of one pack that record store activity; they run after the customers, since an order names its customer. */
     private const array ACTIVITY_FILES = ['orders.csv', 'product_views.csv', 'search_terms.csv'];
 
-    private readonly Reporter $reporter;
+    private Reporter $reporter;
 
     public function __construct(?Reporter $reporter = null)
     {

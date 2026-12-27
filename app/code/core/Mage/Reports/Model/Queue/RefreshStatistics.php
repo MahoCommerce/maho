@@ -10,7 +10,7 @@
 
 declare(strict_types=1);
 
-final class Mage_Reports_Model_Queue_RefreshStatistics
+final readonly class Mage_Reports_Model_Queue_RefreshStatistics
 {
     public const string QUEUE_NAME = 'reports';
 
@@ -18,8 +18,8 @@ final class Mage_Reports_Model_Queue_RefreshStatistics
      * @param ?int $adminUserId the administrator who gets the result in the inbox, or null for no message
      */
     public function __construct(
-        public readonly string $code,
-        public readonly ?int $adminUserId = null,
+        public string $code,
+        public ?int $adminUserId = null,
     ) {}
 
     /**

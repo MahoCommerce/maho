@@ -19,7 +19,7 @@ use League\Flysystem\UrlGeneration\PublicUrlGenerator;
  * secure flag of the request. A caller that writes for another store, such as a cron job,
  * names it: `$mount->publicUrl($path, [StoreBaseUrlGenerator::OPTION_STORE => $storeId])`.
  */
-final class StoreBaseUrlGenerator implements PublicUrlGenerator
+final readonly class StoreBaseUrlGenerator implements PublicUrlGenerator
 {
     /** The store whose base URL to use: an ID, a code or a store model. */
     public const string OPTION_STORE = 'store';
@@ -27,7 +27,7 @@ final class StoreBaseUrlGenerator implements PublicUrlGenerator
     /** True for the secure base URL, false for the unsecure one. */
     public const string OPTION_SECURE = 'secure';
 
-    public function __construct(private readonly string $urlType) {}
+    public function __construct(private string $urlType) {}
 
     #[\Override]
     public function publicUrl(string $path, Config $config): string

@@ -48,7 +48,7 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
  *
  * @implements ProviderInterface<object>
  */
-final class McpDispatchProvider implements ProviderInterface
+final readonly class McpDispatchProvider implements ProviderInterface
 {
     private const array WRITE_METHODS = ['POST', 'PUT', 'PATCH'];
 
@@ -59,12 +59,12 @@ final class McpDispatchProvider implements ProviderInterface
      * @param ProviderInterface<object> $decorated
      */
     public function __construct(
-        private readonly ProviderInterface $decorated,
-        private readonly SourceOperationResolver $operationResolver,
-        private readonly OperationRequestFactory $requestFactory,
-        private readonly OperationAccessChecker $accessChecker,
-        private readonly DenormalizerInterface $serializer,
-        private readonly SerializerContextBuilderInterface $serializerContextBuilder,
+        private ProviderInterface $decorated,
+        private SourceOperationResolver $operationResolver,
+        private OperationRequestFactory $requestFactory,
+        private OperationAccessChecker $accessChecker,
+        private DenormalizerInterface $serializer,
+        private SerializerContextBuilderInterface $serializerContextBuilder,
     ) {}
 
     #[\Override]

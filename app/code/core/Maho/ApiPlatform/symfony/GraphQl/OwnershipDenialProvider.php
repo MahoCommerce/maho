@@ -34,12 +34,12 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
  *
  * @implements ProviderInterface<object>
  */
-final class OwnershipDenialProvider implements ProviderInterface
+final readonly class OwnershipDenialProvider implements ProviderInterface
 {
     /**
      * @param ProviderInterface<object> $inner
      */
-    public function __construct(private readonly ProviderInterface $inner) {}
+    public function __construct(private ProviderInterface $inner) {}
 
     #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): object|array|null

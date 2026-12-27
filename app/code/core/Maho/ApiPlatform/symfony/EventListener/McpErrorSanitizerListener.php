@@ -30,7 +30,7 @@ use Symfony\Component\Serializer\Exception\UnexpectedValueException as Serialize
  * through are restored; everything else stays hidden and is logged.
  */
 #[AsEventListener(event: ErrorEvent::class)]
-final class McpErrorSanitizerListener
+final readonly class McpErrorSanitizerListener
 {
     private const array CALLER_FACING = [
         ApiException::class,
@@ -42,7 +42,7 @@ final class McpErrorSanitizerListener
         \Mage_Core_Exception::class,
     ];
 
-    public function __construct(private readonly bool $debug) {}
+    public function __construct(private bool $debug) {}
 
     public function __invoke(ErrorEvent $event): void
     {

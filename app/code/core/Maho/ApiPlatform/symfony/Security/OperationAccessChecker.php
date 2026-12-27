@@ -27,7 +27,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  * {@see \Maho\ApiPlatform\State\McpDispatchProvider} applies the same rules at
  * dispatch time.
  */
-final class OperationAccessChecker
+final readonly class OperationAccessChecker
 {
     public const string RESOURCE_CONSTANT = 'ADMIN_RESOURCE';
 
@@ -38,7 +38,7 @@ final class OperationAccessChecker
     public const string OPERATION_RESOURCE_KEY = 'mahoAdminResource';
 
     public function __construct(
-        private readonly TokenStorageInterface $tokenStorage,
+        private TokenStorageInterface $tokenStorage,
     ) {}
 
     /**
