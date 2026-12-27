@@ -350,7 +350,7 @@ jobs:
 
       # A PHP process that crashes writes no PHP error. The kernel log names the library that crashed.
       - name: Collect the logs of the web server
-        if: failure() && matrix.slice.server
+        if: failure() && (matrix.slice.server || env.REFRESH_SHARDS == 'true')
         run: |
           mkdir -p var/log
           cp /tmp/php-server.log var/log/ || true
