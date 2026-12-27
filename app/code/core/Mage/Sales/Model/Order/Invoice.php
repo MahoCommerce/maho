@@ -219,7 +219,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
                 if ($canVoid === false) {
                     $this->setCanVoidFlag(false);
                     $this->_saveBeforeDestruct = true;
-                    register_shutdown_function($this->destruct(...));
+                    register_shutdown_function([$this, 'destruct']);
                 }
             } else {
                 $canVoid = (bool) $canVoid;
