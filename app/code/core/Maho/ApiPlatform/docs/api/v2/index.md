@@ -1,4 +1,5 @@
 ---
+title: REST and GraphQL API
 description: Overview of Maho's v2 REST and GraphQL API built on API Platform, covering authentication, conventions, endpoints, errors, and extending the API.
 ---
 

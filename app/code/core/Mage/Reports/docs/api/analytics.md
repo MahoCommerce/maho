@@ -1,4 +1,5 @@
 ---
+title: Analytics API
 description: Run Analytics reports, list the records behind them, explain a change, and manage saved reports, the dashboard, notes and targets through the REST API and the MCP tools.
 ---
 

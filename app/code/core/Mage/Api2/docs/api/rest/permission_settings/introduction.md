@@ -1,4 +1,5 @@
 ---
+title: Legacy REST API permissions
 description: How Maho's legacy REST API authorizes requests - user types, access levels, and the ACL that controls access to resources.
 ---
 
