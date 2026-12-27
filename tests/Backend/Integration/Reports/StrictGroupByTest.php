@@ -448,7 +448,7 @@ function reportsGbCleanupProducts(): void
             foreach ($collection as $product) {
                 $product->delete();
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Best effort.
         }
     } finally {

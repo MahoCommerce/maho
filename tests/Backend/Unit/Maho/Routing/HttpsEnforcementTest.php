@@ -29,12 +29,10 @@ uses(Tests\MahoBackendTestCase::class);
 function httpsOriginalBaseUrls(): array
 {
     static $orig = null;
-    if ($orig === null) {
-        $orig = [
-            'unsecure' => (string) Mage::getStoreConfig('web/unsecure/base_url'),
-            'secure' => (string) Mage::getStoreConfig('web/secure/base_url'),
-        ];
-    }
+    $orig ??= [
+        'unsecure' => (string) Mage::getStoreConfig('web/unsecure/base_url'),
+        'secure' => (string) Mage::getStoreConfig('web/secure/base_url'),
+    ];
     return $orig;
 }
 

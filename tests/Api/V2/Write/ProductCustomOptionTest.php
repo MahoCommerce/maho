@@ -67,7 +67,7 @@ describe('Product Custom Options, CRUD Lifecycle', function (): void {
         $found = array_filter($items, fn($o): bool => ($o['title'] ?? '') === 'Engraving Text');
         expect(count($found))->toBeGreaterThanOrEqual(1);
 
-        $option = array_values($found)[0];
+        $option = array_first($found);
         $optionId = $option['id'];
 
         // Update title
@@ -80,7 +80,7 @@ describe('Product Custom Options, CRUD Lifecycle', function (): void {
         $readUpdated = apiGet("/api/rest/v2/products/{$productId}/custom-options");
         $updatedItems = getItems($readUpdated);
         $updatedOption = array_filter($updatedItems, fn($o): bool => ($o['id'] ?? 0) === $optionId);
-        $updatedOption = array_values($updatedOption)[0] ?? null;
+        $updatedOption = array_first($updatedOption);
         expect($updatedOption)->not->toBeNull();
         expect($updatedOption['title'])->toBe('Custom Engraving');
 
@@ -118,7 +118,7 @@ describe('Product Custom Options, CRUD Lifecycle', function (): void {
         $dropdown = array_filter($items, fn($o): bool => ($o['title'] ?? '') === 'Size Choice');
         expect($dropdown)->toHaveCount(1);
 
-        $dropdown = array_values($dropdown)[0];
+        $dropdown = array_first($dropdown);
         expect($dropdown['type'])->toBe('drop_down');
         expect($dropdown['values'])->toHaveCount(3);
 

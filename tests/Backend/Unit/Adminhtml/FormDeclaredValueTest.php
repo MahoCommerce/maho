@@ -313,13 +313,7 @@ function declaredValueIsSeeded(string $source, string $id): bool
         "/'{$quoted}'\s*=>/",                                   // 'website_ids' => ... in a data array
     ];
 
-    foreach ($patterns as $pattern) {
-        if (preg_match($pattern, $source)) {
-            return true;
-        }
-    }
-
-    return false;
+    return array_any($patterns, fn($pattern) => preg_match($pattern, $source));
 }
 
 it('never lets Form::setValues() wipe a hidden or checkbox value the block declared', function (): void {

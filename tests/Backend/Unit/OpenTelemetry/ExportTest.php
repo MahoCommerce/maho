@@ -150,7 +150,7 @@ function otelAttributesOf(array $span): array
 {
     $attributes = [];
     foreach ($span['attributes'] ?? [] as $attribute) {
-        $attributes[$attribute['key']] = array_values($attribute['value'])[0] ?? null;
+        $attributes[$attribute['key']] = array_first($attribute['value']);
     }
 
     return $attributes;
@@ -313,7 +313,7 @@ it('finishes at shutdown a request that exited with spans still open', function 
 
     expect($tracer->transport->payloads)->toHaveCount(1);
     $spans = otelSpansIn($tracer->transport->payloads[0]);
-    $rootSpan = array_values(array_filter($spans, static fn(array $span): bool => ($span['parentSpanId'] ?? '') === ''))[0];
+    $rootSpan = array_first(array_filter($spans, static fn(array $span): bool => ($span['parentSpanId'] ?? '') === ''));
     $actionSpan = otelSpanNamed($spans, 'mage::dispatch::controller::action');
 
     expect($spans)->toHaveCount(2)

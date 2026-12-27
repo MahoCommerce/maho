@@ -25,7 +25,7 @@ afterAll(function (): void {
             foreach ($codes as $code) {
                 $write->delete('giftcard', ['code = ?' => $code]);
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Ignore cleanup errors
         }
     }

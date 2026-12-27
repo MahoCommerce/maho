@@ -110,7 +110,7 @@ function createTestProductWithOptions(): array
         }
         // Also set has_options = 1 on the product
         $write->query("UPDATE catalog_product_entity SET has_options = 1, required_options = 1 WHERE entity_id = {$productId}");
-    } catch (\Exception $e) {
+    } catch (\Exception) {
         // Non-fatal, some tests may still pass without these
     }
 

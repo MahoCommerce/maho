@@ -33,6 +33,11 @@ return RectorConfig::configure()
         // Judges "extra" from the core signature alone, but a third-party
         // subclass may well declare the parameter the caller is passing.
         Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector::class,
+        // A denied record must give the same 404 as a missing one, so the denial
+        // is not attached to the exception.
+        CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class => [
+            __DIR__ . '/app/code/core/Maho/ApiPlatform/symfony/State/McpDispatchProvider.php',
+        ],
     ])
     ->withRules([
         RemoveDuplicateParentMethodRector::class,
@@ -40,6 +45,7 @@ return RectorConfig::configure()
         SecureUnserializeRector::class,
         SplitBetweenBindRector::class,
         CodeQuality\BooleanNot\ReplaceMultipleBooleanNotRector::class,
+        CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class,
         CodeQuality\FuncCall\ChangeArrayPushToArrayAssignRector::class,
         CodeQuality\FuncCall\CompactToVariablesRector::class,
         CodeQuality\Identical\SimplifyArraySearchRector::class,

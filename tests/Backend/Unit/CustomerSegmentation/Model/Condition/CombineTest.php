@@ -24,7 +24,7 @@ describe('Segment Condition Combine', function (): void {
         $hasConditionsGroup = false;
         foreach ($options as $option) {
             if (isset($option['label']) && is_string($option['label'])
-                && strpos($option['label'], 'Condition') !== false) {
+                && str_contains($option['label'], 'Condition')) {
                 $hasConditionsGroup = true;
                 break;
             }

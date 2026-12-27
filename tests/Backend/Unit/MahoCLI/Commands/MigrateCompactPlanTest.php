@@ -19,9 +19,7 @@ use MahoCLI\Commands\Migrate;
 function compactStatement(string $sql): array
 {
     static $ref = null;
-    if ($ref === null) {
-        $ref = new ReflectionMethod(Migrate::class, 'compactStatement');
-    }
+    $ref ??= new ReflectionMethod(Migrate::class, 'compactStatement');
     return $ref->invoke(new Migrate('migrate'), $sql);
 }
 

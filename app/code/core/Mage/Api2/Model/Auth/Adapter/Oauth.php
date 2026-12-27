@@ -51,6 +51,6 @@ class Mage_Api2_Model_Auth_Adapter_Oauth extends Mage_Api2_Model_Auth_Adapter_Ab
     {
         $headerValue = $request->getHeader('Authorization');
 
-        return $headerValue && strtolower(substr($headerValue, 0, 5)) === 'oauth';
+        return $headerValue && str_starts_with(strtolower($headerValue), 'oauth');
     }
 }

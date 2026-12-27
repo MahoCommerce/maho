@@ -64,7 +64,7 @@ abstract class MahoApiTestCase extends \Tests\MahoBackendTestCase
         if ($this->sessionId) {
             try {
                 $this->apiClient->call('endSession', [], $this->sessionId);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore session cleanup errors
             }
             $this->sessionId = null;
@@ -143,12 +143,10 @@ abstract class MahoApiTestCase extends \Tests\MahoBackendTestCase
      */
     protected function getAuthenticatedSessionId(): string
     {
-        if ($this->sessionId === null) {
-            $this->sessionId = $this->apiClient->login(
-                $this->apiConfig['username'],
-                $this->apiConfig['password'],
-            );
-        }
+        $this->sessionId ??= $this->apiClient->login(
+            $this->apiConfig['username'],
+            $this->apiConfig['password'],
+        );
 
         return $this->sessionId;
     }

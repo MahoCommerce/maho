@@ -247,7 +247,7 @@ it('returns a non-representative activity when the grid is filtered by its id', 
         $items = $collection->getItems();
         expect($items)->toHaveCount(1);
 
-        $item = array_values($items)[0];
+        $item = array_first($items);
         expect((int) $item->getActivityId())->toBe($nonRepresentativeId);
         // Within the filtered set the group contains a single activity.
         expect((int) $item->getActivityCount())->toBe(1);
