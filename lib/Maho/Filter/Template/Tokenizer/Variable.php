@@ -89,7 +89,7 @@ class Variable extends AbstractTokenizer
             if (!$breakSymbol && ($this->isWhiteSpace() || $this->char() === ',' || $this->char() === ')')) {
                 $this->prev();
                 break;
-            } elseif ($breakSymbol && $this->char() == $breakSymbol) {
+            } elseif ($breakSymbol && $this->char() === $breakSymbol) {
                 break;
             } elseif ($this->char() === '\\') {
                 $this->next();

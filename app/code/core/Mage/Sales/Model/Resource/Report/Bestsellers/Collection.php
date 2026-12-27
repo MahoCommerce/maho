@@ -77,7 +77,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
         if (!$this->isTotals() && ($this->_period == 'year' || $this->_period == 'month')) {
             // wrap the bare period expression in MAX() as this select groups by product_id only;
             // each boundary select spans a single year/month, so MAX() returns the one shared label
-            $format = $this->_period == 'year' ? '%Y' : '%Y-%m';
+            $format = $this->_period === 'year' ? '%Y' : '%Y-%m';
             $cols['period'] = new Maho\Db\Expr('MAX(' . $adapter->getDateFormatSql('period', $format) . ')');
         }
         $sel     = $adapter->select()
@@ -212,7 +212,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
 
                 if ($periodFrom && $periodTo) {
                     // the same year
-                    if ($periodFrom->format('Y') == $periodTo->format('Y')) {
+                    if ($periodFrom->format('Y') === $periodTo->format('Y')) {
                         $dtFrom = DateTimeImmutable::createFromMutable($periodFrom);
                         $dtTo = DateTimeImmutable::createFromMutable($periodTo);
                         $selectUnions[] = $this->_makeBoundarySelect(
@@ -250,7 +250,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
 
                 if ($periodTo) {
                     // not the last day of the month
-                    if ($periodTo->format('j') != $periodTo->format('t')) {
+                    if ($periodTo->format('j') !== $periodTo->format('t')) {
                         $dtFrom = DateTimeImmutable::createFromMutable($periodTo)
                             ->setDate((int) $periodTo->format('Y'), (int) $periodTo->format('n'), 1);  // first day of the month
                         $dtTo = DateTimeImmutable::createFromMutable($periodTo);
@@ -271,8 +271,8 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
 
                 if ($periodFrom && $periodTo) {
                     // the same month
-                    if ($periodFrom->format('Y') == $periodTo->format('Y')
-                        && $periodFrom->format('n') == $periodTo->format('n')
+                    if ($periodFrom->format('Y') === $periodTo->format('Y')
+                        && $periodFrom->format('n') === $periodTo->format('n')
                     ) {
                         $dtFrom = DateTimeImmutable::createFromMutable($periodFrom);
                         $dtTo = DateTimeImmutable::createFromMutable($periodTo);

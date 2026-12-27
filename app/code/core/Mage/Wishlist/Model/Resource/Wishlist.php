@@ -35,7 +35,7 @@ class Mage_Wishlist_Model_Resource_Wishlist extends Mage_Core_Model_Resource_Db_
     protected function _getLoadSelect(string $field, int|string $value, Mage_Core_Model_Abstract $object): \Maho\Db\Select
     {
         $select = parent::_getLoadSelect($field, $value, $object);
-        if ($field == $this->_customerIdFieldName) {
+        if ($field === $this->_customerIdFieldName) {
             $select->order('wishlist_id ' . Maho\Db\Select::SQL_ASC)
                 ->limit(1);
         }

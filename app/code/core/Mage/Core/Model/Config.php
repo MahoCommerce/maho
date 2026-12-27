@@ -881,7 +881,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         $sortedConfig->loadString('<config><modules/></config>');
 
         foreach ($unsortedConfig->getNode()->children() as $nodeName => $node) {
-            if ($nodeName != 'modules') {
+            if ($nodeName !== 'modules') {
                 $sortedConfig->getNode()->appendChild($node);
             }
         }

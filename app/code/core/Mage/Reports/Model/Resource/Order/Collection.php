@@ -260,7 +260,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
                 $startMonth = isset($startMonthDay[0]) ? (int) $startMonthDay[0] : 1;
                 $startDay = isset($startMonthDay[1]) ? (int) $startMonthDay[1] : 1;
                 $dateStart->setDate((int) $dateStart->format('Y'), $startMonth, $startDay);
-                if ($range == '2y') {
+                if ($range === '2y') {
                     $dateStart->modify('-1 year');
                 }
                 break;

@@ -408,7 +408,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      */
     protected function _isStrictProcessMode(string $processMode): bool
     {
-        return $processMode == self::PROCESS_MODE_FULL;
+        return $processMode === self::PROCESS_MODE_FULL;
     }
 
     /**

@@ -177,7 +177,7 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
             ->where('product.entity_id in (?)', $products);
         if (Mage::helper('catalog')->isPriceGlobal()) {
             $select->where('c.website_id=?', 0);
-        } elseif (Mage::app()->getWebsite($website)->getBaseCurrencyCode() != Mage::app()->getBaseCurrencyCode()) {
+        } elseif (Mage::app()->getWebsite($website)->getBaseCurrencyCode() !== Mage::app()->getBaseCurrencyCode()) {
             $select->where('c.website_id=?', $website);
         } else {
             $select->where('c.website_id IN(?)', [0, $website]);

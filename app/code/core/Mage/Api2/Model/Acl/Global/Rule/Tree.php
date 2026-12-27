@@ -212,7 +212,7 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
         if ($level !== 0) {
             $name = $node->getName();
             if (!(int) $node->resource) {
-                if (self::NAME_RESOURCE_GROUPS != $name) {
+                if (self::NAME_RESOURCE_GROUPS !== $name) {
                     $isGroup = true;
                     $item['id'] = self::NAME_GROUP . self::ID_SEPARATOR . $name;
                 }

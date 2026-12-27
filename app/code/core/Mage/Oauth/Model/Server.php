@@ -319,9 +319,9 @@ class Mage_Oauth_Model_Server
     protected function _processRequest(string $requestType): static
     {
         // validate request type to process (AUTHORIZE request is not allowed for method)
-        if (self::REQUEST_INITIATE != $requestType
-            && self::REQUEST_RESOURCE != $requestType
-            && self::REQUEST_TOKEN != $requestType
+        if (self::REQUEST_INITIATE !== $requestType
+            && self::REQUEST_RESOURCE !== $requestType
+            && self::REQUEST_TOKEN !== $requestType
         ) {
             Mage::throwException('Invalid request type');
         }

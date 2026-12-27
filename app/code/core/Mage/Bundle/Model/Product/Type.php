@@ -575,7 +575,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             }
         }
 
-        return (array_sum($requiredOptionIds) == count($requiredOptionIds) && $salableSelectionCount);
+        return (array_sum($requiredOptionIds) === count($requiredOptionIds) && $salableSelectionCount);
     }
 
     /**

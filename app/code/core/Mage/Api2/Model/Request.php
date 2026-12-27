@@ -131,7 +131,7 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
             throw new Mage_Api2_Exception('Invalid Content-Type header', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
         }
         // request encoding check if it is specified in header
-        if (isset($matches[2]) && self::REQUEST_CHARSET != strtolower($matches[2])) {
+        if (isset($matches[2]) && self::REQUEST_CHARSET !== strtolower($matches[2])) {
             throw new Mage_Api2_Exception(
                 'UTF-8 is the only supported charset',
                 Mage_Api2_Model_Server::HTTP_BAD_REQUEST,

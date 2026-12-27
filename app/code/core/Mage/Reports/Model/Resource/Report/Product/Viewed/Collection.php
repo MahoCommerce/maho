@@ -204,7 +204,7 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed_Collection extends Mage_
 
                 if ($periodFrom && $periodTo) {
                     // the same year
-                    if ($periodFrom->format('Y') == $periodTo->format('Y')) {
+                    if ($periodFrom->format('Y') === $periodTo->format('Y')) {
                         $dtFrom = DateTimeImmutable::createFromMutable($periodFrom);
                         $dtTo = DateTimeImmutable::createFromMutable($periodTo);
                         $selectUnions[] = $this->_makeBoundarySelect(
@@ -236,7 +236,7 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed_Collection extends Mage_
 
                 if ($periodTo) {
                     // not the last day of the month
-                    if ($periodTo->format('j') != $periodTo->format('t')) {
+                    if ($periodTo->format('j') !== $periodTo->format('t')) {
                         $dtFrom = DateTimeImmutable::createFromMutable($periodTo)->setDate((int) $periodTo->format('Y'), (int) $periodTo->format('n'), 1);  // first day of the month
                         $dtTo = DateTimeImmutable::createFromMutable($periodTo);
                         if (!$periodFrom || $dtFrom > $periodFrom) {
@@ -253,8 +253,8 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed_Collection extends Mage_
 
                 if ($periodFrom && $periodTo) {
                     // the same month
-                    if ($periodFrom->format('Y') == $periodTo->format('Y')
-                        && $periodFrom->format('n') == $periodTo->format('n')
+                    if ($periodFrom->format('Y') === $periodTo->format('Y')
+                        && $periodFrom->format('n') === $periodTo->format('n')
                     ) {
                         $dtFrom = clone $periodFrom;
                         $dtTo = clone $periodTo;

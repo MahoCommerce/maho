@@ -67,11 +67,11 @@ function mageCoreErrorHandler(int $errno, string $errstr, string $errfile, int $
     // PEAR specific message handling
     if (stripos($errfile . $errstr, 'pear') !== false) {
         // ignore deprecated notices
-        if ($errno == E_DEPRECATED) {
+        if ($errno === E_DEPRECATED) {
             return true;
         }
         // ignore attempts to read system files when open_basedir is set
-        if ($errno == E_WARNING && stripos($errstr, 'open_basedir') !== false) {
+        if ($errno === E_WARNING && stripos($errstr, 'open_basedir') !== false) {
             return true;
         }
     }
@@ -143,7 +143,7 @@ function mageDebugBacktrace(bool $return = false, bool $html = true, bool $showF
         $out .= '<pre>';
     }
     foreach ($d as $i => $r) {
-        if (!$showFirst && $i == 0) {
+        if (!$showFirst && $i === 0) {
             continue;
         }
         // sometimes there is undefined index 'file'
@@ -168,7 +168,7 @@ function mageDelTree(string $path): void
     if (is_dir($path)) {
         $entries = scandir($path);
         foreach ($entries as $entry) {
-            if ($entry != '.' && $entry != '..') {
+            if ($entry !== '.' && $entry !== '..') {
                 mageDelTree($path . DS . $entry);
             }
         }

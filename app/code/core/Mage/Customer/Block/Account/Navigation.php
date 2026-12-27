@@ -64,7 +64,7 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
             $this->_activeLink = $this->getAction()->getFullActionName('/');
         }
         $path = $link->getPath();
-        if ($this->_completePath($path === null ? null : (string) $path) == $this->_activeLink) {
+        if ($this->_completePath($path === null ? null : (string) $path) === $this->_activeLink) {
             return true;
         }
         return false;

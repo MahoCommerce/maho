@@ -149,7 +149,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
         $regionIdAttr   = Mage::getSingleton('eav/config')->getAttribute($this->getEntityTypeCode(), 'region_id');
         $regionIdTable  = $regionIdAttr->getBackend()->getTable();
         $regionIdAttrId = $regionIdAttr->getId();
-        $isAppendMode   = Mage_ImportExport_Model_Import::BEHAVIOR_APPEND == $this->_customer->getBehavior();
+        $isAppendMode   = Mage_ImportExport_Model_Import::BEHAVIOR_APPEND === $this->_customer->getBehavior();
         $multiSelect    = [];
 
         while (($bunch = $this->_dataSourceModel->getNextBunch()) !== null && $bunch !== []) {
@@ -347,7 +347,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     protected function _saveAddressEntity(array $entityRows): static
     {
         if ($entityRows) {
-            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND != $this->_customer->getBehavior()) {
+            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND !== $this->_customer->getBehavior()) {
                 $customersToClean = [];
 
                 foreach ($entityRows as $entityData) {

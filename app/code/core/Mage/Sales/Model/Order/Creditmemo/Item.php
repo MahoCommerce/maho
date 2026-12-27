@@ -188,7 +188,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
     public function isLast(): bool
     {
         $orderItem = $this->getOrderItem();
-        if ((string) (float) $this->getQty() == (string) (float) $orderItem->getQtyToRefund()
+        if ((string) (float) $this->getQty() === (string) (float) $orderItem->getQtyToRefund()
                 && !$orderItem->getQtyToInvoice()
         ) {
             return true;

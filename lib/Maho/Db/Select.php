@@ -885,7 +885,7 @@ class Select implements \Stringable
         }
 
         foreach ($needle as $position) {
-            if ($position == 0) {
+            if ($position === 0) {
                 return true;
             }
             if (!preg_match('#[a-z0-9_]#is', substr($cond, $position - 1, 1))) {

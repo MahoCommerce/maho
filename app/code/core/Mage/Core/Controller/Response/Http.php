@@ -566,7 +566,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function hasExceptionOfMessage(string $message): bool
     {
-        return array_any($this->_exceptions, fn(\Throwable $e): bool => $message == $e->getMessage());
+        return array_any($this->_exceptions, fn(\Throwable $e): bool => $message === $e->getMessage());
     }
 
     /**

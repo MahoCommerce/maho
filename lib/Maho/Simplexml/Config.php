@@ -338,7 +338,7 @@ class Config
         }
 
         $fileData = (string) file_get_contents($filePath);
-        if (strlen($fileData) === 0) {
+        if ($fileData === '') {
 
             return true;
         }

@@ -60,7 +60,7 @@ class Parameter extends AbstractTokenizer
         while ($this->next()) {
             if (!$breakSymbol && $this->isWhiteSpace()) {
                 break;
-            } elseif ($breakSymbol && $this->char() == $breakSymbol) {
+            } elseif ($breakSymbol && $this->char() === $breakSymbol) {
                 break;
             } elseif ($this->char() === '\\') {
                 $this->next();

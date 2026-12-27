@@ -124,7 +124,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
                 $this->_foundData[$id] = $relevance . '_' . $id;
             }
             natsort($this->_foundData);
-            if ($this->_relevanceSortOrder == SORT_DESC) {
+            if ($this->_relevanceSortOrder === SORT_DESC) {
                 $this->_foundData = array_reverse($this->_foundData);
             }
             foreach ($this->_foundData as $dataString) {

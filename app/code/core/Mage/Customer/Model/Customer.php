@@ -1440,7 +1440,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
                 if (!isset($data[$prefix . $field])) {
                     return false;
                 }
-                if ($field != 'country') {
+                if ($field !== 'country') {
                     continue;
                 }
                 $countryId = strtoupper((string) $data[$prefix . $field]);

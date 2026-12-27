@@ -78,9 +78,9 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
         if ($this->getAuthorized()) {
             Mage::throwException('Token is already authorized');
         }
-        if (self::USER_TYPE_ADMIN == $userType) {
+        if (self::USER_TYPE_ADMIN === $userType) {
             $this->setAdminId($userId);
-        } elseif (self::USER_TYPE_CUSTOMER == $userType) {
+        } elseif (self::USER_TYPE_CUSTOMER === $userType) {
             $this->setCustomerId($userId);
         } else {
             Mage::throwException('User type is unknown');

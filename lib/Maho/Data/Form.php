@@ -206,7 +206,7 @@ class Form extends AbstractForm
         $newName = $suffix;
         foreach ($vars as $index => $value) {
             $newName .= '[' . $value;
-            if ($index == 0) {
+            if ($index === 0) {
                 $newName .= ']';
             }
         }

@@ -193,7 +193,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      */
     public function isLast(): bool
     {
-        if ((string) (float) $this->getQty() == (string) (float) $this->getOrderItem()->getQtyToInvoice()) {
+        if ((string) (float) $this->getQty() === (string) (float) $this->getOrderItem()->getQtyToInvoice()) {
             return true;
         }
         return false;

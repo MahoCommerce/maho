@@ -273,7 +273,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
         $defaultDirection = $this->getOrderDirection($this->getCurrentOrder());
         $dir = strtolower($this->getRequest()->getParam($this->getDirectionVarName(), ''));
         if ($dir && in_array($dir, $directions)) {
-            if ($dir == $defaultDirection) {
+            if ($dir === $defaultDirection) {
                 Mage::getSingleton('catalog/session')->unsSortDirection();
             } else {
                 $this->_memorizeParam('sort_direction', $dir);

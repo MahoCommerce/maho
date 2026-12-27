@@ -234,7 +234,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     #[\Override]
     protected function _importData(): bool
     {
-        if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()) {
+        if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE === $this->getBehavior()) {
             $this->_deleteCustomers();
         } else {
             $this->_saveCustomers();
@@ -550,7 +550,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         $newCustomersToLower = array_change_key_case($this->_newCustomers, CASE_LOWER);
 
         // BEHAVIOR_DELETE use specific validation logic
-        if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()) {
+        if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE === $this->getBehavior()) {
             if (self::SCOPE_DEFAULT === $rowScope
                 && !isset($oldCustomersToLower[$emailToLower][$website])
             ) {

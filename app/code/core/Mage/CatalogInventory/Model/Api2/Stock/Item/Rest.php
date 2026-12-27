@@ -115,7 +115,7 @@ abstract class Mage_CatalogInventory_Model_Api2_Stock_Item_Rest extends Mage_Cat
                 ]);
             } catch (Mage_Api2_Exception $e) {
                 // pre-validation errors are already added
-                if ($e->getMessage() != self::RESOURCE_DATA_PRE_VALIDATION_ERROR) {
+                if ($e->getMessage() !== self::RESOURCE_DATA_PRE_VALIDATION_ERROR) {
                     $this->_errorMessage($e->getMessage(), $e->getCode(), [
                         'item_id' => $itemData['item_id'] ?? null,
                     ]);
