@@ -11,6 +11,9 @@ declare(strict_types=1);
  * phpDocumentor builds the PHP API reference and refuses an array key that is a template type or a class
  * constant. PHPStan accepts both, so only this test finds them before the nightly build. The reference does
  * not list private members, so their docblocks can use any key.
+ *
+ * Delete this test when the build uses a phpDocumentor release with phpdocumentor/type-resolver 2 or later,
+ * which accepts any key. phpDocumentor 3.10.0 has version 1.12.0.
  */
 
 const PHPDOC_ARRAY_KEYS = ['int', 'string', 'int|string', 'string|int', 'array-key', 'class-string'];
