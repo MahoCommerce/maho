@@ -118,7 +118,7 @@ class Maho_Ai_Model_Platform_Symfony implements
             }
             $tu = $this->extractTokenUsage($deferred);
             if ($tu) {
-                $tokenSum += (int) ($tu->getPromptTokens() ?? 0);
+                $tokenSum += $tu->getPromptTokens() ?? 0;
             }
         }
 
@@ -545,7 +545,7 @@ class Maho_Ai_Model_Platform_Symfony implements
         if ($tu) {
             $this->lastTokenUsage = [
                 'input'  => self::inputTokens($tu, $this->platformCode),
-                'output' => (int) ($tu->getCompletionTokens() ?? 0),
+                'output' => $tu->getCompletionTokens() ?? 0,
             ];
         }
     }
@@ -556,9 +556,9 @@ class Maho_Ai_Model_Platform_Symfony implements
      */
     public static function inputTokens(TokenUsageInterface $usage, string $platformCode): int
     {
-        $tokens = (int) ($usage->getPromptTokens() ?? 0);
+        $tokens = $usage->getPromptTokens() ?? 0;
         if ($platformCode === Maho_Ai_Model_Platform::ANTHROPIC) {
-            $tokens += (int) ($usage->getCacheCreationTokens() ?? 0) + (int) ($usage->getCacheReadTokens() ?? 0);
+            $tokens += ($usage->getCacheCreationTokens() ?? 0) + ($usage->getCacheReadTokens() ?? 0);
         }
 
         return $tokens;

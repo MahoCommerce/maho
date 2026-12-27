@@ -250,7 +250,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
     public function clear(): static
     {
         Mage::getResourceSingleton('catalog/product_compare_item')
-            ->clearItems($this->getVisitorId() === null ? null : (int) $this->getVisitorId(), $this->getCustomerId() === null ? null : (int) $this->getCustomerId());
+            ->clearItems($this->getVisitorId(), $this->getCustomerId());
         Mage::dispatchEvent('catalog_product_compare_item_collection_clear');
 
         return $this;

@@ -261,7 +261,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
     {
         $dto = new Category();
         $dto->id = (int) $category->getId();
-        $dto->parentId = $category->getParentId() ? $category->getParentId() : null;
+        $dto->parentId = $category->getParentId() ?: null;
         $dto->name = $category->getName() ?? '';
         $dto->description = $category->getDescription();
         $dto->urlKey = $category->getUrlKey();

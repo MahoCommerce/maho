@@ -75,7 +75,7 @@ class Mage_Adminhtml_Service_GlobalSearch
                 $sourceRows = [];
                 foreach (array_slice(is_array($results) ? array_values($results) : [], 0, $limit) as $result) {
                     $result = is_array($result) ? $result : [];
-                    $sourceRows[] = ['source' => (string) $name, ...self::parseId($result['id'] ?? null), 'result' => $result];
+                    $sourceRows[] = ['source' => $name, ...self::parseId($result['id'] ?? null), 'result' => $result];
                 }
                 if ($entity !== null && $storeIds !== null) {
                     $sourceRows = $this->filterByStore($sourceRows, $entity, $storeIds);

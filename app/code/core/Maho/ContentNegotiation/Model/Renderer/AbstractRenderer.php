@@ -20,7 +20,7 @@ abstract class Maho_ContentNegotiation_Model_Renderer_AbstractRenderer implement
 
     protected function __(string $text, mixed ...$args): string
     {
-        return (string) Mage::helper('contentnegotiation')->__($text, ...$args);
+        return Mage::helper('contentnegotiation')->__($text, ...$args);
     }
 
     protected function heading(string $title, string $description = ''): string

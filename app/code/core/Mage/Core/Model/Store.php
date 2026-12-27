@@ -479,7 +479,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
         if (!isset($this->_baseUrlCache[$cacheKey])) {
             switch ($type) {
                 case self::URL_TYPE_WEB:
-                    $secure = is_null($secure) ? Mage::app()->isCurrentlySecure() : $secure;
+                    $secure ??= Mage::app()->isCurrentlySecure();
                     $url = $this->getConfig('web/' . ($secure ? 'secure' : 'unsecure') . '/base_url');
                     break;
 
@@ -497,7 +497,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
                 case self::URL_TYPE_SKIN:
                 case self::URL_TYPE_JS:
                 case self::URL_TYPE_MEDIA:
-                    $secure = is_null($secure) ? Mage::app()->isCurrentlySecure() : $secure;
+                    $secure ??= Mage::app()->isCurrentlySecure();
                     $url = $this->getConfig('web/' . ($secure ? 'secure' : 'unsecure') . '/base_' . $type . '_url');
                     break;
 

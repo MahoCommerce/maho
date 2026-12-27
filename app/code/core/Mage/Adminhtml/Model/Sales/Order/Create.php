@@ -406,7 +406,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                 (float) $orderItem->getWeight(),
             );
             if (is_numeric($qty)) {
-                $item->setQty((float) $qty);
+                $item->setQty($qty);
             }
             Mage::dispatchEvent('sales_convert_order_item_to_quote_item', [
                 'order_item' => $orderItem,
@@ -910,7 +910,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                             Mage::getService('checkout/cart')->setCustomPrice(
                                 $this->getQuote(),
                                 (int) $item->getId(),
-                                $itemPrice === null ? null : $itemPrice,
+                                $itemPrice,
                                 Mage_Checkout_Model_Actor::Staff,
                             );
                         }

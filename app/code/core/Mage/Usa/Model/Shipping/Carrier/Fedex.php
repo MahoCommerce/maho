@@ -216,7 +216,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
                 $oauthClient,
                 $sandbox,
                 $this->getConfigFlag('debug'),
-                (string) ($this->getConfigData('rate_endpoint') ?: self::RATE_ENDPOINT_STANDARD),
+                $this->getConfigData('rate_endpoint') ?: self::RATE_ENDPOINT_STANDARD,
             );
         }
 

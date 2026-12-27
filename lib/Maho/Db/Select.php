@@ -873,7 +873,7 @@ class Select implements \Stringable
         $result   = 0;
         $needle   = [];
         while (is_int($result)) {
-            $result = strpos($cond, $table . '.', $position);
+            $result = strpos($cond, (string) ($table . '.'), $position);
             if (is_int($result)) {
                 $needle[] = $result;
                 $position = ($result + strlen($table) + 1);

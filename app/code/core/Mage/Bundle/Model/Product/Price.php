@@ -84,7 +84,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
                             $price += $this->getSelectionFinalTotalPrice(
                                 $product,
                                 $selection,
-                                $qty === null ? null : $qty,
+                                $qty,
                                 (float) $selectionQty->getValue(),
                             );
                         }

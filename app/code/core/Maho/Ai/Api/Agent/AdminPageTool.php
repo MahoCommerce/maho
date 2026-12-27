@@ -324,7 +324,7 @@ final class AdminPageTool
             }
 
             $module = (string) ($child->attributes()['module'] ?? 'adminhtml');
-            $childTitles = [...$titles, (string) \Mage::helper($module)->__((string) $child->title)];
+            $childTitles = [...$titles, \Mage::helper($module)->__((string) $child->title)];
             $action = trim((string) $child->action, '/');
             if ($action !== '') {
                 $this->pages[$path . $name] = ['title' => implode(' > ', $childTitles), 'action' => $action, 'acl' => substr($resource, strlen('admin/'))];

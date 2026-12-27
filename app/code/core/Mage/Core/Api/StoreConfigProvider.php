@@ -92,7 +92,7 @@ final class StoreConfigProvider extends \Maho\ApiPlatform\Provider
         $dto->allowedCountries = $allowedCountries ? explode(',', $allowedCountries) : [];
 
         $dto->isGuestCheckoutAllowed = (bool) \Mage::getStoreConfig('checkout/options/guest_checkout', $storeId);
-        $dto->newsletterEnabled = (bool) \Mage::helper('core')->isModuleEnabled('Mage_Newsletter');
+        $dto->newsletterEnabled = \Mage::helper('core')->isModuleEnabled('Mage_Newsletter');
         $dto->wishlistEnabled = \Mage::getStoreConfigFlag('wishlist/general/active', $storeId);
         $dto->reviewsEnabled = \Mage::getStoreConfigFlag('catalog/review/active', $storeId);
 

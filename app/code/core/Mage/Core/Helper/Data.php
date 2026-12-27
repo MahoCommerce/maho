@@ -930,7 +930,7 @@ XML;
 
         $configured = [];
         foreach ($node ? $node->children() : [] as $name => $mimeType) {
-            $configured[strtolower(substr((string) $name, 1))] = (string) $mimeType;
+            $configured[strtolower(substr($name, 1))] = (string) $mimeType;
         }
 
         return $configured;

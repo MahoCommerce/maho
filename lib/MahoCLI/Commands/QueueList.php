@@ -65,7 +65,7 @@ class QueueList extends BaseMahoCommand
         $table->setHeaders(['Queue', 'Pool', 'Pending', 'Processing', 'Failed', 'Completed', 'Oldest pending (UTC)']);
         $orphaned = false;
         foreach ($queues as $queue => $counts) {
-            $pool = PoolRegistry::poolFor((string) $queue);
+            $pool = PoolRegistry::poolFor($queue);
             $orphaned = $orphaned || $pool === null;
             $table->addRow([
                 $queue,

@@ -212,7 +212,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $write->beginTransaction();
         try {
             if ($rule->getProductsFilter()) {
-                $this->cleanProductData($ruleId, (array) $rule->getProductsFilter());
+                $this->cleanProductData($ruleId, $rule->getProductsFilter());
             } else {
                 $this->cleanProductData($ruleId);
             }

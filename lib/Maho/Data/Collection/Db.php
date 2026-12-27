@@ -182,7 +182,7 @@ class Db extends Collection
             $sql = $this->getSelectCountSql();
             $this->_totalRecords = (int) $this->getConnection()->fetchOne($sql, $this->_bindParams);
         }
-        return (int) $this->_totalRecords;
+        return $this->_totalRecords;
     }
 
     /**

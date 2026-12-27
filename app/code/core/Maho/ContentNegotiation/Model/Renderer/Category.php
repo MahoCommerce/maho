@@ -38,7 +38,7 @@ class Maho_ContentNegotiation_Model_Renderer_Category extends Maho_ContentNegoti
 
         $children = [];
         foreach ($category->getChildrenCategories() as $child) {
-            $children[] = '- ' . $this->link((string) $child->getName(), (string) $child->getUrl());
+            $children[] = '- ' . $this->link((string) $child->getName(), $child->getUrl());
         }
         if ($children !== []) {
             $sections[] = $this->section($this->__('Subcategories'), implode("\n", $children));

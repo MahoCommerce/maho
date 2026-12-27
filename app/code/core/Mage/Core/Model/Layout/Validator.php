@@ -278,7 +278,7 @@ class Mage_Core_Model_Layout_Validator
             if ($arg instanceof \Maho\Simplexml\Element) {
                 $arr = [];
                 foreach ($arg as $subkey => $value) {
-                    $arr[(string) $subkey] = $value->asArray();
+                    $arr[$subkey] = $value->asArray();
                 }
                 if ($arr !== []) {
                     $args[$key] = $arr;

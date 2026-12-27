@@ -122,7 +122,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
         }
         $htmlIds = [];
         foreach ($form->getAllElements() as $element) {
-            $htmlIds[(string) $element->getId()] = (string) $element->getHtmlId();
+            $htmlIds[(string) $element->getId()] = $element->getHtmlId();
         }
         /** @var Mage_Adminhtml_Block_Widget_Form_Element_Dependence|null $block */
         $block = null;

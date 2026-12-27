@@ -69,7 +69,7 @@ class Mage_Core_Model_Email_Builder
         $blocks = [];
         foreach ($node ? $node->children() : [] as $code => $block) {
             foreach ($block->children() as $key => $value) {
-                $blocks[(string) $code][(string) $key] = trim((string) $value);
+                $blocks[$code][$key] = trim((string) $value);
             }
         }
         return $blocks;

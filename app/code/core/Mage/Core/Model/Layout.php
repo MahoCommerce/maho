@@ -320,7 +320,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
         if ($arg->hasChildren()) {
             $value = [];
             foreach ($arg->children() as $name => $child) {
-                $value[(string) $name] = $child->asArray();
+                $value[$name] = $child->asArray();
             }
             return $value;
         }

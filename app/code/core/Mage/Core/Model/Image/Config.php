@@ -41,7 +41,7 @@ class Mage_Core_Model_Image_Config
         foreach ($node ? $node->children() : [] as $name => $entity) {
             $source = trim((string) $entity->source, '/');
             if ($source !== '') {
-                $entities[(string) $name] = $source;
+                $entities[$name] = $source;
             }
         }
         return $entities;

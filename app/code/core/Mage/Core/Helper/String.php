@@ -399,7 +399,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     {
         $preparedParam = [];
         $param = explode('=', $str);
-        $preparedParam['key'] = urldecode((string) array_shift($param));
+        $preparedParam['key'] = urldecode(array_shift($param));
         $preparedParam['value'] = urldecode((string) array_shift($param));
 
         return $preparedParam;

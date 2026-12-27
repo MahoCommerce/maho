@@ -723,7 +723,7 @@ final class Assistant
     {
         foreach ($metadata as $value) {
             if ($value instanceof TokenUsageInterface) {
-                return [Maho_Ai_Model_Platform_Symfony::inputTokens($value, $platformCode), (int) ($value->getCompletionTokens() ?? 0)];
+                return [Maho_Ai_Model_Platform_Symfony::inputTokens($value, $platformCode), $value->getCompletionTokens() ?? 0];
             }
         }
 

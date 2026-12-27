@@ -632,7 +632,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
             $rate = Mage::getModel('shipping/rate_result_method');
             $rate->setCarrier('usps');
             $rate->setCarrierTitle($this->getConfigData('title'));
-            $rate->setMethod((string) $methodCode);
+            $rate->setMethod($methodCode);
             $rate->setMethodTitle($this->getCodeValue('method', $methodCode) ?? $rateData['description']);
             $rate->setCost($rateData['totalPrice']);
             $rate->setPrice($this->getMethodPrice($rateData['totalPrice'], $methodCode));

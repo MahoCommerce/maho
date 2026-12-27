@@ -40,7 +40,7 @@ final class QueryBodyFiltersProvider implements ProviderInterface
         if (
             $request instanceof Request
             && $operation instanceof HttpOperation
-            && strtoupper((string) $operation->getMethod()) === HttpOperation::METHOD_QUERY
+            && strtoupper($operation->getMethod()) === HttpOperation::METHOD_QUERY
             && !$request->attributes->has('_api_filters')
         ) {
             $body = $request->attributes->get('_api_query_parameters');

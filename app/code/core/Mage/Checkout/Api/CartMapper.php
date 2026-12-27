@@ -192,10 +192,10 @@ class CartMapper
         $dto->rowTotal = (float) $item->getRowTotal();
         $dto->rowTotalInclTax = (float) $item->getRowTotalInclTax();
         $dto->rowTotalWithDiscount = max(0.0, (float) $item->getRowTotal() - (float) $item->getDiscountAmount());
-        $dto->discountAmount = $item->getDiscountAmount() ? (float) $item->getDiscountAmount() : null;
-        $dto->discountPercent = $item->getDiscountPercent() ? (float) $item->getDiscountPercent() : null;
-        $dto->taxAmount = $item->getTaxAmount() ? (float) $item->getTaxAmount() : null;
-        $dto->taxPercent = $item->getTaxPercent() ? (float) $item->getTaxPercent() : null;
+        $dto->discountAmount = $item->getDiscountAmount() ?: null;
+        $dto->discountPercent = $item->getDiscountPercent() ?: null;
+        $dto->taxAmount = $item->getTaxAmount() ?: null;
+        $dto->taxPercent = $item->getTaxPercent() ?: null;
         $dto->productId = $item->getProductId() ? (int) $item->getProductId() : null;
         $dto->productType = $item->getProductType();
         $dto->thumbnailUrl = $preloadedThumbnailUrl;
@@ -326,30 +326,22 @@ class CartMapper
 
         return [
             'subtotal' => (float) $quote->getSubtotal(),
-            'subtotalInclTax' => (float) array_reduce($quote->getAllVisibleItems(), fn(float $sum, \Mage_Sales_Model_Quote_Item $item): float => $sum + (float) $item->getRowTotalInclTax(), 0.0),
+            'subtotalInclTax' => array_reduce($quote->getAllVisibleItems(), fn(float $sum, \Mage_Sales_Model_Quote_Item $item): float => $sum + (float) $item->getRowTotalInclTax(), 0.0),
             'subtotalWithDiscount' => (float) $quote->getSubtotalWithDiscount(),
             'discountAmount' => $totalsAddress->getDiscountAmount()
-                ? (float) abs($totalsAddress->getDiscountAmount())
+                ? abs($totalsAddress->getDiscountAmount())
                 : null,
-            'shippingAmount' => $shippingAddress->getShippingAmount()
-                ? (float) $shippingAddress->getShippingAmount()
-                : null,
-            'shippingAmountInclTax' => $shippingAddress->getShippingInclTax()
-                ? (float) $shippingAddress->getShippingInclTax()
-                : null,
+            'shippingAmount' => $shippingAddress->getShippingAmount() ?: null,
+            'shippingAmountInclTax' => $shippingAddress->getShippingInclTax() ?: null,
             'taxAmount' => (float) $totalsAddress->getTaxAmount(),
-            'shippingTaxAmount' => $shippingAddress->getShippingTaxAmount()
-                ? (float) $shippingAddress->getShippingTaxAmount()
-                : null,
+            'shippingTaxAmount' => $shippingAddress->getShippingTaxAmount() ?: null,
             'grandTotal' => (float) $quote->getGrandTotal(),
             'baseGrandTotal' => (float) $quote->getBaseGrandTotal(),
             'baseSubtotal' => (float) $quote->getBaseSubtotal(),
             'baseTaxAmount' => (float) $totalsAddress->getBaseTaxAmount(),
-            'baseShippingAmount' => $shippingAddress->getBaseShippingAmount()
-                ? (float) $shippingAddress->getBaseShippingAmount()
-                : null,
+            'baseShippingAmount' => $shippingAddress->getBaseShippingAmount() ?: null,
             'baseDiscountAmount' => $totalsAddress->getBaseDiscountAmount()
-                ? (float) abs($totalsAddress->getBaseDiscountAmount())
+                ? abs($totalsAddress->getBaseDiscountAmount())
                 : null,
             'giftcardAmount' => null,
         ];

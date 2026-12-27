@@ -531,7 +531,7 @@ class Mage_Customer_Service_Authentication
             if ($customer === null) {
                 throw new Mage_Core_Exception($helper->__('Wrong customer account specified.'));
             }
-            if ($customer->getConfirmation() && !hash_equals((string) $customer->getConfirmation(), $key)) {
+            if ($customer->getConfirmation() && !hash_equals($customer->getConfirmation(), $key)) {
                 throw new Mage_Core_Exception($helper->__('Wrong confirmation key.'));
             }
             return $customer;

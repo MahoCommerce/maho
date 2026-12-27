@@ -109,7 +109,7 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
     {
         $result = $this->_getResource()->getLastRecordDate();
         if (!$result) {
-            $result = $this->_date((int) strtotime('now - 2 months'));
+            $result = $this->_date(strtotime('now - 2 months'));
         }
 
         return $result;

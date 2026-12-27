@@ -455,7 +455,7 @@ class Mage_Catalog_Model_Url
      */
     public function refreshProductRewrite(int $productId, ?int $storeId = null): static
     {
-        $this->refreshProductsRewrites([$productId], $storeId === null ? null : $storeId);
+        $this->refreshProductsRewrites([$productId], $storeId);
         return $this;
     }
 

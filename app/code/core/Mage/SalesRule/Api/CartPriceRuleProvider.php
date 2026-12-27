@@ -192,7 +192,7 @@ final class CartPriceRuleProvider extends \Maho\ApiPlatform\Provider
         $dto->isRss = (bool) $rule->getIsRss();
         $dto->simpleAction = (string) $rule->getSimpleAction();
         $dto->discountAmount = (float) $rule->getDiscountAmount();
-        $dto->discountQty = $rule->getDiscountQty() !== null ? (float) $rule->getDiscountQty() : null;
+        $dto->discountQty = $rule->getDiscountQty();
         $dto->discountStep = (int) $rule->getDiscountStep();
         $dto->applyToShipping = (bool) $rule->getApplyToShipping();
         $dto->simpleFreeShipping = (int) $rule->getSimpleFreeShipping();

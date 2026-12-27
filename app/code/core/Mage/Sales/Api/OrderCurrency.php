@@ -24,7 +24,7 @@ final class OrderCurrency
     ): string {
         $code = $document->getOrderCurrencyCode() ?: $document->getBaseCurrencyCode();
         if ($code) {
-            return (string) $code;
+            return $code;
         }
 
         // getStore() resolves an empty id to the reader's store rather than

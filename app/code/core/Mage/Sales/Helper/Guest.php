@@ -52,7 +52,7 @@ class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
                 );
                 $cookieModel->set($this->_cookieName, base64_encode($order->getProtectCode() . ':' . $order->getIncrementId()), $this->_lifeTime, '/');
             } else {
-                [$protectCode, $incrementId] = array_pad(explode(':', (string) base64_decode($cookie)), 2, '');
+                [$protectCode, $incrementId] = array_pad(explode(':', base64_decode($cookie)), 2, '');
                 $order = $service->findForGuestByProtectCode($incrementId, $protectCode);
                 $cookieModel->renew($this->_cookieName, $this->_lifeTime, '/');
             }
@@ -100,7 +100,7 @@ class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
     #[\Deprecated('No core code calls it. Use Mage_Sales_Service_Order::findForGuestByProtectCode().', since: '27.1')]
     protected function _loadOrderByCookie(?string $cookie = null): ?Mage_Sales_Model_Order
     {
-        [$protectCode, $incrementId] = array_pad(explode(':', (string) base64_decode((string) $cookie)), 2, '');
+        [$protectCode, $incrementId] = array_pad(explode(':', base64_decode((string) $cookie)), 2, '');
         $order = $protectCode !== '' && $incrementId !== ''
             ? Mage::getService('sales/order')->findByIncrementId($incrementId)
             : null;

@@ -50,7 +50,7 @@ final class OperationAccessChecker
     {
         $security = $operation?->getSecurity();
 
-        return $security !== null && trim((string) $security, '" ') === 'true';
+        return $security !== null && trim($security, '" ') === 'true';
     }
 
     public function isAuthenticated(): bool

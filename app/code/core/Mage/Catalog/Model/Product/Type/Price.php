@@ -133,7 +133,7 @@ class Mage_Catalog_Model_Product_Type_Price
 
         $tierPrice  = $product->getTierPrice($qty);
         if (is_numeric($tierPrice)) {
-            $finalPrice = min($finalPrice, (float) $tierPrice);
+            $finalPrice = min($finalPrice, $tierPrice);
         }
         return $finalPrice;
     }

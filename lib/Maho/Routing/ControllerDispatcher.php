@@ -399,7 +399,7 @@ class ControllerDispatcher
         $modules = [];
         foreach ($routersNode->children() as $routerCode => $router) {
             $declaredFrontName = trim((string) ($router->args->frontName ?? ''));
-            $effectiveFrontName = $declaredFrontName !== '' ? $declaredFrontName : (string) $routerCode;
+            $effectiveFrontName = $declaredFrontName !== '' ? $declaredFrontName : $routerCode;
             if (strtolower($effectiveFrontName) !== $cacheKey) {
                 continue;
             }

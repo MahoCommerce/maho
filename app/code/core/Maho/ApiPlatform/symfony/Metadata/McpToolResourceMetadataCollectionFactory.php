@@ -284,7 +284,7 @@ final class McpToolResourceMetadataCollectionFactory implements ResourceMetadata
             $path = preg_replace('#\{[^}]*\}#', '', (string) $operation->getUriTemplate()) ?? '';
             $segments = count(array_filter(explode('/', $path), boolval(...)));
             if ($segments < $depth) {
-                $canonical = (string) $sourceName;
+                $canonical = $sourceName;
                 $depth = $segments;
             }
         }

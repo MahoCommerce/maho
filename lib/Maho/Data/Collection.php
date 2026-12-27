@@ -214,7 +214,7 @@ class Collection implements IteratorAggregate, Countable
     {
         $this->load();
         $this->_totalRecords ??= count($this->getItems());
-        return (int) $this->_totalRecords;
+        return $this->_totalRecords;
     }
 
     /**

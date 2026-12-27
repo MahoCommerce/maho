@@ -210,7 +210,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             Mage::dispatchEvent('catalog_category_tree_move_before', $eventParams);
             Mage::dispatchEvent($this->_eventPrefix . '_move_before', $eventParams);
 
-            $this->getResource()->changeParent($this, $parent, $afterCategoryId === null ? null : $afterCategoryId);
+            $this->getResource()->changeParent($this, $parent, $afterCategoryId);
 
             Mage::dispatchEvent($this->_eventPrefix . '_move_after', $eventParams);
             Mage::dispatchEvent('catalog_category_tree_move_after', $eventParams);

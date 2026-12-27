@@ -868,7 +868,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         }
 
         return hash_equals(
-            (string) $this->getRpToken(),
+            $this->getRpToken(),
             hash('sha256', $token),
         );
     }

@@ -36,13 +36,13 @@ final class Collector
                 continue;
             }
 
-            $sqlDir = Mage::getConfig()->getModuleDir('sql', (string) $modName);
+            $sqlDir = Mage::getConfig()->getModuleDir('sql', $modName);
             $file = Maho::findFile("$sqlDir/schema.php");
             if ($file === false) {
                 continue;
             }
 
-            $files[(string) $modName] = $file;
+            $files[$modName] = $file;
         }
 
         return $files;

@@ -1241,7 +1241,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
                         continue;
                     }
                     if ($this->projectedDiscounts === null && $item::class === Mage_Sales_Model_Quote_Item::class) {
-                        $totalQty = (float) $item->getTotalQty();
+                        $totalQty = $item->getTotalQty();
                         $qty = $this->getRuleQty($totalQty, $rule);
                     } else {
                         $this->projectedDiscounts = [];

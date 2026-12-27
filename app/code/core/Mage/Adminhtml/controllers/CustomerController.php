@@ -760,7 +760,7 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
         }
 
         $mount = Mage::getStorage('customer');
-        $path = \Maho\Io::getPathWithinMount($mount, '', (string) $file);
+        $path = \Maho\Io::getPathWithinMount($mount, '', $file);
         if ($path === null || !$mount->fileExists($path)) {
             $this->norouteAction();
             return;

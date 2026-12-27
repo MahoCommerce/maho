@@ -405,7 +405,7 @@ class Maho_FeedManager_Model_Mapper
      */
     public static function unitTypeOf(?Maho_FeedManager_Model_Platform_AdapterInterface $platform, string $attribute): string
     {
-        return (string) ($platform?->getAllAttributes()[$attribute]['unit'] ?? '');
+        return $platform?->getAllAttributes()[$attribute]['unit'] ?? '';
     }
 
     /**
@@ -416,7 +416,7 @@ class Maho_FeedManager_Model_Mapper
      */
     public static function unitTargetOf(?Maho_FeedManager_Model_Platform_AdapterInterface $platform, string $attribute): string
     {
-        return (string) ($platform?->getAllAttributes()[$attribute]['unit_target'] ?? '');
+        return $platform?->getAllAttributes()[$attribute]['unit_target'] ?? '';
     }
 
     /**
@@ -833,7 +833,7 @@ class Maho_FeedManager_Model_Mapper
                 ? $finalBase
                 : [$crossedOutPrice, $priceModel->getVariantPriceDeltas($attributes, $crossedOutPrice)],
             'special_price' => is_numeric($specialPrice)
-                ? [(float) $specialPrice, $priceModel->getVariantPriceDeltas($attributes, (float) $specialPrice)]
+                ? [$specialPrice, $priceModel->getVariantPriceDeltas($attributes, $specialPrice)]
                 : null,
         ];
     }
@@ -1714,12 +1714,12 @@ class Maho_FeedManager_Model_Mapper
         $format = (string) $this->_feed->getFileFormat();
 
         if ($format === 'csv' && $this->_feed->getCsvColumns()) {
-            $columns = Mage::helper('core')->jsonDecode((string) $this->_feed->getCsvColumns());
+            $columns = Mage::helper('core')->jsonDecode($this->_feed->getCsvColumns());
             if (is_array($columns) && $columns !== []) {
                 $this->setMappingsFromCsvColumns($columns);
             }
         } elseif (in_array($format, ['json', 'jsonl'], true) && $this->_feed->getJsonStructure()) {
-            $structure = Mage::helper('core')->jsonDecode((string) $this->_feed->getJsonStructure());
+            $structure = Mage::helper('core')->jsonDecode($this->_feed->getJsonStructure());
             if (is_array($structure) && $structure !== []) {
                 $this->setMappingsFromJsonStructure($structure);
             }
