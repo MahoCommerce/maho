@@ -23,30 +23,22 @@ class Maho_Paypal_Model_Webhook_Handler_CaptureCompleted extends Maho_Paypal_Mod
             return;
         }
 
-        // Skip if this capture was already registered during order placement
-        $existing = Mage::getModel('sales/order_payment_transaction');
-        $existing->load($captureId, 'txn_id');
-        if ($existing->getId()) {
-            $this->_log("CaptureCompleted: capture {$captureId} already registered for order {$order->getIncrementId()}, skipping");
-            return;
-        }
+        $isNew = $this->_changeOrder($order, function () use ($order, $captureId, $amount): bool {
+            $payment = $order->getPayment();
+            // The order placement can already have this capture
+            if ($payment->lookupTransaction($captureId)) {
+                return false;
+            }
+            $payment->setAdditionalInformation('paypal_capture_id', $captureId);
+            $payment->setTransactionId($captureId);
+            $payment->setIsTransactionClosed(true);
+            $payment->registerCaptureNotification($amount);
+            $order->save();
+            return true;
+        });
 
-        $payment = $order->getPayment();
-
-        $payment->setAdditionalInformation('paypal_capture_id', $captureId);
-        $payment->setTransactionId($captureId);
-        $payment->setIsTransactionClosed(true);
-        $payment->registerCaptureNotification($amount);
-
-        $invoice = $payment->getCreatedInvoice();
-
-        $transactionSave = Mage::getModel('core/resource_transaction')
-            ->addObject($order);
-        if ($invoice) {
-            $transactionSave->addObject($invoice);
-        }
-        $transactionSave->save();
-
-        $this->_log("CaptureCompleted: processed for order {$order->getIncrementId()}");
+        $this->_log($isNew
+            ? "CaptureCompleted: processed for order {$order->getIncrementId()}"
+            : "CaptureCompleted: capture {$captureId} already registered for order {$order->getIncrementId()}, skipping");
     }
 }

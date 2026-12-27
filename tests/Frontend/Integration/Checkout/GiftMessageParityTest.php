@@ -95,6 +95,9 @@ beforeEach(function () {
 afterEach(function () {
     foreach ($this->carts as $cart) {
         Mage::getService('checkout/cart')->removeGiftMessage($cart, null);
+        foreach ($cart->getAllVisibleItems() as $item) {
+            Mage::getService('checkout/cart')->removeGiftMessage($cart, (int) $item->getId());
+        }
         $cart->delete();
     }
 });
@@ -189,4 +192,16 @@ describe('the admin order page', function () {
         expect((int) $adminCart->getGiftMessageId())->toBe(0)
             ->and(giftMessageStored($adminCart))->toBeNull();
     });
+});
+
+it('shows the gift options form for an item with and without a gift message', function () {
+    Mage::app()->getStore()->setConfig(Mage_GiftMessage_Helper_Message::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ITEMS, '1');
+    [$cart] = $this->carts;
+    $itemId = (int) $cart->getAllVisibleItems()[0]->getId();
+    $form = fn(): string => Mage::helper('giftmessage/message')->getInline('onepage_checkout', $cart);
+
+    expect($form())->toContain("giftmessage[item_{$itemId}][message]");
+
+    Mage::getService('checkout/cart')->setGiftMessage($cart, $itemId, 'Ann', 'Bob', 'Happy birthday');
+    expect($form())->toContain('Happy birthday');
 });

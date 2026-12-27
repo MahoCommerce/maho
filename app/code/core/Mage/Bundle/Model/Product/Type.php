@@ -475,7 +475,8 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             $storeId = $this->getProduct($product)->getStoreId();
             $selectionsCollection = Mage::getResourceModel('bundle/selection_collection')
                 ->addAttributeToSelect(Mage::getSingleton('catalog/config')->getProductAttributes())
-                ->addAttributeToSelect('tax_class_id') //used for calculation item taxes in Bundle with Dynamic Price
+                // When the request names no choice, the cart uses these products and needs their tax class and weight
+                ->addAttributeToSelect(['tax_class_id', 'weight'])
                 ->setFlag('require_stock_items', true)
                 ->setFlag('product_children', true)
                 ->setPositionOrder()

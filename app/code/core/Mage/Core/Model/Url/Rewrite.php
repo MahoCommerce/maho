@@ -105,6 +105,19 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
         );
     }
 
+    /**
+     * Load the rewrite for $idPath in the store view of this model. $idPath comes from getIdPathForOtherStores().
+     * When a product has no rewrite with the category, load its rewrite without the category.
+     */
+    public function loadByIdPathWithFallback(?string $idPath): static
+    {
+        $this->loadByIdPath($idPath);
+        if (!$this->getId() && preg_match('#^(product/\d+)/\d+$#', (string) $idPath, $matches)) {
+            $this->loadByIdPath($matches[1]);
+        }
+        return $this;
+    }
+
     public function hasOption(string $key): bool
     {
         $optArr = explode(',', (string) $this->getOptions());
