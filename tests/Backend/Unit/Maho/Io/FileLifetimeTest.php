@@ -7,8 +7,8 @@
 
 declare(strict_types=1);
 
-describe('\Maho\Io\File lifetime', function () {
-    it('frees an instance that nothing references', function () {
+describe('\Maho\Io\File lifetime', function (): void {
+    it('frees an instance that nothing references', function (): void {
         $io = new \Maho\Io\File();
         $reference = WeakReference::create($io);
         unset($io);
@@ -16,7 +16,7 @@ describe('\Maho\Io\File lifetime', function () {
         expect($reference->get())->toBeNull();
     });
 
-    it('closes the stream when the instance is freed', function () {
+    it('closes the stream when the instance is freed', function (): void {
         $dir = sys_get_temp_dir() . '/maho_io_lifetime_' . uniqid();
         mkdir($dir, 0755, true);
         $io = new \Maho\Io\File();

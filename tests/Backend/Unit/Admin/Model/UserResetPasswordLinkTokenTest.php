@@ -25,7 +25,7 @@ function adminResetTokenEmailUser(Mage_Admin_Model_User $user): Mage_Admin_Model
     return new ReflectionMethod($user, '_getResetPasswordLinkEmailUser')->invoke($user);
 }
 
-it('keeps the hash of a new reset token and accepts only the token', function () {
+it('keeps the hash of a new reset token and accepts only the token', function (): void {
     $user = Mage::getModel('admin/user');
     $user->changeResetPasswordLinkToken(ADMIN_RESET_TOKEN);
 
@@ -35,7 +35,7 @@ it('keeps the hash of a new reset token and accepts only the token', function ()
         ->and($user->validateResetPasswordLinkToken((string) $user->getRpToken()))->toBeFalse();
 });
 
-it('validates a reset token', function (?string $stored, ?int $ageHours, string $presented, bool $expected) {
+it('validates a reset token', function (?string $stored, ?int $ageHours, string $presented, bool $expected): void {
     $user = Mage::getModel('admin/user');
     $user->setRpToken($stored);
     $user->setRpTokenCreatedAt(adminResetTokenCreatedAt($ageHours));
@@ -53,7 +53,7 @@ it('validates a reset token', function (?string $stored, ?int $ageHours, string 
     'empty token' => [hash('sha256', ''), 0, '', false],
 ]);
 
-it('gives the email a copy of the user with the issued token', function () {
+it('gives the email a copy of the user with the issued token', function (): void {
     $user = Mage::getModel('admin/user');
     $user->setData(['user_id' => 3, 'email' => 'admin@example.com']);
     $user->changeResetPasswordLinkToken(ADMIN_RESET_TOKEN);

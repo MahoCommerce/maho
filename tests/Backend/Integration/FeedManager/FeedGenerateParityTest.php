@@ -81,7 +81,7 @@ function feedGenerateViaAdmin(int $feedId): array
     return $messages;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->feed = Mage::getModel('feedmanager/feed')->setName('Parity feed ' . uniqid())
         ->setPlatform('custom')->setStoreId(1)->setFileFormat('csv')
         ->setFilename('parity-feed-' . uniqid())->setIsEnabled(1)->setSchedule('hourly')->save();
@@ -92,12 +92,12 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->runningLog->delete();
     $this->feed->delete();
 });
 
-it('refuses a feed that another generation holds on the admin, the CLI and the cron', function () {
+it('refuses a feed that another generation holds on the admin, the CLI and the cron', function (): void {
     $spy = feedGenerateSpy((int) $this->feed->getId());
     $message = "Feed '{$this->feed->getName()}' is already being generated";
 

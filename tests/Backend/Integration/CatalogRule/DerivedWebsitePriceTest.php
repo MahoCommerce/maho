@@ -125,7 +125,7 @@ function ruleDerivedPrices(int $productId, int $websiteId): array
     ));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     ruleDerivedWebsite();
     ruleDerivedConfigure(1);
     Mage::getModel('directory/currency')->saveRates([
@@ -135,7 +135,7 @@ beforeEach(function () {
     ruleDerivedSeedRule((int) $this->product->getId(), (int) ruleDerivedWebsite()->getId());
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $write = ruleDerivedWrite();
     $ruleIds = $write->fetchCol(
         $write->select()->from(ruleDerivedTable('catalogrule/rule'), 'rule_id')->where('name = ?', RULE_DERIVED_RULE_NAME),
@@ -153,7 +153,7 @@ afterEach(function () {
     deletePriceWebsite(RULE_DERIVED_CODE);
 });
 
-it('discounts the derived website price rather than the default-scope value', function () {
+it('discounts the derived website price rather than the default-scope value', function (): void {
     ruleDerivedReindex();
 
     $prices = ruleDerivedPrices((int) $this->product->getId(), (int) ruleDerivedWebsite()->getId());
@@ -163,7 +163,7 @@ it('discounts the derived website price rather than the default-scope value', fu
     }
 });
 
-it('discounts an explicit website price as it is', function () {
+it('discounts an explicit website price as it is', function (): void {
     ruleDerivedWriteStorePrice((int) $this->product->getId(), 80.0);
 
     ruleDerivedReindex();
@@ -175,7 +175,7 @@ it('discounts an explicit website price as it is', function () {
     }
 });
 
-it('writes no rule price for a website that has no rate', function () {
+it('writes no rule price for a website that has no rate', function (): void {
     dropCurrencyRates(RULE_DERIVED_CURRENCY);
 
     ruleDerivedReindex();

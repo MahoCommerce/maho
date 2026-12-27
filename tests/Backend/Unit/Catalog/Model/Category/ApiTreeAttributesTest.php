@@ -13,7 +13,7 @@ uses(Tests\MahoBackendTestCase::class);
  * catalog_category.create and update copied every category attribute from the input, also path, level and
  * children_count. A caller could move a category without the permission of catalog_category.move.
  */
-describe('the tree attributes in the legacy category API', function () {
+describe('the tree attributes in the legacy category API', function (): void {
     $stored = ['path' => '1/2/5', 'level' => 2, 'children_count' => 0, 'parent_id' => 2];
     $input = ['name' => 'Renamed', 'position' => 3, 'path' => '1/2/99/5', 'level' => 9, 'children_count' => 40, 'parent_id' => 99];
 

@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class)->group('frontend', 'paypal');
 
-it('resolves each webhook handler of the processor map to a handler', function () {
+it('resolves each webhook handler of the processor map to a handler', function (): void {
     $handlers = (new ReflectionClass(Maho_Paypal_Model_Webhook_Processor::class))->getConstant('HANDLER_MAP');
 
     expect($handlers)->not->toBeEmpty();

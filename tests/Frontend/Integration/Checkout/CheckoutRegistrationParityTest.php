@@ -103,7 +103,7 @@ function checkoutRegistrationOrder(Mage_Sales_Model_Quote $quote): Mage_Sales_Mo
     return Mage::getModel('sales/order')->load($quote->getId(), 'quote_id');
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -140,7 +140,7 @@ beforeEach(function () {
     $this->carts = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::unregister('_service/customer/customer');
     Mage::unregister('_helper/checkout');
     Mage::getSingleton('adminhtml/session_quote')->clear();
@@ -160,7 +160,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('saves the new customer with the order, sends the confirmation email to the shopper, and creates a confirmed account for the admin', function () {
+it('saves the new customer with the order, sends the confirmation email to the shopper, and creates a confirmed account for the admin', function (): void {
     // The admin gives the new customer no password, so the welcome email has the link to set one
     [$webEmail, $adminEmail] = $this->emails;
     $this->carts = [$webCart = checkoutRegistrationCart($webEmail), $adminCart = checkoutRegistrationCart($adminEmail)];
@@ -181,7 +181,7 @@ it('saves the new customer with the order, sends the confirmation email to the s
         ->and($this->spy->emails)->toBe([['confirmation', $webEmail], ['password_link', $adminEmail]]);
 });
 
-it('refuses a new customer that the customer service refuses, before the order, in the checkout and the admin order create', function () {
+it('refuses a new customer that the customer service refuses, before the order, in the checkout and the admin order create', function (): void {
     $this->carts = [$webCart = checkoutRegistrationCart('web@example.com'), $adminCart = checkoutRegistrationCart('admin@example.com')];
 
     $web = checkoutRegistrationViaWeb($webCart, 'not-an-email');
@@ -199,7 +199,7 @@ it('refuses a new customer that the customer service refuses, before the order, 
         ->and($this->spy->emails)->toBe([]);
 });
 
-it('leaves no account and sends no email when the order fails, in the checkout and the admin order create', function () {
+it('leaves no account and sends no email when the order fails, in the checkout and the admin order create', function (): void {
     [$webEmail, $adminEmail] = $this->emails;
     $this->carts = [
         $webCart = checkoutRegistrationCart($webEmail, shippingMethod: false),

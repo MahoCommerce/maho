@@ -36,7 +36,7 @@ uses(Tests\MahoBackendTestCase::class);
  * through a freshly opened strict-mode adapter (see salesGroupByStrictAdapter),
  * so the strict check does not depend on when the shared connection was opened.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::setIsDeveloperMode(true);
 
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
@@ -297,7 +297,7 @@ function salesGroupByCleanBestsellerDailyRows(int $productId, array $periods): v
 // Requirement 1: Api2 Order — tax/payment/gift message info without GROUP BY
 // ---------------------------------------------------------------------------
 
-it('builds the Api2 order select with payment, gift message, and tax info without GROUP BY and with deterministic tax data', function () {
+it('builds the Api2 order select with payment, gift message, and tax info without GROUP BY and with deterministic tax data', function (): void {
     $fixture = salesGroupByCreateApi2OrderFixture();
 
     try {
@@ -330,7 +330,7 @@ it('builds the Api2 order select with payment, gift message, and tax info withou
     }
 });
 
-it('loads and counts the Api2 order collection through the regular collection path', function () {
+it('loads and counts the Api2 order collection through the regular collection path', function (): void {
     $fixture = salesGroupByCreateApi2OrderFixture();
 
     try {
@@ -356,7 +356,7 @@ it('loads and counts the Api2 order collection through the regular collection pa
 // Requirement 2: Bestsellers aggregation (aggregate + _aggregateDefault)
 // ---------------------------------------------------------------------------
 
-it('aggregates the bestsellers report without strict GROUP BY errors and preserves the product type', function () {
+it('aggregates the bestsellers report without strict GROUP BY errors and preserves the product type', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     $product = salesGroupByFirstProduct();
@@ -441,7 +441,7 @@ it('aggregates the bestsellers report without strict GROUP BY errors and preserv
 // Requirement 3: Bestsellers collection boundary selects (month/year periods)
 // ---------------------------------------------------------------------------
 
-it('loads the monthly bestsellers collection with a mid-month boundary range without strict GROUP BY errors', function () {
+it('loads the monthly bestsellers collection with a mid-month boundary range without strict GROUP BY errors', function (): void {
     $product = salesGroupByFirstProduct();
     $periods = ['2026-03-10' => 2, '2026-03-15' => 3];
     salesGroupByInsertBestsellerDailyRows($product['id'], $periods);
@@ -483,7 +483,7 @@ it('loads the monthly bestsellers collection with a mid-month boundary range wit
     }
 });
 
-it('loads the yearly bestsellers collection with a mid-year boundary range without strict GROUP BY errors', function () {
+it('loads the yearly bestsellers collection with a mid-year boundary range without strict GROUP BY errors', function (): void {
     $product = salesGroupByFirstProduct();
     $periods = ['2026-03-10' => 2, '2026-03-15' => 3];
     salesGroupByInsertBestsellerDailyRows($product['id'], $periods);
@@ -522,7 +522,7 @@ it('loads the yearly bestsellers collection with a mid-year boundary range witho
     }
 });
 
-it('keeps the bestsellers totals mode working with a boundary range (totals column set is untouched by the fix)', function () {
+it('keeps the bestsellers totals mode working with a boundary range (totals column set is untouched by the fix)', function (): void {
     $product = salesGroupByFirstProduct();
     $periods = ['2026-03-10' => 2, '2026-03-15' => 3];
     salesGroupByInsertBestsellerDailyRows($product['id'], $periods);

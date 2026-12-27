@@ -53,17 +53,17 @@ function tierIndexIndexedTierPrice(int $productId): ?float
     return $value === false || $value === null ? null : (float) $value;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->products = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->products as $product) {
         $product->delete();
     }
 });
 
-it('keeps the tier prices of other products when it rebuilds the tier prices of one product', function () {
+it('keeps the tier prices of other products when it rebuilds the tier prices of one product', function (): void {
     $this->products[] = $first = tierIndexProduct('tier-index-first', 8.0);
     $this->products[] = $second = tierIndexProduct('tier-index-second', 7.0);
 
@@ -75,7 +75,7 @@ it('keeps the tier prices of other products when it rebuilds the tier prices of 
         ->and(tierIndexRowCount((int) $second->getId()))->toBeGreaterThan(0);
 });
 
-it('indexes the tier price of each product that reindexProductIds reindexes', function () {
+it('indexes the tier price of each product that reindexProductIds reindexes', function (): void {
     $this->products[] = $product = tierIndexProduct('tier-index-mass', 8.0);
 
     // A save of another product leaves only that product in the tier price index

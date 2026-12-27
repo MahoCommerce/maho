@@ -11,8 +11,8 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Request path candidates for URL rewrite lookups', function () {
-    it('tries the original trailing slash state first, then the alternate one', function () {
+describe('Request path candidates for URL rewrite lookups', function (): void {
+    it('tries the original trailing slash state first, then the alternate one', function (): void {
         $helper = Mage::helper('core/url');
 
         expect($helper->getRequestPathCandidates('/my-product.html'))->toBe([
@@ -25,7 +25,7 @@ describe('Request path candidates for URL rewrite lookups', function () {
         ]);
     });
 
-    it('puts the query string variants before the plain ones', function () {
+    it('puts the query string variants before the plain ones', function (): void {
         $helper = Mage::helper('core/url');
 
         expect($helper->getRequestPathCandidates('/page', 'a=1'))->toBe([
@@ -36,7 +36,7 @@ describe('Request path candidates for URL rewrite lookups', function () {
         ]);
     });
 
-    it('strips internal ___ parameters from the query string', function () {
+    it('strips internal ___ parameters from the query string', function (): void {
         $request = new Mage_Core_Controller_Request_Http(
             SymfonyRequest::create('http://localhost/page?___store=default&a=1'),
         );
@@ -49,7 +49,7 @@ describe('Request path candidates for URL rewrite lookups', function () {
         }
     });
 
-    it('returns false when the request has no query string', function () {
+    it('returns false when the request has no query string', function (): void {
         $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('http://localhost/page'));
         unset($_SERVER['QUERY_STRING']);
 

@@ -52,7 +52,7 @@ function invalidPackageTags(string $code): array
     return $invalid;
 }
 
-it('gives one name and no other text to each @package tag', function () {
+it('gives one name and no other text to each @package tag', function (): void {
     $base = Mage::getBaseDir();
     $offenders = [];
 
@@ -70,7 +70,7 @@ it('gives one name and no other text to each @package tag', function () {
     expect($offenders)->toBe([], "Put the @package tag last in the docblock, or put the text after it above the tag:\n" . implode("\n", $offenders));
 });
 
-it('finds text after a @package tag, also after a blank line, and not a tag after it', function () {
+it('finds text after a @package tag, also after a blank line, and not a tag after it', function (): void {
     $code = <<<'PHP'
         <?php
         /**

@@ -41,7 +41,7 @@ function applierTable(string $name): TableEditor
 
 // --- autoIncrementRestores ----------------------------------------------
 
-it('re-asserts AUTO_INCREMENT after a primary-key rebuild on MySQL', function () {
+it('re-asserts AUTO_INCREMENT after a primary-key rebuild on MySQL', function (): void {
     $live = applierTable('t')
         ->addColumn(
             Column::editor()
@@ -88,7 +88,7 @@ it('re-asserts AUTO_INCREMENT after a primary-key rebuild on MySQL', function ()
     expect($result[0])->toContain('id');
 });
 
-it('emits no restore when the primary key is unchanged', function () {
+it('emits no restore when the primary key is unchanged', function (): void {
     $pk = fn(): PrimaryKeyConstraint => PrimaryKeyConstraint::editor()->setUnquotedColumnNames('id')->create();
 
     $live = applierTable('t')
@@ -120,7 +120,7 @@ it('emits no restore when the primary key is unchanged', function () {
     expect($result)->toBe([]);
 });
 
-it('emits no restore for a table without an autoincrement column', function () {
+it('emits no restore for a table without an autoincrement column', function (): void {
     $live = applierTable('t')
         ->addColumn(
             Column::editor()
@@ -160,7 +160,7 @@ it('emits no restore for a table without an autoincrement column', function () {
     expect($result)->toBe([]);
 });
 
-it('never emits an AUTO_INCREMENT restore on a non-MySQL platform', function () {
+it('never emits an AUTO_INCREMENT restore on a non-MySQL platform', function (): void {
     $live = applierTable('t')
         ->addColumn(
             Column::editor()
@@ -206,7 +206,7 @@ it('never emits an AUTO_INCREMENT restore on a non-MySQL platform', function () 
 
 // --- sqliteRebuildTable -------------------------------------------------
 
-it('rebuilds a SQLite table preserving the shared columns data', function () {
+it('rebuilds a SQLite table preserving the shared columns data', function (): void {
     $live = applierTable('t')
         ->addColumn(
             Column::editor()
@@ -270,7 +270,7 @@ it('rebuilds a SQLite table preserving the shared columns data', function () {
     }
 });
 
-it('refuses to add a NOT NULL column with no default during a SQLite rebuild', function () {
+it('refuses to add a NOT NULL column with no default during a SQLite rebuild', function (): void {
     $live = applierTable('t')
         ->addColumn(
             Column::editor()
@@ -303,7 +303,7 @@ it('refuses to add a NOT NULL column with no default during a SQLite rebuild', f
         ->toThrow(UnsupportedMigrationException::class);
 });
 
-it('allows a new NOT NULL column with a default during a SQLite rebuild', function () {
+it('allows a new NOT NULL column with a default during a SQLite rebuild', function (): void {
     $live = applierTable('t')
         ->addColumn(
             Column::editor()
@@ -339,7 +339,7 @@ it('allows a new NOT NULL column with a default during a SQLite rebuild', functi
     expect(implode("\n", $result))->toContain('CREATE TABLE t ');
 });
 
-it('refuses a SQLite rebuild when no columns are shared', function () {
+it('refuses a SQLite rebuild when no columns are shared', function (): void {
     $live = applierTable('t')
         ->addColumn(
             Column::editor()
@@ -368,7 +368,7 @@ it('refuses a SQLite rebuild when no columns are shared', function () {
 
 // --- engine conversions -------------------------------------------------
 
-it('emits one quoted ALTER ... ENGINE=InnoDB per legacy table', function () {
+it('emits one quoted ALTER ... ENGINE=InnoDB per legacy table', function (): void {
     $result = invokeApplierMethod('engineConversionStatements', [new MySQLPlatform(), ['oauth_nonce', 'log_url']]);
 
     expect($result)->toBe([
@@ -377,11 +377,11 @@ it('emits one quoted ALTER ... ENGINE=InnoDB per legacy table', function () {
     ]);
 });
 
-it('emits no engine conversions on an empty table list', function () {
+it('emits no engine conversions on an empty table list', function (): void {
     expect(invokeApplierMethod('engineConversionStatements', [new MySQLPlatform(), []]))->toBe([]);
 });
 
-it('skips the engine pass entirely on PostgreSQL and SQLite', function (string $platformClass) {
+it('skips the engine pass entirely on PostgreSQL and SQLite', function (string $platformClass): void {
     // A real connection, so a missed guard would surface as a query error
     // against a database that has no information_schema.TABLES at all.
     $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
@@ -394,7 +394,7 @@ it('skips the engine pass entirely on PostgreSQL and SQLite', function (string $
 
 // --- charset conversions ------------------------------------------------
 
-it('converts an undeclared utf8mb3 table with CONVERT TO', function () {
+it('converts an undeclared utf8mb3 table with CONVERT TO', function (): void {
     $result = invokeApplierMethod('charsetConversionStatements', [
         new MySQLPlatform(),
         new TypeRegistry(),
@@ -408,7 +408,7 @@ it('converts an undeclared utf8mb3 table with CONVERT TO', function () {
     ]]);
 });
 
-it('converts each utf8mb3 column of a declared table and keeps its type', function () {
+it('converts each utf8mb3 column of a declared table and keeps its type', function (): void {
     // CONVERT TO would widen TEXT to MEDIUMTEXT, and the declared TEXT would then
     // make the diff plan a change back on every run.
     $live = applierTable('cms_block')
@@ -465,7 +465,7 @@ it('converts each utf8mb3 column of a declared table and keeps its type', functi
     ], []]);
 });
 
-it('skips the charset pass entirely on PostgreSQL and SQLite', function (string $platformClass) {
+it('skips the charset pass entirely on PostgreSQL and SQLite', function (string $platformClass): void {
     $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
 
     expect(invokeApplierMethod('charsetConversions', [$connection, new $platformClass(), '', []]))->toBe([[], []]);

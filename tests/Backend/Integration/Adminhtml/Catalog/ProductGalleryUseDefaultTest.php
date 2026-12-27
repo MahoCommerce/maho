@@ -15,7 +15,7 @@ uses(Tests\MahoBackendTestCase::class);
  * there: the gallery JSON holds them.
  */
 
-it('posts only store view attributes in use_default from the gallery of a store view', function () {
+it('posts only store view attributes in use_default from the gallery of a store view', function (): void {
     Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
     $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     $productId = (int) Mage::getResourceModel('catalog/product_collection')->getFirstItem()->getId();

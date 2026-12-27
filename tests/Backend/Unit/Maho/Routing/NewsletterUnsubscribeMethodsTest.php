@@ -26,15 +26,15 @@ function unsubscribeRouteMatches(string $httpMethod): array
     return $matcher->match('/newsletter/subscriber/unsubscribe');
 }
 
-describe('Newsletter unsubscribe route accepts both GET and POST', function () {
-    it('matches under GET (the link a human clicks)', function () {
+describe('Newsletter unsubscribe route accepts both GET and POST', function (): void {
+    it('matches under GET (the link a human clicks)', function (): void {
         $params = unsubscribeRouteMatches('GET');
 
         expect($params)->toBeArray();
         expect($params['_route'] ?? null)->toBe('newsletter.subscriber.unsubscribe');
     });
 
-    it('matches under POST (RFC 8058 one-click)', function () {
+    it('matches under POST (RFC 8058 one-click)', function (): void {
         $params = unsubscribeRouteMatches('POST');
 
         expect($params)->toBeArray();

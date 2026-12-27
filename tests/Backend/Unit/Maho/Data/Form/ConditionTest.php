@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 use Maho\Data\Form\Condition;
 
-describe('\Maho\Data\Form\Condition::evaluate()', function () {
-    it('is true for an empty condition', function () {
+describe('\Maho\Data\Form\Condition::evaluate()', function (): void {
+    it('is true for an empty condition', function (): void {
         expect(Condition::evaluate([], []))->toBeTrue();
     });
 
-    it('is true when the field holds one of the wanted values', function () {
+    it('is true when the field holds one of the wanted values', function (): void {
         $condition = ['country_id' => ['IT', 'SM']];
 
         expect(Condition::evaluate($condition, ['country_id' => 'SM']))->toBeTrue()
@@ -22,17 +22,17 @@ describe('\Maho\Data\Form\Condition::evaluate()', function () {
             ->and(Condition::evaluate($condition, []))->toBeFalse();
     });
 
-    it('compares the values as strings', function () {
+    it('compares the values as strings', function (): void {
         expect(Condition::evaluate(['is_brand' => '1'], ['is_brand' => 1]))->toBeTrue()
             ->and(Condition::evaluate(['is_brand' => ['1']], ['is_brand' => true]))->toBeTrue();
     });
 
-    it('takes false as no value, as the EAV forms do for a field that the request does not send', function () {
+    it('takes false as no value, as the EAV forms do for a field that the request does not send', function (): void {
         expect(Condition::evaluate(['is_brand' => ['0']], ['is_brand' => false]))->toBeFalse()
             ->and(Condition::evaluate(['is_brand' => ['0']], ['is_brand' => '0']))->toBeTrue();
     });
 
-    it('reads a multiselect value as a list or as a comma string', function () {
+    it('reads a multiselect value as a list or as a comma string', function (): void {
         $condition = ['topics' => ['7']];
 
         expect(Condition::evaluate($condition, ['topics' => ['3', '7']]))->toBeTrue()
@@ -40,7 +40,7 @@ describe('\Maho\Data\Form\Condition::evaluate()', function () {
             ->and(Condition::evaluate($condition, ['topics' => '3,8']))->toBeFalse();
     });
 
-    it('matches any value that is not empty with ANY_VALUE', function () {
+    it('matches any value that is not empty with ANY_VALUE', function (): void {
         $condition = ['company' => [Condition::ANY_VALUE]];
 
         expect(Condition::evaluate($condition, ['company' => 'Maho Srl']))->toBeTrue()
@@ -52,21 +52,21 @@ describe('\Maho\Data\Form\Condition::evaluate()', function () {
             ->and(Condition::evaluate(['topics' => [Condition::ANY_VALUE]], ['topics' => ['', '7']]))->toBeTrue();
     });
 
-    it('shows a field when another field is empty, with ANY_VALUE in a NOT group', function () {
+    it('shows a field when another field is empty, with ANY_VALUE in a NOT group', function (): void {
         $condition = [['operator' => 'NOT', 'condition' => ['sdi_code' => [Condition::ANY_VALUE]]]];
 
         expect(Condition::evaluate($condition, ['sdi_code' => '']))->toBeTrue()
             ->and(Condition::evaluate($condition, ['sdi_code' => 'ABC1234']))->toBeFalse();
     });
 
-    it('joins the entries of one level with AND', function () {
+    it('joins the entries of one level with AND', function (): void {
         $condition = ['customer_type' => ['company'], 'country_id' => ['IT']];
 
         expect(Condition::evaluate($condition, ['customer_type' => 'company', 'country_id' => 'IT']))->toBeTrue()
             ->and(Condition::evaluate($condition, ['customer_type' => 'company', 'country_id' => 'US']))->toBeFalse();
     });
 
-    it('applies the operator of each group', function (string $operator, array $values, bool $expected) {
+    it('applies the operator of each group', function (string $operator, array $values, bool $expected): void {
         $condition = [['operator' => $operator, 'condition' => ['a' => ['1'], 'b' => ['1']]]];
 
         expect(Condition::evaluate($condition, $values))->toBe($expected);
@@ -81,7 +81,7 @@ describe('\Maho\Data\Form\Condition::evaluate()', function () {
         'XOR, both' => ['XOR', ['a' => '1', 'b' => '1'], false],
     ]);
 
-    it('evaluates a group inside a group', function () {
+    it('evaluates a group inside a group', function (): void {
         // a = 1 OR (b = 1 AND c = 1)
         $condition = [['operator' => 'OR', 'condition' => [
             'a' => ['1'],
@@ -94,8 +94,8 @@ describe('\Maho\Data\Form\Condition::evaluate()', function () {
     });
 });
 
-describe('\Maho\Data\Form\Condition::fields() and wantedValues()', function () {
-    it('returns the fields and the values of every level', function () {
+describe('\Maho\Data\Form\Condition::fields() and wantedValues()', function (): void {
+    it('returns the fields and the values of every level', function (): void {
         $condition = [['operator' => 'OR', 'condition' => [
             'a' => ['1'],
             ['operator' => 'AND', 'condition' => ['b' => '2', 'a' => ['3']]],
@@ -106,12 +106,12 @@ describe('\Maho\Data\Form\Condition::fields() and wantedValues()', function () {
     });
 });
 
-describe('\Maho\Data\Form\Condition::structureErrors()', function () {
-    it('accepts a valid condition', function () {
+describe('\Maho\Data\Form\Condition::structureErrors()', function (): void {
+    it('accepts a valid condition', function (): void {
         expect(Condition::structureErrors([['operator' => 'XOR', 'condition' => ['a' => ['1'], 'b' => '2']]]))->toBe([]);
     });
 
-    it('reports an unknown operator, an empty group, an entry that is not a group and a field with no values', function () {
+    it('reports an unknown operator, an empty group, an entry that is not a group and a field with no values', function (): void {
         expect(Condition::structureErrors([['operator' => 'NAND', 'condition' => ['a' => ['1']]]]))->toHaveCount(1)
             ->and(Condition::structureErrors([['operator' => 'AND', 'condition' => []]]))->toHaveCount(1)
             ->and(Condition::structureErrors(['x']))->toHaveCount(1)

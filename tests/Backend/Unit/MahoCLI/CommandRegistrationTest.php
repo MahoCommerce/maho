@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
 
 // In a Composer project CommandDiscoverer skips vendor/mahocommerce/maho, so a core
 // command the maho script does not register is missing from ./maho
-it('registers every core command in the maho script', function () {
+it('registers every core command in the maho script', function (): void {
     preg_match_all('/new \\\\MahoCLI\\\\Commands\\\\(\w+)\(\)/', file_get_contents(Mage::getBaseDir() . '/maho'), $matches);
     $registered = $matches[1];
 

@@ -8,7 +8,7 @@
 
 declare(strict_types=1);
 
-it('recognizes the SET NAMES utf8 that older installers wrote to local.xml', function (string $statement) {
+it('recognizes the SET NAMES utf8 that older installers wrote to local.xml', function (string $statement): void {
     expect(Mage_Core_Model_Resource::isLegacyCharsetStatement($statement))->toBeTrue();
 })->with([
     'plain' => ['SET NAMES utf8'],
@@ -16,7 +16,7 @@ it('recognizes the SET NAMES utf8 that older installers wrote to local.xml', fun
     'quoted, with semicolon' => [" set names 'utf8';\n"],
 ]);
 
-it('keeps any other init statement', function (string $statement) {
+it('keeps any other init statement', function (string $statement): void {
     expect(Mage_Core_Model_Resource::isLegacyCharsetStatement($statement))->toBeFalse();
 })->with([
     'utf8mb4' => ['SET NAMES utf8mb4'],

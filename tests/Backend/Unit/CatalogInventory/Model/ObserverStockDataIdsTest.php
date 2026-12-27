@@ -13,7 +13,7 @@ uses(Tests\MahoBackendTestCase::class);
  * A product save copies the stock_data of the product into its stock item: the legacy API, the REST API and the
  * admin all end there. An item_id in stock_data made the save update the stock row of another product.
  */
-describe('stock_data keys that identify the stock item row', function () {
+describe('stock_data keys that identify the stock item row', function (): void {
     beforeEach(function (): void {
         $this->item = new class extends Mage_CatalogInventory_Model_Stock_Item {
             /** @var list<array<string, mixed>> */

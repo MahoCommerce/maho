@@ -61,25 +61,25 @@ function rateLookupClear(): void
     Mage_Directory_Model_Resource_Currency::clearRateCache();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     rateLookupClear();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     rateLookupClear();
 });
 
-it('answers a rate against itself with a float, not an int', function () {
+it('answers a rate against itself with a float, not an int', function (): void {
     expect(rateLookupResource()->getRate('XTD', 'XTD'))->toBe(1.0);
 });
 
-it('reads a code the same way whatever its case', function () {
+it('reads a code the same way whatever its case', function (): void {
     rateLookupSave(['XTD' => ['XTE' => 1.25]]);
 
     expect(rateLookupResource()->getRate('xtd', 'xte'))->toBe(1.25);
 });
 
-it('keeps one cache entry for a pair however the codes are cased', function () {
+it('keeps one cache entry for a pair however the codes are cased', function (): void {
     rateLookupSave(['XTD' => ['XTE' => 1.25]]);
 
     rateLookupResource()->getRate('xtd', 'xte');
@@ -88,24 +88,24 @@ it('keeps one cache entry for a pair however the codes are cased', function () {
     expect(rateLookupCache()['XTD'] ?? [])->toBe(['XTE' => 1.25]);
 });
 
-it('returns a stored rate as a float', function () {
+it('returns a stored rate as a float', function (): void {
     rateLookupSave(['XTD' => ['XTE' => 1.25]]);
 
     expect(rateLookupResource()->getRate('XTD', 'XTE'))->toBe(1.25);
 });
 
-it('returns null when the pair has no rate at all', function () {
+it('returns null when the pair has no rate at all', function (): void {
     expect(rateLookupResource()->getRate('XTD', 'XTZ'))->toBeNull();
 });
 
 // The DECIMAL arrives as the string "0.000000000000", which is truthy.
-it('reads a stored zero as no rate rather than as a usable one', function () {
+it('reads a stored zero as no rate rather than as a usable one', function (): void {
     rateLookupInsertRaw('XTD', 'XTE', '0.000000000000');
 
     expect(rateLookupResource()->getRate('XTD', 'XTE'))->toBeNull();
 });
 
-it('serves the saved rate instead of the one it cached before the save', function () {
+it('serves the saved rate instead of the one it cached before the save', function (): void {
     rateLookupSave(['XTD' => ['XTE' => 1.25]]);
     expect(rateLookupResource()->getRate('XTD', 'XTE'))->toBe(1.25);
 
@@ -114,21 +114,21 @@ it('serves the saved rate instead of the one it cached before the save', functio
     expect(rateLookupResource()->getRate('XTD', 'XTE'))->toBe(2.5);
 });
 
-it('inverts a reverse rate into a float', function () {
+it('inverts a reverse rate into a float', function (): void {
     rateLookupSave(['XTE' => ['XTD' => 1.25]]);
 
     expect(rateLookupResource()->getAnyRate('XTD', 'XTE'))->toBe(0.8);
 });
 
 // The two questions are not the same question, so one may not answer for the other.
-it('does not serve an inverted rate as a direct one', function () {
+it('does not serve an inverted rate as a direct one', function (): void {
     rateLookupSave(['XTE' => ['XTD' => 1.25]]);
 
     expect(rateLookupResource()->getAnyRate('XTD', 'XTE'))->toBe(0.8);
     expect(rateLookupResource()->getRate('XTD', 'XTE'))->toBeNull();
 });
 
-it('still falls back to the reverse rate after a direct lookup found none', function () {
+it('still falls back to the reverse rate after a direct lookup found none', function (): void {
     rateLookupSave(['XTE' => ['XTD' => 1.25]]);
 
     expect(rateLookupResource()->getRate('XTD', 'XTE'))->toBeNull();
@@ -136,13 +136,13 @@ it('still falls back to the reverse rate after a direct lookup found none', func
 });
 
 // Only PostgreSQL turns the old SQL "1/rate" into an error; MySQL and SQLite quietly answer NULL.
-it('does not divide by a stored zero when it falls back to the reverse rate', function () {
+it('does not divide by a stored zero when it falls back to the reverse rate', function (): void {
     rateLookupInsertRaw('XTE', 'XTD', '0.000000000000');
 
     expect(rateLookupResource()->getAnyRate('XTD', 'XTE'))->toBeNull();
 });
 
-it('returns the rate list as floats', function () {
+it('returns the rate list as floats', function (): void {
     rateLookupSave(['XTD' => ['XTE' => 1.25, 'XTF' => 0.8]]);
 
     $rates = rateLookupResource()->getCurrencyRates('XTD', ['XTE', 'XTF']);

@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Customer Segment Collection', function () {
-    beforeEach(function () {
+describe('Customer Segment Collection', function (): void {
+    beforeEach(function (): void {
         $this->collection = Mage::getResourceModel('customersegmentation/segment_collection');
     });
 
-    test('can filter by website - segmentation specific functionality', function () {
+    test('can filter by website - segmentation specific functionality', function (): void {
         createTestSegments();
 
         $this->collection->addWebsiteFilter(1);
@@ -25,7 +25,7 @@ describe('Customer Segment Collection', function () {
         }
     });
 
-    test('adds the number of members of each segment to the select', function () {
+    test('adds the number of members of each segment to the select', function (): void {
         $customerIds = [];
         $uniqueId = uniqid('count_', true);
         for ($i = 0; $i < 2; $i++) {

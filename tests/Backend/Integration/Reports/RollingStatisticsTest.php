@@ -86,7 +86,7 @@ function rollingRefresh(string $code): void
     $statistics->withAdminStore(static fn() => $statistics->aggregate($code));
 }
 
-it('counts the units and the revenue of the orders of the last days, without canceled orders', function () {
+it('counts the units and the revenue of the orders of the last days, without canceled orders', function (): void {
     [$a, $b] = $this->ids;
     rollingOrder('new', '1', [[$a, 2, 100, 10], [$b, 1, 20, 0]]);
     rollingOrder('processing', '10', [[$a, 1, 50, 5]]);
@@ -103,7 +103,7 @@ it('counts the units and the revenue of the orders of the last days, without can
     ]);
 });
 
-it('moves the window of the orders with the number of days', function () {
+it('moves the window of the orders with the number of days', function (): void {
     [$a] = $this->ids;
     rollingOrder('new', '1', [[$a, 2, 100, 0]]);
     rollingOrder('new', '40', [[$a, 5, 500, 0]]);
@@ -115,7 +115,7 @@ it('moves the window of the orders with the number of days', function () {
     expect(rollingRows($this->tables['sales'], $this->ids)["$a-0"])->toEqual(['qty_ordered' => 7.0, 'revenue' => 600.0]);
 });
 
-it('counts the views of the last days', function () {
+it('counts the views of the last days', function (): void {
     [$a, $b] = $this->ids;
     $logged = static fn(string $daysAgo): string => Mage::app()->getLocale()->formatDateForDb("-$daysAgo days");
     foreach ([[$a, '1'], [$a, '3'], [$b, '5'], [$a, '40']] as [$productId, $daysAgo]) {
@@ -135,7 +135,7 @@ it('counts the views of the last days', function () {
     ]);
 });
 
-it('empties the rolling table of a product that has no order in the window any more', function () {
+it('empties the rolling table of a product that has no order in the window any more', function (): void {
     [$a] = $this->ids;
     $this->db->insert($this->tables['sales'], ['product_id' => $a, 'store_id' => 0, 'qty_ordered' => 4, 'revenue' => 40]);
 

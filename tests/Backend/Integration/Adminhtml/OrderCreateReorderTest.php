@@ -68,14 +68,14 @@ function orderCreateReorderProductIds(Mage_Sales_Model_Quote $quote): array
     return array_map(fn(Mage_Sales_Model_Quote_Item $item): int => (int) $item->getProductId(), $quote->getAllVisibleItems());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->product = orderCreateReorderProduct();
     $this->quotes = [];
     $this->order = null;
     $this->kept = null;
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('adminhtml/session_quote')->getMessages(true);
     Mage::getSingleton('adminhtml/session_quote')->clear();
     Mage::register('isSecureArea', true, true);
@@ -90,7 +90,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('refuses a disabled product of an order item, and adds a product that the store sells', function () {
+it('refuses a disabled product of an order item, and adds a product that the store sells', function (): void {
     $this->quotes = [$quote = orderCreateReorderQuote()];
     $create = orderCreateReorderModel($quote);
     $orderItem = fn(Mage_Catalog_Model_Product $product): Mage_Sales_Model_Order_Item => Mage::getModel('sales/order_item')
@@ -108,7 +108,7 @@ it('refuses a disabled product of an order item, and adds a product that the sto
         ->and((float) $quote->getAllVisibleItems()[0]->getQty())->toBe(2.0);
 });
 
-it('loads the other items of a reorder and gives an error message for the item that the cart refuses', function () {
+it('loads the other items of a reorder and gives an error message for the item that the cart refuses', function (): void {
     $this->kept = $kept = orderCreateReorderProduct();
     $this->quotes = [$source = orderCreateReorderQuote(), $target = orderCreateReorderQuote()];
     $source->addProduct(Mage::getModel('catalog/product')->setStoreId(1)->load($kept->getId()), 1);

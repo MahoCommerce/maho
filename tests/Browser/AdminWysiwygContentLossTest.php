@@ -44,11 +44,11 @@ const WYSIWYG_LOSS_DEFAULT_SPANS = '<table style="min-width: 50px;"><colgroup><c
     . '<tbody><tr><td colspan="1" rowspan="1" style="width: 1%; padding-right: 0.75rem; vertical-align: middle;"><p>Leaf</p></td>'
     . '<td colspan="1" rowspan="1" style="vertical-align: middle;"><p><strong>Short ingredient lists</strong><br>Ten or fewer, on the front</p></td></tr></tbody></table>';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(WYSIWYG_LOSS_ADMIN_USER, WYSIWYG_LOSS_ADMIN_PASSWORD);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(WYSIWYG_LOSS_ADMIN_USER);
 });
 
@@ -112,14 +112,14 @@ function waitForSanitizerVerdict(object $page, bool $expectWarning): void
     }
 }
 
-it('opens the rich text editor for content it can keep', function () {
+it('opens the rich text editor for content it can keep', function (): void {
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(WYSIWYG_LOSS_RICH_TEXT));
 
     expect($page->script('window.tiptapEditors.get("block_content").isTiptapActive() ? 1 : 0'))->toBe(1)
         ->and($page->script('document.querySelectorAll(".tiptap-content-notice").length'))->toBe(0);
 });
 
-it('names the markup it cannot keep instead of dropping it in silence', function () {
+it('names the markup it cannot keep instead of dropping it in silence', function (): void {
     $page = visitWysiwygLossBlock(createWysiwygLossBlock('<p>Lead</p>' . WYSIWYG_LOSS_UNSUPPORTED));
 
     // The plain textarea stays in front. The field still holds the source.
@@ -129,7 +129,7 @@ it('names the markup it cannot keep instead of dropping it in silence', function
         ->toContain('<caption>');
 });
 
-it('warns before the save about the markup the sanitizer will remove', function () {
+it('warns before the save about the markup the sanitizer will remove', function (): void {
     // A notice after the save comes too late, so the editor asks the server first.
     // The test types the iframe. A stored iframe does not survive the save that creates the block.
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(WYSIWYG_LOSS_RICH_TEXT));
@@ -149,7 +149,7 @@ it('warns before the save about the markup the sanitizer will remove', function 
         ->toContain('<iframe>');
 });
 
-it('clears the warning once the editor has cleaned the content', function () {
+it('clears the warning once the editor has cleaned the content', function (): void {
     // The confirmation removes the iframe. The warning then describes markup that is gone.
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(WYSIWYG_LOSS_RICH_TEXT));
 
@@ -170,7 +170,7 @@ it('clears the warning once the editor has cleaned the content', function () {
         ->and($page->script('document.querySelectorAll(".sanitize-preview-notice").length'))->toBe(0);
 });
 
-it('warns on a product description, which has no inline editor at all', function () {
+it('warns on a product description, which has no inline editor at all', function (): void {
     // The product field is a plain textarea. Its editor opens in a popup, so the WYSIWYG
     // setup does not carry the warning as it does on a CMS field.
     $product = createWysiwygLossProduct();
@@ -206,7 +206,7 @@ it('warns on a product description, which has no inline editor at all', function
     Mage::unregister('isSecureArea');
 });
 
-it('asks before the product popup editor drops what it cannot keep', function () {
+it('asks before the product popup editor drops what it cannot keep', function (): void {
     $product = createWysiwygLossProduct();
 
     $page = adminLoginAndVisit(
@@ -245,7 +245,7 @@ it('asks before the product popup editor drops what it cannot keep', function ()
     Mage::unregister('isSecureArea');
 });
 
-it('keeps an inline svg through the editor and warns about nothing', function () {
+it('keeps an inline svg through the editor and warns about nothing', function (): void {
     // The editor holds a node for <svg>, and the save keeps the same markup. An author can
     // therefore paste an icon into the source view and lose nothing.
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(WYSIWYG_LOSS_RICH_TEXT));
@@ -277,7 +277,7 @@ it('keeps an inline svg through the editor and warns about nothing', function ()
         ->toContain('icon');
 });
 
-it('keeps unsupported markup through a save that changes nothing', function () {
+it('keeps unsupported markup through a save that changes nothing', function (): void {
     $block = createWysiwygLossBlock('<p>Lead</p>' . WYSIWYG_LOSS_UNSUPPORTED);
     $page = visitWysiwygLossBlock($block);
 
@@ -289,7 +289,7 @@ it('keeps unsupported markup through a save that changes nothing', function () {
     expect($saved)->toContain('<caption');
 });
 
-it('keeps the HTML that a save keeps, also without a toolbar button', function () {
+it('keeps the HTML that a save keeps, also without a toolbar button', function (): void {
     // An author pasted a <label>, and the editor removed it. The editor now reads the allowlist of
     // the save, so it keeps every element and attribute that a save keeps.
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(WYSIWYG_LOSS_KEPT));
@@ -316,7 +316,7 @@ it('keeps the HTML that a save keeps, also without a toolbar button', function (
         ->toContain('Tail');
 });
 
-it('keeps a list with an icon or a button at the start of an item as one list', function () {
+it('keeps a list with an icon or a button at the start of an item as one list', function (): void {
     // A list item starts with a paragraph. A block node first in an item closed the list, and
     // the rest of the list moved out of it without a notice.
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(
@@ -346,7 +346,7 @@ it('keeps a list with an icon or a button at the start of an item as one list', 
         ->and($value)->toContain('<button type="button" class="btn">Buy</button>');
 });
 
-it('keeps an id on one paragraph when Enter splits it', function () {
+it('keeps an id on one paragraph when Enter splits it', function (): void {
     $page = visitWysiwygLossBlock(createWysiwygLossBlock('<p id="intro" class="lead">Hello world</p>'));
 
     expect($page->script('window.tiptapEditors.get("block_content").isTiptapActive() ? 1 : 0'))->toBe(1);
@@ -360,7 +360,7 @@ it('keeps an id on one paragraph when Enter splits it', function () {
         ->and(substr_count($value, 'class="lead"'))->toBe(2);
 });
 
-it('does not let a button or a label of the content act on the admin form', function () {
+it('does not let a button or a label of the content act on the admin form', function (): void {
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(WYSIWYG_LOSS_KEPT));
 
     // A click on the button selects the node. A live submit button would send the admin form.
@@ -380,14 +380,14 @@ it('does not let a button or a label of the content act on the admin form', func
     expect($page->script('document.activeElement?.id ?? ""'))->not->toBe('email');
 });
 
-it('opens the rich text editor on cells that write the default colspan and rowspan', function () {
+it('opens the rich text editor on cells that write the default colspan and rowspan', function (): void {
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(WYSIWYG_LOSS_DEFAULT_SPANS));
 
     expect($page->script('window.tiptapEditors.get("block_content").isTiptapActive() ? 1 : 0'))->toBe(1)
         ->and($page->script('document.querySelectorAll(".tiptap-content-notice").length'))->toBe(0);
 });
 
-it('still reports a colspan that is not the default value', function () {
+it('still reports a colspan that is not the default value', function (): void {
     // The default value of one cell must not hide the loss of the colspan of another cell.
     $setup = 'window.tiptapEditors.get("block_content")';
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(WYSIWYG_LOSS_RICH_TEXT));
@@ -400,7 +400,7 @@ it('still reports a colspan that is not the default value', function () {
     expect($dropped)->toBe('colspan on <td>');
 });
 
-it('keeps the text of title, alt and class attributes through the editor', function () {
+it('keeps the text of title, alt and class attributes through the editor', function (): void {
     // An ampersand, or a space before a colon, in an attribute value stays as it is.
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(
         '<p class="text-sm md:text-lg"><a href="/sale" title="Tom &amp; Jerry" target="_blank">Sale</a>'
@@ -420,7 +420,7 @@ it('keeps the text of title, alt and class attributes through the editor', funct
         ->toContain('target="_blank"');
 });
 
-it('does not turn escaped text into markup', function () {
+it('does not turn escaped text into markup', function (): void {
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(WYSIWYG_LOSS_RICH_TEXT));
 
     expect($page->script('xssFilter("&lt;img src=x onerror=alert(1)&gt;")'))
@@ -429,7 +429,7 @@ it('does not turn escaped text into markup', function () {
         ->toBe('<a>x</a><img src="x">');
 });
 
-it('keeps an id that is also a property of the document', function () {
+it('keeps an id that is also a property of the document', function (): void {
     $page = visitWysiwygLossBlock(createWysiwygLossBlock('<div id="location"><p>Our shop</p></div><p><a href="#location">Find us</a></p>'));
 
     expect($page->script('window.tiptapEditors.get("block_content").isTiptapActive() ? 1 : 0'))->toBe(1);
@@ -439,7 +439,7 @@ it('keeps an id that is also a property of the document', function () {
     expect($page->script('document.getElementById("block_content").value'))->toContain('id="location"');
 });
 
-it('keeps the animation of an inline svg through the editor', function () {
+it('keeps the animation of an inline svg through the editor', function (): void {
     $page = visitWysiwygLossBlock(createWysiwygLossBlock(
         '<p>Loading</p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"><animate attributeName="r" values="2;6;2" dur="1s" repeatCount="indefinite"></animate></circle></svg>',
     ));

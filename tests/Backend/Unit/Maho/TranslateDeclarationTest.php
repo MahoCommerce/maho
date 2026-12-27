@@ -33,7 +33,7 @@ function mahoModulesWithCsv(): array
     return $modules;
 }
 
-it('declares the CSV of every Maho module in the frontend or adminhtml area', function () {
+it('declares the CSV of every Maho module in the frontend or adminhtml area', function (): void {
     $missing = array_filter(
         mahoModulesWithCsv(),
         fn(string $module): bool => !mahoDeclaresCsv('frontend', $module) && !mahoDeclaresCsv('adminhtml', $module),
@@ -42,7 +42,7 @@ it('declares the CSV of every Maho module in the frontend or adminhtml area', fu
     expect(array_values($missing))->toBe([]);
 });
 
-it('declares the CSV of every Maho module that has admin configuration in the adminhtml area', function () {
+it('declares the CSV of every Maho module that has admin configuration in the adminhtml area', function (): void {
     $missing = array_filter(
         mahoModulesWithCsv(),
         fn(string $module): bool => is_file(Mage::getBaseDir() . '/app/code/core/Maho/' . substr($module, 5) . '/etc/system.xml')
@@ -52,16 +52,16 @@ it('declares the CSV of every Maho module that has admin configuration in the ad
     expect(array_values($missing))->toBe([]);
 });
 
-it('loads the ContentNegotiation CSV on the storefront', function () {
+it('loads the ContentNegotiation CSV on the storefront', function (): void {
     expect(mahoDeclaresCsv('frontend', 'Maho_ContentNegotiation'))->toBeTrue();
 });
 
-it('declares no translate file in the global area', function () {
+it('declares no translate file in the global area', function (): void {
     $global = Mage::getConfig()->getNode('global/translate/modules');
 
     expect($global === false ? [] : array_keys($global->asArray()))->toBe([]);
 });
 
-it('loads the Gift Card CSV on the storefront', function () {
+it('loads the Gift Card CSV on the storefront', function (): void {
     expect(mahoDeclaresCsv('frontend', 'Maho_Giftcard'))->toBeTrue();
 });

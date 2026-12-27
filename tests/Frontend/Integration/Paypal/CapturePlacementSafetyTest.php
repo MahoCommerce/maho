@@ -27,7 +27,7 @@ function paypalNonVirtualQuote(): ?Mage_Sales_Model_Quote
     return $quote;
 }
 
-it('validate() rejects a non-virtual quote with no shipping method', function () {
+it('validate() rejects a non-virtual quote with no shipping method', function (): void {
     $quote = paypalNonVirtualQuote();
     if (!$quote) {
         $this->markTestSkipped('No simple product available for testing');
@@ -45,7 +45,7 @@ it('validate() rejects a non-virtual quote with no shipping method', function ()
         ->toThrow(Mage_Core_Exception::class, 'Please specify a shipping method.');
 });
 
-it('prepareQuoteForPaypalOrder blocks an unplaceable express quote before capture', function () {
+it('prepareQuoteForPaypalOrder blocks an unplaceable express quote before capture', function (): void {
     $quote = paypalNonVirtualQuote();
     if (!$quote) {
         $this->markTestSkipped('No simple product available for testing');
@@ -67,7 +67,7 @@ it('prepareQuoteForPaypalOrder blocks an unplaceable express quote before captur
         ->toThrow(Mage_Core_Exception::class);
 });
 
-it('prepareQuoteForPaypalOrder accepts a placeable express quote and assigns a shipping method', function () {
+it('prepareQuoteForPaypalOrder accepts a placeable express quote and assigns a shipping method', function (): void {
     $quote = paypalNonVirtualQuote();
     if (!$quote) {
         $this->markTestSkipped('No simple product available for testing');
@@ -107,7 +107,7 @@ it('prepareQuoteForPaypalOrder accepts a placeable express quote and assigns a s
     expect($quote->getShippingAddress()->getShippingMethod())->not->toBeEmpty();
 });
 
-it('prepareQuoteForPaypalOrder refuses a quote when the buyer did not accept the terms and conditions', function () {
+it('prepareQuoteForPaypalOrder refuses a quote when the buyer did not accept the terms and conditions', function (): void {
     $quote = paypalNonVirtualQuote();
     if (!$quote) {
         $this->markTestSkipped('No simple product available for testing');

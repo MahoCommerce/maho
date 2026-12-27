@@ -74,8 +74,8 @@ function revocation_submit(\Maho\DataObject $input): ?Maho_Revocation_Model_Requ
     return Mage::getService('revocation/request')->submit($input);
 }
 
-describe('Revocation submission service', function () {
-    beforeEach(function () {
+describe('Revocation submission service', function (): void {
+    beforeEach(function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig('revocation/general/enabled', '1');
         $store->setConfig('trans_email/ident_general/email', 'shop@example.com');
@@ -91,7 +91,7 @@ describe('Revocation submission service', function () {
         $this->createdCustomers = [];
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         foreach ($this->createdRequests as $request) {
             $request->delete();
         }
@@ -103,7 +103,7 @@ describe('Revocation submission service', function () {
         }
     });
 
-    it('writes a revocation request row when the public form is submitted', function () {
+    it('writes a revocation request row when the public form is submitted', function (): void {
         $input = revocation_submit_input();
         $request = revocation_submit($input);
         $this->createdRequests[] = $request;
@@ -124,7 +124,7 @@ describe('Revocation submission service', function () {
         expect($reloaded->getReceivedAt())->toMatch('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/');
     });
 
-    it('captures received_at in UTC from the submit moment', function () {
+    it('captures received_at in UTC from the submit moment', function (): void {
         $request = revocation_submit(revocation_submit_input([
             'received_at_microtime' => 1781000000.123456,
         ]));
@@ -133,7 +133,7 @@ describe('Revocation submission service', function () {
         expect($request->getReceivedAt())->toBe(gmdate('Y-m-d H:i:s', 1781000000));
     });
 
-    it('sends both the receipt and merchant emails on submit', function () {
+    it('sends both the receipt and merchant emails on submit', function (): void {
         $request = revocation_submit(revocation_submit_input());
         $this->createdRequests[] = $request;
 
@@ -142,7 +142,7 @@ describe('Revocation submission service', function () {
         expect($request->getSuppressedAt())->toBeNull();
     });
 
-    it('matches the order via order reference + name + email but does not change order state', function () {
+    it('matches the order via order reference + name + email but does not change order state', function (): void {
         $order = revocation_create_order();
         $this->createdOrders[] = $order;
         $stateBefore = $order->getState();
@@ -163,7 +163,7 @@ describe('Revocation submission service', function () {
         expect($reloadedOrder->getStatus())->toBe($statusBefore);
     });
 
-    it('does not auto-link order_id when the order number matches but email does not', function () {
+    it('does not auto-link order_id when the order number matches but email does not', function (): void {
         $order = revocation_create_order();
         $this->createdOrders[] = $order;
 
@@ -178,7 +178,7 @@ describe('Revocation submission service', function () {
         expect($request->getOrderReference())->toBe($order->getIncrementId());
     });
 
-    it('does not auto-link order_id when the order number matches but the name does not', function () {
+    it('does not auto-link order_id when the order number matches but the name does not', function (): void {
         $order = revocation_create_order();
         $this->createdOrders[] = $order;
 
@@ -192,7 +192,7 @@ describe('Revocation submission service', function () {
         expect($request->getOrderId())->toBeNull();
     });
 
-    it('writes a row with order_id NULL when the order number does not exist', function () {
+    it('writes a row with order_id NULL when the order number does not exist', function (): void {
         $request = revocation_submit(revocation_submit_input([
             'order_reference' => 'DOES-NOT-EXIST-' . uniqid(),
         ]));
@@ -202,7 +202,7 @@ describe('Revocation submission service', function () {
         expect($request->getOrderId())->toBeNull();
     });
 
-    it('marks the request as verified and adds a status-history comment on the my-account path', function () {
+    it('marks the request as verified and adds a status-history comment on the my-account path', function (): void {
         $customer = revocation_create_customer();
         $this->createdCustomers[] = $customer;
         $order = revocation_create_order(['customer_id' => (int) $customer->getId()]);
@@ -232,7 +232,7 @@ describe('Revocation submission service', function () {
         expect(implode("\n", $comments))->toContain('revocation request #' . $request->getId());
     });
 
-    it('does not trust the session order when the customer does not own it', function () {
+    it('does not trust the session order when the customer does not own it', function (): void {
         $owner = revocation_create_customer();
         $this->createdCustomers[] = $owner;
         $order = revocation_create_order(['customer_id' => (int) $owner->getId()]);
@@ -250,7 +250,7 @@ describe('Revocation submission service', function () {
         expect($request->getOrderId())->toBeNull();
     });
 
-    it('writes the row and merchant email but suppresses the customer email when the per-recipient rate limit is exceeded', function () {
+    it('writes the row and merchant email but suppresses the customer email when the per-recipient rate limit is exceeded', function (): void {
         $email = 'limited-' . uniqid() . '@example.com';
 
         $first = revocation_submit(revocation_submit_input(['email' => $email]));
@@ -268,7 +268,7 @@ describe('Revocation submission service', function () {
         expect($second->getData('merchant_email_sent'))->toBeTrue();
     });
 
-    it('rejects submissions with missing required fields without writing a row', function () {
+    it('rejects submissions with missing required fields without writing a row', function (): void {
         $countBefore = Mage::getResourceModel('revocation/request_collection')->getSize();
 
         expect(fn() => revocation_submit(revocation_submit_input(['customer_name' => '  '])))

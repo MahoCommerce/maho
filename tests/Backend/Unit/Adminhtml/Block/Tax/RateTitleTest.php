@@ -22,7 +22,7 @@ class TaxRateTitleStub extends Mage_Adminhtml_Block_Tax_Rate_Title
     }
 }
 
-it('escapes the tax rate title inside the input value attribute', function () {
+it('escapes the tax rate title inside the input value attribute', function (): void {
     Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
     $block = Mage::app()->getLayout()->createBlock(TaxRateTitleStub::class);
 

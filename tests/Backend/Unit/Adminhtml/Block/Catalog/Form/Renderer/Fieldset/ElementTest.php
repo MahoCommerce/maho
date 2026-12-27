@@ -38,26 +38,26 @@ function makeFieldsetElementBlock(int $isGlobal, int $storeId): Mage_Adminhtml_B
     return $block;
 }
 
-describe('Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element::isGlobalAttributeEditedInStoreScope', function () {
-    it('is true for a global attribute edited on a store view scope', function () {
+describe('Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element::isGlobalAttributeEditedInStoreScope', function (): void {
+    it('is true for a global attribute edited on a store view scope', function (): void {
         $block = makeFieldsetElementBlock(CatalogAttribute::SCOPE_GLOBAL, 1);
 
         expect($block->isGlobalAttributeEditedInStoreScope())->toBeTrue();
     });
 
-    it('is false for a global attribute edited on the default scope', function () {
+    it('is false for a global attribute edited on the default scope', function (): void {
         $block = makeFieldsetElementBlock(CatalogAttribute::SCOPE_GLOBAL, 0);
 
         expect($block->isGlobalAttributeEditedInStoreScope())->toBeFalse();
     });
 
-    it('is false for a website scoped attribute on a store view scope', function () {
+    it('is false for a website scoped attribute on a store view scope', function (): void {
         $block = makeFieldsetElementBlock(CatalogAttribute::SCOPE_WEBSITE, 1);
 
         expect($block->isGlobalAttributeEditedInStoreScope())->toBeFalse();
     });
 
-    it('is false for a store scoped attribute on a store view scope', function () {
+    it('is false for a store scoped attribute on a store view scope', function (): void {
         $block = makeFieldsetElementBlock(CatalogAttribute::SCOPE_STORE, 1);
 
         expect($block->isGlobalAttributeEditedInStoreScope())->toBeFalse();

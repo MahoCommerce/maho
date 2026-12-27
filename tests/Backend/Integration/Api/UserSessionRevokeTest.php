@@ -50,7 +50,7 @@ function sessionRevokeSessionExists(string $sessId): bool
     );
 }
 
-it('resumes the session of an active user', function () {
+it('resumes the session of an active user', function (): void {
     $user = sessionRevokeCreateUser();
 
     try {
@@ -62,7 +62,7 @@ it('resumes the session of an active user', function () {
     }
 });
 
-it('refuses and deletes the session of a user that is deactivated outside the model', function () {
+it('refuses and deletes the session of a user that is deactivated outside the model', function (): void {
     $user = sessionRevokeCreateUser();
 
     try {
@@ -82,7 +82,7 @@ it('refuses and deletes the session of a user that is deactivated outside the mo
     }
 });
 
-it('deletes the sessions of a user that the legacy model deactivates', function () {
+it('deletes the sessions of a user that the legacy model deactivates', function (): void {
     $user = sessionRevokeCreateUser();
 
     try {
@@ -96,7 +96,7 @@ it('deletes the sessions of a user that the legacy model deactivates', function 
     }
 });
 
-it('deletes the sessions of a user that gets a new api key', function () {
+it('deletes the sessions of a user that gets a new api key', function (): void {
     $user = sessionRevokeCreateUser('Api-K3y-Original-1');
 
     try {
@@ -110,7 +110,7 @@ it('deletes the sessions of a user that gets a new api key', function () {
     }
 });
 
-it('keeps the sessions when a save does not change the access', function () {
+it('keeps the sessions when a save does not change the access', function (): void {
     $apiKey = 'Api-K3y-Same-1';
     $user = sessionRevokeCreateUser($apiKey);
 
@@ -126,7 +126,7 @@ it('keeps the sessions when a save does not change the access', function () {
     }
 });
 
-it('keeps the session that a login opens when the login upgrades a legacy hash', function () {
+it('keeps the session that a login opens when the login upgrades a legacy hash', function (): void {
     $apiKey = 'Api-K3y-Legacy-1';
     $user = sessionRevokeCreateUser($apiKey);
     $legacyHash = md5('xy' . $apiKey) . ':xy';
@@ -150,7 +150,7 @@ it('keeps the session that a login opens when the login upgrades a legacy hash',
     }
 });
 
-it('deletes the sessions of a user that the API Platform model deactivates or gives a new key', function () {
+it('deletes the sessions of a user that the API Platform model deactivates or gives a new key', function (): void {
     $apiKey = 'Api-K3y-Platform-1';
     $user = sessionRevokeCreateUser($apiKey);
 

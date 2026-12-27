@@ -39,7 +39,7 @@ dataset('long tail round trips', [
     'rating int' => ['rating/rating', 'review_id', '4', 4],
 ]);
 
-it('returns typed values from database-shaped input', function (string $model, string $key, string $in, float|int|bool|string $out) {
+it('returns typed values from database-shaped input', function (string $model, string $key, string $in, float|int|bool|string $out): void {
     $object = Mage::getModel($model);
     $object->setData($key, $in);
 
@@ -48,7 +48,7 @@ it('returns typed values from database-shaped input', function (string $model, s
     expect($object->$getter())->toBe($out);
 })->with('long tail round trips');
 
-it('returns null for a key the model does not hold', function () {
+it('returns null for a key the model does not hold', function (): void {
     expect(Mage::getModel('sales/order_creditmemo')->getGrandTotal())->toBeNull()
         ->and(Mage::getModel('sales/order_invoice')->getOrderId())->toBeNull()
         ->and(Mage::getModel('admin/user')->getIsActive())->toBeNull()
@@ -56,7 +56,7 @@ it('returns null for a key the model does not hold', function () {
         ->and(Mage::getModel('cataloginventory/stock_item')->getQty())->toBeNull();
 });
 
-it('keeps string columns as strings', function () {
+it('keeps string columns as strings', function (): void {
     $rate = Mage::getModel('tax/calculation_rate')->setData('tax_postcode', '01234');
     $track = Mage::getModel('sales/order_shipment_track')->setData('number', '007');
 
@@ -64,7 +64,7 @@ it('keeps string columns as strings', function () {
         ->and($track->getNumber())->toBe('007');
 });
 
-it('reads and clears a session key through the clear flag', function () {
+it('reads and clears a session key through the clear flag', function (): void {
     $session = Mage::getSingleton('checkout/session');
     $session->setRedirectUrl('/checkout/cart');
 
@@ -73,7 +73,7 @@ it('reads and clears a session key through the clear flag', function () {
         ->and($session->getRedirectUrl())->toBeNull();
 });
 
-it('copies an order into an invoice and a creditmemo with typed values', function () {
+it('copies an order into an invoice and a creditmemo with typed values', function (): void {
     $order = Mage::getModel('sales/order');
     $order->setData('base_currency_code', 'EUR');
     $order->setData('store_to_base_rate', '1.5000');
@@ -90,14 +90,14 @@ it('copies an order into an invoice and a creditmemo with typed values', functio
         ->and($creditmemo->getStoreToBaseRate())->toBe(1.5);
 });
 
-it('reads the aggregator name from the map without an index argument', function () {
+it('reads the aggregator name from the map without an index argument', function (): void {
     $combine = Mage::getModel('salesrule/rule_condition_combine');
     $combine->setAggregator('all');
 
     expect($combine->getAggregatorName())->toBe('ALL');
 });
 
-it('types the keys whose annotation named the wrong type', function () {
+it('types the keys whose annotation named the wrong type', function (): void {
     // a downloadable link is shareable with three states, not two
     $link = Mage::getModel('downloadable/link')->setData('is_shareable', '2');
     // the review customer id was annotated array
@@ -110,7 +110,7 @@ it('types the keys whose annotation named the wrong type', function () {
         ->and($item->getTypeId())->toBe('simple');
 });
 
-it('keeps a serialized key readable as an array before the resource writes it', function () {
+it('keeps a serialized key readable as an array before the resource writes it', function (): void {
     $config = Mage::getModel('core/config_data')->setValue(['one' => 1]);
 
     expect($config->getValue())->toBe(['one' => 1]);

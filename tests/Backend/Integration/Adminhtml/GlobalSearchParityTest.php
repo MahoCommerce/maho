@@ -105,7 +105,7 @@ function globalSearchCreateCustomer(string $lastname): Mage_Customer_Model_Custo
     return $customer;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -120,14 +120,14 @@ beforeEach(function () {
     $this->user = AdminRoleFixture::login(['admin/global_search', 'admin/customer/manage']);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     AdminRoleFixture::delete($this->user);
     foreach ($this->customers as $customer) {
         $customer->delete();
     }
 });
 
-it('finds the same customers on both transports', function () {
+it('finds the same customers on both transports', function (): void {
     $expected = array_map(static fn(Mage_Customer_Model_Customer $customer): int => (int) $customer->getId(), $this->customers);
     sort($expected);
 
@@ -140,7 +140,7 @@ it('finds the same customers on both transports', function () {
         ->and($api)->toBe($expected);
 });
 
-it('applies the limit of each source on both transports', function () {
+it('applies the limit of each source on both transports', function (): void {
     $admin = globalSearchViaAdmin(['query' => $this->lastname, 'limit' => '1']);
     $api = globalSearchViaApi(['query' => $this->lastname, 'limit' => '1']);
 
@@ -148,12 +148,12 @@ it('applies the limit of each source on both transports', function () {
         ->and(globalSearchApiCustomerIds($api))->toHaveCount(1);
 });
 
-it('gives no results for a query that is too short on both transports', function (string $query) {
+it('gives no results for a query that is too short on both transports', function (string $query): void {
     expect(globalSearchViaAdmin(['query' => $query]))->toBe([])
         ->and(globalSearchViaApi(['query' => $query])['result'])->toBe(['query' => trim($query), 'items' => []]);
 })->with(['empty' => [''], 'one character' => ['G'], 'one character with spaces' => [' G ']]);
 
-it('searches only the sources that the admin role allows on both transports', function () {
+it('searches only the sources that the admin role allows on both transports', function (): void {
     AdminRoleFixture::delete($this->user);
     $this->user = AdminRoleFixture::login(['admin/global_search', 'admin/catalog/products']);
 
@@ -161,7 +161,7 @@ it('searches only the sources that the admin role allows on both transports', fu
         ->and(globalSearchApiCustomerIds(globalSearchViaApi(['query' => $this->lastname])))->toBe([]);
 });
 
-it('refuses the search with the same message on both transports when it is disabled', function () {
+it('refuses the search with the same message on both transports when it is disabled', function (): void {
     Mage::app()->getStore(Mage_Core_Model_App::ADMIN_STORE_ID)->setConfig(Mage_Adminhtml_Service_GlobalSearch::XML_PATH_ENABLE, '0');
 
     $admin = globalSearchViaAdmin(['query' => $this->lastname]);

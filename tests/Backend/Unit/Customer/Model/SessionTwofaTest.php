@@ -28,18 +28,18 @@ function makeEnrolledTwofaCustomer(): array
     return [$customer, $secret];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getStore()->setConfig('customer/password/allow_2fa', '1');
 });
 
-it('flags a 2FA-enrolled customer as needing a challenge', function () {
+it('flags a 2FA-enrolled customer as needing a challenge', function (): void {
     [$customer] = makeEnrolledTwofaCustomer();
     $session = Mage::getSingleton('customer/session');
 
     expect($session->shouldChallengeTwofa($customer))->toBeTrue();
 });
 
-it('does not challenge when the customer has not enrolled', function () {
+it('does not challenge when the customer has not enrolled', function (): void {
     $customer = Mage::getModel('customer/customer');
     $customer->setEmail('plain.' . uniqid('', true) . '@test.com')
         ->setFirstname('No')->setLastname('Twofa')
@@ -49,7 +49,7 @@ it('does not challenge when the customer has not enrolled', function () {
     expect($session->shouldChallengeTwofa($customer))->toBeFalse();
 });
 
-it('does not challenge when the feature is turned off store-wide', function () {
+it('does not challenge when the feature is turned off store-wide', function (): void {
     Mage::app()->getStore()->setConfig('customer/password/allow_2fa', '0');
     [$customer] = makeEnrolledTwofaCustomer();
 
@@ -57,7 +57,7 @@ it('does not challenge when the feature is turned off store-wide', function () {
     expect($session->shouldChallengeTwofa($customer))->toBeFalse();
 });
 
-it('refuses loginById for an enrolled customer instead of bypassing 2FA', function () {
+it('refuses loginById for an enrolled customer instead of bypassing 2FA', function (): void {
     [$customer] = makeEnrolledTwofaCustomer();
     $session = Mage::getSingleton('customer/session');
     $session->logout();
@@ -66,7 +66,7 @@ it('refuses loginById for an enrolled customer instead of bypassing 2FA', functi
     expect($session->isLoggedIn())->toBeFalse();
 });
 
-it('rejects a challenge with the wrong code and keeps the session logged out', function () {
+it('rejects a challenge with the wrong code and keeps the session logged out', function (): void {
     [$customer] = makeEnrolledTwofaCustomer();
     $session = Mage::getSingleton('customer/session');
     $session->logout();
@@ -76,7 +76,7 @@ it('rejects a challenge with the wrong code and keeps the session logged out', f
     expect($session->isLoggedIn())->toBeFalse();
 });
 
-it('accepts a valid challenge code against the stored secret', function () {
+it('accepts a valid challenge code against the stored secret', function (): void {
     [$customer, $secret] = makeEnrolledTwofaCustomer();
 
     // The challenge verifies the live TOTP code against the decrypted secret

@@ -59,8 +59,8 @@ function withCompiledPermissionMap(?string $replacement, Closure $test): void
     }
 }
 
-describe('ApiPermissionRegistry compiled map', function () {
-    it('exposes grantable permissions for the role editor', function () {
+describe('ApiPermissionRegistry compiled map', function (): void {
+    it('exposes grantable permissions for the role editor', function (): void {
         $registry = new ApiPermissionRegistry();
 
         expect($registry->getResources())->not->toBeEmpty();
@@ -68,8 +68,8 @@ describe('ApiPermissionRegistry compiled map', function () {
         expect($registry->getPermissionIds())->toContain('products/write');
     });
 
-    it('rebuilds the map when the compiled file is missing', function () {
-        withCompiledPermissionMap(null, function () {
+    it('rebuilds the map when the compiled file is missing', function (): void {
+        withCompiledPermissionMap(null, function (): void {
             $registry = new ApiPermissionRegistry();
 
             expect($registry->getResources())->not->toBeEmpty();
@@ -77,18 +77,18 @@ describe('ApiPermissionRegistry compiled map', function () {
         });
     });
 
-    it('rebuilds the map when the compiled file holds an empty registry', function () {
+    it('rebuilds the map when the compiled file holds an empty registry', function (): void {
         $empty = "<?php\n\nreturn ['resources' => [], 'publicRead' => [], 'customerScoped' => []];\n";
 
-        withCompiledPermissionMap($empty, function () {
+        withCompiledPermissionMap($empty, function (): void {
             $registry = new ApiPermissionRegistry();
 
             expect($registry->getResources())->not->toBeEmpty();
         });
     });
 
-    it('rebuilds at most once per process', function () {
-        withCompiledPermissionMap(null, function () {
+    it('rebuilds at most once per process', function (): void {
+        withCompiledPermissionMap(null, function (): void {
             (new ApiPermissionRegistry())->getResources();
 
             // A second miss (the file was removed again) must not re-scan the
@@ -101,8 +101,8 @@ describe('ApiPermissionRegistry compiled map', function () {
     });
 });
 
-describe('API role editor permissions tab', function () {
-    it('builds a service permission tree with checkable leaf nodes', function () {
+describe('API role editor permissions tab', function (): void {
+    it('builds a service permission tree with checkable leaf nodes', function (): void {
         Mage::unregister('api_role_permissions');
         Mage::register('api_role_permissions', ['products/write']);
 
@@ -116,7 +116,7 @@ describe('API role editor permissions tab', function () {
             expect($tree)->not->toBeEmpty();
 
             $leaves = [];
-            array_walk_recursive($tree, function ($value, $key) use (&$leaves) {
+            array_walk_recursive($tree, function ($value, $key) use (&$leaves): void {
                 if ($key === 'id') {
                     $leaves[] = $value;
                 }

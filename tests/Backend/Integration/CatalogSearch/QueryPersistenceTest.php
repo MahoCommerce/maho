@@ -55,7 +55,7 @@ function deleteTestSearchQueries(): void
     );
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     // A fresh client per test, so each test starts with a full budget.
     $_SERVER['REMOTE_ADDR'] = '10.' . random_int(0, 255) . '.' . random_int(0, 255) . '.' . random_int(1, 254);
     deleteTestSearchQueries();
@@ -63,8 +63,8 @@ beforeEach(function () {
 
 afterEach(fn() => deleteTestSearchQueries());
 
-describe('Search term persistence budget', function () {
-    it('allows the configured number of terms per client, then blocks', function () {
+describe('Search term persistence budget', function (): void {
+    it('allows the configured number of terms per client, then blocks', function (): void {
         Mage::app()->getStore()->setConfig(Mage_CatalogSearch_Model_Query::XML_PATH_LOG_RATE_LIMIT, 3);
 
         for ($i = 0; $i < 3; $i++) {
@@ -73,7 +73,7 @@ describe('Search term persistence budget', function () {
         expect(catalogSearchHelper()->canLogQuery())->toBeFalse();
     });
 
-    it('records one hit per request, not one per call', function () {
+    it('records one hit per request, not one per call', function (): void {
         Mage::app()->getStore()->setConfig(Mage_CatalogSearch_Model_Query::XML_PATH_LOG_RATE_LIMIT, 1);
 
         $helper = catalogSearchHelper();
@@ -83,7 +83,7 @@ describe('Search term persistence budget', function () {
         expect(catalogSearchHelper()->canLogQuery())->toBeFalse();
     });
 
-    it('never blocks when the limit is zero', function () {
+    it('never blocks when the limit is zero', function (): void {
         Mage::app()->getStore()->setConfig(Mage_CatalogSearch_Model_Query::XML_PATH_LOG_RATE_LIMIT, 0);
 
         for ($i = 0; $i < 50; $i++) {
@@ -91,7 +91,7 @@ describe('Search term persistence budget', function () {
         }
     });
 
-    it('searches without a saved query row', function () {
+    it('searches without a saved query row', function (): void {
         /** @var Mage_CatalogSearch_Model_Query $query */
         $query = Mage::getModel('catalogsearch/query');
         $query->setQueryText(QUERY_PERSISTENCE_TOKEN . 'term');
@@ -106,8 +106,8 @@ describe('Search term persistence budget', function () {
     });
 });
 
-describe('Search term retention', function () {
-    it('deletes only stale terms that found nothing and were searched once', function () {
+describe('Search term retention', function (): void {
+    it('deletes only stale terms that found nothing and were searched once', function (): void {
         insertSearchQuery(QUERY_PERSISTENCE_TOKEN . '-stale');
         insertSearchQuery(QUERY_PERSISTENCE_TOKEN . '-popular', ['popularity' => 5]);
         insertSearchQuery(QUERY_PERSISTENCE_TOKEN . '-found', ['num_results' => 3]);
@@ -125,7 +125,7 @@ describe('Search term retention', function () {
         expect(searchQueryTexts())->toHaveCount(5);
     });
 
-    it('deletes nothing while the cron job is disabled', function () {
+    it('deletes nothing while the cron job is disabled', function (): void {
         Mage::app()->getStore()->setConfig(Mage_CatalogSearch_Model_Query::XML_PATH_LOG_CLEAN_ENABLED, 0);
         insertSearchQuery(QUERY_PERSISTENCE_TOKEN . '-stale');
 
@@ -134,7 +134,7 @@ describe('Search term retention', function () {
         expect(searchQueryTexts())->toBe([QUERY_PERSISTENCE_TOKEN . '-stale']);
     });
 
-    it('deletes a stale term when the cron job is enabled', function () {
+    it('deletes a stale term when the cron job is enabled', function (): void {
         Mage::app()->getStore()->setConfig(Mage_CatalogSearch_Model_Query::XML_PATH_LOG_CLEAN_ENABLED, 1);
         Mage::app()->getStore()->setConfig(Mage_CatalogSearch_Model_Query::XML_PATH_LOG_CLEAN_AFTER_DAYS, 90);
         insertSearchQuery(QUERY_PERSISTENCE_TOKEN . '-stale');

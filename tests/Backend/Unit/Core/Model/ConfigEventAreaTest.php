@@ -33,20 +33,20 @@ function configEventAreaDiagnostics(callable $callback): array
     return $messages;
 }
 
-it('raises no warning for the crontab area, which has no config node', function () {
+it('raises no warning for the crontab area, which has no config node', function (): void {
     $config = Mage::getConfig();
 
-    $messages = configEventAreaDiagnostics(function () use ($config) {
+    $messages = configEventAreaDiagnostics(function () use ($config): void {
         $config->getEventConfig('crontab', 'model_save_after');
     });
 
     expect($messages)->toBe([]);
 });
 
-it('returns null for an area that has no config node, and caches the miss', function () {
+it('returns null for an area that has no config node, and caches the miss', function (): void {
     $config = Mage::getConfig();
 
-    $messages = configEventAreaDiagnostics(function () use ($config) {
+    $messages = configEventAreaDiagnostics(function () use ($config): void {
         expect($config->getEventConfig('maho_area_without_node', 'first_event'))->toBeNull();
         expect($config->getEventConfig('maho_area_without_node', 'second_event'))->toBeNull();
         expect($config->getEventConfig('maho_area_without_node', 'first_event'))->toBeNull();
@@ -55,22 +55,22 @@ it('returns null for an area that has no config node, and caches the miss', func
     expect($messages)->toBe([]);
 });
 
-it('dispatches an event in the crontab area without a warning', function () {
+it('dispatches an event in the crontab area without a warning', function (): void {
     Mage::app()->addEventArea('crontab');
 
-    $messages = configEventAreaDiagnostics(function () {
+    $messages = configEventAreaDiagnostics(function (): void {
         Mage::dispatchEvent('maho_test_event_1402', []);
     });
 
     expect($messages)->toBe([]);
 });
 
-it('still finds the attribute observers of the crontab area', function () {
+it('still finds the attribute observers of the crontab area', function (): void {
     expect(Maho::getCompiledAttributes()['observers']['crontab']['always'] ?? [])->not->toBeEmpty();
     expect(Maho::getCompiledAttributes()['observers']['crontab']['default'] ?? [])->not->toBeEmpty();
 });
 
-it('still reads the XML events of an area that declares them', function () {
+it('still reads the XML events of an area that declares them', function (): void {
     $config = Mage::getConfig();
     $config->setNode('maho_test_area_1402/events/maho_test_event_1402/observers/probe/class', 'Maho_Probe');
     $config->setNode('maho_test_area_1402/events/maho_test_event_1402/observers/probe/method', 'probe');

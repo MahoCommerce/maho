@@ -43,7 +43,7 @@ function untypedClassConstants(string $code): array
     return $untyped;
 }
 
-it('declares a type on each class constant', function () {
+it('declares a type on each class constant', function (): void {
     $base = Mage::getBaseDir();
     $offenders = [];
     $files = [new SplFileInfo("$base/app/Mage.php")];
@@ -64,7 +64,7 @@ it('declares a type on each class constant', function () {
     expect($offenders)->toBe([], "Declare the type of these class constants, for example `public const string NAME = 'value'`:\n" . implode("\n", $offenders));
 });
 
-it('finds an untyped constant in a class, an interface, a trait and an enum, and not a global constant', function () {
+it('finds an untyped constant in a class, an interface, a trait and an enum, and not a global constant', function (): void {
     $code = <<<'PHP'
         <?php
         const GLOBAL_CONSTANT = 1;

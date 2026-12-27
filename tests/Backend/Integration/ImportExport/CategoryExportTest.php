@@ -56,7 +56,7 @@ function getSharedTestData()
     return $testData;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     // Create export model only
     $this->exportModel = Mage::getModel('importexport/export_entity_category');
     $this->writer = Mage::getModel('importexport/export_adapter_csv');
@@ -75,7 +75,7 @@ beforeEach(function () {
 // No afterAll cleanup needed - tests create minimal temporary data
 // that doesn't interfere with other tests
 
-it('exports categories with correct CSV structure', function () {
+it('exports categories with correct CSV structure', function (): void {
     $result = ($this->getCachedExport)();
 
     expect($result)->toBeArray()
@@ -92,7 +92,7 @@ it('exports categories with correct CSV structure', function () {
         ->and($lines[0])->toContain('name');
 });
 
-it('generates correct parent-child relationships', function () {
+it('generates correct parent-child relationships', function (): void {
     $result = ($this->getCachedExport)();
     $csvContent = $result['value'];
     $lines = explode("\n", trim($csvContent));
@@ -134,7 +134,7 @@ it('generates correct parent-child relationships', function () {
     expect($foundValidParentChild)->toBeTrue();
 });
 
-it('exports multi-store data correctly', function () {
+it('exports multi-store data correctly', function (): void {
     // Create a temporary category with store-specific data for this test only
     $tempCategory = Mage::getModel('catalog/category');
     $tempCategory->setName('Temp Multi-Store Test')
@@ -180,7 +180,7 @@ it('exports multi-store data correctly', function () {
     }
 });
 
-it('excludes disabled attributes from export', function () {
+it('excludes disabled attributes from export', function (): void {
     $result = ($this->getCachedExport)();
     $csvContent = $result['value'];
     $lines = explode("\n", trim($csvContent));
@@ -196,7 +196,7 @@ it('excludes disabled attributes from export', function () {
         ->and($headerLine)->not->toContain('position');
 });
 
-it('maintains hierarchical order in export', function () {
+it('maintains hierarchical order in export', function (): void {
     $result = ($this->getCachedExport)();
     $csvContent = $result['value'];
     $lines = explode("\n", trim($csvContent));
@@ -259,7 +259,7 @@ it('maintains hierarchical order in export', function () {
     expect($foundHierarchy)->toBeTrue('Should have at least one parent-child relationship in the export');
 });
 
-it('handles categories without url_key gracefully', function () {
+it('handles categories without url_key gracefully', function (): void {
     // Create category without url_key for this test only
     $testCategory = Mage::getModel('catalog/category');
     $testCategory->setName('Test Category With Spaces!')
@@ -279,7 +279,7 @@ it('handles categories without url_key gracefully', function () {
     }
 });
 
-it('exports all required permanent attributes', function () {
+it('exports all required permanent attributes', function (): void {
     $result = ($this->getCachedExport)();
     $csvContent = $result['value'];
     $lines = explode("\n", trim($csvContent));
@@ -292,7 +292,7 @@ it('exports all required permanent attributes', function () {
         ->and($headerLine)->toContain('_store');
 });
 
-it('exports sample data categories correctly', function () {
+it('exports sample data categories correctly', function (): void {
     // Sample data has existing categories, verify meaningful content
     $result = ($this->getCachedExport)();
 

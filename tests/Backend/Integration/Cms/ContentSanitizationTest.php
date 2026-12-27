@@ -15,8 +15,8 @@ uses(Tests\MahoBackendTestCase::class);
  * directives it contains so the malicious-code filter cannot mangle them, and resolving those
  * directives only at render time.
  */
-describe('CMS page content sanitization', function () {
-    it('preserves template directives through save', function () {
+describe('CMS page content sanitization', function (): void {
+    it('preserves template directives through save', function (): void {
         $page = Mage::getModel('cms/page');
         $page->setTitle('Directive Page')
             ->setIdentifier('directive-page-' . uniqid())
@@ -35,7 +35,7 @@ describe('CMS page content sanitization', function () {
         $page->delete();
     });
 
-    it('strips malicious markup on save', function () {
+    it('strips malicious markup on save', function (): void {
         $page = Mage::getModel('cms/page');
         $page->setTitle('XSS Page')
             ->setIdentifier('xss-page-' . uniqid())
@@ -53,7 +53,7 @@ describe('CMS page content sanitization', function () {
         $page->delete();
     });
 
-    it('does not force page links into a new tab', function () {
+    it('does not force page links into a new tab', function (): void {
         // Page content is site navigation; linkFilter() belongs to article-style content only.
         $page = Mage::getModel('cms/page');
         $page->setTitle('Link Page')
@@ -71,7 +71,7 @@ describe('CMS page content sanitization', function () {
         $page->delete();
     });
 
-    it('preserves accordion and tabs markup through save', function () {
+    it('preserves accordion and tabs markup through save', function (): void {
         // The WYSIWYG accordion is plain <details> markup, and every part of it carries
         // meaning on the storefront: `name` keeps a tab group exclusive, data-style decides
         // accordion or tabs, and `open` (hand-written only) picks the visible panel.
@@ -103,7 +103,7 @@ describe('CMS page content sanitization', function () {
         $page->delete();
     });
 
-    it('preserves the grid background and width through save', function () {
+    it('preserves the grid background and width through save', function (): void {
         $content = '<div data-type="maho-columns" data-preset="2-equal" data-gap="medium" data-style="none" data-background="primary" data-bleed="full">'
             . '<div data-type="maho-column"><p>Band</p></div>'
             . '<div data-type="maho-column" data-background="muted"><p>Card</p></div>'
@@ -128,8 +128,8 @@ describe('CMS page content sanitization', function () {
     });
 });
 
-describe('CMS block content sanitization', function () {
-    it('preserves template directives through save and resolves them on render', function () {
+describe('CMS block content sanitization', function (): void {
+    it('preserves template directives through save and resolves them on render', function (): void {
         $identifier = 'directive-block-' . uniqid();
         $block = Mage::getModel('cms/block');
         $block->setTitle('Directive Block')
@@ -154,7 +154,7 @@ describe('CMS block content sanitization', function () {
         $block->delete();
     });
 
-    it('keeps the icon directive through save and renders it as inline SVG', function () {
+    it('keeps the icon directive through save and renders it as inline SVG', function (): void {
         // An author can also paste an inline <svg>, which the sanitizer now keeps. The directive
         // stays the shorter way to name an icon from the set that Maho ships.
         $identifier = 'icon-block-' . uniqid();
@@ -183,7 +183,7 @@ describe('CMS block content sanitization', function () {
         $block->delete();
     });
 
-    it('resolves directives in the widget block without mangling them', function () {
+    it('resolves directives in the widget block without mangling them', function (): void {
         // Regression: Mage_Cms_Block_Widget_Block used to run the malicious-code filter over the
         // raw content in the admin area, which URL-encoded the directive into a broken image.
         $identifier = 'directive-widget-' . uniqid();
@@ -208,7 +208,7 @@ describe('CMS block content sanitization', function () {
         $block->delete();
     });
 
-    it('strips malicious markup on save', function () {
+    it('strips malicious markup on save', function (): void {
         $block = Mage::getModel('cms/block');
         $block->setTitle('XSS Block')
             ->setIdentifier('xss-block-' . uniqid())

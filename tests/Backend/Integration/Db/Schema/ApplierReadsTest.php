@@ -105,7 +105,7 @@ function readsQueryCount(Doctrine\DBAL\Connection $live, Schema $target): int
     return $queries->count;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_setup');
     $this->connection = $this->adapter->getConnection();
     $this->clean = function (): void {
@@ -132,11 +132,11 @@ beforeEach(function () {
     };
 });
 
-afterEach(function () {
+afterEach(function (): void {
     ($this->clean)();
 });
 
-it('reads all the declared tables in a few queries', function () {
+it('reads all the declared tables in a few queries', function (): void {
     ($this->skipOnSqlite)();
     [$schema] = Collector::collect();
 
@@ -144,7 +144,7 @@ it('reads all the declared tables in a few queries', function () {
         ->and(readsQueryCount($this->connection, $schema))->toBeLessThan(30);
 });
 
-it('plans the same statements when DBAL cannot read an undeclared table', function () {
+it('plans the same statements when DBAL cannot read an undeclared table', function (): void {
     ($this->skipOnSqlite)();
     $isPostgres = $this->adapter instanceof Pgsql;
     if ($isPostgres) {
@@ -161,13 +161,13 @@ it('plans the same statements when DBAL cannot read an undeclared table', functi
         ->and(str_contains($statements, READS_CHILD_TABLE))->toBe($isPostgres);
 });
 
-it('needs nothing more once the plan is applied', function () {
+it('needs nothing more once the plan is applied', function (): void {
     Applier::execute($this->adapter, Applier::plan($this->connection, readsProbeSchema(true)));
 
     expect(Applier::plan($this->connection, readsProbeSchema(true)))->toBe([]);
 });
 
-it('does not take a table of another PostgreSQL schema for its own', function () {
+it('does not take a table of another PostgreSQL schema for its own', function (): void {
     if (!$this->adapter instanceof Pgsql) {
         $this->markTestSkipped('Only PostgreSQL has schemas inside a database.');
     }
@@ -180,7 +180,7 @@ it('does not take a table of another PostgreSQL schema for its own', function ()
     expect(Applier::plan($this->connection, readsProbeSchema(true)))->toBe($expected);
 });
 
-it('does not take the index of a PostgreSQL table whose name differs only by its case', function () {
+it('does not take the index of a PostgreSQL table whose name differs only by its case', function (): void {
     if (!$this->adapter instanceof Pgsql) {
         $this->markTestSkipped('Only PostgreSQL changes the case of a name without quotes.');
     }
@@ -196,7 +196,7 @@ it('does not take the index of a PostgreSQL table whose name differs only by its
     expect(Applier::plan($this->connection, $declared, '', false))->toBe([]);
 });
 
-it('reads no table when the database has none of the declared ones', function () {
+it('reads no table when the database has none of the declared ones', function (): void {
     $queries = readsQueryCount($this->connection, Schema::editor()->setTables(
         Table::editor()->setUnquotedName(READS_LATTER_TABLE)->addColumn(MahoSchema::column('label', Types::STRING, length: 32))->create(),
     )->create());

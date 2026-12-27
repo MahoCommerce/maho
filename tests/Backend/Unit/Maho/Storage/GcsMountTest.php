@@ -12,7 +12,7 @@ use Maho\Storage\AdapterFactory;
 use Maho\Storage\Mount;
 use Maho\Storage\MountDefinition;
 
-describe('Maho\Storage\Mount on Google Cloud Storage', function () {
+describe('Maho\Storage\Mount on Google Cloud Storage', function (): void {
     it('builds the adapter through the factory and its public url with no request', function (): void {
         $definition = new MountDefinition(name: 'media', adapterType: 'gcs', adapterOptions: [
             'bucket' => 'maho-test',

@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('URL rewrite lookup by request path', function () {
-    it('prefers the rewrite of the store view over the rewrite of store 0 for the same path', function () {
+describe('URL rewrite lookup by request path', function (): void {
+    it('prefers the rewrite of the store view over the rewrite of store 0 for the same path', function (): void {
         $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
         $path = 'load-order-' . uniqid();
         $write = Mage::getSingleton('core/resource')->getConnection('core_write');

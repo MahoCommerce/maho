@@ -50,7 +50,7 @@ function renderOauthLoginTemplate(string $template): string
     }
 }
 
-it('escapes the consumer name on the login page', function (string $template) {
+it('escapes the consumer name on the login page', function (string $template): void {
     $html = renderOauthLoginTemplate($template);
 
     expect($html)->not->toContain('<script>alert')

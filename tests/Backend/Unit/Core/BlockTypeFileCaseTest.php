@@ -19,7 +19,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('finds the class file of every layout and widget block type with the same case', function () {
+it('finds the class file of every layout and widget block type with the same case', function (): void {
     $types = [];
 
     $designFiles = new RecursiveIteratorIterator(

@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('returns the indexed minimal and maximal price of a bundle', function () {
+it('returns the indexed minimal and maximal price of a bundle', function (): void {
     $product = Mage::getModel('catalog/product')->setStoreId(1)
         ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_BUNDLE)
         ->setData('min_price', 10.0)

@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Blog Post Basic Integration', function () {
-    test('can perform full CRUD cycle', function () {
+describe('Blog Post Basic Integration', function (): void {
+    test('can perform full CRUD cycle', function (): void {
         // CREATE
         $post = Mage::getModel('blog/post');
         $post->setTitle('Integration Test Post');
@@ -53,7 +53,7 @@ describe('Blog Post Basic Integration', function () {
         expect($deletedPost->getId())->toBeNull();
     });
 
-    test('preserves template directives with nested quotes through save', function () {
+    test('preserves template directives with nested quotes through save', function (): void {
         // {{media url="..."}} inside an img src has quotes that are invalid HTML attribute syntax;
         // the content filter must not mangle it (getFilteredContent resolves it on output).
         $post = Mage::getModel('blog/post');
@@ -69,7 +69,7 @@ describe('Blog Post Basic Integration', function () {
         $post->delete();
     });
 
-    test('resolves a media directive on output', function () {
+    test('resolves a media directive on output', function (): void {
         // The stored directive must actually resolve to a real media URL when the
         // post is rendered via getFilteredContent().
         $post = Mage::getModel('blog/post');
@@ -86,7 +86,7 @@ describe('Blog Post Basic Integration', function () {
         $post->delete();
     });
 
-    test('strips malicious code wrapped in a directive on output', function () {
+    test('strips malicious code wrapped in a directive on output', function (): void {
         // Regression: masking {{...}} spans and restoring them verbatim let arbitrary
         // markup inside braces bypass the malicious-code filter. The rendered output
         // must never contain executable markup, even when wrapped in braces.
@@ -103,7 +103,7 @@ describe('Blog Post Basic Integration', function () {
         $post->delete();
     });
 
-    test('strips malicious code smuggled into something that looks like a directive', function () {
+    test('strips malicious code smuggled into something that looks like a directive', function (): void {
         // Regression: the mask pattern accepted any body after the leading keyword characters,
         // so {{a<script>…}} was treated as a real directive and restored verbatim, and the
         // template filter leaves an unknown directive in the output as-is, so it reached the page.
@@ -120,7 +120,7 @@ describe('Blog Post Basic Integration', function () {
         $post->delete();
     });
 
-    test('can handle store relationships', function () {
+    test('can handle store relationships', function (): void {
         $post = Mage::getModel('blog/post');
         $post->setTitle('Store Test Post');
         $post->setContent('Testing store relationships');

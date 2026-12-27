@@ -41,7 +41,7 @@ function categorySetImportRootName(): string
     return (string) Mage::getModel('catalog/category')->load(2)->getName();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->suffix = substr(uniqid(), -6);
     $type = Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Category::ENTITY);
     $this->defaultSetId = (int) $type->getDefaultAttributeSetId();
@@ -69,7 +69,7 @@ beforeEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (Mage::getResourceModel('catalog/category_collection')->addAttributeToFilter('url_key', ['like' => 'cs-' . $this->suffix . '%']) as $category) {
         $category = Mage::getModel('catalog/category')->load($category->getId());
         if ($category->getId()) {
@@ -81,7 +81,7 @@ afterEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('gives a new category the set of the column, or else the set of its parent', function () {
+it('gives a new category the set of the column, or else the set of its parent', function (): void {
     $brand = 'cs-' . $this->suffix . '-brand';
     $child = 'cs-' . $this->suffix . '-child';
     $plain = 'cs-' . $this->suffix . '-plain';
@@ -101,7 +101,7 @@ it('gives a new category the set of the column, or else the set of its parent', 
         ->and(categorySetImportFind($plain)->getAttributeSetId())->toBe((int) Mage::getModel('catalog/category')->load(2)->getAttributeSetId() ?: $this->defaultSetId);
 });
 
-it('refuses a value of an attribute that is not in the set of the category', function () {
+it('refuses a value of an attribute that is not in the set of the category', function (): void {
     $plain = 'cs-' . $this->suffix . '-refused';
 
     $entity = categorySetImport([
@@ -113,7 +113,7 @@ it('refuses a value of an attribute that is not in the set of the category', fun
         ->and(categorySetImportFind($plain)->getId())->toBeNull();
 });
 
-it('refuses a set name that is not a set of categories', function () {
+it('refuses a set name that is not a set of categories', function (): void {
     $entity = categorySetImport([
         ['_root', '_path', 'name', '_attribute_set'],
         [categorySetImportRootName(), 'cs-' . $this->suffix . '-unknown', 'CS Unknown', 'No Such Set'],
@@ -122,7 +122,7 @@ it('refuses a set name that is not a set of categories', function () {
     expect($entity->getErrorMessages())->toHaveKey('Attribute set "No Such Set" is not a set of categories');
 });
 
-it('exports the name of the set of each category', function () {
+it('exports the name of the set of each category', function (): void {
     $brand = 'cs-' . $this->suffix . '-export';
     categorySetImport([
         ['_root', '_path', 'name', '_attribute_set'],

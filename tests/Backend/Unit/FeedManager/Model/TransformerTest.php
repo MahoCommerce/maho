@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Transformer Factory', function () {
-    test('returns all available transformers', function () {
+describe('Transformer Factory', function (): void {
+    test('returns all available transformers', function (): void {
         $available = Maho_FeedManager_Model_Transformer::getAvailableTransformers();
         expect($available)->toBeArray()
             ->and($available)->toContain('strip_tags')
@@ -33,21 +33,21 @@ describe('Transformer Factory', function () {
             ->and($available)->toHaveCount(18);
     });
 
-    test('getTransformer returns null for nonexistent transformer', function () {
+    test('getTransformer returns null for nonexistent transformer', function (): void {
         $transformer = Maho_FeedManager_Model_Transformer::getTransformer('nonexistent');
         expect($transformer)->toBeNull();
     });
 
-    test('hasTransformer returns true for registered transformers', function () {
+    test('hasTransformer returns true for registered transformers', function (): void {
         expect(Maho_FeedManager_Model_Transformer::hasTransformer('strip_tags'))->toBeTrue();
         expect(Maho_FeedManager_Model_Transformer::hasTransformer('uppercase'))->toBeTrue();
     });
 
-    test('hasTransformer returns false for unregistered transformers', function () {
+    test('hasTransformer returns false for unregistered transformers', function (): void {
         expect(Maho_FeedManager_Model_Transformer::hasTransformer('nonexistent'))->toBeFalse();
     });
 
-    test('getTransformerOptions excludes internal-only transformers', function () {
+    test('getTransformerOptions excludes internal-only transformers', function (): void {
         $options = Maho_FeedManager_Model_Transformer::getTransformerOptions();
         expect($options)->toBeArray()
             ->and($options)->not->toHaveKey('combine_fields')
@@ -55,7 +55,7 @@ describe('Transformer Factory', function () {
             ->and($options)->toHaveKey('uppercase');
     });
 
-    test('getTransformersByCategory returns all categories', function () {
+    test('getTransformersByCategory returns all categories', function (): void {
         $categories = Maho_FeedManager_Model_Transformer::getTransformersByCategory();
         expect($categories)->toBeArray()
             ->and($categories)->toHaveKey('Text Formatting')
@@ -66,12 +66,12 @@ describe('Transformer Factory', function () {
             ->and($categories)->toHaveKey('Advanced');
     });
 
-    test('apply returns original value for nonexistent transformer', function () {
+    test('apply returns original value for nonexistent transformer', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('hello', 'nonexistent');
         expect($result)->toBe('hello');
     });
 
-    test('pipeline chains multiple transformations', function () {
+    test('pipeline chains multiple transformations', function (): void {
         $result = Maho_FeedManager_Model_Transformer::pipeline('hello world', [
             ['transformer' => 'uppercase'],
             ['transformer' => 'truncate', 'options' => ['max_length' => '5']],
@@ -79,7 +79,7 @@ describe('Transformer Factory', function () {
         expect($result)->toBe('HELLO');
     });
 
-    test('parseChainString parses transformer chain', function () {
+    test('parseChainString parses transformer chain', function (): void {
         $chain = Maho_FeedManager_Model_Transformer::parseChainString('uppercase|truncate:max_length=10');
         expect($chain)->toHaveCount(2)
             ->and($chain[0]['transformer'])->toBe('uppercase')
@@ -88,19 +88,19 @@ describe('Transformer Factory', function () {
             ->and($chain[1]['options'])->toBe(['max_length' => '10']);
     });
 
-    test('parseChainString returns empty array for empty string', function () {
+    test('parseChainString returns empty array for empty string', function (): void {
         $chain = Maho_FeedManager_Model_Transformer::parseChainString('');
         expect($chain)->toBe([]);
     });
 
-    test('parseChainString skips nonexistent transformers', function () {
+    test('parseChainString skips nonexistent transformers', function (): void {
         $chain = Maho_FeedManager_Model_Transformer::parseChainString('uppercase|nonexistent|lowercase');
         expect($chain)->toHaveCount(2)
             ->and($chain[0]['transformer'])->toBe('uppercase')
             ->and($chain[1]['transformer'])->toBe('lowercase');
     });
 
-    test('buildChainString round-trips with parseChainString', function () {
+    test('buildChainString round-trips with parseChainString', function (): void {
         $original = 'uppercase|truncate:max_length=10,suffix=...';
         $chain = Maho_FeedManager_Model_Transformer::parseChainString($original);
         $rebuilt = Maho_FeedManager_Model_Transformer::buildChainString($chain);
@@ -108,7 +108,7 @@ describe('Transformer Factory', function () {
     });
 });
 
-describe('TransformerInterface compliance', function () {
+describe('TransformerInterface compliance', function (): void {
     $transformerCodes = [
         'strip_tags', 'truncate', 'default_value', 'prepend_append', 'replace',
         'map_values', 'format_price', 'format_date', 'url_encode', 'combine_fields',
@@ -116,22 +116,22 @@ describe('TransformerInterface compliance', function () {
     ];
 
     foreach ($transformerCodes as $code) {
-        test("{$code} implements getCode correctly", function () use ($code) {
+        test("{$code} implements getCode correctly", function () use ($code): void {
             $transformer = Maho_FeedManager_Model_Transformer::getTransformer($code);
             expect($transformer->getCode())->toBe($code);
         });
 
-        test("{$code} has a non-empty name", function () use ($code) {
+        test("{$code} has a non-empty name", function () use ($code): void {
             $transformer = Maho_FeedManager_Model_Transformer::getTransformer($code);
             expect($transformer->getName())->toBeString()->not->toBeEmpty();
         });
 
-        test("{$code} has a non-empty description", function () use ($code) {
+        test("{$code} has a non-empty description", function () use ($code): void {
             $transformer = Maho_FeedManager_Model_Transformer::getTransformer($code);
             expect($transformer->getDescription())->toBeString()->not->toBeEmpty();
         });
 
-        test("{$code} validateOptions names each missing required option", function () use ($code) {
+        test("{$code} validateOptions names each missing required option", function () use ($code): void {
             $transformer = Maho_FeedManager_Model_Transformer::getTransformer($code);
             $required = array_filter($transformer->getOptionDefinitions(), fn(array $definition): bool => !empty($definition['required']));
             $missing = array_map(fn(array $definition): string => "Missing required option: {$definition['label']}", array_values($required));
@@ -140,13 +140,13 @@ describe('TransformerInterface compliance', function () {
     }
 });
 
-describe('StripTags Transformer', function () {
-    test('strips all HTML tags', function () {
+describe('StripTags Transformer', function (): void {
+    test('strips all HTML tags', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('<p>Hello <b>world</b></p>', 'strip_tags');
         expect($result)->toBe('Hello world');
     });
 
-    test('preserves allowed tags', function () {
+    test('preserves allowed tags', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(
             '<p>Hello <b>world</b></p>',
             'strip_tags',
@@ -155,12 +155,12 @@ describe('StripTags Transformer', function () {
         expect($result)->toBe('Hello <b>world</b>');
     });
 
-    test('decodes HTML entities by default', function () {
+    test('decodes HTML entities by default', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('Hello &amp; world', 'strip_tags');
         expect($result)->toBe('Hello & world');
     });
 
-    test('preserves HTML entities when decode_entities is false', function () {
+    test('preserves HTML entities when decode_entities is false', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(
             'Hello &amp; world',
             'strip_tags',
@@ -169,14 +169,14 @@ describe('StripTags Transformer', function () {
         expect($result)->toBe('Hello &amp; world');
     });
 
-    test('normalizes whitespace', function () {
+    test('normalizes whitespace', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply("<p>Hello\n\n  world</p>", 'strip_tags');
         expect($result)->toBe('Hello world');
     });
 });
 
-describe('Truncate Transformer', function () {
-    test('truncates text exceeding max length', function () {
+describe('Truncate Transformer', function (): void {
+    test('truncates text exceeding max length', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(
             'Hello World',
             'truncate',
@@ -185,7 +185,7 @@ describe('Truncate Transformer', function () {
         expect($result)->toBe('Hello');
     });
 
-    test('does not truncate text within max length', function () {
+    test('does not truncate text within max length', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(
             'Hello',
             'truncate',
@@ -194,7 +194,7 @@ describe('Truncate Transformer', function () {
         expect($result)->toBe('Hello');
     });
 
-    test('appends suffix when truncating', function () {
+    test('appends suffix when truncating', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(
             'Hello World',
             'truncate',
@@ -203,7 +203,7 @@ describe('Truncate Transformer', function () {
         expect($result)->toBe('Hello...');
     });
 
-    test('respects word boundary', function () {
+    test('respects word boundary', function (): void {
         // 'Hello beautiful world' with max_length=18, suffix='...'
         // effectiveLength = 18 - 3 = 15
         // substr(0,15) = 'Hello beautiful'
@@ -221,7 +221,7 @@ describe('Truncate Transformer', function () {
         expect($result)->toBe('Hello beautiful...');
     });
 
-    test('handles empty string', function () {
+    test('handles empty string', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(
             '',
             'truncate',
@@ -231,33 +231,33 @@ describe('Truncate Transformer', function () {
     });
 });
 
-describe('DefaultValue Transformer', function () {
-    test('returns default when value is null', function () {
+describe('DefaultValue Transformer', function (): void {
+    test('returns default when value is null', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(null, 'default_value', ['default' => 'N/A']);
         expect($result)->toBe('N/A');
     });
 
-    test('returns default when value is empty string', function () {
+    test('returns default when value is empty string', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('', 'default_value', ['default' => 'N/A']);
         expect($result)->toBe('N/A');
     });
 
-    test('returns default when value is empty array', function () {
+    test('returns default when value is empty array', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply([], 'default_value', ['default' => 'N/A']);
         expect($result)->toBe('N/A');
     });
 
-    test('returns original value when not empty', function () {
+    test('returns original value when not empty', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('Hello', 'default_value', ['default' => 'N/A']);
         expect($result)->toBe('Hello');
     });
 
-    test('does not treat zero as empty by default', function () {
+    test('does not treat zero as empty by default', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(0, 'default_value', ['default' => 'N/A']);
         expect($result)->toBe(0);
     });
 
-    test('treats zero as empty when empty_includes_zero is enabled', function () {
+    test('treats zero as empty when empty_includes_zero is enabled', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(0, 'default_value', [
             'default' => 'N/A',
             'empty_includes_zero' => '1',
@@ -265,7 +265,7 @@ describe('DefaultValue Transformer', function () {
         expect($result)->toBe('N/A');
     });
 
-    test('treats string zero as empty when empty_includes_zero is enabled', function () {
+    test('treats string zero as empty when empty_includes_zero is enabled', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('0', 'default_value', [
             'default' => 'N/A',
             'empty_includes_zero' => '1',
@@ -274,18 +274,18 @@ describe('DefaultValue Transformer', function () {
     });
 });
 
-describe('PrependAppend Transformer', function () {
-    test('prepends text', function () {
+describe('PrependAppend Transformer', function (): void {
+    test('prepends text', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('World', 'prepend_append', ['prepend' => 'Hello ']);
         expect($result)->toBe('Hello World');
     });
 
-    test('appends text', function () {
+    test('appends text', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('Hello', 'prepend_append', ['append' => ' World']);
         expect($result)->toBe('Hello World');
     });
 
-    test('prepends and appends together', function () {
+    test('prepends and appends together', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('World', 'prepend_append', [
             'prepend' => 'Hello ',
             'append' => '!',
@@ -293,7 +293,7 @@ describe('PrependAppend Transformer', function () {
         expect($result)->toBe('Hello World!');
     });
 
-    test('skips empty value by default', function () {
+    test('skips empty value by default', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('', 'prepend_append', [
             'prepend' => 'Hello ',
             'append' => '!',
@@ -301,7 +301,7 @@ describe('PrependAppend Transformer', function () {
         expect($result)->toBe('');
     });
 
-    test('applies to empty value when skip_if_empty is disabled', function () {
+    test('applies to empty value when skip_if_empty is disabled', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('', 'prepend_append', [
             'prepend' => 'Hello ',
             'append' => '!',
@@ -311,8 +311,8 @@ describe('PrependAppend Transformer', function () {
     });
 });
 
-describe('Replace Transformer', function () {
-    test('performs simple string replacement', function () {
+describe('Replace Transformer', function (): void {
+    test('performs simple string replacement', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('Hello World', 'replace', [
             'search' => 'World',
             'replace' => 'PHP',
@@ -320,14 +320,14 @@ describe('Replace Transformer', function () {
         expect($result)->toBe('Hello PHP');
     });
 
-    test('removes text when replace is empty', function () {
+    test('removes text when replace is empty', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('Hello World', 'replace', [
             'search' => ' World',
         ]);
         expect($result)->toBe('Hello');
     });
 
-    test('performs case-insensitive replacement', function () {
+    test('performs case-insensitive replacement', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('Hello WORLD', 'replace', [
             'search' => 'world',
             'replace' => 'PHP',
@@ -336,7 +336,7 @@ describe('Replace Transformer', function () {
         expect($result)->toBe('Hello PHP');
     });
 
-    test('performs regex replacement', function () {
+    test('performs regex replacement', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('Price: $19.99', 'replace', [
             'search' => '/\$[\d.]+/',
             'replace' => 'PRICE',
@@ -345,34 +345,34 @@ describe('Replace Transformer', function () {
         expect($result)->toBe('Price: PRICE');
     });
 
-    test('returns value unchanged when search is empty', function () {
+    test('returns value unchanged when search is empty', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('Hello', 'replace', ['search' => '']);
         expect($result)->toBe('Hello');
     });
 
-    test('validates invalid regex pattern', function () {
+    test('validates invalid regex pattern', function (): void {
         $transformer = Maho_FeedManager_Model_Transformer::getTransformer('replace');
         $errors = $transformer->validateOptions(['search' => '/[invalid/', 'is_regex' => '1']);
         expect($errors)->not->toBeEmpty();
     });
 });
 
-describe('MapValues Transformer', function () {
-    test('maps value according to mapping', function () {
+describe('MapValues Transformer', function (): void {
+    test('maps value according to mapping', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('1', 'map_values', [
             'mapping' => "1=in_stock\n2=out_of_stock",
         ]);
         expect($result)->toBe('in_stock');
     });
 
-    test('returns original value when no mapping found and no default', function () {
+    test('returns original value when no mapping found and no default', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('3', 'map_values', [
             'mapping' => "1=in_stock\n2=out_of_stock",
         ]);
         expect($result)->toBe('3');
     });
 
-    test('returns default when no mapping found', function () {
+    test('returns default when no mapping found', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('3', 'map_values', [
             'mapping' => "1=in_stock\n2=out_of_stock",
             'default' => 'unknown',
@@ -380,14 +380,14 @@ describe('MapValues Transformer', function () {
         expect($result)->toBe('unknown');
     });
 
-    test('performs case-insensitive matching by default', function () {
+    test('performs case-insensitive matching by default', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('YES', 'map_values', [
             'mapping' => "yes=true\nno=false",
         ]);
         expect($result)->toBe('true');
     });
 
-    test('performs case-sensitive matching when enabled', function () {
+    test('performs case-sensitive matching when enabled', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('YES', 'map_values', [
             'mapping' => "yes=true\nno=false",
             'case_sensitive' => '1',
@@ -396,13 +396,13 @@ describe('MapValues Transformer', function () {
     });
 });
 
-describe('FormatPrice Transformer', function () {
-    test('formats price with currency', function () {
+describe('FormatPrice Transformer', function (): void {
+    test('formats price with currency', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('19.99', 'format_price', ['currency' => 'EUR']);
         expect($result)->toBe('19.99 EUR');
     });
 
-    test('formats price with custom decimals', function () {
+    test('formats price with custom decimals', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('19.999', 'format_price', [
             'decimals' => '2',
             'currency' => 'USD',
@@ -410,7 +410,7 @@ describe('FormatPrice Transformer', function () {
         expect($result)->toBe('20.00 USD');
     });
 
-    test('formats price with custom separators', function () {
+    test('formats price with custom separators', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('1234.56', 'format_price', [
             'decimal_separator' => ',',
             'thousands_separator' => '.',
@@ -419,46 +419,46 @@ describe('FormatPrice Transformer', function () {
         expect($result)->toBe('1.234,56 EUR');
     });
 
-    test('returns empty string when skip_if_empty is enabled and value is null', function () {
+    test('returns empty string when skip_if_empty is enabled and value is null', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(null, 'format_price', ['skip_if_empty' => '1']);
         expect($result)->toBe('');
     });
 
-    test('returns empty string when skip_if_empty is enabled and value is empty', function () {
+    test('returns empty string when skip_if_empty is enabled and value is empty', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('', 'format_price', ['skip_if_empty' => '1']);
         expect($result)->toBe('');
     });
 
-    test('returns empty string when skip_if_empty is enabled and value is zero', function () {
+    test('returns empty string when skip_if_empty is enabled and value is zero', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('0', 'format_price', ['skip_if_empty' => '1']);
         expect($result)->toBe('');
     });
 
-    test('returns non-numeric values unchanged when skip_if_empty is disabled', function () {
+    test('returns non-numeric values unchanged when skip_if_empty is disabled', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('not-a-number', 'format_price');
         expect($result)->toBe('not-a-number');
     });
 
-    test('returns empty for non-numeric when skip_if_empty is enabled', function () {
+    test('returns empty for non-numeric when skip_if_empty is enabled', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('not-a-number', 'format_price', ['skip_if_empty' => '1']);
         expect($result)->toBe('');
     });
 
-    test('formats without currency when not specified', function () {
+    test('formats without currency when not specified', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('19.99', 'format_price');
         expect($result)->toBe('19.99');
     });
 });
 
-describe('FormatDate Transformer', function () {
-    test('formats date with output format', function () {
+describe('FormatDate Transformer', function (): void {
+    test('formats date with output format', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('2025-06-15 14:30:00', 'format_date', [
             'output_format' => 'Y-m-d',
         ]);
         expect($result)->toBe('2025-06-15');
     });
 
-    test('formats date with specific input format', function () {
+    test('formats date with specific input format', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('15/06/2025', 'format_date', [
             'input_format' => 'd/m/Y',
             'output_format' => 'Y-m-d',
@@ -466,17 +466,17 @@ describe('FormatDate Transformer', function () {
         expect($result)->toBe('2025-06-15');
     });
 
-    test('returns empty value unchanged', function () {
+    test('returns empty value unchanged', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('', 'format_date', ['output_format' => 'Y-m-d']);
         expect($result)->toBe('');
     });
 
-    test('returns null unchanged', function () {
+    test('returns null unchanged', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(null, 'format_date', ['output_format' => 'Y-m-d']);
         expect($result)->toBeNull();
     });
 
-    test('returns original value when input format does not match', function () {
+    test('returns original value when input format does not match', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('not-a-date', 'format_date', [
             'input_format' => 'd/m/Y',
             'output_format' => 'Y-m-d',
@@ -484,7 +484,7 @@ describe('FormatDate Transformer', function () {
         expect($result)->toBe('not-a-date');
     });
 
-    test('converts timezone', function () {
+    test('converts timezone', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('2025-06-15 00:00:00', 'format_date', [
             'output_format' => 'Y-m-d H:i:s',
             'timezone' => 'Australia/Sydney',
@@ -493,18 +493,18 @@ describe('FormatDate Transformer', function () {
     });
 });
 
-describe('UrlEncode Transformer', function () {
-    test('encodes with rawurlencode by default (path mode)', function () {
+describe('UrlEncode Transformer', function (): void {
+    test('encodes with rawurlencode by default (path mode)', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('hello world', 'url_encode');
         expect($result)->toBe('hello%20world');
     });
 
-    test('encodes with urlencode in query mode', function () {
+    test('encodes with urlencode in query mode', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('hello world', 'url_encode', ['encode_type' => 'query']);
         expect($result)->toBe('hello+world');
     });
 
-    test('encodes full URL preserving structure', function () {
+    test('encodes full URL preserving structure', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(
             'https://example.com/path with spaces/page',
             'url_encode',
@@ -515,8 +515,8 @@ describe('UrlEncode Transformer', function () {
     });
 });
 
-describe('CombineFields Transformer', function () {
-    test('combines fields using template', function () {
+describe('CombineFields Transformer', function (): void {
+    test('combines fields using template', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(null, 'combine_fields', [
             'template' => '{{brand}} - {{name}}',
         ], [
@@ -526,7 +526,7 @@ describe('CombineFields Transformer', function () {
         expect($result)->toBe('Acme - Widget');
     });
 
-    test('returns empty when skip_if_any_empty and field is missing', function () {
+    test('returns empty when skip_if_any_empty and field is missing', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(null, 'combine_fields', [
             'template' => '{{brand}} - {{name}}',
             'skip_if_any_empty' => '1',
@@ -536,7 +536,7 @@ describe('CombineFields Transformer', function () {
         expect($result)->toBe('');
     });
 
-    test('returns template with empty placeholder when field is missing', function () {
+    test('returns template with empty placeholder when field is missing', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply(null, 'combine_fields', [
             'template' => '{{brand}} - {{name}}',
         ], [
@@ -545,12 +545,12 @@ describe('CombineFields Transformer', function () {
         expect($result)->toBe('Acme - ');
     });
 
-    test('returns original value when template is empty', function () {
+    test('returns original value when template is empty', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('original', 'combine_fields', ['template' => '']);
         expect($result)->toBe('original');
     });
 
-    test('returns template when no placeholders', function () {
+    test('returns template when no placeholders', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('original', 'combine_fields', [
             'template' => 'Static text',
         ]);
@@ -558,8 +558,8 @@ describe('CombineFields Transformer', function () {
     });
 });
 
-describe('Conditional Transformer', function () {
-    test('applies the operator', function (mixed $value, array $options, string $expected) {
+describe('Conditional Transformer', function (): void {
+    test('applies the operator', function (mixed $value, array $options, string $expected): void {
         expect(Maho_FeedManager_Model_Transformer::apply($value, 'conditional', $options))->toBe($expected);
     })->with([
         'eq matches' => ['1', ['operator' => 'eq', 'compare_value' => '1', 'true_value' => 'in stock', 'false_value' => 'out of stock'], 'in stock'],
@@ -577,7 +577,7 @@ describe('Conditional Transformer', function () {
         'not_in' => ['yellow', ['operator' => 'not_in', 'compare_value' => 'red, green, blue', 'true_value' => 'other', 'false_value' => 'primary'], 'other'],
     ]);
 
-    test('replaces {{value}} placeholder in output', function () {
+    test('replaces {{value}} placeholder in output', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('Hello', 'conditional', [
             'operator' => 'not_empty',
             'true_value' => 'Value: {{value}}',
@@ -586,7 +586,7 @@ describe('Conditional Transformer', function () {
         expect($result)->toBe('Value: Hello');
     });
 
-    test('checks condition_field from productData', function () {
+    test('checks condition_field from productData', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('current_value', 'conditional', [
             'condition_field' => 'status',
             'operator' => 'eq',
@@ -600,8 +600,8 @@ describe('Conditional Transformer', function () {
     });
 });
 
-describe('RelativeDateRange Transformer', function () {
-    test('emits a start/end range spanning the configured offset', function () {
+describe('RelativeDateRange Transformer', function (): void {
+    test('emits a start/end range spanning the configured offset', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('', 'relative_date_range', [
             'output_format' => 'Y-m-d',
             'start_amount' => '0',
@@ -614,7 +614,7 @@ describe('RelativeDateRange Transformer', function () {
         expect($days)->toBe(90);
     });
 
-    test('ignores the incoming value', function () {
+    test('ignores the incoming value', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('ignored', 'relative_date_range', [
             'output_format' => 'Y-m-d',
             'timezone' => 'UTC',
@@ -623,7 +623,7 @@ describe('RelativeDateRange Transformer', function () {
         expect($result)->toContain('/');
     });
 
-    test('supports a backward start direction', function () {
+    test('supports a backward start direction', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('', 'relative_date_range', [
             'output_format' => 'Y-m-d',
             'start_direction' => '-',
@@ -638,7 +638,7 @@ describe('RelativeDateRange Transformer', function () {
         expect($days)->toBe(7);
     });
 
-    test('returns the original value when the timezone is invalid', function () {
+    test('returns the original value when the timezone is invalid', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('original', 'relative_date_range', [
             'timezone' => 'Not/ARealZone',
         ]);
@@ -646,40 +646,40 @@ describe('RelativeDateRange Transformer', function () {
     });
 });
 
-describe('Direction-aware option trimming', function () {
-    test('preserves the inside-edge space on prepend_append append', function () {
+describe('Direction-aware option trimming', function (): void {
+    test('preserves the inside-edge space on prepend_append append', function (): void {
         $chain = Maho_FeedManager_Model_Transformer::parseChainString('prepend_append:append= kg');
         expect($chain[0]['options']['append'])->toBe(' kg');
     });
 
-    test('preserves the inside-edge space on prepend_append prepend', function () {
+    test('preserves the inside-edge space on prepend_append prepend', function (): void {
         $chain = Maho_FeedManager_Model_Transformer::parseChainString('prepend_append:prepend=Approx ');
         expect($chain[0]['options']['prepend'])->toBe('Approx ');
     });
 
-    test('strips the outer edge on prepend_append affixes', function () {
+    test('strips the outer edge on prepend_append affixes', function (): void {
         $chain = Maho_FeedManager_Model_Transformer::parseChainString('prepend_append:append=kg ');
         expect($chain[0]['options']['append'])->toBe('kg');
     });
 
-    test('fully trims option values for other transformers', function () {
+    test('fully trims option values for other transformers', function (): void {
         $chain = Maho_FeedManager_Model_Transformer::parseChainString('conditional:compare_value= 1 ');
         expect($chain[0]['options']['compare_value'])->toBe('1');
     });
 });
 
-describe('Round Transformer', function () {
-    test('rounds to specified precision', function () {
+describe('Round Transformer', function (): void {
+    test('rounds to specified precision', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('3.456', 'round', ['precision' => '2']);
         expect($result)->toBe(3.46);
     });
 
-    test('rounds to zero decimal places by default', function () {
+    test('rounds to zero decimal places by default', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('3.6', 'round');
         expect($result)->toBe(4.0);
     });
 
-    test('supports ceil mode', function () {
+    test('supports ceil mode', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('3.21', 'round', [
             'precision' => '1',
             'mode' => 'ceil',
@@ -687,7 +687,7 @@ describe('Round Transformer', function () {
         expect($result)->toBe(3.3);
     });
 
-    test('supports floor mode', function () {
+    test('supports floor mode', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('3.29', 'round', [
             'precision' => '1',
             'mode' => 'floor',
@@ -695,69 +695,69 @@ describe('Round Transformer', function () {
         expect($result)->toBe(3.2);
     });
 
-    test('returns non-numeric values unchanged', function () {
+    test('returns non-numeric values unchanged', function (): void {
         expect(Maho_FeedManager_Model_Transformer::apply('abc', 'round'))->toBe('abc');
     });
 });
 
-describe('Uppercase Transformer', function () {
-    test('converts text to uppercase', function () {
+describe('Uppercase Transformer', function (): void {
+    test('converts text to uppercase', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('hello world', 'uppercase');
         expect($result)->toBe('HELLO WORLD');
     });
 
-    test('handles already uppercase text', function () {
+    test('handles already uppercase text', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('HELLO', 'uppercase');
         expect($result)->toBe('HELLO');
     });
 
-    test('handles multibyte characters', function () {
+    test('handles multibyte characters', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('café', 'uppercase');
         expect($result)->toBe('CAFÉ');
     });
 });
 
-describe('Lowercase Transformer', function () {
-    test('converts text to lowercase', function () {
+describe('Lowercase Transformer', function (): void {
+    test('converts text to lowercase', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('HELLO WORLD', 'lowercase');
         expect($result)->toBe('hello world');
     });
 
-    test('handles already lowercase text', function () {
+    test('handles already lowercase text', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('hello', 'lowercase');
         expect($result)->toBe('hello');
     });
 
-    test('handles multibyte characters', function () {
+    test('handles multibyte characters', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('CAFÉ', 'lowercase');
         expect($result)->toBe('café');
     });
 });
 
-describe('Capitalise Transformer', function () {
-    test('converts to title case by default', function () {
+describe('Capitalise Transformer', function (): void {
+    test('converts to title case by default', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('hello world', 'capitalise');
         expect($result)->toBe('Hello World');
     });
 
-    test('capitalises first letter only', function () {
+    test('capitalises first letter only', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('hello world', 'capitalise', ['mode' => 'first']);
         expect($result)->toBe('Hello world');
     });
 
-    test('capitalises sentences', function () {
+    test('capitalises sentences', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('hello world. goodbye world', 'capitalise', ['mode' => 'sentence']);
         expect($result)->toBe('Hello world. Goodbye world');
     });
 
-    test('handles empty string in first mode', function () {
+    test('handles empty string in first mode', function (): void {
         $result = Maho_FeedManager_Model_Transformer::apply('', 'capitalise', ['mode' => 'first']);
         expect($result)->toBe('');
     });
 });
 
-describe('Text transformers', function () {
-    test('return a non-string value unchanged', function (string $transformer, array $options, mixed $value) {
+describe('Text transformers', function (): void {
+    test('return a non-string value unchanged', function (string $transformer, array $options, mixed $value): void {
         expect(Maho_FeedManager_Model_Transformer::apply($value, $transformer, $options))->toBe($value);
     })->with([
         'strip_tags integer' => ['strip_tags', [], 42],

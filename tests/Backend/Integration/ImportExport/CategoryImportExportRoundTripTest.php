@@ -11,7 +11,7 @@ use Tests\MahoBackendTestCase;
 
 uses(MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->importModel = Mage::getModel('importexport/import_entity_category');
     $this->exportModel = Mage::getModel('importexport/export_entity_category');
     $this->writer = Mage::getModel('importexport/export_adapter_csv');
@@ -24,7 +24,7 @@ beforeEach(function () {
     $this->preExistingCategoryIds = array_map('intval', Mage::getModel('catalog/category')->getCollection()->getAllIds());
 });
 
-afterEach(function () {
+afterEach(function (): void {
     // Clean up ONLY the categories this test created. Deleting every category
     // with entity_id > 2 would also remove the sample-data categories and cascade
     // into catalog_category_product, corrupting the shared test database for the
@@ -46,7 +46,7 @@ afterEach(function () {
     }
 });
 
-it('preserves data integrity in export-import round trip', function () {
+it('preserves data integrity in export-import round trip', function (): void {
     // Create test categories using exact format that works in CategoryImportTest
     $csvData = [
         ['category_id', 'parent_id', '_store', 'name', 'is_active', 'url_key'],
@@ -105,7 +105,7 @@ it('preserves data integrity in export-import round trip', function () {
         ->and($restoredClothing->getIsActive())->toBe(0);
 });
 
-it('handles hierarchical categories correctly', function () {
+it('handles hierarchical categories correctly', function (): void {
     $csvData = [
         ['category_id', 'parent_id', '_store', 'name', 'is_active', 'url_key'],
         ['', '2', '', 'Test Electronics', '1', 'test-electronics'],
@@ -139,7 +139,7 @@ it('handles hierarchical categories correctly', function () {
         ->and($restoredPhones->getName())->toBe('Test Phones');
 });
 
-it('preserves url_key during round trip', function () {
+it('preserves url_key during round trip', function (): void {
     $csvData = [
         ['category_id', 'parent_id', '_store', 'name', 'is_active', 'url_key'],
         ['', '2', '', 'Test Special URL', '1', 'test-special-url'],
@@ -162,7 +162,7 @@ it('preserves url_key during round trip', function () {
         ->and($restored->getUrlKey())->toBe('test-special-url');
 });
 
-it('handles multiple categories with different properties', function () {
+it('handles multiple categories with different properties', function (): void {
     $csvData = [
         ['category_id', 'parent_id', '_store', 'name', 'is_active', 'url_key', 'description'],
         ['', '2', '', 'Active Category', '1', 'active-category', 'Description for active'],
@@ -190,7 +190,7 @@ it('handles multiple categories with different properties', function () {
         ->and($inactiveRestored->getIsActive())->toBe(0);
 });
 
-it('handles store-specific category data', function () {
+it('handles store-specific category data', function (): void {
     // Create category with store-specific data
     $csvData = [
         ['category_id', 'parent_id', '_store', 'name', 'is_active', 'url_key'],

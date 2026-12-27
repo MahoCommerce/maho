@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Segment Condition LIKE', function () {
-    test('lets the adapter build LIKE and NOT LIKE, so they ignore case on every engine', function () {
+describe('Segment Condition LIKE', function (): void {
+    test('lets the adapter build LIKE and NOT LIKE, so they ignore case on every engine', function (): void {
         // PostgreSQL compares a plain LIKE with case, so the adapter turns it into ILIKE there.
         $adapter = $this->createMock(Maho\Db\Adapter\AdapterInterface::class);
         $adapter->expects($this->exactly(2))

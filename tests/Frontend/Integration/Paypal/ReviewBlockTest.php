@@ -33,28 +33,28 @@ function setCheckoutMethod(string $method): void
     Mage::getSingleton('checkout/session')->getQuote()->getPayment()->setMethod($method);
 }
 
-it('is inactive in onestep checkout even when PayPal Standard is selected', function () {
+it('is inactive in onestep checkout even when PayPal Standard is selected', function (): void {
     Mage::app()->getStore()->setConfig('checkout/options/onestep_checkout_enabled', '1');
     setCheckoutMethod('paypal_standard_checkout');
 
     expect(paypalReviewBlock()->isActive())->toBeFalse();
 });
 
-it('is active in multistep checkout when PayPal Standard is selected', function () {
+it('is active in multistep checkout when PayPal Standard is selected', function (): void {
     Mage::app()->getStore()->setConfig('checkout/options/onestep_checkout_enabled', '0');
     setCheckoutMethod('paypal_standard_checkout');
 
     expect(paypalReviewBlock()->isActive())->toBeTrue();
 });
 
-it('is inactive in multistep checkout when another method is selected', function () {
+it('is inactive in multistep checkout when another method is selected', function (): void {
     Mage::app()->getStore()->setConfig('checkout/options/onestep_checkout_enabled', '0');
     setCheckoutMethod('checkmo');
 
     expect(paypalReviewBlock()->isActive())->toBeFalse();
 });
 
-it('renders the review-step smart button + approved-order plumbing when active', function () {
+it('renders the review-step smart button + approved-order plumbing when active', function (): void {
     Mage::app()->getStore()->setConfig('checkout/options/onestep_checkout_enabled', '0');
     setCheckoutMethod('paypal_standard_checkout');
 
@@ -66,7 +66,7 @@ it('renders the review-step smart button + approved-order plumbing when active',
         ->toContain('<paypal-button');
 });
 
-it('renders nothing in the review step for onestep or other methods', function () {
+it('renders nothing in the review step for onestep or other methods', function (): void {
     Mage::app()->getStore()->setConfig('checkout/options/onestep_checkout_enabled', '1');
     setCheckoutMethod('paypal_standard_checkout');
     expect(trim(paypalReviewBlock()->toHtml()))->toBe('');
@@ -76,7 +76,7 @@ it('renders nothing in the review step for onestep or other methods', function (
     expect(trim(paypalReviewBlock()->toHtml()))->toBe('');
 });
 
-it('shows a hint instead of the smart button in the multistep payment step', function () {
+it('shows a hint instead of the smart button in the multistep payment step', function (): void {
     Mage::app()->getStore()->setConfig('checkout/options/onestep_checkout_enabled', '0');
 
     $html = paypalFormBlock()->toHtml();
@@ -85,7 +85,7 @@ it('shows a hint instead of the smart button in the multistep payment step', fun
         ->not->toContain('<paypal-button');
 });
 
-it('shows the smart button in the onestep payment step', function () {
+it('shows the smart button in the onestep payment step', function (): void {
     Mage::app()->getStore()->setConfig('checkout/options/onestep_checkout_enabled', '1');
 
     $html = paypalFormBlock()->toHtml();

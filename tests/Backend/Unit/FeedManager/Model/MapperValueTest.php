@@ -25,8 +25,8 @@ function valueProduct(): Mage_Catalog_Model_Product
         ->setStoreId(1);
 }
 
-describe('Mapper image resolution', function () {
-    it('takes the parent image when the child has none', function () {
+describe('Mapper image resolution', function (): void {
+    it('takes the parent image when the child has none', function (): void {
         $mapper = new Maho_FeedManager_Model_Mapper(valueFeed());
 
         $value = $mapper->resolveFieldValue(
@@ -38,7 +38,7 @@ describe('Mapper image resolution', function () {
         expect($value)->toBe('http://example.com/parent.jpg');
     });
 
-    it('takes the placeholder when neither the child nor the parent has an image', function () {
+    it('takes the placeholder when neither the child nor the parent has an image', function (): void {
         $mapper = new Maho_FeedManager_Model_Mapper(valueFeed());
 
         $value = $mapper->resolveFieldValue(
@@ -50,7 +50,7 @@ describe('Mapper image resolution', function () {
         expect($value)->toBe('http://example.com/placeholder.jpg');
     });
 
-    it('keeps the child image when it has one', function () {
+    it('keeps the child image when it has one', function (): void {
         $mapper = new Maho_FeedManager_Model_Mapper(valueFeed());
 
         $value = $mapper->resolveFieldValue(
@@ -63,8 +63,8 @@ describe('Mapper image resolution', function () {
     });
 });
 
-describe('Mapper combined source', function () {
-    it('fills a placeholder from the parent when the child value is empty', function () {
+describe('Mapper combined source', function (): void {
+    it('fills a placeholder from the parent when the child value is empty', function (): void {
         $mapper = new Maho_FeedManager_Model_Mapper(valueFeed());
 
         $value = $mapper->resolveFieldValue(

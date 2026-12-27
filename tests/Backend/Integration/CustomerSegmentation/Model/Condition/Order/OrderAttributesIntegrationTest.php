@@ -9,16 +9,16 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Order Attributes Condition Integration Tests', function () {
-    beforeEach(function () {
+describe('Order Attributes Condition Integration Tests', function (): void {
+    beforeEach(function (): void {
         $this->customers = createOrderAttributesTestData();
     });
 
-    describe('Basic Order Field Attributes', function () {
+    describe('Basic Order Field Attributes', function (): void {
         $createdSince = date('Y-m-d', strtotime('-30 days'));
         $updatedSince = date('Y-m-d', strtotime('-15 days'));
 
-        test('matches the customers by a field of one of their orders', function (string $attribute, string $operator, string $value, ?string $member, Closure $matches) {
+        test('matches the customers by a field of one of their orders', function (string $attribute, string $operator, string $value, ?string $member, Closure $matches): void {
             $segment = createOrderAttributesTestSegment('Order ' . $attribute, [
                 'type' => 'customersegmentation/segment_condition_order_attributes',
                 'attribute' => $attribute,
@@ -63,8 +63,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         ]);
     });
 
-    describe('Payment Method Conditions (with SQL Join)', function () {
-        test('payment method condition generates correct SQL with join', function () {
+    describe('Payment Method Conditions (with SQL Join)', function (): void {
+        test('payment method condition generates correct SQL with join', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('payment_method');
             $condition->setOperator('==');
@@ -80,8 +80,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         });
     });
 
-    describe('Calculated Fields - Days Since Last Order', function () {
-        test('matches the customers by the days since their last order', function (string $operator, string $value, string $member, string $other) {
+    describe('Calculated Fields - Days Since Last Order', function (): void {
+        test('matches the customers by the days since their last order', function (string $operator, string $value, string $member, string $other): void {
             $segment = createOrderAttributesTestSegment('Last Order ' . $operator . ' ' . $value, [
                 'type' => 'customersegmentation/segment_condition_order_attributes',
                 'attribute' => 'days_since_last_order',
@@ -112,8 +112,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         ]);
     });
 
-    describe('Calculated Fields - Average Order Amount', function () {
-        test('finds customers with high average order value', function () {
+    describe('Calculated Fields - Average Order Amount', function (): void {
+        test('finds customers with high average order value', function (): void {
             $segment = createOrderAttributesTestSegment('High AOV Customers', [
                 'type' => 'customersegmentation/segment_condition_order_attributes',
                 'attribute' => 'average_order_amount',
@@ -140,8 +140,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         });
     });
 
-    describe('Calculated Fields - Total Ordered Amount', function () {
-        test('finds customers with high total order amount', function () {
+    describe('Calculated Fields - Total Ordered Amount', function (): void {
+        test('finds customers with high total order amount', function (): void {
             $segment = createOrderAttributesTestSegment('High Total Customers', [
                 'type' => 'customersegmentation/segment_condition_order_attributes',
                 'attribute' => 'total_ordered_amount',
@@ -166,8 +166,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         });
     });
 
-    describe('Dynamic Option Loading', function () {
-        test('loads order status options dynamically', function () {
+    describe('Dynamic Option Loading', function (): void {
+        test('loads order status options dynamically', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('status');
 
@@ -186,7 +186,7 @@ describe('Order Attributes Condition Integration Tests', function () {
             expect($hasStatusOptions)->toBe(true);
         });
 
-        test('loads payment method options dynamically', function () {
+        test('loads payment method options dynamically', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('payment_method');
 
@@ -206,7 +206,7 @@ describe('Order Attributes Condition Integration Tests', function () {
             expect($hasCheckmo)->toBe(true);
         });
 
-        test('loads shipping method options dynamically', function () {
+        test('loads shipping method options dynamically', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('shipping_method');
 
@@ -226,7 +226,7 @@ describe('Order Attributes Condition Integration Tests', function () {
             expect($hasFlatrate)->toBe(true);
         });
 
-        test('loads currency options dynamically', function () {
+        test('loads currency options dynamically', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('currency_code');
 
@@ -246,7 +246,7 @@ describe('Order Attributes Condition Integration Tests', function () {
             expect($hasUSD)->toBe(true);
         });
 
-        test('loads store options dynamically', function () {
+        test('loads store options dynamically', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('store_id');
 
@@ -260,8 +260,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         });
     });
 
-    describe('SQL Generation and Performance', function () {
-        test('generates valid SQL for all supported attributes', function () {
+    describe('SQL Generation and Performance', function (): void {
+        test('generates valid SQL for all supported attributes', function (): void {
             $attributes = [
                 'total_qty', 'total_amount', 'subtotal', 'tax_amount', 'shipping_amount',
                 'discount_amount', 'grand_total', 'status', 'created_at', 'updated_at',
@@ -300,7 +300,7 @@ describe('Order Attributes Condition Integration Tests', function () {
             }
         });
 
-        test('SQL contains proper subqueries for calculated fields', function () {
+        test('SQL contains proper subqueries for calculated fields', function (): void {
             $calculatedFields = [
                 'days_since_last_order' => ['pattern' => '/DATEDIFF|::date|DATE\\(|JULIANDAY/', 'contains' => ['MAX(o.created_at)', 'HAVING']],
                 'average_order_amount' => ['contains' => ['AVG(o.base_grand_total)', "o.state NOT IN ('canceled')", 'HAVING']],

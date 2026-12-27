@@ -41,24 +41,24 @@ function dateOffsetByDays(int $days): string
         ->format(Mage_Core_Model_Locale::DATE_FORMAT);
 }
 
-afterEach(function () {
+afterEach(function (): void {
     setTwofaEnforcement('0', '');
 });
 
-it('reports the off state when the requirement is disabled', function () {
+it('reports the off state when the requirement is disabled', function (): void {
     setTwofaEnforcement('0', dateOffsetByDays(-30));
 
     expect(twofaState(makeAdminUser()))->toBe(Mage_Admin_Helper_Data::TWOFA_STATE_OFF);
 });
 
-it('reports the compliant state for a user enrolled in 2FA', function () {
+it('reports the compliant state for a user enrolled in 2FA', function (): void {
     setTwofaEnforcement('1', '');
     $user = makeAdminUser(['twofa_enabled' => 1]);
 
     expect(twofaState($user))->toBe(Mage_Admin_Helper_Data::TWOFA_STATE_COMPLIANT);
 });
 
-it('reports the compliant state for a user with a passkey and no 2FA', function () {
+it('reports the compliant state for a user with a passkey and no 2FA', function (): void {
     setTwofaEnforcement('1', '');
     $user = makeAdminUser([
         'passkey_credential_id_hash' => 'hash',
@@ -68,34 +68,34 @@ it('reports the compliant state for a user with a passkey and no 2FA', function 
     expect(twofaState($user))->toBe(Mage_Admin_Helper_Data::TWOFA_STATE_COMPLIANT);
 });
 
-it('reports the warn state before the cutover date', function () {
+it('reports the warn state before the cutover date', function (): void {
     setTwofaEnforcement('1', dateOffsetByDays(7));
 
     expect(twofaState(makeAdminUser()))->toBe(Mage_Admin_Helper_Data::TWOFA_STATE_WARN);
     expect(Mage::helper('admin')->getTwofaDaysUntilEnforcement())->toBe(7);
 });
 
-it('reports the block state on the cutover date', function () {
+it('reports the block state on the cutover date', function (): void {
     setTwofaEnforcement('1', dateOffsetByDays(0));
 
     expect(twofaState(makeAdminUser()))->toBe(Mage_Admin_Helper_Data::TWOFA_STATE_BLOCK);
     expect(Mage::helper('admin')->getTwofaDaysUntilEnforcement())->toBe(0);
 });
 
-it('reports the block state after the cutover date', function () {
+it('reports the block state after the cutover date', function (): void {
     setTwofaEnforcement('1', dateOffsetByDays(-1));
 
     expect(twofaState(makeAdminUser()))->toBe(Mage_Admin_Helper_Data::TWOFA_STATE_BLOCK);
 });
 
-it('reports the block state when no cutover date is set', function () {
+it('reports the block state when no cutover date is set', function (): void {
     setTwofaEnforcement('1', '');
 
     expect(twofaState(makeAdminUser()))->toBe(Mage_Admin_Helper_Data::TWOFA_STATE_BLOCK);
     expect(Mage::helper('admin')->getTwofaDaysUntilEnforcement())->toBeNull();
 });
 
-it('reports the block state when the cutover date is not a valid date', function () {
+it('reports the block state when the cutover date is not a valid date', function (): void {
     setTwofaEnforcement('1', 'not-a-date');
 
     expect(twofaState(makeAdminUser()))->toBe(Mage_Admin_Helper_Data::TWOFA_STATE_BLOCK);

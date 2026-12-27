@@ -26,22 +26,22 @@ class Maho_CatalogLinkRule_Test_CountingRule extends Maho_CatalogLinkRule_Model_
     }
 }
 
-describe('CatalogLinkRule target-scan caching', function () {
-    test('target conditions without a source-match are flagged as source-independent', function () {
+describe('CatalogLinkRule target-scan caching', function (): void {
+    test('target conditions without a source-match are flagged as source-independent', function (): void {
         $rule = Mage::getModel('cataloglinkrule/rule');
         $rule->getTargetConditions()->addCondition(Mage::getModel('cataloglinkrule/rule_target_product'));
 
         expect($rule->targetConditionsUseSourceProduct())->toBeFalse();
     });
 
-    test('a source-match target condition marks the rule as source-dependent', function () {
+    test('a source-match target condition marks the rule as source-dependent', function (): void {
         $rule = Mage::getModel('cataloglinkrule/rule');
         $rule->getTargetConditions()->addCondition(Mage::getModel('cataloglinkrule/rule_target_sourceMatch'));
 
         expect($rule->targetConditionsUseSourceProduct())->toBeTrue();
     });
 
-    test('a target product condition using a "matches source" operator is source-dependent', function () {
+    test('a target product condition using a "matches source" operator is source-dependent', function (): void {
         foreach (Maho_CatalogLinkRule_Model_Rule_Target_Product::SOURCE_MATCH_OPERATORS as $operator) {
             $rule = Mage::getModel('cataloglinkrule/rule');
             $condition = Mage::getModel('cataloglinkrule/rule_target_product');
@@ -52,7 +52,7 @@ describe('CatalogLinkRule target-scan caching', function () {
         }
     });
 
-    test('a source-match nested in a sub-combine is still detected', function () {
+    test('a source-match nested in a sub-combine is still detected', function (): void {
         $rule = Mage::getModel('cataloglinkrule/rule');
         // Attach the sub-combine before adding its child: addCondition() propagates the parent
         // combine's prefix down, so building top-down keeps every level's getConditions() in sync.
@@ -63,7 +63,7 @@ describe('CatalogLinkRule target-scan caching', function () {
         expect($rule->targetConditionsUseSourceProduct())->toBeTrue();
     });
 
-    test('source-independent target scan is computed once and reused across source products', function () {
+    test('source-independent target scan is computed once and reused across source products', function (): void {
         $rule = new Maho_CatalogLinkRule_Test_CountingRule();
         $rule->collectResult = [11, 22, 33];
 
@@ -77,7 +77,7 @@ describe('CatalogLinkRule target-scan caching', function () {
         expect($second)->toEqualCanonicalizing([11, 22, 33]);
     });
 
-    test('a deterministic sort keeps the cached order stable', function () {
+    test('a deterministic sort keeps the cached order stable', function (): void {
         $rule = new Maho_CatalogLinkRule_Test_CountingRule();
         $rule->collectResult = [11, 22, 33];
         $rule->setSortOrder('price_asc');
@@ -87,7 +87,7 @@ describe('CatalogLinkRule target-scan caching', function () {
         expect($rule->collectCalls)->toBe(1);
     });
 
-    test('changing the sort order rescans instead of reusing a differently-ordered cache', function () {
+    test('changing the sort order rescans instead of reusing a differently-ordered cache', function (): void {
         $rule = new Maho_CatalogLinkRule_Test_CountingRule();
         $rule->collectResult = [11, 22, 33];
         $rule->setSortOrder('price_asc');
@@ -99,7 +99,7 @@ describe('CatalogLinkRule target-scan caching', function () {
         expect($rule->collectCalls)->toBe(2);
     });
 
-    test('other websites rescan instead of reusing the cache of a different website set', function () {
+    test('other websites rescan instead of reusing the cache of a different website set', function (): void {
         $rule = new Maho_CatalogLinkRule_Test_CountingRule();
         $rule->collectResult = [11, 22, 33];
         $rule->setSortOrder('price_asc');
@@ -112,7 +112,7 @@ describe('CatalogLinkRule target-scan caching', function () {
         expect($rule->collectCalls)->toBe(2);
     });
 
-    test('an unchanged rule scans only once across many source products', function () {
+    test('an unchanged rule scans only once across many source products', function (): void {
         $rule = new Maho_CatalogLinkRule_Test_CountingRule();
         $rule->collectResult = [11, 22, 33];
         $rule->getTargetConditions()->addCondition(Mage::getModel('cataloglinkrule/rule_target_product'));
@@ -127,7 +127,7 @@ describe('CatalogLinkRule target-scan caching', function () {
         expect($rule->collectCalls)->toBe(1);
     });
 
-    test('source-dependent target scan is recomputed per source product', function () {
+    test('source-dependent target scan is recomputed per source product', function (): void {
         $rule = new Maho_CatalogLinkRule_Test_CountingRule();
         $rule->collectResult = [11, 22, 33];
         $rule->getTargetConditions()->addCondition(Mage::getModel('cataloglinkrule/rule_target_sourceMatch'));

@@ -77,7 +77,7 @@ function dynamicBundleRestore(int $productId, array $keep): void
     }
 }
 
-it('keeps the stored custom options in a save that submits no option', function () {
+it('keeps the stored custom options in a save that submits no option', function (): void {
     $productId = dynamicBundleProductId();
     $before = dynamicBundleStoredOptionIds($productId);
 
@@ -92,7 +92,7 @@ it('keeps the stored custom options in a save that submits no option', function 
     }
 });
 
-it('ignores a submitted custom option and keeps the stored ones', function () {
+it('ignores a submitted custom option and keeps the stored ones', function (): void {
     $productId = dynamicBundleProductId();
     $before = dynamicBundleStoredOptionIds($productId);
     $submitted = [
@@ -122,7 +122,7 @@ it('ignores a submitted custom option and keeps the stored ones', function () {
     }
 });
 
-it('deletes a custom option that a save asks to delete', function () {
+it('deletes a custom option that a save asks to delete', function (): void {
     $productId = dynamicBundleProductId();
     $before = dynamicBundleStoredOptionIds($productId);
 

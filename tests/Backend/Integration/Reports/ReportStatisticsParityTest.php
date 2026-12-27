@@ -107,7 +107,7 @@ function statisticsTakeQueued(): int
     return $count;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -119,12 +119,12 @@ beforeEach(function () {
     statisticsTakeQueued();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     statisticsTakeQueued();
     AdminRoleFixture::delete($this->user);
 });
 
-it('refreshes the recent statistics on both transports', function () {
+it('refreshes the recent statistics on both transports', function (): void {
     $admin = statisticsViaAdmin('refreshRecent', STATISTICS_PARITY_CODE);
     $api = statisticsViaApi(['mode' => 'recent', 'reports' => [STATISTICS_PARITY_CODE]], (int) $this->user->getId());
 
@@ -133,7 +133,7 @@ it('refreshes the recent statistics on both transports', function () {
         ->and($api['body']['reports'])->toBe([STATISTICS_PARITY_CODE]);
 });
 
-it('queues a lifetime refresh once across both transports', function () {
+it('queues a lifetime refresh once across both transports', function (): void {
     $admin = statisticsViaAdmin('refreshLifetime', STATISTICS_PARITY_CODE);
     $api = statisticsViaApi(['mode' => 'lifetime', 'reports' => [STATISTICS_PARITY_CODE]], (int) $this->user->getId());
 
@@ -143,7 +143,7 @@ it('queues a lifetime refresh once across both transports', function () {
         ->and(statisticsTakeQueued())->toBe(1);
 });
 
-it('refuses an unknown report code with the same message on both transports', function (string $action, string $mode) {
+it('refuses an unknown report code with the same message on both transports', function (string $action, string $mode): void {
     $admin = statisticsViaAdmin($action, 'nope');
     $api = statisticsViaApi(['mode' => $mode, 'reports' => ['nope']], (int) $this->user->getId());
 
@@ -156,7 +156,7 @@ it('refuses an unknown report code with the same message on both transports', fu
     'lifetime' => ['refreshLifetime', 'lifetime'],
 ]);
 
-it('shares the rate limit of one admin user between both transports', function () {
+it('shares the rate limit of one admin user between both transports', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Reports_Service_Statistics::XML_PATH_RATE_LIMIT, '1');
 
     expect(statisticsViaAdmin('refreshLifetime', STATISTICS_PARITY_CODE))->toHaveCount(1);

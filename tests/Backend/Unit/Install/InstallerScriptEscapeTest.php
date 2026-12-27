@@ -23,7 +23,7 @@ function withInstallTranslation(string $text, string $translation, callable $cal
     }
 }
 
-it('keeps the sample data script valid when a translation holds an apostrophe', function () {
+it('keeps the sample data script valid when a translation holds an apostrophe', function (): void {
     $html = withInstallTranslation(
         'Failed to start installation. Please try again.',
         "Impossibile avviare l'installazione. Riprova.",
@@ -34,7 +34,7 @@ it('keeps the sample data script valid when a translation holds an apostrophe', 
         ->and($html)->toContain('showError("Impossibile avviare l\u0027installazione. Riprova.")');
 });
 
-it('keeps the administrator script valid when a translation holds an apostrophe', function () {
+it('keeps the administrator script valid when a translation holds an apostrophe', function (): void {
     $html = withInstallTranslation(
         'Passwords do not match.',
         "Le password non sono uguali, riprova l'inserimento.",

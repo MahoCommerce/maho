@@ -18,7 +18,7 @@ function layoutWithLinks(string $actions): Mage_Core_Model_Layout
     return $layout;
 }
 
-it('gives a layout argument as a string, which addLink() takes as its position', function () {
+it('gives a layout argument as a string, which addLink() takes as its position', function (): void {
     $layout = layoutWithLinks(
         '<action method="addLink"><label>Last</label><url>/b</url><title>Last</title><prepare/><urlParams/><position>20</position></action>'
         . '<action method="addLink"><label>First</label><url>/a</url><title>First</title><prepare/><urlParams/><position>10</position><li/><a/></action>',
@@ -31,7 +31,7 @@ it('gives a layout argument as a string, which addLink() takes as its position',
         ->and($links[10]->getAParams())->toBe('');
 });
 
-it('reads a node as text, an array of its children, or a list for a repeated name', function () {
+it('reads a node as text, an array of its children, or a list for a repeated name', function (): void {
     $layout = Mage::getModel('core/layout');
     $method = new ReflectionMethod($layout, '_getActionArgumentValue');
     $value = fn(string $xml): mixed => $method->invoke($layout, simplexml_load_string($xml, Mage_Core_Model_Layout_Element::class));

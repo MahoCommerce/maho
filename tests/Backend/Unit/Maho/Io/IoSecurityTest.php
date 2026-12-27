@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('\Maho\Io Security Methods', function () {
-    describe('getImageSize()', function () {
-        beforeEach(function () {
+describe('\Maho\Io Security Methods', function (): void {
+    describe('getImageSize()', function (): void {
+        beforeEach(function (): void {
             $this->testDir = sys_get_temp_dir() . '/maho_io_test_' . uniqid();
             mkdir($this->testDir, 0755, true);
 
@@ -21,7 +21,7 @@ describe('\Maho\Io Security Methods', function () {
             imagepng($img, $this->testImage);
         });
 
-        afterEach(function () {
+        afterEach(function (): void {
             if (file_exists($this->testImage)) {
                 unlink($this->testImage);
             }
@@ -30,24 +30,24 @@ describe('\Maho\Io Security Methods', function () {
             }
         });
 
-        it('returns image size for valid image', function () {
+        it('returns image size for valid image', function (): void {
             $result = \Maho\Io::getImageSize($this->testImage);
             expect($result)->toBeArray();
             expect($result[0])->toBe(1); // width
             expect($result[1])->toBe(1); // height
         });
 
-        it('returns false for phar:// path', function () {
+        it('returns false for phar:// path', function (): void {
             $result = \Maho\Io::getImageSize('phar://malicious.phar');
             expect($result)->toBeFalse();
         });
 
-        it('returns false for non-existent file', function () {
+        it('returns false for non-existent file', function (): void {
             $result = \Maho\Io::getImageSize('/nonexistent/image.png');
             expect($result)->toBeFalse();
         });
 
-        it('returns false for http:// path', function () {
+        it('returns false for http:// path', function (): void {
             $result = \Maho\Io::getImageSize('http://example.com/image.png');
             expect($result)->toBeFalse();
         });

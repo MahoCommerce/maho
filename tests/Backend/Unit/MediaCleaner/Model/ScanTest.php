@@ -14,7 +14,7 @@ use Maho\Storage\MountRegistry;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('a Media Cleaner scan in a job dialog', function () {
+describe('a Media Cleaner scan in a job dialog', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_mediacleaner_scan_' . uniqid();
         mkdir($this->root, 0777, true);

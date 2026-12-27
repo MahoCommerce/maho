@@ -20,7 +20,7 @@ function breadcrumbsBlock(array $crumbs): Mage_Page_Block_Html_Breadcrumbs
     return $block;
 }
 
-it('drops the unlinked current page and marks the new ends of the trail', function () {
+it('drops the unlinked current page and marks the new ends of the trail', function (): void {
     $block = breadcrumbsBlock([
         'home' => ['label' => 'Home', 'link' => 'https://example.test/'],
         'category' => ['label' => 'Shoes', 'link' => 'https://example.test/shoes'],
@@ -34,7 +34,7 @@ it('drops the unlinked current page and marks the new ends of the trail', functi
         ->and($block->getCrumbs())->toHaveCount(3);
 });
 
-it('shows nothing when only Home would remain', function () {
+it('shows nothing when only Home would remain', function (): void {
     $block = breadcrumbsBlock([
         'home' => ['label' => 'Home', 'link' => 'https://example.test/'],
         'cms_page' => ['label' => 'About Us'],
@@ -44,7 +44,7 @@ it('shows nothing when only Home would remain', function () {
         ->and($block->toHtml())->toBe('');
 });
 
-it('keeps a trail that ends in a link', function () {
+it('keeps a trail that ends in a link', function (): void {
     $block = breadcrumbsBlock([
         'home' => ['label' => 'Home', 'link' => 'https://example.test/'],
         'category' => ['label' => 'Shoes', 'link' => 'https://example.test/shoes'],

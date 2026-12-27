@@ -35,7 +35,7 @@ function upsRestRateForItem(array $shipElement, array $allowedCurrencies): array
     return ['prices' => $priceArr, 'errorTitle' => $errorTitle];
 }
 
-it('drops a method it cannot convert and says why', function () {
+it('drops a method it cannot convert and says why', function (): void {
     $result = upsRestRateForItem([
         'Service' => ['Code' => '03'],
         'TotalCharges' => ['MonetaryValue' => '10.00', 'CurrencyCode' => 'XTN'],
@@ -45,7 +45,7 @@ it('drops a method it cannot convert and says why', function () {
         ->and($result['errorTitle'])->toContain('XTN');
 });
 
-it('offers a method quoted in a currency it can convert', function () {
+it('offers a method quoted in a currency it can convert', function (): void {
     $base = Mage::app()->getStore()->getBaseCurrencyCode();
 
     $result = upsRestRateForItem([
@@ -85,14 +85,14 @@ function upsRestErrorMessage(string $responseDescription, string $currencyCode):
     return $rates === [] ? '' : (string) $rates[0]->getErrorMessage();
 }
 
-it('tells the shopper the reason rather than the merchant s general message', function () {
+it('tells the shopper the reason rather than the merchant s general message', function (): void {
     $message = upsRestErrorMessage('Success', 'XTN');
 
     expect($message)->toContain('XTN')
         ->and($message)->not->toBe(Mage::getModel('usa/shipping_carrier_ups')->getConfigData('specificerrmsg'));
 });
 
-it('keeps the merchant s message for a response that failed', function () {
+it('keeps the merchant s message for a response that failed', function (): void {
     expect(upsRestErrorMessage('Failure', 'XTN'))
         ->toBe(Mage::getModel('usa/shipping_carrier_ups')->getConfigData('specificerrmsg'));
 });

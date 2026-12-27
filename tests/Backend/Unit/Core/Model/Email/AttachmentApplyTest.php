@@ -11,8 +11,8 @@ use Symfony\Component\Mime\Email;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Core_Model_Email_Attachment::applyDescriptors', function () {
-    it('is a no-op for an empty descriptor list', function () {
+describe('Mage_Core_Model_Email_Attachment::applyDescriptors', function (): void {
+    it('is a no-op for an empty descriptor list', function (): void {
         $email = new Email();
 
         Mage_Core_Model_Email_Attachment::applyDescriptors($email, []);
@@ -20,7 +20,7 @@ describe('Mage_Core_Model_Email_Attachment::applyDescriptors', function () {
         expect($email->getAttachments())->toBe([]);
     });
 
-    it('skips and does not throw when a descriptor cannot be materialized', function () {
+    it('skips and does not throw when a descriptor cannot be materialized', function (): void {
         $email = new Email();
         $descriptor = (new Mage_Core_Model_Email_Attachment('nonexistent/pdf_model', 'nonexistent/entity', 999999, 'x.pdf'))->toArray();
 

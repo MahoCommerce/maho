@@ -115,7 +115,7 @@ afterEach(function (): void {
     scaffoldSmokeCleanup();
 });
 
-it('writes syntactically valid files to disk and enforces the overwrite guard', function () {
+it('writes syntactically valid files to disk and enforces the overwrite guard', function (): void {
     expect(is_dir(scaffoldSmokeApiDir()))->toBeFalse();
 
     $this->assertCommandIsSuccessful(scaffoldSmokeRun());
@@ -143,7 +143,7 @@ it('writes syntactically valid files to disk and enforces the overwrite guard', 
     expect($lintCode)->toBe(0);
 });
 
-it('is picked up by discovery and the lister after a cache flush', function () {
+it('is picked up by discovery and the lister after a cache flush', function (): void {
     scaffoldSmokeRun();
     ModuleApiDiscovery::clearCache();
 
@@ -168,7 +168,7 @@ it('is picked up by discovery and the lister after a cache flush', function () {
         ->and($row['access'])->toBe('admin');
 });
 
-it('persists creates, updates and deletes to the database through the generated API', function () {
+it('persists creates, updates and deletes to the database through the generated API', function (): void {
     scaffoldSmokeRun();
     require_once scaffoldSmokeApiDir() . '/' . SCAFFOLD_SMOKE_RESOURCE . 'Provider.php';
     require_once scaffoldSmokeApiDir() . '/' . SCAFFOLD_SMOKE_RESOURCE . '.php';

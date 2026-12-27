@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-test('a new category saves its tree columns when a migrated database lacks their static EAV rows', function (string $change) {
+test('a new category saves its tree columns when a migrated database lacks their static EAV rows', function (string $change): void {
     $treeColumns = ['path', 'position', 'level', 'children_count'];
     $resetEavState = function (): void {
         Mage::getSingleton('eav/config')->clear();

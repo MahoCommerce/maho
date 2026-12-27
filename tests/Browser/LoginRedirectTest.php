@@ -29,7 +29,7 @@ uses(MahoBrowserTestCase::class)->group('browser');
  * cart/session cookie persists across requests.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     // Drop any guest-checkout override (e.g. left behind by an aborted run on a reused DB).
     Mage::getModel('core/config')->deleteConfig(Mage_Checkout_Helper_Data::XML_PATH_GUEST_CHECKOUT);
     Mage::app()->getStore()->resetConfig();
@@ -110,7 +110,7 @@ function gotoLoginFormWithCheckoutPending(): object
     return waitForPageLoad($page, '#email')->assertPresent('#email');
 }
 
-it('keeps a failed login on the login form instead of bouncing to checkout', function () {
+it('keeps a failed login on the login form instead of bouncing to checkout', function (): void {
     $page = gotoLoginFormWithCheckoutPending()
         ->fill('#email', 'nobody@example.test')
         ->fill('#pass', 'WrongPassword123')
@@ -122,7 +122,7 @@ it('keeps a failed login on the login form instead of bouncing to checkout', fun
     expect($page->url())->not->toContain('checkout/onepage');
 });
 
-it('still follows the intended checkout destination on a later successful login', function () {
+it('still follows the intended checkout destination on a later successful login', function (): void {
     createLoginRedirectCustomer();
 
     // First a failed attempt, which must NOT consume the stored checkout destination.

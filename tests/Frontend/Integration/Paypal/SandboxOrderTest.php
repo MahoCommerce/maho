@@ -11,13 +11,13 @@ use Tests\PaypalSandbox;
 
 uses(Tests\MahoFrontendTestCase::class)->group('frontend', 'paypal', 'sandbox');
 
-beforeEach(function () {
+beforeEach(function (): void {
     if (!PaypalSandbox::isConfigured()) {
         test()->markTestSkipped('PayPal sandbox credentials not set (PAYPAL_SANDBOX_CLIENT_ID/SECRET)');
     }
 });
 
-it('creates a real PayPal sandbox order in the base currency', function () {
+it('creates a real PayPal sandbox order in the base currency', function (): void {
     // PayPal transacts in the store base currency (USD). The display currency is
     // presentation only, so even a multi-currency quote builds a base-currency order.
     $quote = Mage::getModel('sales/quote');

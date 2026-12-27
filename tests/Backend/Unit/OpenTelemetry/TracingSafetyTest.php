@@ -17,12 +17,12 @@ uses(Tests\MahoBackendTestCase::class);
  * leaks bind values into the span SQL text.
  */
 
-it('returns no tracer when the module is disabled', function () {
+it('returns no tracer when the module is disabled', function (): void {
     expect(Mage::getTracer())->toBeNull()
         ->and(Mage::startSpan('test'))->toBeNull();
 });
 
-it('null span is safe for every operation', function () {
+it('null span is safe for every operation', function (): void {
     $span = new Maho_OpenTelemetry_Model_Span();
 
     $span->setAttribute('key', 'value')
@@ -40,7 +40,7 @@ it('null span is safe for every operation', function () {
         ->and($span->getSdkSpan())->toBeNull();
 });
 
-it('uninitialized tracer degrades to no-ops', function () {
+it('uninitialized tracer degrades to no-ops', function (): void {
     $tracer = new Maho_OpenTelemetry_Model_Tracer();
 
     expect($tracer->isEnabled())->toBeFalse()
@@ -58,7 +58,7 @@ it('uninitialized tracer degrades to no-ops', function () {
     $tracer->flush();
 });
 
-it('profiler timers run cleanly without a tracer', function () {
+it('profiler timers run cleanly without a tracer', function (): void {
     \Maho\Profiler::start('BLOCK:test.block');
     \Maho\Profiler::start('BLOCK:test.block'); // re-entrant same name
     \Maho\Profiler::stop('BLOCK:test.block');
@@ -69,7 +69,7 @@ it('profiler timers run cleanly without a tracer', function () {
     expect(true)->toBeTrue(); // reaching here without exceptions is the assertion
 });
 
-it('does not boot the tracer for a timer name that can never open a span', function () {
+it('does not boot the tracer for a timer name that can never open a span', function (): void {
     $cache = new ReflectionProperty(Mage::class, '_tracer');
     $cache->setValue(null, null);
 
@@ -82,7 +82,7 @@ it('does not boot the tracer for a timer name that can never open a span', funct
     expect($cache->getValue())->toBeFalse();
 });
 
-it('commerce observers are no-ops without a tracer', function () {
+it('commerce observers are no-ops without a tracer', function (): void {
     $observer = new Maho_OpenTelemetry_Model_Observer();
 
     $order = Mage::getModel('sales/order');
@@ -97,7 +97,7 @@ it('commerce observers are no-ops without a tracer', function () {
     expect(true)->toBeTrue();
 });
 
-it('builds no query span while tracing is off', function () {
+it('builds no query span while tracing is off', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
 
     $method = new ReflectionMethod($adapter, '_startQuerySpan');
@@ -123,14 +123,14 @@ it('builds no query span while tracing is off', function () {
             ->toBe('core_config_data');
 });
 
-it('creates no span before a root span exists', function () {
+it('creates no span before a root span exists', function (): void {
     $tracer = new Maho_OpenTelemetry_Model_Tracer();
 
     expect($tracer->isRecording())->toBeFalse()
         ->and($tracer->startSpan('orphan')->isRecording())->toBeFalse();
 });
 
-it('request root span lifecycle is safe without an initialized tracer', function () {
+it('request root span lifecycle is safe without an initialized tracer', function (): void {
     $tracer = new Maho_OpenTelemetry_Model_Tracer();
 
     $span = Maho_OpenTelemetry_Model_Request::start($tracer);
@@ -144,7 +144,7 @@ it('request root span lifecycle is safe without an initialized tracer', function
     expect(true)->toBeTrue();
 });
 
-it('carries the queue trace context through the transport serializer', function () {
+it('carries the queue trace context through the transport serializer', function (): void {
     $serializer = new \Maho\Queue\Transport\Serializer();
     $message = new Mage_Core_Model_Email_SendMessage(
         'Subject',
@@ -173,7 +173,7 @@ it('carries the queue trace context through the transport serializer', function 
         ->and($serializer->decode($encoded)->last(\Maho\Queue\Stamp\TraceContextStamp::class))->toBeNull();
 });
 
-it('profiler passes lazy attributes only when a span is created', function () {
+it('profiler passes lazy attributes only when a span is created', function (): void {
     $called = false;
     \Maho\Profiler::start('BLOCK:lazy', function () use (&$called): array {
         $called = true;

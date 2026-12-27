@@ -46,7 +46,7 @@ beforeEach(function (): void {
 /**
  * The lookup reads '5x' or '5,5' as 5, as MySQL does. The cart must store the same IDs, so that the price uses them.
  */
-describe('Mage_Catalog_Model_Product_Option_Type_Select::validateUserValue()', function () {
+describe('Mage_Catalog_Model_Product_Option_Type_Select::validateUserValue()', function (): void {
     it('stores the IDs that the lookup checked', function (string $type, mixed $submitted, string $expected): void {
         $subject = ($this->subject)($type);
         $subject->validateUserValue([7 => $submitted]);

@@ -28,8 +28,8 @@ function computedValueRow(array $data, string $taxMode = 'excl'): array
     return $mapper->extractProductData($product->addData($data + ['tax_class_id' => 0]));
 }
 
-describe('A computed value of the feed row', function () {
-    it('gives the stock as text in both formats', function (bool $isSalable, string $text, string $underscore) {
+describe('A computed value of the feed row', function (): void {
+    it('gives the stock as text in both formats', function (bool $isSalable, string $text, string $underscore): void {
         $row = computedValueRow(['is_salable' => $isSalable]);
 
         expect($row['_availability'])->toBe($text)
@@ -39,7 +39,7 @@ describe('A computed value of the feed row', function () {
         'sold out' => [false, 'out of stock', 'out_of_stock'],
     ]);
 
-    it('tells if the product has a GTIN or an MPN', function (?string $gtin, ?string $mpn, string $expected) {
+    it('tells if the product has a GTIN or an MPN', function (?string $gtin, ?string $mpn, string $expected): void {
         $method = new ReflectionMethod(Maho_FeedManager_Model_Mapper::class, '_getComputedValues');
 
         expect($method->invoke(null, ['gtin' => $gtin, 'mpn' => $mpn], true)['_identifier_exists'])->toBe($expected);
@@ -51,7 +51,7 @@ describe('A computed value of the feed row', function () {
         'only spaces' => [' ', ' ', 'no'],
     ]);
 
-    it('tells if the GTIN or the MPN that the feed exports exists', function (string $mode, array $row, string $expected) {
+    it('tells if the GTIN or the MPN that the feed exports exists', function (string $mode, array $row, string $expected): void {
         expect(Maho_FeedManager_Model_Mapper::getValueWithParentMode('_identifier_exists', $row, $mode))->toBe($expected);
     })->with([
         'the MPN of the parent' => ['if_empty', ['_mpn' => '', '_identifier_exists' => 'no', 'parent__mpn' => 'P-1'], 'yes'],
@@ -66,7 +66,7 @@ describe('A computed value of the feed row', function () {
         'only the variant counts' => ['', ['_mpn' => '', '_identifier_exists' => 'no', 'parent__mpn' => 'P-1'], 'no'],
     ]);
 
-    it('gives no number for an empty value in a JSON feed', function (string $value, ?float $expected) {
+    it('gives no number for an empty value in a JSON feed', function (string $value, ?float $expected): void {
         $mapper = new Maho_FeedManager_Model_Mapper(Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1));
         $structure = ['sale_price' => ['type' => 'number', 'source_type' => 'static', 'source_value' => $value]];
 
@@ -74,7 +74,7 @@ describe('A computed value of the feed row', function () {
             ->toBe(['sale_price' => $expected]);
     })->with(['empty' => ['', null], 'zero' => ['0', 0.0], 'a price' => ['9.50', 9.5]]);
 
-    it('gives the current price only when it is lower than the regular price', function (float $regular, float $final, string $expected) {
+    it('gives the current price only when it is lower than the regular price', function (float $regular, float $final, string $expected): void {
         expect(computedValueRow(['price' => $regular, 'final_price' => $final])['_sale_price'])->toBe($expected);
     })->with([
         'a sale' => [10.0, 9.0, '9.00'],
@@ -84,7 +84,7 @@ describe('A computed value of the feed row', function () {
         'a price of 0' => [10.0, 0.0, ''],
     ]);
 
-    it('gives the sale price in the tax mode of the feed', function () {
+    it('gives the sale price in the tax mode of the feed', function (): void {
         $store = Mage::app()->getStore(1);
         $original = $store->getConfig('tax/calculation/price_includes_tax');
         $store->setConfig('tax/calculation/price_includes_tax', 0);
@@ -97,7 +97,7 @@ describe('A computed value of the feed row', function () {
         }
     });
 
-    it('formats the sale price as the feed formats each other price', function () {
+    it('formats the sale price as the feed formats each other price', function (): void {
         $feed = Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1)
             ->setPriceDecimalPoint(',')->setPriceCurrency('EUR');
         $mapper = new Maho_FeedManager_Model_Mapper($feed);
@@ -108,7 +108,7 @@ describe('A computed value of the feed row', function () {
             ->and($mapper->resolveFieldValue($config, ['_sale_price' => ''], $product))->toBe('');
     });
 
-    it('keeps the decimals of a price in a Number field', function (string $value, float $expected) {
+    it('keeps the decimals of a price in a Number field', function (string $value, float $expected): void {
         $feed = Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1)
             ->setPriceDecimalPoint(',')->setPriceThousandsSep('.')->setPriceCurrency('EUR');
         $config = ['type' => 'number', 'source_type' => 'attribute', 'source_value' => 'regular_price'];
@@ -117,7 +117,7 @@ describe('A computed value of the feed row', function () {
             ->resolveFieldValue($config, ['regular_price' => $value], Mage::getModel('catalog/product')))->toBe($expected);
     })->with([['9.5000', 9.5], ['1234.5', 1234.5], ['7.4963', 7.5]]);
 
-    it('follows the parent mode in a combined field', function () {
+    it('follows the parent mode in a combined field', function (): void {
         $mapper = new Maho_FeedManager_Model_Mapper(Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1));
         $config = ['source_type' => 'combined', 'source_value' => '{{_availability}}', 'use_parent' => 'always'];
         $row = ['_availability' => 'in stock', 'parent__availability' => 'out of stock'];
@@ -125,7 +125,7 @@ describe('A computed value of the feed row', function () {
         expect($mapper->resolveFieldValue($config, $row, Mage::getModel('catalog/product')))->toBe('out of stock');
     });
 
-    it('is in the source list of the builders', function () {
+    it('is in the source list of the builders', function (): void {
         $block = Mage::app()->getLayout()->createBlock('feedmanager/adminhtml_feed_edit_tab_mapping_csv');
         $options = new ReflectionMethod($block, '_getProductAttributeOptionsForEditor')->invoke($block);
         $row = computedValueRow([]);

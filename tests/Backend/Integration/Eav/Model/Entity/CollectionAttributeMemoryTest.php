@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->connection = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->connection->beginTransaction();
     $setup = new Mage_Catalog_Model_Resource_Setup('core_setup');
@@ -50,12 +50,12 @@ beforeEach(function () {
     }
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->connection->rollBack();
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('releases consumed attribute rows before fetching the next backend table', function () {
+it('releases consumed attribute rows before fetching the next backend table', function (): void {
     $connection = Mage::getSingleton('core/resource')->getConnection('core_read');
     $adapter = $this->createMock(Maho\Db\Adapter\AdapterInterface::class);
     foreach (new ReflectionClass(Maho\Db\Adapter\AdapterInterface::class)->getMethods() as $method) {
@@ -106,7 +106,7 @@ it('releases consumed attribute rows before fetching the next backend table', fu
     }
 });
 
-it('preserves store overrides and callbacks across backend tables', function () {
+it('preserves store overrides and callbacks across backend tables', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $values = ['Store override', '', '0', null, 'absent'];
     foreach (['varchar' => 0, 'text' => 10] as $backend => $index) {

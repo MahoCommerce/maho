@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class)->group('frontend', 'paypal');
 
-it('returns correct payment action source options', function () {
+it('returns correct payment action source options', function (): void {
     $source = Mage::getModel('paypal/system_config_source_paymentAction');
     $options = $source->toOptionArray();
 

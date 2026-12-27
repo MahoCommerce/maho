@@ -42,7 +42,7 @@ function pafkController(string $action, array $post): Mage_ProductAlert_AddContr
     return new Mage_ProductAlert_AddController($request, new Mage_Core_Controller_Response_Http());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -54,7 +54,7 @@ beforeEach(function () {
     Mage::getSingleton('catalog/session')->getMessages(true);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     foreach (['productalert/stock', 'productalert/price'] as $type) {
         $alerts = Mage::getModel($type)->getCollection()->addFieldToFilter('customer_id', $this->customer->getId());
@@ -67,7 +67,7 @@ afterEach(function () {
     Mage::getSingleton('customer/session')->logout();
 });
 
-it('refuses a stock alert signup without a form key', function () {
+it('refuses a stock alert signup without a form key', function (): void {
     $controller = pafkController('stock', [
         'product_id' => 1,
         Mage_Core_Controller_Front_Action::PARAM_NAME_URL_ENCODED => Mage::helper('core')->urlEncode('http://localhost/'),
@@ -83,7 +83,7 @@ it('refuses a stock alert signup without a form key', function () {
     expect($alerts->getSize())->toBe(0);
 });
 
-it('refuses a price alert signup without a form key', function () {
+it('refuses a price alert signup without a form key', function (): void {
     $controller = pafkController('price', [
         'product_id' => 1,
         Mage_Core_Controller_Front_Action::PARAM_NAME_URL_ENCODED => Mage::helper('core')->urlEncode('http://localhost/'),

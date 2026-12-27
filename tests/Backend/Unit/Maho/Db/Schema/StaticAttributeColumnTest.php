@@ -51,7 +51,7 @@ const COLUMNLESS_STATIC_ATTRIBUTES = [
     'catalog_product/category_ids' => 'virtual attribute backed by the category-product link table',
 ];
 
-it('backs every static EAV attribute with a declarative schema column', function () {
+it('backs every static EAV attribute with a declarative schema column', function (): void {
     [$schema] = Collector::collect();
 
     $resource = Mage::getSingleton('core/resource');

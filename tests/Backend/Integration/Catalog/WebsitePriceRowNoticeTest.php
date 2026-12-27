@@ -135,21 +135,21 @@ function priceNoticeIndexStatus(): string
     );
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->product = loadSimplePricedProduct();
     $this->storeId = (int) Mage::app()->getStore(1)->getId();
     $this->indexStatus = priceNoticeIndexStatus();
     $this->rulesDirty = (int) Mage::getModel('catalogrule/flag')->loadSelf()->getState();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     priceNoticeDeleteRows((int) $this->product->getId());
     priceNoticeClearInbox();
     Mage::getSingleton('index/indexer')->getProcessByCode('catalog_product_price')->changeStatus($this->indexStatus);
     Mage::getModel('catalogrule/flag')->loadSelf()->setState($this->rulesDirty)->save();
 });
 
-it('counts website-scope price rows', function () {
+it('counts website-scope price rows', function (): void {
     $before = Mage_Catalog_Helper_Data::countWebsiteScopePriceRows();
 
     priceNoticeWriteRow((int) $this->product->getId(), $this->storeId, 12.0);
@@ -161,7 +161,7 @@ it('counts website-scope price rows', function () {
  * Custom option prices were seeded by the same save this release removed, so a merchant told to
  * audit their price rows has to be told about these as well.
  */
-it('counts fixed custom option price rows too', function () {
+it('counts fixed custom option price rows too', function (): void {
     $before = Mage_Catalog_Helper_Data::countWebsiteScopePriceRows();
 
     $optionId = priceNoticeWriteOptionRow((int) $this->product->getId(), $this->storeId, 'fixed');
@@ -174,7 +174,7 @@ it('counts fixed custom option price rows too', function () {
 });
 
 /* A percentage carries no currency, so the rule change never reached it. */
-it('leaves percentage option prices out of the count', function () {
+it('leaves percentage option prices out of the count', function (): void {
     $before = Mage_Catalog_Helper_Data::countWebsiteScopePriceRows();
 
     $optionId = priceNoticeWriteOptionRow((int) $this->product->getId(), $this->storeId, 'percent');
@@ -186,7 +186,7 @@ it('leaves percentage option prices out of the count', function () {
     }
 });
 
-it('notifies the merchant when rows are present', function () {
+it('notifies the merchant when rows are present', function (): void {
     priceNoticeWriteRow((int) $this->product->getId(), $this->storeId, 12.0);
 
     expect(Mage::helper('catalog')->noticeWebsitePriceRows())->toBeGreaterThan(0)
@@ -194,7 +194,7 @@ it('notifies the merchant when rows are present', function () {
         ->toContain('Website prices are no longer converted from the currency rate');
 });
 
-it('raises the notice from the upgrade to 2.0.1', function () {
+it('raises the notice from the upgrade to 2.0.1', function (): void {
     priceNoticeWriteRow((int) $this->product->getId(), $this->storeId, 12.0);
 
     priceNoticeRunUpgrade();
@@ -207,7 +207,7 @@ it('raises the notice from the upgrade to 2.0.1', function () {
  * The index was built from the old rows and is stale the moment the upgrade lands, whether or not
  * there are leftover rows to report.
  */
-it('marks the price index stale from the upgrade', function () {
+it('marks the price index stale from the upgrade', function (): void {
     Mage::getSingleton('index/indexer')->getProcessByCode('catalog_product_price')
         ->changeStatus(Mage_Index_Model_Process::STATUS_PENDING);
 
@@ -217,7 +217,7 @@ it('marks the price index stale from the upgrade', function () {
 });
 
 /* The rule prices came from the old converted rows, so Mage_CatalogRule marks its own rules. */
-it('marks the catalog rules stale from the catalogrule upgrade', function () {
+it('marks the catalog rules stale from the catalogrule upgrade', function (): void {
     Mage::getModel('catalogrule/flag')->loadSelf()->setState(0)->save();
 
     priceNoticeRunCatalogRuleUpgrade();
@@ -225,7 +225,7 @@ it('marks the catalog rules stale from the catalogrule upgrade', function () {
     expect((int) Mage::getModel('catalogrule/flag')->loadSelf()->getState())->toBe(1);
 });
 
-it('says nothing when there are none', function () {
+it('says nothing when there are none', function (): void {
     if (Mage_Catalog_Helper_Data::countWebsiteScopePriceRows() > 0) {
         test()->markTestSkipped('This install already holds website-scope price rows');
     }
@@ -253,7 +253,7 @@ function priceNoticeWithoutDownloadable(callable $callback): mixed
     }
 }
 
-it('leaves out the downloadable link prices when the module is disabled', function () {
+it('leaves out the downloadable link prices when the module is disabled', function (): void {
     $selects = priceNoticeWithoutDownloadable(
         fn(): array => Mage_Catalog_Helper_Data::websiteScopePriceRowSelects(),
     );
@@ -262,7 +262,7 @@ it('leaves out the downloadable link prices when the module is disabled', functi
         ->and($selects)->toHaveKeys(['attribute', 'option', 'option_value']);
 });
 
-it('raises the notice from the upgrade with the module disabled', function () {
+it('raises the notice from the upgrade with the module disabled', function (): void {
     priceNoticeWriteRow((int) $this->product->getId(), $this->storeId, 12.0);
 
     priceNoticeWithoutDownloadable(fn() => priceNoticeRunUpgrade());

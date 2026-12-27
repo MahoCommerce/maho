@@ -21,7 +21,7 @@ function catalogDesignLayoutUpdates(string $layoutUpdateXml): array
     return Mage::getModel('catalog/design')->getDesignSettings($product)->getLayoutUpdates();
 }
 
-it('does not apply a stored layout update that the validator refuses', function (string $xml) {
+it('does not apply a stored layout update that the validator refuses', function (string $xml): void {
     expect(catalogDesignLayoutUpdates($xml))->not->toContain($xml);
 })->with([
     'admin grid' => ['<reference name="content"><block type="adminhtml/sales_order_grid" name="g"/></reference>'],
@@ -29,7 +29,7 @@ it('does not apply a stored layout update that the validator refuses', function 
     'invalid XML' => ['<reference name="content">'],
 ]);
 
-it('applies a stored layout update that the validator accepts', function () {
+it('applies a stored layout update that the validator accepts', function (): void {
     $xml = '<reference name="content"><block type="core/text" name="layout.update.text"/></reference>';
 
     expect(catalogDesignLayoutUpdates($xml))->toBe([$xml]);

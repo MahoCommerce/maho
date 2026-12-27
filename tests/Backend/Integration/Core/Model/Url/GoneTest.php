@@ -67,15 +67,15 @@ function urlGoneRewriteRows(int $productId): array
     return urlGoneWrite()->fetchAll($select);
 }
 
-describe('Gone URL registry', function () {
-    beforeEach(function () {
+describe('Gone URL registry', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
         $this->storeId = (int) Mage::app()->getStore()->getId();
         $this->paths = [];
         $this->products = [];
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         foreach ($this->products as $product) {
             $product->delete();
         }
@@ -84,7 +84,7 @@ describe('Gone URL registry', function () {
         }
     });
 
-    it('records every rewrite path of a product when the product is deleted', function () {
+    it('records every rewrite path of a product when the product is deleted', function (): void {
         $urlKey = 'gone-product-' . uniqid();
         $product = urlGoneCreateProduct($urlKey);
 
@@ -106,7 +106,7 @@ describe('Gone URL registry', function () {
         }
     });
 
-    it('is no longer gone when a new product claims the same url key', function () {
+    it('is no longer gone when a new product claims the same url key', function (): void {
         $urlKey = 'reused-product-' . uniqid();
         $first = urlGoneCreateProduct($urlKey);
         $rewrite = urlGoneRewriteRows((int) $first->getId())[0];
@@ -126,7 +126,7 @@ describe('Gone URL registry', function () {
         expect($resource->isGone([$requestPath], $storeId))->toBeFalse();
     });
 
-    it('is no longer gone when a custom rewrite claims the path', function () {
+    it('is no longer gone when a custom rewrite claims the path', function (): void {
         $requestPath = 'custom-claim-' . uniqid() . '.html';
         $this->paths[] = $requestPath;
         urlGoneInsert($requestPath, $this->storeId, '2026-01-01 00:00:00');
@@ -148,7 +148,7 @@ describe('Gone URL registry', function () {
         expect($resource->isGone([$requestPath], $this->storeId))->toBeTrue();
     });
 
-    it('records paths for products deleted by raw SQL, as the import module does', function () {
+    it('records paths for products deleted by raw SQL, as the import module does', function (): void {
         $urlKey = 'imported-product-' . uniqid();
         $product = urlGoneCreateProduct($urlKey);
         $this->products[] = $product;
@@ -161,7 +161,7 @@ describe('Gone URL registry', function () {
         expect(urlGoneRows($rewrite['request_path'], (int) $rewrite['store_id']))->toHaveCount(1);
     });
 
-    it('matches gone paths with either trailing slash state and ignoring case', function () {
+    it('matches gone paths with either trailing slash state and ignoring case', function (): void {
         $requestPath = 'mixed-case-' . uniqid() . '.html';
         $this->paths[] = $requestPath;
         urlGoneInsert($requestPath, $this->storeId, '2026-01-01 00:00:00');
@@ -176,7 +176,7 @@ describe('Gone URL registry', function () {
         expect($resource->isGone([], $this->storeId))->toBeFalse();
     });
 
-    it('purges records older than the configured number of days', function () {
+    it('purges records older than the configured number of days', function (): void {
         $old = 'old-gone-' . uniqid() . '.html';
         $recent = 'recent-gone-' . uniqid() . '.html';
         $this->paths[] = $old;
@@ -191,7 +191,7 @@ describe('Gone URL registry', function () {
         expect(urlGoneRows($recent))->toHaveCount(1);
     });
 
-    it('purges records that a live rewrite claims, even when age purging is disabled', function () {
+    it('purges records that a live rewrite claims, even when age purging is disabled', function (): void {
         $claimed = 'claimed-gone-' . uniqid() . '.html';
         $unclaimed = 'unclaimed-gone-' . uniqid() . '.html';
         $this->paths[] = $claimed;
@@ -218,7 +218,7 @@ describe('Gone URL registry', function () {
         expect(urlGoneRows($unclaimed))->toHaveCount(1);
     });
 
-    it('keeps every record when purging is disabled', function () {
+    it('keeps every record when purging is disabled', function (): void {
         $old = 'kept-gone-' . uniqid() . '.html';
         $this->paths[] = $old;
         urlGoneInsert($old, $this->storeId, '2020-01-01 00:00:00');

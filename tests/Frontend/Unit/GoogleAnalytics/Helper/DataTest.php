@@ -27,19 +27,19 @@ function gaTrackingAddSkuOption(Mage_Catalog_Model_Product $product): void
     $product->addCustomOption('option_7', 'engraved text');
 }
 
-describe('getTrackingSku', function () {
-    beforeEach(function () {
+describe('getTrackingSku', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('googleanalytics');
     });
 
-    it('returns the raw base SKU when custom options make getSku() composite', function () {
+    it('returns the raw base SKU when custom options make getSku() composite', function (): void {
         $product = gaTrackingSimpleWithSkuOption();
 
         expect($product->getSku())->toBe('basesku123-mycustom option');
         expect($this->helper->getTrackingSku($product))->toBe('basesku123');
     });
 
-    it('returns the variant SKU for configurables, without any custom-option suffix', function () {
+    it('returns the variant SKU for configurables, without any custom-option suffix', function (): void {
         $simple = Mage::getModel('catalog/product')->setId(11)->setSku('TSHIRT-M');
         $configurable = Mage::getModel('catalog/product')
             ->setTypeId(Mage_Catalog_Model_Product_Type_Configurable::TYPE_CODE)
@@ -51,19 +51,19 @@ describe('getTrackingSku', function () {
         expect($this->helper->getTrackingSku($configurable))->toBe('TSHIRT-M');
     });
 
-    it('returns getSku() for products without custom options', function () {
+    it('returns getSku() for products without custom options', function (): void {
         $product = Mage::getModel('catalog/product')->setSku('plain-sku');
 
         expect($this->helper->getTrackingSku($product))->toBe('plain-sku');
     });
 
-    it('returns null when there is no product', function () {
+    it('returns null when there is no product', function (): void {
         expect($this->helper->getTrackingSku(null))->toBeNull();
     });
 });
 
-describe('getPriceInclTax', function () {
-    beforeEach(function () {
+describe('getPriceInclTax', function (): void {
+    beforeEach(function (): void {
         $this->store = Mage::app()->getStore();
         $this->originalTaxConfig = [
             'tax/calculation/price_includes_tax' => $this->store->getConfig('tax/calculation/price_includes_tax'),
@@ -79,7 +79,7 @@ describe('getPriceInclTax', function () {
         $this->store->setRequestedCurrencyCode($base);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         foreach ($this->originalTaxConfig as $path => $value) {
             $this->store->setConfig($path, $value);
         }
@@ -88,7 +88,7 @@ describe('getPriceInclTax', function () {
         $this->store->clearCurrentCurrency();
     });
 
-    it('adds the tax to the price rounded to cents, as the cart does', function () {
+    it('adds the tax to the price rounded to cents, as the cart does', function (): void {
         $product = Mage::getModel('catalog/product')
             ->setId(1)
             ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)

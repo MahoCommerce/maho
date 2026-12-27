@@ -13,7 +13,7 @@ use Maho\Storage\MountRegistry;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('the upload directory of a config file field on the media mount', function () {
+describe('the upload directory of a config file field on the media mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_config_file_' . uniqid();
         mkdir($this->root, 0777, true);

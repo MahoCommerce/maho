@@ -15,7 +15,7 @@ uses(Tests\MahoBackendTestCase::class);
  * request) must be carried over explicitly or every token silently becomes
  * unrestricted.
  */
-it('persists allowed_store_ids through save and clears it with null', function () {
+it('persists allowed_store_ids through save and clears it with null', function (): void {
     $suffix = substr(md5(uniqid()), 0, 8);
     $user = Mage::getModel('api/user')
         ->setUsername('storeids_' . $suffix)

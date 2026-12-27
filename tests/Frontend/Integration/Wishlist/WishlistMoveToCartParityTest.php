@@ -67,7 +67,7 @@ function wishlistMoveOptionValues(Mage_Sales_Model_Quote $quote, int $optionId):
     return $values;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -101,7 +101,7 @@ beforeEach(function () {
     $this->quotes = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('customer/session')->logout();
     Mage::unregister('_singleton/checkout/cart');
     Mage::unregister('wishlist');
@@ -114,7 +114,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('moves an item to the cart with its options on both transports', function () {
+it('moves an item to the cart with its options on both transports', function (): void {
     $customerId = (int) $this->customer->getId();
     $productId = (int) $this->product->getId();
     $service = Mage::getService('wishlist/wishlist');
@@ -156,7 +156,7 @@ it('moves an item to the cart with its options on both transports', function () 
         ->and(Mage::getModel('wishlist/item')->load($apiItemId)->getId())->toBeNull();
 });
 
-it('moves the qty of the item when the API client sends no qty, as the wishlist page does', function (string $transport) {
+it('moves the qty of the item when the API client sends no qty, as the wishlist page does', function (string $transport): void {
     $itemId = (int) Mage::getService('wishlist/wishlist')
         ->addProduct($this->wishlist, (int) $this->product->getId(), new Maho\DataObject(['qty' => 3]), 1)
         ->getId();

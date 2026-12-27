@@ -32,7 +32,7 @@ function dispatchPasswordResetPost(string $action, array $post): void
     $controller->{$action . 'Action'}();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -51,7 +51,7 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     // The customer session outlives the test; a leftover token breaks later reset link tests
     Mage::getSingleton('customer/session')
         ->unsetData(Mage_Customer_AccountController::TOKEN_SESSION_NAME)
@@ -61,7 +61,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('stores a new reset token and customer id when the form is submitted', function () {
+it('stores a new reset token and customer id when the form is submitted', function (): void {
     dispatchPasswordResetPost('forgotPasswordPost', ['email' => $this->customer->getEmail()]);
 
     $reloaded = Mage::getModel('customer/customer')->load($this->customer->getId());
@@ -70,7 +70,7 @@ it('stores a new reset token and customer id when the form is submitted', functi
         ->and($reloaded->isResetPasswordLinkTokenExpired())->toBeFalse();
 });
 
-it('clears the link and confirms the email when the new password is saved', function () {
+it('clears the link and confirms the email when the new password is saved', function (): void {
     $helper = Mage::helper('customer');
     $token = $helper->generateResetPasswordLinkToken();
     $this->customer->setConfirmation($this->customer->getRandomConfirmationKey())->save();
@@ -93,7 +93,7 @@ it('clears the link and confirms the email when the new password is saved', func
         ->and(Mage::getSingleton('customer/session')->getData(Mage_Customer_AccountController::TOKEN_SESSION_NAME))->toBeNull();
 });
 
-it('keeps the old password when the new one is too long', function () {
+it('keeps the old password when the new one is too long', function (): void {
     $helper = Mage::helper('customer');
     $token = $helper->generateResetPasswordLinkToken();
     $this->customer->changeResetPasswordLinkCustomerId($helper->generateResetPasswordLinkCustomerId((int) $this->customer->getId()));

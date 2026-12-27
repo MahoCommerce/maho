@@ -156,7 +156,7 @@ function indexParityProcess(): Mage_Index_Model_Process
     return Mage::getModel('index/process')->load(INDEX_PARITY_CODE, 'indexer_code');
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -166,13 +166,13 @@ beforeEach(function () {
     $this->mode = $this->process->getMode();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->process->unlock();
     indexParityProcess()->setMode($this->mode)->save();
 });
 
-describe('mode', function () {
-    it('stores the new mode on every transport', function (Closure $change) {
+describe('mode', function (): void {
+    it('stores the new mode on every transport', function (Closure $change): void {
         indexParityProcess()->setMode(Mage_Index_Model_Process::MODE_REAL_TIME)->save();
 
         $change((int) $this->process->getId());
@@ -186,7 +186,7 @@ describe('mode', function () {
         'api' => fn(int $id) => expect(indexViaApi(new Put(), $id, ['mode' => 'manual'])['body']['mode'])->toBe('manual'),
     ]);
 
-    it('refuses a mode that does not exist with the same message on the admin and the API', function () {
+    it('refuses a mode that does not exist with the same message on the admin and the API', function (): void {
         $id = (int) $this->process->getId();
 
         $edit = indexViaAdmin('save', ['process' => $id, 'mode' => 'schedule']);
@@ -201,8 +201,8 @@ describe('mode', function () {
     });
 });
 
-describe('unknown process', function () {
-    it('refuses an unknown process on every transport', function () {
+describe('unknown process', function (): void {
+    it('refuses an unknown process on every transport', function (): void {
         $api = indexViaApi(new Put(), 999999, ['mode' => 'manual']);
         $cli = indexViaCli('no_such_index');
 
@@ -214,8 +214,8 @@ describe('unknown process', function () {
     });
 });
 
-describe('reindex', function () {
-    it('leaves an index that is working now alone on every transport', function () {
+describe('reindex', function (): void {
+    it('leaves an index that is working now alone on every transport', function (): void {
         $this->process->lock();
         $message = sprintf('Index "%s" is working now. Try again later.', $this->process->getIndexer()->getName());
         $startedAt = indexParityProcess()->getStartedAt();
@@ -233,7 +233,7 @@ describe('reindex', function () {
             ->and(indexParityProcess()->getStartedAt())->toBe($startedAt);
     });
 
-    it('rebuilds an index on every transport', function () {
+    it('rebuilds an index on every transport', function (): void {
         $processId = (int) $this->process->getId();
         $transports = [
             'admin' => fn(): bool => indexReindexViaAdmin($processId)[INDEX_PARITY_CODE]['state'] === StepState::Success->value,
@@ -249,7 +249,7 @@ describe('reindex', function () {
         }
     });
 
-    it('checks the mode in the service, so a script can save a mode of an extension', function () {
+    it('checks the mode in the service, so a script can save a mode of an extension', function (): void {
         $process = indexParityProcess();
         $process->setMode('pest_mode')->save();
 

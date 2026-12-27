@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('puts a select in parentheses when it replaces a placeholder', function () {
+it('puts a select in parentheses when it replaces a placeholder', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     $table = Mage::getSingleton('core/resource')->getTableName('core/store');
     $storeIds = $adapter->select()->from($table, ['store_id'])->where('code = ?', 'admin');

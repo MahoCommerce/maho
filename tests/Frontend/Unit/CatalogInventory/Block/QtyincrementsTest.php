@@ -13,7 +13,7 @@ afterEach(function (): void {
     Mage::unregister('current_product');
 });
 
-it('escapes the product name in the qty increments notice', function () {
+it('escapes the product name in the qty increments notice', function (): void {
     $product = Mage::getModel('catalog/product')
         ->setId(1)
         ->setTypeId('simple')

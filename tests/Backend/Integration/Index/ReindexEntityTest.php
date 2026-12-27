@@ -27,15 +27,15 @@ function reindexEntityDeleteRows(string $table, int $productId, string $column =
     $resource->getConnection('core_write')->delete($resource->getTableName($table), ["{$column} = ?" => $productId]);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->product = createPriceWebsiteProduct('reindex-entity', 12.0);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->product->delete();
 });
 
-it('rebuilds the search index of the given products', function () {
+it('rebuilds the search index of the given products', function (): void {
     $productId = (int) $this->product->getId();
     reindexEntityDeleteRows('catalogsearch/fulltext', $productId);
 
@@ -44,7 +44,7 @@ it('rebuilds the search index of the given products', function () {
     expect(reindexEntityRowCount('catalogsearch/fulltext', $productId))->toBeGreaterThan(0);
 });
 
-it('rebuilds the category index of the given products', function () {
+it('rebuilds the category index of the given products', function (): void {
     $productId = (int) $this->product->getId();
     reindexEntityDeleteRows('catalog/category_product_index', $productId);
 

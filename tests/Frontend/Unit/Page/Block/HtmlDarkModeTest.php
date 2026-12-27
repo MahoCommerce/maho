@@ -16,15 +16,15 @@ function rootAttributesWithDarkMode(string $value): string
     return Mage::app()->getLayout()->createBlock('page/html')->getRootAttributes();
 }
 
-it('adds no root attribute while dark mode follows the device', function () {
+it('adds no root attribute while dark mode follows the device', function (): void {
     expect(rootAttributesWithDarkMode('1'))->toBe('');
 });
 
-it('pins the light color scheme on the root when dark mode is off', function () {
+it('pins the light color scheme on the root when dark mode is off', function (): void {
     expect(rootAttributesWithDarkMode('0'))->toBe(' data-color-scheme="light"');
 });
 
-it('renders the attribute on the html element of every page template', function () {
+it('renders the attribute on the html element of every page template', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Core_Model_Design_Tokens::DARK_MODE_PATH, '0');
     foreach (['1column', '2columns-left', '2columns-right', '3columns', 'empty', 'popup'] as $template) {
         $html = Mage::app()->getLayout()->createBlock('page/html')->setTemplate("page/$template.phtml")->toHtml();

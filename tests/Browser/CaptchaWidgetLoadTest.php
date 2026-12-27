@@ -18,11 +18,11 @@ uses(MahoBrowserTestCase::class)->group('browser', 'captcha');
  * the load event before the methods exist. These tests send that event by hand.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     setCaptchaWidgetLoadConfig(true);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     setCaptchaWidgetLoadConfig(false);
 });
 
@@ -47,7 +47,7 @@ function captchaWidgetLoadResult(object $page, string $script): mixed
     return $page->script('window.__result');
 }
 
-it('answers not verified when the widget methods never appear', function () {
+it('answers not verified when the widget methods never appear', function (): void {
     $page = visit(MahoServer::baseUrl() . '/contacts/');
     waitForPageLoad($page, '#contactForm');
 
@@ -65,7 +65,7 @@ it('answers not verified when the widget methods never appear', function () {
     expect($result)->toBe([false, false, 'error']);
 });
 
-it('starts the verification when the widget methods appear after the load event', function () {
+it('starts the verification when the widget methods appear after the load event', function (): void {
     $page = visit(MahoServer::baseUrl() . '/contacts/');
     waitForPageLoad($page, '#contactForm');
 

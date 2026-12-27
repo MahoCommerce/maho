@@ -23,16 +23,16 @@ uses(Tests\MahoBackendTestCase::class);
  * to the legacy builder and often work by accident for simple routes). Pin the
  * values to the compiled artefact so drift is caught at test time.
  */
-describe('Admin/install sentinels stay aligned between compiler and runtime', function () {
-    it('runtime ADMIN_SENTINEL matches the compiler ADMIN_SENTINEL', function () {
+describe('Admin/install sentinels stay aligned between compiler and runtime', function (): void {
+    it('runtime ADMIN_SENTINEL matches the compiler ADMIN_SENTINEL', function (): void {
         expect(RouteCollectionBuilder::ADMIN_SENTINEL)->toBe(AttributeCompiler::ADMIN_SENTINEL);
     });
 
-    it('runtime INSTALL_SENTINEL matches the compiler INSTALL_SENTINEL', function () {
+    it('runtime INSTALL_SENTINEL matches the compiler INSTALL_SENTINEL', function (): void {
         expect(RouteCollectionBuilder::INSTALL_SENTINEL)->toBe(AttributeCompiler::INSTALL_SENTINEL);
     });
 
-    it('compiled controllerLookup keys admin routes under ADMIN_SENTINEL', function () {
+    it('compiled controllerLookup keys admin routes under ADMIN_SENTINEL', function (): void {
         // If the compiler emitted a different sentinel than the runtime expects,
         // none of the admin routes would be found in this map.
         $compiled = Maho::getCompiledAttributes();
@@ -45,7 +45,7 @@ describe('Admin/install sentinels stay aligned between compiler and runtime', fu
         expect($adminEntries)->not->toBeEmpty();
     });
 
-    it('compiled controllerLookup keys install routes under INSTALL_SENTINEL', function () {
+    it('compiled controllerLookup keys install routes under INSTALL_SENTINEL', function (): void {
         $compiled = Maho::getCompiledAttributes();
         $prefix = RouteCollectionBuilder::INSTALL_SENTINEL . '/';
         $installEntries = array_filter(

@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Quote Total Collection with Gift Cards', function () {
-    beforeEach(function () {
+describe('Quote Total Collection with Gift Cards', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
 
         // Find an existing simple product from sample data
@@ -40,7 +40,7 @@ describe('Quote Total Collection with Gift Cards', function () {
         $this->quote->setStoreId(1);
     });
 
-    test('applies gift card to quote with real product', function () {
+    test('applies gift card to quote with real product', function (): void {
         // Add the product to quote
         $this->quote->addProduct($this->product, 1);
         $this->quote->save();
@@ -67,7 +67,7 @@ describe('Quote Total Collection with Gift Cards', function () {
         expect((float) $address->getBaseGiftcardAmount())->toBe($expectedGiftcardAmount);
     });
 
-    test('applies partial gift card when balance less than total', function () {
+    test('applies partial gift card when balance less than total', function (): void {
         // Create a gift card with low balance
         $smallCard = Mage::getModel('giftcard/giftcard');
         $smallCard->setCode($this->helper->generateCode());
@@ -97,7 +97,7 @@ describe('Quote Total Collection with Gift Cards', function () {
         expect((float) $address->getBaseGiftcardAmount())->toBe(5.00);
     });
 
-    test('applies multiple gift cards cumulatively', function () {
+    test('applies multiple gift cards cumulatively', function (): void {
         // Create second gift card
         $card2 = Mage::getModel('giftcard/giftcard');
         $card2->setCode($this->helper->generateCode());
@@ -133,7 +133,7 @@ describe('Quote Total Collection with Gift Cards', function () {
         expect((float) $address->getBaseGiftcardAmount())->toBe($expectedGiftcardAmount);
     });
 
-    test('caps gift cards at order total', function () {
+    test('caps gift cards at order total', function (): void {
         // Create a very large gift card
         $bigCard = Mage::getModel('giftcard/giftcard');
         $bigCard->setCode($this->helper->generateCode());
@@ -167,7 +167,7 @@ describe('Quote Total Collection with Gift Cards', function () {
             ->and((float) $this->quote->getBaseGrandTotal())->toEqualWithDelta(0.0, 0.0001);
     });
 
-    test('applies no gift card when the quote has no gift card codes', function (?string $codes) {
+    test('applies no gift card when the quote has no gift card codes', function (?string $codes): void {
         $this->quote->addProduct($this->product, 1);
         $this->quote->save();
         $this->quote->setGiftcardCodes($codes);
@@ -188,8 +188,8 @@ describe('Quote Total Collection with Gift Cards', function () {
     ]);
 });
 
-describe('Quote Total Fetch Method', function () {
-    beforeEach(function () {
+describe('Quote Total Fetch Method', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
 
         $this->giftcard = Mage::getModel('giftcard/giftcard');
@@ -205,7 +205,7 @@ describe('Quote Total Fetch Method', function () {
         $this->quote->save();
     });
 
-    test('fetch adds total to address when gift card applied', function () {
+    test('fetch adds total to address when gift card applied', function (): void {
         $codes = [$this->giftcard->getCode() => 50.00];
         $this->quote->setGiftcardCodes(json_encode($codes));
 
@@ -221,7 +221,7 @@ describe('Quote Total Fetch Method', function () {
         expect($totals['giftcard']->getValue())->toBe(50.00);
     });
 
-    test('fetch includes gift card codes in total', function () {
+    test('fetch includes gift card codes in total', function (): void {
         $codes = [$this->giftcard->getCode() => 75.00];
         $this->quote->setGiftcardCodes(json_encode($codes));
 
@@ -236,7 +236,7 @@ describe('Quote Total Fetch Method', function () {
         expect($totals['giftcard']->getData('giftcard_codes'))->toBe($this->giftcard->getCode());
     });
 
-    test('fetch does not add total when no gift card applied', function () {
+    test('fetch does not add total when no gift card applied', function (): void {
         $address = $this->quote->getShippingAddress();
         $address->setGiftcardAmount(0);
 
@@ -248,8 +248,8 @@ describe('Quote Total Fetch Method', function () {
     });
 });
 
-describe('Giftcard Product Exclusion', function () {
-    beforeEach(function () {
+describe('Giftcard Product Exclusion', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
 
         // Find an existing simple product
@@ -296,7 +296,7 @@ describe('Giftcard Product Exclusion', function () {
         $this->quote->setStoreId(1);
     });
 
-    test('giftcard payment only applies to non-giftcard products in cart', function () {
+    test('giftcard payment only applies to non-giftcard products in cart', function (): void {
         if (!$this->simpleProduct->getId()) {
             $this->markTestSkipped('No simple product available for testing');
         }

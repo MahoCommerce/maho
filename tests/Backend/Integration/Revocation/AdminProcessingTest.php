@@ -11,8 +11,8 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Revocation processing', function () {
-    it('records the decision and notes the order without changing its status or state', function () {
+describe('Revocation processing', function (): void {
+    it('records the decision and notes the order without changing its status or state', function (): void {
         $order = Mage::getModel('sales/order');
         $order->setIncrementId((string) random_int(900000000, 999999999));
         $order->setStoreId(1);
@@ -65,8 +65,8 @@ describe('Revocation processing', function () {
     });
 });
 
-describe('Revocation suppressed-email handling', function () {
-    beforeEach(function () {
+describe('Revocation suppressed-email handling', function (): void {
+    beforeEach(function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig('revocation/general/enabled', '1');
         $store->setConfig('trans_email/ident_general/email', 'shop@example.com');
@@ -75,7 +75,7 @@ describe('Revocation suppressed-email handling', function () {
         $store->setConfig('system/smtp/enabled', '');
     });
 
-    it('clears suppressed_at and records a note when the admin resends the receipt', function () {
+    it('clears suppressed_at and records a note when the admin resends the receipt', function (): void {
         $request = Mage::getModel('revocation/request');
         $request->setStoreId(1)
             ->setOrderReference('100000001')

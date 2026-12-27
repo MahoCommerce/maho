@@ -25,11 +25,11 @@ function orderCreateGuestForm(?bool $isGuest): Mage_Adminhtml_Block_Sales_Order_
     return Mage::app()->getLayout()->createBlock('adminhtml/sales_order_create_form');
 }
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('adminhtml/session_quote')->clear();
 });
 
-it('shows the order data, not the customer selector, for a guest', function () {
+it('shows the order data, not the customer selector, for a guest', function (): void {
     $form = orderCreateGuestForm(true);
 
     expect($form->getCustomerSelectorDisplay())->toBe('none')
@@ -37,7 +37,7 @@ it('shows the order data, not the customer selector, for a guest', function () {
         ->and(Mage::helper('core')->jsonDecode($form->getOrderDataJson())['is_guest'])->toBeTrue();
 });
 
-it('asks for a customer when the session has no customer and no guest', function () {
+it('asks for a customer when the session has no customer and no guest', function (): void {
     $form = orderCreateGuestForm(null);
 
     expect($form->getCustomerSelectorDisplay())->toBe('block')

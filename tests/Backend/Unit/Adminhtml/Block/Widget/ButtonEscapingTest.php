@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('escapes quotes in the button onclick attribute', function () {
+it('escapes quotes in the button onclick attribute', function (): void {
     $html = Mage::app()->getLayout()->createBlock('adminhtml/widget_button')
         ->setLabel('Send Email')
         ->setOnClick('if(confirm(\'Send to a" onmouseover="alert(1)\')) { go(); }')
@@ -19,7 +19,7 @@ it('escapes quotes in the button onclick attribute', function () {
         ->and($html)->toContain('&quot; onmouseover=&quot;alert(1)');
 });
 
-it('escapes quotes in the button style and value attributes', function () {
+it('escapes quotes in the button style and value attributes', function (): void {
     $html = Mage::app()->getLayout()->createBlock('adminhtml/widget_button')
         ->setLabel('Go')
         ->setStyle('color:red" autofocus onfocus="alert(1)')
@@ -30,7 +30,7 @@ it('escapes quotes in the button style and value attributes', function () {
         ->and($html)->not->toContain('onclick="alert(2)');
 });
 
-it('escapes the concatenated grid column value', function () {
+it('escapes the concatenated grid column value', function (): void {
     $column = Mage::app()->getLayout()->createBlock('adminhtml/widget_grid_column')
         ->setIndex(['firstname', 'lastname'])
         ->setSeparator(' ');

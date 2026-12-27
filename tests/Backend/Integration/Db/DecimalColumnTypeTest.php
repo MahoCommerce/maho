@@ -19,7 +19,7 @@ uses(Tests\MahoBackendTestCase::class);
  * Maho\Db\Driver\Sqlite\Middleware closes that gap, and these tests hold all three to it.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->tableName = 'test_decimal_' . uniqid();
 
@@ -37,13 +37,13 @@ beforeEach(function () {
     ]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->adapter->isTableExists($this->tableName)) {
         $this->adapter->dropTable($this->tableName);
     }
 });
 
-it('returns decimal columns as strings with the declared scale', function () {
+it('returns decimal columns as strings with the declared scale', function (): void {
     $rows = $this->adapter->fetchAll(
         $this->adapter->select()->from($this->tableName, ['price', 'whole'])->order('id'),
     );
@@ -56,7 +56,7 @@ it('returns decimal columns as strings with the declared scale', function () {
     ]);
 });
 
-it('formats decimal values on every fetch method', function () {
+it('formats decimal values on every fetch method', function (): void {
     $select = fn(string ...$columns) => $this->adapter->select()
         ->from($this->tableName, $columns)
         ->order('id');
@@ -68,7 +68,7 @@ it('formats decimal values on every fetch method', function () {
         ->and($this->adapter->query($select('price'))->fetch())->toBe(['price' => '10.5000']);
 });
 
-it('formats a decimal column under an alias and leaves an integer column alone', function () {
+it('formats a decimal column under an alias and leaves an integer column alone', function (): void {
     $row = $this->adapter->fetchRow(
         $this->adapter->select()
             ->from($this->tableName, ['amount' => 'price', 'id'])

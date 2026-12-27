@@ -10,12 +10,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('AccessibilityScan helper', function () {
-    beforeEach(function () {
+describe('AccessibilityScan helper', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('accessibilityscan');
     });
 
-    it('normalizes WCAG levels, defaulting to AA', function () {
+    it('normalizes WCAG levels, defaulting to AA', function (): void {
         expect($this->helper->normalizeWcagLevel('a'))->toBe('A');
         expect($this->helper->normalizeWcagLevel(' aa '))->toBe('AA');
         expect($this->helper->normalizeWcagLevel('AAA'))->toBe('AAA');
@@ -24,14 +24,14 @@ describe('AccessibilityScan helper', function () {
         expect($this->helper->normalizeWcagLevel(''))->toBe('AA');
     });
 
-    it('builds cumulative axe-core tag lists per WCAG level', function () {
+    it('builds cumulative axe-core tag lists per WCAG level', function (): void {
         expect($this->helper->getWcagTags('A'))->toBe(['wcag2a', 'wcag21a', 'wcag22a']);
         expect($this->helper->getWcagTags('AA'))->toContain('wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa');
         expect($this->helper->getWcagTags('AA'))->not->toContain('wcag2aaa');
         expect($this->helper->getWcagTags('AAA'))->toContain('wcag2a', 'wcag2aa', 'wcag2aaa', 'wcag21aaa', 'wcag22aaa');
     });
 
-    it('parses the scheduled URL list, trimming and de-duplicating', function () {
+    it('parses the scheduled URL list, trimming and de-duplicating', function (): void {
         Mage::app()->getStore()->setConfig(
             'accessibilityscan/scheduled/urls',
             "https://store.example.com/\n\n  https://store.example.com/about  \r\nhttps://store.example.com/\n",
@@ -43,12 +43,12 @@ describe('AccessibilityScan helper', function () {
         ]);
     });
 
-    it('returns an empty scheduled URL list when unconfigured', function () {
+    it('returns an empty scheduled URL list when unconfigured', function (): void {
         Mage::app()->getStore()->setConfig('accessibilityscan/scheduled/urls', '');
         expect($this->helper->getScheduledScanUrls())->toBe([]);
     });
 
-    it('rejects scan URLs that do not belong to a store base URL', function () {
+    it('rejects scan URLs that do not belong to a store base URL', function (): void {
         expect($this->helper->resolveScanUrlStoreId('https://definitely-not-a-store.example.invalid/'))->toBeNull();
         expect($this->helper->resolveScanUrlStoreId('ftp://example.com/'))->toBeNull();
         expect($this->helper->resolveScanUrlStoreId('not a url'))->toBeNull();
@@ -56,19 +56,19 @@ describe('AccessibilityScan helper', function () {
         expect($this->helper->isAllowedScanUrl('https://definitely-not-a-store.example.invalid/'))->toBeFalse();
     });
 
-    it('rejects userinfo tricks that embed a store host in the credentials part', function () {
+    it('rejects userinfo tricks that embed a store host in the credentials part', function (): void {
         $storeHost = parse_url(Mage::app()->getStore()->getBaseUrl(Mage_Core_Model_Store::URL_TYPE_WEB), PHP_URL_HOST);
         expect($this->helper->resolveScanUrlStoreId("https://{$storeHost}@evil.example.com/"))->toBeNull();
     });
 
-    it('accepts URLs under a configured store base URL', function () {
+    it('accepts URLs under a configured store base URL', function (): void {
         $baseUrl = Mage::app()->getStore()->getBaseUrl(Mage_Core_Model_Store::URL_TYPE_WEB);
         expect($this->helper->resolveScanUrlStoreId($baseUrl))->toBeInt();
         expect($this->helper->resolveScanUrlStoreId($baseUrl . 'some/page.html'))->toBeInt();
         expect($this->helper->isAllowedScanUrl($baseUrl))->toBeTrue();
     });
 
-    it('treats the cleanup-days setting as a non-negative integer', function () {
+    it('treats the cleanup-days setting as a non-negative integer', function (): void {
         Mage::app()->getStore()->setConfig('accessibilityscan/general/cleanup_days', '-5');
         expect($this->helper->getCleanupDays())->toBe(0);
 
@@ -76,7 +76,7 @@ describe('AccessibilityScan helper', function () {
         expect($this->helper->getCleanupDays())->toBe(90);
     });
 
-    it('enforces a minimum scan timeout', function () {
+    it('enforces a minimum scan timeout', function (): void {
         Mage::app()->getStore()->setConfig('accessibilityscan/general/timeout', '3');
         expect($this->helper->getScanTimeout())->toBe(10);
 
@@ -84,14 +84,14 @@ describe('AccessibilityScan helper', function () {
         expect($this->helper->getScanTimeout())->toBe(120);
     });
 
-    it('resolves binaries to absolute executable paths', function () {
+    it('resolves binaries to absolute executable paths', function (): void {
         expect(Mage::findExecutable('/bin/sh'))->toBe('/bin/sh');
         expect(Mage::findExecutable('sh'))->toEndWith('/sh');
         expect(Mage::findExecutable('definitely-not-a-real-binary-xyz'))->toBeNull();
         expect(Mage::findExecutable('/path/to/nowhere/node'))->toBeNull();
     });
 
-    it('parses viewport config with fallback to defaults', function () {
+    it('parses viewport config with fallback to defaults', function (): void {
         Mage::app()->getStore()->setConfig('accessibilityscan/general/viewport_desktop', '1920x1080');
         Mage::app()->getStore()->setConfig('accessibilityscan/general/viewport_mobile', 'garbage');
 

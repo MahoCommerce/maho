@@ -18,7 +18,7 @@ uses(Tests\MahoBackendTestCase::class);
 
 const BESTSELLERS_TEST_PERIOD = '2035-01-01';
 
-afterEach(function () {
+afterEach(function (): void {
     $resource = Mage::getSingleton('core/resource');
     $resource->getConnection('core_write')->delete(
         $resource->getTableName('sales/bestsellers_aggregated_daily'),
@@ -26,12 +26,12 @@ afterEach(function () {
     );
 });
 
-it('aggregates AI usage with a valid date range condition', function () {
+it('aggregates AI usage with a valid date range condition', function (): void {
     (new Maho_Ai_Model_TaskRunner())->aggregateUsage();
     expect(true)->toBeTrue();
 });
 
-it('ranks bestsellers without a zero-date sentinel', function () {
+it('ranks bestsellers without a zero-date sentinel', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter  = $resource->getConnection('core_write');
 

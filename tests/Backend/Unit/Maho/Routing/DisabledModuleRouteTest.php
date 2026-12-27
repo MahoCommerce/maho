@@ -20,8 +20,8 @@ uses(Tests\MahoBackendTestCase::class);
  * controller whose module config never loaded. See issue #1053.
  */
 
-describe('Disabled module routes do not dispatch', function () {
-    it('returns false for a route whose module is not enabled', function () {
+describe('Disabled module routes do not dispatch', function (): void {
+    it('returns false for a route whose module is not enabled', function (): void {
         $dispatcher = new ControllerDispatcher();
         $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/'));
         $response = new Mage_Core_Controller_Response_Http();

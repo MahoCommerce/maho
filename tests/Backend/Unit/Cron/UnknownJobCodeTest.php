@@ -19,14 +19,14 @@ uses(Tests\MahoBackendTestCase::class);
 
 const CRON_UNKNOWN_JOB_CODE = 'unit_test_unknown_job';
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (Mage::getModel('cron/schedule')->getCollection()
         ->addFieldToFilter('job_code', CRON_UNKNOWN_JOB_CODE) as $schedule) {
         $schedule->delete();
     }
 });
 
-it('skips a schedule whose job code has no config node, and raises no warning', function () {
+it('skips a schedule whose job code has no config node, and raises no warning', function (): void {
     $now = Mage::app()->getLocale()->formatDateForDb('now');
     Mage::getModel('cron/schedule')
         ->setJobCode(CRON_UNKNOWN_JOB_CODE)

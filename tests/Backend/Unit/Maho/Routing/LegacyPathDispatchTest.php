@@ -25,15 +25,15 @@ function legacyRequest(string $pathInfo): Mage_Core_Controller_Request_Http
     return $request;
 }
 
-describe('ControllerDispatcher::dispatchLegacyPath()', function () {
-    it('returns false on an empty path', function () {
+describe('ControllerDispatcher::dispatchLegacyPath()', function (): void {
+    it('returns false on an empty path', function (): void {
         $dispatcher = new ControllerDispatcher();
         $result = $dispatcher->dispatchLegacyPath(legacyRequest('/'), new Mage_Core_Controller_Response_Http());
 
         expect($result)->toBeFalse();
     });
 
-    it('returns false when the frontName does not resolve to a controller module', function () {
+    it('returns false when the frontName does not resolve to a controller module', function (): void {
         $dispatcher = new ControllerDispatcher();
         $result = $dispatcher->dispatchLegacyPath(
             legacyRequest('/madeupfront/controller/action'),
@@ -43,7 +43,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($result)->toBeFalse();
     });
 
-    it('parses module/controller/action from the path and sets them on the request', function () {
+    it('parses module/controller/action from the path and sets them on the request', function (): void {
         $dispatcher = new ControllerDispatcher();
         $request = legacyRequest('/catalog/index/nonexistentAction');
 
@@ -56,7 +56,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($request->getActionName())->toBe('nonexistentAction');
     });
 
-    it('parses trailing key/value pairs into request params', function () {
+    it('parses trailing key/value pairs into request params', function (): void {
         $dispatcher = new ControllerDispatcher();
         $request = legacyRequest('/catalog/index/nonexistentAction/id/14/store/1');
 
@@ -66,7 +66,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($request->getParam('store'))->toBe('1');
     });
 
-    it('url-decodes key/value pairs', function () {
+    it('url-decodes key/value pairs', function (): void {
         $dispatcher = new ControllerDispatcher();
         $request = legacyRequest('/catalog/index/nonexistentAction/slug/hello%20world');
 
@@ -75,7 +75,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($request->getParam('slug'))->toBe('hello world');
     });
 
-    it('defaults controller to "index" and action to "index" when path segments are missing', function () {
+    it('defaults controller to "index" and action to "index" when path segments are missing', function (): void {
         $dispatcher = new ControllerDispatcher();
         $request = legacyRequest('/catalog');
 
@@ -89,7 +89,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($request->getControllerModule())->toBe('Mage_Catalog');
     });
 
-    it('handles a trailing key without a value by storing an empty string', function () {
+    it('handles a trailing key without a value by storing an empty string', function (): void {
         $dispatcher = new ControllerDispatcher();
         $request = legacyRequest('/catalog/index/nonexistentAction/id/14/orphan');
 
@@ -99,7 +99,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($request->getParam('orphan'))->toBe('');
     });
 
-    it('is case-insensitive on frontName and controllerName', function () {
+    it('is case-insensitive on frontName and controllerName', function (): void {
         // resolveControllerClass() lowercases both lookup keys, so the legacy
         // path must continue to work even if an old rewrite used mixed case.
         $dispatcher = new ControllerDispatcher();
@@ -113,7 +113,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($request->getControllerName())->toBe('Index');
     });
 
-    it('rejects a mis-cased admin frontName instead of dispatching with a broken route name', function () {
+    it('rejects a mis-cased admin frontName instead of dispatching with a broken route name', function (): void {
         // M1 matched frontNames case-sensitively: /ADMIN/... must fall through to noroute
         // rather than resolve admin controllers and dispatch with routeName 'ADMIN', which
         // would break adminhtml_* layout handles. normalizeFrontName() is exact-case on the
@@ -127,7 +127,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($result)->toBeFalse();
     });
 
-    it('rejects a mis-cased admin frontName on the forward path', function () {
+    it('rejects a mis-cased admin frontName on the forward path', function (): void {
         // dispatchForward() has no path parsing of its own — a _forward() or custom router
         // presetting a case-variant admin module name must not resolve admin controllers
         // via the compiled lookup either.
@@ -143,7 +143,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($request->isDispatched())->toBeFalse();
     });
 
-    it('does not leak controllerModule onto a request whose dispatch bails at hasAction()', function () {
+    it('does not leak controllerModule onto a request whose dispatch bails at hasAction()', function (): void {
         // M1's standard router set request values only after all checks passed — a failed
         // dispatch falls through to another handler, which must not see a stale module.
         // (The success case is asserted in the "defaults controller/action" test above.)
@@ -155,7 +155,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($request->getControllerModule())->toBeNull();
     });
 
-    it('tolerates leading and trailing slashes', function () {
+    it('tolerates leading and trailing slashes', function (): void {
         $dispatcher = new ControllerDispatcher();
         $request = legacyRequest('/catalog/index/nonexistentAction/');
 
@@ -164,7 +164,7 @@ describe('ControllerDispatcher::dispatchLegacyPath()', function () {
         expect($request->getActionName())->toBe('nonexistentAction');
     });
 
-    it('bails out when a path segment is empty (double slash)', function () {
+    it('bails out when a path segment is empty (double slash)', function (): void {
         // '/catalog//nonexistentAction' explodes to ['catalog', '', 'nonexistentAction'].
         // The empty controllerName cannot resolve to a class, so the dispatcher
         // must return false rather than guessing or falling through to index.

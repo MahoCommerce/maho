@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mapper default mappings', function () {
+describe('Mapper default mappings', function (): void {
     function getMapperMappings(Maho_FeedManager_Model_Feed $feed): array
     {
         $mapper = new Maho_FeedManager_Model_Mapper($feed);
@@ -17,13 +17,13 @@ describe('Mapper default mappings', function () {
         return $property->getValue($mapper);
     }
 
-    beforeEach(function () {
+    beforeEach(function (): void {
         $this->feed = Mage::getModel('feedmanager/feed');
         $this->feed->setPlatform('google');
         $this->feed->setStoreId(1);
     });
 
-    test('platform defaults keep their transformer chains', function () {
+    test('platform defaults keep their transformer chains', function (): void {
         $mappings = getMapperMappings($this->feed);
 
         // Google default: availability maps is_in_stock 1/0 -> in_stock/out_of_stock
@@ -33,7 +33,7 @@ describe('Mapper default mappings', function () {
         expect($mappings['availability']['transformers'][0]['options']['true_value'])->toBe('in_stock');
     });
 
-    test('platform defaults keep their use_parent mode', function () {
+    test('platform defaults keep their use_parent mode', function (): void {
         $mappings = getMapperMappings($this->feed);
 
         // Google defaults: variant children link to the parent product page
@@ -42,7 +42,7 @@ describe('Mapper default mappings', function () {
         expect($mappings['image_link']['use_parent'])->toBe('if_empty');
     });
 
-    test('db mappings are not overridden by platform defaults', function () {
+    test('db mappings are not overridden by platform defaults', function (): void {
         $this->feed->setName('Mapper Test Feed');
         $this->feed->setFilename('mapper-test-feed');
         $this->feed->save();
@@ -61,7 +61,7 @@ describe('Mapper default mappings', function () {
     });
 });
 
-describe('One resolver for every output engine', function () {
+describe('One resolver for every output engine', function (): void {
     function firstSimpleProduct(): Mage_Catalog_Model_Product
     {
         // A child of a configurable product takes the prices of its parent
@@ -96,7 +96,7 @@ describe('One resolver for every output engine', function () {
         return $reflection->getMethod('_renderItemTemplate')->invoke($generator, $template, $product, $feed);
     }
 
-    beforeEach(function () {
+    beforeEach(function (): void {
         $this->feed = Mage::getModel('feedmanager/feed')
             ->setPlatform('custom')
             ->setStoreId(1)
@@ -105,7 +105,7 @@ describe('One resolver for every output engine', function () {
             ->setTaxMode('excl');
     });
 
-    test('all four engines return the same value for the same field', function () {
+    test('all four engines return the same value for the same field', function (): void {
         // The list price differs from the discounted price, so a wrong price is visible in the
         // result. The product has no tax class, so the tax mode cannot change the numbers.
         $product = firstSimpleProduct();
@@ -134,7 +134,7 @@ describe('One resolver for every output engine', function () {
         expect(trim($template))->toBe($flat);
     });
 
-    test('every engine reports the discounted price, not the list price', function () {
+    test('every engine reports the discounted price, not the list price', function (): void {
         // The product has no tax class, so the tax mode cannot change these numbers.
         $product = firstSimpleProduct();
         $product->setPrice(100.00)->setFinalPrice(80.00)->setTaxClassId(0);
@@ -150,7 +150,7 @@ describe('One resolver for every output engine', function () {
         expect(trim($template))->toStartWith('80.00');
     });
 
-    test('the regular price is the price that the store crosses out, as the price history sets it', function () {
+    test('the regular price is the price that the store crosses out, as the price history sets it', function (): void {
         $product = firstSimpleProduct();
         $product->setPrice(100.00)->setFinalPrice(80.00)->setTaxClassId(0);
         $mapper = new Maho_FeedManager_Model_Mapper($this->feed);
@@ -160,7 +160,7 @@ describe('One resolver for every output engine', function () {
     });
 });
 
-test('builds the image URLs from the media URL of the feed store', function () {
+test('builds the image URLs from the media URL of the feed store', function (): void {
     $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     Mage::app()->getStore($storeId)->setConfig('web/unsecure/base_media_url', 'https://images.example.test/shop/');
     $mapper = new Maho_FeedManager_Model_Mapper(Mage::getModel('feedmanager/feed')->setPlatform('google')->setStoreId($storeId));

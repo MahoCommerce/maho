@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Cron: Mark Expired Gift Cards', function () {
-    beforeEach(function () {
+describe('Cron: Mark Expired Gift Cards', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
         $this->cron = Mage::getModel('giftcard/cron');
     });
 
-    test('marks expired gift cards with past expiration date', function () {
+    test('marks expired gift cards with past expiration date', function (): void {
         // Create gift card with past expiration
         $pastDate = (new DateTime('-2 days', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
 
@@ -38,7 +38,7 @@ describe('Cron: Mark Expired Gift Cards', function () {
         expect($reloaded->getStatus())->toBe(Maho_Giftcard_Model_Giftcard::STATUS_EXPIRED);
     });
 
-    test('creates history entry for expired cards', function () {
+    test('creates history entry for expired cards', function (): void {
         $pastDate = (new DateTime('-1 day', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
 
         $giftcard = Mage::getModel('giftcard/giftcard');
@@ -70,7 +70,7 @@ describe('Cron: Mark Expired Gift Cards', function () {
         expect($hasExpiredEntry)->toBeTrue();
     });
 
-    test('does not affect cards without expiration date', function () {
+    test('does not affect cards without expiration date', function (): void {
         $giftcard = Mage::getModel('giftcard/giftcard');
         $giftcard->setCode($this->helper->generateCode());
         $giftcard->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
@@ -88,7 +88,7 @@ describe('Cron: Mark Expired Gift Cards', function () {
         expect($reloaded->getStatus())->toBe(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
     });
 
-    test('does not affect cards with future expiration', function () {
+    test('does not affect cards with future expiration', function (): void {
         $futureDate = (new DateTime('+30 days', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
 
         $giftcard = Mage::getModel('giftcard/giftcard');
@@ -108,7 +108,7 @@ describe('Cron: Mark Expired Gift Cards', function () {
         expect($reloaded->getStatus())->toBe(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
     });
 
-    test('does not affect already expired cards', function () {
+    test('does not affect already expired cards', function (): void {
         $pastDate = (new DateTime('-5 days', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
 
         $giftcard = Mage::getModel('giftcard/giftcard');
@@ -139,7 +139,7 @@ describe('Cron: Mark Expired Gift Cards', function () {
         expect($expiredCount)->toBe(0);
     });
 
-    test('does not affect disabled or used cards', function () {
+    test('does not affect disabled or used cards', function (): void {
         $pastDate = (new DateTime('-1 day', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
 
         // Disabled card
@@ -173,13 +173,13 @@ describe('Cron: Mark Expired Gift Cards', function () {
     });
 });
 
-describe('Cron: Process Scheduled Emails', function () {
-    beforeEach(function () {
+describe('Cron: Process Scheduled Emails', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
         $this->cron = Mage::getModel('giftcard/cron');
     });
 
-    test('skips gift cards that already have email sent', function () {
+    test('skips gift cards that already have email sent', function (): void {
         $pastTime = (new DateTime('-2 hours', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
         $sentTime = (new DateTime('-1 hour', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
 
@@ -202,7 +202,7 @@ describe('Cron: Process Scheduled Emails', function () {
         expect($reloaded->getEmailSentAt())->toBe($sentTime);
     });
 
-    test('skips gift cards without recipient email', function () {
+    test('skips gift cards without recipient email', function (): void {
         $pastTime = (new DateTime('-1 hour', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
 
         $giftcard = Mage::getModel('giftcard/giftcard');

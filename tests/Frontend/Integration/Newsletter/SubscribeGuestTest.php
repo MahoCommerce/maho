@@ -49,7 +49,7 @@ function footerMessages(): string
     return implode("\n", $texts);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -65,7 +65,7 @@ beforeEach(function () {
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
 });
 
-it('subscribes a registered customer who is not logged in', function () {
+it('subscribes a registered customer who is not logged in', function (): void {
     $email = 'footer-owner-' . uniqid() . '@example.com';
 
     Mage::getModel('customer/customer')
@@ -90,11 +90,11 @@ it('subscribes a registered customer who is not logged in', function () {
         ->toBe(Mage_Newsletter_Model_Subscriber::STATUS_NOT_ACTIVE);
 });
 
-it('requires a confirmation click by default so the address owner decides', function () {
+it('requires a confirmation click by default so the address owner decides', function (): void {
     expect(Mage::getStoreConfigFlag(Mage_Newsletter_Model_Subscriber::XML_PATH_CONFIRMATION_FLAG))->toBeTrue();
 });
 
-it('stops a client that subscribes more addresses than the budget allows', function () {
+it('stops a client that subscribes more addresses than the budget allows', function (): void {
     Mage::app()->getStore()->setConfig('system/rate_limit/newsletter_subscribe', '2');
     Mage::app()->getStore()->setConfig(Mage_Newsletter_Model_Subscriber::XML_PATH_CONFIRMATION_FLAG, '0');
 

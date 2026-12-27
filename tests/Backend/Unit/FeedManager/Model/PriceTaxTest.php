@@ -66,8 +66,8 @@ function taxProduct(float $price = 20.00, ?int $taxClassId = 2): Mage_Catalog_Mo
     return $product;
 }
 
-describe('Feed tax mode', function () {
-    it('adjusts the price to the tax mode of the feed', function (int $priceIncludesTax, ?int $crossBorderTrade, string $taxMode, float $price, float $expected) {
+describe('Feed tax mode', function (): void {
+    it('adjusts the price to the tax mode of the feed', function (int $priceIncludesTax, ?int $crossBorderTrade, string $taxMode, float $price, float $expected): void {
         $store = Mage::app()->getStore(1);
         $store->setConfig('tax/calculation/price_includes_tax', $priceIncludesTax);
         if ($crossBorderTrade !== null) {
@@ -85,7 +85,7 @@ describe('Feed tax mode', function () {
         'keeps a tax inclusive price when the feed asks for tax' => [1, null, 'incl', 24.40, 24.40],
     ]);
 
-    it('treats a missing tax mode as "include tax"', function () {
+    it('treats a missing tax mode as "include tax"', function (): void {
         Mage::app()->getStore(1)->setConfig('tax/calculation/price_includes_tax', 0);
 
         $feed = Mage::getModel('feedmanager/feed')->setPlatform('custom')->setStoreId(1);
@@ -94,7 +94,7 @@ describe('Feed tax mode', function () {
         expect($adjuster->adjust(taxProduct(), 20.00))->toBe(24.40);
     });
 
-    it('leaves a product without a tax class alone', function () {
+    it('leaves a product without a tax class alone', function (): void {
         Mage::app()->getStore(1)->setConfig('tax/calculation/price_includes_tax', 0);
 
         $adjuster = new Maho_FeedManager_Model_Price_TaxAdjuster(taxFeed('incl'));
@@ -102,7 +102,7 @@ describe('Feed tax mode', function () {
         expect($adjuster->adjust(taxProduct(20.00, null), 20.00))->toBe(20.00);
     });
 
-    it('returns null for a price that is not a number', function () {
+    it('returns null for a price that is not a number', function (): void {
         Mage::app()->getStore(1)->setConfig('tax/calculation/price_includes_tax', 0);
 
         $adjuster = new Maho_FeedManager_Model_Price_TaxAdjuster(taxFeed('incl'));
@@ -112,7 +112,7 @@ describe('Feed tax mode', function () {
     });
 });
 
-describe('Feed tax destination', function () {
+describe('Feed tax destination', function (): void {
     /**
      * The sample data has no rate for this country, so only this test resolves the rate.
      * The rule links the rate to the default customer class and to product class 2.
@@ -144,7 +144,7 @@ describe('Feed tax destination', function () {
         deleteTaxRecordByCode('tax/calculation_rate', 'feedmanager-test-at');
     });
 
-    it('uses the shipping origin when "based on" is origin', function () {
+    it('uses the shipping origin when "based on" is origin', function (): void {
         $store = Mage::app()->getStore(1);
         $store->setConfig('tax/calculation/price_includes_tax', 0);
         $store->setConfig('tax/calculation/based_on', 'origin');
@@ -156,7 +156,7 @@ describe('Feed tax destination', function () {
         expect($adjuster->adjust(taxProduct(20.00, 2)->unsetData('tax_percent'), 20.00))->toBe(30.00);
     });
 
-    it('uses the tax defaults when "based on" is not origin', function () {
+    it('uses the tax defaults when "based on" is not origin', function (): void {
         $store = Mage::app()->getStore(1);
         $store->setConfig('tax/calculation/price_includes_tax', 0);
         $store->setConfig('tax/calculation/based_on', 'shipping');

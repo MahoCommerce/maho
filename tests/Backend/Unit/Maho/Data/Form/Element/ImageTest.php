@@ -12,8 +12,8 @@ use Maho\Data\Form\Element\Image;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Maho\Data\Form\Element\Image preview', function () {
-    it('shows the smallest stored size when the field sets image_entity, and links the original', function () {
+describe('Maho\Data\Form\Element\Image preview', function (): void {
+    it('shows the smallest stored size when the field sets image_entity, and links the original', function (): void {
         $form = new Form();
         $element = $form->addField('image', 'image', [
             'name' => 'image',
@@ -33,7 +33,7 @@ describe('Maho\Data\Form\Element\Image preview', function () {
             ->and($html)->toContain('<a href="' . Mage::getBaseUrl('media') . 'blog/sports/preview-test.webp"');
     });
 
-    it('shows the original file when the field sets no image_entity', function () {
+    it('shows the original file when the field sets no image_entity', function (): void {
         $form = new Form();
         $element = $form->addField('image', 'image', [
             'name' => 'image',
@@ -45,7 +45,7 @@ describe('Maho\Data\Form\Element\Image preview', function () {
             ->toContain('<img src="' . Mage::getBaseUrl('media') . 'blog/sports/preview-test.webp"');
     });
 
-    it('escapes the stored value in every attribute', function () {
+    it('escapes the stored value in every attribute', function (): void {
         $form = new Form();
         $element = $form->addField('image', 'image', ['name' => 'image']);
         $element->setValue('x" onmouseover="alert(1)');

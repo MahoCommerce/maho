@@ -15,7 +15,7 @@ use Maho\Storage\Url\StoreBaseUrlGenerator;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_ImportExport_Model_Import_Uploader move() on the media mount', function () {
+describe('Mage_ImportExport_Model_Import_Uploader move() on the media mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_import_uploader_' . uniqid();
         $this->tmpDir = $this->root . '/tmp';

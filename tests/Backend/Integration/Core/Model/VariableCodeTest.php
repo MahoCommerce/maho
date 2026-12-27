@@ -13,7 +13,7 @@ uses(Tests\MahoBackendTestCase::class);
  * A custom variable code is part of the {{customVar code=...}} directive that the Insert Variable
  * dialog writes into content. GHSA-qrpm-g4h5-qrgr: a code must not hold quotes, braces or markup.
  */
-describe('Mage_Core_Model_Variable code', function () {
+describe('Mage_Core_Model_Variable code', function (): void {
     beforeEach(function (): void {
         $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $this->table = Mage::getSingleton('core/resource')->getTableName('core/variable');

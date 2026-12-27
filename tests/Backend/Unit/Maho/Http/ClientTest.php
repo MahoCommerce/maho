@@ -15,14 +15,14 @@ function httpClientDefaultOptions(\Symfony\Contracts\HttpClient\HttpClientInterf
     return new ReflectionProperty($client, 'defaultOptions')->getValue($client);
 }
 
-describe('Maho\Http\Client', function () {
-    it('caps the connect phase by default', function () {
+describe('Maho\Http\Client', function (): void {
+    it('caps the connect phase by default', function (): void {
         $client = \Maho\Http\Client::create(['timeout' => 5]);
 
         expect(httpClientDefaultOptions($client)['max_connect_duration'])->toBe(10.0);
     });
 
-    it('lets the caller override the connect cap', function () {
+    it('lets the caller override the connect cap', function (): void {
         $client = \Maho\Http\Client::create(['max_connect_duration' => 3]);
 
         expect(httpClientDefaultOptions($client)['max_connect_duration'])->toBe(3.0);

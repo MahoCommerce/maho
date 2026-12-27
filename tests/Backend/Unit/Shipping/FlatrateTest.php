@@ -40,13 +40,13 @@ function flatrateRates(string $type): array
     }
 }
 
-it('adds the handling fee to a rate per order', function () {
+it('adds the handling fee to a rate per order', function (): void {
     $rates = flatrateRates('O');
 
     expect($rates)->toHaveCount(1)
         ->and($rates[0]->getPrice())->toEqual(7.0);
 });
 
-it('offers no rate when the rate type is unknown', function () {
+it('offers no rate when the rate type is unknown', function (): void {
     expect(flatrateRates('X'))->toBe([]);
 });

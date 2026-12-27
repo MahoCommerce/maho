@@ -89,7 +89,7 @@ function shippingCallbackDispatch(string $paypalOrderId, array $query): Mage_Cor
     ));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -105,7 +105,7 @@ beforeEach(function () {
     }
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->quote) {
         Mage::register('isSecureArea', true, true);
         $this->quote->delete();
@@ -115,7 +115,7 @@ afterEach(function () {
     Mage::unregister('_singleton/checkout/session');
 });
 
-it('sends PayPal the shipping callback URL with the token of the quote', function () {
+it('sends PayPal the shipping callback URL with the token of the quote', function (): void {
     $cache = new ReflectionProperty(Mage_Core_Model_Config::class, '_classNameCache');
     $cache->setValue(Mage::getConfig(), []);
     Mage::getConfig()->setNode('global/models/paypal/rewrite/api_client', ShippingCallbackTestClient::class);
@@ -139,7 +139,7 @@ it('sends PayPal the shipping callback URL with the token of the quote', functio
         ->and(Mage::helper('paypal')->isValidShippingCallbackToken($this->quote, shippingCallbackToken($callbackUrl)))->toBeTrue();
 });
 
-it('creates a PayPal order only for the total that the page showed', function (float $difference, bool $created) {
+it('creates a PayPal order only for the total that the page showed', function (float $difference, bool $created): void {
     $shownTotal = (float) $this->quote->getGrandTotal() + $difference;
     if (!$created) {
         // A special price or a gift card can change after the last calculation of the cart
@@ -183,7 +183,7 @@ it('creates a PayPal order only for the total that the page showed', function (f
     'an old total that the cart still holds' => [-5.0, false],
 ]);
 
-it('takes no payment when the total changed after PayPal got it', function (string $status, bool $refused) {
+it('takes no payment when the total changed after PayPal got it', function (string $status, bool $refused): void {
     $quote = createPlaceableQuote(loadSimplePricedProduct());
     $oldTotal = round((float) $quote->getBaseGrandTotal() - 1, 2);
     $quote->reserveOrderId()->save();
@@ -220,7 +220,7 @@ it('takes no payment when the total changed after PayPal got it', function (stri
     'after the payment' => ['COMPLETED', false],
 ]);
 
-it('charges a saved payment with the current total, and only with the accepted terms and conditions', function () {
+it('charges a saved payment with the current total, and only with the accepted terms and conditions', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig('paypal/credentials/client_id', 'pest-client');
     $store->setConfig('paypal/credentials/client_secret', 'pest-secret');
@@ -302,7 +302,7 @@ it('charges a saved payment with the current total, and only with the accepted t
         ->and($sentAfterRefusal)->toBe([]);
 });
 
-it('answers a callback that carries the token of the quote', function () {
+it('answers a callback that carries the token of the quote', function (): void {
     $token = shippingCallbackToken(Mage::helper('paypal')->getShippingCallbackUrl($this->quote));
     $response = shippingCallbackDispatch($this->paypalOrderId, ['token' => $token]);
 
@@ -314,7 +314,7 @@ it('answers a callback that carries the token of the quote', function () {
     expect($address->getPostcode())->toBe('90001');
 });
 
-it('refuses a callback without the token, or with a wrong one, and leaves the quote unchanged', function (array $query) {
+it('refuses a callback without the token, or with a wrong one, and leaves the quote unchanged', function (array $query): void {
     $response = shippingCallbackDispatch($this->paypalOrderId, $query);
 
     expect($response->getHttpResponseCode())->toBe(422)
@@ -328,7 +328,7 @@ it('refuses a callback without the token, or with a wrong one, and leaves the qu
     'token as an array' => [['token' => ['x']]],
 ]);
 
-it('refuses the token of another quote', function () {
+it('refuses the token of another quote', function (): void {
     $otherQuote = Mage::getModel('sales/quote')->setId((int) $this->quote->getId() + 1);
 
     $token = shippingCallbackToken(Mage::helper('paypal')->getShippingCallbackUrl($otherQuote));
@@ -337,7 +337,7 @@ it('refuses the token of another quote', function () {
     expect($response->getHttpResponseCode())->toBe(422);
 });
 
-it('refuses a token after the encryption key changes', function () {
+it('refuses a token after the encryption key changes', function (): void {
     $helper = Mage::helper('paypal');
     $token = shippingCallbackToken($helper->getShippingCallbackUrl($this->quote));
     $key = Mage::getEncryptionKeyAsHex();

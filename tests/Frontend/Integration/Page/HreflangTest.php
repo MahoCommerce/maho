@@ -25,7 +25,7 @@ function hreflangHref(Mage_Core_Model_Store $store, string $path): string
     return 'href="' . htmlspecialchars($store->getUrl('', ['_direct' => $path, '_secure' => false])) . '"';
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->connection = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->connection->beginTransaction();
 
@@ -41,12 +41,12 @@ beforeEach(function () {
     }
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->connection->rollBack();
 });
 
-describe('a product page', function () {
-    beforeEach(function () {
+describe('a product page', function (): void {
+    beforeEach(function (): void {
         $product = Mage::getResourceModel('catalog/product_collection')
             ->setStoreId($this->other->getId())
             ->addStoreFilter($this->other)
@@ -69,11 +69,11 @@ describe('a product page', function () {
         }
     });
 
-    it('links to the URL key of the other store view', function () {
+    it('links to the URL key of the other store view', function (): void {
         expect(hreflangLinks('pest-english-key'))->toContain(hreflangHref($this->other, 'pest-translated-key'));
     });
 
-    it('has no link to a store view where the product is not visible', function () {
+    it('has no link to a store view where the product is not visible', function (): void {
         $this->product->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE);
         $this->product->getResource()->saveAttribute($this->product, 'visibility');
 
@@ -81,7 +81,7 @@ describe('a product page', function () {
     });
 });
 
-it('gives a CMS page links only to the store views that have a page with the same identifier', function () {
+it('gives a CMS page links only to the store views that have a page with the same identifier', function (): void {
     Mage::app()->getRequest()->setModuleName('cms');
     $save = fn(int $storeId) => Mage::getModel('cms/page')
         ->setTitle('Pest')->setIdentifier('pest-hreflang')->setIsActive()->setStores([$storeId])->setContent('Pest')->save();
@@ -94,7 +94,7 @@ it('gives a CMS page links only to the store views that have a page with the sam
     expect(hreflangLinks('pest-hreflang'))->toContain(hreflangHref($this->other, 'pest-hreflang'));
 });
 
-it('gives a blog post links only to the store views that show the post', function () {
+it('gives a blog post links only to the store views that show the post', function (): void {
     Mage::app()->getRequest()->setModuleName('blog');
     $post = Mage::getModel('blog/post')
         ->setTitle('Pest')->setUrlKey('pest-hreflang')->setIsActive(1)->setStores([$this->currentId])->setContent('Pest')->save();
@@ -108,6 +108,6 @@ it('gives a blog post links only to the store views that show the post', functio
     expect(hreflangLinks('blog/pest-hreflang'))->toContain(hreflangHref($this->other, $path));
 });
 
-it('gives no link to a page without a request path of its own', function () {
+it('gives no link to a page without a request path of its own', function (): void {
     expect(hreflangLinks(null, '/checkout/cart'))->toBe('');
 });

@@ -25,7 +25,7 @@ function urlCleanupAddRewrite(Maho\Db\Adapter\AdapterInterface $adapter, int $st
     return (int) $adapter->lastInsertId($table);
 }
 
-test('deletes the rewrites of a store for the categories outside its tree, and keeps the others', function () {
+test('deletes the rewrites of a store for the categories outside its tree, and keeps the others', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $resource = Mage::getResourceModel('catalog/url');
     $storeId = (int) Mage::app()->getDefaultStoreView()->getId();

@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('A builder newsletter template', function () {
-    test('a new template starts with the default newsletter of the locale, in the email builder format', function () {
+describe('A builder newsletter template', function (): void {
+    test('a new template starts with the default newsletter of the locale, in the email builder format', function (): void {
         $template = Mage::getModel('newsletter/template')->loadDefault('en_US');
 
         expect($template->isBuilder())->toBeTrue()
@@ -19,7 +19,7 @@ describe('A builder newsletter template', function () {
             ->and($template->getTemplateText())->not->toContain('<!--@');
     });
 
-    test('renders the default newsletter as a whole email, with the newsletter footer and its link to unsubscribe', function () {
+    test('renders the default newsletter as a whole email, with the newsletter footer and its link to unsubscribe', function (): void {
         $store = Mage::app()->getDefaultStoreView();
         $template = Mage::getModel('newsletter/template')->loadDefault('en_US');
         $subscriber = Mage::getModel('newsletter/subscriber')->setData([
@@ -38,7 +38,7 @@ describe('A builder newsletter template', function () {
             ->and($html)->not->toContain('{{');
     });
 
-    test('a transactional email of the email builder keeps the email footer, without the link to unsubscribe', function () {
+    test('a transactional email of the email builder keeps the email footer, without the link to unsubscribe', function (): void {
         $store = Mage::app()->getDefaultStoreView();
         $template = Mage::getModel('core/email_template')
             ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
@@ -50,7 +50,7 @@ describe('A builder newsletter template', function () {
             ->and($html)->not->toContain('newsletter/subscriber/unsubscribe');
     });
 
-    test('includes a builder newsletter by its code without a second frame, in the preview and in the email that the queue sends', function (string $alias) {
+    test('includes a builder newsletter by its code without a second frame, in the preview and in the email that the queue sends', function (string $alias): void {
         $store = Mage::app()->getDefaultStoreView();
         $part = Mage::getModel('newsletter/template')
             ->setTemplateCode('pest_builder_part')
@@ -76,7 +76,7 @@ describe('A builder newsletter template', function () {
         }
     })->with(['newsletter/template', 'newsletter/email']);
 
-    test('includes an email template when no newsletter has the code, and nothing for an unknown code', function (string $alias) {
+    test('includes an email template when no newsletter has the code, and nothing for an unknown code', function (string $alias): void {
         $store = Mage::app()->getDefaultStoreView();
         $part = Mage::getModel('core/email_template')
             ->setTemplateCode('pest_email_part')
@@ -97,7 +97,7 @@ describe('A builder newsletter template', function () {
         }
     })->with(['newsletter/template', 'newsletter/email']);
 
-    test('the live preview of a newsletter shows the newsletter footer', function () {
+    test('the live preview of a newsletter shows the newsletter footer', function (): void {
         $store = Mage::app()->getDefaultStoreView();
         $action = new Mage_Core_Controller_Front_Action(Mage::app()->getRequest(), new Mage_Core_Controller_Response_Http());
 

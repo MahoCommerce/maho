@@ -31,7 +31,7 @@ function dobWidgetWithFormat(string $format): Mage_Customer_Block_Widget_Dob
     return $block;
 }
 
-it('puts the day, month and year inputs in the order of the ICU date format of the locale', function (string $format, string $order) {
+it('puts the day, month and year inputs in the order of the ICU date format of the locale', function (string $format, string $order): void {
     expect(dobWidgetWithFormat($format)->getSortedDateInputs())->toBe($order);
 })->with([
     'en_US' => ['M/d/yy', '[m][d][y]'],
@@ -40,7 +40,7 @@ it('puts the day, month and year inputs in the order of the ICU date format of t
     'ja_JP' => ['y/MM/dd', '[y][m][d]'],
 ]);
 
-it('gives the saved date as YYYY-MM-DD, the value that the server reads in every locale', function () {
+it('gives the saved date as YYYY-MM-DD, the value that the server reads in every locale', function (): void {
     expect(dobWidgetWithFormat('dd/MM/yy')->setDate('1990-04-16 00:00:00')->getIsoDate())->toBe('1990-04-16')
         ->and(dobWidgetWithFormat('dd/MM/yy')->setDate(null)->getIsoDate())->toBe('');
 });

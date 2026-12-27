@@ -12,7 +12,7 @@ use Tests\MahoBrowserTestCase;
 
 uses(MahoBrowserTestCase::class)->group('browser');
 
-it('renders the storefront homepage in a real browser', function () {
+it('renders the storefront homepage in a real browser', function (): void {
     $page = visit(MahoServer::baseUrl() . '/');
 
     // assertNoSmoke reads once, so on a half-built page it passes as readily as it fails.

@@ -54,8 +54,8 @@ function revocationSuppressionCountInDb(): int
     return (int) $adapter->fetchOne($select);
 }
 
-describe('Revocation grid suppression chip', function () {
-    beforeEach(function () {
+describe('Revocation grid suppression chip', function (): void {
+    beforeEach(function (): void {
         revocationSuppressionGrid(null)->resetSavedParametersInSession();
         $now = Mage::app()->getLocale()->formatDateForDb('now');
 
@@ -82,26 +82,26 @@ describe('Revocation grid suppression chip', function () {
         $this->requestIds = [(int) $this->suppressed->getId(), (int) $this->delivered->getId()];
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         revocationSuppressionGrid(null)->resetSavedParametersInSession();
         $this->suppressed->delete();
         $this->delivered->delete();
     });
 
-    it('shows only the requests with a suppressed receipt email when the chip is on', function () {
+    it('shows only the requests with a suppressed receipt email when the chip is on', function (): void {
         $ids = revocationSuppressionGridIds(revocationSuppressionGrid('1'), $this->requestIds);
 
         expect($ids)->toBe([(int) $this->suppressed->getId()]);
     });
 
-    it('shows all requests when the chip is off', function () {
+    it('shows all requests when the chip is off', function (): void {
         $ids = revocationSuppressionGridIds(revocationSuppressionGrid('0'), $this->requestIds);
         sort($ids);
 
         expect($ids)->toBe($this->requestIds);
     });
 
-    it('keeps the chip state for a grid reload that does not send it', function () {
+    it('keeps the chip state for a grid reload that does not send it', function (): void {
         expect(revocationSuppressionGrid('1')->isSuppressedOnly())->toBeTrue();
 
         $ids = revocationSuppressionGridIds(revocationSuppressionGrid(null), $this->requestIds);
@@ -111,7 +111,7 @@ describe('Revocation grid suppression chip', function () {
             ->and(revocationSuppressionGrid(null)->isSuppressedOnly())->toBeFalse();
     });
 
-    it('applies the chip together with a column filter', function (string $fixture, bool $found) {
+    it('applies the chip together with a column filter', function (string $fixture, bool $found): void {
         $grid = revocationSuppressionGrid('1');
         $grid->getRequest()->setParam(
             $grid->getVarNameFilter(),
@@ -125,7 +125,7 @@ describe('Revocation grid suppression chip', function () {
         'email of the delivered request' => ['delivered', false],
     ]);
 
-    it('exports only the suppressed requests to CSV when the chip is on', function () {
+    it('exports only the suppressed requests to CSV when the chip is on', function (): void {
         $file = revocationSuppressionGrid('1')->getCsvFile();
         $csv = (string) file_get_contents($file['value']);
         unlink($file['value']);
@@ -134,7 +134,7 @@ describe('Revocation grid suppression chip', function () {
             ->and($csv)->not->toContain($this->delivered->getEmail());
     });
 
-    it('exports all requests to CSV when the chip is off', function () {
+    it('exports all requests to CSV when the chip is off', function (): void {
         $file = revocationSuppressionGrid('0')->getCsvFile();
         $csv = (string) file_get_contents($file['value']);
         unlink($file['value']);
@@ -143,7 +143,7 @@ describe('Revocation grid suppression chip', function () {
             ->and($csv)->toContain($this->delivered->getEmail());
     });
 
-    it('counts all requests with a suppressed receipt email', function () {
+    it('counts all requests with a suppressed receipt email', function (): void {
         $grid = revocationSuppressionGrid('0');
         $count = $grid->getSuppressedCount();
 
@@ -155,7 +155,7 @@ describe('Revocation grid suppression chip', function () {
         expect(revocationSuppressionGrid('0')->getSuppressedCount())->toBe($count + 1);
     });
 
-    it('renders the chip with the count and marks the active choice', function () {
+    it('renders the chip with the count and marks the active choice', function (): void {
         $design = Mage::getDesign();
         $previousArea = $design->getArea();
         $design->setArea('adminhtml')->setPackageName('default')->setTheme('default');

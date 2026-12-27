@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * E_USER_DEPRECATED on every price render from PHP 8.4 on.
  */
 
-it('answers a rate without running a deprecated delegate', function () {
+it('answers a rate without running a deprecated delegate', function (): void {
     $deprecations = [];
     set_error_handler(function (int $errno, string $errstr) use (&$deprecations): bool {
         $deprecations[] = $errstr;

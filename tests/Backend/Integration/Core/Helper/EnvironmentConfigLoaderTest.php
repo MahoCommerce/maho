@@ -36,7 +36,7 @@ function envSeedDatabaseValues(): void
     }
 }
 
-it('applies a DEFAULT variable to every website and store view, over the database values', function () {
+it('applies a DEFAULT variable to every website and store view, over the database values', function (): void {
     envSeedDatabaseValues();
 
     envLoader(['MAHO_CONFIG__DEFAULT__ENVTEST__GROUP__FIELD' => 'env'])->overrideEnvironment(Mage::getConfig());
@@ -50,7 +50,7 @@ it('applies a DEFAULT variable to every website and store view, over the databas
     }
 });
 
-it('applies a WEBSITES variable to every store view of the website and to no other', function () {
+it('applies a WEBSITES variable to every store view of the website and to no other', function (): void {
     envSeedDatabaseValues();
 
     envLoader(['MAHO_CONFIG__WEBSITES__BASE__ENVTEST__GROUP__FIELD' => 'env'])->overrideEnvironment(Mage::getConfig());
@@ -61,7 +61,7 @@ it('applies a WEBSITES variable to every store view of the website and to no oth
     }
 });
 
-it('lets a store view variable win over a website variable, and a website variable over a default one', function () {
+it('lets a store view variable win over a website variable, and a website variable over a default one', function (): void {
     envSeedDatabaseValues();
 
     // The variables come in the wrong order on purpose: the environment has no order
@@ -81,7 +81,7 @@ it('lets a store view variable win over a website variable, and a website variab
     }
 });
 
-it('clears a value with an empty DEFAULT variable', function () {
+it('clears a value with an empty DEFAULT variable', function (): void {
     envSeedDatabaseValues();
 
     envLoader(['MAHO_CONFIG__DEFAULT__ENVTEST__GROUP__FIELD' => ''])->overrideEnvironment(Mage::getConfig());
@@ -89,7 +89,7 @@ it('clears a value with an empty DEFAULT variable', function () {
     expect((string) Mage::getStoreConfig(ENV_TEST_PATH, 'default'))->toBe('');
 });
 
-it('ignores a variable for a website or a store view that does not exist', function () {
+it('ignores a variable for a website or a store view that does not exist', function (): void {
     envLoader([
         'MAHO_CONFIG__WEBSITES__NOWEBSITE__ENVTEST__GROUP__FIELD' => 'env',
         'MAHO_CONFIG__STORES__NOSTORE__ENVTEST__GROUP__FIELD' => 'env',
@@ -99,7 +99,7 @@ it('ignores a variable for a website or a store view that does not exist', funct
         ->and(Mage::getConfig()->getNode('stores/nostore'))->toBeFalse();
 });
 
-it('finds the variable that sets a path in a scope', function () {
+it('finds the variable that sets a path in a scope', function (): void {
     $loader = envLoader([
         'MAHO_CONFIG__STORES__DEFAULT__ENVTEST__GROUP__FIELD' => 'store',
         'MAHO_CONFIG__DEFAULT__ENVTEST__GROUP__FIELD' => 'default',
@@ -115,7 +115,7 @@ it('finds the variable that sets a path in a scope', function () {
         ->and($loader->findOverride('envtest/group/other'))->toBeNull();
 });
 
-it('locks a field that a variable sets in the admin configuration form', function () {
+it('locks a field that a variable sets in the admin configuration form', function (): void {
     envLoader(['MAHO_CONFIG__WEBSITES__BASE__ENVTEST__GROUP__FIELD' => 'website']);
     Mage::app()->getRequest()->setParam('website', 'base')->setParam('store', 'default');
 
@@ -126,7 +126,7 @@ it('locks a field that a variable sets in the admin configuration form', functio
         ->and($form->getEnvOverride('envtest/group/other'))->toBeNull();
 });
 
-it('keeps a field with a dependency disabled in the admin configuration form', function () {
+it('keeps a field with a dependency disabled in the admin configuration form', function (): void {
     envLoader(['MAHO_CONFIG__DEFAULT__CATALOG__LAYERED_NAVIGATION__PRICE_RANGE_STEP' => '20']);
     Mage::app()->loadArea('adminhtml');
     Mage::getDesign()->setArea('adminhtml');

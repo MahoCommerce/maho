@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Combine Condition Performance Tests', function () {
-    beforeEach(function () {
+describe('Combine Condition Performance Tests', function (): void {
+    beforeEach(function (): void {
         $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     });
 
-    test('builds the SQL of 10 nested combines with 5 conditions each in less than 0.1 seconds', function () {
+    test('builds the SQL of 10 nested combines with 5 conditions each in less than 0.1 seconds', function (): void {
         $rootCombine = Mage::getModel('customersegmentation/segment_condition_combine');
         $rootCombine->setPrefix('conditions')->setAggregator('all')->setValue(1);
 
@@ -42,7 +42,7 @@ describe('Combine Condition Performance Tests', function () {
             ->and($sql)->toContain("complex_condition_9_4 = 'value'");
     });
 
-    test('condition registry loading performance', function () {
+    test('condition registry loading performance', function (): void {
         $startTime = microtime(true);
 
         // Load condition options multiple times (simulating UI usage)

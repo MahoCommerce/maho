@@ -11,9 +11,9 @@ uses(Tests\MahoBackendTestCase::class);
 
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
-describe('Mage_Api2_Model_Route_ApiType', function () {
-    describe('Basic API Type Routing', function () {
-        it('reads the api_type from the path', function (string $path, string $apiType) {
+describe('Mage_Api2_Model_Route_ApiType', function (): void {
+    describe('Basic API Type Routing', function (): void {
+        it('reads the api_type from the path', function (string $path, string $apiType): void {
             $route = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [],
@@ -30,8 +30,8 @@ describe('Mage_Api2_Model_Route_ApiType', function () {
         ]);
     });
 
-    describe('Query Parameter Fallback', function () {
-        it('prefers path over query parameter', function () {
+    describe('Query Parameter Fallback', function (): void {
+        it('prefers path over query parameter', function (): void {
             $route = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [],
@@ -47,7 +47,7 @@ describe('Mage_Api2_Model_Route_ApiType', function () {
             expect($result['api_type'])->toBe('rest'); // Path wins
         });
 
-        it('validates query parameter api type', function () {
+        it('validates query parameter api type', function (): void {
             $route = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [],
@@ -62,7 +62,7 @@ describe('Mage_Api2_Model_Route_ApiType', function () {
             expect($result)->toBeFalse();
         });
 
-        it('returns false when no match and no valid query param', function () {
+        it('returns false when no match and no valid query param', function (): void {
             $route = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [],
@@ -76,8 +76,8 @@ describe('Mage_Api2_Model_Route_ApiType', function () {
         });
     });
 
-    describe('Route Chaining with ApiType', function () {
-        it('chains with string route pattern', function () {
+    describe('Route Chaining with ApiType', function (): void {
+        it('chains with string route pattern', function (): void {
             $apiTypeRoute = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [],
@@ -96,7 +96,7 @@ describe('Mage_Api2_Model_Route_ApiType', function () {
             expect($result['customer_id'])->toBe('42');
         });
 
-        it('chains multiple routes', function () {
+        it('chains multiple routes', function (): void {
             $apiTypeRoute = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [],
@@ -120,8 +120,8 @@ describe('Mage_Api2_Model_Route_ApiType', function () {
         });
     });
 
-    describe('Partial Matching', function () {
-        it('supports partial matching', function () {
+    describe('Partial Matching', function (): void {
+        it('supports partial matching', function (): void {
             $route = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [],
@@ -138,8 +138,8 @@ describe('Mage_Api2_Model_Route_ApiType', function () {
         });
     });
 
-    describe('Default Values', function () {
-        it('applies default values', function () {
+    describe('Default Values', function (): void {
+        it('applies default values', function (): void {
             $route = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [
@@ -159,7 +159,7 @@ describe('Mage_Api2_Model_Route_ApiType', function () {
             expect($result['version'])->toBe('v1');
         });
 
-        it('merges defaults with query param fallback', function () {
+        it('merges defaults with query param fallback', function (): void {
             $route = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [
@@ -178,8 +178,8 @@ describe('Mage_Api2_Model_Route_ApiType', function () {
         });
     });
 
-    describe('Requirements Validation', function () {
-        it('validates api_type against requirements', function () {
+    describe('Requirements Validation', function (): void {
+        it('validates api_type against requirements', function (): void {
             $route = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [],
@@ -202,8 +202,8 @@ describe('Mage_Api2_Model_Route_ApiType', function () {
         });
     });
 
-    describe('Complex Scenarios', function () {
-        it('handles complete API endpoint routing', function () {
+    describe('Complex Scenarios', function (): void {
+        it('handles complete API endpoint routing', function (): void {
             $route = new Mage_Api2_Model_Route_ApiType([
                 Mage_Api2_Model_Route_Abstract::PARAM_ROUTE => 'api/:api_type',
                 Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [

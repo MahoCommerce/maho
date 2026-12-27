@@ -92,12 +92,12 @@ function analyticsCohortRows(array $dimensions, string $metric = 'unique_custome
     ]), Mage_Reports_Model_Analytics_Access::full())['rows'];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getCacheInstance()->banUse(Mage_Reports_Model_Analytics_Runner::CACHE_TYPE);
     analyticsCohortOrders();
 });
 
-afterAll(function () {
+afterAll(function (): void {
     // tearDown() resets Mage after each test, so the cleanup starts it again and leaves it reset
     Mage::app();
     Mage::register('isSecureArea', true, true);
@@ -111,7 +111,7 @@ afterAll(function () {
     }
 });
 
-it('puts each customer in the month of the first order, and each order in the months after it', function () {
+it('puts each customer in the month of the first order, and each order in the months after it', function (): void {
     expect(analyticsCohortCells('2003-01-01', '2003-03-31'))->toBe([
         '2003-01/0' => 1,
         '2003-01/2' => 1,
@@ -119,7 +119,7 @@ it('puts each customer in the month of the first order, and each order in the mo
     ]);
 });
 
-it('keeps the cohorts of an earlier first order out with the filter of the preset', function () {
+it('keeps the cohorts of an earlier first order out with the filter of the preset', function (): void {
     expect(analyticsCohortCells('2003-03-01', '2003-03-31'))->toBe(['2003-01/2' => 1, '2003-03/0' => 1])
         ->and(analyticsCohortCells('2003-03-01', '2003-03-31', [
             'filters' => [
@@ -129,14 +129,14 @@ it('keeps the cohorts of an earlier first order out with the filter of the prese
         ]))->toBe(['2003-03/0' => 1]);
 });
 
-it('offers the customer cohorts as a ready-made report with a matrix', function () {
+it('offers the customer cohorts as a ready-made report with a matrix', function (): void {
     $preset = Mage::getSingleton('reports/analytics_registry')->getDataset('sales_orders')?->getPresets()['customer_cohorts'] ?? null;
 
     expect($preset?->chart)->toBe(Maho\Report\Definition\ChartType::Matrix)
         ->and($preset?->request['dimensions'])->toBe(['first_order_month', 'months_since_first_order']);
 });
 
-it('puts each customer in the week of the first order, with the first day of the week as its label', function () {
+it('puts each customer in the week of the first order, with the first day of the week as its label', function (): void {
     $admin = Mage::app()->getStore(Mage_Core_Model_App::ADMIN_STORE_ID);
     $firstDay = $admin->getConfig('general/locale/firstday');
     $admin->setConfig('general/locale/firstday', '1');
@@ -154,14 +154,14 @@ it('puts each customer in the week of the first order, with the first day of the
     }
 });
 
-it('offers the weekly customer cohorts as a ready-made report with a matrix', function () {
+it('offers the weekly customer cohorts as a ready-made report with a matrix', function (): void {
     $preset = Mage::getSingleton('reports/analytics_registry')->getDataset('sales_orders')?->getPresets()['customer_cohorts_weekly'] ?? null;
 
     expect($preset?->chart)->toBe(Maho\Report\Definition\ChartType::Matrix)
         ->and($preset?->request['dimensions'])->toBe(['first_order_week', 'weeks_since_first_order']);
 });
 
-it('groups the orders by the currency of the order', function () {
+it('groups the orders by the currency of the order', function (): void {
     $orders = [];
     foreach (analyticsCohortRows(['order_currency'], 'orders') as $row) {
         $orders[(string) $row['dimensions']['order_currency']] = (int) $row['values']['orders'];
@@ -172,7 +172,7 @@ it('groups the orders by the currency of the order', function () {
         ->and($orders)->toHaveCount(2);
 });
 
-it('leaves the cohort groupings out of the explanation of a change, and keeps new or returning', function () {
+it('leaves the cohort groupings out of the explanation of a change, and keeps new or returning', function (): void {
     $result = Mage::getService('reports/analytics')->explain(Request::fromArray([
         'dataset' => 'sales_orders',
         'metrics' => ['orders'],
@@ -188,7 +188,7 @@ it('leaves the cohort groupings out of the explanation of a change, and keeps ne
         ->and(array_intersect($codes, ['first_order_month', 'months_since_first_order', 'first_order_week', 'weeks_since_first_order']))->toBe([]);
 });
 
-it('puts a first order in its local month with the clock of its own season, also when the period has another one', function () {
+it('puts a first order in its local month with the clock of its own season, also when the period has another one', function (): void {
     $admin = Mage::app()->getStore(Mage_Core_Model_App::ADMIN_STORE_ID);
     $timezone = $admin->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE);
     $admin->setConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE, 'Europe/Rome');

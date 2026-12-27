@@ -28,11 +28,11 @@ const URL_KEY_REDIRECT_SKU_PREFIX = 'pest-url-key-redirect-';
 const URL_KEY_REDIRECT_ADMIN_USERNAME = 'pest_url_key_redirect';
 const URL_KEY_REDIRECT_ADMIN_PASSWORD = 'PestUrlKeyRedirect2026!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     deleteUrlKeyRedirectFixtures();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteUrlKeyRedirectFixtures();
 });
 
@@ -153,7 +153,7 @@ function saveProductWithUrlKey(int $productId, string $newUrlKey, bool $keepRedi
     waitForPageLoad($page, '#productGrid');
 }
 
-it('creates no permanent redirect when the admin clears the redirect checkbox', function () {
+it('creates no permanent redirect when the admin clears the redirect checkbox', function (): void {
     $product = createUrlKeyRedirectProduct('off', 'pest-url-key-off-old');
     createUrlKeyRedirectAdminUser();
 
@@ -162,7 +162,7 @@ it('creates no permanent redirect when the admin clears the redirect checkbox', 
     expect(countUrlKeyRedirects('pest-url-key-off-old'))->toBe(0);
 });
 
-it('creates a permanent redirect when the admin keeps the redirect checkbox', function () {
+it('creates a permanent redirect when the admin keeps the redirect checkbox', function (): void {
     $product = createUrlKeyRedirectProduct('on', 'pest-url-key-on-old');
     createUrlKeyRedirectAdminUser();
 

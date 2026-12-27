@@ -24,8 +24,8 @@ function makePositionColumnRenderer(array $columnData): Mage_Adminhtml_Block_Wid
     return $renderer->setColumn($column);
 }
 
-describe('Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract::render', function () {
-    it('renders only the input element for an editable column', function () {
+describe('Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract::render', function (): void {
+    it('renders only the input element for an editable column', function (): void {
         $html = makePositionColumnRenderer(['editable' => true])
             ->render(new Maho\DataObject(['position' => 7]));
 
@@ -36,7 +36,7 @@ describe('Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract::render', fu
             ->and(substr_count($html, '7'))->toBe(1);
     });
 
-    it('still renders the input for an editable column with an empty value', function () {
+    it('still renders the input for an editable column with an empty value', function (): void {
         $html = makePositionColumnRenderer(['editable' => true])
             ->render(new Maho\DataObject(['position' => null]));
 
@@ -44,7 +44,7 @@ describe('Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract::render', fu
             ->and($html)->not->toContain('&nbsp;');
     });
 
-    it('renders the plain value for a non-editable column', function () {
+    it('renders the plain value for a non-editable column', function (): void {
         $html = makePositionColumnRenderer([])
             ->render(new Maho\DataObject(['position' => 7]));
 
@@ -52,8 +52,8 @@ describe('Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract::render', fu
     });
 });
 
-describe('Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract::renderExport', function () {
-    it('exports the raw value of an editable column, not its input markup', function () {
+describe('Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract::renderExport', function (): void {
+    it('exports the raw value of an editable column, not its input markup', function (): void {
         $html = makePositionColumnRenderer(['editable' => true])
             ->renderExport(new Maho\DataObject(['position' => 7]));
 

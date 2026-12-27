@@ -20,7 +20,7 @@ function isCallbackAllowed(string $callback, string $registered = 'https://legit
     return Mage::helper('oauth')->isCallbackUrlOnAllowlist($callback, $registered);
 }
 
-it('accepts a callback that extends the registered path at a segment boundary', function (string $callback) {
+it('accepts a callback that extends the registered path at a segment boundary', function (string $callback): void {
     expect(isCallbackAllowed($callback))->toBeTrue();
 })->with([
     'exact' => 'https://legit.com/oauth/cb',
@@ -31,7 +31,7 @@ it('accepts a callback that extends the registered path at a segment boundary', 
     'upper case host' => 'https://LEGIT.com/oauth/cb',
 ]);
 
-it('rejects a callback whose authority only starts with the registered one', function (string $callback) {
+it('rejects a callback whose authority only starts with the registered one', function (string $callback): void {
     expect(isCallbackAllowed($callback))->toBeFalse();
 })->with([
     'host suffix' => 'https://legit.com.evil.com/oauth/cb',
@@ -52,17 +52,17 @@ it('rejects a callback whose authority only starts with the registered one', fun
     'empty' => '',
 ]);
 
-it('treats a registered path with a trailing slash as a directory', function () {
+it('treats a registered path with a trailing slash as a directory', function (): void {
     expect(isCallbackAllowed('https://legit.com/oauth/cb/x', 'https://legit.com/oauth/cb/'))->toBeTrue()
         ->and(isCallbackAllowed('https://legit.com/oauth/cbx', 'https://legit.com/oauth/cb/'))->toBeFalse();
 });
 
-it('accepts a registered host without a path for any path on that host', function () {
+it('accepts a registered host without a path for any path on that host', function (): void {
     expect(isCallbackAllowed('https://legit.com/any/where', 'https://legit.com'))->toBeTrue()
         ->and(isCallbackAllowed('https://legit.com.evil.com/', 'https://legit.com'))->toBeFalse();
 });
 
-it('requires every registered query parameter with the same value', function () {
+it('requires every registered query parameter with the same value', function (): void {
     expect(isCallbackAllowed('https://legit.com/cb?app=1&state=x', 'https://legit.com/cb?app=1'))->toBeTrue()
         ->and(isCallbackAllowed('https://legit.com/cb?state=x&app=1', 'https://legit.com/cb?app=1'))->toBeTrue()
         ->and(isCallbackAllowed('https://legit.com/cb/done?app=1', 'https://legit.com/cb?app=1'))->toBeTrue()
@@ -72,12 +72,12 @@ it('requires every registered query parameter with the same value', function () 
         ->and(isCallbackAllowed('https://legit.com/cb', 'https://legit.com/cb?app=1'))->toBeFalse();
 });
 
-it('requires full equality when the registered URL has no authority', function () {
+it('requires full equality when the registered URL has no authority', function (): void {
     expect(isCallbackAllowed('myapp:callback', 'myapp:callback'))->toBeTrue()
         ->and(isCallbackAllowed('myapp:callback/x', 'myapp:callback'))->toBeFalse()
         ->and(isCallbackAllowed('myapp:callbackx', 'myapp:callback'))->toBeFalse();
 });
 
-it('rejects a registered URL that carries userinfo', function () {
+it('rejects a registered URL that carries userinfo', function (): void {
     expect(isCallbackAllowed('https://user@legit.com/cb', 'https://user@legit.com/cb'))->toBeFalse();
 });

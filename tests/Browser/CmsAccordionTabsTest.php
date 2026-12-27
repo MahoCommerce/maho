@@ -54,7 +54,7 @@ function createAccordionPage(): string
     return $identifier;
 }
 
-it('opens an accordion section on the storefront', function () {
+it('opens an accordion section on the storefront', function (): void {
     $page = visit(MahoServer::baseUrl() . '/' . createAccordionPage());
     waitForPageLoad($page, '[data-style="accordion"]:visible');
 
@@ -67,7 +67,7 @@ it('opens an accordion section on the storefront', function () {
         ->assertSee(ACCORDION_OPEN_BODY);
 });
 
-it('switches tabs on the storefront', function () {
+it('switches tabs on the storefront', function (): void {
     $page = visit(MahoServer::baseUrl() . '/' . createAccordionPage());
 
     // The tab strip only exists once app.js has enhanced the group; without it the

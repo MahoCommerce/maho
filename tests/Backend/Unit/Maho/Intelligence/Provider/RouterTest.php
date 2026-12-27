@@ -16,8 +16,8 @@ function injectRouterConfig(string $innerXml): void
     Mage::getConfig()->extend($extra);
 }
 
-describe('Provider_Router top-level shape', function () {
-    it('returns xml_routers and attribute_routes sections', function () {
+describe('Provider_Router top-level shape', function (): void {
+    it('returns xml_routers and attribute_routes sections', function (): void {
         $result = Mage::getModel('intelligence/provider_router')->getAllRoutes();
 
         expect($result)->toHaveKeys(['xml_routers', 'attribute_routes']);
@@ -26,13 +26,13 @@ describe('Provider_Router top-level shape', function () {
     });
 });
 
-describe('Provider_Router attribute routes', function () {
-    it('surfaces compiled attribute routes', function () {
+describe('Provider_Router attribute routes', function (): void {
+    it('surfaces compiled attribute routes', function (): void {
         $result = Mage::getModel('intelligence/provider_router')->getAllRoutes();
         expect($result['attribute_routes'])->not->toBeEmpty();
     });
 
-    it('exposes per-route metadata in the expected shape', function () {
+    it('exposes per-route metadata in the expected shape', function (): void {
         $result = Mage::getModel('intelligence/provider_router')->getAllRoutes();
         $sample = reset($result['attribute_routes']);
 
@@ -46,7 +46,7 @@ describe('Provider_Router attribute routes', function () {
         expect($sample['methods'])->toBeArray();
     });
 
-    it('surfaces both adminhtml and frontend routes', function () {
+    it('surfaces both adminhtml and frontend routes', function (): void {
         $result = Mage::getModel('intelligence/provider_router')->getAllRoutes();
 
         $areas = array_unique(array_column($result['attribute_routes'], 'area'));
@@ -54,7 +54,7 @@ describe('Provider_Router attribute routes', function () {
         expect($areas)->toContain('frontend');
     });
 
-    it('sorts attribute routes by name', function () {
+    it('sorts attribute routes by name', function (): void {
         $result = Mage::getModel('intelligence/provider_router')->getAllRoutes();
         $names = array_keys($result['attribute_routes']);
         $sorted = $names;
@@ -64,8 +64,8 @@ describe('Provider_Router attribute routes', function () {
     });
 });
 
-describe('Provider_Router XML routers', function () {
-    it('returns an injected XML frontend router with frontName and module', function () {
+describe('Provider_Router XML routers', function (): void {
+    it('returns an injected XML frontend router with frontName and module', function (): void {
         injectRouterConfig('
             <frontend>
                 <routers>
@@ -91,7 +91,7 @@ describe('Provider_Router XML routers', function () {
         expect($router['front_name'])->toBe('testpath');
     });
 
-    it('captures controller-override chains with before/after attributes', function () {
+    it('captures controller-override chains with before/after attributes', function (): void {
         injectRouterConfig('
             <admin>
                 <routers>
@@ -116,7 +116,7 @@ describe('Provider_Router XML routers', function () {
         expect($router['module_overrides']['Custom_Override']['module'])->toBe('Custom_Override');
     });
 
-    it('captures after attribute on override chain entries', function () {
+    it('captures after attribute on override chain entries', function (): void {
         injectRouterConfig('
             <frontend>
                 <routers>
@@ -138,7 +138,7 @@ describe('Provider_Router XML routers', function () {
         expect($entry['after'])->toBe('Mage_Catalog');
     });
 
-    it('omits module_overrides when none are defined', function () {
+    it('omits module_overrides when none are defined', function (): void {
         injectRouterConfig('
             <frontend>
                 <routers>
@@ -157,7 +157,7 @@ describe('Provider_Router XML routers', function () {
         expect($result['xml_routers']['frontend/minimalrouter'])->not->toHaveKey('module_overrides');
     });
 
-    it('sorts xml_routers by composite area/name key', function () {
+    it('sorts xml_routers by composite area/name key', function (): void {
         injectRouterConfig('
             <frontend>
                 <routers>

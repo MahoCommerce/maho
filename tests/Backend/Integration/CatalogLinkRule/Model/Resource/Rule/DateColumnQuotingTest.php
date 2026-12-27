@@ -9,10 +9,10 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('CatalogLinkRule rule collection date filter quoting', function () {
+describe('CatalogLinkRule rule collection date filter quoting', function (): void {
     // from_date/to_date are reserved as date functions on newer MariaDB, so the
     // collection must emit them as quoted identifiers, not bare column references.
-    test('quotes from_date/to_date and executes', function () {
+    test('quotes from_date/to_date and executes', function (): void {
         $collection = Mage::getResourceModel('cataloglinkrule/rule_collection');
         $collection->addDateFilter();
 

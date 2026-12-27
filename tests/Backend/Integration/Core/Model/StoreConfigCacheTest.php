@@ -33,7 +33,7 @@ function storeConfigCacheSessionLifetime(string $sessionName = Mage_Core_Control
         ->invoke(null, $sessionName);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     // Before the skip: afterEach also runs after a skip, and it needs the ID
     $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     if (!Mage::app()->useCache('config')) {
@@ -41,15 +41,15 @@ beforeEach(function () {
     }
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (['web/cookie/cookie_lifetime', 'general/locale/code', 'web/unsecure/base_url', 'web/secure/base_url'] as $path) {
         Mage::getService('core/config')->delete($path, 'stores', $this->storeId);
     }
     Mage::getService('core/config')->delete('web/cookie/cookie_lifetime', 'default', 0);
 });
 
-describe('a storefront page', function () {
-    it('starts a session without the configuration of each store view', function (?string $lifetime) {
+describe('a storefront page', function (): void {
+    it('starts a session without the configuration of each store view', function (?string $lifetime): void {
         if ($lifetime !== null) {
             Mage::getService('core/config')->save('web/cookie/cookie_lifetime', $lifetime);
         }
@@ -61,7 +61,7 @@ describe('a storefront page', function () {
             ->and(storeConfigCacheLoadedSections())->toBe($before);
     })->with(['shipped lifetime' => null, 'empty lifetime' => '']);
 
-    it('starts a session of another module without the configuration of each store view', function () {
+    it('starts a session of another module without the configuration of each store view', function (): void {
         storeConfigCacheNextRequest(); // fills the cache
         storeConfigCacheNextRequest();
         $before = storeConfigCacheLoadedSections();
@@ -70,7 +70,7 @@ describe('a storefront page', function () {
             ->and(storeConfigCacheLoadedSections())->toBe($before);
     });
 
-    it('links to the other store views without their configuration', function () {
+    it('links to the other store views without their configuration', function (): void {
         storeConfigCacheNextRequest(); // fills the cache
         storeConfigCacheNextRequest();
         Mage::app()->setCurrentStore($this->storeId);
@@ -90,7 +90,7 @@ describe('a storefront page', function () {
             ->and(storeConfigCacheLoadedSections())->toBe($before);
     });
 
-    it('does not link to an inactive store view', function () {
+    it('does not link to an inactive store view', function (): void {
         Mage::app()->setCurrentStore($this->storeId);
         $others = array_filter(
             Mage::app()->getWebsite()->getStores(),
@@ -106,8 +106,8 @@ describe('a storefront page', function () {
     });
 });
 
-describe('a setting that Maho keeps for all store views', function () {
-    it('applies to the session lifetime as soon as it is saved', function () {
+describe('a setting that Maho keeps for all store views', function (): void {
+    it('applies to the session lifetime as soon as it is saved', function (): void {
         storeConfigCacheNextRequest();
         Mage::getService('core/config')->save('web/cookie/cookie_lifetime', '7654321', 'stores', $this->storeId);
         expect(storeConfigCacheSessionLifetime())->toBe(7654321);
@@ -116,7 +116,7 @@ describe('a setting that Maho keeps for all store views', function () {
         expect(storeConfigCacheSessionLifetime())->toBe(7654321);
     });
 
-    it('applies to the locale as soon as it is saved, and as soon as it is deleted', function () {
+    it('applies to the locale as soon as it is saved, and as soon as it is deleted', function (): void {
         $shipped = Mage::getStoreConfig('general/locale/code', $this->storeId);
         Mage::getService('core/config')->save('general/locale/code', 'nl_NL', 'stores', $this->storeId);
         expect(Mage::getStoreConfig('general/locale/code', $this->storeId))->toBe('nl_NL');
@@ -129,7 +129,7 @@ describe('a setting that Maho keeps for all store views', function () {
         expect(Mage::getStoreConfig('general/locale/code', $this->storeId))->toBe($shipped);
     });
 
-    it('does not keep the host that a command has for {{base_url}}', function () {
+    it('does not keep the host that a command has for {{base_url}}', function (): void {
         $host = $_SERVER['HTTP_HOST'] ?? null;
         unset($_SERVER['HTTP_HOST']);
         Mage::getService('core/config')->save('web/unsecure/base_url', '{{base_url}}', 'stores', $this->storeId);
@@ -141,7 +141,7 @@ describe('a setting that Maho keeps for all store views', function () {
         expect($cached)->toBeFalse();
     });
 
-    it('gives the API the allowed origins that a command can know', function (string $secureUrl, string $expected) {
+    it('gives the API the allowed origins that a command can know', function (string $secureUrl, string $expected): void {
         $host = $_SERVER['HTTP_HOST'] ?? null;
         $origins = $_ENV['CORS_ALLOW_ORIGIN'] ?? null;
         unset($_SERVER['HTTP_HOST'], $_ENV['CORS_ALLOW_ORIGIN']);
@@ -167,7 +167,7 @@ describe('a setting that Maho keeps for all store views', function () {
         'a real localhost URL' => ['http://localhost/', 'http://localhost'],
     ]);
 
-    it('applies when a module writes it and reloads the configuration', function () {
+    it('applies when a module writes it and reloads the configuration', function (): void {
         Mage::getConfig()->saveConfig('general/locale/code', 'nl_NL', 'stores', $this->storeId)->reinit();
         storeConfigCacheNextRequest();
 

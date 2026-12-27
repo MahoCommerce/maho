@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Blog Post SOAP API', function () {
-    beforeEach(function () {
+describe('Blog Post SOAP API', function (): void {
+    beforeEach(function (): void {
         $this->api = new Maho_Blog_Model_Post_Api();
 
         // Create test posts for API testing
@@ -38,14 +38,14 @@ describe('Blog Post SOAP API', function () {
         $this->testPosts[] = $post2;
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         // Clean up test posts
         foreach ($this->testPosts as $post) {
             $post->delete();
         }
     });
 
-    test('can list posts via API', function () {
+    test('can list posts via API', function (): void {
         $posts = $this->api->items();
 
         expect($posts)->toBeArray();
@@ -60,7 +60,7 @@ describe('Blog Post SOAP API', function () {
         ]);
     });
 
-    test('can filter posts via API', function () {
+    test('can filter posts via API', function (): void {
         $filters = ['is_active' => 1];
         $activePosts = $this->api->items($filters);
 
@@ -71,7 +71,7 @@ describe('Blog Post SOAP API', function () {
         }
     });
 
-    test('can get specific post info via API', function () {
+    test('can get specific post info via API', function (): void {
         $testPost = $this->testPosts[0];
         $postInfo = $this->api->info((int) $testPost->getId());
 
@@ -86,7 +86,7 @@ describe('Blog Post SOAP API', function () {
         expect($postInfo['meta_description'])->toBe('API test description 1');
     });
 
-    test('can create post via API', function () {
+    test('can create post via API', function (): void {
         $postData = [
             'title' => 'API Created Post',
             'content' => 'Content created via API',
@@ -116,7 +116,7 @@ describe('Blog Post SOAP API', function () {
         $createdPost->delete();
     });
 
-    test('can update post via API', function () {
+    test('can update post via API', function (): void {
         $testPost = $this->testPosts[0];
         $originalTitle = $testPost->getTitle();
 
@@ -139,7 +139,7 @@ describe('Blog Post SOAP API', function () {
         expect($testPost->getContent())->toBe('Content for API test post 1');
     });
 
-    test('can delete post via API', function () {
+    test('can delete post via API', function (): void {
         $testPost = $this->testPosts[1]; // Use second test post
         $postId = $testPost->getId();
 
@@ -154,20 +154,20 @@ describe('Blog Post SOAP API', function () {
         unset($this->testPosts[1]);
     });
 
-    test('throws exception for non-existent post info', function () {
+    test('throws exception for non-existent post info', function (): void {
         expect(fn() => $this->api->info(99999))->toThrow(Exception::class);
     });
 
-    test('throws exception for non-existent post update', function () {
+    test('throws exception for non-existent post update', function (): void {
         $updateData = ['title' => 'Non-existent Update'];
         expect(fn() => $this->api->update(99999, $updateData))->toThrow(Exception::class);
     });
 
-    test('throws exception for non-existent post delete', function () {
+    test('throws exception for non-existent post delete', function (): void {
         expect(fn() => $this->api->delete(99999))->toThrow(Exception::class);
     });
 
-    test('returns complete post data structure', function () {
+    test('returns complete post data structure', function (): void {
         $testPost = $this->testPosts[0];
         $postData = $this->api->info((int) $testPost->getId());
 

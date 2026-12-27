@@ -15,7 +15,7 @@ use Tests\Helpers\RemoteFilesystemAdapter;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('the stored sizes of the images', function () {
+describe('the stored sizes of the images', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_image_size_' . uniqid();
         mkdir($this->root, 0777, true);

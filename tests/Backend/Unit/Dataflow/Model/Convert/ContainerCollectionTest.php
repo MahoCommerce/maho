@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('keeps the existing containers when it adds one without a name', function (string $collectionClass, string $containerClass) {
+it('keeps the existing containers when it adds one without a name', function (string $collectionClass, string $containerClass): void {
     $collection = new $collectionClass();
     $named = new $containerClass();
     $first = new $containerClass();

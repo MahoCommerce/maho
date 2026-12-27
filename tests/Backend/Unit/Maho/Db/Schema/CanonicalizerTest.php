@@ -36,7 +36,7 @@ function canonColumn(string $name, string $type): ColumnEditor
     return Column::editor()->setUnquotedName($name)->setTypeName($type);
 }
 
-it('preserves an undeclared live column by merging it into the target', function () {
+it('preserves an undeclared live column by merging it into the target', function (): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('id', Types::INTEGER)->setUnsigned(true)->create())
         ->addColumn(canonColumn('custom_col', Types::STRING)->setLength(64)->setNotNull(false)->create())
@@ -51,7 +51,7 @@ it('preserves an undeclared live column by merging it into the target', function
     expect($target->getColumn('custom_col')->getLength())->toBe(64);
 });
 
-it('does not drop or add a managed column that exists on both sides', function () {
+it('does not drop or add a managed column that exists on both sides', function (): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('id', Types::INTEGER)->setUnsigned(true)->create())
         ->create();
@@ -64,7 +64,7 @@ it('does not drop or add a managed column that exists on both sides', function (
     expect($target->getColumns())->toHaveCount(1);
 });
 
-it('strips column comments on both live and target', function () {
+it('strips column comments on both live and target', function (): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('id', Types::INTEGER)->setComment('live comment')->create())
         ->create();
@@ -78,7 +78,7 @@ it('strips column comments on both live and target', function () {
     expect($target->getColumn('id')->getComment())->toBe('');
 });
 
-it('reconciles a numeric default spelled differently when the types match', function () {
+it('reconciles a numeric default spelled differently when the types match', function (): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('flag', Types::INTEGER)->setDefaultValue('1')->create())
         ->create();
@@ -92,7 +92,7 @@ it('reconciles a numeric default spelled differently when the types match', func
     expect($live->getColumn('flag')->getDefault())->toBe(1);
 });
 
-it('reconciles a CURRENT_TIMESTAMP string default against the expression object', function () {
+it('reconciles a CURRENT_TIMESTAMP string default against the expression object', function (): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('created_at', Types::DATETIME_IMMUTABLE)->setDefaultValue('CURRENT_TIMESTAMP')->create())
         ->create();
@@ -105,7 +105,7 @@ it('reconciles a CURRENT_TIMESTAMP string default against the expression object'
     expect($live->getColumn('created_at')->getDefault())->toBeInstanceOf(CurrentTimestamp::class);
 });
 
-it('reconciles a CURRENT_TIMESTAMP default when the target declares the mutable datetime type', function () {
+it('reconciles a CURRENT_TIMESTAMP default when the target declares the mutable datetime type', function (): void {
     // DBAL introspects the live column as datetime_immutable. The literal 'datetime' avoids the deprecated constant.
     $live = canonTable('t')
         ->addColumn(canonColumn('created_at', Types::DATETIME_IMMUTABLE)->setDefaultValue('CURRENT_TIMESTAMP')->create())
@@ -119,7 +119,7 @@ it('reconciles a CURRENT_TIMESTAMP default when the target declares the mutable 
     expect($live->getColumn('created_at')->getDefault())->toBeInstanceOf(CurrentTimestamp::class);
 });
 
-it('leaves a genuine default change untouched (null on one side)', function () {
+it('leaves a genuine default change untouched (null on one side)', function (): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('val', Types::INTEGER)->setNotNull(false)->setDefaultValue(null)->create())
         ->create();
@@ -133,7 +133,7 @@ it('leaves a genuine default change untouched (null on one side)', function () {
     expect($live->getColumn('val')->getDefault())->toBeNull();
 });
 
-it('aligns the float precision and scale MySQL reports to the declared ones', function () {
+it('aligns the float precision and scale MySQL reports to the declared ones', function (): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('weight', Types::FLOAT)->setPrecision(22)->setScale(0)->create())
         ->create();
@@ -147,7 +147,7 @@ it('aligns the float precision and scale MySQL reports to the declared ones', fu
     expect($live->getColumn('weight')->getScale())->toBe($target->getColumn('weight')->getScale());
 });
 
-it('aligns a structurally-identical live index name to the target name', function () {
+it('aligns a structurally-identical live index name to the target name', function (): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('code', Types::STRING)->setLength(32)->create())
         ->addIndex(Index::editor()->setUnquotedName('LEGACY_HASH_NAME')->setUnquotedColumnNames('code')->create())
@@ -164,7 +164,7 @@ it('aligns a structurally-identical live index name to the target name', functio
     expect($live->hasIndex('LEGACY_HASH_NAME'))->toBeFalse();
 });
 
-it('folds the drop of a quoted live index and the add of its bare target into one MySQL statement', function () {
+it('folds the drop of a quoted live index and the add of its bare target into one MySQL statement', function (): void {
     // What introspection produces: index name and column names marked quoted.
     $live = canonTable('t')
         ->addColumn(canonColumn('customer_id', Types::INTEGER)->setUnsigned(true)->create())
@@ -197,7 +197,7 @@ it('folds the drop of a quoted live index and the add of its bare target into on
     ]);
 });
 
-it('drops a phantom index that has no physical counterpart', function () {
+it('drops a phantom index that has no physical counterpart', function (): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('a', Types::INTEGER)->setUnsigned(true)->create())
         ->addColumn(canonColumn('b', Types::INTEGER)->setUnsigned(true)->create())
@@ -216,7 +216,7 @@ it('drops a phantom index that has no physical counterpart', function () {
     expect($live->hasIndex('phantom_idx'))->toBeFalse();
 });
 
-it('drops the phantom index DBAL synthesizes for a foreign key, and plans the target index', function () {
+it('drops the phantom index DBAL synthesizes for a foreign key, and plans the target index', function (): void {
     $foreignKey = ForeignKeyConstraint::editor()
         ->setUnquotedName('FK_PARENT')
         ->setUnquotedReferencingColumnNames('parent_id')
@@ -242,7 +242,7 @@ it('drops the phantom index DBAL synthesizes for a foreign key, and plans the ta
     expect($sql)->toBe(["CREATE INDEX {$phantom[0]} ON t (parent_id)"]);
 });
 
-it('aligns a legacy SERIAL column to the target identity form', function () {
+it('aligns a legacy SERIAL column to the target identity form', function (): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('id', Types::INTEGER)
             ->setUnsigned(true)
@@ -260,7 +260,7 @@ it('aligns a legacy SERIAL column to the target identity form', function () {
     expect($live->getColumn('id')->getDefault())->toBeNull();
 });
 
-it('aligns the target table charset to a utf8/utf8mb3 synonym so the diff converges', function () {
+it('aligns the target table charset to a utf8/utf8mb3 synonym so the diff converges', function (): void {
     // A legacy install reports its tables as 'utf8mb3'; the declarative target
     // carries the historical alias 'utf8'. They are the same physical charset, so
     // the option strings must be aligned or the Comparator re-emits a no-op CHANGE
@@ -283,7 +283,7 @@ it('aligns the target table charset to a utf8/utf8mb3 synonym so the diff conver
     expect($target->getComment())->toBe('Kept');
 });
 
-it('aligns a utf8mb3 table that the charset pass has not converted yet', function (string $liveCharset, string $targetCharset) {
+it('aligns a utf8mb3 table that the charset pass has not converted yet', function (string $liveCharset, string $targetCharset): void {
     // The Comparator never emits a table charset change, and Applier's charset
     // pass converts the table. Unaligned, an undeclared column merged onto the
     // table would get a CHANGE back to its old charset on every plan.
@@ -305,7 +305,7 @@ it('aligns a utf8mb3 table that the charset pass has not converted yet', functio
     'utf8mb4 live, utf8 target' => ['utf8mb4', 'utf8'],
 ]);
 
-it('keeps a table charset or collation outside the utf8 family', function (string $liveCharset, string $liveCollation) {
+it('keeps a table charset or collation outside the utf8 family', function (string $liveCharset, string $liveCollation): void {
     $live = canonTable('t')
         ->addColumn(canonColumn('id', Types::INTEGER)->setUnsigned(true)->create())
         ->setOptions(['charset' => $liveCharset, 'collation' => $liveCollation])

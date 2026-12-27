@@ -9,16 +9,16 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class);
 
-describe('Frontend File Extension Display Filtering', function () {
-    beforeEach(function () {
+describe('Frontend File Extension Display Filtering', function (): void {
+    beforeEach(function (): void {
         $this->block = new Mage_Catalog_Block_Product_View_Options_Type_File();
         $this->option = Mage::getModel('catalog/product_option');
         $this->option->setType(Mage_Catalog_Model_Product_Option::OPTION_TYPE_FILE);
         $this->block->setOption($this->option);
     });
 
-    describe('getSanitizedFileExtension', function () {
-        it('displays only safe file extensions to customers', function () {
+    describe('getSanitizedFileExtension', function (): void {
+        it('displays only safe file extensions to customers', function (): void {
             $this->option->setFileExtension('jpg,png,pdf,txt');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -26,7 +26,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->toBe('jpg, png, pdf, txt');
         });
 
-        it('filters out PHP extensions from display', function () {
+        it('filters out PHP extensions from display', function (): void {
             $this->option->setFileExtension('jpg,php,png');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -35,7 +35,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->not()->toContain('php');
         });
 
-        it('filters out all executable extensions from display', function () {
+        it('filters out all executable extensions from display', function (): void {
             $this->option->setFileExtension('jpg,exe,png,bat,cmd');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -44,7 +44,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->not()->toContain('exe', 'bat', 'cmd');
         });
 
-        it('filters out script extensions from display', function () {
+        it('filters out script extensions from display', function (): void {
             $this->option->setFileExtension('pdf,js,txt,vbs,phtml');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -53,7 +53,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->not()->toContain('js', 'vbs', 'phtml');
         });
 
-        it('returns empty string when no safe extensions remain', function () {
+        it('returns empty string when no safe extensions remain', function (): void {
             $this->option->setFileExtension('php,exe,bat,js,phtml');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -61,7 +61,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->toBe('');
         });
 
-        it('returns empty string for empty input', function () {
+        it('returns empty string for empty input', function (): void {
             $this->option->setFileExtension('');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -69,7 +69,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->toBe('');
         });
 
-        it('handles case-insensitive filtering for display', function () {
+        it('handles case-insensitive filtering for display', function (): void {
             $this->option->setFileExtension('JPG,PHP,PNG,EXE');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -78,7 +78,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->not()->toContain('php', 'exe', 'PHP', 'EXE');
         });
 
-        it('properly formats comma-separated safe extensions for display', function () {
+        it('properly formats comma-separated safe extensions for display', function (): void {
             $this->option->setFileExtension('jpg,png,gif,pdf,doc,txt');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -87,7 +87,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->toContain(', '); // Proper comma-space formatting
         });
 
-        it('filters mixed safe and dangerous extensions correctly', function () {
+        it('filters mixed safe and dangerous extensions correctly', function (): void {
             $this->option->setFileExtension('jpg,php,png,exe,pdf,js,txt,bat');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -96,7 +96,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->not()->toContain('php', 'exe', 'js', 'bat');
         });
 
-        it('handles extensions with various separators and formatting', function () {
+        it('handles extensions with various separators and formatting', function (): void {
             $this->option->setFileExtension('jpg; png, pdf php exe');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -106,8 +106,8 @@ describe('Frontend File Extension Display Filtering', function () {
         });
     });
 
-    describe('security defense in depth', function () {
-        it('never displays dangerous extensions even if somehow saved to database', function () {
+    describe('security defense in depth', function (): void {
+        it('never displays dangerous extensions even if somehow saved to database', function (): void {
             // Simulate a scenario where dangerous extensions were somehow saved
             $dangerousExtensions = 'php,phtml,php3,php4,php5,php7,php8,phar,exe,bat,cmd,com,scr,vbs,js,jar,py,pl,rb,sh,asp,aspx,jsp,cgi,htaccess';
             $this->option->setFileExtension($dangerousExtensions);
@@ -117,7 +117,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->toBe(''); // All should be filtered out
         });
 
-        it('prevents security information disclosure through extension display', function () {
+        it('prevents security information disclosure through extension display', function (): void {
             // Test that no forbidden extensions leak through to customer display
             $mixedExtensions = 'jpg,php,png,exe,pdf,js,txt,phtml,bat,doc';
             $this->option->setFileExtension($mixedExtensions);
@@ -137,8 +137,8 @@ describe('Frontend File Extension Display Filtering', function () {
         });
     });
 
-    describe('user experience', function () {
-        it('provides clean comma-separated format for customer display', function () {
+    describe('user experience', function (): void {
+        it('provides clean comma-separated format for customer display', function (): void {
             $this->option->setFileExtension('jpg,png,pdf');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -146,7 +146,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->toMatch('/^[a-z0-9]+(, [a-z0-9]+)*$/'); // Clean format pattern
         });
 
-        it('handles single safe extension correctly', function () {
+        it('handles single safe extension correctly', function (): void {
             $this->option->setFileExtension('jpg');
 
             $result = $this->block->getSanitizedFileExtension();
@@ -154,7 +154,7 @@ describe('Frontend File Extension Display Filtering', function () {
             expect($result)->toBe('jpg');
         });
 
-        it('gracefully handles edge cases without errors', function () {
+        it('gracefully handles edge cases without errors', function (): void {
             $edgeCases = ['', '   ', 'jpg,,,png', 'JPG;PNG,PDF'];
 
             foreach ($edgeCases as $edgeCase) {

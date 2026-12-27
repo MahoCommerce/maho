@@ -29,12 +29,12 @@ const GRID_RESET_ADMIN_PASSWORD = 'PestGridReset2026!';
 const GRID_RESET_ALPHA = 'Pest Grid Reset Alpha';
 const GRID_RESET_BETA = 'Pest Grid Reset Beta';
 
-beforeEach(function () {
+beforeEach(function (): void {
     deleteGridResetFixtures();
     createGridResetFixtures();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteGridResetFixtures();
 });
 
@@ -74,7 +74,7 @@ function runOnNotificationGrid(object $page, string $script): object
     return waitForPageLoad($page, '#notificationGrid');
 }
 
-it('writes no empty path segment and no form key when the filter is reset', function () {
+it('writes no empty path segment and no form key when the filter is reset', function (): void {
     $page = adminLoginAndVisit(GRID_RESET_ADMIN_USERNAME, GRID_RESET_ADMIN_PASSWORD, '/admin/notification/index', '#notificationGrid');
 
     runOnNotificationGrid($page, sprintf(

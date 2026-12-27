@@ -42,7 +42,7 @@ function sessionWithLifetime(int $lifetime): Mage_Core_Model_Session_Abstract
     return $session;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $_SESSION = [];
 
     // Keep customer accounts global so the customer session namespace does not resolve a website
@@ -52,11 +52,11 @@ beforeEach(function () {
     );
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $_SESSION = [];
 });
 
-it('expires a session left idle for longer than its lifetime', function () {
+it('expires a session left idle for longer than its lifetime', function (): void {
     $session = idleSession(604800 + 60);
     $originalId = $session->getId();
 
@@ -64,7 +64,7 @@ it('expires a session left idle for longer than its lifetime', function () {
         ->and($session->getId())->not->toBe($originalId);
 });
 
-it('keeps a session still inside its lifetime', function () {
+it('keeps a session still inside its lifetime', function (): void {
     $_SESSION['core'] = ['visitor' => 1];
     $session = idleSession(604800 - 60);
     $originalId = $session->getId();
@@ -74,29 +74,29 @@ it('keeps a session still inside its lifetime', function () {
         ->and($_SESSION['core'])->toBe(['visitor' => 1]);
 });
 
-it('keeps a session sitting on the boundary', function () {
+it('keeps a session sitting on the boundary', function (): void {
     // One second short, so a clock tick lands on the boundary itself rather than flipping the test
     expect(expireIdle(sessionWithLifetime(604800), idleSession(604800 - 1)))->toBeFalse();
 });
 
-it('expires a session one second past the boundary', function () {
+it('expires a session one second past the boundary', function (): void {
     expect(expireIdle(sessionWithLifetime(604800), idleSession(604800 + 1)))->toBeTrue();
 });
 
-it('never expires a session that carries no last-used stamp', function () {
+it('never expires a session that carries no last-used stamp', function (): void {
     // Also every session written before read-time expiry existed
     expect(expireIdle(sessionWithLifetime(60), idleSession(null), 0))->toBeFalse();
 });
 
-it('does not expire when the clock has stepped backwards', function () {
+it('does not expire when the clock has stepped backwards', function (): void {
     expect(expireIdle(sessionWithLifetime(604800), idleSession(60), time() + 3600))->toBeFalse();
 });
 
-it('keeps a session inside the Remember Me lifetime the record is graded on', function () {
+it('keeps a session inside the Remember Me lifetime the record is graded on', function (): void {
     expect(expireIdle(sessionWithLifetime(2592000), idleSession(10 * 86400)))->toBeFalse();
 });
 
-it('stops a session model constructed during the dispatch from serving the expired data', function () {
+it('stops a session model constructed during the dispatch from serving the expired data', function (): void {
     // Regression: invalidate() reassigns $_SESSION, which does not write through the reference
     // init() binds, so the observer's customer/session kept reporting the customer as logged in
     $customerSession = Mage::getSingleton('customer/session');
@@ -106,7 +106,7 @@ it('stops a session model constructed during the dispatch from serving the expir
         ->and($customerSession->getCustomerId())->toBeNull();
 });
 
-it('clears the validator keys instead of leaving them set but empty', function () {
+it('clears the validator keys instead of leaving them set but empty', function (): void {
     $_SESSION[Mage_Core_Model_Session_Abstract::VALIDATOR_KEY] = ['remote_addr' => '127.0.0.1'];
     $_SESSION[Mage_Core_Model_Session_Abstract::SECURE_COOKIE_CHECK_KEY] = md5('x');
 
@@ -115,7 +115,7 @@ it('clears the validator keys instead of leaving them set but empty', function (
         ->and(isset($_SESSION[Mage_Core_Model_Session_Abstract::SECURE_COOKIE_CHECK_KEY]))->toBeFalse();
 });
 
-it('uses the last-used value captured before validate() re-stamped it', function () {
+it('uses the last-used value captured before validate() re-stamped it', function (): void {
     // A check reading getLastUsed() at this point would never expire anything
     $session = idleSession(604800 + 60);
     $captured = $session->getMetadataBag()->getLastUsed();

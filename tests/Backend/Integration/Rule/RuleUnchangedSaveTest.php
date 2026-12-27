@@ -271,7 +271,7 @@ function ruleEditSaveRuleUnchanged(Mage_Rule_Model_Abstract $rule, array $trees)
  * does not offer the stored operator or the stored value.
  */
 
-it('keeps the operator and the products of a dynamic category on an unchanged save', function (bool $asList) {
+it('keeps the operator and the products of a dynamic category on an unchanged save', function (bool $asList): void {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $cotton = ruleEditProduct('rule-edit-a-' . uniqid(), [$code => $options[0]]);
     $linen = ruleEditProduct('rule-edit-b-' . uniqid(), [$code => $options[1]]);
@@ -288,7 +288,7 @@ it('keeps the operator and the products of a dynamic category on an unchanged sa
         ->and(ruleEditCategoryProducts($categoryId))->toEqualCanonicalizing($products);
 })->with(['value as text' => false, 'value as list' => true]);
 
-it('keeps a deleted attribute option in a dynamic category on an unchanged save', function () {
+it('keeps a deleted attribute option in a dynamic category on an unchanged save', function (): void {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $categoryId = (int) ruleEditCategory(['attribute' => $code, 'operator' => '==', 'value' => (string) $options[0]])->getId();
     ruleEditDeleteOption($code, $options[0]);
@@ -300,7 +300,7 @@ it('keeps a deleted attribute option in a dynamic category on an unchanged save'
         ->and(ruleEditCategoryProducts($categoryId))->toBe([]);
 });
 
-it('keeps a deleted attribute option in a catalog price rule on an unchanged save', function () {
+it('keeps a deleted attribute option in a catalog price rule on an unchanged save', function (): void {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $rule = ruleEditCatalogPriceRule(['attribute' => $code, 'operator' => '==', 'value' => (string) $options[0]]);
     ruleEditDeleteOption($code, $options[0]);
@@ -310,7 +310,7 @@ it('keeps a deleted attribute option in a catalog price rule on an unchanged sav
     expect(ruleEditFirstCondition($saved))->toBe(['operator' => '==', 'value' => (string) $options[0]]);
 });
 
-it('keeps a deleted attribute option in the actions of a cart price rule on an unchanged save', function () {
+it('keeps a deleted attribute option in the actions of a cart price rule on an unchanged save', function (): void {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $rule = ruleEditCartPriceRule(['attribute' => $code, 'operator' => '==', 'value' => (string) $options[0]]);
     ruleEditDeleteOption($code, $options[0]);
@@ -320,7 +320,7 @@ it('keeps a deleted attribute option in the actions of a cart price rule on an u
     expect(ruleEditFirstCondition($saved, 'actions'))->toBe(['operator' => '==', 'value' => (string) $options[0]]);
 });
 
-it('keeps the options of a multiple select that are deleted, next to the ones that still exist', function () {
+it('keeps the options of a multiple select that are deleted, next to the ones that still exist', function (): void {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute('multiselect');
     $rule = ruleEditCatalogPriceRule(['attribute' => $code, 'operator' => '()', 'value' => [(string) $options[0], (string) $options[1]]]);
     ruleEditDeleteOption($code, $options[0]);
@@ -334,7 +334,7 @@ it('keeps the options of a multiple select that are deleted, next to the ones th
         ->and($condition->getValueElement()->getValueName())->toBe($options[0] . ' (no longer available), Linen');
 });
 
-it('keeps a deleted customer group in a customer segment on an unchanged save', function () {
+it('keeps a deleted customer group in a customer segment on an unchanged save', function (): void {
     $group = Mage::getModel('customer/group')->setCustomerGroupCode('rule-edit-' . substr(uniqid(), -8))->setTaxClassId(3)->save();
     $groupId = (string) $group->getId();
     $conditions = Mage::helper('core')->jsonEncode([
@@ -359,7 +359,7 @@ it('keeps a deleted customer group in a customer segment on an unchanged save', 
         ->and($condition->getValueElement()->getValueName())->toBe($groupId . ' (no longer available)');
 });
 
-it('keeps a list of a single select that the operator does not take, so that the rule still matches nothing', function (string $operator) {
+it('keeps a list of a single select that the operator does not take, so that the rule still matches nothing', function (string $operator): void {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $product = ruleEditProduct('rule-edit-' . uniqid(), [$code => $options[2]]);
     $list = [(string) $options[0], (string) $options[1]];
@@ -374,7 +374,7 @@ it('keeps a list of a single select that the operator does not take, so that the
         ->and($saved->getConditions()->validate($product))->toBeFalse();
 })->with(['is' => '==', 'is not' => '!=']);
 
-it('labels a stored list and shows that a deleted option is no longer available', function () {
+it('labels a stored list and shows that a deleted option is no longer available', function (): void {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $list = ruleEditCatalogPriceRule(['attribute' => $code, 'operator' => '()', 'value' => $options[0] . ',' . $options[1]]);
     ruleEditDeleteOption($code, $options[0]);
@@ -386,7 +386,7 @@ it('labels a stored list and shows that a deleted option is no longer available'
         ->and($condition->getValueElement()->getValueName())->toBe($options[0] . ' (no longer available), Linen');
 });
 
-it('names the stored IDs when all selected options of a multiple select are deleted', function () {
+it('names the stored IDs when all selected options of a multiple select are deleted', function (): void {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute('multiselect');
     $rule = ruleEditCatalogPriceRule(['attribute' => $code, 'operator' => '()', 'value' => [(string) $options[0]]]);
     ruleEditDeleteOption($code, $options[0]);
@@ -399,7 +399,7 @@ it('names the stored IDs when all selected options of a multiple select are dele
     expect(ruleEditFirstCondition($saved))->toBe(['operator' => '()', 'value' => (string) $options[0]]);
 });
 
-it('shows and keeps an existing product attribute that is not used for promo rules', function () {
+it('shows and keeps an existing product attribute that is not used for promo rules', function (): void {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute(usedForPromoRules: false);
     $rule = ruleEditCatalogPriceRule(['attribute' => $code, 'operator' => '==', 'value' => (string) $options[1]]);
 
@@ -414,7 +414,7 @@ it('shows and keeps an existing product attribute that is not used for promo rul
         ->and(ruleEditFirstCondition($saved))->toBe(['operator' => '==', 'value' => (string) $options[1]]);
 });
 
-it('keeps a deleted customer attribute and its list of values in a customer segment on an unchanged save', function (string $operator, array|string $posted) {
+it('keeps a deleted customer attribute and its list of values in a customer segment on an unchanged save', function (string $operator, array|string $posted): void {
     $conditions = Mage::helper('core')->jsonEncode([
         'type' => 'customersegmentation/segment_condition_combine',
         'aggregator' => 'all',
@@ -436,7 +436,7 @@ it('keeps a deleted customer attribute and its list of values in a customer segm
     'operator that takes a list' => ['()', '5,7'],
 ]);
 
-it('adds no second option for an offered option of a group, and keeps a shipping method that is gone', function (string $method) {
+it('adds no second option for an offered option of a group, and keeps a shipping method that is gone', function (string $method): void {
     $rule = Mage::getModel('salesrule/rule');
     $rule->getConditions()->loadArray([
         'type' => 'salesrule/rule_condition_combine',
@@ -459,7 +459,7 @@ it('adds no second option for an offered option of a group, and keeps a shipping
         ->and(ruleEditFields($html)['conditions']['1--1']['value'])->toBe($method);
 })->with(['offered' => 'flatrate_flatrate', 'gone' => 'gone_express']);
 
-it('renders the same fields as before for a new condition and for an offered operator and value', function (array $condition, array $selected) {
+it('renders the same fields as before for a new condition and for an offered operator and value', function (array $condition, array $selected): void {
     ['code' => $code, 'options' => $options] = ruleEditSelectAttribute();
     $condition = array_map(fn(string $value): string => $value === 'linen' ? (string) $options[1] : $value, $condition);
     $rule = ruleEditCatalogPriceRule(['attribute' => $code] + $condition);

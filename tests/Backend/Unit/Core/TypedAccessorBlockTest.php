@@ -27,7 +27,7 @@ dataset('block round trips', [
     'tag id' => ['tag/customer_view', 'tag_id', '9', 9],
 ]);
 
-it('returns typed values from string input', function (string $type, string $key, string $in, int|bool|string $out) {
+it('returns typed values from string input', function (string $type, string $key, string $in, int|bool|string $out): void {
     $block = Mage::app()->getLayout()->createBlock($type);
     $block->setData($key, $in);
 
@@ -36,7 +36,7 @@ it('returns typed values from string input', function (string $type, string $key
     expect($block->$getter())->toBe($out);
 })->with('block round trips');
 
-it('returns null for a key the block does not hold', function () {
+it('returns null for a key the block does not hold', function (): void {
     $layout = Mage::app()->getLayout();
 
     expect($layout->createBlock('catalog/product_list')->getCategoryId())->toBeNull()
@@ -44,14 +44,14 @@ it('returns null for a key the block does not hold', function () {
         ->and($layout->createBlock('core/text_tag')->getTagName())->toBeNull();
 });
 
-it('keeps a cms block identifier usable as a string and as an id', function () {
+it('keeps a cms block identifier usable as a string and as an id', function (): void {
     $layout = Mage::app()->getLayout();
 
     expect($layout->createBlock('cms/block')->setBlockId('footer_links')->getBlockId())->toBe('footer_links')
         ->and($layout->createBlock('cms/block')->setBlockId(7)->getBlockId())->toBe(7);
 });
 
-it('writes the template on the property and the class on the data', function () {
+it('writes the template on the property and the class on the data', function (): void {
     $template = Mage::app()->getLayout()->createBlock('core/template')->setTemplate('page/html.phtml');
     $text = Mage::app()->getLayout()->createBlock('core/text')->setTemplate('unused.phtml');
 
@@ -59,7 +59,7 @@ it('writes the template on the property and the class on the data', function () 
         ->and($text->getData('template'))->toBe('unused.phtml');
 });
 
-it('decodes a layout action flag through the json attribute', function () {
+it('decodes a layout action flag through the json attribute', function (): void {
     $layout = Mage::getModel('core/layout');
     $layout->loadString(
         '<layout><block type="adminhtml/widget_grid" name="typed.grid">'
@@ -71,7 +71,7 @@ it('decodes a layout action flag through the json attribute', function () {
     expect($layout->getBlock('typed.grid')->getUseAjax())->toBeTrue();
 });
 
-it('passes a layout action string straight into a typed string setter', function () {
+it('passes a layout action string straight into a typed string setter', function (): void {
     $layout = Mage::getModel('core/layout');
     $layout->loadString(
         '<layout><block type="cms/block" name="typed.cms">'
@@ -83,7 +83,7 @@ it('passes a layout action string straight into a typed string setter', function
     expect($layout->getBlock('typed.cms')->getBlockId())->toBe('footer_links');
 });
 
-it('defaults a block flag setter to true and still takes false', function () {
+it('defaults a block flag setter to true and still takes false', function (): void {
     $head = Mage::app()->getLayout()->createBlock('page/html_head');
 
     expect($head->setCanLoadWysiwyg()->getCanLoadWysiwyg())->toBeTrue()

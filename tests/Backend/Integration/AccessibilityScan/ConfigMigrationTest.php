@@ -10,8 +10,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('AccessibilityScan config migration to the shared browser runtime', function () {
-    beforeEach(function () {
+describe('AccessibilityScan config migration to the shared browser runtime', function (): void {
+    beforeEach(function (): void {
         $this->setup = Mage::getResourceModel('core/setup', 'accessibilityscan_setup');
         $this->connection = $this->setup->getConnection();
         $this->table = $this->setup->getTable('core/config_data');
@@ -22,14 +22,14 @@ describe('AccessibilityScan config migration to the shared browser runtime', fun
         }
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         foreach (['node_path', 'npm_path'] as $field) {
             $this->setup->deleteConfigData("accessibilityscan/advanced/$field");
             $this->setup->deleteConfigData("system/browser/$field");
         }
     });
 
-    it('moves a configured path to system/browser and drops the old row', function () {
+    it('moves a configured path to system/browser and drops the old row', function (): void {
         $this->setup->setConfigData('accessibilityscan/advanced/node_path', '/usr/local/bin/node');
         $this->setup->setConfigData('accessibilityscan/advanced/npm_path', '/usr/local/bin/npm');
 
@@ -48,7 +48,7 @@ describe('AccessibilityScan config migration to the shared browser runtime', fun
         ]);
     });
 
-    it('keeps an existing shared value and runs again without changes', function () {
+    it('keeps an existing shared value and runs again without changes', function (): void {
         $this->setup->setConfigData('system/browser/node_path', '/opt/node/bin/node');
         $this->setup->setConfigData('accessibilityscan/advanced/node_path', '/usr/local/bin/node');
 

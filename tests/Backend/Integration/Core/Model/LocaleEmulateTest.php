@@ -12,7 +12,7 @@ uses(Tests\MahoBackendTestCase::class);
 /**
  * After a switch to the locale of a store, the locale and the translator must be the ones of the caller.
  */
-describe('The locale of a store', function () {
+describe('The locale of a store', function (): void {
     $otherLocale = fn(): string => Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, 1) === 'de_DE' ? 'fr_FR' : 'de_DE';
 
     $startAdmin = function (string $locale): void {
@@ -21,14 +21,14 @@ describe('The locale of a store', function () {
         Mage::app()->getTranslator()->setLocale($locale)->init(Mage_Core_Model_App_Area::AREA_ADMINHTML);
     };
 
-    it('puts back the area of the translator after the deprecated emulate() and revert()', function () use ($otherLocale) {
+    it('puts back the area of the translator after the deprecated emulate() and revert()', function () use ($otherLocale): void {
         $locale = $otherLocale();
         Mage::app()->setCurrentStore(1);
         Mage::app()->getLocale()->setLocaleCode($locale);
         Mage::app()->getTranslator()->setLocale($locale)->init(Mage_Core_Model_App_Area::AREA_FRONTEND);
         $translator = Mage::app()->getTranslator()->getState();
 
-        withoutDeprecations(function () {
+        withoutDeprecations(function (): void {
             Mage::app()->getLocale()->emulate(1);
             Mage::app()->getLocale()->revert();
         });
@@ -38,7 +38,7 @@ describe('The locale of a store', function () {
             ->and(Mage::app()->getTranslator()->getState())->toEqual($translator);
     });
 
-    it('formats prices with the locale of the store and puts back the locale of the caller', function () use ($startAdmin, $otherLocale) {
+    it('formats prices with the locale of the store and puts back the locale of the caller', function () use ($startAdmin, $otherLocale): void {
         $locale = $otherLocale();
         $startAdmin($locale);
         $translator = Mage::app()->getTranslator()->getState();

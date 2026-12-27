@@ -18,8 +18,8 @@ function youtubeWidget(array $data = []): Mage_Cms_Block_Widget_Youtube
     return $block;
 }
 
-describe('Mage_Cms_Block_Widget_Youtube::getVideoId', function () {
-    it('extracts the id from every form a merchant might paste', function (string $input) {
+describe('Mage_Cms_Block_Widget_Youtube::getVideoId', function (): void {
+    it('extracts the id from every form a merchant might paste', function (string $input): void {
         expect(youtubeWidget(['video' => $input])->getVideoId())->toBe('dQw4w9WgXcQ');
     })->with([
         'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
@@ -36,7 +36,7 @@ describe('Mage_Cms_Block_Widget_Youtube::getVideoId', function () {
         '  dQw4w9WgXcQ  ',
     ]);
 
-    it('rejects anything that is not a youtube video', function (string $input) {
+    it('rejects anything that is not a youtube video', function (string $input): void {
         expect(youtubeWidget(['video' => $input])->getVideoId())->toBe('');
     })->with([
         '"><script>alert(1)</script>',
@@ -59,23 +59,23 @@ describe('Mage_Cms_Block_Widget_Youtube::getVideoId', function () {
     ]);
 });
 
-describe('Mage_Cms_Block_Widget_Youtube rendering', function () {
-    it('embeds through the privacy-friendly nocookie host', function () {
+describe('Mage_Cms_Block_Widget_Youtube rendering', function (): void {
+    it('embeds through the privacy-friendly nocookie host', function (): void {
         expect(youtubeWidget(['video' => 'dQw4w9WgXcQ'])->getEmbedUrl())
             ->toBe('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
     });
 
-    it('appends a start time only when one is set', function () {
+    it('appends a start time only when one is set', function (): void {
         expect(youtubeWidget(['video' => 'dQw4w9WgXcQ', 'start' => '90'])->getEmbedUrl())
             ->toContain('?start=90')
             ->and(youtubeWidget(['video' => 'dQw4w9WgXcQ'])->getEmbedUrl())->not->toContain('start');
     });
 
-    it('renders nothing at all when the video is not valid', function () {
+    it('renders nothing at all when the video is not valid', function (): void {
         expect(youtubeWidget(['video' => 'javascript:alert(1)'])->toHtml())->toBe('');
     });
 
-    it('renders an iframe with the id and an accessible title', function () {
+    it('renders an iframe with the id and an accessible title', function (): void {
         $html = youtubeWidget(['video' => 'dQw4w9WgXcQ', 'title' => 'Product demo'])->toHtml();
 
         expect($html)->toContain('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ')
@@ -83,7 +83,7 @@ describe('Mage_Cms_Block_Widget_Youtube rendering', function () {
             ->and($html)->toContain('loading="lazy"');
     });
 
-    it('escapes a title that contains markup', function () {
+    it('escapes a title that contains markup', function (): void {
         $html = youtubeWidget(['video' => 'dQw4w9WgXcQ', 'title' => '"><img src=x onerror=alert(1)>'])->toHtml();
 
         // The payload survives as inert text; what matters is that it cannot close the title
@@ -94,7 +94,7 @@ describe('Mage_Cms_Block_Widget_Youtube rendering', function () {
             ->and(substr_count($html, '<iframe'))->toBe(1);
     });
 
-    it('only allows the two aspect ratios YouTube actually serves', function () {
+    it('only allows the two aspect ratios YouTube actually serves', function (): void {
         expect(youtubeWidget(['aspect_ratio' => '9 / 16'])->getAspectRatio())->toBe('9 / 16')
             ->and(youtubeWidget(['aspect_ratio' => '9:16'])->getAspectRatio())->toBe('9 / 16')
             ->and(youtubeWidget(['aspect_ratio' => '16 / 9'])->getAspectRatio())->toBe('16 / 9')

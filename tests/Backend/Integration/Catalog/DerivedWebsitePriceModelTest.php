@@ -115,7 +115,7 @@ function derivedModelStoredRows(int $productId, string $code): array
     return $stored;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->currentStore = Mage::app()->getStore()->getId();
     derivedModelWebsite();
     derivedModelConfigure();
@@ -123,7 +123,7 @@ beforeEach(function () {
     $this->productId = (int) $this->product->getId();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::app()->setCurrentStore($this->currentStore);
     if (isset($this->product) && $this->product->getId()) {
         $this->product->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)->delete();
@@ -133,26 +133,26 @@ afterEach(function () {
     derivedModelDeleteWebsite();
 });
 
-it('derives the base price from the default-scope value and the rate', function () {
+it('derives the base price from the default-scope value and the rate', function (): void {
     derivedModelSaveRate();
 
     expect(derivedModelLoad($this->productId)->getPrice())->toBe(DERIVED_MODEL_EXPECTED);
 });
 
-it('derives the special price too', function () {
+it('derives the special price too', function (): void {
     derivedModelSaveRate();
 
     expect(derivedModelLoad($this->productId)->getSpecialPrice())->toBe(DERIVED_MODEL_EXPECTED_SPECIAL);
 });
 
-it('leaves an explicit website price alone', function () {
+it('leaves an explicit website price alone', function (): void {
     derivedModelSaveRate();
     $this->product->setStoreId(derivedModelStoreId())->setPrice(12.0)->save();
 
     expect(derivedModelLoad($this->productId)->getPrice())->toBe(12.0);
 });
 
-it('derives the same price when the product comes from a collection', function () {
+it('derives the same price when the product comes from a collection', function (): void {
     derivedModelSaveRate();
 
     expect(derivedModelLoadFromCollection($this->productId)->getPrice())->toBe(DERIVED_MODEL_EXPECTED);
@@ -162,7 +162,7 @@ it('derives the same price when the product comes from a collection', function (
  * The regression the collection path invites: with no flag saying the value is the website's own,
  * an explicit price is converted a second time.
  */
-it('leaves an explicit website price alone when the product comes from a collection', function () {
+it('leaves an explicit website price alone when the product comes from a collection', function (): void {
     derivedModelSaveRate();
     $this->product->setStoreId(derivedModelStoreId())->setPrice(12.0)->save();
 
@@ -173,7 +173,7 @@ it('leaves an explicit website price alone when the product comes from a collect
  * A cron or CLI run has the admin store current, and a collection item carries no store of its own,
  * so without the collection saying which store it loaded for the rate would come out at parity.
  */
-it('derives the price for the store the collection was loaded for, not the current one', function () {
+it('derives the price for the store the collection was loaded for, not the current one', function (): void {
     derivedModelSaveRate();
     Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
 
@@ -191,7 +191,7 @@ it('derives the price for the store the collection was loaded for, not the curre
  * A downloadable link is loaded for its product's website, so the rate has to come from the
  * product and not from whatever store the process happens to have current.
  */
-it('derives a downloadable link price from the product store, not the current one', function () {
+it('derives a downloadable link price from the product store, not the current one', function (): void {
     derivedModelSaveRate();
     Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
 
@@ -206,7 +206,7 @@ it('derives a downloadable link price from the product store, not the current on
     expect($link->getPrice())->toBe(17.0);
 });
 
-it('offers no price at all when the website has no rate', function () {
+it('offers no price at all when the website has no rate', function (): void {
     expect(derivedModelLoad($this->productId)->getPrice())->toBeNull();
 });
 
@@ -214,7 +214,7 @@ it('offers no price at all when the website has no rate', function () {
  * fballiano's one condition on deriving at read time: a load/save cycle must not turn the derived
  * value into an explicit website price.
  */
-it('does not write the derived price back on save', function () {
+it('does not write the derived price back on save', function (): void {
     derivedModelSaveRate();
 
     $product = derivedModelLoad($this->productId);
@@ -231,7 +231,7 @@ it('does not write the derived price back on save', function () {
  * product has just saved for its store is its own as well, without a reload in between: anything
  * that reads the price in the same request, a save_after observer for one, must not convert it.
  */
-it('treats a price just saved for the store as the store\'s own value', function () {
+it('treats a price just saved for the store as the store\'s own value', function (): void {
     derivedModelSaveRate();
 
     $product = derivedModelLoad($this->productId);
@@ -240,7 +240,7 @@ it('treats a price just saved for the store as the store\'s own value', function
     expect($product->getPrice())->toBe(12.0);
 });
 
-it('derives again once the store price is removed', function () {
+it('derives again once the store price is removed', function (): void {
     derivedModelSaveRate();
 
     $product = derivedModelLoad($this->productId);
@@ -252,7 +252,7 @@ it('derives again once the store price is removed', function () {
         ->and(derivedModelLoad($this->productId)->getPrice())->toBe(DERIVED_MODEL_EXPECTED);
 });
 
-it('derives nothing while prices are global', function () {
+it('derives nothing while prices are global', function (): void {
     derivedModelSaveRate();
     derivedModelSetPriceScope(0);
 
@@ -263,17 +263,17 @@ it('derives nothing while prices are global', function () {
  * A null price reaches Type/Price::getBasePrice() as a (float) cast, so without this the product
  * would offer itself at zero rather than not at all.
  */
-it('does not sell at all when the website has no rate', function () {
+it('does not sell at all when the website has no rate', function (): void {
     expect(derivedModelLoad($this->productId)->isSalable())->toBeFalse();
 });
 
-it('sells normally once the website has a rate', function () {
+it('sells normally once the website has a rate', function (): void {
     derivedModelSaveRate();
 
     expect(derivedModelLoad($this->productId)->isSalable())->toBeTrue();
 });
 
-it('offers no final price at all when the website has no rate', function () {
+it('offers no final price at all when the website has no rate', function (): void {
     $product = derivedModelLoad($this->productId);
 
     expect($product->getFinalPrice())->toEqual(0.0)
@@ -285,7 +285,7 @@ it('offers no final price at all when the website has no rate', function () {
  * would change the discount rather than restate it. Its group and tier prices are percentages too
  * and are already left alone by isGroupPriceFixed().
  */
-it('does not convert a special price that is a percentage', function () {
+it('does not convert a special price that is a percentage', function (): void {
     derivedModelSaveRate();
 
     $bundle = Mage::getModel('catalog/product')
@@ -296,7 +296,7 @@ it('does not convert a special price that is a percentage', function () {
     expect($bundle->getSpecialPrice())->toBe(80.0);
 });
 
-it('still converts a special price that is an amount', function () {
+it('still converts a special price that is an amount', function (): void {
     derivedModelSaveRate();
 
     $simple = Mage::getModel('catalog/product')
@@ -311,7 +311,7 @@ it('still converts a special price that is an amount', function () {
  * msrp shares the price backend and the website scope, and the storefront renders it through
  * currency(), so an underived value shows the default currency's number under another label.
  */
-it('derives the msrp', function () {
+it('derives the msrp', function (): void {
     derivedModelSaveRate();
 
     $product = Mage::getModel('catalog/product')
@@ -326,7 +326,7 @@ it('derives the msrp', function () {
  * The API hydrates its fields straight from the model's data, so without the derivation the REST
  * and GraphQL responses report the default-scope amounts under the store's own currency code.
  */
-it('derives the price fields the API returns', function () {
+it('derives the price fields the API returns', function (): void {
     derivedModelSaveRate();
 
     $product = Mage::getModel('catalog/product')
@@ -353,7 +353,7 @@ it('derives the price fields the API returns', function () {
  * from a missing rate would have handed back an unconverted amount and put the product back on
  * sale at a figure in the wrong currency.
  */
-it('offers a giftcard no price either when the website has no rate', function () {
+it('offers a giftcard no price either when the website has no rate', function (): void {
     $product = Mage::getModel('catalog/product')
         ->setTypeId('giftcard')
         ->setStoreId(derivedModelStoreId())
@@ -362,7 +362,7 @@ it('offers a giftcard no price either when the website has no rate', function ()
     expect($product->getPriceModel()->getPrice($product))->toBeNull();
 });
 
-it('still offers a giftcard its amount list when the website has a rate', function () {
+it('still offers a giftcard its amount list when the website has a rate', function (): void {
     derivedModelSaveRate();
 
     $product = Mage::getModel('catalog/product')

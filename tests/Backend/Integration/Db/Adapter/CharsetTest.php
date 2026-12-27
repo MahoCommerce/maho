@@ -109,7 +109,7 @@ function charsetProbeColumns(Mysql $adapter, string $table): array
     return $columns;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_setup');
     if (!($this->adapter instanceof Mysql)) {
         $this->markTestSkipped('MySQL-only test: PostgreSQL and SQLite already store 4-byte characters.');
@@ -119,19 +119,19 @@ beforeEach(function () {
     $this->adapter->dropTable(CHARSET_PARENT_TABLE);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->adapter instanceof Mysql) {
         $this->adapter->dropTable(CHARSET_CHILD_TABLE);
         $this->adapter->dropTable(CHARSET_PARENT_TABLE);
     }
 });
 
-it('connects with utf8mb4 and the table collation', function () {
+it('connects with utf8mb4 and the table collation', function (): void {
     expect($this->adapter->fetchOne('SELECT @@character_set_client'))->toBe('utf8mb4');
     expect($this->adapter->fetchOne('SELECT @@collation_connection'))->toBe('utf8mb4_general_ci');
 });
 
-it('keeps utf8mb4 when local.xml still holds SET NAMES utf8', function () {
+it('keeps utf8mb4 when local.xml still holds SET NAMES utf8', function (): void {
     $config = Mage::getConfig()->getResourceConnectionConfig('core_setup')->asArray();
     $config['initStatements'] = 'SET NAMES utf8';
 
@@ -142,11 +142,11 @@ it('keeps utf8mb4 when local.xml still holds SET NAMES utf8', function () {
     $connection->closeConnection();
 });
 
-it('has no table left in utf8mb3', function () {
+it('has no table left in utf8mb3', function (): void {
     expect(Applier::legacyCharsetTables($this->adapter->getConnection()))->toBe([]);
 });
 
-it('converts a declared utf8mb3 table, keeps each column type, and converges', function () {
+it('converts a declared utf8mb3 table, keeps each column type, and converges', function (): void {
     Applier::execute($this->adapter, Applier::plan($this->adapter->getConnection(), charsetProbeSchema('utf8mb3'), '', false));
     // A column that a third-party module added, which no schema.php declares.
     $this->adapter->query(sprintf('ALTER TABLE %s ADD extra VARCHAR(64) NULL', CHARSET_CHILD_TABLE));
@@ -182,7 +182,7 @@ it('converts a declared utf8mb3 table, keeps each column type, and converges', f
     expect(Applier::plan($connection, charsetProbeSchema('utf8mb4')))->toBe([]);
 });
 
-it('converts an undeclared utf8mb3 table', function () {
+it('converts an undeclared utf8mb3 table', function (): void {
     $table = 'test_charset_undeclared_' . uniqid();
     $this->adapter->query(sprintf(
         'CREATE TABLE %s (id INT NOT NULL, note TEXT) ENGINE=InnoDB CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci',
@@ -200,7 +200,7 @@ it('converts an undeclared utf8mb3 table', function () {
     }
 });
 
-it('scopes the conversion to the prefix when the database is shared', function () {
+it('scopes the conversion to the prefix when the database is shared', function (): void {
     $table = 'otherapp_charset_' . uniqid();
     $this->adapter->query(sprintf(
         'CREATE TABLE %s (id INT NOT NULL) ENGINE=InnoDB CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci',

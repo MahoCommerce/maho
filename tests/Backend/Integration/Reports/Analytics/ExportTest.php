@@ -10,11 +10,11 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getCacheInstance()->banUse(Mage_Reports_Model_Analytics_Runner::CACHE_TYPE);
 });
 
-it('writes the export file of the queue to the private mount and sends a notice with its link', function () {
+it('writes the export file of the queue to the private mount and sends a notice with its link', function (): void {
     $adminUserId = (int) Mage::getResourceModel('admin/user_collection')->setPageSize(1)->getFirstItem()->getId();
     $request = ['dataset' => 'sales_orders', 'metrics' => ['orders', 'net_sales'], 'dimensions' => ['period:day'], 'range' => 'last_30_days'];
     $lastNotice = (int) Mage::getResourceModel('adminnotification/inbox_collection')->getSize();
@@ -50,7 +50,7 @@ it('writes the export file of the queue to the private mount and sends a notice 
     }
 });
 
-it('keeps every field of an access through the array of the queue', function () {
+it('keeps every field of an access through the array of the queue', function (): void {
     $access = new Mage_Reports_Model_Analytics_Access(['sales_orders'], false, [2], ['sales_orders']);
     $copy = Mage_Reports_Model_Analytics_Access::fromArray(json_decode(json_encode($access->toArray()), true));
 
@@ -58,7 +58,7 @@ it('keeps every field of an access through the array of the queue', function () 
         ->and($copy->toArray())->toBe($access->toArray());
 });
 
-it('queues an export above the page limit and streams it when no administrator is given', function () {
+it('queues an export above the page limit and streams it when no administrator is given', function (): void {
     // The runner reads the limit in the admin scope, and export() in the current store
     $stores = [Mage::app()->getStore(), Mage::app()->getStore(Mage_Core_Model_App::ADMIN_STORE_ID)];
     $path = Mage_Reports_Model_Analytics_Runner::XML_PATH . 'max_rows';

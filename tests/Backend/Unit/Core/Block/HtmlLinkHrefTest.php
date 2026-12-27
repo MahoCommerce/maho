@@ -16,8 +16,8 @@ function htmlLinkHref(string $href): string
     return $block->getLinkAttributes();
 }
 
-describe('Mage_Core_Block_Html_Link::getLinkAttributes()', function () {
-    it('removes a script scheme from the href', function (string $href) {
+describe('Mage_Core_Block_Html_Link::getLinkAttributes()', function (): void {
+    it('removes a script scheme from the href', function (string $href): void {
         expect(htmlLinkHref($href))->toBe('href=":alert(1)"');
     })->with([
         'plain' => 'javascript:alert(1)',
@@ -26,7 +26,7 @@ describe('Mage_Core_Block_Html_Link::getLinkAttributes()', function () {
         'numeric entity' => '&#106;avascript:alert(1)',
     ]);
 
-    it('keeps an ordinary href', function (string $href, string $expected) {
+    it('keeps an ordinary href', function (string $href, string $expected): void {
         expect(htmlLinkHref($href))->toBe('href="' . $expected . '"');
     })->with([
         'relative with a query' => ['/size-guide.html?a=1&b=2', '/size-guide.html?a=1&amp;b=2'],

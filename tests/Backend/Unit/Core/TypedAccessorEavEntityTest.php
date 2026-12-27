@@ -29,7 +29,7 @@ dataset('eav entity round trips', [
     'customer attribute int' => ['customer/attribute', 'scope_multiline_count', '2', 2],
 ]);
 
-it('returns typed values from database-shaped input', function (string $model, string $key, string $in, float|int|bool|string $out) {
+it('returns typed values from database-shaped input', function (string $model, string $key, string $in, float|int|bool|string $out): void {
     $object = Mage::getModel($model);
     $object->setData($key, $in);
 
@@ -38,7 +38,7 @@ it('returns typed values from database-shaped input', function (string $model, s
     expect($object->$getter())->toBe($out);
 })->with('eav entity round trips');
 
-it('returns null for a key the entity does not hold', function () {
+it('returns null for a key the entity does not hold', function (): void {
     expect(Mage::getModel('catalog/product')->getCost())->toBeNull()
         ->and(Mage::getModel('catalog/product')->getVisibility())->toBeNull()
         ->and(Mage::getModel('catalog/category')->getIsActive())->toBeNull()
@@ -46,13 +46,13 @@ it('returns null for a key the entity does not hold', function () {
         ->and(Mage::getModel('customer/attribute')->getScopeMultilineCount())->toBeNull();
 });
 
-it('leaves a merchant attribute on the magic accessor', function () {
+it('leaves a merchant attribute on the magic accessor', function (): void {
     $product = Mage::getModel('catalog/product')->setData('my_custom_attribute', '7');
 
     expect($product->getMyCustomAttribute())->toBe('7');
 });
 
-it('types the keys whose annotation named the wrong type', function () {
+it('types the keys whose annotation named the wrong type', function (): void {
     // MAP has three states (no, yes, use config), so it is not a flag
     $msrp = Mage::getModel('catalog/product')->setData('msrp_enabled', '2');
     // a bundle selection id is an integer column, not a string
@@ -68,7 +68,7 @@ it('types the keys whose annotation named the wrong type', function () {
         ->and($shipment->getShipmentType())->toBe(1);
 });
 
-it('holds the quote item that a child product sticks to', function () {
+it('holds the quote item that a child product sticks to', function (): void {
     $item = Mage::getModel('sales/quote_item');
     $product = Mage::getModel('catalog/product')->setStickWithinParent($item);
 
@@ -76,7 +76,7 @@ it('holds the quote item that a child product sticks to', function () {
         ->and(Mage::getModel('catalog/product')->getStickWithinParent())->toBeNull();
 });
 
-it('keeps the product parent flag readable as a flag and as an id', function () {
+it('keeps the product parent flag readable as a flag and as an id', function (): void {
     $flagged = Mage::getModel('catalog/product')->setParentId(true);
     $numbered = Mage::getModel('catalog/product')->setParentId(0);
 
@@ -84,7 +84,7 @@ it('keeps the product parent flag readable as a flag and as an id', function () 
         ->and($numbered->getParentId())->toBe(0);
 });
 
-it('reads the media gallery images without an index argument', function () {
+it('reads the media gallery images without an index argument', function (): void {
     $product = Mage::getModel('catalog/product')->setMediaGallery([
         'images' => [
             ['value_id' => '1', 'file' => '/m/a/maho.jpg', 'disabled' => '0', 'label' => 'Maho'],
@@ -97,14 +97,14 @@ it('reads the media gallery images without an index argument', function () {
         ->and($images->getFirstItem()->getFile())->toBe('/m/a/maho.jpg');
 });
 
-it('accepts a store object and a store id on the product store key', function () {
+it('accepts a store object and a store id on the product store key', function (): void {
     $store = Mage::app()->getStore();
 
     expect(Mage::getModel('catalog/product')->setStore($store)->getData('store'))->toBe($store)
         ->and(Mage::getModel('catalog/product')->setStore(0)->getData('store'))->toBe(0);
 });
 
-it('defaults a flag setter to true and still takes false', function () {
+it('defaults a flag setter to true and still takes false', function (): void {
     expect(Mage::getModel('catalog/product')->setIsDuplicate()->getIsDuplicate())->toBeTrue()
         ->and(Mage::getModel('catalog/product')->setIsDuplicate(false)->getIsDuplicate())->toBeFalse()
         ->and(Mage::getModel('customer/attribute')->setScopeIsVisible()->getData('scope_is_visible'))->toBeTrue();
@@ -114,7 +114,7 @@ it('defaults a flag setter to true and still takes false', function () {
  * A catalog attribute reads a false value as the "use default scope value" sentinel, so a
  * flag that ships with the schema stays an int and keeps its own zero.
  */
-it('keeps a catalog flag attribute as an int', function () {
+it('keeps a catalog flag attribute as an int', function (): void {
     expect(Mage::getModel('catalog/category')->setIsActive(1)->getIsActive())->toBe(1)
         ->and(Mage::getModel('catalog/category')->setIsActive(0)->getIsActive())->toBe(0);
 });

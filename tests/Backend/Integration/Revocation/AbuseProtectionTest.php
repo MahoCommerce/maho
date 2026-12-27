@@ -46,23 +46,23 @@ function revocation_count_rows_for_email(string $email): int
         ->getSize();
 }
 
-describe('Revocation email normalization', function () {
-    beforeEach(function () {
+describe('Revocation email normalization', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('revocation');
     });
 
-    it('treats gmail plus-addresses and dotted local parts as the same recipient', function () {
+    it('treats gmail plus-addresses and dotted local parts as the same recipient', function (): void {
         expect(Mage::helper('core')->normalizeEmail('Victim+1@Gmail.com'))->toBe('victim@gmail.com');
         expect(Mage::helper('core')->normalizeEmail('vic.tim@gmail.com'))->toBe('victim@gmail.com');
         expect(Mage::helper('core')->normalizeEmail('v.i.c.t.i.m+abc@googlemail.com'))->toBe('victim@googlemail.com');
     });
 
-    it('treats subaddressing on non-gmail domains as the same recipient but keeps dots', function () {
+    it('treats subaddressing on non-gmail domains as the same recipient but keeps dots', function (): void {
         expect(Mage::helper('core')->normalizeEmail('user+tag@example.com'))->toBe('user@example.com');
         expect(Mage::helper('core')->normalizeEmail('first.last@example.com'))->toBe('first.last@example.com');
     });
 
-    it('rate-limits normalized aliases of the same inbox together', function () {
+    it('rate-limits normalized aliases of the same inbox together', function (): void {
         $local = 'victim' . uniqid();
         expect($this->helper->isRecipientRateLimited("{$local}+a@gmail.com"))->toBeFalse();
         expect($this->helper->isRecipientRateLimited("{$local}+b@gmail.com"))->toBeTrue();
@@ -70,14 +70,14 @@ describe('Revocation email normalization', function () {
     });
 });
 
-describe('Revocation per-IP rate limit', function () {
-    beforeEach(function () {
+describe('Revocation per-IP rate limit', function (): void {
+    beforeEach(function (): void {
         // Core resolves the client IP itself now, so the key is constant within the run;
         // clear carry-over hits for this test client before counting.
         Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
     });
 
-    it('blocks after the configured number of submissions per hour', function () {
+    it('blocks after the configured number of submissions per hour', function (): void {
         $helper = Mage::helper('revocation');
 
         for ($i = 0; $i < 5; $i++) {
@@ -86,7 +86,7 @@ describe('Revocation per-IP rate limit', function () {
         expect($helper->isIpRateLimited())->toBeTrue();
     });
 
-    it('is disabled when the limit is configured to 0', function () {
+    it('is disabled when the limit is configured to 0', function (): void {
         Mage::app()->getStore()->setConfig(Maho_Revocation_Helper_Data::XML_PATH_IP_RATE_LIMIT, '0');
         $helper = Mage::helper('revocation');
 
@@ -96,15 +96,15 @@ describe('Revocation per-IP rate limit', function () {
     });
 });
 
-describe('Revocation controller abuse gates', function () {
-    beforeEach(function () {
+describe('Revocation controller abuse gates', function (): void {
+    beforeEach(function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig('revocation/general/enabled', '1');
         $store->setConfig('trans_email/ident_general/email', 'shop@example.com');
         $store->setConfig('trans_email/ident_general/name', 'Test Shop');
     });
 
-    it('accepts a legitimate submission end-to-end and redirects to the success page', function () {
+    it('accepts a legitimate submission end-to-end and redirects to the success page', function (): void {
         $post = revocation_valid_post();
         $response = revocation_dispatch_submit($post);
 
@@ -118,7 +118,7 @@ describe('Revocation controller abuse gates', function () {
         Mage::getModel('revocation/request')->load($success['request_id'])->delete();
     });
 
-    it('silently drops submissions with the honeypot field filled', function () {
+    it('silently drops submissions with the honeypot field filled', function (): void {
         $post = revocation_valid_post([Mage::helper('core')->getHoneypotFieldName() => 'http://spam.example']);
         $response = revocation_dispatch_submit($post);
 
@@ -131,7 +131,7 @@ describe('Revocation controller abuse gates', function () {
         expect($success['request_id'])->toBeGreaterThan(0);
     });
 
-    it('silently drops submissions faster than the configured min_submit_seconds', function () {
+    it('silently drops submissions faster than the configured min_submit_seconds', function (): void {
         $post = revocation_valid_post(['frt' => Mage::helper('core')->encrypt((string) time())]);
         $response = revocation_dispatch_submit($post);
 
@@ -140,14 +140,14 @@ describe('Revocation controller abuse gates', function () {
         Mage::getSingleton('core/session')->getRevocationSuccess(true);
     });
 
-    it('silently drops submissions with a missing or invalid render token', function () {
+    it('silently drops submissions with a missing or invalid render token', function (): void {
         $post = revocation_valid_post(['frt' => 'garbage']);
         revocation_dispatch_submit($post);
         expect(revocation_count_rows_for_email($post['email']))->toBe(0);
         Mage::getSingleton('core/session')->getRevocationSuccess(true);
     });
 
-    it('rejects submissions that fail the form-key check without writing a row', function () {
+    it('rejects submissions that fail the form-key check without writing a row', function (): void {
         $post = revocation_valid_post(['form_key' => 'wrong-key']);
         $response = revocation_dispatch_submit($post);
 
@@ -156,7 +156,7 @@ describe('Revocation controller abuse gates', function () {
         expect(Mage::getSingleton('core/session')->getRevocationSuccess(true))->toBeNull();
     });
 
-    it('returns a generic error when the per-IP rate limit is exceeded and writes no row', function () {
+    it('returns a generic error when the per-IP rate limit is exceeded and writes no row', function (): void {
         $post = revocation_valid_post();
         $ids = [];
 
@@ -186,7 +186,7 @@ describe('Revocation controller abuse gates', function () {
         }
     });
 
-    it('does nothing when the module is disabled', function () {
+    it('does nothing when the module is disabled', function (): void {
         Mage::app()->getStore()->setConfig('revocation/general/enabled', '0');
         $post = revocation_valid_post();
         revocation_dispatch_submit($post);

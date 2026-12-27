@@ -21,11 +21,11 @@ const GALLERY_CARDS_SKU_PREFIX = 'pest-gallery-cards-';
 const GALLERY_CARDS_ADMIN_USERNAME = 'pest_gallery_cards';
 const GALLERY_CARDS_ADMIN_PASSWORD = 'PestGalleryCards2026!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     deleteGalleryCardsFixtures();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteGalleryCardsFixtures();
 });
 
@@ -130,7 +130,7 @@ function galleryCard(string $file): string
     return '.gallery-cards .preview[data-file="' . $file . '"]';
 }
 
-it('stores the order, the main image, Exclude and Remove that the cards show', function () {
+it('stores the order, the main image, Exclude and Remove that the cards show', function (): void {
     ['id' => $id, 'files' => [$first, $second, $third]] = createGalleryCardsProduct();
     createGalleryCardsAdminUser();
 
@@ -168,7 +168,7 @@ it('stores the order, the main image, Exclude and Remove that the cards show', f
         ->and((int) $images[$third]['disabled'])->toBe(0);
 });
 
-it('clears the main image when the user clicks the Main Image of the main card again', function () {
+it('clears the main image when the user clicks the Main Image of the main card again', function (): void {
     ['id' => $id, 'files' => [$first]] = createGalleryCardsProduct();
     createGalleryCardsAdminUser();
 

@@ -27,7 +27,7 @@ function contentCollectorWith(array $sources): Mage_Core_Model_Design_Content_Co
     };
 }
 
-describe('the class names of the storefront HTML', function () {
+describe('the class names of the storefront HTML', function (): void {
     it('reads double and single quoted class attributes', function (): void {
         $tokens = new Mage_Core_Model_Design_Content_Collector()->extractTokens(
             '<div class="grid  grid-cols-3"><p CLASS=\'text-primary md:hidden\'>x</p></div>',
@@ -68,7 +68,7 @@ describe('the class names of the storefront HTML', function () {
     });
 });
 
-describe('the sources of the collector', function () {
+describe('the sources of the collector', function (): void {
     beforeEach(function (): void {
         $this->source = new class {
             public function getHtml(): iterable

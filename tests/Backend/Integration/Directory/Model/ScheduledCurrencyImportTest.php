@@ -19,8 +19,8 @@ function currencyRateCount(): int
     );
 }
 
-describe('scheduled currency rates update', function () {
-    beforeEach(function () {
+describe('scheduled currency rates update', function (): void {
+    beforeEach(function (): void {
         $this->store = Mage::app()->getStore();
         $this->store->setConfig(Mage_Directory_Model_Observer::IMPORT_ENABLE, '1');
         $this->store->setConfig(Mage_Directory_Model_Observer::CRON_STRING_PATH, '0 0 * * *');
@@ -33,7 +33,7 @@ describe('scheduled currency rates update', function () {
         $this->ratesBefore = currencyRateCount();
     });
 
-    it('survives a configured service that no longer exists', function () {
+    it('survives a configured service that no longer exists', function (): void {
         // A service can disappear from under a store: a module is removed, or a shipped one is
         // retired. Reaching the assertion is half the point, the job used to die right here.
         $this->store->setConfig(Mage_Directory_Model_Observer::IMPORT_SERVICE, 'nosuchservice');
@@ -43,7 +43,7 @@ describe('scheduled currency rates update', function () {
         expect(currencyRateCount())->toBe($this->ratesBefore);
     });
 
-    it('survives having no service configured at all', function () {
+    it('survives having no service configured at all', function (): void {
         $this->store->setConfig(Mage_Directory_Model_Observer::IMPORT_SERVICE, '');
 
         Mage::getModel('directory/observer')->scheduledUpdateCurrencyRates();
@@ -51,7 +51,7 @@ describe('scheduled currency rates update', function () {
         expect(currencyRateCount())->toBe($this->ratesBefore);
     });
 
-    it('does nothing at all while scheduled import is disabled', function () {
+    it('does nothing at all while scheduled import is disabled', function (): void {
         $this->store->setConfig(Mage_Directory_Model_Observer::IMPORT_ENABLE, '0');
         $this->store->setConfig(Mage_Directory_Model_Observer::IMPORT_SERVICE, 'nosuchservice');
 
