@@ -22,6 +22,7 @@ return RectorConfig::configure()
         __DIR__ . '/app',
         __DIR__ . '/lib',
         __DIR__ . '/public',
+        __DIR__ . '/tests',
     ])
     ->withPhpSets()
     ->withSkip([
@@ -38,6 +39,12 @@ return RectorConfig::configure()
         CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class => [
             __DIR__ . '/app/code/core/Maho/ApiPlatform/symfony/State/McpDispatchProvider.php',
         ],
+        // The tokens and emails of a test are fake, and a stack trace must show them.
+        AddSensitiveParameterAttributeRector::class => [__DIR__ . '/tests'],
+        // A test restores real objects, such as a queue message, to check them.
+        SecureUnserializeRector::class => [__DIR__ . '/tests'],
+        // A class name in a string is test input: ::class drops its leading backslash.
+        Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [__DIR__ . '/tests'],
     ])
     ->withRules([
         RemoveDuplicateParentMethodRector::class,

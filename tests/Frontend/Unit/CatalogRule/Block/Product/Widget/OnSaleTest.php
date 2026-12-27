@@ -43,7 +43,6 @@ describe('On Sale widget block', function (): void {
 
     it('renders an empty, error-free collection when no rule prices are active', function (): void {
         $method = new ReflectionMethod($this->block, '_getProductCollection');
-        $method->setAccessible(true);
         $collection = $method->invoke($this->block);
 
         expect($collection)->toBeInstanceOf(Mage_Catalog_Model_Resource_Product_Collection::class);

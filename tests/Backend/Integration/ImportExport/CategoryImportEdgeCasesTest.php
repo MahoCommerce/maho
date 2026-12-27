@@ -319,7 +319,7 @@ function createAndImportEdgeCaseCsv(array $data, string $behavior = Mage_ImportE
     $handle = fopen($tmpFile, 'w');
 
     foreach ($data as $row) {
-        fputcsv($handle, $row);
+        fputcsv($handle, $row, escape: '\\');
     }
     fclose($handle);
 

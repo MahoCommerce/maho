@@ -156,7 +156,8 @@ class PestTestRunner
                 'name' => 'maho', // Used for testDbName generation
             ];
             return;
-        } elseif ($this->dbType === 'pgsql') {
+        }
+        if ($this->dbType === 'pgsql') {
             if (getenv('MAHO_PGSQL_HOST') || getenv('MAHO_PGSQL_USER')) {
                 $this->dbConfig = [
                     'host' => getenv('MAHO_PGSQL_HOST') ?: 'localhost',

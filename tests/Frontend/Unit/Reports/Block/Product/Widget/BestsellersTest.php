@@ -67,7 +67,6 @@ describe('Bestsellers widget block', function (): void {
 
     it('puts the most sold product first, and ignores canceled orders and other stores', function (): void {
         $prepare = new ReflectionMethod($this->block, '_prepareStorefrontCollection');
-        $prepare->setAccessible(true);
 
         // Products the storefront collection accepts, so the orders below are the only variable
         $candidateIds = Mage::getResourceModel('catalog/product_collection')
@@ -102,7 +101,6 @@ describe('Bestsellers widget block', function (): void {
 
         try {
             $method = new ReflectionMethod($this->block, '_getProductCollection');
-            $method->setAccessible(true);
             $collection = $method->invoke($this->block);
 
             expect($collection)->toBeInstanceOf(Mage_Catalog_Model_Resource_Product_Collection::class)
@@ -132,7 +130,6 @@ describe('Bestsellers widget block', function (): void {
         $ids = array_slice(array_reverse($ids), 0, 5);
 
         $method = new ReflectionMethod($this->block, '_getOrderByIdsExpr');
-        $method->setAccessible(true);
         $expr = $method->invoke($this->block, $ids);
 
         $collection = Mage::getResourceModel('catalog/product_collection')->addIdFilter($ids);

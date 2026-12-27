@@ -170,8 +170,8 @@ it('skips columns whose names are not valid PHP identifiers instead of emitting 
                 return 'entity_id';
             }
         };
-        $modelStub = new class ($resourceStub) {
-            public function __construct(private readonly object $resource) {}
+        $modelStub = new readonly class ($resourceStub) {
+            public function __construct(private object $resource) {}
             public function getResource(): object
             {
                 return $this->resource;

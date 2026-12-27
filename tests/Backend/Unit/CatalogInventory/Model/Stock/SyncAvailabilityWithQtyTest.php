@@ -36,7 +36,6 @@ function makeStockItemForSyncTest(array $overrides = []): Mage_CatalogInventory_
 function invokeStockItemBeforeSave(Mage_CatalogInventory_Model_Stock_Item $item): void
 {
     $method = new ReflectionMethod($item, '_beforeSave');
-    $method->setAccessible(true);
     $method->invoke($item);
 }
 
