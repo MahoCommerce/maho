@@ -23,7 +23,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View'],
     shortName: 'Theme',
     description: 'Storefront theme installed on disk, identified as "package/theme". Read-only: themes are files, not database rows. Use the id as the design value of a design change.',
-    provider: ThemeProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/themes',
@@ -49,6 +48,7 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('themes/read')",
         ),
     ],
+    provider: ThemeProvider::class,
 )]
 class Theme extends \Maho\ApiPlatform\Resource
 {

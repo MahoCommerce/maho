@@ -28,8 +28,6 @@ use Maho\ApiPlatform\CrudResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'TaxRule',
     description: 'Tax Rule resource',
-    provider: TaxRuleProvider::class,
-    processor: TaxRuleProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/tax-rules/{id}',
@@ -75,6 +73,8 @@ use Maho\ApiPlatform\CrudResource;
             ],
         ),
     ],
+    provider: TaxRuleProvider::class,
+    processor: TaxRuleProcessor::class,
 )]
 class TaxRule extends CrudResource
 {

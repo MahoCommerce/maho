@@ -19,13 +19,11 @@ use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\Config\ApiResource;
 
 #[ApiResource(
-    security: 'true',
     mahoSection: 'Customers',
     mahoOperations: ['read' => 'View'],
     shortName: 'CustomerForm',
     description: 'The custom fields that a storefront form shows to the customer group of the caller on the website of the store, '
         . 'so a headless storefront can show them and send their values in customAttributes',
-    provider: CustomerFormProvider::class,
     operations: [
         new Get(
             uriTemplate: '/customer-forms/{id}',
@@ -38,9 +36,11 @@ use Maho\Config\ApiResource;
                 . 'the NOT LOGGED IN group for customer_address_edit, as in the guest checkout',
         ),
     ],
+    security: 'true',
     graphQlOperations: [
         new Query(name: 'item_query', description: 'Get the custom fields of a storefront form', security: 'true'),
     ],
+    provider: CustomerFormProvider::class,
 )]
 class CustomerForm extends \Maho\ApiPlatform\Resource
 {

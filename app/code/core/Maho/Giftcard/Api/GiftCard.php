@@ -30,8 +30,6 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
     mahoOperations: ['read' => 'Check Balance', 'create' => 'Create', 'write' => 'Update Status, Adjust Balance & Send Email'],
     shortName: 'GiftCard',
     description: 'Gift Card resource',
-    provider: GiftCardProvider::class,
-    processor: GiftCardProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/giftcards/{id}',
@@ -111,6 +109,8 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             security: "is_granted('ROLE_ADMIN') or is_granted('giftcards/write')",
         ),
     ],
+    provider: GiftCardProvider::class,
+    processor: GiftCardProcessor::class,
 )]
 class GiftCard extends CrudResource
 {

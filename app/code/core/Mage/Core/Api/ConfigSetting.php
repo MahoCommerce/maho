@@ -27,11 +27,8 @@ use Maho\Config\ApiResource;
     mahoLabel: 'System Configuration',
     mahoSection: 'System',
     mahoOperations: ['read' => 'View', 'write' => 'Change', 'delete' => 'Restore inheritance'],
-    security: "is_granted('ROLE_ADMIN') or is_granted('config-settings/read')",
     shortName: 'ConfigSetting',
     description: 'System configuration setting',
-    provider: ConfigSettingProvider::class,
-    processor: ConfigSettingProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/config-settings',
@@ -73,6 +70,7 @@ use Maho\Config\ApiResource;
                 . 'Query: scope (websites or stores, required), scopeCode (the website or store view code, required). The default scope has no parent, so it cannot be deleted.',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('config-settings/read')",
     graphQlOperations: [
         new Query(
             name: 'item_query',
@@ -91,6 +89,8 @@ use Maho\Config\ApiResource;
             ],
         ),
     ],
+    provider: ConfigSettingProvider::class,
+    processor: ConfigSettingProcessor::class,
 )]
 class ConfigSetting extends \Maho\ApiPlatform\Resource
 {

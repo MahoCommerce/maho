@@ -23,7 +23,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View'],
     shortName: 'WidgetType',
     description: 'Widget a CMS page, block or email template can embed with a {{widget}} directive: product lists, new products, bestsellers, links, blog posts. Read-only: widget types come from module configuration. Prefer a widget directive over handwritten HTML for dynamic content.',
-    provider: WidgetTypeProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/widget-types',
@@ -48,6 +47,7 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('widget-types/read')",
         ),
     ],
+    provider: WidgetTypeProvider::class,
 )]
 class WidgetType extends \Maho\ApiPlatform\Resource
 {

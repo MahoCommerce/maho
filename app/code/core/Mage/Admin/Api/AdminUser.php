@@ -26,7 +26,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View'],
     shortName: 'AdminUser',
     description: 'Admin users of the backend and the role of each one. Read only: credentials are never exposed',
-    provider: AdminUserProvider::class,
     operations: [
         new Get(
             uriTemplate: '/admin-users/{id}',
@@ -56,6 +55,7 @@ use Maho\Config\ApiResource;
             ],
         ),
     ],
+    provider: AdminUserProvider::class,
 )]
 class AdminUser extends CrudResource
 {

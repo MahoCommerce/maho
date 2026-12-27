@@ -31,8 +31,6 @@ use Maho\ApiPlatform\Service\CustomAttributes;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'CmsPage',
     description: 'CMS Page resource',
-    provider: CmsPageProvider::class,
-    processor: CmsPageProcessor::class,
     operations: [
         new Get(uriTemplate: '/cms-pages/{id}', security: 'true', description: 'Get a CMS page by ID. A guest or a customer gets an enabled page of the store view. Admin and API tokens with CMS page access also get disabled pages and the pages of other store views'),
         new GetCollection(uriTemplate: '/cms-pages', security: 'true', description: 'Get CMS pages. A guest or a customer gets the enabled pages of the store view. With identifier, it returns the page that the store view shows. With scope "all", admin and API tokens get the pages of every store view, the disabled ones too'),
@@ -71,6 +69,8 @@ use Maho\ApiPlatform\Service\CustomAttributes;
             ],
         ),
     ],
+    provider: CmsPageProvider::class,
+    processor: CmsPageProcessor::class,
 )]
 class CmsPage extends CrudResource
 {

@@ -17,14 +17,12 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
 
 #[ApiResource(
-    security: 'true',
     mahoId: 'url-resolver',
     mahoLabel: 'URL Resolver',
     mahoSection: 'System',
     mahoOperations: ['read' => 'Resolve'],
     shortName: 'UrlResolveResult',
     description: 'URL resolution result - maps URLs to their targets',
-    provider: UrlResolverProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/url-resolver',
@@ -32,6 +30,7 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             description: 'Resolve a URL path to its target CMS page, category or product. Supply the path as the "path" parameter.',
         ),
     ],
+    security: 'true',
     graphQlOperations: [
         new Query(name: 'item_query', description: 'Get a URL resolve result', security: 'true'),
         new QueryCollection(
@@ -49,6 +48,7 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             resolver: CustomQueryResolver::class,
         ),
     ],
+    provider: UrlResolverProvider::class,
 )]
 class UrlResolveResult extends \Maho\ApiPlatform\Resource
 {

@@ -21,10 +21,8 @@ use Maho\Config\ApiResource;
     mahoLabel: 'Build Information',
     mahoSection: 'System',
     mahoOperations: ['read' => 'View'],
-    security: "is_granted('ROLE_ADMIN') or is_granted('build-info/read')",
     shortName: 'BuildInfo',
     description: 'Version and build of the installation',
-    provider: BuildInfoProvider::class,
     operations: [
         new Get(
             uriTemplate: '/build-info',
@@ -33,7 +31,9 @@ use Maho\Config\ApiResource;
                 . 'build is the short commit of the code on disk, or unknown when the installation keeps no trace of it.',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('build-info/read')",
     graphQlOperations: [],
+    provider: BuildInfoProvider::class,
 )]
 class BuildInfo extends \Maho\ApiPlatform\Resource
 {

@@ -21,14 +21,12 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
 
 #[ApiResource(
-    security: 'true',
     mahoLabel: 'Terms and Conditions',
     mahoSection: 'Sales',
     mahoOperations: ['read' => 'View'],
     mahoCustomerScoped: true,
     shortName: 'CheckoutAgreement',
     description: 'The terms and conditions of the store. The checkout sends the IDs of the accepted ones as agreementIds, and so does a registration',
-    provider: CheckoutAgreementProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/checkout-agreements',
@@ -47,7 +45,9 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             paginationEnabled: false,
         ),
     ],
+    security: 'true',
     graphQlOperations: [],
+    provider: CheckoutAgreementProvider::class,
 )]
 #[Map(target: Agreement::class)]
 class CheckoutAgreement extends \Maho\ApiPlatform\Resource

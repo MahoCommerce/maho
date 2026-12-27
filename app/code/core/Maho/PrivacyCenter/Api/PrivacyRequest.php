@@ -26,15 +26,12 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
 
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('privacy-requests/read')",
     mahoLabel: 'Privacy Requests',
     mahoSection: 'Privacy',
     mahoOperations: ['read' => 'View', 'write' => 'Process'],
     mahoCustomerScoped: true,
     shortName: 'PrivacyRequest',
     description: 'GDPR requests to export or to erase the personal data of a customer or a guest. A guest confirms a request with the link of an email. An erasure waits for its cooling-off period, and for the approval of the staff when the store asks for it',
-    provider: PrivacyRequestProvider::class,
-    processor: PrivacyRequestProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/customers/me/privacy-requests',
@@ -155,7 +152,10 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             ]]]))),
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('privacy-requests/read')",
     graphQlOperations: [],
+    provider: PrivacyRequestProvider::class,
+    processor: PrivacyRequestProcessor::class,
 )]
 #[Map(target: Request::class)]
 class PrivacyRequest extends \Maho\ApiPlatform\Resource

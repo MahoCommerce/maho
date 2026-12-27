@@ -29,7 +29,6 @@ use Maho\ApiPlatform\CrudResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'BlogCategory',
     description: 'Blog category resource',
-    provider: BlogCategoryProvider::class,
     operations: [
         new Get(
             uriTemplate: '/blog-categories/{id}',
@@ -77,6 +76,7 @@ use Maho\ApiPlatform\CrudResource;
             description: 'Get blog categories, optionally filter by URL key',
         ),
     ],
+    provider: BlogCategoryProvider::class,
 )]
 class BlogCategory extends CrudResource
 {

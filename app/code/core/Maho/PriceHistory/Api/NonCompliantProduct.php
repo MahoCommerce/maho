@@ -24,12 +24,10 @@ use Maho\Config\ApiResource;
     mahoLabel: 'Price History Non-Compliant Products',
     mahoSection: 'Catalog',
     mahoOperations: ['read' => 'View'],
-    security: "is_granted('ROLE_ADMIN') or is_granted('price-history-noncompliant-products/read')",
     shortName: 'NonCompliantProduct',
     description: 'Products with a reduction whose regular price is above the lowest price of the period before the '
         . 'reduction (30 days for the EU Omnibus Directive). referencePrice is the price that the storefront crosses '
         . 'out: the lowest price, or null when the store hides the reduction.',
-    provider: NonCompliantProductProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/price-history/noncompliant-products',
@@ -38,7 +36,9 @@ use Maho\Config\ApiResource;
                 . 'customerGroupId (default 0, NOT LOGGED IN), page and itemsPerPage (default 100, max 500).',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('price-history-noncompliant-products/read')",
     graphQlOperations: [],
+    provider: NonCompliantProductProvider::class,
 )]
 class NonCompliantProduct extends \Maho\ApiPlatform\Resource
 {

@@ -26,7 +26,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View'],
     shortName: 'AdminRole',
     description: 'Admin roles and the backend ACL resources that each one allows. Read only',
-    provider: AdminRoleProvider::class,
     operations: [
         new Get(
             uriTemplate: '/admin-roles/{id}',
@@ -55,6 +54,7 @@ use Maho\Config\ApiResource;
             ],
         ),
     ],
+    provider: AdminRoleProvider::class,
 )]
 class AdminRole extends CrudResource
 {

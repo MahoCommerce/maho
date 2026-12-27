@@ -27,8 +27,6 @@ use Maho\ApiPlatform\CrudResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'TaxRate',
     description: 'Tax Rate resource',
-    provider: TaxRateProvider::class,
-    processor: TaxRateProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/tax-rates/{id}',
@@ -75,6 +73,8 @@ use Maho\ApiPlatform\CrudResource;
             ],
         ),
     ],
+    provider: TaxRateProvider::class,
+    processor: TaxRateProcessor::class,
 )]
 class TaxRate extends CrudResource
 {

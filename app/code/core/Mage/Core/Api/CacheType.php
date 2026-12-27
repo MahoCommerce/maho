@@ -26,11 +26,8 @@ use Maho\Config\ApiResource;
     mahoLabel: 'Cache Management',
     mahoSection: 'System',
     mahoOperations: ['read' => 'View', 'write' => 'Enable, disable, refresh and flush'],
-    security: "is_granted('ROLE_ADMIN') or is_granted('cache-types/read')",
     shortName: 'CacheType',
     description: 'Cache type',
-    provider: CacheTypeProvider::class,
-    processor: CacheTypeProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/cache-types',
@@ -74,6 +71,7 @@ use Maho\Config\ApiResource;
             description: 'Flush the whole cache storage: remove the stored data of every cache type at once, like the Flush Cache Storage button. Response: success (true) and flushed (the number of cache types).',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('cache-types/read')",
     graphQlOperations: [
         new Query(
             name: 'item_query',
@@ -86,6 +84,8 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('cache-types/read')",
         ),
     ],
+    provider: CacheTypeProvider::class,
+    processor: CacheTypeProcessor::class,
 )]
 class CacheType extends \Maho\ApiPlatform\Resource
 {

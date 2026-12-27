@@ -28,8 +28,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'DesignChange',
     description: 'Scheduled design change: applies a theme ("package/theme") to one store view for a date range. A change with no dates is permanent. Two changes for the same store view must not overlap. Use the themes resource to find the valid design values.',
-    provider: DesignChangeProvider::class,
-    processor: DesignChangeProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/design-changes/{id}',
@@ -79,6 +77,8 @@ use Maho\Config\ApiResource;
             ],
         ),
     ],
+    provider: DesignChangeProvider::class,
+    processor: DesignChangeProcessor::class,
 )]
 class DesignChange extends CrudResource
 {

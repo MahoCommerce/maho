@@ -28,8 +28,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'ScheduledTask',
     description: 'An instruction that the admin assistant runs on a schedule, in a queue worker, with the permissions of its owner: the administrator who saved it last. A run never changes data by itself: a write waits in the run conversation for a confirmation. Every run puts its result in the admin inbox of its audience.',
-    provider: CrudProvider::class,
-    processor: ScheduledTaskProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/scheduled-tasks/{id}',
@@ -75,6 +73,8 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('scheduled-tasks/read')",
         ),
     ],
+    provider: CrudProvider::class,
+    processor: ScheduledTaskProcessor::class,
 )]
 class ScheduledTask extends CrudResource
 {

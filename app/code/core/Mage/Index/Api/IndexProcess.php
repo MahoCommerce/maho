@@ -27,11 +27,8 @@ use Maho\Config\ApiResource;
     mahoLabel: 'Index Management',
     mahoSection: 'System',
     mahoOperations: ['read' => 'View', 'write' => 'Change mode and reindex'],
-    security: "is_granted('ROLE_ADMIN') or is_granted('index-processes/read')",
     shortName: 'IndexProcess',
     description: 'Index process',
-    provider: IndexProcessProvider::class,
-    processor: IndexProcessProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/index-processes',
@@ -75,6 +72,7 @@ use Maho\Config\ApiResource;
                 . 'Response: success, reindexed (the number of processes) and processes (the index processes after the reindex).',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('index-processes/read')",
     graphQlOperations: [
         new Query(
             name: 'item_query',
@@ -87,6 +85,8 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('index-processes/read')",
         ),
     ],
+    provider: IndexProcessProvider::class,
+    processor: IndexProcessProcessor::class,
 )]
 class IndexProcess extends CrudResource
 {

@@ -25,10 +25,8 @@ use Maho\Config\ApiResource;
     mahoLabel: 'Price History',
     mahoSection: 'Catalog',
     mahoOperations: ['read' => 'View'],
-    security: "is_granted('ROLE_ADMIN') or is_granted('price-history/read')",
     shortName: 'PriceHistoryEntry',
     description: 'The recorded prices of a product, as the price index gave them to shoppers, newest first',
-    provider: PriceHistoryEntryProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/products/{productId}/price-history',
@@ -40,7 +38,9 @@ use Maho\Config\ApiResource;
                 . 'page and itemsPerPage (default 100, max 500).',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('price-history/read')",
     graphQlOperations: [],
+    provider: PriceHistoryEntryProvider::class,
 )]
 class PriceHistoryEntry extends \Maho\ApiPlatform\Resource
 {
