@@ -244,6 +244,13 @@ it('orders each bundle choice once, at the last price, when its price changes be
         ->and((float) $order->getBaseSubtotal())->toBe(44.0);
 });
 
+it('gives a weight to each bundle choice that the cart selects by itself', function (): void {
+    $quote = Mage::getService('checkout/cart')->addItem(orderDataQuote(), orderDataBundle()->getSku(), 1);
+
+    $children = $quote->getAllVisibleItems()[0]->getChildren();
+    expect(array_map(static fn(Mage_Sales_Model_Quote_Item_Abstract $child): float => (float) $child->getWeight(), $children))->toBe([1.0, 1.0]);
+});
+
 it('creates the purchased links of a downloadable line', function (): void {
     // A guest cannot buy a downloadable product by default
     Mage::app()->getStore(1)->setConfig(Mage_Downloadable_Model_Observer::XML_PATH_DISABLE_GUEST_CHECKOUT, '0');
