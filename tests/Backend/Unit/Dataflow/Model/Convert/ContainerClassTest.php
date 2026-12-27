@@ -68,7 +68,7 @@ describe('Dataflow profile XML types', function (): void {
 
         $profile->run();
 
-        $messages = array_map(fn($e) => $e->getMessage(), $profile->getExceptions());
+        $messages = array_map(fn(Mage_Dataflow_Model_Convert_Exception $e): string => $e->getMessage(), $profile->getExceptions());
         expect($messages)->toContain('Unable to run action method: doesNotExist');
         foreach ($messages as $message) {
             expect($message)->not->toStartWith('Starting ');

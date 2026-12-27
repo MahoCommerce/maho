@@ -38,7 +38,7 @@ describe('Store emulation restores the translator', function (): void {
         $adminLocale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, 1) === 'de_DE' ? 'fr_FR' : 'de_DE';
         $translator = $startAdmin($adminLocale);
 
-        expect(Mage::app()->emulate(1, fn() => $translator->getLocale()))->not->toBe($adminLocale);
+        expect(Mage::app()->emulate(1, fn(): string => $translator->getLocale()))->not->toBe($adminLocale);
 
         expect($translator->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_AREA))->toBe(Mage_Core_Model_App_Area::AREA_ADMINHTML)
             ->and($translator->getLocale())->toBe($adminLocale)

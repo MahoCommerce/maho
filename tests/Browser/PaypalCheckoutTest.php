@@ -141,8 +141,8 @@ function assertOrderAmountsReconcile(Mage_Sales_Model_Order $order, float $rate)
     foreach ($pairs as [$base, $display]) {
         expect(abs($base * $rate - $display))->toBeLessThanOrEqual(0.01);
     }
-    $sumDisplay = array_sum(array_map(fn($p) => $p[1], $pairs));
-    $sumBase = array_sum(array_map(fn($p) => $p[0], $pairs));
+    $sumDisplay = array_sum(array_map(fn(array $p) => $p[1], $pairs));
+    $sumBase = array_sum(array_map(fn(array $p) => $p[0], $pairs));
     expect(abs($sumDisplay - (float) $order->getGrandTotal()))->toBeLessThanOrEqual(0.01);
     expect(abs($sumBase - (float) $order->getBaseGrandTotal()))->toBeLessThanOrEqual(0.01);
 }

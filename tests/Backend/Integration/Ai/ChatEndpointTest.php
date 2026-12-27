@@ -1268,7 +1268,7 @@ it('opens an admin page in the browser through the local page tool', function ()
 
 it('ignores the storefront store cookie: reads the default store view and builds admin urls without a store code', function (): void {
     $admin = aiChatAdmin('ai_chat_store_cookie', ['all']);
-    $other = array_find(Mage::app()->getStores(), fn($candidate) => (int) $candidate->getId() !== (int) Mage::app()->getDefaultStoreView()->getId());
+    $other = array_find(Mage::app()->getStores(), fn($candidate): bool => (int) $candidate->getId() !== (int) Mage::app()->getDefaultStoreView()->getId());
     $createdStore = $other === null;
     if ($createdStore) {
         $group = Mage::app()->getDefaultStoreView()->getGroup();

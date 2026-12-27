@@ -49,7 +49,7 @@ it('restores the error level when the callback throws', function (): void {
     $level = error_reporting(E_ALL);
 
     try {
-        expect(fn() => withoutDeprecations(function (): void {
+        expect(fn() => withoutDeprecations(function (): never {
             throw new RuntimeException('callback failed');
         }))->toThrow(RuntimeException::class);
 

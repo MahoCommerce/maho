@@ -224,7 +224,7 @@ function createAndImportRoundTripCsv(array $csvData): void
 {
     $csvString = '';
     foreach ($csvData as $row) {
-        $csvString .= implode(',', array_map(function ($field) {
+        $csvString .= implode(',', array_map(function ($field): string {
             return '"' . str_replace('"', '""', (string) $field) . '"';
         }, $row)) . "\n";
     }
@@ -298,7 +298,7 @@ function importFromCsvStringRoundTrip(string $csvContent): void
                 $descriptionPos !== false ? $cols[$descriptionPos] : '',
             ];
 
-            $simplifiedLines[] = implode(',', array_map(function ($field) {
+            $simplifiedLines[] = implode(',', array_map(function ($field): string {
                 return '"' . str_replace('"', '""', $field) . '"';
             }, $simplifiedRow));
         }

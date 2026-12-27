@@ -45,7 +45,7 @@ function blogPostIsPublished(Maho_Blog_Model_Post $post): bool
 describe('blog post publish cutoff', function (): void {
     // UTC+14: its date runs ahead of UTC's for most of the day, which is what broke
     it('treats a post published today in the store timezone as live', function (): void {
-        $published = withBlogStoreTimezone('Pacific/Kiritimati', function () {
+        $published = withBlogStoreTimezone('Pacific/Kiritimati', function (): bool {
             $post = Mage::getModel('blog/post')->setData('publish_date', blogStoreToday());
             return blogPostIsPublished($post);
         });
@@ -54,7 +54,7 @@ describe('blog post publish cutoff', function (): void {
     });
 
     it('keeps a future-dated post out of reach', function (): void {
-        $published = withBlogStoreTimezone('Pacific/Kiritimati', function () {
+        $published = withBlogStoreTimezone('Pacific/Kiritimati', function (): bool {
             $tomorrow = Mage::app()->getLocale()->utcToStore()
                 ->modify('+1 day')
                 ->format(Mage_Core_Model_Locale::DATE_FORMAT);

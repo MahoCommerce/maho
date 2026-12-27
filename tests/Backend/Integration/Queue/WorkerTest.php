@@ -84,7 +84,7 @@ it('deletes the row when the handler succeeds', function (): void {
 it('re-queues a failed message in place with a backoff delay', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
-    runQueueWorker(function (): void {
+    runQueueWorker(function (): never {
         throw new RuntimeException('boom');
     }, 3, 60_000);
 
@@ -155,7 +155,7 @@ it('marks the row failed once retries are exhausted', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $attempts = 0;
-    runQueueWorker(function () use (&$attempts): void {
+    runQueueWorker(function () use (&$attempts): never {
         $attempts++;
         throw new RuntimeException('always fails');
     }, 2, 0);
@@ -174,7 +174,7 @@ it('fails immediately on an unrecoverable exception', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $attempts = 0;
-    runQueueWorker(function () use (&$attempts): void {
+    runQueueWorker(function () use (&$attempts): never {
         $attempts++;
         throw new UnrecoverableMessageHandlingException('bad address');
     }, 3, 0);

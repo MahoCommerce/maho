@@ -74,7 +74,7 @@ it('retries the token request once when it does not reach PayPal', function (): 
 
 it('throws when the retried token request does not reach PayPal either', function (): void {
     $requests = 0;
-    $http = new MockHttpClient(function () use (&$requests) {
+    $http = new MockHttpClient(function () use (&$requests): MockResponse {
         $requests++;
         return new MockResponse('', ['error' => 'Could not resolve host: api-m.sandbox.paypal.com']);
     });

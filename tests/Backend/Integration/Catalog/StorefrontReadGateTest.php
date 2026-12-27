@@ -10,6 +10,7 @@ declare(strict_types=1);
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use Mage\Catalog\Api\LayeredFilterProvider;
+use Mage\Catalog\Api\ProductLink;
 use Mage\Catalog\Api\ProductLinkProvider;
 use Mage\Catalog\Api\ProductProvider;
 use Mage\Core\Api\UrlResolverProvider;
@@ -172,7 +173,7 @@ describe('the related products of a product', function (): void {
             $provider = new ProductLinkProvider($backend ? AdminApiParity::adminSecurity() : null);
             $request = Request::create("/api/rest/v2/products/{$product->getId()}/links/related");
             $result = $provider->provide(new GetCollection(), ['productId' => (int) $product->getId()], ['request' => $request]);
-            return array_map(fn($link): int => $link->linkedProductId, $result);
+            return array_map(fn(ProductLink $link): int => $link->linkedProductId, $result);
         };
         $embedded = new ProductProvider(null)->loadProductDto((int) $product->getId())->relatedProducts;
 

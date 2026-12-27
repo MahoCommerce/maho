@@ -69,7 +69,7 @@ function reviewViaForm(int $productId, string $title, array $ratings = [], ?stri
         'nickname' => 'Parity',
         'ratings' => $ratings,
         'maho_captcha' => $captchaToken,
-    ], fn($value): bool => $value !== null)));
+    ], fn(int|string|array|null $value): bool => $value !== null)));
     $request->setRouteName('review')->setControllerName('product')->setActionName('post')->setDispatched(true);
     new Mage_Review_ProductController($request, new Mage_Core_Controller_Response_Http())->postAction();
 
@@ -97,7 +97,7 @@ function reviewViaApi(int $customerId, int $productId, string $title, ?int $rati
     $processor = new ReviewProcessor(reviewParityCustomerSecurity($customerId));
     if ($graphQl) {
         $input = ['productId' => $productId, 'title' => $title, 'detail' => 'Parity detail', 'nickname' => 'Parity'];
-        $input += array_filter(['rating' => $rating, 'captchaToken' => $captchaToken], fn($value): bool => $value !== null);
+        $input += array_filter(['rating' => $rating, 'captchaToken' => $captchaToken], fn(int|string|null $value): bool => $value !== null);
         return AdminApiParity::api($request, fn(): Review => $processor
             ->process(new Review(), new Mutation(name: 'submit'), [], ['request' => $request, 'args' => ['input' => $input]]));
     }
