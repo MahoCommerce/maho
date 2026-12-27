@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_Shipping_Model_Rate_Abstract
- *
  * @package    Mage_Shipping
  */
 abstract class Mage_Shipping_Model_Rate_Abstract extends Mage_Core_Model_Abstract

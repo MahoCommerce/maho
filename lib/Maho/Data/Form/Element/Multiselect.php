@@ -19,7 +19,6 @@ use Maho\Data\Form\Element\AbstractElement;
 class Multiselect extends AbstractElement
 {
     /**
-     * Multiselect constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

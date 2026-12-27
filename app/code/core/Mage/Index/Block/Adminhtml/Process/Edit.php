@@ -13,9 +13,6 @@ declare(strict_types=1);
 
 class Mage_Index_Block_Adminhtml_Process_Edit extends Mage_Adminhtml_Block_Widget_Form_Container
 {
-    /**
-     * Mage_Index_Block_Adminhtml_Process_Edit constructor.
-     */
     public function __construct()
     {
         $this->_objectId = 'process_id';

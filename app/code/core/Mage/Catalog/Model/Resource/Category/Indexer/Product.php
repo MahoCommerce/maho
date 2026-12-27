@@ -17,29 +17,14 @@ declare(strict_types=1);
  */
 class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Model_Resource_Abstract
 {
-    /**
-     * Category table
-     */
     protected ?string $_categoryTable = null;
 
-    /**
-     * Category product table
-     */
     protected ?string $_categoryProductTable = null;
 
-    /**
-     * Product website table
-     */
     protected ?string $_productWebsiteTable = null;
 
-    /**
-     * Store table
-     */
     protected ?string $_storeTable = null;
 
-    /**
-     * Group table
-     */
     protected ?string $_groupTable = null;
 
     /**

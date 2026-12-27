@@ -99,9 +99,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     #[\Override]
     protected string $_eventObject = 'store';
 
-    /**
-     * Price filter
-     */
     protected Mage_Directory_Model_Currency_Filter|\Maho\Filter\Sprintf|null $_priceFilter = null;
 
     /**
@@ -144,15 +141,11 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     protected array $_dirCache = [];
 
     /**
-     * URL cache
-     *
      * @var array<string, string>
      */
     protected array $_urlCache = [];
 
     /**
-     * Base URL cache
-     *
      * @var array<string, string>
      */
     protected array $_baseUrlCache = [];

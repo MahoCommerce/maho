@@ -19,7 +19,6 @@ use Maho\Data\Form\Element\AbstractElement;
 class Time extends AbstractElement
 {
     /**
-     * Time constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

@@ -20,8 +20,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     protected array $_links = [];
 
     /**
-     * Cache key info
-     *
      * @var array<int|string, scalar|null>|null
      */
     protected ?array $_cacheKeyInfo = null;

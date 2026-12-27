@@ -74,9 +74,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      */
     protected static array $_defaultAttributes    = [];
 
-    /**
-     * Entity table
-     */
     protected ?string $_entityTable = null;
 
     /**

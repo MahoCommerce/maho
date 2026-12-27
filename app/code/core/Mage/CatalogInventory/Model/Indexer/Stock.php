@@ -53,8 +53,6 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
     ];
 
     /**
-     * Related config settings
-     *
      * @var list<string>
      */
     protected array $_relatedConfigSettings = [

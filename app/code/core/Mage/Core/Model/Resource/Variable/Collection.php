@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
-    /**
-     * Store Id
-     */
     protected int $_storeId    = 0;
 
     /**

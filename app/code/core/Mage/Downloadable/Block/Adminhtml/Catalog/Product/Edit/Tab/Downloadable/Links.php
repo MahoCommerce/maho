@@ -22,9 +22,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
      */
     protected ?Mage_Catalog_Model_Resource_Eav_Attribute $_purchasedSeparatelyAttribute = null;
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         parent::__construct();

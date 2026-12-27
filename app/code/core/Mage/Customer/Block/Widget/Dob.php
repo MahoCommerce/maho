@@ -16,8 +16,6 @@ declare(strict_types=1);
 class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
 {
     /**
-     * Date inputs
-     *
      * @var array<string, string>
      */
     protected array $_dateInputs = [];

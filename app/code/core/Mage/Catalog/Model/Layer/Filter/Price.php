@@ -45,9 +45,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
      */
     protected ?Mage_Catalog_Model_Resource_Layer_Filter_Price $_resource = null;
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         parent::__construct();

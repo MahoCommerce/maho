@@ -41,14 +41,9 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      */
     public const string IMPORT_LOCK = 'importexport_import';
 
-    /**
-     * Entity adapter.
-     */
     protected ?Mage_ImportExport_Model_Import_Entity_Abstract $_entityAdapter = null;
 
     /**
-     * Entity invalidated indexes.
-     *
      * @var array<string, array<int, string>>
      */
     protected static array $_entityInvalidatedIndexes = [

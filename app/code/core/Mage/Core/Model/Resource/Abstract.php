@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 abstract class Mage_Core_Model_Resource_Abstract
 {
-    /**
-     * Main constructor
-     */
     public function __construct()
     {
         /**

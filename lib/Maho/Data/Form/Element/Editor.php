@@ -19,7 +19,6 @@ use Maho\Data\Form\Element\AbstractElement;
 class Editor extends Textarea
 {
     /**
-     * Editor constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

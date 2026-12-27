@@ -12,14 +12,9 @@ declare(strict_types=1);
 
 class Mage_Sales_Model_Resource_Report_Shipping_Collection_Order extends Mage_Sales_Model_Resource_Report_Collection_Abstract
 {
-    /**
-     * Period format
-     */
     protected ?Maho\Db\Expr $_periodFormat = null;
 
     /**
-     * Selected columns
-     *
      * @var array<string, string|\Maho\Db\Expr>
      */
     protected array $_selectedColumns = [];

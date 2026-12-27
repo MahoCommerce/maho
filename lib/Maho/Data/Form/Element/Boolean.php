@@ -17,7 +17,6 @@ use Maho\Data\Form\Element\AbstractElement;
 class Boolean extends Select
 {
     /**
-     * Boolean constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

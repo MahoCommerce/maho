@@ -20,9 +20,6 @@ class Mage_Api2_Model_Resource_Validator_Eav extends Mage_Api2_Model_Resource_Va
      */
     public const string CONFIG_NODE_KEY = 'eav';
 
-    /**
-     * Form path
-     */
     protected ?string $_formPath = null;
 
     /**
@@ -30,9 +27,6 @@ class Mage_Api2_Model_Resource_Validator_Eav extends Mage_Api2_Model_Resource_Va
      */
     protected ?Mage_Core_Model_Abstract $_entity = null;
 
-    /**
-     * Form code
-     */
     protected ?string $_formCode = null;
 
     /**

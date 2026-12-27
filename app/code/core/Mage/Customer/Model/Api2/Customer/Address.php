@@ -49,7 +49,6 @@ class Mage_Customer_Model_Api2_Customer_Address extends Mage_Api2_Model_Resource
     }
 
     /**
-     * Get region id by name or code
      * If id is not found then return passed $region
      */
     protected function _getRegionIdByNameOrCode(string $region, string $countryId): int|string

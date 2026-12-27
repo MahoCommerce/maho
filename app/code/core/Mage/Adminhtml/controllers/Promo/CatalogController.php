@@ -18,9 +18,6 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
     #[\Override]
     protected array $_publicActions = ['index'];
 
-    /**
-     * Dirty rules notice message
-     */
     protected ?string $_dirtyRulesNoticeMessage = null;
 
     protected function _initAction(): static

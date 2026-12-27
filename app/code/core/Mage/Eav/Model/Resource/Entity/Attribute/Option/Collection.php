@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
-    /**
-     * Option value table
-     */
     protected ?string $_optionValueTable = null;
 
     #[\Override]

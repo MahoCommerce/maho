@@ -58,8 +58,6 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
     protected bool $_isOnlineFilterUsed = false;
 
     /**
-     * Field map
-     *
      * @var array<string, string>
      */
     protected array $_fieldMap = [

@@ -15,9 +15,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
     public const string XML_FEED_URL_PATH     = 'system/adminnotification/feed_url';
     public const string XML_FREQUENCY_PATH    = 'system/adminnotification/frequency';
 
-    /**
-     * Feed url
-     */
     protected ?string $_feedUrl = null;
 
     public function getFeedUrl(): ?string

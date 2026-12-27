@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Sitemap extends Mage_Adminhtml_Block_Widget_Grid_Container
 {
-    /**
-     * Block constructor
-     */
     public function __construct()
     {
         $this->_controller = 'sitemap';

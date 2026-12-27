@@ -22,8 +22,6 @@ class Image extends AbstractElement
     public const int PREVIEW_WIDTH = 128;
 
     /**
-     * Constructor
-     *
      * @param ElementConfig $data
      */
     public function __construct(array $data)

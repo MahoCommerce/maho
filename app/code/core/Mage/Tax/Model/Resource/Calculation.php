@@ -51,8 +51,6 @@ declare(strict_types=1);
 class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
-     * Rates cache
-     *
      * @var array<string, list<TaxRateRow>>
      */
     protected array $_ratesCache = [];

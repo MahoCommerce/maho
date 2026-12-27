@@ -133,7 +133,6 @@ class Mage_Core_Model_Design_Package
     }
 
     /**
-     * Set package name
      * In case of any problem, the default will be set.
      */
     public function setPackageName(?string $name = ''): static

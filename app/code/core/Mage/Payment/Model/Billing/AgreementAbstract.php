@@ -13,8 +13,6 @@ declare(strict_types=1);
 abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Model_Abstract
 {
     /**
-     * Payment method instance
-     *
      * @var Mage_Payment_Model_Method_Abstract|null
      */
     protected false|Mage_Payment_Model_Method_Abstract|null $_paymentMethodInstance = null;

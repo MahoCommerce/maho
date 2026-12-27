@@ -42,8 +42,6 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     protected bool $_canConfigure = true;
 
     /**
-     * Attributes used in associated products
-     *
      * @var string|string[]
      */
     protected string|array $_attributesUsedInAssociatedProducts = '*';

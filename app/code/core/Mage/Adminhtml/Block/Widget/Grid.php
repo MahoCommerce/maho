@@ -78,9 +78,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      */
     protected ?string $_emptyTextCss = 'a-center';
 
-    /**
-     * Pager visibility
-     */
     protected bool $_pagerVisibility = true;
 
     /**
@@ -88,9 +85,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      */
     protected bool $_headersVisibility = true;
 
-    /**
-     * Filter visibility
-     */
     protected bool $_filterVisibility = true;
 
     /**
@@ -100,14 +94,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     protected bool $_saveParametersInSession = false;
 
-    /**
-     * Count totals
-     */
     protected bool $_countTotals = false;
 
-    /**
-     * Count subtotals
-     */
     protected bool $_countSubTotals = false;
 
     /**
@@ -140,9 +128,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      */
     protected ?string $_massactionIdFilter = null;
 
-    /**
-     * Massaction block name
-     */
     protected string $_massactionBlockName = 'adminhtml/widget_grid_massaction';
 
     /**

@@ -38,9 +38,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Shipping extends Mage_Sales_Model_Quote_A
      */
     protected ?\Maho\DataObject $_storeTaxRequest = null;
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         $this->setCode('shipping');

@@ -34,8 +34,6 @@ class Mage_Core_Model_Layout_Validator
     ];
 
     /**
-     * Protected expressions
-     *
      * @var array<string, string>
      */
     protected array $_protectedExpressions = [

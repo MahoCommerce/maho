@@ -30,9 +30,6 @@ class Mage_Sales_Model_Resource_Order extends Mage_Sales_Model_Resource_Order_Ab
     #[\Override]
     protected bool $_useIncrementId               = true;
 
-    /**
-     * Entity code for increment id
-     */
     protected string $_entityCodeForIncrementId     = 'order';
 
     #[\Override]

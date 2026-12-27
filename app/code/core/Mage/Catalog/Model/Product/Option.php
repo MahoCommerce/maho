@@ -80,9 +80,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      */
     protected array $_options = [];
 
-    /**
-     * Value instance
-     */
     protected ?Mage_Catalog_Model_Product_Option_Value $_valueInstance = null;
 
     /**

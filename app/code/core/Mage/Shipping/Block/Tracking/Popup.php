@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_Shipping_Block_Tracking_Popup
- *
  * @package    Mage_Shipping
  * @phpstan-import-type TrackingDetail from Mage_Shipping_Model_Info
  */

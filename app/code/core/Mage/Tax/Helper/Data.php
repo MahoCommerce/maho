@@ -40,39 +40,18 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     protected ?Mage_Tax_Model_Calculation $_calculator = null;
 
-    /**
-     * Display tax column
-     */
     protected ?bool $_displayTaxColumn = null;
 
-    /**
-     * Tax data
-     */
     protected null $_taxData = null;
 
-    /**
-     * Price includes tax
-     */
     protected ?bool $_priceIncludesTax = null;
 
-    /**
-     * Shipping price includes tax
-     */
     protected ?bool $_shippingPriceIncludesTax = null;
 
-    /**
-     * Apply tax after discount
-     */
     protected ?bool $_applyTaxAfterDiscount = null;
 
-    /**
-     * Price display type
-     */
     protected ?int $_priceDisplayType = null;
 
-    /**
-     * Shipping price display type
-     */
     protected ?int $_shippingPriceDisplayType = null;
 
     /**

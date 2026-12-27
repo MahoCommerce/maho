@@ -20,8 +20,6 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
     /**
-     * Config attribute codes
-     *
      * @var list<?string>|null the codes of the configurable attributes of the product
      */
     protected ?array $_configAttributeCodes = null;

@@ -77,9 +77,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      */
     protected ?Mage_Weee_Helper_Data $_weeeHelper = null;
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         $this->setCode('tax');

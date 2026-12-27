@@ -795,8 +795,6 @@ XML;
     }
 
     /**
-     * UnEscapes CSV data
-     *
      * @param array<mixed>|null $data
      * @return array<mixed>|null
      */

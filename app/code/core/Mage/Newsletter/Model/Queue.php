@@ -26,14 +26,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      */
     protected ?Mage_Newsletter_Model_Template $_template = null;
 
-    /**
-     * Subscribers collection
-     */
     protected ?Mage_Newsletter_Model_Resource_Subscriber_Collection $_subscribersCollection = null;
 
-    /**
-     * Save stores flag.
-     */
     protected bool $_saveStoresFlag = false;
 
     /**

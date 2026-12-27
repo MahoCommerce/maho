@@ -19,7 +19,6 @@ use Maho\Data\Form\Element\AbstractElement;
 class Button extends AbstractElement
 {
     /**
-     * Button constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

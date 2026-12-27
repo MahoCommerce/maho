@@ -36,7 +36,6 @@ class FrontendLayoutDebug extends BaseMahoCommand
     private array $loadedXmlFiles = [];
 
     /**
-     * Removed blocks
      * @var array<string>
      */
     private array $removedBlocks = [];

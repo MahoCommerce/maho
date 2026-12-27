@@ -47,8 +47,6 @@ class Mage_Core_Model_Domainpolicy
     protected ?Mage_Core_Model_Store $_store = null;
 
     /**
-     * Mage_Core_Model_Domainpolicy constructor.
-     *
      * @param array{store?: Mage_Core_Model_Store} $options
      * @throws Mage_Core_Model_Store_Exception
      */
