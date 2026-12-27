@@ -16,18 +16,9 @@ uses(Tests\MahoBackendTestCase::class);
 describe('The order service validation messages', function (): void {
 
     $createQuote = function (string $postcode): Mage_Sales_Model_Quote {
-        $product = Mage::getResourceModel('catalog/product_collection')
-            ->addAttributeToFilter('type_id', 'simple')
-            ->addAttributeToFilter('status', 1)
-            ->setPageSize(1)
-            ->getFirstItem();
-        if (!$product->getId()) {
-            test()->markTestSkipped('No simple product available for testing');
-        }
-
         $quote = Mage::getModel('sales/quote');
         $quote->setStoreId(1);
-        $quote->addProduct(Mage::getModel('catalog/product')->load($product->getId()), 1);
+        $quote->addProduct(loadSimplePricedProduct(), 1);
 
         $addressData = [
             'country_id' => 'US',
