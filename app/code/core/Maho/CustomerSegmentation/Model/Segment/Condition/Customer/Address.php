@@ -44,10 +44,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
         if (!$this->hasAttributeOption()) {
             $this->loadAttributeOptions();
         }
-
-        $element = parent::getAttributeElement();
         // Don't set ShowAsText - allow dropdown selection for customer address attributes
-        return $element;
+        return parent::getAttributeElement();
     }
 
     #[\Override]
@@ -100,12 +98,11 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
             return $this->getCustomValueOptions($custom);
         }
         $options = [];
-        $options = match ($this->getAttribute()) {
+        return match ($this->getAttribute()) {
             'country_id' => Mage::getResourceModel('directory/country_collection')->toOptionArray(),
             'region' => Mage::getResourceModel('directory/region_collection')->toOptionArray(),
             default => $options,
         };
-        return $options;
     }
 
     #[\Override]

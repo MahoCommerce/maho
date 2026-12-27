@@ -600,8 +600,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         $pseudoProduct->setTaxClassId($this->getShippingTaxClass($store));
 
         $billingAddress = $shippingAddress?->getQuote()?->getBillingAddress();
-
-        $price = $this->getPrice(
+        return $this->getPrice(
             $pseudoProduct,
             $price,
             $includingTax,
@@ -611,7 +610,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
             $store,
             $this->shippingPriceIncludesTax($store),
         );
-        return $price;
     }
 
     public function getPriceTaxSql(string $priceField, string $taxClassField): string

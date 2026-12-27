@@ -407,8 +407,7 @@ class Mage_Core_Model_Design_Package
     {
         $fileName = $this->_renderFilename($file, $params);
         $fileName = (empty($params['_relative']) ? '' : Mage::getBaseDir('design') . DS) . $fileName;
-        $fileName = Maho::findFile($fileName);
-        return $fileName;
+        return Maho::findFile($fileName);
     }
 
     /**

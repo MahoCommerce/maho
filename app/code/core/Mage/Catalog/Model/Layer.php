@@ -57,11 +57,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      */
     public function getStateTags(array $additionalTags = []): array
     {
-        $additionalTags = array_merge($additionalTags, [
+        return array_merge($additionalTags, [
             Mage_Catalog_Model_Category::CACHE_TAG . $this->getCurrentCategory()->getId(),
         ]);
-
-        return $additionalTags;
     }
 
     /**

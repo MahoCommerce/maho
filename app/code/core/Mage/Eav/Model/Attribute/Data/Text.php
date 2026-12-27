@@ -121,8 +121,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
     public function outputValue(string $format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
     {
         $value = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
-        $value = $this->_applyOutputFilter(is_scalar($value) ? (string) $value : $value);
 
-        return $value;
+        return $this->_applyOutputFilter(is_scalar($value) ? (string) $value : $value);
     }
 }

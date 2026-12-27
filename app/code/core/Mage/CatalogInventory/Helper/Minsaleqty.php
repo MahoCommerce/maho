@@ -164,7 +164,6 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
         if ($this->_isEncodedArrayFieldValue($value)) {
             $value = $this->_decodeArrayFieldValue($value);
         }
-        $value = $this->_serializeValue($value);
-        return $value;
+        return $this->_serializeValue($value);
     }
 }

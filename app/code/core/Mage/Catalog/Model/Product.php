@@ -1671,8 +1671,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     public function getWeight(): ?float
     {
-        $value = $this->getTypeInstance(true)->getWeight($this);
-        return $value;
+        return $this->getTypeInstance(true)->getWeight($this);
     }
 
     public function getOptionInstance(): \Mage_Catalog_Model_Product_Option

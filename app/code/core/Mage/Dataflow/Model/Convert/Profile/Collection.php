@@ -50,8 +50,7 @@ class Mage_Dataflow_Model_Convert_Profile_Collection
 
     public function addContainer(string|int|null $name, Mage_Dataflow_Model_Convert_Container_Interface $container): Mage_Dataflow_Model_Convert_Container_Interface
     {
-        $container = $this->getContainers()->addItem($name, $container);
-        return $container;
+        return $this->getContainers()->addItem($name, $container);
     }
 
     /**

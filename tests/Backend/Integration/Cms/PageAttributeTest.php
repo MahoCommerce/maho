@@ -27,14 +27,13 @@ function pageAttributeTestAttribute(array $data): Mage_Cms_Model_Attribute
 
 function pageAttributeTestPage(array $data): Mage_Cms_Model_Page
 {
-    $page = Mage::getModel('cms/page')->setData($data + [
+    return Mage::getModel('cms/page')->setData($data + [
         'identifier' => 'pest-page-attribute-' . uniqid(),
         'title' => 'Pest Page Attribute',
         'content' => '<p>Pest</p>',
         'stores' => [0],
         'is_active' => 1,
     ]);
-    return $page;
 }
 
 beforeEach(function (): void {

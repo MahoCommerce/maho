@@ -728,7 +728,8 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     public function getBackendTypeByInput(string $type): ?string
     {
         $field = null;
-        $field = match ($type) {
+
+        return match ($type) {
             'text', 'gallery', 'media_image', 'file' => 'varchar',
             'image', 'textarea', 'multiselect', 'multiline' => 'text',
             'date' => 'datetime',
@@ -736,8 +737,6 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
             'price' => 'decimal',
             default => $field,
         };
-
-        return $field;
     }
 
     /**

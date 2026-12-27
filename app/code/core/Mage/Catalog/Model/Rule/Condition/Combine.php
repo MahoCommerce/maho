@@ -48,11 +48,10 @@ class Mage_Catalog_Model_Rule_Condition_Combine extends Mage_Rule_Model_Conditio
             $attributes[] = ['value' => $prefix . '_product|' . $code, 'label' => $label];
         }
         $conditions = parent::getNewChildSelectOptions();
-        $conditions = array_merge_recursive($conditions, [
+        return array_merge_recursive($conditions, [
             ['value' => $prefix . '_combine', 'label' => Mage::helper($helper)->__('Conditions Combination')],
             ['label' => Mage::helper($helper)->__('Product Attribute'), 'value' => $attributes],
         ]);
-        return $conditions;
     }
 
     #[\Override]

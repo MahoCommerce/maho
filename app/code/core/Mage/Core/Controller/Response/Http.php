@@ -656,8 +656,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
     {
         $filtered = str_replace(['-', '_'], ' ', $name);
         $filtered = ucwords(strtolower($filtered));
-        $filtered = str_replace(' ', '-', $filtered);
-        return $filtered;
+        return str_replace(' ', '-', $filtered);
     }
 
     public function setCookie(

@@ -114,8 +114,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
         $update->load('checkout_onepage_additional');
         $layout->generateXml();
         $layout->generateBlocks();
-        $output = $layout->getOutput();
-        return $output;
+        return $layout->getOutput();
     }
 
     /**

@@ -45,7 +45,8 @@ class Maho_CatalogLinkRule_Model_Rule_Target_Combine extends Mage_Rule_Model_Con
         }
 
         $conditions = parent::getNewChildSelectOptions();
-        $conditions = array_merge_recursive($conditions, [
+
+        return array_merge_recursive($conditions, [
             [
                 'value' => 'cataloglinkrule/rule_target_combine',
                 'label' => Mage::helper('cataloglinkrule')->__('Conditions Combination'),
@@ -55,8 +56,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_Combine extends Mage_Rule_Model_Con
                 'value' => $attributes,
             ],
         ]);
-
-        return $conditions;
     }
 
     #[\Override]

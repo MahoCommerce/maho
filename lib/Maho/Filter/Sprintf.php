@@ -31,7 +31,6 @@ class Sprintf
         if (!is_null($this->_decimals)) {
             $value = number_format((float) $value, $this->_decimals, $this->_decPoint, $this->_thousandsSep);
         }
-        $value = sprintf($this->_format, $value);
-        return $value;
+        return sprintf($this->_format, $value);
     }
 }

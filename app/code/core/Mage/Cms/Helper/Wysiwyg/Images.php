@@ -172,12 +172,11 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
         $fileurl = $this->getCurrentUrl() . $filename;
         $mediaPath = $this->getCurrentPath() . '/' . $filename;
         $directive = sprintf('{{media url="%s"}}', $mediaPath);
-        $html = sprintf(
+        return sprintf(
             '<img src="%s" alt="%s">',
             $this->isUsingStaticUrlsAllowed() ? $fileurl : $directive,
             $this->escapeHtml(is_string($alt) ? $alt : ''),
         );
-        return $html;
     }
 
     /**

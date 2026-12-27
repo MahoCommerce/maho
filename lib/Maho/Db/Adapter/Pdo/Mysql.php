@@ -1182,8 +1182,7 @@ class Mysql extends AbstractPdoAdapter
             && array_key_exists($type = strtoupper($type), $this->_numericDataTypes)
             && $this->_numericDataTypes[$type] == self::FLOAT_TYPE) {
             $value = $this->_convertFloat($value);
-            $quoteValue = sprintf('%F', $value);
-            return $quoteValue;
+            return sprintf('%F', $value);
         }
         if (is_float($value)) {
             return (string) $this->_quote($value);
@@ -1207,8 +1206,7 @@ class Mysql extends AbstractPdoAdapter
     protected function _quote(string|float $value): float|string
     {
         if (is_float($value)) {
-            $value = $this->_convertFloat($value);
-            return $value;
+            return $this->_convertFloat($value);
         }
         // Fix for null-byte injection
         $value = addcslashes($value, "\000\032");
@@ -1520,15 +1518,13 @@ class Mysql extends AbstractPdoAdapter
 
         $comment = uc_words($columnData['COLUMN_NAME'], ' ');
 
-        $result = [
+        return [
             'name'      => $columnData['COLUMN_NAME'],
             'type'      => $type,
             'length'    => $columnData['LENGTH'],
             'options'   => $options,
             'comment'   => $comment,
         ];
-
-        return $result;
     }
 
     /**
@@ -1784,9 +1780,8 @@ class Mysql extends AbstractPdoAdapter
         }
         // execute the statement and return the number of affected rows
         $stmt   = $this->query($insertSql, array_values($bind));
-        $result = $stmt->rowCount();
 
-        return $result;
+        return $stmt->rowCount();
     }
 
     /**
@@ -1843,9 +1838,8 @@ class Mysql extends AbstractPdoAdapter
 
         // execute the statement and return the number of affected rows
         $stmt   = $this->query($insertQuery, $bind);
-        $result = $stmt->rowCount();
 
-        return $result;
+        return $stmt->rowCount();
     }
 
     /**
@@ -1880,8 +1874,7 @@ class Mysql extends AbstractPdoAdapter
         // Use positional parameters (array values)
         $bind = array_values($bind);
         $stmt = $this->query($sql, $bind);
-        $result = $stmt->rowCount();
-        return $result;
+        return $stmt->rowCount();
     }
 
     /**
@@ -3640,9 +3633,7 @@ class Mysql extends AbstractPdoAdapter
         $columns   = implode(',', $columns);
         $values    = implode(', ', $values);
 
-        $insertSql = sprintf('INSERT INTO %s (%s) VALUES %s', $tableName, $columns, $values);
-
-        return $insertSql;
+        return sprintf('INSERT INTO %s (%s) VALUES %s', $tableName, $columns, $values);
     }
 
     /**

@@ -1435,9 +1435,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
             '',
             html_entity_decode($name),
         );
-        $name = str_replace('*', '', $name);
 
-        return $name;
+        return str_replace('*', '', $name);
     }
 
     /**

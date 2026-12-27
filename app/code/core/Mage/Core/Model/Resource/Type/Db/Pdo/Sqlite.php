@@ -28,12 +28,10 @@ class Mage_Core_Model_Resource_Type_Db_Pdo_Sqlite extends Mage_Core_Model_Resour
             $configArr['path'] = $configArr['dbname'];
         }
 
-        $conn = $this->_getDbAdapterInstance($configArr);
-
         // SQLite doesn't need init statements like SET NAMES
         // The adapter handles initialization via PRAGMA statements
 
-        return $conn;
+        return $this->_getDbAdapterInstance($configArr);
     }
 
     /**

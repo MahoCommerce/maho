@@ -350,13 +350,12 @@ class CartMutationHandler
     {
         // Use CartMapper for consistent DTO building (fires api_cart_dto_build + api_cart_item_dto_build)
         $dto = $this->cartMapper->mapQuoteToCart($quote);
-        $data = $dto->toArray();
 
         // maskedId is the real, CSPRNG-generated masked_quote_id (set by CartMapper).
         // Never derive it from the quote id, that would be reversible and guessable.
 
         // appliedGiftcards and per-item data are already populated by
         // CartMapper::mapQuoteToCart(), so REST and GraphQL share one source.
-        return $data;
+        return $dto->toArray();
     }
 }

@@ -52,7 +52,7 @@ class Maho_CustomerSegmentation_Model_Resource_SequenceProgress extends Mage_Cor
 
         $adapter = $this->_getWriteAdapter();
 
-        $affected = $adapter->update(
+        return $adapter->update(
             $this->getMainTable(),
             ['status' => Maho_CustomerSegmentation_Model_SequenceProgress::STATUS_SKIPPED],
             [
@@ -62,8 +62,6 @@ class Maho_CustomerSegmentation_Model_Resource_SequenceProgress extends Mage_Cor
                 'status = ?' => Maho_CustomerSegmentation_Model_SequenceProgress::STATUS_SCHEDULED,
             ],
         );
-
-        return $affected;
     }
 
     /**

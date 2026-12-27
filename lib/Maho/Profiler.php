@@ -187,8 +187,7 @@ class Profiler
                 return $sum;
 
             case 'count':
-                $count = self::$_timers[$timerName]['count'];
-                return $count;
+                return self::$_timers[$timerName]['count'];
 
             case 'realmem':
                 self::$_timers[$timerName]['realmem'] ??= -1;

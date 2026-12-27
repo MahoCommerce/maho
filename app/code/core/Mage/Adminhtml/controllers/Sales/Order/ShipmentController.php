@@ -577,7 +577,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
         $base64 = base64_encode($imageData);
         $dataUri = 'data:image/png;base64,' . $base64;
 
-        $html = '<!DOCTYPE html>
+        return '<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -596,8 +596,6 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     <img src="' . $dataUri . '" class="shipping-label" alt="Shipping Label">
 </body>
 </html>';
-
-        return $html;
     }
 
     /**

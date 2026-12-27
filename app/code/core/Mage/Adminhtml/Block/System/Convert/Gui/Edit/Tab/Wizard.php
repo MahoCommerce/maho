@@ -121,8 +121,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     public function getProductTypeFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_type')->getOptionArray();
-        $options = ['' => $this->__('Any Type')] + $options;
-        return $options;
+        return ['' => $this->__('Any Type')] + $options;
     }
 
     /**
@@ -150,8 +149,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     public function getProductVisibilityFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_visibility')->getOptionArray();
-        $options = ['' => $this->__('Any Visibility')] + $options;
-        return $options;
+        return ['' => $this->__('Any Visibility')] + $options;
     }
 
     /**
@@ -160,8 +158,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     public function getProductStatusFilterOptions(): array
     {
         $options = Mage::getSingleton('catalog/product_status')->getOptionArray();
-        $options = ['' => $this->__('Any Status')] + $options;
-        return $options;
+        return ['' => $this->__('Any Status')] + $options;
     }
 
     /**
@@ -187,9 +184,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
             ->addFieldToFilter('customer_group_id', ['gt' => 0])
             ->load()
             ->toOptionHash();
-
-        $options = ['' => $this->__('Any Group')] + $options;
-        return $options;
+        return ['' => $this->__('Any Group')] + $options;
     }
 
     /**

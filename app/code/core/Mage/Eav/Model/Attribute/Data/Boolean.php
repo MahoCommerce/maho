@@ -15,11 +15,10 @@ class Mage_Eav_Model_Attribute_Data_Boolean extends Mage_Eav_Model_Attribute_Dat
     #[\Override]
     protected function _getOptionText(string|int|null $value): string
     {
-        $text = match ((string) $value) {
+        return match ((string) $value) {
             '0' => Mage::helper('eav')->__('No'),
             '1' => Mage::helper('eav')->__('Yes'),
             default => '',
         };
-        return $text;
     }
 }

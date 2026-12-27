@@ -252,7 +252,7 @@ class Maho_ShippingBridge_Model_Carrier extends Mage_Shipping_Model_Carrier_Abst
         // The rate request carries no name, so it comes from the address that the rates are for
         $shippingAddress = $allItems ? reset($allItems)->getQuote()?->getShippingAddress() : null;
 
-        $payload = [
+        return [
             'cart' => [
                 'items' => $items,
                 'totals' => [
@@ -275,8 +275,6 @@ class Maho_ShippingBridge_Model_Carrier extends Mage_Shipping_Model_Carrier_Abst
             'store_id' => (int) $request->getStoreId(),
             'customer' => $this->_buildCustomerData($request),
         ];
-
-        return $payload;
     }
 
     /**

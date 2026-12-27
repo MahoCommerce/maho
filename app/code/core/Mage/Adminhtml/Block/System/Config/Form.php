@@ -546,8 +546,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     protected function _afterToHtml(string $html): string
     {
         $html .= $this->_getDependence()->toHtml();
-        $html = parent::_afterToHtml($html);
-        return $html;
+        return parent::_afterToHtml($html);
     }
 
     protected function _sortForm(Maho\Simplexml\Element $a, Maho\Simplexml\Element $b): int

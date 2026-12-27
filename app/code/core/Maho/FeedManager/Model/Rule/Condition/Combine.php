@@ -57,7 +57,8 @@ class Maho_FeedManager_Model_Rule_Condition_Combine extends Mage_Rule_Model_Cond
         }
 
         $conditions = parent::getNewChildSelectOptions();
-        $conditions = array_merge_recursive($conditions, [
+
+        return array_merge_recursive($conditions, [
             [
                 'value' => 'feedmanager/rule_condition_combine',
                 'label' => Mage::helper('feedmanager')->__('Conditions Combination'),
@@ -71,8 +72,6 @@ class Maho_FeedManager_Model_Rule_Condition_Combine extends Mage_Rule_Model_Cond
                 'value' => $productAttrs,
             ],
         ]);
-
-        return $conditions;
     }
 
     /**

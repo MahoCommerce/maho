@@ -84,11 +84,10 @@ class Mage_Api2_Block_Adminhtml_Roles_Grid extends Mage_Adminhtml_Block_Widget_G
      */
     public function decorateUserType(string $renderedValue, Mage_Api2_Model_Acl_Global_Role $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
     {
-        $userType = match ($row->getEntityId()) {
+        return match ($row->getEntityId()) {
             Mage_Api2_Model_Acl_Global_Role::ROLE_GUEST_ID => Mage::helper('api2')->__('Guest'),
             Mage_Api2_Model_Acl_Global_Role::ROLE_CUSTOMER_ID => Mage::helper('api2')->__('Customer'),
             default => Mage::helper('api2')->__('Admin'),
         };
-        return $userType;
     }
 }

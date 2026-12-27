@@ -27,7 +27,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Combine extends Mage
         }
 
         $conditions = parent::getNewChildSelectOptions();
-        $conditions = array_merge_recursive($conditions, [
+        return array_merge_recursive($conditions, [
             [
                 'value' => 'payment/restriction_rule_condition_product_combine',
                 'label' => Mage::helper('payment')->__('Conditions Combination'),
@@ -37,7 +37,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Combine extends Mage
                 'value' => $attributes,
             ],
         ]);
-        return $conditions;
     }
 
     #[\Override]

@@ -25,8 +25,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Mo
     protected function _getValueForSave(Maho\DataObject $object): string|false|null
     {
         $attributeName  = $this->getAttribute()->getName();
-        $startDate      = $object->getData($attributeName);
-        return $startDate;
+        return $object->getData($attributeName);
     }
 
     /**

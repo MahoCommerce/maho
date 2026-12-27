@@ -78,9 +78,8 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
         }
 
         $value = array_map(trim(...), $value);
-        $value = array_filter($value, is_numeric(...));
 
-        return $value;
+        return array_filter($value, is_numeric(...));
     }
 
     /**
@@ -258,7 +257,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
     {
         $html = '';
 
-        $html = match ($this->getAttribute()) {
+        return match ($this->getAttribute()) {
             'sku', 'category_ids' => '<a href="javascript:void(0)" class="rule-chooser-trigger" title="'
                 . Mage::helper('core')->quoteEscape(Mage::helper('rule')->__('Open Chooser'))
                 . '">'
@@ -266,8 +265,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
                 . '</a>',
             default => $html,
         };
-
-        return $html;
     }
 
     #[\Override]

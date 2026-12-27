@@ -35,7 +35,6 @@ class Info extends AbstractElement
     {
         $id = $this->getHtmlId();
         $label = $this->getLabel();
-        $html = '<tr class="' . $id . '"><td class="label" colspan="99"><label>' . $label . '</label></td></tr>';
-        return $html;
+        return '<tr class="' . $id . '"><td class="label" colspan="99"><label>' . $label . '</label></td></tr>';
     }
 }

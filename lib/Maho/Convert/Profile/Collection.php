@@ -48,8 +48,7 @@ class Collection
 
     public function addContainer(string|int|null $name, ContainerInterface $container): ContainerInterface
     {
-        $container = $this->getContainers()->addItem($name, $container);
-        return $container;
+        return $this->getContainers()->addItem($name, $container);
     }
 
     /**

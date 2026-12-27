@@ -60,7 +60,6 @@ class Mage_Sales_Model_Order_Pdf_Creditmemo extends Mage_Sales_Model_Order_Pdf_A
         }
 
         $html = $this->_renderDocumentsHtml($creditmemos);
-        $pdf = $this->generatePdf($html);
-        return $pdf;
+        return $this->generatePdf($html);
     }
 }

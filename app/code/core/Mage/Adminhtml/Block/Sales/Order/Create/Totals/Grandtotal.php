@@ -23,7 +23,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals_Grandtotal extends Mage_Adm
     public function getTotalExclTax(): float
     {
         $excl = $this->getTotal()->getAddress()->getGrandTotal() - $this->getTotal()->getAddress()->getTaxAmount();
-        $excl = max($excl, 0);
-        return $excl;
+        return max($excl, 0);
     }
 }

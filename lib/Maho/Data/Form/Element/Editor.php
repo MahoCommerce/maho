@@ -63,8 +63,7 @@ class Editor extends Textarea
         // Display only buttons to additional features
         if ($this->getConfig('widget_window_url') || $this->getConfig('plugins') || $this->getConfig('add_images') || $this->getConfig('validate_html_url')) {
             $html = $this->_getButtonsHtml() . parent::getElementHtml();
-            $html = $this->_wrapIntoContainer($html);
-            return $html;
+            return $this->_wrapIntoContainer($html);
         }
         return parent::getElementHtml();
     }

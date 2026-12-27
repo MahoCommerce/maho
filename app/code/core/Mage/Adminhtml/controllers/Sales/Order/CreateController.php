@@ -579,14 +579,13 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
         if (in_array($action, self::QUOTE_ACTIONS, true)) {
             $action = $this->_getSession()->getReordered() ? 'reorder' : ($this->_isOrderEditInProgress() ? 'edit' : 'index');
         }
-        $aclResource = match ($action) {
+        return match ($action) {
             'index', 'start' => 'sales/order/actions/create',
             'reorder' => 'sales/order/actions/reorder',
             'edit' => 'sales/order/actions/edit',
             'cancel' => 'sales/order/actions/cancel',
             default => 'sales/order/actions',
         };
-        return $aclResource;
     }
 
     /**

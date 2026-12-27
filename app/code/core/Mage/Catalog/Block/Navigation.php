@@ -268,9 +268,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
         }
 
         $html[] = '</li>';
-
-        $html = implode("\n", $html);
-        return $html;
+        return implode("\n", $html);
     }
 
     public function getCurrentCategory(): Mage_Catalog_Model_Category|false

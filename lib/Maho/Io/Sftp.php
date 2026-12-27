@@ -107,8 +107,8 @@ class Sftp extends \Maho\Io
                     $no_errors = $no_errors && $this->rm($filename);
                 }
             }
-            $no_errors = $no_errors && ($this->_connection->chdir($cwd) && $this->_connection->rmdir($dir)); // @phpstan-ignore class.notFound, class.notFound
-            return $no_errors;
+            // @phpstan-ignore class.notFound, class.notFound
+            return $no_errors && ($this->_connection->chdir($cwd) && $this->_connection->rmdir($dir));
         }
         return $this->_connection->rmdir($dir); // @phpstan-ignore class.notFound
     }
@@ -205,8 +205,8 @@ class Sftp extends \Maho\Io
      */
     public function rawls(): array|false
     {
-        $list = $this->_connection->rawlist(); // @phpstan-ignore class.notFound
-        return $list;
+        // @phpstan-ignore class.notFound
+        return $this->_connection->rawlist();
     }
 
     /**

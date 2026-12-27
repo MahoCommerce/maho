@@ -557,8 +557,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     public function truncate(float $price, int $precision = 4): float
     {
         $exp = 10 ** $precision;
-        $price = floor($price * $exp) / $exp;
-        return $price;
+        return floor($price * $exp) / $exp;
     }
 
     /**

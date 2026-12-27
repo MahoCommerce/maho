@@ -134,7 +134,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Combine extends Mage_Rul
             ];
         }
 
-        $conditions = array_merge_recursive($conditions, [
+        return array_merge_recursive($conditions, [
             [
                 'label' => Mage::helper('customersegmentation')->__('Conditions Combination'),
                 'value' => 'customersegmentation/segment_condition_combine',
@@ -180,8 +180,6 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Combine extends Mage_Rul
                 'value' => $wishlistConditions,
             ],
         ]);
-
-        return $conditions;
     }
 
     /**

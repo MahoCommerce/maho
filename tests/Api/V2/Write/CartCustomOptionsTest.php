@@ -158,8 +158,7 @@ function generateMinimalPng(): string
     imagefilledrectangle($img, 0, 0, 0, 0, $white);
     ob_start();
     imagepng($img);
-    $data = ob_get_clean();
-    return $data;
+    return ob_get_clean();
 }
 
 /**
@@ -172,8 +171,7 @@ function generatePngWithSize(int $width, int $height): string
     imagefilledrectangle($img, 0, 0, $width - 1, $height - 1, $white);
     ob_start();
     imagepng($img);
-    $data = ob_get_clean();
-    return $data;
+    return ob_get_clean();
 }
 
 /**

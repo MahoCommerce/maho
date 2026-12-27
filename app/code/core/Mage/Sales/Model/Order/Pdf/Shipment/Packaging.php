@@ -62,8 +62,7 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
         }
 
         $html = $this->_renderDocumentsHtml($shipments);
-        $pdf = $this->generatePdf($html);
-        return $pdf;
+        return $this->generatePdf($html);
     }
 
     #[\Deprecated(message: 'No longer used with HTML/CSS approach')]

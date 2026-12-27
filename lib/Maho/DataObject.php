@@ -475,8 +475,7 @@ class DataObject implements ArrayAccess, JsonSerializable
     protected function __toJson(array $arrAttributes = []): string|false
     {
         $arrData = $this->toArray($arrAttributes);
-        $json = json_encode($arrData);
-        return $json;
+        return json_encode($arrData);
     }
 
     /**
@@ -561,23 +560,20 @@ class DataObject implements ArrayAccess, JsonSerializable
             case 'get':
                 //Maho\Profiler::start('GETTER: '.get_class($this).'::'.$method);
                 $key = $this->_underscore(substr($method, 3));
-                $data = $this->getData($key, $args[0] ?? null);
                 //Maho\Profiler::stop('GETTER: '.get_class($this).'::'.$method);
-                return $data;
+                return $this->getData($key, $args[0] ?? null);
 
             case 'set':
                 //Maho\Profiler::start('SETTER: '.get_class($this).'::'.$method);
                 $key = $this->_underscore(substr($method, 3));
-                $result = $this->setData($key, $args[0] ?? null);
                 //Maho\Profiler::stop('SETTER: '.get_class($this).'::'.$method);
-                return $result;
+                return $this->setData($key, $args[0] ?? null);
 
             case 'uns':
                 //Maho\Profiler::start('UNS: '.get_class($this).'::'.$method);
                 $key = $this->_underscore(substr($method, 3));
-                $result = $this->unsetData($key);
                 //Maho\Profiler::stop('UNS: '.get_class($this).'::'.$method);
-                return $result;
+                return $this->unsetData($key);
 
             case 'has':
                 //Maho\Profiler::start('HAS: '.get_class($this).'::'.$method);

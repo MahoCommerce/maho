@@ -62,9 +62,8 @@ class Mage_Catalog_Model_Rule_Condition_Product extends Mage_Rule_Model_Conditio
         $value = $productValues[$storeId] ?? $defaultValue;
 
         $value = $this->_prepareDatetimeValue($value, $object);
-        $value = $this->_prepareMultiselectValue($value, $object);
 
-        return $value;
+        return $this->_prepareMultiselectValue($value, $object);
     }
 
     protected function _prepareDatetimeValue(mixed $value, \Maho\DataObject $object): mixed

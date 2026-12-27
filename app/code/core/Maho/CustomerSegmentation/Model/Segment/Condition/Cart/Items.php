@@ -64,9 +64,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Items extends Maho_
         if (!$this->hasAttributeOption()) {
             $this->loadAttributeOptions();
         }
-
-        $element = parent::getAttributeElement();
-        return $element;
+        return parent::getAttributeElement();
     }
 
     #[\Override]

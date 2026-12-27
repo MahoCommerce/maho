@@ -57,10 +57,9 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
     #[\Override]
     public function asXml(string $containerKey = 'conditions', string $itemKey = 'condition'): string
     {
-        $xml = '<attribute>' . $this->getAttribute() . '</attribute>'
+        return '<attribute>' . $this->getAttribute() . '</attribute>'
             . '<operator>' . $this->getOperator() . '</operator>'
             . parent::asXml($containerKey, $itemKey);
-        return $xml;
     }
 
     #[\Override]

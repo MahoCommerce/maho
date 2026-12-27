@@ -1155,8 +1155,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         //ksort($key);  // ignore order
         $key = array_values($key); // ignore array keys
         $key = implode('|', $key);
-        $key = sha1($key);
-        return $key;
+        return sha1($key);
     }
 
     /**
@@ -1281,8 +1280,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     protected function _getTagsCacheKey(?string $cacheKey = null): string
     {
         $cacheKey = empty($cacheKey) ? $this->getCacheKey() : $cacheKey;
-        $cacheKey = md5($cacheKey . '_tags');
-        return $cacheKey;
+        return md5($cacheKey . '_tags');
     }
 
     /**

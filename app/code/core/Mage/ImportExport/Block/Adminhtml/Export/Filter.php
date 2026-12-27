@@ -232,14 +232,13 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
         if (is_array($values) && isset($values[$row->getAttributeCode()])) {
             $value = $values[$row->getAttributeCode()];
         }
-        $cell = match (Mage_ImportExport_Model_Export::getAttributeFilterType($row)) {
+        return match (Mage_ImportExport_Model_Export::getAttributeFilterType($row)) {
             Mage_ImportExport_Model_Export::FILTER_TYPE_SELECT => $this->_getSelectHtmlWithValue($row, $value),
             Mage_ImportExport_Model_Export::FILTER_TYPE_INPUT => $this->_getInputHtmlWithValue($row, $value),
             Mage_ImportExport_Model_Export::FILTER_TYPE_DATE => $this->_getDateFromToHtmlWithValue($row, $value),
             Mage_ImportExport_Model_Export::FILTER_TYPE_NUMBER => $this->_getNumberFromToHtmlWithValue($row, $value),
             default => Mage::helper('importexport')->__('Unknown attribute filter type'),
         };
-        return $cell;
     }
 
     public function getFilterElementId(?string $attributeCode): string

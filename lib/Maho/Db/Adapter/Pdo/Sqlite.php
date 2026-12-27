@@ -1655,9 +1655,7 @@ class Sqlite extends AbstractPdoAdapter
             $query = sprintf('%s (%s)', $query, implode(', ', $columns));
         }
 
-        $query = sprintf('%s %s', $query, $select->assemble());
-
-        return $query;
+        return sprintf('%s %s', $query, $select->assemble());
     }
 
     /**

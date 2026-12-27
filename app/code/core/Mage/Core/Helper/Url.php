@@ -75,9 +75,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
     {
         $string = (string) preg_replace('#[^0-9a-z]+#i', '-', $string);
         $string = strtolower($string);
-        $string = trim($string, '-');
 
-        return $string;
+        return trim($string, '-');
     }
 
     /**

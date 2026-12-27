@@ -57,11 +57,10 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
     #[\Override]
     protected function _getProductCollection(): object
     {
-        $collection = match ($this->getDisplayType()) {
+        return match ($this->getDisplayType()) {
             self::DISPLAY_TYPE_NEW_PRODUCTS => parent::_getProductCollection(),
             default => $this->_getRecentlyAddedProductsCollection(),
         };
-        return $collection;
     }
 
     /**
@@ -72,14 +71,11 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
         $collection = Mage::getResourceModel('catalog/product_collection');
         $collection->setVisibility(Mage_Catalog_Model_Product_Visibility::getVisibleInCatalogIds());
-
-        $collection = $this->_addProductAttributesAndPrices($collection)
+        return $this->_addProductAttributesAndPrices($collection)
             ->addStoreFilter()
             ->addAttributeToSort('created_at', 'desc')
             ->setPageSize($this->getProductsCount())
-            ->setCurPage(1)
-        ;
-        return $collection;
+            ->setCurPage(1);
     }
 
     /**

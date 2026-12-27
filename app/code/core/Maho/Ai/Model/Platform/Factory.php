@@ -66,14 +66,12 @@ class Maho_Ai_Model_Platform_Factory
             // capability check needed for built-in providers.
             return $this->createSymfonyShim($platformCode, $storeId);
         }
-
-        $provider = $this->createFromRegistry(
+        return $this->createFromRegistry(
             $platformCode,
             $storeId,
             'embed',
             Maho_Ai_Model_Platform_EmbedProviderInterface::class,
         );
-        return $provider;
     }
 
     /**
@@ -92,14 +90,12 @@ class Maho_Ai_Model_Platform_Factory
             // to invoke a model that the underlying bridge doesn't support.
             return $this->createSymfonyShim($platformCode, $storeId);
         }
-
-        $provider = $this->createFromRegistry(
+        return $this->createFromRegistry(
             $platformCode,
             $storeId,
             'image',
             Maho_Ai_Model_Platform_ImageProviderInterface::class,
         );
-        return $provider;
     }
 
     /**
@@ -115,14 +111,12 @@ class Maho_Ai_Model_Platform_Factory
         if (!$platformCode) {
             throw new Mage_Core_Exception('No video provider configured.');
         }
-
-        $provider = $this->createFromRegistry(
+        return $this->createFromRegistry(
             $platformCode,
             $storeId,
             'video',
             Maho_Ai_Model_Platform_VideoProviderInterface::class,
         );
-        return $provider;
     }
 
     private function isBuiltIn(string $platformCode): bool

@@ -118,12 +118,10 @@ class Mage_Core_Model_Domainpolicy
      */
     protected function _getDomainPolicyByCode(int $policyCode): ?string
     {
-        $policy = match ($policyCode) {
+        return match ($policyCode) {
             self::FRAME_POLICY_ALLOW => null,
             default => 'SAMEORIGIN',
         };
-
-        return $policy;
     }
 
     public function isHstsEnabled(): bool
@@ -143,9 +141,7 @@ class Mage_Core_Model_Domainpolicy
             $maxAge = 31536000; // Default: 1 year
         }
 
-        $header = "max-age={$maxAge}";
-
-        return $header;
+        return "max-age={$maxAge}";
     }
 
     public function isContentTypeOptionsEnabled(): bool

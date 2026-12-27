@@ -29,9 +29,8 @@ class Mage_Adminhtml_Block_Widget_Accordion_Item extends Mage_Adminhtml_Block_Wi
     {
         $title  = $this->getData('title');
         $url    = $this->getContentUrl() ?: '#';
-        $title  = '<a href="' . $url . '" class="' . $this->getTarget() . '">' . $title . '</a>';
 
-        return $title;
+        return '<a href="' . $url . '" class="' . $this->getTarget() . '">' . $title . '</a>';
     }
 
     public function getContent(): ?string

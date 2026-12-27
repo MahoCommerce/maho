@@ -134,9 +134,7 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
     public function decorateUserType(string $value, Mage_Oauth_Model_Token $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): mixed
     {
         $options = $column->getOptions();
-
-        $value = ($row->getCustomerId()) ? $options[1] : $options[0];
-        return $value;
+        return ($row->getCustomerId()) ? $options[1] : $options[0];
     }
 
     /**
@@ -144,8 +142,7 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
      */
     public function decorateUserId(string $value, Mage_Oauth_Model_Token $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): ?int
     {
-        $value = $row->getCustomerId() ?: $row->getAdminId();
-        return $value;
+        return $row->getCustomerId() ?: $row->getAdminId();
     }
 
     /**

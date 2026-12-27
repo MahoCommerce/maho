@@ -278,8 +278,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         if (is_array($renderers) && isset($renderers[$type])) {
             return $renderers[$type];
         }
-
-        $rendererClass = match ($type) {
+        return match ($type) {
             'date' => 'adminhtml/widget_grid_column_renderer_date',
             'datetime' => 'adminhtml/widget_grid_column_renderer_datetime',
             'number' => 'adminhtml/widget_grid_column_renderer_number',
@@ -300,7 +299,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
             'theme' => 'adminhtml/widget_grid_column_renderer_theme',
             default => 'adminhtml/widget_grid_column_renderer_text',
         };
-        return $rendererClass;
     }
 
     /**
@@ -340,8 +338,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         if (is_array($filters) && isset($filters[$type])) {
             return $filters[$type];
         }
-
-        $filterClass = match ($type) {
+        return match ($type) {
             'datetime' => 'adminhtml/widget_grid_column_filter_datetime',
             'date' => 'adminhtml/widget_grid_column_filter_date',
             'range', 'number', 'currency' => 'adminhtml/widget_grid_column_filter_range',
@@ -355,7 +352,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
             'theme' => 'adminhtml/widget_grid_column_filter_theme',
             default => 'adminhtml/widget_grid_column_filter_text',
         };
-        return $filterClass;
     }
 
     public function getFilter(): false|\Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract

@@ -1389,8 +1389,7 @@ XML;
         $useCache = Mage::app()->useCache('icons');
 
         if ($useCache && $cachedIcon = $cache->load($cacheId)) {
-            $cachedIcon = str_replace('<svg ', '<svg role="' . $role . '" ', (string) $cachedIcon);
-            return $cachedIcon;
+            return str_replace('<svg ', '<svg role="' . $role . '" ', (string) $cachedIcon);
         }
 
         $packageName = 'mahocommerce/icons';
@@ -1412,9 +1411,7 @@ XML;
         if ($useCache) {
             $cache->save($iconSvg, $cacheId, ['ICONS']);
         }
-
-        $iconSvg = str_replace('<svg ', '<svg role="' . $role . '" ', $iconSvg);
-        return $iconSvg;
+        return str_replace('<svg ', '<svg role="' . $role . '" ', $iconSvg);
     }
 
     /**

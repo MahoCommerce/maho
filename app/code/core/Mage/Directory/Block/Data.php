@@ -59,7 +59,8 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
                 Mage::app()->saveCache($options, $cacheKey, ['config']);
             }
         }
-        $html = $this->getLayout()->createBlock('core/html_select')
+
+        return $this->getLayout()->createBlock('core/html_select')
             ->setName($name)
             ->setId($id)
             ->setTitle(Mage::helper('directory')->__($title))
@@ -67,8 +68,6 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
             ->setValue($defValue)
             ->setOptions($this->sortCountryOptions($options))
             ->getHtml();
-
-        return $html;
     }
 
     public function getRegionCollection(): ?Mage_Directory_Model_Resource_Region_Collection
@@ -98,7 +97,7 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
                 Mage::app()->saveCache($options, $cacheKey, ['config']);
             }
         }
-        $html = $this->getLayout()->createBlock('core/html_select')
+        return $this->getLayout()->createBlock('core/html_select')
             ->setName('region')
             ->setTitle(Mage::helper('directory')->__('State/Province'))
             ->setId('state')
@@ -106,7 +105,6 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
             ->setValue((int) $this->getRegionId())
             ->setOptions($options)
             ->getHtml();
-        return $html;
     }
 
     public function getCountryId(): ?string

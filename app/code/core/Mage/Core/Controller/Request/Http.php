@@ -445,8 +445,7 @@ class Mage_Core_Controller_Request_Http
     {
         $this->_baseUrl ??= $this->symfonyRequest->getBaseUrl();
         $url = $this->_baseUrl;
-        $url = str_replace('\\', '/', $url);
-        return $url;
+        return str_replace('\\', '/', $url);
     }
 
     public function setBasePath(?string $basePath = null): self

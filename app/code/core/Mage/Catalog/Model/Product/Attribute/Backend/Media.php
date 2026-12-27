@@ -576,10 +576,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      */
     protected function _getUniqueFileName(string $file, string $dirsep): string
     {
-        $destFile = dirname($file) . $dirsep
+        return dirname($file) . $dirsep
             . Mage_Core_Model_File_Uploader::getNewFileNameOnMount($this->_getMount(), $this->_getConfig()->getMediaStoragePath($file));
-
-        return $destFile;
     }
 
     /**
