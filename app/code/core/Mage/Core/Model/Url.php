@@ -393,7 +393,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
                     $routePath .= $key . '/' . $value . '/';
                 }
             }
-            if ($routePath != '' && !str_ends_with($routePath, '/')) {
+            if ($routePath !== '' && !str_ends_with($routePath, '/')) {
                 $routePath .= '/';
             }
             $this->setData('route_path', $routePath);

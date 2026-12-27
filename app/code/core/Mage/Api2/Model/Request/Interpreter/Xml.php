@@ -97,7 +97,7 @@ class Mage_Api2_Model_Request_Interpreter_Xml implements Mage_Api2_Model_Request
                     }
                     $config[$key][] = $value;
                 } else {
-                    if (self::ARRAY_NON_ASSOC_ITEM_NAME != $key) {
+                    if (self::ARRAY_NON_ASSOC_ITEM_NAME !== $key) {
                         $config[$key] = $value;
                     } else {
                         $config[] = $value;

@@ -84,7 +84,7 @@ abstract class AbstractTokenizer
     public function isWhiteSpace(): bool
     {
         $char = $this->char();
-        return trim($char) != $char;
+        return trim($char) !== $char;
     }
 
     /**

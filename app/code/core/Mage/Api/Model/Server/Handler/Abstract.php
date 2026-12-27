@@ -250,7 +250,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
             }
 
             if (method_exists($model, $method)) {
-                if (isset($methodInfo->arguments) && ((string) $methodInfo->arguments) == 'array') {
+                if (isset($methodInfo->arguments) && ((string) $methodInfo->arguments) === 'array') {
                     $result = $model->$method((is_array($args) ? $args : [$args]));
                 } elseif (!is_array($args)) {
                     $result = $model->$method(...$this->_prepareArguments($model, $method, [$args]));
@@ -368,7 +368,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
                 }
 
                 if (method_exists($model, $method)) {
-                    if (isset($methodInfo->arguments) && ((string) $methodInfo->arguments) == 'array') {
+                    if (isset($methodInfo->arguments) && ((string) $methodInfo->arguments) === 'array') {
                         $callResult = $model->$method((is_array($args) ? $args : [$args]));
                     } elseif (!is_array($args)) {
                         $callResult = $model->$method(...$this->_prepareArguments($model, $method, [$args]));
@@ -446,7 +446,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
                 ];
             }
 
-            if (count($methods) == 0) {
+            if (count($methods) === 0) {
                 continue;
             }
 

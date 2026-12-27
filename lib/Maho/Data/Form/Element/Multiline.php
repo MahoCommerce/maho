@@ -52,7 +52,7 @@ class Multiline extends AbstractElement
         $lineCount = $this->getLineCount();
 
         for ($i = 0; $i < $lineCount; $i++) {
-            if ($i == 0 && $this->getRequired()) {
+            if ($i === 0 && $this->getRequired()) {
                 $this->setClass('input-text required-entry');
             } else {
                 $this->setClass('input-text');
@@ -60,7 +60,7 @@ class Multiline extends AbstractElement
             $html .= '<div class="multi-input"><input id="' . $this->getHtmlId() . $i . '" name="' . $this->getName()
                 . '[' . $i . ']' . '" value="' . $this->getEscapedValue($i) . '" '
                 . $this->serialize($this->getHtmlAttributes()) . '>' . "\n";
-            if ($i == 0) {
+            if ($i === 0) {
                 $html .= $this->getAfterElementHtml();
             }
             $html .= '</div>';
@@ -76,7 +76,7 @@ class Multiline extends AbstractElement
 
         for ($i = 0; $i < $lineCount; $i++) {
             $html .= ($this->getNoSpan() === true) ? '' : '<span class="field-row">' . "\n";
-            if ($i == 0) {
+            if ($i === 0) {
                 $html .= '<label for="' . $this->getHtmlId() . $i . '">' . $this->getLabel()
                     . ($this->getRequired() ? ' <span class="required">*</span>' : '') . '</label>' . "\n";
                 if ($this->getRequired()) {
@@ -88,7 +88,7 @@ class Multiline extends AbstractElement
             }
             $html .= '<input id="' . $this->getHtmlId() . $i . '" name="' . $this->getName() . '[' . $i . ']'
                 . '" value="' . $this->getEscapedValue($i) . '"' . $this->serialize($this->getHtmlAttributes()) . '>' . "\n";
-            if ($i == 0) {
+            if ($i === 0) {
                 $html .= $this->getAfterElementHtml();
             }
             $html .= ($this->getNoSpan() === true) ? '' : '</span>' . "\n";

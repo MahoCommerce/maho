@@ -2128,7 +2128,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             $options['unsigned'] = true;
         }
         if ($columnData['NULLABLE'] === false
-            && !($type == \Maho\Db\Ddl\Table::TYPE_TEXT && isset($columnData['DEFAULT']) && strlen((string) $columnData['DEFAULT']) != 0)
+            && !($type == \Maho\Db\Ddl\Table::TYPE_TEXT && isset($columnData['DEFAULT']) && strlen((string) $columnData['DEFAULT']) !== 0)
         ) {
             $options['nullable'] = false;
         }

@@ -34,7 +34,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
             )
             ->where($this->_getIndexableAttributesCondition());
 
-        if ($multiSelect == true) {
+        if ($multiSelect === true) {
             $select->where('ea.backend_type = ?', 'text')
                 ->where('ea.frontend_input = ?', 'multiselect');
         } else {
@@ -225,7 +225,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
                         (int) $valueId,
                     ];
                     $i++;
-                    if ($i % 10000 == 0) {
+                    if ($i % 10000 === 0) {
                         $this->_saveIndexData($data);
                         $data = [];
                     }

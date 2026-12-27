@@ -104,7 +104,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
         foreach ($attributesInfo as $attribute) {
             $code = (string) $attribute['attribute_code'];
             foreach ($attribute['values'] ?? [] as $value) {
-                if ((float) ($value['pricing_value'] ?? 0) == 0.0) {
+                if ((float) ($value['pricing_value'] ?? 0) === 0.0) {
                     continue;
                 }
                 $price = $this->calcSelectionPrice($value, $basePrice);

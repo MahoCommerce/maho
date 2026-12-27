@@ -197,7 +197,7 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
 
     public function isTopCategory(): bool
     {
-        return $this->getCurrentCategory()->getLevel() == 2;
+        return $this->getCurrentCategory()->getLevel() === 2;
     }
 
     /**

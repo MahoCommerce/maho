@@ -22,7 +22,7 @@ class Csv extends AbstractParser
         $fEnc = (string) $this->getVar('enclose', '"');
         $fEsc = (string) $this->getVar('escape', '\\');
 
-        if ($fDel == '\\t') {
+        if ($fDel === '\\t') {
             $fDel = "\t";
         }
 
@@ -36,7 +36,7 @@ class Csv extends AbstractParser
         $data = [];
         $fields = [];
         for ($i = 0; $line = fgetcsv($fp, 4096, $fDel, $fEnc, $fEsc); $i++) {
-            if (0 == $i) {
+            if (0 === $i) {
                 if ($this->getVar('fieldnames')) {
                     $fields = $line;
                     continue;
@@ -63,7 +63,7 @@ class Csv extends AbstractParser
         $fEnc = (string) $this->getVar('enclose', '"');
         $fEsc = (string) $this->getVar('escape', '\\');
 
-        if ($fDel == '\\t') {
+        if ($fDel === '\\t') {
             $fDel = "\t";
         }
 
@@ -79,7 +79,7 @@ class Csv extends AbstractParser
         $map = new Column();
         $fields = [];
         for ($i = 0; $line = fgetcsv($fp, 4096, $fDel, $fEnc, $fEsc); $i++) {
-            if (0 == $i) {
+            if (0 === $i) {
                 if ($this->getVar('fieldnames')) {
                     $fields = $line;
                     continue;
@@ -114,7 +114,7 @@ class Csv extends AbstractParser
         $fEsc = (string) $this->getVar('escape', '\\');
         $lDel = "\r\n";
 
-        if ($fDel == '\\t') {
+        if ($fDel === '\\t') {
             $fDel = "\t";
         }
 

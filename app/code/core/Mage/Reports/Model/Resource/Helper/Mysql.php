@@ -51,11 +51,11 @@ class Mage_Reports_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_
             'product_price'   => 't.product_price',
         ];
 
-        if ($type == 'day') {
+        if ($type === 'day') {
             $columns['id'] = 't.id';  // to speed-up insert on duplicate key update
         }
 
-        if ($column == 'qty_ordered') {
+        if ($column === 'qty_ordered') {
             $columns['product_type_id'] = 't.product_type_id';
         }
 
@@ -74,7 +74,7 @@ class Mage_Reports_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_
             ->group(['t.store_id', $periodCol, 't.product_id']);
 
         $orderExpr = 'total_qty DESC';
-        if ($column == 'qty_ordered') {
+        if ($column === 'qty_ordered') {
             $compositeTypes = $adapter->quote(Mage_Catalog_Model_Product_Type::getCompositeTypes());
             $orderExpr = "CASE WHEN t.product_type_id IN ($compositeTypes) THEN 1 ELSE 0 END, total_qty DESC";
         }

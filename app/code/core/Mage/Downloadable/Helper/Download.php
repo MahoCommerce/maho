@@ -72,7 +72,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
         }
 
         if (is_null($this->_handle)) {
-            if ($this->_linkType == self::LINK_TYPE_URL) {
+            if ($this->_linkType === self::LINK_TYPE_URL) {
                 try {
                     $target = new \Maho\Security\OutboundUrl()
                         ->validate($this->_resourceFile, $this->getLinkUrlAllowedPrefixes());
@@ -97,13 +97,13 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 
                 while (!feof($this->_handle)) {
                     $str = (string) fgets($this->_handle, 1024);
-                    if ($str == "\r\n") {
+                    if ($str === "\r\n") {
                         break;
                     }
                     $match = [];
                     if (preg_match('#^([^:]+): (.*)\s+$#', $str, $match)) {
                         $k = strtolower($match[1]);
-                        if ($k == 'set-cookie') {
+                        if ($k === 'set-cookie') {
                             continue;
                         }
                         $this->_urlHeaders[$k] = trim($match[2]);
@@ -116,7 +116,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
                 if (!isset($this->_urlHeaders['code']) || $this->_urlHeaders['code'] != 200) {
                     Mage::throwException(Mage::helper('downloadable')->__('An error occurred while getting the requested content. Please contact the store owner.'));
                 }
-            } elseif ($this->_linkType == self::LINK_TYPE_FILE) {
+            } elseif ($this->_linkType === self::LINK_TYPE_FILE) {
                 try {
                     $this->_handle = $this->getMount()->readStream($this->_resourceFile);
                 } catch (\League\Flysystem\FilesystemException) {
@@ -135,7 +135,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      */
     protected function _prepareResource(): void
     {
-        if ($this->_linkType != self::LINK_TYPE_FILE) {
+        if ($this->_linkType !== self::LINK_TYPE_FILE) {
             $this->_getHandle();
             return;
         }
@@ -156,10 +156,10 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     public function getFilesize(): ?int
     {
         $this->_prepareResource();
-        if ($this->_linkType == self::LINK_TYPE_FILE) {
+        if ($this->_linkType === self::LINK_TYPE_FILE) {
             return $this->getMount()->fileSize($this->_resourceFile);
         }
-        if ($this->_linkType == self::LINK_TYPE_URL) {
+        if ($this->_linkType === self::LINK_TYPE_URL) {
             if (isset($this->_urlHeaders['content-length'])) {
                 return (int) $this->_urlHeaders['content-length'];
             }
@@ -173,7 +173,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     public function getContentType(): string
     {
         $this->_prepareResource();
-        if ($this->_linkType == self::LINK_TYPE_FILE) {
+        if ($this->_linkType === self::LINK_TYPE_FILE) {
             $extension = pathinfo((string) $this->_resourceFile, PATHINFO_EXTENSION);
 
             // A type that global/mime/types declares for this extension is more exact than
@@ -187,7 +187,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
                 return Mage::helper('downloadable/file')->getFileType($this->_resourceFile);
             }
         }
-        if ($this->_linkType == self::LINK_TYPE_URL) {
+        if ($this->_linkType === self::LINK_TYPE_URL) {
             if (isset($this->_urlHeaders['content-type'])) {
                 $contentType = explode('; ', $this->_urlHeaders['content-type']);
                 return $contentType[0];
@@ -202,10 +202,10 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     public function getFilename(): string
     {
         $this->_prepareResource();
-        if ($this->_linkType == self::LINK_TYPE_FILE) {
+        if ($this->_linkType === self::LINK_TYPE_FILE) {
             return pathinfo((string) $this->_resourceFile, PATHINFO_BASENAME);
         }
-        if ($this->_linkType == self::LINK_TYPE_URL) {
+        if ($this->_linkType === self::LINK_TYPE_URL) {
             if (isset($this->_urlHeaders['content-disposition'])) {
                 $contentDisposition = explode('; ', $this->_urlHeaders['content-disposition']);
                 if (!empty($contentDisposition[1]) && str_contains($contentDisposition[1], 'filename=')) {
@@ -229,7 +229,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      */
     public function setResource(?string $resourceFile, string $linkType = self::LINK_TYPE_FILE): static
     {
-        if (self::LINK_TYPE_FILE == $linkType) {
+        if (self::LINK_TYPE_FILE === $linkType) {
             $legacyDir = Mage::getBaseDir('media') . DS . 'downloadable';
             $localPath = \Maho\Io::getPathWithinDir($legacyDir, (string) $resourceFile);
             if ($localPath !== null && str_starts_with((string) $resourceFile, $legacyDir . DS)) {
@@ -258,7 +258,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      */
     public function getTemporaryUrl(Mage_Core_Model_Store|int|string|null $store = null): ?string
     {
-        if ($this->_linkType != self::LINK_TYPE_FILE || !$this->getMount()->supportsTemporaryUrls()) {
+        if ($this->_linkType !== self::LINK_TYPE_FILE || !$this->getMount()->supportsTemporaryUrls()) {
             return null;
         }
 
@@ -300,11 +300,11 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     public function output(): void
     {
         $handle = $this->_getHandle();
-        if ($this->_linkType == self::LINK_TYPE_FILE) {
+        if ($this->_linkType === self::LINK_TYPE_FILE) {
             fpassthru($handle);
             fclose($handle);
             $this->_handle = null;
-        } elseif ($this->_linkType == self::LINK_TYPE_URL) {
+        } elseif ($this->_linkType === self::LINK_TYPE_URL) {
             while (!feof($handle)) {
                 print fgets($handle, 1024);
             }

@@ -122,7 +122,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Attributes extends Mage_Adminhtm
             /** @var Mage_Eav_Model_Entity_Attribute $attribute */
             if ($attribute->getAttributeCode() == 'url_key') {
                 if ((!$this->getCategory()->getId() && $this->getRequest()->getParam('parent', $rootId) == $rootId)
-                    || ($this->getCategory()->getParentId() == $rootId)
+                    || ($this->getCategory()->getParentId() === $rootId)
                 ) {
                     $fieldset->removeField('url_key');
                 } else {
@@ -134,7 +134,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Attributes extends Mage_Adminhtm
             }
         }
 
-        if ($this->getCategory()->getLevel() == 1) {
+        if ($this->getCategory()->getLevel() === 1) {
             $fieldset->removeField('custom_use_parent_settings');
         } else {
             if ($this->getCategory()->getCustomUseParentSettings()) {

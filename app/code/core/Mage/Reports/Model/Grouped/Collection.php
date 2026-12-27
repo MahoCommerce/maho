@@ -71,7 +71,7 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
      */
     protected function _mergeWithEmptyData(): static
     {
-        if (count($this->_items) == 0) {
+        if (count($this->_items) === 0) {
             return $this;
         }
 
@@ -95,7 +95,7 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
      */
     protected function _groupResourceData(): static
     {
-        if (count($this->_items) == 0) {
+        if (count($this->_items) === 0) {
             foreach ($this->_resourceCollection as $item) {
                 if (isset($this->_items[$item->getData($this->_columnGroupBy)])) {
                     $this->_items[$item->getData($this->_columnGroupBy)]->addChild($item->setIsEmpty(false));

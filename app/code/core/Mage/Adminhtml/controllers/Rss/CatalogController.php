@@ -17,9 +17,9 @@ class Mage_Adminhtml_Rss_CatalogController extends Mage_Adminhtml_Controller_Rss
     {
         $path = '';
         $action = strtolower((string) $this->getRequest()->getActionName());
-        if ($action == 'review') {
+        if ($action === 'review') {
             $path = 'catalog/reviews_ratings';
-        } elseif ($action == 'notifystock') {
+        } elseif ($action === 'notifystock') {
             $path = 'catalog/products';
         }
         return Mage::getSingleton('admin/session')->isAllowed($path);

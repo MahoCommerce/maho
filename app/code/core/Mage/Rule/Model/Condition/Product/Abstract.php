@@ -481,7 +481,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      */
     public function correctOperator(false|string|null $operator, string $inputType): string
     {
-        if ($inputType == 'category') {
+        if ($inputType === 'category') {
             if ($operator == '==') {
                 $operator = '{}';
             } elseif ($operator == '!=') {

@@ -154,7 +154,7 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
                 $process = $event->getProcess();
                 $process->changeStatus(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
 
-                if ($event->getEntity() == Mage_Core_Model_Config_Data::ENTITY) {
+                if ($event->getEntity() === Mage_Core_Model_Config_Data::ENTITY) {
                     $configData = $event->getDataObject();
                     if ($configData->getPath() == Mage_CatalogInventory_Helper_Data::XML_PATH_SHOW_OUT_OF_STOCK) {
                         Mage::getSingleton('index/indexer')->getProcessByCode('catalog_product_price')

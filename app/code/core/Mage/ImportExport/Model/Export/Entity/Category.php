@@ -402,7 +402,7 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
         }
 
         // Fallback to admin store (0) if not found and current store is not admin
-        if ($storeId != 0 && isset($this->_categoryAttributeData[$categoryId][$attrCode][0])) {
+        if ($storeId !== 0 && isset($this->_categoryAttributeData[$categoryId][$attrCode][0])) {
             $value = $this->_categoryAttributeData[$categoryId][$attrCode][0];
             return $value !== '' ? (string) $value : null;
         }

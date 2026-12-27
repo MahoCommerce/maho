@@ -53,6 +53,7 @@ return RectorConfig::configure()
         SplitBetweenBindRector::class,
         CodeQuality\BooleanNot\ReplaceMultipleBooleanNotRector::class,
         CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class,
+        CodeQuality\Equal\UseIdenticalOverEqualWithSameTypeRector::class,
         CodeQuality\FuncCall\ChangeArrayPushToArrayAssignRector::class,
         CodeQuality\FuncCall\CompactToVariablesRector::class,
         CodeQuality\Identical\SimplifyArraySearchRector::class,

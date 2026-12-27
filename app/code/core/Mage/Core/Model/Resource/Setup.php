@@ -272,7 +272,7 @@ class Mage_Core_Model_Resource_Setup
         $configVer = (string) $this->_moduleConfig->version;
         if ($dataVer !== false) {
             $status = version_compare($configVer, $dataVer);
-            if ($status == self::VERSION_COMPARE_GREATER) {
+            if ($status === self::VERSION_COMPARE_GREATER) {
                 $this->_upgradeData($dataVer, $configVer);
             }
         } elseif ($configVer) {
@@ -706,7 +706,7 @@ class Mage_Core_Model_Resource_Setup
                     $versionInfo = explode('-', $version);
 
                     // In array must be 2 elements: 0 => version from, 1 => version to
-                    if (count($versionInfo) != 2) {
+                    if (count($versionInfo) !== 2) {
                         continue;
                     }
                     $infoFrom = $versionInfo[0];

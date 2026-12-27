@@ -91,7 +91,7 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
     public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, int|string|null $value): int|string|null
     {
         foreach ($source->getAllOptions() as $option) {
-            if (strcasecmp((string) $option['label'], (string) $value) == 0) {
+            if (strcasecmp((string) $option['label'], (string) $value) === 0) {
                 return $option['value'];
             }
         }

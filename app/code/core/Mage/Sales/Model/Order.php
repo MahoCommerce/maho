@@ -699,7 +699,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         if (empty($state)) {
             return false;
         }
-        return self::STATE_COMPLETE == $state || self::STATE_CLOSED == $state;
+        return self::STATE_COMPLETE === $state || self::STATE_CLOSED === $state;
     }
 
     /**
@@ -820,7 +820,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         if ($this->canCancel() || $this->isPaymentReview()) {
             $cancelState = self::STATE_CANCELED;
             foreach ($this->getAllItems() as $item) {
-                if ($cancelState != self::STATE_PROCESSING && $item->getQtyToRefund()) {
+                if ($cancelState !== self::STATE_PROCESSING && $item->getQtyToRefund()) {
                     if ($item->getQtyToShip() > $item->getQtyToCancel()) {
                         $cancelState = self::STATE_PROCESSING;
                     } else {

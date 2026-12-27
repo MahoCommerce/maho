@@ -944,7 +944,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
             $isError = false;
 
             if (!$groupAutoAssignDisabled && !$customerGroupAutoAssignDisabled) {
-                $message .= ' ' . ($customerVatClass == self::VAT_CLASS_DOMESTIC
+                $message .= ' ' . ($customerVatClass === self::VAT_CLASS_DOMESTIC
                     ? $willChargeTaxMessage
                     : $willNotChargeTaxMessage);
             }

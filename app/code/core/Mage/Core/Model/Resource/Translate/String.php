@@ -177,7 +177,7 @@ class Mage_Core_Model_Resource_Translate_String extends Mage_Core_Model_Resource
             if (str_contains($original, '::')) {
                 [, $original] = explode('::', $original);
             }
-            if ($original == $translate) {
+            if ($original === $translate) {
                 $write->delete($table, ['key_id=?' => $row['key_id']]);
             } elseif ($row['translate'] != $translate) {
                 $write->update($table, ['translate' => $translate], ['key_id=?' => $row['key_id']]);

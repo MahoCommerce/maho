@@ -366,7 +366,7 @@ abstract class AbstractElement extends AbstractForm
      */
     public function addElementValues(array|int|string|null $values, bool $overwrite = false): static
     {
-        if (empty($values) || (is_string($values) && trim($values) == '')) {
+        if (empty($values) || (is_string($values) && trim($values) === '')) {
             return $this;
         }
         if (!is_array($values)) {

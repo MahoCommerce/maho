@@ -159,7 +159,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     protected function _setActiveTab(string $tabId): static
     {
         foreach ($this->_tabs as $id => $tab) {
-            if ($this->getTabId($tab) == $tabId) {
+            if ($this->getTabId($tab) === $tabId) {
                 $this->_activeTab = $id;
                 $tab->setActive(true);
                 return $this;
@@ -396,7 +396,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     public function setTabData(string $tab, string $key, mixed $value): static
     {
         if (isset($this->_tabs[$tab]) && $this->_tabs[$tab] instanceof \Maho\DataObject) {
-            if ($key == 'url') {
+            if ($key === 'url') {
                 $value = $this->getUrl($value, ['_current' => true, '_use_rewrite' => true]);
             }
             $this->_tabs[$tab]->setData($key, $value);

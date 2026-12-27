@@ -1407,7 +1407,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         $isWeeeTaxAlreadyIncluded = $this->_weeeHelper->isTaxIncluded($this->_store);
 
         $sameRateAsStore = $this->_helper->isCrossBorderTradeEnabled($this->_store)
-                || ($rate == $this->_calculator->getStoreRateForItem($item));
+                || ($rate === $this->_calculator->getStoreRateForItem($item));
         if ($sameRateAsStore && $isWeeeTaxAlreadyIncluded) {
             if (!$discountAmount || $discountAmount <= 0) {
                 //We want to skip the re calculation and return the difference

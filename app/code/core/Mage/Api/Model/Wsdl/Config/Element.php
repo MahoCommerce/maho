@@ -190,7 +190,7 @@ class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
         $sourceName = $source->getName();
         $extendElmAttributes = $this->getAttributes($source);
         foreach ($this->children($elmNamespace) as $k => $child) {
-            if ($child->getName() == $sourceName) {
+            if ($child->getName() === $sourceName) {
                 $elm = true;
                 foreach ($extendElmAttributes as $namespace => $attributes) {
                     foreach ($attributes as $key => $value) {

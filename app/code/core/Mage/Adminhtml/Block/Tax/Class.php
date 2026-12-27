@@ -20,9 +20,9 @@ class Mage_Adminhtml_Block_Tax_Class extends Mage_Adminhtml_Block_Widget_Grid_Co
 
     public function setClassType(string $classType): static
     {
-        if ($classType == Mage_Tax_Model_Class::TAX_CLASS_TYPE_PRODUCT) {
+        if ($classType === Mage_Tax_Model_Class::TAX_CLASS_TYPE_PRODUCT) {
             $this->_headerText      = Mage::helper('tax')->__('Product Tax Classes');
-        } elseif ($classType == Mage_Tax_Model_Class::TAX_CLASS_TYPE_CUSTOMER) {
+        } elseif ($classType === Mage_Tax_Model_Class::TAX_CLASS_TYPE_CUSTOMER) {
             $this->_headerText      = Mage::helper('tax')->__('Customer Tax Classes');
         }
 

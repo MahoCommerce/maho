@@ -85,7 +85,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         $this->getSelect()->reset(Maho\Db\Select::COLUMNS);
 
         $expression = $this->_getSalesAmountExpression();
-        if ($isFilter == 0) {
+        if ($isFilter === 0) {
             $this->getSelect()->columns([
                 'revenue' => new Maho\Db\Expr(
                     sprintf(
@@ -260,7 +260,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
                 $startMonth = isset($startMonthDay[0]) ? (int) $startMonthDay[0] : 1;
                 $startDay = isset($startMonthDay[1]) ? (int) $startMonthDay[1] : 1;
                 $dateStart->setDate((int) $dateStart->format('Y'), $startMonth, $startDay);
-                if ($range == '2y') {
+                if ($range === '2y') {
                     $dateStart->modify('-1 year');
                 }
                 break;
@@ -613,7 +613,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         /**
          * calculate average and total amount
          */
-        $expr = ($storeId == 0)
+        $expr = ($storeId === 0)
             ? "(main_table.base_subtotal -
             {$baseSubtotalRefunded} - {$baseSubtotalCanceled} - ABS(main_table.base_discount_amount) -
             {$baseDiscountCanceled}) * main_table.base_to_global_rate"

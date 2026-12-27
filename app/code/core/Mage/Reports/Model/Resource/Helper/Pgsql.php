@@ -53,11 +53,11 @@ class Mage_Reports_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_
             'product_price'   => 't.product_price',
         ];
 
-        if ($type == 'day') {
+        if ($type === 'day') {
             $columns['id'] = 't.id';
         }
 
-        if ($column == 'qty_ordered') {
+        if ($column === 'qty_ordered') {
             $columns['product_type_id'] = 't.product_type_id';
         }
 
@@ -66,18 +66,18 @@ class Mage_Reports_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_
         // is not in the GROUP BY, so every non-grouped column must be aggregated.
         $periodSubSelect = $adapter->select();
         $cols = [
-            'period'        => $type == 'day' ? 't.period' : new Maho\Db\Expr('MAX(t.period)'),
+            'period'        => $type === 'day' ? 't.period' : new Maho\Db\Expr('MAX(t.period)'),
             'store_id'      => 't.store_id',
             'product_id'    => 't.product_id',
             'product_name'  => new Maho\Db\Expr('MAX(t.product_name)'),
             'product_price' => new Maho\Db\Expr('MAX(t.product_price)'),
         ];
 
-        if ($type == 'day') {
+        if ($type === 'day') {
             $cols['id'] = new Maho\Db\Expr('MAX(t.id)');
         }
 
-        if ($column == 'qty_ordered') {
+        if ($column === 'qty_ordered') {
             $cols['product_type_id'] = new Maho\Db\Expr('MAX(t.product_type_id)');
         }
 
@@ -88,7 +88,7 @@ class Mage_Reports_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_
 
         // Build the final select with window function for ranking
         $orderExpr = 'total_qty DESC';
-        if ($column == 'qty_ordered') {
+        if ($column === 'qty_ordered') {
             $compositeTypes = $adapter->quote(Mage_Catalog_Model_Product_Type::getCompositeTypes());
             $orderExpr = "CASE WHEN t.product_type_id IN ($compositeTypes) THEN 1 ELSE 0 END, total_qty DESC";
         }

@@ -65,7 +65,7 @@ class Mage_Log_Model_Resource_Customer extends Mage_Core_Model_Resource_Db_Abstr
     protected function _getLoadSelect(string $field, int|string $value, Mage_Core_Model_Abstract $object): \Maho\Db\Select
     {
         $select = parent::_getLoadSelect($field, $value, $object);
-        if ($field == 'customer_id') {
+        if ($field === 'customer_id') {
             // load additional data by last login
             $table  = $this->getMainTable();
             $select

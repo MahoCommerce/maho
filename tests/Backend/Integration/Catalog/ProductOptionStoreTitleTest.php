@@ -275,7 +275,7 @@ it('accepts in a store view the converted prices that GET returns when the store
         Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE => (string) $store->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
     ];
     $rate = (float) Mage::helper('directory')->getRate('USD', 'EUR');
-    if ($rate <= 0 || $rate == 1.0) {
+    if ($rate <= 0 || $rate === 1.0) {
         $this->markTestSkipped('USD to EUR rate not available or 1');
     }
     $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [

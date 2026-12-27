@@ -769,7 +769,7 @@ class Mage_Core_Controller_Request_Http
      */
     public function rewritePathInfo(string $pathInfo): self
     {
-        if (($pathInfo != $this->getPathInfo()) && ($this->_rewritedPathInfo === null)) {
+        if (($pathInfo !== $this->getPathInfo()) && ($this->_rewritedPathInfo === null)) {
             $this->_rewritedPathInfo = explode('/', trim($this->getPathInfo(), '/'));
         }
         $this->setPathInfo($pathInfo);

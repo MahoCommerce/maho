@@ -36,7 +36,7 @@ foreach ($attributes as $attribute) {
     $attributeTableNew = (string) $installer->getAttributeTable($entityTypeId, $attributeId);
 
 
-    if ($attributeTableOld != $attributeTableNew) {
+    if ($attributeTableOld !== $attributeTableNew) {
         $connection->disableTableKeys($attributeTableOld)
             ->disableTableKeys($attributeTableNew);
 
