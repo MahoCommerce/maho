@@ -885,7 +885,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
         // A saved child item keeps its qty and its product. The order shows the options of the last add
         if ($item->getId() && $product->getParentProductId()) {
-            return $item->setOptions($product->getCustomOptions());
+            // The cart saves the options of a changed item only, and setOptions() does not mark the item as changed
+            return $item->setOptions($product->getCustomOptions())->setDataChanges(true);
         }
 
         $item->setOptions($product->getCustomOptions())
