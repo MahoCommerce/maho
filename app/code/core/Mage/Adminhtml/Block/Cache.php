@@ -13,9 +13,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Cache extends Mage_Adminhtml_Block_Widget_Grid_Container
 {
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         $this->_controller = 'cache';

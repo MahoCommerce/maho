@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales_Model_Resource_Report_Collection_Abstract
 {
-    /**
-     * Rating limit
-     */
     protected int $_ratingLimit        = 5;
 
     /**

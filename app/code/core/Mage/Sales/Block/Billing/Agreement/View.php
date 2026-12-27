@@ -19,9 +19,6 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
      */
     protected array $_paymentMethods = [];
 
-    /**
-     * Billing Agreement instance
-     */
     protected ?Mage_Sales_Model_Billing_Agreement $_billingAgreementInstance = null;
 
     /**

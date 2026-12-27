@@ -17,9 +17,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      */
     protected bool $_moveToCustomerStorage = true;
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         parent::__construct();

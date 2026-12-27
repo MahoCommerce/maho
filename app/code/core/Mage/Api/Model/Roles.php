@@ -18,9 +18,6 @@ declare(strict_types=1);
  */
 class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
 {
-    /**
-     * Filters
-     */
     protected ?array $_filters = null;
 
     #[\Override]

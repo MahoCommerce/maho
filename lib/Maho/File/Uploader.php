@@ -486,8 +486,6 @@ class Uploader
     }
 
     /**
-     * Set valid MIME-types.
-     *
      * @param array<string> $mimeTypes
      */
     public function setValidMimeTypes(array $mimeTypes = []): static

@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_Shipping_Model_Info
- *
  * @package    Mage_Shipping
  * @phpstan-type TrackingDetail Mage_Shipping_Model_Tracking_Result_Abstract|array{title: ?string, number: ?string}|string
  */

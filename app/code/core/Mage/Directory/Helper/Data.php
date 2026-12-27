@@ -30,14 +30,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Mage_Directory';
 
-    /**
-     * Country collection
-     */
     protected ?Mage_Directory_Model_Resource_Country_Collection $_countryCollection = null;
 
-    /**
-     * Region collection
-     */
     protected ?Mage_Directory_Model_Resource_Region_Collection $_regionCollection = null;
 
     /**

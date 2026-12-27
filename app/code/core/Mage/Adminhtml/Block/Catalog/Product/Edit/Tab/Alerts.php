@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Alerts extends Mage_Adminhtml_Block_Template
 {
-    /**
-     * Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Alerts constructor.
-     */
     public function __construct()
     {
         parent::__construct();

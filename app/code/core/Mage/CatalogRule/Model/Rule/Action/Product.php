@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_CatalogRule_Model_Rule_Action_Product
- *
  * @package    Mage_CatalogRule
  */
 class Mage_CatalogRule_Model_Rule_Action_Product extends Mage_Rule_Model_Action_Abstract

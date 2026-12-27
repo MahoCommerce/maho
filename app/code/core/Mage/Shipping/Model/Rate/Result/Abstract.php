@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_Shipping_Model_Rate_Result_Abstract
- *
  * @package    Mage_Shipping
  */
 

@@ -17,9 +17,6 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
      */
     protected ?\Maho\Data\Tree\Node $_menu = null;
 
-    /**
-     * Current entity key
-     */
     protected ?string $_currentEntityKey = null;
 
     /**

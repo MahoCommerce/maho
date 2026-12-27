@@ -13,9 +13,6 @@ namespace Maho\Filter\Template;
 
 use Maho\DataObject;
 
-/**
- * Class Simple
- */
 class Simple extends DataObject
 {
     /**

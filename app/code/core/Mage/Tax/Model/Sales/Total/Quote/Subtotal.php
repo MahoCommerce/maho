@@ -79,9 +79,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     /** @var array<string, array<int, float>> */
     private array $totalBaseTaxes = [];
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         $this->setCode('tax_subtotal');

@@ -11,17 +11,12 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_Adminhtml_Block_Checkout_Agreement_Grid
- *
  * @package    Mage_Adminhtml
  *
  * @method Mage_Checkout_Model_Resource_Agreement_Collection getCollection()
  */
 class Mage_Adminhtml_Block_Checkout_Agreement_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
-    /**
-     * Mage_Adminhtml_Block_Checkout_Agreement_Grid constructor.
-     */
     public function __construct()
     {
         parent::__construct();

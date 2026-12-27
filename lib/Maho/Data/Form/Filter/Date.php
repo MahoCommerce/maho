@@ -16,9 +16,6 @@ use Maho\Data\Form\Filter\FilterInterface;
 
 class Date implements FilterInterface
 {
-    /**
-     * Date format
-     */
     protected ?string $_dateFormat = null;
 
     /**

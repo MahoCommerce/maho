@@ -22,24 +22,12 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
      */
     protected bool $_addOrderStatisticsIsFilter   = false;
 
-    /**
-     * Customer id table name
-     */
     protected ?string $_customerIdTableName = null;
 
-    /**
-     * Customer id field name
-     */
     protected ?string $_customerIdFieldName = null;
 
-    /**
-     * Order entity table name
-     */
     protected ?string $_orderEntityTableName = null;
 
-    /**
-     * Order entity field name
-     */
     protected ?string $_orderEntityFieldName = null;
 
     /**

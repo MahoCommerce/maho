@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 {
-    /**
-     * Cell Template
-     */
     protected ?Mage_Adminhtml_Block_Template $_cellTemplate = null;
 
     /**

@@ -17,9 +17,6 @@ declare(strict_types=1);
  */
 class Mage_Core_Model_Flag extends Mage_Core_Model_Abstract
 {
-    /**
-     * Flag code
-     */
     protected ?string $_flagCode = null;
 
     /**

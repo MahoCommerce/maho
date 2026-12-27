@@ -17,9 +17,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
      */
     protected ?Mage_Catalog_Model_Resource_Product_Attribute_Collection $_attributesCollection = null;
 
-    /**
-     * Search query
-     */
     protected ?string $_searchQuery = null;
 
     /**

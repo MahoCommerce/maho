@@ -97,9 +97,6 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     protected ?int $_defaultCustomerTaxClass = null;
 
-    /**
-     * Tax helper
-     */
     protected ?Mage_Tax_Helper_Data $_taxHelper = null;
 
     #[\Override]

@@ -18,9 +18,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Attributes_Extend ext
     public const int DYNAMIC = 0;
     public const int FIXED = 1;
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         parent::__construct();

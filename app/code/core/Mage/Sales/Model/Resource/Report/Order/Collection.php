@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model_Resource_Report_Collection_Abstract
 {
-    /**
-     * Period format
-     */
     protected ?Maho\Db\Expr $_periodFormat = null;
 
     /**
@@ -23,8 +20,6 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
     protected string $_aggregationTable = 'sales/order_aggregated_created';
 
     /**
-     * Selected columns
-     *
      * @var array<string, string|\Maho\Db\Expr>
      */
     protected array $_selectedColumns = [];

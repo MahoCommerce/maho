@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Block_Widget_Form
 {
-    /**
-     * Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses constructor.
-     */
     public function __construct()
     {
         parent::__construct();

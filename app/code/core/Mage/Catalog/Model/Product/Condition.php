@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_Catalog_Model_Product_Condition
- *
  * @package    Mage_Catalog
  */
 class Mage_Catalog_Model_Product_Condition extends \Maho\DataObject implements Mage_Catalog_Model_Product_Condition_Interface

@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_SalesRule_Model_Coupon_Codegenerator
- *
  * @package    Mage_SalesRule
  */
 class Mage_SalesRule_Model_Coupon_Codegenerator extends \Maho\DataObject implements Mage_SalesRule_Model_Coupon_CodegeneratorInterface

@@ -96,8 +96,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     protected array $_totals = [];
 
     /**
-     * Total amounts
-     *
      * @var array<string, float|int> the amount of each total, by total code
      */
     protected array $_totalAmounts = [];

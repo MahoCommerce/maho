@@ -13,8 +13,6 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     /**
-     * Report type options
-     *
      * @var array<string, string>
      */
     protected array $_reportTypeOptions = [];

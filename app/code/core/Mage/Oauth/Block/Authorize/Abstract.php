@@ -15,9 +15,6 @@ declare(strict_types=1);
  */
 abstract class Mage_Oauth_Block_Authorize_Abstract extends Mage_Core_Block_Template
 {
-    /**
-     * Helper
-     */
     protected ?Mage_Oauth_Helper_Data $_helper = null;
 
     /**

@@ -27,9 +27,6 @@ class Mage_Api2_Model_Response extends Mage_Core_Controller_Response_Http
     public const string MESSAGE_TYPE_ERROR   = 'error';
     public const string MESSAGE_TYPE_WARNING = 'warning';
 
-    /**
-     * Messages
-     */
     protected array $_messages = [];
 
     /**

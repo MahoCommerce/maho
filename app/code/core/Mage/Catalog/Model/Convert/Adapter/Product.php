@@ -77,9 +77,6 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /** @var list<string> */
     protected array $_toNumber = [];
 
-    /**
-     * Gallery backend model
-     */
     protected ?Mage_Catalog_Model_Product_Attribute_Backend_Media $_galleryBackendModel = null;
 
     /**
@@ -91,8 +88,6 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     }
 
     /**
-     * Affected entity ids
-     *
      * @var list<int>
      */
     protected array $_affectedEntityIds = [];

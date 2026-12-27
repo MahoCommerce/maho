@@ -20,14 +20,8 @@ class Mage_Catalog_Model_Layer_Filter_Category extends Mage_Catalog_Model_Layer_
      */
     protected ?int $_categoryId = null;
 
-    /**
-     * Applied Category
-     */
     protected ?Mage_Catalog_Model_Category $_appliedCategory = null;
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         parent::__construct();

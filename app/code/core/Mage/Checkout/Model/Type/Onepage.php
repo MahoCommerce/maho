@@ -39,7 +39,6 @@ class Mage_Checkout_Model_Type_Onepage
     protected ?Mage_Checkout_Helper_Data $_helper = null;
 
     /**
-     * Class constructor
      * Set customer already exists message
      */
     public function __construct()

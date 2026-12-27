@@ -75,9 +75,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      */
     protected ?int $_websiteId = null;
 
-    /**
-     * Customer group ID
-     */
     protected ?int $_customerGroupId = null;
 
     #[\Override]
@@ -272,7 +269,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     }
 
     /**
-     * Set Salable Filter.
      * This filter apply Salable Product Types Filter to product collection.
      */
     public function setSalableFilter(bool $flag = true): static
@@ -282,7 +278,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     }
 
     /**
-     * Set In Stock Filter.
      * This filter remove items with no salable product.
      */
     public function setInStockFilter(bool $flag = true): static

@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_SalesRule_Model_Rule_Condition_Product_Subselect
- *
  * @package    Mage_SalesRule
  */
 class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRule_Model_Rule_Condition_Product_Combine

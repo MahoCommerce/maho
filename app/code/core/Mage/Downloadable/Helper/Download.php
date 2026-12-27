@@ -56,9 +56,6 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      */
     protected string $_contentType     = 'application/octet-stream';
 
-    /**
-     * File name
-     */
     protected string $_fileName        = 'download';
 
     protected bool $resourceChecked = false;

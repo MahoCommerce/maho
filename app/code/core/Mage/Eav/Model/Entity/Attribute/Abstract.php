@@ -49,8 +49,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     protected ?Mage_Eav_Model_Entity_Attribute_Source_Abstract $_source = null;
 
     /**
-     * Attribute id cache
-     *
      * @var array<string, ?int>
      */
     protected array $_attributeIdCache            = [];

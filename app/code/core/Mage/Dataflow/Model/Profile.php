@@ -34,15 +34,11 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     ];
 
     /**
-     * Product table permanent attributes
-     *
      * @var list<string>
      */
     protected array $_productTablePermanentAttributes = ['sku'];
 
     /**
-     * Customer table permanent attributes
-     *
      * @var list<string>
      */
     protected array $_customerTablePermanentAttributes = ['email', 'website'];

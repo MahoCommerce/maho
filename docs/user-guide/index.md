@@ -1,4 +1,5 @@
 ---
+title: User guide, your first days
 description: A first-day guide for new Maho store owners - log into admin, configure your store, add your first product, and cover the essentials before you go live.
 ---
 

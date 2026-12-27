@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract extends Mage_Catalog_Model_Resource_Product_Collection
 {
-    /**
-     * Customer id
-     */
     protected ?int $_customerId = null;
 
     /**
