@@ -1,4 +1,5 @@
 ---
+title: Email builder for developers
 description: How Maho turns the page builder HTML of a transactional email into an email that email clients show - the builder template type, the renderer, the theme values, the directives and the default template files.
 ---
 

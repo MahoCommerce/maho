@@ -1,4 +1,5 @@
 ---
+title: Introduction to Maho development
 description: Start developing for Maho with this adapted Alana Storm guide series, learning how code is organized into modules under app/code and how you extend the platform.
 ---
 

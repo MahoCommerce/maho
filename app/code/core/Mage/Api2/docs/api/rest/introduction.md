@@ -1,4 +1,5 @@
 ---
+title: Legacy REST API
 description: Overview of Maho's legacy REST API - available resources, OAuth authentication, output formats, request structure, and PHP examples.
 ---
 
