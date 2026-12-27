@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
+/**
+ * @param array<string, mixed> $data
+ */
 function revocation_create_order(array $data = []): Mage_Sales_Model_Order
 {
     $order = Mage::getModel('sales/order');

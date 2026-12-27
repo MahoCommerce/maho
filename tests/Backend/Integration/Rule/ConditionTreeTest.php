@@ -32,6 +32,9 @@ function treeRoot(array $children, string $type = 'salesrule/rule_condition_comb
     return ['type' => $type, 'aggregator' => 'all', 'value' => true, 'conditions' => $children];
 }
 
+/**
+ * @param array<string, mixed> $result
+ */
 function treeErrorFields(array $result): array
 {
     return array_column($result['errors'], 'field');
@@ -60,6 +63,9 @@ function treeCategoryId(): int
     );
 }
 
+/**
+ * @param array<string, mixed> $tree
+ */
 function treeWithoutLabels(array $tree): array
 {
     unset($tree['label']);

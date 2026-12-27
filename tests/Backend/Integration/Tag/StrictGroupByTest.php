@@ -113,6 +113,8 @@ function tagTestInsertFixture(): array
 
 /**
  * Remove tag fixture data (relation + summary + tag).
+ *
+ * @param array<string, mixed> $fixture
  */
 function tagTestCleanFixture(array $fixture): void
 {

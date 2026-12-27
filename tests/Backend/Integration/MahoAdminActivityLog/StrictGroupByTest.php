@@ -120,6 +120,9 @@ function adminActivityLogInsertFixture(): array
     ];
 }
 
+/**
+ * @param array<string, mixed> $fixture
+ */
 function adminActivityLogCleanFixture(array $fixture): void
 {
     $resource = Mage::getSingleton('core/resource');

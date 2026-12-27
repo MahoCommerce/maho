@@ -38,6 +38,9 @@ function apiSecretPaymentData(): array
 function expectNoApiPaymentSecrets(array $result): void
 {
     foreach (['cc_number', 'cc_number_enc', 'cc_cid', 'cc_cid_enc', 'cc_debug_request_body', 'cc_debug_response_body', 'cc_debug_response_serialized', 'password_hash'] as $field) {
+/**
+ * @param array<string, mixed> $result
+ */
         expect($result)->not->toHaveKey($field);
     }
     expect($result['additional_information'])->toBe(['paypal_order_id' => 'ORDER-1'])

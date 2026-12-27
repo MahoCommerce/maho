@@ -52,6 +52,9 @@ function pattrCreate(
     return $response;
 }
 
+/**
+ * @param array<string, mixed> $response
+ */
 function pattrFields(array $response): array
 {
     return array_column($response['json']['details']['errors'] ?? [], 'field');

@@ -523,6 +523,8 @@ class ApiV2Helper
 
     /**
      * Build a JWT token from a claims array using lcobucci/jwt.
+     *
+     * @param array<string, mixed> $claims
      */
     private static function buildToken(array $claims, ?string $secret = null): string
     {

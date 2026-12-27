@@ -272,6 +272,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Multiple calls of resource functionality
+     *
+     * @param array<string, mixed> $options
      */
     public function multiCall(string $sessionId, array $calls = [], array $options = []): ?array
     {

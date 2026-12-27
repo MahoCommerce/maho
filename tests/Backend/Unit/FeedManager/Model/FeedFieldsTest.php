@@ -47,6 +47,9 @@ function fieldsFeed(array $data, string $platform = 'google'): Maho_FeedManager_
     return $feed;
 }
 
+/**
+ * @param string[] $columns
+ */
 function fieldsCsvFeed(array $columns, string $platform = 'google'): Maho_FeedManager_Model_Feed
 {
     return fieldsFeed([

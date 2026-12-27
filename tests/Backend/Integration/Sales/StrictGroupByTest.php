@@ -164,6 +164,8 @@ function salesGroupByCreateApi2OrderFixture(): array
 
 /**
  * Remove the Api2 order fixture (payment and tax rows cascade with the order).
+ *
+ * @param array<string, mixed> $fixture
  */
 function salesGroupByCleanApi2OrderFixture(array $fixture): void
 {

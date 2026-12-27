@@ -117,6 +117,9 @@ function adminListCatalog(): array
     return $catalog;
 }
 
+/**
+ * @param array<string, mixed> $response
+ */
 function adminListIds(array $response): array
 {
     return array_map(intval(...), array_column($response['json']['member'] ?? [], 'id'));

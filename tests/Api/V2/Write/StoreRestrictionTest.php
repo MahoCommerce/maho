@@ -40,7 +40,11 @@ function trackRestrictGiftCard(string $code): void
     $GLOBALS['_restrict_gc_codes'][] = $code;
 }
 
-/** Collection items regardless of the hydra/plain response shape. */
+/**
+ * Collection items regardless of the hydra/plain response shape.
+ *
+ * @param array<string, mixed> $response
+ */
 function restrictMembers(array $response): array
 {
     $json = $response['json'];

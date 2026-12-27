@@ -28,7 +28,10 @@ function inactiveStoreId(): int
     return (int) ($GLOBALS['_inactive_store_id'] ?? 0);
 }
 
-/** @return array{status: int, error: mixed, message: string} */
+/**
+ * @param array<string, mixed> $response
+ * @return array{status: int, error: mixed, message: string}
+ */
 function inactiveStoreAnswer(array $response, string $storeCode): array
 {
     return [

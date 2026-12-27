@@ -138,6 +138,8 @@ function ratingReviewInsertFixture(): array
 
 /**
  * Remove the fixture created by ratingReviewInsertFixture().
+ *
+ * @param array<string, mixed> $fixture
  */
 function ratingReviewCleanFixture(array $fixture): void
 {

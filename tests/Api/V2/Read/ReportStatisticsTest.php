@@ -27,6 +27,9 @@ afterAll(function (): void {
     cleanupTestData();
 });
 
+/**
+ * @param array<string, mixed> $json
+ */
 function reportStatisticsUpdatedAt(array $json, string $code): ?string
 {
     foreach ($json['member'] as $member) {

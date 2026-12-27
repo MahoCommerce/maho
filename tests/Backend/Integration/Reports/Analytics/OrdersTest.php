@@ -28,7 +28,10 @@ function analyticsRun(array $request, ?Mage_Reports_Model_Analytics_Access $acce
     );
 }
 
-/** @return array<string, float> the metrics of the row of $day */
+/**
+ * @param array<string, mixed> $result
+ * @return array<string, float> the metrics of the row of $day
+ */
 function analyticsDay(array $result, string $day): array
 {
     foreach ($result['rows'] as $row) {

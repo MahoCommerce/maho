@@ -535,6 +535,9 @@ function dynMultiselectCondition(string $type, array $attribute): array
         'type' => $type,
         'attribute' => $attribute['code'],
         'operator' => '()',
+/**
+ * @param array<string, mixed> $attribute
+ */
         'value' => (string) $attribute['optionA'],
     ];
 }

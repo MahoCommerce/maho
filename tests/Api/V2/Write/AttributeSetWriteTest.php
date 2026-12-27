@@ -72,6 +72,9 @@ function asetCreateAttribute(): array
     return $response['json'];
 }
 
+/**
+ * @param array<string, mixed> $response
+ */
 function asetFields(array $response): array
 {
     return array_column($response['json']['details']['errors'] ?? [], 'field');

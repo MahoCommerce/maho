@@ -48,11 +48,17 @@ function catrCreate(
     return $response;
 }
 
+/**
+ * @param array<string, mixed> $response
+ */
 function catrFields(array $response): array
 {
     return array_column($response['json']['details']['errors'] ?? [], 'field');
 }
 
+/**
+ * @param array<string, mixed> $response
+ */
 function catrMembers(array $response): array
 {
     return $response['json']['member'] ?? $response['json']['hydra:member'] ?? [];

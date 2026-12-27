@@ -48,6 +48,9 @@ function cprwCreate(
     return $response;
 }
 
+/**
+ * @param array<string, mixed> $response
+ */
 function cprwFields(array $response): array
 {
     return array_column($response['json']['details']['errors'] ?? [], 'field');
@@ -58,6 +61,9 @@ function cprwCode(string $prefix = 'PESTCPR'): string
     return $prefix . strtoupper(substr(uniqid(), -7));
 }
 
+/**
+ * @param array<string, mixed> $response
+ */
 function cprwMembers(array $response): array
 {
     return $response['json']['member'] ?? $response['json']['hydra:member'] ?? [];

@@ -65,6 +65,7 @@ class ContactParitySpyService extends Mage_Contacts_Service_Message
 /**
  * Post $fields to the storefront form, as the browser does. With $dispatch, run preDispatch() before the action.
  *
+ * @param array<string, mixed> $fields
  * @return array{accepted: bool, errors: list<string>}
  */
 function contactViaWeb(array $fields, bool $dispatch = false): array

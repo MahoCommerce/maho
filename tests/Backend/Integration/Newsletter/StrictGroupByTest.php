@@ -137,6 +137,8 @@ function newsletterInsertQueueFixture(): array
 
 /**
  * Remove newsletter fixture data (links, queues, template, subscribers).
+ *
+ * @param array<string, mixed> $fixture
  */
 function newsletterCleanQueueFixture(array $fixture): void
 {

@@ -10,6 +10,9 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
+/**
+ * @param array<string, mixed> $data
+ */
 function pageAttributeTestAttribute(array $data): Mage_Cms_Model_Attribute
 {
     $type = Mage::getSingleton('eav/config')->getEntityType(Mage_Cms_Model_Page::ENTITY);

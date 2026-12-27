@@ -137,6 +137,9 @@ function cprcAllGroupIds(): array
 function cprcErrorFields(array $response): array
 {
     return array_column($response['json']['details']['errors'] ?? [], 'field');
+/**
+ * @param array<string, mixed> $response
+ */
 }
 
 function cprcCleanAttributeCaches(): void

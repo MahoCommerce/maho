@@ -50,6 +50,9 @@ function customerScopeSetSharing(int $scope): void
     Mage::app()->reinitStores();
 }
 
+/**
+ * @param array<string, mixed> $response
+ */
 function customerScopeTrackCart(array $response): void
 {
     if (isset($response['json']['id'])) {
