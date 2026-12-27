@@ -43,7 +43,7 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
 
         $bind   = [
             ':product_id'    => (int) $product->getId(),
-            ':link_type_id'  => (int) $typeId,
+            ':link_type_id'  => $typeId,
         ];
         $select = $adapter->select()
             ->from($this->getMainTable(), ['linked_product_id', 'link_id'])
@@ -161,8 +161,8 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
         $adapter     = $this->_getReadAdapter();
         $childrenIds = [];
         $bind        = [
-            ':product_id'    => (int) $parentId,
-            ':link_type_id'  => (int) $typeId,
+            ':product_id'    => $parentId,
+            ':link_type_id'  => $typeId,
         ];
         $select = $adapter->select()
             ->from(['l' => $this->getMainTable()], ['linked_product_id'])
@@ -220,7 +220,7 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
         // check for change relations
         $bind    = [
             'product_id'    => (int) $product->getId(),
-            'link_type_id'  => (int) $typeId,
+            'link_type_id'  => $typeId,
         ];
         $select = $adapter->select()
             ->from($this->getMainTable(), ['linked_product_id'])

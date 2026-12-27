@@ -11,7 +11,7 @@ uses(Tests\MahoBackendTestCase::class);
 
 it('does not load the compare item of a logged-out customer for a guest without a visitor id', function (): void {
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getStore('default')->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore('default')->getWebsiteId())
         ->setEmail('compare-guest-' . uniqid() . '@example.com')
         ->setFirstname('Compare')
         ->setLastname('Guest')

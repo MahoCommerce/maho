@@ -44,7 +44,7 @@ class Mage_Reports_Model_Resource_Customer_Totals_Collection extends Mage_Report
     public function setStoreIds(?array $storeIds): static
     {
         if ($storeIds) {
-            $this->addAttributeToFilter('store_id', ['in' => (array) $storeIds]);
+            $this->addAttributeToFilter('store_id', ['in' => $storeIds]);
             $this->addSumAvgTotals(1)
                 ->orderByTotalAmount();
         } else {

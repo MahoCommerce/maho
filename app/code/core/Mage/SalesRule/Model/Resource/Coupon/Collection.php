@@ -27,7 +27,7 @@ class Mage_SalesRule_Model_Resource_Coupon_Collection extends Mage_Core_Model_Re
         if ($rule instanceof Mage_SalesRule_Model_Rule) {
             $ruleId = $rule->getId();
         } else {
-            $ruleId = (int) $rule;
+            $ruleId = $rule;
         }
 
         $this->addFieldToFilter('rule_id', $ruleId);

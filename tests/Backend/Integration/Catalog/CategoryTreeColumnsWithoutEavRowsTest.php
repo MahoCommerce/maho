@@ -27,7 +27,7 @@ test('a new category saves its tree columns when a migrated database lacks their
             ->where('attribute_code IN (?)', $treeColumns)
             ->where('backend_type = ?', 'static'),
     );
-    $rootId = (int) Mage::app()->getDefaultStoreView()->getRootCategoryId();
+    $rootId = Mage::app()->getDefaultStoreView()->getRootCategoryId();
     $rootPath = (string) Mage::getModel('catalog/category')->load($rootId)->getPath();
     $staticTreeRowsBefore = $countStaticTreeRows();
 

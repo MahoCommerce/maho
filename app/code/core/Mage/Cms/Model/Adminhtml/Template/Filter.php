@@ -84,7 +84,7 @@ class Mage_Cms_Model_Adminhtml_Template_Filter extends Mage_Cms_Model_Template_F
             Mage::throwException(Mage::helper('cms')->__('Invalid directive.'));
         }
 
-        return (string) $this->{$name . 'Directive'}($construction);
+        return $this->{$name . 'Directive'}($construction);
     }
 
     /**

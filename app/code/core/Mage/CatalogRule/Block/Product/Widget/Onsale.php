@@ -58,7 +58,7 @@ class Mage_CatalogRule_Block_Product_Widget_Onsale extends Mage_Catalog_Block_Pr
     protected function _getProductCollection(): Mage_Catalog_Model_Resource_Product_Collection
     {
         $store = Mage::app()->getStore();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $customerGroupId = (int) Mage::getSingleton('customer/session')->getCustomerGroupId();
         $now = Mage::app()->getLocale()->utcToStore($store);
         $date = $now->format(Mage_Core_Model_Locale::DATE_FORMAT);

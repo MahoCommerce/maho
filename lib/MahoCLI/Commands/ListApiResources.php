@@ -152,7 +152,7 @@ class ListApiResources extends BaseMahoCommand
                 if (!$op instanceof HttpOperation) {
                     continue;
                 }
-                $method = strtoupper((string) $op->getMethod());
+                $method = strtoupper($op->getMethod());
                 if ($method !== '' && !in_array($method, $methods, true)) {
                     $methods[] = $method;
                 }

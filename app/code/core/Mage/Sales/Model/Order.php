@@ -212,7 +212,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      */
     public function setActionFlag(string $action, bool $flag): static
     {
-        $this->_actionFlag[$action] = (bool) $flag;
+        $this->_actionFlag[$action] = $flag;
         return $this;
     }
 
@@ -229,7 +229,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      */
     public function setCanSendNewEmailFlag(bool $flag): static
     {
-        $this->_canSendNewEmailFlag = (bool) $flag;
+        $this->_canSendNewEmailFlag = $flag;
         return $this;
     }
 

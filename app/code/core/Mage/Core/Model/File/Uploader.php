@@ -30,7 +30,7 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
         if (is_null($flag)) {
             return $this->_skipDbProcessing;
         }
-        $this->_skipDbProcessing = (bool) $flag;
+        $this->_skipDbProcessing = $flag;
         return $this;
     }
 

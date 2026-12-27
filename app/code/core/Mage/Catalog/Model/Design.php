@@ -77,7 +77,7 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
         ) {
             $customLayout = $object->getCustomLayoutUpdate();
             if ($customLayout) {
-                $customLayout = Mage::getModel('core/layout_validator')->getValidLayoutUpdate((string) $customLayout);
+                $customLayout = Mage::getModel('core/layout_validator')->getValidLayoutUpdate($customLayout);
             }
             $settings->setCustomDesign($object->getCustomDesign())
                 ->setPageLayout($object->getPageLayout())

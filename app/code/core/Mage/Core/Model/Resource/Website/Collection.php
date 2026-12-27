@@ -38,7 +38,7 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
      */
     public function setLoadDefault(bool $loadDefault): static
     {
-        $this->setFlag('load_default_website', (bool) $loadDefault);
+        $this->setFlag('load_default_website', $loadDefault);
         return $this;
     }
 

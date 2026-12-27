@@ -19,7 +19,7 @@ it('matches the displayed fixed tax to the cart total after currency conversion 
         Mage::getModel('directory/currency')->saveRates(['USD' => ['EUR' => 0.72]]);
         $store = setStoreDisplayCurrency('EUR', 'USD,EUR');
         $storeId = (int) $store->getId();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         Mage::app()->setCurrentStore($storeId);
         foreach ([
             Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED => '1',

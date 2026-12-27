@@ -119,8 +119,8 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             $this->setProductId($product->getId());
-        } elseif ((int) $product) {
-            $this->setProductId((int) $product);
+        } elseif ($product) {
+            $this->setProductId($product);
         }
 
         return $this;
@@ -134,8 +134,8 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
         $customerId = $this->getCustomerId();
         $visitorId = $this->getVisitorId();
         return [
-            'customer_id' => $customerId === null ? null : (int) $customerId,
-            'visitor_id'  => $visitorId === null ? null : (int) $visitorId,
+            'customer_id' => $customerId,
+            'visitor_id'  => $visitorId,
             'product_id'  => $this->getProductId(),
         ];
     }

@@ -91,7 +91,7 @@ class Maho_SocialLogin_Service_Identity
         }
 
         $store = Mage::app()->getStore($storeId);
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $isWebsiteScope = Mage::getSingleton('customer/config_share')->isWebsiteScope();
 
         $identity = Mage::getModel('sociallogin/identity')->loadByProviderIdentity(

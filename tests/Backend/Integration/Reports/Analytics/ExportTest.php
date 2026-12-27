@@ -30,7 +30,7 @@ it('writes the export file of the queue to the private mount and sends a notice 
     expect((int) Mage::getResourceModel('adminnotification/inbox_collection')->getSize())->toBe($lastNotice + 1)
         ->and($notice->getTitle())->toBe('The report export is ready');
 
-    preg_match('/report_\d+_\d{8}_\d{6}_[a-f0-9]{16}\.csv/', (string) $notice->getUrl() . ' ' . $notice->getDescription(), $match);
+    preg_match('/report_\d+_\d{8}_\d{6}_[a-f0-9]{16}\.csv/', $notice->getUrl() . ' ' . $notice->getDescription(), $match);
     $export = Mage::getModel('reports/analytics_export');
     $path = $export->getStoragePath($match[0] ?? '', $adminUserId);
     try {

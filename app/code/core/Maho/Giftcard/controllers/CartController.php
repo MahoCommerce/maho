@@ -32,7 +32,7 @@ class Maho_Giftcard_CartController extends Mage_Core_Controller_Front_Action
             $store = Mage::app()->getStore();
             $giftcard = Mage::getService('giftcard/giftcard')->checkBalance(
                 (string) $this->getRequest()->getPost('giftcard_code'),
-                (int) $store->getWebsiteId(),
+                $store->getWebsiteId(),
                 (int) Mage::getSingleton('customer/session')->getCustomerId() ?: null,
             );
             $balance = $giftcard->getBalance($store->getCurrentCurrencyCode());

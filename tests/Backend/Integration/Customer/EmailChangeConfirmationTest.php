@@ -26,7 +26,7 @@ function emailChangeCustomer(?string $email = null): Mage_Customer_Model_Custome
 {
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setGroupId(1)
         ->setEmail($email ?? emailChangeAddress())

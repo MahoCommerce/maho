@@ -63,7 +63,7 @@ function validatorDiscountProduct(
         ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
         ->setTaxClassId(0)
-        ->setWebsiteIds([(int) $store->getWebsiteId()])
+        ->setWebsiteIds([$store->getWebsiteId()])
         ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 100])
         ->save();
 
@@ -472,7 +472,7 @@ it('calls an overridden item processor for a fixed cart discount', function (): 
             return $this;
         }
     };
-    $calculator->reset($address)->init((int) $store->getWebsiteId(), $groupId, '')->initTotals($items, $address);
+    $calculator->reset($address)->init($store->getWebsiteId(), $groupId, '')->initTotals($items, $address);
 
     expect(iterator_to_array($calculator->processItems($items), false))->toBe($items)
         ->and($calculator->processed)->toBe($items);

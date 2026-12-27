@@ -685,7 +685,7 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
     protected function _formatPrice(float|string|null $price, Maho_FeedManager_Model_Feed $feed): string
     {
         $price = (float) ($price ?? 0);
-        $decimals = (int) ($feed->getPriceDecimals() ?? 2);
+        $decimals = $feed->getPriceDecimals() ?? 2;
         $decimalPoint = $feed->getPriceDecimalPoint() ?: '.';
         $thousandsSep = $feed->getPriceThousandsSep() ?? '';
         $currency = $feed->getPriceCurrency() ?: Mage::app()->getStore($feed->getStoreId())->getBaseCurrencyCode();

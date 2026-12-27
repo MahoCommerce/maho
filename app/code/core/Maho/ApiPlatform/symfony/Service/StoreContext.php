@@ -201,7 +201,7 @@ final class StoreContext implements ResetInterface
      */
     public static function getRootCategoryId(): int
     {
-        $rootId = (int) self::getStore()->getRootCategoryId();
+        $rootId = self::getStore()->getRootCategoryId();
         return $rootId ?: \Mage_Catalog_Model_Category::TREE_ROOT_ID;
     }
 

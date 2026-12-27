@@ -123,7 +123,7 @@ final class CatalogPriceRuleProvider extends \Maho\ApiPlatform\Provider
     public function loadWritableRule(int $id, ApiUser $user): \Mage_CatalogRule_Model_Rule
     {
         $rule = $this->loadRule($id, $user);
-        $this->assertAllWebsitesAllowed((array) $rule->getWebsiteIds(), $user, 'catalog price rule');
+        $this->assertAllWebsitesAllowed($rule->getWebsiteIds(), $user, 'catalog price rule');
         return $rule;
     }
 
@@ -137,12 +137,12 @@ final class CatalogPriceRuleProvider extends \Maho\ApiPlatform\Provider
         $dto->name = $rule->getName();
         $dto->description = $rule->getDescription();
         $dto->isActive = (bool) $rule->getIsActive();
-        $dto->websiteIds = array_values(array_map(intval(...), (array) $rule->getWebsiteIds()));
-        $dto->customerGroupIds = array_values(array_map(intval(...), (array) $rule->getCustomerGroupIds()));
+        $dto->websiteIds = array_values(array_map(intval(...), $rule->getWebsiteIds()));
+        $dto->customerGroupIds = array_values(array_map(intval(...), $rule->getCustomerGroupIds()));
         $dto->fromDate = self::dateOf($rule->getFromDate());
         $dto->toDate = self::dateOf($rule->getToDate());
         $dto->sortOrder = (int) $rule->getSortOrder();
-        $dto->simpleAction = (string) ($rule->getSimpleAction() ?? 'by_percent');
+        $dto->simpleAction = $rule->getSimpleAction() ?? 'by_percent';
         $dto->discountAmount = (float) $rule->getData('discount_amount');
         $dto->subIsEnable = (bool) $rule->getSubIsEnable();
         $dto->subSimpleAction = $rule->getSubSimpleAction() !== null && $rule->getSubSimpleAction() !== '' ? $rule->getSubSimpleAction() : null;

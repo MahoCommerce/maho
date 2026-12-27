@@ -36,7 +36,7 @@ describe('Giftcard Website Associations (junction)', function (): void {
         $card->save();
 
         $reloaded = Mage::getModel('giftcard/giftcard')->load($card->getId());
-        expect($reloaded->getWebsiteIds())->toBe([(int) Mage::app()->getStore()->getWebsiteId()]);
+        expect($reloaded->getWebsiteIds())->toBe([Mage::app()->getStore()->getWebsiteId()]);
 
         $card->delete();
     });

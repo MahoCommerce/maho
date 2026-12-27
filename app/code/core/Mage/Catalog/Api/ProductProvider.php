@@ -123,7 +123,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 $store = StoreContext::getStore();
                 $currencyCode = $store->getCurrentCurrencyCode();
                 if ($currencyCode !== $store->getBaseCurrencyCode()) {
-                    $rate = (float) \Mage::helper('directory')->getRate($store->getBaseCurrencyCode(), (string) $currencyCode);
+                    $rate = (float) \Mage::helper('directory')->getRate($store->getBaseCurrencyCode(), $currencyCode);
                     if ($rate > 0) {
                         $this->displayRate = $rate;
                     }
@@ -153,15 +153,15 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         if ($rate === null) {
             $dto->currency = $store->getBaseCurrencyCode();
             foreach ($dto->variants as &$variant) {
-                $variant['price'] = (float) $store->roundPrice($variant['price']);
-                $variant['finalPrice'] = (float) $store->roundPrice($variant['finalPrice']);
-                $variant['referencePrice'] = $variant['referencePrice'] === null ? null : (float) $store->roundPrice($variant['referencePrice']);
+                $variant['price'] = $store->roundPrice($variant['price']);
+                $variant['finalPrice'] = $store->roundPrice($variant['finalPrice']);
+                $variant['referencePrice'] = $variant['referencePrice'] === null ? null : $store->roundPrice($variant['referencePrice']);
             }
             unset($variant);
             return;
         }
 
-        $convertAmount = fn(float $value): float => (float) $store->roundPrice($value * $rate);
+        $convertAmount = fn(float $value): float => $store->roundPrice($value * $rate);
         $convert = fn(?float $value): ?float => $value === null ? null : $convertAmount($value);
 
         $dto->price = $convert($dto->price);
@@ -490,7 +490,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             $collection->addAttributeToSelect('*');
             $this->applyBackendFilters($collection, $requestFilters, $search);
         } elseif (!empty($search)) {
-            $searchQuery = self::searchService()->prepare(StoreContext::getStoreId(), (string) $search);
+            $searchQuery = self::searchService()->prepare(StoreContext::getStoreId(), $search);
             $layer = \Mage::getModel('catalogsearch/layer');
         } elseif (!empty($requestFilters['categoryId'])) {
             $layer = \Mage::getModel('catalog/layer');

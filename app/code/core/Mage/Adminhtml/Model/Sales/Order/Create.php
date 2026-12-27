@@ -128,7 +128,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      */
     public function setIsValidate(bool $flag): static
     {
-        $this->_isValidate = (bool) $flag;
+        $this->_isValidate = $flag;
         return $this;
     }
 
@@ -406,7 +406,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                 (float) $orderItem->getWeight(),
             );
             if (is_numeric($qty)) {
-                $item->setQty((float) $qty);
+                $item->setQty($qty);
             }
             Mage::dispatchEvent('sales_convert_order_item_to_quote_item', [
                 'order_item' => $orderItem,
@@ -749,7 +749,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
         $service = Mage::getService('checkout/cart');
         if (!($product instanceof Mage_Catalog_Model_Product)) {
-            $product = $service->getProductById((int) $product, (int) $this->getSession()->getStoreId())
+            $product = $service->getProductById($product, (int) $this->getSession()->getStoreId())
                 ->setStore($this->getSession()->getStore());
         }
 
@@ -910,7 +910,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                             Mage::getService('checkout/cart')->setCustomPrice(
                                 $this->getQuote(),
                                 (int) $item->getId(),
-                                $itemPrice === null ? null : (float) $itemPrice,
+                                $itemPrice,
                                 Mage_Checkout_Model_Actor::Staff,
                             );
                         }

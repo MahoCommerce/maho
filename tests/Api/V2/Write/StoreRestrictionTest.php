@@ -60,7 +60,7 @@ beforeAll(function (): void {
         $group = Mage::getModel('core/store_group')
             ->setWebsiteId((int) $website->getId())
             ->setName('Pest Restriction Group')
-            ->setRootCategoryId((int) Mage::app()->getStore(1)->getRootCategoryId())
+            ->setRootCategoryId(Mage::app()->getStore(1)->getRootCategoryId())
             ->save();
 
         $store = Mage::getModel('core/store')

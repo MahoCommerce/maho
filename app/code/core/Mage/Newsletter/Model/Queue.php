@@ -304,7 +304,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     public function setSaveStoresFlag(bool $value = true): static
     {
-        $this->_saveStoresFlag = (bool) $value;
+        $this->_saveStoresFlag = $value;
         return $this;
     }
 

@@ -721,7 +721,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      */
     public function getChildren(Mage_Catalog_Model_Category $category, bool $recursive = true): array
     {
-        $attributeId  = (int) $this->_getIsActiveAttributeId();
+        $attributeId  = $this->_getIsActiveAttributeId();
         $backendTable = $this->getTable([$this->getEntityTablePrefix(), 'int']);
         $adapter      = $this->_getReadAdapter();
         $checkSql     = $adapter->getCheckSql('c.value_id > 0', 'c.value', 'd.value');
@@ -763,7 +763,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         }
 
         $adapter = $this->_getReadAdapter();
-        $attributeId = (int) $this->_getIsActiveAttributeId();
+        $attributeId = $this->_getIsActiveAttributeId();
         $backendTable = $this->getTable([$this->getEntityTablePrefix(), 'int']);
         $checkSql = $adapter->getCheckSql('c.value_id > 0', 'c.value', 'd.value');
 
@@ -876,7 +876,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     public function getRootIds(): array
     {
         return array_map(
-            fn(\Mage_Core_Model_Store_Group $store): int => (int) $store->getRootCategoryId(),
+            fn(\Mage_Core_Model_Store_Group $store): int => $store->getRootCategoryId(),
             Mage::app()->getGroups(),
         );
     }
@@ -903,7 +903,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         $select = $this->getReadConnection()->select()
             ->from($this->getEntityTable(), ['path'])
             ->where('entity_id = :entity_id');
-        $bind = ['entity_id' => (int) $categoryId];
+        $bind = ['entity_id' => $categoryId];
 
         $path = $this->getReadConnection()->fetchOne($select, $bind);
         return $path === null ? null : (string) $path;

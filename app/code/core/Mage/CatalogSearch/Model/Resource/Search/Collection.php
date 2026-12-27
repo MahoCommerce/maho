@@ -130,7 +130,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
     {
         $attributeIds    = [];
         $attributeTables = [];
-        $storeId = (int) $this->getStoreId();
+        $storeId = $this->getStoreId();
 
         /**
          * Collect attributes with options

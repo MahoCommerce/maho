@@ -46,7 +46,7 @@ function lnlColorOptionIds(): array
 function lnlParentCategory(): Mage_Catalog_Model_Category
 {
     $storeId = (int) Mage::app()->getStore()->getId();
-    $rootId = (int) Mage::app()->getStore()->getRootCategoryId();
+    $rootId = Mage::app()->getStore()->getRootCategoryId();
     $category = Mage::getModel('catalog/category')->getCollection()
         ->setStoreId($storeId)
         ->addAttributeToFilter('is_active', 1)

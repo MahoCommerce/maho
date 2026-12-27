@@ -117,7 +117,7 @@ class Maho_PriceHistory_Model_Observer
             return;
         }
         $product->setData('crossed_out_price', $referencePrice);
-        $product->setData('crossed_out_price_period_days', $isComplete ? Mage::helper('pricehistory')->getPeriodDays((int) $store->getWebsiteId()) : 0);
+        $product->setData('crossed_out_price_period_days', $isComplete ? Mage::helper('pricehistory')->getPeriodDays($store->getWebsiteId()) : 0);
         if ($row['type_id'] === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE) {
             // The history of a bundle compares its lowest configuration price
             $product->setData('reduced_price', (float) $row['min_price']);
@@ -173,7 +173,7 @@ class Maho_PriceHistory_Model_Observer
         $dto->referencePrice = $announced ? $referencePrice : null;
         $dto->discountPercent = $announced ? (int) round(($referencePrice - $reducedPrice) / $referencePrice * 100) : null;
         $dto->lowestPrice = $reference?->getLowestPrice();
-        $dto->lowestPricePeriodDays = $reference?->getCoverageComplete() ? Mage::helper('pricehistory')->getPeriodDays((int) $store->getWebsiteId()) : null;
+        $dto->lowestPricePeriodDays = $reference?->getCoverageComplete() ? Mage::helper('pricehistory')->getPeriodDays($store->getWebsiteId()) : null;
     }
 
     #[Maho\Config\Observer('catalog_product_variant_crossed_out_prices', id: 'pricehistory_variants')]

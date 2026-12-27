@@ -56,7 +56,7 @@ abstract class BaseMahoCommand extends Command
         // flush() at shutdown ends the root span and any children left open.
         $tracer = Mage::getTracer();
         if ($this->traceWholeCommand && $tracer?->isEnabled()) {
-            $tracer->startRootSpan('maho ' . (string) $this->getName(), [
+            $tracer->startRootSpan('maho ' . $this->getName(), [
                 'maho.area' => 'cli',
                 'process.title' => 'maho',
             ], null);

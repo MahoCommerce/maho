@@ -490,7 +490,7 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      */
     public function setResetItemsDataChanged(bool $flag): static
     {
-        $this->_resetItemsDataChanged = (bool) $flag;
+        $this->_resetItemsDataChanged = $flag;
         return $this;
     }
 

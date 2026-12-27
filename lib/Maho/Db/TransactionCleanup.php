@@ -45,7 +45,7 @@ final class TransactionCleanup
     private static function connections(\Mage_Core_Model_Resource $resource): array
     {
         $connections = [];
-        foreach ((array) $resource->getConnections() as $adapter) {
+        foreach ($resource->getConnections() as $adapter) {
             if ($adapter instanceof AdapterInterface) {
                 $connections[spl_object_id($adapter)] = $adapter;
             }

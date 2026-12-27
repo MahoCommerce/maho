@@ -56,7 +56,7 @@ function guestOrderAssignCustomer(string $email, int $groupId): Mage_Customer_Mo
 {
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setEmail($email)
         ->setFirstname('Guest')

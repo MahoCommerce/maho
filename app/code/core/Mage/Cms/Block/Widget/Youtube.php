@@ -120,7 +120,7 @@ class Mage_Cms_Block_Widget_Youtube extends Mage_Core_Block_Template implements 
     public function getVideoTitle(): string
     {
         $title = trim((string) $this->getData('title'));
-        return $title !== '' ? $title : (string) $this->__('YouTube video player');
+        return $title !== '' ? $title : $this->__('YouTube video player');
     }
 
     /**

@@ -156,7 +156,7 @@ describe('Revocation submission service', function (): void {
         $this->createdRequests[] = $request;
 
         expect((int) $request->getOrderId())->toBe((int) $order->getId());
-        expect((int) $request->getVerified())->toBe(0);
+        expect($request->getVerified())->toBe(0);
 
         $reloadedOrder = Mage::getModel('sales/order')->load($order->getId());
         expect($reloadedOrder->getState())->toBe($stateBefore);
@@ -218,7 +218,7 @@ describe('Revocation submission service', function (): void {
         ]));
         $this->createdRequests[] = $request;
 
-        expect((int) $request->getVerified())->toBe(1);
+        expect($request->getVerified())->toBe(1);
         expect((int) $request->getOrderId())->toBe((int) $order->getId());
 
         $reloadedOrder = Mage::getModel('sales/order')->load($order->getId());
@@ -246,7 +246,7 @@ describe('Revocation submission service', function (): void {
         ]));
         $this->createdRequests[] = $request;
 
-        expect((int) $request->getVerified())->toBe(0);
+        expect($request->getVerified())->toBe(0);
         expect($request->getOrderId())->toBeNull();
     });
 

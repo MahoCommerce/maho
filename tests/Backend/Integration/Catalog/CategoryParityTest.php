@@ -102,7 +102,7 @@ function categoryParityCleanup(): void
 }
 
 beforeEach(function (): void {
-    $this->rootId = (int) Mage::app()->getDefaultStoreView()->getRootCategoryId();
+    $this->rootId = Mage::app()->getDefaultStoreView()->getRootCategoryId();
     categoryParityCleanup();
 });
 

@@ -62,7 +62,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
     #[\Override]
     public function setIsComposite(bool $flag): static
     {
-        $this->_isComposite = (bool) $flag;
+        $this->_isComposite = $flag;
         return $this;
     }
 

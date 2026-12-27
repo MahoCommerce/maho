@@ -296,7 +296,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     public function getTabTitle(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab): string
     {
         $title = $tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface ? $tab->getTabTitle() : $tab->getTitle();
-        return (string) $this->quoteEscape((string) $title);
+        return $this->quoteEscape((string) $title);
     }
 
     public function getTabClass(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab): string

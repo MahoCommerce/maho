@@ -108,7 +108,7 @@ class Mage_Core_Controller_Varien_Router_Default extends Mage_Core_Controller_Va
             return false;
         }
 
-        $pathInfo = trim((string) $request->getPathInfo(), '/');
+        $pathInfo = trim($request->getPathInfo(), '/');
         if ($pathInfo === '') {
             return false;
         }

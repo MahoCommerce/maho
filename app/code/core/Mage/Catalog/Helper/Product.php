@@ -168,7 +168,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     public function isVisibleInStore(Mage_Catalog_Model_Product $product, int $storeId): bool
     {
         return $this->canShow($product)
-            && in_array((int) Mage::app()->getStore($storeId)->getWebsiteId(), array_map(intval(...), $product->getWebsiteIds()), true);
+            && in_array(Mage::app()->getStore($storeId)->getWebsiteId(), array_map(intval(...), $product->getWebsiteIds()), true);
     }
 
     /**

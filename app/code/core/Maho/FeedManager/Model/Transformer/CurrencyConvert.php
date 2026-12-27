@@ -46,7 +46,7 @@ class Maho_FeedManager_Model_Transformer_CurrencyConvert extends Maho_FeedManage
         }
         $from = strtoupper(trim((string) ($options['from'] ?? '')));
         if ($from === '') {
-            $from = (string) Mage::app()->getStore()->getBaseCurrencyCode();
+            $from = Mage::app()->getStore()->getBaseCurrencyCode();
         }
         if ($from === $to) {
             return $value;

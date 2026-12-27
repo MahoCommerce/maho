@@ -68,7 +68,7 @@ class Mage_Bundle_Service_Option
 
         $before = $this->getOptionIds($product);
         $this->write($product, $option, $selections, false);
-        $optionId = (int) $option->getId() ?: (int) max(array_diff($this->getOptionIds($product), $before) ?: [0]);
+        $optionId = (int) $option->getId() ?: max(array_diff($this->getOptionIds($product), $before) ?: [0]);
         return $this->getById($product, $optionId);
     }
 

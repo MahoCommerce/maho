@@ -233,7 +233,7 @@ class Maho_Intelligence_Model_Lsp_Handler_Completion
             foreach ($groupsNode->children() as $group => $groupConfig) {
                 $classPrefix = (string) ($groupConfig->class ?? '');
                 if ($classPrefix !== '') {
-                    $prefixes[$classPrefix] = ['type' => $type, 'group' => (string) $group];
+                    $prefixes[$classPrefix] = ['type' => $type, 'group' => $group];
                 }
             }
         }

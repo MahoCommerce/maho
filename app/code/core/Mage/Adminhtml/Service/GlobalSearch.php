@@ -75,7 +75,7 @@ class Mage_Adminhtml_Service_GlobalSearch
                 $sourceRows = [];
                 foreach (array_slice(is_array($results) ? array_values($results) : [], 0, $limit) as $result) {
                     $result = is_array($result) ? $result : [];
-                    $sourceRows[] = ['source' => (string) $name, ...self::parseId($result['id'] ?? null), 'result' => $result];
+                    $sourceRows[] = ['source' => $name, ...self::parseId($result['id'] ?? null), 'result' => $result];
                 }
                 if ($entity !== null && $storeIds !== null) {
                     $sourceRows = $this->filterByStore($sourceRows, $entity, $storeIds);
@@ -150,7 +150,7 @@ class Mage_Adminhtml_Service_GlobalSearch
         $websiteIds = [];
         foreach ($storeIds as $storeId) {
             try {
-                $websiteIds[] = (int) Mage::app()->getStore($storeId)->getWebsiteId();
+                $websiteIds[] = Mage::app()->getStore($storeId)->getWebsiteId();
             } catch (Mage_Core_Model_Store_Exception) {
             }
         }

@@ -29,7 +29,7 @@ class Maho_Ai_Model_System_Config_Backend_ApiKey extends Mage_Adminhtml_Model_Sy
     protected function _beforeSave(): static
     {
         $newValue = (string) $this->getValue();
-        $oldValue = (string) $this->getOldValue();
+        $oldValue = $this->getOldValue();
 
         // The obscure frontend type submits "*****" when the admin didn't
         // touch the field. Parent::_beforeSave swaps that for the old

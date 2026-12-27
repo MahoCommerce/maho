@@ -41,7 +41,7 @@ function deleteCrudSalesFixtures(): void
     $store = Mage::app()->getDefaultStoreView();
     Mage::register('isSecureArea', true, true);
     try {
-        $customer = Mage::getModel('customer/customer')->setWebsiteId((int) $store->getWebsiteId())->loadByEmail(CRUD_CUSTOMER_EMAIL);
+        $customer = Mage::getModel('customer/customer')->setWebsiteId($store->getWebsiteId())->loadByEmail(CRUD_CUSTOMER_EMAIL);
         if ($customer->getId()) {
             $customer->delete();
         }
@@ -69,7 +69,7 @@ function createCrudSalesFixtures(): array
     $store = Mage::app()->getDefaultStoreView();
 
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setStore($store)
         ->setGroupId(1)
         ->setFirstname('Admin')
@@ -101,7 +101,7 @@ function createCrudSalesFixtures(): array
         ->setTaxClassId(0)
         ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->setWebsiteIds([(int) $store->getWebsiteId()])
+        ->setWebsiteIds([$store->getWebsiteId()])
         ->setStockData(['use_config_manage_stock' => 1, 'qty' => 100, 'is_in_stock' => 1])
         ->save();
 

@@ -348,7 +348,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
         );
 
         $order   = $this->getOrder();
-        $amount  = (float) $amount;
         $invoice = $this->_getInvoiceForTransactionId($this->getTransactionId());
 
         // register new capture
@@ -466,7 +465,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
                 $this->_canVoidLookup = false;
                 return $this->_canVoidLookup;
             }
-            $this->_canVoidLookup = (bool) $this->getMethodInstance()->canVoid($document);
+            $this->_canVoidLookup = $this->getMethodInstance()->canVoid($document);
             if ($this->_canVoidLookup) {
                 $authTransaction = $this->getAuthorizationTransaction();
                 $this->_canVoidLookup = (bool) $authTransaction && !(int) $authTransaction->getIsClosed();
@@ -716,7 +715,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      */
     public function canReviewPayment(): bool
     {
-        return (bool) $this->getMethodInstance()->canReviewPayment($this);
+        return $this->getMethodInstance()->canReviewPayment($this);
     }
 
     /**
@@ -724,7 +723,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      */
     public function canFetchTransactionInfo(): bool
     {
-        return (bool) $this->getMethodInstance()->canFetchTransactionInfo();
+        return $this->getMethodInstance()->canFetchTransactionInfo();
     }
 
     /**

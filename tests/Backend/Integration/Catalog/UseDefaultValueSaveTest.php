@@ -258,7 +258,7 @@ it('does not use the default value for a locked attribute', function (): void {
 it('saves a category in a store view with the name on the default value', function (): void {
     /** @var Mage_Catalog_Service_Category $service */
     $service = Mage::getService('catalog/category');
-    $category = $service->newCategory((int) Mage::app()->getStore(1)->getRootCategoryId());
+    $category = $service->newCategory(Mage::app()->getStore(1)->getRootCategoryId());
     $category->setName('Pest Default Name')
         ->setUrlKey('pest-use-default-' . uniqid())
         ->setIsActive(1)
@@ -279,7 +279,7 @@ it('saves a category in a store view with the name on the default value', functi
 it('keeps a category value that a form field lists in use_default without the check', function (): void {
     /** @var Mage_Catalog_Service_Category $service */
     $service = Mage::getService('catalog/category');
-    $category = $service->newCategory((int) Mage::app()->getStore(1)->getRootCategoryId());
+    $category = $service->newCategory(Mage::app()->getStore(1)->getRootCategoryId());
     $category->setName('Pest Default Name')
         ->setUrlKey('pest-use-default-' . uniqid())
         ->setIsActive(1)

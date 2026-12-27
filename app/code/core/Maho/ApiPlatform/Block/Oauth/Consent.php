@@ -46,8 +46,8 @@ class Maho_ApiPlatform_Block_Oauth_Consent extends Maho_ApiPlatform_Block_Oauth_
     public function getGrantSummary(): array
     {
         return [
-            (string) $this->__('Read and change store data through the API, using your own admin permissions.'),
-            (string) $this->__('Act as you until you revoke this application, or your admin account is disabled.'),
+            $this->__('Read and change store data through the API, using your own admin permissions.'),
+            $this->__('Act as you until you revoke this application, or your admin account is disabled.'),
         ];
     }
 

@@ -81,7 +81,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Category_Rest extends Mage_Catalo
     protected function _getCategoryIds(): array
     {
         $store = $this->_getStore();
-        $rootIds = [(int) $store->getRootCategoryId()];
+        $rootIds = [$store->getRootCategoryId()];
         $service = Mage::getService('catalog/category');
         $ids = [];
         foreach ($this->_getProduct()->getCategoryCollection()->setStoreId($store->getId())->addIsActiveFilter() as $category) {

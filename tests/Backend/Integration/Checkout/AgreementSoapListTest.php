@@ -15,8 +15,8 @@ describe('SOAP list of agreements', function (): void {
         $default = Mage::app()->getDefaultStoreView();
         $this->second = Mage::getModel('core/store')
             ->setCode('agreement_' . substr(uniqid(), -8))
-            ->setWebsiteId((int) $default->getWebsiteId())
-            ->setGroupId((int) $default->getGroupId())
+            ->setWebsiteId($default->getWebsiteId())
+            ->setGroupId($default->getGroupId())
             ->setName('Agreement second store')
             ->setIsActive()
             ->setSortOrder(99)

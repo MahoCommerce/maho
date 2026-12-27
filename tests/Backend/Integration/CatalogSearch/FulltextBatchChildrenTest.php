@@ -96,7 +96,7 @@ it('returns the same children for a batch as for each product alone', function (
     );
     expect($products)->not->toBeEmpty();
 
-    $websiteId = (int) Mage::app()->getDefaultStoreView()->getWebsiteId();
+    $websiteId = Mage::app()->getDefaultStoreView()->getWebsiteId();
     $batch = new ReflectionMethod($resource, '_getProductChildrenIdsBatch');
     $single = new ReflectionMethod($resource, '_getProductChildrenIds');
 
@@ -127,7 +127,7 @@ it('indexes the children of a configurable and a bundle product in one batch', f
     $adapter = fulltextBatchAdapter();
     $store = Mage::app()->getDefaultStoreView();
     $storeId = (int) $store->getId();
-    $websiteId = (int) $store->getWebsiteId();
+    $websiteId = $store->getWebsiteId();
     $suffix = uniqid();
 
     $childA = fulltextBatchInsertProduct('simple', "batch-child-a-{$suffix}", 'Batch child Alpha', $websiteId);

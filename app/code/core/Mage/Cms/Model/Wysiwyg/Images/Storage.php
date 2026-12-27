@@ -252,10 +252,10 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     public function deleteDirectory(string $path): void
     {
         $root = $this->getHelper()->getStorageRootPath();
-        if (trim(str_replace('\\', '/', (string) $path), '/') === $root) {
+        if (trim(str_replace('\\', '/', $path), '/') === $root) {
             Mage::throwException(Mage::helper('cms')->__('Cannot delete root directory %s.', $root));
         }
-        $path = $this->pathInRoot((string) $path);
+        $path = $this->pathInRoot($path);
         if ($path === null) {
             throw new Exception('Detected malicious path or filename input.');
         }
@@ -280,7 +280,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     public function deleteFile(string $target): static
     {
         $mount = $this->getMount();
-        $target = $this->pathInRoot((string) $target);
+        $target = $this->pathInRoot($target);
         if ($target === null) {
             throw new Exception('Detected malicious path or filename input.');
         }
@@ -349,7 +349,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     public function getThumbnailPath(string $filePath, bool $checkFile = false): string|false
     {
         $root = $this->getHelper()->getStorageRootPath();
-        $filePath = trim(str_replace('\\', '/', (string) $filePath), '/');
+        $filePath = trim(str_replace('\\', '/', $filePath), '/');
 
         if (str_starts_with($filePath, $root . '/')) {
             $thumbPath = $this->getThumbnailRoot() . substr($filePath, strlen($root));
@@ -386,7 +386,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     public function resizeFile(string $source, bool $keepRation = true): false|string
     {
         $mount = $this->getMount();
-        $source = $this->pathInRoot((string) $source);
+        $source = $this->pathInRoot($source);
         if ($source === null || !$mount->fileExists($source)) {
             return false;
         }
@@ -418,7 +418,6 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      */
     public function resizeOnTheFly(string $filename): false|string
     {
-        $filename = (string) $filename;
         if ($filename === '' || basename(str_replace('\\', '/', $filename)) !== $filename) {
             return false;
         }

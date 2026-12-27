@@ -78,7 +78,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      */
     public function getWebsiteIdOfStore(int $storeId): int
     {
-        $websiteId = (int) Mage::app()->getStore($storeId)->getWebsiteId();
+        $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
         return $websiteId === 0 ? (int) Mage::app()->getDefaultStoreView()?->getWebsiteId() : $websiteId;
     }
 
@@ -98,8 +98,8 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable(), ['product_id', 'stock_status'])
             ->where('product_id IN(?)', $productIds)
-            ->where('stock_id=?', (int) $stockId)
-            ->where('website_id=?', (int) $websiteId);
+            ->where('stock_id=?', $stockId)
+            ->where('website_id=?', $websiteId);
         return $this->_getReadAdapter()->fetchPairs($select);
     }
 
@@ -118,8 +118,8 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable())
             ->where('product_id IN(?)', $productIds)
-            ->where('stock_id=?', (int) $stockId)
-            ->where('website_id=?', (int) $websiteId);
+            ->where('stock_id=?', $stockId)
+            ->where('website_id=?', $websiteId);
         return $this->_getReadAdapter()->fetchAssoc($select);
     }
 

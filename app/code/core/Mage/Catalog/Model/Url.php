@@ -455,7 +455,7 @@ class Mage_Catalog_Model_Url
      */
     public function refreshProductRewrite(int $productId, ?int $storeId = null): static
     {
-        $this->refreshProductsRewrites([(int) $productId], $storeId === null ? null : (int) $storeId);
+        $this->refreshProductsRewrites([$productId], $storeId);
         return $this;
     }
 
@@ -486,7 +486,7 @@ class Mage_Catalog_Model_Url
             return $this;
         }
 
-        $storeRootCategoryId = (int) $store->getRootCategoryId();
+        $storeRootCategoryId = $store->getRootCategoryId();
         $rootCategory = null;
         foreach (array_chunk($productIds, 250) as $chunkIds) {
             $products = $this->getResource()->getProductsByIds($chunkIds, $storeId);

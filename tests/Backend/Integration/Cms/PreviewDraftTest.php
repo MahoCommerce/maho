@@ -64,8 +64,8 @@ function previewDraftSecondStore(): Mage_Core_Model_Store
     $default = Mage::app()->getDefaultStoreView();
     $store = Mage::getModel('core/store')
         ->setCode('preview_' . substr(uniqid(), -8))
-        ->setWebsiteId((int) $default->getWebsiteId())
-        ->setGroupId((int) $default->getGroupId())
+        ->setWebsiteId($default->getWebsiteId())
+        ->setGroupId($default->getGroupId())
         ->setName('Preview second store')
         ->setIsActive()
         ->setSortOrder(99)

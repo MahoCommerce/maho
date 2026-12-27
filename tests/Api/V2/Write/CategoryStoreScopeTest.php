@@ -133,7 +133,7 @@ beforeAll(function (): void {
         $restrictGroup->setDefaultStoreId((int) $restrictStore->getId())->save();
         $GLOBALS['_cat_restrict_root_id'] = (int) $rootCategory->getId();
     } else {
-        $GLOBALS['_cat_restrict_root_id'] = (int) Mage::app()
+        $GLOBALS['_cat_restrict_root_id'] = Mage::app()
             ->getStore(CAT_RESTRICT_STORE_CODE)->getRootCategoryId();
     }
     $GLOBALS['_cat_restrict_store_id'] = (int) Mage::getModel('core/store')
@@ -434,7 +434,7 @@ describe('Store-restricted category writes (REST)', function (): void {
         expect(apiDelete("/api/rest/v2/categories/{$foreignCategoryId}{$store}", $restricted)['status'])->toBe(403);
 
         // Create under the default store's root (outside the allowlist tree).
-        $defaultRootId = (int) Mage::app()->getStore(1)->getRootCategoryId();
+        $defaultRootId = Mage::app()->getStore(1)->getRootCategoryId();
         expect(apiPost("/api/rest/v2/categories{$store}", [
             'name' => "Denied Create {$suffix}",
             'parentId' => $defaultRootId,

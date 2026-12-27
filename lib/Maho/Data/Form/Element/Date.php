@@ -132,7 +132,7 @@ class Date extends AbstractElement
         if ($this->_value instanceof DateTimeInterface) {
             return $this->_value->format($format);
         }
-        return (string) $this->_value;
+        return $this->_value;
     }
 
     /**

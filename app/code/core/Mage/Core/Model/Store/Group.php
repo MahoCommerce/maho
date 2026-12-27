@@ -286,7 +286,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
     public function isReadOnly(?bool $value = null): bool
     {
         if ($value !== null) {
-            $this->_isReadOnly = (bool) $value;
+            $this->_isReadOnly = $value;
         }
         return $this->_isReadOnly;
     }

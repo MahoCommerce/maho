@@ -264,7 +264,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 
         $contentType = $this->getContentType();
         $disposition = $this->getContentDisposition($store);
-        $disposition = $disposition ? $disposition . '; filename="' . addcslashes((string) $this->getFilename(), '"\\') . '"' : null;
+        $disposition = $disposition ? $disposition . '; filename="' . addcslashes($this->getFilename(), '"\\') . '"' : null;
 
         return $this->getMount()->temporaryUrl(
             $this->_resourceFile,

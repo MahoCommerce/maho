@@ -120,7 +120,7 @@ final class StrictBodyResourceMetadataCollectionFactory implements ResourceMetad
             $changes = [];
             foreach ($operations as $name => $operation) {
                 if ($this->isOpenWrite($operation)) {
-                    $changes[(string) $name] = $operation->withDenormalizationContext(($operation->getDenormalizationContext() ?? []) + [
+                    $changes[$name] = $operation->withDenormalizationContext(($operation->getDenormalizationContext() ?? []) + [
                         AbstractNormalizer::ALLOW_EXTRA_ATTRIBUTES => false,
                         DenormalizerInterface::COLLECT_DENORMALIZATION_ERRORS => true,
                         DenormalizerInterface::COLLECT_EXTRA_ATTRIBUTES_ERRORS => true,

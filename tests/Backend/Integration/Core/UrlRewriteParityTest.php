@@ -250,7 +250,7 @@ describe('custom rewrites of a category', function (): void {
     });
 
     it('saves an old custom redirect two times when its category has no system rewrite', function (): void {
-        $rootId = (int) Mage::app()->getStore($this->storeId)->getRootCategoryId();
+        $rootId = Mage::app()->getStore($this->storeId)->getRootCategoryId();
         $legacy = Mage::getModel('core/url_rewrite')
             ->setStoreId($this->storeId)
             ->setCategoryId($rootId)

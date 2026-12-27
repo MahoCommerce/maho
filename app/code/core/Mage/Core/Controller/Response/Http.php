@@ -574,7 +574,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function hasExceptionOfCode(int $code): bool
     {
-        $code = (int) $code;
         return array_any($this->_exceptions, fn(\Throwable $e): bool => $code == $e->getCode());
     }
 
@@ -611,7 +610,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function getExceptionByCode(int $code): false|Throwable
     {
-        $code = (int) $code;
         foreach ($this->_exceptions as $e) {
             if ($code == $e->getCode()) {
                 return $e;
@@ -656,7 +654,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     protected function _normalizeHeader(string $name): string
     {
-        $filtered = str_replace(['-', '_'], ' ', (string) $name);
+        $filtered = str_replace(['-', '_'], ' ', $name);
         $filtered = ucwords(strtolower($filtered));
         $filtered = str_replace(' ', '-', $filtered);
         return $filtered;

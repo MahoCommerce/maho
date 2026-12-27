@@ -115,7 +115,7 @@ function sdInsertTableRates(array $rows): array
     $pks = [];
     foreach ($rows as [$country, $weight, $price]) {
         $adapter->insert($table, [
-            'website_id' => (int) Mage::app()->getStore()->getWebsiteId(),
+            'website_id' => Mage::app()->getStore()->getWebsiteId(),
             'dest_country_id' => $country,
             'dest_region_id' => 0,
             'dest_zip' => '*',

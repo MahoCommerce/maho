@@ -86,7 +86,7 @@ class Maho_Ai_Model_Platform
         foreach ($providers->children() as $code => $node) {
             $capabilities = array_map(trim(...), explode(',', (string) ($node->capabilities ?? '')));
             if (in_array($capability, $capabilities, true)) {
-                $result[(string) $code] = [
+                $result[$code] = [
                     'label'      => (string) $node->label,
                     'sort_order' => (int) ($node->sort_order ?? 999),
                 ];

@@ -130,7 +130,7 @@ beforeEach(function (): void {
         ->addAttributeToFilter('type_id', 'simple')
         ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->addAttributeToFilter('visibility', Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->addWebsiteFilter((int) $store->getWebsiteId())
+        ->addWebsiteFilter($store->getWebsiteId())
         ->setPageSize(1)
         ->getFirstItem();
     if (!$this->product->getId()) {
@@ -139,7 +139,7 @@ beforeEach(function (): void {
 
     $this->customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setEmail('alert-parity-' . uniqid() . '@example.com')
         ->setFirstname('Jane')
         ->setLastname('Doe')

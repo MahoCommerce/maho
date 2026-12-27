@@ -57,7 +57,7 @@ class Maho_Giftcard_BalanceController extends Mage_Core_Controller_Front_Action
         try {
             $card = Mage::getService('giftcard/giftcard')->checkBalance(
                 (string) $this->getRequest()->getPost('giftcard_code', ''),
-                (int) Mage::app()->getStore()->getWebsiteId(),
+                Mage::app()->getStore()->getWebsiteId(),
                 (int) Mage::getSingleton('customer/session')->getCustomerId(),
             );
             $session->setLastGiftcardLookup([

@@ -168,7 +168,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
         if (is_numeric($id)) {
             $this->deleteTableRow('eav/entity_type', 'entity_type_id', $id);
         } else {
-            $this->deleteTableRow('eav/entity_type', 'entity_type_code', (string) $id);
+            $this->deleteTableRow('eav/entity_type', 'entity_type_code', $id);
         }
 
         return $this;

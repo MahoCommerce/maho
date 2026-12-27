@@ -98,7 +98,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      */
     public function matchEvent(Mage_Index_Model_Event $event): bool
     {
-        return (bool) $this->getIndexer()->matchEvent($event);
+        return $this->getIndexer()->matchEvent($event);
     }
 
     /**
@@ -151,7 +151,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
                 $eventResource->updateProcessEvents($this);
                 \Maho\Profiler::start('index.reindex', [
                     'index.code' => (string) $this->getIndexerCode(),
-                    'index.name' => (string) $this->getIndexer()->getName(),
+                    'index.name' => $this->getIndexer()->getName(),
                 ]);
                 try {
                     $this->getIndexer()->reindexAll();

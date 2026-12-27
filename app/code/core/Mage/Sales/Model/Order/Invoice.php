@@ -221,8 +221,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
                     $this->_saveBeforeDestruct = true;
                     register_shutdown_function([$this, 'destruct']);
                 }
-            } else {
-                $canVoid = (bool) $canVoid;
             }
         }
         return $canVoid;
@@ -575,7 +573,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
         if (!($comment instanceof Mage_Sales_Model_Order_Invoice_Comment)) {
             $comment = Mage::getModel('sales/order_invoice_comment')
                 ->setComment($comment)
-                ->setIsCustomerNotified((bool) $notify)
+                ->setIsCustomerNotified($notify)
                 ->setIsVisibleOnFront($visibleOnFront);
         }
         $comment->setInvoice($this)

@@ -141,7 +141,7 @@ function customerAttributesStorefrontAttribute(string $entityTypeCode, array $da
 function deleteCustomerAttributesCustomer(): void
 {
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getDefaultStoreView()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getDefaultStoreView()->getWebsiteId())
         ->loadByEmail(CUSTOMER_ATTRIBUTES_EMAIL);
     if (!$customer->getId()) {
         return;
@@ -195,7 +195,7 @@ function waitForCustomerAttributesRecord(callable $read, int $timeoutSeconds = 2
 function customerAttributesCustomer(): ?Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getDefaultStoreView()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getDefaultStoreView()->getWebsiteId())
         ->loadByEmail(CUSTOMER_ATTRIBUTES_EMAIL);
     return $customer->getId() ? $customer : null;
 }

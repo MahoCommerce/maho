@@ -130,8 +130,8 @@ class Mage_Core_Model_Resource_Design extends Mage_Core_Model_Resource_Db_Abstra
         }
 
         $bind = [
-            'store_id'   => (int) $storeId,
-            'current_id' => (int) $currentId,
+            'store_id'   => $storeId,
+            'current_id' => $currentId,
         ];
 
         if (!empty($dateTo)) {

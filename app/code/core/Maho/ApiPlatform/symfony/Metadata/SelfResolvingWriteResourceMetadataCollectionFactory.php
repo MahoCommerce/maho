@@ -53,7 +53,7 @@ final class SelfResolvingWriteResourceMetadataCollectionFactory implements Resou
                 $changes = [];
                 foreach ($operations as $name => $operation) {
                     if ($this->isSelfResolvingHttpWrite($operation)) {
-                        $changes[(string) $name] = $operation->withRead(false);
+                        $changes[$name] = $operation->withRead(false);
                     }
                 }
                 foreach ($changes as $name => $operation) {

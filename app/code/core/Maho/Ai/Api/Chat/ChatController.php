@@ -115,7 +115,7 @@ final class ChatController
             return new JsonResponse(['error' => true, 'message' => $file->getErrorMessage()], 400);
         }
         try {
-            return new JsonResponse(Maho_Ai_Model_Chat_Attachment::store((int) $admin->getId(), (string) $file->getClientOriginalName(), $file->getPathname()));
+            return new JsonResponse(Maho_Ai_Model_Chat_Attachment::store((int) $admin->getId(), $file->getClientOriginalName(), $file->getPathname()));
         } catch (\Mage_Core_Exception $e) {
             return new JsonResponse(['error' => true, 'message' => $e->getMessage()], 422);
         }

@@ -363,7 +363,7 @@ class Maho_FeedManager_Model_Generator_Batch
                 'file_url' => (string) Mage::helper('feedmanager')->getFeedUrl($this->_feed),
                 'product_count' => (int) $this->_state['product_count'],
                 'total_products' => (int) $this->_state['total_products'],
-                'file_size' => (int) $fileSize,
+                'file_size' => $fileSize,
                 'file_size_formatted' => (string) Mage::helper('feedmanager')->formatFileSize($fileSize),
                 'message' => "Feed generated successfully with {$this->_state['product_count']} products",
                 'errors' => array_values(array_map(strval(...), $this->_errors)),

@@ -166,7 +166,7 @@ final class McpToolCatalog
     {
         $mcp = $this->get($nameOrAlias);
 
-        return (string) ($mcp?->getTitle() ?? $this->resolve($nameOrAlias));
+        return $mcp?->getTitle() ?? $this->resolve($nameOrAlias);
     }
 
     /** A tool the model may run without asking the administrator. Unknown tools are never read-only. */

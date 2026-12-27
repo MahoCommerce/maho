@@ -80,7 +80,7 @@ function priceIndexRows(int $productId): int
     return (int) $read->fetchOne($read->select()
         ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_index_price'), [new Maho\Db\Expr('COUNT(*)')])
         ->where('entity_id = ?', $productId)
-        ->where('website_id = ?', (int) Mage::app()->getStore(1)->getWebsiteId()));
+        ->where('website_id = ?', Mage::app()->getStore(1)->getWebsiteId()));
 }
 
 function ordersCleanup(): void

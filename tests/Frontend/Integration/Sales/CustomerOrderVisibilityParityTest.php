@@ -41,7 +41,7 @@ uses(Tests\MahoFrontendTestCase::class);
 function orderVisibilityCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setEmail('order-visibility-' . bin2hex(random_bytes(4)) . '@example.com')
         ->setFirstname('Visibility')

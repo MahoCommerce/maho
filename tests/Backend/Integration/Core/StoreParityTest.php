@@ -110,8 +110,8 @@ it('saves a store view through the service on the admin page and in the importer
         ->and($savedStores)->toBe(['parity_admin', 'parity_import'])
         ->and(storeParityStore('parity_admin')->getName())->toBe('Admin View')
         ->and(storeParityStore('parity_import')->getName())->toBe('Import View')
-        ->and((int) storeParityStore('parity_admin')->getWebsiteId())->toBe((int) $this->website->getId())
-        ->and((int) storeParityStore('parity_import')->getWebsiteId())->toBe((int) $this->website->getId());
+        ->and(storeParityStore('parity_admin')->getWebsiteId())->toBe((int) $this->website->getId())
+        ->and(storeParityStore('parity_import')->getWebsiteId())->toBe((int) $this->website->getId());
 });
 
 it('refuses a store view code with the same rule on the admin page and in the importer', function (): void {
@@ -135,7 +135,7 @@ it('refuses to delete the default store view, store group and website of a websi
 })->with([
     'the default store view' => ['store', fn(Mage_Core_Model_Website $website): int => (int) $website->getDefaultStore()->getId(), 'This store view cannot be deleted.'],
     'the default store group' => ['group', fn(Mage_Core_Model_Website $website): int => (int) $website->getDefaultGroupId(), 'This store cannot be deleted.'],
-    'the default website' => ['website', fn(Mage_Core_Model_Website $website): int => (int) Mage::app()->getDefaultStoreView()->getWebsiteId(), 'This website cannot be deleted.'],
+    'the default website' => ['website', fn(Mage_Core_Model_Website $website): int => Mage::app()->getDefaultStoreView()->getWebsiteId(), 'This website cannot be deleted.'],
     'an unknown store view' => ['store', fn(Mage_Core_Model_Website $website): int => 9999, "Store view doesn't exist"],
 ]);
 

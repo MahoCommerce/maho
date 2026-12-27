@@ -189,7 +189,7 @@ class Collection implements IteratorAggregate, Countable
      */
     public function getLastPageNumber(): int
     {
-        $collectionSize = (int) $this->getSize();
+        $collectionSize = $this->getSize();
         if (0 === $collectionSize) {
             return 1;
         }
@@ -214,7 +214,7 @@ class Collection implements IteratorAggregate, Countable
     {
         $this->load();
         $this->_totalRecords ??= count($this->getItems());
-        return (int) $this->_totalRecords;
+        return $this->_totalRecords;
     }
 
     /**

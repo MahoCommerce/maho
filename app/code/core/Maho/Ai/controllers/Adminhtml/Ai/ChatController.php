@@ -145,7 +145,7 @@ class Maho_Ai_Adminhtml_Ai_ChatController extends Mage_Adminhtml_Controller_Acti
         $this->getResponse()->setBodyJson([
             'conversation' => [
                 'id' => (int) $conversation->getId(),
-                'title' => (string) ($conversation->getTitle() ?? ''),
+                'title' => $conversation->getTitle() ?? '',
                 'running' => $conversation->isRunning(),
                 // A run that no worker took yet: without cron, no worker starts, and the panel says so.
                 'queued' => $conversation->isRunning() && (bool) $conversation->latestTask()?->isPending(),
@@ -177,7 +177,7 @@ class Maho_Ai_Adminhtml_Ai_ChatController extends Mage_Adminhtml_Controller_Acti
         $title = mb_substr(trim((string) $this->getRequest()->getParam('title')), 0, 255);
         $conversation->setTitle($title === '' ? null : $title);
         $conversation->save();
-        $this->getResponse()->setBodyJson(['success' => true, 'title' => (string) ($conversation->getTitle() ?? '')]);
+        $this->getResponse()->setBodyJson(['success' => true, 'title' => $conversation->getTitle() ?? '']);
     }
 
     #[Maho\Config\Route('/admin/ai_chat/massDelete', methods: ['POST'])]

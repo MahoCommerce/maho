@@ -164,7 +164,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      */
     public function setForcedCurrency(Mage_Directory_Model_Currency $currency): static
     {
-        $baseCode = (string) $this->getStore()->getBaseCurrencyCode();
+        $baseCode = $this->getStore()->getBaseCurrencyCode();
         $code = (string) $currency->getCode();
 
         if (Mage::helper('directory')->getRate($baseCode, $code) === null) {
@@ -271,7 +271,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         if ($customer instanceof Mage_Customer_Model_Customer) {
             $customerId = (int) $customer->getId();
         } else {
-            $customerId = (int) $customer;
+            $customerId = $customer;
         }
         // A customer with no id has no cart, and a guest cart can hold customer_id 0
         if ($customerId) {

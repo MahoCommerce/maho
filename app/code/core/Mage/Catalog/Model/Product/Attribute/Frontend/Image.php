@@ -22,7 +22,7 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_Image extends Mage_Eav_Model
     {
         $attributeCode = $this->getAttribute()->getAttributeCode();
         if ($size !== null && $object instanceof Mage_Catalog_Model_Product) {
-            [$width, $height] = array_pad(explode('x', strtolower((string) $size), 2), 2, '');
+            [$width, $height] = array_pad(explode('x', strtolower($size), 2), 2, '');
             return (string) Mage::helper('catalog/image')
                 ->init($object, $attributeCode)
                 ->resize((int) $width ?: null, (int) $height ?: null);

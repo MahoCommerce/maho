@@ -1762,6 +1762,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     protected function getConditionCustomerGroupId(): int
     {
         $quote = $this->getQuote();
-        return $quote ? (int) $quote->getCustomerGroupId() : parent::getConditionCustomerGroupId();
+        return $quote ? $quote->getCustomerGroupId() : parent::getConditionCustomerGroupId();
     }
 }

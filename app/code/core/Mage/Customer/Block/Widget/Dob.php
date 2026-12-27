@@ -95,7 +95,7 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
      */
     public function getSortedDateInputs(): string
     {
-        $format = (string) $this->getDateFormat();
+        $format = $this->getDateFormat();
         $positions = [];
         foreach (['m' => '/[ML]/', 'd' => '/d/', 'y' => '/[yY]/'] as $code => $pattern) {
             $positions[$code] = preg_match($pattern, $format, $match, PREG_OFFSET_CAPTURE) ? $match[0][1] : PHP_INT_MAX;

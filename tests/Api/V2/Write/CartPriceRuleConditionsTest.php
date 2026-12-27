@@ -398,7 +398,7 @@ describe('Cart price rule trees', function (): void {
             ->and((float) $matching->getShippingAddress()->getDiscountAmount())->toBeLessThan(0.0);
 
         $single = $cart(1);
-        expect((string) $single->getCouponCode())->toBe('')
+        expect($single->getCouponCode())->toBe('')
             ->and((float) $single->getShippingAddress()->getDiscountAmount())->toBe(0.0);
     });
 

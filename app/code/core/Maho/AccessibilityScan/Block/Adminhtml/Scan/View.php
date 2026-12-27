@@ -118,7 +118,7 @@ class Maho_AccessibilityScan_Block_Adminhtml_Scan_View extends Mage_Adminhtml_Bl
             return [];
         }
 
-        $viewport = (string) $page->getViewport();
+        $viewport = $page->getViewport();
         $markers = [];
         foreach ($this->getViolationsByImpact() as $impact => $violations) {
             foreach ($violations as $violation) {

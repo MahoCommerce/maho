@@ -35,7 +35,7 @@ function productsListWidgetSkus(int $limit): array
 function productsListWidgetRootPath(): string
 {
     return (string) Mage::getModel('catalog/category')
-        ->load((int) Mage::app()->getStore()->getRootCategoryId())
+        ->load(Mage::app()->getStore()->getRootCategoryId())
         ->getPath();
 }
 

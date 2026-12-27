@@ -231,7 +231,7 @@ class LegacyMigrateObservers extends BaseMahoCommand
     {
         // Class alias: looks like 'group/key'
         if (str_contains($aliasOrClass, '/')) {
-            $resolved = (string) Mage::getConfig()->getModelClassName($aliasOrClass);
+            $resolved = Mage::getConfig()->getModelClassName($aliasOrClass);
             // getModelClassName returns the input unchanged when it can't resolve
             if ($resolved === $aliasOrClass || $resolved === '') {
                 return null;

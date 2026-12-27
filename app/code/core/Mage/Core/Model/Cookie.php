@@ -94,7 +94,7 @@ class Mage_Core_Model_Cookie
      */
     public function setLifetime(int $lifetime): static
     {
-        $this->_lifetime = (int) $lifetime;
+        $this->_lifetime = $lifetime;
         return $this;
     }
 

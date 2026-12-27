@@ -196,7 +196,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
          */
         $frameCallback = $this->getFrameCallback();
         if (self::isBoundCallback($frameCallback)) {
-            $renderedValue = call_user_func($frameCallback, (string) $renderedValue, $row, $this, false);
+            $renderedValue = call_user_func($frameCallback, $renderedValue, $row, $this, false);
         }
 
         if ($this->getCopyable() && $text = $this->getRenderer()->getCopyableText($row)) {
@@ -222,7 +222,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
          */
         $frameCallback = $this->getFrameCallback();
         if (self::isBoundCallback($frameCallback)) {
-            $renderedValue = call_user_func($frameCallback, (string) $renderedValue, $row, $this, true);
+            $renderedValue = call_user_func($frameCallback, $renderedValue, $row, $this, true);
         }
 
         return $renderedValue;

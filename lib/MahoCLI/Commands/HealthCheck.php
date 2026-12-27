@@ -663,8 +663,6 @@ class HealthCheck extends BaseMahoCommand
             if ($moduleNode->is('active')) {
                 continue;
             }
-
-            $moduleName = (string) $moduleName;
             $file = \Maho::findFile(Mage::getConfig()->getModuleDir('etc', $moduleName) . '/config.xml');
             if ($file === false) {
                 continue;
@@ -1328,7 +1326,7 @@ class HealthCheck extends BaseMahoCommand
                     . 'purged in bulk, or that a cleanup job (./maho log:clean) is not running. Run "./maho db:optimize" '
                     . 'during a maintenance window to return the space to the filesystem.',
                     count($bloated),
-                    Mage::helper('core')->formatFileSize((int) array_sum(array_column($bloated, 'reclaimable'))),
+                    Mage::helper('core')->formatFileSize(array_sum(array_column($bloated, 'reclaimable'))),
                     implode(', ', array_column($bloated, 'table')),
                 ),
             ];

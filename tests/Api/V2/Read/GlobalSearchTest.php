@@ -65,7 +65,7 @@ function globalSearchFixture(?array $set = null): array
  */
 function globalSearchForeignStoreId(): ?int
 {
-    $ownWebsite = (int) Mage::app()->getStore(1)->getWebsiteId();
+    $ownWebsite = Mage::app()->getStore(1)->getWebsiteId();
     foreach (Mage::app()->getStores() as $store) {
         if ((int) $store->getWebsiteId() !== $ownWebsite) {
             return (int) $store->getId();

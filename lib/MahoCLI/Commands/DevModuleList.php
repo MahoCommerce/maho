@@ -37,7 +37,7 @@ class DevModuleList extends BaseMahoCommand
             if (!$resource->setup || !$resource->setup->module) {
                 continue;
             }
-            $moduleResources[(string) $resource->setup->module][] = (string) $resName;
+            $moduleResources[(string) $resource->setup->module][] = $resName;
         }
 
         /** @var \Mage_Core_Model_Resource_Resource $resourceModel */
@@ -45,7 +45,6 @@ class DevModuleList extends BaseMahoCommand
 
         $rows = [];
         foreach (Mage::getConfig()->getNode('modules')->children() as $moduleName => $moduleNode) {
-            $moduleName = (string) $moduleName;
             if ($filter !== null && !str_contains(strtolower($moduleName), $filter)) {
                 continue;
             }

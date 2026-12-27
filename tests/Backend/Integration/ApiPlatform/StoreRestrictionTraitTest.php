@@ -50,7 +50,7 @@ it('refuses a store that the token cannot use, with one message', function (): v
 it('refuses a website that has no store of the token', function (): void {
     $gate = storeRestrictionGate();
     $store = Mage::app()->getDefaultStoreView();
-    $websiteId = (int) $store->getWebsiteId();
+    $websiteId = $store->getWebsiteId();
     $otherWebsiteId = $websiteId + 1000;
     $restricted = storeRestrictionUser([(int) $store->getId()]);
 

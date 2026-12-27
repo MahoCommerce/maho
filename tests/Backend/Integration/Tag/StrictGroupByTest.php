@@ -411,7 +411,7 @@ function tagTestCreateCustomer(int $storeId): Mage_Customer_Model_Customer
 {
     /** @var Mage_Customer_Model_Customer $customer */
     $customer = Mage::getModel('customer/customer');
-    $customer->setWebsiteId((int) Mage::app()->getStore($storeId)->getWebsiteId())
+    $customer->setWebsiteId(Mage::app()->getStore($storeId)->getWebsiteId())
         ->setStoreId($storeId)
         ->setEmail('maho-tag-test-' . uniqid() . '@example.com')
         ->setFirstname('Tag')

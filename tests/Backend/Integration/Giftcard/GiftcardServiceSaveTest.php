@@ -18,7 +18,7 @@ function giftcardServiceSaveCard(float $balance = 25.0): Maho_Giftcard_Model_Gif
     $giftcard = Mage::getModel('giftcard/giftcard')
         ->setCode('PEST-SAVE-' . strtoupper(uniqid()))
         ->setBalance($balance);
-    $giftcard->setWebsiteIds([(int) Mage::app()->getDefaultStoreView()->getWebsiteId()]);
+    $giftcard->setWebsiteIds([Mage::app()->getDefaultStoreView()->getWebsiteId()]);
 
     return Mage::getService('giftcard/giftcard')->save($giftcard);
 }
@@ -37,7 +37,7 @@ afterEach(function (): void {
 
 it('refuses a new card without a balance in the model, so that each writer has the rule', function (): void {
     $giftcard = Mage::getModel('giftcard/giftcard')->setCode('PEST-SAVE-' . strtoupper(uniqid()))->setBalance(0.0);
-    $giftcard->setWebsiteIds([(int) Mage::app()->getDefaultStoreView()->getWebsiteId()]);
+    $giftcard->setWebsiteIds([Mage::app()->getDefaultStoreView()->getWebsiteId()]);
     $this->cards[] = $giftcard;
 
     $errors = [];
@@ -54,7 +54,7 @@ it('refuses a new card without a balance in the model, so that each writer has t
 it('creates a used card with a balance of zero and an initial balance', function (): void {
     $giftcard = Mage::getModel('giftcard/giftcard')->setCode('PEST-SAVE-' . strtoupper(uniqid()))
         ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_USED)->setBalance(0.0)->setInitialBalance(50.0);
-    $giftcard->setWebsiteIds([(int) Mage::app()->getDefaultStoreView()->getWebsiteId()]);
+    $giftcard->setWebsiteIds([Mage::app()->getDefaultStoreView()->getWebsiteId()]);
     $this->cards[] = $giftcard;
 
     $giftcard->save();

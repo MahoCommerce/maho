@@ -55,7 +55,7 @@ class Mage_Catalog_Service_Category
     public function isVisibleInStore(Category $category, int $storeId): bool
     {
         return $category->getId() && $category->getIsActive()
-            && $this->isInTrees($category, [(int) Mage::app()->getStore($storeId)->getRootCategoryId()]);
+            && $this->isInTrees($category, [Mage::app()->getStore($storeId)->getRootCategoryId()]);
     }
 
     /**

@@ -84,7 +84,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
                             $price += $this->getSelectionFinalTotalPrice(
                                 $product,
                                 $selection,
-                                $qty === null ? null : (float) $qty,
+                                $qty,
                                 (float) $selectionQty->getValue(),
                             );
                         }
@@ -214,7 +214,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     {
         $indexPrice = (float) $product->getData('min_price');
         if ($indexPrice > 0) {
-            return (float) $product->getStore()->roundPrice($indexPrice);
+            return $product->getStore()->roundPrice($indexPrice);
         }
 
         $isFixed = $product->getPriceType() == self::PRICE_TYPE_FIXED;
@@ -246,7 +246,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
                 $price += $this->_getMinimalCustomOptionPrice($customOption);
             }
         }
-        return (float) $product->getStore()->roundPrice($price);
+        return $product->getStore()->roundPrice($price);
     }
 
     /**

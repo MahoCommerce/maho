@@ -187,7 +187,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     public function allowsCustomOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
         $priceType = $this->getProduct($product)->getPriceType();
-        return $priceType === null || (int) $priceType !== Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC;
+        return $priceType === null || $priceType !== Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC;
     }
 
     /**

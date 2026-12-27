@@ -22,7 +22,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Currency extends Mage_Adm
             $currencyCode = $this->_getCurrencyCode($row);
 
             if (!$currencyCode) {
-                return (string) $data;
+                return $data;
             }
 
             $data = (float) $data * $this->_getRate($row);

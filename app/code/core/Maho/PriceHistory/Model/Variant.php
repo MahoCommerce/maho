@@ -27,7 +27,7 @@ class Maho_PriceHistory_Model_Variant
      */
     public function getCrossedOutPrices(Mage_Catalog_Model_Product $parent, iterable $children, Mage_Core_Model_Store $store, int $customerGroupId): array
     {
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         ['parent' => $parentRows, 'options' => $optionRows, 'attributes' => $attributeCodes]
             = $this->getSeries($parent, $store, $customerGroupId);
 
@@ -54,7 +54,7 @@ class Maho_PriceHistory_Model_Variant
     protected function getSeries(Mage_Catalog_Model_Product $parent, Mage_Core_Model_Store $store, int $customerGroupId): array
     {
         $parentId = (int) $parent->getId();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $this->series ??= new WeakMap();
         $known = $this->series[$parent] ?? [];
         $key = "{$websiteId}-{$customerGroupId}";

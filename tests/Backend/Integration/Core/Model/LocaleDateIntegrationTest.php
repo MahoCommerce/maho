@@ -589,7 +589,7 @@ describe('Catalog rule getRulePrice() uses store-local date', function (): void 
         // A catalog rule keyed to rule_date = '2025-01-16' must be found because the
         // store's local date is Jan 16, even though UTC is still Jan 15.
         $store = Mage::app()->getStore();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $customerGroupId = Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
 
         // Create a minimal product so FK constraints are satisfied
@@ -661,7 +661,7 @@ describe('Catalog rule getRulePrice() uses store-local date', function (): void 
         // Proves the inverse: looking up by UTC date (Jan 15) should NOT find a
         // rule keyed to the store-local date (Jan 16)
         $store = Mage::app()->getStore();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $customerGroupId = Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
 
         // Create a minimal product so FK constraints are satisfied

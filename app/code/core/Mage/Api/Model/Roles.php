@@ -94,7 +94,7 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
 
                 //assigning module for its' children nodes
                 if ($resource->getAttribute('module')) {
-                    $module = (string) $resource->getAttribute('module');
+                    $module = $resource->getAttribute('module');
                 }
 
                 if ($rawNodes) {

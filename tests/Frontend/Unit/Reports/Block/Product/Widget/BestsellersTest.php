@@ -96,7 +96,7 @@ describe('Bestsellers widget block', function (): void {
         $orders = [bestsellerOrder($bestseller, $storeId, 1000000)];
         $orders[] = bestsellerOrder($decoy, $storeId, 3000000)->setState(Mage_Sales_Model_Order::STATE_CANCELED, true)->save();
         if ($otherStoreIds) {
-            $orders[] = bestsellerOrder($decoy, (int) reset($otherStoreIds), 2000000);
+            $orders[] = bestsellerOrder($decoy, reset($otherStoreIds), 2000000);
         }
 
         try {

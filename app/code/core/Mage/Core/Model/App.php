@@ -1444,7 +1444,7 @@ class Mage_Core_Model_App
      */
     public function setIsSingleStoreModeAllowed(bool $value): static
     {
-        $this->_isSingleStoreAllowed = (bool) $value;
+        $this->_isSingleStoreAllowed = $value;
         return $this;
     }
 

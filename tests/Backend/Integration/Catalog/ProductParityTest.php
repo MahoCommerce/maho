@@ -384,7 +384,7 @@ describe('single store mode', function (): void {
 
             expect($api['status'])->toBe(200)
                 ->and(array_map(intval(...), Mage::getModel('catalog/product')->load($productId)->getWebsiteIds()))
-                ->toBe([(int) Mage::app()->getStore(true)->getWebsiteId()]);
+                ->toBe([Mage::app()->getStore(true)->getWebsiteId()]);
         } finally {
             $property->setValue($app, $before);
         }

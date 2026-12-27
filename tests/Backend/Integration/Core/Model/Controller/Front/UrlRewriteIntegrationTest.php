@@ -211,8 +211,8 @@ describe('URL rewrite DB integration', function (): void {
             ->getFirstItem();
         $other = Mage::getModel('core/store')
             ->setCode('switch_' . substr(uniqid(), -8))
-            ->setWebsiteId((int) $current->getWebsiteId())
-            ->setGroupId((int) $current->getGroupId())
+            ->setWebsiteId($current->getWebsiteId())
+            ->setGroupId($current->getGroupId())
             ->setName('Switch second store')
             ->setIsActive()
             ->save();

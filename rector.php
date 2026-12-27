@@ -25,6 +25,7 @@ return RectorConfig::configure()
         __DIR__ . '/tests',
     ])
     ->withPhpSets()
+    ->withPHPStanConfigs([__DIR__ . '/.rector.phpstan.neon'])
     ->withSkip([
         // ReadOnlyClass / ReadOnlyProperty change the contract, not the code:
         // a readonly class cannot be extended by a normal child, and a readonly
@@ -63,8 +64,10 @@ return RectorConfig::configure()
         CodeQuality\NotEqual\CommonNotEqualRector::class,
         CodeQuality\Ternary\SimplifyTautologyTernaryRector::class,
         CodingStyle\ClassMethod\MakeInheritedMethodVisibilitySameAsParentRector::class,
+        DeadCode\Cast\RecastingRemovalRector::class,
         DeadCode\ClassMethod\RemoveUselessParamTagRector::class,
         DeadCode\ClassMethod\RemoveUselessReturnTagRector::class,
+        DeadCode\Concat\RemoveConcatAutocastRector::class,
         DeadCode\MethodCall\RemoveNullArgOnNullDefaultParamRector::class,
         DeadCode\Property\RemoveUselessVarTagRector::class,
         EarlyReturn\If_\RemoveAlwaysElseRector::class,

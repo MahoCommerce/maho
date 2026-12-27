@@ -99,7 +99,7 @@ describe('render', function (): void {
 
     it('renders with the block cache off, so that no admin URL goes into a cached block', function (): void {
         $cache = Mage::app()->getCache();
-        $before = (bool) Mage::app()->useCache(Mage_Core_Block_Abstract::CACHE_GROUP);
+        $before = Mage::app()->useCache(Mage_Core_Block_Abstract::CACHE_GROUP);
         $cache->unbanUse(Mage_Core_Block_Abstract::CACHE_GROUP);
         $directive = '{{block id="' . $this->block->getIdentifier() . '"}}';
         try {

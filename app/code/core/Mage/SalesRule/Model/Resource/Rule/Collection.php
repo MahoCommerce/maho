@@ -135,7 +135,7 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
                         'main_table.' . $entityInfo['rule_id_field']
                             . ' = customer_group_ids.' . $entityInfo['rule_id_field']
                             . ' AND customer_group_ids.' . $entityInfo['entity_id_field'] . ' = ?',
-                        (int) $customerGroupId,
+                        $customerGroupId,
                     ),
                     [],
                 )

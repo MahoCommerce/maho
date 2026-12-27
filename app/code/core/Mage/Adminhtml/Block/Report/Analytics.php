@@ -55,7 +55,7 @@ class Mage_Adminhtml_Block_Report_Analytics extends Mage_Adminhtml_Block_Templat
             'subscriptions' => (object) Mage::helper('reports')->subscriptionsFor((int) $adminUserId),
             'adminUserId' => (int) $adminUserId,
             'stores' => $stores,
-            'currency' => (string) Mage::app()->getBaseCurrencyCode(),
+            'currency' => Mage::app()->getBaseCurrencyCode(),
             'locale' => str_replace('_', '-', Mage::app()->getLocale()->getLocaleCode()),
             'timezone' => Mage_Reports_Model_Analytics_Runner::timezone(),
             'firstDayOfWeek' => Mage_Reports_Model_Analytics_Runner::firstDayOfWeek(),

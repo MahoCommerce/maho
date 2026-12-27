@@ -31,7 +31,7 @@ function giftcardCartCard(float $balance = 5.00): Maho_Giftcard_Model_Giftcard
     $giftcard = Mage::getModel('giftcard/giftcard')
         ->setCode(Mage::helper('giftcard')->generateCode())
         ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE)
-        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setBalance($balance)
         ->setInitialBalance($balance);
     $giftcard->save();

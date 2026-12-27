@@ -153,7 +153,7 @@ beforeEach(function (): void {
     $this->product = Mage::getResourceModel('catalog/product_collection')
         ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->addAttributeToFilter('visibility', Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->addWebsiteFilter((int) Mage::app()->getStore()->getWebsiteId())
+        ->addWebsiteFilter(Mage::app()->getStore()->getWebsiteId())
         ->setPageSize(1)
         ->getFirstItem();
     if (!$this->product->getId()) {
@@ -176,7 +176,7 @@ beforeEach(function (): void {
 
     $this->customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setEmail('review-parity-' . uniqid() . '@example.com')
         ->setFirstname('Jane')
         ->setLastname('Doe')

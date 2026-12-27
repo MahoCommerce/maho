@@ -84,7 +84,7 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
                     Mage_Api2_Model_Route_Abstract::PARAM_ROUTE    => (string) $route->route,
                     Mage_Api2_Model_Route_Abstract::PARAM_DEFAULTS => [
                         'model'       => (string) $resource->model,
-                        'type'        => (string) $resourceKey,
+                        'type'        => $resourceKey,
                         'action_type' => (string) $route->action_type,
                     ],
                 ];
@@ -108,7 +108,7 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
         $list = [];
 
         foreach ($this->getResources() as $resourceType => $resourceCfg) {
-            $list[] = (string) $resourceType;
+            $list[] = $resourceType;
         }
         return $list;
     }

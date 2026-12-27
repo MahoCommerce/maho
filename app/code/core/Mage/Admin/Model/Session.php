@@ -340,7 +340,7 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      */
     public function setIsFirstPageAfterLogin(bool $value): static
     {
-        $this->_isFirstPageAfterLogin = (bool) $value;
+        $this->_isFirstPageAfterLogin = $value;
         return $this->setIsFirstVisit($this->_isFirstPageAfterLogin);
     }
 

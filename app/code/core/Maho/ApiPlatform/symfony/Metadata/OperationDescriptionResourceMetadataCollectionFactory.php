@@ -49,7 +49,7 @@ final class OperationDescriptionResourceMetadataCollectionFactory implements Res
                 }
                 $openapi = $openapi instanceof OpenApiOperation ? $openapi : new OpenApiOperation();
                 if ($openapi->getDescription() === null) {
-                    $changes[(string) $name] = $operation->withOpenapi($openapi->withDescription($description));
+                    $changes[$name] = $operation->withOpenapi($openapi->withDescription($description));
                 }
             }
             foreach ($changes as $name => $operation) {

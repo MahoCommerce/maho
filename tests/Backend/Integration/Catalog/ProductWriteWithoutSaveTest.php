@@ -52,7 +52,7 @@ function writeWithoutSaveProduct(array $websiteIds = [1]): Mage_Catalog_Model_Pr
 
 function writeWithoutSaveCategory(): Mage_Catalog_Model_Category
 {
-    $rootId = (int) Mage::app()->getStore(1)->getRootCategoryId();
+    $rootId = Mage::app()->getStore(1)->getRootCategoryId();
     /** @var Mage_Catalog_Service_Category $service */
     $service = Mage::getService('catalog/category');
     $category = $service->newCategory($rootId);

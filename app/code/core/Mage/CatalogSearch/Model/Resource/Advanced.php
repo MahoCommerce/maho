@@ -69,7 +69,7 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
                 $condition = ['in' => $value];
             }
         } else {
-            if ((string) $value !== '') {
+            if ($value !== '') {
                 if (in_array($attribute->getBackendType(), ['varchar', 'text', 'static'])) {
                     $condition = ['like' => '%' . $value . '%']; // text search
                 } else {

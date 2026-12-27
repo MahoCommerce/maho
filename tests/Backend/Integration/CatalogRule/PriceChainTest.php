@@ -432,7 +432,7 @@ it('serves the price for the rules active on the store date', function (
     $previousStore = $app->getStore();
     $previousTimezone = $store->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE);
     $storeId = (int) $store->getId();
-    $websiteId = (int) $store->getWebsiteId();
+    $websiteId = $store->getWebsiteId();
     $time = new DateTimeImmutable('2026-11-22 12:00:00 UTC');
     $product = createCatalogPromotionProduct($websiteId);
     $productId = (int) $product->getId();
@@ -486,7 +486,7 @@ it('uses the store calendar for the rule dates', function (string $promotionDay,
     $websitePath = 'websites/' . $app->getWebsite($store->getWebsiteId())->getCode() . '/' . $timezonePath;
     $previousWebsiteZone = (string) Mage::getConfig()->getNode($websitePath);
     $storeId = (int) $store->getId();
-    $websiteId = (int) $store->getWebsiteId();
+    $websiteId = $store->getWebsiteId();
     $product = createCatalogPromotionProduct($websiteId);
     $productId = (int) $product->getId();
     $locale = $app->getLocale();
@@ -542,7 +542,7 @@ it('prices a configurable option at the exact active rule boundaries', function 
     $previousCache = $cache->getValue();
     try {
         $app->setCurrentStore($store);
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $product = createPriceWebsiteProduct('catalog-rule-boundary', 100.0)
             ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE)
             ->setStoreId((int) $store->getId())

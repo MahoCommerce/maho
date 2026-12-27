@@ -236,7 +236,7 @@ final class ReportQuery
         foreach ($this->storeIds as $storeId) {
             // The store ID -1 is the placeholder of a scope without store views
             if ($storeId > 0) {
-                $websiteIds[] = (int) \Mage::app()->getStore($storeId)->getWebsiteId();
+                $websiteIds[] = \Mage::app()->getStore($storeId)->getWebsiteId();
             }
         }
         return array_values(array_unique($websiteIds));

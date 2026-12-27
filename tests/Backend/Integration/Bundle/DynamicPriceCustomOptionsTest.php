@@ -55,7 +55,7 @@ function dynamicBundleInsertOption(int $productId): int
         'is_require' => 0,
         'sort_order' => 0,
     ]);
-    $optionId = (int) max(array_diff(dynamicBundleStoredOptionIds($productId), $before));
+    $optionId = max(array_diff(dynamicBundleStoredOptionIds($productId), $before));
     $adapter->insert($resource->getTableName('catalog/product_option_title'), [
         'option_id' => $optionId,
         'store_id' => 0,

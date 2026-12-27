@@ -89,7 +89,7 @@ class Mage_Checkout_Model_Resource_Agreement_Collection extends Mage_Core_Model_
      */
     public function setIsStoreFilterWithAdmin(bool $value): static
     {
-        $this->_isStoreFilterWithAdmin = (bool) $value;
+        $this->_isStoreFilterWithAdmin = $value;
         return $this;
     }
 }

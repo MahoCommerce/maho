@@ -417,7 +417,7 @@ it('does not require a hidden category field, and keeps its value', function ():
     );
     /** @var Mage_Catalog_Service_Category $service */
     $service = Mage::getService('catalog/category');
-    $parentId = (int) Mage::app()->getDefaultStoreView()->getRootCategoryId();
+    $parentId = Mage::app()->getDefaultStoreView()->getRootCategoryId();
     $newCategory = fn(string $isBrand) => $service->newCategory($parentId)
         ->setName('Pest Dependency ' . uniqid())->setIsActive(1)->setIncludeInMenu(1)
         ->setAvailableSortBy(['position'])->setDefaultSortBy('position')->setData($this->code, $isBrand);

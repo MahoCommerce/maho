@@ -256,7 +256,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      */
     public function setIsAnonymous(bool $flag): static
     {
-        $this->_isAnonymous = (bool) $flag;
+        $this->_isAnonymous = $flag;
         return $this;
     }
 
@@ -578,7 +578,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
                 }
             }
 
-            $this->_sortInstructions[$name] = [$siblingName, (bool) $after, $key !== false];
+            $this->_sortInstructions[$name] = [$siblingName, $after, $key !== false];
         }
 
         return $this;

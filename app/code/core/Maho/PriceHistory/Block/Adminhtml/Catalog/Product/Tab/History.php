@@ -129,7 +129,7 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History extends Mage
             !$reference->getIsReduced() => $this->__('The product has no reduction.'),
             $reference->getReferencePrice() !== null => $this->__(
                 'The rule allows the store to cross out %s, the lowest price of the period, next to %s.',
-                $currency->formatTxt((float) $reference->getReferencePrice()),
+                $currency->formatTxt($reference->getReferencePrice()),
                 $currency->formatTxt((float) $reference->getComparedPrice()),
             ),
             Maho_PriceHistory_Model_Source_Status::getStatus($reference) === Maho_PriceHistory_Model_Source_Status::HIDDEN_NOT_LOWER => $this->__(

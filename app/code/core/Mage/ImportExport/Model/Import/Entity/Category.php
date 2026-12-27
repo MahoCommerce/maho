@@ -563,7 +563,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         }
 
         $categoryId = (int) $category->getId();
-        $this->_categoryIds[$categoryId] = (int) $category->getParentId();
+        $this->_categoryIds[$categoryId] = $category->getParentId();
         $this->_categorySetIds[$categoryId] = (int) $category->getAttributeSetId();
         if ($key !== null) {
             $this->_keyMap->add($categoryId, ...$key);

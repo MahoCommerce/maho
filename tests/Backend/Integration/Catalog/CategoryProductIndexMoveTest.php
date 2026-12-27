@@ -19,7 +19,7 @@ beforeEach(function (): void {
 
     $resource = Mage::getSingleton('core/resource');
     $store = Mage::app()->getDefaultStoreView();
-    $this->rootId = (int) $store->getRootCategoryId();
+    $this->rootId = $store->getRootCategoryId();
     $categoryTable = $resource->getTableName('catalog/category');
     $productTable = $resource->getTableName('catalog/product');
 
@@ -53,7 +53,7 @@ beforeEach(function (): void {
     $this->productId = (int) $this->db->lastInsertId($productTable);
     $this->db->insert($resource->getTableName('catalog/product_website'), [
         'product_id' => $this->productId,
-        'website_id' => (int) $store->getWebsiteId(),
+        'website_id' => $store->getWebsiteId(),
     ]);
     $values = [
         'status' => Mage_Catalog_Model_Product_Status::STATUS_ENABLED,

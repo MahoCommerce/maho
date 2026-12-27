@@ -34,7 +34,7 @@ it('orders attribute observers by module dependency', function (): void {
     $positions = [];
     $pos = 0;
     foreach (Mage::getConfig()->getNode('modules')->children() as $name => $mod) {
-        $positions[(string) $name] = $pos++;
+        $positions[$name] = $pos++;
     }
 
     // Extract the module position for each observer in execution order

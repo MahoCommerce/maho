@@ -921,7 +921,7 @@ it('loads the Recently Viewed collection with price data joined without strict G
     if (!$storeId) {
         $this->markTestSkipped('Need a non-admin store for the price data join');
     }
-    $websiteId = (int) Mage::app()->getStore($storeId)->getWebsiteId();
+    $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
 
     $collection = Mage::getModel('reports/product_index_viewed')->getCollection();
     $collection->addAttributeToSelect('name');

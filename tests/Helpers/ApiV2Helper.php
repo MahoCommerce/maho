@@ -1170,7 +1170,7 @@ class ApiV2Helper
     private static function loadOrCreateTestCustomer(string $email, string $firstname, string $lastname): ?int
     {
         try {
-            $websiteId = (int) \Mage::app()->getStore(1)->getWebsiteId() ?: 1;
+            $websiteId = \Mage::app()->getStore(1)->getWebsiteId() ?: 1;
 
             $customer = \Mage::getModel('customer/customer')
                 ->setWebsiteId($websiteId)
@@ -1239,7 +1239,7 @@ class ApiV2Helper
     private static function lookupCategoryId(): ?int
     {
         try {
-            $rootId = (int) \Mage::app()->getStore(1)->getRootCategoryId();
+            $rootId = \Mage::app()->getStore(1)->getRootCategoryId();
             $category = \Mage::getModel('catalog/category')->getCollection()
                 ->addFieldToFilter('path', ['like' => "1/{$rootId}/%"])
                 ->addFieldToFilter('level', ['gt' => 1])

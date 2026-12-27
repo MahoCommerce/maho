@@ -38,7 +38,7 @@ beforeEach(function (): void {
     $this->defaultStoreId = (int) Mage::app()->getDefaultStoreView()->getId();
     $this->service = Mage::getService('checkout/cart');
     $this->customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) $this->store->getWebsiteId())
+        ->setWebsiteId($this->store->getWebsiteId())
         ->setStoreId((int) $this->store->getId())
         ->setGroupId(1)
         ->setFirstname('Website')

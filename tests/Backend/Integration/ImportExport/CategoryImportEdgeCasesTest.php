@@ -89,7 +89,7 @@ it('handles very deep category hierarchies', function (): void {
     // Check deepest level was created correctly
     $deepestCategory = findCategoryByUrlKeyEdgeCase('level-10');
     expect($deepestCategory)->not->toBeNull()
-        ->and((int) $deepestCategory->getLevel())->toBe(11); // Root=1, Default=2, so level-10 = 11
+        ->and($deepestCategory->getLevel())->toBe(11); // Root=1, Default=2, so level-10 = 11
 
     // Check path integrity
     $pathIds = explode('/', $deepestCategory->getPath());
@@ -302,9 +302,9 @@ it('validates category tree structure integrity after import', function (): void
         ->and($grandchild->getParentId())->toBe((int) $child1->getId());
 
     // Check levels are sequential
-    expect((int) $child1->getLevel())->toBe((int) $rootCat->getLevel() + 1)
-        ->and((int) $child2->getLevel())->toBe((int) $rootCat->getLevel() + 1)
-        ->and((int) $grandchild->getLevel())->toBe((int) $child1->getLevel() + 1);
+    expect($child1->getLevel())->toBe($rootCat->getLevel() + 1)
+        ->and($child2->getLevel())->toBe($rootCat->getLevel() + 1)
+        ->and($grandchild->getLevel())->toBe($child1->getLevel() + 1);
 
     // Check path contains parent IDs
     expect($child1->getPath())->toContain((string) $rootCat->getId())

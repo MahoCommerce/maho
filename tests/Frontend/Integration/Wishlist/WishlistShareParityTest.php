@@ -113,7 +113,7 @@ beforeEach(function (): void {
 
     $this->customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setEmail('wishlist-share-' . uniqid() . '@example.com')
         ->setFirstname('Jane')
         ->setLastname('Doe')
@@ -209,7 +209,7 @@ it('lists the items of the shared wishlist in the email when no customer session
         ->setSku($sku)->setName('Shared wishlist product')->setUrlKey($sku)->setPrice(10.0)
         ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->setTaxClassId(0)->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setTaxClassId(0)->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 100]);
     $product->save();
 

@@ -339,7 +339,7 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
 
         $name = trim((string) $child->getName());
         if ($name === '') {
-            $name = trim((string) $parent->getName() . ($values !== [] ? ' (' . implode(', ', $values) . ')' : ''));
+            $name = trim($parent->getName() . ($values !== [] ? ' (' . implode(', ', $values) . ')' : ''));
         }
         $variant['name'] = $name;
 
@@ -401,7 +401,7 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
         foreach ([$child, $parent] as $product) {
             $image = (string) $product->getImage();
             if ($image !== '' && $image !== 'no_selection') {
-                return (string) $product->getMediaConfig()->getMediaUrl($image);
+                return $product->getMediaConfig()->getMediaUrl($image);
             }
         }
 

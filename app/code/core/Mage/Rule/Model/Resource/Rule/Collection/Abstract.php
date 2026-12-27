@@ -114,7 +114,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
     public function addIsActiveFilter(int $isActive = 1): Mage_Rule_Model_Resource_Rule_Collection_Abstract
     {
         if (!$this->getFlag('is_active_filter')) {
-            $this->addFieldToFilter('is_active', (int) $isActive ? 1 : 0);
+            $this->addFieldToFilter('is_active', $isActive ? 1 : 0);
             $this->setFlag('is_active_filter', true);
         }
         return $this;

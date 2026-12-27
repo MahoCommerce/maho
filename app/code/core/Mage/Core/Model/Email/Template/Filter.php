@@ -59,7 +59,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     public function setPlainTemplateMode(bool $plainTemplateMode): static
     {
-        $this->_plainTemplateMode = (bool) $plainTemplateMode;
+        $this->_plainTemplateMode = $plainTemplateMode;
         return $this;
     }
 

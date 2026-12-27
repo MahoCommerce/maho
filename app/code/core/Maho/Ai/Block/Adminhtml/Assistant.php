@@ -261,7 +261,7 @@ class Maho_Ai_Block_Adminhtml_Assistant extends Mage_Adminhtml_Block_Template
             $model = Mage::getModel($alias)->load($id);
             if ($model->getId()) {
                 $context['entity_label'] = $labelAttribute === 'name' && $model instanceof Mage_Customer_Model_Customer
-                    ? (string) $model->getName()
+                    ? $model->getName()
                     : (string) $model->getData($labelAttribute);
             }
         } catch (\Throwable $e) {

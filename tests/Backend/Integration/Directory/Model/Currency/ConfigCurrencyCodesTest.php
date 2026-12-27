@@ -31,7 +31,7 @@ it('lists configured codes in the spelling the rate table answers on', function 
 
     $defaultAllowPath = 'default/currency/options/allow';
 
-    $originalBase = configCodesNode($basePath) ?? (string) $store->getBaseCurrencyCode();
+    $originalBase = configCodesNode($basePath) ?? $store->getBaseCurrencyCode();
     $originalAllow = configCodesNode($allowPath) ?? implode(',', $store->getAvailableCurrencyCodes());
     $originalDefaultAllow = configCodesNode($defaultAllowPath) ?? 'USD';
 

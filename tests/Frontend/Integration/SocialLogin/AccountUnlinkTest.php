@@ -34,7 +34,7 @@ function sluCreateIdentity(int $customerId, string $sub): Maho_SocialLogin_Model
 {
     return Mage::getModel('sociallogin/identity')
         ->setCustomerId($customerId)
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setProvider('google')
         ->setProviderId($sub)
         ->setProviderEmail('unlink@example.com')

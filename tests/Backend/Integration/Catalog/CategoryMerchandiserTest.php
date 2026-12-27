@@ -26,7 +26,7 @@ beforeEach(function (): void {
     ];
     $store = Mage::app()->getDefaultStoreView();
     $this->storeId = (int) $store->getId();
-    $this->rootId = (int) $store->getRootCategoryId();
+    $this->rootId = $store->getRootCategoryId();
     $productType = Mage::getSingleton('eav/config')->getEntityType('catalog_product');
     $first = 1 + (int) $this->db->fetchOne($this->db->select()
         ->from($this->tables['product'], new Maho\Db\Expr('MAX(entity_id)')));

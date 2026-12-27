@@ -221,7 +221,7 @@ class ProductQueryHandler
             'name' => $dto->name,
             'type' => strtoupper($dto->type),
             'currency' => $dto->currency,
-            'finalPrice' => (float) ($dto->finalPrice ?? $dto->price ?? 0.0),
+            'finalPrice' => $dto->finalPrice ?? $dto->price ?? 0.0,
             'stockStatus' => strtoupper(str_replace('-', '_', $dto->stockStatus)),
             'stockQty' => (int) ($dto->stockQty ?? 0),
             'images' => $dto->imageUrl ? [['url' => $dto->imageUrl, 'label' => $dto->name]] : [],
@@ -253,7 +253,7 @@ class ProductQueryHandler
         $maxDepth = $input->int('maxDepth') ?? 3;
         $includeInactive = $input->bool('includeInactive') ?? false;
         // Get root category for the store if no parent specified
-        $parentId = $input->int('parentId') ?? (int) \Mage::app()->getStore($storeId)->getRootCategoryId();
+        $parentId = $input->int('parentId') ?? \Mage::app()->getStore($storeId)->getRootCategoryId();
 
         // maxDepth is relative to the requested parent, so cap on the parent's
         // absolute tree level rather than assuming the parent is the store root.

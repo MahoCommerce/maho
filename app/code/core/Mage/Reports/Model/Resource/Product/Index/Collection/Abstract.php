@@ -114,7 +114,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
      */
     public function setCustomerId(int $id): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
-        $this->_customerId = (int) $id;
+        $this->_customerId = $id;
         return $this;
     }
 

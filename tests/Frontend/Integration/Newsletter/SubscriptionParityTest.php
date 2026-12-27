@@ -252,7 +252,7 @@ function newsletterParityCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setEmail(newsletterParityEmail())
         ->setFirstname('Jane')
         ->setLastname('Doe')

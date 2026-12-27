@@ -31,7 +31,7 @@ describe('Mage_Core_Model_Url_Rewrite::getIdPathForOtherStores', function (): vo
     });
 
     it('gives the ID path of the product alone to a custom rewrite of a product in a root category or in no category', function (): void {
-        $rootId = (int) Mage::app()->getDefaultStoreView()->getRootCategoryId();
+        $rootId = Mage::app()->getDefaultStoreView()->getRootCategoryId();
         $inRoot = Mage::getModel('core/url_rewrite')->setIsSystem(false)->setProductId(7)->setCategoryId($rootId)->setIdPath('17630_2');
         $withoutCategory = Mage::getModel('core/url_rewrite')->setIsSystem(false)->setProductId(7)->setIdPath('17630_3');
 

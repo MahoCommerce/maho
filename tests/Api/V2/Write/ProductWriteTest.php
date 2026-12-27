@@ -389,7 +389,7 @@ describe('Product Update (REST)', function (): void {
         $suffix = substr(uniqid(), -8);
 
         Tests\Helpers\ApiV2Helper::ensureMahoBootstrapped();
-        $rootId = (int) Mage::app()->getStore(1)->getRootCategoryId();
+        $rootId = Mage::app()->getStore(1)->getRootCategoryId();
         $categoryId = (int) Mage::getModel('catalog/category')->getCollection()
             ->addFieldToFilter('path', ['like' => "1/{$rootId}/%"])
             ->setOrder('entity_id', 'ASC')
@@ -451,7 +451,7 @@ describe('Product Update (REST)', function (): void {
         $suffix = substr(uniqid(), -8);
 
         Tests\Helpers\ApiV2Helper::ensureMahoBootstrapped();
-        $rootId = (int) Mage::app()->getStore(1)->getRootCategoryId();
+        $rootId = Mage::app()->getStore(1)->getRootCategoryId();
         $categoryIds = array_map(intval(...), Mage::getModel('catalog/category')->getCollection()
             ->addFieldToFilter('path', ['like' => "1/{$rootId}/%"])
             ->setOrder('entity_id', 'ASC')

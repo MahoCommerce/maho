@@ -75,7 +75,7 @@ class Mage_Api2_Model_Renderer_Xml implements Mage_Api2_Model_Renderer_Interface
                 throw new Exception('Prepare data must be an object or an array.');
             }
         }
-        $data = $data instanceof \Maho\DataObject ? $data->toArray() : (array) $data;
+        $data = $data instanceof \Maho\DataObject ? $data->toArray() : $data;
         $isAssoc = !preg_match('/^\d+$/', implode('', array_keys($data)));
 
         $preparedData = [];

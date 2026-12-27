@@ -50,7 +50,7 @@ class Mage_Catalog_Model_Category_Merchandiser
         $default = max(1, Mage::getStoreConfigAsInt("catalog/frontend/{$mode}_per_page", $storeId));
         $allowed = array_filter(array_map(intval(...), explode(',', (string) Mage::getStoreConfig("catalog/frontend/{$mode}_per_page_values", $storeId))), boolval(...));
 
-        return $allowed === [] || in_array($default, $allowed, true) ? $default : (int) reset($allowed);
+        return $allowed === [] || in_array($default, $allowed, true) ? $default : reset($allowed);
     }
 
     /**

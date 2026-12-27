@@ -32,7 +32,7 @@ class ModuleInspector
         }
 
         foreach ($node->children() as $name => $moduleNode) {
-            $modules[(string) $name] = (bool) $moduleNode->is('active');
+            $modules[$name] = (bool) $moduleNode->is('active');
         }
 
         return $modules;

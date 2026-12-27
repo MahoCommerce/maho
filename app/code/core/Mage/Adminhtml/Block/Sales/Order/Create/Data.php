@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Data extends Mage_Adminhtml_Block_
         $codes = array_keys($store->getServeableCurrencyRates());
 
         // The base currency needs no rate to record an order in, even when kept off the storefront
-        $baseCode = (string) $store->getBaseCurrencyCode();
+        $baseCode = $store->getBaseCurrencyCode();
         if (!in_array($baseCode, $codes, true)) {
             $codes[] = $baseCode;
         }

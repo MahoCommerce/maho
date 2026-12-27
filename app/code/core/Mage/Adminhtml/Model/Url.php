@@ -127,7 +127,7 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
     public function getSecretKeyPairs(): array
     {
         $request = $this->getRequest();
-        $path = explode('/', trim((string) $request->getOriginalPathInfo(), '/'));
+        $path = explode('/', trim($request->getOriginalPathInfo(), '/'));
         $dispatchedAction = $request->getActionName();
 
         $candidates = [

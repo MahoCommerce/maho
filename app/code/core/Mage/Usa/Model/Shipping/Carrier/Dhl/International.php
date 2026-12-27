@@ -513,7 +513,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         $roundWeights = $this->roundWeights;
         $this->roundWeights = false;
         try {
-            return (float) $this->_getWeight($weight, $maxWeight);
+            return $this->_getWeight($weight, $maxWeight);
         } finally {
             $this->roundWeights = $roundWeights;
         }
@@ -854,7 +854,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
                         $code = isset($nodeCondition->ConditionCode) ? (string) $nodeCondition->ConditionCode : 0;
                         $data = isset($nodeCondition->ConditionData) ? (string) $nodeCondition->ConditionData : '';
-                        $this->_errors[$code] = Mage::helper('usa')->__('Error #%s : %s', trim((string) $code), trim((string) $data));
+                        $this->_errors[$code] = Mage::helper('usa')->__('Error #%s : %s', trim((string) $code), trim($data));
                     } else {
                         if (isset($xml->GetQuoteResponse->BkgDetails->QtdShp)) {
                             foreach ($xml->GetQuoteResponse->BkgDetails->QtdShp as $quotedShipment) {
@@ -1539,18 +1539,18 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                         $awbinfoData['service'] = (string) $shipmentInfo->ShipmentDesc;
                     }
 
-                    $awbinfoData['weight'] = (string) $shipmentInfo->Weight . ' ' . (string) $shipmentInfo->WeightUnit;
+                    $awbinfoData['weight'] = $shipmentInfo->Weight . ' ' . $shipmentInfo->WeightUnit;
 
                     $packageProgress = [];
                     if (isset($shipmentInfo->ShipmentEvent)) {
                         foreach ($shipmentInfo->ShipmentEvent as $shipmentEvent) {
                             $shipmentEventArray = [];
-                            $shipmentEventArray['activity'] = (string) $shipmentEvent->ServiceEvent->EventCode
-                                . ' ' . (string) $shipmentEvent->ServiceEvent->Description;
+                            $shipmentEventArray['activity'] = $shipmentEvent->ServiceEvent->EventCode
+                                . ' ' . $shipmentEvent->ServiceEvent->Description;
                             $shipmentEventArray['deliverydate'] = (string) $shipmentEvent->Date;
                             $shipmentEventArray['deliverytime'] = (string) $shipmentEvent->Time;
-                            $shipmentEventArray['deliverylocation'] = (string) $shipmentEvent->ServiceArea->Description
-                                . ' [' . (string) $shipmentEvent->ServiceArea->ServiceAreaCode . ']';
+                            $shipmentEventArray['deliverylocation'] = $shipmentEvent->ServiceArea->Description
+                                . ' [' . $shipmentEvent->ServiceArea->ServiceAreaCode . ']';
                             $packageProgress[] = $shipmentEventArray;
                         }
                         $awbinfoData['progressdetail'] = $packageProgress;

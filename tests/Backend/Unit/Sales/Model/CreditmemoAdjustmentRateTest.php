@@ -19,7 +19,7 @@ function creditmemoForOrder(?float $storeToOrderRate, string $orderCurrency = 'X
     /** @var Mage_Sales_Model_Order $order */
     $order = Mage::getModel('sales/order');
     $order->setStoreId(1)
-        ->setBaseCurrencyCode((string) Mage::app()->getStore(1)->getBaseCurrencyCode())
+        ->setBaseCurrencyCode(Mage::app()->getStore(1)->getBaseCurrencyCode())
         ->setOrderCurrencyCode($orderCurrency)
         ->setData('store_to_order_rate', $storeToOrderRate);
 

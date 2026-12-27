@@ -402,7 +402,7 @@ class Mage_Customer_Service_Customer
         $limiter->throwIfTooManyAttempts();
 
         // A password that the client sends anyway would never log in, so the account gets a random one
-        if ($this->isPasswordless((int) Mage::app()->getStore($storeId)->getWebsiteId())) {
+        if ($this->isPasswordless(Mage::app()->getStore($storeId)->getWebsiteId())) {
             $password = $customer->generatePassword(32);
             $customer->setPassword($password)->setPasswordConfirmation($password);
         }
@@ -453,7 +453,7 @@ class Mage_Customer_Service_Customer
         // A virtual order can have no billing address
         $billingAddress = $order->getBillingAddress();
         $customer = Mage::getModel('customer/customer')
-            ->setWebsiteId((int) Mage::app()->getStore($storeId)->getWebsiteId())
+            ->setWebsiteId(Mage::app()->getStore($storeId)->getWebsiteId())
             ->setStoreId($storeId)
             ->setEmail($tokenData['email'])
             ->setFirstname($billingAddress ? (string) $billingAddress->getFirstname() : '')
@@ -498,7 +498,7 @@ class Mage_Customer_Service_Customer
             try {
                 // The link opens in the store of the email, which is a store of the website of the customer when it is 0
                 $emailWebsiteId = $welcomeEmailStoreId
-                    ? (int) Mage::app()->getStore($welcomeEmailStoreId)->getWebsiteId()
+                    ? Mage::app()->getStore($welcomeEmailStoreId)->getWebsiteId()
                     : (int) $customer->getWebsiteId();
                 if ($isPasswordRandom && !$this->isPasswordless($emailWebsiteId)) {
                     $this->sendPasswordLinkEmail($customer, $welcomeEmailStoreId);
@@ -617,7 +617,7 @@ class Mage_Customer_Service_Customer
         $oldEmail = (string) $customer->getOrigData('email');
         $isChangeEmail = $oldEmail !== '' && $oldEmail !== (string) $customer->getEmail();
 
-        if (!$this->isPasswordless((int) Mage::app()->getStore()->getWebsiteId())) {
+        if (!$this->isPasswordless(Mage::app()->getStore()->getWebsiteId())) {
             if ($requirePassword || $currentPassword !== null) {
                 $this->verifyPassword($customer, (string) $currentPassword);
             } elseif ($isChangeEmail) {
@@ -627,7 +627,7 @@ class Mage_Customer_Service_Customer
         }
         $isChangePassword = $customer->getPassword() !== '';
         // The customer proves the session with a link to the mailbox only, so a password must not replace that proof
-        if ($isChangePassword && $this->isPasswordless((int) Mage::app()->getStore()->getWebsiteId())) {
+        if ($isChangePassword && $this->isPasswordless(Mage::app()->getStore()->getWebsiteId())) {
             throw new Mage_Core_Exception_Input()
                 ->addError('password', Mage::helper('customer')->__('This store does not use passwords.'));
         }
@@ -934,7 +934,7 @@ class Mage_Customer_Service_Customer
     private function validateNew(Customer $customer, int $storeId): void
     {
         if (!$customer->getWebsiteId()) {
-            $customer->setWebsiteId((int) Mage::app()->getStore($storeId)->getWebsiteId());
+            $customer->setWebsiteId(Mage::app()->getStore($storeId)->getWebsiteId());
         }
         if ($customer->getStoreId() === null) {
             $customer->setStoreId($storeId);

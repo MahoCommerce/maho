@@ -126,7 +126,7 @@ class Mage_CatalogSearch_Block_Autocomplete_Category_List extends Mage_Core_Bloc
      */
     public function getStoreRootPath(): string
     {
-        $rootCategoryId = (int) Mage::app()->getStore()->getRootCategoryId();
+        $rootCategoryId = Mage::app()->getStore()->getRootCategoryId();
         if ($rootCategoryId === 0) {
             return '';
         }
