@@ -140,10 +140,10 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      */
     public function getUpdateGridRecordsSelect(array $ids, array &$flatColumnsToSelect, ?array $gridColumns = null): Maho\Db\Select
     {
-        $flatColumns = array_keys($this->_getReadAdapter()
+        $flatColumns = array_map(strval(...), array_keys($this->_getReadAdapter()
             ->describeTable(
                 $this->getMainTable(),
-            ));
+            )));
 
         $gridColumns ??= $this->getGridColumns();
 
@@ -185,7 +185,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
                 [$alias => str_replace('{{table}}', $tableAlias, (string) $column)],
             );
 
-            $columnsToSelect[] = $alias;
+            $columnsToSelect[] = (string) $alias;
         }
 
         return $this;

@@ -27,6 +27,8 @@ parameters:
         param: 100
         property: 100
         constant: 100
+    # PHP turns the array key '10' into an int, so the type of a string key is int|string
+    reportUnsafeArrayStringKeyCasting: detect
     tmpDir: .phpstan.cache
     reportUnmatchedIgnoredErrors: true
     checkMissingOverrideMethodAttribute: true
