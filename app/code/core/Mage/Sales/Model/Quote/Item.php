@@ -54,7 +54,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      *
      * @var list<string>
      */
-    protected array $_notRepresentOptions = ['info_buyRequest'];
+    protected array $_notRepresentOptions = ['info_buyRequest', 'bundle_selection_attributes'];
 
     /**
      * Flag stating that options were successfully saved
@@ -133,11 +133,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
         $oldQty = $this->getQty();
         $qty = $this->_prepareQty($qty);
 
-        /**
-         * We can't modify quontity of existing items which have parent
-         * This qty declared just once duering add process and is not editable
-         */
-        if (!$this->getParentItem() || !$this->getId()) {
+        // A child item gets its qty on the first add. A later add does not change it
+        if (!$this->getParentItem() || !$oldQty) {
             $this->setQtyToAdd($qty);
             $this->setQty($oldQty + $qty);
         }
@@ -304,6 +301,11 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
         // Check options
         $itemOptions = $this->getOptionsByCode();
         $productOptions = $product->getCustomOptions();
+
+        // A child item stays the same item when the merchant adds a file to its downloadable product
+        if ($product->getParentProductId()) {
+            unset($itemOptions['downloadable_link_ids'], $productOptions['downloadable_link_ids']);
+        }
 
         if (!$this->compareOptions($itemOptions, $productOptions)) {
             return false;
