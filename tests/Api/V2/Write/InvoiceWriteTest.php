@@ -379,7 +379,7 @@ function seedOpenInvoice(): ?int
         return (int) $invoice->getState() === Mage_Sales_Model_Order_Invoice::STATE_OPEN
             ? (int) $invoice->getId()
             : null;
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         return null;
     }
 }
@@ -419,7 +419,7 @@ function invoiceableSku(): ?string
                 break;
             }
         }
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         $sku = null;
     }
 
@@ -479,7 +479,7 @@ function seedInvoiceableOrder(int $qty = 1): ?int
 
         $order = Mage::getModel('sales/order')->load($orderId);
         return ($order->getId() && $order->canInvoice()) ? $orderId : null;
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         return null;
     }
 }

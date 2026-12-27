@@ -145,7 +145,7 @@ function salesDocFindRow(string $table, array $columns): ?array
             $read->select()->from($table, $columns)->order('entity_id DESC')->limit(1),
         );
         return $row ?: null;
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         return null;
     }
 }

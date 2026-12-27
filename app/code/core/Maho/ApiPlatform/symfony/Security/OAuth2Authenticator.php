@@ -71,9 +71,9 @@ class OAuth2Authenticator extends AbstractAuthenticator
         } catch (\Lcobucci\JWT\Validation\RequiredConstraintsViolated $e) {
             $message = $e->getMessage();
             if (str_contains($message, 'expired') || str_contains($message, 'used before')) {
-                throw new CustomUserMessageAuthenticationException('Token has expired');
+                throw new CustomUserMessageAuthenticationException('Token has expired', previous: $e);
             }
-            throw new CustomUserMessageAuthenticationException('Invalid or expired token');
+            throw new CustomUserMessageAuthenticationException('Invalid or expired token', previous: $e);
         } catch (\Lcobucci\JWT\Token\InvalidTokenStructure|\Lcobucci\JWT\Encoding\CannotDecodeContent) {
             throw new CustomUserMessageAuthenticationException('Malformed token');
         } catch (\Exception) {

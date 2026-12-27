@@ -20,7 +20,7 @@ afterAll(function (): void {
         try {
             $write = Mage::getSingleton('core/resource')->getConnection('core_write');
             $write->delete('blog_post_entity', ['entity_id = ?' => $id]);
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Ignore cleanup errors
         }
     }
@@ -28,7 +28,7 @@ afterAll(function (): void {
         try {
             $write = Mage::getSingleton('core/resource')->getConnection('core_write');
             $write->delete('blog_category_entity', ['entity_id = ?' => $id]);
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Ignore cleanup errors
         }
     }

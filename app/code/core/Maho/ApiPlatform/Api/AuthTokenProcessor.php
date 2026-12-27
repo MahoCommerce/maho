@@ -150,7 +150,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             throw $e;
         } catch (\Exception $e) {
             \Mage::logException($e);
-            throw new HttpException(500, 'An error occurred during authentication');
+            throw new HttpException(500, 'An error occurred during authentication', previous: $e);
         }
     }
 
@@ -215,7 +215,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             throw $e;
         } catch (\Exception $e) {
             \Mage::logException($e);
-            throw new HttpException(500, 'An error occurred during authentication');
+            throw new HttpException(500, 'An error occurred during authentication', previous: $e);
         }
     }
 
@@ -259,7 +259,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             throw $e;
         } catch (\Exception $e) {
             \Mage::logException($e);
-            throw new HttpException(500, 'An error occurred during authentication');
+            throw new HttpException(500, 'An error occurred during authentication', previous: $e);
         }
     }
 

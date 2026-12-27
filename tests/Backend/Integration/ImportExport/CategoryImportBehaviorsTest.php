@@ -35,7 +35,7 @@ afterEach(function (): void {
         }
         try {
             $category->delete();
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Ignore cleanup errors
         }
     }
@@ -499,7 +499,7 @@ describe('Behavior Comparison', function (): void {
         foreach ($collection as $category) {
             try {
                 $category->delete();
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // Ignore cleanup errors
             }
         }

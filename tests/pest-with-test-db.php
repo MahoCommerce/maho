@@ -578,7 +578,7 @@ class PestTestRunner
         try {
             $this->executeCommand($pestCmd);
             return 0;
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Extract exit code from the exception or return 1
             return 1;
         }

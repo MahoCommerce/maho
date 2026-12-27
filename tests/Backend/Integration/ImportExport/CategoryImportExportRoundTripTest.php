@@ -40,7 +40,7 @@ afterEach(function (): void {
         }
         try {
             $category->delete();
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Ignore cleanup errors
         }
     }

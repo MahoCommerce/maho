@@ -41,7 +41,7 @@ afterEach(function (): void {
         foreach ($collection as $category) {
             try {
                 $category->delete();
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // Ignore deletion errors in cleanup
             }
         }
