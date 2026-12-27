@@ -27,12 +27,7 @@ final class TestEnv
 
     public static function has(string ...$names): bool
     {
-        foreach ($names as $name) {
-            if (self::get($name) === '') {
-                return false;
-            }
-        }
-        return true;
+        return array_all($names, fn($name) => self::get($name) !== '');
     }
 
     public static function load(): void

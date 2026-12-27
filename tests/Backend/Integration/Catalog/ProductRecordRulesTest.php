@@ -220,7 +220,7 @@ describe('the product service', function (): void {
     it('copies the values of a store view to another store view, in the service and on the admin page', function (): void {
         $product = productRecordCreate('PEST-RECORD-COPY');
         $productId = (int) $product->getId();
-        $target = (int) array_values(array_diff(array_keys(Mage::app()->getStores()), [1]))[0];
+        $target = (int) array_first(array_diff(array_keys(Mage::app()->getStores()), [1]));
         $storeName = fn(int $storeId): string => (string) Mage::getResourceSingleton('catalog/product')->getAttributeRawValue($productId, 'name', $storeId);
         $setNames = function () use ($productId, $target): void {
             Mage::getSingleton('catalog/product_action')->updateAttributes([$productId], ['name' => 'Pest source name'], 1);

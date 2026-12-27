@@ -267,7 +267,7 @@ describe('PUT /api/rest/v2/guest-carts/{id}/items/{itemId} (Update Item)', funct
 
         $items = $response['json']['items'];
         $updatedItem = array_filter($items, fn($i): bool => $i['id'] == $itemId);
-        $updatedItem = array_values($updatedItem)[0] ?? null;
+        $updatedItem = array_first($updatedItem);
 
         expect($updatedItem)->not->toBeNull();
         expect((float) $updatedItem['qty'])->toBe(3.0);
