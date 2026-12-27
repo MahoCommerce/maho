@@ -237,7 +237,7 @@ class Mage_Adminhtml_Newsletter_TemplateController extends Mage_Adminhtml_Contro
         $this->loadLayout();
 
         $data = $this->getRequest()->getParams();
-        if (empty($data) || !isset($data['id'])) {
+        if ($data === [] || !isset($data['id'])) {
             $this->_forward('noRoute');
             return;
         }

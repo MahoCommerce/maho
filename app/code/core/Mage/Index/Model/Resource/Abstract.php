@@ -229,7 +229,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
                     $counter = 0;
                 }
             }
-            if (!empty($data)) {
+            if ($data !== []) {
                 $to->insertArray($destTable, $columns, $data);
             }
         }

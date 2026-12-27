@@ -832,7 +832,7 @@ class Kernel extends BaseKernel
      */
     private function registerModuleAutoloader(array $namespaces): void
     {
-        if (empty($namespaces) || $this->moduleAutoloaderRegistered) {
+        if ($namespaces === [] || $this->moduleAutoloaderRegistered) {
             return;
         }
 

@@ -927,7 +927,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      */
     public function _loadAttributes(bool $printQuery = false, bool $logQuery = false): static
     {
-        if (empty($this->_items) || empty($this->_itemsById) || empty($this->_selectAttributes)) {
+        if ($this->_items === [] || $this->_itemsById === [] || $this->_selectAttributes === []) {
             return $this;
         }
 
@@ -984,7 +984,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      */
     protected function _getLoadAttributesSelect(string $table, array $attributeIds = []): Maho\Db\Select
     {
-        if (empty($attributeIds)) {
+        if ($attributeIds === []) {
             $attributeIds = $this->_selectAttributes;
         }
         $entityIdField = $this->getEntity()->getEntityIdField();

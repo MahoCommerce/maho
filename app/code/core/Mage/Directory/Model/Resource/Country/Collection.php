@@ -73,7 +73,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
         }
 
         $allowCountries = explode(',', (string) $this->_getStoreConfig($configPath, $store));
-        if (!empty($allowCountries)) {
+        if ($allowCountries !== []) {
             $this->addFieldToFilter('main_table.country_id', ['in' => $allowCountries]);
         }
         return $this;

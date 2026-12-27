@@ -81,7 +81,7 @@ class Mage_CatalogRule_Block_Product_Widget_Onsale extends Mage_Catalog_Block_Pr
         $productIds = array_values(array_map(intval(...), (array) $transport->getData('product_ids')));
 
         $collection = $this->_prepareStorefrontCollection($productIds);
-        if (!empty($productIds)) {
+        if ($productIds !== []) {
             $this->_applyOrder($collection, $productIds, $rulePrices);
             $collection->setPageSize($this->getProductsCount())->setCurPage(1);
         }

@@ -590,7 +590,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
             }
         }
 
-        if (empty($allRates)) {
+        if ($allRates === []) {
             if ($this->getConfigData('showmethod')) {
                 $error = Mage::getModel('shipping/rate_result_error');
                 $error->setCarrier('usps');
@@ -1609,7 +1609,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
         // Add extra services (like delivery confirmation)
         $extraServices = $this->getExtraServices($request);
-        if (!empty($extraServices)) {
+        if ($extraServices !== []) {
             $labelData['packageDescription']['extraServices'] = $extraServices;
         }
 

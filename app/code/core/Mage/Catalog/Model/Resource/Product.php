@@ -216,7 +216,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
         $insert = array_diff($websiteIds, $oldWebsiteIds);
         $delete = array_diff($oldWebsiteIds, $websiteIds);
 
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $data = [];
             foreach ($insert as $websiteId) {
                 $data[] = [
@@ -227,7 +227,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             $adapter->insertMultiple($this->_productWebsiteTable, $data);
         }
 
-        if (!empty($delete)) {
+        if ($delete !== []) {
             foreach ($delete as $websiteId) {
                 $condition = [
                     'product_id = ?' => (int) $product->getId(),
@@ -238,7 +238,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             }
         }
 
-        if (!empty($insert) || !empty($delete)) {
+        if ($insert !== [] || $delete !== []) {
             $product->setIsChangedWebsites();
         }
 
@@ -265,7 +265,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
         $delete = array_diff($oldCategoryIds, $categoryIds);
 
         $write = $this->_getWriteAdapter();
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $data = [];
             foreach ($insert as $categoryId) {
                 if (empty($categoryId)) {
@@ -282,7 +282,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             }
         }
 
-        if (!empty($delete)) {
+        if ($delete !== []) {
             foreach ($delete as $categoryId) {
                 $where = [
                     'product_id = ?'  => (int) $object->getId(),
@@ -293,7 +293,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             }
         }
 
-        if (!empty($insert) || !empty($delete)) {
+        if ($insert !== [] || $delete !== []) {
             $object->setAffectedCategoryIds(array_merge($insert, $delete));
             $object->setIsChangedCategories(true);
         }

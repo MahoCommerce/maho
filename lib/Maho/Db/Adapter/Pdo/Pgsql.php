@@ -1020,7 +1020,7 @@ class Pgsql extends AbstractPdoAdapter
         // Get the primary key column for RETURNING clause
         $tableName = is_array($table) ? array_first($table) : (string) $table;
         $primaryKey = $this->_getPrimaryKeyColumns($tableName);
-        $returningColumn = empty($primaryKey) ? null : $primaryKey[0];
+        $returningColumn = $primaryKey === [] ? null : $primaryKey[0];
 
         // Build the statement
         $sql = sprintf(
@@ -1137,18 +1137,18 @@ class Pgsql extends AbstractPdoAdapter
         $cols = array_keys($rows[0]);
 
         $updateFields = [];
-        if (empty($fields)) {
+        if ($fields === []) {
             $fields = $cols;
         }
 
         // Get the columns to use for ON CONFLICT clause
         // First, try to find a unique constraint that matches the non-update columns
         $conflictColumns = $this->_getConflictColumns($table, $cols, $fields);
-        if (empty($conflictColumns)) {
+        if ($conflictColumns === []) {
             // Fall back to primary key
             $conflictColumns = $this->_getPrimaryKeyColumns($table);
         }
-        if (empty($conflictColumns)) {
+        if ($conflictColumns === []) {
             // Fall back to first column if no primary key
             $conflictColumns = [$cols[0]];
         }
@@ -1181,7 +1181,7 @@ class Pgsql extends AbstractPdoAdapter
         // Get the primary key column for RETURNING clause
         $tableName = is_array($table) ? array_first($table) : (string) $table;
         $primaryKey = $this->_getPrimaryKeyColumns($tableName);
-        $returningColumn = empty($primaryKey) ? null : $primaryKey[0];
+        $returningColumn = $primaryKey === [] ? null : $primaryKey[0];
 
         $conflictSql = '';
         if ($updateFields) {
@@ -1414,7 +1414,7 @@ class Pgsql extends AbstractPdoAdapter
         // Get the primary key column for RETURNING clause
         $tableName = is_array($table) ? array_first($table) : (string) $table;
         $primaryKey = $this->_getPrimaryKeyColumns($tableName);
-        $returningColumn = empty($primaryKey) ? null : $primaryKey[0];
+        $returningColumn = $primaryKey === [] ? null : $primaryKey[0];
 
         $sql = 'INSERT INTO '
             . $this->quoteIdentifier($table, true)
@@ -2032,7 +2032,7 @@ class Pgsql extends AbstractPdoAdapter
             if ($primaryKeys === [] || array_diff($primaryKeys, $insertCols)) {
                 $primaryKeys = $this->_getConflictColumns($table, $insertCols, []) ?: $primaryKeys;
             }
-            if (!empty($primaryKeys)) {
+            if ($primaryKeys !== []) {
                 $update = [];
                 foreach ($fields as $k => $v) {
                     $field = $value = null;
@@ -2157,7 +2157,7 @@ class Pgsql extends AbstractPdoAdapter
         }
 
         $pkColumns = $this->_getPrimaryKeyColumns($actualTableName);
-        if (empty($pkColumns)) {
+        if ($pkColumns === []) {
             $tableColumns = array_keys($this->describeTable($actualTableName));
             if (in_array('entity_id', $tableColumns)) {
                 $pkColumns = ['entity_id'];
@@ -2433,7 +2433,7 @@ class Pgsql extends AbstractPdoAdapter
         $primary = [];
         $columns = $table->getColumns();
 
-        if (empty($columns)) {
+        if ($columns === []) {
             throw new \Maho\Db\Exception('Table columns are not defined');
         }
 
@@ -2451,7 +2451,7 @@ class Pgsql extends AbstractPdoAdapter
         }
 
         // PRIMARY KEY
-        if (!empty($primary)) {
+        if ($primary !== []) {
             asort($primary, SORT_NUMERIC);
             $primary = array_map($this->quoteIdentifier(...), array_keys($primary));
             $definition[] = sprintf('  PRIMARY KEY (%s)', implode(', ', $primary));
@@ -2470,7 +2470,7 @@ class Pgsql extends AbstractPdoAdapter
         $definition = [];
         $indexes = $table->getIndexes();
 
-        if (!empty($indexes)) {
+        if ($indexes !== []) {
             foreach ($indexes as $indexData) {
                 if (empty($indexData['TYPE']) || $indexData['TYPE'] === 'primary') {
                     continue; // Primary key is handled in columns definition
@@ -2505,7 +2505,7 @@ class Pgsql extends AbstractPdoAdapter
         $definition = [];
         $relations = $table->getForeignKeys();
 
-        if (!empty($relations)) {
+        if ($relations !== []) {
             foreach ($relations as $fkData) {
                 $onDelete = $this->_getDdlAction($fkData['ON_DELETE']);
                 $onUpdate = $this->_getDdlAction($fkData['ON_UPDATE']);

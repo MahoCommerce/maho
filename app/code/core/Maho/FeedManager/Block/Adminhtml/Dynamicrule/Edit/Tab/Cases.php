@@ -35,7 +35,7 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit_Tab_Cases extends Mage_A
         $cases = $this->getRule()->getCases();
 
         // Ensure we have at least one case
-        if (empty($cases)) {
+        if ($cases === []) {
             $cases = [
                 [
                     'conditions' => null,

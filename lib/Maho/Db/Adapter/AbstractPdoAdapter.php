@@ -593,7 +593,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
                     $segments[] = $this->_quoteIdentifier($segment, $auto);
                 }
             }
-            if (empty($segments)) {
+            if ($segments === []) {
                 $quoted = '*';
             } else {
                 // Note: We intentionally do NOT strip the alias when it matches the column name.
@@ -634,7 +634,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
         }
 
         if (is_array($value)) {
-            if (empty($value)) {
+            if ($value === []) {
                 return 'NULL'; // Makes IN(NULL) which is always false
             }
             foreach ($value as &$val) {
@@ -1316,7 +1316,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             $sql,
         );
 
-        if (!empty($bind)) {
+        if ($bind !== []) {
             $message .= 'Bind: ' . print_r($bind, true) . "\n";
         }
 

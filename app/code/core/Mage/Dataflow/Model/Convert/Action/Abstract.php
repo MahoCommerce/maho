@@ -232,7 +232,7 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
      */
     public function runActions(array $args = []): static
     {
-        if (empty($this->_actions)) {
+        if ($this->_actions === []) {
             return $this;
         }
         foreach ($this->_actions as $action) {

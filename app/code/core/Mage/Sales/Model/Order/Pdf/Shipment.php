@@ -55,7 +55,7 @@ class Mage_Sales_Model_Order_Pdf_Shipment extends Mage_Sales_Model_Order_Pdf_Abs
             $shipments = $shipments->getItems();
         }
 
-        if (empty($shipments)) {
+        if ($shipments === []) {
             return '';
         }
 

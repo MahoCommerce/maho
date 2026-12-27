@@ -706,7 +706,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         }
 
         // Cache the results for non-search queries
-        if ($cacheKey !== null && !empty($products)) {
+        if ($cacheKey !== null && $products !== []) {
             $cacheData = [
                 'products' => array_map(fn(Product $dto): array => $dto->toArray(), $products),
                 'page' => $page,
@@ -1177,7 +1177,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
 
         // Tier prices
         $rawTiers = $product->getTierPrice();
-        if (is_array($rawTiers) && !empty($rawTiers)) {
+        if (is_array($rawTiers) && $rawTiers !== []) {
             $basePrice = (float) $product->getPrice();
             $dto->tierPrices = [];
             foreach ($rawTiers as $tp) {
@@ -1231,7 +1231,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      */
     private function batchLoadStockItems(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
 
@@ -1251,7 +1251,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      */
     private function batchLoadReviewSummaries(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
 
@@ -1277,7 +1277,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      */
     private function batchLoadCategoryIds(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
 
@@ -1411,7 +1411,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         $stockByProduct = $this->batchLoadStockItems($uniqueProductIds);
 
         $childProducts = [];
-        if ($isDynamic && !empty($uniqueProductIds)) {
+        if ($isDynamic && $uniqueProductIds !== []) {
             $collection = \Mage::getResourceModel('catalog/product_collection')
                 ->addIdFilter($uniqueProductIds)
                 ->addAttributeToSelect(['price', 'special_price', 'special_from_date', 'special_to_date'])

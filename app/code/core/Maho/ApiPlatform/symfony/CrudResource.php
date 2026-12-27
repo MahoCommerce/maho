@@ -79,7 +79,7 @@ abstract class CrudResource extends Resource
         if (!$model) {
             // Fallback: read from ApiResource extraProperties
             $attrs = $ref->getAttributes(ApiResource::class);
-            if (!empty($attrs)) {
+            if ($attrs !== []) {
                 $extra = $attrs[0]->getArguments()['extraProperties'] ?? [];
                 $model = $extra['model'] ?? null;
                 $primaryKey ??= $extra['primaryKey'] ?? null;

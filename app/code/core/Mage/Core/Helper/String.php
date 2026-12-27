@@ -303,7 +303,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      */
     public function sortMultibyte(array &$sort, bool $preserveKeys = false): array|false
     {
-        if (empty($sort)) {
+        if ($sort === []) {
             return false;
         }
         $sorted = $this->sortByStoreLocale($sort);
@@ -322,7 +322,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      */
     public function ksortMultibyte(array &$sort): array|false
     {
-        if (empty($sort)) {
+        if ($sort === []) {
             return false;
         }
         $order = array_flip(array_values($this->sortByStoreLocale(array_keys($sort))));

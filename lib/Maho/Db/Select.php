@@ -129,7 +129,7 @@ class Select implements \Stringable
     public function from(array|string|Expr|Select $name, array|string|Expr $cols = '*', ?string $schema = null): self
     {
         // Allow empty array for selecting expressions without a table (e.g., SELECT 1)
-        if (is_array($name) && empty($name)) {
+        if (is_array($name) && $name === []) {
             // Just add the columns without a table
             if ($cols) {
                 $this->columns($cols);

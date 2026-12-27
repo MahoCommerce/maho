@@ -38,7 +38,7 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
     #[\Override]
     protected function _toHtml(): string
     {
-        $html = empty($this->_children) ? '' : trim($this->getChildHtml('', true, true));
+        $html = $this->_children === [] ? '' : trim($this->getChildHtml('', true, true));
         if ($this->_dependsOnChildren && empty($html)) {
             return '';
         }

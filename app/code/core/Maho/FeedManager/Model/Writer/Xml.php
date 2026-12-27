@@ -156,7 +156,7 @@ class Maho_FeedManager_Model_Writer_Xml implements Maho_FeedManager_Model_Writer
         $xml = "  <{$this->_itemElement}>" . PHP_EOL;
 
         foreach ($data as $key => $value) {
-            if ($value === null || $value === '' || (is_array($value) && empty($value))) {
+            if ($value === null || $value === '' || (is_array($value) && $value === [])) {
                 continue;
             }
 

@@ -74,7 +74,7 @@ class Mage_Api2_Block_Adminhtml_Permissions_User_Edit_Tab_Roles extends Mage_Adm
             $userRoles = $this->_getSelectedRoles();
             if ($column->getFilter()->getValue()) {
                 $this->getCollection()->addFieldToFilter('entity_id', ['in' => $userRoles]);
-            } elseif (!empty($userRoles)) {
+            } elseif ($userRoles !== []) {
                 $this->getCollection()->addFieldToFilter('entity_id', ['nin' => $userRoles]);
             } else {
                 $this->getCollection();

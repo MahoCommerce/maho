@@ -130,7 +130,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
                 $conditionsArray = $this->_buildConditionsArray($conditionsData);
                 $feed->addData($data);
 
-                if (!empty($conditionsArray)) {
+                if ($conditionsArray !== []) {
                     $feed->getConditions()->setConditions([])->loadArray($conditionsArray);
                 }
             } else {
@@ -178,7 +178,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
     {
         $arr = $this->_convertFlatToRecursive($conditionsData);
 
-        if (empty($arr) || !isset($arr[1])) {
+        if ($arr === [] || !isset($arr[1])) {
             return [];
         }
 
@@ -723,7 +723,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
         $feedIds = $this->getRequest()->getParam('feed_ids');
         $status = (int) $this->getRequest()->getParam('status');
 
-        if (!is_array($feedIds) || empty($feedIds)) {
+        if (!is_array($feedIds) || $feedIds === []) {
             $this->_getSession()->addError($this->__('Please select feeds.'));
             $this->_redirect('*/*/');
             return;
@@ -752,7 +752,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
     {
         $feedIds = $this->getRequest()->getParam('feed_ids');
 
-        if (!is_array($feedIds) || empty($feedIds)) {
+        if (!is_array($feedIds) || $feedIds === []) {
             $this->_getSession()->addError($this->__('Please select feeds to delete.'));
             $this->_redirect('*/*/');
             return;
@@ -781,7 +781,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
     {
         $feedIds = $this->getRequest()->getParam('feed_ids');
 
-        if (!is_array($feedIds) || empty($feedIds)) {
+        if (!is_array($feedIds) || $feedIds === []) {
             $this->_getSession()->addError($this->__('Please select feeds to generate.'));
             $this->_redirect('*/*/');
             return;
@@ -1034,7 +1034,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
         }
 
         $this->getResponse()->setBodyJson([
-            'success' => !empty($jobs),
+            'success' => $jobs !== [],
             'jobs' => $jobs,
             'errors' => $errors,
             'message' => $this->__('Initialized %d feed(s) for generation', count($jobs)),

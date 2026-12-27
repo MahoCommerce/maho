@@ -175,7 +175,7 @@ class Maho_FeedManager_Model_Writer_Json implements Maho_FeedManager_Model_Write
         $jsonStructure = $feed->getJsonStructure();
         if ($jsonStructure) {
             $structure = Mage::helper('core')->jsonDecode($jsonStructure);
-            if (is_array($structure) && !empty($structure)) {
+            if (is_array($structure) && $structure !== []) {
                 $this->setStructure($structure);
             }
         }

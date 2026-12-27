@@ -25,7 +25,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
         $attribute = $this->getAttribute();
         if ($attribute && $attribute->getData('file_extensions')) {
             $extensions = array_filter(array_map(trim(...), explode(',', $attribute->getData('file_extensions'))), boolval(...));
-            if (!empty($extensions)) {
+            if ($extensions !== []) {
                 $validator->setAllowedExtensions($extensions);
             }
         }

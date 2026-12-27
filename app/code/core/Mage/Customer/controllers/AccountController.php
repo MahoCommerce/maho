@@ -332,7 +332,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         try {
             $errors = $this->_getCustomerErrors($customer);
 
-            if (empty($errors)) {
+            if ($errors === []) {
                 $this->getService()->register(
                     $customer,
                     (int) Mage::app()->getStore()->getId(),

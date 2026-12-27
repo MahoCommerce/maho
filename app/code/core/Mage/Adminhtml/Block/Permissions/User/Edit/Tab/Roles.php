@@ -99,7 +99,7 @@ class Mage_Adminhtml_Block_Permissions_User_Edit_Tab_Roles extends Mage_Adminhtm
     private function filterByUserAssignment(Mage_Admin_Model_Resource_Role_Collection $collection, Mage_Adminhtml_Block_Widget_Grid_Column $column): void
     {
         $userRoles = $this->_getSelectedRoles();
-        if (empty($userRoles)) {
+        if ($userRoles === []) {
             $userRoles = 0;
         }
         if ($column->getFilter()->getValue()) {

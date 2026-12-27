@@ -123,7 +123,7 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
         if ($addFormKey) {
             $routeParams[Mage_Core_Model_Url::FORM_KEY] = Mage::getSingleton('core/session')->getFormKey();
         }
-        if (!empty($additional)) {
+        if ($additional !== []) {
             $routeParams = array_merge($routeParams, $additional);
         }
         if ($product->hasUrlDataObject()) {

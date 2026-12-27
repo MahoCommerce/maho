@@ -178,7 +178,7 @@ class Mage_Index_Model_Observer
                 }
             }
 
-            if (!empty($eventList)) {
+            if ($eventList !== []) {
                 $where = sprintf('event_id in (%s)', implode(',', $eventList));
                 $writeConnection->delete($indexEventTableName, $where);
             }

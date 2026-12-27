@@ -201,7 +201,7 @@ class Maho_Giftcard_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Reso
 
         $productIds = $write->fetchCol($select);
 
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return;
         }
 

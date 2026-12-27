@@ -244,7 +244,7 @@ it('maintains hierarchical order in export', function (): void {
     }
 
     // Report any hierarchy violations
-    if (!empty($hierarchyViolations)) {
+    if ($hierarchyViolations !== []) {
         expect(false)->toBeTrue('Hierarchy violations found: ' . implode(', ', $hierarchyViolations));
     }
 

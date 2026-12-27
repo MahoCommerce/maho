@@ -90,14 +90,14 @@ class Maho_Intelligence_Model_Provider_Layout
                 ];
 
                 $childBlocks = $this->extractBlocks($child);
-                if (!empty($childBlocks)) {
+                if ($childBlocks !== []) {
                     $block['children'] = $childBlocks;
                 }
 
                 $blocks[] = $block;
             } elseif ($child->getName() === 'reference') {
                 $refBlocks = $this->extractBlocks($child);
-                if (!empty($refBlocks)) {
+                if ($refBlocks !== []) {
                     $blocks[] = [
                         'reference' => (string) ($child['name'] ?? ''),
                         'children' => $refBlocks,

@@ -179,7 +179,7 @@ T: {{telephone}}';
             }
         }
 
-        if (empty($errors)) {
+        if ($errors === []) {
             return true;
         }
         return $errors;

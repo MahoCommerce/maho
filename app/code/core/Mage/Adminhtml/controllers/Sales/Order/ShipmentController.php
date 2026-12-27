@@ -465,7 +465,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
                 $ids = $request->getParam('shipment_ids');
                 // Keep only values that are non-zero when cast to int
                 $ids = array_filter($ids, fn(mixed $o): bool => (int) $o !== 0);
-                if (!empty($ids)) {
+                if ($ids !== []) {
                     $shipments = Mage::getResourceModel('sales/order_shipment_collection')
                         ->addFieldToFilter('entity_id', ['in' => $ids]);
                 }
@@ -474,7 +474,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
                 $ids = $request->getParam('order_ids');
                 // Keep only values that are non-zero when cast to int
                 $ids = array_filter($ids, fn(mixed $o): bool => (int) $o !== 0);
-                if (!empty($ids)) {
+                if ($ids !== []) {
                     $shipments = Mage::getResourceModel('sales/order_shipment_collection')
                         ->setOrderFilter(['in' => $ids]);
                 }
@@ -490,7 +490,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
             }
         }
 
-        if (!empty($labelsContent)) {
+        if ($labelsContent !== []) {
             if (count($labelsContent) === 1) {
                 // Single label - direct PDF download
                 $this->_prepareDownloadResponse('ShippingLabel.pdf', $labelsContent[0], 'application/pdf');

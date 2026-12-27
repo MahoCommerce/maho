@@ -1452,7 +1452,7 @@ XML;
             $output?->writeln("<comment>WARNING: $message</comment>");
         }
         $columns = array_values(array_intersect($columns, $tableColumns));
-        if (empty($columns)) {
+        if ($columns === []) {
             return false;
         }
 
@@ -1487,7 +1487,7 @@ XML;
                         }
                     }
                 }
-                if (!empty($updateData)) {
+                if ($updateData !== []) {
                     $writeConnection->update(
                         $table,
                         $updateData,
@@ -1523,7 +1523,7 @@ XML;
 
         $tableColumns = array_keys($readConnection->describeTable($table));
         $columns = array_values(array_intersect($columns, $tableColumns));
-        if (empty($columns)) {
+        if ($columns === []) {
             return [];
         }
 

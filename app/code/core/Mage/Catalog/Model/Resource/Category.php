@@ -113,7 +113,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
         $childrenIds = array_map(intval(...), $adapter->fetchCol($select, ['c_path' => $object->getPath() . '/%']));
 
-        if (!empty($childrenIds)) {
+        if ($childrenIds !== []) {
             $adapter->delete(
                 $this->getEntityTable(),
                 ['entity_id IN (?)' => $childrenIds],
@@ -156,7 +156,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
             $toUpdateChild = array_filter(explode('/', (string) $object->getPath()), fn(string $v): bool => $v !== '');
 
-            if (!empty($toUpdateChild)) {
+            if ($toUpdateChild !== []) {
                 $this->_getWriteAdapter()->update(
                     $this->getEntityTable(),
                     ['children_count'  => new Maho\Db\Expr('children_count+1')],
@@ -280,7 +280,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         /**
          * Delete products from category
          */
-        if (!empty($delete)) {
+        if ($delete !== []) {
             $cond = [
                 'product_id IN(?)' => array_keys($delete),
                 'category_id=?' => $id,
@@ -291,7 +291,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         /**
          * Add products to category
          */
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $data = [];
             foreach ($insert as $productId => $position) {
                 $data[] = [
@@ -328,7 +328,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             $adapter->insertOnDuplicate($this->_categoryProductTable, $chunk, ['position', 'is_pinned']);
         }
 
-        if (!empty($insert) || !empty($delete)) {
+        if ($insert !== [] || $delete !== []) {
             $productIds = array_unique(array_merge(array_keys($insert), array_keys($delete)));
             Mage::dispatchEvent('catalog_category_change_products', [
                 'category'      => $category,
@@ -336,7 +336,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ]);
         }
 
-        if (!empty($insert) || !empty($update) || !empty($delete)) {
+        if ($insert !== [] || $update !== [] || $delete !== []) {
             $category->setIsChangedProductList();
 
             /**
@@ -493,7 +493,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      */
     public function verifyIds(array $ids): array
     {
-        if (empty($ids)) {
+        if ($ids === []) {
             return [];
         }
 

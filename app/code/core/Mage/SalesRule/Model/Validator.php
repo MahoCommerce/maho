@@ -1409,7 +1409,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
                 }
             }
         }
-        if (!empty($itemsSorted)) {
+        if ($itemsSorted !== []) {
             $items = array_merge($itemsSorted, $items);
         }
         return $items;

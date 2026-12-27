@@ -141,7 +141,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
                 $attributeIds[] = $attribute->getId();
             }
         }
-        if (empty($attributeIds)) {
+        if ($attributeIds === []) {
             return false;
         }
 
@@ -180,7 +180,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
             ->where((string) $resHelper->getCILike($ifValue, $this->_searchQuery, ['position' => 'any']));
 
         $options = $this->getConnection()->fetchAll($select);
-        if (empty($options)) {
+        if ($options === []) {
             return false;
         }
 

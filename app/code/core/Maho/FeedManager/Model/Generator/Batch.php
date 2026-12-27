@@ -557,7 +557,7 @@ class Maho_FeedManager_Model_Generator_Batch
             return false;
         }
 
-        return !empty($this->_state);
+        return $this->_state !== [];
     }
 
     /**

@@ -156,7 +156,7 @@ describe('GraphQL Cart - Add To Cart Mutation', function (): void {
          */
         expect($cart)->toHaveKey('prices');
         $prices = $cart['prices'];
-        if (is_array($prices) && !empty($prices)) {
+        if (is_array($prices) && $prices !== []) {
             expect($prices)->toHaveKey('subtotal');
             expect($prices)->toHaveKey('grandTotal');
         }

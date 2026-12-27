@@ -130,14 +130,14 @@ class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
     public function getCategoryUrlPath(Maho_Blog_Model_Category $category, ?array $urlKeys = null): string
     {
         $pathIds = $category->getPathIds();
-        if (empty($pathIds)) {
+        if ($pathIds === []) {
             return $category->getUrlKey();
         }
 
         $ancestorIds = array_filter($pathIds, fn(int $id): bool => $id !== (int) $category->getId());
         if ($urlKeys !== null) {
             // Use pre-loaded url keys
-        } elseif (!empty($ancestorIds)) {
+        } elseif ($ancestorIds !== []) {
             /** @var Maho_Blog_Model_Resource_Category $resource */
             $resource = Mage::getResourceSingleton('blog/category');
             $urlKeys = $resource->getUrlKeysByIds($ancestorIds);
@@ -268,7 +268,7 @@ class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
             $rootId = Maho_Blog_Model_Category::ROOT_PARENT_ID;
             $parentIds = array_filter($pathIds, fn(string $id): bool => (int) $id !== $rootId && (int) $id !== (int) $category->getId());
 
-            if (!empty($parentIds)) {
+            if ($parentIds !== []) {
                 $parentCollection = Mage::getResourceModel('blog/category_collection')
                     ->addFieldToFilter('entity_id', ['in' => $parentIds]);
 

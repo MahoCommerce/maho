@@ -211,7 +211,7 @@ class Maho_CustomerSegmentation_Helper_Coupon extends Mage_Core_Helper_Abstract
         // Check if rule has conditions that might conflict with automation
         if ($rule->getConditionsSerialized()) {
             $conditions = Mage::helper('core/string')->unserialize($rule->getConditionsSerialized());
-            if (is_array($conditions) && !empty($conditions)) {
+            if (is_array($conditions) && $conditions !== []) {
                 // Rule has conditions - this might be intended, so just warn
                 Mage::log(
                     "Sales rule {$ruleId} has conditions that may affect coupon usage",

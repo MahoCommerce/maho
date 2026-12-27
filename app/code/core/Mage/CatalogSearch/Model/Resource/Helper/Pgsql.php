@@ -75,7 +75,7 @@ class Mage_CatalogSearch_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Reso
      */
     public function getFieldOrderExpression(string $fieldName, array $orderedIds): string
     {
-        if (empty($orderedIds)) {
+        if ($orderedIds === []) {
             return '0';
         }
 

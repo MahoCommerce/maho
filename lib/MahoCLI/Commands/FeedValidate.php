@@ -66,10 +66,10 @@ class FeedValidate extends BaseMahoCommand
         $errors = $validator->getErrors();
         $warnings = $validator->getWarnings();
 
-        if ($isValid && empty($errors)) {
+        if ($isValid && $errors === []) {
             $output->writeln('<info>Feed is valid!</info>');
 
-            if (!empty($warnings)) {
+            if ($warnings !== []) {
                 $output->writeln('');
                 $output->writeln('<comment>Warnings:</comment>');
                 foreach ($warnings as $warning) {
@@ -81,13 +81,13 @@ class FeedValidate extends BaseMahoCommand
         }
         $output->writeln('<error>Feed validation failed!</error>');
         $output->writeln('');
-        if (!empty($errors)) {
+        if ($errors !== []) {
             $output->writeln('<error>Errors:</error>');
             foreach ($errors as $error) {
                 $output->writeln('  - ' . $error);
             }
         }
-        if (!empty($warnings)) {
+        if ($warnings !== []) {
             $output->writeln('');
             $output->writeln('<comment>Warnings:</comment>');
             foreach ($warnings as $warning) {

@@ -84,7 +84,7 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
      */
     public function getProductsStock(Mage_CatalogInventory_Model_Stock $stock, array $productIds, bool $lockRows = false): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
         $itemTable = $this->getTable('cataloginventory/stock_item');
@@ -119,7 +119,7 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
      */
     public function correctItemsQty(Mage_CatalogInventory_Model_Stock $stock, array $productQtys, string $operator = '-'): static
     {
-        if (empty($productQtys)) {
+        if ($productQtys === []) {
             return $this;
         }
 

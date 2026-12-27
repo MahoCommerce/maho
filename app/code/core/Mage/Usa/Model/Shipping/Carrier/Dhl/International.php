@@ -583,7 +583,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 $qty = 1;
             }
 
-            if (!empty($decimalItems)) {
+            if ($decimalItems !== []) {
                 foreach ($decimalItems as $decimalItem) {
                     $fullItems = array_merge(
                         $fullItems,
@@ -898,7 +898,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 $rate->setPrice($data['price_total']);
                 $result->append($rate);
             }
-        } elseif (!empty($this->_errors)) {
+        } elseif ($this->_errors !== []) {
             if ($this->_isShippingLabelFlag) {
                 Mage::throwException($responseError);
             }
@@ -1036,7 +1036,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             $this->_errors[] = Mage::helper('usa')->__('Please, specify origin country');
         }
 
-        if (!empty($this->_errors)) {
+        if ($this->_errors !== []) {
             return $this->_showError();
         }
 
@@ -1562,7 +1562,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
         $result = Mage::getModel('shipping/tracking_result');
 
-        if (!empty($resultArr)) {
+        if ($resultArr !== []) {
             foreach ($resultArr as $trackNum => $data) {
                 $tracking = Mage::getModel('shipping/tracking_result_status');
                 $tracking->setCarrier($this->_code);
@@ -1573,14 +1573,14 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             }
         }
 
-        if (!empty($this->_errors) || empty($resultArr)) {
-            $resultArr = empty($this->_errors) ? $trackings : $this->_errors;
+        if ($this->_errors !== [] || $resultArr === []) {
+            $resultArr = $this->_errors === [] ? $trackings : $this->_errors;
             foreach ($resultArr as $trackNum => $err) {
                 $error = Mage::getModel('shipping/tracking_result_error');
                 $error->setCarrier($this->_code);
                 $error->setCarrierTitle($this->getConfigData('title'));
-                $error->setTracking(empty($this->_errors) ? $err : $trackNum);
-                $error->setErrorMessage(empty($this->_errors) ? $errorTitle : $err);
+                $error->setTracking($this->_errors === [] ? $err : $trackNum);
+                $error->setErrorMessage($this->_errors === [] ? $errorTitle : $err);
                 $result->append($error);
             }
         }

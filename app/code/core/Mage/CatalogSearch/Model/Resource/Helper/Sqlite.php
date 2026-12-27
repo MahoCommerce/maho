@@ -77,7 +77,7 @@ class Mage_CatalogSearch_Model_Resource_Helper_Sqlite extends Mage_Eav_Model_Res
      */
     public function getFieldOrderExpression(string $fieldName, array $orderedIds): string
     {
-        if (empty($orderedIds)) {
+        if ($orderedIds === []) {
             return '0';
         }
 

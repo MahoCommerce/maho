@@ -73,7 +73,7 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
     public function getAdditionalAddresses(): bool|array
     {
         $addresses = $this->getCustomer()->getAdditionalAddresses();
-        return empty($addresses) ? false : $addresses;
+        return $addresses === [] ? false : $addresses;
     }
 
     public function getAddressHtml(Mage_Customer_Model_Address $address): ?string

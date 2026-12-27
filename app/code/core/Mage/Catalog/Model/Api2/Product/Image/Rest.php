@@ -53,7 +53,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
                 break;
             }
         }
-        if (empty($imageData)) {
+        if ($imageData === []) {
             $this->_critical(self::RESOURCE_NOT_FOUND);
         }
         return $imageData;

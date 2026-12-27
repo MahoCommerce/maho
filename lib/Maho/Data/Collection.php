@@ -131,7 +131,7 @@ class Collection implements IteratorAggregate, Countable
     {
         if (is_array($field)) {
             // empty array: get all filters
-            if (empty($field)) {
+            if ($field === []) {
                 return $this->_filters;
             }
             // non-empty array: collect all filters that match specified field names

@@ -389,7 +389,7 @@ class Maho_OpenTelemetry_Model_Tracer
      */
     public function getActiveSpan(): ?Maho_OpenTelemetry_Model_Span
     {
-        if (empty($this->_spanStack)) {
+        if ($this->_spanStack === []) {
             return null;
         }
 

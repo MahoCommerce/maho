@@ -253,7 +253,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
         $allAvailable = true;
         $allAdded     = true;
 
-        if (!empty($productIds)) {
+        if ($productIds !== []) {
             foreach ($productIds as $productId) {
                 $productId = (int) $productId;
                 if (!$productId) {

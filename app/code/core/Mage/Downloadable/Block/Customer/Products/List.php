@@ -30,7 +30,7 @@ class Mage_Downloadable_Block_Customer_Products_List extends Mage_Core_Block_Tem
         foreach ($purchased as $item) {
             $purchasedIds[] = $item->getId();
         }
-        if (empty($purchasedIds)) {
+        if ($purchasedIds === []) {
             $purchasedIds = [null];
         }
         $purchasedItems = Mage::getResourceModel('downloadable/link_purchased_item_collection')

@@ -178,11 +178,11 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
             $this->_setActiveTab($activeTabId);
         }
 
-        if ($this->_activeTab === null && !empty($this->_tabs)) {
+        if ($this->_activeTab === null && $this->_tabs !== []) {
             $this->_activeTab = (reset($this->_tabs))->getId();
         }
 
-        if (!empty($this->_afterTabIds)) {
+        if ($this->_afterTabIds !== []) {
             $this->_tabs = $this->_reorderTabs();
         }
 
@@ -243,7 +243,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      */
     public function getTabsIds(): array
     {
-        if (empty($this->_tabs)) {
+        if ($this->_tabs === []) {
             return [];
         }
         return array_keys($this->_tabs);
@@ -340,7 +340,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     {
         $tabs = [];
         $args = func_get_args();
-        if ((!empty($args)) && (count($args) > 1)) {
+        if (($args !== []) && (count($args) > 1)) {
             foreach ($args as $tabId) {
                 if (isset($this->_tabs[$tabId])) {
                     $tabs[$tabId] = $tabId;
@@ -379,7 +379,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     public function getAllShadowTabs(): array
     {
         $result = [];
-        if (!empty($this->_tabs)) {
+        if ($this->_tabs !== []) {
             $blockId = $this->getId();
             foreach (array_keys($this->_tabs) as $tabId) {
                 if ($this->_tabs[$tabId]->getData('shadow_tabs')) {

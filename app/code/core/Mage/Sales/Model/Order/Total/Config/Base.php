@@ -72,7 +72,7 @@ class Mage_Sales_Model_Order_Total_Config_Base extends Mage_Sales_Model_Config_O
      */
     public function getTotalModels(): array
     {
-        if (empty($this->_totalModels)) {
+        if ($this->_totalModels === []) {
             $this->_initModels();
             $this->_initCollectors();
             $this->_totalModels = $this->_collectors;

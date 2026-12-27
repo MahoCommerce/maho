@@ -94,12 +94,12 @@ class Maho_CustomerSegmentation_Model_Observer_EmailAutomation
             ->getSize() > 0;
 
         // Handle customers entering the segment
-        if (!empty($enteredCustomers) && $hasEnterSequences) {
+        if ($enteredCustomers !== [] && $hasEnterSequences) {
             $this->handleCustomersEntering($segment, $enteredCustomers);
         }
 
         // Handle customers exiting the segment
-        if (!empty($exitedCustomers)) {
+        if ($exitedCustomers !== []) {
             $this->handleCustomersExiting($segment, $exitedCustomers, $hasExitSequences);
         }
     }

@@ -24,7 +24,7 @@ class Mage_Tag_Block_All extends Mage_Core_Block_Template
      */
     protected function _loadTags(): static
     {
-        if (empty($this->_tags)) {
+        if ($this->_tags === []) {
             $this->_tags = [];
             $tags = Mage::getModel('tag/tag')->getPopularCollection()
                 ->joinFields(Mage::app()->getStore()->getId())

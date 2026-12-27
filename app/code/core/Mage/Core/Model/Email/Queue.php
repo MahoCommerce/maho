@@ -58,7 +58,7 @@ class Mage_Core_Model_Email_Queue extends \Maho\DataObject
      */
     public function addMessageToQueue(): static
     {
-        if (empty($this->_recipients) || empty($this->_recipients[0])) {
+        if ($this->_recipients === [] || empty($this->_recipients[0])) {
             $error = Mage::helper('core')->__('Message recipients data must be set.');
             Mage::throwException($error);
         }

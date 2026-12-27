@@ -168,7 +168,7 @@ class Element extends SimpleXMLElement
                 $result[$childName] = $child->_asArray($isCanonical);
             }
         } else {
-            if (empty($result)) {
+            if ($result === []) {
                 // return as string, if nothing was found
                 $result = (string) $this;
             } else {

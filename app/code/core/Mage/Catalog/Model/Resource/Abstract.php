@@ -392,7 +392,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
         /**
          * Delete global scope attributes
          */
-        if (!empty($globalValues)) {
+        if ($globalValues !== []) {
             $adapter->delete($table, ['value_id IN (?)' => $globalValues]);
         }
 
@@ -404,7 +404,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
         /**
          * Delete website scope attributes
          */
-        if (!empty($websiteAttributes)) {
+        if ($websiteAttributes !== []) {
             $storeIds = $object->getWebsiteStoreIds();
             if (!empty($storeIds)) {
                 $delCondition = $condition;
@@ -418,7 +418,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
         /**
          * Delete store scope attributes
          */
-        if (!empty($storeAttributes)) {
+        if ($storeAttributes !== []) {
             $delCondition = $condition;
             $delCondition['attribute_id IN(?)'] = $storeAttributes;
             $delCondition['store_id = ?']       = (int) $object->getStoreId();

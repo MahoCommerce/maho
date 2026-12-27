@@ -105,7 +105,7 @@ try {
                 }
             }
 
-            if (!empty($updates)) {
+            if ($updates !== []) {
                 $connection->update($tableName, $updates, [$pk . ' = ?' => $row[$pk]]);
             }
         }
@@ -160,7 +160,7 @@ foreach ($alwaysSerializedTables as $tableConfig) {
     // Filter out columns that don't exist in this table
     $tableColumns = $connection->describeTable($tableName);
     $columns = array_filter($tableConfig['columns'], fn(string $col): bool => isset($tableColumns[$col]));
-    if (empty($columns)) {
+    if ($columns === []) {
         continue;
     }
 
@@ -199,7 +199,7 @@ foreach ($alwaysSerializedTables as $tableConfig) {
                     }
                 }
 
-                if (!empty($updates)) {
+                if ($updates !== []) {
                     $connection->update($tableName, $updates, [$pk . ' = ?' => $row[$pk]]);
                 }
             }

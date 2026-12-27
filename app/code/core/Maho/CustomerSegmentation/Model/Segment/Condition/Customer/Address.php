@@ -175,7 +175,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
             $conditions[] = 'ca.entity_id IN (' . $regionIdSubselect . ')';
         }
 
-        if (empty($conditions)) {
+        if ($conditions === []) {
             return false;
         }
 

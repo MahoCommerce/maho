@@ -29,7 +29,7 @@ describe('Configurable Setup, Read', function (): void {
         $items = getItems($search);
         $configurable = array_filter($items, fn($p): bool => ($p['sku'] ?? '') === $sku);
 
-        if (empty($configurable)) {
+        if ($configurable === []) {
             $this->markTestSkipped("No configurable product found for SKU {$sku}");
         }
 
@@ -77,7 +77,7 @@ describe('Configurable Setup, Child Management', function (): void {
         $items = getItems($search);
         $configurable = array_filter($items, fn($p): bool => ($p['sku'] ?? '') === $sku);
 
-        if (empty($configurable)) {
+        if ($configurable === []) {
             $this->markTestSkipped("No configurable product found for SKU {$sku}");
         }
 

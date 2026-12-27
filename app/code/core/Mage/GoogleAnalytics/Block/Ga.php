@@ -329,7 +329,7 @@ gtag('set', 'user_id', '{$customer->getId()}');
             $items[] = $_item;
         }
 
-        if (empty($items)) {
+        if ($items === []) {
             return null;
         }
 

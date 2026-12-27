@@ -89,7 +89,7 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
         $attributeIds = $this->_getAttributeIds();
 
         // Return empty array if no attribute IDs to avoid invalid IN () clause
-        if (empty($attributeIds)) {
+        if ($attributeIds === []) {
             return [];
         }
 

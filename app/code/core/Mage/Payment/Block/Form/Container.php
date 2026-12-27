@@ -103,7 +103,7 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
     public function getSelectedMethodCode(): ?string
     {
         $methods = $this->getMethods();
-        if (!empty($methods)) {
+        if ($methods !== []) {
             reset($methods);
             return current($methods)->getCode();
         }

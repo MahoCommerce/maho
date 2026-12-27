@@ -19,7 +19,7 @@ declare(strict_types=1);
 afterAll(function (): void {
     // Clean up any gift cards created during tests
     $codes = giftCardTestCodes();
-    if (!empty($codes)) {
+    if ($codes !== []) {
         try {
             $write = Mage::getSingleton('core/resource')->getConnection('core_write');
             foreach ($codes as $code) {

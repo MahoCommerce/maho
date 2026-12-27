@@ -187,7 +187,7 @@ class Mage_Core_Model_Input_Filter
         foreach ($data as $key => $value) {
             if (!$isFilterListSimple && !empty($filters[$key])) {
                 $itemFilters = $filters[$key];
-            } elseif ($isFilterListSimple && !empty($filters)) {
+            } elseif ($isFilterListSimple && $filters !== []) {
                 $itemFilters = $filters;
             } else {
                 continue;

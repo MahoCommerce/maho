@@ -59,7 +59,7 @@ class Maho_CustomerSegmentation_Model_Resource_Segment extends Mage_Core_Model_R
 
         // Apply customer group filter
         $groupIds = $segment->getCustomerGroupIds();
-        if (!empty($groupIds)) {
+        if ($groupIds !== []) {
             $select->where('e.group_id IN (?)', $groupIds);
         }
 
@@ -110,7 +110,7 @@ class Maho_CustomerSegmentation_Model_Resource_Segment extends Mage_Core_Model_R
 
         // Delete removed members
         $toDelete = array_diff_key($currentMembers, $newMembers);
-        if (!empty($toDelete)) {
+        if ($toDelete !== []) {
             $adapter->delete($segmentCustomerTable, [
                 'segment_id = ?' => $segmentId,
                 'customer_id IN (?)' => array_keys($toDelete),
@@ -119,7 +119,7 @@ class Maho_CustomerSegmentation_Model_Resource_Segment extends Mage_Core_Model_R
 
         // Insert new members
         $toInsert = array_diff_key($newMembers, $currentMembers);
-        if (!empty($toInsert)) {
+        if ($toInsert !== []) {
             $nowString = Mage::app()->getLocale()->formatDateForDb('now');
             $insertData = [];
             foreach ($toInsert as $customerId => $websiteId) {

@@ -39,7 +39,7 @@ class Mage_ImportExport_Model_Import_Adapter_Array extends Mage_ImportExport_Mod
     #[\Override]
     protected function _handleArraySource(array $data): static
     {
-        if (empty($data)) {
+        if ($data === []) {
             Mage::throwException(Mage::helper('importexport')->__('Source data array cannot be empty'));
         }
 
@@ -58,7 +58,7 @@ class Mage_ImportExport_Model_Import_Adapter_Array extends Mage_ImportExport_Mod
     #[\Override]
     protected function _init(): static
     {
-        if (empty($this->_data)) {
+        if ($this->_data === []) {
             Mage::throwException(Mage::helper('importexport')->__('No data provided for import'));
         }
 
@@ -198,7 +198,7 @@ class Mage_ImportExport_Model_Import_Adapter_Array extends Mage_ImportExport_Mod
                 $rowKeys = array_keys($row);
                 $missingKeys = array_diff($this->_colNames, $rowKeys);
 
-                if (!empty($missingKeys)) {
+                if ($missingKeys !== []) {
                     Mage::log(
                         Mage::helper('importexport')->__(
                             'Row %d missing columns: %s',

@@ -38,7 +38,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Product extends Mage_Adminhtml_B
         // Set custom filter for in category flag
         if ($column->getId() === 'in_category') {
             $productIds = $this->_getSelectedProducts();
-            if (empty($productIds)) {
+            if ($productIds === []) {
                 $productIds = 0;
             }
             if ($column->getFilter()->getValue()) {
@@ -80,7 +80,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Product extends Mage_Adminhtml_B
 
         if ($this->getCategory()->getProductsReadonly()) {
             $productIds = $this->_getSelectedProducts();
-            if (empty($productIds)) {
+            if ($productIds === []) {
                 $productIds = 0;
             }
             $this->getCollection()->addFieldToFilter('entity_id', ['in' => $productIds]);

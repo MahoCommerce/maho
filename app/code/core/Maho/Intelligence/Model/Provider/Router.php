@@ -69,7 +69,7 @@ class Maho_Intelligence_Model_Provider_Router
                         }
                         $overrides[$override->getName()] = $entry;
                     }
-                    if (!empty($overrides)) {
+                    if ($overrides !== []) {
                         $route['module_overrides'] = $overrides;
                     }
                 }

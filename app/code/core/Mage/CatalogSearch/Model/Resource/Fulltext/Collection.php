@@ -87,7 +87,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
     protected function _applySearchFilters(): static
     {
         $foundIds = $this->getFoundIds();
-        if (!empty($foundIds)) {
+        if ($foundIds !== []) {
             $this->addIdFilter($foundIds);
         } else {
             $this->getSelect()->where('FALSE');

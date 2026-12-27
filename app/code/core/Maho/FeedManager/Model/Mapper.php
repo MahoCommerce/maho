@@ -616,7 +616,7 @@ class Maho_FeedManager_Model_Mapper
      */
     public function preloadParentMappings(array $productIds): void
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return;
         }
 
@@ -1129,7 +1129,7 @@ class Maho_FeedManager_Model_Mapper
         }
 
         // Fallback: try to build URLs from media_gallery attribute
-        if (empty($images)) {
+        if ($images === []) {
             $mediaGallery = $product->getData('media_gallery');
             if (is_array($mediaGallery) && isset($mediaGallery['images'])) {
                 foreach ($mediaGallery['images'] as $img) {
@@ -1267,7 +1267,7 @@ class Maho_FeedManager_Model_Mapper
     {
         $this->_ensureCategoryCache();
         $categoryIds = $product->getCategoryIds();
-        if (empty($categoryIds)) {
+        if ($categoryIds === []) {
             return '';
         }
 
@@ -1385,7 +1385,7 @@ class Maho_FeedManager_Model_Mapper
             }
 
             // Load category depths in a single query instead of per-product
-            if (!empty($categoryIds)) {
+            if ($categoryIds !== []) {
                 $resource = Mage::getSingleton('core/resource');
                 $adapter = $resource->getConnection('core_read');
                 $table = $resource->getTableName('catalog/category');

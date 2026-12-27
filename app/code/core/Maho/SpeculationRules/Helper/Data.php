@@ -66,7 +66,7 @@ class Maho_SpeculationRules_Helper_Data extends Mage_Core_Helper_Abstract
             // Parse selectors (one per line)
             $selectors = array_filter(array_map(trim(...), explode("\n", $selectorsConfig)), boolval(...));
 
-            if (empty($selectors)) {
+            if ($selectors === []) {
                 continue;
             }
 
@@ -115,7 +115,7 @@ class Maho_SpeculationRules_Helper_Data extends Mage_Core_Helper_Abstract
     {
         $rules = $this->getSpeculationRules($store);
 
-        if (empty($rules)) {
+        if ($rules === []) {
             return '';
         }
 

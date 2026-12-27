@@ -680,7 +680,7 @@ class Product extends CrudResource
                     $prices[] = $price;
                 }
             }
-            return empty($prices) ? null : min($prices);
+            return $prices === [] ? null : min($prices);
         } catch (\Throwable) {
             return null;
         }

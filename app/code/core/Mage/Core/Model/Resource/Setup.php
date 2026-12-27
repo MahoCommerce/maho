@@ -555,7 +555,7 @@ class Mage_Core_Model_Resource_Setup
             }
         }
 
-        if (empty($typeFiles) && empty($dbFiles)) {
+        if ($typeFiles === [] && $dbFiles === []) {
             return [];
         }
 
@@ -600,7 +600,7 @@ class Mage_Core_Model_Resource_Setup
             }
         }
 
-        if (empty($files)) {
+        if ($files === []) {
             return [];
         }
 
@@ -634,7 +634,7 @@ class Mage_Core_Model_Resource_Setup
             self::TYPE_DATA_INSTALL, self::TYPE_DATA_UPGRADE => $this->_getAvailableDataFiles($actionType, (string) $fromVersion, $toVersion),
             default => [],
         };
-        if (empty($files) || !$this->getConnection()) {
+        if ($files === [] || !$this->getConnection()) {
             return false;
         }
 

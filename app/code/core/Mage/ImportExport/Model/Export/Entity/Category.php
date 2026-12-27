@@ -344,7 +344,7 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
      */
     protected function _preloadCategoryAttributeData(array $categoryIds, array $attrCodes): void
     {
-        if (empty($categoryIds) || empty($attrCodes)) {
+        if ($categoryIds === [] || $attrCodes === []) {
             return;
         }
 

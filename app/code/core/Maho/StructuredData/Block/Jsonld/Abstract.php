@@ -31,12 +31,12 @@ abstract class Maho_StructuredData_Block_Jsonld_Abstract extends Mage_Core_Block
         }
 
         $data = $this->getStructuredData();
-        if (empty($data)) {
+        if ($data === []) {
             return '';
         }
 
         $data = $this->_dispatchDataEvent($data);
-        if (empty($data)) {
+        if ($data === []) {
             return '';
         }
 

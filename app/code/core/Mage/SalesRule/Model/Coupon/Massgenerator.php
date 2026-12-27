@@ -141,7 +141,7 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
      */
     public function validateData(array $data): bool
     {
-        return !empty($data) && !empty($data['qty']) && !empty($data['rule_id'])
+        return $data !== [] && !empty($data['qty']) && !empty($data['rule_id'])
             && !empty($data['length']) && !empty($data['format'])
             && (int) $data['qty'] > 0 && (int) $data['rule_id'] > 0
             && (int) $data['length'] > 0;

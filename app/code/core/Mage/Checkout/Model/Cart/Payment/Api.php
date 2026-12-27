@@ -125,7 +125,7 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
 
         $paymentData = $this->_preparePaymentData($paymentData);
 
-        if (empty($paymentData)) {
+        if ($paymentData === []) {
             $this->_fault('payment_method_empty');
         }
 

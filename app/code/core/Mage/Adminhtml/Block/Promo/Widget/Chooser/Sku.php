@@ -58,7 +58,7 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Sku extends Mage_Adminhtml_Block
         // Set custom filter for in product flag
         if ($column->getId() === 'in_products') {
             $selected = $this->_getSelectedProducts();
-            if (empty($selected)) {
+            if ($selected === []) {
                 $selected = '';
             }
             if ($column->getFilter()->getValue()) {

@@ -36,7 +36,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      */
     public function getEstimateRates(): array
     {
-        if (empty($this->_rates)) {
+        if ($this->_rates === []) {
             $groups = $this->getAddress()->getGroupedAllShippingRates();
             $this->_rates = $groups;
         }

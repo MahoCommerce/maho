@@ -31,7 +31,7 @@ class Mage_CatalogRule_Model_Resource_Rule_Product_Price extends Mage_Core_Model
         array $updateFields,
         string $websiteDate,
     ): static {
-        if (empty($updateFields)) {
+        if ($updateFields === []) {
             return $this;
         }
 

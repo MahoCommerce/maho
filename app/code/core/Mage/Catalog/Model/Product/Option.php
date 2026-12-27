@@ -525,7 +525,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     #[\Override]
     protected function _clearReferences(): static
     {
-        if (!empty($this->_values)) {
+        if ($this->_values !== []) {
             foreach ($this->_values as $value) {
                 $value->unsetOption();
             }

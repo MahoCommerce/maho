@@ -351,7 +351,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     public function processFileQueue(): Mage_Catalog_Model_Product_Type_Abstract
     {
-        if (empty($this->_fileQueue)) {
+        if ($this->_fileQueue === []) {
             return $this;
         }
 

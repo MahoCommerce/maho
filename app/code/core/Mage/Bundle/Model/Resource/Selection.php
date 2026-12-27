@@ -49,7 +49,7 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
         ];
 
         $price = $adapter->fetchCol($select, $bind);
-        if (!empty($price)) {
+        if ($price !== []) {
             return (float) array_shift($price);
         }
         return 0.0;

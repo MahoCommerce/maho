@@ -59,7 +59,7 @@ class Mage_Adminhtml_Block_Sales_Reorder_Renderer_Action extends Mage_Adminhtml_
         $html = [];
         $attributesObject = new \Maho\DataObject();
 
-        if (empty($actions)) {
+        if ($actions === []) {
             $actions = $this->_actions;
         }
 

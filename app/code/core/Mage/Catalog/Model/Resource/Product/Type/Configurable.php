@@ -44,14 +44,14 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
         $insert = array_diff($productIds, $old);
         $delete = array_diff($old, $productIds);
 
-        if ((!empty($insert) || !empty($delete)) && $isProductInstance) {
+        if (($insert !== [] || $delete !== []) && $isProductInstance) {
             $mainProduct->setIsRelationsChanged();
         }
 
-        if (!empty($delete)) {
+        if ($delete !== []) {
             $this->deleteProducts((int) $mainProductId, $delete);
         }
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $data = [];
             foreach ($insert as $childId) {
                 $data[] = [

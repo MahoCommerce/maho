@@ -575,7 +575,7 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     {
         // Parse "en-US,en;q=0.9,it;q=0.8" format
         $parts = explode(',', $header);
-        if (empty($parts)) {
+        if ($parts === []) {
             return null;
         }
 

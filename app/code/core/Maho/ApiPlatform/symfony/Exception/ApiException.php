@@ -64,7 +64,7 @@ class ApiException extends \RuntimeException
             'code' => $this->code,
         ];
 
-        if (!empty($this->details)) {
+        if ($this->details !== []) {
             $result['details'] = $this->details;
         }
 

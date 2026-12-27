@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Iconoptions extends Mage_Ad
     public function getHtml(): string
     {
         $icons = $this->getColumn()->getIcons();
-        if (!is_array($icons) || empty($icons)) {
+        if (!is_array($icons) || $icons === []) {
             return parent::getHtml();
         }
 

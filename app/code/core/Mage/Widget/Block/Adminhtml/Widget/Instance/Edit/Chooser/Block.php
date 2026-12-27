@@ -127,7 +127,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      */
     public function getBlocks(): array
     {
-        if (empty($this->_blocks)) {
+        if ($this->_blocks === []) {
             $update = Mage::getModel('core/layout')->getUpdate();
             $this->_layoutHandlesXml = $update->getFileLayoutUpdatesXml(
                 $this->getArea(),

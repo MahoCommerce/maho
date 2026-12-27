@@ -47,6 +47,6 @@ class Mage_Downloadable_Model_Sales_Order_Pdf_Items_Invoice extends Mage_Downloa
     public function hasPurchasedLinks(): bool
     {
         $links = $this->getPurchasedLinks();
-        return !empty($links);
+        return $links !== [];
     }
 }

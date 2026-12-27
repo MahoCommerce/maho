@@ -233,7 +233,7 @@ class Mage_GoogleAnalytics_Block_Metapixel extends Mage_Core_Block_Template
             $numItems += (int) $item->getQtyOrdered();
         }
 
-        if (empty($contents)) {
+        if ($contents === []) {
             return null;
         }
 

@@ -492,7 +492,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
         $content = '';
 
         // If order is specified, use it
-        if (!empty($this->_bodyOrder)) {
+        if ($this->_bodyOrder !== []) {
             foreach ($this->_bodyOrder as $key) {
                 if (isset($this->_body[$key])) {
                     $content .= $this->_body[$key];
@@ -542,7 +542,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function hasExceptions(): bool
     {
-        return !empty($this->_exceptions);
+        return $this->_exceptions !== [];
     }
 
     /**
@@ -550,7 +550,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function isException(): bool
     {
-        return !empty($this->_exceptions);
+        return $this->_exceptions !== [];
     }
 
     /**
@@ -875,7 +875,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
         // Prepare scripts for bottom insertion
         $scriptsHtml = '';
-        if (!empty($scripts)) {
+        if ($scripts !== []) {
             $scriptsHtml = implode("\n", $scripts);
 
             // Add loader for load on intent mode
