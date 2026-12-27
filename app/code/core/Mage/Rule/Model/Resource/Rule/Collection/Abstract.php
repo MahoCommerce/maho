@@ -59,7 +59,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
     /**
      * Init flag for adding rule website ids to collection result
      */
-    public function addWebsitesToResult(?bool $flag = null): Mage_Rule_Model_Resource_Rule_Collection_Abstract
+    public function addWebsitesToResult(?bool $flag = null): self
     {
         $flag ??= true;
         $this->setFlag('add_websites_to_result', $flag);
@@ -111,7 +111,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
     /**
      * Filter collection to only active or inactive rules
      */
-    public function addIsActiveFilter(int $isActive = 1): Mage_Rule_Model_Resource_Rule_Collection_Abstract
+    public function addIsActiveFilter(int $isActive = 1): self
     {
         if (!$this->getFlag('is_active_filter')) {
             $this->addFieldToFilter('is_active', $isActive ? 1 : 0);

@@ -201,7 +201,7 @@ class Mage_Index_Model_Indexer
      *
      * @throws Exception|Throwable
      */
-    public function processEntityAction(\Maho\DataObject $entity, string $entityType, string $eventType): Mage_Index_Model_Indexer
+    public function processEntityAction(\Maho\DataObject $entity, string $entityType, string $eventType): self
     {
         $event = $this->logEvent($entity, $entityType, $eventType, false);
         /**

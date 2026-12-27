@@ -490,7 +490,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Render sql select orders
      */
-    protected function _renderOrders(): Collection
+    protected function _renderOrders(): self
     {
         return $this;
     }

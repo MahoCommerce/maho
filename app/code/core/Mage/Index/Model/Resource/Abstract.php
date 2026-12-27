@@ -59,7 +59,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
         }
     }
 
-    public function reindexAll(): Mage_Index_Model_Resource_Abstract
+    public function reindexAll(): self
     {
         $this->useIdxTable(true);
         return $this;
@@ -92,7 +92,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
      * Make the main table equal to the index table. Only the rows that differ are written,
      * so a full reindex of a catalog that did not change writes almost nothing.
      */
-    public function syncData(): Mage_Index_Model_Resource_Abstract
+    public function syncData(): self
     {
         $adapter   = $this->_getWriteAdapter();
         $mainTable = $this->getMainTable();
@@ -157,7 +157,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Replace all rows of the main table with the rows of the index table
      */
-    protected function _replaceData(): Mage_Index_Model_Resource_Abstract
+    protected function _replaceData(): self
     {
         $this->beginTransaction();
         try {
@@ -179,7 +179,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
      *
      * @param bool $readToIndex data migration direction (true - read=>index, false - index=>read)
      */
-    public function insertFromTable(string $sourceTable, string $destTable, bool $readToIndex = true): Mage_Index_Model_Resource_Abstract
+    public function insertFromTable(string $sourceTable, string $destTable, bool $readToIndex = true): self
     {
         if ($readToIndex) {
             $sourceColumns = array_keys($this->_getReadAdapter()->describeTable($sourceTable));
@@ -276,7 +276,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Disable Main Table keys
      */
-    public function disableTableKeys(): Mage_Index_Model_Resource_Abstract
+    public function disableTableKeys(): self
     {
         if ($this->useDisableKeys()) {
             $this->_getWriteAdapter()->disableTableKeys($this->getMainTable());
@@ -287,7 +287,7 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Enable Main Table keys
      */
-    public function enableTableKeys(): Mage_Index_Model_Resource_Abstract
+    public function enableTableKeys(): self
     {
         if ($this->useDisableKeys()) {
             $this->_getWriteAdapter()->enableTableKeys($this->getMainTable());

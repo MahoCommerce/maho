@@ -71,7 +71,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      */
     protected ?Mage_Sales_Model_Order $_order       = null;
 
-    protected ?Mage_Sales_Model_Order_Item $_parentItem = null;
+    protected ?self $_parentItem = null;
 
     /**
      * @var list<Mage_Sales_Model_Order_Item>
@@ -116,7 +116,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    public function setParentItem(?Mage_Sales_Model_Order_Item $item): static
+    public function setParentItem(?self $item): static
     {
         if ($item) {
             $this->_parentItem = $item;
@@ -126,7 +126,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    public function getParentItem(): ?Mage_Sales_Model_Order_Item
+    public function getParentItem(): ?self
     {
         return $this->_parentItem;
     }
@@ -461,7 +461,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     /**
      * Adds child item to this item
      */
-    public function addChildItem(Mage_Sales_Model_Order_Item $item): void
+    public function addChildItem(self $item): void
     {
         $this->_children[] = $item;
     }

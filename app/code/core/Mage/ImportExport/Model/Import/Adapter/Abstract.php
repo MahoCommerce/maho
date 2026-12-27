@@ -90,7 +90,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
     /**
      * Method called as last step of object instance creation. Can be overridden in child classes.
      */
-    protected function _init(): Mage_ImportExport_Model_Import_Adapter_Abstract
+    protected function _init(): self
     {
         return $this;
     }
@@ -170,7 +170,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
     /**
      * Check source file for validity.
      */
-    public function validateSource(): Mage_ImportExport_Model_Import_Adapter_Abstract
+    public function validateSource(): self
     {
         return $this;
     }

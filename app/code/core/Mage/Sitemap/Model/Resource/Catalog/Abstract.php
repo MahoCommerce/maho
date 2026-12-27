@@ -214,5 +214,5 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
     /**
      * Loads attribute by given attribute_code
      */
-    abstract protected function _loadAttribute(string $attributeCode): Mage_Sitemap_Model_Resource_Catalog_Abstract;
+    abstract protected function _loadAttribute(string $attributeCode): self;
 }

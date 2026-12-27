@@ -18,7 +18,7 @@ interface Mage_Api_Model_Server_Adapter_Interface
     /**
      * Set handler class name for webservice
      */
-    public function setHandler(string $handler): Mage_Api_Model_Server_Adapter_Interface;
+    public function setHandler(string $handler): self;
 
     /**
      * Retrieve handler class name for webservice
@@ -30,7 +30,7 @@ interface Mage_Api_Model_Server_Adapter_Interface
     /**
      * Set webservice api controller
      */
-    public function setController(Mage_Api_Controller_Action $controller): Mage_Api_Model_Server_Adapter_Interface;
+    public function setController(Mage_Api_Controller_Action $controller): self;
 
     /**
      * Retrieve webservice api controller
@@ -40,7 +40,7 @@ interface Mage_Api_Model_Server_Adapter_Interface
     /**
      * Run webservice
      */
-    public function run(): Mage_Api_Model_Server_Adapter_Interface;
+    public function run(): self;
 
     /**
      * Dispatch webservice fault

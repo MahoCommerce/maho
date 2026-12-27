@@ -200,7 +200,7 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
      * @param array<string, mixed> $args
      */
     #[\Override]
-    public function run(array $args = []): Mage_Dataflow_Model_Convert_Action_Abstract
+    public function run(array $args = []): self
     {
         if ($method = $this->getParam('method')) {
             if (!is_callable([$this->getContainer(), $method])) {

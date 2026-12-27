@@ -126,7 +126,7 @@ class Select implements \Stringable
      * @param array<int|string, string|Expr|Select>|string|Expr|Select $name
      * @param array<int|string, string|Expr|Select|null>|string|Expr $cols
      */
-    public function from(array|string|Expr|Select $name, array|string|Expr $cols = '*', ?string $schema = null): self
+    public function from(array|string|Expr|self $name, array|string|Expr $cols = '*', ?string $schema = null): self
     {
         // Allow empty array for selecting expressions without a table (e.g., SELECT 1)
         if (is_array($name) && $name === []) {
@@ -146,7 +146,7 @@ class Select implements \Stringable
      * @param array<int|string, string|Expr|Select>|string|Expr|Select $name
      * @param array<int|string, string|Expr|Select|null>|string|Expr $cols
      */
-    public function join(array|string|Expr|Select $name, ?string $cond, array|string|Expr $cols = self::SQL_WILDCARD, ?string $schema = null): self
+    public function join(array|string|Expr|self $name, ?string $cond, array|string|Expr $cols = self::SQL_WILDCARD, ?string $schema = null): self
     {
         return $this->joinInner($name, $cond, $cols, $schema);
     }
@@ -157,7 +157,7 @@ class Select implements \Stringable
      * @param array<int|string, string|Expr|Select>|string|Expr|Select $name
      * @param array<int|string, string|Expr|Select|null>|string|Expr $cols
      */
-    public function joinInner(array|string|Expr|Select $name, ?string $cond, array|string|Expr $cols = self::SQL_WILDCARD, ?string $schema = null): self
+    public function joinInner(array|string|Expr|self $name, ?string $cond, array|string|Expr $cols = self::SQL_WILDCARD, ?string $schema = null): self
     {
         return $this->_join(self::INNER_JOIN, $name, $cond, $cols, $schema);
     }
@@ -168,7 +168,7 @@ class Select implements \Stringable
      * @param array<int|string, string|Expr|Select>|string|Expr|Select $name
      * @param array<int|string, string|Expr|Select|null>|string|Expr $cols
      */
-    public function joinLeft(array|string|Expr|Select $name, string $cond, array|string|Expr $cols = self::SQL_WILDCARD, ?string $schema = null): self
+    public function joinLeft(array|string|Expr|self $name, string $cond, array|string|Expr $cols = self::SQL_WILDCARD, ?string $schema = null): self
     {
         return $this->_join(self::LEFT_JOIN, $name, $cond, $cols, $schema);
     }
@@ -179,7 +179,7 @@ class Select implements \Stringable
      * @param array<int|string, string|Expr|Select>|string|Expr|Select $name
      * @param array<int|string, string|Expr|Select|null>|string|Expr $cols
      */
-    public function joinRight(array|string|Expr|Select $name, string $cond, array|string|Expr $cols = self::SQL_WILDCARD, ?string $schema = null): self
+    public function joinRight(array|string|Expr|self $name, string $cond, array|string|Expr $cols = self::SQL_WILDCARD, ?string $schema = null): self
     {
         return $this->_join(self::RIGHT_JOIN, $name, $cond, $cols, $schema);
     }
@@ -191,7 +191,7 @@ class Select implements \Stringable
      * @param array<int|string, string|Expr|Select>|string|Expr|Select $name
      * @param array<int|string, string|Expr|Select|null>|string|Expr $cols
      */
-    protected function _join(string $type, array|string|Expr|Select $name, ?string $cond, array|string|Expr $cols, ?string $schema = null): self
+    protected function _join(string $type, array|string|Expr|self $name, ?string $cond, array|string|Expr $cols, ?string $schema = null): self
     {
         if (!in_array($type, [self::INNER_JOIN, self::LEFT_JOIN, self::RIGHT_JOIN])) {
             throw new Exception("Invalid join type '$type'");
@@ -249,7 +249,7 @@ class Select implements \Stringable
      * @param array<int|string, string|Expr|Select>|string|Expr|Select $name A qualified identifier.
      * @return string A unique correlation name.
      */
-    protected function _uniqueCorrelation(Expr|Select|array|string $name): string
+    protected function _uniqueCorrelation(Expr|self|array|string $name): string
     {
         if (is_array($name)) {
             $name = array_last($name) ?? '';
@@ -351,7 +351,7 @@ class Select implements \Stringable
      *
      * @param QuoteValue $value
      */
-    public function where(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
+    public function where(string $cond, self|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         // Without a value, $cond is complete: keep each "?" that it holds
         $type = func_num_args() === 1 ? self::TYPE_CONDITION : $type;
@@ -364,7 +364,7 @@ class Select implements \Stringable
      *
      * @param QuoteValue $value
      */
-    public function orWhere(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
+    public function orWhere(string $cond, self|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         $type = func_num_args() === 1 ? self::TYPE_CONDITION : $type;
         $this->_parts[self::WHERE][] = $this->_where($cond, $value, $type, false);
@@ -377,7 +377,7 @@ class Select implements \Stringable
      * @param QuoteValue $value
      * @return array<string, string>
      */
-    protected function _where(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null, bool $bool = true): array
+    protected function _where(string $cond, self|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null, bool $bool = true): array
     {
         if (is_null($value) && is_null($type)) {
             $value = '';
@@ -428,7 +428,7 @@ class Select implements \Stringable
      *
      * @param QuoteValue $value
      */
-    public function having(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
+    public function having(string $cond, self|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         if ($value !== null) {
             $cond = $this->_adapter->quoteInto($cond, $value, $type);
@@ -448,7 +448,7 @@ class Select implements \Stringable
      *
      * @param QuoteValue $value
      */
-    public function orHaving(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
+    public function orHaving(string $cond, self|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         if ($value !== null) {
             $cond = $this->_adapter->quoteInto($cond, $value, $type);
@@ -745,7 +745,7 @@ class Select implements \Stringable
     /**
      * Add EXISTS clause
      */
-    public function exists(Select $select, string $joinCondition, bool $isExists = true): self
+    public function exists(self $select, string $joinCondition, bool $isExists = true): self
     {
         if ($isExists) {
             $exists = 'EXISTS (%s)';
@@ -860,7 +860,7 @@ class Select implements \Stringable
      *
      * @param string|list<\Maho\Db\Expr|\Maho\Db\Select|string>|\Maho\Db\Expr|\Maho\Db\Select $table
      */
-    protected function _findTableInCond(string|array|\Maho\Db\Expr|\Maho\Db\Select $table, string|Expr|null $cond): bool
+    protected function _findTableInCond(string|array|\Maho\Db\Expr|self $table, string|Expr|null $cond): bool
     {
         $cond  = (string) $cond;
         $quote = '`';
@@ -1202,7 +1202,7 @@ class Select implements \Stringable
      *
      * @param array<Select|Expr|string>|Select $select
      */
-    public function union(array|Select $select = [], ?string $type = null): self
+    public function union(array|self $select = [], ?string $type = null): self
     {
         if (!is_array($select)) {
             $select = [$select];

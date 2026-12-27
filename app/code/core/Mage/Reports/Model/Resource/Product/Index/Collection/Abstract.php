@@ -30,7 +30,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Join index table
      */
-    protected function _joinIdxTable(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+    protected function _joinIdxTable(): self
     {
         if (!$this->getFlag('is_idx_table_joined')) {
             // Join a derived table pre-aggregated to one row per product instead of
@@ -63,7 +63,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Add Viewed Products Index to Collection
      */
-    public function addIndexFilter(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+    public function addIndexFilter(): self
     {
         $this->_joinIdxTable();
         $this->_productLimitationFilters['store_table'] = 'idx_table';
@@ -112,7 +112,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Set customer id, that will be used in 'whereCondition'
      */
-    public function setCustomerId(int $id): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+    public function setCustomerId(int $id): self
     {
         $this->_customerId = $id;
         return $this;
@@ -121,7 +121,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Add order by "added at"
      */
-    public function setAddedAtOrder(string $dir = self::SORT_ORDER_DESC): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+    public function setAddedAtOrder(string $dir = self::SORT_ORDER_DESC): self
     {
         if ($this->getFlag('is_idx_table_joined')) {
             $this->getSelect()->order('added_at ' . $dir);
@@ -143,7 +143,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
     /**
      * Sort loaded collection by predefined items ids
      */
-    protected function _sort(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+    protected function _sort(): self
     {
         if ($this->_sortIds !== []) {
             $orderedItems = [];

@@ -83,7 +83,7 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
     /**
      * Method called as last step of object instance creation. Can be overridden in child classes.
      */
-    protected function _init(): Mage_ImportExport_Model_Export_Adapter_Abstract
+    protected function _init(): self
     {
         return $this;
     }

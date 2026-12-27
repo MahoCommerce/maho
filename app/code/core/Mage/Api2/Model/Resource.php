@@ -645,7 +645,7 @@ abstract class Mage_Api2_Model_Resource
      *
      * @param array $requestParams Parameters to be set to request
      */
-    protected function _getSubModel(string $resourceId, array $requestParams): Mage_Api2_Model_Resource
+    protected function _getSubModel(string $resourceId, array $requestParams): self
     {
         $resourceModel = Mage_Api2_Model_Dispatcher::loadResourceModel(
             $this->getConfig()->getResourceModel($resourceId),

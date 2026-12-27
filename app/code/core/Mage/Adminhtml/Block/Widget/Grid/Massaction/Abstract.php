@@ -247,7 +247,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
     /**
      * Remove existing massaction item by its id
      */
-    public function removeItem(?string $itemId): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
+    public function removeItem(?string $itemId): self
     {
         if (isset($this->_items[$itemId])) {
             unset($this->_items[$itemId]);
@@ -267,7 +267,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
     /**
      * Retrieve select all functionality flag check
      */
-    public function setUseSelectAll(bool $flag): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
+    public function setUseSelectAll(bool $flag): self
     {
         $this->setData('use_select_all', $flag);
         return $this;

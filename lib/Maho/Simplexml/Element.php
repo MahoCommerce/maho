@@ -25,12 +25,12 @@ class Element extends SimpleXMLElement
      *
      * If SimpleXMLElement would support complicated attributes
      */
-    protected ?Element $_parent = null;
+    protected ?self $_parent = null;
 
     /**
      * For future use
      */
-    public function setParent(\Maho\Simplexml\Element $element): void
+    public function setParent(self $element): void
     {
         #$this->_parent = $element;
     }
@@ -40,7 +40,7 @@ class Element extends SimpleXMLElement
      *
      * Currently using xpath
      */
-    public function getParent(): Element
+    public function getParent(): self
     {
         if (!empty($this->_parent)) {
             $parent = $this->_parent;
@@ -73,7 +73,7 @@ class Element extends SimpleXMLElement
      *
      * @param   array<string>|string $path Example: "child/grand@attrName=attrValue/subGrand" (to make it faster without regex)
      */
-    public function descend(array|string $path): Element|false
+    public function descend(array|string $path): self|false
     {
         # $node = $this->xpath($path);
         # return $node[0];
@@ -237,7 +237,7 @@ class Element extends SimpleXMLElement
     /**
      * Converts meaningful xml characters to xml entities
      */
-    public function xmlentities(Element|string|null $value = null): string
+    public function xmlentities(self|string|null $value = null): string
     {
         $value ??= $this;
         $value = (string) $value;
@@ -254,7 +254,7 @@ class Element extends SimpleXMLElement
     /**
      * Appends $source to current node
      */
-    public function appendChild(\Maho\Simplexml\Element $source): static
+    public function appendChild(self $source): static
     {
         if ($source->children()) {
             $child = $this->addChild($source->getName());
@@ -280,7 +280,7 @@ class Element extends SimpleXMLElement
      * If $overwrite is false will merge only missing nodes
      * Otherwise will overwrite existing nodes
      */
-    public function extend(Element $source, bool $overwrite = false): static
+    public function extend(self $source, bool $overwrite = false): static
     {
 
         foreach ($source->children() as $child) {
@@ -293,7 +293,7 @@ class Element extends SimpleXMLElement
     /**
      * Extends one node
      */
-    public function extendChild(Element $source, bool $overwrite = false): static
+    public function extendChild(self $source, bool $overwrite = false): static
     {
         // this will be our new target node
         $targetChild = null;

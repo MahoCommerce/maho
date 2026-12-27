@@ -53,7 +53,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Parent transaction instance
      * @var Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    protected Mage_Sales_Model_Order_Payment_Transaction|false|null $_parentTransaction = null;
+    protected self|false|null $_parentTransaction = null;
 
     /**
      * Child transactions, assoc array of transaction_id => instance
