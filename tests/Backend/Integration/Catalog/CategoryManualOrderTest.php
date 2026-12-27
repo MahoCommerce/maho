@@ -13,6 +13,8 @@ uses(Tests\MahoBackendTestCase::class);
 /**
  * The manual order of a category (issue #1624, rules 4 and 5): a product that enters the category goes to the
  * top or to the bottom, and a pinned product keeps its slot when other products enter or leave.
+ *
+ * @return int[]
  */
 function manualOrderProducts(int $count): array
 {

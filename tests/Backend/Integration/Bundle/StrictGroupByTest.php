@@ -88,6 +88,8 @@ function bundlePartofFindListedProductId(): ?int
  * scenario the removed GROUP BY existed to dedupe: the child is part of the
  * parent bundle twice, via two different options.
  * Returns the inserted option ids (selections cascade-delete with them).
+ *
+ * @return int[]
  */
 function bundlePartofInsertFixture(int $parentId, int $childId): array
 {

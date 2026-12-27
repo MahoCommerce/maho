@@ -16,6 +16,8 @@ uses(Tests\MahoBackendTestCase::class);
  * so the street array reached the flat column as the literal string 'Array'
  * (issue #1327). The response looked correct, because it reads the in-memory
  * model before the column round-trip.
+ *
+ * @return array<string, string[]|string>
  */
 function cartApiAddressInput(): array
 {

@@ -10,6 +10,9 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
+/**
+ * @return array<int, array<string, string>>
+ */
 function rawAttributesInfo(): array
 {
     return [
@@ -154,6 +157,9 @@ it('escapes the titles of downloadable links in the item options', function (): 
         }
     };
     $helper = new class extends Mage_Downloadable_Helper_Catalog_Product_Configuration {
+        /**
+         * @return \Maho\DataObject[]
+         */
         #[\Override]
         public function getLinks(Mage_Catalog_Model_Product_Configuration_Item_Interface $item): array
         {
