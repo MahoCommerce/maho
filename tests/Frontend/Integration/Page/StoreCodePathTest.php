@@ -18,7 +18,7 @@ function storeCodeRequest(string $uri): Mage_Core_Controller_Request_Http
     return $request;
 }
 
-beforeEach(fn() => Mage::app()->getStore()->setConfig(Mage_Core_Model_Store::XML_PATH_STORE_IN_URL, '1'));
+beforeEach(fn(): Mage_Core_Model_Store => Mage::app()->getStore()->setConfig(Mage_Core_Model_Store::XML_PATH_STORE_IN_URL, '1'));
 afterEach(function (): void {
     Mage::app()->getStore()->setConfig(Mage_Core_Model_Store::XML_PATH_STORE_IN_URL, '0');
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView()->getCode());

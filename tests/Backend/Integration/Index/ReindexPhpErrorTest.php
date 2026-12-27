@@ -122,7 +122,7 @@ it('stores the new status before it releases the lock', function (): void {
     $process->setStatus(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
     new ReflectionProperty(Mage_Index_Model_Process::class, '_indexer')->setValue($process, $this->indexer);
 
-    expect(fn() => $process->reindexAll())->toThrow(TypeError::class, 'reindex failed');
+    expect(fn(): ReindexPhpErrorProcess => $process->reindexAll())->toThrow(TypeError::class, 'reindex failed');
 
     expect($process->statusAtUnlock)->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX)
         ->and($process->isLocked())->toBeFalse();

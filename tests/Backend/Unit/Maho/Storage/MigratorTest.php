@@ -125,7 +125,7 @@ describe('Maho\Storage\Migrator', function (): void {
 
     it('gives the local folder of a declared mount as the source', function (): void {
         expect(MountRegistry::getDeclaredLocalMount('media')?->localRoot())->toBe(Mage::getBaseDir('media'))
-            ->and(fn() => MountRegistry::getDeclaredLocalMount('nothing'))->toThrow(\Maho\Storage\UnknownMountException::class);
+            ->and(fn(): ?Mount => MountRegistry::getDeclaredLocalMount('nothing'))->toThrow(\Maho\Storage\UnknownMountException::class);
     });
 
     it('leaves the folders of the private mounts out of the media copy', function (): void {

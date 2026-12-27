@@ -197,7 +197,7 @@ describe('the access of the caller', function (): void {
 
         expect(array_column($orders['dimensions'], 'code'))->not->toContain('customer_email')
             ->and(array_column($orders['presets'], 'code'))->not->toContain('customer_value_by_email')
-            ->and(fn() => analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders'], 'dimensions' => ['customer_email']], $access))
+            ->and(fn(): array => analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders'], 'dimensions' => ['customer_email']], $access))
             ->toThrow(Mage_Core_Exception_Input::class);
 
         try {
@@ -258,7 +258,7 @@ describe('the access of the caller', function (): void {
 
     it('refuses a dataset that the caller may not read', function (): void {
         $access = new Mage_Reports_Model_Analytics_Access(['carts'], true);
-        expect(fn() => analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders']], $access))
+        expect(fn(): array => analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders']], $access))
             ->toThrow(Mage_Core_Exception_Input::class);
     });
 });

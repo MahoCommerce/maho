@@ -221,7 +221,7 @@ describe('grouped and configurable children', function (): void {
         $this->products[] = $grouped = productPartsProduct('parts-grouped', Mage_Catalog_Model_Product_Type::TYPE_GROUPED);
         $this->products[] = $child = productPartsProduct('parts-grouped-child', Mage_Catalog_Model_Product_Type::TYPE_GROUPED);
 
-        $admin = productPartsViaModelSave($grouped, fn(Mage_Catalog_Model_Product $p) => $p->setGroupedLinkData([(int) $child->getId() => ['qty' => 1, 'position' => 0]]));
+        $admin = productPartsViaModelSave($grouped, fn(Mage_Catalog_Model_Product $p): Mage_Catalog_Model_Product => $p->setGroupedLinkData([(int) $child->getId() => ['qty' => 1, 'position' => 0]]));
         $api = productPartsViaApi(GroupedProductLinkProcessor::class, GroupedProductLinkProvider::class, 'POST', "/api/rest/v2/products/{$grouped->getId()}/grouped", ['childProductId' => (int) $child->getId()], ['productId' => (int) $grouped->getId()]);
 
         expect($admin)->toHaveCount(1)
@@ -319,7 +319,7 @@ describe('bundle options', function (): void {
         expect(productPartsOptionIds($bundleId))->toHaveCount(1);
 
         // A save that does not come from the admin product page, so the observer of that page does not run
-        $admin = productPartsViaModelSave($bundle, fn(Mage_Catalog_Model_Product $p) => $p->setData('price_type', Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC));
+        $admin = productPartsViaModelSave($bundle, fn(Mage_Catalog_Model_Product $p): Mage_Catalog_Model_Product => $p->setData('price_type', Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC));
         expect($admin)->toBe([])
             ->and(productPartsOptionIds($bundleId))->toBe([]);
 
@@ -336,7 +336,7 @@ describe('children with a required custom option or another attribute set', func
         $this->products[] = $child = productPartsProductWithRequiredOption('parts-grouped-required-child');
         $childId = (int) $child->getId();
 
-        $admin = productPartsViaModelSave($grouped, fn(Mage_Catalog_Model_Product $p) => $p->setGroupedLinkData([$childId => ['qty' => 1, 'position' => 0]]));
+        $admin = productPartsViaModelSave($grouped, fn(Mage_Catalog_Model_Product $p): Mage_Catalog_Model_Product => $p->setGroupedLinkData([$childId => ['qty' => 1, 'position' => 0]]));
         $api = productPartsViaApi(GroupedProductLinkProcessor::class, GroupedProductLinkProvider::class, 'POST', "/api/rest/v2/products/{$grouped->getId()}/grouped", ['childProductId' => $childId], ['productId' => (int) $grouped->getId()]);
 
         expect($admin)->toBe(["Product {$childId} has a required custom option."])
@@ -393,7 +393,7 @@ describe('downloadable links', function (): void {
     it('refuses a URL link without a title and without a URL in the model save and in the API', function (): void {
         $this->products[] = $product = productPartsProduct('parts-downloadable', Mage_Downloadable_Model_Product_Type::TYPE_DOWNLOADABLE);
 
-        $admin = productPartsViaModelSave($product, fn(Mage_Catalog_Model_Product $p) => $p->setDownloadableData(['link' => [[
+        $admin = productPartsViaModelSave($product, fn(Mage_Catalog_Model_Product $p): Mage_Catalog_Model_Product => $p->setDownloadableData(['link' => [[
             'link_id' => '', 'is_delete' => '', 'title' => '', 'type' => 'url', 'link_url' => '', 'price' => 0,
             'number_of_downloads' => 0, 'is_shareable' => Mage_Downloadable_Model_Link::LINK_SHAREABLE_CONFIG, 'sort_order' => 0,
         ]]]));

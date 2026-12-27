@@ -145,7 +145,7 @@ describe('resized image files of an image entity', function (): void {
         expect($resizer->queued)->toBe([['product', ['/a/b/shirt.png']]])
             ->and($this->mount->fileExists(($this->pathOf)(300)))->toBeFalse();
 
-        expect(fn() => $resizer->deferFileCreation(fn() => throw new RuntimeException('import failed')))
+        expect(fn() => $resizer->deferFileCreation(fn(): never => throw new RuntimeException('import failed')))
             ->toThrow(RuntimeException::class, 'import failed');
         $resizer->createFilesAfterCommit('product', ['/a/b/hat.png']);
 

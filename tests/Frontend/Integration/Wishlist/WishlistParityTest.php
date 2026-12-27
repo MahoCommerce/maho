@@ -94,7 +94,7 @@ function wishlistViaApi(int $customerId, ?int $productId = null, ?int $deleteIte
     $data->qty = 1;
     $operation = $deleteItemId === null ? new Post() : new Delete();
 
-    return AdminApiParity::api($request, fn() => new WishlistProcessor(wishlistParitySecurity($customerId))
+    return AdminApiParity::api($request, fn(): ?WishlistItem => new WishlistProcessor(wishlistParitySecurity($customerId))
         ->process($data, $operation, ['id' => $deleteItemId], ['request' => $request]));
 }
 

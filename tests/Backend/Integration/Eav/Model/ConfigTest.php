@@ -68,7 +68,7 @@ it('returns the same attribute set whether or not the store was pre-initialized'
     $cold = new Mage_Eav_Model_Config();
     $cold->setCurrentStoreId($storeId);
     $coldCodes = array_map(
-        static fn(Mage_Eav_Model_Entity_Attribute_Abstract $a) => $a->getAttributeCode(),
+        static fn(Mage_Eav_Model_Entity_Attribute_Abstract $a): ?string => $a->getAttributeCode(),
         $cold->getAttributes('catalog_product'),
     );
 
@@ -77,7 +77,7 @@ it('returns the same attribute set whether or not the store was pre-initialized'
     $warm->setCurrentStoreId($storeId);
     $warm->getAttribute('catalog_product', 'name');
     $warmCodes = array_map(
-        static fn(Mage_Eav_Model_Entity_Attribute_Abstract $a) => $a->getAttributeCode(),
+        static fn(Mage_Eav_Model_Entity_Attribute_Abstract $a): ?string => $a->getAttributeCode(),
         $warm->getAttributes('catalog_product'),
     );
 

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Get;
+use Mage\Catalog\Api\ProductCustomOption;
 use Mage\Catalog\Api\ProductCustomOptionProvider;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 use Symfony\Component\HttpFoundation\Response;
@@ -48,7 +49,7 @@ function downloadViaApi(int $itemOptionId, string $key): array
     $request = SymfonyRequest::create("/api/rest/v2/custom-option-file/{$itemOptionId}/{$key}");
     $provider = new ProductCustomOptionProvider(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $provider->provide(new Get(name: 'download_option_file'), [], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): array|ProductCustomOption|Response => $provider->provide(new Get(name: 'download_option_file'), [], ['request' => $request]));
 }
 
 /**

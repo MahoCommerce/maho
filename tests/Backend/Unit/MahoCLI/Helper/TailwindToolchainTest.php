@@ -25,7 +25,7 @@ function themeBuildRoot(string ...$files): string
 /** @param list<string> $installed */
 function themeBuildLocator(array $installed): callable
 {
-    return fn(string $name) => in_array($name, $installed, true) ? "/usr/bin/$name" : null;
+    return fn(string $name): ?string => in_array($name, $installed, true) ? "/usr/bin/$name" : null;
 }
 
 it('installs with the manager whose lock file the project carries', function (): void {

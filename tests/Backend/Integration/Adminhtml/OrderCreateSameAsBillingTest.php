@@ -16,7 +16,7 @@ function orderCreateRequest(?string $action, array $post = []): void
 {
     $request = new Mage_Core_Controller_Request_Http(Symfony\Component\HttpFoundation\Request::create('/', 'POST', $post));
     $controller = new Mage_Adminhtml_Sales_Order_CreateController($request, new Mage_Core_Controller_Response_Http());
-    (fn() => $this->_processActionData($action))->call($controller);
+    (fn(): Mage_Adminhtml_Sales_Order_CreateController => $this->_processActionData($action))->call($controller);
 }
 
 beforeEach(function (): void {

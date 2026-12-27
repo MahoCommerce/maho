@@ -380,7 +380,7 @@ it('puts the attributes of a later group of the set in a fieldset with the label
     } finally {
         Mage::app()->setCurrentStore($previousStoreId);
     }
-    $summary = array_map(fn(array $part) => [
+    $summary = array_map(fn(array $part): array => [
         $part['label'],
         array_map(fn($attribute) => $attribute->getAttributeCode(), $part['attributes']),
     ], $groups);

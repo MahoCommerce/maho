@@ -34,18 +34,18 @@ it('reads rows keyed by header with physical line numbers and skips blank lines'
 
 it('rejects a missing required column with the file name and line 1', function (): void {
     $path = csvFileFixture("code,name\na,Alpha\n");
-    expect(fn() => CsvFile::open($path, ['code', 'store_code']))
+    expect(fn(): CsvFile => CsvFile::open($path, ['code', 'store_code']))
         ->toThrow(RowException::class, basename($path) . ' line 1: missing required column(s) store_code');
     unlink($path);
 });
 
 it('rejects a duplicate column and a row with too many values', function (): void {
     $path = csvFileFixture("code,code\na,b\n");
-    expect(fn() => CsvFile::open($path))->toThrow(RowException::class, 'duplicate column code');
+    expect(fn(): CsvFile => CsvFile::open($path))->toThrow(RowException::class, 'duplicate column code');
     unlink($path);
 
     $path = csvFileFixture("code,name\na,b,c\n");
-    expect(fn() => CsvFile::open($path)->toArray())->toThrow(RowException::class, 'line 2: 3 values for 2 columns');
+    expect(fn(): array => CsvFile::open($path)->toArray())->toThrow(RowException::class, 'line 2: 3 values for 2 columns');
     unlink($path);
 });
 
@@ -55,5 +55,5 @@ it('parses pipe lists and booleans', function (): void {
     expect(CsvFile::bool('', true))->toBeTrue();
     expect(CsvFile::bool('no', true))->toBeFalse();
     expect(CsvFile::bool('1', false))->toBeTrue();
-    expect(fn() => CsvFile::bool('maybe', false))->toThrow(InvalidArgumentException::class);
+    expect(fn(): bool => CsvFile::bool('maybe', false))->toThrow(InvalidArgumentException::class);
 });

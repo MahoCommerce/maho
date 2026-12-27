@@ -10,10 +10,13 @@ declare(strict_types=1);
 use ApiPlatform\Metadata\GraphQl\Mutation;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
+use Mage\Sales\Api\Order;
 use Mage\Sales\Api\OrderProcessor;
 use Maho\ApiPlatform\Security\ApiUser;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
@@ -138,7 +141,7 @@ function saveInAddressBookPlaceViaApi(Mage_Sales_Model_Quote $quote, array $body
     ]);
     $processor = new OrderProcessor(saveInAddressBookSecurity((int) $quote->getCustomerId()));
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'place_customer_order'), ['id' => $id], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Order => $processor->process(null, new Post(name: 'place_customer_order'), ['id' => $id], ['request' => $request]));
 }
 
 /**
@@ -155,7 +158,7 @@ function saveInAddressBookAddressViaApi(Mage_Sales_Model_Quote $quote, string $p
     $processor = new CartProcessor($customerId ? saveInAddressBookSecurity($customerId) : CartParity::guestSecurity());
     $operation = ($customerId ? 'set_my_' : 'set_guest_') . str_replace('-', '_', $path);
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Put(name: $operation), ['id' => $id], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Put(name: $operation), ['id' => $id], ['request' => $request]));
 }
 
 /**
@@ -169,7 +172,7 @@ function saveInAddressBookViaGraphQl(Mage_Sales_Model_Quote $quote, string $name
     $request = AdminApiParity::jsonRequest('POST', '/api/graphql');
     $processor = new CartProcessor(saveInAddressBookSecurity((int) $quote->getCustomerId()));
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Mutation(name: $name), [], [
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Mutation(name: $name), [], [
         'args' => ['input' => ['cartId' => (string) $quote->getId()] + $input],
     ]));
 }

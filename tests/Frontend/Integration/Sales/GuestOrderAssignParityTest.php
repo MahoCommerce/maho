@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Mage\Customer\Api\Customer;
 use Mage\Customer\Api\CustomerProcessor;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -96,7 +97,7 @@ function guestOrderAssignViaApi(Mage_Sales_Model_Order $order): array
 {
     $token = Mage::helper('sales/accountToken')->generate((int) $order->getId(), (string) $order->getCustomerEmail());
 
-    return TransportParity::api(fn() => new CustomerProcessor()->process(null, new Post(name: 'create_from_order'), [], [
+    return TransportParity::api(fn(): Customer => new CustomerProcessor()->process(null, new Post(name: 'create_from_order'), [], [
         'args' => ['input' => ['accountToken' => $token, 'password' => GUEST_ORDER_ASSIGN_PASSWORD]],
     ]));
 }

@@ -432,7 +432,7 @@ describe('Mage_Core_Helper_Purifier allowlist for the editor', function (): void
     })->with(['svg', 'path', 'lineargradient', 'head', 'title', 'meta', 'html', 'body', 'script', 'style', 'iframe', 'form', 'input', 'image']);
 
     it('lists no event handler attribute', function (): void {
-        expect(array_filter(Mage_Core_Helper_Purifier::forEditor()['attributes'], fn(string $name) => str_starts_with($name, 'on')))
+        expect(array_filter(Mage_Core_Helper_Purifier::forEditor()['attributes'], fn(string $name): bool => str_starts_with($name, 'on')))
             ->toBe([]);
     });
 

@@ -68,7 +68,7 @@ describe('customer segment website scope in single-store mode', function (): voi
         $segment = Mage::getModel('customersegmentation/segment');
 
         // getStore(true) only answers with the current store while single-store mode is on
-        [$form, $websiteId] = withSingleStoreMode(fn() => [
+        [$form, $websiteId] = withSingleStoreMode(fn(): array => [
             prepareScopeForm(
                 Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_General::class,
                 'current_customer_segment',
@@ -86,7 +86,7 @@ describe('customer segment website scope in single-store mode', function (): voi
         // _afterLoad() hands the form an array; 7 is deliberately not the current website
         $segment->setId(123)->setData('website_ids', ['7']);
 
-        $form = withSingleStoreMode(fn() => prepareScopeForm(
+        $form = withSingleStoreMode(fn(): \Maho\Data\Form => prepareScopeForm(
             Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_General::class,
             'current_customer_segment',
             $segment,
@@ -100,7 +100,7 @@ describe('blog store scope in single-store mode', function (): void {
     it('gives a new post the current store view', function (): void {
         $post = Mage::getModel('blog/post');
 
-        [$form, $storeId] = withSingleStoreMode(fn() => [
+        [$form, $storeId] = withSingleStoreMode(fn(): array => [
             prepareScopeForm(
                 Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Content::class,
                 'blog_post',
@@ -116,7 +116,7 @@ describe('blog store scope in single-store mode', function (): void {
         $post = Mage::getModel('blog/post');
         $post->setId(456)->setData('stores', [0]);
 
-        $form = withSingleStoreMode(fn() => prepareScopeForm(
+        $form = withSingleStoreMode(fn(): \Maho\Data\Form => prepareScopeForm(
             Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Content::class,
             'blog_post',
             $post,
@@ -130,7 +130,7 @@ describe('blog store scope in single-store mode', function (): void {
         $post = Mage::getModel('blog/post');
         $post->setId(456)->setData('stores', [0, 1]);
 
-        $form = withSingleStoreMode(fn() => prepareScopeForm(
+        $form = withSingleStoreMode(fn(): \Maho\Data\Form => prepareScopeForm(
             Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Content::class,
             'blog_post',
             $post,
@@ -154,7 +154,7 @@ describe('blog store scope in single-store mode', function (): void {
         $category = Mage::getModel('blog/category');
         $category->setId(789)->setData('stores', [0]);
 
-        $form = withSingleStoreMode(fn() => prepareScopeForm(
+        $form = withSingleStoreMode(fn(): \Maho\Data\Form => prepareScopeForm(
             Maho_Blog_Block_Adminhtml_Category_Edit_Tab_General::class,
             'blog_category',
             $category,

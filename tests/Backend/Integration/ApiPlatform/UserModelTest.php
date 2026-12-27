@@ -150,7 +150,7 @@ it('rejects a username or email that another api user already holds', function (
 
     try {
         $second = apiPlatformTestUser($suffix . 'b')->setUsername('apiplatform_' . $suffix);
-        expect(fn() => $second->save())->toThrow(Mage_Core_Exception::class);
+        expect(fn(): Maho_ApiPlatform_Model_User => $second->save())->toThrow(Mage_Core_Exception::class);
     } finally {
         Mage::getModel('apiplatform/user')->load($firstId)->delete();
     }

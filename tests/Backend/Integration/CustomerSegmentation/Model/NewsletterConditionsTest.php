@@ -80,12 +80,12 @@ describe('Newsletter Customer Conditions', function (): void {
                     ->and($passes($changedAt))->toBeTrue("Customer {$customerId} changed status at {$changedAt}");
             }
         })->with([
-            'in the last 30 days' => ['>=', date('Y-m-d', strtotime('-30 days')), 'Recent Subscriber', fn(string $at) => strtotime($at) >= strtotime(date('Y-m-d', strtotime('-30 days')))],
-            'before 60 days ago' => ['<', date('Y-m-d', strtotime('-60 days')), 'Old Unsubscriber', fn(string $at) => strtotime($at) < strtotime(date('Y-m-d', strtotime('-60 days')))],
-            'on an exact date' => ['==', date('Y-m-d', strtotime('-15 days')), null, fn(string $at) => date('Y-m-d', strtotime($at)) === date('Y-m-d', strtotime('-15 days'))],
-            'in the last 7 days' => ['>=', date('Y-m-d', strtotime('-7 days')), 'Recent Change', fn(string $at) => strtotime($at) >= strtotime(date('Y-m-d', strtotime('-7 days')))],
-            'in the last year' => ['>=', date('Y-m-d', strtotime('-365 days')), 'Recent Subscriber', fn(string $at) => strtotime($at) >= strtotime(date('Y-m-d', strtotime('-365 days')))],
-            'before a future date' => ['<=', date('Y-m-d', strtotime('+30 days')), 'Recent Subscriber', fn(string $at) => strtotime($at) <= strtotime(date('Y-m-d', strtotime('+30 days')))],
+            'in the last 30 days' => ['>=', date('Y-m-d', strtotime('-30 days')), 'Recent Subscriber', fn(string $at): bool => strtotime($at) >= strtotime(date('Y-m-d', strtotime('-30 days')))],
+            'before 60 days ago' => ['<', date('Y-m-d', strtotime('-60 days')), 'Old Unsubscriber', fn(string $at): bool => strtotime($at) < strtotime(date('Y-m-d', strtotime('-60 days')))],
+            'on an exact date' => ['==', date('Y-m-d', strtotime('-15 days')), null, fn(string $at): bool => date('Y-m-d', strtotime($at)) === date('Y-m-d', strtotime('-15 days'))],
+            'in the last 7 days' => ['>=', date('Y-m-d', strtotime('-7 days')), 'Recent Change', fn(string $at): bool => strtotime($at) >= strtotime(date('Y-m-d', strtotime('-7 days')))],
+            'in the last year' => ['>=', date('Y-m-d', strtotime('-365 days')), 'Recent Subscriber', fn(string $at): bool => strtotime($at) >= strtotime(date('Y-m-d', strtotime('-365 days')))],
+            'before a future date' => ['<=', date('Y-m-d', strtotime('+30 days')), 'Recent Subscriber', fn(string $at): bool => strtotime($at) <= strtotime(date('Y-m-d', strtotime('+30 days')))],
         ]);
 
         test('handles date range queries correctly', function (): void {

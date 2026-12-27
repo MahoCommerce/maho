@@ -177,7 +177,7 @@ describe('Products List widget block', function (): void {
         $expectedIds = array_reverse(array_keys($skus));
         $this->block->setSkus(implode(', ', array_reverse($skus)))->setOnlyInStock(false);
 
-        $loaded = array_values(array_map(fn($p) => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems()));
+        $loaded = array_values(array_map(fn($p): int => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems()));
         expect($loaded)->toBe($expectedIds);
     });
 
@@ -214,7 +214,7 @@ describe('Products List widget block', function (): void {
         }
 
         $this->block->setCategoryId('category/' . $categoryId)->setOnlyInStock(false)->setProductsCount(50);
-        $ids = array_map(fn($p) => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems());
+        $ids = array_map(fn($p): int => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems());
         expect($ids)->toContain((int) $product->getId());
 
         $category = Mage::getModel('catalog/category')->setStoreId(Mage::app()->getStore()->getId())->load($categoryId);
@@ -236,7 +236,7 @@ describe('Products List widget block', function (): void {
         $this->block->setCategoryId('category/' . $categoryId)
             ->setSkus($product->getSku() . ', sku-that-does-not-exist')
             ->setOnlyInStock(false);
-        $ids = array_values(array_map(fn($p) => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems()));
+        $ids = array_values(array_map(fn($p): int => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems()));
         expect($ids)->toBe([(int) $product->getId()]);
     });
 });

@@ -80,7 +80,7 @@ afterEach(function (): void {
 });
 
 it('refuses a customer attribute whose column is a column of the orders', function (): void {
-    expect(fn() => customerCopyTestAttribute([
+    expect(fn(): Mage_Customer_Model_Attribute => customerCopyTestAttribute([
         'attribute_code' => 'note',
         'backend_type' => 'varchar',
         'frontend_input' => 'text',

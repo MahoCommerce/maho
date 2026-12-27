@@ -637,7 +637,7 @@ class ApiV2Helper
     public static function generateToken(array $payload): string
     {
         // Remove null values
-        $payload = array_filter($payload, fn($v) => $v !== null);
+        $payload = array_filter($payload, fn($v): bool => $v !== null);
 
         // Check if a custom secret is needed
         $secret = null;
@@ -970,7 +970,7 @@ class ApiV2Helper
         ];
 
         if ($token !== null) {
-            $headers = array_filter($headers, fn($h) => !str_starts_with($h, 'Authorization:'));
+            $headers = array_filter($headers, fn($h): bool => !str_starts_with($h, 'Authorization:'));
             $headers[] = 'Authorization: Bearer ' . $token;
         }
 
@@ -978,7 +978,7 @@ class ApiV2Helper
             // If a caller explicitly overrides one of the defaults (Accept,
             // Content-Type, Authorization), drop the default rather than
             // sending two of the same header.
-            $headers = array_filter($headers, fn($h) => stripos($h, $name . ':') !== 0);
+            $headers = array_filter($headers, fn($h): bool => stripos($h, $name . ':') !== 0);
             $headers[] = $name . ': ' . $value;
         }
 

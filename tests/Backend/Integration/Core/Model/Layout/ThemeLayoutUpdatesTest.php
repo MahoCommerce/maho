@@ -65,8 +65,8 @@ function withLayoutThemes(string $package, array $themes, callable $callback, st
 function themeLayoutHandles(string $package, string $theme, string $area = 'frontend'): string
 {
     $layout = Mage::getModel('core/layout_update')->getFileLayoutUpdatesXml($area, $package, $theme);
-    $names = array_map(fn(SimpleXMLElement $handle) => $handle->getName(), iterator_to_array($layout->children(), false));
-    return implode(',', array_filter($names, fn(string $name) => str_ends_with($name, '_handle')));
+    $names = array_map(fn(SimpleXMLElement $handle): string => $handle->getName(), iterator_to_array($layout->children(), false));
+    return implode(',', array_filter($names, fn(string $name): bool => str_ends_with($name, '_handle')));
 }
 
 function themeLayoutUpdate(string $name, string $file): string

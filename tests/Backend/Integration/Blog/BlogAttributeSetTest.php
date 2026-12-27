@@ -271,7 +271,7 @@ it('sanitizes an HTML attribute value of a blog category on save', function (): 
 
 it('sanitizes a stored value on the storefront when an admin allows HTML for its attribute later', function (): void {
     $codes = ['html' => 'pest_late_html_' . $this->suffix, 'wysiwyg' => 'pest_late_wys_' . $this->suffix];
-    $attributes = array_map(fn(string $code) => $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $code, [
+    $attributes = array_map(fn(string $code): Maho_Blog_Model_Resource_Eav_Attribute => $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $code, [
         'backend_type' => 'text',
         'frontend_input' => 'textarea',
         'is_visible_on_front' => 1,

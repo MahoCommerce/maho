@@ -83,7 +83,7 @@ function usageLimitPlace(Mage_Sales_Model_Order $order): void
 {
     Mage::getModel('core/resource_transaction')
         ->addObject($order)
-        ->addCommitCallback(static fn() => Mage::dispatchEvent('sales_order_place_before', ['order' => $order]))
+        ->addCommitCallback(static fn(): Mage_Core_Model_App => Mage::dispatchEvent('sales_order_place_before', ['order' => $order]))
         ->save();
 }
 

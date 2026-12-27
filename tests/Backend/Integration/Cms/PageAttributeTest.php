@@ -76,7 +76,7 @@ it('gives CMS pages an entity type for their fields', function (): void {
 });
 
 it('refuses a field whose code is a column of cms_page or a data key of a page', function (string $code): void {
-    expect(fn() => pageAttributeTestAttribute(['attribute_code' => $code, 'frontend_input' => 'text']))
+    expect(fn(): Mage_Cms_Model_Attribute => pageAttributeTestAttribute(['attribute_code' => $code, 'frontend_input' => 'text']))
         ->toThrow(Mage_Core_Exception::class);
 })->with(['title', 'identifier', 'stores', 'store_id']);
 
@@ -137,7 +137,7 @@ it('refuses a new page without a required field, and uses the default value', fu
         'is_required' => 1,
     ]);
 
-    expect(fn() => pageAttributeTestPage([])->save())->toThrow(Mage_Core_Exception_Input::class);
+    expect(fn(): Mage_Cms_Model_Page => pageAttributeTestPage([])->save())->toThrow(Mage_Core_Exception_Input::class);
 
     $attribute->setDefaultValue('DEFAULT')->save();
     Mage::getSingleton('eav/config')->clear();
@@ -157,7 +157,7 @@ it('refuses the value of a unique field that another page uses', function (): vo
     $first->save();
     $first->setTitle('Pest Page Attribute Again')->save();
 
-    expect(fn() => pageAttributeTestPage([$this->codes['text'] => 'ONLY-ONE'])->save())
+    expect(fn(): Mage_Cms_Model_Page => pageAttributeTestPage([$this->codes['text'] => 'ONLY-ONE'])->save())
         ->toThrow(Mage_Core_Exception_Input::class);
 });
 

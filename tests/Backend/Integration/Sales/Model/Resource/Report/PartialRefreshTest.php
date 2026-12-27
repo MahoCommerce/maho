@@ -55,7 +55,7 @@ describe('Sales report partial refresh', function (): void {
     it('keeps an old period when one of its orders is updated after the lifetime refresh', function (string $model, string $aggregatedAlias): void {
         $aggregatedTable = $this->resource->getTableName($aggregatedAlias);
         $report = Mage::getResourceModel($model);
-        $countOrders = fn() => (int) $this->adapter->fetchOne(
+        $countOrders = fn(): int => (int) $this->adapter->fetchOne(
             "SELECT SUM(orders_count) FROM {$aggregatedTable} WHERE store_id = 0 AND period = ?",
             [$this->period],
         );

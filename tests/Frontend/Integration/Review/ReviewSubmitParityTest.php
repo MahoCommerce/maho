@@ -69,7 +69,7 @@ function reviewViaForm(int $productId, string $title, array $ratings = [], ?stri
         'nickname' => 'Parity',
         'ratings' => $ratings,
         'maho_captcha' => $captchaToken,
-    ], fn($value) => $value !== null)));
+    ], fn($value): bool => $value !== null)));
     $request->setRouteName('review')->setControllerName('product')->setActionName('post')->setDispatched(true);
     new Mage_Review_ProductController($request, new Mage_Core_Controller_Response_Http())->postAction();
 
@@ -97,8 +97,8 @@ function reviewViaApi(int $customerId, int $productId, string $title, ?int $rati
     $processor = new ReviewProcessor(reviewParityCustomerSecurity($customerId));
     if ($graphQl) {
         $input = ['productId' => $productId, 'title' => $title, 'detail' => 'Parity detail', 'nickname' => 'Parity'];
-        $input += array_filter(['rating' => $rating, 'captchaToken' => $captchaToken], fn($value) => $value !== null);
-        return AdminApiParity::api($request, fn() => $processor
+        $input += array_filter(['rating' => $rating, 'captchaToken' => $captchaToken], fn($value): bool => $value !== null);
+        return AdminApiParity::api($request, fn(): Review => $processor
             ->process(new Review(), new Mutation(name: 'submit'), [], ['request' => $request, 'args' => ['input' => $input]]));
     }
 
@@ -109,7 +109,7 @@ function reviewViaApi(int $customerId, int $productId, string $title, ?int $rati
     $data->rating = $rating;
     $data->captchaToken = $captchaToken;
 
-    return AdminApiParity::api($request, fn() => $processor
+    return AdminApiParity::api($request, fn(): Review => $processor
         ->process($data, new Post(), ['productId' => $productId], ['request' => $request]));
 }
 
@@ -367,7 +367,7 @@ describe('moderation', function (): void {
         $data = new Review();
         $data->status = 'approved';
         $request = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/reviews/{$reviews['api']}", ['status' => 'approved']);
-        $api = AdminApiParity::api($request, fn() => new ReviewProcessor(AdminApiParity::adminSecurity())
+        $api = AdminApiParity::api($request, fn(): Review => new ReviewProcessor(AdminApiParity::adminSecurity())
             ->process($data, new Put(), ['id' => $reviews['api']], ['request' => $request]));
         $admin = AdminApiParity::admin(Mage_Adminhtml_Catalog_Product_ReviewController::class, 'massUpdateStatus', [
             'reviews' => [$reviews['admin']],

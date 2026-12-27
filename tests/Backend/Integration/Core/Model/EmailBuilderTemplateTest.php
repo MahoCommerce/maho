@@ -76,7 +76,7 @@ describe('A builder email template', function (): void {
     test('takes the width and the height of the logo from the config', function () use ($render): void {
         $store = Mage::app()->getDefaultStoreView();
         $paths = [Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_LOGO_WIDTH, Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_LOGO_HEIGHT];
-        $defaults = array_map(fn(string $path) => Mage::getStoreConfig($path, $store), $paths);
+        $defaults = array_map(fn(string $path): array|false|string|null => Mage::getStoreConfig($path, $store), $paths);
 
         try {
             $store->setConfig($paths[0], '200');

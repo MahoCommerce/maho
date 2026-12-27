@@ -8,6 +8,7 @@
 
 declare(strict_types=1);
 
+use Maho\Import\Result;
 use Maho\Import\SampleData\Installer;
 use Maho\Import\SampleData\Package;
 use Tests\Helpers\ReportFixture;
@@ -207,7 +208,7 @@ it('reindexes and flushes the cache through the services', function (): void {
 });
 
 it('refuses a folder without packs and an unknown pack name', function (): void {
-    expect(fn() => Package::fromPath(sys_get_temp_dir()))->toThrow(\Maho\Exception::class, 'no packs/ folder');
+    expect(fn(): Package => Package::fromPath(sys_get_temp_dir()))->toThrow(\Maho\Exception::class, 'no packs/ folder');
     $package = Package::fromPath(fixturePackDir());
-    expect(fn() => (new Installer())->install($package, ['gamma'], false))->toThrow(\Maho\Exception::class, "unknown pack 'gamma'");
+    expect(fn(): Result => (new Installer())->install($package, ['gamma'], false))->toThrow(\Maho\Exception::class, "unknown pack 'gamma'");
 });

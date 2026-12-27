@@ -183,7 +183,7 @@ it('splits attributes by group, with the first group and the attributes in no se
     $inFirst = $this->records[] = groupLabelTestAddAttribute('pest_first_' . $this->suffix, $setId, $firstGroupId);
 
     $parts = Mage::helper('eav')->groupAttributesBySet([$inLater, $inSooner, $inFirst], $setId, $this->storeId);
-    $summary = array_map(fn(array $part) => [
+    $summary = array_map(fn(array $part): array => [
         'label' => $part['label'],
         'codes' => array_map(fn($attribute) => $attribute->getAttributeCode(), $part['attributes']),
     ], $parts);
@@ -221,7 +221,7 @@ it('shows one storefront table for each group of a blog post', function (): void
         $extra->getAttributeCode() => 'Extra value',
     ]);
     $tables = Mage::app()->getLayout()->createBlock('eav/frontend_attributes')->setData('entity', $post)->getAttributeGroups();
-    $summary = array_map(fn(array $table) => [$table['title'], array_column($table['rows'], 'value')], $tables);
+    $summary = array_map(fn(array $table): array => [$table['title'], array_column($table['rows'], 'value')], $tables);
 
     expect($summary)->toBe([
         ['Additional Information', ['Main value']],

@@ -94,9 +94,9 @@ describe('the coupon expiration of a rule with a To date', function (): void {
     test('a coupon does not copy the To date of its rule', function (Closure $createCoupon): void {
         expect(couponExpirationStored($createCoupon(couponExpirationStoreDate())))->toBeNull();
     })->with([
-        'primary coupon' => [fn(string $toDate) => (int) couponExpirationRule($toDate)->getPrimaryCoupon()->getId()],
-        'acquireCoupon' => [fn(string $toDate) => (int) couponExpirationRule($toDate, Mage_SalesRule_Model_Rule::COUPON_TYPE_AUTO)->acquireCoupon()->getId()],
-        'generated coupon' => [fn(string $toDate) => couponExpirationGenerate(couponExpirationRule($toDate, useAutoGeneration: true))],
+        'primary coupon' => [fn(string $toDate): int => (int) couponExpirationRule($toDate)->getPrimaryCoupon()->getId()],
+        'acquireCoupon' => [fn(string $toDate): int => (int) couponExpirationRule($toDate, Mage_SalesRule_Model_Rule::COUPON_TYPE_AUTO)->acquireCoupon()->getId()],
+        'generated coupon' => [fn(string $toDate): int => couponExpirationGenerate(couponExpirationRule($toDate, useAutoGeneration: true))],
     ]);
 
     test('a change of the To date keeps the expiration set on a coupon', function (): void {

@@ -68,7 +68,7 @@ function revocationProcessingViaApi(Maho_Revocation_Model_Request $request, ?str
     $dto->processedStatus = $status;
     $dto->adminNote = $note;
     $processor = new RevocationRequestProcessor(TransportParity::adminSecurity());
-    return TransportParity::api(fn() => $processor->process($dto, new Put(), ['id' => (int) $request->getId()]));
+    return TransportParity::api(fn(): RevocationRequest => $processor->process($dto, new Put(), ['id' => (int) $request->getId()]));
 }
 
 /**
@@ -146,7 +146,7 @@ it('keeps processed_at when a later save does not change the status', function (
 
 it('reports a missing request on both transports', function (): void {
     $admin = revocationProcessingViaAdmin(999999999, 'accept');
-    $api = TransportParity::api(fn() => new RevocationRequestProcessor(TransportParity::adminSecurity())
+    $api = TransportParity::api(fn(): RevocationRequest => new RevocationRequestProcessor(TransportParity::adminSecurity())
         ->process(new RevocationRequest(), new Put(), ['id' => 999999999]));
 
     expect($admin['errors'])->toBe(['This revocation request no longer exists.'])

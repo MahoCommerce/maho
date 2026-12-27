@@ -8,7 +8,9 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Put;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -67,7 +69,7 @@ function giftMessageViaApi(Mage_Sales_Model_Quote $quote, array $body): array
     $request = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/guest-carts/{$maskedId}/gift-message", $body);
     $processor = new CartProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Put(name: 'set_guest_cart_gift_message'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Put(name: 'set_guest_cart_gift_message'), ['id' => $maskedId], ['request' => $request]));
 }
 
 /**

@@ -94,7 +94,7 @@ describe('The createCreditMemo mutation of the admin GraphQL API', function (): 
         $order = refundItemListOrder();
 
         try {
-            expect(fn() => refundItemListReturn($this->createMock(Security::class), $order, ['items' => [['orderItemId' => refundItemListItemId($order), 'qty' => 0]]]))
+            expect(fn(): array => refundItemListReturn($this->createMock(Security::class), $order, ['items' => [['orderItemId' => refundItemListItemId($order), 'qty' => 0]]]))
                 ->toThrow(Mage_Core_Exception::class, 'Credit memo total must be greater than zero');
 
             refundItemListReturn($this->createMock(Security::class), $order, [

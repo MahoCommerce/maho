@@ -254,7 +254,7 @@ describe('isProcessingVariable()', function (): void {
             ->and($object->seen)->toBe([true, true, true])
             ->and(\Maho\Filter\Template::isProcessingVariable())->toBeFalse();
 
-        expect(fn() => $filter->filter('{{var object.getBroken()}}'))->toThrow(RuntimeException::class, 'broken')
+        expect(fn(): string => $filter->filter('{{var object.getBroken()}}'))->toThrow(RuntimeException::class, 'broken')
             ->and(\Maho\Filter\Template::isProcessingVariable())->toBeFalse();
     });
 
@@ -269,7 +269,7 @@ describe('isProcessingVariable()', function (): void {
         $filter = new \Maho\Filter\Template();
         $filter->setVariables(['object' => $object]);
 
-        expect(fn() => $filter->filter('{{var object.getSaved()}}'))->toThrow(Mage_Core_Exception::class);
+        expect(fn(): string => $filter->filter('{{var object.getSaved()}}'))->toThrow(Mage_Core_Exception::class);
     });
 
     it('keeps the email filter working when a getter renders another email template', function (): void {

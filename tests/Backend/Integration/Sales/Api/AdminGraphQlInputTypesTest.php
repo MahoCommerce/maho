@@ -39,7 +39,7 @@ it('answers a variable of the wrong type with the error of the variable', functi
 it('answers credit memo items that are not a list with the error of the variable', function (): void {
     $handler = new OrderMutationHandler(new OrderProvider(AdminApiParity::adminSecurity()));
 
-    expect(fn() => $handler->handleCreateCreditMemo(['orderId' => 1, 'items' => 'all'], []))
+    expect(fn(): array => $handler->handleCreateCreditMemo(['orderId' => 1, 'items' => 'all'], []))
         ->toThrow(NotNormalizableValueException::class, 'The type of the "items" attribute must be "list", "string" given.');
 });
 

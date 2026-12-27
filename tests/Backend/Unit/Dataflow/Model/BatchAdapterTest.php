@@ -76,7 +76,7 @@ describe('Dataflow batch adapter', function (): void {
 
     it('refuses a class that is not a Dataflow adapter before it creates the class', function (mixed $adapter): void {
         expect(Mage_Dataflow_Model_Batch::isAdapterAllowed($adapter))->toBeFalse();
-        expect(fn() => Mage_Dataflow_Model_Batch::createAdapter($adapter))
+        expect(fn(): Mage_Dataflow_Model_Convert_Adapter_Interface => Mage_Dataflow_Model_Batch::createAdapter($adapter))
             ->toThrow(Mage_Core_Exception::class, 'The declared adapter was not found or is not a Dataflow adapter.');
         expect(DataflowAdapterProbe::$constructed)->toBeFalse();
     })->with([

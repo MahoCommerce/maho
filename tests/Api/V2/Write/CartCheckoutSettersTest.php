@@ -117,7 +117,7 @@ describe('guest cart step-wise checkout setters', function (): void {
         expect($withAddress['status'])->toBe(200);
 
         $available = $withAddress['json']['availableShippingMethods'] ?? [];
-        $free = array_values(array_filter($available, fn($m) => $m['carrierCode'] === 'freeshipping'));
+        $free = array_values(array_filter($available, fn($m): bool => $m['carrierCode'] === 'freeshipping'));
         if (empty($free)) {
             $this->markTestSkipped('freeshipping is not available in this store');
         }

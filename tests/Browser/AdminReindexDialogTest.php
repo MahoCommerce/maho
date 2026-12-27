@@ -46,7 +46,7 @@ it('reports a single index through the progress dialog', function (): void {
     expect(trim((string) $result->textContent()))->toBe('Reindex complete')
         ->and($page->url())->toContain('process/list');
 })->skip(
-    fn() => count(Mage::getModel('index/runner')->buildQueue()) === 0,
+    fn(): bool => count(Mage::getModel('index/runner')->buildQueue()) === 0,
     'no visible indexes to reindex',
 );
 

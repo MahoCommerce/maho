@@ -85,7 +85,7 @@ function residueWithModule(string $module, array $files, callable $assert, bool 
         }
         // Deepest first, and only the directories this fixture created.
         $directories = array_unique(array_map(dirname(...), $created));
-        usort($directories, fn(string $a, string $b) => strlen($b) <=> strlen($a));
+        usort($directories, fn(string $a, string $b): int => strlen($b) <=> strlen($a));
         foreach ([...$directories, $base, dirname($base)] as $directory) {
             @rmdir($directory);
         }
@@ -140,7 +140,7 @@ it('flags an active payment method whose model class is gone', function (): void
 
     residueWithConfig(["payment/{$code}/active" => '1'], function () use ($code): void {
         $findings = HealthCheck::findPhantomMethods();
-        $finding = current(array_filter($findings, fn(array $f) => $f['code'] === $code));
+        $finding = current(array_filter($findings, fn(array $f): bool => $f['code'] === $code));
 
         expect($finding)->not->toBeFalse()
             ->and($finding['section'])->toBe('payment')
@@ -238,7 +238,7 @@ it('flags a carrier of one store view whose model class is gone', function (): v
 
     residueWithModule($module, $files, function () use ($code): void {
         $findings = HealthCheck::findPhantomMethods();
-        $finding = current(array_filter($findings, fn(array $f) => $f['code'] === $code));
+        $finding = current(array_filter($findings, fn(array $f): bool => $f['code'] === $code));
 
         expect($finding)->not->toBeFalse()
             ->and($finding['active'])->toBeTrue();
@@ -272,7 +272,7 @@ it('flags a config section that no installed module declares', function (): void
 
     residueWithConfig(["{$section}/group/field" => '1'], function () use ($section): void {
         $findings = HealthCheck::findUnclaimedConfigSections();
-        $finding = current(array_filter($findings['unclaimed'], fn(array $f) => $f['section'] === $section));
+        $finding = current(array_filter($findings['unclaimed'], fn(array $f): bool => $f['section'] === $section));
 
         expect($finding)->not->toBeFalse()
             ->and($finding['rows'])->toBe(1);

@@ -37,17 +37,17 @@ describe('Customer Address Integration Tests', function (): void {
                 expect($hasMatchingAddress)->toBe(true, "Customer {$customerId} has no address with {$attribute} {$operator} {$value}");
             }
         })->with([
-            'first name' => ['firstname', '==', 'John', 'Single', fn($a) => $a->getFirstname() === 'John'],
-            'last name' => ['lastname', '==', 'Smith', 'Single', fn($a) => $a->getLastname() === 'Smith'],
-            'company' => ['company', '{}', 'Acme', 'Single', fn($a) => str_contains($a->getCompany() ?? '', 'Acme')],
-            'street' => ['street', '{}', 'Main St', 'Single', fn($a) => str_contains($a->getStreetFull() ?? '', 'Main St')],
-            'city' => ['city', '==', 'New York', 'Single', fn($a) => $a->getCity() === 'New York'],
-            'postcode' => ['postcode', '{}', '10001', 'Single', fn($a) => str_contains($a->getPostcode() ?? '', '10001')],
-            'telephone' => ['telephone', '{}', '555-0123', 'Single', fn($a) => str_contains($a->getTelephone() ?? '', '555-0123')],
-            'US country' => ['country_id', '==', 'US', 'Single', fn($a) => $a->getCountryId() === 'US'],
-            'Canadian country' => ['country_id', '==', 'CA', 'Canadian', fn($a) => $a->getCountryId() === 'CA'],
-            'region text' => ['region', '==', 'Free Region Name', 'Single', fn($a) => $a->getRegion() === 'Free Region Name'],
-            'UK region text' => ['region', '==', 'London', 'British', fn($a) => $a->getRegion() === 'London'],
+            'first name' => ['firstname', '==', 'John', 'Single', fn($a): bool => $a->getFirstname() === 'John'],
+            'last name' => ['lastname', '==', 'Smith', 'Single', fn($a): bool => $a->getLastname() === 'Smith'],
+            'company' => ['company', '{}', 'Acme', 'Single', fn($a): bool => str_contains($a->getCompany() ?? '', 'Acme')],
+            'street' => ['street', '{}', 'Main St', 'Single', fn($a): bool => str_contains($a->getStreetFull() ?? '', 'Main St')],
+            'city' => ['city', '==', 'New York', 'Single', fn($a): bool => $a->getCity() === 'New York'],
+            'postcode' => ['postcode', '{}', '10001', 'Single', fn($a): bool => str_contains($a->getPostcode() ?? '', '10001')],
+            'telephone' => ['telephone', '{}', '555-0123', 'Single', fn($a): bool => str_contains($a->getTelephone() ?? '', '555-0123')],
+            'US country' => ['country_id', '==', 'US', 'Single', fn($a): bool => $a->getCountryId() === 'US'],
+            'Canadian country' => ['country_id', '==', 'CA', 'Canadian', fn($a): bool => $a->getCountryId() === 'CA'],
+            'region text' => ['region', '==', 'Free Region Name', 'Single', fn($a): bool => $a->getRegion() === 'Free Region Name'],
+            'UK region text' => ['region', '==', 'London', 'British', fn($a): bool => $a->getRegion() === 'London'],
         ]);
     });
 

@@ -133,7 +133,7 @@ function revocationViaApi(Mage_Customer_Model_Customer $customer, Mage_Sales_Mod
     $dto->reason = 'Changed my mind';
     $processor = new RevocationRequestProcessor(revocationParitySecurity((int) $customer->getId()));
     $body = ['orderId' => (int) $order->getId(), 'reason' => 'Changed my mind', ...$extraFields];
-    $result = TransportParity::api(fn() => $processor->process($dto, new Post(name: 'submit_revocation'), [], [
+    $result = TransportParity::api(fn(): RevocationRequest => $processor->process($dto, new Post(name: 'submit_revocation'), [], [
         'request' => SymfonyRequest::create(
             '/api/rest/v2/customers/me/revocation-requests',
             'POST',

@@ -80,7 +80,7 @@ function actionAclRequest(string $action, array $params = [], ?array $post = nul
 
 function actionAclIsAllowed(Mage_Adminhtml_Controller_Action $controller): bool
 {
-    return (bool) (fn() => $this->_isAllowed())->call($controller);
+    return (bool) (fn(): bool => $this->_isAllowed())->call($controller);
 }
 
 afterEach(function (): void {
@@ -893,8 +893,8 @@ it('refuses the admin GraphQL place order and credit memo mutations without the 
     actionAclLogin([$granted]);
     $handler = new OrderMutationHandler(new OrderProvider($this->createMock(Security::class)));
     $call = $mutation === 'place'
-        ? fn() => $handler->handlePlaceOrder(['cartId' => 1])
-        : fn() => $handler->handleCreateCreditMemo(['orderId' => 1], []);
+        ? fn(): array => $handler->handlePlaceOrder(['cartId' => 1])
+        : fn(): array => $handler->handleCreateCreditMemo(['orderId' => 1], []);
 
     expect($call)->toThrow(AccessDeniedHttpException::class, $aclPath);
 })->with([

@@ -50,7 +50,7 @@ function urlRewriteViaApi(array $body, ?int $id = null, bool $delete = false): a
         'PUT' => new Put(),
         default => new Post(),
     };
-    return AdminApiParity::api($request, fn() => new UrlRewriteProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): ?UrlRewrite => new UrlRewriteProcessor(AdminApiParity::adminSecurity())
         ->process($delete ? null : $dto, $operation, $id ? ['id' => $id] : [], ['request' => $request]));
 }
 

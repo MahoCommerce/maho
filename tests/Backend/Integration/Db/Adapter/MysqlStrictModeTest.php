@@ -114,7 +114,7 @@ it('raises an SQL error on a GROUP BY query missing aggregates even with develop
     }
     // core_config_data has scope and path columns; selecting path without grouping or
     // aggregating it violates ONLY_FULL_GROUP_BY
-    expect(fn() => $adapter->fetchAll(
+    expect(fn(): array => $adapter->fetchAll(
         'SELECT scope, path FROM core_config_data GROUP BY scope',
     ))->toThrow(\Exception::class);
 });
@@ -131,7 +131,7 @@ it('rejects writes that would be silently truncated under the legacy relaxed mod
         ->addColumn('val', \Maho\Db\Ddl\Table::TYPE_VARCHAR, 5, [], 'Val');
     $adapter->createTable($table);
 
-    expect(fn() => $adapter->insert($tempTable, ['val' => 'longer than five']))
+    expect(fn(): int => $adapter->insert($tempTable, ['val' => 'longer than five']))
         ->toThrow(\Exception::class);
 
     $adapter->dropTable($tempTable);

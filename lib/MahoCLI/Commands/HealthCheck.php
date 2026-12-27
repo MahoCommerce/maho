@@ -953,7 +953,7 @@ class HealthCheck extends BaseMahoCommand
             \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR => '%d value(s) hold a script that a save removes. The sanitizer did not check them, for example after a migration, an import or a direct database write. Records: %s%s. Remove the script, or open and save each record.',
             \MahoCLI\Helper\StoredScriptScanner::SEVERITY_WARNING => '%d value(s) hold a script in a field that keeps it on save. Make sure that you added each one: %s%s.',
         ] as $severity => $format) {
-            $records = array_column(array_filter($findings, fn(array $f) => $f['severity'] === $severity), 'record');
+            $records = array_column(array_filter($findings, fn(array $f): bool => $f['severity'] === $severity), 'record');
             if ($records === []) {
                 continue;
             }
@@ -2335,8 +2335,8 @@ class HealthCheck extends BaseMahoCommand
             return true;
         }
 
-        $errors = array_filter($findings, fn(array $f) => $f['severity'] === \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR);
-        $warnings = array_filter($findings, fn(array $f) => $f['severity'] === \MahoCLI\Helper\StoredScriptScanner::SEVERITY_WARNING);
+        $errors = array_filter($findings, fn(array $f): bool => $f['severity'] === \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR);
+        $warnings = array_filter($findings, fn(array $f): bool => $f['severity'] === \MahoCLI\Helper\StoredScriptScanner::SEVERITY_WARNING);
 
         $output->writeln('');
         if ($errors !== []) {

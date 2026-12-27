@@ -38,7 +38,7 @@ it('carries the retry count through encode and decode', function (): void {
 it('refuses to decode a class without a registered handler', function (): void {
     $serializer = new Serializer();
 
-    expect(fn() => $serializer->decode([
+    expect(fn(): Envelope => $serializer->decode([
         'body' => serialize(new stdClass()),
         'headers' => ['type' => stdClass::class],
     ]))->toThrow(MessageDecodingFailedException::class);
@@ -47,7 +47,7 @@ it('refuses to decode a class without a registered handler', function (): void {
 it('refuses a body that does not unserialize to the declared type', function (): void {
     $serializer = new Serializer();
 
-    expect(fn() => $serializer->decode([
+    expect(fn(): Envelope => $serializer->decode([
         'body' => serialize(new stdClass()),
         'headers' => ['type' => Mage_Core_Model_Email_SendMessage::class],
     ]))->toThrow(MessageDecodingFailedException::class);

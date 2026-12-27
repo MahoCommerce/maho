@@ -214,7 +214,7 @@ it('executes the part-of-bundles query without strict GROUP BY errors', function
         $rows = $strictAdapter->fetchAll($sql);
 
         // The fixture guarantees at least the parent bundle row.
-        $parentRows = array_filter($rows, fn(array $row) => (int) $row['entity_id'] === $parentId);
+        $parentRows = array_filter($rows, fn(array $row): bool => (int) $row['entity_id'] === $parentId);
         expect(count($parentRows))->toBe(1);
     } finally {
         bundlePartofCleanFixture($optionIds);

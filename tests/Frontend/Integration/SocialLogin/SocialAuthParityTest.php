@@ -87,7 +87,7 @@ function socialViaApi(string $provider, string $token, ?string $nonce, ?string $
     $dto->nonce = $nonce;
     $dto->twofaCode = $twofaCode;
     $processor = new SocialAuthProcessor(TransportParity::adminSecurity(), new SocialParityJwtService());
-    $result = TransportParity::api(fn() => $processor->process($dto, new Post(name: 'social_auth')));
+    $result = TransportParity::api(fn(): SocialAuth => $processor->process($dto, new Post(name: 'social_auth')));
 
     $customerId = $result['result'] instanceof SocialAuth ? (int) $result['result']->customer['id'] : null;
     if ($customerId) {

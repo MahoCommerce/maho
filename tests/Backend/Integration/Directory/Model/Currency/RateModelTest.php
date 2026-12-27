@@ -129,7 +129,7 @@ it('rejects a target that is neither a code nor a currency', function (): void {
 // A bare \Exception reaches no Mage_Core_Exception handler, so a missing rate white-screened
 // instead of telling the shopper or the operator anything.
 it('reports a missing rate as an exception the app handles', function (): void {
-    expect(fn() => rateModelCurrency('XTG')->convert(10.0, 'XTI'))
+    expect(fn(): float => rateModelCurrency('XTG')->convert(10.0, 'XTI'))
         ->toThrow(Mage_Core_Exception::class, 'Undefined rate from "XTG-XTI"');
 });
 

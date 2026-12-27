@@ -100,10 +100,10 @@ it('still converts into the store display currency for a caller that names no ta
     $displayCode = Mage::app()->getStore()->getCurrentCurrencyCode();
     convertSaveRates(['XTJ' => [$displayCode => 2.0]]);
 
-    expect((float) convertDeprecated(fn() => convertHelper()->currencyConvert(10.0, 'XTJ')))->toBe(20.0);
+    expect((float) convertDeprecated(fn(): float => convertHelper()->currencyConvert(10.0, 'XTJ')))->toBe(20.0);
 });
 
 it('still reports a missing rate as an exception for a caller of the old method', function (): void {
-    expect(fn() => convertDeprecated(fn() => convertHelper()->currencyConvert(10.0, 'XTJ', 'XTK')))
+    expect(fn() => convertDeprecated(fn(): float => convertHelper()->currencyConvert(10.0, 'XTJ', 'XTK')))
         ->toThrow(Mage_Core_Exception::class, 'Undefined rate from "XTJ-XTK"');
 });

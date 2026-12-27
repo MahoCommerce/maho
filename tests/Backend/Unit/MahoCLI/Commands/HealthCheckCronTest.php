@@ -99,7 +99,7 @@ it('flags a database-declared job with no code behind it', function (): void {
 
             expect(healthCheckCronCodes($findings['orphans']))->toContain($jobCode);
 
-            $orphan = current(array_filter($findings['orphans'], fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($findings['orphans'], fn(array $o): bool => $o['job_code'] === $jobCode));
             expect($orphan['reason'])->toContain('no run/model')
                 ->and($orphan['paths'])->toBe(["crontab/jobs/{$jobCode}/schedule/cron_expr"])
                 ->and($orphan['xml_declared'])->toBeFalse();
@@ -117,7 +117,7 @@ it('flags a job whose run/model points at a class that no longer exists', functi
         ],
         function () use ($jobCode): void {
             $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-            $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
             expect($orphan)->not->toBeFalse()
                 ->and($orphan['reason'])->toContain('does not exist')
@@ -134,7 +134,7 @@ it('flags a run/model the scheduler rejects even when the class exists', functio
         ["crontab/jobs/{$jobCode}/run/model" => 'Mage_Log_Model_Log::clean'],
         function () use ($jobCode): void {
             $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-            $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
             expect($orphan)->not->toBeFalse()
                 ->and($orphan['reason'])->toContain('model/class::method');
@@ -166,7 +166,7 @@ it('flags a job whose XML run node is empty even when a database run/model exist
             Mage::getConfig()->setNode("crontab/jobs/{$jobCode}/run", '');
 
             $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-            $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
             expect($orphan)->not->toBeFalse()
                 ->and($orphan['reason'])->toContain('no run/model')
@@ -196,7 +196,7 @@ it('flags a run/model resolving to a class that cannot be instantiated', functio
         ["crontab/jobs/{$jobCode}/run/model" => 'core/abstract::save'],
         function () use ($jobCode): void {
             $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-            $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
             expect($orphan)->not->toBeFalse()
                 ->and($orphan['reason'])->toContain('cannot be instantiated');
@@ -233,7 +233,7 @@ it('does not flag a nested run/model left by junk config rows', function (): voi
         ],
         function () use ($jobCode): void {
             $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-            $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
             expect($orphan)->not->toBeFalse()
                 ->and($orphan['reason'])->toContain('no run/model');
@@ -262,7 +262,7 @@ it('counts the schedule rows an orphaned job keeps generating', function (): voi
             ["crontab/jobs/{$jobCode}/schedule/cron_expr" => '*/5 * * * *'],
             function () use ($jobCode): void {
                 $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-                $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+                $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
                 expect($orphan['schedules'])->toBe(1);
             },
@@ -300,7 +300,7 @@ it('lists the config rows of a dead job so the purge can delete them', function 
 
     try {
         $dead = HealthCheck::findOrphanedCronJobs()['dead'];
-        $entry = current(array_filter($dead, fn(array $d) => $d['job_code'] === $jobCode));
+        $entry = current(array_filter($dead, fn(array $d): bool => $d['job_code'] === $jobCode));
 
         expect($entry)->not->toBeFalse()
             ->and($entry['paths'])->toBe([$path]);

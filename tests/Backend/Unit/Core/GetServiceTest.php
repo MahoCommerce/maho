@@ -25,7 +25,7 @@ describe('Mage::getService()', function (): void {
     });
 
     it('refuses an alias without a class', function (): void {
-        expect(fn() => Mage::getService('customersegmentation/missing'))->toThrow(RuntimeException::class)
-            ->and(fn() => Mage::getService('customersegmentation'))->toThrow(RuntimeException::class);
+        expect(fn(): object => Mage::getService('customersegmentation/missing'))->toThrow(RuntimeException::class)
+            ->and(fn(): object => Mage::getService('customersegmentation'))->toThrow(RuntimeException::class);
     });
 });

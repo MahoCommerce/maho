@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
+use Mage\Core\Api\Store;
+use Mage\Core\Api\StoreConfig;
 use Mage\Core\Api\StoreConfigProvider;
 use Mage\Core\Api\StoreProcessor;
 use Mage\Core\Api\StoreProvider;
@@ -144,10 +146,10 @@ it('shows only the active store views in the API', function (): void {
     $provider = new StoreProvider(TransportParity::adminSecurity());
 
     $codes = array_map(fn($dto): string => $dto->code, $provider->provide(new Get(), []));
-    $item = TransportParity::api(fn() => $provider->provide(new Get(), ['id' => (int) $store->getId()]));
-    $switch = TransportParity::api(fn() => new StoreProcessor(TransportParity::adminSecurity())
+    $item = TransportParity::api(fn(): array|Store => $provider->provide(new Get(), ['id' => (int) $store->getId()]));
+    $switch = TransportParity::api(fn(): Store => new StoreProcessor(TransportParity::adminSecurity())
         ->process(null, new Post(), ['storeCode' => STORE_PARITY_WEBSITE]));
-    $config = TransportParity::api(fn() => new StoreConfigProvider(TransportParity::adminSecurity())
+    $config = TransportParity::api(fn(): StoreConfig => new StoreConfigProvider(TransportParity::adminSecurity())
         ->provide(new Get(), ['storeCode' => STORE_PARITY_WEBSITE]));
 
     expect($codes)->not->toContain(STORE_PARITY_WEBSITE)

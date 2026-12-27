@@ -78,7 +78,7 @@ function productViaApi(array $body, ?int $id = null, bool $delete = false, ?arra
         'PUT' => new Put(),
         default => new Post(),
     };
-    return AdminApiParity::api($request, fn() => new ProductProcessor(AdminApiParity::adminSecurity($allowedStoreIds))
+    return AdminApiParity::api($request, fn(): ?Product => new ProductProcessor(AdminApiParity::adminSecurity($allowedStoreIds))
         ->process($delete ? null : $dto, $operation, $id ? ['id' => $id] : [], ['request' => $request]));
 }
 
@@ -95,7 +95,7 @@ function productViaApiFast(array $body, int $id): array
     foreach ($body as $property => $value) {
         $dto->{$property} = $value;
     }
-    return AdminApiParity::api($request, fn() => new ProductProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): ?Product => new ProductProcessor(AdminApiParity::adminSecurity())
         ->process($dto, new Put(), ['id' => $id], ['request' => $request]));
 }
 

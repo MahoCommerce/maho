@@ -191,7 +191,7 @@ describe('registration', function (): void {
         $dto->firstname = 'Parity';
         $dto->lastname = 'Customer';
         $dto->password = CUSTOMER_PARITY_PASSWORD;
-        $api = TransportParity::api(fn() => new CustomerProcessor()->process($dto, new Post()));
+        $api = TransportParity::api(fn(): CustomerDto => new CustomerProcessor()->process($dto, new Post()));
 
         expect($web['errors'])->toBe([])
             ->and($customer?->getData('password_created_at'))->not->toBeNull()
@@ -212,7 +212,7 @@ describe('registration', function (): void {
         $dto->email = customerParityEmail();
         $dto->firstname = 'Parity';
         $dto->password = CUSTOMER_PARITY_PASSWORD;
-        $api = TransportParity::api(fn() => new CustomerProcessor()->process($dto, new Post()));
+        $api = TransportParity::api(fn(): CustomerDto => new CustomerProcessor()->process($dto, new Post()));
 
         expect($web['errors'])->not->toBe([])
             ->and(Mage::getService('customer/customer')->getByEmail($email))->toBeNull()
@@ -242,7 +242,7 @@ function customerParityRegisterWithTerms(array $agreementIds): array
     $dto->lastname = 'Customer';
     $dto->password = CUSTOMER_PARITY_PASSWORD;
     $dto->agreementIds = $agreementIds;
-    $api = TransportParity::api(fn() => new CustomerProcessor()->process($dto, new Post()));
+    $api = TransportParity::api(fn(): CustomerDto => new CustomerProcessor()->process($dto, new Post()));
     return [$web, $webEmail, $api, $dto->email];
 }
 
@@ -315,7 +315,7 @@ describe('registration with an address', function (): void {
         $service->save($pec);
         Mage::getSingleton('eav/config')->clear();
 
-        $register = fn(string $kindLabel, string $email) => customerParityWeb(Mage_Customer_AccountController::class, 'account', 'createPost', [
+        $register = fn(string $kindLabel, string $email): array => customerParityWeb(Mage_Customer_AccountController::class, 'account', 'createPost', [
             'firstname' => 'Parity',
             'lastname' => 'Customer',
             'email' => $email,
@@ -362,7 +362,7 @@ describe('login', function (): void {
         $web = customerParityWeb(Mage_Customer_AccountController::class, 'account', 'loginPost', [
             'login' => ['username' => $customer->getEmail(), 'password' => 'wrong-password'],
         ]);
-        $api = TransportParity::api(fn() => new CustomerProcessor()->process(null, new Mutation(name: 'login'), [], [
+        $api = TransportParity::api(fn(): CustomerDto => new CustomerProcessor()->process(null, new Mutation(name: 'login'), [], [
             'args' => ['input' => ['email' => $customer->getEmail(), 'password' => CUSTOMER_PARITY_PASSWORD]],
         ]));
 
@@ -376,7 +376,7 @@ describe('login', function (): void {
         $web = customerParityWeb(Mage_Customer_AccountController::class, 'account', 'loginPost', [
             'login' => ['username' => $customer->getEmail(), 'password' => 'wrong-password'],
         ]);
-        $api = TransportParity::api(fn() => new CustomerProcessor()->process(null, new Mutation(name: 'login'), [], [
+        $api = TransportParity::api(fn(): CustomerDto => new CustomerProcessor()->process(null, new Mutation(name: 'login'), [], [
             'args' => ['input' => ['email' => $customer->getEmail(), 'password' => 'wrong-password']],
         ]));
 
@@ -393,7 +393,7 @@ describe('login', function (): void {
         $store->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, (string) Mage_Customer_Model_Config_Share::SHARE_WEBSITE);
 
         try {
-            $api = TransportParity::api(fn() => new CustomerProcessor()->process(null, new Mutation(name: 'login'), [], [
+            $api = TransportParity::api(fn(): CustomerDto => new CustomerProcessor()->process(null, new Mutation(name: 'login'), [], [
                 'args' => ['input' => ['email' => $customer->getEmail(), 'password' => CUSTOMER_PARITY_PASSWORD]],
             ]));
         } finally {
@@ -426,7 +426,7 @@ describe('password change', function (): void {
             $dto = new CustomerDto();
             $dto->currentPassword = CUSTOMER_PARITY_PASSWORD;
             $dto->newPassword = $newPassword;
-            $result = TransportParity::api(fn() => new CustomerProcessor(customerParitySecurity((int) $customer->getId()))
+            $result = TransportParity::api(fn(): CustomerDto => new CustomerProcessor(customerParitySecurity((int) $customer->getId()))
                 ->process($dto, new Post(name: 'change_password')));
             expect($result['status'])->toBe(200);
         }
@@ -451,7 +451,7 @@ describe('password change', function (): void {
         $dto = new CustomerDto();
         $dto->currentPassword = 'wrong-password';
         $dto->newPassword = 'NewPassword456!';
-        $api = TransportParity::api(fn() => new CustomerProcessor(customerParitySecurity((int) $customer->getId()))
+        $api = TransportParity::api(fn(): CustomerDto => new CustomerProcessor(customerParitySecurity((int) $customer->getId()))
             ->process($dto, new Post(name: 'change_password')));
 
         expect($web['errors'])->toBe(['Current password is incorrect.'])
@@ -464,7 +464,7 @@ describe('email change', function (): void {
     it('needs the current password on the API, as the storefront form does, and waits for the link', function (): void {
         $customer = customerParityCustomer();
         $oldEmail = $customer->getEmail();
-        $update = fn(?string $currentPassword) => TransportParity::api(function () use ($customer, $currentPassword) {
+        $update = fn(?string $currentPassword): array => TransportParity::api(function () use ($customer, $currentPassword) {
             $dto = new CustomerDto();
             $dto->email = 'changed-' . $customer->getEmail();
             $dto->currentPassword = $currentPassword;
@@ -493,13 +493,13 @@ describe('addresses', function (): void {
             $result = customerParityWeb(Mage_Customer_AddressController::class, 'address', 'formPost', customerParityAddress());
             expect($result['errors'])->toBe([]);
         } else {
-            $result = TransportParity::api(fn() => new AddressProcessor(customerParitySecurity((int) $customer->getId()))
+            $result = TransportParity::api(fn(): ?AddressDto => new AddressProcessor(customerParitySecurity((int) $customer->getId()))
                 ->process(customerParityAddressDto(), new Post(name: 'create_me_address')));
             expect($result['status'])->toBe(200);
         }
 
         $reloaded = customerParityReload($customer);
-        $addressIds = array_values(array_map(fn($address) => (int) $address->getId(), $reloaded->getAddresses()));
+        $addressIds = array_values(array_map(fn($address): int => (int) $address->getId(), $reloaded->getAddresses()));
         expect($addressIds)->toHaveCount(1)
             ->and((int) $reloaded->getDefaultBilling())->toBe($addressIds[0])
             ->and((int) $reloaded->getDefaultShipping())->toBe($addressIds[0]);
@@ -513,7 +513,7 @@ describe('addresses', function (): void {
 
         Mage::getSingleton('customer/session')->setCustomerAsLoggedIn(customerParityReload($other));
         $web = customerParityWeb(Mage_Customer_AddressController::class, 'address', 'delete', ['id' => $address->getId()]);
-        $api = TransportParity::api(fn() => new AddressProcessor(customerParitySecurity((int) $other->getId()))
+        $api = TransportParity::api(fn(): ?AddressDto => new AddressProcessor(customerParitySecurity((int) $other->getId()))
             ->process(null, new Delete(name: 'delete_me_address'), ['id' => (int) $address->getId()]));
 
         expect($web['errors'])->toBe(['Address not found'])
@@ -532,7 +532,7 @@ describe('addresses', function (): void {
             $result = customerParityWeb(Mage_Customer_AddressController::class, 'address', 'delete', ['id' => $address->getId()]);
             expect($result['errors'])->toBe([]);
         } else {
-            $result = TransportParity::api(fn() => new AddressProcessor(customerParitySecurity((int) $customer->getId()))
+            $result = TransportParity::api(fn(): ?AddressDto => new AddressProcessor(customerParitySecurity((int) $customer->getId()))
                 ->process(null, new Delete(name: 'delete_me_address'), ['id' => (int) $address->getId()]));
             expect($result['status'])->toBe(200);
         }

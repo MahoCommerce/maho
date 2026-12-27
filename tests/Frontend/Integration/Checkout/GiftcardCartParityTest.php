@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -72,7 +74,7 @@ function giftcardCartApplyViaApi(Mage_Sales_Model_Quote $quote, string $code): a
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/guest-carts/{$maskedId}/giftcards", ['giftcardCode' => $code]);
     $processor = new CartProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'apply_guest_giftcard'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Post(name: 'apply_guest_giftcard'), ['id' => $maskedId], ['request' => $request]));
 }
 
 /**
@@ -86,7 +88,7 @@ function giftcardCartRemoveViaApi(Mage_Sales_Model_Quote $quote, string $code): 
     $request = AdminApiParity::jsonRequest('DELETE', "/api/rest/v2/guest-carts/{$maskedId}/giftcards/{$code}");
     $processor = new CartProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Delete(name: 'remove_guest_giftcard'), ['id' => $maskedId, 'code' => $code], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Delete(name: 'remove_guest_giftcard'), ['id' => $maskedId, 'code' => $code], ['request' => $request]));
 }
 
 /**

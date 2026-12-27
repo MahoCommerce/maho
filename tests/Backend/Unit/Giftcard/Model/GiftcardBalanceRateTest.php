@@ -53,7 +53,7 @@ it('values a card through the rate row that points the other way', function (): 
 it('refuses a card it cannot value in either direction', function (): void {
     $card = giftcardInTestCurrency(100.0);
 
-    expect(fn() => $card->getBalance((string) Mage::app()->getBaseCurrencyCode()))
+    expect(fn(): float => $card->getBalance((string) Mage::app()->getBaseCurrencyCode()))
         ->toThrow(Mage_Core_Exception::class);
 });
 

@@ -55,7 +55,7 @@ it('lists the four core actions', function (): void {
 });
 
 it('refuses an action that the configuration does not list', function (): void {
-    expect(fn() => catalogRuleRecordNew()->setSimpleAction('pest_action')->save())
+    expect(fn(): Mage_CatalogRule_Model_Rule => catalogRuleRecordNew()->setSimpleAction('pest_action')->save())
         ->toThrow(Mage_Core_Exception_Input::class, 'The action must be one of: by_percent, by_fixed, to_percent, to_fixed.');
 });
 

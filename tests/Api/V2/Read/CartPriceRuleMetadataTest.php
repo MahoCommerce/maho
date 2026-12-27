@@ -166,7 +166,7 @@ describe('Cart price rule condition value options', function (): void {
 
         $search = cprOptions('salesrule/rule_condition_address', 'region_id', 'search=californ');
         expect(array_column($search['json']['items'], 'label'))->toContain('California');
-        $california = array_values(array_filter($search['json']['items'], fn(array $item) => $item['label'] === 'California'))[0];
+        $california = array_values(array_filter($search['json']['items'], fn(array $item): bool => $item['label'] === 'California'))[0];
         expect($california['group'])->toBeString();
 
         $values = cprOptions('salesrule/rule_condition_address', 'region_id', 'values=' . $california['value'] . ',999999999');

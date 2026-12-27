@@ -52,7 +52,7 @@ function staffCreateViaRest(string $email, ?string $password = null): int
     $dto->firstname = 'Staff';
     $dto->lastname = 'Create';
     $dto->password = $password;
-    $result = AdminApiParity::api(AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers'), fn() => new CustomerProcessor(AdminApiParity::adminSecurity())->process($dto, new Post()));
+    $result = AdminApiParity::api(AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers'), fn(): CustomerDto => new CustomerProcessor(AdminApiParity::adminSecurity())->process($dto, new Post()));
 
     return $result['status'];
 }
@@ -155,7 +155,7 @@ it('creates the customer of the admin GraphQL createCustomer on the store of the
 it('refuses an address that is not complete in the admin GraphQL createCustomer, and creates no customer', function (): void {
     $email = staffCreateEmail();
 
-    expect(fn() => staffCreateViaAdminGraphQl(['email' => $email, 'firstName' => 'Staff', 'lastName' => 'Create', 'telephone' => '5550100']))
+    expect(fn(): array => staffCreateViaAdminGraphQl(['email' => $email, 'firstName' => 'Staff', 'lastName' => 'Create', 'telephone' => '5550100']))
         ->toThrow(Mage_Core_Exception_Input::class);
 
     $customer = Mage::getModel('customer/customer')->setWebsiteId((int) Mage::app()->getStore(1)->getWebsiteId())->loadByEmail($email);
@@ -175,7 +175,7 @@ it('refuses a customer group that does not exist in the admin, on REST and in th
     $dto->lastname = 'Create';
     $dto->password = 'Password123!';
     $dto->groupId = 987654;
-    $rest = AdminApiParity::api(AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers'), fn() => new CustomerProcessor(AdminApiParity::adminSecurity())->process($dto, new Post()));
+    $rest = AdminApiParity::api(AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers'), fn(): CustomerDto => new CustomerProcessor(AdminApiParity::adminSecurity())->process($dto, new Post()));
 
     Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
     $command = new MahoCLI\Commands\CustomerCreate('customer:create');

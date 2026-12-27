@@ -130,8 +130,8 @@ describe('agreement locations', function (): void {
         $this->agreements[] = $registrationOnly = acceptanceAgreement(['show_on_checkout' => 0]);
         $service = Mage::getService('checkout/agreement');
 
-        $checkoutIds = array_map(fn($agreement) => (int) $agreement->getId(), $service->getActive(1, Mage_Checkout_Model_Agreement::LOCATION_CHECKOUT));
-        $registrationIds = array_map(fn($agreement) => (int) $agreement->getId(), $service->getActive(1, Mage_Checkout_Model_Agreement::LOCATION_REGISTRATION));
+        $checkoutIds = array_map(fn($agreement): int => (int) $agreement->getId(), $service->getActive(1, Mage_Checkout_Model_Agreement::LOCATION_CHECKOUT));
+        $registrationIds = array_map(fn($agreement): int => (int) $agreement->getId(), $service->getActive(1, Mage_Checkout_Model_Agreement::LOCATION_REGISTRATION));
 
         expect($checkoutIds)->toContain((int) $checkoutOnly->getId())
             ->and($checkoutIds)->not->toContain((int) $registrationOnly->getId())

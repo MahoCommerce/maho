@@ -138,7 +138,7 @@ describe('Bestsellers widget block', function (): void {
         $collection = Mage::getResourceModel('catalog/product_collection')->addIdFilter($ids);
         $collection->getSelect()->order($expr);
 
-        $loaded = array_values(array_map(fn($p) => (int) $p->getId(), $collection->getItems()));
+        $loaded = array_values(array_map(fn($p): int => (int) $p->getId(), $collection->getItems()));
         expect($loaded)->toBe($ids);
     });
 });

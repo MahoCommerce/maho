@@ -127,6 +127,6 @@ describe('Mage_Sales_Model_Order_Shipment::canCancel', function (): void {
         $shipment = makeShipment($orderItem, qty: 3);
         $shipment->cancel();
 
-        expect(fn() => $shipment->cancel())->toThrow(Mage_Core_Exception::class);
+        expect(fn(): Mage_Sales_Model_Order_Shipment => $shipment->cancel())->toThrow(Mage_Core_Exception::class);
     });
 });

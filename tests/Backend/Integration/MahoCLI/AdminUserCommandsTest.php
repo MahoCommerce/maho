@@ -87,6 +87,6 @@ it('refuses a password that is shorter than the admin minimum length', function 
 });
 
 it('fails without asking when the username is missing', function (): void {
-    expect(fn() => adminUserRun(new AdminUserEnable('admin:user:enable')))
+    expect(fn(): ExecutionResult => adminUserRun(new AdminUserEnable('admin:user:enable')))
         ->toThrow(Symfony\Component\Console\Exception\RuntimeException::class, 'Not enough arguments (missing: "username")');
 });

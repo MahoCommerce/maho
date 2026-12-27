@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -82,7 +84,7 @@ function couponViaApi(Mage_Sales_Model_Quote $quote, string $code, ?Security $se
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/guest-carts/{$maskedId}/coupon", ['code' => $code]);
     $processor = new CartProcessor($security ?? CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'apply_guest_coupon'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Post(name: 'apply_guest_coupon'), ['id' => $maskedId], ['request' => $request]));
 }
 
 beforeEach(function (): void {
@@ -230,7 +232,7 @@ it('removes the coupon of the cart on both transports', function (): void {
 
     $maskedId = (string) $apiCart->getData('masked_quote_id');
     $apiRequest = AdminApiParity::jsonRequest('DELETE', "/api/rest/v2/guest-carts/{$maskedId}/coupon");
-    $api = AdminApiParity::api($apiRequest, fn() => new CartProcessor(CartParity::guestSecurity())
+    $api = AdminApiParity::api($apiRequest, fn(): Cart|Response => new CartProcessor(CartParity::guestSecurity())
         ->process(null, new Delete(name: 'remove_guest_coupon'), ['id' => $maskedId], ['request' => $apiRequest]));
 
     $webStored = Mage::getModel('sales/quote')->loadByIdWithoutStore($webCart->getId());

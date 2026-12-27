@@ -33,7 +33,7 @@ beforeEach(function (): void {
 
 describe('Dataflow profile XML types', function (): void {
     it('refuses an action type that is not a container before it creates the class', function (string $type): void {
-        expect(fn() => dataflowProfileFromActions('<action type="' . $type . '" method="probe"/>'))
+        expect(fn(): Mage_Dataflow_Model_Convert_Profile => dataflowProfileFromActions('<action type="' . $type . '" method="probe"/>'))
             ->toThrow(Mage_Core_Exception::class, 'not a Dataflow container');
         expect(DataflowContainerProbe::$constructed)->toBeFalse();
     })->with([
@@ -56,7 +56,7 @@ describe('Dataflow profile XML types', function (): void {
     it('accepts a real container as a model alias or as a class name', function (string $type): void {
         $profile = dataflowProfileFromActions('<action type="' . $type . '" method="load"/>');
 
-        $actions = (fn() => $this->_actions)->call($profile);
+        $actions = (fn(): array => $this->_actions)->call($profile);
         expect($actions[0]->getContainer())->toBeInstanceOf(Mage_Dataflow_Model_Convert_Adapter_Io::class);
     })->with([
         'model alias' => ['dataflow/convert_adapter_io'],
@@ -86,7 +86,7 @@ describe('Maho\Convert profile XML types', function (): void {
     it('refuses a container type that is not a container before it creates the class', function (): void {
         $xml = '<convert><container name="x" type="' . DataflowContainerProbe::class . '"/></convert>';
 
-        expect(fn() => new Maho\Convert\Profile\Collection()->importXml($xml))
+        expect(fn(): \Maho\Convert\Profile\Collection => new Maho\Convert\Profile\Collection()->importXml($xml))
             ->toThrow(Maho\Convert\Exception::class, 'not a container');
         expect(DataflowContainerProbe::$constructed)->toBeFalse();
     });
@@ -94,7 +94,7 @@ describe('Maho\Convert profile XML types', function (): void {
     it('refuses an action class that is not a container before it creates the class', function (): void {
         $action = new Maho\Convert\Action()->setParam('class', DataflowContainerProbe::class);
 
-        expect(fn() => $action->getContainer())->toThrow(Maho\Convert\Exception::class, 'not a container');
+        expect(fn(): \Maho\Convert\Container\ContainerInterface => $action->getContainer())->toThrow(Maho\Convert\Exception::class, 'not a container');
         expect(DataflowContainerProbe::$constructed)->toBeFalse();
     });
 
@@ -111,7 +111,7 @@ describe('Maho\Convert profile XML types', function (): void {
             ->setParam('method', 'doesNotExist');
         $action->setProfile(new Maho\Convert\Profile());
 
-        expect(fn() => $action->run())
+        expect(fn(): \Maho\Convert\Action\AbstractAction => $action->run())
             ->toThrow(Maho\Convert\Exception::class, 'Unable to run action method: doesNotExist');
     });
 

@@ -193,7 +193,7 @@ it('refuses to rename when both tables exist', function (): void {
     // not to the table, and this is the one test where both probes coexist.
     ($this->converge)(renameProbeSchema(RENAME_NEW_TABLE, 'customer_email', false, 'IDX_MAHO_PROBE_EMAIL_2'));
 
-    expect(fn() => Applier::plan(
+    expect(fn(): array => Applier::plan(
         $this->connection,
         renameProbeSchema(RENAME_NEW_TABLE, 'customer_email', true),
         '',

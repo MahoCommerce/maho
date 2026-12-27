@@ -55,7 +55,7 @@ describe('Gift card cart widget currency', function (): void {
         );
         $controller = new Maho_Giftcard_CartController($request, new Mage_Core_Controller_Response_Http());
         $getData = Closure::bind(
-            fn(Mage_Sales_Model_Quote $q) => $this->_getGiftcardData($q),
+            fn(Mage_Sales_Model_Quote $q): array => $this->_getGiftcardData($q),
             $controller,
             Maho_Giftcard_CartController::class,
         );

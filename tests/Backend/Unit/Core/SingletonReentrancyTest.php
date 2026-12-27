@@ -142,12 +142,12 @@ describe('a constructor that re-enters its own singleton', function (): void {
     });
 
     it('still fails when the caller asked for constructor arguments', function (): void {
-        expect(fn() => Mage::getSingleton('mahotestreentrancy/model', ['foo' => 'bar']))
+        expect(fn(): object|false => Mage::getSingleton('mahotestreentrancy/model', ['foo' => 'bar']))
             ->toThrow(Mage_Core_Exception::class, 'Mage registry key _singleton/mahotestreentrancy/model already exists');
     });
 
     it('still fails when the resource caller asked for constructor arguments', function (): void {
-        expect(fn() => Mage::getResourceSingleton('mahotestreentrancy/model', ['foo' => 'bar']))
+        expect(fn(): object|false => Mage::getResourceSingleton('mahotestreentrancy/model', ['foo' => 'bar']))
             ->toThrow(Mage_Core_Exception::class, 'Mage registry key _resource_singleton/mahotestreentrancy/model already exists');
     });
 });

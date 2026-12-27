@@ -289,7 +289,7 @@ function findAnyOrderId(): ?int
     if ($fixture) {
         return (int) $fixture;
     }
-    return findOrderIdByPredicate(fn($o) => true);
+    return findOrderIdByPredicate(fn($o): true => true);
 }
 
 function findAnyShipmentIdForTracks(): ?int

@@ -39,7 +39,7 @@ function customerAddressArguments(array $more = []): array
         'telephone' => '555-0100',
         '--region' => 'CA',
         ...$more,
-    ], fn($value) => $value !== null);
+    ], fn($value): bool => $value !== null);
 }
 
 function customerAddressCustomer(): Mage_Customer_Model_Customer

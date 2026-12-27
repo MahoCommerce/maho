@@ -44,7 +44,7 @@ function designChangeViaApi(array $body, ?int $id = null, ?array $allowedStoreId
     foreach ($body as $property => $value) {
         $dto->{$property} = $value;
     }
-    return AdminApiParity::api($request, fn() => new DesignChangeProcessor(AdminApiParity::adminSecurity($allowedStoreIds))
+    return AdminApiParity::api($request, fn(): ?DesignChange => new DesignChangeProcessor(AdminApiParity::adminSecurity($allowedStoreIds))
         ->process($dto, $id ? new Put() : new Post(), $id ? ['id' => $id] : [], ['request' => $request]));
 }
 
@@ -126,7 +126,7 @@ it('hides a change of another store view from a store-restricted token', functio
     $id = designChangeIds($this->storeId)[0];
 
     $request = AdminApiParity::jsonRequest('DELETE', "/api/rest/v2/design-changes/{$id}");
-    $delete = AdminApiParity::api($request, fn() => new DesignChangeProcessor(AdminApiParity::adminSecurity([-1]))
+    $delete = AdminApiParity::api($request, fn(): ?DesignChange => new DesignChangeProcessor(AdminApiParity::adminSecurity([-1]))
         ->process(null, new Delete(), ['id' => $id], ['request' => $request]));
     $read = new DesignChangeProvider(AdminApiParity::adminSecurity([-1]))->provide(new Get(class: DesignChange::class, name: 'get_design_change'), ['id' => $id]);
 

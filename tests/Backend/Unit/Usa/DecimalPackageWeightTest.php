@@ -94,7 +94,7 @@ it('quotes the actual package weights for decimal quantities', function (
 ): void {
     $request = decimalPackageRequest($weight, $qty, $divisible, $increment, $extraWeights, $bundleQty);
     $carrier = new PackageCarrierStub(
-        fn(float $packageWeight) => new Mage_Shipping_Model_Rate_Result()->append(
+        fn(float $packageWeight): Mage_Shipping_Model_Rate_Result => new Mage_Shipping_Model_Rate_Result()->append(
             new Mage_Shipping_Model_Rate_Result_Method(['method' => 'test', 'price' => $packageWeight]),
         ),
         $maxWeight,
@@ -132,7 +132,7 @@ it('leaves items that really exceed the carrier limit unsplit', function (
     ?float $bundleQty = null,
 ): void {
     $request = decimalPackageRequest($weight, $qty, $divisible, $increment, bundleQty: $bundleQty);
-    $carrier = new PackageCarrierStub(fn() => new Mage_Shipping_Model_Rate_Result(), $maxWeight);
+    $carrier = new PackageCarrierStub(fn(): Mage_Shipping_Model_Rate_Result => new Mage_Shipping_Model_Rate_Result(), $maxWeight);
     $shipping = new ShippingStub(['test' => $carrier]);
 
     expect($shipping->composePackagesForCarrier($carrier, $request))->toBe([]);
@@ -157,7 +157,7 @@ it('quotes real package weights and charges once for each package at the carrier
     }
     $request = new Mage_Shipping_Model_Rate_Request()->setAllItems($items)->setPackageWeight($orderWeight);
     $carrier = new PackageCarrierStub(
-        fn() => new Mage_Shipping_Model_Rate_Result()->append(
+        fn(): Mage_Shipping_Model_Rate_Result => new Mage_Shipping_Model_Rate_Result()->append(
             new Mage_Shipping_Model_Rate_Result_Method(['method' => 'test', 'price' => 10.0]),
         ),
         $limit,

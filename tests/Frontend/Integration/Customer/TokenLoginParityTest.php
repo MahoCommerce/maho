@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Maho\ApiPlatform\Api\AuthToken;
 use Maho\ApiPlatform\Api\AuthTokenProcessor;
 use Maho\ApiPlatform\Service\JwtService;
 use Maho\ApiPlatform\Service\TokenBlacklist;
@@ -80,7 +81,7 @@ function tokenLoginApi(string $email, string $password, ?string $twofaCode = nul
     $request = SymfonyRequest::create('/api/rest/v2/auth/token', 'POST', content: (string) json_encode($body));
     $processor = new AuthTokenProcessor(TransportParity::adminSecurity(), new JwtService(), new TokenBlacklist());
 
-    return TransportParity::api(fn() => $processor->process(null, new Post(name: 'get_token'), [], ['request' => $request]));
+    return TransportParity::api(fn(): AuthToken => $processor->process(null, new Post(name: 'get_token'), [], ['request' => $request]));
 }
 
 beforeEach(function (): void {

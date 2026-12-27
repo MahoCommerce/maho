@@ -239,7 +239,7 @@ describe('storefront switches', function (): void {
 
         blogParityWithConfig('advanced/modules_disable_output/Maho_Blog', '1', function (int $storeId) use ($post): void {
             $request = AdminApiParity::jsonRequest('GET', '/api/rest/v2/blog-posts');
-            $list = AdminApiParity::api($request, fn() => new BlogPostProvider()->provide(new GetCollection(class: BlogPost::class), [], []));
+            $list = AdminApiParity::api($request, fn(): object|array|null => new BlogPostProvider()->provide(new GetCollection(class: BlogPost::class), [], []));
             $admin = new BlogPostProvider(AdminApiParity::adminSecurity())->provide(new Get(class: BlogPost::class), ['id' => $post->getId()]);
 
             expect(fn() => Mage::getService('blog/post')->getVisibleById((int) $post->getId(), $storeId))
@@ -257,7 +257,7 @@ describe('storefront switches', function (): void {
 
         blogParityWithConfig(Maho_Blog_Service_Category::XML_PATH_ENABLE_CATEGORIES, '0', function (int $storeId) use ($category): void {
             $request = AdminApiParity::jsonRequest('GET', '/api/rest/v2/blog-categories');
-            $list = AdminApiParity::api($request, fn() => new BlogCategoryProvider()->provide(new GetCollection(class: BlogCategory::class), [], []));
+            $list = AdminApiParity::api($request, fn(): object|array|null => new BlogCategoryProvider()->provide(new GetCollection(class: BlogCategory::class), [], []));
             $admin = new BlogCategoryProvider(AdminApiParity::adminSecurity())->provide(new Get(class: BlogCategory::class), ['id' => $category->getId()]);
 
             expect(fn() => Mage::getService('blog/category')->getVisibleById((int) $category->getId(), $storeId))

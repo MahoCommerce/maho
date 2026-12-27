@@ -202,7 +202,7 @@ describe('product', function (): void {
                 }
             };
 
-            rdWithVariantsObserver($observer, fn() => rdRender('contentnegotiation/renderer_product'));
+            rdWithVariantsObserver($observer, fn(): ?string => rdRender('contentnegotiation/renderer_product'));
 
             expect($observer->events)->toHaveCount(1);
             $event = $observer->events[0];
@@ -259,7 +259,7 @@ describe('product', function (): void {
                 }
             };
 
-            $markdown = rdWithVariantsObserver($observer, fn() => rdRender('contentnegotiation/renderer_product'));
+            $markdown = rdWithVariantsObserver($observer, fn(): ?string => rdRender('contentnegotiation/renderer_product'));
 
             expect($markdown)
                 ->toContain('Observer label')
@@ -279,7 +279,7 @@ describe('product', function (): void {
                 }
             };
 
-            $markdown = rdWithVariantsObserver($observer, fn() => rdRender('contentnegotiation/renderer_product'));
+            $markdown = rdWithVariantsObserver($observer, fn(): ?string => rdRender('contentnegotiation/renderer_product'));
 
             expect($markdown)->not->toContain('## Options')->not->toContain('| SKU |');
         });

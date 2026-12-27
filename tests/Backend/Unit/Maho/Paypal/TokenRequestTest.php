@@ -80,6 +80,6 @@ it('throws when the retried token request does not reach PayPal either', functio
     });
     $client = paypalTokenClient($http, uniqid('client-', true));
 
-    expect(fn() => $client->generateClientToken())->toThrow(TransportException::class)
+    expect(fn(): string => $client->generateClientToken())->toThrow(TransportException::class)
         ->and($requests)->toBe(2);
 });

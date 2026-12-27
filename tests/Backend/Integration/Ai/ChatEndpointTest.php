@@ -1175,7 +1175,7 @@ it('pauses a write for confirmation, then runs or denies it as the admin decides
         expect($conversation->getPendingWrites())->toBe([]);
         $statuses = array_map(
             static fn($m) => $m->getToolStatus(),
-            array_values(array_filter($conversation->messagesCollection()->getItems(), static fn($m) => $m->getRole() === 'tool')),
+            array_values(array_filter($conversation->messagesCollection()->getItems(), static fn($m): bool => $m->getRole() === 'tool')),
         );
         expect($statuses)->toBe(['denied']);
 
@@ -1209,7 +1209,7 @@ it('pauses a write for confirmation, then runs or denies it as the admin decides
         expect($conversation->getPendingWrites())->toBe([]);
         $cancelled = array_filter(
             $conversation->messagesCollection()->getItems(),
-            static fn($m) => $m->getToolStatus() === Maho_Ai_Model_Conversation_Message::TOOL_CANCELLED,
+            static fn($m): bool => $m->getToolStatus() === Maho_Ai_Model_Conversation_Message::TOOL_CANCELLED,
         );
         expect($cancelled)->toHaveCount(1);
     } finally {

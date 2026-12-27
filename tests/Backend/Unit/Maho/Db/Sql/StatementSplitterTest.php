@@ -110,7 +110,7 @@ it('does not read a backtick as a quote in PostgreSQL', function (): void {
 });
 
 it('rejects an engine that it has no grammar for', function (): void {
-    expect(fn() => StatementSplitter::split('SELECT 1', 'postgres'))
+    expect(fn(): array => StatementSplitter::split('SELECT 1', 'postgres'))
         ->toThrow(InvalidArgumentException::class, 'Unsupported database engine: postgres');
 });
 

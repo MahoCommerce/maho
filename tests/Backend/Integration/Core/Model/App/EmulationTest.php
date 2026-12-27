@@ -46,7 +46,7 @@ describe('Store emulation puts back the environment of the caller', function ():
         $locale = $otherLocale();
         $startAdmin($locale);
 
-        expect(fn() => Mage::app()->emulate(1, fn() => throw new \Error('Render failed')))->toThrow(\Error::class, 'Render failed');
+        expect(fn() => Mage::app()->emulate(1, fn(): never => throw new \Error('Render failed')))->toThrow(\Error::class, 'Render failed');
 
         $expectAdmin($locale);
     });
@@ -85,7 +85,7 @@ describe('Store emulation puts back the environment of the caller', function ():
         Mage::app()->setCurrentStore(1);
         Mage::getDesign()->setStore(1)->setArea(Mage_Core_Model_App_Area::AREA_FRONTEND);
 
-        $area = Mage::app()->emulate(1, fn() => Mage::app()->getTranslator()->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_AREA));
+        $area = Mage::app()->emulate(1, fn(): false|int|string|null => Mage::app()->getTranslator()->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_AREA));
 
         expect($area)->toBe(Mage_Core_Model_App_Area::AREA_FRONTEND);
     });
@@ -97,7 +97,7 @@ describe('Store emulation puts back the environment of the caller', function ():
 
         $translatorStore = Mage::app()->withStore(1, fn() => Mage::app()->emulate(
             1,
-            fn() => Mage::app()->getTranslator()->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_STORE),
+            fn(): false|int|string|null => Mage::app()->getTranslator()->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_STORE),
         ));
 
         expect((int) $translatorStore)->toBe(1);

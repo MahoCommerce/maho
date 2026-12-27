@@ -127,9 +127,9 @@ describe('A dynamic rule that a feed uses', function (): void {
         expect($rule->getCode())->toBe('usage_used')
             ->and($rule->isEnabled())->toBeTrue();
     })->with([
-        'delete' => [fn(Maho_FeedManager_Model_DynamicRule $rule) => $rule->delete()],
-        'disable' => [fn(Maho_FeedManager_Model_DynamicRule $rule) => $rule->setIsEnabled(0)->save()],
-        'another code' => [fn(Maho_FeedManager_Model_DynamicRule $rule) => $rule->setCode('usage_renamed')->save()],
+        'delete' => [fn(Maho_FeedManager_Model_DynamicRule $rule): Maho_FeedManager_Model_DynamicRule => $rule->delete()],
+        'disable' => [fn(Maho_FeedManager_Model_DynamicRule $rule): Maho_FeedManager_Model_DynamicRule => $rule->setIsEnabled(0)->save()],
+        'another code' => [fn(Maho_FeedManager_Model_DynamicRule $rule): Maho_FeedManager_Model_DynamicRule => $rule->setCode('usage_renamed')->save()],
     ]);
 
     it('is also found in the attribute mapping of a feed', function (): void {

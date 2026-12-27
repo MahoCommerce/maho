@@ -244,7 +244,7 @@ describe('The dynamic rules of a feed', function (): void {
 describe('A boolean field of the JSON builder', function (): void {
     it('reads the translated label of a Yes/No attribute', function (): void {
         $translator = Mage::app()->getTranslator();
-        $original = (fn() => $this->_data)->call($translator);
+        $original = (fn(): array => $this->_data)->call($translator);
         (fn() => $this->_data = ['Mage_Eav::No' => 'Nein'] + $original)->call($translator);
         $field = static fn(string $value): array => ['type' => 'boolean', 'source_type' => 'static', 'source_value' => $value];
 

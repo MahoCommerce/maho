@@ -10,8 +10,10 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
+use Mage\CatalogRule\Api\CatalogPriceRule;
 use Mage\CatalogRule\Api\CatalogPriceRuleProcessor;
 use Mage\CatalogRule\Api\CatalogPriceRuleProvider;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -39,7 +41,7 @@ function catalogRuleParityAdmin(string $action, array $fields): array
         'simple_action' => 'by_percent',
         'discount_amount' => '10',
         'rule' => ['conditions' => ['1' => ['type' => 'catalogrule/rule_condition_combine', 'aggregator' => 'all', 'value' => '1']]],
-    ], fn($value) => $value !== null));
+    ], fn($value): bool => $value !== null));
 }
 
 /**
@@ -53,9 +55,9 @@ function catalogRuleParityApi(array $body, ?int $deleteId = null): array
         'websiteIds' => [1],
         'customerGroupIds' => [0, 1],
         'discountAmount' => 10,
-    ], fn($value) => $value !== null));
+    ], fn($value): bool => $value !== null));
     $security = AdminApiParity::adminSecurity();
-    return AdminApiParity::api($request, fn() => new CatalogPriceRuleProcessor($security, new CatalogPriceRuleProvider($security))
+    return AdminApiParity::api($request, fn(): CatalogPriceRule|Response|null => new CatalogPriceRuleProcessor($security, new CatalogPriceRuleProvider($security))
         ->process(null, $deleteId ? new Delete() : new Post(), $deleteId ? ['id' => $deleteId] : [], ['request' => $request]));
 }
 

@@ -140,7 +140,7 @@ it('survives the rebuild Collector uses to apply the table prefix', function ():
 it('refuses a hand-written history that is not the shape renamed() writes', function (): void {
     $table = renamerTable('t', [Renamer::OPTION => ['table' => 'old']]);
 
-    expect(fn() => Renamer::previousTableNames($table))
+    expect(fn(): array => Renamer::previousTableNames($table))
         ->toThrow(UnsupportedMigrationException::class, 'Maho\Db\Schema::renamed()');
 });
 
@@ -258,7 +258,7 @@ it('skips a table rename when neither name exists', function (): void {
 it('refuses a table rename when both names exist', function (): void {
     $schema = renamerSchema(renamerTable('sales_flat_order', MahoSchema::renamed(from: 'sales_order')));
 
-    expect(fn() => Renamer::planTableRenames(
+    expect(fn(): array => Renamer::planTableRenames(
         new MySQLPlatform(),
         $schema,
         renamerLive(['sales_order', 'sales_flat_order']),
@@ -268,7 +268,7 @@ it('refuses a table rename when both names exist', function (): void {
 it('refuses a table rename when two former names exist', function (): void {
     $schema = renamerSchema(renamerTable('c', MahoSchema::renamed(from: ['b', 'a'])));
 
-    expect(fn() => Renamer::planTableRenames(new MySQLPlatform(), $schema, renamerLive(['a', 'b'])))
+    expect(fn(): array => Renamer::planTableRenames(new MySQLPlatform(), $schema, renamerLive(['a', 'b'])))
         ->toThrow(UnsupportedMigrationException::class, 'all exist');
 });
 
@@ -284,7 +284,7 @@ it('matches a former table name case-insensitively but renames the live spelling
 it('refuses a table rename when the live destination differs only in case', function (): void {
     $schema = renamerSchema(renamerTable('sales_flat_order', MahoSchema::renamed(from: 'sales_order')));
 
-    expect(fn() => Renamer::planTableRenames(
+    expect(fn(): array => Renamer::planTableRenames(
         new MySQLPlatform(),
         $schema,
         renamerLive(['sales_order', 'Sales_Flat_Order']),
@@ -460,6 +460,6 @@ it('refuses a column rename when both columns exist', function (): void {
         )
         ->create();
 
-    expect(fn() => Renamer::renameLiveColumns(new MySQLPlatform(), $live, $target))
+    expect(fn(): array => Renamer::renameLiveColumns(new MySQLPlatform(), $live, $target))
         ->toThrow(UnsupportedMigrationException::class, 'both columns exist');
 });

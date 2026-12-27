@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
 use Mage\Sales\Api\GraphQL\OrderMutationHandler;
+use Mage\Sales\Api\Order;
 use Mage\Sales\Api\OrderProcessor;
 use Mage\Sales\Api\OrderProvider;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
@@ -88,7 +89,7 @@ function placeOrderViaApi(Mage_Sales_Model_Quote $quote, array $body = [], bool 
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/guest-carts/{$maskedId}/place-order", $body);
     $processor = new OrderProcessor($asStaff ? AdminApiParity::adminSecurity() : CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'place_guest_order'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Order => $processor->process(null, new Post(name: 'place_guest_order'), ['id' => $maskedId], ['request' => $request]));
 }
 
 function placeOrderOf(Mage_Sales_Model_Quote $quote): Mage_Sales_Model_Order
@@ -515,7 +516,7 @@ describe('the REST API and the admin GraphQL API', function (): void {
         expect($api['status'])->toBe(422)
             ->and($api['errors'])->toBe(['Invalid email address.'])
             ->and($api['fields'])->toBe(['guestEmail'])
-            ->and(fn() => placeOrderViaAdminGraphQl($staffCart, ['guestEmail' => 'not-an-email']))
+            ->and(fn(): array => placeOrderViaAdminGraphQl($staffCart, ['guestEmail' => 'not-an-email']))
             ->toThrow(Mage_Core_Exception_Input::class, 'Invalid email address.')
             ->and(placeOrderOf($staffCart)->getId())->toBeNull()
             ->and(placeOrderOf($apiCart)->getId())->toBeNull();

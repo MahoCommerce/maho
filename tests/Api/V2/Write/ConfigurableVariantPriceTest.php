@@ -99,7 +99,7 @@ beforeEach(function (): void {
     $code = (string) $this->attribute->getAttributeCode();
     $options = array_values(array_filter(
         $this->attribute->getSource()->getAllOptions(false),
-        fn(array $option) => $option['value'] !== '',
+        fn(array $option): bool => $option['value'] !== '',
     ));
 
     // The child price differs from the parent price, so a test fails if the API uses the child price

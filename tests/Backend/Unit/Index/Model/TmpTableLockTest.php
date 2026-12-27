@@ -17,7 +17,7 @@ function tmpTableLockIsHeld(): bool
 
 it('releases the lock when the callback throws', function (): void {
     expect(fn() => Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(
-        fn() => throw new RuntimeException('reindex failed'),
+        fn(): never => throw new RuntimeException('reindex failed'),
     ))->toThrow(RuntimeException::class, 'reindex failed');
     expect(tmpTableLockIsHeld())->toBeFalse();
 });
@@ -34,7 +34,7 @@ it('holds the lock during the callback and releases it after', function (): void
 it('keeps the lock of the outer call after a nested call returns', function (): void {
     $heldAfterNestedCall = null;
     Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(function () use (&$heldAfterNestedCall): void {
-        Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(fn() => null);
+        Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(fn(): null => null);
         $heldAfterNestedCall = tmpTableLockIsHeld();
     });
     expect($heldAfterNestedCall)->toBeTrue();

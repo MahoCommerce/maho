@@ -100,6 +100,6 @@ it('saves the billing step twice instead of replaying the spent captcha payload'
     $page->click('#billing-buttons-container button');
     expect(waitForCaptchaCheckoutBilling('Second'))->toBeTrue();
 })->skip(
-    fn() => !captchaCheckoutOriginIsTrustworthy(),
+    fn(): bool => !captchaCheckoutOriginIsTrustworthy(),
     'Altcha needs crypto.subtle, which this insecure origin does not expose',
 );

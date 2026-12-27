@@ -143,7 +143,7 @@ it('preserves the handler failure when transaction cleanup fails', function (): 
     $stack = $this->createMock(StackInterface::class);
     $stack->method('next')->willReturn($handler);
     try {
-        expect(fn() => new TransactionCleanupMiddleware()->handle(new Envelope(makeEmailMessage()), $stack))
+        expect(fn(): Envelope => new TransactionCleanupMiddleware()->handle(new Envelope(makeEmailMessage()), $stack))
             ->toThrow(UnrecoverableMessageHandlingException::class, 'Permanent error');
     } finally {
         Mage::unregister('_singleton/core/resource');
