@@ -49,9 +49,6 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      */
     protected ?Mage_ImportExport_Model_Resource_Import_Data $_dataSourceModel = null;
 
-    /**
-     * Entity type id.
-     */
     protected ?int $_entityTypeId = null;
 
     /**

@@ -11,8 +11,6 @@
 declare(strict_types=1);
 
 /**
- * Class Mage_Checkout_Block_Success
- *
  * @package    Mage_Checkout
  */
 class Mage_Checkout_Block_Success extends Mage_Core_Block_Template

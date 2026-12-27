@@ -108,9 +108,6 @@ class Table
      */
     protected ?string $_tableName = null;
 
-    /**
-     * Schema name
-     */
     protected ?string $_schemaName = null;
 
     /**

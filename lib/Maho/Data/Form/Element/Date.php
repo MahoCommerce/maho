@@ -26,7 +26,6 @@ class Date extends AbstractElement
     protected DateTimeInterface|string|null $_value = null;
 
     /**
-     * Date constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

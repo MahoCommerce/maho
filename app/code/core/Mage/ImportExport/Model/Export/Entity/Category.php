@@ -82,9 +82,6 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
     #[\Override]
     protected array $_permanentAttributes = [self::COL_CATEGORY_ID, self::COL_PARENT_ID];
 
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         parent::__construct();

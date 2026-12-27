@@ -25,9 +25,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      */
     protected ?string $_to                 = null;
 
-    /**
-     * Period
-     */
     protected ?string $_period             = null;
 
     /**
@@ -42,14 +39,8 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      */
     protected bool $_applyFilters       = true;
 
-    /**
-     * Is totals
-     */
     protected bool $_isTotals           = false;
 
-    /**
-     * Is subtotals
-     */
     protected bool $_isSubTotals        = false;
 
     /**

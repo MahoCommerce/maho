@@ -69,8 +69,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     protected ?array $_dirty = null;
 
     /**
-     * Constructor
-     *
      * By default, is looking for first argument as array and assigns it as object attributes
      * This behaviour may change in child classes
      */

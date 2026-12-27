@@ -51,9 +51,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      */
     protected array $_disabledAttrs = [];
 
-    /**
-     * Entity type id.
-     */
     protected ?int $_entityTypeId = null;
 
     /**
@@ -93,8 +90,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     protected array $_messageTemplates = [];
 
     /**
-     * Parameters.
-     *
      * @var ExportParameters
      */
     protected array $_parameters = [];
@@ -143,8 +138,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     protected array $_storeIdToWebsiteId = [];
 
     /**
-     * Website ID-to-code.
-     *
      * @var array<int, string>
      */
     protected array $_websiteIdToCode = [];

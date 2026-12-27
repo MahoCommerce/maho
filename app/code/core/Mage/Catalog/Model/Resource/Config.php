@@ -24,9 +24,6 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
      */
     protected int|string|null $_entityTypeId = null;
 
-    /**
-     * Store id
-     */
     protected ?int $_storeId          = null;
 
     #[\Override]

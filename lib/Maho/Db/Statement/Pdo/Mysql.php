@@ -39,9 +39,6 @@ class Mysql implements StatementInterface
      */
     protected \Maho\Db\Adapter\Pdo\Mysql $_adapter;
 
-    /**
-     * Constructor
-     */
     public function __construct(\Maho\Db\Adapter\Pdo\Mysql $adapter, \Doctrine\DBAL\Result $result)
     {
         $this->_adapter = $adapter;

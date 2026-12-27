@@ -88,9 +88,6 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      */
     protected ?string $_defaultLocale = null;
 
-    /**
-     * Locale code
-     */
     protected ?string $_localeCode = null;
 
     /**

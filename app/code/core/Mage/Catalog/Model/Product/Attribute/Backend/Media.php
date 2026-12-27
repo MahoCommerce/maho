@@ -364,7 +364,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     }
 
     /**
-     * Add images with different media attributes.
      * Image will be added only once if the same image is used with different media attributes
      *
      * @param list<array{file: string, mediaAttribute: string}> $fileAndAttributesArray the file name and the media attribute of each image

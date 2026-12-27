@@ -20,9 +20,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Container extends Mage_Adminhtml_Block_Wi
 
     protected ?string $_block = null;
 
-    /**
-     * Mage_Adminhtml_Block_Widget_Grid_Container constructor.
-     */
     public function __construct()
     {
         $this->_addButtonLabel ??= $this->__('Add');

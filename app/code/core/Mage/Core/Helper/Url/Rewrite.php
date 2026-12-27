@@ -70,7 +70,6 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Validates request path
      * Either returns TRUE (success) or throws error (validation failed)
      */
     public function validateRequestPath(string $requestPath): bool

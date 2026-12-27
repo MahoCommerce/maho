@@ -31,14 +31,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      */
     protected ?int $_isActiveAttributeId      = null;
 
-    /**
-     * Store id
-     */
     protected ?int $_storeId                  = null;
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         parent::__construct();

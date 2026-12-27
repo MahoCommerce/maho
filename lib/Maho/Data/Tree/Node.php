@@ -26,9 +26,6 @@ class Node extends \Maho\DataObject
      */
     protected ?Tree $_tree = null;
 
-    /**
-     * Child nodes
-     */
     protected ?NodeCollection $_childNodes = null;
 
     /**

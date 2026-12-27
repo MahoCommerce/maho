@@ -144,7 +144,6 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Set Active Tab
      * Tab has to be not hidden and can show
      */
     public function setActiveTab(string $tabId): static

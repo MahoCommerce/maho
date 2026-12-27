@@ -14,9 +14,6 @@ use Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract as MassAction;
 
 class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
-    /**
-     * Process model
-     */
     protected ?Mage_Index_Model_Process $_processModel = null;
 
     /**
@@ -25,9 +22,6 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
     #[\Override]
     protected string $_massactionBlockName = 'index/adminhtml_process_grid_massaction';
 
-    /**
-     * Class constructor
-     */
     public function __construct()
     {
         parent::__construct();

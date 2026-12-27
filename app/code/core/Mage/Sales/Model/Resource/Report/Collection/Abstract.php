@@ -13,8 +13,6 @@ declare(strict_types=1);
 class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_Model_Resource_Report_Collection_Abstract
 {
     /**
-     * Order status
-     *
      * @var string|list<string>|null
      */
     protected array|string|null $_orderStatus = null;

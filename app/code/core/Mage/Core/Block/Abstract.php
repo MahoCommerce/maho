@@ -112,9 +112,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      */
     protected bool $_isAnonymous = false;
 
-    /**
-     * Parent block
-     */
     protected ?Mage_Core_Block_Abstract $_parentBlock = null;
 
     /**

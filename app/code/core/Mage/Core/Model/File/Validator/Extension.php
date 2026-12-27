@@ -33,8 +33,6 @@ class Mage_Core_Model_File_Validator_Extension
     protected ?array $allowedExtensions = null;
 
     /**
-     * Message templates
-     *
      * @var array<string, string>
      */
     protected array $messageTemplates = [];

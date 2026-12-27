@@ -42,9 +42,6 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      */
     public const int FILE_LIFETIME_DAYS = 7;
 
-    /**
-     * Entity adapter.
-     */
     protected ?Mage_ImportExport_Model_Export_Entity_Abstract $_entityAdapter = null;
 
     /**

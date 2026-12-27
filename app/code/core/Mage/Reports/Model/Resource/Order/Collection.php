@@ -12,14 +12,8 @@ declare(strict_types=1);
 
 class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Resource_Order_Collection implements Mage_Reports_Model_Report_CollectionInterface
 {
-    /**
-     * Is live
-     */
     protected bool $_isLive   = false;
 
-    /**
-     * Sales amount expression
-     */
     protected ?string $_salesAmountExpression = null;
 
     /**

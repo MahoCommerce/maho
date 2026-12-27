@@ -25,9 +25,6 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
      */
     protected ?Mage_Customer_Model_Customer $_customer = null;
 
-    /**
-     * Order state condition
-     */
     protected ?string $_orderStateCondition = null;
 
     /**

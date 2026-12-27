@@ -19,9 +19,6 @@ class Maho_Giftcard_Model_History extends Mage_Core_Model_Abstract
         $this->_init('giftcard/history');
     }
 
-    /**
-     * Get gift card
-     */
     public function getGiftcard(): Maho_Giftcard_Model_Giftcard
     {
         return Mage::getModel('giftcard/giftcard')->load($this->getGiftcardId());

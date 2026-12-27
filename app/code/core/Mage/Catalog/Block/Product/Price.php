@@ -21,14 +21,8 @@ declare(strict_types=1);
  */
 class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstract
 {
-    /**
-     * Price display type
-     */
     protected ?int $_priceDisplayType = null;
 
-    /**
-     * The id suffix
-     */
     protected ?string $_idSuffix = '';
 
     #[\Override]

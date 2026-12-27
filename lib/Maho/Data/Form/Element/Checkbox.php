@@ -19,7 +19,6 @@ use Maho\Data\Form\Element\AbstractElement;
 class Checkbox extends AbstractElement
 {
     /**
-     * Checkbox constructor.
      * @param ElementConfig $attributes
      */
     public function __construct(array $attributes = [])

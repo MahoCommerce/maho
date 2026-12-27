@@ -542,8 +542,6 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Apply gift card to cart
-     *
      * @param CartContext $context
      * @param CartUriVariables $uriVariables
      */
@@ -559,8 +557,6 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Remove gift card from cart
-     *
      * @param CartContext $context
      * @param CartUriVariables $uriVariables
      */

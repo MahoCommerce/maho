@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Sales_Order_Shipment_View extends Mage_Adminhtml_Block_Widget_Form_Container
 {
-    /**
-     * Mage_Adminhtml_Block_Sales_Order_Shipment_View constructor.
-     */
     public function __construct()
     {
         $this->_objectId    = 'shipment_id';

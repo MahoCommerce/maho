@@ -17,9 +17,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
      */
     protected ?Mage_Admin_Model_Session $_session = null;
 
-    /**
-     * Mage_Adminhtml_Block_Sales_Order_Invoice_View constructor.
-     */
     public function __construct()
     {
         $this->_objectId    = 'invoice_id';

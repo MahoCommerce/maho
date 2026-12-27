@@ -88,15 +88,11 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     protected array $_productTypeModels = [];
 
     /**
-     * Attribute types
-     *
      * @var array<string, string>
      */
     protected array $_attributeTypes = [];
 
     /**
-     * Attribute scopes
-     *
      * @var array<string, int>
      */
     protected array $_attributeScopes = [];

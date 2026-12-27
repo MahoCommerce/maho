@@ -15,34 +15,16 @@ declare(strict_types=1);
  */
 class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
-    /**
-     * Review table
-     */
     protected ?string $_reviewTable = null;
 
-    /**
-     * Review detail table
-     */
     protected ?string $_reviewDetailTable = null;
 
-    /**
-     * Review status table
-     */
     protected ?string $_reviewStatusTable = null;
 
-    /**
-     * Review entity table
-     */
     protected ?string $_reviewEntityTable = null;
 
-    /**
-     * Review store table
-     */
     protected ?string $_reviewStoreTable = null;
 
-    /**
-     * Add store data flag
-     */
     protected bool $_addStoreDataFlag   = false;
 
     /**

@@ -22,9 +22,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
      */
     protected ?Mage_Api2_Model_Acl_Global_Role $_role = null;
 
-    /**
-     * Tree model
-     */
     protected Mage_Api2_Model_Acl_Global_Rule_Tree|false $_treeModel = false;
 
     public function __construct()

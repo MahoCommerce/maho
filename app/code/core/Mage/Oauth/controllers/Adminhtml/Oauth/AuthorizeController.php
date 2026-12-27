@@ -15,9 +15,6 @@ declare(strict_types=1);
  */
 class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Controller_Action
 {
-    /**
-     * Session name
-     */
     protected string $_sessionName = 'admin/session';
 
     /**

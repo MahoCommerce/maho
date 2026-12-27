@@ -30,8 +30,6 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
     protected ?int $_colQuantity = null;
 
     /**
-     * Current row.
-     *
      * @var list<scalar|null>|false|null
      */
     protected array|false|null $_currentRow = null;

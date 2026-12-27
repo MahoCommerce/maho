@@ -17,7 +17,6 @@ class Mage_Adminhtml_Block_System_Config_Edit extends Mage_Adminhtml_Block_Widge
     protected ?\Maho\Simplexml\Element $_section = null;
 
     /**
-     * Mage_Adminhtml_Block_System_Config_Edit constructor.
      * @throws Exception
      */
     public function __construct()

@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_CatalogRule_Model_Action_Index_Refresh_Row extends Mage_CatalogRule_Model_Action_Index_Refresh
 {
-    /**
-     * Product Id
-     */
     protected ?int $_productId = null;
 
     /**
