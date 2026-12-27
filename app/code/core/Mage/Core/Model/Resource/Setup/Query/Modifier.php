@@ -254,7 +254,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
             $refColumn = $this->_prepareIdentifier($match[3]);
 
             // Check tables existence
-            if (($operation != 'create') && !($this->_tableExists($table))) {
+            if (($operation !== 'create') && !($this->_tableExists($table))) {
                 continue;
             }
             if (!$this->_tableExists($refTable)) {
@@ -267,7 +267,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
             }
 
             // Extract column type
-            if ($operation == 'create') {
+            if ($operation === 'create') {
                 $columnDefinition = $this->_getColumnDefinitionFromSql($sql, $column);
             } else {
                 $columnDefinition = $this->_getColumnDefinitionFromTable($table, $column);
@@ -295,7 +295,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
             }
 
             // Fix column to be the same type as referenced one
-            if ($operation == 'create') {
+            if ($operation === 'create') {
                 $this->_fixColumnDefinitionInSql($sql, $column, $refColumnDefinition);
             } else {
                 $this->_fixColumnDefinitionInTable($table, $column, $refColumnDefinition);

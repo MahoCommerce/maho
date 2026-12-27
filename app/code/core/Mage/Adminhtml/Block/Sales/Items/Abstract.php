@@ -215,7 +215,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
         $basePrice = $basePrice === null ? null : (float) $basePrice;
         $price = $this->getPriceDataObject()->getData($code);
         $price = $price === null ? null : (float) $price;
-        if ($code == 'tax_amount' && $this->getOrder()->getRowTaxDisplayPrecision()) {
+        if ($code === 'tax_amount' && $this->getOrder()->getRowTaxDisplayPrecision()) {
             return $this->displayRoundedPrices(
                 $basePrice,
                 $price,

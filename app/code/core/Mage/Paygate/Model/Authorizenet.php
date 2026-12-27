@@ -1004,7 +1004,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
         $data = parent::fetchTransactionInfo($payment, $transactionId);
         $cardsStorage = $this->getCardsStorage($payment);
 
-        if ($cardsStorage->getCardsCount() != 1) {
+        if ($cardsStorage->getCardsCount() !== 1) {
             return $data;
         }
         $cards = $cardsStorage->getCards();

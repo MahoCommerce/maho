@@ -100,7 +100,7 @@ class Mage_ImportExport_Model_Import_Adapter_Csv extends Mage_ImportExport_Model
     public function seek(int $position): void
     {
         if ($position != $this->_currentKey) {
-            if ($position == 0) {
+            if ($position === 0) {
                 $this->rewind();
                 return;
             }

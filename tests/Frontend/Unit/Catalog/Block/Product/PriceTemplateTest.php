@@ -504,7 +504,7 @@ class PriceTemplateTest_WeeeHelper extends Mage_Weee_Helper_Data
         if (is_array($compareTo)) {
             return in_array($this->getPriceDisplayType(), $compareTo);
         }
-        return $this->getPriceDisplayType() == $compareTo;
+        return $this->getPriceDisplayType() === $compareTo;
     }
 
     #[\Override]

@@ -209,7 +209,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
             $idToDelete = [];
 
             foreach ($bunch as $rowNum => $rowData) {
-                if (self::SCOPE_DEFAULT == $this->getRowScope($rowData) && $this->validateRow($rowData, $rowNum)) {
+                if (self::SCOPE_DEFAULT === $this->getRowScope($rowData) && $this->validateRow($rowData, $rowNum)) {
                     $idToDelete[] = $this->_oldCustomers[$rowData[self::COL_EMAIL]][$rowData[self::COL_WEBSITE]];
                 }
             }
@@ -337,7 +337,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                 if (!$this->validateRow($rowData, $rowNum)) {
                     continue;
                 }
-                if (self::SCOPE_DEFAULT == $this->getRowScope($rowData)) {
+                if (self::SCOPE_DEFAULT === $this->getRowScope($rowData)) {
                     // entity table data
                     $now = Mage::app()->getLocale()->formatDateForDb('now');
                     $entityRow = [
@@ -396,7 +396,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                     if (isset($rowData['password']) && strlen((string) $rowData['password'])) {
                         $attributes[$passTable][$entityId][$passId] = $resource->hashPassword((string) $rowData['password']);
                     }
-                } elseif (self::SCOPE_OPTIONS == $this->getRowScope($rowData)) {
+                } elseif (self::SCOPE_OPTIONS === $this->getRowScope($rowData)) {
                     foreach (array_intersect_key($rowData, $this->_attributes) as $attrCode => $value) {
                         $attribute  = $resource->getAttribute($attrCode);
                         $attrParams = $this->_attributes[$attrCode];
@@ -538,7 +538,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
         $rowScope = $this->getRowScope($rowData);
 
-        if (self::SCOPE_DEFAULT == $rowScope) {
+        if (self::SCOPE_DEFAULT === $rowScope) {
             $this->_processedEntitiesCount++;
         }
 
@@ -551,12 +551,12 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
         // BEHAVIOR_DELETE use specific validation logic
         if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()) {
-            if (self::SCOPE_DEFAULT == $rowScope
+            if (self::SCOPE_DEFAULT === $rowScope
                 && !isset($oldCustomersToLower[$emailToLower][$website])
             ) {
                 $this->addRowError(self::ERROR_EMAIL_SITE_NOT_FOUND, $rowNum);
             }
-        } elseif (self::SCOPE_DEFAULT == $rowScope) { // row is SCOPE_DEFAULT = new customer block begins
+        } elseif (self::SCOPE_DEFAULT === $rowScope) { // row is SCOPE_DEFAULT = new customer block begins
             if (!Mage::helper('core')->isValidEmail($email)) {
                 $this->addRowError(self::ERROR_INVALID_EMAIL, $rowNum);
             } elseif (!isset($this->_websiteCodeToId[$website])) {
@@ -591,7 +591,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
             if (isset($this->_invalidRows[$rowNum])) {
                 $email = false; // mark row as invalid for next address rows
             }
-        } elseif (self::SCOPE_OPTIONS != $rowScope) {
+        } elseif (self::SCOPE_OPTIONS !== $rowScope) {
             if ($email === null) { // first row is not SCOPE_DEFAULT
                 $this->addRowError(self::ERROR_EMAIL_IS_EMPTY, $rowNum);
             } elseif ($email === false) { // SCOPE_DEFAULT row is invalid
@@ -599,7 +599,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
             }
         }
 
-        if ($rowScope != self::SCOPE_OPTIONS) {
+        if ($rowScope !== self::SCOPE_OPTIONS) {
             $this->_addressEntity->validateRow($rowData, $rowNum);
         }
 

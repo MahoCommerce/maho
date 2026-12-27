@@ -907,7 +907,7 @@ function useEurDisplayCurrency(int $storeId = 1): float
     setStoreDisplayCurrency('EUR', 'USD,EUR', $storeId);
 
     $rate = (float) Mage::helper('directory')->getRate((string) $store->getBaseCurrencyCode(), 'EUR');
-    if ($rate <= 0 || $rate == 1.0) {
+    if ($rate <= 0 || $rate === 1.0) {
         test()->markTestSkipped('USD→EUR rate not available or trivially 1');
     }
 

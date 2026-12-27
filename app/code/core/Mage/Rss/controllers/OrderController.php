@@ -28,7 +28,7 @@ class Mage_Rss_OrderController extends Mage_Rss_Controller_Abstract
     public function preDispatch(): static
     {
         $action = strtolower((string) $this->getRequest()->getActionName());
-        if ($action == 'new' && $this->isFeedEnable('order/new')) {
+        if ($action === 'new' && $this->isFeedEnable('order/new')) {
             $this->_currentArea = Mage_Core_Model_App_Area::AREA_ADMINHTML;
             Mage::helper('rss')->authAdmin('sales/order');
         }

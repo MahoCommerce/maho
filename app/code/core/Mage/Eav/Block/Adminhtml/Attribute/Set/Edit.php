@@ -274,7 +274,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
             $items[] = $attr;
         }
 
-        if (count($items) == 0) {
+        if (count($items) === 0) {
             $items[] = [
                 'text'      => Mage::helper('eav')->__('Empty'),
                 'id'        => 'empty',

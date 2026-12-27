@@ -81,7 +81,7 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
             if ($typeWithQ) {
                 $qAndValue = explode('=', $typeWithQ[0]);
 
-                if (count($qAndValue) == 2) {
+                if (count($qAndValue) === 2) {
                     $quality = $qAndValue[1];
                 }
             }

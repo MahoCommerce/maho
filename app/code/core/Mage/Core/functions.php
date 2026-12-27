@@ -60,7 +60,7 @@ function mageCoreErrorHandler(int $errno, string $errstr, string $errfile, int $
     }
 
     $errno = $errno & error_reporting();
-    if ($errno == 0) {
+    if ($errno === 0) {
         return false;
     }
 
@@ -186,7 +186,7 @@ function mageParseCsv(string $string, string $delimiter = ',', string $enclosure
     $elements = explode($delimiter, $string);
     for ($i = 0; $i < count($elements); $i++) {
         $nquotes = substr_count($elements[$i], $enclosure);
-        if ($nquotes % 2 == 1) {
+        if ($nquotes % 2 === 1) {
             for ($j = $i + 1; $j < count($elements); $j++) {
                 if (substr_count($elements[$j], $enclosure) > 0) {
                     // Put the quoted string's pieces back together again

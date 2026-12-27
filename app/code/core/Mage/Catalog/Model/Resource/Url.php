@@ -397,7 +397,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
                     ['value' => $attributeCode, 'entity_id' => 'entity_id'],
                 )
                 ->where('entity_id IN(?)', $categoryIds);
-        } elseif ($this->_categoryAttributes[$attributeCode]['is_global'] || $storeId == 0) {
+        } elseif ($this->_categoryAttributes[$attributeCode]['is_global'] || $storeId === 0) {
             $select
                 ->from($attributeTable, ['entity_id', 'value'])
                 ->where('attribute_id = :attribute_id')
@@ -500,7 +500,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         $bind = ['attribute_id' => $this->_productAttributes[$attributeCode]['attribute_id']];
         $select = $adapter->select();
         $attributeTable = $this->_productAttributes[$attributeCode]['table'];
-        if ($this->_productAttributes[$attributeCode]['is_global'] || $storeId == 0) {
+        if ($this->_productAttributes[$attributeCode]['is_global'] || $storeId === 0) {
             $select
                 ->from($attributeTable, ['entity_id', 'value'])
                 ->where('attribute_id = :attribute_id')

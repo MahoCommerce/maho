@@ -544,7 +544,7 @@ class Uploader
             } elseif (!empty($fileId) && isset($_FILES[$fileId])) {
                 $this->_uploadType = self::SINGLE_STYLE;
                 $this->_file = $_FILES[$fileId];
-            } elseif ($fileId == '') {
+            } elseif ($fileId === '') {
                 throw new \Exception('Invalid parameter given. A valid $_FILES[] identifier is expected.');
             }
         }

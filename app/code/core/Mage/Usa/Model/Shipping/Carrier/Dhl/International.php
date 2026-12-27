@@ -1141,7 +1141,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             Mage::throwException(Mage::helper('usa')->__('Wrong Region.'));
         }
 
-        if ($originRegion == 'AM') {
+        if ($originRegion === 'AM') {
             $originRegion = '';
         }
 

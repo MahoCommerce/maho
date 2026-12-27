@@ -322,7 +322,7 @@ abstract class Mage_Eav_Model_Form
             }
         }
 
-        if (count($errors) == 0) {
+        if (count($errors) === 0) {
             return true;
         }
 

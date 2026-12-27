@@ -44,7 +44,7 @@ class Mage_Reports_Model_Totals
         foreach ($columns as $field => $a) {
             if ($a['total'] == 'avg') {
                 if ($field !== '') {
-                    if ($count != 0) {
+                    if ($count !== 0) {
                         $data[$field] = $a['value'] / $count;
                     } else {
                         $data[$field] = 0;

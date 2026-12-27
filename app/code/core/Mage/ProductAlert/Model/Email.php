@@ -139,8 +139,8 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
         if (is_null($this->_website) || is_null($this->_customer)) {
             return false;
         }
-        if (($this->_type == 'price' && count($this->_priceProducts) == 0)
-            || ($this->_type == 'stock' && count($this->_stockProducts) == 0)
+        if (($this->_type === 'price' && count($this->_priceProducts) === 0)
+            || ($this->_type === 'stock' && count($this->_stockProducts) === 0)
         ) {
             return false;
         }
@@ -150,20 +150,20 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
         $store      = Mage::getModel('core/store')->load($this->_customer->getStoreId());
         $storeId    = $store->getId();
-        if ($this->_type == 'price' && !Mage::getStoreConfig(self::XML_PATH_EMAIL_PRICE_TEMPLATE, $storeId)) {
+        if ($this->_type === 'price' && !Mage::getStoreConfig(self::XML_PATH_EMAIL_PRICE_TEMPLATE, $storeId)) {
             return false;
         }
 
-        if ($this->_type == 'stock' && !Mage::getStoreConfig(self::XML_PATH_EMAIL_STOCK_TEMPLATE, $storeId)) {
+        if ($this->_type === 'stock' && !Mage::getStoreConfig(self::XML_PATH_EMAIL_STOCK_TEMPLATE, $storeId)) {
             return false;
         }
 
-        if ($this->_type != 'price' && $this->_type != 'stock') {
+        if ($this->_type !== 'price' && $this->_type !== 'stock') {
             return false;
         }
 
         $block = Mage::app()->emulate((int) $storeId, function () use ($store): string {
-            if ($this->_type == 'price') {
+            if ($this->_type === 'price') {
                 $this->_getPriceBlock()
                     ->setStore($store)
                     ->reset();
@@ -182,7 +182,7 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
             }
             return $this->_getStockBlock()->toHtml();
         });
-        $templateId = Mage::getStoreConfig($this->_type == 'price' ? self::XML_PATH_EMAIL_PRICE_TEMPLATE : self::XML_PATH_EMAIL_STOCK_TEMPLATE, $storeId);
+        $templateId = Mage::getStoreConfig($this->_type === 'price' ? self::XML_PATH_EMAIL_PRICE_TEMPLATE : self::XML_PATH_EMAIL_STOCK_TEMPLATE, $storeId);
         $sender = Mage::getStoreConfig(self::XML_PATH_EMAIL_IDENTITY, $storeId);
 
         Mage::getModel('core/email_template')

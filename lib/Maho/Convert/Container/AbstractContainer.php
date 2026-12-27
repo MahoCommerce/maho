@@ -115,7 +115,7 @@ abstract class AbstractContainer implements ContainerInterface
     {
         $data ??= $this->getData();
         if (!is_array($data) || !is_array(current($data))) {
-            if (count($data) == 0) {
+            if (count($data) === 0) {
                 return true;
             }
             $this->addException('Invalid data type, expecting 2D grid array.', Exception::FATAL);

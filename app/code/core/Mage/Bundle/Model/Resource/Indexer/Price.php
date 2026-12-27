@@ -153,7 +153,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
             $taxClassId = new Maho\Db\Expr('0');
         }
 
-        if ($priceType == Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC) {
+        if ($priceType === Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC) {
             $select->columns(['tax_class_id' => new Maho\Db\Expr('0')]);
         } else {
             $select->columns(
@@ -202,7 +202,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
         $tierExpr       = new Maho\Db\Expr('tp.min_price');
 
-        if ($priceType == Mage_Bundle_Model_Product_Price::PRICE_TYPE_FIXED) {
+        if ($priceType === Mage_Bundle_Model_Product_Price::PRICE_TYPE_FIXED) {
             $finalPrice = $write->getCheckSql(
                 $specialExpr . ' > 0',
                 $write->getRoundSql($price . ' * (' . $specialExpr . '  / 100.0)', 2),
@@ -360,7 +360,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
     {
         $write = $this->_getWriteAdapter();
 
-        if ($priceType == Mage_Bundle_Model_Product_Price::PRICE_TYPE_FIXED) {
+        if ($priceType === Mage_Bundle_Model_Product_Price::PRICE_TYPE_FIXED) {
             $selectionPriceValue = $write->getCheckSql(
                 'bsp.selection_price_value IS NULL',
                 'bs.selection_price_value',

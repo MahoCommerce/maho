@@ -1499,7 +1499,7 @@ class Mysql extends AbstractPdoAdapter
             $options['unsigned'] = true;
         }
         if ($columnData['NULLABLE'] === false
-            && !($type == \Maho\Db\Ddl\Table::TYPE_TEXT && isset($columnData['DEFAULT']) && strlen($columnData['DEFAULT']) != 0)
+            && !($type == \Maho\Db\Ddl\Table::TYPE_TEXT && isset($columnData['DEFAULT']) && strlen($columnData['DEFAULT']) !== 0)
         ) {
             $options['nullable'] = false;
         }
@@ -1833,7 +1833,7 @@ class Mysql extends AbstractPdoAdapter
         $bind         = [];
         $columnsCount = count($columns);
         foreach ($data as $row) {
-            if ($columnsCount != count($row)) {
+            if ($columnsCount !== count($row)) {
                 throw new \Maho\Db\Exception('Invalid data for insert');
             }
             $values[] = $this->_prepareInsertData($row, $bind);
@@ -2473,7 +2473,7 @@ class Mysql extends AbstractPdoAdapter
     #[\Override]
     public function renameTablesBatch(array $tablePairs): bool
     {
-        if (count($tablePairs) == 0) {
+        if (count($tablePairs) === 0) {
             throw new \Maho\Db\Exception('Please provide tables for rename');
         }
 
@@ -2568,7 +2568,7 @@ class Mysql extends AbstractPdoAdapter
             return true;
         }
 
-        if ($keyName == 'PRIMARY') {
+        if ($keyName === 'PRIMARY') {
             $cond = 'DROP PRIMARY KEY';
         } else {
             $cond = 'DROP KEY ' . $this->quoteIdentifier($indexList[$keyName]['KEY_NAME']);
@@ -2790,9 +2790,9 @@ class Mysql extends AbstractPdoAdapter
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
-            return ($conditionKey == 'seq') ? 'null' : 'notnull';
+            return ($conditionKey === 'seq') ? 'null' : 'notnull';
         }
-        return ($conditionKey == 'seq') ? 'eq' : 'neq';
+        return ($conditionKey === 'seq') ? 'eq' : 'neq';
     }
 
     /**

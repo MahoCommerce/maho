@@ -544,7 +544,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         if ($block->getIsAnonymous()) {
             $this->setChild('', $block);
             $name = $block->getNameInLayout();
-        } elseif ($alias != '') {
+        } elseif ($alias !== '') {
             $this->setChild($alias, $block);
             $name = $block->getNameInLayout();
         } else {

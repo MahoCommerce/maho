@@ -33,7 +33,7 @@ class Mage_Newsletter_Model_Resource_Queue extends Mage_Core_Model_Resource_Db_A
      */
     public function addSubscribersToQueue(Mage_Newsletter_Model_Queue $queue, array $subscriberIds): void
     {
-        if (count($subscriberIds) == 0) {
+        if (count($subscriberIds) === 0) {
             Mage::throwException(Mage::helper('newsletter')->__('No subscribers selected.'));
         }
 

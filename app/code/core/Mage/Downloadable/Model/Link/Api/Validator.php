@@ -95,7 +95,7 @@ class Mage_Downloadable_Model_Link_Api_Validator
      */
     public function completeCheck(array &$resource, string $resourceType): void
     {
-        if ($resourceType == 'link') {
+        if ($resourceType === 'link') {
             if ($resource['type'] == 'file') {
                 $this->validateFileDetails($resource['file']);
             }
@@ -110,7 +110,7 @@ class Mage_Downloadable_Model_Link_Api_Validator
                 throw new Exception('empty_url');
             }
         }
-        if ($resourceType == 'sample') {
+        if ($resourceType === 'sample') {
             if ($resource['type'] == 'file') {
                 $this->validateFileDetails($resource['file']);
             }

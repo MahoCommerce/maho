@@ -75,7 +75,7 @@ class Mage_Adminhtml_Block_Api_Tab_Rolesedit extends Mage_Adminhtml_Block_Widget
         $item = [];
         $selres = $this->getSelectedResources();
 
-        if ($level != 0) {
+        if ($level !== 0) {
             $item['text'] = (string) $node->title;
             $item['sort_order'] = isset($node->sort_order) ? (string) $node->sort_order : 0;
             $item['id']  = (string) $node->attributes()->aclpath;
@@ -96,7 +96,7 @@ class Mage_Adminhtml_Block_Api_Tab_Rolesedit extends Mage_Adminhtml_Block_Widget
         $item['children'] = [];
         foreach ($children as $child) {
             if ($child->getName() != 'title' && $child->getName() != 'sort_order' && $child->attributes()->module) {
-                if ($level != 0) {
+                if ($level !== 0) {
                     $item['children'][] = $this->_getNodeJson($child, $level + 1);
                 } else {
                     $item = $this->_getNodeJson($child, $level + 1);

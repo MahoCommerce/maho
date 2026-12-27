@@ -27,7 +27,7 @@ class Mage_Core_Exception extends Exception
      */
     public function getMessages(string $type = ''): array
     {
-        if ($type == '') {
+        if ($type === '') {
             $arrRes = [];
             foreach ($this->_messages as $messages) {
                 $arrRes = array_merge($arrRes, $messages);

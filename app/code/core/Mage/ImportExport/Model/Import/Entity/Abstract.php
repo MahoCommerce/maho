@@ -550,7 +550,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     public function isDataValid(): bool
     {
         $this->validateData();
-        return $this->_errorsCount == 0;
+        return $this->_errorsCount === 0;
     }
 
     /**

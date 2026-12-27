@@ -350,7 +350,7 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
             /**
              * If subscription status has been changed then send email to the customer
              */
-            if ($status != self::STATUS_UNCONFIRMED && $status != $this->getStatus()) {
+            if ($status !== self::STATUS_UNCONFIRMED && $status != $this->getStatus()) {
                 $sendInformationEmail = true;
             }
         } elseif (($this->getStatus() == self::STATUS_UNCONFIRMED) && (is_null($confirmation))) {

@@ -956,7 +956,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         if ($this->_moduleNamespaces === null) {
             $this->_moduleNamespaces = [];
             foreach ($this->_xml->xpath('modules/*') as $m) {
-                if ((string) $m->active == 'true') {
+                if ((string) $m->active === 'true') {
                     $moduleName = $m->getName();
                     $module = strtolower($moduleName);
                     $this->_moduleNamespaces[substr($module, 0, strpos($module, '_'))][$module] = $moduleName;
@@ -1613,7 +1613,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     protected function _getResourceModelFactoryClassName(string $modelClass): false|string
     {
         $classArray = explode('/', $modelClass);
-        if (count($classArray) != 2) {
+        if (count($classArray) !== 2) {
             return false;
         }
 

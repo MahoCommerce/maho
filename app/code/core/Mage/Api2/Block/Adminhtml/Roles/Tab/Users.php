@@ -137,7 +137,7 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
     #[\Override]
     protected function _addColumnFilterToCollection(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
-        if ($column->getId() == 'filter_in_role_users') {
+        if ($column->getId() === 'filter_in_role_users') {
             $inRoleIds = $this->getUsers();
             if (empty($inRoleIds)) {
                 $inRoleIds = 0;

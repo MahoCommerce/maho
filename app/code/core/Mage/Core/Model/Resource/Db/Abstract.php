@@ -539,7 +539,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
         }
 
         if (!empty($existent)) {
-            if (count($existent) == 1) {
+            if (count($existent) === 1) {
                 $error = Mage::helper('core')->__('%s already exists.', $existent[0]);
             } else {
                 $error = Mage::helper('core')->__('%s already exist.', implode(', ', $existent));
@@ -637,7 +637,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
             return false;
         }
         $checksum = $this->_getReadAdapter()->getTablesChecksum($table);
-        if (count($checksum) == 1) {
+        if (count($checksum) === 1) {
             return $checksum[$table];
         }
         return $checksum;

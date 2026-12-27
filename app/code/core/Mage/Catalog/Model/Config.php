@@ -226,7 +226,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, string $value): array|int|string|null
     {
         foreach ($source->getAllOptions() as $option) {
-            if (strcasecmp($option['label'], $value) == 0 || $option['value'] == $value) {
+            if (strcasecmp($option['label'], $value) === 0 || $option['value'] == $value) {
                 return $option['value'];
             }
         }

@@ -131,10 +131,10 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
             return $this;
         }
 
-        if ($this->_period == 'year') {
+        if ($this->_period === 'year') {
             $mainTable = $this->getTable('sales/bestsellers_aggregated_yearly');
             $select->from($mainTable, $this->_getSelectedColumns());
-        } elseif ($this->_period == 'month') {
+        } elseif ($this->_period === 'month') {
             $mainTable = $this->getTable('sales/bestsellers_aggregated_monthly');
             $select->from($mainTable, $this->_getSelectedColumns());
         } else {
@@ -166,10 +166,10 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
             // apply date boundaries (before calling $this->_applyDateRangeFilter())
             $periodFrom = (is_null($this->_from) ? null : (DateTime::createFromFormat(Mage_Core_Model_Locale::DATE_FORMAT, $this->_from) ?: new DateTime($this->_from)));
             $periodTo   = (is_null($this->_to) ? null : (DateTime::createFromFormat(Mage_Core_Model_Locale::DATE_FORMAT, $this->_to) ?: new DateTime($this->_to)));
-            if ($this->_period == 'year') {
+            if ($this->_period === 'year') {
                 if ($periodFrom) {
                     // not the first day of the year
-                    if ((int) $periodFrom->format('n') != 1 || (int) $periodFrom->format('j') != 1) {
+                    if ((int) $periodFrom->format('n') !== 1 || (int) $periodFrom->format('j') !== 1) {
                         $dtFrom = DateTimeImmutable::createFromMutable($periodFrom);
                         // last day of the year
                         $dtTo = DateTimeImmutable::createFromMutable($periodFrom)
@@ -223,7 +223,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
                         $this->getSelect()->where('1<>1');
                     }
                 }
-            } elseif ($this->_period == 'month') {
+            } elseif ($this->_period === 'month') {
                 if ($periodFrom) {
                     // not the first day of the month
                     if ($periodFrom->format('j') != 1) {

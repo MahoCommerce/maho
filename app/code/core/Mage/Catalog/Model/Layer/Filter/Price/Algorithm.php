@@ -291,7 +291,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
         $lastPrice = $prices[$intervalPricesCount - 1];
         $bestRoundPrice = [];
         if ($lastPrice == $prices[0]) {
-            if ($quantileNumber == 1 && $offset) {
+            if ($quantileNumber === 1 && $offset) {
                 $additionalPrices = $this->_pricesModel
                     ->loadPreviousPrices($lastPrice, $quantileInterval[0], $this->_lowerLimit);
                 if ($additionalPrices) {
@@ -304,7 +304,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
                     );
                 }
             }
-            if ($quantileNumber == $this->getIntervalsNumber() - 1) {
+            if ($quantileNumber === $this->getIntervalsNumber() - 1) {
                 $pricesCount = count($prices);
                 if ($prices[$pricesCount - 1] > $lastPrice) {
                     $additionalPrices = [$prices[$pricesCount - 1]];
@@ -436,7 +436,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
         $pricesCount = count($this->_prices);
         while ($i < $pricesCount && !empty($separators)) {
             $i = $this->_binarySearch($separators[0], [$i]);
-            if ($i == -1) {
+            if ($i === -1) {
                 break;
             }
 
@@ -516,7 +516,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
                 $intervalFirstPrice = $newIntervalFirstPrice;
                 $priceIndex = $this->_binarySearch($lastSeparator);
                 $lastCount += $result[$i]['count'];
-                if ($priceIndex != -1 && $lastSeparator > $this->_lastPriceLimiter[1]) {
+                if ($priceIndex !== -1 && $lastSeparator > $this->_lastPriceLimiter[1]) {
                     $this->_lastPriceLimiter = [$priceIndex + $this->_quantileInterval[0], $lastSeparator];
                 }
             }

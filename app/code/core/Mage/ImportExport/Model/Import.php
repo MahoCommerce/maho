@@ -121,7 +121,7 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
         $messages = [];
         if ($this->getProcessedRowsCount()) {
             if (!$validationResult) {
-                if ($this->getProcessedRowsCount() == $this->getInvalidRowsCount()) {
+                if ($this->getProcessedRowsCount() === $this->getInvalidRowsCount()) {
                     $messages[] = Mage::helper('importexport')->__('File is totally invalid. Please fix errors and re-upload file');
                 } elseif ($this->getErrorsCount() >= $this->getErrorsLimit()) {
                     $messages[] = Mage::helper('importexport')->__('Errors limit (%d) reached. Please fix errors and re-upload file', $this->getErrorsLimit());

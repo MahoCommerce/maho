@@ -97,13 +97,13 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 
                 while (!feof($this->_handle)) {
                     $str = (string) fgets($this->_handle, 1024);
-                    if ($str == "\r\n") {
+                    if ($str === "\r\n") {
                         break;
                     }
                     $match = [];
                     if (preg_match('#^([^:]+): (.*)\s+$#', $str, $match)) {
                         $k = strtolower($match[1]);
-                        if ($k == 'set-cookie') {
+                        if ($k === 'set-cookie') {
                             continue;
                         }
                         $this->_urlHeaders[$k] = trim($match[2]);

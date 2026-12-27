@@ -713,7 +713,7 @@ class Mage_Catalog_Model_Url
 
         $categoryUrlSuffix = $this->getCategoryUrlSuffix($storeId);
         $parentPath ??= $this->getResource()->getCategoryParentPath($category);
-        if ($parentPath == '/') {
+        if ($parentPath === '/') {
             $parentPath = '';
         }
         $parentPath = Mage::helper('catalog/category')->getCategoryUrlPath($parentPath, true, $storeId);
@@ -879,7 +879,7 @@ class Mage_Catalog_Model_Url
                 $categoryUrlSuffix = $this->getCategoryUrlSuffix($storeId);
                 if ($parentPath === null) {
                     $parentPath = $this->getResource()->getCategoryParentPath($category);
-                } elseif ($parentPath == '/') {
+                } elseif ($parentPath === '/') {
                     $parentPath = '';
                 }
                 $parentPath = Mage::helper('catalog/category')->getCategoryUrlPath(

@@ -209,7 +209,7 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
         $isGroup    = false;
         $name       = null;
 
-        if ($level != 0) {
+        if ($level !== 0) {
             $name = $node->getName();
             if (!(int) $node->resource) {
                 if (self::NAME_RESOURCE_GROUPS != $name) {
@@ -260,7 +260,7 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
                     continue;
                 }
 
-                if ($level != 0) {
+                if ($level !== 0) {
                     $subNode = $this->_getTreeNode($child, $level + 1);
                     if (!$subNode) {
                         continue;

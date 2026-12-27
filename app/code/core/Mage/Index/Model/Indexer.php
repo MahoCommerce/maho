@@ -275,7 +275,7 @@ class Mage_Index_Model_Indexer
      */
     protected function _runAll(string $method, array $args): void
     {
-        $checkLocks = $method != 'register';
+        $checkLocks = $method !== 'register';
         $processed = [];
         foreach ($this->getProcessesCollection() as $process) {
             $code = $process->getIndexerCode();

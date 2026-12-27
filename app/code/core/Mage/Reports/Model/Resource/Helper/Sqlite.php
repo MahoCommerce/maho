@@ -58,11 +58,11 @@ class Mage_Reports_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource
             'product_price'   => 't.product_price',
         ];
 
-        if ($type == 'day') {
+        if ($type === 'day') {
             $columns['id'] = 't.id';
         }
 
-        if ($column == 'qty_ordered') {
+        if ($column === 'qty_ordered') {
             $columns['product_type_id'] = 't.product_type_id';
         }
 

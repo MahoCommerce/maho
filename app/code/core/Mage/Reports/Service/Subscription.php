@@ -355,7 +355,7 @@ class Mage_Reports_Service_Subscription
             'money' => Mage::app()->getLocale()->formatCurrency((float) $value, $currency),
             'percent' => $this->number((float) $value, 2) . ' %',
             'decimal' => $this->number((float) $value, 2),
-            default => $this->number((float) $value, floor((float) $value) == (float) $value ? 0 : 2),
+            default => $this->number((float) $value, floor((float) $value) === (float) $value ? 0 : 2),
         };
     }
 

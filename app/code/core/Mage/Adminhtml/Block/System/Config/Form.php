@@ -448,7 +448,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
                     $optionArray = [];
                     if ($method) {
                         $methodResult = $sourceModel->$method();
-                        if ($fieldType == 'multiselect') {
+                        if ($fieldType === 'multiselect') {
                             $optionArray = $methodResult ?? [];
                         } else {
                             foreach ($methodResult ?? [] as $value => $label) {
@@ -457,7 +457,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
                         }
                     } else {
                         if (method_exists($sourceModel, 'toOptionArray')) {
-                            $optionArray = $sourceModel->toOptionArray($fieldType == 'multiselect');
+                            $optionArray = $sourceModel->toOptionArray($fieldType === 'multiselect');
                         } else {
                             Mage::throwException("Missing method 'toOptionArray()' in source model '{$factoryName}'");
                         }

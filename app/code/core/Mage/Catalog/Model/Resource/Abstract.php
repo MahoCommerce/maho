@@ -46,7 +46,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     protected function _isApplicableAttribute(Maho\DataObject $object, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         $applyTo = $attribute->getApplyTo();
-        return count($applyTo) == 0 || in_array($object->getTypeId(), $applyTo);
+        return count($applyTo) === 0 || in_array($object->getTypeId(), $applyTo);
     }
 
     /**
@@ -58,7 +58,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     protected function _isCallableAttributeInstance(Mage_Eav_Model_Entity_Attribute_Abstract|Mage_Eav_Model_Entity_Attribute_Backend_Abstract|Mage_Eav_Model_Entity_Attribute_Frontend_Abstract|Mage_Eav_Model_Entity_Attribute_Source_Abstract $instance, string $method, array $args): bool
     {
         if ($instance instanceof Mage_Eav_Model_Entity_Attribute_Backend_Abstract
-            && ($method == 'beforeSave' || $method == 'afterSave')
+            && ($method === 'beforeSave' || $method === 'afterSave')
         ) {
             $attributeCode = $instance->getAttribute()->getAttributeCode();
             if (isset($args[0]) && $args[0] instanceof \Maho\DataObject && $this->isUseDefaultValue($args[0], $attributeCode)) {
@@ -89,7 +89,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
 
         $setId  = $object->getAttributeSetId();
         $storeIds = [$this->getDefaultStoreId()];
-        if ($storeId != $this->getDefaultStoreId()) {
+        if ($storeId !== $this->getDefaultStoreId()) {
             $storeIds[] = $storeId;
         }
 
@@ -219,7 +219,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
              */
             $this->_attributeValuesToSave[$table][] = $bind;
             $this->_markStoreValueOwn($object, $attribute, $storeId);
-        } elseif ($attribute->isScopeWebsite() && $storeId != $this->getDefaultStoreId()) {
+        } elseif ($attribute->isScopeWebsite() && $storeId !== $this->getDefaultStoreId()) {
             /**
              * Update attribute value for website
              */
@@ -246,7 +246,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      */
     protected function _markStoreValueOwn(\Maho\DataObject $object, Mage_Eav_Model_Entity_Attribute_Abstract $attribute, int $storeId): void
     {
-        if ($object instanceof Mage_Catalog_Model_Abstract && $storeId != $this->getDefaultStoreId()) {
+        if ($object instanceof Mage_Catalog_Model_Abstract && $storeId !== $this->getDefaultStoreId()) {
             $this->_recordDefaultValue($object, $attribute->getAttributeCode());
             $object->setExistsStoreValueFlag($attribute->getAttributeCode());
         }
@@ -271,7 +271,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
          * save required attributes in global scope every time if store id different from default
          */
         $storeId = (int) Mage::app()->getStore($object->getStoreId())->getId();
-        if ($attribute->getIsRequired() && $this->getDefaultStoreId() != $storeId) {
+        if ($attribute->getIsRequired() && $this->getDefaultStoreId() !== $storeId) {
             $table = $attribute->getBackend()->getTable();
 
             $select = $this->_getReadAdapter()->select()
@@ -603,7 +603,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
 
             foreach ($typedAttributes as $table => $attributes) {
                 // see also Mage_Catalog_Model_Resource_Collection_Abstract::_getLoadAttributesSelect()
-                if ($getPerStore && $store != $this->getDefaultStoreId()) {
+                if ($getPerStore && $store !== $this->getDefaultStoreId()) {
                     $select = $adapter->select()
                         ->from(['e' => $this->getEntityTable()], [])
                         ->where('e.entity_id = ?', $entityId);

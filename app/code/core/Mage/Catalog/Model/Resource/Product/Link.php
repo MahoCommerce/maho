@@ -110,9 +110,9 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
      */
     protected function _prepareAttributeValue(string $type, float|int|string $value): float|int|string
     {
-        if ($type == 'int') {
+        if ($type === 'int') {
             $value = (int) $value;
-        } elseif ($type == 'decimal') {
+        } elseif ($type === 'decimal') {
             $value = (float) sprintf('%F', $value);
         }
         return $value;
@@ -168,7 +168,7 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
             ->from(['l' => $this->getMainTable()], ['linked_product_id'])
             ->where('product_id = :product_id')
             ->where('link_type_id = :link_type_id');
-        if ($typeId == Mage_Catalog_Model_Product_Link::LINK_TYPE_GROUPED) {
+        if ($typeId === Mage_Catalog_Model_Product_Link::LINK_TYPE_GROUPED) {
             $select->join(
                 ['e' => $this->getTable('catalog/product')],
                 'e.entity_id = l.linked_product_id AND e.required_options = 0',

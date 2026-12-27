@@ -1353,7 +1353,7 @@ class Pgsql extends AbstractPdoAdapter
         $columnNames = array_values($columns);
         $columnsCount = count($columns);
         foreach ($data as $row) {
-            if ($columnsCount != count($row)) {
+            if ($columnsCount !== count($row)) {
                 throw new \Maho\Db\Exception('Invalid data for insert');
             }
             $values[] = $this->_prepareInsertData($row, $bind);
@@ -2782,7 +2782,7 @@ class Pgsql extends AbstractPdoAdapter
     public function renameTablesBatch(array $tablePairs): bool
     {
         $this->_assertTransactionUsable();
-        if (count($tablePairs) == 0) {
+        if (count($tablePairs) === 0) {
             throw new \Maho\Db\Exception('Please provide tables for rename');
         }
 
@@ -2903,7 +2903,7 @@ class Pgsql extends AbstractPdoAdapter
             return true;
         }
 
-        if ($keyName == 'PRIMARY') {
+        if ($keyName === 'PRIMARY') {
             $sql = sprintf(
                 'ALTER TABLE %s DROP CONSTRAINT %s_pkey',
                 $this->quoteIdentifier($this->_getTableName($tableName, $schemaName)),
@@ -3055,9 +3055,9 @@ class Pgsql extends AbstractPdoAdapter
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
-            return ($conditionKey == 'seq') ? 'null' : 'notnull';
+            return ($conditionKey === 'seq') ? 'null' : 'notnull';
         }
-        return ($conditionKey == 'seq') ? 'eq' : 'neq';
+        return ($conditionKey === 'seq') ? 'eq' : 'neq';
     }
 
     /**

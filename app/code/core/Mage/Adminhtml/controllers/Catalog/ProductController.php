@@ -901,7 +901,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     #[\Deprecated('Mage_Catalog_Service_Product::updateStatus() makes this check')]
     public function _validateMassStatus(array $productIds, int $status): void
     {
-        if ($status == Mage_Catalog_Model_Product_Status::STATUS_ENABLED) {
+        if ($status === Mage_Catalog_Model_Product_Status::STATUS_ENABLED) {
             $this->_getService()->assertHaveSku($productIds);
         }
     }

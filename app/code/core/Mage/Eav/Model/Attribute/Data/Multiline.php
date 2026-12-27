@@ -59,7 +59,7 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
         for ($i = 0; $i < $attribute->getMultilineCount(); $i++) {
             $value[$i] ??= null;
             // validate first line
-            if ($i == 0) {
+            if ($i === 0) {
                 $result = parent::validateValue($value[$i]);
                 if ($result !== true) {
                     $errors = $result;
@@ -74,7 +74,7 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
             }
         }
 
-        if (count($errors) == 0) {
+        if (count($errors) === 0) {
             return true;
         }
         return $errors;
