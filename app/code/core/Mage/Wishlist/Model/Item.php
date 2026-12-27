@@ -393,7 +393,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
         if (!$this->_compareOptions($requestArray, $selfOptions)) {
             return false;
         }
-        return (bool) $this->_compareOptions($selfOptions, $requestArray);
+        return $this->_compareOptions($selfOptions, $requestArray);
     }
 
     /**
@@ -412,7 +412,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
         if (!$this->compareOptions($itemOptions, $productOptions)) {
             return false;
         }
-        return (bool) $this->compareOptions($productOptions, $itemOptions);
+        return $this->compareOptions($productOptions, $itemOptions);
     }
 
     /**
