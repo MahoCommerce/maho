@@ -29,8 +29,8 @@ class Mage_Api_Model_Acl_Role_Registry extends \Laminas\Permissions\Acl\Role\Reg
                 $roleId = $role;
                 $role = $this->get($role);
             }
-        } catch (\Laminas\Permissions\Acl\Exception\InvalidArgumentException) {
-            throw new \Laminas\Permissions\Acl\Exception\InvalidArgumentException("Child Role id '$roleId' does not exist");
+        } catch (\Laminas\Permissions\Acl\Exception\InvalidArgumentException $e) {
+            throw new \Laminas\Permissions\Acl\Exception\InvalidArgumentException("Child Role id '$roleId' does not exist", previous: $e);
         }
 
         if (!is_array($parents)) {
@@ -44,8 +44,8 @@ class Mage_Api_Model_Acl_Role_Registry extends \Laminas\Permissions\Acl\Role\Reg
                     $roleParentId = $parent;
                 }
                 $roleParent = $this->get($roleParentId);
-            } catch (\Laminas\Permissions\Acl\Exception\InvalidArgumentException) {
-                throw new \Laminas\Permissions\Acl\Exception\InvalidArgumentException("Parent Role id '$roleParentId' does not exist");
+            } catch (\Laminas\Permissions\Acl\Exception\InvalidArgumentException $e) {
+                throw new \Laminas\Permissions\Acl\Exception\InvalidArgumentException("Parent Role id '$roleParentId' does not exist", previous: $e);
             }
             $this->roles[$roleId]['parents'][$roleParentId] = $roleParent;
             $this->roles[$roleParentId]['children'][$roleId] = $role;
