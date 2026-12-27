@@ -137,7 +137,7 @@ afterEach(function (): void {
     deleteContentFlags();
 });
 
-describe('the table sources', function () {
+describe('the table sources', function (): void {
     it('reads the content of a CMS block that has a class attribute', function (): void {
         $this->blocks[] = createContentBlock('<div class="rotate-47">styled</div>');
         $this->blocks[] = createContentBlock('<p>plain text only</p>');
@@ -157,7 +157,7 @@ describe('the table sources', function () {
     });
 });
 
-describe('the queue of a build', function () {
+describe('the queue of a build', function (): void {
     beforeEach(function (): void {
         useContentBundle(new class extends Mage_Core_Model_Design_Content_Bundle {
             #[\Override]
@@ -245,7 +245,7 @@ describe('the queue of a build', function () {
     });
 });
 
-describe('the stylesheet in the page head', function () {
+describe('the stylesheet in the page head', function (): void {
     beforeEach(function (): void {
         $this->design = Mage::getDesign();
         $this->previousDesign = [$this->design->getArea(), $this->design->getPackageName(), $this->design->getTheme('skin')];
@@ -289,7 +289,7 @@ describe('the stylesheet in the page head', function () {
     });
 });
 
-describe('a styles.css that changes after the cache has the manifest', function () {
+describe('a styles.css that changes after the cache has the manifest', function (): void {
     beforeEach(function (): void {
         $this->skinDir = Mage::getBaseDir('tmp') . '/skin-' . bin2hex(random_bytes(4)) . '/frontend';
         mkdir($this->skinDir . '/test/theme/css', 0777, true);
@@ -352,7 +352,7 @@ describe('a styles.css that changes after the cache has the manifest', function 
     });
 });
 
-describe('a manifest whose file is not on the mount', function () {
+describe('a manifest whose file is not on the mount', function (): void {
     beforeEach(function (): void {
         $styles = Mage::getBaseDir('skin') . '/frontend/base/default/css/styles.css';
         Mage::getModel('core/flag', ['flag_code' => Mage_Core_Model_Design_Content_Bundle::FLAG_MANIFEST])->loadSelf()
@@ -383,7 +383,7 @@ describe('a manifest whose file is not on the mount', function () {
     });
 });
 
-describe('a build that saves its manifest while a request puts the manifest in the cache', function () {
+describe('a build that saves its manifest while a request puts the manifest in the cache', function (): void {
     afterEach(function (): void {
         deleteContentFlags();
     });
@@ -415,7 +415,7 @@ describe('a build that saves its manifest while a request puts the manifest in t
     });
 });
 
-describe('a build that fails', function () {
+describe('a build that fails', function (): void {
     beforeEach(function (): void {
         $this->styles = Mage::getBaseDir('skin') . '/frontend/base/default/css/styles.css';
         $this->mount = Mage::getStorage(Mage_Core_Model_Design_Content_Bundle::MOUNT);
@@ -500,7 +500,7 @@ describe('a build that fails', function () {
     });
 });
 
-describe('the build', function () {
+describe('the build', function (): void {
     beforeEach(function (): void {
         if (Mage::getModel('core/design_content_bundle')->getTailwindBinary() === null) {
             $this->markTestSkipped('the Tailwind toolchain is not installed');
@@ -531,7 +531,7 @@ describe('the build', function () {
     });
 });
 
-describe('the URLs in the copy of a theme stylesheet', function () {
+describe('the URLs in the copy of a theme stylesheet', function (): void {
     beforeEach(function (): void {
         $this->script = Mage::getBaseDir('tmp') . '/test-tailwind-' . bin2hex(random_bytes(4)) . '.sh';
         file_put_contents($this->script, "#!/bin/sh\nprintf 'a{src:url(../fonts/a.woff2)}' > \"\$4\"\n");

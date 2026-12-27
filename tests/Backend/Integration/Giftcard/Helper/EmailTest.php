@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Giftcard Email Helper', function () {
-    beforeEach(function () {
+describe('Giftcard Email Helper', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
     });
 
-    test('sendGiftcardEmail throws exception without recipient email', function () {
+    test('sendGiftcardEmail throws exception without recipient email', function (): void {
         $giftcard = Mage::getModel('giftcard/giftcard');
         $giftcard->setCode($this->helper->generateCode());
         $giftcard->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
@@ -28,7 +28,7 @@ describe('Giftcard Email Helper', function () {
             ->toThrow(Mage_Core_Exception::class, 'No recipient email address.');
     });
 
-    test('sendGiftcardEmail throws exception without template configured', function () {
+    test('sendGiftcardEmail throws exception without template configured', function (): void {
         $giftcard = Mage::getModel('giftcard/giftcard');
         $giftcard->setCode($this->helper->generateCode());
         $giftcard->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
@@ -47,12 +47,12 @@ describe('Giftcard Email Helper', function () {
     });
 });
 
-describe('Giftcard Email Scheduling', function () {
-    beforeEach(function () {
+describe('Giftcard Email Scheduling', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
     });
 
-    test('scheduleGiftcardEmail sets scheduled time on gift card', function () {
+    test('scheduleGiftcardEmail sets scheduled time on gift card', function (): void {
         $giftcard = Mage::getModel('giftcard/giftcard');
         $giftcard->setCode($this->helper->generateCode());
         $giftcard->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
@@ -77,7 +77,7 @@ describe('Giftcard Email Scheduling', function () {
         expect($scheduledAt->format('Y-m-d'))->toBe($scheduleTime->format('Y-m-d'));
     });
 
-    test('scheduleGiftcardEmail throws exception without recipient email', function () {
+    test('scheduleGiftcardEmail throws exception without recipient email', function (): void {
         $giftcard = Mage::getModel('giftcard/giftcard');
         $giftcard->setCode($this->helper->generateCode());
         $giftcard->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);

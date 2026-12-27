@@ -54,7 +54,7 @@ function storageS3Mount(string $prefix, ?string $publicUrl = null): Mount
     return new Mount('media', new AdapterFactory()->create($definition), null, $generator);
 }
 
-describe('Maho\Storage\Mount on S3', function () {
+describe('Maho\Storage\Mount on S3', function (): void {
     beforeEach(function (): void {
         if (!class_exists(\League\Flysystem\AwsS3V3\AwsS3V3Adapter::class)) {
             $this->markTestSkipped('league/flysystem-aws-s3-v3 is not installed');

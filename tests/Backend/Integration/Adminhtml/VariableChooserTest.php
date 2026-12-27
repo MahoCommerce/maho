@@ -15,7 +15,7 @@ afterEach(function (): void {
     unset($_SERVER['HTTP_REFERER']);
 });
 
-it('offers the newsletter variables on a newsletter page', function (string $referer) {
+it('offers the newsletter variables on a newsletter page', function (string $referer): void {
     // getServer() reads $_SERVER, not the server bag of the request
     $_SERVER['HTTP_REFERER'] = $referer;
     $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/index.php/admin/system_variable/wysiwygPlugin'));
@@ -29,7 +29,7 @@ it('offers the newsletter variables on a newsletter page', function (string $ref
     'the source view of a template' => 'http://localhost/admin/newsletter_template/edit/id/1/',
 ]);
 
-it('gives a custom variable name with no escape, because the dialog escapes it', function () {
+it('gives a custom variable name with no escape, because the dialog escapes it', function (): void {
     $variable = Mage::getModel('core/variable')->setCode('rd_' . uniqid())->setName('R&D')->save();
 
     try {
@@ -39,7 +39,7 @@ it('gives a custom variable name with no escape, because the dialog escapes it',
     }
 });
 
-it('clears the variables of the last default template when the next one declares none', function () {
+it('clears the variables of the last default template when the next one declares none', function (): void {
     $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create(
         '/index.php/admin/system_email_template/defaultTemplate',
         'POST',

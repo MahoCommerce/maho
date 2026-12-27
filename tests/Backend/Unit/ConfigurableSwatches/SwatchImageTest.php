@@ -14,7 +14,7 @@ use Maho\Storage\Url\StoreBaseUrlGenerator;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('the swatch image entity', function () {
+describe('the swatch image entity', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_swatch_image_' . uniqid();
         mkdir($this->root, 0777, true);

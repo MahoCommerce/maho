@@ -108,15 +108,15 @@ function setWeeeAddressItems(Mage_Sales_Model_Quote_Address $address, array $ite
     $address->setData('cached_items_all', $items);
 }
 
-describe('Weee Total Collector', function () {
-    test('has correct code', function () {
+describe('Weee Total Collector', function (): void {
+    test('has correct code', function (): void {
         $total = Mage::getModel('weee/total_quote_weee');
         expect($total->getCode())->toBe('weee');
     });
 });
 
-describe('Weee _processTotalAmount is always called', function () {
-    beforeEach(function () {
+describe('Weee _processTotalAmount is always called', function (): void {
+    beforeEach(function (): void {
         $this->quote = Mage::getModel('sales/quote');
         $this->quote->setStoreId(1);
         $this->quote->save();
@@ -125,7 +125,7 @@ describe('Weee _processTotalAmount is always called', function () {
         $this->mockHelper->enabled = true;
     });
 
-    test('processTotalAmount adds the WEEE row value to the subtotal when includeInSubtotal is true', function (float $amount, int $qty, float $expected) {
+    test('processTotalAmount adds the WEEE row value to the subtotal when includeInSubtotal is true', function (float $amount, int $qty, float $expected): void {
         $this->mockHelper->includeInSubtotal = true;
         $this->mockHelper->weeeAttributes = [
             createWeeeAttribute($amount),
@@ -148,7 +148,7 @@ describe('Weee _processTotalAmount is always called', function () {
         '15.00 x 3' => [15.00, 3, 45.00],
     ]);
 
-    test('extra tax amount is correctly updated even when WEEE has row value - regression test', function () {
+    test('extra tax amount is correctly updated even when WEEE has row value - regression test', function (): void {
         // Same regression test but for the extra tax amount path
 
         $this->mockHelper->includeInSubtotal = false;
@@ -177,8 +177,8 @@ describe('Weee _processTotalAmount is always called', function () {
     });
 });
 
-describe('Weee isTaxAffected flag behavior', function () {
-    beforeEach(function () {
+describe('Weee isTaxAffected flag behavior', function (): void {
+    beforeEach(function (): void {
         $this->quote = Mage::getModel('sales/quote');
         $this->quote->setStoreId(1);
         $this->quote->save();
@@ -187,7 +187,7 @@ describe('Weee isTaxAffected flag behavior', function () {
         $this->mockHelper->enabled = true;
     });
 
-    test('subtotal incl tax is unset when WEEE affects tax', function () {
+    test('subtotal incl tax is unset when WEEE affects tax', function (): void {
         $this->mockHelper->includeInSubtotal = true;
         $this->mockHelper->weeeAttributes = [
             createWeeeAttribute(10.00),
@@ -210,7 +210,7 @@ describe('Weee isTaxAffected flag behavior', function () {
         expect($address->getBaseSubtotalInclTax())->toBeNull();
     });
 
-    test('subtotal incl tax is preserved when WEEE is disabled', function () {
+    test('subtotal incl tax is preserved when WEEE is disabled', function (): void {
         $this->mockHelper->enabled = false; // WEEE disabled
         $this->mockHelper->weeeAttributes = [
             createWeeeAttribute(10.00), // Would apply if enabled
@@ -234,8 +234,8 @@ describe('Weee isTaxAffected flag behavior', function () {
     });
 });
 
-describe('Weee disabled scenarios', function () {
-    beforeEach(function () {
+describe('Weee disabled scenarios', function (): void {
+    beforeEach(function (): void {
         $this->quote = Mage::getModel('sales/quote');
         $this->quote->setStoreId(1);
         $this->quote->save();
@@ -243,7 +243,7 @@ describe('Weee disabled scenarios', function () {
         $this->mockHelper = new WeeeTest_MockHelper();
     });
 
-    test('no changes when WEEE is disabled', function () {
+    test('no changes when WEEE is disabled', function (): void {
         $this->mockHelper->enabled = false;
         $this->mockHelper->weeeAttributes = [
             createWeeeAttribute(10.00),
@@ -263,7 +263,7 @@ describe('Weee disabled scenarios', function () {
         expect((float) $address->getTotalAmount('subtotal'))->toBe(0.0);
     });
 
-    test('returns early when no items in address', function () {
+    test('returns early when no items in address', function (): void {
         $this->mockHelper->enabled = true;
 
         $address = $this->quote->getShippingAddress();
@@ -279,8 +279,8 @@ describe('Weee disabled scenarios', function () {
     });
 });
 
-describe('Weee with multiple items', function () {
-    beforeEach(function () {
+describe('Weee with multiple items', function (): void {
+    beforeEach(function (): void {
         $this->quote = Mage::getModel('sales/quote');
         $this->quote->setStoreId(1);
         $this->quote->save();
@@ -289,7 +289,7 @@ describe('Weee with multiple items', function () {
         $this->mockHelper->enabled = true;
     });
 
-    test('accumulates WEEE from multiple items', function () {
+    test('accumulates WEEE from multiple items', function (): void {
         $this->mockHelper->includeInSubtotal = true;
         $this->mockHelper->weeeAttributes = [
             createWeeeAttribute(5.00),

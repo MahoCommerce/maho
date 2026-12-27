@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Order Items Condition Integration Tests', function () {
-    beforeEach(function () {
+describe('Order Items Condition Integration Tests', function (): void {
+    beforeEach(function (): void {
         $this->customers = createOrderItemsTestData();
     });
 
-    describe('Product Attribute Conditions', function () {
-        test('matches the customers by a field of one of their order items', function (string $attribute, string $operator, string $value, string $member, Closure $matches) {
+    describe('Product Attribute Conditions', function (): void {
+        test('matches the customers by a field of one of their order items', function (string $attribute, string $operator, string $value, string $member, Closure $matches): void {
             $segment = createOrderItemsTestSegment('Order item ' . $attribute, [
                 'type' => 'customersegmentation/segment_condition_order_items',
                 'attribute' => $attribute,
@@ -52,8 +52,8 @@ describe('Order Items Condition Integration Tests', function () {
         ]);
     });
 
-    describe('Complex Combinations', function () {
-        test('combines product and quantity conditions', function () {
+    describe('Complex Combinations', function (): void {
+        test('combines product and quantity conditions', function (): void {
             $segment = createOrderItemsTestSegment('High Quantity T-Shirts', [
                 'type' => 'customersegmentation/segment_condition_combine',
                 'aggregator' => 'all',
@@ -98,8 +98,8 @@ describe('Order Items Condition Integration Tests', function () {
         });
     });
 
-    describe('Edge Cases and Error Handling', function () {
-        test('handles invalid product attribute gracefully', function () {
+    describe('Edge Cases and Error Handling', function (): void {
+        test('handles invalid product attribute gracefully', function (): void {
             $segment = createOrderItemsTestSegment('Invalid Product Attribute', [
                 'type' => 'customersegmentation/segment_condition_order_items',
                 'attribute' => 'product_nonexistent_attribute',
@@ -118,7 +118,7 @@ describe('Order Items Condition Integration Tests', function () {
             expect(true)->toBe(true);
         });
 
-        test('excludes canceled orders', function () {
+        test('excludes canceled orders', function (): void {
             // Create a customer with both completed and canceled orders
             $customer = createOrderItemsTestCustomer('canceled_orders_customer');
 

@@ -16,8 +16,8 @@ uses(Tests\MahoBackendTestCase::class);
  *
  * product_options is the highest-traffic serialized column — every order item has one.
  */
-describe('Order item reads legacy serialized product_options', function () {
-    it('reads simple product options', function () {
+describe('Order item reads legacy serialized product_options', function (): void {
+    it('reads simple product options', function (): void {
         $original = [
             'info_buyRequest' => [
                 'uenc' => 'aHR0cDovL2xvY2FsaG9zdC8=',
@@ -40,7 +40,7 @@ describe('Order item reads legacy serialized product_options', function () {
             ->and($options['simple_name'])->toBe('Test Product - Red');
     });
 
-    it('reads configurable product options with super_attribute integer keys', function () {
+    it('reads configurable product options with super_attribute integer keys', function (): void {
         $original = [
             'info_buyRequest' => [
                 'qty' => 2,
@@ -63,7 +63,7 @@ describe('Order item reads legacy serialized product_options', function () {
             ->and($superAttr[92])->toBe('17');
     });
 
-    it('reads product options with additional_options for custom fields', function () {
+    it('reads product options with additional_options for custom fields', function (): void {
         $original = [
             'info_buyRequest' => ['qty' => 1],
             'additional_options' => [
@@ -80,8 +80,8 @@ describe('Order item reads legacy serialized product_options', function () {
     });
 });
 
-describe('Order item full migration round-trip', function () {
-    it('legacy serialized → getProductOptions → setProductOptions → JSON → getProductOptions', function () {
+describe('Order item full migration round-trip', function (): void {
+    it('legacy serialized → getProductOptions → setProductOptions → JSON → getProductOptions', function (): void {
         $original = [
             'info_buyRequest' => [
                 'product' => '42',
@@ -111,7 +111,7 @@ describe('Order item full migration round-trip', function () {
         expect($item2->getProductOptions())->toBe($original);
     });
 
-    it('preserves configurable super_attribute integer keys through full round-trip', function () {
+    it('preserves configurable super_attribute integer keys through full round-trip', function (): void {
         $original = [
             'info_buyRequest' => [
                 'super_attribute' => [143 => '25', 92 => '17'],
@@ -129,7 +129,7 @@ describe('Order item full migration round-trip', function () {
             ->toBe([143 => '25', 92 => '17']);
     });
 
-    it('getProductOptionByCode works identically with legacy and JSON data', function () {
+    it('getProductOptionByCode works identically with legacy and JSON data', function (): void {
         $original = [
             'info_buyRequest' => ['qty' => 3],
             'simple_name' => 'Test Product',
@@ -152,8 +152,8 @@ describe('Order item full migration round-trip', function () {
     });
 });
 
-describe('Order item weee_tax_applied migration', function () {
-    it('reads legacy serialized weee_tax_applied', function () {
+describe('Order item weee_tax_applied migration', function (): void {
+    it('reads legacy serialized weee_tax_applied', function (): void {
         $original = [[
             'title' => 'ECO TAX',
             'base_amount' => '5.00',
@@ -170,7 +170,7 @@ describe('Order item weee_tax_applied migration', function () {
             ->and($amounts[0]['base_amount'])->toBe('5.00');
     });
 
-    it('round-trips weee_tax_applied through JSON conversion', function () {
+    it('round-trips weee_tax_applied through JSON conversion', function (): void {
         $original = [
             ['title' => 'ECO TAX', 'amount' => '5.00'],
             ['title' => 'RECYCLING', 'amount' => '2.50'],

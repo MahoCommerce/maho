@@ -63,26 +63,26 @@ function missingRateLogOutput(callable $work): string
     return $output;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     missingRateClear();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     missingRateClear();
 });
 
-it('answers with the rate when there is one', function () {
+it('answers with the rate when there is one', function (): void {
     Mage::getModel('directory/currency')->saveRates(['XTL' => ['XTM' => 1.25]]);
 
     expect(missingRateHelper()->getRateOrWarn('XTL', 'XTM', 'test price'))->toBe(1.25);
 });
 
-it('answers null when there is none', function () {
+it('answers null when there is none', function (): void {
     expect(missingRateHelper()->getRateOrWarn('XTL', 'XTM', 'test price'))->toBeNull();
 });
 
-it('records the pair it could not convert and what it was converting', function () {
-    $output = missingRateLogOutput(function () {
+it('records the pair it could not convert and what it was converting', function (): void {
+    $output = missingRateLogOutput(function (): void {
         missingRateHelper()->getRateOrWarn('XTL', 'XTM', 'test price');
     });
 
@@ -92,8 +92,8 @@ it('records the pair it could not convert and what it was converting', function 
 });
 
 // Recording is the whole point of this call, not a side effect of asking.
-it('records a missing rate for a caller that has already looked', function () {
-    $output = missingRateLogOutput(function () {
+it('records a missing rate for a caller that has already looked', function (): void {
+    $output = missingRateLogOutput(function (): void {
         missingRateHelper()->warnMissingRate('XTL', 'XTM', 'test price');
         missingRateHelper()->warnMissingRate('XTL', 'XTM', 'test price');
     });
@@ -102,10 +102,10 @@ it('records a missing rate for a caller that has already looked', function () {
     expect($output)->toContain('test price');
 });
 
-it('says nothing when it could convert', function () {
+it('says nothing when it could convert', function (): void {
     Mage::getModel('directory/currency')->saveRates(['XTL' => ['XTM' => 1.25]]);
 
-    $output = missingRateLogOutput(function () {
+    $output = missingRateLogOutput(function (): void {
         missingRateHelper()->getRateOrWarn('XTL', 'XTM', 'test price');
     });
 

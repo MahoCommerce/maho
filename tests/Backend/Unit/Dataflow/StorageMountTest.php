@@ -13,7 +13,7 @@ use Maho\Storage\MountRegistry;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Dataflow files on the exports and imports mounts', function () {
+describe('Dataflow files on the exports and imports mounts', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_dataflow_' . uniqid();
         foreach (['exports', 'imports'] as $name) {

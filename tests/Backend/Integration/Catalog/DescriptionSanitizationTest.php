@@ -15,8 +15,8 @@ uses(Tests\MahoBackendTestCase::class);
  * description) are rendered through the template processor, so they may hold template
  * directives. They are sanitized on save without those directives being mangled.
  */
-describe('product description sanitization', function () {
-    beforeEach(function () {
+describe('product description sanitization', function (): void {
+    beforeEach(function (): void {
         $this->product = Mage::getModel('catalog/product');
         $this->product->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)
             ->setSku('desc-sanitization-' . uniqid())
@@ -29,13 +29,13 @@ describe('product description sanitization', function () {
             ->setWebsiteIds([1]);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         if ($this->product->getId()) {
             $this->product->delete();
         }
     });
 
-    it('preserves template directives through save', function () {
+    it('preserves template directives through save', function (): void {
         $this->product->setDescription('<p><img src="{{media url="wysiwyg/a.webp"}}" alt=""></p>')
             ->setShortDescription('<p>{{store url="checkout/cart"}}</p>')
             ->save();
@@ -49,7 +49,7 @@ describe('product description sanitization', function () {
             ->and($loaded->getShortDescription())->toContain('{{store url="checkout/cart"}}');
     });
 
-    it('strips malicious markup in a mass update of attributes', function () {
+    it('strips malicious markup in a mass update of attributes', function (): void {
         $this->product->setDescription('<p>before</p>')->save();
 
         Mage::getSingleton('catalog/product_action')->updateAttributes(
@@ -67,7 +67,7 @@ describe('product description sanitization', function () {
             ->and((int) $loaded->getStatus())->toBe(Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
     });
 
-    it('gives the product of a fast update the values that the mass update wrote', function () {
+    it('gives the product of a fast update the values that the mass update wrote', function (): void {
         $this->product->setDescription('<p>before</p>')->save();
 
         Mage::getService('catalog/product')->updateWithoutSave(
@@ -79,7 +79,7 @@ describe('product description sanitization', function () {
             ->and($this->product->getDescription())->not->toContain('onerror');
     });
 
-    it('strips malicious markup on save', function () {
+    it('strips malicious markup on save', function (): void {
         $this->product->setDescription('<p onclick="alert(1)">hi</p><script>alert(document.cookie)</script>')
             ->setShortDescription('{{a<script>alert(2)</script>}}')
             ->save();
@@ -93,7 +93,7 @@ describe('product description sanitization', function () {
             ->and($loaded->getShortDescription())->not->toContain('<script');
     });
 
-    it('does not force description links into a new tab', function () {
+    it('does not force description links into a new tab', function (): void {
         $this->product->setDescription('<a href="/checkout/cart">Cart</a>')->save();
 
         $loaded = Mage::getModel('catalog/product')
@@ -103,7 +103,7 @@ describe('product description sanitization', function () {
         expect($loaded->getDescription())->not->toContain('target="_blank"');
     });
 
-    it('leaves non-WYSIWYG attributes untouched', function () {
+    it('leaves non-WYSIWYG attributes untouched', function (): void {
         // Only attributes the frontend renders through the template processor are filtered;
         // purifying a plain-text attribute would entity-encode it and then double-escape on output.
         $this->product->setName('Tools & Hardware <3')->save();
@@ -116,14 +116,14 @@ describe('product description sanitization', function () {
     });
 });
 
-describe('catalog description sanitization when directive parsing is disabled', function () {
-    afterEach(function () {
+describe('catalog description sanitization when directive parsing is disabled', function (): void {
+    afterEach(function (): void {
         foreach (Mage::app()->getStores() as $store) {
             $store->setConfig(Mage_Catalog_Helper_Data::CONFIG_PARSE_URL_DIRECTIVES, 1);
         }
     });
 
-    it('stores the directive intact rather than mangling it', function () {
+    it('stores the directive intact rather than mangling it', function (): void {
         // Regression: saving used to run the plain filter whenever any store view had directive
         // parsing off, which rewrote a WYSIWYG-inserted {{media url="..."}} into a broken
         // %7B%7B… URL — permanently, for every store, over a per-store performance setting.
@@ -155,7 +155,7 @@ describe('catalog description sanitization when directive parsing is disabled', 
         $product->delete();
     });
 
-    it('does not let an unresolvable directive reach the page', function () {
+    it('does not let an unresolvable directive reach the page', function (): void {
         // The storefront, not the save, is where a directive that will not resolve is neutralized.
         foreach (Mage::app()->getStores() as $store) {
             $store->setConfig(Mage_Catalog_Helper_Data::CONFIG_PARSE_URL_DIRECTIVES, 0);
@@ -172,8 +172,8 @@ describe('catalog description sanitization when directive parsing is disabled', 
     });
 });
 
-describe('category description sanitization', function () {
-    it('preserves directives and strips malicious markup on save', function () {
+describe('category description sanitization', function (): void {
+    it('preserves directives and strips malicious markup on save', function (): void {
         $category = Mage::getModel('catalog/category');
         $category->setName('Description Sanitization ' . uniqid())
             ->setPath('1/2')
@@ -190,7 +190,7 @@ describe('category description sanitization', function () {
         $category->delete();
     });
 
-    it('keeps and renders a widget directive in the description', function () {
+    it('keeps and renders a widget directive in the description', function (): void {
         $directive = '{{widget type="cms/widget_youtube" video="dQw4w9WgXcQ" title="Demo"}}';
         $category = Mage::getModel('catalog/category');
         $category->setName('Widget Description ' . uniqid())

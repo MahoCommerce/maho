@@ -13,14 +13,14 @@ use Maho\Db\Adapter\Pdo\Mysql;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if (!($adapter instanceof Mysql)) {
         $this->markTestSkipped('MySQL-only test: zero dates only exist on MySQL/MariaDB.');
     }
 });
 
-it('detects legacy zero-date values and defaults, and rescans clean after the NULL fix', function () {
+it('detects legacy zero-date values and defaults, and rescans clean after the NULL fix', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $table = 'zero_date_scanner_probe';
     $modeBefore = (string) $adapter->fetchOne('SELECT @@SESSION.sql_mode');
@@ -83,7 +83,7 @@ it('detects legacy zero-date values and defaults, and rescans clean after the NU
     }
 });
 
-it('ignores views that select a zero-date column', function () {
+it('ignores views that select a zero-date column', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $table = 'zero_date_scanner_view_base';
     $view = 'zero_date_scanner_view';

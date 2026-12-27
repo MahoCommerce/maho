@@ -15,8 +15,8 @@ uses(Tests\MahoBackendTestCase::class);
  * The report export actions unpacked getCsv() and getExcel() into _prepareDownloadResponse().
  * Both methods return a string, so each of these exports ended in an error.
  */
-describe('report export actions', function () {
-    it('sends the export as a download', function (string $controllerClass, string $action, string $fileName, string $contentType) {
+describe('report export actions', function (): void {
+    it('sends the export as a download', function (string $controllerClass, string $action, string $fileName, string $contentType): void {
         $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/index.php/admin/report/' . $action));
         $request->setRouteName('adminhtml')->setActionName($action)->setDispatched(true);
         Mage::app()->setRequest($request);

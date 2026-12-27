@@ -49,7 +49,7 @@ function wlfkMessageCount(): int
         + Mage::getSingleton('catalog/session')->getMessages()->count();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -64,7 +64,7 @@ beforeEach(function () {
     }
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     $this->otherCustomer?->delete();
     $this->customer->delete();
@@ -72,7 +72,7 @@ afterEach(function () {
     Mage::getSingleton('customer/session')->logout();
 });
 
-it('refuses to move a cart item to the wishlist without a form key', function () {
+it('refuses to move a cart item to the wishlist without a form key', function (): void {
     $request = wlfkRequest('index', 'fromcart', ['item' => 999999]);
     $controller = new Mage_Wishlist_IndexController($request, new Mage_Core_Controller_Response_Http());
 
@@ -82,7 +82,7 @@ it('refuses to move a cart item to the wishlist without a form key', function ()
     expect(wlfkMessageCount())->toBe(0);
 });
 
-it('refuses to update wishlist item options without a form key', function () {
+it('refuses to update wishlist item options without a form key', function (): void {
     $request = wlfkRequest('index', 'updateItemOptions', ['product' => 999999, 'id' => 999999]);
     $controller = new Mage_Wishlist_IndexController($request, new Mage_Core_Controller_Response_Http());
 
@@ -92,7 +92,7 @@ it('refuses to update wishlist item options without a form key', function () {
     expect(wlfkMessageCount())->toBe(0);
 });
 
-it('refuses to add a shared wishlist item to the cart without a form key', function () {
+it('refuses to add a shared wishlist item to the cart without a form key', function (): void {
     $request = wlfkRequest('shared', 'cart', ['item' => 999999, 'code' => 'nope']);
     $controller = new Mage_Wishlist_SharedController($request, new Mage_Core_Controller_Response_Http());
 
@@ -104,7 +104,7 @@ it('refuses to add a shared wishlist item to the cart without a form key', funct
         ->toBe('Invalid form key. Please refresh the page.');
 });
 
-it('refuses to add an item that belongs to another wishlist than the shared one', function () {
+it('refuses to add an item that belongs to another wishlist than the shared one', function (): void {
     $product = Mage::getModel('catalog/product')->getCollection()
         ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->setPageSize(1)
@@ -131,7 +131,7 @@ it('refuses to add an item that belongs to another wishlist than the shared one'
     expect((int) Mage::getSingleton('checkout/session')->getQuote()->getItemsCount())->toBe(0);
 });
 
-it('refuses to add every shared wishlist item to the cart without a form key', function () {
+it('refuses to add every shared wishlist item to the cart without a form key', function (): void {
     $request = wlfkRequest('shared', 'allcart', ['code' => 'nope']);
     $controller = new Mage_Wishlist_SharedController($request, new Mage_Core_Controller_Response_Http());
 

@@ -35,7 +35,7 @@ function sitemapMountTestServe(string $uri, array $beforeForwardInfo = []): void
     );
 }
 
-describe('Mage_Sitemap_Model_Sitemap on the sitemaps mount', function () {
+describe('Mage_Sitemap_Model_Sitemap on the sitemaps mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_sitemap_' . uniqid();
         mkdir($this->root . '/sitemaps', 0777, true);

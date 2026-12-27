@@ -60,15 +60,15 @@ function creditmemoShippingDiscountRefund(Mage_Sales_Model_Order $order, ?float 
     return $creditmemo;
 }
 
-describe('Credit memo shipping discount', function () {
-    test('collects the discount after the shipping refund', function () {
+describe('Credit memo shipping discount', function (): void {
+    test('collects the discount after the shipping refund', function (): void {
         $codes = array_keys(Mage::getSingleton('sales/order_creditmemo_config')->getTotalModels());
 
         expect(array_search('discount', $codes, true))->toBeGreaterThan(array_search('shipping', $codes, true))
             ->and(array_search('discount', $codes, true))->toBeLessThan(array_search('tax', $codes, true));
     });
 
-    test('deducts the shipping discount when no shipping amount is given', function () {
+    test('deducts the shipping discount when no shipping amount is given', function (): void {
         $order = creditmemoShippingDiscountOrder();
         $creditmemo = Mage::getService('sales/order_document')
             ->buildCreditmemo($order, ['qtys' => creditmemoShippingDiscountQty($order, 1)]);
@@ -79,7 +79,7 @@ describe('Credit memo shipping discount', function () {
             ->and((float) $creditmemo->getBaseGrandTotal())->toBe(54.0);
     });
 
-    test('gives the same totals as an explicit shipping amount', function () {
+    test('gives the same totals as an explicit shipping amount', function (): void {
         $order = creditmemoShippingDiscountOrder();
         $creditmemo = Mage::getService('sales/order_document')
             ->buildCreditmemo($order, ['qtys' => creditmemoShippingDiscountQty($order, 1), 'shipping_amount' => 10]);
@@ -88,7 +88,7 @@ describe('Credit memo shipping discount', function () {
             ->and((float) $creditmemo->getBaseGrandTotal())->toBe(54.0);
     });
 
-    test('deducts the share of the shipping discount for a partial shipping refund', function () {
+    test('deducts the share of the shipping discount for a partial shipping refund', function (): void {
         $order = creditmemoShippingDiscountOrder();
         $creditmemo = Mage::getService('sales/order_document')
             ->buildCreditmemo($order, ['qtys' => creditmemoShippingDiscountQty($order, 1), 'shipping_amount' => 5]);
@@ -97,7 +97,7 @@ describe('Credit memo shipping discount', function () {
             ->and((float) $creditmemo->getBaseGrandTotal())->toBe(49.5);
     });
 
-    test('rounds the shipping discount of a partial shipping refund', function () {
+    test('rounds the shipping discount of a partial shipping refund', function (): void {
         $order = creditmemoShippingDiscountOrder();
         $order->getAllItems()[0]->setDiscountInvoiced(10.01)->setBaseDiscountInvoiced(10.01);
         $creditmemo = Mage::getService('sales/order_document')
@@ -108,7 +108,7 @@ describe('Credit memo shipping discount', function () {
             ->and(round((float) $creditmemo->getBaseGrandTotal(), 4))->toBe(47.99);
     });
 
-    test('refunds the whole order for what the customer paid', function () {
+    test('refunds the whole order for what the customer paid', function (): void {
         $creditmemo = Mage::getService('sales/order_document')
             ->buildCreditmemo(creditmemoShippingDiscountOrder());
 
@@ -116,7 +116,7 @@ describe('Credit memo shipping discount', function () {
             ->and((float) $creditmemo->getBaseGrandTotal())->toBe(99.0);
     });
 
-    test('splits the shipping discount over credit memos so that they add up to it', function () {
+    test('splits the shipping discount over credit memos so that they add up to it', function (): void {
         $order = creditmemoShippingDiscountOrder();
         $order->setShippingDiscountAmount(0.1)->setBaseShippingDiscountAmount(0.1);
         $order->setDiscountAmount(-10.1)->setBaseDiscountAmount(-10.1);
@@ -137,7 +137,7 @@ describe('Credit memo shipping discount', function () {
             ->and(round($refunded, 4))->toBe(9.9);
     });
 
-    test('rounds the item discount the same whether the shipping is refunded or not', function () {
+    test('rounds the item discount the same whether the shipping is refunded or not', function (): void {
         // A discount of 0.008 over two items (0.004 each) and a shipping discount of 0.008 on 10.
         $order = creditmemoShippingDiscountOrder();
         $order->setShippingDiscountAmount(0.008)->setBaseShippingDiscountAmount(0.008);

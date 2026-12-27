@@ -149,7 +149,7 @@ function oneImageRemoveTestData(Mage_Catalog_Model_Resource_Setup $setup): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->setup = Mage::getResourceModel('catalog/setup', 'catalog_setup');
     oneImageRemoveTestData($this->setup);
 
@@ -195,32 +195,32 @@ beforeEach(function () {
     }
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getModel('catalog/product')->load($this->productId)->delete();
     oneImageRemoveTestData($this->setup);
     $this->setup->updateAttribute(Mage_Catalog_Model_Product::ENTITY, 'image', 'used_in_product_listing', 1);
     $this->setup->updateAttribute(Mage_Catalog_Model_Product::ENTITY, 'image', 'frontend_label', 'Main Image');
 });
 
-it('starts from the state of a store before the upgrade', function () {
+it('starts from the state of a store before the upgrade', function (): void {
     expect(oneImageAttributeCodes())->toBe(['image', 'small_image', 'small_image_label', 'thumbnail', 'thumbnail_label'])
         ->and(oneImageMainAttribute())->toEqual(['frontend_label' => 'Base Image', 'used_in_product_listing' => 0])
         ->and(oneImageConfigPaths())->toHaveCount(count(ONE_IMAGE_OLD_PATHS) + count(ONE_IMAGE_KEPT_PATHS));
 });
 
-it('removes the small_image and thumbnail attributes and their labels', function () {
+it('removes the small_image and thumbnail attributes and their labels', function (): void {
     oneImageRunUpgrade();
 
     expect(oneImageAttributeCodes())->toBe(['image']);
 });
 
-it('shows the image in listings with the Main Image label', function () {
+it('shows the image in listings with the Main Image label', function (): void {
     oneImageRunUpgrade();
 
     expect(oneImageMainAttribute())->toEqual(['frontend_label' => 'Main Image', 'used_in_product_listing' => 1]);
 });
 
-it('deletes the settings of the old roles and keeps the settings of image', function () {
+it('deletes the settings of the old roles and keeps the settings of image', function (): void {
     oneImageRunUpgrade();
 
     $kept = ONE_IMAGE_KEPT_PATHS;
@@ -228,7 +228,7 @@ it('deletes the settings of the old roles and keeps the settings of image', func
     expect(oneImageConfigPaths())->toBe($kept);
 });
 
-it('runs a second time without errors', function () {
+it('runs a second time without errors', function (): void {
     oneImageRunUpgrade();
     oneImageRunUpgrade();
 
@@ -236,7 +236,7 @@ it('runs a second time without errors', function () {
         ->and(oneImageMainAttribute())->toEqual(['frontend_label' => 'Main Image', 'used_in_product_listing' => 1]);
 });
 
-it('copies small_image into an empty image', function () {
+it('copies small_image into an empty image', function (): void {
     oneImageSetValue($this->productId, 'image', 0, 'no_selection');
     oneImageSetValue($this->productId, 'small_image', 0, '/s/m/small.jpg');
     oneImageSetValue($this->productId, 'thumbnail', 0, '/t/h/thumb.jpg');
@@ -246,7 +246,7 @@ it('copies small_image into an empty image', function () {
     expect(oneImageValues($this->productId, 'image'))->toBe([0 => '/s/m/small.jpg']);
 });
 
-it('copies thumbnail into an empty image when small_image is empty too', function () {
+it('copies thumbnail into an empty image when small_image is empty too', function (): void {
     oneImageSetValue($this->productId, 'small_image', 0, 'no_selection');
     oneImageSetValue($this->productId, 'thumbnail', 0, '/t/h/thumb.jpg');
 
@@ -255,7 +255,7 @@ it('copies thumbnail into an empty image when small_image is empty too', functio
     expect(oneImageValues($this->productId, 'image'))->toBe([0 => '/t/h/thumb.jpg']);
 });
 
-it('copies small_image into a store view whose image is empty', function () {
+it('copies small_image into a store view whose image is empty', function (): void {
     oneImageSetValue($this->productId, 'image', 0, '/m/a/main.jpg');
     oneImageSetValue($this->productId, 'image', 1, 'no_selection');
     oneImageSetValue($this->productId, 'small_image', 1, '/s/m/store.jpg');
@@ -265,7 +265,7 @@ it('copies small_image into a store view whose image is empty', function () {
     expect(oneImageValues($this->productId, 'image'))->toBe([0 => '/m/a/main.jpg', 1 => '/s/m/store.jpg']);
 });
 
-it('keeps an image that is not empty', function () {
+it('keeps an image that is not empty', function (): void {
     oneImageSetValue($this->productId, 'image', 0, '/m/a/main.jpg');
     oneImageSetValue($this->productId, 'small_image', 0, '/s/m/small.jpg');
     oneImageSetValue($this->productId, 'small_image', 1, '/s/m/small-store.jpg');
@@ -275,7 +275,7 @@ it('keeps an image that is not empty', function () {
     expect(oneImageValues($this->productId, 'image'))->toBe([0 => '/m/a/main.jpg']);
 });
 
-it('copies the label of small_image into an empty image label', function () {
+it('copies the label of small_image into an empty image label', function (): void {
     oneImageSetValue($this->productId, 'small_image', 0, '/s/m/small.jpg');
     oneImageSetValue($this->productId, 'small_image_label', 0, 'Front');
     oneImageSetValue($this->productId, 'thumbnail_label', 1, 'Side');
@@ -285,7 +285,7 @@ it('copies the label of small_image into an empty image label', function () {
     expect(oneImageValues($this->productId, 'image_label'))->toBe([0 => 'Front']);
 });
 
-it('copies the placeholder of small_image to a scope without an image placeholder', function () {
+it('copies the placeholder of small_image to a scope without an image placeholder', function (): void {
     $this->setup->setConfigData('catalog/placeholder/small_image_placeholder', 'default/small.png', 'websites', 1);
 
     oneImageRunUpgrade();
@@ -298,7 +298,7 @@ it('copies the placeholder of small_image to a scope without an image placeholde
         ->where('scope_id = ?', 1)))->toBe('default/small.png');
 });
 
-it('copies the watermark opacity of small_image to a scope without an image watermark', function () {
+it('copies the watermark opacity of small_image to a scope without an image watermark', function (): void {
     $this->setup->setConfigData('design/watermark/small_image_image', 'w.png', 'websites', 1);
     $this->setup->setConfigData('design/watermark/small_image_imageOpacity', '40', 'websites', 1);
 

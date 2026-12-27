@@ -31,14 +31,14 @@ function loggedOutAdminController(string $action, array $post): Mage_Adminhtml_I
     return new Mage_Adminhtml_IndexController($request, new Mage_Core_Controller_Response_Http());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
     Mage::register(Mage_Core_Model_Session_Abstract::REGISTRY_KEY, $session);
 });
 
-it('refuses a POST to an action that runs before login when the form key is missing', function () {
+it('refuses a POST to an action that runs before login when the form key is missing', function (): void {
     $controller = loggedOutAdminController('forgotpassword', ['email' => 'nobody@example.com']);
 
     $controller->preDispatch();
@@ -47,7 +47,7 @@ it('refuses a POST to an action that runs before login when the form key is miss
         ->and($controller->getFlag('', Mage_Core_Controller_Varien_Action::FLAG_NO_DISPATCH))->toBeTrue();
 });
 
-it('runs a POST to an action that runs before login when the form key is valid', function () {
+it('runs a POST to an action that runs before login when the form key is valid', function (): void {
     $controller = loggedOutAdminController('forgotpassword', [
         'email' => 'nobody@example.com',
         'form_key' => Mage::getSingleton('core/session')->getFormKey(),
@@ -58,7 +58,7 @@ it('runs a POST to an action that runs before login when the form key is valid',
     expect($controller->getFlag('', Mage_Core_Controller_Varien_Action::FLAG_NO_DISPATCH))->toBeFalsy();
 });
 
-it('leaves a failed login that the observer forwarded to the login page alone', function () {
+it('leaves a failed login that the observer forwarded to the login page alone', function (): void {
     // The observer renews the form key after a login attempt, so the posted key is old here
     $controller = loggedOutAdminController('login', ['login' => [], 'form_key' => 'renewed-since']);
     $controller->getRequest()->setInternallyForwarded();
@@ -68,7 +68,7 @@ it('leaves a failed login that the observer forwarded to the login page alone', 
     expect($controller->getFlag('', Mage_Core_Controller_Varien_Action::FLAG_NO_DISPATCH))->toBeFalsy();
 });
 
-it('answers an AJAX request with an old form key in JSON, so the login page can show the message', function (string $action) {
+it('answers an AJAX request with an old form key in JSON, so the login page can show the message', function (string $action): void {
     $controller = loggedOutAdminController($action, ['login' => ['username' => 'admin'], 'form_key' => 'old']);
     $controller->getRequest()->setParam('isAjax', 'true');
 
@@ -85,7 +85,7 @@ it('answers an AJAX request with an old form key in JSON, so the login page can 
         ->toBe(['error' => true, 'message' => 'Invalid Form Key. Please refresh the page.']);
 })->with(['prelogin', 'passkeyloginstart']);
 
-it('sends no reset email for a GET to forgotpassword', function () {
+it('sends no reset email for a GET to forgotpassword', function (): void {
     $suffix = substr(md5(uniqid()), 0, 8);
     $user = Mage::getModel('admin/user')
         ->setUsername('fpget_' . $suffix)

@@ -12,7 +12,7 @@ use Tests\MahoBackendTestCase;
 
 uses(MahoBackendTestCase::class);
 
-it('keeps the key of a code with a digit after an underscore', function () {
+it('keeps the key of a code with a digit after an underscore', function (): void {
     $object = new DataObject();
     $object->setDataUsingMethod('floor_2nd', 'upper');
 
@@ -20,7 +20,7 @@ it('keeps the key of a code with a digit after an underscore', function () {
         ->and($object->getDataUsingMethod('floor_2nd'))->toBe('upper');
 });
 
-it('still calls a real setter and getter', function () {
+it('still calls a real setter and getter', function (): void {
     $object = new class extends DataObject {
         public function setFloor(string $value): static
         {
@@ -38,7 +38,7 @@ it('still calls a real setter and getter', function () {
         ->and($object->getDataUsingMethod('floor'))->toBe('floor SECOND');
 });
 
-it('stores a Text attribute value under its own code', function () {
+it('stores a Text attribute value under its own code', function (): void {
     $attribute = Mage::getModel('customer/attribute')
         ->setAttributeCode('floor_2nd')
         ->setFrontendInput('text');
@@ -49,7 +49,7 @@ it('stores a Text attribute value under its own code', function () {
         ->and($address->hasData('floor2nd'))->toBeFalse();
 });
 
-it('stores a camelCase key under its underscore key, as the magic setter does', function () {
+it('stores a camelCase key under its underscore key, as the magic setter does', function (): void {
     $object = new DataObject();
     $object->setDataUsingMethod('myValue', 'x');
 

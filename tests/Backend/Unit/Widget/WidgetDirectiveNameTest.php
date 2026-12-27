@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('does not replace a block of the page layout with the name of a widget directive', function () {
+it('does not replace a block of the page layout with the name of a widget directive', function (): void {
     $layout = Mage::app()->getLayout();
     $original = $layout->createBlock('core/text', 'widget.directive.name.test');
 

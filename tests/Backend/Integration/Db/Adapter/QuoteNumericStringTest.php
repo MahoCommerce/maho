@@ -17,7 +17,7 @@ uses(Tests\MahoBackendTestCase::class);
  * matches only itself. SQLite compares an INTEGER column with a quoted number by the column affinity.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->tableName = 'test_quote_numeric_' . uniqid();
 
@@ -36,7 +36,7 @@ beforeEach(function () {
     ]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->adapter->isTableExists($this->tableName)) {
         $this->adapter->dropTable($this->tableName);
     }
@@ -47,14 +47,14 @@ function quoteNumericStringIds(object $adapter, Maho\Db\Select $select): array
     return array_map(intval(...), $adapter->fetchCol($select->order('id')));
 }
 
-it('quotes a string with a leading zero as text', function () {
+it('quotes a string with a leading zero as text', function (): void {
     expect($this->adapter->quote('02'))->toBe("'02'")
         ->and($this->adapter->quote('007'))->toBe("'007'")
         ->and($this->adapter->quote('1E5'))->toBe("'1E5'")
         ->and($this->adapter->quote(['02', '007']))->toBe("'02', '007'");
 });
 
-it('keeps the quoting of an int, a float, a bool, null and an expression', function () {
+it('keeps the quoting of an int, a float, a bool, null and an expression', function (): void {
     if (!$this->adapter instanceof Maho\Db\Adapter\Pdo\Sqlite) {
         $this->markTestSkipped('The quoted form of a value depends on the adapter. This test covers the SQLite adapter.');
     }
@@ -67,7 +67,7 @@ it('keeps the quoting of an int, a float, a bool, null and an expression', funct
         ->and((float) trim($this->adapter->quote(1.5), "'"))->toBe(1.5);
 });
 
-it('finds a code with a leading zero and not the number', function () {
+it('finds a code with a leading zero and not the number', function (): void {
     $select = $this->adapter->select()->from($this->tableName, ['id'])->where('code = ?', '02');
     expect(quoteNumericStringIds($this->adapter, $select))->toBe([1]);
 
@@ -78,13 +78,13 @@ it('finds a code with a leading zero and not the number', function () {
     expect(quoteNumericStringIds($this->adapter, $select))->toBe([1, 3]);
 });
 
-it('finds a code with an exponent and not the number', function () {
+it('finds a code with an exponent and not the number', function (): void {
     $select = $this->adapter->select()->from($this->tableName, ['id'])->where('code = ?', '1E5');
 
     expect(quoteNumericStringIds($this->adapter, $select))->toBe([5]);
 });
 
-it('finds a code with digits only', function () {
+it('finds a code with digits only', function (): void {
     $select = $this->adapter->select()->from($this->tableName, ['id'])->where('code = ?', '7');
     expect(quoteNumericStringIds($this->adapter, $select))->toBe([4]);
 
@@ -95,7 +95,7 @@ it('finds a code with digits only', function () {
     }
 });
 
-it('matches an integer column with a numeric string', function () {
+it('matches an integer column with a numeric string', function (): void {
     $select = $this->adapter->select()->from($this->tableName, ['code'])->where('id = ?', '3');
     expect($this->adapter->fetchOne($select))->toBe('007');
 
@@ -103,7 +103,7 @@ it('matches an integer column with a numeric string', function () {
     expect(quoteNumericStringIds($this->adapter, $select))->toBe([1, 4]);
 });
 
-it('matches an integer expression with a numeric string', function () {
+it('matches an integer expression with a numeric string', function (): void {
     $condition = $this->adapter->getCheckSql('id > 0', 'id', '0');
     $select = $this->adapter->select()->from($this->tableName, ['code'])->where("{$condition} = ?", '3');
     expect($this->adapter->fetchOne($select))->toBe('007');
@@ -113,7 +113,7 @@ it('matches an integer expression with a numeric string', function () {
     expect($this->adapter->fetchOne($select))->toBe('7');
 });
 
-it('loads a region by a code with a leading zero', function () {
+it('loads a region by a code with a leading zero', function (): void {
     $region = Mage::getModel('directory/region')
         ->setCountryId('AD')
         ->setCode('02')

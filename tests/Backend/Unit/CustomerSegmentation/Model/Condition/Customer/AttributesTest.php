@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Customer Attributes Condition', function () {
-    beforeEach(function () {
+describe('Customer Attributes Condition', function (): void {
+    beforeEach(function (): void {
         $this->condition = Mage::getModel('customersegmentation/segment_condition_customer_attributes');
     });
 
-    test('can get attribute options', function () {
+    test('can get attribute options', function (): void {
         $options = $this->condition->getAttributeOption();
 
         expect($options)->toBeArray();
@@ -26,7 +26,7 @@ describe('Customer Attributes Condition', function () {
         expect($options)->toHaveKey('lastname');
     });
 
-    test('can handle different operators', function () {
+    test('can handle different operators', function (): void {
         $this->condition->setAttribute('entity_id');
         $this->condition->setValue('100');
 
@@ -41,7 +41,7 @@ describe('Customer Attributes Condition', function () {
         expect($this->condition->validate(new \Maho\DataObject(['entity_id' => '101'])))->toBe(true);
     });
 
-    test('offers the options of the gender attribute', function () {
+    test('offers the options of the gender attribute', function (): void {
         $this->condition->setAttribute('gender');
 
         $labels = array_column($this->condition->getValueSelectOptions(), 'label');

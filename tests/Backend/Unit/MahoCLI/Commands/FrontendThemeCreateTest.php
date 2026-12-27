@@ -56,7 +56,7 @@ function themeCreateSkin(string $file): string
 beforeEach(fn() => themeCreateCleanup());
 afterEach(fn() => themeCreateCleanup());
 
-it('scaffolds a plain css/theme.css when the theme takes no build step', function () {
+it('scaffolds a plain css/theme.css when the theme takes no build step', function (): void {
     $result = themeCreateTester()->run([
         '--package' => THEME_TEST_PACKAGE,
         '--theme' => 'default',
@@ -71,7 +71,7 @@ it('scaffolds a plain css/theme.css when the theme takes no build step', functio
         ->and(file_get_contents(themeCreateSkin('css/theme.css')))->not->toContain('generated');
 });
 
-it('scaffolds a single src/tailwind.css that imports the whole engine', function () {
+it('scaffolds a single src/tailwind.css that imports the whole engine', function (): void {
     $result = themeCreateTester()->run([
         '--package' => THEME_TEST_PACKAGE,
         '--theme' => 'default',
@@ -95,7 +95,7 @@ it('scaffolds a single src/tailwind.css that imports the whole engine', function
     expect(is_file(themeCreateSkin('css/theme.css')))->toBeFalse();
 });
 
-it('imports the identity of a parent theme that carries one, since a plain theme.css shadows it', function () {
+it('imports the identity of a parent theme that carries one, since a plain theme.css shadows it', function (): void {
     themeCreateTester()->run([
         '--package' => THEME_TEST_PACKAGE,
         '--theme' => 'default',
@@ -107,7 +107,7 @@ it('imports the identity of a parent theme that carries one, since a plain theme
         ->toContain("@import url('../../../base/fashion/css/theme.css');");
 });
 
-it('imports nothing for a base/default parent, whose theme.css declares nothing', function () {
+it('imports nothing for a base/default parent, whose theme.css declares nothing', function (): void {
     themeCreateTester()->run([
         '--package' => THEME_TEST_PACKAGE,
         '--theme' => 'default',
@@ -118,7 +118,7 @@ it('imports nothing for a base/default parent, whose theme.css declares nothing'
     expect(file_get_contents(themeCreateSkin('css/theme.css')))->not->toContain('@import');
 });
 
-it('compiles the scaffolded entry into a bundle that replaces the shipped one', function () {
+it('compiles the scaffolded entry into a bundle that replaces the shipped one', function (): void {
     $binary = MAHO_ROOT_DIR . '/' . Mage_Core_Model_Design_Content_Bundle::TAILWIND_BINARY;
     if (!is_file($binary)) {
         test()->markTestSkipped('the Tailwind toolchain is not installed');

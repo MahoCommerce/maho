@@ -23,7 +23,7 @@ const EMAIL_VARIABLES_EMAIL = '{{config path="trans_email/ident_general/email"}}
 const EMAIL_VARIABLES_UNLISTED = '{{customVar code=not_in_the_list}}';
 const EMAIL_VARIABLES_BLOCK = '{{block type="core/template"}}';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(EMAIL_VARIABLES_ADMIN_USER, EMAIL_VARIABLES_ADMIN_PASSWORD);
 
     $this->template = Mage::getModel('core/email_template')
@@ -34,7 +34,7 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(EMAIL_VARIABLES_ADMIN_USER);
     $this->template->delete();
 });
@@ -86,7 +86,7 @@ function confirmEmailVariable(object $page, ?string $directive = null): void
     waitForScript($page, '!document.getElementById("variables-chooser")');
 }
 
-it('changes a variable with a double-click, and keeps it when no variable is selected', function () {
+it('changes a variable with a double-click, and keeps it when no variable is selected', function (): void {
     $page = visitEmailVariablesPage('/admin/system_email_template/edit/id/' . $this->template->getId());
 
     doubleClickEmailVariable($page, EMAIL_VARIABLES_UNLISTED);
@@ -102,7 +102,7 @@ it('changes a variable with a double-click, and keeps it when no variable is sel
     doubleClickEmailVariable($page, EMAIL_VARIABLES_BLOCK);
 });
 
-it('inserts a variable of a loaded default template from the editor toolbar', function () {
+it('inserts a variable of a loaded default template from the editor toolbar', function (): void {
     $page = visitEmailVariablesPage('/admin/system_email_template/new');
 
     $page->script('document.getElementById("template_select").value = "customer_create_account_email_template"');
@@ -120,7 +120,7 @@ it('inserts a variable of a loaded default template from the editor toolbar', fu
         ->toBe('{{htmlescape var=$customer.name}}');
 });
 
-it('shows no alert when the editor has no variables', function () {
+it('shows no alert when the editor has no variables', function (): void {
     $page = visitEmailVariablesPage('/admin/system_email_template/edit/id/' . $this->template->getId());
 
     // The email template editor has no variable URL, so empty fields leave it with no variables

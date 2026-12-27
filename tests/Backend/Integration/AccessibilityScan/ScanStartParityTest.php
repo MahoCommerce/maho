@@ -57,13 +57,13 @@ function scanStartStoreUrl(): string
     return Mage::app()->getStore(1)->getBaseUrl(Mage_Core_Model_Store::URL_TYPE_WEB) . 'parity-' . uniqid();
 }
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (Mage::getResourceModel('accessibilityscan/scan_collection')->addFieldToFilter('url', ['like' => '%parity-%']) as $scan) {
         $scan->delete();
     }
 });
 
-it('refuses a URL that is not valid with the same message on the admin and the CLI', function () {
+it('refuses a URL that is not valid with the same message on the admin and the CLI', function (): void {
     $before = scanStartCount();
 
     $admin = scanStartViaAdmin('not a url', 'AA');
@@ -74,7 +74,7 @@ it('refuses a URL that is not valid with the same message on the admin and the C
         ->and(scanStartCount())->toBe($before);
 });
 
-it('refuses a URL outside the store base URLs on the admin, the CLI and the scheduled scans', function () {
+it('refuses a URL outside the store base URLs on the admin, the CLI and the scheduled scans', function (): void {
     $before = scanStartCount();
     $message = 'The URL to scan must belong to one of the configured store base URLs';
     $store = Mage::app()->getStore();
@@ -92,7 +92,7 @@ it('refuses a URL outside the store base URLs on the admin, the CLI and the sche
         ->and(scanStartCount())->toBe($before);
 });
 
-it('creates a pending scan with the store of the URL and a normalized WCAG level', function (string $level, string $expected) {
+it('creates a pending scan with the store of the URL and a normalized WCAG level', function (string $level, string $expected): void {
     Mage::app()->getStore()->setConfig('accessibilityscan/general/wcag_level', 'A');
     $url = scanStartStoreUrl();
 
@@ -111,7 +111,7 @@ it('creates a pending scan with the store of the URL and a normalized WCAG level
     'no level, which takes the configured default' => ['', 'A'],
 ]);
 
-it('gives the URL and the level of the CLI to the same service', function () {
+it('gives the URL and the level of the CLI to the same service', function (): void {
     $spy = new class extends Maho_AccessibilityScan_Service_Scan {
         /** @var list<array{0: string, 1: ?string, 2: string}> */
         public array $calls = [];

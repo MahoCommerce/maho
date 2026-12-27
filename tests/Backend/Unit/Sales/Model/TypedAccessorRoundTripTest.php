@@ -35,7 +35,7 @@ dataset('typed accessor round trips', [
     'customer gender' => ['customer/customer', 'gender', '1', 1, 'website_id', '1', 1],
 ]);
 
-it('returns typed values from database-shaped input', function (string $model, string $key1, string $in1, float|int|bool $out1, string $key2, string $in2, int|bool $out2) {
+it('returns typed values from database-shaped input', function (string $model, string $key1, string $in1, float|int|bool $out1, string $key2, string $in2, int|bool $out2): void {
     $object = Mage::getModel($model);
     $object->setData($key1, $in1);
     $object->setData($key2, $in2);
@@ -47,14 +47,14 @@ it('returns typed values from database-shaped input', function (string $model, s
         ->and($object->$getter2())->toBe($out2);
 })->with('typed accessor round trips');
 
-it('returns null for a key the model does not hold', function () {
+it('returns null for a key the model does not hold', function (): void {
     expect(Mage::getModel('sales/order')->getGrandTotal())->toBeNull()
         ->and(Mage::getModel('sales/quote')->getCustomerId())->toBeNull()
         ->and(Mage::getModel('sales/quote_address')->getCustomerAddressId())->toBeNull()
         ->and(Mage::getModel('customer/customer')->getDefaultBilling())->toBeNull();
 });
 
-it('keeps string columns as strings', function () {
+it('keeps string columns as strings', function (): void {
     $order = Mage::getModel('sales/order')->setData('billing_firstname', '007')->setData('increment_id', '100000001');
     $customer = Mage::getModel('customer/customer')->setData('increment_id', '000001');
     $address = Mage::getModel('customer/address')->setData('postcode', '01234');
@@ -65,7 +65,7 @@ it('keeps string columns as strings', function () {
         ->and($address->getPostcode())->toBe('01234');
 });
 
-it('reads the computed total due through the order getData override', function () {
+it('reads the computed total due through the order getData override', function (): void {
     $order = Mage::getModel('sales/order');
     $order->setData('grand_total', '10.0000');
     $order->setData('total_paid', '4.0000');
@@ -74,7 +74,7 @@ it('reads the computed total due through the order getData override', function (
         ->and($order->getData('total_due'))->toBe(6.0);
 });
 
-it('decrypts the card number through the payment getData override', function () {
+it('decrypts the card number through the payment getData override', function (): void {
     $payment = Mage::getModel('sales/quote_payment');
     $payment->setCcNumberEnc($payment->encrypt('4111111111111111'));
 
@@ -82,14 +82,14 @@ it('decrypts the card number through the payment getData override', function () 
         ->and($payment->getCcNumber())->toBe('4111111111111111');
 });
 
-it('returns the store group name from the second line of store_name', function () {
+it('returns the store group name from the second line of store_name', function (): void {
     $order = Mage::getModel('sales/order');
     $order->setData('store_name', "Main Website\nMain Store\nDefault Store View");
 
     expect($order->getStoreGroupName())->toBe('Main Store');
 });
 
-it('falls back to the parent id for the customer address customer id', function () {
+it('falls back to the parent id for the customer address customer id', function (): void {
     $address = Mage::getModel('customer/address');
     $address->setData('parent_id', '7');
 

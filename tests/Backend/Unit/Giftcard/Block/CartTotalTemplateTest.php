@@ -25,14 +25,14 @@ function giftcardTotalHtml(string $codes): string
         ->toHtml();
 }
 
-it('escapes the gift card code in the remove link', function () {
+it('escapes the gift card code in the remove link', function (): void {
     $html = giftcardTotalHtml('GC" onmouseover="alert(1)');
 
     expect($html)->not->toContain('onmouseover="alert(1)')
         ->and($html)->toContain("removeGiftCardFromTotal('GC&quot; onmouseover=&quot;alert(1)')");
 });
 
-it('encodes an entity in the gift card code again, so the browser cannot decode it into a quote', function () {
+it('encodes an entity in the gift card code again, so the browser cannot decode it into a quote', function (): void {
     $html = giftcardTotalHtml('GC&#39;);alert(1);//');
 
     expect($html)->toContain("removeGiftCardFromTotal('GC&amp;#39;);alert(1);//')")

@@ -9,28 +9,28 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Helper Data', function () {
-    test('getOutputDirectory returns absolute path', function () {
+describe('Helper Data', function (): void {
+    test('getOutputDirectory returns absolute path', function (): void {
         $helper = Mage::helper('feedmanager');
         $path = withoutDeprecations(fn() => $helper->getOutputDirectory());
         expect($path)->toBeString()
             ->and($path)->toStartWith('/');
     });
 
-    test('getOutputDirectoryRelative defaults to feeds', function () {
+    test('getOutputDirectoryRelative defaults to feeds', function (): void {
         $helper = Mage::helper('feedmanager');
         $relative = $helper->getOutputDirectoryRelative();
         expect($relative)->toBe('feeds');
     });
 
-    test('getBatchSize returns positive integer', function () {
+    test('getBatchSize returns positive integer', function (): void {
         $helper = Mage::helper('feedmanager');
         $batchSize = $helper->getBatchSize();
         expect($batchSize)->toBeInt()
             ->and($batchSize)->toBeGreaterThan(0);
     });
 
-    test('getPlatformOptions returns array with empty key for selection', function () {
+    test('getPlatformOptions returns array with empty key for selection', function (): void {
         $helper = Mage::helper('feedmanager');
         $options = $helper->getPlatformOptions();
         expect($options)->toBeArray()
@@ -41,7 +41,7 @@ describe('Helper Data', function () {
             ->and($options)->toHaveKey('custom');
     });
 
-    test('getFileFormatOptions returns expected formats', function () {
+    test('getFileFormatOptions returns expected formats', function (): void {
         $helper = Mage::helper('feedmanager');
         $options = $helper->getFileFormatOptions();
         expect($options)->toBeArray()
@@ -51,14 +51,14 @@ describe('Helper Data', function () {
             ->and($options)->toHaveKey('jsonl');
     });
 
-    test('getConfigurableModeOptions returns the modes of the feed model', function () {
+    test('getConfigurableModeOptions returns the modes of the feed model', function (): void {
         $helper = Mage::helper('feedmanager');
         expect($helper->getConfigurableModeOptions())->toBe(Maho_FeedManager_Model_Feed::getConfigurableModeOptions());
     });
 });
 
-describe('Helper formatFileSize', function () {
-    test('formats a file size', function (int $bytes, string $expected) {
+describe('Helper formatFileSize', function (): void {
+    test('formats a file size', function (int $bytes, string $expected): void {
         expect(Mage::helper('feedmanager')->formatFileSize($bytes))->toBe($expected);
     })->with([
         'bytes' => [500, '500 B'],
@@ -70,8 +70,8 @@ describe('Helper formatFileSize', function () {
     ]);
 });
 
-describe('Helper getPlatformFormats', function () {
-    test('returns formats for custom', function () {
+describe('Helper getPlatformFormats', function (): void {
+    test('returns formats for custom', function (): void {
         $helper = Mage::helper('feedmanager');
         $formats = $helper->getPlatformFormats('custom');
         expect($formats)->toBeArray()

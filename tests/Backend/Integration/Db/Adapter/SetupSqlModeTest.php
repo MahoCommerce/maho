@@ -12,14 +12,14 @@ use Maho\Db\Adapter\Pdo\Mysql;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if (!($adapter instanceof Mysql)) {
         $this->markTestSkipped('MySQL-only test: zero dates only exist on MySQL/MariaDB.');
     }
 });
 
-it('runs DDL on a legacy zero-date table between startSetup() and endSetup()', function () {
+it('runs DDL on a legacy zero-date table between startSetup() and endSetup()', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $table = 'setup_sql_mode_probe';
     $modeBefore = (string) $adapter->fetchOne('SELECT @@SESSION.sql_mode');
@@ -71,7 +71,7 @@ it('runs DDL on a legacy zero-date table between startSetup() and endSetup()', f
     }
 });
 
-it('restores SQL_MODE only once nested setup blocks have all closed', function () {
+it('restores SQL_MODE only once nested setup blocks have all closed', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $modeBefore = (string) $adapter->fetchOne('SELECT @@SESSION.sql_mode');
     expect($modeBefore)->toContain('NO_ZERO_DATE');

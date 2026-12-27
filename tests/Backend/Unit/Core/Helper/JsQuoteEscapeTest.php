@@ -79,7 +79,7 @@ function jsQuoteEscapeParseLiteral(string $source, string $quote): ?string
     return null;
 }
 
-it('escapes a value for a javascript string', function (string $data, string $quote, string $expected) {
+it('escapes a value for a javascript string', function (string $data, string $quote, string $expected): void {
     expect(Mage::helper('core')->jsQuoteEscape($data, $quote))->toBe($expected);
 })->with([
     'plain text' => ['Hello world', "'", 'Hello world'],
@@ -101,14 +101,14 @@ it('escapes a value for a javascript string', function (string $data, string $qu
     'invalid utf-8' => ["\xE2\x80", "'", "\xE2\x80"],
 ]);
 
-it('forwards the block call to the helper', function () {
+it('forwards the block call to the helper', function (): void {
     $block = Mage::app()->getLayout()->createBlock('core/template');
 
     expect($block->jsQuoteEscape("\\'-alert(1)//"))->toBe("\\\\\\'-alert(1)//")
         ->and($block->jsQuoteEscape('say "hi"', '"'))->toBe('say \\"hi\\"');
 });
 
-it('returns exactly one javascript string that cannot end the script element', function () {
+it('returns exactly one javascript string that cannot end the script element', function (): void {
     $alphabet = ['\\', "'", '"', 'n', 'r', 't', 'x', 'u', '0', '<', '/', '!', '-', 'a', "\n", "\r", "\u{2028}", "\u{2029}", "\xE2"];
     $inputs = [''];
     $previous = [''];

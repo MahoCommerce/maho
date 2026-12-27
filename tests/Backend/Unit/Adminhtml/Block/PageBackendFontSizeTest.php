@@ -12,15 +12,15 @@ use Tests\Helpers\AdminRoleFixture;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->user = AdminRoleFixture::login(['admin']);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     AdminRoleFixture::delete($this->user);
 });
 
-it('gives the data-font-size value of the signed-in admin', function (?int $size, ?string $expected) {
+it('gives the data-font-size value of the signed-in admin', function (?int $size, ?string $expected): void {
     $this->user->setBackendFontSize($size);
     $block = Mage::app()->getLayout()->createBlock('adminhtml/page');
 
@@ -34,14 +34,14 @@ it('gives the data-font-size value of the signed-in admin', function (?int $size
     [95, null],
 ]);
 
-it('gives no data-font-size value when no admin is signed in', function () {
+it('gives no data-font-size value when no admin is signed in', function (): void {
     Mage::getSingleton('admin/session')->setUser(null);
     $block = Mage::app()->getLayout()->createBlock('adminhtml/page');
 
     expect($block->getBackendFontSize())->toBeNull();
 });
 
-it('writes data-font-size on the html tag of the admin page templates', function (string $template, ?int $size, bool $written) {
+it('writes data-font-size on the html tag of the admin page templates', function (string $template, ?int $size, bool $written): void {
     Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
     $this->user->setBackendFontSize($size);
     $block = Mage::app()->getLayout()->createBlock('adminhtml/page');

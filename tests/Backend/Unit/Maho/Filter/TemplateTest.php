@@ -9,33 +9,33 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe(\Maho\Filter\Template::class, function () {
-    beforeEach(function () {
+describe(\Maho\Filter\Template::class, function (): void {
+    beforeEach(function (): void {
         $this->filter = new \Maho\Filter\Template();
         $this->filter->setVariables(['name' => 'Ada', 'empty' => '']);
     });
 
-    test('an if block renders its body when the variable has a value', function () {
+    test('an if block renders its body when the variable has a value', function (): void {
         expect($this->filter->filter('{{if name}}Hi {{var name}}{{else}}Hi guest{{/if}}'))->toBe('Hi Ada');
     });
 
-    test('an if block renders its else body when the variable is empty', function () {
+    test('an if block renders its else body when the variable is empty', function (): void {
         expect($this->filter->filter('{{if empty}}Hi {{var name}}{{else}}Hi guest{{/if}}'))->toBe('Hi guest');
     });
 
-    test('a depend block renders only when the variable has a value', function () {
+    test('a depend block renders only when the variable has a value', function (): void {
         expect($this->filter->filter('[{{depend name}}{{var name}}{{/depend}}][{{depend empty}}x{{/depend}}]'))->toBe('[Ada][]');
     });
 
-    test('each occurrence of a repeated directive renders', function () {
+    test('each occurrence of a repeated directive renders', function (): void {
         expect($this->filter->filter('{{var name}} and {{var name}}'))->toBe('Ada and Ada');
     });
 
-    test('an unknown directive stays as literal text', function () {
+    test('an unknown directive stays as literal text', function (): void {
         expect($this->filter->filter('a {{unknown x}} b'))->toBe('a {{unknown x}} b');
     });
 
-    test('a null value renders as an empty string', function () {
+    test('a null value renders as an empty string', function (): void {
         expect($this->filter->filter(null))->toBe('');
     });
 
@@ -58,13 +58,13 @@ describe(\Maho\Filter\Template::class, function () {
     ];
 
     // Quote::getIsVirtual() returns the int 0, and a value from the database is the string "0"
-    test('a depend block treats 0 and "0" as false', function (mixed $value, bool $isTrue) {
+    test('a depend block treats 0 and "0" as false', function (mixed $value, bool $isTrue): void {
         $this->filter->setVariables(['order' => new \Maho\DataObject(['is_virtual' => $value])]);
 
         expect($this->filter->filter('{{depend order.getIsVirtual()}}yes{{/depend}}'))->toBe($isTrue ? 'yes' : '');
     })->with($conditionValues);
 
-    test('an if block treats 0 and "0" as false', function (mixed $value, bool $isTrue) {
+    test('an if block treats 0 and "0" as false', function (mixed $value, bool $isTrue): void {
         $this->filter->setVariables(['order' => new \Maho\DataObject(['is_virtual' => $value])]);
 
         expect($this->filter->filter('{{if order.getIsVirtual()}}yes{{else}}no{{/if}}'))->toBe($isTrue ? 'yes' : 'no')

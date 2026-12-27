@@ -31,14 +31,14 @@ function formKeyFallbackAdded(object $page, string $action): bool
     }', $action);
 }
 
-it('adds the form key to a POST form that posts to this site', function () {
+it('adds the form key to a POST form that posts to this site', function (): void {
     $page = visit(MahoServer::baseUrl() . '/');
     waitForPageLoad($page, 'body:visible');
 
     expect(formKeyFallbackAdded($page, MahoServer::baseUrl() . '/checkout/cart/add'))->toBeTrue();
 });
 
-it('adds the form key when a script calls form.submit(), which fires no submit event', function () {
+it('adds the form key when a script calls form.submit(), which fires no submit event', function (): void {
     $page = visit(MahoServer::baseUrl() . '/');
     waitForPageLoad($page, 'body:visible');
 
@@ -58,7 +58,7 @@ it('adds the form key when a script calls form.submit(), which fires no submit e
     expect($added)->toBeTrue();
 });
 
-it('adds no form key to a POST form that posts to another site', function () {
+it('adds no form key to a POST form that posts to another site', function (): void {
     $page = visit(MahoServer::baseUrl() . '/');
     waitForPageLoad($page, 'body:visible');
 

@@ -8,8 +8,8 @@
 
 declare(strict_types=1);
 
-describe('ImportExport array column mapping', function () {
-    it('matches associative rows by their column names', function (array $row, array $expected) {
+describe('ImportExport array column mapping', function (): void {
+    it('matches associative rows by their column names', function (array $row, array $expected): void {
         $adapter = Mage_ImportExport_Model_Import_Adapter::createArrayAdapter([
             ['sku' => 'FIRST', 'name' => 'First product', 'price' => '10.00'],
             $row,
@@ -41,7 +41,7 @@ describe('ImportExport array column mapping', function () {
         ],
     ]);
 
-    it('does not stop iteration at a row with no values', function () {
+    it('does not stop iteration at a row with no values', function (): void {
         $adapter = Mage_ImportExport_Model_Import_Adapter::createArrayAdapter([
             ['sku' => 'FIRST', 'name' => 'First product'],
             [],
@@ -56,7 +56,7 @@ describe('ImportExport array column mapping', function () {
         expect($adapter->current())->toBe(['sku' => 'THIRD', 'name' => 'Third product']);
     });
 
-    it('keeps indexed rows positional and pads missing values', function () {
+    it('keeps indexed rows positional and pads missing values', function (): void {
         $adapter = Mage_ImportExport_Model_Import_Adapter::createArrayAdapter([
             ['sku', 'name', 'price'],
             ['FIRST', 'First product', '10.00'],
@@ -70,7 +70,7 @@ describe('ImportExport array column mapping', function () {
         expect($adapter->current())->toBe(['sku' => 'SECOND', 'name' => 'Second product', 'price' => '']);
     });
 
-    it('keeps an indexed row positional when its internal pointer is advanced', function () {
+    it('keeps an indexed row positional when its internal pointer is advanced', function (): void {
         $row = ['SECOND', 'Second product'];
         end($row);
         next($row);
@@ -83,7 +83,7 @@ describe('ImportExport array column mapping', function () {
         expect($adapter->current())->toBe(['sku' => 'SECOND', 'name' => 'Second product']);
     });
 
-    it('uses the same mapping when seeking and rewinding', function () {
+    it('uses the same mapping when seeking and rewinding', function (): void {
         $adapter = Mage_ImportExport_Model_Import_Adapter::createArrayAdapter([
             ['sku' => 'FIRST', 'name' => 'First product'],
             ['name' => 'Second product', 'sku' => 'SECOND'],

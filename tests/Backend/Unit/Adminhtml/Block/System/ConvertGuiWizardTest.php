@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('keeps the ID of each customer group in the group filter of a profile', function () {
+it('keeps the ID of each customer group in the group filter of a profile', function (): void {
     $deleted = Mage::getModel('customer/group')->setCode('Wizard gap ' . uniqid())->setTaxClassId(3)->save();
     $kept = Mage::getModel('customer/group')->setCode('Wizard kept ' . uniqid())->setTaxClassId(3)->save();
     $deleted->delete();

@@ -35,14 +35,14 @@ function interruptedRunRecord(int $age): array
     ];
 }
 
-it('leaves a record that was updated recently alone', function () {
+it('leaves a record that was updated recently alone', function (): void {
     $record = detectInterruptedRun(interruptedRunRecord(5));
 
     expect($record['finished'])->toBeFalse()
         ->and($record['steps'][1]['state'])->toBe(StepState::Running->value);
 });
 
-it('reports a stale record as interrupted', function () {
+it('reports a stale record as interrupted', function (): void {
     $record = detectInterruptedRun(interruptedRunRecord(Mage_Index_Model_Progress::STALE_AFTER + 60));
 
     expect($record['finished'])->toBeTrue()
@@ -52,7 +52,7 @@ it('reports a stale record as interrupted', function () {
         ->and($record['steps'][2]['state'])->toBe(StepState::Skipped->value);
 });
 
-it('leaves a stale record alone while a worker still holds the step lock', function () {
+it('leaves a stale record alone while a worker still holds the step lock', function (): void {
     $record = interruptedRunRecord(Mage_Index_Model_Progress::STALE_AFTER + 60);
     $lockName = Mage_Index_Model_Runner::lockName($record['token'], $record['steps'][1]['code']);
 
@@ -67,7 +67,7 @@ it('leaves a stale record alone while a worker still holds the step lock', funct
     }
 });
 
-it('finishes a stale record that has nothing left to run', function () {
+it('finishes a stale record that has nothing left to run', function (): void {
     $record = interruptedRunRecord(Mage_Index_Model_Progress::STALE_AFTER + 60);
     $record['steps'] = [$record['steps'][0]];
 

@@ -110,7 +110,7 @@ function indexedPrices(int $productId): array
     );
 }
 
-afterEach(function () {
+afterEach(function (): void {
     $write = chainWrite();
     $ruleIds = $write->fetchCol(
         $write->select()->from(chainTable('catalogrule/rule'), 'rule_id')->where('name = ?', CHAIN_RULE_NAME),
@@ -127,7 +127,7 @@ afterEach(function () {
     }
 });
 
-it('applies each rule to the price the previous one produced', function () {
+it('applies each rule to the price the previous one produced', function (): void {
     $product = chainProduct();
     $productId = (int) $product->getId();
     $basePrice = (float) $product->getPrice();
@@ -151,7 +151,7 @@ it('applies each rule to the price the previous one produced', function () {
     }
 });
 
-it('stops the chain after a rule with action_stop', function () {
+it('stops the chain after a rule with action_stop', function (): void {
     $product = chainProduct();
     $productId = (int) $product->getId();
     $basePrice = (float) $product->getPrice();
@@ -172,7 +172,7 @@ it('stops the chain after a rule with action_stop', function () {
     }
 });
 
-it('indexes nothing for a rule whose window has passed', function () {
+it('indexes nothing for a rule whose window has passed', function (): void {
     $product = chainProduct();
     $productId = (int) $product->getId();
     $websiteId = (int) Mage::app()->getWebsite(true)->getId();

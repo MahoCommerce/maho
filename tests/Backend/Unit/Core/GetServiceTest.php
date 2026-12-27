@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage::getService()', function () {
-    it('returns one instance for each alias', function () {
+describe('Mage::getService()', function (): void {
+    it('returns one instance for each alias', function (): void {
         expect(Mage::getService('customersegmentation/segment'))
             ->toBe(Mage::getService('customersegmentation/segment'));
     });
 
-    it('uses the class of a rewrite instead of the class of the group', function () {
+    it('uses the class of a rewrite instead of the class of the group', function (): void {
         $config = Mage::getConfig();
         $config->setNode('global/services/pestrewrite/class', 'Pest_Missing_Service');
         $config->setNode('global/services/pestrewrite/rewrite/segment', Maho_CustomerSegmentation_Service_Segment::class);
@@ -24,7 +24,7 @@ describe('Mage::getService()', function () {
             ->toBeInstanceOf(Maho_CustomerSegmentation_Service_Segment::class);
     });
 
-    it('refuses an alias without a class', function () {
+    it('refuses an alias without a class', function (): void {
         expect(fn() => Mage::getService('customersegmentation/missing'))->toThrow(RuntimeException::class)
             ->and(fn() => Mage::getService('customersegmentation'))->toThrow(RuntimeException::class);
     });

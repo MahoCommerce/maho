@@ -12,7 +12,7 @@ uses(Tests\MahoBackendTestCase::class);
 /**
  * The advanced search quotes each price value of the request as text, so a percent sign in it cannot break the query.
  */
-it('quotes a price value with a percent sign as text', function () {
+it('quotes a price value with a percent sign as text', function (): void {
     $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     $collection = Mage::getResourceModel('catalogsearch/advanced_collection')->setStoreId($storeId);
     $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'price');
@@ -24,7 +24,7 @@ it('quotes a price value with a percent sign as text', function () {
         ->and((string) $collection->getSelect())->toContain("'5%'");
 });
 
-it('adds no price condition when both values are empty', function () {
+it('adds no price condition when both values are empty', function (): void {
     $collection = Mage::getResourceModel('catalogsearch/advanced_collection');
     $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'price');
 

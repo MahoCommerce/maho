@@ -50,7 +50,7 @@ function holdsTypedAccessor(string $code): bool
     return false;
 }
 
-it('flags only an accessor with a scalar type, also right after a short method', function () {
+it('flags only an accessor with a scalar type, also right after a short method', function (): void {
     $scalar = '<?php class A { public function setFlag(): static { return $this; }'
         . ' public function setCustomerId(?int $id): static { return $this->setData("customer_id", $id); } }';
     $mixed = '<?php class A { public function setData(mixed $data): static { $this->getProfile()->setData($data); return $this; }'
@@ -81,7 +81,7 @@ function typedAccessorFiles(): array
     return $files;
 }
 
-it('declares strict types in every file that holds a typed accessor', function () {
+it('declares strict types in every file that holds a typed accessor', function (): void {
     $offenders = [];
 
     foreach (typedAccessorFiles() as $file) {
@@ -97,7 +97,7 @@ it('declares strict types in every file that holds a typed accessor', function (
     expect($offenders)->toBe([]);
 });
 
-it('keeps the new customer flag off the customer id', function () {
+it('keeps the new customer flag off the customer id', function (): void {
     $quote = Mage::getModel('sales/quote');
 
     expect($quote->getCustomerIsNew())->toBeNull();
@@ -108,7 +108,7 @@ it('keeps the new customer flag off the customer id', function () {
         ->and($quote->getCustomerId())->toBeNull();
 });
 
-it('accepts a float and a percentage on a credit memo adjustment', function () {
+it('accepts a float and a percentage on a credit memo adjustment', function (): void {
     $order = Mage::getModel('sales/order');
     $order->setStoreId(1)
         ->setStoreToOrderRate(1.0)
@@ -124,13 +124,13 @@ it('accepts a float and a percentage on a credit memo adjustment', function () {
     expect($creditmemo->getBaseAdjustmentNegative())->toBe(20.0);
 });
 
-it('returns the session save path as a string', function () {
+it('returns the session save path as a string', function (): void {
     // Not a session singleton: the value comes from config and starting a session
     // in a unit test would leak state into the next one.
     expect((new Mage_Core_Model_Session_Abstract())->getSessionSavePath())->toBeString();
 });
 
-it('reads the stock availability column as a flag', function () {
+it('reads the stock availability column as a flag', function (): void {
     $item = Mage::getModel('cataloginventory/stock_item');
     $item->setData('manage_stock', 1);
 
@@ -143,7 +143,7 @@ it('reads the stock availability column as a flag', function () {
     expect($item->getIsInStock())->toBeFalse();
 });
 
-it('reads a tax rate value as a number', function () {
+it('reads a tax rate value as a number', function (): void {
     $calculation = Mage::getModel('tax/calculation');
 
     expect($calculation->getRateValue())->toBeNull();
@@ -152,13 +152,13 @@ it('reads a tax rate value as a number', function () {
     expect($calculation->getRateValue())->toBe(8.25);
 });
 
-it('reads the quote customer group id as an int', function () {
+it('reads the quote customer group id as an int', function (): void {
     $quote = Mage::getModel('sales/quote')->setData('customer_group_id', '1');
 
     expect($quote->getCustomerGroupId())->toBe(1);
 });
 
-it('passes the rendered value to a grid frame callback as a string', function () {
+it('passes the rendered value to a grid frame callback as a string', function (): void {
     $layout = Mage::app()->getLayout();
     $column = $layout->createBlock('adminhtml/widget_grid_column')
         ->setGrid($layout->createBlock('adminhtml/widget_grid'))

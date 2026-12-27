@@ -41,7 +41,7 @@ function bloatProbeTable(\Maho\Db\Adapter\AdapterInterface $adapter): string
     return $table;
 }
 
-it('runs its bloat introspection against this backend', function () {
+it('runs its bloat introspection against this backend', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
 
     $findings = TableBloatScanner::scan($adapter);
@@ -53,7 +53,7 @@ it('runs its bloat introspection against this backend', function () {
     }
 });
 
-it('reads fresh statistics instead of the daily information_schema cache', function () {
+it('reads fresh statistics instead of the daily information_schema cache', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if (!$adapter instanceof Mysql) {
         $this->markTestSkipped('Only MySQL serves information_schema table statistics from a cache.');
@@ -75,14 +75,14 @@ it('reads fresh statistics instead of the daily information_schema cache', funct
     expect((string) $adapter->fetchOne('SELECT @@SESSION.information_schema_stats_expiry'))->toBe('0');
 });
 
-it('honors the thresholds it is given', function () {
+it('honors the thresholds it is given', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
 
     // A ratio no table can reach: whatever the backend reports, nothing survives.
     expect(TableBloatScanner::scan($adapter, '', 0, 1.01))->toBe([]);
 });
 
-it('scopes the scan to the table prefix when the database is shared', function () {
+it('scopes the scan to the table prefix when the database is shared', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if ($adapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite reports the database file, which no table prefix can narrow.');
@@ -91,7 +91,7 @@ it('scopes the scan to the table prefix when the database is shared', function (
     expect(TableBloatScanner::scan($adapter, 'someotherapp_', 0, 0.0))->toBe([]);
 });
 
-it('emits a rebuild statement this backend accepts and leaves the rows intact', function () {
+it('emits a rebuild statement this backend accepts and leaves the rows intact', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $table = bloatProbeTable($adapter);
 
@@ -117,13 +117,13 @@ it('emits a rebuild statement this backend accepts and leaves the rows intact', 
     }
 });
 
-it('asks for no statement when there is nothing to optimize', function () {
+it('asks for no statement when there is nothing to optimize', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
 
     expect(TableBloatScanner::optimizeStatements($adapter, []))->toBe([]);
 });
 
-it('measures a table footprint on this backend', function () {
+it('measures a table footprint on this backend', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $table = bloatProbeTable($adapter);
 
@@ -134,7 +134,7 @@ it('measures a table footprint on this backend', function () {
     }
 });
 
-it('reports no footprint for a table the server does not have', function () {
+it('reports no footprint for a table the server does not have', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if ($adapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite has no per-table storage accounting: totalSize() reports the database file.');

@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * has the form of the admin, a customer has the form of the storefront.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->code = 'pest_dock_' . substr(uniqid(), -6);
     $type = Mage::getSingleton('eav/config')->getEntityType('customer_address');
     $this->attribute = Mage::getModel('customer/attribute')->setData([
@@ -38,7 +38,7 @@ beforeEach(function () {
     ]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->attribute->delete();
     $resource = Mage::getSingleton('core/resource');
     $connection = $resource->getConnection('core_write');
@@ -51,7 +51,7 @@ afterEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('asks staff for a required field that only the admin address form has', function () {
+it('asks staff for a required field that only the admin address form has', function (): void {
     /** @var Mage_Checkout_Service_Cart $service */
     $service = Mage::getService('checkout/cart');
     $fields = [];
@@ -67,14 +67,14 @@ it('asks staff for a required field that only the admin address form has', funct
     $service->validateAddress($this->address, Mage_Checkout_Model_Actor::Staff);
 });
 
-it('does not ask a customer for a field that the storefront address form does not have', function () {
+it('does not ask a customer for a field that the storefront address form does not have', function (): void {
     Mage::getService('checkout/cart')->validateAddress($this->address);
     Mage::getService('checkout/cart')->validateAddress($this->address, Mage_Checkout_Model_Actor::Customer);
 
     expect(true)->toBeTrue();
 });
 
-it('gives staff the payment methods for internal use, and a customer the methods of the checkout', function () {
+it('gives staff the payment methods for internal use, and a customer the methods of the checkout', function (): void {
     /** @var Mage_Checkout_Service_Cart $service */
     $service = Mage::getService('checkout/cart');
 

@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Writer metadata', function () {
-    test('reports the format, the file extension and the mime type', function (string $class, string $format, string $extension, string $mimeType) {
+describe('Writer metadata', function (): void {
+    test('reports the format, the file extension and the mime type', function (string $class, string $format, string $extension, string $mimeType): void {
         $writer = new $class();
         expect($writer->getFormat())->toBe($format)
             ->and($writer->getFileExtension())->toBe($extension)
@@ -23,8 +23,8 @@ describe('Writer metadata', function () {
     ]);
 });
 
-describe('CSV Writer', function () {
-    test('writes valid CSV with header and data rows', function () {
+describe('CSV Writer', function (): void {
+    test('writes valid CSV with header and data rows', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.csv';
         $writer = new Maho_FeedManager_Model_Writer_Csv();
 
@@ -52,7 +52,7 @@ describe('CSV Writer', function () {
         }
     });
 
-    test('can write CSV without header row', function () {
+    test('can write CSV without header row', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.csv';
         $writer = new Maho_FeedManager_Model_Writer_Csv();
         $writer->setIncludeHeader(false);
@@ -70,7 +70,7 @@ describe('CSV Writer', function () {
         }
     });
 
-    test('can use custom delimiter', function () {
+    test('can use custom delimiter', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.csv';
         $writer = new Maho_FeedManager_Model_Writer_Csv();
         $writer->setDelimiter("\t");
@@ -86,7 +86,7 @@ describe('CSV Writer', function () {
         }
     });
 
-    test('handles array values by joining with comma', function () {
+    test('handles array values by joining with comma', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.csv';
         $writer = new Maho_FeedManager_Model_Writer_Csv();
 
@@ -104,8 +104,8 @@ describe('CSV Writer', function () {
     });
 });
 
-describe('XML Writer', function () {
-    test('writes valid XML with product items', function () {
+describe('XML Writer', function (): void {
+    test('writes valid XML with product items', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.xml';
         $writer = new Maho_FeedManager_Model_Writer_Xml();
 
@@ -131,7 +131,7 @@ describe('XML Writer', function () {
         }
     });
 
-    test('escapes XML special characters', function () {
+    test('escapes XML special characters', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.xml';
         $writer = new Maho_FeedManager_Model_Writer_Xml();
 
@@ -150,7 +150,7 @@ describe('XML Writer', function () {
         }
     });
 
-    test('skips empty values', function () {
+    test('skips empty values', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.xml';
         $writer = new Maho_FeedManager_Model_Writer_Xml();
 
@@ -168,7 +168,7 @@ describe('XML Writer', function () {
         }
     });
 
-    test('prefixes Google Local Inventory elements with the g namespace', function () {
+    test('prefixes Google Local Inventory elements with the g namespace', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.xml';
         $writer = new Maho_FeedManager_Model_Writer_Xml();
         $platform = Maho_FeedManager_Model_Platform::getAdapter('google_local_inventory');

@@ -20,20 +20,20 @@ uses(MahoBrowserTestCase::class)->group('browser');
  * protect a name that is not declared, so the page threw a ReferenceError.
  */
 
-it('loads the forgot password page without a JavaScript error', function () {
+it('loads the forgot password page without a JavaScript error', function (): void {
     $page = visit(MahoServer::baseUrl() . '/admin/index/forgotpassword/');
 
     waitForPageLoad($page, '#email')->assertNoJavaScriptErrors();
 });
 
-it('validates the forgot password form without a JavaScript error', function () {
+it('validates the forgot password form without a JavaScript error', function (): void {
     $page = visit(MahoServer::baseUrl() . '/admin/index/forgotpassword/');
     waitForPageLoad($page, '#email')->click('button[type="submit"]');
 
     $page->assertVisible('.validation-advice')->assertNoJavaScriptErrors();
 });
 
-it('puts the forgot password link on its own line below the login buttons', function () {
+it('puts the forgot password link on its own line below the login buttons', function (): void {
     $page = waitForPageLoad(visit(MahoServer::baseUrl() . '/admin'), '#passkey-login-button');
 
     // A long translation must wrap inside the card, never squeeze beside the buttons.

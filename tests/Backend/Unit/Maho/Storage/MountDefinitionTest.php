@@ -28,7 +28,7 @@ function storageDefinition(string $xml, string $name = 'media'): MountDefinition
     return MountDefinition::fromElement($name, new Mage_Core_Model_Config_Element($xml), storageBaseDir(...));
 }
 
-describe('Maho\Storage\MountDefinition::fromElement', function () {
+describe('Maho\Storage\MountDefinition::fromElement', function (): void {
     it('defaults to the local adapter with no url', function (): void {
         $definition = storageDefinition('<media><path>public/media</path></media>');
 

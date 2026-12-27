@@ -66,7 +66,7 @@ function wishlistFromCartItems(Mage_Wishlist_Model_Wishlist $wishlist): array
     return array_map(intval(...), Mage::getModel('wishlist/item')->getCollection()->setWishlist($wishlist)->getColumnValues('product_id'));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -88,7 +88,7 @@ beforeEach(function () {
     $this->quotes = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('customer/session')->logout();
     Mage::unregister('wishlist');
     Mage::unregister('_singleton/checkout/cart');
@@ -103,7 +103,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('adds the product of the cart line to the wishlist and removes the line', function () {
+it('adds the product of the cart line to the wishlist and removes the line', function (): void {
     $this->products[] = $product = wishlistFromCartProduct(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH);
     [$quote, $lineId] = wishlistFromCartQuote($product);
     $this->quotes[] = $quote;
@@ -116,7 +116,7 @@ it('adds the product of the cart line to the wishlist and removes the line', fun
         ->and(wishlistFromCartLines((int) $quote->getId()))->toBe([]);
 });
 
-it('keeps the cart line when the wishlist refuses the product', function () {
+it('keeps the cart line when the wishlist refuses the product', function (): void {
     $this->products[] = $product = wishlistFromCartProduct(Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE);
     [$quote, $lineId] = wishlistFromCartQuote($product);
     $this->quotes[] = $quote;
@@ -127,7 +127,7 @@ it('keeps the cart line when the wishlist refuses the product', function () {
         ->and(wishlistFromCartLines((int) $quote->getId()))->toBe([(int) $product->getId()]);
 });
 
-it('answers that the cart has no such line', function () {
+it('answers that the cart has no such line', function (): void {
     $this->products[] = $product = wishlistFromCartProduct(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH);
     [$quote] = wishlistFromCartQuote($product);
     $this->quotes[] = $quote;
@@ -136,7 +136,7 @@ it('answers that the cart has no such line', function () {
         ->toThrow(Mage_Core_Exception_NoSuchEntity::class, "Requested cart item doesn't exist");
 });
 
-it('keeps the cart line on the cart page when the wishlist refuses the product', function () {
+it('keeps the cart line on the cart page when the wishlist refuses the product', function (): void {
     $this->products[] = $product = wishlistFromCartProduct(Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE);
     [$quote, $lineId] = wishlistFromCartQuote($product);
     $this->quotes[] = $quote;

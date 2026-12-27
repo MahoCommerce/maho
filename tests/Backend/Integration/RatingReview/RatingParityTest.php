@@ -46,7 +46,7 @@ function ratingParityState(string $code): array
     return ['stores' => $stores, 'options' => $options];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     ratingParityCleanup();
     $resource = Mage::getSingleton('core/resource');
     $this->ratingStores = $resource->getConnection('core_read')->fetchAll(
@@ -54,7 +54,7 @@ beforeEach(function () {
     );
 });
 
-afterEach(function () {
+afterEach(function (): void {
     ratingParityCleanup();
     // The importer changes the stores of the ratings that the file lists or omits
     $resource = Mage::getSingleton('core/resource');
@@ -63,7 +63,7 @@ afterEach(function () {
     $resource->getConnection('core_write')->insertMultiple($table, $this->ratingStores);
 });
 
-it('saves the same stores and star options from the admin and the importer', function () {
+it('saves the same stores and star options from the admin and the importer', function (): void {
     $store = Mage::app()->getStore(1);
 
     // The importer hides every rating that its file omits, so it runs first
@@ -86,7 +86,7 @@ it('saves the same stores and star options from the admin and the importer', fun
         ->and(ratingParityState('Parity Rating Import'))->toBe(ratingParityState('Parity Rating Admin'));
 });
 
-it('adds the admin store to a rating that a model save gives no store', function () {
+it('adds the admin store to a rating that a model save gives no store', function (): void {
     $entityId = (int) Mage::getModel('rating/rating')->getEntityIdByCode(Mage_Rating_Model_Rating::ENTITY_PRODUCT_CODE);
 
     Mage::getModel('rating/rating')->setRatingCode('Parity Rating Model')->setEntityId($entityId)->setStores([])->save();

@@ -11,14 +11,14 @@ use Tests\MahoApiTestCase;
 
 uses(MahoApiTestCase::class);
 
-describe('Blog Post JSON-RPC API', function () {
-    beforeEach(function () {
+describe('Blog Post JSON-RPC API', function (): void {
+    beforeEach(function (): void {
         $this->skipIfApiNotAvailable();
         $this->setupBlogApiUser();
     });
 
-    describe('Authentication', function () {
-        it('fails authentication with invalid credentials', function () {
+    describe('Authentication', function (): void {
+        it('fails authentication with invalid credentials', function (): void {
             $client = new Tests\Api\Client\JsonRpcClient($this->apiConfig['base_url']);
 
             expect(fn() => $client->login('invalid_user', 'invalid_password'))
@@ -26,12 +26,12 @@ describe('Blog Post JSON-RPC API', function () {
         });
     });
 
-    describe('Blog Post CRUD Operations', function () {
-        beforeEach(function () {
+    describe('Blog Post CRUD Operations', function (): void {
+        beforeEach(function (): void {
             $this->testPostIds = [];
         });
 
-        afterEach(function () {
+        afterEach(function (): void {
             // Cleanup created posts
             foreach ($this->testPostIds as $postId) {
                 try {
@@ -42,7 +42,7 @@ describe('Blog Post JSON-RPC API', function () {
             }
         });
 
-        it('can list blog posts', function () {
+        it('can list blog posts', function (): void {
             $response = $this->authenticatedCall('blog_post.list');
 
             $this->assertSuccessfulResponse($response);
@@ -52,7 +52,7 @@ describe('Blog Post JSON-RPC API', function () {
             expect($result[0])->toHaveKeys(['post_id', 'title', 'url_key', 'is_active']);
         });
 
-        it('can create a blog post', function () {
+        it('can create a blog post', function (): void {
             $postData = [
                 'title' => 'Test Post via JSON-RPC API',
                 'content' => 'This post was created via JSON-RPC API for testing purposes.',
@@ -82,7 +82,7 @@ describe('Blog Post JSON-RPC API', function () {
             expect($postInfo['content'])->toBe($postData['content']);
         });
 
-        it('can retrieve blog post info', function () {
+        it('can retrieve blog post info', function (): void {
             // First create a test post
             $postData = [
                 'title' => 'Test Info Post',
@@ -117,7 +117,7 @@ describe('Blog Post JSON-RPC API', function () {
             expect($result['title'])->toBe($postData['title']);
         });
 
-        it('can update a blog post', function () {
+        it('can update a blog post', function (): void {
             // Create a test post
             $postData = [
                 'title' => 'Original Title',
@@ -152,7 +152,7 @@ describe('Blog Post JSON-RPC API', function () {
             expect($updatedPost['meta_title'])->toBe($updateData['meta_title']);
         });
 
-        it('can delete a blog post', function () {
+        it('can delete a blog post', function (): void {
             // Create a test post
             $postData = [
                 'title' => 'Post to Delete',
@@ -177,8 +177,8 @@ describe('Blog Post JSON-RPC API', function () {
         });
     });
 
-    describe('Validation and Error Handling', function () {
-        it('validates required fields on create', function () {
+    describe('Validation and Error Handling', function (): void {
+        it('validates required fields on create', function (): void {
             $invalidData = [
                 'url_key' => 'test-invalid',
                 // Missing required title and content
@@ -188,14 +188,14 @@ describe('Blog Post JSON-RPC API', function () {
             $this->assertErrorResponse($response);
         });
 
-        it('handles non-existent post ID gracefully', function () {
+        it('handles non-existent post ID gracefully', function (): void {
             $nonExistentId = 999999;
 
             $response = $this->authenticatedCall('blog_post.info', [$nonExistentId]);
             $this->assertErrorResponse($response);
         });
 
-        it('replaces an invalid publish_date with the date of today in the store', function () {
+        it('replaces an invalid publish_date with the date of today in the store', function (): void {
             $postData = [
                 'title' => 'Test Date Validation',
                 'content' => 'Testing date validation',
@@ -218,12 +218,12 @@ describe('Blog Post JSON-RPC API', function () {
         });
     });
 
-    describe('Filtering and Search', function () {
-        beforeEach(function () {
+    describe('Filtering and Search', function (): void {
+        beforeEach(function (): void {
             $this->testPostIds = [];
         });
 
-        afterEach(function () {
+        afterEach(function (): void {
             foreach ($this->testPostIds as $postId) {
                 try {
                     $this->authenticatedCall('blog_post.delete', [$postId]);
@@ -233,7 +233,7 @@ describe('Blog Post JSON-RPC API', function () {
             }
         });
 
-        it('can filter posts by status', function () {
+        it('can filter posts by status', function (): void {
             // Create an active post
             $activePostData = [
                 'title' => 'Active Test Post',
@@ -272,8 +272,8 @@ describe('Blog Post JSON-RPC API', function () {
         });
     });
 
-    describe('Multi-call Operations', function () {
-        it('can perform batch operations', function () {
+    describe('Multi-call Operations', function (): void {
+        it('can perform batch operations', function (): void {
             // multiCall returns the raw return value of each call, in order -
             // not a {result: ...} envelope. Both calls list posts.
             $calls = [

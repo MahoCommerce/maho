@@ -33,7 +33,7 @@ afterEach(function (): void {
     Mage::register(TEMPLATE_AREA_TEST_DESIGN_KEY, $this->design);
 });
 
-it('does not render an admin template outside the admin', function (string $area) {
+it('does not render an admin template outside the admin', function (string $area): void {
     useTemplateAreaTestDesign(Mage_Core_Model_App_Area::AREA_FRONTEND);
     $this->block->setTemplate('widget/tabs.phtml')->setData('area', $area);
 
@@ -45,14 +45,14 @@ it('does not render an admin template outside the admin', function (string $area
     'parent directory' => ['frontend/../adminhtml'],
 ]);
 
-it('renders an admin template in the admin', function () {
+it('renders an admin template in the admin', function (): void {
     useTemplateAreaTestDesign(Mage_Core_Model_App_Area::AREA_ADMINHTML);
     $this->block->setTemplate('widget/tabs.phtml')->setData('area', Mage_Core_Model_App_Area::AREA_ADMINHTML);
 
     expect((string) $this->block->getTemplateFile())->toEndWith('adminhtml' . DS . 'default' . DS . 'default' . DS . 'template' . DS . 'widget' . DS . 'tabs.phtml');
 });
 
-it('renders a storefront template in the admin when the block names the storefront area', function () {
+it('renders a storefront template in the admin when the block names the storefront area', function (): void {
     useTemplateAreaTestDesign(Mage_Core_Model_App_Area::AREA_ADMINHTML);
     $this->block->setTemplate('page/1column.phtml')->setData('area', Mage_Core_Model_App_Area::AREA_FRONTEND);
 

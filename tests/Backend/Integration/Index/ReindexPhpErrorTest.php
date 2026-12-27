@@ -78,7 +78,7 @@ function reindexPhpErrorPriceRows(): int
     );
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->process = reindexPhpErrorProcess();
     $this->status = $this->process->getStatus();
     // With this status, reindexAll() calls the indexer even when the index has unprocessed events
@@ -87,19 +87,19 @@ beforeEach(function () {
     new ReflectionProperty($this->process, '_indexer')->setValue($this->process, $this->indexer);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->process->unlock();
     $this->process->getResource()->updateStatus($this->process, $this->status);
 });
 
-it('marks the index as "Reindex required" and releases its lock when the indexer throws a PHP error', function () {
+it('marks the index as "Reindex required" and releases its lock when the indexer throws a PHP error', function (): void {
     expect(fn() => $this->process->reindexAll())->toThrow(TypeError::class, 'reindex failed');
 
     expect(reindexPhpErrorProcess()->getStatus())->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX)
         ->and($this->process->isLocked())->toBeFalse();
 });
 
-it('closes the transaction that an indexer left open, so that the new status is stored', function () {
+it('closes the transaction that an indexer left open, so that the new status is stored', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $level = $adapter->getTransactionLevel();
     $this->indexer->opensTransaction = true;
@@ -117,7 +117,7 @@ it('closes the transaction that an indexer left open, so that the new status is 
         ->and($this->process->isLocked())->toBeFalse();
 });
 
-it('stores the new status before it releases the lock', function () {
+it('stores the new status before it releases the lock', function (): void {
     $process = new ReindexPhpErrorProcess()->load($this->process->getId());
     $process->setStatus(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
     new ReflectionProperty(Mage_Index_Model_Process::class, '_indexer')->setValue($process, $this->indexer);
@@ -128,13 +128,13 @@ it('stores the new status before it releases the lock', function () {
         ->and($process->isLocked())->toBeFalse();
 });
 
-it('releases the lock when a reindex of single entities throws a PHP error', function () {
+it('releases the lock when a reindex of single entities throws a PHP error', function (): void {
     expect(fn() => $this->process->reindexEntity([1]))->toThrow(TypeError::class, 'reindex failed');
 
     expect($this->process->isLocked())->toBeFalse();
 });
 
-it('rolls back the transaction of a resource indexer that throws a PHP error', function () {
+it('rolls back the transaction of a resource indexer that throws a PHP error', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $rows = reindexPhpErrorPriceRows();
     $level = $adapter->getTransactionLevel();

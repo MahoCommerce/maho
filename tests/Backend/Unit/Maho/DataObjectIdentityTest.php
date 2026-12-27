@@ -10,7 +10,7 @@ declare(strict_types=1);
 use Maho\DataObject;
 use Maho\DataObject\Cache;
 
-it('expands {hash} and keeps aliases for the same cached object', function () {
+it('expands {hash} and keeps aliases for the same cached object', function (): void {
     $cache = new Cache();
     $object = new DataObject(['value' => 'one']);
     $other = clone $object;
@@ -26,7 +26,7 @@ it('expands {hash} and keeps aliases for the same cached object', function () {
         ->and($cache->save($object, 'restored'))->toBe('restored');
 });
 
-it('stops at a recursive object in debug output', function () {
+it('stops at a recursive object in debug output', function (): void {
     $object = new DataObject();
     $object->setData('self', $object);
     $visited = [];

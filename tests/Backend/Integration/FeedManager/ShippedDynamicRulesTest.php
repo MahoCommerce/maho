@@ -349,18 +349,18 @@ function feedWithFilter(array ...$conditions): Maho_FeedManager_Model_Feed
     return $feed;
 }
 
-describe('The shipped dynamic rules that a merchant keeps', function () {
-    beforeEach(function () {
+describe('The shipped dynamic rules that a merchant keeps', function (): void {
+    beforeEach(function (): void {
         $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $this->adapter->beginTransaction();
         insertUpgradedShippedRules();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->adapter->rollBack();
     });
 
-    it('returns the output of the matching case', function (string $code, array $productData, string $expected) {
+    it('returns the output of the matching case', function (string $code, array $productData, string $expected): void {
         expect(shippedRuleOutput($code, $productData))->toBe($expected);
     })->with([
         'stock status, in stock' => ['stock_status', ['is_salable' => true], 'in_stock'],
@@ -380,8 +380,8 @@ describe('The shipped dynamic rules that a merchant keeps', function () {
     ]);
 });
 
-describe('A condition combine without a prefix', function () {
-    it('keeps its children', function () {
+describe('A condition combine without a prefix', function (): void {
+    it('keeps its children', function (): void {
         $combine = Mage::getModel('feedmanager/rule_condition_combine');
         $combine->addCondition(Mage::getModel('feedmanager/rule_condition_product'));
 
@@ -389,8 +389,8 @@ describe('A condition combine without a prefix', function () {
     });
 });
 
-describe('A feed filter', function () {
-    beforeEach(function () {
+describe('A feed filter', function (): void {
+    beforeEach(function (): void {
         // A feed is generated in the admin store
         Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
         $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
@@ -400,11 +400,11 @@ describe('A feed filter', function () {
         }
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->adapter->rollBack();
     });
 
-    it('lets in the products that match', function (array $conditions, array $names) {
+    it('lets in the products that match', function (array $conditions, array $names): void {
         $rows = selectFilterProducts(feedWithFilter(...$conditions))['rows'];
 
         expect(array_keys($rows))->toBe(array_map(fn(string $name): string => "QTY-FILTER-$name", $names));
@@ -417,11 +417,11 @@ describe('A feed filter', function () {
         'out of stock' => [[['is_in_stock', '==', '0']], ['0']],
     ]);
 
-    it('fails on a product attribute that does not exist', function () {
+    it('fails on a product attribute that does not exist', function (): void {
         expect(fn() => selectFilterProducts(feedWithFilter(['deleted_attribute', '!=', '1'])))->toThrow(Error::class);
     });
 
-    it('changes no value of the feed row when it reads the quantity', function () {
+    it('changes no value of the feed row when it reads the quantity', function (): void {
         createFilterProduct('no-stock-item', null);
         createFilterProduct('no-index-row', 0, false);
 
@@ -431,7 +431,7 @@ describe('A feed filter', function () {
             ->and($filtered)->toBe(selectFilterProducts(feedWithFilter())['rows']);
     });
 
-    it('reads a product without a stock item as quantity 0 and keeps it out of stock', function () {
+    it('reads a product without a stock item as quantity 0 and keeps it out of stock', function (): void {
         createFilterProduct('no-stock-item', null);
 
         $rows = selectFilterProducts(feedWithFilter(['qty', '==', '0']))['rows'];
@@ -440,7 +440,7 @@ describe('A feed filter', function () {
             ->and($rows['QTY-FILTER-no-stock-item']['is_in_stock'])->toBe(0);
     });
 
-    it('leaves a sold-out product without a stock index row out of the products in stock', function () {
+    it('leaves a sold-out product without a stock index row out of the products in stock', function (): void {
         createFilterProduct('no-index-row', 0, false);
 
         $inStock = selectFilterProducts(feedWithFilter(['is_in_stock', '==', '1']))['rows'];
@@ -450,7 +450,7 @@ describe('A feed filter', function () {
             ->and($all['QTY-FILTER-no-index-row']['is_in_stock'])->toBe(0);
     });
 
-    it('needs no query for each product', function (string $attribute) {
+    it('needs no query for each product', function (string $attribute): void {
         $feed = feedWithFilter([$attribute, '>=', '0']);
         $small = selectFilterProducts($feed);
         foreach (range(11, 15) as $qty) {
@@ -465,15 +465,15 @@ describe('A feed filter', function () {
     })->with(['qty', 'is_in_stock']);
 });
 
-describe('The Sale Price rule in a generated feed', function () {
-    beforeEach(function () {
+describe('The Sale Price rule in a generated feed', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
         Mage::register('isSecureArea', true, true);
         $this->rules = [];
         insertUpgradedShippedRules();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $resource = Mage::getSingleton('core/resource');
         $resource->getConnection('core_write')->delete(
             $resource->getTableName('feedmanager/dynamic_rule'),
@@ -488,7 +488,7 @@ describe('The Sale Price rule in a generated feed', function () {
         Mage::unregister('isSecureArea');
     });
 
-    it('gives the same amount as the default sale price of a preset', function () {
+    it('gives the same amount as the default sale price of a preset', function (): void {
         createSaleProduct('none', []);
         createSaleProduct('lower', ['special_price' => 9]);
         createSaleProduct('higher', ['special_price' => 12]);
@@ -542,7 +542,7 @@ describe('The Sale Price rule in a generated feed', function () {
             ->and(array_column($rows, 'preset', 'id'))->toEqual($expected);
     });
 
-    it('gives the price of the parent for a variant of a configurable product', function () {
+    it('gives the price of the parent for a variant of a configurable product', function (): void {
         $resource = Mage::getSingleton('core/resource');
         $adapter = $resource->getConnection('core_write');
         $links = $resource->getTableName('catalog/product_super_link');
@@ -574,8 +574,8 @@ describe('The Sale Price rule in a generated feed', function () {
     });
 });
 
-describe('A Quantity condition of a dynamic rule', function () {
-    it('reads the real quantity of a product from a product collection', function () {
+describe('A Quantity condition of a dynamic rule', function (): void {
+    it('reads the real quantity of a product from a product collection', function (): void {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $adapter->beginTransaction();
         try {
@@ -600,8 +600,8 @@ describe('A Quantity condition of a dynamic rule', function () {
     });
 });
 
-describe('A date condition of a product rule', function () {
-    it('compares the day of the product with the day of the condition', function (string $model, string $operator, ?string $date, bool $matches) {
+describe('A date condition of a product rule', function (): void {
+    it('compares the day of the product with the day of the condition', function (string $model, string $operator, ?string $date, bool $matches): void {
         $condition = Mage::getModel($model)
             ->setAttribute('news_from_date')
             ->setOperator($operator)
@@ -618,8 +618,8 @@ describe('A date condition of a product rule', function () {
     ]);
 });
 
-describe('The rule form', function () {
-    it('shows a shipped rule, and an unchanged save keeps its conditions', function (string $code) {
+describe('The rule form', function (): void {
+    it('shows a shipped rule, and an unchanged save keeps its conditions', function (string $code): void {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $adapter->beginTransaction();
         try {
@@ -644,7 +644,7 @@ describe('The rule form', function () {
         }
     })->with(['stock_status', 'availability', 'identifier_exists']);
 
-    it('keeps the output of the shipped rules after an unchanged save', function (string $code, array $match, string $output, array $noMatch, string $default) {
+    it('keeps the output of the shipped rules after an unchanged save', function (string $code, array $match, string $output, array $noMatch, string $default): void {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $adapter->beginTransaction();
         try {
@@ -664,8 +664,8 @@ describe('The rule form', function () {
     ]);
 });
 
-describe('The upgrade of the shipped rules', function () {
-    beforeEach(function () {
+describe('The upgrade of the shipped rules', function (): void {
+    beforeEach(function (): void {
         $resource = Mage::getSingleton('core/resource');
         $this->table = $resource->getTableName('feedmanager/dynamic_rule');
         $this->adapter = $resource->getConnection('core_write');
@@ -673,11 +673,11 @@ describe('The upgrade of the shipped rules', function () {
         insertShippedRules();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->adapter->rollBack();
     });
 
-    it('deletes the rules that nobody saved', function () {
+    it('deletes the rules that nobody saved', function (): void {
         markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
 
         upgradeShippedRules();
@@ -685,7 +685,7 @@ describe('The upgrade of the shipped rules', function () {
         expect(storedShippedRuleCodes())->toBe([]);
     });
 
-    it('changes a feed that uses a rule that nobody saved to the value in code', function (string $column, string $before, string $after) {
+    it('changes a feed that uses a rule that nobody saved to the value in code', function (string $column, string $before, string $after): void {
         markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
         $feedId = insertOldFeed([$column => $before]);
 
@@ -722,7 +722,7 @@ describe('The upgrade of the shipped rules', function () {
         'not in a definition that is not readable' => ['csv_columns', '[{"name":', '[{"name":'],
     ]);
 
-    it('uses the stock text of the platform', function (string $platform, string $value) {
+    it('uses the stock text of the platform', function (string $platform, string $value): void {
         markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
         $table = Mage::getSingleton('core/resource')->getTableName('feedmanager/attribute_mapping');
         $feedId = insertOldFeed([
@@ -747,7 +747,7 @@ describe('The upgrade of the shipped rules', function () {
         ['openai', '_availability_underscore'],
     ]);
 
-    it('keeps the underscore text for a stock field with a transformer of the merchant', function () {
+    it('keeps the underscore text for a stock field with a transformer of the merchant', function (): void {
         markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
         $table = Mage::getSingleton('core/resource')->getTableName('feedmanager/attribute_mapping');
         $transformer = 'conditional:operator=eq,compare_value=in_stock,true_value=in stock,false_value=out of stock';
@@ -768,7 +768,7 @@ describe('The upgrade of the shipped rules', function () {
             ->toBe('_availability_underscore');
     });
 
-    it('gives the stock field of a Trovaprezzi feed Y or N', function () {
+    it('gives the stock field of a Trovaprezzi feed Y or N', function (): void {
         markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
         $feedId = insertOldFeed([
             'platform' => 'trovaprezzi',
@@ -782,7 +782,7 @@ describe('The upgrade of the shipped rules', function () {
         );
     });
 
-    it('changes an attribute mapping that uses a rule that nobody saved', function () {
+    it('changes an attribute mapping that uses a rule that nobody saved', function (): void {
         markShippedRulesAsNeverSaved(...SHIPPED_RULE_CODES);
         $table = Mage::getSingleton('core/resource')->getTableName('feedmanager/attribute_mapping');
         $feedId = insertOldFeed([]);
@@ -802,7 +802,7 @@ describe('The upgrade of the shipped rules', function () {
         ]);
     });
 
-    it('keeps a rule that the merchant saved, and the feed that uses it', function () {
+    it('keeps a rule that the merchant saved, and the feed that uses it', function (): void {
         markShippedRulesAsNeverSaved('availability', 'identifier_exists', 'sale_price');
         $columns = '[{"name":"stock","source_type":"rule","source_value":"stock_status"}]';
         $feedId = insertOldFeed(['platform' => 'facebook', 'csv_columns' => $columns]);
@@ -814,7 +814,7 @@ describe('The upgrade of the shipped rules', function () {
             ->and(Mage::getModel('feedmanager/feed')->load($feedId)->getCsvColumns())->toBe($columns);
     });
 
-    it('gives the same feed value from the code as from the repaired rule', function (string $code, string $value, string $useParent) {
+    it('gives the same feed value from the code as from the repaired rule', function (string $code, string $value, string $useParent): void {
         upgradeShippedRules();
         $links = Mage::getSingleton('core/resource')->getTableName('catalog/product_super_link');
         $childId = (int) $this->adapter->fetchOne("SELECT product_id FROM $links GROUP BY product_id HAVING COUNT(*) = 1 ORDER BY product_id");
@@ -848,7 +848,7 @@ describe('The upgrade of the shipped rules', function () {
         ['sale_price', '_sale_price'],
     ])->with(['', 'if_empty', 'always']);
 
-    it('converts the rules in the old form', function () {
+    it('converts the rules in the old form', function (): void {
         expect(shippedRuleConditions('stock_status'))->toBe([['is_in_stock', 'eq', '1']]);
 
         upgradeShippedRules();
@@ -863,7 +863,7 @@ describe('The upgrade of the shipped rules', function () {
             ->and(shippedRuleRow('sale_price')['description'])->toBe(NEW_SALE_PRICE_DESCRIPTION);
     });
 
-    it('keeps a description that the merchant changed', function () {
+    it('keeps a description that the merchant changed', function (): void {
         $this->adapter->update($this->table, ['description' => 'My sale price'], ['code = ?' => 'sale_price']);
 
         upgradeShippedRules();
@@ -872,7 +872,7 @@ describe('The upgrade of the shipped rules', function () {
             ->and(Mage::helper('core')->jsonDecode(shippedRuleRow('sale_price')['cases']))->toBe(NEW_SALE_PRICE_CASES);
     });
 
-    it('leaves no price comparison and no empty combination in a changed rule', function (Closure $change, array $expected) {
+    it('leaves no price comparison and no empty combination in a changed rule', function (Closure $change, array $expected): void {
         $cases = Mage::helper('core')->jsonDecode(shippedRuleRow('sale_price')['cases']);
         $cases[0]['conditions']['conditions'] = $change(...$cases[0]['conditions']['conditions']);
         storeShippedRuleCases('sale_price', $cases);
@@ -905,7 +905,7 @@ describe('The upgrade of the shipped rules', function () {
         ],
     ]);
 
-    it('gives the same result when it runs twice', function () {
+    it('gives the same result when it runs twice', function (): void {
         upgradeShippedRules();
         $first = array_map(shippedRuleRow(...), SHIPPED_RULE_CODES);
         upgradeShippedRules();
@@ -913,7 +913,7 @@ describe('The upgrade of the shipped rules', function () {
         expect(array_map(shippedRuleRow(...), SHIPPED_RULE_CODES))->toBe($first);
     });
 
-    it('converts a disabled rule and keeps its name and status', function () {
+    it('converts a disabled rule and keeps its name and status', function (): void {
         $this->adapter->update($this->table, ['is_enabled' => 0, 'name' => 'My stock'], ['code = ?' => 'stock_status']);
 
         upgradeShippedRules();
@@ -924,7 +924,7 @@ describe('The upgrade of the shipped rules', function () {
             ->and(shippedRuleConditions('stock_status'))->toBe([['is_in_stock', '==', '1']]);
     });
 
-    it('repairs a rule that the merchant saved unchanged', function (string $code, array $savedConditions, array $match, string $output, array $noMatch, string $default) {
+    it('repairs a rule that the merchant saved unchanged', function (string $code, array $savedConditions, array $match, string $output, array $noMatch, string $default): void {
         saveShippedRuleUnchanged($code);
         expect(shippedRuleConditions($code))->toBe($savedConditions);
 
@@ -946,7 +946,7 @@ describe('The upgrade of the shipped rules', function () {
         ],
     ]);
 
-    it('repairs the conditions of a saved rule and keeps the output that the merchant changed', function (string $code, int $case, array $change, array $match, string $output, array $noMatch, string $default) {
+    it('repairs the conditions of a saved rule and keeps the output that the merchant changed', function (string $code, int $case, array $change, array $match, string $output, array $noMatch, string $default): void {
         saveShippedRuleUnchanged($code);
         $cases = Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases']);
         $cases[$case] = $change + $cases[$case];
@@ -976,7 +976,7 @@ describe('The upgrade of the shipped rules', function () {
         ],
     ]);
 
-    it('leaves a rule alone that the merchant saved with a change', function (string $code, Closure $change) {
+    it('leaves a rule alone that the merchant saved with a change', function (string $code, Closure $change): void {
         saveShippedRuleUnchanged($code);
         $cases = $change(Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases']));
         storeShippedRuleCases($code, $cases);
@@ -1000,7 +1000,7 @@ describe('The upgrade of the shipped rules', function () {
         }],
     ]);
 
-    it('replaces the old operators in a rule that the merchant saved with them', function (string $code, array $match, string $output, array $noMatch, string $default) {
+    it('replaces the old operators in a rule that the merchant saved with them', function (string $code, array $match, string $output, array $noMatch, string $default): void {
         storeShippedRuleCases($code, saveShippedRuleWithOldOperators($code));
 
         upgradeShippedRules();
@@ -1017,7 +1017,7 @@ describe('The upgrade of the shipped rules', function () {
         'sale price' => ['sale_price', ['special_price' => '20'], '20', ['special_price' => null], ''],
     ]);
 
-    it('keeps the output that the merchant changed in a saved rule with old operators', function () {
+    it('keeps the output that the merchant changed in a saved rule with old operators', function (): void {
         $cases = saveShippedRuleWithOldOperators('stock_status');
         $cases[0]['output_value'] = 'available';
         storeShippedRuleCases('stock_status', $cases);
@@ -1028,7 +1028,7 @@ describe('The upgrade of the shipped rules', function () {
             ->and(shippedRuleOutput('stock_status', ['is_salable' => false]))->toBe('out_of_stock');
     });
 
-    it('replaces an old operator in a nested combination', function () {
+    it('replaces an old operator in a nested combination', function (): void {
         $cases = Mage::helper('core')->jsonDecode(shippedRuleRow('stock_status')['cases']);
         $cases[0]['conditions']['conditions'] = [$cases[0]['conditions']];
         storeShippedRuleCases('stock_status', $cases);
@@ -1041,7 +1041,7 @@ describe('The upgrade of the shipped rules', function () {
             ->and(shippedRuleOutput('stock_status', ['is_salable' => false]))->toBe('out_of_stock');
     });
 
-    it('does not touch a rule with another code', function () {
+    it('does not touch a rule with another code', function (): void {
         $this->adapter->insert($this->table, ['code' => 'my_rule', 'name' => 'My rule', 'cases' => shippedRuleRow('stock_status')['cases']]);
         $before = shippedRuleRow('my_rule');
 
@@ -1050,7 +1050,7 @@ describe('The upgrade of the shipped rules', function () {
         expect(shippedRuleRow('my_rule'))->toBe($before);
     });
 
-    it('replaces only the old operators in an installed rule that the merchant changed', function (string $code, Closure $change) {
+    it('replaces only the old operators in an installed rule that the merchant changed', function (string $code, Closure $change): void {
         $cases = $change(Mage::helper('core')->jsonDecode(shippedRuleRow($code)['cases']));
         storeShippedRuleCases($code, $cases);
         foreach ($cases as &$case) {

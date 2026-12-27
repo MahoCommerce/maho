@@ -76,7 +76,7 @@ function cnRenderLayout(Mage_Core_Controller_Request_Http $request, Mage_Core_Co
     return $controller;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $session = new Session(new MockArraySessionStorage());
     $session->start();
     Mage::register('symfony_session', $session);
@@ -88,8 +88,8 @@ beforeEach(function () {
     $store->setConfig('web/url/use_store', '0');
 });
 
-describe('suffix strip', function () {
-    test('removes .md and makes the path canonical', function () {
+describe('suffix strip', function (): void {
+    test('removes .md and makes the path canonical', function (): void {
         $request = cnRequest('/some-category.md');
         cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
 
@@ -98,7 +98,7 @@ describe('suffix strip', function () {
         expect(cnHelper()->isMarkdownRequest($request))->toBeTrue();
     });
 
-    test('keeps a file extension and the query string', function () {
+    test('keeps a file extension and the query string', function (): void {
         $request = cnRequest('/blue-shirt.html.md?p=2');
         cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
 
@@ -106,7 +106,7 @@ describe('suffix strip', function () {
         expect($request->setPathInfo()->getOriginalPathInfo())->toBe('/blue-shirt.html');
     });
 
-    test('maps index.md to the root page', function () {
+    test('maps index.md to the root page', function (): void {
         foreach (['/index.md' => '/', '/index.md?p=2' => '/?p=2', '/index.php/index.md' => '/index.php/'] as $uri => $expected) {
             $request = cnRequest($uri);
             cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
@@ -116,7 +116,7 @@ describe('suffix strip', function () {
         }
     });
 
-    test('keeps a page whose URL key is index', function () {
+    test('keeps a page whose URL key is index', function (): void {
         foreach (['/help/index.md' => '/help/index/', '/index.php/help/index.md' => '/index.php/help/index/'] as $uri => $expected) {
             $request = cnRequest($uri);
             cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
@@ -125,7 +125,7 @@ describe('suffix strip', function () {
         }
     });
 
-    test('strips a HEAD request like a GET', function () {
+    test('strips a HEAD request like a GET', function (): void {
         $request = cnRequest('/some-category.md', '', 'HEAD');
         cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
 
@@ -133,7 +133,7 @@ describe('suffix strip', function () {
         expect(cnHelper()->isMarkdownRequest($request))->toBeTrue();
     });
 
-    test('maps index.md under a store code to the store root', function () {
+    test('maps index.md under a store code to the store root', function (): void {
         $code = Mage::app()->getStore()->getCode();
         Mage::app()->getStore()->setConfig('web/url/use_store', '1');
         foreach ([
@@ -149,7 +149,7 @@ describe('suffix strip', function () {
         }
     });
 
-    test('ignores a POST, a hidden file name and a URL without the suffix', function () {
+    test('ignores a POST, a hidden file name and a URL without the suffix', function (): void {
         foreach ([['/foo.md', 'POST'], ['/.md', 'GET'], ['/foo', 'GET']] as [$uri, $method]) {
             $request = cnRequest($uri, '', $method);
             cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
@@ -159,7 +159,7 @@ describe('suffix strip', function () {
         }
     });
 
-    test('does nothing when the feature is disabled', function () {
+    test('does nothing when the feature is disabled', function (): void {
         Mage::app()->getStore()->setConfig(Maho_ContentNegotiation_Helper_Data::XML_PATH_ENABLED, '0');
         $request = cnRequest('/foo.md');
         cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
@@ -168,8 +168,8 @@ describe('suffix strip', function () {
     });
 });
 
-describe('html response', function () {
-    test('announces the markdown version on an allowed route', function () {
+describe('html response', function (): void {
+    test('announces the markdown version on an allowed route', function (): void {
         $request = cnRoute(cnRequest('/blue-shirt.html'), 'catalog/product/view');
         $response = cnResponse();
         cnObserver()->negotiateResponse(new \Maho\Event\Observer());
@@ -181,13 +181,13 @@ describe('html response', function () {
         expect(cnHelper()->getMarkdownUrl($request))->not->toContain('/.md');
     });
 
-    test('drops the trailing slash before the suffix', function () {
+    test('drops the trailing slash before the suffix', function (): void {
         $request = cnRoute(cnRequest('/some-category/'), 'catalog/category/view');
 
         expect(cnHelper()->getMarkdownUrl($request))->toEndWith('/some-category.md');
     });
 
-    test('drops the query string from the link', function () {
+    test('drops the query string from the link', function (): void {
         cnRoute(cnRequest('/some-category/?p=2&order=name'), 'catalog/category/view');
         $response = cnResponse();
         cnObserver()->negotiateResponse(new \Maho\Event\Observer());
@@ -196,7 +196,7 @@ describe('html response', function () {
             ->toContain('/some-category.md>; rel="alternate"');
     });
 
-    test('adds no link on a route without a renderer', function () {
+    test('adds no link on a route without a renderer', function (): void {
         Mage::app()->getStore()->setConfig(Maho_ContentNegotiation_Helper_Data::XML_PATH_ALLOWED_ROUTES, 'customer/account/index');
         cnRoute(cnRequest('/customer/account/'), 'customer/account/index');
         $response = cnResponse();
@@ -205,7 +205,7 @@ describe('html response', function () {
         expect(cnHeaders($response))->not->toHaveKey('link')->not->toHaveKey('vary');
     });
 
-    test('keeps the suffix on a redirect of a suffixed request', function () {
+    test('keeps the suffix on a redirect of a suffixed request', function (): void {
         $base = Mage::app()->getStore()->getBaseUrl(Mage_Core_Model_Store::URL_TYPE_LINK);
         cnRequest('/index.php/about-us.md');
         cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
@@ -220,7 +220,7 @@ describe('html response', function () {
         expect(cnHeaders($response)['location'])->toBe(['https://elsewhere.test/about-us/']);
     });
 
-    test('keeps the suffix on the relative redirect of the canonical URL check', function () {
+    test('keeps the suffix on the relative redirect of the canonical URL check', function (): void {
         cnRequest('/index.php/about-us.md');
         cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
         foreach ([
@@ -236,7 +236,7 @@ describe('html response', function () {
         }
     });
 
-    test('links index.md on the root page', function () {
+    test('links index.md on the root page', function (): void {
         $base = Mage::app()->getStore()->getBaseUrl(Mage_Core_Model_Store::URL_TYPE_LINK);
         cnRoute(cnRequest('/'), 'cms/index/index');
         $response = cnResponse();
@@ -249,7 +249,7 @@ describe('html response', function () {
         expect(cnHelper()->toMarkdownUrl(rtrim($base, '/') . '?p=2'))->toBe($base . 'index.md');
     });
 
-    test('adds Accept to a Vary another module set', function () {
+    test('adds Accept to a Vary another module set', function (): void {
         cnRoute(cnRequest('/blue-shirt.html'), 'catalog/product/view');
         $response = cnResponse()->setHeader('Vary', 'Cookie');
         cnObserver()->negotiateResponse(new \Maho\Event\Observer());
@@ -257,7 +257,7 @@ describe('html response', function () {
         expect(cnHeaders($response)['vary'])->toBe(['Cookie', 'Accept']);
     });
 
-    test('keeps the api-catalog link next to the alternate link', function () {
+    test('keeps the api-catalog link next to the alternate link', function (): void {
         Mage::app()->getStore()->setConfig(
             Maho_ApiPlatform_Helper_Data::XML_PATH_PROTOCOL_PREFIX . Maho_ApiPlatform_Helper_Data::PROTOCOL_REST_V2,
             '1',
@@ -272,7 +272,7 @@ describe('html response', function () {
         expect(implode("\n", $links))->toContain('rel="api-catalog"')->toContain('rel="alternate"');
     });
 
-    test('leaves other routes alone', function () {
+    test('leaves other routes alone', function (): void {
         cnRoute(cnRequest('/customer/account/', 'text/markdown'), 'customer/account/index');
         $response = cnResponse();
         cnObserver()->negotiateResponse(new \Maho\Event\Observer());
@@ -281,7 +281,7 @@ describe('html response', function () {
         expect(cnHeaders($response))->not->toHaveKey('vary');
     });
 
-    test('leaves a non-200 response alone', function () {
+    test('leaves a non-200 response alone', function (): void {
         cnRoute(cnRequest('/blue-shirt.html', 'text/markdown'), 'catalog/product/view');
         $response = cnResponse()->setHttpResponseCode(404);
         cnObserver()->negotiateResponse(new \Maho\Event\Observer());
@@ -290,8 +290,8 @@ describe('html response', function () {
     });
 });
 
-describe('markdown response', function () {
-    test('replaces the layout output and sets the headers', function () {
+describe('markdown response', function (): void {
+    test('replaces the layout output and sets the headers', function (): void {
         $product = cnRegisterProduct();
         $request = cnRoute(cnRequest('/blue-shirt.html', 'text/markdown'), 'catalog/product/view');
         $response = cnResponse();
@@ -308,7 +308,7 @@ describe('markdown response', function () {
         expect($response->getBody())->toContain('- SKU: ' . $product->getSku());
     });
 
-    test('serves the cached markdown before the action runs', function () {
+    test('serves the cached markdown before the action runs', function (): void {
         if (!Mage::app()->useCache(Mage_Core_Block_Abstract::CACHE_GROUP)) {
             $this->markTestSkipped('The block_html cache is disabled.');
         }
@@ -336,7 +336,7 @@ describe('markdown response', function () {
         }
     });
 
-    test('does not cache when the lifetime is zero', function () {
+    test('does not cache when the lifetime is zero', function (): void {
         if (!Mage::app()->useCache(Mage_Core_Block_Abstract::CACHE_GROUP)) {
             $this->markTestSkipped('The block_html cache is disabled.');
         }
@@ -354,7 +354,7 @@ describe('markdown response', function () {
         expect(Mage::app()->loadCache($cacheId))->toBeFalse();
     });
 
-    test('keys the cache by URI, so a page named by a query parameter gets its own entry', function () {
+    test('keys the cache by URI, so a page named by a query parameter gets its own entry', function (): void {
         $plain = cnHelper()->getCacheId(cnRequest('/some-category/'));
         expect(cnHelper()->getCacheId(cnRequest('/other-category/')))->not->toBe($plain);
 
@@ -366,7 +366,7 @@ describe('markdown response', function () {
         expect(cnHelper()->getCacheId(Mage::app()->getRequest()))->toBe($plain);
     });
 
-    test('answers 404 to a suffixed request on a route without markdown', function () {
+    test('answers 404 to a suffixed request on a route without markdown', function (): void {
         foreach (['customer/account/index', 'catalog/product/view'] as $route) {
             cnRequest('/some-page.md');
             cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
@@ -380,7 +380,7 @@ describe('markdown response', function () {
         }
     });
 
-    test('leaves a suffixed request alone when the page is not 200', function () {
+    test('leaves a suffixed request alone when the page is not 200', function (): void {
         cnRequest('/missing.md');
         cnObserver()->stripMarkdownSuffix(new \Maho\Event\Observer());
         cnRoute(Mage::app()->getRequest(), 'cms/index/noRoute');
@@ -390,7 +390,7 @@ describe('markdown response', function () {
         expect($response->getBody())->toBe('<html><body>page</body></html>');
     });
 
-    test('keeps the html when the page has nothing to render', function () {
+    test('keeps the html when the page has nothing to render', function (): void {
         $request = cnRoute(cnRequest('/blue-shirt.html', 'text/markdown'), 'catalog/product/view');
         $response = cnResponse();
         $controller = cnRenderLayout($request, $response);
@@ -402,8 +402,8 @@ describe('markdown response', function () {
     });
 });
 
-describe('resolver', function () {
-    test('reads the renderers from config', function () {
+describe('resolver', function (): void {
+    test('reads the renderers from config', function (): void {
         /** @var Maho_ContentNegotiation_Model_Resolver $resolver */
         $resolver = Mage::getSingleton('contentnegotiation/resolver');
 
@@ -414,7 +414,7 @@ describe('resolver', function () {
         expect($resolver->hasRenderer('blog/index/category'))->toBeTrue();
     });
 
-    test('tells whether a route has a markdown version', function () {
+    test('tells whether a route has a markdown version', function (): void {
         expect(cnHelper()->hasMarkdown('cms/page/view'))->toBeTrue();
         expect(cnHelper()->hasMarkdown('customer/account/index'))->toBeFalse();
 

@@ -47,12 +47,12 @@ function analyticsFeatureRequest(string $day, array $data = []): Request
     return Request::fromArray($data + ['dataset' => 'sales_orders', 'metrics' => ['units'], 'scope' => 'all', 'from' => $day, 'to' => $day, 'storeIds' => [1]]);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getCacheInstance()->banUse(Mage_Reports_Model_Analytics_Runner::CACHE_TYPE);
     analyticsFeatureOrders();
 });
 
-afterAll(function () {
+afterAll(function (): void {
     // tearDown() resets Mage after each test, so the cleanup starts it again and leaves it reset
     Mage::app();
     Mage::register('isSecureArea', true, true);
@@ -66,8 +66,8 @@ afterAll(function () {
     }
 });
 
-describe('the records behind a report', function () {
-    it('lists the orders of the report, newest first, with their IDs', function () {
+describe('the records behind a report', function (): void {
+    it('lists the orders of the report, newest first, with their IDs', function (): void {
         $orders = analyticsFeatureOrders()['one'];
         $result = Mage::getService('reports/analytics')->records(analyticsFeatureRequest(ANALYTICS_FEATURES_DAY_ONE), Mage_Reports_Model_Analytics_Access::full());
 
@@ -82,7 +82,7 @@ describe('the records behind a report', function () {
             ->and($linked)->not->toHaveKey('route');
     });
 
-    it('keeps the filters of the report and hides the personal fields without the permission', function () {
+    it('keeps the filters of the report and hides the personal fields without the permission', function (): void {
         $request = analyticsFeatureRequest(ANALYTICS_FEATURES_DAY_ONE, ['filters' => [['field' => 'status', 'operator' => 'eq', 'value' => 'processing']]]);
         $access = new Mage_Reports_Model_Analytics_Access(null, false, null, null);
         $result = Mage::getService('reports/analytics')->records($request, $access);
@@ -91,7 +91,7 @@ describe('the records behind a report', function () {
             ->and(array_column($result['columns'], 'key'))->not->toContain('customer_email');
     });
 
-    it('refuses the records to a caller without their permission', function () {
+    it('refuses the records to a caller without their permission', function (): void {
         $access = new Mage_Reports_Model_Analytics_Access(null, true, null, ['customers']);
 
         expect(fn() => Mage::getService('reports/analytics')->records(analyticsFeatureRequest(ANALYTICS_FEATURES_DAY_ONE), $access))
@@ -99,8 +99,8 @@ describe('the records behind a report', function () {
     });
 });
 
-describe('the totals', function () {
-    it('adds up the rows for the totals, and queries the totals when a metric does not add up or the limit cuts the rows', function () {
+describe('the totals', function (): void {
+    it('adds up the rows for the totals, and queries the totals when a metric does not add up or the limit cuts the rows', function (): void {
         $runner = Mage::getSingleton('reports/analytics_runner');
         $access = Mage_Reports_Model_Analytics_Access::full();
         $request = analyticsFeatureRequest(ANALYTICS_FEATURES_DAY_ONE, ['metrics' => ['units', 'orders', 'sales_total', 'aov'], 'dimensions' => ['status']]);
@@ -116,8 +116,8 @@ describe('the totals', function () {
     });
 });
 
-describe('the explanation of a change', function () {
-    it('ranks the order statuses by how much of the drop of units they caused', function () {
+describe('the explanation of a change', function (): void {
+    it('ranks the order statuses by how much of the drop of units they caused', function (): void {
         $result = Mage::getService('reports/analytics')->explain(
             analyticsFeatureRequest(ANALYTICS_FEATURES_DAY_TWO, ['compare' => 'previous_period']),
             Mage_Reports_Model_Analytics_Access::full(),
@@ -131,7 +131,7 @@ describe('the explanation of a change', function () {
             ->and(array_column($result['dimensions'][0]['drivers'], 'share'))->toBe([75.0, 25.0]);
     });
 
-    it('shows a grouping once when another grouping splits the orders the same way', function () {
+    it('shows a grouping once when another grouping splits the orders the same way', function (): void {
         $product = ReportFixture::createProduct('analytics_explain_twins', 10.0);
         ReportFixture::placeOrder($product, 2, '2004-05-20 12:00:00');
         ReportFixture::placeOrder($product, 1, '2004-05-20 13:00:00', customer: ReportFixture::createCustomer('analytics_twins'));
@@ -148,7 +148,7 @@ describe('the explanation of a change', function () {
             ->and(array_column($result['dimensions'][0]['drivers'], 'change'))->toBe([-1.0, -1.0]);
     });
 
-    it('refuses to explain a dataset that has no period', function () {
+    it('refuses to explain a dataset that has no period', function (): void {
         $request = Request::fromArray(['dataset' => 'catalog_stock', 'metrics' => ['qty_on_hand']]);
 
         expect(fn() => Mage::getService('reports/analytics')->explain($request, Mage_Reports_Model_Analytics_Access::full(), 'qty_on_hand'))
@@ -156,18 +156,18 @@ describe('the explanation of a change', function () {
     });
 });
 
-describe('the dashboard, the notes and the targets', function () {
-    beforeEach(function () {
+describe('the dashboard, the notes and the targets', function (): void {
+    beforeEach(function (): void {
         $this->owner = AdminRoleFixture::login(['admin/report']);
         $this->other = AdminRoleFixture::login(['admin/report']);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         AdminRoleFixture::delete($this->owner);
         AdminRoleFixture::delete($this->other);
     });
 
-    it('pins a shared report to the dashboard of another administrator, until its owner stops sharing it', function () {
+    it('pins a shared report to the dashboard of another administrator, until its owner stops sharing it', function (): void {
         $service = Mage::getService('reports/savedReport');
         $access = Mage_Reports_Model_Analytics_Access::full();
         $report = $service->save($service->newReport()->setName('Units')->setIsShared()->setRequestData(['dataset' => 'sales_orders', 'metrics' => ['units']]), (int) $this->owner->getId(), $access);
@@ -185,7 +185,7 @@ describe('the dashboard, the notes and the targets', function () {
         expect($service->pinnedIds($other))->toBe([]);
     });
 
-    it('lets only the author change a note, and shows the notes on the days of a report', function () {
+    it('lets only the author change a note, and shows the notes on the days of a report', function (): void {
         $service = Mage::getService('reports/annotation');
         $note = $service->save($service->newAnnotation()->setAnnotationDate(ANALYTICS_FEATURES_DAY_ONE)->setTitle('  Newsletter sent  '), (int) $this->owner->getId());
 
@@ -211,7 +211,7 @@ describe('the dashboard, the notes and the targets', function () {
         }
     });
 
-    it('keeps one target for each metric and month, refuses an average, and spreads it over the days of a report', function () {
+    it('keeps one target for each metric and month, refuses an average, and spreads it over the days of a report', function (): void {
         $service = Mage::getService('reports/target');
         $access = Mage_Reports_Model_Analytics_Access::full();
         $target = fn(string $metric, float $value) => $service->newTarget()->setDataset('sales_orders')->setMetric($metric)->setMonth('2004-05')->setValue($value);
@@ -238,7 +238,7 @@ describe('the dashboard, the notes and the targets', function () {
         }
     });
 
-    it('applies the target of one store view only to a report on that store view', function () {
+    it('applies the target of one store view only to a report on that store view', function (): void {
         $service = Mage::getService('reports/target');
         $access = Mage_Reports_Model_Analytics_Access::full();
         $kept = $service->save($service->newTarget()->setDataset('sales_orders')->setMetric('units')->setMonth('2004-05')->setValue(31.0)->setStoreId(1), $access);
@@ -256,7 +256,7 @@ describe('the dashboard, the notes and the targets', function () {
         }
     });
 
-    it('refuses a month that does not exist, and hides the targets of a dataset or a store that the caller may not read', function () {
+    it('refuses a month that does not exist, and hides the targets of a dataset or a store that the caller may not read', function (): void {
         $service = Mage::getService('reports/target');
         $full = Mage_Reports_Model_Analytics_Access::full();
         foreach (['2026-13', '2026-00'] as $month) {

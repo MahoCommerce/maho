@@ -50,7 +50,7 @@ function storageS3MockMount(string $xml, array &$sent): Mount
     return $mount->withoutChangeEvents();
 }
 
-describe('Maho\Storage\Mount on S3 without object ACLs', function () {
+describe('Maho\Storage\Mount on S3 without object ACLs', function (): void {
     beforeEach(function (): void {
         if (!class_exists(AwsS3V3Adapter::class)) {
             $this->markTestSkipped('league/flysystem-aws-s3-v3 is not installed');

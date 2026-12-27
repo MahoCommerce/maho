@@ -12,7 +12,7 @@ use Tests\MahoBrowserTestCase;
 
 uses(MahoBrowserTestCase::class)->group('browser');
 
-it('keeps a long active filter value inside its tag in the sidebar', function () {
+it('keeps a long active filter value inside its tag in the sidebar', function (): void {
     $rootId = Mage::app()->getDefaultStoreView()->getRootCategoryId();
     $categoryId = (int) Mage::getResourceModel('catalog/category_collection')
         ->addAttributeToFilter('path', ['like' => "1/{$rootId}/%"])

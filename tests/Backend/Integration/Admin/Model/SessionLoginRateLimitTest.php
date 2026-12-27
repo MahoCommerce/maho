@@ -19,18 +19,18 @@ const SESSION_LIMIT_USER = 'session_limit_test';
 const SESSION_LIMIT_PASSWORD = 'SessionLimit-test-12345';
 const SESSION_LIMIT_EMAIL = 'admin-forgot-limit@example.com';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(SESSION_LIMIT_USER, SESSION_LIMIT_PASSWORD);
     Mage::app()->getStore()->setConfig(Mage_Admin_Model_Session::XML_PATH_LOGIN_RATE_LIMIT, '2');
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(SESSION_LIMIT_USER);
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
 });
 
-it('refuses the right password after too many rejected admin logins', function () {
+it('refuses the right password after too many rejected admin logins', function (): void {
     /** @var Mage_Admin_Model_Session $session */
     $session = Mage::getSingleton('admin/session');
 
@@ -45,7 +45,7 @@ it('refuses the right password after too many rejected admin logins', function (
     expect($session->isLoggedIn())->toBeFalse();
 });
 
-it('counts a rejected password of the check for a 2FA code', function () {
+it('counts a rejected password of the check for a 2FA code', function (): void {
     /** @var Mage_Admin_Model_Session $session */
     $session = Mage::getSingleton('admin/session');
 
@@ -56,7 +56,7 @@ it('counts a rejected password of the check for a 2FA code', function () {
     expect($session->getLoginRateLimiter()->tooManyAttempts())->toBeTrue();
 });
 
-it('does not count the right password of the check for a 2FA code', function () {
+it('does not count the right password of the check for a 2FA code', function (): void {
     /** @var Mage_Admin_Model_Session $session */
     $session = Mage::getSingleton('admin/session');
 
@@ -66,7 +66,7 @@ it('does not count the right password of the check for a 2FA code', function () 
     expect($session->getLoginRateLimiter()->tooManyAttempts())->toBeFalse();
 });
 
-it('limits the admin password reset requests of one email', function () {
+it('limits the admin password reset requests of one email', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_FLOW_SECURE, (string) Mage_Customer_Model_Config_Forgotpassword::FLOW_EMAIL);
     $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_EMAIL_TIMES, '1');

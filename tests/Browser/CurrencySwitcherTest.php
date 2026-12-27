@@ -12,7 +12,7 @@ use Tests\MahoBrowserTestCase;
 
 uses(MahoBrowserTestCase::class)->group('browser');
 
-beforeEach(function () {
+beforeEach(function (): void {
     // Enable a second display currency so the storefront currency switcher renders.
     $config = Mage::getModel('core/config');
     $config->saveConfig('currency/options/base', 'USD');
@@ -36,7 +36,7 @@ function currencySwitcherProductUrl(): string
     return '/catalog/product/view/id/' . (int) $product->getId() . '/';
 }
 
-it('switches the storefront display currency and reflects it on the new page', function () {
+it('switches the storefront display currency and reflects it on the new page', function (): void {
     $productUrl = currencySwitcherProductUrl();
 
     // A normal product page with the multi-currency switcher in the header. The

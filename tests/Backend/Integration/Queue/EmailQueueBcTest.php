@@ -32,17 +32,17 @@ function makeLegacyEmailQueue(): Mage_Core_Model_Email_Queue
     return $queue;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     QueueManager::reset();
     clearQueueTable();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     clearQueueTable();
     QueueManager::reset();
 });
 
-it('dispatches a SendMessage onto the email queue via addMessageToQueue', function () {
+it('dispatches a SendMessage onto the email queue via addMessageToQueue', function (): void {
     makeLegacyEmailQueue()->addMessageToQueue();
 
     $rows = fetchQueueRows();
@@ -66,7 +66,7 @@ it('dispatches a SendMessage onto the email queue via addMessageToQueue', functi
     expect($message->eventType)->toBe('new_order');
 });
 
-it('deduplicates force-checked messages while one is pending', function () {
+it('deduplicates force-checked messages while one is pending', function (): void {
     $first = makeLegacyEmailQueue()->setIsForceCheck();
     $first->addMessageToQueue();
     $second = makeLegacyEmailQueue()->setIsForceCheck();
@@ -79,7 +79,7 @@ it('deduplicates force-checked messages while one is pending', function () {
     expect(fetchQueueRows())->toHaveCount(2);
 });
 
-it('rejects a message without recipients', function () {
+it('rejects a message without recipients', function (): void {
     $queue = Mage::getModel('core/email_queue');
     $queue->setMessageBody('body')->setMessageParameters(['subject' => 's']);
 
@@ -87,7 +87,7 @@ it('rejects a message without recipients', function () {
         ->toThrow(Mage_Core_Exception::class, 'Message recipients data must be set.');
 });
 
-it('always queues template sends outside developer mode', function () {
+it('always queues template sends outside developer mode', function (): void {
     $template = Mage::getModel('core/email_template');
     $template->setSenderName('Shop')
         ->setSenderEmail('shop@example.com')
@@ -103,7 +103,7 @@ it('always queues template sends outside developer mode', function () {
     expect($rows[0]['message_class'])->toBe(Mage_Core_Model_Email_SendMessage::class);
 });
 
-it('carries dispatch-time headers on the queued message', function () {
+it('carries dispatch-time headers on the queued message', function (): void {
     $template = Mage::getModel('core/email_template');
     $template->setSenderName('Shop')
         ->setSenderEmail('shop@example.com')

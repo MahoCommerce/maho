@@ -28,15 +28,15 @@ function renderNewsletterPreview(string $text): string
         ->toHtml();
 }
 
-describe('Mage_Adminhtml_Block_Newsletter_Template_Preview', function () {
-    it('resolves a media directive nested in an attribute (broken-image fix)', function () {
+describe('Mage_Adminhtml_Block_Newsletter_Template_Preview', function (): void {
+    it('resolves a media directive nested in an attribute (broken-image fix)', function (): void {
         $out = renderNewsletterPreview('<p><img src="{{media url="wysiwyg/logo.png"}}" alt="logo"></p>');
 
         expect($out)->toContain('media/wysiwyg/logo.png')
             ->and($out)->not->toContain('{{media');
     });
 
-    it('sanitizes markup that was wrapped in a directive (no XSS)', function () {
+    it('sanitizes markup that was wrapped in a directive (no XSS)', function (): void {
         $out = renderNewsletterPreview('{{<script>alert(document.cookie)</script>}}');
 
         expect($out)->not->toContain('<script');

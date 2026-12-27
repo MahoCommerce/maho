@@ -87,7 +87,7 @@ function rateAccessMessage(array $findings, string $rule): string
     ));
 }
 
-it('leaves the rate table to its resource model', function () {
+it('leaves the rate table to its resource model', function (): void {
     $findings = rateAccessFindings('/directory[\/_]currency_rate(?!s)/', rateTableWriters());
 
     expect($findings)->toBe([], rateAccessMessage(
@@ -96,7 +96,7 @@ it('leaves the rate table to its resource model', function () {
     ));
 });
 
-it('leaves the rate resource model to the currency model', function () {
+it('leaves the rate resource model to the currency model', function (): void {
     $findings = rateAccessFindings(
         '/getResource(Model|Singleton)\(\s*[\'"]directory\/currency[\'"]/',
         rateResourceCallers(),

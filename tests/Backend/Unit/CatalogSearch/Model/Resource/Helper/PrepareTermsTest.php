@@ -22,7 +22,7 @@ function boundSearchQuery(
     return implode(' ', $helper->prepareTerms($searchText, $maxWords, $minWordLength)[0]);
 }
 
-it('gives MySQL each word as a quoted phrase and drops operators and brackets', function (string $searchText, string $expected) {
+it('gives MySQL each word as a quoted phrase and drops operators and brackets', function (string $searchText, string $expected): void {
     $helper = new Mage_CatalogSearch_Model_Resource_Helper_Mysql('catalogsearch');
 
     expect(boundSearchQuery($helper, $searchText))->toBe($expected);
@@ -36,7 +36,7 @@ it('gives MySQL each word as a quoted phrase and drops operators and brackets', 
     'brackets' => [') test (brush -)', '"test" "brush"'],
 ]);
 
-it('gives SQLite the words without operators and brackets', function (string $searchText, string $expected) {
+it('gives SQLite the words without operators and brackets', function (string $searchText, string $expected): void {
     $helper = new Mage_CatalogSearch_Model_Resource_Helper_Sqlite('catalogsearch');
 
     expect(boundSearchQuery($helper, $searchText))->toBe($expected);
@@ -45,7 +45,7 @@ it('gives SQLite the words without operators and brackets', function (string $se
     'brackets' => ['(test)', 'test'],
 ]);
 
-it('drops the words that are too short and keeps the first words up to the limit', function (string $helperClass, string $expected) {
+it('drops the words that are too short and keeps the first words up to the limit', function (string $helperClass, string $expected): void {
     expect(boundSearchQuery(new $helperClass('catalogsearch'), 'x1 red x1 shirt with sleeves', 3, 3))->toBe($expected);
 })->with([
     'MySQL' => [Mage_CatalogSearch_Model_Resource_Helper_Mysql::class, '"red" "shirt" "with"'],

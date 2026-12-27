@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Maho::buildImageResizeCachePath', function () {
-    beforeEach(function () {
+describe('Maho::buildImageResizeCachePath', function (): void {
+    beforeEach(function (): void {
         $this->baseMediaPath = Mage::getBaseDir('media') . '/catalog/product';
         $this->params = [
             '_width' => 800,
@@ -28,24 +28,24 @@ describe('Maho::buildImageResizeCachePath', function () {
         $this->errorLevel = error_reporting(error_reporting() & ~E_USER_DEPRECATED);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         error_reporting($this->errorLevel);
     });
 
-    it('gives a different cache path to two source files that differ only by extension', function () {
+    it('gives a different cache path to two source files that differ only by extension', function (): void {
         $fromJpg = Maho::buildImageResizeCachePath($this->params, $this->baseMediaPath, '/i/m/image_76.jpg');
         $fromPng = Maho::buildImageResizeCachePath($this->params, $this->baseMediaPath, '/i/m/image_76.png');
 
         expect($fromJpg)->not->toBe($fromPng);
     });
 
-    it('keeps the source file name and appends the configured extension', function () {
+    it('keeps the source file name and appends the configured extension', function (): void {
         $path = Maho::buildImageResizeCachePath($this->params, $this->baseMediaPath, '/i/m/image_76.jpg');
 
         expect($path)->toEndWith('/i/m/image_76.jpg' . Maho::getConfiguredImageExtension());
     });
 
-    it('appends the configured extension to a source file that has no extension', function () {
+    it('appends the configured extension to a source file that has no extension', function (): void {
         $path = Maho::buildImageResizeCachePath($this->params, $this->baseMediaPath, '/i/m/image_76');
 
         expect($path)->toEndWith('/i/m/image_76' . Maho::getConfiguredImageExtension());

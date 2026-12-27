@@ -17,7 +17,7 @@ uses(Tests\MahoBackendTestCase::class);
  * one engine refuses, such as a function that SQLite has and PostgreSQL does not.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getCacheInstance()->banUse(Mage_Reports_Model_Analytics_Runner::CACHE_TYPE);
 });
 
@@ -45,7 +45,7 @@ function analyticsFailures(array $requests): array
     return $failures;
 }
 
-it('runs every preset of every data set, also with a comparison', function () {
+it('runs every preset of every data set, also with a comparison', function (): void {
     $requests = [];
     foreach (Mage::getService('reports/analytics')->datasets(Mage_Reports_Model_Analytics_Access::full()) as $dataset) {
         foreach ($dataset['presets'] as $preset) {
@@ -61,7 +61,7 @@ it('runs every preset of every data set, also with a comparison', function () {
         ->and(analyticsFailures($requests))->toBe([]);
 });
 
-it('runs every metric, every grouping and every filter field of every data set', function () {
+it('runs every metric, every grouping and every filter field of every data set', function (): void {
     $requests = [];
     foreach (Mage::getService('reports/analytics')->datasets(Mage_Reports_Model_Analytics_Access::full()) as $dataset) {
         $code = $dataset['code'];

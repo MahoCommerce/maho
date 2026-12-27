@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class);
 
-it('can load Maho classes and path is set correctly', function () {
+it('can load Maho classes and path is set correctly', function (): void {
     // Test that Mage class is available via autoloader
     expect(class_exists('Mage'))->toBeTrue();
     expect(class_exists('Mage_Core_Model_App'))->toBeTrue();

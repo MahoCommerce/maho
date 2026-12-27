@@ -19,7 +19,7 @@ uses(Tests\MahoBackendTestCase::class);
  * On MySQL, we force a fresh connection (by clearing the resource singleton's
  * connection cache via reflection) so that \Maho\Db\Driver\Mysql\Driver sets ONLY_FULL_GROUP_BY.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     if ($adapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite does not enforce strict GROUP BY; test is MySQL/PostgreSQL only.');
@@ -175,7 +175,7 @@ function ratingReviewCleanFixture(array $fixture): void
 
 // ─── Requirement 1 ────────────────────────────────────────────────────────────
 
-it('loads the Rating collection with addEntityFilter applied without strict GROUP BY errors', function () {
+it('loads the Rating collection with addEntityFilter applied without strict GROUP BY errors', function (): void {
     /** @var Mage_Rating_Model_Resource_Rating_Collection $collection */
     $collection = Mage::getResourceModel('rating/rating_collection');
     $collection->addEntityFilter('product');
@@ -188,7 +188,7 @@ it('loads the Rating collection with addEntityFilter applied without strict GROU
 // ─── Requirement 2 ────────────────────────────────────────────────────────────
 
 
-it('aggregates rating votes via getEntityAggregate and getReviewSummary without strict GROUP BY errors', function () {
+it('aggregates rating votes via getEntityAggregate and getReviewSummary without strict GROUP BY errors', function (): void {
     $fixture = ratingReviewInsertFixture();
     try {
         /** @var Mage_Rating_Model_Resource_Rating $resource */
@@ -210,7 +210,7 @@ it('aggregates rating votes via getEntityAggregate and getReviewSummary without 
 
 // ─── Requirement 3 ────────────────────────────────────────────────────────────
 
-it('re-aggregates the rating option table via aggregate() without strict GROUP BY errors', function () {
+it('re-aggregates the rating option table via aggregate() without strict GROUP BY errors', function (): void {
     $fixture = ratingReviewInsertFixture();
     try {
         /** @var Mage_Rating_Model_Resource_Rating_Option $optionResource */
@@ -237,7 +237,7 @@ it('re-aggregates the rating option table via aggregate() without strict GROUP B
 
 // ─── Requirement 4 ────────────────────────────────────────────────────────────
 
-it('re-aggregates the review summary table without strict GROUP BY errors', function () {
+it('re-aggregates the review summary table without strict GROUP BY errors', function (): void {
     /** @var Mage_Review_Model_Resource_Review_Summary $summaryResource */
     $summaryResource = Mage::getResourceModel('review/review_summary');
 
@@ -249,7 +249,7 @@ it('re-aggregates the review summary table without strict GROUP BY errors', func
 
 // ─── Requirement 5 ────────────────────────────────────────────────────────────
 
-it('loads the Review collection with addReviewsTotalCount applied without strict GROUP BY errors', function () {
+it('loads the Review collection with addReviewsTotalCount applied without strict GROUP BY errors', function (): void {
     /** @var Mage_Review_Model_Resource_Review_Collection $collection */
     $collection = Mage::getResourceModel('review/review_collection');
     $collection->addReviewsTotalCount();
@@ -267,7 +267,7 @@ it('loads the Review collection with addReviewsTotalCount applied without strict
 
 // ─── Requirement 6 ────────────────────────────────────────────────────────────
 
-it('loads the Review Product collection with store filters applied without strict GROUP BY errors', function () {
+it('loads the Review Product collection with store filters applied without strict GROUP BY errors', function (): void {
     // _applyStoresFilterToSelect uses GROUP BY rt.review_id when multiple store IDs are given.
     // We pass both store 0 (admin) and store 1 (default) to trigger the multi-store path.
     /** @var Mage_Review_Model_Resource_Review_Product_Collection $collection */

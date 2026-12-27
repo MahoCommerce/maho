@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('can load Maho admin classes and path is set correctly', function () {
+it('can load Maho admin classes and path is set correctly', function (): void {
     // Test that admin classes are available via autoloader
     expect(class_exists('Mage_Adminhtml_Helper_Data'))->toBeTrue();
     expect(class_exists('Mage_Admin_Model_Session'))->toBeTrue();

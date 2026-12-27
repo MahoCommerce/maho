@@ -40,7 +40,7 @@ function cmpfkCompareCount(): int
         ->getSize();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -55,7 +55,7 @@ beforeEach(function () {
     Mage::getSingleton('core/session')->getMessages(true);
 });
 
-it('refuses to clear the comparison list without a form key', function () {
+it('refuses to clear the comparison list without a form key', function (): void {
     $controller = cmpfkController('clear', []);
 
     $controller->dispatch('clear');
@@ -64,7 +64,7 @@ it('refuses to clear the comparison list without a form key', function () {
     expect(Mage::getSingleton('catalog/session')->getMessages()->count())->toBe(0);
 });
 
-it('refuses to remove a compared product without a form key', function () {
+it('refuses to remove a compared product without a form key', function (): void {
     $controller = cmpfkController('remove', ['product' => 1]);
 
     $controller->dispatch('remove');
@@ -75,7 +75,7 @@ it('refuses to remove a compared product without a form key', function () {
         ->toBe('Invalid form key. Please refresh the page.');
 });
 
-it('clears the comparison list when the form key is valid', function () {
+it('clears the comparison list when the form key is valid', function (): void {
     $product = Mage::getModel('catalog/product')->getCollection()
         ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->setPageSize(1)

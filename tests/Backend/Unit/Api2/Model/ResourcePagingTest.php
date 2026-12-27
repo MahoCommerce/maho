@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
  * The page and limit of a REST collection come from the query string. A value that is not a whole number, or a
  * limit of 0, answers the paging error with 400, not a TypeError with 500 or a collection with no limit.
  */
-it('checks the page and the limit of a collection request', function (mixed $page, mixed $limit, ?string $expected) {
+it('checks the page and the limit of a collection request', function (mixed $page, mixed $limit, ?string $expected): void {
     $get = $_GET;
     $_GET = array_filter(['page' => $page, 'limit' => $limit], fn($value) => $value !== null);
     $resource = new class extends Mage_Api2_Model_Resource {};

@@ -58,14 +58,14 @@ function dbExportReflect(string $method, mixed ...$arguments): mixed
     return new ReflectionMethod(DBExport::class, $method)->invoke($command, ...$arguments);
 }
 
-it('rejects an unknown --compression value', function () {
+it('rejects an unknown --compression value', function (): void {
     $result = dbExportTester()->run(['file' => 'dump.sql', '--compression' => 'bzip2']);
 
     $this->assertCommandIsInvalid($result);
     expect($result->getErrorOutput())->toContain('Invalid --compression value: bzip2');
 });
 
-it('refuses to overwrite an existing dump without --force', function () {
+it('refuses to overwrite an existing dump without --force', function (): void {
     $file = sys_get_temp_dir() . '/maho_dbexport_exists.sql';
     file_put_contents($file, 'x');
 
@@ -78,7 +78,7 @@ it('refuses to overwrite an existing dump without --force', function () {
     }
 });
 
-it('builds a MySQL pipeline without the password, with definer stripping and compression', function () {
+it('builds a MySQL pipeline without the password, with definer stripping and compression', function (): void {
     $command = dbExportReflect('buildExportCommand', dbExportConnection(['password' => 's3cr3t-pw']), '/tmp/dump.sql.gz', 'gzip', 'pv');
 
     expect($command)->toMatch('/^(mysqldump|mariadb-dump) --single-transaction --quick --no-tablespaces/')
@@ -91,13 +91,13 @@ it('builds a MySQL pipeline without the password, with definer stripping and com
         ->toEndWith("> '/tmp/dump.sql.gz'");
 });
 
-it('passes a non-default MySQL port to the client', function () {
+it('passes a non-default MySQL port to the client', function (): void {
     $command = dbExportReflect('buildExportCommand', dbExportConnection(['port' => '3307']), '/tmp/dump.sql', 'none', null);
 
     expect($command)->toContain("-P '3307'");
 });
 
-it('leaves the dump plain with --compression=none', function () {
+it('leaves the dump plain with --compression=none', function (): void {
     $command = dbExportReflect('buildExportCommand', dbExportConnection(), '/tmp/dump.sql', 'none', null);
 
     expect($command)->not->toContain('gzip')
@@ -105,7 +105,7 @@ it('leaves the dump plain with --compression=none', function () {
         ->toEndWith("> '/tmp/dump.sql'");
 });
 
-it('builds a PostgreSQL pipeline that keeps the password out of the argument list', function () {
+it('builds a PostgreSQL pipeline that keeps the password out of the argument list', function (): void {
     $command = dbExportReflect('buildExportCommand', dbExportConnection([
         'engine' => 'pgsql',
         'port' => '5433',
@@ -122,7 +122,7 @@ it('builds a PostgreSQL pipeline that keeps the password out of the argument lis
         ->not->toContain('sed');
 });
 
-it('builds a SQLite pipeline against the database file under var/db', function () {
+it('builds a SQLite pipeline against the database file under var/db', function (): void {
     $command = dbExportReflect('buildExportCommand', dbExportConnection([
         'engine' => 'sqlite',
         'dbname' => 'maho.sqlite',
@@ -133,12 +133,12 @@ it('builds a SQLite pipeline against the database file under var/db', function (
     );
 });
 
-it('keeps an absolute SQLite database path untouched', function () {
+it('keeps an absolute SQLite database path untouched', function (): void {
     expect(dbExportReflect('sqliteDatabaseFile', '/var/data/shop.sqlite'))->toBe('/var/data/shop.sqlite')
         ->and(dbExportReflect('sqliteDatabaseFile', 'shop.sqlite'))->toBe(MAHO_ROOT_DIR . '/var/db/shop.sqlite');
 });
 
-it('prints the resolved connection and the command in --dry-run mode', function () {
+it('prints the resolved connection and the command in --dry-run mode', function (): void {
     $conn = dbExportConnection(['host' => 'db.internal', 'password' => 'secret']);
     $command = "mysqldump maho > '/tmp/dump.sql'";
 
@@ -153,7 +153,7 @@ it('prints the resolved connection and the command in --dry-run mode', function 
         ->toContain($command);
 });
 
-it('removes a DEFINER clause but never changes a data row', function () {
+it('removes a DEFINER clause but never changes a data row', function (): void {
     $pipeline = dbExportReflect('buildExportCommand', dbExportConnection(), '/tmp/dump.sql', 'none', null);
     $sed = current(array_filter(explode(' | ', $pipeline), static fn(string $step): bool => str_starts_with($step, 'LANG=C')));
     $sed = preg_replace('/ > .*$/', '', $sed);
@@ -163,7 +163,7 @@ it('removes a DEFINER clause but never changes a data row', function () {
         ->toBe("/*!50017 */ /*!50003 TRIGGER t\nINSERT INTO x VALUES ('DEFINER = x */ y');\n");
 });
 
-it('passes the password in the environment and removes it afterwards', function (string $engine, string $variable) {
+it('passes the password in the environment and removes it afterwards', function (string $engine, string $variable): void {
     ob_start();
     $code = dbExportReflect('runShellCommand', 'printf %s "$' . $variable . '"', dbExportConnection(['engine' => $engine, 'password' => 'se cret']));
     $output = ob_get_clean();
@@ -173,7 +173,7 @@ it('passes the password in the environment and removes it afterwards', function 
         ->and(getenv($variable))->toBeFalse();
 })->with([['mysql', 'MYSQL_PWD'], ['pgsql', 'PGPASSWORD']]);
 
-it('keeps the password of the shell when local.xml has none', function () {
+it('keeps the password of the shell when local.xml has none', function (): void {
     putenv('MYSQL_PWD=from-shell');
 
     try {
@@ -189,7 +189,7 @@ it('keeps the password of the shell when local.xml has none', function () {
         ->and($after)->toBe('from-shell');
 });
 
-it('uses mariadb-dump when mysqldump is not installed', function () {
+it('uses mariadb-dump when mysqldump is not installed', function (): void {
     $directory = sys_get_temp_dir() . '/maho_dbexport_bin_' . uniqid();
     mkdir($directory);
     file_put_contents($directory . '/mariadb-dump', "#!/bin/sh\n");
@@ -209,7 +209,7 @@ it('uses mariadb-dump when mysqldump is not installed', function () {
     }
 });
 
-it('splits a host:port value and sends a socket path to --socket', function () {
+it('splits a host:port value and sends a socket path to --socket', function (): void {
     $split = dbExportReflect('buildExportCommand', dbExportConnection(['host' => 'db:3307']), '/tmp/dump.sql', 'none', null);
     $socket = dbExportReflect('buildExportCommand', dbExportConnection(['host' => '/run/mysqld/mysqld.sock']), '/tmp/dump.sql', 'none', null);
 
@@ -218,7 +218,7 @@ it('splits a host:port value and sends a socket path to --socket', function () {
         ->not->toContain('-P ');
 });
 
-it('splits a host in brackets, with or without a port', function (string $host, string $expected) {
+it('splits a host in brackets, with or without a port', function (string $host, string $expected): void {
     $command = dbExportReflect('buildExportCommand', dbExportConnection(['host' => $host]), '/tmp/dump.sql', 'none', null);
 
     expect($command)->toContain($expected);
@@ -228,7 +228,7 @@ it('splits a host in brackets, with or without a port', function (string $host, 
     ['::1', "-h '::1'"],
 ]);
 
-it('splits a host:port value for PostgreSQL', function (string $host, string $expected) {
+it('splits a host:port value for PostgreSQL', function (string $host, string $expected): void {
     $command = dbExportReflect('buildExportCommand', dbExportConnection(['engine' => 'pgsql', 'host' => $host]), '/tmp/dump.sql', 'none', null);
 
     expect($command)->toContain($expected);
@@ -238,26 +238,26 @@ it('splits a host:port value for PostgreSQL', function (string $host, string $ex
     ['/run/postgresql', "-h '/run/postgresql'"],
 ]);
 
-it('connects mysqldump to the socket of the unix_socket value', function () {
+it('connects mysqldump to the socket of the unix_socket value', function (): void {
     $command = dbExportReflect('buildExportCommand', dbExportConnection(['port' => '3307', 'unix_socket' => '/run/db.sock']), '/tmp/dump.sql', 'none', null);
 
     expect($command)->toContain("--socket='/run/db.sock'")->not->toContain('-P ');
 });
 
-it('passes a PostgreSQL port that is the default port', function () {
+it('passes a PostgreSQL port that is the default port', function (): void {
     $command = dbExportReflect('buildExportCommand', dbExportConnection(['engine' => 'pgsql', 'host' => 'db:5432']), '/tmp/dump.sql', 'none', null);
 
     expect($command)->toContain("-h 'db' -p '5432'");
 });
 
-it('gives the PostgreSQL tools the SSL and GSS settings of the connection, in a connection string', function () {
+it('gives the PostgreSQL tools the SSL and GSS settings of the connection, in a connection string', function (): void {
     $conn = dbExportConnection(['engine' => 'pgsql', 'sslmode' => 'verify-full', 'gssencmode' => 'require']);
     $command = dbExportReflect('buildExportCommand', $conn, '/tmp/dump.sql', 'none', null);
 
     expect($command)->toContain(escapeshellarg("dbname='maho' sslmode='verify-full' gssencmode='require'"));
 });
 
-it('removes the first line that MariaDB writes, but not a data row with the same text', function (string $suffix) {
+it('removes the first line that MariaDB writes, but not a data row with the same text', function (string $suffix): void {
     $pipeline = dbExportReflect('buildExportCommand', dbExportConnection(), '/tmp/dump.sql', 'none', null);
     $sed = current(array_filter(explode(' | ', $pipeline), static fn(string $step): bool => str_starts_with($step, 'LANG=C')));
     $sed = preg_replace('/ > .*$/', '', $sed);
@@ -268,7 +268,7 @@ it('removes the first line that MariaDB writes, but not a data row with the same
         ->toBe("CREATE TABLE t (a int);\n{$line}{$suffix}\n");
 })->with([[''], [' ']]);
 
-it('passes an option of the MySQL dump tool only when the help text lists it', function (string $help, bool $gtid, bool $statistics) {
+it('passes an option of the MySQL dump tool only when the help text lists it', function (string $help, bool $gtid, bool $statistics): void {
     $command = new class ('db:export', $help) extends DBExport {
         public function __construct(string $name, private string $help)
         {
@@ -292,7 +292,7 @@ it('passes an option of the MySQL dump tool only when the help text lists it', f
     'MariaDB' => ['--gtid', false, false],
 ]);
 
-it('reads the help text of a dump tool', function () {
+it('reads the help text of a dump tool', function (): void {
     $script = Mage::getBaseDir('var') . '/maho_fake_dump_' . uniqid();
     file_put_contents($script, "#!/bin/sh\necho '  --column-statistics Add an ANALYZE TABLE statement.'\n");
     chmod($script, 0755);
@@ -305,7 +305,7 @@ it('reads the help text of a dump tool', function () {
     }
 });
 
-it('refuses a local.xml that is empty or broken', function (string $content) {
+it('refuses a local.xml that is empty or broken', function (string $content): void {
     $file = (string) tempnam(sys_get_temp_dir(), 'maho_dbexport_xml_');
     file_put_contents($file, $content);
     $command = new class ('db:export', $file) extends DBExport {
@@ -329,7 +329,7 @@ it('refuses a local.xml that is empty or broken', function (string $content) {
     }
 })->with(['empty' => [''], 'broken' => ['<config><global>']]);
 
-it('fails a pipeline when a step before the last one fails', function () {
+it('fails a pipeline when a step before the last one fails', function (): void {
     expect(dbExportReflect('runShellCommand', 'false | true', dbExportConnection(['engine' => 'sqlite'])))->not->toBe(0);
 });
 
@@ -382,7 +382,7 @@ function dbExportRunRecording(DBExport $command, array $input): ExecutionResult
     return new CommandTester($command)->run($input);
 }
 
-it('keeps the existing dump and removes the partial file when a forced export fails', function () {
+it('keeps the existing dump and removes the partial file when a forced export fails', function (): void {
     $file = sys_get_temp_dir() . '/maho_dbexport_fail.sql';
     file_put_contents($file, 'old');
     $command = dbExportRecordingCommand(1, $file);
@@ -397,7 +397,7 @@ it('keeps the existing dump and removes the partial file when a forced export fa
     }
 });
 
-it('replaces the dump with a file that only the owner can read', function () {
+it('replaces the dump with a file that only the owner can read', function (): void {
     $file = sys_get_temp_dir() . '/maho_dbexport_mode.sql';
     file_put_contents($file, 'old');
     chmod($file, 0644);
@@ -415,7 +415,7 @@ it('replaces the dump with a file that only the owner can read', function () {
     }
 });
 
-it('runs no command and ignores an existing file with --dry-run', function () {
+it('runs no command and ignores an existing file with --dry-run', function (): void {
     $file = sys_get_temp_dir() . '/maho_dbexport_dry.sql';
     file_put_contents($file, 'x');
     $command = dbExportRecordingCommand(0);
@@ -430,7 +430,7 @@ it('runs no command and ignores an existing file with --dry-run', function () {
     }
 });
 
-it('refuses a SQLite database file that does not exist', function () {
+it('refuses a SQLite database file that does not exist', function (): void {
     $command = dbExportRecordingCommand(0, null, ['engine' => 'sqlite', 'dbname' => sys_get_temp_dir() . '/maho_dbexport_none.sqlite']);
 
     $result = dbExportRunRecording($command, ['file' => sys_get_temp_dir() . '/maho_dbexport_sqlite.sql', '--compression' => 'none']);
@@ -440,7 +440,7 @@ it('refuses a SQLite database file that does not exist', function () {
         ->and($result->getErrorOutput())->toContain('SQLite database file not found');
 });
 
-it('refuses an engine that has no dump tool', function () {
+it('refuses an engine that has no dump tool', function (): void {
     $command = dbExportRecordingCommand(0, null, ['engine' => 'oracle']);
 
     $result = dbExportRunRecording($command, ['file' => sys_get_temp_dir() . '/maho_dbexport_oracle.sql', '--compression' => 'none']);

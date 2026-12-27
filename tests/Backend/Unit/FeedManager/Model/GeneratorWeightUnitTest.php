@@ -74,12 +74,12 @@ function generatorWeightUnit(string $unit): void
     Mage::app()->getStore(1)->setConfig('general/locale/weight_unit', $unit);
 }
 
-afterEach(function () {
+afterEach(function (): void {
     generatorWeightUnit('');
 });
 
-describe('Feed fields that carry a weight', function () {
-    it('names the element an XML structure keeps', function () {
+describe('Feed fields that carry a weight', function (): void {
+    it('names the element an XML structure keeps', function (): void {
         $probe = generatorProbe(['file_format' => 'xml', 'xml_structure' => json_encode([
             ['tag' => 'g:id', 'source_type' => 'attribute', 'source_value' => 'sku'],
             ['tag' => 'g:shipping', 'children' => [
@@ -93,7 +93,7 @@ describe('Feed fields that carry a weight', function () {
     });
 
     // The merchant owns the structure, so a field that is not in it is not a missing field.
-    it('says nothing about an element the merchant removed', function () {
+    it('says nothing about an element the merchant removed', function (): void {
         $probe = generatorProbe(['file_format' => 'xml', 'xml_structure' => json_encode([
             ['tag' => 'g:id', 'source_type' => 'attribute', 'source_value' => 'sku'],
         ])]);
@@ -102,7 +102,7 @@ describe('Feed fields that carry a weight', function () {
         expect($probe->measureErrors())->toBe([]);
     });
 
-    it('names the property a JSON structure holds', function () {
+    it('names the property a JSON structure holds', function (): void {
         $probe = generatorProbe(['file_format' => 'json', 'json_structure' => json_encode([
             'id' => ['type' => 'string', 'source_type' => 'attribute', 'source_value' => 'sku'],
             'shipping' => ['type' => 'object', 'properties' => [
@@ -114,7 +114,7 @@ describe('Feed fields that carry a weight', function () {
         expect($probe->measureErrors())->toHaveCount(1);
     });
 
-    it('names the column a CSV builder holds', function () {
+    it('names the column a CSV builder holds', function (): void {
         $probe = generatorProbe(['file_format' => 'csv', 'csv_columns' => json_encode([
             ['name' => 'id', 'source_type' => 'attribute', 'source_value' => 'sku'],
             ['name' => 'product_weight', 'source_type' => 'attribute', 'source_value' => 'weight'],
@@ -124,14 +124,14 @@ describe('Feed fields that carry a weight', function () {
         expect($probe->measureErrors()[0])->toContain('Product Weight');
     });
 
-    it('names the platform defaults for a feed with no builder', function () {
+    it('names the platform defaults for a feed with no builder', function (): void {
         $probe = generatorProbe(['file_format' => 'csv']);
 
         expect($probe->exportedFieldNames())->toContain('product_weight', 'shipping_weight');
         expect($probe->measureErrors()[0])->toContain('Product Weight, Shipping Weight');
     });
 
-    it('leaves out a field that writes no value', function () {
+    it('leaves out a field that writes no value', function (): void {
         $probe = generatorProbe(['file_format' => 'xml', 'xml_structure' => json_encode([
             ['tag' => 'g:shipping_weight', 'source_type' => 'attribute', 'source_value' => ''],
         ])]);
@@ -140,7 +140,7 @@ describe('Feed fields that carry a weight', function () {
         expect($probe->measureErrors())->toBe([]);
     });
 
-    it('says nothing when the store declares a weight unit', function () {
+    it('says nothing when the store declares a weight unit', function (): void {
         generatorWeightUnit('kgs');
 
         $probe = generatorProbe(['file_format' => 'csv']);
@@ -149,8 +149,8 @@ describe('Feed fields that carry a weight', function () {
     });
 });
 
-describe('Item template weight', function () {
-    it('appends the store weight unit inside the element the platform declares', function () {
+describe('Item template weight', function (): void {
+    it('appends the store weight unit inside the element the platform declares', function (): void {
         generatorWeightUnit('kgs');
 
         $probe = generatorProbe([
@@ -161,7 +161,7 @@ describe('Item template weight', function () {
         expect($probe->renderItem(generatorProduct()))->toBe('<g:shipping_weight>2.5 kg</g:shipping_weight>');
     });
 
-    it('appends the unit to the older placeholder syntax too', function () {
+    it('appends the unit to the older placeholder syntax too', function (): void {
         generatorWeightUnit('kgs');
 
         $probe = generatorProbe([
@@ -172,7 +172,7 @@ describe('Item template weight', function () {
         expect($probe->renderItem(generatorProduct()))->toBe('<g:product_weight>2.5 kg</g:product_weight>');
     });
 
-    it('reads the element around a placeholder on its own line', function () {
+    it('reads the element around a placeholder on its own line', function (): void {
         generatorWeightUnit('kgs');
 
         $probe = generatorProbe([
@@ -184,7 +184,7 @@ describe('Item template weight', function () {
             ->toBe("<g:shipping_weight>\n    2.5 kg\n</g:shipping_weight>");
     });
 
-    it('reads the element around a placeholder that CDATA wraps', function () {
+    it('reads the element around a placeholder that CDATA wraps', function (): void {
         generatorWeightUnit('kgs');
 
         $probe = generatorProbe([
@@ -198,7 +198,7 @@ describe('Item template weight', function () {
     });
 
     // The merchant wrote the unit, so Maho leaves the stored value alone.
-    it('leaves a placeholder that shares its element alone', function () {
+    it('leaves a placeholder that shares its element alone', function (): void {
         generatorWeightUnit('kgs');
 
         $probe = generatorProbe([
@@ -209,7 +209,7 @@ describe('Item template weight', function () {
         expect($probe->renderItem(generatorProduct()))->toBe('<g:shipping_weight>2.5000 kg</g:shipping_weight>');
     });
 
-    it('leaves an element the platform does not declare alone', function () {
+    it('leaves an element the platform does not declare alone', function (): void {
         generatorWeightUnit('kgs');
 
         $probe = generatorProbe([
@@ -220,7 +220,7 @@ describe('Item template weight', function () {
         expect($probe->renderItem(generatorProduct()))->toBe('<weight_raw>2.5000</weight_raw>');
     });
 
-    it('names the weight elements of the template', function () {
+    it('names the weight elements of the template', function (): void {
         $probe = generatorProbe([
             'file_format' => 'xml',
             'xml_item_template' => "<g:id>{type=\"attribute\" value=\"sku\"}</g:id>\n"
@@ -232,8 +232,8 @@ describe('Item template weight', function () {
     });
 });
 
-describe('Builder field names carry the measure', function () {
-    it('applies the unit through the column name of a CSV builder', function () {
+describe('Builder field names carry the measure', function (): void {
+    it('applies the unit through the column name of a CSV builder', function (): void {
         generatorWeightUnit('kgs');
 
         $probe = generatorProbe(['file_format' => 'csv', 'csv_columns' => json_encode([
@@ -243,7 +243,7 @@ describe('Builder field names carry the measure', function () {
         expect($probe->mapper()->mapProduct(generatorProduct())['shipping_weight'])->toBe('2.5 kg');
     });
 
-    it('applies the unit through the property name of a JSON structure', function () {
+    it('applies the unit through the property name of a JSON structure', function (): void {
         generatorWeightUnit('kgs');
 
         $structure = [
@@ -255,7 +255,7 @@ describe('Builder field names carry the measure', function () {
             ->toBe(['shipping_weight' => '2.5 kg']);
     });
 
-    it('converts through the column name for a platform that accepts one unit', function () {
+    it('converts through the column name for a platform that accepts one unit', function (): void {
         generatorWeightUnit('lbs');
 
         $probe = generatorProbe(['file_format' => 'csv', 'csv_columns' => json_encode([

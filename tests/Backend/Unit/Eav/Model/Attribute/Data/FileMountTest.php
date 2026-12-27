@@ -14,7 +14,7 @@ use Maho\Storage\MountRegistry;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Eav_Model_Attribute_Data_File::compactValue()', function () {
+describe('Mage_Eav_Model_Attribute_Data_File::compactValue()', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_eav_file_' . uniqid();
         mkdir($this->root . '/customer', 0777, true);

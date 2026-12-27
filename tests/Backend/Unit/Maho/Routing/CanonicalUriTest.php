@@ -98,61 +98,61 @@ function canonicalUriLocation(Mage_Core_Controller_Response_Http $response): ?st
     return $response->getSymfonyResponse()->headers->get('Location');
 }
 
-describe('Front observer canonical URI', function () {
+describe('Front observer canonical URI', function (): void {
     beforeEach(fn() => canonicalUriConfig());
 
     afterEach(fn() => canonicalUriResetConfig());
 
-    it('redirects the bare front controller to the storefront root', function () {
+    it('redirects the bare front controller to the storefront root', function (): void {
         $response = canonicalUriDispatch('/index.php');
 
         expect($response->isRedirect())->toBeTrue();
         expect(canonicalUriLocation($response))->toBe('/');
     });
 
-    it('keeps the query string when redirecting the bare front controller', function () {
+    it('keeps the query string when redirecting the bare front controller', function (): void {
         $response = canonicalUriDispatch('/index.php?utm_source=newsletter');
 
         expect(canonicalUriLocation($response))->toBe('/?utm_source=newsletter');
     });
 
-    it('redirects a path served through the front controller', function () {
+    it('redirects a path served through the front controller', function (): void {
         $response = canonicalUriDispatch('/index.php/catalog/category/view/id/3');
 
         expect(canonicalUriLocation($response))->toBe('/catalog/category/view/id/3');
     });
 
-    it('keeps the subdirectory prefix of a store installed below the document root', function () {
+    it('keeps the subdirectory prefix of a store installed below the document root', function (): void {
         $response = canonicalUriDispatch('/shop/index.php/customer/account/login', '/shop/index.php');
 
         expect(canonicalUriLocation($response))->toBe('/shop/customer/account/login');
     });
 
-    it('leaves a path that only starts with the front controller name alone', function () {
+    it('leaves a path that only starts with the front controller name alone', function (): void {
         $response = canonicalUriDispatch('/index.php.bak');
 
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('leaves a legacy API request alone, since SOAP clients may not follow redirects', function () {
+    it('leaves a legacy API request alone, since SOAP clients may not follow redirects', function (): void {
         $response = canonicalUriDispatch('/index.php/api/soap?wsdl=1');
 
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('exempts a legacy API request even with a doubled slash', function () {
+    it('exempts a legacy API request even with a doubled slash', function (): void {
         $response = canonicalUriDispatch('//api/soap?wsdl=1');
 
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('strips a percent-encoded front controller script', function () {
+    it('strips a percent-encoded front controller script', function (): void {
         $response = canonicalUriDispatch('/%69ndex.php/catalog/category/view/id/3');
 
         expect(canonicalUriLocation($response))->toBe('/catalog/category/view/id/3');
     });
 
-    it('leaves a path parse_url cannot parse intact', function () {
+    it('leaves a path parse_url cannot parse intact', function (): void {
         canonicalUriConfig('add');
 
         $response = canonicalUriDispatch('/product/sku:123/');
@@ -160,7 +160,7 @@ describe('Front observer canonical URI', function () {
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('keeps the trailing slash on the root of a store installed below the document root', function () {
+    it('keeps the trailing slash on the root of a store installed below the document root', function (): void {
         canonicalUriConfig('remove', 'http://localhost/shop/');
 
         $response = canonicalUriDispatch('/shop/', '/shop/index.php');
@@ -168,7 +168,7 @@ describe('Front observer canonical URI', function () {
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('redirects the slashless subdirectory root to the storefront root', function () {
+    it('redirects the slashless subdirectory root to the storefront root', function (): void {
         canonicalUriConfig('remove', 'http://localhost/shop/');
 
         $response = canonicalUriDispatch('/shop', '/shop/index.php');
@@ -176,19 +176,19 @@ describe('Front observer canonical URI', function () {
         expect(canonicalUriLocation($response))->toBe('/shop/');
     });
 
-    it('leaves a rewritten URL alone', function () {
+    it('leaves a rewritten URL alone', function (): void {
         $response = canonicalUriDispatch('/catalog/category/view/id/3');
 
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('leaves a query string holding a URL untouched', function () {
+    it('leaves a query string holding a URL untouched', function (): void {
         $response = canonicalUriDispatch('/catalog/category/view/id/3?back=https://example.com/x');
 
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('never sends a Location the browser reads as another origin', function () {
+    it('never sends a Location the browser reads as another origin', function (): void {
         canonicalUriConfig('add');
 
         $response = canonicalUriDispatch('/\\example.com/x');
@@ -196,24 +196,24 @@ describe('Front observer canonical URI', function () {
         expect(canonicalUriLocation($response))->toBe('/example.com/x/');
     });
 
-    it('does not redirect a POST, which would lose the submitted body', function () {
+    it('does not redirect a POST, which would lose the submitted body', function (): void {
         $response = canonicalUriDispatch('/index.php', '/index.php', 'POST', ['form_key' => 'x']);
 
         expect($response->isRedirect())->toBeFalse();
     });
 });
 
-describe('Front observer canonical URI with a URL rewrite', function () {
+describe('Front observer canonical URI with a URL rewrite', function (): void {
     beforeEach(fn() => canonicalUriConfig('add'));
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::getSingleton('core/resource')->getConnection('core_write')
             ->delete(Mage::getSingleton('core/resource')->getTableName('core/url_rewrite'), ['id_path LIKE ?' => 'pest_canonical_%']);
         unset($_GET['___from_store']);
         canonicalUriResetConfig();
     });
 
-    it('adds the slash when ___from_store is an array and no rewrite matches', function () {
+    it('adds the slash when ___from_store is an array and no rewrite matches', function (): void {
         $_GET['___from_store'] = ['default'];
 
         $response = canonicalUriDispatch('/pest-no-rewrite', straight: false);
@@ -222,7 +222,7 @@ describe('Front observer canonical URI with a URL rewrite', function () {
             ->and(canonicalUriLocation($response))->toBe('/pest-no-rewrite/');
     });
 
-    it('goes to the target of a redirect rewrite with one redirect, or adds the slash to any other rewrite', function (string $options, string $target, string $uri, int $code, string $location) {
+    it('goes to the target of a redirect rewrite with one redirect, or adds the slash to any other rewrite', function (string $options, string $target, string $uri, int $code, string $location): void {
         Mage::getSingleton('core/resource')->getConnection('core_write')->insert(Mage::getSingleton('core/resource')->getTableName('core/url_rewrite'), [
             'store_id' => (int) Mage::app()->getStore()->getId(),
             'id_path' => 'pest_canonical_' . uniqid(),

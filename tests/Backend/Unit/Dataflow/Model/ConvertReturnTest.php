@@ -26,10 +26,10 @@ final class DataflowConvertReturnUpperProbe extends Mage_Dataflow_Model_Convert_
     }
 }
 
-it('returns the data of the container after Maho\Convert::convert()', function () {
+it('returns the data of the container after Maho\Convert::convert()', function (): void {
     expect(Maho\Convert::convert(ConvertReturnUpperProbe::class, 'upper', 'abc'))->toBe('ABC');
 });
 
-it('returns the data of the container after Mage_Dataflow_Model_Convert::convert()', function () {
+it('returns the data of the container after Mage_Dataflow_Model_Convert::convert()', function (): void {
     expect(Mage_Dataflow_Model_Convert::convert(DataflowConvertReturnUpperProbe::class, 'upper', 'abc'))->toBe('ABC');
 });

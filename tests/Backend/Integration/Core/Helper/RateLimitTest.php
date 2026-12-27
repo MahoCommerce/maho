@@ -10,12 +10,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->helper = Mage::helper('core');
 });
 
-describe('Value-keyed rate limiter', function () {
-    it('allows maxAttempts hits then blocks the next one', function () {
+describe('Value-keyed rate limiter', function (): void {
+    it('allows maxAttempts hits then blocks the next one', function (): void {
         $value = uniqid();
 
         for ($i = 0; $i < 3; $i++) {
@@ -24,7 +24,7 @@ describe('Value-keyed rate limiter', function () {
         expect($this->helper->rateLimiterBy('test', $value, 3, 60)->attempt())->toBeFalse();
     });
 
-    it('keeps independent budgets per value and per namespace', function () {
+    it('keeps independent budgets per value and per namespace', function (): void {
         $a = uniqid();
         $b = uniqid();
 
@@ -37,7 +37,7 @@ describe('Value-keyed rate limiter', function () {
         expect($this->helper->rateLimiterBy('other', $a, 1, 60)->attempt())->toBeTrue();
     });
 
-    it('treats tooManyAttempts as a pure read that consumes no budget', function () {
+    it('treats tooManyAttempts as a pure read that consumes no budget', function (): void {
         $value = uniqid();
         $limiter = $this->helper->rateLimiterBy('test', $value, 1, 60);
 
@@ -49,7 +49,7 @@ describe('Value-keyed rate limiter', function () {
         expect($limiter->tooManyAttempts())->toBeTrue();
     });
 
-    it('reports remaining budget and can be cleared', function () {
+    it('reports remaining budget and can be cleared', function (): void {
         $value = uniqid();
         $limiter = $this->helper->rateLimiterBy('test', $value, 3, 60);
 
@@ -62,7 +62,7 @@ describe('Value-keyed rate limiter', function () {
         expect($limiter->attempt())->toBeTrue();
     });
 
-    it('is disabled by a non-positive limit (never blocks, records nothing)', function () {
+    it('is disabled by a non-positive limit (never blocks, records nothing)', function (): void {
         $value = uniqid();
 
         for ($i = 0; $i < 20; $i++) {

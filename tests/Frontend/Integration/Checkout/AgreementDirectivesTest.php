@@ -26,11 +26,11 @@ function agreementProbeAgreement(bool $isHtml, string $content, string $checkbox
         ->setCheckboxText($checkboxText);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 });
 
-it('keeps the directives an HTML agreement resolves and resolves them per store', function () {
+it('keeps the directives an HTML agreement resolves and resolves them per store', function (): void {
     $agreement = agreementProbeAgreement(
         true,
         '<p>Read the <a href="{{store url="privacy-policy"}}">privacy policy</a>.</p>',
@@ -53,7 +53,7 @@ it('keeps the directives an HTML agreement resolves and resolves them per store'
     $agreement->delete();
 });
 
-it('sends no directive to an API client', function () {
+it('sends no directive to an API client', function (): void {
     $agreement = agreementProbeAgreement(
         true,
         '<p>Read the <a href="{{store url="privacy-policy"}}">privacy policy</a>.</p>',
@@ -66,7 +66,7 @@ it('sends no directive to an API client', function () {
         ->and($resolved->getCheckboxText())->toContain('/terms-and-conditions/')->not->toContain('{{store');
 });
 
-it('leaves the text of a text agreement literal', function () {
+it('leaves the text of a text agreement literal', function (): void {
     $agreement = agreementProbeAgreement(false, '{{store url="privacy-policy"}}', 'Accept');
     $agreement->save();
 
@@ -77,7 +77,7 @@ it('leaves the text of a text agreement literal', function () {
     $agreement->delete();
 });
 
-it('shows the agreements in the registration tab of the login page', function () {
+it('shows the agreements in the registration tab of the login page', function (): void {
     $layout = Mage::app()->getLayout();
     $layout->getUpdate()->addHandle(['default', 'customer_account_login'])->load();
     $layout->generateXml()->generateBlocks();

@@ -44,13 +44,13 @@ function orderCreateCartWithRequiredOption(Mage_Catalog_Model_Product $product, 
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->quote = orderCreateCartQuote();
     $this->create = Mage::getModel('adminhtml/sales_order_create')->setQuote($this->quote);
     $this->cleanup = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->cleanup as $model) {
         $model->delete();
     }
@@ -92,7 +92,7 @@ function orderCreateCartLines(Mage_Sales_Model_Quote $quote): array
     );
 }
 
-it('adds a variant that the storefront does not show as its configurable parent', function () {
+it('adds a variant that the storefront does not show as its configurable parent', function (): void {
     $variant = orderCreateCartVariant();
     if ($variant === null) {
         $this->markTestSkipped('The store has no configurable product with a variant that the storefront does not show');
@@ -104,7 +104,7 @@ it('adds a variant that the storefront does not show as its configurable parent'
     expect(orderCreateCartLines($this->quote))->toBe([[(int) $parent->getId(), false], [(int) $child->getId(), true]]);
 });
 
-it('adds a variant as its parent when the parent misses a required option', function () {
+it('adds a variant as its parent when the parent misses a required option', function (): void {
     $variant = orderCreateCartVariant();
     if ($variant === null) {
         $this->markTestSkipped('The store has no configurable product with a variant that the storefront does not show');
@@ -115,7 +115,7 @@ it('adds a variant as its parent when the parent misses a required option', func
     expect(orderCreateCartLines($this->quote))->toBe([[(int) $parent->getId(), false], [(int) $child->getId(), true]]);
 });
 
-it('refuses a product of another website', function () {
+it('refuses a product of another website', function (): void {
     $product = Mage::getModel('catalog/product')->setStoreId(0)
         ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
         ->setAttributeSetId(Mage::getModel('catalog/product')->getDefaultAttributeSetId())
@@ -132,7 +132,7 @@ it('refuses a product of another website', function () {
         ->and($this->quote->getAllItems())->toBe([]);
 });
 
-it('applies a coupon that applies, and keeps the coupon of the cart for one that does not', function () {
+it('applies a coupon that applies, and keeps the coupon of the cart for one that does not', function (): void {
     $product = Mage::getResourceModel('catalog/product_collection')
         ->addAttributeToFilter('type_id', Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
         ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)

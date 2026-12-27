@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Eav_Model_Attribute_Data_Text::validateValue()', function () {
+describe('Mage_Eav_Model_Attribute_Data_Text::validateValue()', function (): void {
     beforeEach(function (): void {
         $attribute = Mage::getSingleton('eav/config')->getAttribute('customer', 'middlename');
         $this->dataModel = Mage::getModel('eav/attribute_data_text')

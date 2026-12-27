@@ -93,7 +93,7 @@ function guest_lookup_order(): Mage_Sales_Model_Order
     return $order;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -115,7 +115,7 @@ beforeEach(function () {
     ];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     guest_lookup_limiter()->clear();
     Mage::unregister('current_order');
     if (isset($this->order)) {
@@ -126,15 +126,15 @@ afterEach(function () {
     }
 });
 
-describe('Guest order lookup rate limit', function () {
-    it('refuses a failed form lookup once the budget is spent', function () {
+describe('Guest order lookup rate limit', function (): void {
+    it('refuses a failed form lookup once the budget is spent', function (): void {
         guest_lookup_spend_budget();
 
         expect(guest_lookup_attempt($this->post))->toBeFalse();
         expect(guest_lookup_last_error())->toContain('Too many requests');
     });
 
-    it('counts every failed form lookup against the budget', function () {
+    it('counts every failed form lookup against the budget', function (): void {
         for ($i = 0; $i < GUEST_LOOKUP_BUDGET; $i++) {
             expect(guest_lookup_attempt($this->post))->toBeFalse();
             expect(guest_lookup_last_error())->toContain('Entered data is incorrect');
@@ -144,7 +144,7 @@ describe('Guest order lookup rate limit', function () {
         expect(guest_lookup_last_error())->toContain('Too many requests');
     });
 
-    it('does not load an order while the client is throttled', function () {
+    it('does not load an order while the client is throttled', function (): void {
         $this->order = guest_lookup_order();
         guest_lookup_spend_budget();
 
@@ -161,7 +161,7 @@ describe('Guest order lookup rate limit', function () {
         expect(Mage::registry('current_order'))->toBeNull();
     });
 
-    it('lets a correct lookup through while the budget remains', function () {
+    it('lets a correct lookup through while the budget remains', function (): void {
         $this->order = guest_lookup_order();
 
         $post = [
@@ -176,7 +176,7 @@ describe('Guest order lookup rate limit', function () {
         expect(Mage::registry('current_order'))->not->toBeNull();
     });
 
-    it('counts a failed cookie lookup against the same budget', function () {
+    it('counts a failed cookie lookup against the same budget', function (): void {
         $cookie = base64_encode('guessed-protect-code:' . $this->post['oar_order_id']);
 
         for ($i = 0; $i < GUEST_LOOKUP_BUDGET; $i++) {
@@ -188,7 +188,7 @@ describe('Guest order lookup rate limit', function () {
         expect(guest_lookup_last_error())->toContain('Too many requests');
     });
 
-    it('does not check a cookie protect code while the client is throttled', function () {
+    it('does not check a cookie protect code while the client is throttled', function (): void {
         $this->order = guest_lookup_order();
         guest_lookup_spend_budget();
 
@@ -199,7 +199,7 @@ describe('Guest order lookup rate limit', function () {
         expect(Mage::registry('current_order'))->toBeNull();
     });
 
-    it('counts a failed token read of the API against the same budget, and not a successful one', function () {
+    it('counts a failed token read of the API against the same budget, and not a successful one', function (): void {
         $this->order = guest_lookup_order();
         $this->order->setData('guest_access_token', 'pest-guest-token')->save();
         $service = Mage::getService('sales/order');

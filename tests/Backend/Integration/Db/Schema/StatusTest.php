@@ -13,7 +13,7 @@ use Maho\Db\Schema\Status;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_setup');
     $this->table = Mage::getSingleton('core/resource')->getTableName('core/resource');
 
@@ -34,23 +34,23 @@ beforeEach(function () {
     };
 });
 
-it('records the applied schema fingerprint when installing', function () {
+it('records the applied schema fingerprint when installing', function (): void {
     expect(($this->stored)())->toBe(Status::fingerprint());
 });
 
-it('reports no pending update on a converged database', function () {
+it('reports no pending update on a converged database', function (): void {
     expect(Status::isConverged($this->adapter))->toBeTrue();
     expect(Mage::app()->isSchemaUpdatePending())->toBeFalse();
 });
 
-it('re-records the fingerprint when a schema source changes but the database does not', function () {
+it('re-records the fingerprint when a schema source changes but the database does not', function (): void {
     ($this->store)('stale-fingerprint');
 
     expect(Status::isConverged($this->adapter))->toBeTrue();
     expect(($this->stored)())->toBe(Status::fingerprint());
 });
 
-it('reports a pending update when the database diverges from the declared schema', function () {
+it('reports a pending update when the database diverges from the declared schema', function (): void {
     $flagTable = Mage::getSingleton('core/resource')->getTableName('core/flag');
     $connection = $this->adapter->getConnection();
 
@@ -70,7 +70,7 @@ it('reports a pending update when the database diverges from the declared schema
     expect(($this->stored)())->toBe(Status::fingerprint());
 });
 
-it('drops a cached pending verdict once the fingerprint is recorded as applied', function () {
+it('drops a cached pending verdict once the fingerprint is recorded as applied', function (): void {
     // What a request that raced ./maho migrate leaves behind: the fingerprint
     // is unchanged by the migration, so a blindly trusted cache entry would
     // refuse every request for good.
@@ -91,7 +91,7 @@ it('drops a cached pending verdict once the fingerprint is recorded as applied',
     }
 });
 
-it('does not report a pending update over the storage engine of an undeclared table', function () {
+it('does not report a pending update over the storage engine of an undeclared table', function (): void {
     if (!($this->adapter instanceof Mysql)) {
         $this->markTestSkipped('MySQL-only test: other backends have no storage-engine concept.');
     }

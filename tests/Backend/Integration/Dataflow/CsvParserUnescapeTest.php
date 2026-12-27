@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Dataflow CSV parser', function () {
-    it('removes the space that the CSV export puts before a value that a spreadsheet reads as a formula', function () {
+describe('Dataflow CSV parser', function (): void {
+    it('removes the space that the CSV export puts before a value that a spreadsheet reads as a formula', function (): void {
         Mage::app()->getStore()->setConfig(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG, '1');
         $resource = Mage::getSingleton('core/resource');
         $write = $resource->getConnection('core_write');

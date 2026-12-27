@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Giftcard CRUD Operations', function () {
-    test('can create and save gift card to database', function () {
+describe('Giftcard CRUD Operations', function (): void {
+    test('can create and save gift card to database', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -32,7 +32,7 @@ describe('Giftcard CRUD Operations', function () {
         expect($giftcard->getUpdatedAt())->not->toBeNull();
     });
 
-    test('can load gift card by code', function () {
+    test('can load gift card by code', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -50,13 +50,13 @@ describe('Giftcard CRUD Operations', function () {
         expect((float) $loadedCard->getBalance())->toBe(200.00);
     });
 
-    test('loadByCode returns empty model for non-existent code', function () {
+    test('loadByCode returns empty model for non-existent code', function (): void {
         $loadedCard = Mage::getModel('giftcard/giftcard')->loadByCode('NONEXISTENT-CODE-12345');
 
         expect($loadedCard->getId())->toBeNull();
     });
 
-    test('can update gift card', function () {
+    test('can update gift card', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -85,8 +85,8 @@ describe('Giftcard CRUD Operations', function () {
 
 });
 
-describe('Giftcard Balance Operations with Database', function () {
-    test('use() deducts balance and creates history', function () {
+describe('Giftcard Balance Operations with Database', function (): void {
+    test('use() deducts balance and creates history', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -116,7 +116,7 @@ describe('Giftcard Balance Operations with Database', function () {
         expect((float) $lastEntry->getBalanceAfter())->toBe(70.00);
     });
 
-    test('use() transitions to USED status when balance reaches zero', function () {
+    test('use() transitions to USED status when balance reaches zero', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -135,7 +135,7 @@ describe('Giftcard Balance Operations with Database', function () {
         expect($reloaded->getStatus())->toBe(Maho_Giftcard_Model_Giftcard::STATUS_USED);
     });
 
-    test('use() keeps the card active while a balance remains', function (float $amount) {
+    test('use() keeps the card active while a balance remains', function (float $amount): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -158,7 +158,7 @@ describe('Giftcard Balance Operations with Database', function () {
         'most of the balance' => [99.00],
     ]);
 
-    test('use() records the stored balance in history when another request used the card first', function () {
+    test('use() records the stored balance in history when another request used the card first', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -181,7 +181,7 @@ describe('Giftcard Balance Operations with Database', function () {
         expect((float) $lastEntry->getBalanceAfter())->toBe(50.00);
     });
 
-    test('use() throws exception when amount exceeds balance', function () {
+    test('use() throws exception when amount exceeds balance', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -197,7 +197,7 @@ describe('Giftcard Balance Operations with Database', function () {
             ->toThrow(Mage_Core_Exception::class, 'Amount exceeds gift card balance.');
     });
 
-    test('use() throws exception for invalid card', function () {
+    test('use() throws exception for invalid card', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -213,7 +213,7 @@ describe('Giftcard Balance Operations with Database', function () {
             ->toThrow(Mage_Core_Exception::class, 'This gift card is not valid for use.');
     });
 
-    test('use() throws exception for zero or negative amount', function () {
+    test('use() throws exception for zero or negative amount', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -232,7 +232,7 @@ describe('Giftcard Balance Operations with Database', function () {
             ->toThrow(Mage_Core_Exception::class, 'Amount must be greater than zero.');
     });
 
-    test('refund() adds balance and creates history', function () {
+    test('refund() adds balance and creates history', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -257,7 +257,7 @@ describe('Giftcard Balance Operations with Database', function () {
         expect((float) $lastEntry->getBaseAmount())->toBe(50.00);
     });
 
-    test('adjustBalance() works for admin adjustments', function () {
+    test('adjustBalance() works for admin adjustments', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -282,7 +282,7 @@ describe('Giftcard Balance Operations with Database', function () {
         expect($lastEntry->getComment())->toBe('Admin bonus');
     });
 
-    test('adjustBalance() to zero sets USED status', function () {
+    test('adjustBalance() to zero sets USED status', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -299,7 +299,7 @@ describe('Giftcard Balance Operations with Database', function () {
         expect($giftcard->getStatus())->toBe(Maho_Giftcard_Model_Giftcard::STATUS_USED);
     });
 
-    test('adjustBalance() from zero reactivates card', function () {
+    test('adjustBalance() from zero reactivates card', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -317,8 +317,8 @@ describe('Giftcard Balance Operations with Database', function () {
     });
 });
 
-describe('Giftcard Expiration Validation', function () {
-    test('isValid() returns false for expired card without persisting the status', function () {
+describe('Giftcard Expiration Validation', function (): void {
+    test('isValid() returns false for expired card without persisting the status', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -345,8 +345,8 @@ describe('Giftcard Expiration Validation', function () {
 
 });
 
-describe('Giftcard Collection Operations', function () {
-    test('can filter collection by website', function () {
+describe('Giftcard Collection Operations', function (): void {
+    test('can filter collection by website', function (): void {
         $helper = Mage::helper('giftcard');
 
         $card1 = Mage::getModel('giftcard/giftcard');
@@ -371,8 +371,8 @@ describe('Giftcard Collection Operations', function () {
     });
 });
 
-describe('Giftcard History Integration', function () {
-    test('history entries are created for all operations', function () {
+describe('Giftcard History Integration', function (): void {
+    test('history entries are created for all operations', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 
@@ -407,7 +407,7 @@ describe('Giftcard History Integration', function () {
         ]);
     });
 
-    test('history entries have correct timestamps', function () {
+    test('history entries have correct timestamps', function (): void {
         $helper = Mage::helper('giftcard');
         $code = $helper->generateCode();
 

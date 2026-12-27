@@ -15,7 +15,7 @@ use Tests\Helpers\AdminRoleFixture;
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('runs a private saved report of any administrator', function () {
+it('runs a private saved report of any administrator', function (): void {
     $admin = AdminRoleFixture::login(['admin/report']);
     $service = Mage::getService('reports/savedReport');
     $report = $service->save($service->newReport()->setName('Private')->setIsShared(false)

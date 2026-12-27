@@ -13,7 +13,7 @@ uses(Tests\MahoBackendTestCase::class);
  * Every emailed or URL-borne secret must come from the CSPRNG. A value derived from the clock
  * or from a seeded generator can be narrowed down by an attacker who knows when it was issued.
  */
-describe('Security token generators', function () {
+describe('Security token generators', function (): void {
     $generators = [
         'core helper uniqHash' => fn() => Mage::helper('core')->uniqHash(),
         'customer reset token' => fn() => Mage::helper('customer')->generateResetPasswordLinkToken(),
@@ -26,7 +26,7 @@ describe('Security token generators', function () {
     ];
 
     foreach ($generators as $label => $generator) {
-        test("the $label is 32 characters long and unique", function () use ($generator) {
+        test("the $label is 32 characters long and unique", function () use ($generator): void {
             $tokens = [];
             for ($i = 0; $i < 50; $i++) {
                 $token = $generator();
@@ -45,7 +45,7 @@ describe('Security token generators', function () {
     ];
 
     foreach ($sources as [$class, $method]) {
-        test("$class::$method() does not derive its value from the clock or a seeded generator", function () use ($class, $method) {
+        test("$class::$method() does not derive its value from the clock or a seeded generator", function () use ($class, $method): void {
             $reflection = new ReflectionMethod($class, $method);
             $lines = file($reflection->getFileName());
             $body = implode('', array_slice(

@@ -53,7 +53,7 @@ function cmsPageSettingSitemapUrls(int $storeId): array
     return $sitemap->collectPageUrls($storeId);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->store = Mage::app()->getStore();
     $this->page = cmsPageSettingCreatePage();
     $this->store->setConfig(
@@ -62,18 +62,18 @@ beforeEach(function () {
     );
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->page->delete();
 });
 
-it('gives the home page the base URL in the sitemap', function () {
+it('gives the home page the base URL in the sitemap', function (): void {
     $urls = cmsPageSettingSitemapUrls((int) $this->store->getId());
 
     expect($urls)->toContain('')
         ->and($urls)->not->toContain($this->page->getIdentifier());
 });
 
-it('does not list the home page in llms.txt', function () {
+it('does not list the home page in llms.txt', function (): void {
     $store = $this->store;
     $pageLinks = fn(): string => implode("\n", Mage::getSingleton('sitemap/llms')->getPageLinks($store));
 
@@ -83,7 +83,7 @@ it('does not list the home page in llms.txt', function () {
     expect($pageLinks())->toContain($this->page->getTitle());
 });
 
-it('does not list the no-route page in the sitemap', function () {
+it('does not list the no-route page in the sitemap', function (): void {
     $noRoute = cmsPageSettingCreatePage();
     $saved = $this->store->getConfig(Mage_Cms_Helper_Page::XML_PATH_NO_ROUTE_PAGE);
     $this->store->setConfig(Mage_Cms_Helper_Page::XML_PATH_NO_ROUTE_PAGE, $noRoute->getIdentifier() . '|' . $noRoute->getId());

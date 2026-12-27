@@ -21,7 +21,7 @@ uses(Tests\MahoFrontendTestCase::class);
  * which the engine coerced until the file declared strict types.
  */
 
-it('renders the page header with its logo', function () {
+it('renders the page header with its logo', function (): void {
     $block = Mage::app()->getLayout()->createBlock('page/html_header');
     $block->setTemplate('page/html/header.phtml');
 
@@ -31,7 +31,7 @@ it('renders the page header with its logo', function () {
         ->and($html)->toContain('<img');
 });
 
-it('reads the logo size as a string', function () {
+it('reads the logo size as a string', function (): void {
     $block = Mage::app()->getLayout()->createBlock('page/html_header');
 
     expect($block->getLogoWidth())->toBeString()

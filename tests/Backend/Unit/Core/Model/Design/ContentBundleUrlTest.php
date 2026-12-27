@@ -10,7 +10,7 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 // The expected values follow the resolution of a relative reference in RFC 3986, section 5.
-describe('the relative URLs of a copied theme stylesheet', function () {
+describe('the relative URLs of a copied theme stylesheet', function (): void {
     $from = 'https://shop.test/skin/frontend/base/default/css/';
     $to = 'https://shop.test/media/theme/';
 

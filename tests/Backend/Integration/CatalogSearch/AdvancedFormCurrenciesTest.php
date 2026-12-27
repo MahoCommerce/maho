@@ -47,11 +47,11 @@ function withoutSelfRate(string $code, callable $work): void
     }
 }
 
-afterEach(function () {
+afterEach(function (): void {
     resetCurrencyState();
 });
 
-it('offers exactly the currencies the store can serve', function () {
+it('offers exactly the currencies the store can serve', function (): void {
     $store = requireUsdBaseStore();
     setStoreDisplayCurrency('USD', 'USD,EUR');
 
@@ -59,18 +59,18 @@ it('offers exactly the currencies the store can serve', function () {
         ->toBe(array_keys($store->getServeableCurrencyRates()));
 });
 
-it('offers the base currency without a rate row against itself', function () {
+it('offers the base currency without a rate row against itself', function (): void {
     $store = requireUsdBaseStore();
     setStoreDisplayCurrency('USD', 'USD,EUR');
 
-    withoutSelfRate('USD', function () use ($store) {
+    withoutSelfRate('USD', function () use ($store): void {
         $store->unsetData('serveable_currency_rates');
 
         expect(advancedFormBlock()->getAvailableCurrencies())->toHaveKey('USD');
     });
 });
 
-it('counts what it offers', function () {
+it('counts what it offers', function (): void {
     requireUsdBaseStore();
     setStoreDisplayCurrency('USD', 'USD,EUR');
 

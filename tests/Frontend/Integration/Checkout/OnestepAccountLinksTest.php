@@ -17,8 +17,8 @@ function onestepCheckoutHtml(): string
         ->toHtml();
 }
 
-describe('One step checkout account links', function () {
-    it('shows the login and register links when customer accounts are enabled', function () {
+describe('One step checkout account links', function (): void {
+    it('shows the login and register links when customer accounts are enabled', function (): void {
         Mage::app()->getStore()->setConfig('customer/account/enabled_in_frontend', '1');
 
         $html = onestepCheckoutHtml();
@@ -27,7 +27,7 @@ describe('One step checkout account links', function () {
         expect($html)->toContain('customer/account/create');
     });
 
-    it('hides the login and register links when customer accounts are disabled', function () {
+    it('hides the login and register links when customer accounts are disabled', function (): void {
         Mage::app()->getStore()->setConfig('customer/account/enabled_in_frontend', '0');
 
         $html = onestepCheckoutHtml();

@@ -10,8 +10,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Encrypted System Config Backend', function () {
-    test('encrypts value on save and decrypts on load', function () {
+describe('Encrypted System Config Backend', function (): void {
+    test('encrypts value on save and decrypts on load', function (): void {
         $path = 'test/encryption/' . uniqid();
         $secret = 'my-api-key-12345';
 
@@ -29,7 +29,7 @@ describe('Encrypted System Config Backend', function () {
         $loaded->delete();
     });
 
-    test('double save does not double-encrypt', function () {
+    test('double save does not double-encrypt', function (): void {
         $path = 'test/encryption/' . uniqid();
         $secret = 'double-save-secret';
 
@@ -50,7 +50,7 @@ describe('Encrypted System Config Backend', function () {
 
 });
 
-describe('AdminActivityLog Activity', function () {
+describe('AdminActivityLog Activity', function (): void {
     function createActivity(array $oldData, array $newData): Maho_AdminActivityLog_Model_Activity
     {
         $activity = Mage::getModel('adminactivitylog/activity');
@@ -65,7 +65,7 @@ describe('AdminActivityLog Activity', function () {
         return $activity;
     }
 
-    test('encrypts data on save and decrypts via getters', function () {
+    test('encrypts data on save and decrypts via getters', function (): void {
         $oldData = ['name' => 'Old Product', 'price' => '19.99'];
         $newData = ['name' => 'New Product', 'price' => '29.99'];
 
@@ -78,7 +78,7 @@ describe('AdminActivityLog Activity', function () {
         $loaded->delete();
     });
 
-    test('double save does not double-encrypt', function () {
+    test('double save does not double-encrypt', function (): void {
         $oldData = ['status' => 'enabled'];
         $newData = ['status' => 'disabled'];
 
@@ -92,7 +92,7 @@ describe('AdminActivityLog Activity', function () {
         $loaded->delete();
     });
 
-    test('raw data in database is encrypted', function () {
+    test('raw data in database is encrypted', function (): void {
         $oldData = ['secret' => 'sensitive-value'];
         $newData = ['secret' => 'new-sensitive-value'];
 
@@ -113,7 +113,7 @@ describe('AdminActivityLog Activity', function () {
     });
 });
 
-describe('FeedManager Destination', function () {
+describe('FeedManager Destination', function (): void {
     function createDestination(array $config): Maho_FeedManager_Model_Destination
     {
         $destination = Mage::getModel('feedmanager/destination');
@@ -125,7 +125,7 @@ describe('FeedManager Destination', function () {
         return $destination;
     }
 
-    test('encrypts config on save and decrypts via getConfigArray', function () {
+    test('encrypts config on save and decrypts via getConfigArray', function (): void {
         $config = ['host' => 'ftp.example.com', 'username' => 'admin', 'password' => 's3cret'];
 
         $destination = createDestination($config);
@@ -136,7 +136,7 @@ describe('FeedManager Destination', function () {
         $loaded->delete();
     });
 
-    test('double save does not double-encrypt', function () {
+    test('double save does not double-encrypt', function (): void {
         $config = ['host' => 'sftp.example.com', 'username' => 'user', 'password' => 'pass123'];
 
         $destination = createDestination($config);
@@ -148,7 +148,7 @@ describe('FeedManager Destination', function () {
         $loaded->delete();
     });
 
-    test('triple save does not corrupt data', function () {
+    test('triple save does not corrupt data', function (): void {
         $config = ['host' => 'ftp.test.com', 'port' => '22'];
 
         $destination = createDestination($config);
@@ -161,7 +161,7 @@ describe('FeedManager Destination', function () {
         $loaded->delete();
     });
 
-    test('raw config in database is encrypted', function () {
+    test('raw config in database is encrypted', function (): void {
         $config = ['host' => 'secret-host.example.com', 'password' => 'my-password'];
 
         $destination = createDestination($config);
@@ -180,7 +180,7 @@ describe('FeedManager Destination', function () {
         $destination->delete();
     });
 
-    test('getConfigValue works after save and reload', function () {
+    test('getConfigValue works after save and reload', function (): void {
         $config = ['host' => 'sftp.test.com', 'port' => '2222'];
 
         $destination = createDestination($config);
@@ -194,8 +194,8 @@ describe('FeedManager Destination', function () {
     });
 });
 
-describe('PayPal Vault Token', function () {
-    beforeEach(function () {
+describe('PayPal Vault Token', function (): void {
+    beforeEach(function (): void {
         $this->customer = Mage::getModel('customer/customer');
         $this->customer->setWebsiteId(Mage::app()->getStore()->getWebsiteId());
         $this->customer->setEmail('vault-test-' . uniqid() . '@example.com');
@@ -205,11 +205,11 @@ describe('PayPal Vault Token', function () {
         $this->customer->save();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->customer->delete();
     });
 
-    test('encrypts paypal_token_id on save and decrypts on load', function () {
+    test('encrypts paypal_token_id on save and decrypts on load', function (): void {
         $tokenId = 'paypal-vault-token-' . uniqid();
 
         $token = Mage::getModel('paypal/vault_token');
@@ -226,7 +226,7 @@ describe('PayPal Vault Token', function () {
         $loaded->delete();
     });
 
-    test('double save does not double-encrypt', function () {
+    test('double save does not double-encrypt', function (): void {
         $tokenId = 'paypal-vault-double-' . uniqid();
 
         $token = Mage::getModel('paypal/vault_token');
@@ -242,7 +242,7 @@ describe('PayPal Vault Token', function () {
         $loaded->delete();
     });
 
-    test('hash is consistent across saves', function () {
+    test('hash is consistent across saves', function (): void {
         $tokenId = 'paypal-hash-test-' . uniqid();
         $expectedHash = hash('sha256', $tokenId);
 
@@ -277,7 +277,7 @@ describe('PayPal Vault Token', function () {
     });
 });
 
-describe('Encryption key regeneration (recryptTable)', function () {
+describe('Encryption key regeneration (recryptTable)', function (): void {
     function simulateKeyRegeneration(string $table, string $primaryKey, array $columns): void
     {
         $oldKey = Mage::getEncryptionKeyAsBinary();
@@ -311,7 +311,7 @@ describe('Encryption key regeneration (recryptTable)', function () {
         Mage::app()->getConfig()->setNode('global/crypt/key', $newKeyHex);
     }
 
-    test('AdminActivityLog data survives key regeneration', function () {
+    test('AdminActivityLog data survives key regeneration', function (): void {
         $oldData = ['api_key' => 'secret-key-123'];
         $newData = ['api_key' => 'secret-key-456'];
 
@@ -338,7 +338,7 @@ describe('Encryption key regeneration (recryptTable)', function () {
         $loaded->delete();
     });
 
-    test('FeedManager Destination config survives key regeneration', function () {
+    test('FeedManager Destination config survives key regeneration', function (): void {
         $config = ['host' => 'sftp.example.com', 'username' => 'admin', 'password' => 'top-secret'];
 
         $destination = Mage::getModel('feedmanager/destination');
@@ -360,7 +360,7 @@ describe('Encryption key regeneration (recryptTable)', function () {
         $loaded->delete();
     });
 
-    test('PayPal Vault Token survives key regeneration', function () {
+    test('PayPal Vault Token survives key regeneration', function (): void {
         $tokenId = 'paypal-recrypt-test-' . uniqid();
 
         $customer = Mage::getModel('customer/customer');
@@ -392,13 +392,13 @@ describe('Encryption key regeneration (recryptTable)', function () {
     });
 });
 
-describe('Encryption key validation', function () {
-    test('accepts a key in the form stored in local.xml', function () {
+describe('Encryption key validation', function (): void {
+    test('accepts a key in the form stored in local.xml', function (): void {
         expect(Mage::helper('core')->validateKeyAsHex(Mage::generateEncryptionKeyAsHex()))->toBeTrue();
         expect(Mage::helper('core')->validateKeyAsHex(Mage::getEncryptionKeyAsHex()))->toBeTrue();
     });
 
-    test('rejects keys that would break sodium_hex2bin', function (string $key) {
+    test('rejects keys that would break sodium_hex2bin', function (string $key): void {
         expect(Mage::helper('core')->validateKeyAsHex($key))->toBeFalse();
     })->with([
         'empty' => '',
@@ -407,7 +407,7 @@ describe('Encryption key validation', function () {
         'binary length' => str_repeat('a', Mage_Core_Model_Encryption::KEY_LENGTH_BINARY),
     ]);
 
-    test('rejects an invalid key during install', function () {
+    test('rejects an invalid key during install', function (): void {
         $installer = Mage::getModel('install/installer');
         $dataModel = new Mage_Install_Model_Installer_Data();
         $installer->setDataModel($dataModel);
@@ -422,7 +422,7 @@ describe('Encryption key validation', function () {
             ->and($dataModel->getErrors())->toBe($errors);
     });
 
-    test('lists the config paths stored encrypted', function () {
+    test('lists the config paths stored encrypted', function (): void {
         expect(Mage::helper('core')->getEncryptedConfigPaths())->toContain('system/smtp/password');
     });
 });

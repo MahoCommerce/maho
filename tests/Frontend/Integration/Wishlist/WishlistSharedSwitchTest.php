@@ -25,7 +25,7 @@ function wishlistSharedController(string $code): Mage_Wishlist_SharedController
     return new Mage_Wishlist_SharedController($request, new Mage_Core_Controller_Response_Http());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -45,21 +45,21 @@ beforeEach(function () {
     $this->code = (string) $this->wishlist->getSharingCode();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::app()->getStore()->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_ENABLED, '1');
     Mage::register('isSecureArea', true, true);
     $this->customer->delete();
     Mage::unregister('isSecureArea');
 });
 
-it('returns the shared wishlist of a code', function () {
+it('returns the shared wishlist of a code', function (): void {
     $loadWishlist = new ReflectionMethod(Mage_Wishlist_SharedController::class, '_getWishlist');
 
     expect((int) Mage::getService('wishlist/wishlist')->getByCode($this->code, 1)->getId())->toBe((int) $this->wishlist->getId())
         ->and((int) $loadWishlist->invoke(wishlistSharedController($this->code))->getId())->toBe((int) $this->wishlist->getId());
 });
 
-it('finds no shared wishlist when the store has no wishlist', function () {
+it('finds no shared wishlist when the store has no wishlist', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_ENABLED, '0');
     $loadWishlist = new ReflectionMethod(Mage_Wishlist_SharedController::class, '_getWishlist');
 
@@ -68,7 +68,7 @@ it('finds no shared wishlist when the store has no wishlist', function () {
         ->and($loadWishlist->invoke(wishlistSharedController($this->code)))->toBeFalse();
 });
 
-it('finds no wishlist for a code that is unknown, empty, or of a wishlist that is not shared', function () {
+it('finds no wishlist for a code that is unknown, empty, or of a wishlist that is not shared', function (): void {
     $service = Mage::getService('wishlist/wishlist');
     expect(fn() => $service->getByCode('no-such-code', 1))->toThrow(Mage_Core_Exception_NoSuchEntity::class)
         ->and(fn() => $service->getByCode('', 1))->toThrow(Mage_Core_Exception_NoSuchEntity::class);

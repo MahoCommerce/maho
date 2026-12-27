@@ -34,7 +34,7 @@ const CODE_EDITOR_TYPE = <<<'JS'
     true
     JS;
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(CODE_EDITOR_ADMIN_USER, CODE_EDITOR_ADMIN_PASSWORD);
 
     $this->block = Mage::getModel('cms/block')
@@ -46,7 +46,7 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(CODE_EDITOR_ADMIN_USER);
     $this->block->delete();
 });
@@ -74,7 +74,7 @@ function openCodeEditor(object $test): object
     return $page;
 }
 
-it('shows the plain HTML in CodeMirror and writes each change to the textarea', function () {
+it('shows the plain HTML in CodeMirror and writes each change to the textarea', function (): void {
     $page = openCodeEditor($this);
 
     expect($page->script('window.tiptapEditors.get("block_content").codeEditor.isVisible()'))->toBeTrue()
@@ -93,7 +93,7 @@ it('shows the plain HTML in CodeMirror and writes each change to the textarea', 
         ->and($page->script('window.tiptapEditors.get("block_content").editor.getHTML()'))->toContain('card shadow rounded');
 });
 
-it('completes the Tailwind classes of the theme inside a class attribute', function () {
+it('completes the Tailwind classes of the theme inside a class attribute', function (): void {
     $page = openCodeEditor($this);
 
     $page->script('codeEditorType(" bg-pr")');
@@ -103,7 +103,7 @@ it('completes the Tailwind classes of the theme inside a class attribute', funct
         ->toContain('bg-primary');
 });
 
-it('marks a class that the storefront does not style', function () {
+it('marks a class that the storefront does not style', function (): void {
     $page = openCodeEditor($this);
 
     $page->script('codeEditorType(" mt-4 md:text-center txet-center")');
@@ -113,7 +113,7 @@ it('marks a class that the storefront does not style', function () {
         ->toBe(['txet-center']);
 });
 
-it('shows the color and the CSS of a class, suggests its short form, and sorts the classes', function () {
+it('shows the color and the CSS of a class, suggests its short form, and sorts the classes', function (): void {
     $page = openCodeEditor($this);
     $page->script(<<<'JS'
         (() => {
@@ -151,7 +151,7 @@ it('shows the color and the CSS of a class, suggests its short form, and sorts t
     expect($page->script('document.querySelector(".cm-completionInfo").textContent'))->toContain('background-color');
 });
 
-it('loads CodeMirror only when the source view opens', function () {
+it('loads CodeMirror only when the source view opens', function (): void {
     $page = adminLoginAndVisit(
         CODE_EDITOR_ADMIN_USER,
         CODE_EDITOR_ADMIN_PASSWORD,
@@ -171,7 +171,7 @@ it('loads CodeMirror only when the source view opens', function () {
         ->and($page->script('window.tiptapEditors.get("block_content").codeEditor.isVisible()'))->toBeTrue();
 });
 
-it('shows the source inside the editor with the Source button, and reads it back', function () {
+it('shows the source inside the editor with the Source button, and reads it back', function (): void {
     $page = adminLoginAndVisit(
         CODE_EDITOR_ADMIN_USER,
         CODE_EDITOR_ADMIN_PASSWORD,
@@ -201,7 +201,7 @@ it('shows the source inside the editor with the Source button, and reads it back
         ->and($page->script('window.tiptapEditors.get("block_content").editor.getHTML()'))->toContain('<h2>From the source</h2>');
 });
 
-it('edits the HTML of one cell from its badge, in one step that undo reverts', function () {
+it('edits the HTML of one cell from its badge, in one step that undo reverts', function (): void {
     $this->block->setContent(
         '<div data-type="maho-columns" data-preset="2-equal" data-gap="medium" data-style="none">'
         . '<div data-type="maho-column"><p>Left</p></div>'

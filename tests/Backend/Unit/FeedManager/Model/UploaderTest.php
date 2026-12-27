@@ -13,7 +13,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Maho_FeedManager_Model_Uploader for the Facebook API', function () {
+describe('Maho_FeedManager_Model_Uploader for the Facebook API', function (): void {
     it('names the file part after the feed file and not after the local temp file', function (): void {
         $body = '';
         $client = new MockHttpClient(function (string $method, string $url, array $options) use (&$body): MockResponse {

@@ -22,8 +22,8 @@ function guestOrderAssociationTemplate(): string
     );
 }
 
-describe('Guest order association is offered as a POST form', function () {
-    it('rejects GET on the route', function () {
+describe('Guest order association is offered as a POST form', function (): void {
+    it('rejects GET on the route', function (): void {
         $context = new \Symfony\Component\Routing\RequestContext();
         $context->setMethod('GET');
         $matcher = \Maho\Routing\RouteCollectionBuilder::createMatcher($context);
@@ -32,7 +32,7 @@ describe('Guest order association is offered as a POST form', function () {
             ->toThrow(\Symfony\Component\Routing\Exception\MethodNotAllowedException::class);
     });
 
-    it('accepts POST on the route', function () {
+    it('accepts POST on the route', function (): void {
         $context = new \Symfony\Component\Routing\RequestContext();
         $context->setMethod('POST');
         $matcher = \Maho\Routing\RouteCollectionBuilder::createMatcher($context);
@@ -41,14 +41,14 @@ describe('Guest order association is offered as a POST form', function () {
             ->toBe('sales.order.associateguestorders');
     });
 
-    it('submits the action with a POST form and a form key', function () {
+    it('submits the action with a POST form and a form key', function (): void {
         $template = guestOrderAssociationTemplate();
 
         expect($template)->toMatch('/<form\b[^\n]*method="post"/');
         expect($template)->toContain("getBlockHtml('formkey')");
     });
 
-    it('does not offer the action as a link', function () {
+    it('does not offer the action as a link', function (): void {
         $template = guestOrderAssociationTemplate();
 
         expect($template)->not->toMatch('/<a\b[^>]*associateGuestOrders/i');

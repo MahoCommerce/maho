@@ -87,7 +87,7 @@ function collectorBlockStore(): Table
         ->create();
 }
 
-it('gives an unnamed foreign key the name Table::addForeignKeyConstraint() generated', function () {
+it('gives an unnamed foreign key the name Table::addForeignKeyConstraint() generated', function (): void {
     // Pinned from an install made before the port to the DBAL editors.
     $table = finalizeCollectorTable(collectorBlockStore());
 
@@ -96,7 +96,7 @@ it('gives an unnamed foreign key the name Table::addForeignKeyConstraint() gener
     expect($table->hasIndex('IDX_A5A72945B092A811'))->toBeTrue();
 });
 
-it('keeps the unprefixed FK and index names under a table prefix', function () {
+it('keeps the unprefixed FK and index names under a table prefix', function (): void {
     $table = finalizeCollectorTable(collectorBlockStore(), 'pfx_');
 
     expect($table->getObjectName()->getUnqualifiedName()->getValue())->toBe('pfx_cms_block_store');
@@ -106,7 +106,7 @@ it('keeps the unprefixed FK and index names under a table prefix', function () {
     expect($table->hasIndex('IDX_A5A72945B092A811'))->toBeTrue();
 });
 
-it('prefixes the recorded former table names', function () {
+it('prefixes the recorded former table names', function (): void {
     $table = finalizeCollectorTable(
         collectorTable('api_idempotency_key')->setOptions(MahoSchema::renamed(from: 'maho_api_idempotency_keys'))->create(),
         'pfx_',
@@ -115,7 +115,7 @@ it('prefixes the recorded former table names', function () {
     expect(Renamer::previousTableNames($table))->toBe(['pfx_maho_api_idempotency_keys']);
 });
 
-it('gives a table utf8mb4 when it declares no charset, and keeps an explicit one', function () {
+it('gives a table utf8mb4 when it declares no charset, and keeps an explicit one', function (): void {
     $default = finalizeCollectorTable(collectorTable('plain')->create());
     $declared = finalizeCollectorTable(collectorTable('own')->setOptions(['charset' => 'latin1'])->create());
 
@@ -125,25 +125,25 @@ it('gives a table utf8mb4 when it declares no charset, and keeps an explicit one
     expect($declared->getOption('collation'))->toBe('utf8mb4_general_ci');
 });
 
-it('overrides a declared non-InnoDB engine', function () {
+it('overrides a declared non-InnoDB engine', function (): void {
     $table = finalizeCollectorTable(collectorTable('legacy_nonce')->setOptions(['engine' => 'MyISAM'])->create());
 
     expect($table->getOption('engine'))->toBe('InnoDB');
 });
 
-it('pins InnoDB on a table that declares no engine', function () {
+it('pins InnoDB on a table that declares no engine', function (): void {
     // Without the option DBAL emits no ENGINE clause at all, so the table would
     // silently inherit @@default_storage_engine.
     expect(finalizeCollectorTable(collectorTable('plain')->create())->getOption('engine'))->toBe('InnoDB');
 });
 
-it('keeps the table comment', function () {
+it('keeps the table comment', function (): void {
     $table = finalizeCollectorTable(collectorTable('t')->setComment('A comment')->create());
 
     expect($table->getComment())->toBe('A comment');
 });
 
-it('gives a SchemaEditor to a closure that asks for one', function () {
+it('gives a SchemaEditor to a closure that asks for one', function (): void {
     $editor = Schema::editor();
 
     declareCollectorClosure(function (SchemaEditor $schema): void {
@@ -153,7 +153,7 @@ it('gives a SchemaEditor to a closure that asks for one', function () {
     expect($editor->create()->hasTable('fresh'))->toBeTrue();
 });
 
-it('still runs a schema.php written for the Schema mutators', function () {
+it('still runs a schema.php written for the Schema mutators', function (): void {
     $editor = Schema::editor()->addTable(collectorTable('core_table')->create());
 
     // A third-party module written before DBAL 4.5.

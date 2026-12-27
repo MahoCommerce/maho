@@ -28,7 +28,7 @@ function resolveObservers(string $area, string $eventName): array
     return $events[$area][$eventName]['observers'] ?? [];
 }
 
-it('orders attribute observers by module dependency', function () {
+it('orders attribute observers by module dependency', function (): void {
     $observers = resolveObservers('frontend', 'customer_logout');
 
     $positions = [];
@@ -59,13 +59,13 @@ it('orders attribute observers by module dependency', function () {
     expect(count(array_unique($observerModulePositions)))->toBeGreaterThanOrEqual(2);
 });
 
-it('resolves attribute observers for the expected event', function () {
+it('resolves attribute observers for the expected event', function (): void {
     $observers = resolveObservers('global', 'customer_save_after');
 
     expect($observers)->toHaveKey('newsletter/observer::subscribeCustomer');
 });
 
-it('compiled attributes file contains alias field for all observers', function () {
+it('compiled attributes file contains alias field for all observers', function (): void {
     $compiled = Maho::getCompiledAttributes();
 
     foreach ($compiled['observers'] as $events) {

@@ -14,7 +14,7 @@ use Maho\Storage\Url\StoreBaseUrlGenerator;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Catalog_Model_Product_Attribute_Media_Api::update() on the media mount', function () {
+describe('Mage_Catalog_Model_Product_Attribute_Media_Api::update() on the media mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_media_api_' . uniqid();
         mkdir($this->root, 0777, true);

@@ -54,7 +54,7 @@ function slfResponseJson(Mage_Core_Controller_Response_Http $response): array
     return (array) json_decode((string) $response->getBody(), true);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -72,7 +72,7 @@ beforeEach(function () {
     $this->createdCustomerIds = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->createdCustomerIds !== []) {
         Mage::register('isSecureArea', true, true);
         foreach ($this->createdCustomerIds as $customerId) {
@@ -86,7 +86,7 @@ afterEach(function () {
     Mage::getSingleton('customer/session')->logout();
 });
 
-it('rejects a login request without a valid form key', function () {
+it('rejects a login request without a valid form key', function (): void {
     $response = slfDispatchLogin([
         'isAjax' => 1,
         'provider' => 'google',
@@ -96,7 +96,7 @@ it('rejects a login request without a valid form key', function () {
     expect(slfResponseJson($response)['error'])->toBeTrue();
 });
 
-it('rejects an unknown provider', function () {
+it('rejects an unknown provider', function (): void {
     $nonce = Mage::getModel('sociallogin/nonce')->issue();
     $response = slfDispatchLogin([
         'form_key' => $this->formKey,
@@ -107,7 +107,7 @@ it('rejects an unknown provider', function () {
     expect($response->getHttpResponseCode())->toBe(400);
 });
 
-it('logs in with a valid Google token, creates the customer, and links the identity', function () {
+it('logs in with a valid Google token, creates the customer, and links the identity', function (): void {
     $email = 'social-' . uniqid() . '@example.com';
     $sub = 'front-sub-' . uniqid();
     $nonce = Mage::getModel('sociallogin/nonce')->issue();
@@ -136,7 +136,7 @@ it('logs in with a valid Google token, creates the customer, and links the ident
         ->and($identity->getCustomerId())->toBe($customerId);
 });
 
-it('rejects a reused nonce', function () {
+it('rejects a reused nonce', function (): void {
     $email = 'social-' . uniqid() . '@example.com';
     $sub = 'front-sub-' . uniqid();
     $nonce = Mage::getModel('sociallogin/nonce')->issue();
@@ -162,7 +162,7 @@ it('rejects a reused nonce', function () {
     expect(Mage::getSingleton('customer/session')->isLoggedIn())->toBeFalse();
 });
 
-it('auto-links to an existing customer with the same verified email', function () {
+it('auto-links to an existing customer with the same verified email', function (): void {
     $email = 'social-link-' . uniqid() . '@example.com';
     $customer = Mage::getModel('customer/customer')
         ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
@@ -195,7 +195,7 @@ it('auto-links to an existing customer with the same verified email', function (
     expect($session->getCustomer()->getFirstname())->toBe('Existing');
 });
 
-it('replaces the password of a pending account that a social sign-in confirms, because nobody proved the email for it', function () {
+it('replaces the password of a pending account that a social sign-in confirms, because nobody proved the email for it', function (): void {
     $email = 'social-pending-' . uniqid() . '@example.com';
     $customer = Mage::getModel('customer/customer')
         ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
@@ -222,7 +222,7 @@ it('replaces the password of a pending account that a social sign-in confirms, b
         ->and($saved->validatePassword('ChosenByAnother123!'))->toBeFalse();
 });
 
-it('creates the customer of a social sign-up on a store whose minimum password length is above 32', function () {
+it('creates the customer of a social sign-up on a store whose minimum password length is above 32', function (): void {
     $store = Mage::app()->getStore();
     $previous = (string) $store->getConfig(Mage_Customer_Model_Customer::XML_PATH_MIN_PASSWORD_LENGTH);
     $store->setConfig(Mage_Customer_Model_Customer::XML_PATH_MIN_PASSWORD_LENGTH, '40');
@@ -245,7 +245,7 @@ it('creates the customer of a social sign-up on a store whose minimum password l
     expect(slfResponseJson($response)['success'] ?? false)->toBeTrue();
 });
 
-it('redirects a new customer to the account edit page when a required profile field is empty', function () {
+it('redirects a new customer to the account edit page when a required profile field is empty', function (): void {
     $entityType = Mage::getSingleton('eav/config')->getEntityType('customer');
     // A visible registration-form attribute: the check skips hidden ones, which
     // the customer could not fill in on the edit page anyway
@@ -273,7 +273,7 @@ it('redirects a new customer to the account edit page when a required profile fi
     }
 });
 
-it('redirects to the session before-auth URL and ignores a client-posted redirect', function () {
+it('redirects to the session before-auth URL and ignores a client-posted redirect', function (): void {
     $checkoutUrl = Mage::getUrl('checkout/onepage');
     Mage::getSingleton('customer/session')->setBeforeAuthUrl($checkoutUrl);
 
@@ -295,7 +295,7 @@ it('redirects to the session before-auth URL and ignores a client-posted redirec
     expect(Mage::getSingleton('customer/session')->getBeforeAuthUrl())->toBe('');
 });
 
-it('challenges a 2FA-enabled customer instead of logging the session in', function () {
+it('challenges a 2FA-enabled customer instead of logging the session in', function (): void {
     Mage::app()->getStore()->setConfig('customer/password/allow_2fa', '1');
 
     $email = 'social-twofa-' . uniqid() . '@example.com';
@@ -325,7 +325,7 @@ it('challenges a 2FA-enabled customer instead of logging the session in', functi
     expect(Mage::getSingleton('customer/session')->isLoggedIn())->toBeFalse();
 });
 
-it('refuses to create an account when social registration is disabled', function () {
+it('refuses to create an account when social registration is disabled', function (): void {
     Mage::app()->getStore()->setConfig(Maho_SocialLogin_Helper_Data::XML_PATH_ALLOW_REGISTRATION, '0');
 
     $email = 'social-denied-' . uniqid() . '@example.com';

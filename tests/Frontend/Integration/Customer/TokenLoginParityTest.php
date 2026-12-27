@@ -83,7 +83,7 @@ function tokenLoginApi(string $email, string $password, ?string $twofaCode = nul
     return TransportParity::api(fn() => $processor->process(null, new Post(name: 'get_token'), [], ['request' => $request]));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -97,7 +97,7 @@ beforeEach(function () {
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
     Mage::getSingleton('customer/session')->logout();
     Mage::register('isSecureArea', true, true);
@@ -109,7 +109,7 @@ afterEach(function () {
     deletePriceWebsite(TOKEN_LOGIN_WEBSITE);
 });
 
-it('counts the storefront login and the customer grant against one limit for each email', function () {
+it('counts the storefront login and the customer grant against one limit for each email', function (): void {
     $customer = tokenLoginCustomer();
     Mage::app()->getStore()->setConfig(Mage_Customer_Service_Authentication::XML_PATH_LOGIN_RATE_LIMIT, '1');
 
@@ -121,7 +121,7 @@ it('counts the storefront login and the customer grant against one limit for eac
         ->and($api['message'])->toBe(Mage::helper('customer')->__('Too many requests. Please try again later.'));
 });
 
-it('answers a wrong password with an error on the storefront and a 401 on the customer grant', function () {
+it('answers a wrong password with an error on the storefront and a 401 on the customer grant', function (): void {
     $customer = tokenLoginCustomer();
 
     $web = tokenLoginWeb($customer->getEmail(), 'wrong-password');
@@ -132,7 +132,7 @@ it('answers a wrong password with an error on the storefront and a 401 on the cu
         ->and($api['message'])->toBe(Mage::helper('customer')->__('Invalid login or password.'));
 });
 
-it('refuses an account that is not confirmed with a 403 on the customer grant', function () {
+it('refuses an account that is not confirmed with a 403 on the customer grant', function (): void {
     $customer = tokenLoginCustomer();
     $customer->setConfirmation('token-login-confirmation')->save();
 
@@ -145,7 +145,7 @@ it('refuses an account that is not confirmed with a 403 on the customer grant', 
         ->and($api['message'])->toBe(Mage::helper('customer')->__('This account is not confirmed. Please check your email for the confirmation link.'));
 });
 
-it('does not find the customer of another website when the accounts are per website', function () {
+it('does not find the customer of another website when the accounts are per website', function (): void {
     $website = createPriceWebsite(TOKEN_LOGIN_WEBSITE);
     Mage::app()->getStore()->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, '1');
     $customer = tokenLoginCustomer((int) $website->getId());
@@ -175,7 +175,7 @@ function tokenLoginWebPrelogin(string $email, string $password): bool
     return (bool) (json_decode((string) $response->getBody(), true)['require_twofa'] ?? false);
 }
 
-it('asks a customer who uses 2FA for the code on the storefront and the customer grant, and counts the login one time', function () {
+it('asks a customer who uses 2FA for the code on the storefront and the customer grant, and counts the login one time', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig('customer/password/allow_2fa', '1');
     $store->setConfig(Mage_Customer_Service_Authentication::XML_PATH_LOGIN_RATE_LIMIT, '2');
@@ -206,7 +206,7 @@ it('asks a customer who uses 2FA for the code on the storefront and the customer
         ->and($apiOverLimit['status'])->toBe(429);
 });
 
-it('gives the customer grant the error code of each refused login', function (?string $password, ?string $twofaCode, string $errorCode) {
+it('gives the customer grant the error code of each refused login', function (?string $password, ?string $twofaCode, string $errorCode): void {
     Mage::app()->getStore()->setConfig('customer/password/allow_2fa', '1');
     $secret = Mage::helper('core/security')->generateTotpSecret();
     $customer = tokenLoginCustomer();

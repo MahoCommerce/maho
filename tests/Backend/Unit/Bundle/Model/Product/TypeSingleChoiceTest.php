@@ -36,7 +36,7 @@ beforeEach(function (): void {
         ->setId(10)->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_BUNDLE)->setStoreId(1);
 });
 
-describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function () {
+describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function (): void {
     it('refuses two selections of a radio option', function (): void {
         $selections = $this->createMock(Mage_Bundle_Model_Resource_Selection_Collection::class);
         $selections->method('getItems')->willReturn(array_map(fn(int $selectionId) => $this->selections[$selectionId], [50, 51, 60, 61, 70]));
@@ -57,7 +57,7 @@ describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function ()
     });
 });
 
-describe('Mage_Bundle_Model_Product_Type::checkProductBuyState()', function () {
+describe('Mage_Bundle_Model_Product_Type::checkProductBuyState()', function (): void {
     beforeEach(function (): void {
         $this->check = function (array $selectionIds): void {
             $productSelections = $this->createMock(Mage_Bundle_Model_Resource_Selection_Collection::class);

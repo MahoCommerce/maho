@@ -64,8 +64,8 @@ function clqAdminUserId(): int
     return (int) Mage::getResourceModel('admin/user_collection')->setPageSize(1)->getFirstItem()->getId();
 }
 
-describe('CatalogLinkRule apply from the admin', function () {
-    test('the apply buttons queue one run for each link type', function () {
+describe('CatalogLinkRule apply from the admin', function (): void {
+    test('the apply buttons queue one run for each link type', function (): void {
         $linkType = Mage_Catalog_Model_Product_Link::LINK_TYPE_UPSELL;
         $dedupeKey = 'cataloglinkrule_apply_' . $linkType;
         clqDeleteMessages($dedupeKey);
@@ -81,7 +81,7 @@ describe('CatalogLinkRule apply from the admin', function () {
             ->and($messages[0]['message_class'])->toBe(Maho_CatalogLinkRule_Model_ApplyRulesMessage::class);
     });
 
-    test('a click while a run is in progress queues one more run, because the run read the rules at its start', function () {
+    test('a click while a run is in progress queues one more run, because the run read the rules at its start', function (): void {
         $linkType = Mage_Catalog_Model_Product_Link::LINK_TYPE_UPSELL;
         $dedupeKey = 'cataloglinkrule_apply_' . $linkType;
         clqDeleteMessages($dedupeKey);
@@ -103,7 +103,7 @@ describe('CatalogLinkRule apply from the admin', function () {
         expect($statuses)->toBe([Maho\Queue\Transport\DbTransport::STATUS_PENDING, Maho\Queue\Transport\DbTransport::STATUS_PROCESSING]);
     });
 
-    test('a finished run sends a notice to the administrator who started it', function () {
+    test('a finished run sends a notice to the administrator who started it', function (): void {
         $adminUserId = clqAdminUserId();
         clqTakeNotices($adminUserId);
 
@@ -117,7 +117,7 @@ describe('CatalogLinkRule apply from the admin', function () {
             ->and($notices[0]['title'])->toBe('The product relationship rules have been applied');
     });
 
-    test('a failed run sends a major notice and lets the queue try again', function () {
+    test('a failed run sends a major notice and lets the queue try again', function (): void {
         $adminUserId = clqAdminUserId();
         clqTakeNotices($adminUserId);
 
@@ -131,7 +131,7 @@ describe('CatalogLinkRule apply from the admin', function () {
             ->and($notices[0]['description'])->toContain('clq-failure');
     });
 
-    test('a run of the rules releases the lock at its end', function () {
+    test('a run of the rules releases the lock at its end', function (): void {
         $lock = Mage::getSingleton('core/lock');
 
         Mage::getModel('cataloglinkrule/processor')->applyRules(999);
@@ -141,7 +141,7 @@ describe('CatalogLinkRule apply from the admin', function () {
         expect($free)->toBeTrue();
     });
 
-    test('a second run of the rules waits for the lock, and the alarm of the worker still fires', function () {
+    test('a second run of the rules waits for the lock, and the alarm of the worker still fires', function (): void {
         if ((string) Mage::getConfig()->getNode(Mage_Core_Model_Lock::XML_PATH_BACKEND) === 'db') {
             $this->markTestSkipped('This test needs the file lock backend.');
         }
@@ -184,7 +184,7 @@ describe('CatalogLinkRule apply from the admin', function () {
             ->and($firedAt - $startedAt)->toBeLessThan(2.5);
     });
 
-    test('a queue worker has a handler for the apply message', function () {
+    test('a queue worker has a handler for the apply message', function (): void {
         expect(Maho\Queue\HandlerRegistry::allowedMessageClasses())
             ->toContain(Maho_CatalogLinkRule_Model_ApplyRulesMessage::class);
     });

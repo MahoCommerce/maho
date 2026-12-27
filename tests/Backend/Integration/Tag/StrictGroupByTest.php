@@ -30,7 +30,7 @@ uses(Tests\MahoBackendTestCase::class);
  * Tests in this suite use direct execution — if the query throws, the test fails
  * automatically.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     $liveAdapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     if ($liveAdapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite has no strict GROUP BY mode; test is MySQL/PostgreSQL only.');
@@ -149,7 +149,7 @@ function tagRunInStrictMode(\Maho\Db\Select $select): void
 // Requirement 1: Tag product collection
 // ---------------------------------------------------------------------------
 
-it('loads the Tag product collection with tag joins without strict GROUP BY errors', function () {
+it('loads the Tag product collection with tag joins without strict GROUP BY errors', function (): void {
     $fixture = tagTestInsertFixture();
 
     try {
@@ -171,7 +171,7 @@ it('loads the Tag product collection with tag joins without strict GROUP BY erro
 // Requirement 2: Tag customer collection
 // ---------------------------------------------------------------------------
 
-it('loads the Tag customer collection with tag joins without strict GROUP BY errors', function () {
+it('loads the Tag customer collection with tag joins without strict GROUP BY errors', function (): void {
     $fixture = tagTestInsertFixture();
 
     try {
@@ -192,7 +192,7 @@ it('loads the Tag customer collection with tag joins without strict GROUP BY err
 // Requirement 3: Tag collection with addPopularity, addStoreFilter, addTagGroup
 // ---------------------------------------------------------------------------
 
-it('loads the Tag collection with addPopularity, addStoreFilter, and addTagGroup applied without strict GROUP BY errors', function () {
+it('loads the Tag collection with addPopularity, addStoreFilter, and addTagGroup applied without strict GROUP BY errors', function (): void {
     $fixture = tagTestInsertFixture();
 
     try {
@@ -215,7 +215,7 @@ it('loads the Tag collection with addPopularity, addStoreFilter, and addTagGroup
 // Requirement 4: Indexer Summary re-aggregate
 // ---------------------------------------------------------------------------
 
-it('re-aggregates the tag summary indexer without strict GROUP BY errors', function () {
+it('re-aggregates the tag summary indexer without strict GROUP BY errors', function (): void {
     $fixture = tagTestInsertFixture();
 
     try {
@@ -264,7 +264,7 @@ it('re-aggregates the tag summary indexer without strict GROUP BY errors', funct
 // Requirement 5: _getAggregationPerStoreView produces correct counts
 // ---------------------------------------------------------------------------
 
-it('produces correct per-store tag aggregation counts via _getAggregationPerStoreView', function () {
+it('produces correct per-store tag aggregation counts via _getAggregationPerStoreView', function (): void {
     $fixture = tagTestInsertFixture();
 
     try {
@@ -322,7 +322,7 @@ it('produces correct per-store tag aggregation counts via _getAggregationPerStor
 // Requirement 6: addPopularityFilter produces correct rankings
 // ---------------------------------------------------------------------------
 
-it('produces correct popularity rankings via addPopularityFilter', function () {
+it('produces correct popularity rankings via addPopularityFilter', function (): void {
     $fixture = tagTestInsertFixture();
 
     try {
@@ -426,7 +426,7 @@ function tagTestCreateCustomer(int $storeId): Mage_Customer_Model_Customer
 // with sortable summary columns (ORDER BY must use the aggregate expression)
 // ---------------------------------------------------------------------------
 
-it('sorts the tag collection by summary columns via aggregate ORDER BY without strict GROUP BY errors', function () {
+it('sorts the tag collection by summary columns via aggregate ORDER BY without strict GROUP BY errors', function (): void {
     $fixture = tagTestInsertFixture();
 
     try {
@@ -459,7 +459,7 @@ it('sorts the tag collection by summary columns via aggregate ORDER BY without s
 // row per tag and aggregates the summary columns with MAX()
 // ---------------------------------------------------------------------------
 
-it('returns one row per tag with MAX-aggregated summary values when summary spans multiple stores', function () {
+it('returns one row per tag with MAX-aggregated summary values when summary spans multiple stores', function (): void {
     $fixture = tagTestInsertFixture();
 
     try {
@@ -493,7 +493,7 @@ it('returns one row per tag with MAX-aggregated summary values when summary span
 // join must not select relation.* into the grouped select
 // ---------------------------------------------------------------------------
 
-it('deduplicates tags via joinRel with product filter and tag group without strict GROUP BY errors', function () {
+it('deduplicates tags via joinRel with product filter and tag group without strict GROUP BY errors', function (): void {
     $fixture = tagTestInsertFixture();
 
     try {
@@ -525,7 +525,7 @@ it('deduplicates tags via joinRel with product filter and tag group without stri
 // Requirement 10: joinRel + addStoreFilter (Mage_Tag_Model_Api::items shape)
 // ---------------------------------------------------------------------------
 
-it('loads the tag collection via joinRel with store filter without strict GROUP BY errors', function () {
+it('loads the tag collection via joinRel with store filter without strict GROUP BY errors', function (): void {
     $fixture = tagTestInsertFixture();
 
     try {
@@ -557,7 +557,7 @@ it('loads the tag collection via joinRel with store filter without strict GROUP 
 // (admin product-edit Tags tab shape) — dedup, aggregate aliases, count SQL
 // ---------------------------------------------------------------------------
 
-it('deduplicates tag customer rows with addGroupByTag and counts grouped rows correctly', function () {
+it('deduplicates tag customer rows with addGroupByTag and counts grouped rows correctly', function (): void {
     $fixture = tagTestInsertFixture();
     $customer = tagTestCreateCustomer($fixture['store_id']);
 
@@ -598,7 +598,7 @@ it('deduplicates tag customer rows with addGroupByTag and counts grouped rows co
 // (one row per customer regardless of how many tags they submitted)
 // ---------------------------------------------------------------------------
 
-it('collapses tag customer rows to one per customer with addGroupByCustomer', function () {
+it('collapses tag customer rows to one per customer with addGroupByCustomer', function (): void {
     $fixture = tagTestInsertFixture();
     $customer = tagTestCreateCustomer($fixture['store_id']);
     $extraTagId = tagTestInsertExtraTag($fixture['store_id']);
@@ -638,7 +638,7 @@ it('collapses tag customer rows to one per customer with addGroupByCustomer', fu
 // still return products most-recently-tagged first
 // ---------------------------------------------------------------------------
 
-it('orders tagged products by most recent tag relation via setDescOrder without strict GROUP BY errors', function () {
+it('orders tagged products by most recent tag relation via setDescOrder without strict GROUP BY errors', function (): void {
     $fixture = tagTestInsertFixture();
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_read');

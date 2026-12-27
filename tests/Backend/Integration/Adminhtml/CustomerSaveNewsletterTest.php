@@ -75,7 +75,7 @@ function customerSaveNewsletterStatus(Mage_Customer_Model_Customer $customer): i
     return (int) Mage::getModel('newsletter/subscriber')->loadByCustomer($customer)->getStatus();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     // No MTA on CI runners: each newsletter email would wait for the SMTP timeout
     foreach ([0, 1] as $storeId) {
         Mage::app()->getStore($storeId)->setConfig('system/smtp/enabled', '');
@@ -84,13 +84,13 @@ beforeEach(function () {
     $this->customer = customerSaveNewsletterCustomer();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::unregister('current_customer');
     $this->customer->delete();
     AdminRoleFixture::delete($this->user);
 });
 
-it('keeps the subscription when the form has no newsletter field', function () {
+it('keeps the subscription when the form has no newsletter field', function (): void {
     expect(customerSaveNewsletterStatus($this->customer))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 
     customerSaveNewsletterSave($this->customer, ['account' => ['lastname' => 'Saved']]);
@@ -99,19 +99,19 @@ it('keeps the subscription when the form has no newsletter field', function () {
         ->and(customerSaveNewsletterStatus($this->customer))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 });
 
-it('unsubscribes when the newsletter box is unchecked', function () {
+it('unsubscribes when the newsletter box is unchecked', function (): void {
     customerSaveNewsletterSave($this->customer, ['subscription' => '0']);
 
     expect(customerSaveNewsletterStatus($this->customer))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_UNSUBSCRIBED);
 });
 
-it('keeps the subscription when the newsletter box is checked', function () {
+it('keeps the subscription when the newsletter box is checked', function (): void {
     customerSaveNewsletterSave($this->customer, ['subscription' => '1']);
 
     expect(customerSaveNewsletterStatus($this->customer))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 });
 
-it('renders an unchecked value before the newsletter checkbox', function () {
+it('renders an unchecked value before the newsletter checkbox', function (): void {
     Mage::register('current_customer', $this->customer);
     Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
 

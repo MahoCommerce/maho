@@ -30,8 +30,8 @@ function callFileOptionMethod(Mage_Catalog_Model_Product_Option_Type_File $model
     return (new ReflectionMethod($model, $method))->invoke($model, ...$args);
 }
 
-describe('Mage_Catalog_Model_Product_Option_Type_File::getUploadForbiddenExtensions()', function () {
-    it('refuses protected, configured and active content extensions when the option lists none', function () {
+describe('Mage_Catalog_Model_Product_Option_Type_File::getUploadForbiddenExtensions()', function (): void {
+    it('refuses protected, configured and active content extensions when the option lists none', function (): void {
         $forbidden = fileOptionType(null)->getUploadForbiddenExtensions(null);
 
         foreach (['php', 'php8', 'phar', 'phps', 'pht', 'phtml', 'shtml', 'htaccess', 'exe', 'htm', 'html', 'svg', 'svgz', 'xhtml', 'xht', 'xml', 'xsl', 'xslt'] as $ext) {
@@ -43,7 +43,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_File::getUploadForbiddenExtensi
         expect($forbidden)->toBe(array_values(array_unique($forbidden)));
     });
 
-    it('keeps an active content type that the option lists, and still refuses scripts', function () {
+    it('keeps an active content type that the option lists, and still refuses scripts', function (): void {
         $forbidden = fileOptionType('svg, xml, png')->getUploadForbiddenExtensions(['svg', 'xml', 'png']);
 
         foreach (['svg', 'svgz', 'xhtml', 'xht', 'xml', 'xsl', 'xslt'] as $ext) {
@@ -54,7 +54,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_File::getUploadForbiddenExtensi
         }
     });
 
-    it('keeps the protected minimum when a saved value leaves extensions out', function () {
+    it('keeps the protected minimum when a saved value leaves extensions out', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Core_Helper_Data::XML_PATH_PROTECTED_FILE_EXTENSIONS, 'html');
 
         $forbidden = fileOptionType('phps')->getUploadForbiddenExtensions(['phps']);
@@ -63,8 +63,8 @@ describe('Mage_Catalog_Model_Product_Option_Type_File::getUploadForbiddenExtensi
     });
 });
 
-describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
-    it('refuses a dangerous extension on an option with no list of allowed extensions', function (string $name) {
+describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function (): void {
+    it('refuses a dangerous extension on an option with no list of allowed extensions', function (string $name): void {
         $model = fileOptionType(null);
 
         expect(fn() => callFileOptionMethod($model, '_validateApiFileData', [
@@ -73,7 +73,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
         ]))->toThrow(Mage_Core_Exception::class, 'not allowed for security reasons');
     })->with(['artwork.svg', 'artwork.SVG', 'page.html', 'page.shtml', 'page.xhtml', 'shell.pht', 'shell.phps', 'shell.phar']);
 
-    it('refuses HTML content in a file with a harmless extension on an option with no list', function () {
+    it('refuses HTML content in a file with a harmless extension on an option with no list', function (): void {
         $model = fileOptionType(null);
 
         expect(fn() => callFileOptionMethod($model, '_validateApiFileData', [
@@ -82,7 +82,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
         ]))->toThrow(Mage_Core_Exception::class, 'text/html');
     });
 
-    it('keeps the transparency of a truecolor PNG', function () {
+    it('keeps the transparency of a truecolor PNG', function (): void {
         $bytes = (string) Maho::getImageManager()->createImage(2, 2)->fill('c8643280')->encodeUsingFileExtension('png');
         $model = fileOptionType('png');
 
@@ -100,7 +100,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
             ->and(Maho::getImageManager()->decodeBinary($content)->colorAt(0, 0)->isTransparent())->toBeTrue();
     });
 
-    it('stores a BMP as a BMP', function () {
+    it('stores a BMP as a BMP', function (): void {
         $bytes = (string) Maho::getImageManager()->createImage(2, 2)->fill('c86432')->encodeUsingFileExtension('bmp');
         $model = fileOptionType('bmp');
 
@@ -118,7 +118,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
             ->and(getimagesizefromstring($content)[2])->toBe(IMAGETYPE_BMP);
     });
 
-    it('records the type of the stored file', function () {
+    it('records the type of the stored file', function (): void {
         $bytes = (string) Maho::getImageManager()->createImage(2, 2)->fill('c86432')->encodeUsingFileExtension('jpg');
         $model = fileOptionType('png');
 
@@ -136,7 +136,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
             ->and($value['type'])->toBe('image/png');
     });
 
-    it('refuses image data that it cannot encode again', function () {
+    it('refuses image data that it cannot encode again', function (): void {
         // A WBMP image with the name of a JPEG
         $model = fileOptionType('jpg');
 
@@ -146,7 +146,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
         ]))->toThrow(Mage_Core_Exception::class, 'does not contain valid image data');
     });
 
-    it('refuses a protected extension even when the option lists it', function () {
+    it('refuses a protected extension even when the option lists it', function (): void {
         $model = fileOptionType('png, phtml');
 
         expect(fn() => callFileOptionMethod($model, '_validateApiFileData', [
@@ -156,18 +156,18 @@ describe('Mage_Catalog_Model_Product_Option_Type_File API upload', function () {
     });
 });
 
-describe('Mage_Catalog_Model_Product_Option_Type_File form upload', function () {
-    beforeEach(function () {
+describe('Mage_Catalog_Model_Product_Option_Type_File form upload', function (): void {
+    beforeEach(function (): void {
         $this->tmpFile = tempnam(sys_get_temp_dir(), 'opt');
         file_put_contents($this->tmpFile, '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>');
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         unset($_FILES['options_7_file']);
         @unlink($this->tmpFile);
     });
 
-    it('refuses an active content extension on an option with no list of allowed extensions', function (string $name) {
+    it('refuses an active content extension on an option with no list of allowed extensions', function (string $name): void {
         $_FILES['options_7_file'] = [
             'name' => $name,
             'type' => 'image/svg+xml',

@@ -24,8 +24,8 @@ function noRoute410Dispatch(string $uri): Mage_Core_Controller_Response_Http
     return $response;
 }
 
-describe('No-route page status code', function () {
-    beforeEach(function () {
+describe('No-route page status code', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
         $this->storeId = (int) Mage::app()->getStore()->getId();
         $this->path = 'deleted-product-' . uniqid() . '.html';
@@ -33,17 +33,17 @@ describe('No-route page status code', function () {
         $this->table = Mage::getSingleton('core/resource')->getTableName('core/url_gone');
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->write->delete($this->table, ['request_path = ?' => $this->path]);
     });
 
-    it('returns 404 for an unknown URL', function () {
+    it('returns 404 for an unknown URL', function (): void {
         $response = noRoute410Dispatch('http://localhost/' . $this->path);
 
         expect($response->getHttpResponseCode())->toBe(404);
     });
 
-    it('returns 410 for the URL of a deleted product', function () {
+    it('returns 410 for the URL of a deleted product', function (): void {
         $this->write->insert($this->table, [
             'store_id' => $this->storeId,
             'request_path' => $this->path,
@@ -56,7 +56,7 @@ describe('No-route page status code', function () {
         expect($response->getHttpResponseCode())->toBe(410);
     });
 
-    it('returns 410 for the same URL with a trailing slash', function () {
+    it('returns 410 for the same URL with a trailing slash', function (): void {
         $this->write->insert($this->table, [
             'store_id' => $this->storeId,
             'request_path' => $this->path,
@@ -69,7 +69,7 @@ describe('No-route page status code', function () {
         expect($response->getHttpResponseCode())->toBe(410);
     });
 
-    it('returns 404 for a gone URL recorded for another store', function () {
+    it('returns 404 for a gone URL recorded for another store', function (): void {
         $otherStoreId = $this->storeId + 1000;
         $this->write->insert($this->table, [
             'store_id' => $this->storeId,

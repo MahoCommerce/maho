@@ -18,7 +18,7 @@ uses(Tests\MahoFrontendTestCase::class);
  * a value that is not a text. A form can send a list with the name "giftcard_message[]".
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -38,14 +38,14 @@ beforeEach(function () {
     $this->product->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->cart->delete();
     Mage::register('isSecureArea', true, true);
     Mage::getModel('catalog/product')->load($this->product->getId())->delete();
     Mage::unregister('isSecureArea');
 });
 
-it('refuses a name, an email or a message that is not a text', function (string $field) {
+it('refuses a name, an email or a message that is not a text', function (string $field): void {
     $buyRequest = new Maho\DataObject([
         'qty' => 1, 'giftcard_amount' => 25, 'giftcard_recipient_name' => 'Friend',
         'giftcard_recipient_email' => 'friend@example.com', $field => ['Hello'],

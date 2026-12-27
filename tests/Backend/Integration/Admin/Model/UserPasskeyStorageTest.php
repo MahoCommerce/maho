@@ -10,12 +10,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-afterEach(function () {
+afterEach(function (): void {
     $this->user?->delete();
 });
 
 // Windows Hello registers an RS256 key, and WebAuthn allows a credential ID of up to 1023 bytes.
-it('stores the passkey of an RS256 authenticator with the longest credential ID', function () {
+it('stores the passkey of an RS256 authenticator with the longest credential ID', function (): void {
     $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
     $publicKey = openssl_pkey_get_details($key)['key'];
     $credentialId = base64_encode(random_bytes(1023));

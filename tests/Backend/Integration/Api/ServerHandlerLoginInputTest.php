@@ -24,7 +24,7 @@ class ApiLoginInputTestHandler extends Mage_Api_Model_Server_Handler_Abstract
  * Mage_Api_Model_User::loadByUsername() takes a string, so an array credential used to escape
  * the handler as a TypeError, which its catch (Exception) block never sees.
  */
-it('rejects non-string api credentials as an invalid request parameter', function (#[\SensitiveParameter] mixed $username, #[\SensitiveParameter] mixed $apiKey) {
+it('rejects non-string api credentials as an invalid request parameter', function (#[\SensitiveParameter] mixed $username, #[\SensitiveParameter] mixed $apiKey): void {
     $handler = new ApiLoginInputTestHandler();
 
     expect($handler->login($username, $apiKey))->toBeNull()
@@ -37,7 +37,7 @@ it('rejects non-string api credentials as an invalid request parameter', functio
     'missing api key' => ['apiuser', null],
 ]);
 
-it('accepts the username 0 as a credential and attempts the login', function () {
+it('accepts the username 0 as a credential and attempts the login', function (): void {
     $handler = new ApiLoginInputTestHandler();
 
     $handler->login('0', 'wrong-key');

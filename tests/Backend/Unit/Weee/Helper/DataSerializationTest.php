@@ -15,12 +15,12 @@ uses(Tests\MahoBackendTestCase::class);
  * The weee_tax_applied field stores an array of tax entries as a
  * serialized (now JSON) string on quote/order items.
  */
-describe('Weee helper getApplied reads both formats', function () {
-    beforeEach(function () {
+describe('Weee helper getApplied reads both formats', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('weee');
     });
 
-    it('reads legacy serialized weee_tax_applied from order item', function () {
+    it('reads legacy serialized weee_tax_applied from order item', function (): void {
         $original = [
             ['title' => 'ECO TAX', 'base_amount' => '5.00', 'amount' => '5.00'],
             ['title' => 'RECYCLING', 'base_amount' => '2.50', 'amount' => '2.50'],
@@ -34,7 +34,7 @@ describe('Weee helper getApplied reads both formats', function () {
             ->and($result[1]['title'])->toBe('RECYCLING');
     });
 
-    it('reads JSON weee_tax_applied from order item', function () {
+    it('reads JSON weee_tax_applied from order item', function (): void {
         $original = [
             ['title' => 'ECO TAX', 'base_amount' => '5.00', 'amount' => '5.00'],
         ];
@@ -46,23 +46,23 @@ describe('Weee helper getApplied reads both formats', function () {
             ->and($result[0]['title'])->toBe('ECO TAX');
     });
 
-    it('returns empty array when weee_tax_applied is empty', function () {
+    it('returns empty array when weee_tax_applied is empty', function (): void {
         $item = new Maho\DataObject(['weee_tax_applied' => '']);
         expect($this->helper->getApplied($item))->toBe([]);
     });
 
-    it('returns empty array when weee_tax_applied is null', function () {
+    it('returns empty array when weee_tax_applied is null', function (): void {
         $item = new Maho\DataObject();
         expect($this->helper->getApplied($item))->toBe([]);
     });
 });
 
-describe('Weee helper setApplied writes JSON', function () {
-    beforeEach(function () {
+describe('Weee helper setApplied writes JSON', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('weee');
     });
 
-    it('stores value as JSON string', function () {
+    it('stores value as JSON string', function (): void {
         $data = [['title' => 'ECO TAX', 'amount' => '5.00']];
 
         $item = new Maho\DataObject();
@@ -74,7 +74,7 @@ describe('Weee helper setApplied writes JSON', function () {
             ->and($raw)->not->toStartWith('a:');
     });
 
-    it('round-trips through setApplied → getApplied', function () {
+    it('round-trips through setApplied → getApplied', function (): void {
         $original = [
             [
                 'title' => 'ECO TAX',
@@ -92,7 +92,7 @@ describe('Weee helper setApplied writes JSON', function () {
         expect($result)->toBe($original);
     });
 
-    it('migration: legacy → getApplied → setApplied → getApplied', function () {
+    it('migration: legacy → getApplied → setApplied → getApplied', function (): void {
         $original = [
             ['title' => 'ECO TAX', 'amount' => '5.00'],
             ['title' => 'RECYCLING', 'amount' => '2.50'],

@@ -10,9 +10,9 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {});
+beforeEach(function (): void {});
 
-it('removes dangerous code from blog post content and keeps the safe text', function (string $content, array $removed, array $kept) {
+it('removes dangerous code from blog post content and keeps the safe text', function (string $content, array $removed, array $kept): void {
     $post = Mage::getModel('blog/post');
     $post->setTitle('Test Post')
          ->setContent($content)
@@ -40,7 +40,7 @@ it('removes dangerous code from blog post content and keeps the safe text', func
     'javascript URL' => ['<p><a href="javascript:alert(\'XSS\')">Click me</a></p>', ['javascript:'], ['Click me']],
 ]);
 
-it('adds target and rel attributes to links', function (string $content, array $kept) {
+it('adds target and rel attributes to links', function (string $content, array $kept): void {
     $post = Mage::getModel('blog/post');
     $post->setTitle('Test Post')
          ->setContent($content)
@@ -63,7 +63,7 @@ it('adds target and rel attributes to links', function (string $content, array $
     ],
 ]);
 
-it('filters out onclick and other JavaScript event handlers', function () {
+it('filters out onclick and other JavaScript event handlers', function (): void {
     $post = Mage::getModel('blog/post');
     $dangerousContent = '<p><a href="#" onclick="alert(\'XSS\')">Click me</a></p>';
 
@@ -81,7 +81,7 @@ it('filters out onclick and other JavaScript event handlers', function () {
     expect($savedContent)->toContain('rel="noopener noreferrer"');
 });
 
-it('preserves safe HTML content', function () {
+it('preserves safe HTML content', function (): void {
     $post = Mage::getModel('blog/post');
     $safeContent = '<h2>Blog Title</h2><p>This is <strong>safe</strong> content with <em>emphasis</em> and a <a href="https://example.com">link</a>.</p><ul><li>Item 1</li><li>Item 2</li></ul>';
 
@@ -98,7 +98,7 @@ it('preserves safe HTML content', function () {
     expect($savedContent)->toContain('<ul><li>Item 1</li><li>Item 2</li></ul>');
 });
 
-it('handles multiple malicious attempts in one content block', function () {
+it('handles multiple malicious attempts in one content block', function (): void {
     $post = Mage::getModel('blog/post');
     $dangerousContent = '<p>Safe content</p><script>alert("XSS1")</script><p onclick="alert(\'XSS2\')">Click</p><iframe src="javascript:alert(\'XSS3\')"></iframe>';
 

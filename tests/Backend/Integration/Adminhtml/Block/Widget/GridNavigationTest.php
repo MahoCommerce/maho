@@ -44,7 +44,7 @@ function orderGridNavigation(int $orderId): ?array
     return $navigation === null ? null : array_intersect_key($navigation, array_flip(['prev_id', 'next_id', 'position', 'total']));
 }
 
-it('finds the previous and the next order of the grid sort, also around the guest orders that have no customer', function (string $direction) {
+it('finds the previous and the next order of the grid sort, also around the guest orders that have no customer', function (string $direction): void {
     $ids = storeOrderGridNavigation('customer_id', $direction);
     $guests = (int) Mage::getSingleton('core/resource')->getConnection('core_read')->fetchOne(
         'SELECT COUNT(*) FROM ' . Mage::getSingleton('core/resource')->getTableName('sales/order_grid') . ' WHERE customer_id IS NULL',

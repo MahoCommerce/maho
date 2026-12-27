@@ -42,7 +42,7 @@ function inboxCallerModules(): array
     return $modules;
 }
 
-it('declares Mage_AdminNotification in the depends of every module that calls the inbox', function () {
+it('declares Mage_AdminNotification in the depends of every module that calls the inbox', function (): void {
     $missing = [];
     foreach (inboxCallerModules() as $module) {
         if (in_array($module, INBOX_DEPENDENCY_CYCLE, true)) {
@@ -56,7 +56,7 @@ it('declares Mage_AdminNotification in the depends of every module that calls th
     expect($missing)->toBe([]);
 });
 
-it('does not read the news feed when the frequency is Never', function () {
+it('does not read the news feed when the frequency is Never', function (): void {
     Mage::app()->getStore()->setConfig(Mage_AdminNotification_Model_Feed::XML_FREQUENCY_PATH, '0');
     Mage::app()->removeCache('admin_notifications_lastcheck');
     $feed = new class extends Mage_AdminNotification_Model_Feed {

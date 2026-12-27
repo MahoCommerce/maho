@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class);
 
-it('renders the first manual price range, whose lower bound is an empty string, from zero', function () {
+it('renders the first manual price range, whose lower bound is an empty string, from zero', function (): void {
     $filter = Mage::getModel('catalog/layer_filter_price');
     $store = Mage::app()->getStore();
 

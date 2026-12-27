@@ -25,7 +25,7 @@ const ONESTEP_AUTOSAVE_CONFIG = [
     'sales/gift_options/allow_order',
 ];
 
-beforeEach(function () {
+beforeEach(function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_read');
     $this->savedConfig = $adapter->fetchPairs($adapter->select()
@@ -40,7 +40,7 @@ beforeEach(function () {
     ]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $config = Mage::getModel('core/config');
     foreach (ONESTEP_AUTOSAVE_CONFIG as $path) {
         if (isset($this->savedConfig[$path])) {
@@ -174,7 +174,7 @@ function placeOneStepOrder(object $page, string $failing = ''): array
         JS, json_encode($failing)));
 }
 
-it('saves the payment method once per click after the payment section reloads', function () {
+it('saves the payment method once per click after the payment section reloads', function (): void {
     saveOneStepAutoSaveConfig(['payment/banktransfer/active' => '1']);
 
     $page = openOneStepCheckoutWithBilling();
@@ -183,7 +183,7 @@ it('saves the payment method once per click after the payment section reloads', 
         ->toBe(1);
 });
 
-it('saves the shipping method once per click after the shipping section reloads', function () {
+it('saves the shipping method once per click after the shipping section reloads', function (): void {
     saveOneStepAutoSaveConfig([
         'carriers/freeshipping/active' => '1',
         'carriers/freeshipping/free_shipping_subtotal' => '0',
@@ -195,7 +195,7 @@ it('saves the shipping method once per click after the shipping section reloads'
         ->toBe(1);
 });
 
-it('places the order with the shipping address that the form shows', function () {
+it('places the order with the shipping address that the form shows', function (): void {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
     $page->script("document.getElementById('billing:use_for_shipping_no').click()");
@@ -221,7 +221,7 @@ it('places the order with the shipping address that the form shows', function ()
     expect(placeOneStepOrder($page)['saves'])->toBe(['saveBilling', 'saveShipping: 3 New Street', 'saveShippingMethod', 'saveOrder']);
 });
 
-it('saves a gift message that the customer types after the save of the shipping method', function () {
+it('saves a gift message that the customer types after the save of the shipping method', function (): void {
     saveOneStepAutoSaveConfig(['sales/gift_options/allow_order' => '1']);
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
@@ -244,7 +244,7 @@ it('saves a gift message that the customer types after the save of the shipping 
         ->and([$message->getSender(), $message->getRecipient(), $message->getMessage()])->toBe(['Alice', 'Bob', 'Happy birthday']);
 });
 
-it('stops the order when a save fails, and places it on the next click', function () {
+it('stops the order when a save fails, and places it on the next click', function (): void {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
     $page->script("document.getElementById('billing:use_for_shipping_no').click()");
@@ -256,7 +256,7 @@ it('stops the order when a save fails, and places it on the next click', functio
     ])->and(placeOneStepOrder($page)['saves'])->toContain('saveOrder');
 });
 
-it('saves the addresses before the payment with the PayPal button', function (array $billing, array $shipping, array $expected) {
+it('saves the addresses before the payment with the PayPal button', function (array $billing, array $shipping, array $expected): void {
     saveOneStepAutoSaveConfig(['payment/paypal_standard_checkout/active' => '1']);
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
@@ -306,7 +306,7 @@ it('saves the addresses before the payment with the PayPal button', function (ar
     'a billing name without an address' => [['street1' => '', 'city' => '', 'postcode' => ''], [], ['saveShippingMethod', 'createOrder']],
 ]);
 
-it('saves the forms, and sends the shown total and the accepted terms with a PayPal payment', function (string $method, string $property, string $class, ?array $termsBeforePayment) {
+it('saves the forms, and sends the shown total and the accepted terms with a PayPal payment', function (string $method, string $property, string $class, ?array $termsBeforePayment): void {
     saveOneStepAutoSaveConfig(["payment/{$method}/active" => '1']);
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
@@ -365,7 +365,7 @@ it('saves the forms, and sends the shown total and the accepted terms with a Pay
     'saved payment' => ['paypal_vault', '_paypalVault', 'MahoPaypalVaultCheckout', [7]],
 ]);
 
-it('asks the customer to check a total that changed since the page showed it', function () {
+it('asks the customer to check a total that changed since the page showed it', function (): void {
     $page = openOneStepCheckoutWithBilling();
     settleOneStepSaves($page);
     $shownTotal = (float) $page->script("document.getElementById('checkout-review-total').value");

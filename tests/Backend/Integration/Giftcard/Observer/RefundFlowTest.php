@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Refund Flow - Single Gift Card', function () {
-    beforeEach(function () {
+describe('Refund Flow - Single Gift Card', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
         $this->observer = Mage::getModel('giftcard/observer');
 
@@ -50,7 +50,7 @@ describe('Refund Flow - Single Gift Card', function () {
         $this->giftcard->save();
     });
 
-    test('restores full gift card balance on full refund', function () {
+    test('restores full gift card balance on full refund', function (): void {
         // Create credit memo for full order
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
@@ -74,7 +74,7 @@ describe('Refund Flow - Single Gift Card', function () {
         expect($reloadedCard->getStatus())->toBe(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
     });
 
-    test('restores partial gift card balance on partial refund', function () {
+    test('restores partial gift card balance on partial refund', function (): void {
         // Create credit memo for partial refund (50% of order)
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
@@ -96,7 +96,7 @@ describe('Refund Flow - Single Gift Card', function () {
         expect($reloadedCard->getStatus())->toBe(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
     });
 
-    test('creates history entry for refund', function () {
+    test('creates history entry for refund', function (): void {
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
         $creditmemo->setBaseGiftcardAmount(-75.00);
@@ -136,8 +136,8 @@ describe('Refund Flow - Single Gift Card', function () {
 
 });
 
-describe('Refund Flow - Multiple Gift Cards', function () {
-    beforeEach(function () {
+describe('Refund Flow - Multiple Gift Cards', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
         $this->observer = Mage::getModel('giftcard/observer');
 
@@ -192,7 +192,7 @@ describe('Refund Flow - Multiple Gift Cards', function () {
         $this->giftcard2->save();
     });
 
-    test('refunds proportionally to multiple gift cards', function () {
+    test('refunds proportionally to multiple gift cards', function (): void {
         // Refund $50 (half of the $100 gift card total)
         // Card1 contributed 30% ($30), Card2 contributed 70% ($70)
         // Expected: Card1 gets $15, Card2 gets $35
@@ -224,7 +224,7 @@ describe('Refund Flow - Multiple Gift Cards', function () {
         expect($reloadedCard2->getStatus())->toBe(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
     });
 
-    test('refunds full amounts to multiple gift cards', function () {
+    test('refunds full amounts to multiple gift cards', function (): void {
         // Full refund of $100
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
@@ -247,7 +247,7 @@ describe('Refund Flow - Multiple Gift Cards', function () {
         expect((float) $reloadedCard2->getBalance())->toBe(70.00);
     });
 
-    test('creates history entries for both cards', function () {
+    test('creates history entries for both cards', function (): void {
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
         $creditmemo->setBaseGiftcardAmount(-100.00);
@@ -282,8 +282,8 @@ describe('Refund Flow - Multiple Gift Cards', function () {
     });
 });
 
-describe('Refund Flow - Multiple Credit Memos', function () {
-    beforeEach(function () {
+describe('Refund Flow - Multiple Credit Memos', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
         $this->observer = Mage::getModel('giftcard/observer');
 
@@ -321,7 +321,7 @@ describe('Refund Flow - Multiple Credit Memos', function () {
         $this->giftcard->save();
     });
 
-    test('handles sequential refunds correctly', function () {
+    test('handles sequential refunds correctly', function (): void {
         // First refund: $40
         $creditmemo1 = Mage::getModel('sales/order_creditmemo');
         $creditmemo1->setOrder($this->order);
@@ -374,7 +374,7 @@ describe('Refund Flow - Multiple Credit Memos', function () {
         expect((float) $reloadedCard->getBalance())->toBe(100.00); // Fully restored
     });
 
-    test('creates separate history entries for each refund', function () {
+    test('creates separate history entries for each refund', function (): void {
         // First refund
         $creditmemo1 = Mage::getModel('sales/order_creditmemo');
         $creditmemo1->setOrder($this->order);
@@ -422,13 +422,13 @@ describe('Refund Flow - Multiple Credit Memos', function () {
     });
 });
 
-describe('Refund Flow - Edge Cases', function () {
-    beforeEach(function () {
+describe('Refund Flow - Edge Cases', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
         $this->observer = Mage::getModel('giftcard/observer');
     });
 
-    test('handles zero refund amount gracefully', function () {
+    test('handles zero refund amount gracefully', function (): void {
         $giftcard = Mage::getModel('giftcard/giftcard');
         $giftcard->setCode($this->helper->generateCode());
         $giftcard->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_USED);
@@ -466,7 +466,7 @@ describe('Refund Flow - Edge Cases', function () {
         expect((float) $reloadedCard->getBalance())->toBe(0.00);
     });
 
-    test('handles missing gift card codes gracefully', function () {
+    test('handles missing gift card codes gracefully', function (): void {
         $order = Mage::getModel('sales/order');
         $order->setIncrementId('REFUND-NOCODES-' . uniqid('', true));
         $order->setStoreId(1);
@@ -493,7 +493,7 @@ describe('Refund Flow - Edge Cases', function () {
         expect(true)->toBeTrue();
     });
 
-    test('handles deleted gift card gracefully', function () {
+    test('handles deleted gift card gracefully', function (): void {
         $giftcard = Mage::getModel('giftcard/giftcard');
         $giftcard->setCode($this->helper->generateCode());
         $giftcard->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
@@ -533,7 +533,7 @@ describe('Refund Flow - Edge Cases', function () {
         expect(true)->toBeTrue();
     });
 
-    test('handles card with remaining balance correctly', function () {
+    test('handles card with remaining balance correctly', function (): void {
         // Card had $100, only $60 was used on order, $40 remaining
         $giftcard = Mage::getModel('giftcard/giftcard');
         $giftcard->setCode($this->helper->generateCode());
@@ -573,8 +573,8 @@ describe('Refund Flow - Edge Cases', function () {
     });
 });
 
-describe('Refund Flow - Order Fully Paid by Gift Card', function () {
-    beforeEach(function () {
+describe('Refund Flow - Order Fully Paid by Gift Card', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
         $this->observer = Mage::getModel('giftcard/observer');
 
@@ -612,7 +612,7 @@ describe('Refund Flow - Order Fully Paid by Gift Card', function () {
         $this->giftcard->save();
     });
 
-    test('restores correct amount for fully gift-card-paid order', function () {
+    test('restores correct amount for fully gift-card-paid order', function (): void {
         // Full refund of order that was fully paid by gift card
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
@@ -633,7 +633,7 @@ describe('Refund Flow - Order Fully Paid by Gift Card', function () {
         expect((float) $reloadedCard->getBalance())->toBe(150.00);
     });
 
-    test('handles partial refund of fully gift-card-paid order', function () {
+    test('handles partial refund of fully gift-card-paid order', function (): void {
         // Partial refund: $60 of $120 gift card amount
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
@@ -655,13 +655,13 @@ describe('Refund Flow - Order Fully Paid by Gift Card', function () {
     });
 });
 
-describe('Refund Flow - Expired Card Expiration Extension', function () {
-    beforeEach(function () {
+describe('Refund Flow - Expired Card Expiration Extension', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
         $this->observer = Mage::getModel('giftcard/observer');
     });
 
-    test('extends expiration when refunding to expired gift card', function () {
+    test('extends expiration when refunding to expired gift card', function (): void {
         // Create an expired gift card
         $pastDate = (new DateTime('now', new DateTimeZone('UTC')))->modify('-10 days');
 
@@ -714,7 +714,7 @@ describe('Refund Flow - Expired Card Expiration Extension', function () {
         expect($newExpiresAt <= $expectedMax)->toBeTrue();
     });
 
-    test('extends expiration when card has passed expiration date but status not yet updated', function () {
+    test('extends expiration when card has passed expiration date but status not yet updated', function (): void {
         // Card with past expiration but still ACTIVE status (cron hasn't run yet)
         $pastDate = (new DateTime('now', new DateTimeZone('UTC')))->modify('-5 days');
 
@@ -764,7 +764,7 @@ describe('Refund Flow - Expired Card Expiration Extension', function () {
         expect($newExpiresAt > $now)->toBeTrue();
     });
 
-    test('extends expiration when card expires within extension period', function () {
+    test('extends expiration when card expires within extension period', function (): void {
         // Card expires in 10 days, but extension is 30 days - should extend to 30 days
         $soonDate = (new DateTime('now', new DateTimeZone('UTC')))->modify('+10 days');
 
@@ -814,7 +814,7 @@ describe('Refund Flow - Expired Card Expiration Extension', function () {
         expect($newExpiresAt <= $expectedMax)->toBeTrue();
     });
 
-    test('does not extend expiration when card has more time than extension period', function () {
+    test('does not extend expiration when card has more time than extension period', function (): void {
         // Card expires in 60 days, extension is 30 days - should NOT extend
         $futureDate = (new DateTime('now', new DateTimeZone('UTC')))->modify('+60 days');
 
@@ -860,7 +860,7 @@ describe('Refund Flow - Expired Card Expiration Extension', function () {
         expect($reloadedCard->getExpiresAt())->toBe($originalExpiresAt);
     });
 
-    test('records expiration extension in history comment', function () {
+    test('records expiration extension in history comment', function (): void {
         $pastDate = (new DateTime('now', new DateTimeZone('UTC')))->modify('-10 days');
 
         $giftcard = Mage::getModel('giftcard/giftcard');
@@ -905,7 +905,7 @@ describe('Refund Flow - Expired Card Expiration Extension', function () {
         expect($latestHistory->getComment())->toContain('expiration extended to 30 days from now');
     });
 
-    test('handles card with no expiration date', function () {
+    test('handles card with no expiration date', function (): void {
         // Card without expiration (never expires)
         $giftcard = Mage::getModel('giftcard/giftcard');
         $giftcard->setCode($this->helper->generateCode());

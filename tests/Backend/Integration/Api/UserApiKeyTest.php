@@ -31,7 +31,7 @@ function apiKeyTestCreateUser(string $apiKey): Mage_Api_Model_User
  * whose api_key still holds the stored hash. Hashing that hash again would silently
  * lock the key out; Mage_Admin_Model_User::_beforeSave() guards the same case already.
  */
-it('keeps the stored api key when a loaded user is saved without a new one', function () {
+it('keeps the stored api key when a loaded user is saved without a new one', function (): void {
     $apiKey = 'Api-K3y-Unchanged-1';
     $user = apiKeyTestCreateUser($apiKey);
     $userId = (int) $user->getId();
@@ -50,7 +50,7 @@ it('keeps the stored api key when a loaded user is saved without a new one', fun
     }
 });
 
-it('hashes a new api key typed on an existing user', function () {
+it('hashes a new api key typed on an existing user', function (): void {
     $apiKey = 'Api-K3y-Original-1';
     $newApiKey = 'Api-K3y-Replaced-2';
     $user = apiKeyTestCreateUser($apiKey);
@@ -70,7 +70,7 @@ it('hashes a new api key typed on an existing user', function () {
     }
 });
 
-it('keeps the stored api key when a user loaded by username is saved', function () {
+it('keeps the stored api key when a user loaded by username is saved', function (): void {
     $apiKey = 'Api-K3y-ByUsername-1';
     $user = apiKeyTestCreateUser($apiKey);
     $username = (string) $user->getUsername();
@@ -89,7 +89,7 @@ it('keeps the stored api key when a user loaded by username is saved', function 
     }
 });
 
-it('keeps the stored api key when a user loaded by session id is saved', function () {
+it('keeps the stored api key when a user loaded by session id is saved', function (): void {
     $apiKey = 'Api-K3y-BySessId-1';
     $user = apiKeyTestCreateUser($apiKey);
     $username = (string) $user->getUsername();
@@ -114,7 +114,7 @@ it('keeps the stored api key when a user loaded by session id is saved', functio
     }
 });
 
-it('does not load a user when the username carries a NUL byte', function () {
+it('does not load a user when the username carries a NUL byte', function (): void {
     $user = apiKeyTestCreateUser('Api-K3y-Nul-1');
 
     try {

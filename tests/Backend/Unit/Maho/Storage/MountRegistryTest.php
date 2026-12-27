@@ -48,7 +48,7 @@ function storageRegistryCopyAndMoveModes(array $nodes): array
     }
 }
 
-describe(\Maho\Storage\MountRegistry::class, function () {
+describe(\Maho\Storage\MountRegistry::class, function (): void {
     it('declares the core mounts on their local directories', function (string $name, string $path): void {
         $mount = Mage::getStorage($name);
 

@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Giftcard History Model', function () {
-    test('can set and get all history fields', function () {
+describe('Giftcard History Model', function (): void {
+    test('can set and get all history fields', function (): void {
         $history = Mage::getModel('giftcard/history');
 
         $history->setGiftcardId(123);

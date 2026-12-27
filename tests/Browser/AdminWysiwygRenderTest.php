@@ -19,7 +19,7 @@ uses(MahoBrowserTestCase::class)->group('browser');
 const WYSIWYG_RENDER_ADMIN_USER = 'wysiwyg-render-admin';
 const WYSIWYG_RENDER_ADMIN_PASSWORD = 'Password123!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(WYSIWYG_RENDER_ADMIN_USER, WYSIWYG_RENDER_ADMIN_PASSWORD);
 
     $this->inner = Mage::getModel('cms/block')
@@ -38,13 +38,13 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(WYSIWYG_RENDER_ADMIN_USER);
     $this->holder->delete();
     $this->inner->delete();
 });
 
-it('shows a block as the storefront shows it and an icon as its SVG, and saves the directives', function () {
+it('shows a block as the storefront shows it and an icon as its SVG, and saves the directives', function (): void {
     $page = adminLoginAndVisit(
         WYSIWYG_RENDER_ADMIN_USER,
         WYSIWYG_RENDER_ADMIN_PASSWORD,
@@ -67,7 +67,7 @@ it('shows a block as the storefront shows it and an icon as its SVG, and saves t
         ->not->toContain('<svg');
 });
 
-it('makes a table cell with width 1% as wide as the icon in it, as the storefront does', function () {
+it('makes a table cell with width 1% as wide as the icon in it, as the storefront does', function (): void {
     $this->holder->setContent(
         '<table><tbody><tr>'
         . '<td style="width: 1%; padding-right: 0.75rem;"><p>{{icon name="truck" size="32"}}</p></td>'
@@ -94,7 +94,7 @@ it('makes a table cell with width 1% as wide as the icon in it, as the storefron
     expect($overflow)->toBeLessThanOrEqual(0);
 });
 
-it('keeps the image priority of a slideshow and loads the other images lazily', function (string $firstSlide, string $secondSlide, string $firstImageSelector, ?string $priority) {
+it('keeps the image priority of a slideshow and loads the other images lazily', function (string $firstSlide, string $secondSlide, string $firstImageSelector, ?string $priority): void {
     $this->holder->setContent('<div class="slideshow"><ul><li>' . $firstSlide . '</li><li>' . $secondSlide . '</li></ul></div>')->save();
 
     $page = adminLoginAndVisit(

@@ -62,7 +62,7 @@ function lnarFilter(Mage_Catalog_Model_Layer $layer, Mage_Catalog_Model_Resource
         ->setAttributeModel($attribute);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(1);
 
     $this->attribute = clone Mage::getSingleton('eav/config')->getAttribute('catalog_product', 'connectivity');
@@ -110,33 +110,33 @@ beforeEach(function () {
     $this->resource = Mage::getResourceModel('catalog/layer_filter_attribute');
 });
 
-describe('AND filtering', function () {
-    beforeEach(function () {
+describe('AND filtering', function (): void {
+    beforeEach(function (): void {
         $this->attribute->setFilterOperation('and');
         $this->layer = lnarLayer($this->productIds);
         $this->filter = lnarFilter($this->layer, $this->attribute);
         $this->resource->applyValuesToCollection($this->layer->getProductCollection(), $this->attribute, $this->values);
     });
 
-    test('a product must own every selected value', function () {
+    test('a product must own every selected value', function (): void {
         expect(array_map(intval(...), $this->layer->getProductCollection()->getAllIds()))->toBe([$this->both]);
     });
 
-    test('counts keep the selected values, so an impossible option counts zero', function () {
+    test('counts keep the selected values, so an impossible option counts zero', function (): void {
         $counts = $this->resource->getCount($this->filter);
 
         expect($counts[$this->values[0]] ?? 0)->toBe(1);
         expect($counts[$this->values[1]] ?? 0)->toBe(1);
     });
 
-    test('sixty-five selected values stay inside the join limit', function () {
+    test('sixty-five selected values stay inside the join limit', function (): void {
         $layer = lnarLayer($this->productIds);
         $this->resource->applyValuesToCollection($layer->getProductCollection(), $this->attribute, range(1, 65));
 
         expect($layer->getProductCollection()->getAllIds())->toBe([]);
     });
 
-    test('two spellings of one option ID count as one value', function () {
+    test('two spellings of one option ID count as one value', function (): void {
         $layer = lnarLayer($this->productIds);
         $values = [(string) $this->values[0], '0' . $this->values[0], (string) $this->values[1]];
         $this->resource->applyValuesToCollection($layer->getProductCollection(), $this->attribute, $values);
@@ -145,14 +145,14 @@ describe('AND filtering', function () {
     });
 });
 
-describe('OR filtering', function () {
-    beforeEach(function () {
+describe('OR filtering', function (): void {
+    beforeEach(function (): void {
         $this->layer = lnarLayer($this->productIds);
         $this->filter = lnarFilter($this->layer, $this->attribute);
         $this->resource->applyFilterToCollection($this->filter, [$this->values[0]]);
     });
 
-    test('a product with either value survives', function () {
+    test('a product with either value survives', function (): void {
         $ids = array_map(intval(...), $this->layer->getProductCollection()->getAllIds());
         $expected = [$this->both, $this->only];
         sort($ids);
@@ -161,7 +161,7 @@ describe('OR filtering', function () {
         expect($ids)->toBe($expected);
     });
 
-    test('counts leave the current facet, so an option of a product outside the selection still counts', function () {
+    test('counts leave the current facet, so an option of a product outside the selection still counts', function (): void {
         $value = $this->byProduct[$this->neither][0];
         $owners = array_filter($this->productIds, fn(int $id): bool => in_array($value, $this->byProduct[$id] ?? [], true));
 
@@ -169,25 +169,25 @@ describe('OR filtering', function () {
     });
 });
 
-describe('excluding filtering', function () {
-    beforeEach(function () {
+describe('excluding filtering', function (): void {
+    beforeEach(function (): void {
         $this->attribute->setFilterOperation('not');
         $this->layer = lnarLayer($this->productIds);
         $this->filter = lnarFilter($this->layer, $this->attribute);
         $this->resource->applyValuesToCollection($this->layer->getProductCollection(), $this->attribute, [$this->values[0]]);
     });
 
-    test('a product with the excluded value is removed', function () {
+    test('a product with the excluded value is removed', function (): void {
         expect(array_map(intval(...), $this->layer->getProductCollection()->getAllIds()))->toBe([$this->neither]);
     });
 
-    test('counts keep the exclusion, so the excluded value never returns', function () {
+    test('counts keep the exclusion, so the excluded value never returns', function (): void {
         $counts = $this->resource->getCount($this->filter);
 
         expect($counts[$this->values[0]] ?? 0)->toBe(0);
     });
 
-    test('an option ID out of the integer range excludes nothing', function () {
+    test('an option ID out of the integer range excludes nothing', function (): void {
         $layer = lnarLayer($this->productIds);
         $this->resource->applyValuesToCollection($layer->getProductCollection(), $this->attribute, ['99999999999999999999']);
         $ids = array_map(intval(...), $layer->getProductCollection()->getAllIds());
@@ -199,8 +199,8 @@ describe('excluding filtering', function () {
     });
 });
 
-describe('apply()', function () {
-    test('an AND filter keeps only the product that owns every value', function () {
+describe('apply()', function (): void {
+    test('an AND filter keeps only the product that owns every value', function (): void {
         $this->attribute->setFilterOperation('and');
         $layer = lnarLayer($this->productIds);
         $request = new Mage_Core_Controller_Request_Http(
@@ -212,7 +212,7 @@ describe('apply()', function () {
             ->and($layer->getState()->getFilters())->toHaveCount(2);
     });
 
-    test('an excluding filter removes the products that have the value', function () {
+    test('an excluding filter removes the products that have the value', function (): void {
         $this->attribute->setFilterOperation('not');
         $layer = lnarLayer($this->productIds);
         $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/?connectivity=' . $this->values[0]));

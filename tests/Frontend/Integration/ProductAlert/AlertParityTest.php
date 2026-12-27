@@ -115,7 +115,7 @@ function productAlertProducts(Type $type, int $customerId): array
     );
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -148,7 +148,7 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->setCustomer($this->customer);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('customer/session')->logout();
     $store = Mage::app()->getStore();
     $store->setConfig(Mage_ProductAlert_Model_Observer::XML_PATH_PRICE_ALLOW, '0');
@@ -159,7 +159,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('subscribes a customer on each transport', function (string $type, string $pageMessage) {
+it('subscribes a customer on each transport', function (string $type, string $pageMessage): void {
     $customerId = (int) $this->customer->getId();
     $productId = (int) $this->product->getId();
 
@@ -180,7 +180,7 @@ it('subscribes a customer on each transport', function (string $type, string $pa
     'stock' => ['stock', 'Alert subscription has been saved.'],
 ]);
 
-it('keeps the price of the product in a price alert', function () {
+it('keeps the price of the product in a price alert', function (): void {
     $customerId = (int) $this->customer->getId();
     $productId = (int) $this->product->getId();
     $storeId = (int) Mage::app()->getStore()->getId();
@@ -193,7 +193,7 @@ it('keeps the price of the product in a price alert', function () {
         ->and(Mage::getService('productalert/alert')->getByProduct(Type::Price, $customerId, $productId, $storeId)->getPrice())->toBe($price);
 });
 
-it('refuses a subscription on both transports when the store has the alert off', function (string $type, string $path) {
+it('refuses a subscription on both transports when the store has the alert off', function (string $type, string $path): void {
     Mage::app()->getStore()->setConfig($path, '0');
     $customerId = (int) $this->customer->getId();
     $productId = (int) $this->product->getId();
@@ -208,7 +208,7 @@ it('refuses a subscription on both transports when the store has the alert off',
     'stock' => ['stock', Mage_ProductAlert_Model_Observer::XML_PATH_STOCK_ALLOW],
 ]);
 
-it('refuses a product that the store does not show on both transports', function () {
+it('refuses a product that the store does not show on both transports', function (): void {
     $hidden = Mage::getResourceModel('catalog/product_collection')
         ->addAttributeToFilter('visibility', Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE)
         ->setPageSize(1)
@@ -225,14 +225,14 @@ it('refuses a product that the store does not show on both transports', function
         ->and(productAlertProducts(Type::Stock, $customerId))->toBe([]);
 });
 
-it('refuses a type that is not price or stock on the API', function () {
+it('refuses a type that is not price or stock on the API', function (): void {
     $api = productAlertViaApi((int) $this->customer->getId(), 'colour', (int) $this->product->getId());
 
     expect($api['status'])->toBe(422)
         ->and($api['fields'])->toBe(['type']);
 });
 
-it('lists and deletes the alerts of the customer on the API', function () {
+it('lists and deletes the alerts of the customer on the API', function (): void {
     $customerId = (int) $this->customer->getId();
     $productId = (int) $this->product->getId();
     $security = productAlertSecurity($customerId);

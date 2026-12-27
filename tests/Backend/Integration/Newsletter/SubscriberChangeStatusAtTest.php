@@ -37,7 +37,7 @@ function backdateChangeStatusAt(int $subscriberId, string $date): void
     );
 }
 
-it('stamps change_status_at when a subscriber is created', function () {
+it('stamps change_status_at when a subscriber is created', function (): void {
     $subscriber = makeChangeStatusSubscriber(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 
     $reloaded = Mage::getModel('newsletter/subscriber')->load($subscriber->getId());
@@ -47,7 +47,7 @@ it('stamps change_status_at when a subscriber is created', function () {
     expect(strtotime($reloaded->getChangeStatusAt() . ' UTC'))->toBeLessThan(time() + 120);
 });
 
-it('restamps change_status_at when the status changes', function () {
+it('restamps change_status_at when the status changes', function (): void {
     $subscriber = makeChangeStatusSubscriber(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
     backdateChangeStatusAt((int) $subscriber->getId(), '2020-01-01 00:00:00');
 
@@ -59,7 +59,7 @@ it('restamps change_status_at when the status changes', function () {
     expect(strtotime($reloaded->getChangeStatusAt() . ' UTC'))->toBeGreaterThan(time() - 300);
 });
 
-it('leaves change_status_at untouched on a save that does not change the status', function () {
+it('leaves change_status_at untouched on a save that does not change the status', function (): void {
     $subscriber = makeChangeStatusSubscriber(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
     backdateChangeStatusAt((int) $subscriber->getId(), '2020-01-01 00:00:00');
 
@@ -71,7 +71,7 @@ it('leaves change_status_at untouched on a save that does not change the status'
     expect(date('Y-m-d', strtotime($reloaded->getChangeStatusAt())))->toBe('2020-01-01');
 });
 
-it('keeps an explicitly supplied change_status_at', function () {
+it('keeps an explicitly supplied change_status_at', function (): void {
     $subscriber = Mage::getModel('newsletter/subscriber');
     $subscriber->setEmail('changestatus.' . uniqid('', true) . '@newsletter.test');
     $subscriber->setStoreId((int) Mage::app()->getDefaultStoreView()->getId());
@@ -84,7 +84,7 @@ it('keeps an explicitly supplied change_status_at', function () {
     expect(date('Y-m-d', strtotime($reloaded->getChangeStatusAt())))->toBe('2019-06-15');
 });
 
-it('stamps change_status_at through subscribe()', function () {
+it('stamps change_status_at through subscribe()', function (): void {
     Mage::app()->getStore()->setConfig('newsletter/subscription/confirm', '0');
     Mage::app()->getStore()->setConfig('newsletter/subscription/success_email_template', '');
 

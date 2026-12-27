@@ -10,12 +10,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->suffix = substr(uniqid(), -6);
     $this->records = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (array_reverse($this->records) as $record) {
         if ($record->getId()) {
             $record->delete();
@@ -24,7 +24,7 @@ afterEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('gives typed page settings for a managed entity type and none for products', function () {
+it('gives typed page settings for a managed entity type and none for products', function (): void {
     $helper = Mage::helper('eav');
     $config = Mage::getSingleton('eav/config');
 
@@ -43,7 +43,7 @@ it('gives typed page settings for a managed entity type and none for products', 
         ->and($helper->getAdminPageSettings($config->getEntityType(Mage_Catalog_Model_Product::ENTITY)))->toBeNull();
 });
 
-it('names the attributes whose values a set delete loses', function () {
+it('names the attributes whose values a set delete loses', function (): void {
     $type = Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Category::ENTITY);
     $set = Mage::getModel('eav/entity_attribute_set')
         ->setEntityTypeId((int) $type->getId())

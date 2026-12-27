@@ -15,7 +15,7 @@ uses(Tests\MahoBackendTestCase::class);
  * An administrator gets a saved report by email each day, week or month, or only when a metric changes.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getCacheInstance()->banUse(Mage_Reports_Model_Analytics_Runner::CACHE_TYPE);
     $this->owner = AdminRoleFixture::login(['admin/report', 'admin/report/salesroot']);
     $this->other = AdminRoleFixture::login(['admin/report', 'admin/report/salesroot']);
@@ -29,7 +29,7 @@ beforeEach(function () {
     };
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->config as $path => $value) {
         $this->admin->setConfig($path, $value);
     }
@@ -78,14 +78,14 @@ function catchReportEmails(): object
     return $observer;
 }
 
-describe('the sending times', function () {
-    beforeEach(function () {
+describe('the sending times', function (): void {
+    beforeEach(function (): void {
         ($this->setConfig)(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE, 'Europe/Rome');
         ($this->setConfig)('general/locale/firstday', '1');
         ($this->setConfig)(Mage_Reports_Service_Subscription::XML_PATH_SEND_HOUR, '7');
     });
 
-    it('sends at the configured hour of the default time zone', function (string $now, string $frequency, string $expected) {
+    it('sends at the configured hour of the default time zone', function (string $now, string $frequency, string $expected): void {
         expect($this->service->lastSendingTime($frequency, subscriptionUtc($now))->format('Y-m-d H:i'))->toBe($expected);
     })->with([
         'daily, before the hour' => ['2026-11-22 05:00', 'daily', '2026-11-21 06:00'],
@@ -96,7 +96,7 @@ describe('the sending times', function () {
         'monthly, in summer time' => ['2026-07-01 05:30', 'monthly', '2026-07-01 05:00'],
     ]);
 
-    it('is due once after each sending time', function () {
+    it('is due once after each sending time', function (): void {
         $subscription = Mage::getModel('reports/subscription')->setFrequency('daily');
         expect($this->service->isDue($subscription, subscriptionUtc('2026-11-22 08:00')))->toBeTrue();
 
@@ -106,7 +106,7 @@ describe('the sending times', function () {
     });
 });
 
-it('triggers an alert only when the change reaches the threshold in its direction', function (string $direction, ?float $percent, bool $expected) {
+it('triggers an alert only when the change reaches the threshold in its direction', function (string $direction, ?float $percent, bool $expected): void {
     $subscription = Mage::getModel('reports/subscription')
         ->setAlertMetric('net_sales')
         ->setAlertDirection($direction)
@@ -124,8 +124,8 @@ it('triggers an alert only when the change reaches the threshold in its directio
     ['any', null, false],
 ]);
 
-describe('saving a subscription', function () {
-    it('saves an email for a report that the administrator sees, and sends the first one at the next sending time', function () {
+describe('saving a subscription', function (): void {
+    it('saves an email for a report that the administrator sees, and sends the first one at the next sending time', function (): void {
         $owner = (int) $this->owner->getId();
         $report = subscriptionReport($owner, false);
         $subscription = $this->service->getFor((int) $report->getId(), $owner)->setFrequency('weekly');
@@ -138,7 +138,7 @@ describe('saving a subscription', function () {
             ->and($saved?->isAlert())->toBeFalse();
     });
 
-    it('lets another administrator get a shared report, but not a private one', function () {
+    it('lets another administrator get a shared report, but not a private one', function (): void {
         $other = (int) $this->other->getId();
         $shared = subscriptionReport((int) $this->owner->getId(), true);
         $private = subscriptionReport((int) $this->owner->getId(), false);
@@ -149,7 +149,7 @@ describe('saving a subscription', function () {
             ->toThrow(Mage_Core_Exception_NoSuchEntity::class);
     });
 
-    it('refuses a frequency, a metric or a threshold that is not valid', function (array $fields, string $field) {
+    it('refuses a frequency, a metric or a threshold that is not valid', function (array $fields, string $field): void {
         $owner = (int) $this->owner->getId();
         $subscription = $this->service->getFor((int) subscriptionReport($owner, false)->getId(), $owner)
             ->setFrequency($fields['frequency'] ?? 'daily')
@@ -171,7 +171,7 @@ describe('saving a subscription', function () {
         'threshold too high' => [['metric' => 'net_sales', 'threshold' => 5000.0], 'alert_threshold'],
     ]);
 
-    it('refuses an alert on a report without a period', function () {
+    it('refuses an alert on a report without a period', function (): void {
         $owner = (int) $this->owner->getId();
         $report = subscriptionReport($owner, false, ['dataset' => 'search_terms', 'metrics' => ['searches'], 'dimensions' => ['query_text'], 'range' => null]);
         $subscription = $this->service->getFor((int) $report->getId(), $owner)
@@ -180,7 +180,7 @@ describe('saving a subscription', function () {
         expect(fn() => $this->service->save($subscription, $owner, $this->access))->toThrow(Mage_Core_Exception_Input::class);
     });
 
-    it('lets only its administrator change or stop an email', function () {
+    it('lets only its administrator change or stop an email', function (): void {
         $owner = (int) $this->owner->getId();
         $report = subscriptionReport($owner, true);
         $subscription = $this->service->save($this->service->getFor((int) $report->getId(), $owner)->setFrequency('daily'), $owner, $this->access);
@@ -194,18 +194,18 @@ describe('saving a subscription', function () {
     });
 });
 
-describe('sending', function () {
-    beforeEach(function () {
+describe('sending', function (): void {
+    beforeEach(function (): void {
         \Maho\Queue\QueueManager::reset();
         clearQueueTable();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         clearQueueTable();
         \Maho\Queue\QueueManager::reset();
     });
 
-    it('queues each due subscription once', function () {
+    it('queues each due subscription once', function (): void {
         $owner = (int) $this->owner->getId();
         $subscription = $this->service->save($this->service->getFor((int) subscriptionReport($owner, false)->getId(), $owner)->setFrequency('daily'), $owner, $this->access);
         $subscription->setCheckedAt('2000-01-01 00:00:00')->save();
@@ -218,7 +218,7 @@ describe('sending', function () {
             ->and($this->service->queueDue($now))->toBe(0);
     });
 
-    it('emails the report with the access of its administrator', function () {
+    it('emails the report with the access of its administrator', function (): void {
         $owner = (int) $this->owner->getId();
         $report = subscriptionReport($owner, false);
         $subscription = $this->service->save($this->service->getFor((int) $report->getId(), $owner)->setFrequency('daily'), $owner, $this->access);
@@ -231,7 +231,7 @@ describe('sending', function () {
             ->and($emails->emails[0]['report_html'])->toContain('saved/' . $report->getId());
     });
 
-    it('sends no email when an alert does not trigger', function () {
+    it('sends no email when an alert does not trigger', function (): void {
         $owner = (int) $this->owner->getId();
         $report = subscriptionReport($owner, false, ['range' => null, 'from' => '2001-01-01', 'to' => '2001-01-07']);
         $subscription = $this->service->save(
@@ -247,7 +247,7 @@ describe('sending', function () {
             ->and($subscription->getSentAt())->toBeNull();
     });
 
-    it('sends nothing when the role of the administrator does not allow the data of the report', function () {
+    it('sends nothing when the role of the administrator does not allow the data of the report', function (): void {
         $narrow = AdminRoleFixture::login(['admin/report']);
         try {
             $id = (int) $narrow->getId();
@@ -262,7 +262,7 @@ describe('sending', function () {
         }
     });
 
-    it('sends nothing when the administrator no longer sees the report', function () {
+    it('sends nothing when the administrator no longer sees the report', function (): void {
         $report = subscriptionReport((int) $this->owner->getId(), true);
         $other = (int) $this->other->getId();
         $subscription = $this->service->save($this->service->getFor((int) $report->getId(), $other)->setFrequency('daily'), $other, $this->access);
@@ -274,7 +274,7 @@ describe('sending', function () {
     });
 });
 
-it('escapes every value of the email, and names the change of an alert in the subject', function () {
+it('escapes every value of the email, and names the change of an alert in the subject', function (): void {
     $report = Mage::getModel('reports/savedReport')->setId(7)->setName('<b>Sales</b>');
     $subscription = Mage::getModel('reports/subscription')->setAlertMetric('net_sales')->setAlertDirection('down')->setAlertThreshold(10.0);
     $result = [

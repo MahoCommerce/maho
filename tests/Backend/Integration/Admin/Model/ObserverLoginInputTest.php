@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * login[username][]=x used to reach it with an array and end the request with a TypeError
  * instead of the normal failed login.
  */
-it('treats array-shaped admin login credentials as a normal failed login', function () {
+it('treats array-shaped admin login credentials as a normal failed login', function (): void {
     $request = Mage::app()->getRequest();
     $request->setInternallyForwarded(false);
     $request->setPost('form_key', Mage::getSingleton('core/session')->getFormKey());

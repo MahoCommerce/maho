@@ -63,7 +63,7 @@ function orderCommentVisibilityShipment(Mage_Sales_Model_Order $order): void
     }
 }
 
-afterEach(function () {
+afterEach(function (): void {
     if (isset($this->order)) {
         $this->order->delete();
     }

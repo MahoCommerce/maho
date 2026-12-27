@@ -14,7 +14,7 @@ function previewStylesFile(string $theme): string
     return Mage::getBaseDir('skin') . "/frontend/{$theme}/css/styles.css";
 }
 
-describe('the stylesheet of the browser build in the editor preview', function () {
+describe('the stylesheet of the browser build in the editor preview', function (): void {
     it('references the tokens of the theme and imports only the utilities', function (): void {
         $css = Mage::getModel('core/design_content_previewCss')->getCss(previewStylesFile('base/default'));
 
@@ -63,7 +63,7 @@ describe('the stylesheet of the browser build in the editor preview', function (
     });
 });
 
-describe('the block of the preview page', function () {
+describe('the block of the preview page', function (): void {
     beforeEach(function (): void {
         $this->design = Mage::getDesign();
         $this->previousDesign = [$this->design->getArea(), $this->design->getPackageName(), $this->design->getTheme('skin')];

@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('the route that creates a missing resized image', function () {
+describe('the route that creates a missing resized image', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_image_controller_' . uniqid();
         mkdir($this->root, 0777, true);

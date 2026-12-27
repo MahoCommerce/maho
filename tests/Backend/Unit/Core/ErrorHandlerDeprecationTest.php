@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * used to label "Unknown error (16384)".
  */
 
-it('labels a native deprecation instead of calling it an unknown error', function () {
+it('labels a native deprecation instead of calling it an unknown error', function (): void {
     $wasDeveloperMode = Mage::getIsDeveloperMode();
     $errorLevel = error_reporting(E_ALL);
     Mage::setIsDeveloperMode(true);

@@ -56,19 +56,19 @@ function decodedBody(Mage_Core_Controller_Response_Http $response): array
     return (array) Mage::helper('core')->jsonDecode($response->getBody());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     configureProtocols();
 });
 
-describe('api catalog', function () {
-    test('answers 404 while no API is served', function () {
+describe('api catalog', function (): void {
+    test('answers 404 while no API is served', function (): void {
         $response = wellKnownResponse('apiCatalogAction');
 
         expect($response->getHttpResponseCode())->toBe(404);
         expect($response->getBody())->toBe('');
     });
 
-    test('anchors each enabled protocol at the URL a client calls', function () {
+    test('anchors each enabled protocol at the URL a client calls', function (): void {
         configureProtocols(['apiplatform/protocols/rest_v2' => '1', 'apiplatform/protocols/graphql' => '1']);
         $root = apiHelper()->getRequestRoot() . '/';
 
@@ -77,7 +77,7 @@ describe('api catalog', function () {
         expect($anchors)->toBe([$root . 'api/rest/v2', $root . 'api/graphql']);
     });
 
-    test('a disabled protocol is left out', function () {
+    test('a disabled protocol is left out', function (): void {
         configureProtocols(['apiplatform/protocols/graphql' => '1']);
 
         $anchors = array_column(discoveryModel()->getApiCatalog()['linkset'], 'anchor');
@@ -86,7 +86,7 @@ describe('api catalog', function () {
         expect($anchors[0])->toEndWith('api/graphql');
     });
 
-    test('REST points at both the OpenAPI description and the human docs', function () {
+    test('REST points at both the OpenAPI description and the human docs', function (): void {
         configureProtocols(['apiplatform/protocols/rest_v2' => '1']);
         $context = discoveryModel()->getApiCatalog()['linkset'][0];
 
@@ -95,7 +95,7 @@ describe('api catalog', function () {
         expect($context['service-doc'][0]['href'])->toEndWith('api/docs');
     });
 
-    test('is served as a linkset', function () {
+    test('is served as a linkset', function (): void {
         configureProtocols(['apiplatform/protocols/rest_v2' => '1']);
         $response = wellKnownResponse('apiCatalogAction');
 
@@ -110,12 +110,12 @@ describe('api catalog', function () {
     });
 });
 
-describe('mcp server card', function () {
-    test('answers 404 while MCP is off', function () {
+describe('mcp server card', function (): void {
+    test('answers 404 while MCP is off', function (): void {
         expect(wellKnownResponse('mcpAction')->getHttpResponseCode())->toBe(404);
     });
 
-    test('carries what the registry schema requires', function () {
+    test('carries what the registry schema requires', function (): void {
         $card = discoveryModel()->getServerCard();
 
         expect($card['name'])->toMatch('#^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$#');
@@ -128,22 +128,22 @@ describe('mcp server card', function () {
         ]);
     });
 
-    test('the name is the domain read backwards', function () {
+    test('the name is the domain read backwards', function (): void {
         expect(discoveryModel()->getServerName('https://shop.example.com/'))->toBe('com.example.shop/maho');
     });
 
-    test('a URL with no host still yields a valid name', function () {
+    test('a URL with no host still yields a valid name', function (): void {
         expect(discoveryModel()->getServerName('/'))->toBe('localhost/maho');
     });
 
-    test('the name keeps the "0" labels of the host', function () {
+    test('the name keeps the "0" labels of the host', function (): void {
         expect(discoveryModel()->getServerName('http://0.0.0.0/'))->toBe('0.0.0.0/maho');
         expect(discoveryModel()->getServerName('http://127.0.0.1/'))->toBe('1.0.0.127/maho');
     });
 });
 
-describe('ai catalog', function () {
-    test('answers 404 while MCP is off', function () {
+describe('ai catalog', function (): void {
+    test('answers 404 while MCP is off', function (): void {
         expect(wellKnownResponse('aiCatalogAction')->getHttpResponseCode())->toBe(404);
     });
 
@@ -151,7 +151,7 @@ describe('ai catalog', function () {
      * Lighthouse runs the ARD conformance test on this file. An error fails the audit, and a
      * warning lowers the score to 0.9.
      */
-    test('lists the MCP server card with what the ARD conformance test requires', function () {
+    test('lists the MCP server card with what the ARD conformance test requires', function (): void {
         configureProtocols(['apiplatform/protocols/mcp' => '1']);
         $catalog = decodedBody(wellKnownResponse('aiCatalogAction'));
 
@@ -170,25 +170,25 @@ describe('ai catalog', function () {
         expect($entry['representativeQueries'])->each->toBeString();
     });
 
-    test('the publisher is the host name without the port', function () {
+    test('the publisher is the host name without the port', function (): void {
         expect(discoveryModel()->getPublisher('https://shop.example.com:8443/'))->toBe('shop.example.com');
     });
 
-    test('a URL with no host still yields a valid publisher', function () {
+    test('a URL with no host still yields a valid publisher', function (): void {
         expect(discoveryModel()->getPublisher('/'))->toBe('localhost');
     });
 
-    test('the publisher drops the characters that an urn:air identifier refuses', function () {
+    test('the publisher drops the characters that an urn:air identifier refuses', function (): void {
         expect(discoveryModel()->getPublisher('http://my_shop.test/'))->toBe('myshop.test');
     });
 });
 
-describe('protected resource metadata', function () {
-    test('answers 404 while no API is served', function () {
+describe('protected resource metadata', function (): void {
+    test('answers 404 while no API is served', function (): void {
         expect(wellKnownResponse('oauthProtectedResourceAction')->getHttpResponseCode())->toBe(404);
     });
 
-    test('names the resource and how to authenticate against it', function () {
+    test('names the resource and how to authenticate against it', function (): void {
         configureProtocols(['apiplatform/protocols/graphql' => '1']);
         $metadata = discoveryModel()->getProtectedResourceMetadata();
 
@@ -204,23 +204,23 @@ describe('protected resource metadata', function () {
         expect(discoveryModel()->getProtectedResourceMetadata()['resource_documentation'])->toEndWith('api/docs');
     });
 
-    test('claims no authorization server, since the token endpoint is not one', function () {
+    test('claims no authorization server, since the token endpoint is not one', function (): void {
         configureProtocols(['apiplatform/protocols/rest_v2' => '1']);
 
         expect(discoveryModel()->getProtectedResourceMetadata())->not->toHaveKey('authorization_servers');
     });
 
-    test('the 401 challenge points at it', function () {
+    test('the 401 challenge points at it', function (): void {
         expect(apiHelper()->getBearerChallenge())->toBe(
             'Bearer resource_metadata="' . apiHelper()->getRequestRoot() . '/.well-known/oauth-protected-resource"',
         );
     });
 
-    test('answers 404 for the MCP resource while MCP is off', function () {
+    test('answers 404 for the MCP resource while MCP is off', function (): void {
         expect(wellKnownResponse('oauthProtectedResourceMcpAction')->getHttpResponseCode())->toBe(404);
     });
 
-    test('describes /api/mcp as a resource of its own', function () {
+    test('describes /api/mcp as a resource of its own', function (): void {
         configureProtocols(['apiplatform/protocols/mcp' => '1']);
         $metadata = decodedBody(wellKnownResponse('oauthProtectedResourceMcpAction'));
 
@@ -231,7 +231,7 @@ describe('protected resource metadata', function () {
         expect($metadata['resource'])->toBeIn(apiHelper()->getCanonicalResources());
     });
 
-    test('a challenge raised at /api/mcp points at the MCP document', function () {
+    test('a challenge raised at /api/mcp points at the MCP document', function (): void {
         // The root document names the host, so a client that read it would ask for a token whose
         // audience does not cover the endpoint that refused it.
         expect(apiHelper()->getBearerChallenge(Maho_ApiPlatform_Helper_Data::MCP_PATH))->toBe(
@@ -241,8 +241,8 @@ describe('protected resource metadata', function () {
     });
 });
 
-describe('authorization server metadata', function () {
-    test('the token issuer is the string it publishes', function () {
+describe('authorization server metadata', function (): void {
+    test('the token issuer is the string it publishes', function (): void {
         $published = discoveryModel()->getAuthorizationServerMetadata()['issuer'];
 
         // A client compares the `iss` claim against this string character by character, so a
@@ -261,7 +261,7 @@ describe('authorization server metadata', function () {
      * `resource` is not the origin it fetched the document from, so the published identity has
      * to follow the request. Verification is what widens instead.
      */
-    test('what a document publishes is the origin it was served from', function () {
+    test('what a document publishes is the origin it was served from', function (): void {
         $helper = apiHelper();
         $root = $helper->getRequestRoot();
 
@@ -272,7 +272,7 @@ describe('authorization server metadata', function () {
         expect((new \Maho\ApiPlatform\Service\JwtService())->getApiAudience())->toBe($root);
     });
 
-    test('verification accepts every origin the install answers on', function () {
+    test('verification accepts every origin the install answers on', function (): void {
         $stores = Mage::app()->getStores(true);
         $saved = [];
         foreach ($stores as $store) {

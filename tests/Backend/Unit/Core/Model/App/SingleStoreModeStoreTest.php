@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('gives getStore(true) a real store after a store read during the setup scripts', function () {
+it('gives getStore(true) a real store after a store read during the setup scripts', function (): void {
     $app = Mage::app();
     $store = new ReflectionProperty($app, '_store');
     $singleStore = new ReflectionProperty($app, '_isSingleStore');

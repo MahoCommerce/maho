@@ -101,8 +101,8 @@ function creditmemoShippingHiddenTaxInvoice(Mage_Sales_Model_Order $order): Mage
     return $invoice;
 }
 
-describe('Credit memo shipping hidden tax', function () {
-    test('refunds the shipping hidden tax with the shipping', function () {
+describe('Credit memo shipping hidden tax', function (): void {
+    test('refunds the shipping hidden tax with the shipping', function (): void {
         $order = creditmemoShippingHiddenTaxOrder();
         $creditmemo = Mage::getService('sales/order_document')
             ->buildCreditmemo($order, ['qtys' => creditmemoShippingHiddenTaxQty($order, 1), 'shipping_amount' => 10]);
@@ -111,7 +111,7 @@ describe('Credit memo shipping hidden tax', function () {
             ->and(round((float) $creditmemo->getBaseGrandTotal(), 4))->toBe(120.78);
     });
 
-    test('does not refund the shipping hidden tax again with the last item', function () {
+    test('does not refund the shipping hidden tax again with the last item', function (): void {
         $order = creditmemoShippingHiddenTaxOrder();
         creditmemoShippingHiddenTaxRefundFirst($order);
 
@@ -123,7 +123,7 @@ describe('Credit memo shipping hidden tax', function () {
             ->and(round((float) $creditmemo->getBaseGrandTotal(), 4))->toBe(109.8);
     });
 
-    test('refunds the shipping hidden tax of the shipping left', function () {
+    test('refunds the shipping hidden tax of the shipping left', function (): void {
         $order = creditmemoShippingHiddenTaxOrder();
         $order->setShippingRefunded(5.0)->setBaseShippingRefunded(5.0);
         $order->setShippingTaxRefunded(0.99)->setBaseShippingTaxRefunded(0.99);
@@ -137,7 +137,7 @@ describe('Credit memo shipping hidden tax', function () {
         expect(round((float) $creditmemo->getBaseHiddenTaxAmount(), 4))->toBe(0.11);
     });
 
-    test('splits the shipping hidden tax over credit memos so that they add up to it', function () {
+    test('splits the shipping hidden tax over credit memos so that they add up to it', function (): void {
         // The shipping hidden tax of 0.22 over three refunds of a third of the shipping (0.0733 each).
         $order = creditmemoShippingHiddenTaxOrder();
 
@@ -153,7 +153,7 @@ describe('Credit memo shipping hidden tax', function () {
             ->and(round($refunded, 4))->toBe(10.98);
     });
 
-    test('splits the shipping tax and hidden tax over credit memos of the invoice', function () {
+    test('splits the shipping tax and hidden tax over credit memos of the invoice', function (): void {
         $order = creditmemoShippingHiddenTaxOrder();
         $invoice = creditmemoShippingHiddenTaxInvoice($order);
 
@@ -177,7 +177,7 @@ describe('Credit memo shipping hidden tax', function () {
             ->and(round($refunded, 4))->toBe(10.99);
     });
 
-    test('reads the base shipping hidden tax of a loaded invoice from its column', function () {
+    test('reads the base shipping hidden tax of a loaded invoice from its column', function (): void {
         $invoice = Mage::getModel('sales/order_invoice')->setData(['base_shipping_hidden_tax_amnt' => '0.2200']);
 
         expect(round((float) $invoice->getBaseShippingHiddenTaxAmount(), 4))->toBe(0.22);

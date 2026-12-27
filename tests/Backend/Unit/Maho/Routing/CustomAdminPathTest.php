@@ -29,11 +29,11 @@ function makeRequest(): Mage_Core_Controller_Request_Http
     return new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/'));
 }
 
-describe('RouteCollectionBuilder::getAdminFrontName()', function () {
+describe('RouteCollectionBuilder::getAdminFrontName()', function (): void {
     beforeEach(fn() => resetAdminFrontNameCache());
     afterEach(fn() => resetAdminFrontNameCache());
 
-    it('returns the admin front name from the custom path settings', function (string $useCustomPath, string $customPath, string $expected) {
+    it('returns the admin front name from the custom path settings', function (string $useCustomPath, string $customPath, string $expected): void {
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_USE_CUSTOM_ADMIN_PATH, $useCustomPath);
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_CUSTOM_ADMIN_PATH, $customPath);
 
@@ -45,11 +45,11 @@ describe('RouteCollectionBuilder::getAdminFrontName()', function () {
     ]);
 });
 
-describe('RouteCollectionBuilder::normalizeFrontName()', function () {
+describe('RouteCollectionBuilder::normalizeFrontName()', function (): void {
     beforeEach(fn() => resetAdminFrontNameCache());
     afterEach(fn() => resetAdminFrontNameCache());
 
-    it('maps the configured admin frontName to the sentinel only on an exact-case match', function () {
+    it('maps the configured admin frontName to the sentinel only on an exact-case match', function (): void {
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_USE_CUSTOM_ADMIN_PATH, '1');
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_CUSTOM_ADMIN_PATH, 'BackOffice');
 
@@ -62,7 +62,7 @@ describe('RouteCollectionBuilder::normalizeFrontName()', function () {
         expect(RouteCollectionBuilder::normalizeFrontName('BACKOFFICE'))->toBe('backoffice');
     });
 
-    it('leaves non-admin frontNames as-is (lowercased)', function () {
+    it('leaves non-admin frontNames as-is (lowercased)', function (): void {
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_USE_CUSTOM_ADMIN_PATH, '0');
 
         expect(RouteCollectionBuilder::normalizeFrontName('catalog'))->toBe('catalog');
@@ -70,15 +70,15 @@ describe('RouteCollectionBuilder::normalizeFrontName()', function () {
     });
 });
 
-describe('ControllerDispatcher::dispatch() admin frontName forgery rejection', function () {
-    beforeEach(function () {
+describe('ControllerDispatcher::dispatch() admin frontName forgery rejection', function (): void {
+    beforeEach(function (): void {
         resetAdminFrontNameCache();
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_USE_CUSTOM_ADMIN_PATH, '0');
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_CUSTOM_ADMIN_PATH, '');
     });
     afterEach(fn() => resetAdminFrontNameCache());
 
-    it('rejects admin routes whose matched frontName does not match the configured one', function () {
+    it('rejects admin routes whose matched frontName does not match the configured one', function (): void {
         $dispatcher = new ControllerDispatcher();
         $request = makeRequest();
         $response = new Mage_Core_Controller_Response_Http();
@@ -98,7 +98,7 @@ describe('ControllerDispatcher::dispatch() admin frontName forgery rejection', f
         expect($request->isDispatched())->toBeFalse();
     });
 
-    it('rejects admin routes with a missing _adminFrontName param', function () {
+    it('rejects admin routes with a missing _adminFrontName param', function (): void {
         $dispatcher = new ControllerDispatcher();
         $request = makeRequest();
         $response = new Mage_Core_Controller_Response_Http();
@@ -116,7 +116,7 @@ describe('ControllerDispatcher::dispatch() admin frontName forgery rejection', f
         expect($result)->toBeFalse();
     });
 
-    it('rejects an admin frontName that differs only by case', function () {
+    it('rejects an admin frontName that differs only by case', function (): void {
         // Exact-case match (M1 semantics): /Admin/... must fall through to noroute rather
         // than dispatch — a lenient match would still be caught later by the mis-cased
         // route name breaking adminhtml_* layout handles, just with a worse failure mode.
@@ -137,7 +137,7 @@ describe('ControllerDispatcher::dispatch() admin frontName forgery rejection', f
         expect($request->isDispatched())->toBeFalse();
     });
 
-    it('rejects the default admin frontName when a custom path is configured', function () {
+    it('rejects the default admin frontName when a custom path is configured', function (): void {
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_USE_CUSTOM_ADMIN_PATH, '1');
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_CUSTOM_ADMIN_PATH, 'backoffice');
         resetAdminFrontNameCache();

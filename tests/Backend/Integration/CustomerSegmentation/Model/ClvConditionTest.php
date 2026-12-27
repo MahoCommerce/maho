@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('CLV Condition Tests - Profit and Refunds Focus', function () {
-    beforeEach(function () {
+describe('CLV Condition Tests - Profit and Refunds Focus', function (): void {
+    beforeEach(function (): void {
         $this->customers = createClvConditionTestData();
     });
 
-    describe('Lifetime Profit Calculations', function () {
-        test('matches the customers whose paid minus refunded amount passes the condition', function (string $operator, string $value, string $member) {
+    describe('Lifetime Profit Calculations', function (): void {
+        test('matches the customers whose paid minus refunded amount passes the condition', function (string $operator, string $value, string $member): void {
             $segment = createClvConditionTestSegment('Profit ' . $operator . ' ' . $value, [
                 'type' => 'customersegmentation/segment_condition_customer_clv',
                 'attribute' => 'lifetime_profit',
@@ -39,7 +39,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             'at least 99.99' => ['>=', '99.99', 'Medium Profit'],
         ]);
 
-        test('handles customers with zero profit (sales equal refunds)', function () {
+        test('handles customers with zero profit (sales equal refunds)', function (): void {
             $segment = createClvConditionTestSegment('Zero Profit', [
                 'type' => 'customersegmentation/segment_condition_customer_clv',
                 'attribute' => 'lifetime_profit',
@@ -59,7 +59,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             }
         });
 
-        test('handles customers with negative profit (refunds exceed sales)', function () {
+        test('handles customers with negative profit (refunds exceed sales)', function (): void {
             $segment = createClvConditionTestSegment('Negative Profit', [
                 'type' => 'customersegmentation/segment_condition_customer_clv',
                 'attribute' => 'lifetime_profit',
@@ -80,8 +80,8 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
         });
     });
 
-    describe('Lifetime Refunds Calculations', function () {
-        test('matches the customers whose refunded credit memos pass the condition', function (string $operator, string $value, string $member) {
+    describe('Lifetime Refunds Calculations', function (): void {
+        test('matches the customers whose refunded credit memos pass the condition', function (string $operator, string $value, string $member): void {
             $segment = createClvConditionTestSegment('Refunds ' . $operator . ' ' . $value, [
                 'type' => 'customersegmentation/segment_condition_customer_clv',
                 'attribute' => 'lifetime_refunds',
@@ -104,7 +104,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             'at least 50 across orders' => ['>=', '50', 'Multi Refunds'],
         ]);
 
-        test('returns zero refunds for customers with no credit memos', function () {
+        test('returns zero refunds for customers with no credit memos', function (): void {
             $segment = createClvConditionTestSegment('No Refunds', [
                 'type' => 'customersegmentation/segment_condition_customer_clv',
                 'attribute' => 'lifetime_refunds',
@@ -135,8 +135,8 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
         });
     });
 
-    describe('Complex Join Logic Verification', function () {
-        test('lifetime_profit SQL generation includes correct joins', function () {
+    describe('Complex Join Logic Verification', function (): void {
+        test('lifetime_profit SQL generation includes correct joins', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_clv');
             $condition->setAttribute('lifetime_profit');
             $condition->setOperator('>=');
@@ -152,7 +152,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             expect($sql)->toContain('LEFT JOIN');
         });
 
-        test('lifetime_refunds SQL generation includes credit memo join', function () {
+        test('lifetime_refunds SQL generation includes credit memo join', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_clv');
             $condition->setAttribute('lifetime_refunds');
             $condition->setOperator('>=');
@@ -167,7 +167,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             expect($sql)->toContain('SUM');
         });
 
-        test('profit and refunds queries handle website filtering correctly', function () {
+        test('profit and refunds queries handle website filtering correctly', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_clv');
             $condition->setAttribute('lifetime_profit');
             $condition->setOperator('>=');
@@ -181,8 +181,8 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
         });
     });
 
-    describe('Lists of numbers', function () {
-        test('matches a decimal amount of a list', function (string $type, string $attribute, string $list) {
+    describe('Lists of numbers', function (): void {
+        test('matches a decimal amount of a list', function (string $type, string $attribute, string $list): void {
             $order = Mage::getModel('sales/order');
             $order->setCustomerId($this->customers['No Orders']);
             $order->setGrandTotal(150.50);
@@ -208,7 +208,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             'grand total' => ['customersegmentation/segment_condition_order_attributes', 'grand_total'],
         ])->with(['7, 150.50', '7; 150.50']);
 
-        test('skips an item of a list that is not a number', function () {
+        test('skips an item of a list that is not a number', function (): void {
             $matched = createClvConditionTestSegment('List with an empty item', [
                 'type' => 'customersegmentation/segment_condition_customer_clv',
                 'attribute' => 'number_of_orders',
@@ -221,8 +221,8 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
         });
     });
 
-    describe('Existing CLV Attributes Regression Tests', function () {
-        test('lifetime_sales still works correctly', function () {
+    describe('Existing CLV Attributes Regression Tests', function (): void {
+        test('lifetime_sales still works correctly', function (): void {
             $segment = createClvConditionTestSegment('Sales Regression', [
                 'type' => 'customersegmentation/segment_condition_customer_clv',
                 'attribute' => 'lifetime_sales',
@@ -238,7 +238,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             }
         });
 
-        test('lifetime_orders still works correctly', function () {
+        test('lifetime_orders still works correctly', function (): void {
             $segment = createClvConditionTestSegment('Orders Regression', [
                 'type' => 'customersegmentation/segment_condition_customer_clv',
                 'attribute' => 'number_of_orders',
@@ -259,7 +259,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
             }
         });
 
-        test('average_order_value still works correctly', function () {
+        test('average_order_value still works correctly', function (): void {
             $segment = createClvConditionTestSegment('AOV Regression', [
                 'type' => 'customersegmentation/segment_condition_customer_clv',
                 'attribute' => 'average_order_value',

@@ -322,7 +322,7 @@ function declaredValueIsSeeded(string $source, string $id): bool
     return false;
 }
 
-it('never lets Form::setValues() wipe a hidden or checkbox value the block declared', function () {
+it('never lets Form::setValues() wipe a hidden or checkbox value the block declared', function (): void {
     $allowlist = declaredValueAllowlist();
     $offenders = [];
 
@@ -349,7 +349,7 @@ it('never lets Form::setValues() wipe a hidden or checkbox value the block decla
         . "\n\nIf the value does come back at runtime, add the case to declaredValueAllowlist() with the reason.\n");
 });
 
-it('recognises a declared value that setValues() would wipe', function () {
+it('recognises a declared value that setValues() would wipe', function (): void {
     // The analyzer itself, exercised on the shape it exists to catch.
     $file = sys_get_temp_dir() . '/maho_declared_value_' . getmypid() . '.php';
     file_put_contents($file, <<<'PHP'

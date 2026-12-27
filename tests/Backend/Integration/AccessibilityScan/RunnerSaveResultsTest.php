@@ -35,8 +35,8 @@ function a11yViolation(string $ruleId, string $impact, array $tags, array $nodes
     ];
 }
 
-describe('AccessibilityScan runner result saving', function () {
-    it('deduplicates violations across viewports and keeps per-viewport geometry', function () {
+describe('AccessibilityScan runner result saving', function (): void {
+    it('deduplicates violations across viewports and keeps per-viewport geometry', function (): void {
         $scan = Mage::getModel('accessibilityscan/scan');
         $scan->setUrl('https://example.com/')
             ->setStoreId(1)

@@ -12,7 +12,7 @@ use Maho\Db\Adapter\Pdo\Pgsql;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if (!($this->adapter instanceof Pgsql)) {
         $this->markTestSkipped('PostgreSQL-only test: PostgreSQL ends the whole transaction after an error.');
@@ -21,7 +21,7 @@ beforeEach(function () {
     $this->adapter->query('CREATE TABLE test_failed_transaction (id INTEGER NOT NULL PRIMARY KEY)');
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->adapter instanceof Pgsql) {
         while ($this->adapter->getTransactionLevel() > 0) {
             $this->adapter->rollBack();
@@ -31,7 +31,7 @@ afterEach(function () {
     }
 });
 
-it('refuses to commit after an error ends the transaction', function () {
+it('refuses to commit after an error ends the transaction', function (): void {
     $this->adapter->beginTransaction();
     $this->adapter->query('INSERT INTO test_failed_transaction (id) VALUES (1)');
 
@@ -44,7 +44,7 @@ it('refuses to commit after an error ends the transaction', function () {
     expect((int) $this->adapter->fetchOne('SELECT COUNT(*) FROM test_failed_transaction'))->toBe(0);
 });
 
-it('keeps the caller levels and works again after the caller rolls back', function () {
+it('keeps the caller levels and works again after the caller rolls back', function (): void {
     $this->adapter->beginTransaction();
     $this->adapter->beginTransaction();
     $this->adapter->query('INSERT INTO test_failed_transaction (id) VALUES (1)');
@@ -62,7 +62,7 @@ it('keeps the caller levels and works again after the caller rolls back', functi
     expect((int) $this->adapter->fetchOne('SELECT COUNT(*) FROM test_failed_transaction'))->toBe(1);
 });
 
-it('releases a named lock after an error ends the transaction', function () {
+it('releases a named lock after an error ends the transaction', function (): void {
     expect($this->adapter->getLock('test_failed_transaction'))->toBeTrue();
     $this->adapter->beginTransaction();
 

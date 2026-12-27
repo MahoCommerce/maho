@@ -68,8 +68,8 @@ function translatorWithFixtureFiles(): Mage_Core_Model_Translate
     };
 }
 
-describe('Translator sets', function () {
-    it('gives the same translations with and without a forced reload', function () {
+describe('Translator sets', function (): void {
+    it('gives the same translations with and without a forced reload', function (): void {
         $forced = translatorWithFixtureFiles()->setLocale('en_US')->init(Mage_Core_Model_App_Area::AREA_FRONTEND, true)->getData();
         $loaded = translatorWithFixtureFiles()->setLocale('en_US')->init(Mage_Core_Model_App_Area::AREA_FRONTEND)->getData();
 
@@ -77,7 +77,7 @@ describe('Translator sets', function () {
             ->and($forced)->toHaveKey('Mage_Second' . Mage_Core_Model_Translate::SCOPE_SEPARATOR . 'Hello', 'Hello from the second module');
     });
 
-    it('uses the cache key of the current context after a change of area', function () {
+    it('uses the cache key of the current context after a change of area', function (): void {
         $translator = translatorWithFixtureFiles()->setLocale('en_US');
         $translator->init(Mage_Core_Model_App_Area::AREA_FRONTEND);
         $translator->init(Mage_Core_Model_App_Area::AREA_ADMINHTML);
@@ -86,7 +86,7 @@ describe('Translator sets', function () {
             ->and($translator->translate(['Hello']))->toBe('Hello from the admin');
     });
 
-    it('uses the cache key of the current context after a change of locale', function () {
+    it('uses the cache key of the current context after a change of locale', function (): void {
         $translator = translatorWithFixtureFiles()->setLocale('en_US');
         $translator->init(Mage_Core_Model_App_Area::AREA_FRONTEND);
 
@@ -95,7 +95,7 @@ describe('Translator sets', function () {
         expect($translator->getCacheId())->toContain('_de_DE_');
     });
 
-    it('reads an empty set from the cache, and does not read the files again', function () {
+    it('reads an empty set from the cache, and does not read the files again', function (): void {
         $translator = new class extends Mage_Core_Model_Translate {
             public int $fileReads = 0;
 

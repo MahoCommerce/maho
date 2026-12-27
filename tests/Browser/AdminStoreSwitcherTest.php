@@ -27,11 +27,11 @@ const STORE_SWITCHER_ADMIN_USER = 'store-switcher-admin';
 const STORE_SWITCHER_ADMIN_PASSWORD = 'Password123!';
 const STORE_SWITCHER_QUERY = 'form_key=PestStoreSwitcherFormKey';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(STORE_SWITCHER_ADMIN_USER, STORE_SWITCHER_ADMIN_PASSWORD);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(STORE_SWITCHER_ADMIN_USER);
 });
 
@@ -65,7 +65,7 @@ function switchStoreView(object $page, string $value): object
     return waitForPageLoad($page, '#store_switcher');
 }
 
-it('puts the store view in the path and leaves the query string alone', function () {
+it('puts the store view in the path and leaves the query string alone', function (): void {
     $storeId = storeSwitcherStoreId();
 
     $url = switchStoreView(visitProductGridWithQuery(), (string) $storeId)->url();
@@ -75,7 +75,7 @@ it('puts the store view in the path and leaves the query string alone', function
         ->and(parse_url($url, PHP_URL_QUERY))->toBe(STORE_SWITCHER_QUERY);
 });
 
-it('drops the store view again when switching back to all store views', function () {
+it('drops the store view again when switching back to all store views', function (): void {
     $page = switchStoreView(visitProductGridWithQuery(), (string) storeSwitcherStoreId());
 
     // Pre-fix the segments piled up, one per switch, inside the query param's value.

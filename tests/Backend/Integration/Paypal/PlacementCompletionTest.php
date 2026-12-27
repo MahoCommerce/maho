@@ -79,7 +79,7 @@ function makePlacementFixture(array $paypalOrder): array
     return [$method, $payment, $client, new \Maho\DataObject()];
 }
 
-it('authorizes an approved PayPal order during placement', function () {
+it('authorizes an approved PayPal order during placement', function (): void {
     [$method, $payment, $client, $state] = makePlacementFixture(makePaypalOrder('APPROVED'));
 
     $method->initialize('authorize', $state);
@@ -90,7 +90,7 @@ it('authorizes an approved PayPal order during placement', function () {
     expect($state->getState())->toBe(Mage_Sales_Model_Order::STATE_PROCESSING);
 });
 
-it('captures an approved PayPal order during placement when the action is capture', function () {
+it('captures an approved PayPal order during placement when the action is capture', function (): void {
     [$method, $payment, $client, $state] = makePlacementFixture(makePaypalOrder('APPROVED'));
 
     $method->initialize('capture', $state);
@@ -100,7 +100,7 @@ it('captures an approved PayPal order during placement when the action is captur
     expect($state->getState())->toBe(Mage_Sales_Model_Order::STATE_PROCESSING);
 });
 
-it('reuses the existing authorization of a completed PayPal order', function () {
+it('reuses the existing authorization of a completed PayPal order', function (): void {
     $paypalOrder = makePaypalOrder('COMPLETED', ['authorizations' => [['id' => 'AUTH-OLD']]]);
     [$method, $payment, $client, $state] = makePlacementFixture($paypalOrder);
 
@@ -111,7 +111,7 @@ it('reuses the existing authorization of a completed PayPal order', function () 
     expect($state->getState())->toBe(Mage_Sales_Model_Order::STATE_PROCESSING);
 });
 
-it('refuses to place an order on a PayPal order the buyer has not approved', function () {
+it('refuses to place an order on a PayPal order the buyer has not approved', function (): void {
     [$method, , $client, $state] = makePlacementFixture(makePaypalOrder('CREATED'));
 
     expect(fn() => $method->initialize('authorize', $state))
@@ -120,7 +120,7 @@ it('refuses to place an order on a PayPal order the buyer has not approved', fun
     expect($state->getState())->toBeNull();
 });
 
-it('refuses a PayPal order created for a different order', function () {
+it('refuses a PayPal order created for a different order', function (): void {
     [$method, , $client, $state] = makePlacementFixture(makePaypalOrder('APPROVED', [], ['invoice_id' => '100000999']));
 
     expect(fn() => $method->initialize('authorize', $state))
@@ -128,7 +128,7 @@ it('refuses a PayPal order created for a different order', function () {
     expect($client->calls)->toBe(['get']);
 });
 
-it('refuses a PayPal order whose amount no longer matches the order', function () {
+it('refuses a PayPal order whose amount no longer matches the order', function (): void {
     $paypalOrder = makePaypalOrder('APPROVED', [], ['amount' => ['currency_code' => 'EUR', 'value' => '80.00']]);
     [$method, , $client, $state] = makePlacementFixture($paypalOrder);
 
@@ -137,7 +137,7 @@ it('refuses a PayPal order whose amount no longer matches the order', function (
     expect($client->calls)->toBe(['get']);
 });
 
-it('does not call PayPal when the payment already carries a capture id', function () {
+it('does not call PayPal when the payment already carries a capture id', function (): void {
     [$method, $payment, $client, $state] = makePlacementFixture(makePaypalOrder('COMPLETED'));
     $payment->setAdditionalInformation('paypal_capture_id', 'CAP-DONE');
 
@@ -148,7 +148,7 @@ it('does not call PayPal when the payment already carries a capture id', functio
     expect($state->getState())->toBe(Mage_Sales_Model_Order::STATE_PROCESSING);
 });
 
-it('tells the shopper to choose another funding source when PayPal declines it at placement', function () {
+it('tells the shopper to choose another funding source when PayPal declines it at placement', function (): void {
     [$method, $payment, , $state] = makePlacementFixture(makePaypalOrder('APPROVED'));
     $method->setApiClient(new class (makePaypalOrder('APPROVED')) extends Maho_Paypal_Model_Api_Client {
         public function __construct(private array $order)

@@ -12,7 +12,7 @@ uses(Tests\MahoBackendTestCase::class);
 /**
  * The {{block}} allowlist compared the type as written, so another spelling of a disallowed block passed.
  */
-describe('the block allowlist', function () {
+describe('the block allowlist', function (): void {
     $otherSpellings = [
         'other case' => 'Install/Complete',
         'extra segment' => 'install/complete/x',

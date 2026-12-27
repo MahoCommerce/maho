@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * The entity gives an attribute without a model the model of its entity type. An attribute that a
  * script loads by code and saves keeps this model, so the storefront still gets a customer attribute.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     $this->attribute = Mage::getSingleton('eav/config')->getAttribute('customer_address', 'middlename');
     $resource = Mage::getSingleton('core/resource');
     $this->connection = $resource->getConnection('core_write');
@@ -24,13 +24,13 @@ beforeEach(function () {
     );
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->connection->update($this->table, ['attribute_model' => $this->model ?: null], ['attribute_id = ?' => (int) $this->attribute->getId()]);
     Mage::getSingleton('eav/config')->clear();
     Mage::app()->cleanCache();
 });
 
-it('keeps a customer attribute for the storefront after a script loads an address attribute by code and saves it', function () {
+it('keeps a customer attribute for the storefront after a script loads an address attribute by code and saves it', function (): void {
     Mage::getResourceSingleton('customer/address')->getAttribute('middlename');
     $attribute = Mage::getModel('customer/attribute')->loadByCode('customer_address', 'middlename');
     $attribute->setIsRequired((bool) $attribute->getIsRequired())->save();

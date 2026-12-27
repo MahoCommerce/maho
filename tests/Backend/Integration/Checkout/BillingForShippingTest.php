@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * storefront, the API and the admin order create (#1348).
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->quote = createPlaceableQuote(loadSimplePricedProduct(), 1);
     $this->quote->getBillingAddress()->addData([
         'vat_id' => 'IT12345678901', 'vat_is_valid' => 1, 'vat_request_id' => 'REQ-1',
@@ -35,7 +35,7 @@ beforeEach(function () {
     })->call(Mage::app());
 });
 
-afterEach(function () {
+afterEach(function (): void {
     (function (): void {
         unset($this->_events['global']['sales_quote_save_after']['observers']['billing_for_shipping_saves']);
     })->call(Mage::app());
@@ -43,7 +43,7 @@ afterEach(function () {
     $this->quote->delete();
 });
 
-it('copies the VAT number and the result of its check to the shipping address', function () {
+it('copies the VAT number and the result of its check to the shipping address', function (): void {
     Mage::getService('checkout/cart')->useBillingForShipping($this->quote);
 
     $shipping = Mage::getModel('sales/quote')->loadByIdWithoutStore($this->quote->getId())->getShippingAddress();
@@ -53,7 +53,7 @@ it('copies the VAT number and the result of its check to the shipping address', 
     ])->toBe(['IT12345678901', 1, 'REQ-1', '2026-11-10 10:00:00', 1]);
 });
 
-it('does not save the cart again when the admin order create reloads with the same billing address', function () {
+it('does not save the cart again when the admin order create reloads with the same billing address', function (): void {
     $create = Mage::getModel('adminhtml/sales_order_create')->setQuote($this->quote);
 
     $create->setShippingAsBilling(true);

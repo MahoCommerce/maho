@@ -64,13 +64,13 @@ function priceReadsRemoveTree(string $base): void
     rmdir($base);
 }
 
-afterEach(function () {
+afterEach(function (): void {
     priceReadsRemoveTree(MAHO_ROOT_DIR . '/app/code/local/HealthCheckFixture');
     @rmdir(MAHO_ROOT_DIR . '/app/code/local');
     priceReadsRemoveTree(MAHO_ROOT_DIR . '/app/design/frontend/healthcheckfixture');
 });
 
-it('names a price model that reads the attribute data directly', function () {
+it('names a price model that reads the attribute data directly', function (): void {
     $path = priceReadsWriteModule(<<<'PHP'
         <?php
 
@@ -91,7 +91,7 @@ it('names a price model that reads the attribute data directly', function () {
         ->toContain("getData('price') instead of getPriceAttributeValue()");
 });
 
-it('says nothing about a module that reads the derived value', function () {
+it('says nothing about a module that reads the derived value', function (): void {
     $path = priceReadsWriteModule(<<<'PHP'
         <?php
 
@@ -107,7 +107,7 @@ it('says nothing about a module that reads the derived value', function () {
     expect(priceReadsScan())->not->toHaveKey($path);
 });
 
-it('reads templates in a project theme, not only module php', function () {
+it('reads templates in a project theme, not only module php', function (): void {
     $path = priceReadsWriteTemplate(
         '<?php echo $this->helper(\'core\')->currency($_product->getData(\'price\')) ?>' . "\n",
     );

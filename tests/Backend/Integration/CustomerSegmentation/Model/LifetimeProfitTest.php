@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Lifetime profit and lifetime refunds conditions of a customer segment', function () {
-    beforeEach(function () {
+describe('Lifetime profit and lifetime refunds conditions of a customer segment', function (): void {
+    beforeEach(function (): void {
         // Each order: [order state, grand total, invoices as [amount, state], credit memos as [amount, state]]
         $this->createProfitCustomer = function (array $orders): int {
             $customer = Mage::getModel('customer/customer')
@@ -85,7 +85,7 @@ describe('Lifetime profit and lifetime refunds conditions of a customer segment'
     $paid = Mage_Sales_Model_Order_Invoice::STATE_PAID;
     $refunded = Mage_Sales_Model_Order_Creditmemo::STATE_REFUNDED;
 
-    test('counts an order refunded in full as zero profit, not as a loss', function () use ($paid, $refunded) {
+    test('counts an order refunded in full as zero profit, not as a loss', function () use ($paid, $refunded): void {
         $customerId = ($this->createProfitCustomer)([
             [Mage_Sales_Model_Order::STATE_COMPLETE, 300.00, [[300.00, $paid]], []],
             [Mage_Sales_Model_Order::STATE_CLOSED, 100.00, [[100.00, $paid]], [[100.00, $refunded]]],
@@ -94,7 +94,7 @@ describe('Lifetime profit and lifetime refunds conditions of a customer segment'
         ($this->expectProfit)($customerId, '300');
     });
 
-    test('gives zero profit to a customer whose only order was refunded in full', function () use ($paid, $refunded) {
+    test('gives zero profit to a customer whose only order was refunded in full', function () use ($paid, $refunded): void {
         $customerId = ($this->createProfitCustomer)([
             [Mage_Sales_Model_Order::STATE_CLOSED, 100.00, [[100.00, $paid]], [[100.00, $refunded]]],
         ]);
@@ -102,7 +102,7 @@ describe('Lifetime profit and lifetime refunds conditions of a customer segment'
         ($this->expectProfit)($customerId, '0');
     });
 
-    test('subtracts a partial refund of an order that stays open', function () use ($paid, $refunded) {
+    test('subtracts a partial refund of an order that stays open', function () use ($paid, $refunded): void {
         $customerId = ($this->createProfitCustomer)([
             [Mage_Sales_Model_Order::STATE_COMPLETE, 300.00, [[300.00, $paid]], [[50.00, $refunded]]],
         ]);
@@ -110,7 +110,7 @@ describe('Lifetime profit and lifetime refunds conditions of a customer segment'
         ($this->expectProfit)($customerId, '250');
     });
 
-    test('adds nothing for a canceled order that was never paid', function () use ($paid) {
+    test('adds nothing for a canceled order that was never paid', function () use ($paid): void {
         $customerId = ($this->createProfitCustomer)([
             [Mage_Sales_Model_Order::STATE_COMPLETE, 100.00, [[100.00, $paid]], []],
             [Mage_Sales_Model_Order::STATE_CANCELED, 200.00, [], []],
@@ -119,7 +119,7 @@ describe('Lifetime profit and lifetime refunds conditions of a customer segment'
         ($this->expectProfit)($customerId, '100');
     });
 
-    test('keeps what was paid and not refunded on a canceled order', function () use ($paid, $refunded) {
+    test('keeps what was paid and not refunded on a canceled order', function () use ($paid, $refunded): void {
         // One item paid 100 and refunded 60, the other item canceled before payment
         $customerId = ($this->createProfitCustomer)([
             [Mage_Sales_Model_Order::STATE_CANCELED, 150.00, [[100.00, $paid]], [[60.00, $refunded]]],
@@ -128,7 +128,7 @@ describe('Lifetime profit and lifetime refunds conditions of a customer segment'
         ($this->expectProfit)($customerId, '40');
     });
 
-    test('adds only the paid part of an order whose other items were canceled', function () use ($paid, $refunded) {
+    test('adds only the paid part of an order whose other items were canceled', function () use ($paid, $refunded): void {
         $customerId = ($this->createProfitCustomer)([
             [Mage_Sales_Model_Order::STATE_CLOSED, 150.00, [[100.00, $paid]], [[100.00, $refunded]]],
         ]);
@@ -136,7 +136,7 @@ describe('Lifetime profit and lifetime refunds conditions of a customer segment'
         ($this->expectProfit)($customerId, '0');
     });
 
-    test('gives zero profit to a customer whose orders are not paid', function () {
+    test('gives zero profit to a customer whose orders are not paid', function (): void {
         $customerId = ($this->createProfitCustomer)([
             [Mage_Sales_Model_Order::STATE_PENDING_PAYMENT, 100.00, [], []],
             [Mage_Sales_Model_Order::STATE_PROCESSING, 80.00, [[80.00, Mage_Sales_Model_Order_Invoice::STATE_OPEN]], []],
@@ -145,7 +145,7 @@ describe('Lifetime profit and lifetime refunds conditions of a customer segment'
         ($this->expectProfit)($customerId, '0');
     });
 
-    test('leaves canceled invoices and credit memos that returned no money out of the profit', function () use ($paid) {
+    test('leaves canceled invoices and credit memos that returned no money out of the profit', function () use ($paid): void {
         $customerId = ($this->createProfitCustomer)([
             [Mage_Sales_Model_Order::STATE_COMPLETE, 100.00, [
                 [100.00, Mage_Sales_Model_Order_Invoice::STATE_CANCELED],
@@ -159,7 +159,7 @@ describe('Lifetime profit and lifetime refunds conditions of a customer segment'
         ($this->expectProfit)($customerId, '100');
     });
 
-    test('counts only the refunded credit memos in the lifetime refunds', function () use ($paid, $refunded) {
+    test('counts only the refunded credit memos in the lifetime refunds', function () use ($paid, $refunded): void {
         $customerId = ($this->createProfitCustomer)([
             [Mage_Sales_Model_Order::STATE_COMPLETE, 100.00, [[100.00, $paid]], [
                 [20.00, $refunded],

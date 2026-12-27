@@ -78,7 +78,7 @@ final class MahoTestTracer extends Maho_OpenTelemetry_Model_Tracer
     }
 }
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (array_keys($_SERVER) as $key) {
         if (str_starts_with((string) $key, 'OTEL_')) {
             unset($_SERVER[$key]);
@@ -156,7 +156,7 @@ function otelAttributesOf(array $span): array
     return $attributes;
 }
 
-it('holds spans until flush, then serializes the hierarchy into one OTLP payload', function () {
+it('holds spans until flush, then serializes the hierarchy into one OTLP payload', function (): void {
     $tracer = otelExportTracer();
 
     $root = $tracer->startRootSpan('POST', ['http.request.method' => 'POST'], 'server');
@@ -182,7 +182,7 @@ it('holds spans until flush, then serializes the hierarchy into one OTLP payload
         ->and(otelAttributesOf($querySpan)['db.system.name'])->toBe('mysql');
 });
 
-it('continues the dispatching trace on the queue consumer span', function () {
+it('continues the dispatching trace on the queue consumer span', function (): void {
     $tracer = otelExportTracer();
 
     $request = $tracer->startRootSpan('POST', [], 'server');
@@ -204,7 +204,7 @@ it('continues the dispatching trace on the queue consumer span', function () {
         ->toBe($request->getSpanId());
 });
 
-it('spans the outgoing HTTP request until its body is consumed', function () {
+it('spans the outgoing HTTP request until its body is consumed', function (): void {
     $tracer = otelExportTracer();
     $root = $tracer->startRootSpan('POST', [], 'server');
 
@@ -235,7 +235,7 @@ it('spans the outgoing HTTP request until its body is consumed', function () {
         ->and($httpSpan['status']['code'] ?? null)->toBe(StatusCode::STATUS_CODE_OK);
 });
 
-it('records a failure raised while the response body is read', function () {
+it('records a failure raised while the response body is read', function (): void {
     $tracer = otelExportTracer();
     $root = $tracer->startRootSpan('POST', [], 'server');
 
@@ -258,7 +258,7 @@ it('records a failure raised while the response body is read', function () {
         ->and(array_column($httpSpan['events'] ?? [], 'name'))->toContain('exception');
 });
 
-it('exports the span of a response nobody consumed', function () {
+it('exports the span of a response nobody consumed', function (): void {
     $tracer = otelExportTracer();
     $root = $tracer->startRootSpan('POST', [], 'server');
 
@@ -273,7 +273,7 @@ it('exports the span of a response nobody consumed', function () {
     expect(array_column(otelSpansIn($tracer->transport->payloads[0]), 'name'))->toContain('GET');
 });
 
-it('propagates trace context to the outgoing request headers', function () {
+it('propagates trace context to the outgoing request headers', function (): void {
     $tracer = otelExportTracer();
     $root = $tracer->startRootSpan('POST', [], 'server');
 
@@ -304,7 +304,7 @@ it('propagates trace context to the outgoing request headers', function () {
     expect(hexdec(substr($traceparent[0], -2)) & TraceFlags::SAMPLED)->toBe(TraceFlags::SAMPLED);
 });
 
-it('finishes at shutdown a request that exited with spans still open', function () {
+it('finishes at shutdown a request that exited with spans still open', function (): void {
     $tracer = otelExportTracer();
     $root = $tracer->startRootSpan('GET', ['http.request.method' => 'GET'], 'server');
     $tracer->startSpan('mage::dispatch::controller::action', [], 'internal');

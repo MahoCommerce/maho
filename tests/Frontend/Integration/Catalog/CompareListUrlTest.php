@@ -51,7 +51,7 @@ function cmplistEnabledProductId(): int
         ->getId();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     // The session models keep their data in $_SESSION, which Mage::reset() does not clear
     $_SESSION = [];
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
@@ -68,11 +68,11 @@ beforeEach(function () {
     Mage::getSingleton('core/session')->getMessages(true);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $_SESSION = [];
 });
 
-it('does not add the products of the items parameter to the comparison list on GET', function () {
+it('does not add the products of the items parameter to the comparison list on GET', function (): void {
     $productId = cmplistEnabledProductId();
     expect($productId)->toBeGreaterThan(0);
 
@@ -83,7 +83,7 @@ it('does not add the products of the items parameter to the comparison list on G
     expect($controller->getResponse()->isRedirect())->toBeFalse();
 });
 
-it('builds a comparison list URL without the items parameter', function () {
+it('builds a comparison list URL without the items parameter', function (): void {
     $productId = cmplistEnabledProductId();
     $add = cmplistController('POST', 'add', '', [
         'product' => $productId,

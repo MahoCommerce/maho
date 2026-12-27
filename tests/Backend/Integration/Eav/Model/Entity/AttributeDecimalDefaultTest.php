@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('keeps the decimals of the default value of a decimal attribute', function () {
+it('keeps the decimals of the default value of a decimal attribute', function (): void {
     $attribute = Mage::getModel('eav/entity_attribute')
         ->setAttributeCode('test_decimal_default')
         ->setFrontendLabel('Test Decimal Default')
@@ -21,7 +21,7 @@ it('keeps the decimals of the default value of a decimal attribute', function ()
     expect($attribute->getDefaultValue())->toBe('1.5');
 });
 
-it('rejects a default value of a decimal attribute that is not a number', function () {
+it('rejects a default value of a decimal attribute that is not a number', function (): void {
     $attribute = Mage::getModel('eav/entity_attribute')
         ->setAttributeCode('test_decimal_default')
         ->setFrontendLabel('Test Decimal Default')

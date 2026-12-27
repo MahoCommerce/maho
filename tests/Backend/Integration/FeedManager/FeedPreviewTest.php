@@ -71,7 +71,7 @@ function feedPreview(string $action, array $params): string
     return $result['preview'];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
     Mage::register('isSecureArea', true, true);
     createPreviewProduct('PREVIEW-IN', 5);
@@ -79,7 +79,7 @@ beforeEach(function () {
     $this->feeds = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->feeds as $feed) {
         $feed->deleteFile();
         $feed->delete();
@@ -90,8 +90,8 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-describe('The preview of a feed', function () {
-    it('shows the products of the feed with their stock in the feed store', function () {
+describe('The preview of a feed', function (): void {
+    it('shows the products of the feed with their stock in the feed store', function (): void {
         $columns = Mage::helper('core')->jsonEncode(PREVIEW_COLUMNS);
         $this->feeds[] = $feed = createPreviewFeed('csv', ['csv_columns' => $columns]);
 
@@ -99,7 +99,7 @@ describe('The preview of a feed', function () {
             ->toEqualCanonicalizing(['"id","stock"', '"PREVIEW-IN","in stock"', '"PREVIEW-OUT","out of stock"']);
     });
 
-    it('leaves out a sold-out product when the feed leaves it out', function () {
+    it('leaves out a sold-out product when the feed leaves it out', function (): void {
         $structure = '[{"tag":"id","source_type":"attribute","source_value":"sku"}]';
         $this->feeds[] = $feed = createPreviewFeed('xml', ['xml_structure' => $structure, 'exclude_out_of_stock' => 1]);
         Mage::getResourceModel('catalog/product_indexer_price')->reindexAll();
@@ -110,8 +110,8 @@ describe('The preview of a feed', function () {
     });
 });
 
-describe('A JSONL feed', function () {
-    it('writes the fields of the JSON builder', function () {
+describe('A JSONL feed', function (): void {
+    it('writes the fields of the JSON builder', function (): void {
         $this->feeds[] = $feed = createPreviewFeed('jsonl', ['json_structure' => Mage::helper('core')->jsonEncode([
             'my_id' => ['type' => 'string', 'source_type' => 'attribute', 'source_value' => 'sku'],
             'offer' => ['type' => 'object', 'properties' => [
@@ -129,7 +129,7 @@ describe('A JSONL feed', function () {
         ])->and(Maho_FeedManager_Model_Feed_Fields::exported($feed))->toBe(['my_id', 'stock']);
     });
 
-    it('writes the same OpenAI product from the loaded preset as from the default fields', function () {
+    it('writes the same OpenAI product from the loaded preset as from the default fields', function (): void {
         $structure = [];
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('openai');
         foreach (array_keys($adapter->getAllAttributes()) as $key) {
@@ -147,7 +147,7 @@ describe('A JSONL feed', function () {
             ->and($products[1][0]['gender'])->toBeNull();
     });
 
-    it('keeps the default fields of the platform when the builder is empty', function () {
+    it('keeps the default fields of the platform when the builder is empty', function (): void {
         $this->feeds[] = $feed = createPreviewFeed('jsonl', ['platform' => 'openai', 'json_structure' => '{}']);
 
         Mage::getService('feedmanager/feed')->generate($feed);
@@ -157,8 +157,8 @@ describe('A JSONL feed', function () {
     });
 });
 
-describe('The preview of a JSONL feed', function () {
-    it('shows one line for each product, with the value types of the builder', function () {
+describe('The preview of a JSONL feed', function (): void {
+    it('shows one line for each product, with the value types of the builder', function (): void {
         $structure = Mage::helper('core')->jsonEncode([
             'item_id' => ['type' => 'number', 'source_type' => 'static', 'source_value' => '12'],
             'is_eligible_checkout' => ['type' => 'boolean', 'source_type' => 'static', 'source_value' => 'false'],
@@ -171,7 +171,7 @@ describe('The preview of a JSONL feed', function () {
         expect($lines)->toBe(array_fill(0, 2, '{"item_id":"12","is_eligible_checkout":false,"sale_price":null}'));
     });
 
-    it('uses the format that the form shows, before the feed is saved', function (string $saved, string $selected, int $lines) {
+    it('uses the format that the form shows, before the feed is saved', function (string $saved, string $selected, int $lines): void {
         $structure = '{"id":{"type":"string","source_type":"static","source_value":"1"}}';
         $this->feeds[] = $feed = createPreviewFeed($saved, ['json_structure' => $structure]);
 
@@ -181,7 +181,7 @@ describe('The preview of a JSONL feed', function () {
             ->and(str_contains($preview, '"products"'))->toBe($selected === 'json');
     })->with([['json', 'jsonl', 2], ['jsonl', 'json', 0]]);
 
-    it('shows the default fields when the builder is empty', function () {
+    it('shows the default fields when the builder is empty', function (): void {
         $this->feeds[] = $feed = createPreviewFeed('jsonl', ['platform' => 'openai', 'json_structure' => '{}']);
 
         $lines = explode("\n", feedPreview('jsonPreview', ['id' => $feed->getId(), 'structure' => '{}']));

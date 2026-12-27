@@ -71,7 +71,7 @@ function overridesAuditRun(array $input = []): ExecutionResult
     return (new CommandTester($command))->run($input);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     overridesAuditWebsite();
     overridesAuditConfigure();
     Mage::getModel('directory/currency')->saveRates([
@@ -80,7 +80,7 @@ beforeEach(function () {
     $this->product = overridesAuditProduct();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if (isset($this->product) && $this->product->getId()) {
         $this->product->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)->delete();
     }
@@ -89,7 +89,7 @@ afterEach(function () {
     deletePriceWebsite(OVERRIDES_AUDIT_CODE);
 });
 
-it('flags a row that is exactly the rate away from the default value', function () {
+it('flags a row that is exactly the rate away from the default value', function (): void {
     overridesAuditWriteRow(
         (int) $this->product->getId(),
         overridesAuditStoreId(),
@@ -100,7 +100,7 @@ it('flags a row that is exactly the rate away from the default value', function 
         ->toContain('1 of which match the current rate exactly');
 });
 
-it('leaves a row the merchant could have typed unflagged', function () {
+it('leaves a row the merchant could have typed unflagged', function (): void {
     overridesAuditWriteRow((int) $this->product->getId(), overridesAuditStoreId(), 149.0);
 
     expect(overridesAuditRun()->getDisplay())
@@ -108,7 +108,7 @@ it('leaves a row the merchant could have typed unflagged', function () {
 });
 
 /** Custom option prices were seeded by the same save, so the audit has to reach them too. */
-it('lists a custom option price row', function () {
+it('lists a custom option price row', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     $optionTable = $resource->getTableName('catalog/product_option');
@@ -137,7 +137,7 @@ it('lists a custom option price row', function () {
     expect(overridesAuditRun()->getDisplay())->toContain(sprintf('option #%d', $optionId));
 });
 
-it('lists a custom option value price row', function () {
+it('lists a custom option value price row', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     $optionTable = $resource->getTableName('catalog/product_option');
@@ -175,7 +175,7 @@ it('lists a custom option value price row', function () {
     expect(overridesAuditRun()->getDisplay())->toContain(sprintf('option value #%d', $valueId));
 });
 
-it('lists a downloadable link price row by website', function () {
+it('lists a downloadable link price row by website', function (): void {
     $link = Mage::getModel('downloadable/link')
         ->setProductId((int) $this->product->getId())
         ->setSortOrder(0)
@@ -206,7 +206,7 @@ it('lists a downloadable link price row by website', function () {
         ->and($display)->toContain('1 of which match the current rate exactly');
 });
 
-it('lists only the flagged rows when asked', function () {
+it('lists only the flagged rows when asked', function (): void {
     overridesAuditWriteRow(
         (int) $this->product->getId(),
         overridesAuditStoreId(),

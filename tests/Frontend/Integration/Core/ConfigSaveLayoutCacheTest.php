@@ -10,14 +10,14 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class);
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getConfig()->deleteConfig('checkout/options/minimal_layout');
     Mage::getConfig()->reinit();
     Mage::app()->reinitStores();
     Mage::app()->cleanCache([Mage_Core_Model_Layout_Update::LAYOUT_GENERAL_CACHE_TAG]);
 });
 
-it('shows a change of Use Minimal Checkout Layout on a checkout layout that is in the cache', function () {
+it('shows a change of Use Minimal Checkout Layout on a checkout layout that is in the cache', function (): void {
     Mage::getDesign()->setArea('frontend')->setPackageName('base')->setTheme('default');
     Mage::app()->getCache()->unbanUse('layout');
     $checkoutLayoutXml = fn(): string => Mage::getModel('core/layout_update')

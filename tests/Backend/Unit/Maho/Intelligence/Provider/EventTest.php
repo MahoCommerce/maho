@@ -16,8 +16,8 @@ function injectEventsConfig(string $innerXml): void
     Mage::getConfig()->extend($extra);
 }
 
-describe('Provider_Event attribute-based observers', function () {
-    it('surfaces compiled attribute observers across all known areas', function () {
+describe('Provider_Event attribute-based observers', function (): void {
+    it('surfaces compiled attribute observers across all known areas', function (): void {
         $events = Mage::getModel('intelligence/provider_event')->getAllEvents();
 
         expect($events)->toHaveKey('global');
@@ -38,7 +38,7 @@ describe('Provider_Event attribute-based observers', function () {
         expect($anyAttribute)->toBeTrue();
     });
 
-    it('tags attribute observers with module and alias metadata', function () {
+    it('tags attribute observers with module and alias metadata', function (): void {
         $events = Mage::getModel('intelligence/provider_event')->getAllEvents();
 
         $sample = null;
@@ -60,8 +60,8 @@ describe('Provider_Event attribute-based observers', function () {
     });
 });
 
-describe('Provider_Event XML-defined observers', function () {
-    it('surfaces an injected XML observer with source=xml', function () {
+describe('Provider_Event XML-defined observers', function (): void {
+    it('surfaces an injected XML observer with source=xml', function (): void {
         injectEventsConfig('
             <global>
                 <events>
@@ -94,7 +94,7 @@ describe('Provider_Event XML-defined observers', function () {
         expect($observer['alias'])->toBeNull();
     });
 
-    it('defaults observer type to singleton when XML omits it', function () {
+    it('defaults observer type to singleton when XML omits it', function (): void {
         injectEventsConfig('
             <frontend>
                 <events>
@@ -111,7 +111,7 @@ describe('Provider_Event XML-defined observers', function () {
         expect($events['frontend']['test_default_type']['observers'][0]['type'])->toBe('singleton');
     });
 
-    it('merges XML and attribute observers on the same event', function () {
+    it('merges XML and attribute observers on the same event', function (): void {
         injectEventsConfig('
             <global>
                 <events>
@@ -136,8 +136,8 @@ describe('Provider_Event XML-defined observers', function () {
     });
 });
 
-describe('Provider_Event::getObserversForEvent', function () {
-    it('returns observers grouped by area for an XML-defined event', function () {
+describe('Provider_Event::getObserversForEvent', function (): void {
+    it('returns observers grouped by area for an XML-defined event', function (): void {
         injectEventsConfig('
             <adminhtml>
                 <events>
@@ -158,12 +158,12 @@ describe('Provider_Event::getObserversForEvent', function () {
         expect($result['adminhtml'][0]['name'])->toBe('xml_observer');
     });
 
-    it('returns an empty array for an unknown event name', function () {
+    it('returns an empty array for an unknown event name', function (): void {
         $provider = Mage::getModel('intelligence/provider_event');
         expect($provider->getObserversForEvent('this_event_definitely_does_not_exist_xyz'))->toBe([]);
     });
 
-    it('is case-insensitive on event names', function () {
+    it('is case-insensitive on event names', function (): void {
         injectEventsConfig('
             <global>
                 <events>
@@ -181,8 +181,8 @@ describe('Provider_Event::getObserversForEvent', function () {
     });
 });
 
-describe('Provider_Event caching', function () {
-    it('returns the same cached result on repeated calls', function () {
+describe('Provider_Event caching', function (): void {
+    it('returns the same cached result on repeated calls', function (): void {
         $provider = Mage::getModel('intelligence/provider_event');
         $first = $provider->getAllEvents();
         $second = $provider->getAllEvents();

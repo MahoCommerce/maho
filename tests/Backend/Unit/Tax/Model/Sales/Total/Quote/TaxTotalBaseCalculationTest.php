@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('saves the base currency tax as the base amount of an applied tax', function () {
+it('saves the base currency tax as the base amount of an applied tax', function (): void {
     $total = new class extends Mage_Tax_Model_Sales_Total_Quote_Tax {
         public function run(Mage_Sales_Model_Quote_Address $address): void
         {

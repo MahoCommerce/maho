@@ -97,7 +97,7 @@ function reorderParityLines(Mage_Sales_Model_Quote $quote): array
     return $lines;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -127,7 +127,7 @@ beforeEach(function () {
     $this->orders = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('customer/session')->logout();
     foreach ([Mage::getSingleton('checkout/session')->getQuote(), Mage::getSingleton('adminhtml/session_quote')->getQuote()] as $quote) {
         if ($quote->getId()) {
@@ -143,7 +143,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('puts the items of a complete order in a cart on both transports', function () {
+it('puts the items of a complete order in a cart on both transports', function (): void {
     $this->orders[] = $order = reorderParityOrder($this->customer, $this->product, Mage_Sales_Model_Order::STATE_COMPLETE);
     $productId = (int) $this->product->getId();
 
@@ -153,7 +153,7 @@ it('puts the items of a complete order in a cart on both transports', function (
         ->and(reorderParityLines(Mage::getSingleton('adminhtml/session_quote')->getQuote()))->toBe([$productId => 2.0]);
 });
 
-it('refuses an order on hold on both transports, and hides the button of a guest', function () {
+it('refuses an order on hold on both transports, and hides the button of a guest', function (): void {
     $this->orders[] = $order = reorderParityOrder($this->customer, $this->product, Mage_Sales_Model_Order::STATE_HOLDED);
 
     expect(reorderParityStorefront($order))->toContain('/sales/order/view/')
@@ -164,7 +164,7 @@ it('refuses an order on hold on both transports, and hides the button of a guest
     expect(Mage::helper('sales/reorder')->canReorder($order))->toBeFalse();
 });
 
-it('refuses an order of a store that does not allow reorders on both transports', function () {
+it('refuses an order of a store that does not allow reorders on both transports', function (): void {
     $this->orders[] = $order = reorderParityOrder($this->customer, $this->product, Mage_Sales_Model_Order::STATE_COMPLETE);
     Mage::app()->getStore()->setConfig(Mage_Sales_Helper_Reorder::XML_PATH_SALES_REORDER_ALLOW, '0');
 
@@ -172,8 +172,8 @@ it('refuses an order of a store that does not allow reorders on both transports'
         ->and(reorderParityAdmin($order))->toBeFalse();
 });
 
-describe('kept difference: staff reorders an order that has only a custom line', function () {
-    it('refuses it on the storefront and accepts it in the admin', function () {
+describe('kept difference: staff reorders an order that has only a custom line', function (): void {
+    it('refuses it on the storefront and accepts it in the admin', function (): void {
         $this->orders[] = $order = reorderParityOrder($this->customer, null, Mage_Sales_Model_Order::STATE_COMPLETE);
 
         expect(reorderParityStorefront($order))->toContain('/sales/order/view/')

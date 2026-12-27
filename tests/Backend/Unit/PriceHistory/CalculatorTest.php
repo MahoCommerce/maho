@@ -18,11 +18,11 @@ function priceHistoryRow(string $recordedAt, float $price, float $finalPrice): a
     return ['recorded_at' => $recordedAt, 'price' => $price, 'final_price' => $finalPrice];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->calculator = new Maho_PriceHistory_Model_Calculator();
 });
 
-it('crosses out the price that was in effect for the whole period before the reduction', function () {
+it('crosses out the price that was in effect for the whole period before the reduction', function (): void {
     $result = $this->calculator->calculate([
         priceHistoryRow('2026-01-01 00:00:00', 100.0, 100.0),
         priceHistoryRow('2026-03-01 08:00:00', 100.0, 80.0),
@@ -36,7 +36,7 @@ it('crosses out the price that was in effect for the whole period before the red
         ->and($result['reduction_started_at'])->toBe('2026-03-01 08:00:00');
 });
 
-it('counts the row in effect when the period starts, even when it started before the period', function () {
+it('counts the row in effect when the period starts, even when it started before the period', function (): void {
     $result = $this->calculator->calculate([
         priceHistoryRow('2026-01-01 00:00:00', 100.0, 70.0),
         priceHistoryRow('2026-02-20 00:00:00', 100.0, 100.0),
@@ -49,7 +49,7 @@ it('counts the row in effect when the period starts, even when it started before
         ->and($result['is_noncompliant'])->toBeTrue();
 });
 
-it('ignores a row that ended before the period started', function () {
+it('ignores a row that ended before the period started', function (): void {
     $result = $this->calculator->calculate([
         priceHistoryRow('2025-12-01 00:00:00', 100.0, 50.0),
         priceHistoryRow('2026-01-01 00:00:00', 100.0, 100.0),
@@ -60,7 +60,7 @@ it('ignores a row that ended before the period started', function () {
         ->and($result['reference_price'])->toBe(100.0);
 });
 
-it('announces no reduction when the regular price went up before the sale', function () {
+it('announces no reduction when the regular price went up before the sale', function (): void {
     $result = $this->calculator->calculate([
         priceHistoryRow('2026-01-01 00:00:00', 100.0, 100.0),
         priceHistoryRow('2026-02-20 00:00:00', 120.0, 120.0),
@@ -72,7 +72,7 @@ it('announces no reduction when the regular price went up before the sale', func
         ->and($result['is_noncompliant'])->toBeTrue();
 });
 
-it('crosses out the price of the last step of a progressive reduction', function () {
+it('crosses out the price of the last step of a progressive reduction', function (): void {
     $result = $this->calculator->calculate([
         priceHistoryRow('2026-01-01 00:00:00', 100.0, 100.0),
         priceHistoryRow('2026-02-20 00:00:00', 100.0, 90.0),
@@ -84,7 +84,7 @@ it('crosses out the price of the last step of a progressive reduction', function
         ->and($result['is_noncompliant'])->toBeTrue();
 });
 
-it('announces no reduction when the final price equals the lowest price', function () {
+it('announces no reduction when the final price equals the lowest price', function (): void {
     $result = $this->calculator->calculate([
         priceHistoryRow('2026-01-01 00:00:00', 100.0, 80.0),
         priceHistoryRow('2026-02-20 00:00:00', 100.0, 100.0),
@@ -95,7 +95,7 @@ it('announces no reduction when the final price equals the lowest price', functi
         ->and($result['reference_price'])->toBeNull();
 });
 
-it('announces no reduction when the page shows none', function () {
+it('announces no reduction when the page shows none', function (): void {
     $result = $this->calculator->calculate([
         priceHistoryRow('2026-01-01 00:00:00', 100.0, 100.0),
         priceHistoryRow('2026-03-01 00:00:00', 80.0, 80.0),
@@ -106,7 +106,7 @@ it('announces no reduction when the page shows none', function () {
         ->and($result['is_noncompliant'])->toBeFalse();
 });
 
-it('hides a reduction when the history does not cover the period', function () {
+it('hides a reduction when the history does not cover the period', function (): void {
     $rows = [
         priceHistoryRow('2026-02-20 00:00:00', 100.0, 100.0),
         priceHistoryRow('2026-03-01 00:00:00', 100.0, 80.0),
@@ -122,7 +122,7 @@ it('hides a reduction when the history does not cover the period', function () {
         ->and($known['discount_percent'])->toBe(20);
 });
 
-it('announces no reduction from the first row alone', function () {
+it('announces no reduction from the first row alone', function (): void {
     $result = $this->calculator->calculate([priceHistoryRow('2026-03-01 00:00:00', 100.0, 80.0)], 30, true);
 
     expect($result['lowest_price'])->toBeNull()
@@ -131,7 +131,7 @@ it('announces no reduction from the first row alone', function () {
         ->and($result['is_noncompliant'])->toBeFalse();
 });
 
-it('leaves out a row that ends exactly when the period starts', function () {
+it('leaves out a row that ends exactly when the period starts', function (): void {
     $rows = [
         priceHistoryRow('2026-02-27 00:59:00', 100.0, 70.0),
         priceHistoryRow('2026-02-27 01:00:00', 100.0, 100.0),
@@ -143,7 +143,7 @@ it('leaves out a row that ends exactly when the period starts', function () {
     expect($this->calculator->calculate($rows, 30, false)['lowest_price'])->toBe(70.0);
 });
 
-it('uses the period of the rule', function () {
+it('uses the period of the rule', function (): void {
     $rows = [
         priceHistoryRow('2026-01-01 00:00:00', 100.0, 70.0),
         priceHistoryRow('2026-02-20 00:00:00', 100.0, 100.0),
@@ -154,7 +154,7 @@ it('uses the period of the rule', function () {
         ->and($this->calculator->calculate($rows, 60, false)['reference_price'])->toBeNull();
 });
 
-it('keeps the reduction when only the regular price changes, but not when the reduction starts later', function () {
+it('keeps the reduction when only the regular price changes, but not when the reduction starts later', function (): void {
     $regularPriceRaised = $this->calculator->calculate([
         priceHistoryRow('2026-01-01 00:00:00', 100.0, 100.0),
         priceHistoryRow('2026-03-01 00:00:00', 100.0, 80.0),

@@ -64,16 +64,16 @@ function healthCheckWithConfigValue(string $path, string $value, callable $asser
     }
 }
 
-it('proves encryption and credential hashing work on a healthy install', function () {
+it('proves encryption and credential hashing work on a healthy install', function (): void {
     expect(HealthCheck::findEncryptionFailure())->toBeNull();
 });
 
-it('accepts a libsodium key', function () {
+it('accepts a libsodium key', function (): void {
     expect(HealthCheck::findEncryptionKeyIssue(Mage::generateEncryptionKeyAsHex()))->toBeNull();
     expect(HealthCheck::findEncryptionKeyIssue(Mage::getEncryptionKeyAsHex()))->toBeNull();
 });
 
-it('flags a legacy Magento/OpenMage mcrypt key', function (int $length) {
+it('flags a legacy Magento/OpenMage mcrypt key', function (int $length): void {
     $issue = HealthCheck::findEncryptionKeyIssue(Mage::helper('core')->getRandomString($length));
 
     expect($issue)->toBeString()
@@ -85,41 +85,41 @@ it('flags a legacy Magento/OpenMage mcrypt key', function (int $length) {
     'custom longer key' => 56,
 ]);
 
-it('flags a missing key', function () {
+it('flags a missing key', function (): void {
     expect(HealthCheck::findEncryptionKeyIssue(''))->toContain('No encryption key');
 });
 
-it('flags a key of the right length that is not hex', function () {
+it('flags a key of the right length that is not hex', function (): void {
     $issue = HealthCheck::findEncryptionKeyIssue(str_repeat('z', Mage_Core_Model_Encryption::KEY_LENGTH_HEX));
 
     expect($issue)->toContain('not hexadecimal');
 });
 
-it('reports no undecryptable data on a healthy install', function () {
+it('reports no undecryptable data on a healthy install', function (): void {
     expect(HealthCheck::findUndecryptableData())->toBe([]);
 });
 
-it('flags config values encrypted under a different key', function () {
+it('flags config values encrypted under a different key', function (): void {
     healthCheckWithConfigValue(
         'system/smtp/password',
         healthCheckForeignCiphertext('hunter2'),
-        function (string $expectedFailure) {
+        function (string $expectedFailure): void {
             expect(HealthCheck::findUndecryptableData())->toContain($expectedFailure);
         },
     );
 });
 
-it('accepts config values encrypted under the current key', function () {
+it('accepts config values encrypted under the current key', function (): void {
     healthCheckWithConfigValue(
         'system/smtp/password',
         Mage::helper('core')->encrypt('hunter2'),
-        function (string $failureIfBroken) {
+        function (string $failureIfBroken): void {
             expect(HealthCheck::findUndecryptableData())->not->toContain($failureIfBroken);
         },
     );
 });
 
-it('flags admin two-factor secrets encrypted under a different key', function () {
+it('flags admin two-factor secrets encrypted under a different key', function (): void {
     $username = 'healthcheck_twofa_' . uniqid();
 
     /** @var Mage_Admin_Model_User $user */

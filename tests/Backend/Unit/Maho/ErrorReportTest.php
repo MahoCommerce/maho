@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * tag, otherwise a later file include anywhere in the code base turns the report into a
  * web shell.
  */
-test('an error report never stores a PHP tag', function () {
+test('an error report never stores a PHP tag', function (): void {
     $reportDir = Mage::getBaseDir('var') . DS . 'report';
     $before = glob($reportDir . DS . '*') ?: [];
 

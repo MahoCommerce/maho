@@ -52,12 +52,12 @@ function forgetCaptchaRequestCache(): void
     (new ReflectionProperty(Maho_Captcha_Helper_Data::class, '_payloadVerificationCache'))->setValue(null, []);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->helper = new CaptchaPayloadOwnerHelper();
     forgetCaptchaRequestCache();
 });
 
-it('accepts a solved payload again from the visitor who solved it', function () {
+it('accepts a solved payload again from the visitor who solved it', function (): void {
     $payload = solvedCaptchaPayload($this->helper);
 
     expect($this->helper->verify($payload))->toBeTrue();
@@ -66,7 +66,7 @@ it('accepts a solved payload again from the visitor who solved it', function () 
     expect($this->helper->verify($payload))->toBeTrue();
 });
 
-it('rejects a solved payload posted by anyone else', function () {
+it('rejects a solved payload posted by anyone else', function (): void {
     $payload = solvedCaptchaPayload($this->helper);
 
     expect($this->helper->verify($payload))->toBeTrue();
@@ -76,7 +76,7 @@ it('rejects a solved payload posted by anyone else', function () {
     expect($this->helper->verify($payload))->toBeFalse();
 });
 
-it('keeps a payload single-use when no session owns it', function () {
+it('keeps a payload single-use when no session owns it', function (): void {
     $this->helper->owner = null;
     $payload = solvedCaptchaPayload($this->helper);
 
@@ -86,7 +86,7 @@ it('keeps a payload single-use when no session owns it', function () {
     expect($this->helper->verify($payload))->toBeFalse();
 });
 
-it('stops accepting a payload once its reuse budget is spent', function () {
+it('stops accepting a payload once its reuse budget is spent', function (): void {
     $payload = solvedCaptchaPayload($this->helper);
 
     for ($use = 0; $use < Maho_Captcha_Helper_Data::MAX_PAYLOAD_USES; $use++) {
@@ -98,7 +98,7 @@ it('stops accepting a payload once its reuse budget is spent', function () {
     expect($this->helper->verify($payload))->toBeFalse();
 });
 
-it('rejects an unsolved or malformed payload', function () {
+it('rejects an unsolved or malformed payload', function (): void {
     expect($this->helper->verify(''))->toBeFalse();
 
     forgetCaptchaRequestCache();
