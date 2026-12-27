@@ -46,7 +46,7 @@ function coreModuleConfigFiles(string $fileName): array
     return glob(Mage::getBaseDir() . "/app/code/core/*/*/etc/$fileName") ?: [];
 }
 
-it('declares no core table with a vendor prefix', function () {
+it('declares no core table with a vendor prefix', function (): void {
     // Not Collector::collect(): that folds in the configured table prefix,
     // which a store may legitimately set to maho_. Running the closures one at
     // a time attributes each new table to the module that created it; a graft
@@ -76,7 +76,7 @@ it('declares no core table with a vendor prefix', function () {
     expect($offenders)->toBe([], implode("\n", $offenders));
 });
 
-it('declares no core resource entity table with a vendor prefix', function () {
+it('declares no core resource entity table with a vendor prefix', function (): void {
     $offenders = [];
 
     foreach (coreModuleConfigFiles('config.xml') as $file) {
@@ -102,7 +102,7 @@ it('declares no core resource entity table with a vendor prefix', function () {
     expect($offenders)->toBe([], implode("\n", $offenders));
 });
 
-it('declares no core store-config section with a vendor prefix', function () {
+it('declares no core store-config section with a vendor prefix', function (): void {
     $offenders = [];
 
     foreach (coreModuleConfigFiles('system.xml') as $file) {
@@ -121,7 +121,7 @@ it('declares no core store-config section with a vendor prefix', function () {
     expect($offenders)->toBe([], implode("\n", $offenders));
 });
 
-it('declares no core cron job or observer id with a vendor prefix', function () {
+it('declares no core cron job or observer id with a vendor prefix', function (): void {
     $compiled = Mage::getBaseDir() . '/vendor/composer/maho_attributes.php';
     expect($compiled)->toBeFile();
 

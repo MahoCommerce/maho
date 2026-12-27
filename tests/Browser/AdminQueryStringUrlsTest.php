@@ -27,11 +27,11 @@ const QUERY_URLS_ADMIN_USER = 'query-urls-admin';
 const QUERY_URLS_ADMIN_PASSWORD = 'Password123!';
 const QUERY_URLS_QUERY = 'pest_query=PestQueryStringUrls';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(QUERY_URLS_ADMIN_USER, QUERY_URLS_ADMIN_PASSWORD);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(QUERY_URLS_ADMIN_USER);
 });
 
@@ -57,7 +57,7 @@ function submitReportFilter(object $page, string $from, string $to): string
     return waitForPageLoad($page, '#filter_form')->url();
 }
 
-it('keeps the report filter in the path when the report is run twice', function () {
+it('keeps the report filter in the path when the report is run twice', function (): void {
     // _current carries the query string into the url the first run navigates to, so the
     // second one starts from a url that ends in one - which is where the segment used to land.
     $page = visitAdminPage('/admin/report_product/viewed?' . QUERY_URLS_QUERY, '#filter_form');
@@ -69,7 +69,7 @@ it('keeps the report filter in the path when the report is run twice', function 
         ->and(parse_url($second, PHP_URL_PATH))->not->toBe(parse_url($first, PHP_URL_PATH));
 });
 
-it('reloads the dashboard diagram when the period changes on a url with a query string', function () {
+it('reloads the dashboard diagram when the period changes on a url with a query string', function (): void {
     $page = visitAdminPage('/admin/dashboard/?' . QUERY_URLS_QUERY, '#order_orders_period');
 
     // ajaxBlock answers with an empty body when it gets no block param, which pre-fix is

@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('renders an automation email in the store view of the subscriber', function () {
+it('renders an automation email in the store view of the subscriber', function (): void {
     $default = Mage::app()->getDefaultStoreView();
     $store = array_find(Mage::app()->getStores(), static fn(Mage_Core_Model_Store $candidate): bool => $candidate->getId() != $default->getId());
     if ($store === null) {

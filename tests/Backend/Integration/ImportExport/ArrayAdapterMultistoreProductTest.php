@@ -10,8 +10,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('ImportExport Array Adapter - Multistore Product Import', function () {
-    beforeEach(function () {
+describe('ImportExport Array Adapter - Multistore Product Import', function (): void {
+    beforeEach(function (): void {
         // Get available store codes for testing
         $stores = [];
         foreach (Mage::app()->getStores() as $store) {
@@ -29,7 +29,7 @@ describe('ImportExport Array Adapter - Multistore Product Import', function () {
         }
     });
 
-    it('imports product with multistore data using array adapter', function () {
+    it('imports product with multistore data using array adapter', function (): void {
         // Step 1: Create product with default/global data
         $initialData = [
             [
@@ -181,7 +181,7 @@ describe('ImportExport Array Adapter - Multistore Product Import', function () {
         }
     });
 
-    it('handles multiple store views correctly', function () {
+    it('handles multiple store views correctly', function (): void {
         // Create basic product first
         $productData = [
             [
@@ -230,7 +230,7 @@ describe('ImportExport Array Adapter - Multistore Product Import', function () {
         }
     });
 
-    it('processes store codes correctly with array adapter', function () {
+    it('processes store codes correctly with array adapter', function (): void {
         // Test that array adapter correctly passes store codes to the import system
         $testData = [
             [
@@ -263,7 +263,7 @@ describe('ImportExport Array Adapter - Multistore Product Import', function () {
         expect($productId)->toBeGreaterThan(0);
     });
 
-    it('handles empty store field correctly', function () {
+    it('handles empty store field correctly', function (): void {
         // Empty _store field should create global/default scope product
         $productData = [
             [
@@ -293,7 +293,7 @@ describe('ImportExport Array Adapter - Multistore Product Import', function () {
         expect($productId)->toBeGreaterThan(0);
     });
 
-    it('supports incremental multistore updates', function () {
+    it('supports incremental multistore updates', function (): void {
         // First import: Create product with basic data
         $initialData = [
             [
@@ -341,7 +341,7 @@ describe('ImportExport Array Adapter - Multistore Product Import', function () {
         }
     });
 
-    it('demonstrates comprehensive array adapter functionality', function () {
+    it('demonstrates comprehensive array adapter functionality', function (): void {
         // This test shows the array adapter handles complex scenarios that prove it works end-to-end
 
         // Test 1: Mixed data types and associative arrays

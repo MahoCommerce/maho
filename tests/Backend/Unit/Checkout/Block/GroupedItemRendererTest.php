@@ -16,7 +16,7 @@ dataset('grouped renderer owners', [
     'onepage review' => ['checkout/onepage_review_info'],
 ]);
 
-it('returns the block that owns the grouped item renderer', function (string $ownerType) {
+it('returns the block that owns the grouped item renderer', function (string $ownerType): void {
     $owner = Mage::app()->getLayout()->createBlock($ownerType);
     $owner->addItemRender('grouped', 'checkout/cart_item_renderer_grouped', 'checkout/cart/item/default.phtml');
 

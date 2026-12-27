@@ -83,7 +83,7 @@ function cleanupTestFeed(Maho_FeedManager_Model_Feed $feed): void
     $feed->delete();
 }
 
-describe('Feed Generation - CSV', function () {
+describe('Feed Generation - CSV', function (): void {
     test('validates the generated feed with its delimiter and enclosure', function (string $delimiter, string $enclosure, string $title): void {
         $feed = createTestFeed('csv');
 
@@ -157,8 +157,8 @@ function cleanupTestFeedAndDirectory(Maho_FeedManager_Model_Feed $feed, string $
     Mage::app()->getStore()->setConfig('feedmanager/general/output_directory', 'feeds');
 }
 
-describe('Feed Generation - Fresh Output Directory', function () {
-    test('generates a feed into a directory that does not exist', function (string $format) {
+describe('Feed Generation - Fresh Output Directory', function (): void {
+    test('generates a feed into a directory that does not exist', function (string $format): void {
         [$feed, $relativeDir] = createTestFeedInFreshDirectory($format);
 
         try {
@@ -189,7 +189,7 @@ describe('Feed Generation - Fresh Output Directory', function () {
         }
     })->with(['csv', 'json', 'xml']);
 
-    test('generates feed into nested non-existent directory', function () {
+    test('generates feed into nested non-existent directory', function (): void {
         $relativeDir = 'feeds/deep/nested/test-' . uniqid();
         [$feed, $relativeDir] = createTestFeedInFreshDirectory('csv', $relativeDir);
 
@@ -215,14 +215,14 @@ describe('Feed Generation - Fresh Output Directory', function () {
     });
 });
 
-describe('Validator', function () {
-    test('rejects non-existent file', function () {
+describe('Validator', function (): void {
+    test('rejects non-existent file', function (): void {
         $validator = new Maho_FeedManager_Model_Validator();
         expect($validator->validate('/non/existent/file.csv', 'csv'))->toBeFalse();
         expect($validator->getErrors())->not()->toBeEmpty();
     });
 
-    test('rejects empty file', function () {
+    test('rejects empty file', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_empty_' . uniqid() . '.csv';
         file_put_contents($tempFile, '');
 
@@ -235,7 +235,7 @@ describe('Validator', function () {
         }
     });
 
-    test('rejects invalid JSON file', function () {
+    test('rejects invalid JSON file', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_invalid_' . uniqid() . '.json';
         file_put_contents($tempFile, '{"broken": [}');
 
@@ -248,7 +248,7 @@ describe('Validator', function () {
         }
     });
 
-    test('validates valid JSONL file', function () {
+    test('validates valid JSONL file', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_valid_' . uniqid() . '.jsonl';
         file_put_contents($tempFile, "{\"id\":\"1\"}\n{\"id\":\"2\"}\n");
 

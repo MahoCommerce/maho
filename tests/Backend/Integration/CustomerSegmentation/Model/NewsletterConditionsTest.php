@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Newsletter Customer Conditions', function () {
-    beforeEach(function () {
+describe('Newsletter Customer Conditions', function (): void {
+    beforeEach(function (): void {
         $this->customers = createNewsletterTestData();
     });
 
-    describe('subscriber_status condition', function () {
-        test('matches the customers by their subscriber status', function (int $status, string $member) {
+    describe('subscriber_status condition', function (): void {
+        test('matches the customers by their subscriber status', function (int $status, string $member): void {
             $segment = createNewsletterTestSegment('Subscriber status ' . $status, [
                 'type' => 'customersegmentation/segment_condition_customer_newsletter',
                 'attribute' => 'subscriber_status',
@@ -39,7 +39,7 @@ describe('Newsletter Customer Conditions', function () {
             'unconfirmed' => [Mage_Newsletter_Model_Subscriber::STATUS_UNCONFIRMED, 'Unconfirmed User'],
         ]);
 
-        test('can use not equal operator', function () {
+        test('can use not equal operator', function (): void {
             $segment = createNewsletterTestSegment('Not Subscribed Customers', [
                 'type' => 'customersegmentation/segment_condition_customer_newsletter',
                 'attribute' => 'subscriber_status',
@@ -58,8 +58,8 @@ describe('Newsletter Customer Conditions', function () {
         });
     });
 
-    describe('change_status_at condition', function () {
-        test('matches the customers by the date of their last status change', function (string $operator, string $date, ?string $member, Closure $passes) {
+    describe('change_status_at condition', function (): void {
+        test('matches the customers by the date of their last status change', function (string $operator, string $date, ?string $member, Closure $passes): void {
             $segment = createNewsletterTestSegment('Status change ' . $operator . ' ' . $date, [
                 'type' => 'customersegmentation/segment_condition_customer_newsletter',
                 'attribute' => 'change_status_at',
@@ -88,7 +88,7 @@ describe('Newsletter Customer Conditions', function () {
             'before a future date' => ['<=', date('Y-m-d', strtotime('+30 days')), 'Recent Subscriber', fn(string $at): bool => strtotime($at) <= strtotime(date('Y-m-d', strtotime('+30 days')))],
         ]);
 
-        test('handles date range queries correctly', function () {
+        test('handles date range queries correctly', function (): void {
             $startDate = date('Y-m-d', strtotime('-45 days'));
             $endDate = date('Y-m-d', strtotime('-15 days'));
 
@@ -131,8 +131,8 @@ describe('Newsletter Customer Conditions', function () {
         });
     });
 
-    describe('newsletter status transitions', function () {
-        test('can combine status and date conditions', function () {
+    describe('newsletter status transitions', function (): void {
+        test('can combine status and date conditions', function (): void {
             $segment = createNewsletterTestSegment('Recently Subscribed', [
                 'type' => 'customersegmentation/segment_condition_combine',
                 'aggregator' => 'all',
@@ -168,8 +168,8 @@ describe('Newsletter Customer Conditions', function () {
         });
     });
 
-    describe('edge cases and error handling', function () {
-        test('correctly handles multiple newsletter subscriptions per customer', function () {
+    describe('edge cases and error handling', function (): void {
+        test('correctly handles multiple newsletter subscriptions per customer', function (): void {
             // Note: In theory, a customer should only have one subscriber record
             // but we test for robustness
             $segment = createNewsletterTestSegment('Any Subscriber Status', [
@@ -197,7 +197,7 @@ describe('Newsletter Customer Conditions', function () {
             }
         });
 
-        test('handles invalid status values gracefully', function () {
+        test('handles invalid status values gracefully', function (): void {
             $segment = createNewsletterTestSegment('Invalid Status', [
                 'type' => 'customersegmentation/segment_condition_customer_newsletter',
                 'attribute' => 'subscriber_status',

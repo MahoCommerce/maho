@@ -14,7 +14,7 @@ use Tests\Helpers\ReportFixture;
 
 afterEach(fn() => ReportFixture::deleteFixtures());
 
-it('counts the items in the cart of the customer', function () {
+it('counts the items in the cart of the customer', function (): void {
     $customer = ReportFixture::createCustomer('cart-info');
     $quote = Mage::getModel('sales/quote')->setStoreId(1)->assignCustomer($customer);
     $quote->addProduct(ReportFixture::createProduct('cart-info-a'), 1);

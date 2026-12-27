@@ -43,8 +43,8 @@ function widgetLoopUseBlock(string $className): void
     $cache->setValue($config, $value);
 }
 
-describe('Mage_Widget_Model_Template_Filter::widgetDirective()', function () {
-    it('does not render a widget again inside its own output', function () {
+describe('Mage_Widget_Model_Template_Filter::widgetDirective()', function (): void {
+    it('does not render a widget again inside its own output', function (): void {
         widgetLoopUseBlock(WidgetDirectiveLoopBlock::class);
         try {
             expect(Mage::getSingleton('widget/template_filter')->filter(WIDGET_LOOP_DIRECTIVE))->toBe('[]');
@@ -53,7 +53,7 @@ describe('Mage_Widget_Model_Template_Filter::widgetDirective()', function () {
         }
     });
 
-    it('renders the same widget twice when one does not contain the other', function () {
+    it('renders the same widget twice when one does not contain the other', function (): void {
         widgetLoopUseBlock(WidgetDirectiveLoopBlock::class);
         try {
             expect(Mage::getSingleton('widget/template_filter')->filter(WIDGET_LOOP_DIRECTIVE . WIDGET_LOOP_DIRECTIVE))

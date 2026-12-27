@@ -22,11 +22,11 @@ uses(MahoBrowserTestCase::class)->group('browser');
 const REPORT_STATUS_ADMIN_USER = 'report-status-admin';
 const REPORT_STATUS_ADMIN_PASSWORD = 'Password123!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(REPORT_STATUS_ADMIN_USER, REPORT_STATUS_ADMIN_PASSWORD);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(REPORT_STATUS_ADMIN_USER);
 });
 
@@ -49,7 +49,7 @@ function selectedOptionValues(object $page, string $selector): array
     return $values === '' ? [] : explode(',', (string) $values);
 }
 
-it('runs a sales report with every selected order status', function () {
+it('runs a sales report with every selected order status', function (): void {
     $page = adminLoginAndVisit(
         REPORT_STATUS_ADMIN_USER,
         REPORT_STATUS_ADMIN_PASSWORD,

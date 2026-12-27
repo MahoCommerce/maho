@@ -68,8 +68,8 @@ function cmsCanonicalSetUrlConfig(string $storeInUrl, Mage_Core_Model_Store ...$
     }
 }
 
-describe('CMS page canonical tag', function () {
-    beforeEach(function () {
+describe('CMS page canonical tag', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
         $this->store = Mage::app()->getStore();
         $this->store->setConfig('web/url/trailing_slash_behavior', 'add');
@@ -88,7 +88,7 @@ describe('CMS page canonical tag', function () {
         };
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         foreach ($this->pages as $page) {
             $page->delete();
         }
@@ -100,20 +100,20 @@ describe('CMS page canonical tag', function () {
         Mage::unregister('isSecureArea');
     });
 
-    it('points a page to its own URL', function () {
+    it('points a page to its own URL', function (): void {
         $page = ($this->createPage)('test-canonical');
 
         expect(cmsCanonicalHrefs($page))->toBe([Mage::getBaseUrl() . $page->getIdentifier() . '/']);
     });
 
-    it('follows the trailing slash setting', function () {
+    it('follows the trailing slash setting', function (): void {
         $this->store->setConfig('web/url/trailing_slash_behavior', 'remove');
         $page = ($this->createPage)('test-canonical');
 
         expect(cmsCanonicalHrefs($page))->toBe([Mage::getBaseUrl() . $page->getIdentifier()]);
     });
 
-    it('points the home page to the base URL', function (bool $withPageId) {
+    it('points the home page to the base URL', function (bool $withPageId): void {
         $page = ($this->createPage)('test-home');
         $this->store->setConfig(
             Mage_Cms_Helper_Page::XML_PATH_HOME_PAGE,
@@ -126,20 +126,20 @@ describe('CMS page canonical tag', function () {
         'setting holds the identifier and the page id' => [true],
     ]);
 
-    it('adds no canonical to the no-route page', function () {
+    it('adds no canonical to the no-route page', function (): void {
         $page = ($this->createPage)('test-no-route');
         $this->store->setConfig(Mage_Cms_Helper_Page::XML_PATH_NO_ROUTE_PAGE, $page->getIdentifier() . '|' . $page->getId());
 
         expect(cmsCanonicalHrefs($page))->toBe([]);
     });
 
-    it('adds no canonical to a page that is noindexed', function () {
+    it('adds no canonical to a page that is noindexed', function (): void {
         $page = ($this->createPage)('test-noindex', 'NOINDEX,FOLLOW');
 
         expect(cmsCanonicalHrefs($page))->toBe([]);
     });
 
-    it('adds the store parameter only when the store view shares the base URL of the default store view', function (string $layout) {
+    it('adds the store parameter only when the store view shares the base URL of the default store view', function (string $layout): void {
         $page = ($this->createPage)('test-sibling');
         $code = ($this->createStore)((int) $this->store->getGroupId())->getCode();
         Mage::app()->reinitStores();
@@ -157,14 +157,14 @@ describe('CMS page canonical tag', function () {
         'own base URL',
     ]);
 
-    it('adds no store parameter on the default store view', function () {
+    it('adds no store parameter on the default store view', function (): void {
         $this->store->setConfig(Mage_Core_Model_Store::XML_PATH_STORE_IN_URL, '0');
         $page = ($this->createPage)('test-default-store');
 
         expect(cmsCanonicalHrefs($page))->toBe([Mage::getBaseUrl() . $page->getIdentifier() . '/']);
     });
 
-    it('adds no canonical to a page without an identifier', function () {
+    it('adds no canonical to a page without an identifier', function (): void {
         expect(cmsCanonicalHrefs(Mage::getModel('cms/page')))->toBe([]);
     });
 });

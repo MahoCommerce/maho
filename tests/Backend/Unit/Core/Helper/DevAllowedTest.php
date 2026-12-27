@@ -41,15 +41,15 @@ function devAllowedFor(string $allowedIps, string|false $remoteAddr, string $htt
     }
 }
 
-it('allows a client whose address is in the list', function () {
+it('allows a client whose address is in the list', function (): void {
     expect(devAllowedFor('203.0.113.5, 198.51.100.7', '198.51.100.7'))->toBeTrue();
 });
 
-it('refuses a client that sends an allowed address as the Host header', function () {
+it('refuses a client that sends an allowed address as the Host header', function (): void {
     expect(devAllowedFor('203.0.113.5', '198.51.100.7', '203.0.113.5'))->toBeFalse();
 });
 
-it('refuses a client without an address when the list is not empty', function () {
+it('refuses a client without an address when the list is not empty', function (): void {
     expect(devAllowedFor('203.0.113.5', false))->toBeFalse()
         ->and(devAllowedFor('203.0.113.5', ''))->toBeFalse()
         ->and(devAllowedFor('203.0.113.5', 'not-an-ip'))->toBeFalse();

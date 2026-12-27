@@ -17,13 +17,13 @@ use Maho\Db\Select;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->testTable = $this->adapter->getTableName('core_config_data');
 });
 
-describe('Expr Compatibility', function () {
-    it('accepts Expr objects as columns', function () {
+describe('Expr Compatibility', function (): void {
+    it('accepts Expr objects as columns', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['scope', new Expr('COUNT(*)')])
             ->group('scope')
@@ -35,7 +35,7 @@ describe('Expr Compatibility', function () {
         expect($sql)->toContain('GROUP BY');
     });
 
-    it('handles Expr in WHERE clauses', function () {
+    it('handles Expr in WHERE clauses', function (): void {
         // Use database-agnostic helper method for Unix timestamp
         $expr = $this->adapter->getUnixTimestampExpr();
 
@@ -57,14 +57,14 @@ describe('Expr Compatibility', function () {
         }
     });
 
-    it('does not quote Expr values', function () {
+    it('does not quote Expr values', function (): void {
         $quoted = $this->adapter->quote(new Expr('NOW()'));
 
         expect($quoted)->toBe('NOW()');
         expect($quoted)->not->toContain("'NOW()'");
     });
 
-    it('does not create the Varien_* aliases by default', function () {
+    it('does not create the Varien_* aliases by default', function (): void {
         if ((getenv('MAHO_ENABLE_VARIEN_ALIASES') ?: '0') === '1') {
             $this->markTestSkipped('MAHO_ENABLE_VARIEN_ALIASES=1 turns the aliases on.');
         }
@@ -74,8 +74,8 @@ describe('Expr Compatibility', function () {
     });
 });
 
-describe('SQL Generation Compatibility - Simple Queries', function () {
-    it('generates expected simple SELECT', function () {
+describe('SQL Generation Compatibility - Simple Queries', function (): void {
+    it('generates expected simple SELECT', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['scope', 'path', 'value'])
             ->where('scope = ?', 'default')
@@ -94,7 +94,7 @@ describe('SQL Generation Compatibility - Simple Queries', function () {
         expect($sql)->toContain('LIMIT 10');
     });
 
-    it('generates expected SELECT with table alias', function () {
+    it('generates expected SELECT with table alias', function (): void {
         $select = $this->adapter->select()
             ->from(['c' => $this->testTable], ['scope', 'path'])
             ->where('c.scope = ?', 'default')
@@ -108,7 +108,7 @@ describe('SQL Generation Compatibility - Simple Queries', function () {
         expect($sql)->toContain('scope');
     });
 
-    it('generates expected SELECT query with columns', function () {
+    it('generates expected SELECT query with columns', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['path', 'value'])
             ->limit(1);
@@ -120,8 +120,8 @@ describe('SQL Generation Compatibility - Simple Queries', function () {
     });
 });
 
-describe('SQL Generation Compatibility - JOINs', function () {
-    it('generates expected INNER JOIN syntax', function () {
+describe('SQL Generation Compatibility - JOINs', function (): void {
+    it('generates expected INNER JOIN syntax', function (): void {
         $storeTable = $this->adapter->getTableName('core_store');
 
         $select = $this->adapter->select()
@@ -142,7 +142,7 @@ describe('SQL Generation Compatibility - JOINs', function () {
         expect($sql)->toContain($storeTable);
     });
 
-    it('generates expected LEFT JOIN syntax', function () {
+    it('generates expected LEFT JOIN syntax', function (): void {
         $storeTable = $this->adapter->getTableName('core_store');
 
         $select = $this->adapter->select()
@@ -161,8 +161,8 @@ describe('SQL Generation Compatibility - JOINs', function () {
     });
 });
 
-describe('SQL Generation Compatibility - WHERE Clauses', function () {
-    it('generates expected AND conditions', function () {
+describe('SQL Generation Compatibility - WHERE Clauses', function (): void {
+    it('generates expected AND conditions', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['path'])
             ->where('scope = ?', 'default')
@@ -178,7 +178,7 @@ describe('SQL Generation Compatibility - WHERE Clauses', function () {
         expect($sql)->toContain('scope_id');
     });
 
-    it('generates expected OR conditions', function () {
+    it('generates expected OR conditions', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['path'])
             ->where('scope = ?', 'default')
@@ -191,7 +191,7 @@ describe('SQL Generation Compatibility - WHERE Clauses', function () {
         expect($sql)->toContain('OR');
     });
 
-    it('generates expected IN clause', function () {
+    it('generates expected IN clause', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['scope'])
             ->where('scope IN (?)', ['default', 'websites', 'stores'])
@@ -205,7 +205,7 @@ describe('SQL Generation Compatibility - WHERE Clauses', function () {
         expect($sql)->toContain("'stores'");
     });
 
-    it('generates expected LIKE clause', function () {
+    it('generates expected LIKE clause', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['path'])
             ->where('path LIKE ?', 'web/%')
@@ -218,8 +218,8 @@ describe('SQL Generation Compatibility - WHERE Clauses', function () {
     });
 });
 
-describe('SQL Generation Compatibility - ORDER and GROUP BY', function () {
-    it('generates expected ORDER BY', function () {
+describe('SQL Generation Compatibility - ORDER and GROUP BY', function (): void {
+    it('generates expected ORDER BY', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['scope', 'path'])
             ->order('scope ASC')
@@ -233,7 +233,7 @@ describe('SQL Generation Compatibility - ORDER and GROUP BY', function () {
         expect($sql)->toContain('DESC');
     });
 
-    it('generates expected GROUP BY with HAVING', function () {
+    it('generates expected GROUP BY with HAVING', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['scope', new Expr('COUNT(*) as cnt')])
             ->group('scope')
@@ -247,8 +247,8 @@ describe('SQL Generation Compatibility - ORDER and GROUP BY', function () {
     });
 });
 
-describe('SQL Generation Compatibility - Special Clauses', function () {
-    it('generates expected DISTINCT', function () {
+describe('SQL Generation Compatibility - Special Clauses', function (): void {
+    it('generates expected DISTINCT', function (): void {
         $select = $this->adapter->select()
             ->distinct()
             ->from($this->testTable, ['scope']);
@@ -258,7 +258,7 @@ describe('SQL Generation Compatibility - Special Clauses', function () {
         expect($sql)->toMatch('/SELECT\s+DISTINCT/i');
     });
 
-    it('generates expected FOR UPDATE', function () {
+    it('generates expected FOR UPDATE', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['path'])
             ->where('scope = ?', 'default')
@@ -275,7 +275,7 @@ describe('SQL Generation Compatibility - Special Clauses', function () {
         }
     });
 
-    it('generates expected LIMIT with OFFSET', function () {
+    it('generates expected LIMIT with OFFSET', function (): void {
         $select = $this->adapter->select()
             ->from($this->testTable, ['path'])
             ->limit(10, 20);
@@ -286,7 +286,7 @@ describe('SQL Generation Compatibility - Special Clauses', function () {
         expect($sql)->toContain('OFFSET 20');
     });
 
-    it('generates expected UNION', function () {
+    it('generates expected UNION', function (): void {
         $select1 = $this->adapter->select()
             ->from($this->testTable, ['path'])
             ->where('scope = ?', 'default')
@@ -307,8 +307,8 @@ describe('SQL Generation Compatibility - Special Clauses', function () {
     });
 });
 
-describe('SQL Generation Compatibility - Insert/Update/Delete', function () {
-    it('generates expected INSERT statement', function () {
+describe('SQL Generation Compatibility - Insert/Update/Delete', function (): void {
+    it('generates expected INSERT statement', function (): void {
         // We can't easily test the exact SQL without modifying internals,
         // but we can verify the method produces working SQL
         $data = [
@@ -329,7 +329,7 @@ describe('SQL Generation Compatibility - Insert/Update/Delete', function () {
         );
     });
 
-    it('generates expected UPDATE statement', function () {
+    it('generates expected UPDATE statement', function (): void {
         $testPath = 'test/update_compat/' . uniqid();
 
         $this->adapter->insert($this->testTable, [
@@ -351,7 +351,7 @@ describe('SQL Generation Compatibility - Insert/Update/Delete', function () {
         $this->adapter->delete($this->testTable, $this->adapter->quoteInto('path = ?', $testPath));
     });
 
-    it('generates expected DELETE statement', function () {
+    it('generates expected DELETE statement', function (): void {
         $testPath = 'test/delete_compat/' . uniqid();
 
         $this->adapter->insert($this->testTable, [
@@ -370,8 +370,8 @@ describe('SQL Generation Compatibility - Insert/Update/Delete', function () {
     });
 });
 
-describe('SQL Generation Compatibility - Special Methods', function () {
-    it('generates same SQL for prepareSqlCondition', function () {
+describe('SQL Generation Compatibility - Special Methods', function (): void {
+    it('generates same SQL for prepareSqlCondition', function (): void {
         // Test various condition formats
         $conditions = [
             ['eq' => 'value'],
@@ -395,7 +395,7 @@ describe('SQL Generation Compatibility - Special Methods', function () {
         }
     });
 
-    it('generates expected quoteInto results', function () {
+    it('generates expected quoteInto results', function (): void {
         $sql = $this->adapter->quoteInto('status = ?', 1);
         expect($sql)->toContain('status =');
         expect($sql)->toContain('1');
@@ -411,7 +411,7 @@ describe('SQL Generation Compatibility - Special Methods', function () {
         expect($sql)->toContain('3');
     });
 
-    it('generates expected identifier quoting', function () {
+    it('generates expected identifier quoting', function (): void {
         // MySQL uses backticks, PostgreSQL and SQLite use double quotes
         $q = $this->adapter instanceof \Maho\Db\Adapter\Pdo\Mysql ? '`' : '"';
 
@@ -427,7 +427,7 @@ describe('SQL Generation Compatibility - Special Methods', function () {
         expect($quoted)->toBe('COUNT(*)');
     });
 
-    it('generates expected quoteColumnAs', function () {
+    it('generates expected quoteColumnAs', function (): void {
         // MySQL uses backticks, PostgreSQL and SQLite use double quotes
         $q = $this->adapter instanceof \Maho\Db\Adapter\Pdo\Mysql ? '`' : '"';
 
@@ -437,7 +437,7 @@ describe('SQL Generation Compatibility - Special Methods', function () {
         expect($quoted)->toContain("{$q}id{$q}");
     });
 
-    it('generates expected quoteTableAs', function () {
+    it('generates expected quoteTableAs', function (): void {
         // MySQL uses backticks, PostgreSQL and SQLite use double quotes
         $q = $this->adapter instanceof \Maho\Db\Adapter\Pdo\Mysql ? '`' : '"';
 
@@ -448,13 +448,13 @@ describe('SQL Generation Compatibility - Special Methods', function () {
     });
 });
 
-describe('SQL Generation Compatibility - Edge Cases', function () {
-    it('handles NULL values correctly', function () {
+describe('SQL Generation Compatibility - Edge Cases', function (): void {
+    it('handles NULL values correctly', function (): void {
         $quoted = $this->adapter->quote(null);
         expect($quoted)->toBe('NULL');
     });
 
-    it('handles boolean values correctly', function () {
+    it('handles boolean values correctly', function (): void {
         $quoted = $this->adapter->quote(true);
         // Doctrine may return 1 or '1'
         expect($quoted)->toBeString();
@@ -465,7 +465,7 @@ describe('SQL Generation Compatibility - Edge Cases', function () {
         expect($quoted)->toBeString();
     });
 
-    it('handles numeric values correctly', function () {
+    it('handles numeric values correctly', function (): void {
         $quoted = $this->adapter->quote(42);
         expect((string) $quoted)->toContain('42');
 
@@ -475,13 +475,13 @@ describe('SQL Generation Compatibility - Edge Cases', function () {
         expect($quotedStr)->toMatch('/3\.14159/');
     });
 
-    it('handles empty array same as Zend_DB', function () {
+    it('handles empty array same as Zend_DB', function (): void {
         $sql = $this->adapter->quoteInto('id IN (?)', []);
         // Empty array should become NULL
         expect($sql)->toContain('NULL');
     });
 
-    it('handles special characters same as Zend_DB', function () {
+    it('handles special characters same as Zend_DB', function (): void {
         $value = "Test\nNew\rLine\tTab\\Backslash'Quote";
         $quoted = $this->adapter->quote($value);
 

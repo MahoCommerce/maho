@@ -56,8 +56,8 @@ function notFoundCount(string $path, bool $hasRedirect): int
     return notFoundReportRows($path, [['field' => 'has_redirect', 'operator' => 'eq', 'value' => (int) $hasRedirect]])['totalRows'];
 }
 
-describe('404 Errors report', function () {
-    beforeEach(function () {
+describe('404 Errors report', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
         $this->store = Mage::app()->getStore();
         $this->storeId = (int) $this->store->getId();
@@ -68,11 +68,11 @@ describe('404 Errors report', function () {
         $this->table = Mage::getSingleton('core/resource')->getTableName('reports/not_found');
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->write->delete($this->table, ['request_path LIKE ?' => '%missing-page-%']);
     });
 
-    it('creates a row for a 404 and counts the next hits', function () {
+    it('creates a row for a 404 and counts the next hits', function (): void {
         expect(notFoundRecord('http://localhost/' . $this->path))->toBeTrue();
         $first = notFoundRow($this->path, $this->storeId);
         expect((int) $first['hits'])->toBe(1);
@@ -84,7 +84,7 @@ describe('404 Errors report', function () {
         expect($second['first_seen_at'])->toBe($first['first_seen_at']);
     });
 
-    it('keeps the path in the format of a URL rewrite', function () {
+    it('keeps the path in the format of a URL rewrite', function (): void {
         $upper = strtoupper($this->path);
         notFoundRecord('http://localhost/' . $upper . '/?utm_source=mail');
         notFoundRecord('http://localhost/' . $this->path . '?utm_source=other');
@@ -94,7 +94,7 @@ describe('404 Errors report', function () {
         expect((int) $row['hits'])->toBe(2);
     });
 
-    it('keeps the last referer when a hit has none', function () {
+    it('keeps the last referer when a hit has none', function (): void {
         notFoundRecord('http://localhost/' . $this->path, 404, ['HTTP_REFERER' => 'https://example.com/old-link']);
         notFoundRecord('http://localhost/' . $this->path);
 
@@ -104,12 +104,12 @@ describe('404 Errors report', function () {
         expect(notFoundRow($this->path, $this->storeId)['referer'])->toBe('https://example.org/new-link');
     });
 
-    it('records only a 404', function (int $status) {
+    it('records only a 404', function (int $status): void {
         expect(notFoundRecord('http://localhost/' . $this->path, $status))->toBeFalse();
         expect(notFoundRow($this->path, $this->storeId))->toBeNull();
     })->with([200, 301, 410, 500]);
 
-    it('skips a path that a URL rewrite cannot hold', function (string $suffix) {
+    it('skips a path that a URL rewrite cannot hold', function (string $suffix): void {
         expect(notFoundRecord('http://localhost/' . $suffix))->toBeFalse();
     })->with([
         'the home page' => [''],
@@ -118,14 +118,14 @@ describe('404 Errors report', function () {
         'a path over 255 characters' => ['missing-page-' . str_repeat('a', 260)],
     ]);
 
-    it('counts the length of the path in characters', function () {
+    it('counts the length of the path in characters', function (): void {
         $path = $this->path . '-' . str_repeat('é', 128);
 
         expect(notFoundRecord('http://localhost/' . $path))->toBeTrue();
         expect(notFoundRow($path, $this->storeId))->not->toBeNull();
     });
 
-    it('records nothing in the admin store', function () {
+    it('records nothing in the admin store', function (): void {
         Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
         try {
             expect(notFoundRecord('http://localhost/' . $this->path))->toBeFalse();
@@ -134,14 +134,14 @@ describe('404 Errors report', function () {
         }
     });
 
-    it('records nothing when the report is off', function () {
+    it('records nothing when the report is off', function (): void {
         $this->store->setConfig(Mage_Reports_Model_NotFound::XML_PATH_ENABLED, '0');
 
         expect(notFoundRecord('http://localhost/' . $this->path))->toBeFalse();
         expect(notFoundRow($this->path, $this->storeId))->toBeNull();
     });
 
-    it('stops recording a client after its hourly budget', function () {
+    it('stops recording a client after its hourly budget', function (): void {
         $this->store->setConfig(Mage_Reports_Model_NotFound::XML_PATH_LOG_RATE_LIMIT, '1');
         Mage::helper('core')
             ->rateLimiter(Mage_Reports_Model_NotFound::RATE_LIMIT_NAMESPACE, 1, Mage_Reports_Model_NotFound::RATE_LIMIT_WINDOW)
@@ -152,7 +152,7 @@ describe('404 Errors report', function () {
         expect(notFoundRow($this->path . '-second', $this->storeId))->toBeNull();
     });
 
-    it('deletes old rows and keeps the newest rows up to the maximum', function () {
+    it('deletes old rows and keeps the newest rows up to the maximum', function (): void {
         $locale = Mage::app()->getLocale();
         foreach ([1, 2, 3, 40] as $daysAgo) {
             $date = $locale->formatDateForDb("-{$daysAgo} days");
@@ -180,7 +180,7 @@ describe('404 Errors report', function () {
         expect(notFoundRow("{$this->path}-3", $this->storeId))->toBeNull();
     });
 
-    it('keeps one row for each path and store', function () {
+    it('keeps one row for each path and store', function (): void {
         $resource = Mage::getResourceSingleton('reports/notFound');
         $resource->recordHit($this->storeId, $this->path, null);
         $resource->recordHit(Mage_Core_Model_App::ADMIN_STORE_ID, $this->path, null);
@@ -190,7 +190,7 @@ describe('404 Errors report', function () {
         expect((int) notFoundRow($this->path, Mage_Core_Model_App::ADMIN_STORE_ID)['hits'])->toBe(1);
     });
 
-    it('shows the target of a URL rewrite that redirects the path', function () {
+    it('shows the target of a URL rewrite that redirects the path', function (): void {
         notFoundRecord('http://localhost/' . $this->path);
         expect(notFoundCount($this->path, false))->toBe(1);
         expect(notFoundCount($this->path, true))->toBe(0);
@@ -216,8 +216,8 @@ describe('404 Errors report', function () {
     });
 });
 
-describe('404 Errors report with a URL rewrite that does not redirect', function () {
-    beforeEach(function () {
+describe('404 Errors report with a URL rewrite that does not redirect', function (): void {
+    beforeEach(function (): void {
         $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
         $this->path = 'missing-page-' . uniqid();
         $this->write = Mage::getSingleton('core/resource')->getConnection('core_write');
@@ -234,7 +234,7 @@ describe('404 Errors report with a URL rewrite that does not redirect', function
         Mage::getResourceSingleton('reports/notFound')->recordHit($this->storeId, $this->path, null);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->write->delete($this->rewriteTable, ['request_path = ?' => $this->path]);
         $this->write->delete(
             Mage::getSingleton('core/resource')->getTableName('reports/not_found'),
@@ -242,7 +242,7 @@ describe('404 Errors report with a URL rewrite that does not redirect', function
         );
     });
 
-    it('does not count a rewrite of the store view that does not redirect, and offers no new redirect', function () {
+    it('does not count a rewrite of the store view that does not redirect, and offers no new redirect', function (): void {
         ($this->addRewrite)($this->storeId, '', 'catalog/product/view/id/1');
 
         $row = ($this->row)();
@@ -252,7 +252,7 @@ describe('404 Errors report with a URL rewrite that does not redirect', function
         expect(notFoundCount($this->path, true))->toBe(0);
     });
 
-    it('does not count a redirect of store 0 when the rewrite of the store view does not redirect', function () {
+    it('does not count a redirect of store 0 when the rewrite of the store view does not redirect', function (): void {
         ($this->addRewrite)($this->storeId, '', 'catalog/product/view/id/1');
         ($this->addRewrite)(Mage_Core_Model_App::ADMIN_STORE_ID, 'RP', 'default-page.html');
 
@@ -260,7 +260,7 @@ describe('404 Errors report with a URL rewrite that does not redirect', function
         expect(notFoundCount($this->path, false))->toBe(1);
     });
 
-    it('offers a new redirect when only store 0 has a rewrite, and it does not redirect', function () {
+    it('offers a new redirect when only store 0 has a rewrite, and it does not redirect', function (): void {
         ($this->addRewrite)(Mage_Core_Model_App::ADMIN_STORE_ID, '', 'catalog/product/view/id/1');
 
         $row = ($this->row)();
@@ -271,21 +271,21 @@ describe('404 Errors report with a URL rewrite that does not redirect', function
         expect(notFoundCount($this->path, true))->toBe(0);
     });
 
-    it('counts a rewrite with an external target as a redirect, as the storefront does', function () {
+    it('counts a rewrite with an external target as a redirect, as the storefront does', function (): void {
         ($this->addRewrite)($this->storeId, '', 'https://example.com/new-page');
 
         expect(($this->row)()['values']['redirect_target'])->toBe('https://example.com/new-page');
         expect(notFoundCount($this->path, true))->toBe(1);
     });
 
-    it('counts an http target of store 0 as a redirect when the store view has none', function () {
+    it('counts an http target of store 0 as a redirect when the store view has none', function (): void {
         ($this->addRewrite)(Mage_Core_Model_App::ADMIN_STORE_ID, '', 'http://example.com/new-page');
 
         expect(($this->row)()['values']['redirect_target'])->toBe('http://example.com/new-page');
         expect(notFoundCount($this->path, true))->toBe(1);
     });
 
-    it('prefers the redirect of the store view over the redirect of store 0', function () {
+    it('prefers the redirect of the store view over the redirect of store 0', function (): void {
         ($this->addRewrite)($this->storeId, 'RP', 'view-page.html');
         ($this->addRewrite)(Mage_Core_Model_App::ADMIN_STORE_ID, 'RP', 'default-page.html');
 
@@ -294,7 +294,7 @@ describe('404 Errors report with a URL rewrite that does not redirect', function
         expect($records['rows'][0]['values']['redirect_target'])->toBe('view-page.html');
     });
 
-    it('shows the target of a rewrite of store 0 when the store view has none', function () {
+    it('shows the target of a rewrite of store 0 when the store view has none', function (): void {
         ($this->addRewrite)(Mage_Core_Model_App::ADMIN_STORE_ID, 'RP', 'default-page.html');
 
         $records = notFoundReportRows($this->path);
@@ -304,8 +304,8 @@ describe('404 Errors report with a URL rewrite that does not redirect', function
     });
 });
 
-describe('404 Errors report links', function () {
-    beforeEach(function () {
+describe('404 Errors report links', function (): void {
+    beforeEach(function (): void {
         Mage::app()->getRequest()->setRouteName('adminhtml');
         $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
         $this->path = 'missing-page-' . uniqid() . '/a b&c';
@@ -313,14 +313,14 @@ describe('404 Errors report links', function () {
         $this->row = fn(): array => Mage::helper('reports')->addRecordUrls(notFoundReportRows($this->path))['rows'][0];
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::getSingleton('core/resource')->getConnection('core_write')->delete(
             Mage::getSingleton('core/resource')->getTableName('reports/not_found'),
             ['request_path = ?' => $this->path],
         );
     });
 
-    it('links an address without a rewrite to a new redirect, for an admin who may edit URL rewrites', function () {
+    it('links an address without a rewrite to a new redirect, for an admin who may edit URL rewrites', function (): void {
         $user = Tests\Helpers\AdminRoleFixture::login(['admin/catalog/urlrewrite']);
         try {
             $row = ($this->row)();
@@ -333,7 +333,7 @@ describe('404 Errors report links', function () {
         }
     });
 
-    it('gives no link to an admin who may not edit URL rewrites', function () {
+    it('gives no link to an admin who may not edit URL rewrites', function (): void {
         $user = Tests\Helpers\AdminRoleFixture::login(['admin/catalog/products']);
         try {
             expect(($this->row)())->not->toHaveKey('url');
@@ -343,8 +343,8 @@ describe('404 Errors report links', function () {
     });
 });
 
-describe('URL rewrite edit page prefill', function () {
-    it('fills a new custom rewrite from the request, and opens the custom form', function () {
+describe('URL rewrite edit page prefill', function (): void {
+    it('fills a new custom rewrite from the request, and opens the custom form', function (): void {
         $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
         $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/index.php/admin/urlrewrite/edit', 'GET', [
             'request_path' => 'old-page.html',

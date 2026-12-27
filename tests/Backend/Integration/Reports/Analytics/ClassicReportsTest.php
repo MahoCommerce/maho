@@ -104,12 +104,12 @@ function analyticsExpectSameDays(array $analytics, array $classic): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getCacheInstance()->banUse(Mage_Reports_Model_Analytics_Runner::CACHE_TYPE);
     analyticsClassicOrders();
 });
 
-afterAll(function () {
+afterAll(function (): void {
     // tearDown() resets Mage after each test, so the cleanup starts it again and leaves it reset
     Mage::app();
     Mage::register('isSecureArea', true, true);
@@ -123,7 +123,7 @@ afterAll(function () {
     }
 });
 
-it('gives the numbers of the classic Shipping report by order date', function () {
+it('gives the numbers of the classic Shipping report by order date', function (): void {
     $columns = ['orders' => 'orders_count', 'shipping' => 'total_shipping', 'shipping_actual' => 'total_shipping_actual'];
     $analytics = analyticsClassicDays([
         'dataset' => 'sales_orders',
@@ -135,7 +135,7 @@ it('gives the numbers of the classic Shipping report by order date', function ()
     analyticsExpectSameDays($analytics, analyticsClassicTable('sales/shipping_aggregated_order', $columns));
 });
 
-it('gives the numbers of the classic Coupons report', function () {
+it('gives the numbers of the classic Coupons report', function (): void {
     $columns = ['orders' => 'coupon_uses', 'gross_sales' => 'subtotal_amount', 'discount' => 'discount_amount', 'net_sales' => 'total_amount'];
     $analytics = analyticsClassicDays([
         'dataset' => 'sales_orders',
@@ -149,7 +149,7 @@ it('gives the numbers of the classic Coupons report', function () {
     analyticsExpectSameDays($analytics, analyticsClassicTable('salesrule/coupon_aggregated', $columns, ['coupon_code' => ANALYTICS_CLASSIC_COUPON]));
 });
 
-it('gives the numbers of the classic Invoiced report by invoice date', function () {
+it('gives the numbers of the classic Invoiced report by invoice date', function (): void {
     $columns = ['orders' => 'orders_count', 'invoiced' => 'invoiced'];
     $analytics = analyticsClassicDays(['dataset' => 'sales_invoices', 'metrics' => array_keys($columns)]);
 
@@ -157,7 +157,7 @@ it('gives the numbers of the classic Invoiced report by invoice date', function 
     analyticsExpectSameDays($analytics, analyticsClassicTable('sales/invoiced_aggregated', $columns));
 });
 
-it('gives the numbers of the classic Refunds report by refund date', function () {
+it('gives the numbers of the classic Refunds report by refund date', function (): void {
     $columns = ['orders' => 'orders_count', 'refunded' => 'refunded'];
     $analytics = analyticsClassicDays(['dataset' => 'sales_creditmemos', 'metrics' => array_keys($columns)]);
 
@@ -166,7 +166,7 @@ it('gives the numbers of the classic Refunds report by refund date', function ()
     analyticsExpectSameDays($analytics, analyticsClassicTable('sales/refunded_aggregated', $columns));
 });
 
-it('gives the quantities of the classic Bestsellers report', function () {
+it('gives the quantities of the classic Bestsellers report', function (): void {
     $productId = (int) analyticsClassicOrders()['product']->getId();
     $analytics = analyticsClassicDays([
         'dataset' => 'sales_items',

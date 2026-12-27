@@ -17,7 +17,7 @@ use Tests\MahoBackendTestCase;
 
 uses(MahoBackendTestCase::class);
 
-it('declares strict types in each PHP file', function () {
+it('declares strict types in each PHP file', function (): void {
     $base = Mage::getBaseDir();
     $files = [...glob("$base/*.php"), ...glob("$base/app/*.php"), ...glob("$base/public/*.php"), ...glob("$base/tests/*.php")];
 

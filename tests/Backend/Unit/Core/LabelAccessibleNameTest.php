@@ -36,7 +36,7 @@ function labelsWithAriaName(string $template): array
     );
 }
 
-it('keeps the visible text of each label as the name of its field', function () {
+it('keeps the visible text of each label as the name of its field', function (): void {
     $base = Mage::getBaseDir();
     $offenders = [];
     $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$base/app/design", FilesystemIterator::SKIP_DOTS));
@@ -53,7 +53,7 @@ it('keeps the visible text of each label as the name of its field', function () 
     expect($offenders)->toBe([], "Remove the aria-label from these labels:\n" . implode("\n", $offenders));
 });
 
-it('finds an aria-label on a label, and not on another element', function () {
+it('finds an aria-label on a label, and not on another element', function (): void {
     $template = <<<'PHTML'
         <?php
         $a = 1;

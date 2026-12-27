@@ -16,20 +16,20 @@ uses(Tests\MahoBackendTestCase::class);
  * The CI MySQL jobs run with GTID enforced, but only paths a test exercises
  * would catch a regression, so assert the invariant against the whole schema.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if (!($adapter instanceof Mysql)) {
         $this->markTestSkipped('MySQL-only test: other backends have no storage-engine concept.');
     }
 });
 
-it('has no table left on a non-transactional storage engine', function () {
+it('has no table left on a non-transactional storage engine', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
 
     expect(Applier::legacyEngineTables($adapter->getConnection()))->toBe([]);
 });
 
-it('converts a table that a migrated store would still have on MyISAM', function () {
+it('converts a table that a migrated store would still have on MyISAM', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $table = 'test_engine_' . uniqid();
 
@@ -48,7 +48,7 @@ it('converts a table that a migrated store would still have on MyISAM', function
     }
 });
 
-it('scopes the conversion to the prefix when the database is shared', function () {
+it('scopes the conversion to the prefix when the database is shared', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $table = 'otherapp_engine_' . uniqid();
 

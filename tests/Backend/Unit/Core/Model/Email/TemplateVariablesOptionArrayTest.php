@@ -13,7 +13,7 @@ uses(Tests\MahoBackendTestCase::class);
  * The template variables of an email template come from the admin form as JSON. The Insert Variable
  * dialog shows them (GHSA-qrpm-g4h5-qrgr), so a value that is not a list of labels must not break it.
  */
-describe('Mage_Core_Model_Email_Template::getVariablesOptionArray()', function () {
+describe('Mage_Core_Model_Email_Template::getVariablesOptionArray()', function (): void {
     it('returns one option for each variable', function (): void {
         $template = Mage::getModel('core/email_template')
             ->setData('orig_template_variables', '{"var customer.name":"Customer Name","var order.id":"Order ID"}');

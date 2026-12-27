@@ -43,7 +43,7 @@ beforeEach(function (): void {
     $this->cart = Mage::getModel('checkout/cart')->setQuote($this->quote);
 });
 
-describe('Mage_Checkout_Model_Cart', function () {
+describe('Mage_Checkout_Model_Cart', function (): void {
 
     it('ignores the qty of a child item in the cart form', function (): void {
         $this->cart->updateItems($this->cart->suggestItemsQty([2 => ['qty' => 50.0]]));
@@ -65,7 +65,7 @@ describe('Mage_Checkout_Model_Cart', function () {
     });
 });
 
-describe('Mage_Checkout_Service_Cart', function () {
+describe('Mage_Checkout_Service_Cart', function (): void {
     it('refuses a child item', function (Closure $call): void {
         expect(fn() => $call(Mage::getService('checkout/cart'), $this->quote))->toThrow(Mage_Core_Exception_NoSuchEntity::class);
         expect($this->child->getQty())->toBe(1.0);
@@ -78,7 +78,7 @@ describe('Mage_Checkout_Service_Cart', function () {
     ]);
 });
 
-describe('Move to wishlist', function () {
+describe('Move to wishlist', function (): void {
     it('does not move a child item from the cart form', function (): void {
         $this->quote->expects($this->never())->method('removeItem');
         $wishlist = $this->getMockBuilder(Mage_Wishlist_Model_Wishlist::class)

@@ -56,7 +56,7 @@ function dispatchNewsletterAction(string $path, string $action, array $params, s
     $controller->{$action . 'Action'}();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -67,7 +67,7 @@ beforeEach(function () {
     Mage::app()->getStore()->setConfig('dev/log/active', 1);
 });
 
-it('shows the error but logs nothing when the subscribe form carries an invalid address', function () {
+it('shows the error but logs nothing when the subscribe form carries an invalid address', function (): void {
     $sizeBefore = newsletterExceptionLogSize();
 
     dispatchNewsletterAction('/newsletter/subscriber/new', 'new', [
@@ -79,7 +79,7 @@ it('shows the error but logs nothing when the subscribe form carries an invalid 
     expect(newsletterExceptionLogSize())->toBe($sizeBefore);
 });
 
-it('shows the error but logs nothing when an unsubscribe link carries a stale code', function () {
+it('shows the error but logs nothing when an unsubscribe link carries a stale code', function (): void {
     $subscriber = Mage::getModel('newsletter/subscriber');
     $subscriber->setEmail('newsletter-stale-' . uniqid() . '@example.com');
     $subscriber->setStoreId((int) Mage::app()->getStore()->getId());

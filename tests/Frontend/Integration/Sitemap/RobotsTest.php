@@ -62,12 +62,12 @@ function configureRobots(array $values = []): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     configureRobots();
 });
 
-describe('parser', function () {
-    test('consecutive user-agent lines form a single group', function () {
+describe('parser', function (): void {
+    test('consecutive user-agent lines form a single group', function (): void {
         $document = robotsParser()->parse("User-agent: A\nUser-agent: B\nDisallow: /x/");
 
         expect($document->getGroups())->toHaveCount(1);
@@ -75,41 +75,41 @@ describe('parser', function () {
         expect($document->getGroups()[0]->getRules())->toBe(['Disallow: /x/']);
     });
 
-    test('a user-agent line after a rule starts a new group', function () {
+    test('a user-agent line after a rule starts a new group', function (): void {
         $document = robotsParser()->parse("User-agent: A\nDisallow: /x/\nUser-agent: B\nDisallow: /y/");
 
         expect($document->getGroups())->toHaveCount(2);
         expect($document->getGroups()[1]->getAgents())->toBe(['B']);
     });
 
-    test('comments and blank lines are ignored', function () {
+    test('comments and blank lines are ignored', function (): void {
         $document = robotsParser()->parse("# a comment\n\nUser-agent: A # trailing\nDisallow: /x/ # why\n");
 
         expect($document->getGroups()[0]->getAgents())->toBe(['A']);
         expect($document->getGroups()[0]->getRules())->toBe(['Disallow: /x/']);
     });
 
-    test('field names are matched without case and re-emitted canonically', function () {
+    test('field names are matched without case and re-emitted canonically', function (): void {
         $document = robotsParser()->parse("USER-AGENT: A\ndisallow: /x/");
 
         expect($document->getGroups()[0]->getAgents())->toBe(['A']);
         expect($document->getGroups()[0]->getRules())->toBe(['Disallow: /x/']);
     });
 
-    test('content-signal keeps its canonical casing through a round trip', function () {
+    test('content-signal keeps its canonical casing through a round trip', function (): void {
         $document = robotsParser()->parse("User-agent: A\ncontent-signal: search=yes");
 
         expect($document->getGroups()[0]->getRules())->toBe(['Content-Signal: search=yes']);
     });
 
-    test('sitemap is a non-group field', function () {
+    test('sitemap is a non-group field', function (): void {
         $document = robotsParser()->parse("Sitemap: https://example.com/sitemap.xml\nUser-agent: A\nDisallow: /x/");
 
         expect($document->getGlobalLines())->toBe(['Sitemap: https://example.com/sitemap.xml']);
         expect($document->getGroups()[0]->getRules())->toBe(['Disallow: /x/']);
     });
 
-    test('rules written before any user-agent line are kept as orphans', function () {
+    test('rules written before any user-agent line are kept as orphans', function (): void {
         $document = robotsParser()->parse("Disallow: /x/\nUser-agent: A\nDisallow: /y/");
 
         expect($document->getOrphanRules())->toBe(['Disallow: /x/']);
@@ -117,13 +117,13 @@ describe('parser', function () {
     });
 });
 
-describe('generated file', function () {
-    test('the wildcard group carries the base rules', function () {
+describe('generated file', function (): void {
+    test('the wildcard group carries the base rules', function (): void {
         expect(rulesForAgent(robotsModel()->generate(), '*'))
             ->toBe(['Disallow: /checkout/', 'Disallow: /customer/']);
     });
 
-    test('a blocked agent gets its own group with a full disallow', function () {
+    test('a blocked agent gets its own group with a full disallow', function (): void {
         configureRobots([Mage_Sitemap_Model_Robots::XML_PATH_BLOCKED_AGENTS => 'GPTBot,CCBot']);
         $output = robotsModel()->generate();
 
@@ -131,7 +131,7 @@ describe('generated file', function () {
         expect(rulesForAgent($output, 'CCBot'))->toBe(['Disallow: /']);
     });
 
-    test('a custom group receives the base rules it would not inherit', function () {
+    test('a custom group receives the base rules it would not inherit', function (): void {
         configureRobots([
             Mage_Sitemap_Model_Robots::XML_PATH_CUSTOM => "User-agent: GPTBot\nCrawl-delay: 10",
         ]);
@@ -140,7 +140,7 @@ describe('generated file', function () {
             ->toBe(['Disallow: /checkout/', 'Disallow: /customer/', 'Crawl-delay: 10']);
     });
 
-    test('a base rule already present in a custom group is not repeated', function () {
+    test('a base rule already present in a custom group is not repeated', function (): void {
         configureRobots([
             Mage_Sitemap_Model_Robots::XML_PATH_CUSTOM => "User-agent: GPTBot\nDisallow: /customer/",
         ]);
@@ -149,7 +149,7 @@ describe('generated file', function () {
             ->toBe(['Disallow: /checkout/', 'Disallow: /customer/']);
     });
 
-    test('a custom group blocking everything is left alone', function () {
+    test('a custom group blocking everything is left alone', function (): void {
         configureRobots([
             Mage_Sitemap_Model_Robots::XML_PATH_CUSTOM => "User-agent: GPTBot\nDisallow: /",
         ]);
@@ -157,7 +157,7 @@ describe('generated file', function () {
         expect(rulesForAgent(robotsModel()->generate(), 'GPTBot'))->toBe(['Disallow: /']);
     });
 
-    test('a named group also receives the wildcard rules the merchant added by hand', function () {
+    test('a named group also receives the wildcard rules the merchant added by hand', function (): void {
         configureRobots([
             Mage_Sitemap_Model_Robots::XML_PATH_CUSTOM
                 => "Disallow: /orphan/\nUser-agent: GPTBot\nCrawl-delay: 5\n\nUser-agent: *\nDisallow: /private/",
@@ -169,7 +169,7 @@ describe('generated file', function () {
             ->toContain('Disallow: /checkout/');
     });
 
-    test('a hand-written group wins over the blocked list', function () {
+    test('a hand-written group wins over the blocked list', function (): void {
         configureRobots([
             Mage_Sitemap_Model_Robots::XML_PATH_BLOCKED_AGENTS => 'GPTBot',
             Mage_Sitemap_Model_Robots::XML_PATH_CUSTOM => "User-agent: GPTBot\nDisallow: /private/",
@@ -180,13 +180,13 @@ describe('generated file', function () {
         expect(rulesForAgent($output, 'GPTBot'))->toContain('Disallow: /private/');
     });
 
-    test('custom rules without a user-agent line join the wildcard group', function () {
+    test('custom rules without a user-agent line join the wildcard group', function (): void {
         configureRobots([Mage_Sitemap_Model_Robots::XML_PATH_CUSTOM => 'Disallow: /private/']);
 
         expect(rulesForAgent(robotsModel()->generate(), '*'))->toContain('Disallow: /private/');
     });
 
-    test('a hand-written wildcard group extends the generated one instead of repeating it', function () {
+    test('a hand-written wildcard group extends the generated one instead of repeating it', function (): void {
         configureRobots([
             Mage_Sitemap_Model_Robots::XML_PATH_CUSTOM => "User-agent: *\nDisallow: /private/",
         ]);
@@ -197,7 +197,7 @@ describe('generated file', function () {
             ->toBe(['Disallow: /checkout/', 'Disallow: /customer/', 'Disallow: /private/']);
     });
 
-    test('the admin path is dropped from any segment of a rule', function () {
+    test('the admin path is dropped from any segment of a rule', function (): void {
         $frontName = \Maho\Routing\RouteCollectionBuilder::getAdminFrontName();
 
         configureRobots([
@@ -207,7 +207,7 @@ describe('generated file', function () {
         expect(robotsModel()->generate())->not->toContain($frontName);
     });
 
-    test('a named group pasted into the base rules does not reach every crawler', function () {
+    test('a named group pasted into the base rules does not reach every crawler', function (): void {
         configureRobots([
             Mage_Sitemap_Model_Robots::XML_PATH_BASE_RULES
                 => "Disallow: /checkout/\nUser-agent: BadBot\nDisallow: /",
@@ -216,7 +216,7 @@ describe('generated file', function () {
         expect(rulesForAgent(robotsModel()->generate(), '*'))->toBe(['Disallow: /checkout/']);
     });
 
-    test('a wildcard group pasted into the base rules keeps its rules', function () {
+    test('a wildcard group pasted into the base rules keeps its rules', function (): void {
         configureRobots([
             Mage_Sitemap_Model_Robots::XML_PATH_BASE_RULES => "User-agent: *\nDisallow: /checkout/",
         ]);
@@ -224,13 +224,13 @@ describe('generated file', function () {
         expect(rulesForAgent(robotsModel()->generate(), '*'))->toBe(['Disallow: /checkout/']);
     });
 
-    test('the wildcard group is never left without a rule', function () {
+    test('the wildcard group is never left without a rule', function (): void {
         configureRobots([Mage_Sitemap_Model_Robots::XML_PATH_BASE_RULES => '']);
 
         expect(rulesForAgent(robotsModel()->generate(), '*'))->toBe(['Disallow:']);
     });
 
-    test('the admin path is never published', function () {
+    test('the admin path is never published', function (): void {
         $frontName = \Maho\Routing\RouteCollectionBuilder::getAdminFrontName();
         expect($frontName)->not->toBe('');
 
@@ -242,7 +242,7 @@ describe('generated file', function () {
         expect(robotsModel()->generate())->not->toContain($frontName);
     });
 
-    test('sitemap lines are absolute and scoped to the store', function () {
+    test('sitemap lines are absolute and scoped to the store', function (): void {
         configureRobots([Mage_Sitemap_Model_Robots::XML_PATH_INCLUDE_SITEMAPS => '1']);
         $store = Mage::app()->getStore();
 
@@ -261,7 +261,7 @@ describe('generated file', function () {
         }
     });
 
-    test('a sitemap the merchant declared by hand is not duplicated', function () {
+    test('a sitemap the merchant declared by hand is not duplicated', function (): void {
         configureRobots([
             Mage_Sitemap_Model_Robots::XML_PATH_CUSTOM => 'Sitemap: https://example.com/a.xml',
         ]);
@@ -270,8 +270,8 @@ describe('generated file', function () {
     });
 });
 
-describe('controller', function () {
-    test('serves the file as plain text', function () {
+describe('controller', function (): void {
+    test('serves the file as plain text', function (): void {
         $response = new Mage_Core_Controller_Response_Http();
         (new Mage_Sitemap_RobotsController(Mage::app()->getRequest(), $response))->indexAction();
 
@@ -288,7 +288,7 @@ describe('controller', function () {
         expect($contentType)->toBe('text/plain; charset=UTF-8');
     });
 
-    test('answers 404 when generation is turned off', function () {
+    test('answers 404 when generation is turned off', function (): void {
         configureRobots([Mage_Sitemap_Model_Robots::XML_PATH_ENABLED => '0']);
 
         $response = new Mage_Core_Controller_Response_Http();
@@ -299,8 +299,8 @@ describe('controller', function () {
     });
 });
 
-describe('content signals', function () {
-    test('the stated signals go on one line in the wildcard group, in the order of the spec', function () {
+describe('content signals', function (): void {
+    test('the stated signals go on one line in the wildcard group, in the order of the spec', function (): void {
         configureRobots([
             'crawlers/robots/content_signal_search' => 'yes',
             'crawlers/robots/content_signal_ai_input' => 'yes',
@@ -312,13 +312,13 @@ describe('content signals', function () {
             ->toContain('Content-Signal: search=yes,ai-input=yes,ai-train=no,use=reference');
     });
 
-    test('a signal left unstated is left out of the line', function () {
+    test('a signal left unstated is left out of the line', function (): void {
         configureRobots(['crawlers/robots/content_signal_ai_train' => 'no']);
 
         expect(robotsModel()->generate())->toContain('Content-Signal: ai-train=no' . "\n");
     });
 
-    test('the line carries the notice that gives it its meaning', function () {
+    test('the line carries the notice that gives it its meaning', function (): void {
         configureRobots(['crawlers/robots/content_signal_ai_train' => 'no']);
         $output = robotsModel()->generate();
 
@@ -327,14 +327,14 @@ describe('content signals', function () {
         expect(strpos($output, '#'))->toBeLessThan((int) strpos($output, 'Content-Signal:'));
     });
 
-    test('nothing is written when every signal is left unstated', function () {
+    test('nothing is written when every signal is left unstated', function (): void {
         $output = robotsModel()->generate();
 
         expect($output)->not->toContain('Content-Signal');
         expect($output)->not->toContain('As a condition of accessing');
     });
 
-    test('a value outside the vocabulary is dropped', function () {
+    test('a value outside the vocabulary is dropped', function (): void {
         configureRobots([
             'crawlers/robots/content_signal_search' => 'maybe',
             'crawlers/robots/content_signal_use' => 'reference',
@@ -343,7 +343,7 @@ describe('content signals', function () {
         expect(robotsModel()->getContentSignal())->toBe('use=reference');
     });
 
-    test('a hand-written signal replaces the configured one instead of joining it', function () {
+    test('a hand-written signal replaces the configured one instead of joining it', function (): void {
         configureRobots([
             'crawlers/robots/content_signal_search' => 'yes',
             Mage_Sitemap_Model_Robots::XML_PATH_CUSTOM => 'Content-Signal: ai-train=yes',
@@ -354,7 +354,7 @@ describe('content signals', function () {
         expect(array_filter($rules, fn(string $rule): bool => str_starts_with($rule, 'Content-Signal')))->toHaveCount(1);
     });
 
-    test('a named group states the same signals, since it inherits nothing', function () {
+    test('a named group states the same signals, since it inherits nothing', function (): void {
         configureRobots([
             'crawlers/robots/content_signal_search' => 'yes',
             Mage_Sitemap_Model_Robots::XML_PATH_CUSTOM => "User-agent: Examplebot\nDisallow: /private/",
@@ -363,7 +363,7 @@ describe('content signals', function () {
         expect(rulesForAgent(robotsModel()->generate(), 'Examplebot'))->toContain('Content-Signal: search=yes');
     });
 
-    test('a blocked agent is told nothing beyond the block', function () {
+    test('a blocked agent is told nothing beyond the block', function (): void {
         configureRobots([
             'crawlers/robots/content_signal_search' => 'yes',
             Mage_Sitemap_Model_Robots::XML_PATH_BLOCKED_AGENTS => 'GPTBot',
@@ -373,8 +373,8 @@ describe('content signals', function () {
     });
 });
 
-describe('web server configuration', function () {
-    test('the Apache deny rule leaves the generated files reachable', function () {
+describe('web server configuration', function (): void {
+    test('the Apache deny rule leaves the generated files reachable', function (): void {
         $htaccess = file_get_contents(Mage::getBaseDir('public') . DS . '.htaccess');
         expect($htaccess)->toBeString();
 
@@ -397,7 +397,7 @@ describe('web server configuration', function () {
         expect(preg_match($pattern, 'phpstan.neon'))->toBe(1);
     });
 
-    test('the hidden-file rule leaves /.well-known/ reachable', function () {
+    test('the hidden-file rule leaves /.well-known/ reachable', function (): void {
         $htaccess = (string) file_get_contents(Mage::getBaseDir('public') . DS . '.htaccess');
 
         expect($htaccess)->toContain('RewriteCond %{REQUEST_URI} !/\.well-known/');

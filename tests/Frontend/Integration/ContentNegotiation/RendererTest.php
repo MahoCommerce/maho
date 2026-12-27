@@ -30,26 +30,26 @@ function rdLoadProduct(string $typeId): ?Mage_Catalog_Model_Product
     return Mage::getModel('catalog/product')->setStoreId(Mage::app()->getStore()->getId())->load($productId);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 });
 
-describe('converter', function () {
-    test('decodes text entities but keeps angle brackets escaped', function () {
+describe('converter', function (): void {
+    test('decodes text entities but keeps angle brackets escaped', function (): void {
         $markdown = Mage::getSingleton('contentnegotiation/converter')
             ->toMarkdown('<p><a href="/x">Tops &amp; Blouses</a> &copy; &#8364; &lt;tag&gt;</p>');
 
         expect($markdown)->toBe('[Tops & Blouses](/x) © € &lt;tag&gt;');
     });
 
-    test('converts a table instead of flattening it', function () {
+    test('converts a table instead of flattening it', function (): void {
         $markdown = Mage::getSingleton('contentnegotiation/converter')
             ->toMarkdown('<table><tr><th>Size</th><th>Fit</th></tr><tr><td>M</td><td>Regular</td></tr></table>');
 
         expect($markdown)->toBe("| Size | Fit |\n|---|---|\n| M | Regular |");
     });
 
-    test('drops a layout wrapper but keeps its content', function () {
+    test('drops a layout wrapper but keeps its content', function (): void {
         $markdown = Mage::getSingleton('contentnegotiation/converter')
             ->toMarkdown('<div class="std"><p>Hello <span class="hl">world</span>.</p></div>');
 
@@ -57,8 +57,8 @@ describe('converter', function () {
     });
 });
 
-describe('text', function () {
-    test('keeps angle brackets escaped and a link label safe in a table', function () {
+describe('text', function (): void {
+    test('keeps angle brackets escaped and a link label safe in a table', function (): void {
         $renderer = new class extends Maho_ContentNegotiation_Model_Renderer_AbstractRenderer {
             #[\Override]
             public function render(): ?string
@@ -123,8 +123,8 @@ function rdMarkdownPrice(Mage_Catalog_Model_Product $product, float $price): str
     return str_replace(['<', '>'], ['&lt;', '&gt;'], Mage::helper('core/string')->htmlToText($formatted));
 }
 
-describe('product', function () {
-    test('renders the facts and the description without html', function () {
+describe('product', function (): void {
+    test('renders the facts and the description without html', function (): void {
         $product = loadSimplePricedProduct();
         Mage::register('current_product', $product);
         Mage::register('product', $product);
@@ -139,7 +139,7 @@ describe('product', function () {
             ->not->toContain('<');
     });
 
-    test('lists every enabled child of a configurable product', function () {
+    test('lists every enabled child of a configurable product', function (): void {
         $product = rdLoadProduct(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
         if ($product === null) {
             $this->markTestSkipped('No configurable product in the sample data.');
@@ -165,7 +165,7 @@ describe('product', function () {
         }
     });
 
-    test('shows a message in place of every price that MAP hides', function () {
+    test('shows a message in place of every price that MAP hides', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Catalog_Helper_Data::XML_PATH_MSRP_ENABLED, '1');
         $product = rdRegisterConfigurableProduct();
         $price = rdMarkdownPrice($product, (float) $product->getFinalPrice());
@@ -180,12 +180,12 @@ describe('product', function () {
             ->not->toContain($price);
     });
 
-    test('returns null without a product', function () {
+    test('returns null without a product', function (): void {
         expect(rdRender('contentnegotiation/renderer_product'))->toBeNull();
     });
 
-    describe('product variants event', function () {
-        test('dispatches the default variants with the product and the attributes', function () {
+    describe('product variants event', function (): void {
+        test('dispatches the default variants with the product and the attributes', function (): void {
             $product = rdRegisterConfigurableProduct();
             $observer = new class {
                 /** @var list<array<string, mixed>> */
@@ -228,7 +228,7 @@ describe('product', function () {
             }
         });
 
-        test('renders variants modified, added and removed by the event', function () {
+        test('renders variants modified, added and removed by the event', function (): void {
             $product = rdRegisterConfigurableProduct();
             $observer = new class {
                 /** @var list<string> */
@@ -270,7 +270,7 @@ describe('product', function () {
             }
         });
 
-        test('omits the Options section when the event leaves no variants', function () {
+        test('omits the Options section when the event leaves no variants', function (): void {
             rdRegisterConfigurableProduct();
             $observer = new class {
                 public function handle(Maho\Event\Observer $observer): void
@@ -286,8 +286,8 @@ describe('product', function () {
     });
 });
 
-describe('category', function () {
-    test('renders the name and the subcategories', function () {
+describe('category', function (): void {
+    test('renders the name and the subcategories', function (): void {
         $store = Mage::app()->getStore();
         $category = Mage::getResourceModel('catalog/category_collection')
             ->setStoreId($store->getId())
@@ -316,8 +316,8 @@ describe('category', function () {
     });
 });
 
-describe('cms page', function () {
-    test('converts the page content to markdown', function () {
+describe('cms page', function (): void {
+    test('converts the page content to markdown', function (): void {
         $page = Mage::getModel('cms/page');
         $page->setTitle('Markdown Test Page')
             ->setIdentifier('markdown-test-' . uniqid())
@@ -342,13 +342,13 @@ describe('cms page', function () {
         }
     });
 
-    test('returns null without a page', function () {
+    test('returns null without a page', function (): void {
         expect(rdRender('contentnegotiation/renderer_page'))->toBeNull();
     });
 });
 
-describe('category landing page', function () {
-    test('renders the cms block of a category in static block mode', function () {
+describe('category landing page', function (): void {
+    test('renders the cms block of a category in static block mode', function (): void {
         $store = Mage::app()->getStore();
         $block = Mage::getModel('cms/block')
             ->setTitle('Landing page test')
@@ -376,8 +376,8 @@ describe('category landing page', function () {
     });
 });
 
-describe('blog list', function () {
-    test('renders the posts in one document', function () {
+describe('blog list', function (): void {
+    test('renders the posts in one document', function (): void {
         $markdown = rdRender('contentnegotiation/renderer_blogList');
 
         expect($markdown)->toStartWith("# Blog\n")->not->toContain('<');
@@ -390,7 +390,7 @@ describe('blog list', function () {
         }
     });
 
-    test('renders a category with the posts of the category and its children', function () {
+    test('renders a category with the posts of the category and its children', function (): void {
         $storeId = (int) Mage::app()->getStore()->getId();
         $suffix = uniqid();
         $parent = Mage::getModel('blog/category')
@@ -444,8 +444,8 @@ describe('blog list', function () {
     });
 });
 
-describe('blog excerpt', function () {
-    test('cuts the content on a character, not a byte', function () {
+describe('blog excerpt', function (): void {
+    test('cuts the content on a character, not a byte', function (): void {
         $post = Mage::getModel('blog/post')->setContent('<p>' . str_repeat('a', 199) . 'über alles</p>');
         $excerpt = Mage::helper('blog')->truncateContent($post, 200);
 
@@ -453,15 +453,15 @@ describe('blog excerpt', function () {
         expect(Mage::helper('core/string')->htmlToText($excerpt))->toBe($excerpt);
     });
 
-    test('turns the content into plain text', function () {
+    test('turns the content into plain text', function (): void {
         $post = Mage::getModel('blog/post')->setContent('<p>Tom &amp; Jerry</p><style>p { color: red; }</style><p>Next</p>');
 
         expect(Mage::helper('blog')->truncateContent($post))->toBe('Tom & Jerry Next');
     });
 });
 
-describe('blog post', function () {
-    test('renders the title, the facts and the content', function () {
+describe('blog post', function (): void {
+    test('renders the title, the facts and the content', function (): void {
         if (!Mage::helper('core')->isModuleEnabled('Maho_Blog')) {
             $this->markTestSkipped('The blog module is disabled.');
         }

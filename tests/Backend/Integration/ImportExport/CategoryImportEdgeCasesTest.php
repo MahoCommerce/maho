@@ -11,7 +11,7 @@ use Tests\MahoBackendTestCase;
 
 uses(MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->importModel = Mage::getModel('importexport/import_entity_category');
     // CSV adapter will be created in helper function with proper source file
 
@@ -20,7 +20,7 @@ beforeEach(function () {
     $this->preExistingCategoryIds = array_map('intval', Mage::getModel('catalog/category')->getCollection()->getAllIds());
 });
 
-afterEach(function () {
+afterEach(function (): void {
     // Clean up ONLY the categories this test created. Deleting every category
     // with entity_id > 2 would also remove the sample-data categories and cascade
     // into catalog_category_product, corrupting the shared test database for the
@@ -42,7 +42,7 @@ afterEach(function () {
     }
 });
 
-it('handles duplicate category paths in same import', function () {
+it('handles duplicate category paths in same import', function (): void {
     $csvData = [
         ['category_id', 'parent_id', '_store', 'name', 'url_key', 'is_active'],
         ['', '2', '', 'Test Unique Category', 'test-unique-category', '1'],
@@ -68,7 +68,7 @@ it('handles duplicate category paths in same import', function () {
     expect($count)->toBeGreaterThanOrEqual(1);
 });
 
-it('handles very deep category hierarchies', function () {
+it('handles very deep category hierarchies', function (): void {
     // Create 10-level deep hierarchy - must import level by level to establish parent-child relationships
     $parentId = '2'; // Start with default root category
 
@@ -96,7 +96,7 @@ it('handles very deep category hierarchies', function () {
     expect(count($pathIds))->toBe(12); // 1 (root) + 1 (default) + 10 levels
 });
 
-it('handles unicode characters in category names', function () {
+it('handles unicode characters in category names', function (): void {
     // Use test-scoped url keys so they don't collide with sample-data categories
     // (e.g. the sample "Electronics" category), which findCategoryByUrlKey would
     // otherwise match first.
@@ -122,7 +122,7 @@ it('handles unicode characters in category names', function () {
         ->and($fashion->getDescription())->toBe('时尚类别');
 });
 
-it('validates attribute data types correctly', function () {
+it('validates attribute data types correctly', function (): void {
     $csvData = [
         ['category_id', 'parent_id', '_store', 'name', 'url_key', 'is_active', 'position', 'include_in_menu'],
         ['', '2', '', 'Test Category', 'test-validation', 'invalid_boolean', 'not_a_number', '1'],
@@ -134,7 +134,7 @@ it('validates attribute data types correctly', function () {
     expect($GLOBALS['testImportModelEdge']->getErrorsCount())->toBeGreaterThan(0);
 });
 
-it('handles missing required attributes', function () {
+it('handles missing required attributes', function (): void {
     $csvData = [
         ['category_id', 'parent_id', '_store', 'url_key', 'is_active'], // Missing 'name' which is required
         ['', '2', '', 'test-missing-name', '1'],
@@ -156,7 +156,7 @@ it('handles missing required attributes', function () {
     expect($hasNameError)->toBeTrue();
 });
 
-it('handles invalid store codes gracefully', function () {
+it('handles invalid store codes gracefully', function (): void {
     $csvData = [
         ['category_id', 'parent_id', '_store', 'name', 'url_key'],
         ['', '2', '', 'Test Category', 'test-category'],
@@ -171,7 +171,7 @@ it('handles invalid store codes gracefully', function () {
         ->and($category->getName())->toBe('Test Category');
 });
 
-it('maintains database consistency during import', function () {
+it('maintains database consistency during import', function (): void {
     // Create a large batch to test transaction consistency
     $csvData = [['category_id', 'parent_id', '_store', 'name', 'url_key', 'is_active']];
 
@@ -190,7 +190,7 @@ it('maintains database consistency during import', function () {
     expect($validCategory)->not->toBeNull();
 });
 
-it('handles concurrent modifications gracefully', function () {
+it('handles concurrent modifications gracefully', function (): void {
     // Create category via import
     $csvData = [
         ['category_id', 'parent_id', '_store', 'name', 'url_key', 'is_active'],
@@ -229,7 +229,7 @@ it('handles concurrent modifications gracefully', function () {
         ->and($category->getIsActive())->toBe(0);
 });
 
-it('handles url_key conflicts during import', function () {
+it('handles url_key conflicts during import', function (): void {
     // First create category with a specific, test-scoped url_key (a generic key
     // like "electronics" would collide with the sample-data category of the same
     // key and make the single-match assertions below ambiguous).
@@ -262,7 +262,7 @@ it('handles url_key conflicts during import', function () {
     expect($count)->toBe(1);
 });
 
-it('validates category tree structure integrity after import', function () {
+it('validates category tree structure integrity after import', function (): void {
     // Step 1: Create root category
     $csvData1 = [
         ['category_id', 'parent_id', '_store', 'name', 'url_key', 'is_active'],

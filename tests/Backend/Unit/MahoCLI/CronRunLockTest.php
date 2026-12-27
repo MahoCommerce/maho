@@ -25,7 +25,7 @@ function cronLockContender(string $mode)
     return $handle;
 }
 
-it('rejects a second holder of the cron lock while held', function () {
+it('rejects a second holder of the cron lock while held', function (): void {
     /** @var Mage_Core_Model_Lock $manager */
     $manager = Mage::getModel('core/lock');
     expect($manager->acquire('cron.default'))->toBeTrue();
@@ -39,7 +39,7 @@ it('rejects a second holder of the cron lock while held', function () {
     fclose($contender);
 });
 
-it('keeps the lock held even if the acquiring model instance is destroyed', function () {
+it('keeps the lock held even if the acquiring model instance is destroyed', function (): void {
     $manager = Mage::getModel('core/lock');
     expect($manager->acquire('cron.always'))->toBeTrue();
     unset($manager);
@@ -53,7 +53,7 @@ it('keeps the lock held even if the acquiring model instance is destroyed', func
     fclose($contender);
 });
 
-it('uses independent locks per mode', function () {
+it('uses independent locks per mode', function (): void {
     /** @var Mage_Core_Model_Lock $manager */
     $manager = Mage::getModel('core/lock');
 

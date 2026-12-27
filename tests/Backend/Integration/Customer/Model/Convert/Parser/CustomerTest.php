@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('leaves the reset token and the confirmation key out of the Dataflow customer export', function () {
+it('leaves the reset token and the confirmation key out of the Dataflow customer export', function (): void {
     $customer = Mage::getModel('customer/customer')
         ->setWebsiteId(1)
         ->setStoreId(1)

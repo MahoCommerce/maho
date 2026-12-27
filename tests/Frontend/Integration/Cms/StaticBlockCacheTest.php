@@ -33,7 +33,7 @@ function cacheRecorderBlock(?Mage_Core_Block_Abstract $content = null): Mage_Cor
     };
 }
 
-it('never caches a block around products that depend on the visitor, and still caches the next block', function (string $type) {
+it('never caches a block around products that depend on the visitor, and still caches the next block', function (string $type): void {
     $inner = cacheRecorderBlock(Mage::app()->getLayout()->createBlock($type));
     $outer = cacheRecorderBlock($inner);
     $next = cacheRecorderBlock();
@@ -48,7 +48,7 @@ it('never caches a block around products that depend on the visitor, and still c
     'reports/product_widget_viewed',
 ]);
 
-it('never caches a block around a product widget that comes from its own cache entry', function () {
+it('never caches a block around a product widget that comes from its own cache entry', function (): void {
     $widget = new class extends Mage_Catalog_Block_Product_Widget_List {
         #[\Override]
         protected function _loadCache(): string

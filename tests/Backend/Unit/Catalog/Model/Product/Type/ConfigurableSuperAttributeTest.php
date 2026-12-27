@@ -61,7 +61,7 @@ beforeEach(function (): void {
     };
 });
 
-describe('Mage_Catalog_Model_Product_Type_Configurable::prepareForCartAdvanced()', function () {
+describe('Mage_Catalog_Model_Product_Type_Configurable::prepareForCartAdvanced()', function (): void {
     it('stores the ID that selected the child, so the surcharge applies', function (mixed $value): void {
         [$subject, $product, $child] = ($this->configurable)();
         $result = $subject->prepareForCartAdvanced(

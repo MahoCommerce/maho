@@ -41,8 +41,8 @@ function homePageRedirectCreatePage(string $identifier): Mage_Cms_Model_Page
     return $page;
 }
 
-describe('CMS Home Page URL', function () {
-    beforeEach(function () {
+describe('CMS Home Page URL', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
         $this->store = Mage::app()->getStore();
         $this->savedConfig = [
@@ -54,7 +54,7 @@ describe('CMS Home Page URL', function () {
         $this->other = homePageRedirectCreatePage('test-other-' . uniqid());
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         foreach ($this->savedConfig as $path => $value) {
             $this->store->setConfig($path, $value);
         }
@@ -64,7 +64,7 @@ describe('CMS Home Page URL', function () {
         $_GET = [];
     });
 
-    it('redirects the identifier of the home page to the base URL with a 301', function (bool $withPageId, string $query) {
+    it('redirects the identifier of the home page to the base URL with a 301', function (bool $withPageId, string $query): void {
         $value = $this->home->getIdentifier() . ($withPageId ? '|' . $this->home->getId() : '');
         $this->store->setConfig(Mage_Cms_Helper_Page::XML_PATH_HOME_PAGE, $value);
 
@@ -81,7 +81,7 @@ describe('CMS Home Page URL', function () {
         'request has a query string' => [false, '?utm_source=news'],
     ]);
 
-    it('renders a page that is not the home page', function () {
+    it('renders a page that is not the home page', function (): void {
         $this->store->setConfig(Mage_Cms_Helper_Page::XML_PATH_HOME_PAGE, $this->home->getIdentifier());
 
         $response = homePageRedirectDispatch(
@@ -93,7 +93,7 @@ describe('CMS Home Page URL', function () {
             ->and($response->getBody())->toContain('<p>' . $this->other->getIdentifier() . '</p>');
     });
 
-    it('shows no breadcrumbs on the home page when the setting holds the page id', function () {
+    it('shows no breadcrumbs on the home page when the setting holds the page id', function (): void {
         $this->store->setConfig('web/default/show_cms_breadcrumbs', '1');
         $this->store->setConfig(
             Mage_Cms_Helper_Page::XML_PATH_HOME_PAGE,
@@ -108,7 +108,7 @@ describe('CMS Home Page URL', function () {
         expect($breadcrumbs->getCrumbs())->toBe([]);
     });
 
-    it('shows no breadcrumbs on the no-route page when the setting holds the page id', function () {
+    it('shows no breadcrumbs on the no-route page when the setting holds the page id', function (): void {
         $this->store->setConfig('web/default/show_cms_breadcrumbs', '1');
         $this->store->setConfig(
             Mage_Cms_Helper_Page::XML_PATH_NO_ROUTE_PAGE,

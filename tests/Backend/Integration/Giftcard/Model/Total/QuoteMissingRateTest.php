@@ -30,7 +30,7 @@ function giftcardForQuoteTotal(float $balance): Maho_Giftcard_Model_Giftcard
     return $giftcard;
 }
 
-it('leaves a card it cannot value applied, and collects the rest of the quote', function () {
+it('leaves a card it cannot value applied, and collects the rest of the quote', function (): void {
     $giftcard = giftcardForQuoteTotal(100.0);
 
     try {

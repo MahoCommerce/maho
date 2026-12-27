@@ -37,7 +37,7 @@ function productOptionApiToObjects(mixed $value): mixed
     return array_is_list($value) ? $value : (object) $value;
 }
 
-describe('Mage_Catalog_Model_Product_Option_Api::add()', function () {
+describe('Mage_Catalog_Model_Product_Option_Api::add()', function (): void {
     beforeEach(function (): void {
         $this->saved = null;
         $this->subject = function (string $class) {
@@ -99,7 +99,7 @@ describe('Mage_Catalog_Model_Product_Option_Api::add()', function () {
     })->with($options);
 });
 
-describe('Mage_Catalog_Model_Product_Option_Value_Api::add()', function () {
+describe('Mage_Catalog_Model_Product_Option_Value_Api::add()', function (): void {
     it('saves the rows without the IDs of existing values', function (): void {
         $rows = [['option_type_id' => 12, 'title' => 'M', 'is_delete' => '1']];
 

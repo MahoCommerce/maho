@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_ImportExport_Model_Import_Entity_Product getAffectedEntityIds()', function () {
+describe('Mage_ImportExport_Model_Import_Entity_Product getAffectedEntityIds()', function (): void {
     beforeEach(function (): void {
         $this->entity = function (): Mage_ImportExport_Model_Import_Entity_Product {
             $entity = new class extends Mage_ImportExport_Model_Import_Entity_Product {

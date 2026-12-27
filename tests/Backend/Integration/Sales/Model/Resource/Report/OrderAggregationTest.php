@@ -18,8 +18,8 @@ uses(Tests\MahoBackendTestCase::class);
  *
  * @see https://github.com/MahoCommerce/maho/issues/532
  */
-describe('Order Report Aggregation Integration', function () {
-    beforeEach(function () {
+describe('Order Report Aggregation Integration', function (): void {
+    beforeEach(function (): void {
         $this->resource = Mage::getSingleton('core/resource');
         $this->adapter = $this->resource->getConnection('core_write');
         $this->testOrderIds = [];
@@ -74,7 +74,7 @@ describe('Order Report Aggregation Integration', function () {
         $this->adapter->insert($orderItemTable, $orderItemData);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         // Clean up test orders
         foreach ($this->testOrderIds as $orderId) {
             $this->adapter->delete(
@@ -88,7 +88,7 @@ describe('Order Report Aggregation Integration', function () {
         }
     });
 
-    it('aggregates orders with correct data', function () {
+    it('aggregates orders with correct data', function (): void {
         $reportResource = Mage::getResourceModel('sales/report_order_createdat');
 
         $from = date('Y-m-d', strtotime('-1 day'));
@@ -107,8 +107,8 @@ describe('Order Report Aggregation Integration', function () {
     });
 });
 
-describe('Invoiced Report Aggregation Integration', function () {
-    it('aggregates invoice data without SQL errors', function () {
+describe('Invoiced Report Aggregation Integration', function (): void {
+    it('aggregates invoice data without SQL errors', function (): void {
         $reportResource = Mage::getResourceModel('sales/report_invoiced');
 
         $from = date('Y-m-d', strtotime('-30 days'));
@@ -120,8 +120,8 @@ describe('Invoiced Report Aggregation Integration', function () {
     });
 });
 
-describe('Refunded Report Aggregation Integration', function () {
-    it('aggregates refund data without SQL errors', function () {
+describe('Refunded Report Aggregation Integration', function (): void {
+    it('aggregates refund data without SQL errors', function (): void {
         $reportResource = Mage::getResourceModel('sales/report_refunded');
 
         $from = date('Y-m-d', strtotime('-30 days'));
@@ -133,8 +133,8 @@ describe('Refunded Report Aggregation Integration', function () {
     });
 });
 
-describe('Shipping Report Aggregation Integration', function () {
-    it('aggregates shipping data without SQL errors', function () {
+describe('Shipping Report Aggregation Integration', function (): void {
+    it('aggregates shipping data without SQL errors', function (): void {
         $reportResource = Mage::getResourceModel('sales/report_shipping');
 
         $from = date('Y-m-d', strtotime('-30 days'));
@@ -146,8 +146,8 @@ describe('Shipping Report Aggregation Integration', function () {
     });
 });
 
-describe('Tax Report Aggregation Integration', function () {
-    it('aggregates tax data without SQL errors', function () {
+describe('Tax Report Aggregation Integration', function (): void {
+    it('aggregates tax data without SQL errors', function (): void {
         $reportResource = Mage::getResourceModel('tax/report_tax_createdat');
 
         $from = date('Y-m-d', strtotime('-30 days'));
@@ -159,8 +159,8 @@ describe('Tax Report Aggregation Integration', function () {
     });
 });
 
-describe('SalesRule Report Aggregation Integration', function () {
-    it('aggregates coupon usage data without SQL errors', function () {
+describe('SalesRule Report Aggregation Integration', function (): void {
+    it('aggregates coupon usage data without SQL errors', function (): void {
         $reportResource = Mage::getResourceModel('salesrule/report_rule_createdat');
 
         $from = date('Y-m-d', strtotime('-30 days'));

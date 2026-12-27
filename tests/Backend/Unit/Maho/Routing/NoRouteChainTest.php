@@ -25,12 +25,12 @@ function frontendRequest(string $pathInfo): Mage_Core_Controller_Request_Http
     return $request;
 }
 
-describe('Default router no-route fallback', function () {
-    beforeEach(function () {
+describe('Default router no-route fallback', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     });
 
-    it('sets cms/index/noRoute on the request when no route matches', function () {
+    it('sets cms/index/noRoute on the request when no route matches', function (): void {
         $router = new Mage_Core_Controller_Varien_Router_Default();
         $request = frontendRequest('/totally-unknown-path');
 

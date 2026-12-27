@@ -20,8 +20,8 @@ uses(Tests\MahoBackendTestCase::class);
  *
  * @see https://github.com/MahoCommerce/maho/issues/1100
  */
-describe('Invoiced Report Grid Collection', function () {
-    beforeEach(function () {
+describe('Invoiced Report Grid Collection', function (): void {
+    beforeEach(function (): void {
         $this->resource = Mage::getSingleton('core/resource');
         $this->adapter = $this->resource->getConnection('core_write');
         $this->today = date('Y-m-d');
@@ -54,13 +54,13 @@ describe('Invoiced Report Grid Collection', function () {
         }
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         foreach ($this->tables as $table) {
             $this->adapter->delete($table, ['period IN(?)' => [$this->today, $this->yesterday]]);
         }
     });
 
-    it('loads the daily grid collection without SQL errors', function (string $collectionAlias) {
+    it('loads the daily grid collection without SQL errors', function (string $collectionAlias): void {
         $collection = Mage::getResourceModel($collectionAlias)
             ->setPeriod('day')
             ->setDateRange($this->yesterday, $this->today)
@@ -82,7 +82,7 @@ describe('Invoiced Report Grid Collection', function () {
         'invoiced variant' => 'sales/report_invoiced_collection_invoiced',
     ]);
 
-    it('assembles the HAVING clause without nested aggregates', function () {
+    it('assembles the HAVING clause without nested aggregates', function (): void {
         $collection = Mage::getResourceModel('sales/report_invoiced_collection_order')
             ->setPeriod('day')
             ->setDateRange($this->yesterday, $this->today)
@@ -95,7 +95,7 @@ describe('Invoiced Report Grid Collection', function () {
             ->and($sql)->not->toContain('SUM(SUM(');
     });
 
-    it('loads the totals collection without SQL errors', function () {
+    it('loads the totals collection without SQL errors', function (): void {
         $collection = Mage::getResourceModel('sales/report_invoiced_collection_order')
             ->setDateRange($this->yesterday, $this->today)
             ->addStoreFilter([1])

@@ -14,7 +14,7 @@ uses(MahoBrowserTestCase::class)->group('browser');
 
 const GALLERY_IMAGE_COUNT = 4;
 
-afterEach(function () {
+afterEach(function (): void {
     $config = Mage::getModel('core/config');
     $config->deleteConfig(Mage_Catalog_Block_Product_View_Media::XML_PATH_GALLERY_LAYOUT);
     $config->deleteConfig(Mage_Catalog_Block_Product_View_Media::XML_PATH_GALLERY_GRID_COLUMNS);
@@ -68,7 +68,7 @@ function galleryProductUrl(): string
 
 const VISIBLE_GALLERY_IMAGES = "[...document.querySelectorAll('.product-image-gallery img')].filter(i => i.checkVisibility()).length";
 
-it('shows every gallery image in the grid layout', function () {
+it('shows every gallery image in the grid layout', function (): void {
     setGalleryLayout('grid', 2);
 
     $page = visit(MahoServer::baseUrl() . galleryProductUrl());
@@ -83,7 +83,7 @@ it('shows every gallery image in the grid layout', function () {
     waitForScript($page, "document.querySelector('.fg-scroll').scrollLeft > 0");
 });
 
-it('shows one image and the thumbnails at its left in the left layout', function () {
+it('shows one image and the thumbnails at its left in the left layout', function (): void {
     setGalleryLayout('left');
 
     $page = visit(MahoServer::baseUrl() . galleryProductUrl());
@@ -96,7 +96,7 @@ it('shows one image and the thumbnails at its left in the left layout', function
         ))->toBeTrue();
 });
 
-it('marks the thumbnail of the visible image as the current one', function () {
+it('marks the thumbnail of the visible image as the current one', function (): void {
     setGalleryLayout('left');
 
     $page = visit(MahoServer::baseUrl() . galleryProductUrl());
@@ -109,7 +109,7 @@ it('marks the thumbnail of the visible image as the current one', function () {
     waitForScript($page, "{$current} === '-,-,true,-'");
 });
 
-it('shows the thumbnails at the right of the image in the right layout', function () {
+it('shows the thumbnails at the right of the image in the right layout', function (): void {
     setGalleryLayout('right');
 
     $page = visit(MahoServer::baseUrl() . galleryProductUrl());
@@ -121,7 +121,7 @@ it('shows the thumbnails at the right of the image in the right layout', functio
     ))->toBeTrue();
 });
 
-it('shows one image and the thumbnails below it on a phone in the below phone layout', function (string $layout) {
+it('shows one image and the thumbnails below it on a phone in the below phone layout', function (string $layout): void {
     setGalleryLayout($layout, phoneLayout: 'below');
 
     $page = visit(MahoServer::baseUrl() . galleryProductUrl())->on()->mobile()->assertPresent('.product-image-gallery');
@@ -132,7 +132,7 @@ it('shows one image and the thumbnails below it on a phone in the below phone la
         ->and($page->script("document.querySelector('.gallery-counter')"))->toBeNull();
 })->with(['below', 'grid']);
 
-it('shows a swipe carousel with a counter on a phone', function (string $layout) {
+it('shows a swipe carousel with a counter on a phone', function (string $layout): void {
     setGalleryLayout($layout);
 
     $page = visit(MahoServer::baseUrl() . galleryProductUrl())->on()->mobile()->assertPresent('.product-image-gallery');
@@ -163,7 +163,7 @@ function swatchScriptPage(): mixed
     return $page;
 }
 
-it('keeps the image of the last swatch call when an earlier image loads late', function () {
+it('keeps the image of the last swatch call when an earlier image loads late', function (): void {
     $page = swatchScriptPage();
 
     $result = $page->script("(() => {
@@ -179,7 +179,7 @@ it('keeps the image of the last swatch call when an earlier image loads late', f
     expect($result)->toBe('true,false');
 });
 
-it('keeps the clicked thumbnail when a swatch image loads late', function () {
+it('keeps the clicked thumbnail when a swatch image loads late', function (): void {
     $page = swatchScriptPage();
 
     $result = $page->script("(() => {
@@ -194,7 +194,7 @@ it('keeps the clicked thumbnail when a swatch image loads late', function () {
     expect($result)->toBeFalse();
 });
 
-it('removes the gallery spinner when a swatch image fails to load', function () {
+it('removes the gallery spinner when a swatch image fails to load', function (): void {
     $page = swatchScriptPage();
 
     $result = $page->script("(() => {
@@ -212,7 +212,7 @@ it('removes the gallery spinner when a swatch image fails to load', function () 
     expect($result)->toBe('false,false,1');
 });
 
-it('keeps the image of the last swatch call in a product list', function () {
+it('keeps the image of the last swatch call in a product list', function (): void {
     $page = swatchScriptPage();
 
     $result = $page->script("(() => {
@@ -236,7 +236,7 @@ it('keeps the image of the last swatch call in a product list', function () {
     expect($result)->toBe('false,true,false');
 });
 
-it('keeps the swatch image when a thumbnail loads late', function () {
+it('keeps the swatch image when a thumbnail loads late', function (): void {
     $page = swatchScriptPage();
 
     $result = $page->script("(() => {
@@ -257,7 +257,7 @@ it('keeps the swatch image when a thumbnail loads late', function () {
 
 // The top color and the frame color both have the option "Antracite". The size is not a swatch, so the option map
 // has no entry for it. Only child 12 matches the three selected options.
-it('shows the image of the child that matches every selected option when two attributes share a label', function () {
+it('shows the image of the child that matches every selected option when two attributes share a label', function (): void {
     $page = swatchScriptPage();
 
     $result = $page->script("(() => {
@@ -299,7 +299,7 @@ it('shows the image of the child that matches every selected option when two att
 });
 
 // The product lists of the options hold only the children in stock, so an out-of-stock selection gives an empty list.
-it('shows the image of an out-of-stock child that matches the selected labels', function () {
+it('shows the image of an out-of-stock child that matches the selected labels', function (): void {
     $page = swatchScriptPage();
 
     $result = $page->script("(() => {
@@ -318,7 +318,7 @@ it('shows the image of an out-of-stock child that matches the selected labels', 
 });
 
 // Child 33 is out of stock, so the product lists of option.config leave it out. The option map of the swatches keeps it.
-it('shows the image of an out-of-stock child when two swatch attributes share a label', function () {
+it('shows the image of an out-of-stock child when two swatch attributes share a label', function (): void {
     $page = swatchScriptPage();
 
     $result = $page->script("(() => {

@@ -39,8 +39,8 @@ function noRouteFront(): array
  * A forwarded request keeps its path. A router that matches the path, such as the CMS router
  * at the URL of the No Route Page, must not get the request again, or the forward loops.
  */
-describe('Front controller dispatch loop', function () {
-    it('gives a forwarded request to the default router only', function () {
+describe('Front controller dispatch loop', function (): void {
+    it('gives a forwarded request to the default router only', function (): void {
         [$front, $request] = noRouteFront();
         $request->setModuleName('cms')->setControllerName('page')->setActionName('view')->initForward();
         $request->setActionName('noRoute')->setDispatched(false);
@@ -51,7 +51,7 @@ describe('Front controller dispatch loop', function () {
             ->and($request->isDispatched())->toBeTrue();
     });
 
-    it('gives a request that is not forwarded to the other routers first', function () {
+    it('gives a request that is not forwarded to the other routers first', function (): void {
         [$front, $request] = noRouteFront();
 
         (fn() => $this->_runDispatchLoop($request))->call($front);

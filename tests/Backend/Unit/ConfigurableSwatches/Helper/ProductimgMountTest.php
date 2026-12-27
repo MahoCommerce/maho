@@ -16,7 +16,7 @@ use Tests\Helpers\RemoteFilesystemAdapter;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_ConfigurableSwatches_Helper_Productimg on the media mount', function () {
+describe('Mage_ConfigurableSwatches_Helper_Productimg on the media mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_swatches_' . uniqid();
         mkdir($this->root, 0777, true);

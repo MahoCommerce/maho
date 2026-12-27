@@ -86,7 +86,7 @@ function catalogRuleSeedTemporaryTable(string $tmpTable, int $productId): void
     ]);
 }
 
-it('collapses the rule rows of one group into one index row per rule date', function () {
+it('collapses the rule rows of one group into one index row per rule date', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
 

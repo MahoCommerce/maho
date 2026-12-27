@@ -67,7 +67,7 @@ function api2ActiveRoleError(Mage_Api2_Model_Auth_User_Abstract $apiUser): ?int
     return null;
 }
 
-it('gives the role of an active admin user', function () {
+it('gives the role of an active admin user', function (): void {
     $user = api2ActiveCreateAdmin();
     /** @var Mage_Api2_Model_Acl_Global_Role $role */
     $role = Mage::getModel('api2/acl_global_role');
@@ -85,7 +85,7 @@ it('gives the role of an active admin user', function () {
     }
 });
 
-it('refuses an admin user that is deactivated', function () {
+it('refuses an admin user that is deactivated', function (): void {
     $user = api2ActiveCreateAdmin();
     /** @var Mage_Api2_Model_Acl_Global_Role $role */
     $role = Mage::getModel('api2/acl_global_role');
@@ -104,7 +104,7 @@ it('refuses an admin user that is deactivated', function () {
     }
 });
 
-it('refuses an admin user that no longer exists', function () {
+it('refuses an admin user that no longer exists', function (): void {
     $user = api2ActiveCreateAdmin();
     $userId = (int) $user->getId();
     $user->delete();
@@ -114,7 +114,7 @@ it('refuses an admin user that no longer exists', function () {
     expect(api2ActiveRoleError($apiUser))->toBe(Mage_Api2_Model_Server::HTTP_UNAUTHORIZED);
 });
 
-it('gives the customer role to an active customer', function () {
+it('gives the customer role to an active customer', function (): void {
     $customer = api2ActiveCreateCustomer();
 
     try {
@@ -126,7 +126,7 @@ it('gives the customer role to an active customer', function () {
     }
 });
 
-it('refuses a customer that is deactivated', function () {
+it('refuses a customer that is deactivated', function (): void {
     $customer = api2ActiveCreateCustomer();
 
     try {
@@ -140,7 +140,7 @@ it('refuses a customer that is deactivated', function () {
     }
 });
 
-it('refuses a customer that no longer exists', function () {
+it('refuses a customer that no longer exists', function (): void {
     $customer = api2ActiveCreateCustomer();
     $customerId = (int) $customer->getId();
     $customer->delete();

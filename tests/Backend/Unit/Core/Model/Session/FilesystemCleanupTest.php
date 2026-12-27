@@ -31,7 +31,7 @@ function runSessionCleanup(): void
         ->invoke(Mage::getSingleton('core/session'));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     // Never point this at the real var/session: the method unlinks every sess_* file it finds
     @mkdir(cleanupSavePath(), 0777, true);
 
@@ -45,7 +45,7 @@ beforeEach(function () {
     $store->setConfig('web/cookie/remember_cookie_lifetime', '2592000');
 });
 
-afterEach(function () {
+afterEach(function (): void {
     // Not glob(): it skips the dotfile one of the cases seeds, leaving the directory undeletable
     $iterator = new RecursiveIteratorIterator(
         new RecursiveDirectoryIterator(cleanupSavePath(), FilesystemIterator::SKIP_DOTS),
@@ -57,7 +57,7 @@ afterEach(function () {
     @rmdir(cleanupSavePath());
 });
 
-it('keeps a session file that was touched recently', function () {
+it('keeps a session file that was touched recently', function (): void {
     $path = seedSessionFile('sess_recent', 60);
 
     runSessionCleanup();
@@ -65,7 +65,7 @@ it('keeps a session file that was touched recently', function () {
     expect(file_exists($path))->toBeTrue();
 });
 
-it('deletes a session file older than every configured lifetime', function () {
+it('deletes a session file older than every configured lifetime', function (): void {
     $path = seedSessionFile('sess_ancient', 2592000 + 86400);
 
     runSessionCleanup();
@@ -73,7 +73,7 @@ it('deletes a session file older than every configured lifetime', function () {
     expect(file_exists($path))->toBeFalse();
 });
 
-it('keeps a Remember Me session past the plain cookie lifetime', function () {
+it('keeps a Remember Me session past the plain cookie lifetime', function (): void {
     // Regression: the threshold omitted remember_cookie_lifetime, so the file went at day 7
     $path = seedSessionFile('sess_remembered', 14 * 86400);
 
@@ -82,7 +82,7 @@ it('keeps a Remember Me session past the plain cookie lifetime', function () {
     expect(file_exists($path))->toBeTrue();
 });
 
-it('does not retain for Remember Me when the feature is disabled', function () {
+it('does not retain for Remember Me when the feature is disabled', function (): void {
     Mage::app()->getStore()->setConfig('web/cookie/remember_enabled', '0');
     foreach (Mage::app()->getStores() as $store) {
         $store->setConfig('web/cookie/remember_enabled', '0');
@@ -95,7 +95,7 @@ it('does not retain for Remember Me when the feature is disabled', function () {
     expect(file_exists($path))->toBeFalse();
 });
 
-it('keeps a session for the default cookie lifetime when the cookie lifetime is empty', function () {
+it('keeps a session for the default cookie lifetime when the cookie lifetime is empty', function (): void {
     foreach ([Mage::app()->getStore(), ...Mage::app()->getStores()] as $store) {
         $store->setConfig('web/cookie/cookie_lifetime', '');
         $store->setConfig('web/cookie/remember_enabled', '0');
@@ -108,7 +108,7 @@ it('keeps a session for the default cookie lifetime when the cookie lifetime is 
     expect(file_exists($path))->toBeTrue();
 });
 
-it('respects a store view that configures a longer lifetime than the current scope', function () {
+it('respects a store view that configures a longer lifetime than the current scope', function (): void {
     // The reaper runs in one scope, but the lifetimes are per store view. getStores() hands back
     // the very object getStore() returns, so the current store has to be skipped or the short
     // value below is overwritten and the case proves nothing.
@@ -136,7 +136,7 @@ it('respects a store view that configures a longer lifetime than the current sco
     expect(file_exists($path))->toBeTrue();
 });
 
-it('leaves files that are not sessions alone', function () {
+it('leaves files that are not sessions alone', function (): void {
     $path = seedSessionFile('.gitignore', 2592000 + 86400);
 
     runSessionCleanup();
@@ -144,7 +144,7 @@ it('leaves files that are not sessions alone', function () {
     expect(file_exists($path))->toBeTrue();
 });
 
-it('reaps a session name that keeps its records in a subdirectory', function () {
+it('reaps a session name that keeps its records in a subdirectory', function (): void {
     $path = seedSessionFile('sess_admin', 2592000 + 86400, Mage_Adminhtml_Controller_Action::SESSION_NAMESPACE);
 
     runSessionCleanup();
@@ -152,7 +152,7 @@ it('reaps a session name that keeps its records in a subdirectory', function () 
     expect(file_exists($path))->toBeFalse();
 });
 
-it('keeps a recent session inside a subdirectory', function () {
+it('keeps a recent session inside a subdirectory', function (): void {
     $path = seedSessionFile('sess_admin_recent', 60, Mage_Adminhtml_Controller_Action::SESSION_NAMESPACE);
 
     runSessionCleanup();

@@ -15,8 +15,8 @@ function pestSegmentService(): Maho_CustomerSegmentation_Service_Segment
     return Mage::getService('customersegmentation/segment');
 }
 
-describe('Customer segment service', function () {
-    it('reports every problem of a segment with its field and saves nothing', function () {
+describe('Customer segment service', function (): void {
+    it('reports every problem of a segment with its field and saves nothing', function (): void {
         $segment = Mage::getModel('customersegmentation/segment')
             ->setName('')
             ->setWebsiteIds([1, 999])
@@ -36,7 +36,7 @@ describe('Customer segment service', function () {
         expect($segment->getId())->toBeNull();
     });
 
-    it('saves a segment and keeps the fields that a later change does not touch', function () {
+    it('saves a segment and keeps the fields that a later change does not touch', function (): void {
         $segment = pestSegmentService()->save(
             Mage::getModel('customersegmentation/segment')
                 ->setName('Pest service ' . uniqid())
@@ -65,7 +65,7 @@ describe('Customer segment service', function () {
             ->toThrow(Mage_Core_Exception_NoSuchEntity::class);
     });
 
-    it('keeps a stored customer group that was deleted later, and still refuses a new unknown one', function () {
+    it('keeps a stored customer group that was deleted later, and still refuses a new unknown one', function (): void {
         $group = Mage::getModel('customer/group')->setCode('pest_cseg_' . uniqid())->setTaxClassId(3)->save();
         $groupId = (int) $group->getId();
         $segment = pestSegmentService()->save(
@@ -85,7 +85,7 @@ describe('Customer segment service', function () {
         }
     });
 
-    it('treats a segment outside the given websites as missing', function () {
+    it('treats a segment outside the given websites as missing', function (): void {
         $segment = pestSegmentService()->save(
             pestSegmentService()->newSegment()->setName('Pest scope ' . uniqid())->setWebsiteIds([1]),
         );
@@ -101,7 +101,7 @@ describe('Customer segment service', function () {
         }
     });
 
-    it('refuses the email automation of a segment without an email sequence', function () {
+    it('refuses the email automation of a segment without an email sequence', function (): void {
         $segment = pestSegmentService()->save(
             pestSegmentService()->newSegment()->setName('Pest automation ' . uniqid())->setWebsiteIds([1]),
         );
@@ -117,7 +117,7 @@ describe('Customer segment service', function () {
         }
     });
 
-    it('checks the name, the websites, the refresh mode and the priority on a direct model save', function () {
+    it('checks the name, the websites, the refresh mode and the priority on a direct model save', function (): void {
         $segment = Mage::getModel('customersegmentation/segment')
             ->setName(str_repeat('n', 256))
             ->setWebsiteIds([])
@@ -142,7 +142,7 @@ describe('Customer segment service', function () {
         }
     });
 
-    it('lets a client of some websites change only a segment whose websites are all among them', function () {
+    it('lets a client of some websites change only a segment whose websites are all among them', function (): void {
         $segment = pestSegmentService()->save(
             pestSegmentService()->newSegment()->setName('Pest forbidden ' . uniqid())->setWebsiteIds([1]),
         );

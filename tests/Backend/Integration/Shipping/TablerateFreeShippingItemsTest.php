@@ -82,8 +82,8 @@ function tablerateFreeItemsPrice(Mage_Shipping_Model_Rate_Result $result): ?floa
     return null;
 }
 
-describe('table rates by order subtotal with free shipping items', function () {
-    beforeEach(function () {
+describe('table rates by order subtotal with free shipping items', function (): void {
+    beforeEach(function (): void {
         $store = Mage::app()->getStore(1);
         $this->tablerateConfig = [];
         foreach (['active' => '1', 'condition_name' => 'package_value', 'handling_fee' => ''] as $field => $value) {
@@ -109,7 +109,7 @@ describe('table rates by order subtotal with free shipping items', function () {
         }
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $adapter->delete(Mage::getSingleton('core/resource')->getTableName('shipping/tablerate'), [
             'dest_country_id = ?' => TABLERATE_FREE_ITEMS_COUNTRY,
@@ -122,7 +122,7 @@ describe('table rates by order subtotal with free shipping items', function () {
         }
     });
 
-    test('charges the rate of the subtotal without free shipping items', function () {
+    test('charges the rate of the subtotal without free shipping items', function (): void {
         // 80 ships free, so the 150 of the other item picks the 100 and above rate
         $result = tablerateFreeItemsCollect([
             tablerateFreeItemsQuoteItem(80.0, true),
@@ -132,7 +132,7 @@ describe('table rates by order subtotal with free shipping items', function () {
         expect(tablerateFreeItemsPrice($result))->toBe(5.0);
     });
 
-    test('offers the rate when the free shipping items cost more than the other items', function () {
+    test('offers the rate when the free shipping items cost more than the other items', function (): void {
         // 150 ships free, so the 60 of the other item picks the 0 and above rate
         $result = tablerateFreeItemsCollect([
             tablerateFreeItemsQuoteItem(150.0, true),
@@ -142,7 +142,7 @@ describe('table rates by order subtotal with free shipping items', function () {
         expect(tablerateFreeItemsPrice($result))->toBe(10.0);
     });
 
-    test('charges the rate of the whole subtotal when no item ships free', function () {
+    test('charges the rate of the whole subtotal when no item ships free', function (): void {
         // 80 + 60 picks the 100 and above rate
         $result = tablerateFreeItemsCollect([
             tablerateFreeItemsQuoteItem(80.0, false),
@@ -152,7 +152,7 @@ describe('table rates by order subtotal with free shipping items', function () {
         expect(tablerateFreeItemsPrice($result))->toBe(5.0);
     });
 
-    test('ships for free when every item ships free', function () {
+    test('ships for free when every item ships free', function (): void {
         $result = tablerateFreeItemsCollect([
             tablerateFreeItemsQuoteItem(80.0, true),
             tablerateFreeItemsQuoteItem(150.0, true),
@@ -161,7 +161,7 @@ describe('table rates by order subtotal with free shipping items', function () {
         expect(tablerateFreeItemsPrice($result))->toBe(0.0);
     });
 
-    test('ships for free when every item ships free and no rate starts at 0', function () {
+    test('ships for free when every item ships free and no rate starts at 0', function (): void {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $adapter->delete(Mage::getSingleton('core/resource')->getTableName('shipping/tablerate'), [
             'dest_zip = ?' => TABLERATE_FREE_ITEMS_ZIP,
@@ -176,7 +176,7 @@ describe('table rates by order subtotal with free shipping items', function () {
         expect(tablerateFreeItemsPrice($result))->toBe(0.0);
     });
 
-    test('leaves the package value of the request as it was', function () {
+    test('leaves the package value of the request as it was', function (): void {
         tablerateFreeItemsCollect([
             tablerateFreeItemsQuoteItem(80.0, true),
             tablerateFreeItemsQuoteItem(150.0, false),
@@ -185,7 +185,7 @@ describe('table rates by order subtotal with free shipping items', function () {
         expect($packageValueAfter)->toBe(230.0);
     });
 
-    test('leaves the package quantity of the request as it was when the cart ships free and no rate fits the subtotal', function () {
+    test('leaves the package quantity of the request as it was when the cart ships free and no rate fits the subtotal', function (): void {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $adapter->delete(Mage::getSingleton('core/resource')->getTableName('shipping/tablerate'), [
             'dest_zip = ?' => TABLERATE_FREE_ITEMS_ZIP,

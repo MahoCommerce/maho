@@ -63,7 +63,7 @@ function docblockDeprecationLines(string $file): array
     return $lines;
 }
 
-it('deprecates functions, methods and class constants with the attribute', function () {
+it('deprecates functions, methods and class constants with the attribute', function (): void {
     $base = Mage::getBaseDir();
     $offenders = [];
 
@@ -82,7 +82,7 @@ it('deprecates functions, methods and class constants with the attribute', funct
     expect($offenders)->toBe([], "Replace the @deprecated tag with #[\\Deprecated(message: '...', since: '...')] at:\n" . implode("\n", $offenders));
 });
 
-it('finds a tag on a method, a constant and an enum case, and not on a class or a property', function () {
+it('finds a tag on a method, a constant and an enum case, and not on a class or a property', function (): void {
     $file = (string) tempnam(sys_get_temp_dir(), 'deprecated');
     file_put_contents($file, <<<'PHP'
         <?php

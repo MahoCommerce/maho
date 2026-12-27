@@ -31,8 +31,8 @@ function a11yHintedHtml(): string
         . '</body></html>';
 }
 
-describe('AccessibilityScan template mapper', function () {
-    it('maps a snippet to the innermost enclosing template', function () {
+describe('AccessibilityScan template mapper', function (): void {
+    it('maps a snippet to the innermost enclosing template', function (): void {
         $mapper = new Maho_AccessibilityScan_Model_TemplateMapper(a11yHintedHtml());
 
         [$template, $line] = $mapper->mapSnippet('<a class="broken-link" href="#"></a>');
@@ -41,14 +41,14 @@ describe('AccessibilityScan template mapper', function () {
         expect($line)->toBeNull();
     });
 
-    it('maps a snippet in the outer template to the outer template', function () {
+    it('maps a snippet in the outer template to the outer template', function (): void {
         $mapper = new Maho_AccessibilityScan_Model_TemplateMapper(a11yHintedHtml());
 
         [$template] = $mapper->mapSnippet('<p class="intro">Hello</p>');
         expect($template)->toBe('app/design/frontend/base/default/template/page/outer.phtml');
     });
 
-    it('falls back to the opening tag when the full snippet is not found verbatim', function () {
+    it('falls back to the opening tag when the full snippet is not found verbatim', function (): void {
         // axe reports the element with its children, but in the raw HTML the
         // children are interleaved with hint markup - only the opening tag matches
         $mapper = new Maho_AccessibilityScan_Model_TemplateMapper(a11yHintedHtml());
@@ -57,13 +57,13 @@ describe('AccessibilityScan template mapper', function () {
         expect($template)->toBe('app/design/frontend/base/default/template/page/outer.phtml');
     });
 
-    it('returns nulls for snippets that are not in the page', function () {
+    it('returns nulls for snippets that are not in the page', function (): void {
         $mapper = new Maho_AccessibilityScan_Model_TemplateMapper(a11yHintedHtml());
 
         expect($mapper->mapSnippet('<span class="not-there">x</span>'))->toBe([null, null]);
     });
 
-    it('returns nulls for empty snippets and empty documents', function () {
+    it('returns nulls for empty snippets and empty documents', function (): void {
         $mapper = new Maho_AccessibilityScan_Model_TemplateMapper(a11yHintedHtml());
         expect($mapper->mapSnippet(null))->toBe([null, null]);
         expect($mapper->mapSnippet('   '))->toBe([null, null]);
@@ -72,12 +72,12 @@ describe('AccessibilityScan template mapper', function () {
         expect($empty->mapSnippet('<a class="broken-link" href="#"></a>'))->toBe([null, null]);
     });
 
-    it('returns nulls when the page carries no hint markup', function () {
+    it('returns nulls when the page carries no hint markup', function (): void {
         $mapper = new Maho_AccessibilityScan_Model_TemplateMapper('<html><body><a class="broken-link" href="#"></a></body></html>');
         expect($mapper->mapSnippet('<a class="broken-link" href="#"></a>'))->toBe([null, null]);
     });
 
-    it('resolves the line number when the template exists on disk', function () {
+    it('resolves the line number when the template exists on disk', function (): void {
         $template = 'app/design/adminhtml/default/default/template/accessibilityscan/dashboard.phtml';
         $html = '<html><body>'
             . '<div style="position:relative; border:1px dotted red; zoom:1;">'

@@ -62,7 +62,7 @@ function configSectionSource(string $xml): Mage_Core_Model_Config_Element
     return new Mage_Core_Model_Config_Element($xml);
 }
 
-it('stores a marker for a section that the merged config does not contain', function () {
+it('stores a marker for a section that the merged config does not contain', function (): void {
     $probe = new ConfigSectionCacheProbe();
 
     $parts = $probe->saveSection('crontab', configSectionSource('<config><global/></config>'));
@@ -70,7 +70,7 @@ it('stores a marker for a section that the merged config does not contain', func
     expect($parts)->toBe(['config_global_crontab' => ConfigSectionCacheProbe::marker()]);
 });
 
-it('still stores the real XML for a section that exists', function () {
+it('still stores the real XML for a section that exists', function (): void {
     $probe = new ConfigSectionCacheProbe();
 
     $parts = $probe->saveSection('crontab', configSectionSource('<config><crontab><jobs/></crontab></config>'));
@@ -78,7 +78,7 @@ it('still stores the real XML for a section that exists', function () {
     expect($parts['config_global_crontab'])->toContain('<jobs');
 });
 
-it('reads the marker as a plain miss, and keeps the config cache', function () {
+it('reads the marker as a plain miss, and keeps the config cache', function (): void {
     $probe = new ConfigSectionCacheProbe();
     $probe->entries['config_global_crontab'] = ConfigSectionCacheProbe::marker();
 
@@ -86,14 +86,14 @@ it('reads the marker as a plain miss, and keeps the config cache', function () {
     expect($probe->reinitCalled)->toBeFalse();
 });
 
-it('still treats a genuinely missing cache entry as a cache failure', function () {
+it('still treats a genuinely missing cache entry as a cache failure', function (): void {
     $probe = new ConfigSectionCacheProbe();
 
     expect($probe->loadSection('crontab'))->toBeFalse();
     expect($probe->reinitCalled)->toBeTrue();
 });
 
-it('still parses a section that the cache holds', function () {
+it('still parses a section that the cache holds', function (): void {
     $probe = new ConfigSectionCacheProbe();
     $probe->entries['config_global_crontab'] = '<crontab><jobs/></crontab>';
 

@@ -52,12 +52,12 @@ function darkBlock(string $css): ?string
     return $m[2];
 }
 
-it('finds the industry themes and the compiled dark block', function () {
+it('finds the industry themes and the compiled dark block', function (): void {
     expect(industryThemeFiles())->toHaveCount(10)
         ->and(compiledDarkDeclarations())->toContain('color-scheme', '--color-base-100', '--color-info');
 });
 
-it('pins the color scheme of every industry theme in dark mode', function () {
+it('pins the color scheme of every industry theme in dark mode', function (): void {
     foreach (industryThemeFiles() as $theme => $file) {
         $block = darkBlock(file_get_contents($file));
         expect($block)->not->toBeNull("$theme has no prefers-color-scheme: dark block")
@@ -65,7 +65,7 @@ it('pins the color scheme of every industry theme in dark mode', function () {
     }
 });
 
-it('hangs every dark rule of a dark theme on the color scheme attribute', function () {
+it('hangs every dark rule of a dark theme on the color scheme attribute', function (): void {
     $gate = 'data-color-scheme="light"';
     foreach (industryThemeFiles() as $theme => $file) {
         $css = file_get_contents($file);
@@ -83,7 +83,7 @@ it('hangs every dark rule of a dark theme on the color scheme attribute', functi
     }
 });
 
-it('overrides every compiled dark variable in a light-only theme', function () {
+it('overrides every compiled dark variable in a light-only theme', function (): void {
     foreach (industryThemeFiles() as $theme => $file) {
         $css = file_get_contents($file);
         $block = darkBlock($css);

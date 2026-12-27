@@ -14,7 +14,7 @@ use Maho\Report\Definition\Granularity;
 use Maho\Report\Planner;
 use Maho\Report\Request;
 
-it('resolves a named range in the local time zone', function () {
+it('resolves a named range in the local time zone', function (): void {
     // 23:30 UTC on March 31 is already April 1 in Rome
     $now = new DateTimeImmutable('2026-03-31 23:30:00', new DateTimeZone('UTC'));
     [$from, $to] = Planner::localRange(Request::fromArray(['dataset' => 'x', 'range' => 'this_month']), $now, 'Europe/Rome');
@@ -22,7 +22,7 @@ it('resolves a named range in the local time zone', function () {
     expect($from->format('Y-m-d'))->toBe('2026-04-01')->and($to->format('Y-m-d'))->toBe('2026-04-01');
 });
 
-it('compares with a previous period of the same length that ends the day before', function () {
+it('compares with a previous period of the same length that ends the day before', function (): void {
     $zone = new DateTimeZone('UTC');
     [$from, $to] = Planner::compareRange(
         Comparison::PreviousPeriod,
@@ -32,7 +32,7 @@ it('compares with a previous period of the same length that ends the day before'
     expect($from->format('Y-m-d'))->toBe('2026-01-29')->and($to->format('Y-m-d'))->toBe('2026-02-28');
 });
 
-it('moves February 29 to February 28 for the previous year', function () {
+it('moves February 29 to February 28 for the previous year', function (): void {
     $zone = new DateTimeZone('UTC');
     [$from, $to] = Planner::compareRange(
         Comparison::PreviousYear,
@@ -42,12 +42,12 @@ it('moves February 29 to February 28 for the previous year', function () {
     expect($from->format('Y-m-d'))->toBe('2027-02-28')->and($to->format('Y-m-d'))->toBe('2027-03-31');
 });
 
-it('ends last month on its last day', function () {
+it('ends last month on its last day', function (): void {
     [$from, $to] = DateRange::LastMonth->resolve(new DateTimeImmutable('2026-03-31'));
     expect($from->format('Y-m-d'))->toBe('2026-02-01')->and($to->format('Y-m-d'))->toBe('2026-02-28');
 });
 
-it('lists every week key between two days for each first day of the week', function (int $firstDay, array $labels) {
+it('lists every week key between two days for each first day of the week', function (int $firstDay, array $labels): void {
     $zone = new DateTimeZone('UTC');
     $keys = Buckets::keys(Granularity::Week, new DateTimeImmutable('2026-11-01', $zone), new DateTimeImmutable('2026-11-16', $zone), $firstDay);
     $actual = array_map(static fn(int $key): string => Buckets::label(Granularity::Week, $key, $firstDay), $keys);
@@ -57,13 +57,13 @@ it('lists every week key between two days for each first day of the week', funct
     'Monday' => [1, ['2026-10-26', '2026-11-02', '2026-11-09', '2026-11-16']],
 ]);
 
-it('starts the weekday buckets on the first day of the week', function () {
+it('starts the weekday buckets on the first day of the week', function (): void {
     $zone = new DateTimeZone('UTC');
     $day = new DateTimeImmutable('2026-11-16', $zone);
     expect(Buckets::keys(Granularity::DayOfWeek, $day, $day, 1))->toBe([1, 2, 3, 4, 5, 6, 0]);
 });
 
-it('reads the raw SQL value of each engine as the same bucket key', function (Granularity $granularity, string|int|float|null $raw, string|int $key) {
+it('reads the raw SQL value of each engine as the same bucket key', function (Granularity $granularity, string|int|float|null $raw, string|int $key): void {
 
     expect(Buckets::normalize($granularity, $raw))->toBe($key);
 })->with([

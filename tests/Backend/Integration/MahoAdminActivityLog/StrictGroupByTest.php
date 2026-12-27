@@ -134,7 +134,7 @@ function adminActivityLogCleanFixture(array $fixture): void
 // Requirement 1: the grid query executes under strict GROUP BY
 // ---------------------------------------------------------------------------
 
-it('executes the activity grid select and its pager count without strict GROUP BY errors', function () {
+it('executes the activity grid select and its pager count without strict GROUP BY errors', function (): void {
     $liveAdapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     if ($liveAdapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite has no strict GROUP BY mode; test is MySQL/PostgreSQL only.');
@@ -166,7 +166,7 @@ it('executes the activity grid select and its pager count without strict GROUP B
 // Requirement 2: dedup, representative row, and per-group counts
 // ---------------------------------------------------------------------------
 
-it('collapses each action group to its latest activity with the correct activity_count', function () {
+it('collapses each action group to its latest activity with the correct activity_count', function (): void {
     $fixture = adminActivityLogInsertFixture();
 
     try {
@@ -212,7 +212,7 @@ it('collapses each action group to its latest activity with the correct activity
 // Requirement 3: getSize() counts groups, not underlying activities
 // ---------------------------------------------------------------------------
 
-it('reports one pager row per action group via getSize()', function () {
+it('reports one pager row per action group via getSize()', function (): void {
     $fixture = adminActivityLogInsertFixture();
 
     try {
@@ -232,7 +232,7 @@ it('reports one pager row per action group via getSize()', function () {
 // row (the dedup is computed within the filtered set, not over the whole table)
 // ---------------------------------------------------------------------------
 
-it('returns a non-representative activity when the grid is filtered by its id', function () {
+it('returns a non-representative activity when the grid is filtered by its id', function (): void {
     $fixture = adminActivityLogInsertFixture();
 
     try {

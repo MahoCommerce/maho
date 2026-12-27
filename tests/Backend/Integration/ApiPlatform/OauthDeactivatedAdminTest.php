@@ -52,7 +52,7 @@ function deactivatedAdminGrantIsRevoked(int $entityId): bool
     return (bool) Mage::getModel('apiplatform/oauth_token')->load($entityId)->getData('revoked');
 }
 
-it('revokes the grants of an admin user that is deactivated', function () {
+it('revokes the grants of an admin user that is deactivated', function (): void {
     $user = deactivatedAdminGrantCreateAdmin();
     $other = deactivatedAdminGrantCreateAdmin();
 
@@ -84,7 +84,7 @@ it('revokes the grants of an admin user that is deactivated', function () {
     }
 });
 
-it('keeps the grants of an admin user that a save leaves active', function () {
+it('keeps the grants of an admin user that a save leaves active', function (): void {
     $user = deactivatedAdminGrantCreateAdmin();
 
     try {

@@ -44,25 +44,25 @@ function callBuildFrontendModuleChain(ControllerDispatcher $dispatcher, string $
     return $ref->invoke($dispatcher, $frontName);
 }
 
-describe('ControllerDispatcher::buildFrontendModuleChain()', function () {
-    it('returns an empty array when no override is registered for the frontName', function () {
+describe('ControllerDispatcher::buildFrontendModuleChain()', function (): void {
+    it('returns an empty array when no override is registered for the frontName', function (): void {
         expect(callBuildFrontendModuleChain(new ControllerDispatcher(), 'customer'))
             ->toBe([]);
     });
 
-    it('returns an empty array for an empty frontName', function () {
+    it('returns an empty array for an empty frontName', function (): void {
         expect(callBuildFrontendModuleChain(new ControllerDispatcher(), ''))
             ->toBe([]);
     });
 
-    it('matches by router-code element name when <args><frontName> is absent', function () {
+    it('matches by router-code element name when <args><frontName> is absent', function (): void {
         registerFrontendOverride('customer', 'vendor_x', 'Vendor_X');
 
         expect(callBuildFrontendModuleChain(new ControllerDispatcher(), 'customer'))
             ->toBe(['Vendor_X']);
     });
 
-    it('matches by <args><frontName> when the router-code differs', function () {
+    it('matches by <args><frontName> when the router-code differs', function (): void {
         registerFrontendOverride(
             routerCode: 'aliasrouter',
             nodeName: 'vendor_x',
@@ -74,7 +74,7 @@ describe('ControllerDispatcher::buildFrontendModuleChain()', function () {
             ->toBe(['Vendor_X']);
     });
 
-    it('respects before ordering relative to other override entries', function () {
+    it('respects before ordering relative to other override entries', function (): void {
         registerFrontendOverride('customer', 'first', 'A_First');
         registerFrontendOverride('customer', 'second', 'B_Second', before: 'A_First');
 
@@ -82,7 +82,7 @@ describe('ControllerDispatcher::buildFrontendModuleChain()', function () {
             ->toBe(['B_Second', 'A_First']);
     });
 
-    it('respects after ordering relative to other override entries', function () {
+    it('respects after ordering relative to other override entries', function (): void {
         registerFrontendOverride('customer', 'first', 'A_First');
         registerFrontendOverride('customer', 'second', 'B_Second', after: 'A_First');
 
@@ -90,14 +90,14 @@ describe('ControllerDispatcher::buildFrontendModuleChain()', function () {
             ->toBe(['A_First', 'B_Second']);
     });
 
-    it('treats the lookup as case-insensitive on the frontName', function () {
+    it('treats the lookup as case-insensitive on the frontName', function (): void {
         registerFrontendOverride('customer', 'vendor_x', 'Vendor_X');
 
         expect(callBuildFrontendModuleChain(new ControllerDispatcher(), 'CUSTOMER'))
             ->toBe(['Vendor_X']);
     });
 
-    it('skips routers whose frontName does not match the request', function () {
+    it('skips routers whose frontName does not match the request', function (): void {
         registerFrontendOverride('customer', 'vendor_c', 'Vendor_C');
         registerFrontendOverride('catalog', 'vendor_cat', 'Vendor_Cat');
 
@@ -105,7 +105,7 @@ describe('ControllerDispatcher::buildFrontendModuleChain()', function () {
             ->toBe(['Vendor_C']);
     });
 
-    it('caches the chain per dispatcher instance', function () {
+    it('caches the chain per dispatcher instance', function (): void {
         registerFrontendOverride('customer', 'vendor_x', 'Vendor_X');
 
         $dispatcher = new ControllerDispatcher();

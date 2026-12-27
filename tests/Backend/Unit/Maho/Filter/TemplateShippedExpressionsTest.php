@@ -36,8 +36,8 @@ function shippedTemplateFiles(): array
     return $files;
 }
 
-describe('Template expressions that Maho ships', function () {
-    it('call only the methods that the filter allows', function () {
+describe('Template expressions that Maho ships', function (): void {
+    it('call only the methods that the filter allows', function (): void {
         $declared = [];
         foreach ((new \Maho\Filter\Template())->getAllowedVariableMethods() as [$class, $method]) {
             $declared[$method][] = $class;
@@ -90,7 +90,7 @@ describe('Template expressions that Maho ships', function () {
             ->and($refused)->toBe([]);
     });
 
-    it('render the declared methods that they call', function () {
+    it('render the declared methods that they call', function (): void {
         $order = new Mage_Sales_Model_Order();
         $order->setCreatedAt('2026-01-02 03:04:05');
         $address = new class extends Mage_Sales_Model_Order_Address {

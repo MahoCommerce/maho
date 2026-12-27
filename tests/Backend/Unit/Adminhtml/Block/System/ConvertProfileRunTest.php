@@ -13,7 +13,7 @@ afterEach(function (): void {
     Mage::unregister('current_convert_profile');
 });
 
-it('escapes dataflow exception messages in the process log', function () {
+it('escapes dataflow exception messages in the process log', function (): void {
     Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
     Mage::register('current_convert_profile', Mage::getModel('dataflow/profile')->setId(1));
     $block = Mage::app()->getLayout()->createBlock('adminhtml/system_convert_profile_run');

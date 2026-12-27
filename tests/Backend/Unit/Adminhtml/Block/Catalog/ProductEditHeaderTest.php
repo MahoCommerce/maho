@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('the header of the admin product page', function () {
+describe('the header of the admin product page', function (): void {
     it('escapes the product name and the attribute set name', function (?int $productId, string $productName, string $setName, string $expected): void {
         $product = $this->createPartialMock(Mage_Catalog_Model_Product::class, ['getId', 'getName']);
         $product->method('getId')->willReturn($productId);

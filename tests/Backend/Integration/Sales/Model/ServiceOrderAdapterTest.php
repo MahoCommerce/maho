@@ -104,8 +104,8 @@ function serviceOrderAdapterSummary(Mage_Sales_Model_Abstract $document): array
     ];
 }
 
-describe('The deprecated Mage_Sales_Model_Service_Order', function () {
-    test('prepares the same invoice as the order service', function () {
+describe('The deprecated Mage_Sales_Model_Service_Order', function (): void {
+    test('prepares the same invoice as the order service', function (): void {
         $order = serviceOrderAdapterOrder();
         $qtys = [serviceOrderAdapterItemId($order, 'adapter-a') => '1,0'];
 
@@ -116,7 +116,7 @@ describe('The deprecated Mage_Sales_Model_Service_Order', function () {
             ->and($service)->toBe(['total_qty' => 1.0, 'base_grand_total' => 10.0, 'qtys' => ['adapter-a' => 1.0, 'adapter-b' => 0.0]]);
     });
 
-    test('prepares the same shipment as the order service', function () {
+    test('prepares the same shipment as the order service', function (): void {
         $order = serviceOrderAdapterOrder();
         $qtys = [serviceOrderAdapterItemId($order, 'adapter-b') => 2];
 
@@ -127,7 +127,7 @@ describe('The deprecated Mage_Sales_Model_Service_Order', function () {
             ->and($service['qtys'])->toBe(['adapter-b' => 2.0]);
     });
 
-    test('prepares the same credit memo of the order as the order service', function () {
+    test('prepares the same credit memo of the order as the order service', function (): void {
         $order = serviceOrderAdapterOrder();
         serviceOrderAdapterInvoiceAll($order);
         $order = Mage::getModel('sales/order')->load($order->getId());
@@ -140,7 +140,7 @@ describe('The deprecated Mage_Sales_Model_Service_Order', function () {
             ->and($service)->toBe(['total_qty' => 1.0, 'base_grand_total' => 22.5, 'qtys' => ['adapter-b' => 1.0]]);
     });
 
-    test('prepares the same credit memo of an invoice as the order service', function () {
+    test('prepares the same credit memo of an invoice as the order service', function (): void {
         $order = serviceOrderAdapterOrder();
         $invoice = serviceOrderAdapterInvoiceAll($order);
 
@@ -151,7 +151,7 @@ describe('The deprecated Mage_Sales_Model_Service_Order', function () {
             ->and($service)->toBe(['total_qty' => 5.0, 'base_grand_total' => 80.0, 'qtys' => ['adapter-a' => 2.0, 'adapter-b' => 3.0]]);
     });
 
-    test('builds with the convertor that setConvertor() gives', function () {
+    test('builds with the convertor that setConvertor() gives', function (): void {
         $convertor = new class extends Mage_Sales_Model_Convert_Order {
             public int $invoices = 0;
 
@@ -168,7 +168,7 @@ describe('The deprecated Mage_Sales_Model_Service_Order', function () {
         expect($convertor->invoices)->toBe(1);
     });
 
-    test('core builds each document through a rewrite of the model', function () {
+    test('core builds each document through a rewrite of the model', function (): void {
         $order = serviceOrderAdapterOrder();
         serviceOrderAdapterInvoiceAll($order);
         $order = Mage::getModel('sales/order')->load($order->getId());

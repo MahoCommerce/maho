@@ -48,7 +48,7 @@ function historicalOrderStamp(Mage_Sales_Model_Order $order): array
     ];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->rates = historicalRateSet();
 
     // Placing an order takes stock; restore it so later tests can still cart this product.
@@ -58,12 +58,12 @@ beforeEach(function () {
     $this->stockIsIn = (bool) $this->stock->getIsInStock();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     historicalRateRestore($this->rates);
     $this->stock->setQty($this->stockQty)->setIsInStock($this->stockIsIn)->save();
 });
 
-it('leaves an order where it stands when the rate table moves', function () {
+it('leaves an order where it stands when the rate table moves', function (): void {
     $rate = useEurDisplayCurrency();
     $order = Mage::getService('sales/order')
         ->place(createPlaceableQuote($this->product))['order'];
@@ -86,7 +86,7 @@ it('leaves an order where it stands when the rate table moves', function () {
     expect(historicalOrderStamp(Mage::getModel('sales/order')->load($order->getId())))->toBe($stamped);
 });
 
-it('invoices an order at the rates the order was placed with', function () {
+it('invoices an order at the rates the order was placed with', function (): void {
     $rate = useEurDisplayCurrency();
     $order = Mage::getService('sales/order')
         ->place(createPlaceableQuote($this->product))['order'];

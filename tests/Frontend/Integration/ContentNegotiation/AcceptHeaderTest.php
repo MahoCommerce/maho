@@ -16,8 +16,8 @@ function acceptHelper(): Maho_ContentNegotiation_Helper_Data
     return $helper;
 }
 
-describe('Accept header', function () {
-    test('selects markdown only when it outranks html', function (string $accept, bool $expected) {
+describe('Accept header', function (): void {
+    test('selects markdown only when it outranks html', function (string $accept, bool $expected): void {
         expect(acceptHelper()->acceptsMarkdown($accept))->toBe($expected);
     })->with([
         'markdown only' => ['text/markdown', true],
@@ -33,20 +33,20 @@ describe('Accept header', function () {
     ]);
 });
 
-describe('routes', function () {
-    test('reads one prefix per line and ignores blank lines', function () {
+describe('routes', function (): void {
+    test('reads one prefix per line and ignores blank lines', function (): void {
         Mage::app()->getStore()->setConfig(Maho_ContentNegotiation_Helper_Data::XML_PATH_ALLOWED_ROUTES, " catalog/product/view \n\ncms/page/view\n");
 
         expect(acceptHelper()->getAllowedRoutes())->toBe(['catalog/product/view', 'cms/page/view']);
     });
 
-    test('ships the catalog, cms and blog pages by default', function () {
+    test('ships the catalog, cms and blog pages by default', function (): void {
         expect(acceptHelper()->getAllowedRoutes())->toContain('catalog/product/view', 'catalog/category/view', 'cms/page/view', 'cms/index/index', 'blog/index/view');
     });
 });
 
-describe('markdown url', function () {
-    test('replaces a trailing slash and drops the query string', function () {
+describe('markdown url', function (): void {
+    test('replaces a trailing slash and drops the query string', function (): void {
         expect(acceptHelper()->toMarkdownUrl('https://store.test/category/?p=2'))->toBe('https://store.test/category.md');
         expect(acceptHelper()->toMarkdownUrl('https://store.test/product.html'))->toBe('https://store.test/product.html.md');
     });

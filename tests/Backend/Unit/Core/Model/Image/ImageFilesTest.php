@@ -17,7 +17,7 @@ use Tests\Helpers\RemoteFilesystemAdapter;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('resized image files of an image entity', function () {
+describe('resized image files of an image entity', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_image_files_' . uniqid();
         mkdir($this->root, 0777, true);

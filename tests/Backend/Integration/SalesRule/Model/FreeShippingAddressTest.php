@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Free shipping of a cart rule on a quote with billing and shipping addresses', function () {
-    beforeEach(function () {
+describe('Free shipping of a cart rule on a quote with billing and shipping addresses', function (): void {
+    beforeEach(function (): void {
         $this->product = Mage::getResourceModel('catalog/product_collection')
             ->addAttributeToFilter('type_id', 'simple')
             ->addAttributeToFilter('status', 1)
@@ -29,12 +29,12 @@ describe('Free shipping of a cart rule on a quote with billing and shipping addr
         $this->quote = null;
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->quote?->delete();
         $this->rule?->delete();
     });
 
-    test('applies to the shipping address', function (int $freeShipping, bool $withSubtotalCondition) {
+    test('applies to the shipping address', function (int $freeShipping, bool $withSubtotalCondition): void {
         $conditions = [
             '1' => ['type' => 'salesrule/rule_condition_combine', 'aggregator' => 'all', 'value' => '1', 'new_child' => ''],
         ];
@@ -78,7 +78,7 @@ describe('Free shipping of a cart rule on a quote with billing and shipping addr
         'for matching items, with a subtotal condition' => [Mage_SalesRule_Model_Rule::FREE_SHIPPING_ITEM, true],
     ]);
 
-    test('validates a weight condition on the weight of the current cart', function (int $discount, int $freeShipping) {
+    test('validates a weight condition on the weight of the current cart', function (int $discount, int $freeShipping): void {
         $weight = (float) $this->product->getWeight();
         $this->rule = Mage::getModel('salesrule/rule')->loadPost([
             'name' => 'Weight condition test',

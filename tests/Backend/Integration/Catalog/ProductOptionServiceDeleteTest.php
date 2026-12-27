@@ -88,7 +88,7 @@ dataset('option delete product types', [
     'configurable' => [Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE],
 ]);
 
-it('deletes a custom option through the service', function (string $typeId) {
+it('deletes a custom option through the service', function (string $typeId): void {
     $productId = optionDeleteSampleProductId($typeId);
     $before = optionDeleteStoredIds($productId);
     $flags = optionDeleteFlags($productId);
@@ -107,7 +107,7 @@ it('deletes a custom option through the service', function (string $typeId) {
     }
 })->with('option delete product types');
 
-it('does not copy an option into the next product save', function () {
+it('does not copy an option into the next product save', function (): void {
     $productId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE);
     $otherId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
     $before = optionDeleteStoredIds($productId);
@@ -127,7 +127,7 @@ it('does not copy an option into the next product save', function () {
     }
 });
 
-it('does not save a refused option with the next option', function () {
+it('does not save a refused option with the next option', function (): void {
     $productId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE);
     $before = optionDeleteStoredIds($productId);
     $flags = optionDeleteFlags($productId);
@@ -147,7 +147,7 @@ it('does not save a refused option with the next option', function () {
     }
 });
 
-it('refuses a negative price of an option that has no values', function () {
+it('refuses a negative price of an option that has no values', function (): void {
     $productId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE);
     $before = optionDeleteStoredIds($productId);
     $flags = optionDeleteFlags($productId);
@@ -169,7 +169,7 @@ it('refuses a negative price of an option that has no values', function () {
     }
 });
 
-it('clears the required options flag when the last required option is deleted', function () {
+it('clears the required options flag when the last required option is deleted', function (): void {
     $productId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE);
     $before = optionDeleteStoredIds($productId);
     $flags = optionDeleteFlags($productId);

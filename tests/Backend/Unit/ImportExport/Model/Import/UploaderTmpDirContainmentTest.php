@@ -18,7 +18,7 @@ uses(Tests\MahoBackendTestCase::class);
  * The image names of an import file are joined onto the media folder of the import. A name with a parent
  * segment read any file of the server into the product media.
  */
-describe('image names of an import outside its media folder', function () {
+describe('image names of an import outside its media folder', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_import_uploader_dir_' . uniqid();
         mkdir($this->root . '/import/sub', 0777, true);
@@ -68,7 +68,7 @@ describe('image names of an import outside its media folder', function () {
     ]);
 });
 
-describe('category images of an import outside its media folder', function () {
+describe('category images of an import outside its media folder', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_import_category_image_' . uniqid();
         mkdir($this->root . '/media/sub', 0777, true);

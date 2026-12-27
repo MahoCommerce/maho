@@ -72,21 +72,21 @@ function dbImportWithTempFile(string $magic, Closure $callback): void
     }
 }
 
-it('rejects an unknown --compression value', function () {
+it('rejects an unknown --compression value', function (): void {
     $result = dbImportTester()->run(['file' => 'dump.sql', '--compression' => 'bzip2']);
 
     $this->assertCommandIsInvalid($result);
     expect($result->getErrorOutput())->toContain('Invalid --compression value: bzip2');
 });
 
-it('reports a missing dump file', function () {
+it('reports a missing dump file', function (): void {
     $result = dbImportTester()->run(['file' => sys_get_temp_dir() . '/maho_dbimport_missing.sql']);
 
     $this->assertCommandFailed($result);
     expect($result->getErrorOutput())->toContain('File not found');
 });
 
-it('asks for the dump file when the argument is missing', function () {
+it('asks for the dump file when the argument is missing', function (): void {
     $path = sys_get_temp_dir() . '/maho_dbimport_asked.sql';
     $result = dbImportTester()->run([], [$path]);
 
@@ -94,7 +94,7 @@ it('asks for the dump file when the argument is missing', function () {
     expect($result->getErrorOutput())->toContain("File not found: {$path}");
 });
 
-it('refuses a dump that the user cannot read', function () {
+it('refuses a dump that the user cannot read', function (): void {
     if (posix_geteuid() === 0) {
         $this->markTestSkipped('root reads every file');
     }
@@ -108,7 +108,7 @@ it('refuses a dump that the user cannot read', function () {
     });
 });
 
-it('refuses a gzip dump loaded as plain SQL', function () {
+it('refuses a gzip dump loaded as plain SQL', function (): void {
     dbImportWithTempFile("\x1f\x8b\x08\x00", function (string $file): void {
         $result = dbImportTester()->run(['file' => $file]);
 
@@ -117,7 +117,7 @@ it('refuses a gzip dump loaded as plain SQL', function () {
     });
 });
 
-it('refuses a zstd dump loaded as plain SQL', function () {
+it('refuses a zstd dump loaded as plain SQL', function (): void {
     dbImportWithTempFile("\x28\xb5\x2f\xfd", function (string $file): void {
         $result = dbImportTester()->run(['file' => $file]);
 
@@ -126,7 +126,7 @@ it('refuses a zstd dump loaded as plain SQL', function () {
     });
 });
 
-it('refuses a plain SQL file declared as compressed', function () {
+it('refuses a plain SQL file declared as compressed', function (): void {
     dbImportWithTempFile('-- Maho', function (string $file): void {
         $result = dbImportTester()->run(['file' => $file, '--compression' => 'gzip']);
 
@@ -135,7 +135,7 @@ it('refuses a plain SQL file declared as compressed', function () {
     });
 });
 
-it('detects the compression of a dump from its magic bytes', function () {
+it('detects the compression of a dump from its magic bytes', function (): void {
     dbImportWithTempFile("\x1f\x8b\x08\x00", function (string $file): void {
         expect(dbImportReflect('detectCompression', $file))->toBe('gzip');
     });
@@ -147,7 +147,7 @@ it('detects the compression of a dump from its magic bytes', function () {
     });
 });
 
-it('loads a plain dump through a redirect when no progress viewer is available', function () {
+it('loads a plain dump through a redirect when no progress viewer is available', function (): void {
     $command = dbImportReflect('buildImportCommand', dbImportConnection(), '/tmp/dump.sql', 'none', null);
 
     $client = dbImportReflect('loadBinary', dbImportConnection());
@@ -155,7 +155,7 @@ it('loads a plain dump through a redirect when no progress viewer is available',
     expect($command)->toBe("{$client} -h 'db' -P '3306' --protocol=tcp -u'maho' 'maho' < '/tmp/dump.sql'");
 });
 
-it('streams a compressed dump through pv exactly once', function () {
+it('streams a compressed dump through pv exactly once', function (): void {
     $command = dbImportReflect('buildImportCommand', dbImportConnection(), '/tmp/dump.sql.gz', 'gzip', 'pv');
 
     $client = dbImportReflect('loadBinary', dbImportConnection());
@@ -164,7 +164,7 @@ it('streams a compressed dump through pv exactly once', function () {
         ->not->toContain('cat ');
 });
 
-it('streams a plain dump through pv without reading the file twice', function () {
+it('streams a plain dump through pv without reading the file twice', function (): void {
     $command = dbImportReflect('buildImportCommand', dbImportConnection(), '/tmp/dump.sql', 'none', 'pv');
 
     $client = dbImportReflect('loadBinary', dbImportConnection());
@@ -172,7 +172,7 @@ it('streams a plain dump through pv without reading the file twice', function ()
     expect($command)->toBe("pv '/tmp/dump.sql' | {$client} -h 'db' -P '3306' --protocol=tcp -u'maho' 'maho'");
 });
 
-it('builds a PostgreSQL load command that stops on the first error', function () {
+it('builds a PostgreSQL load command that stops on the first error', function (): void {
     $command = dbImportReflect('buildImportCommand', dbImportConnection([
         'engine' => 'pgsql',
     ]), '/tmp/dump.sql.zst', 'zstd', null);
@@ -183,7 +183,7 @@ it('builds a PostgreSQL load command that stops on the first error', function ()
     );
 });
 
-it('recreates the MySQL database with --empty', function () {
+it('recreates the MySQL database with --empty', function (): void {
     $commands = dbImportReflect('buildResetCommands', dbImportConnection());
 
     expect($commands)->toHaveCount(2)
@@ -191,14 +191,14 @@ it('recreates the MySQL database with --empty', function () {
         ->and($commands[1])->toContain('CREATE DATABASE `maho` DEFAULT CHARACTER SET utf8mb4');
 });
 
-it('resets the PostgreSQL public schema with --empty', function () {
+it('resets the PostgreSQL public schema with --empty', function (): void {
     $commands = dbImportReflect('buildResetCommands', dbImportConnection(['engine' => 'pgsql']));
 
     expect($commands)->toHaveCount(1)
         ->and($commands[0])->toContain('DROP SCHEMA public CASCADE; CREATE SCHEMA public');
 });
 
-it('removes the SQLite database file with --empty', function () {
+it('removes the SQLite database file with --empty', function (): void {
     $commands = dbImportReflect('buildResetCommands', dbImportConnection([
         'engine' => 'sqlite',
         'dbname' => 'maho.sqlite',
@@ -208,7 +208,7 @@ it('removes the SQLite database file with --empty', function () {
     expect($commands)->toBe(["rm -f '{$file}' '{$file}-wal' '{$file}-shm'"]);
 });
 
-it('stops the SQLite load at the first error', function () {
+it('stops the SQLite load at the first error', function (): void {
     $command = dbImportReflect('buildImportCommand', dbImportConnection([
         'engine' => 'sqlite',
         'dbname' => 'maho.sqlite',
@@ -260,7 +260,7 @@ function dbImportRecordingCommand(array $exitCodes, array $connection = []): DBI
     };
 }
 
-it('empties the database before the load with --empty', function () {
+it('empties the database before the load with --empty', function (): void {
     $command = dbImportRecordingCommand([]);
     new Application()->addCommand($command);
 
@@ -276,7 +276,7 @@ it('empties the database before the load with --empty', function () {
     });
 });
 
-it('runs one reset command before the load for PostgreSQL and SQLite', function (string $engine, string $reset) {
+it('runs one reset command before the load for PostgreSQL and SQLite', function (string $engine, string $reset): void {
     $command = dbImportRecordingCommand([], ['engine' => $engine, 'dbname' => sys_get_temp_dir() . '/maho_dbimport_reset.sqlite']);
     new Application()->addCommand($command);
 
@@ -290,7 +290,7 @@ it('runs one reset command before the load for PostgreSQL and SQLite', function 
     });
 })->with([['pgsql', 'DROP SCHEMA public CASCADE'], ['sqlite', 'rm -f']]);
 
-it('creates the directory of a SQLite database file before the load', function () {
+it('creates the directory of a SQLite database file before the load', function (): void {
     $directory = sys_get_temp_dir() . '/maho_dbimport_dir_' . uniqid();
     $command = dbImportRecordingCommand([], ['engine' => 'sqlite', 'dbname' => $directory . '/db/shop.sqlite']);
     new Application()->addCommand($command);
@@ -308,7 +308,7 @@ it('creates the directory of a SQLite database file before the load', function (
     }
 });
 
-it('stops before the load when the directory of a SQLite database file cannot be created', function () {
+it('stops before the load when the directory of a SQLite database file cannot be created', function (): void {
     $parent = (string) tempnam(sys_get_temp_dir(), 'maho_dbimport_file_');
     $command = dbImportRecordingCommand([], ['engine' => 'sqlite', 'dbname' => $parent . '/db/shop.sqlite']);
     new Application()->addCommand($command);
@@ -326,7 +326,7 @@ it('stops before the load when the directory of a SQLite database file cannot be
     }
 });
 
-it('refuses an engine that has no client', function () {
+it('refuses an engine that has no client', function (): void {
     $command = dbImportRecordingCommand([], ['engine' => 'oracle']);
     new Application()->addCommand($command);
 
@@ -339,7 +339,7 @@ it('refuses an engine that has no client', function () {
     });
 });
 
-it('does not load the dump when emptying the database fails', function () {
+it('does not load the dump when emptying the database fails', function (): void {
     $command = dbImportRecordingCommand([1]);
     new Application()->addCommand($command);
 
@@ -352,7 +352,7 @@ it('does not load the dump when emptying the database fails', function () {
     });
 });
 
-it('does not empty the database when the question is not confirmed', function () {
+it('does not empty the database when the question is not confirmed', function (): void {
     $command = dbImportRecordingCommand([]);
     new Application()->addCommand($command);
 
@@ -365,7 +365,7 @@ it('does not empty the database when the question is not confirmed', function ()
     });
 });
 
-it('runs no command with --dry-run', function () {
+it('runs no command with --dry-run', function (): void {
     $command = dbImportRecordingCommand([]);
     new Application()->addCommand($command);
 

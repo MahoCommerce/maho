@@ -13,7 +13,7 @@ uses(Tests\MahoBackendTestCase::class);
  * The order create controller moves an item with moveQuoteItem($id, $to), without a quantity.
  * The quantity was a required parameter, so that request ended in an ArgumentCountError.
  */
-it('moves a quote item without a quantity', function () {
+it('moves a quote item without a quantity', function (): void {
     $quote = Mage::getModel('sales/quote');
     $quote->setStoreId(1);
     $quote->save();

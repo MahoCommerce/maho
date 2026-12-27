@@ -13,7 +13,7 @@ use Maho\Storage\MountRegistry;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Downloadable_Helper_File::moveFileFromTmp() on the downloadable mount', function () {
+describe('Mage_Downloadable_Helper_File::moveFileFromTmp() on the downloadable mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_downloadable_' . uniqid();
         mkdir($this->root, 0777, true);

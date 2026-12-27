@@ -37,7 +37,7 @@ function formKeyWriteTemplate(string $body): string
     return 'app/design/frontend/healthcheckfixture/default/template/contact/form.phtml';
 }
 
-afterEach(function () {
+afterEach(function (): void {
     $base = MAHO_ROOT_DIR . '/app/design/frontend/healthcheckfixture';
     if (!is_dir($base)) {
         return;
@@ -52,7 +52,7 @@ afterEach(function () {
     rmdir($base);
 });
 
-it('names the line of a POST form without a form key', function () {
+it('names the line of a POST form without a form key', function (): void {
     $path = formKeyWriteTemplate(<<<'PHTML'
         <div>
         <form action="<?= $this->getUrl('contacts/index/post') ?>"
@@ -66,7 +66,7 @@ it('names the line of a POST form without a form key', function () {
         ->and(formKeyScan()[$path])->toBe([2]);
 });
 
-it('says nothing about a POST form that renders the form key', function () {
+it('says nothing about a POST form that renders the form key', function (): void {
     $path = formKeyWriteTemplate(<<<'PHTML'
         <form action="<?= $this->getUrl('contacts/index/post') ?>" method="post">
             <?= $this->getBlockHtml('formkey') ?>
@@ -76,7 +76,7 @@ it('says nothing about a POST form that renders the form key', function () {
     expect(formKeyScan())->not->toHaveKey($path);
 });
 
-it('says nothing about a GET form', function () {
+it('says nothing about a GET form', function (): void {
     $path = formKeyWriteTemplate('<form action="<?= $this->getUrl(\'catalogsearch/result\') ?>" method="get"></form>');
 
     expect(formKeyScan())->not->toHaveKey($path);

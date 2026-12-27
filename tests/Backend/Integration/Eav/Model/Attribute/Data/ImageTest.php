@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('gives an uploaded image the extension of its real image type', function (string $name, string $expected) {
+it('gives an uploaded image the extension of its real image type', function (string $name, string $expected): void {
     $tmpFile = tempnam(sys_get_temp_dir(), 'img');
     file_put_contents($tmpFile, base64_decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'));
 

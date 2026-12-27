@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Core_Model_Image_Settings', function () {
+describe('Mage_Core_Model_Image_Settings', function (): void {
     it('reads widths in ascending order, once each, and only above zero', function (): void {
         expect(Mage_Core_Model_Image_Settings::parseWidths('600, 150,300,150,0,-5,abc'))->toBe([150, 300, 600])
             ->and(Mage_Core_Model_Image_Settings::parseWidths([1200, '300']))->toBe([300, 1200]);

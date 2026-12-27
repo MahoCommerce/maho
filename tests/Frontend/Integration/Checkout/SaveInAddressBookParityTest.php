@@ -198,7 +198,7 @@ function saveInAddressBookOf(Mage_Customer_Model_Customer $customer): array
     ];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -210,7 +210,7 @@ beforeEach(function () {
     $this->carts = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('adminhtml/session_quote')->clear();
     Mage::register('isSecureArea', true, true);
     foreach ($this->carts as $cart) {
@@ -226,7 +226,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('adds both addresses of the order to the address book when the admin checkbox or saveInAddressBook asks for it', function () {
+it('adds both addresses of the order to the address book when the admin checkbox or saveInAddressBook asks for it', function (): void {
     $this->customers = [$adminCustomer = saveInAddressBookCustomer(), $apiCustomer = saveInAddressBookCustomer()];
     $this->carts = [$adminCart = saveInAddressBookCart($adminCustomer), $apiCart = saveInAddressBookCart($apiCustomer)];
 
@@ -242,7 +242,7 @@ it('adds both addresses of the order to the address book when the admin checkbox
         ->and(saveInAddressBookOf($apiCustomer))->toBe($expected);
 });
 
-it('adds no address without the admin checkbox, or with saveInAddressBook false or left out', function () {
+it('adds no address without the admin checkbox, or with saveInAddressBook false or left out', function (): void {
     $this->customers = [$adminCustomer = saveInAddressBookCustomer(), $falseCustomer = saveInAddressBookCustomer(), $omittedCustomer = saveInAddressBookCustomer()];
     $this->carts = [
         $adminCart = saveInAddressBookCart($adminCustomer),
@@ -268,7 +268,7 @@ it('adds no address without the admin checkbox, or with saveInAddressBook false 
         ->and(saveInAddressBookOf($omittedCustomer))->toBe($expected);
 });
 
-it('takes saveInAddressBook on the cart address endpoints of REST and GraphQL', function () {
+it('takes saveInAddressBook on the cart address endpoints of REST and GraphQL', function (): void {
     $this->customers = [$customer = saveInAddressBookCustomer()];
     $this->carts = [$cart = saveInAddressBookCart($customer)];
 
@@ -282,7 +282,7 @@ it('takes saveInAddressBook on the cart address endpoints of REST and GraphQL', 
         ->and(saveInAddressBookOf($customer))->toBe(['streets' => ['1 Billing St', '2 Shipping St'], 'billing' => '1 Billing St', 'shipping' => '2 Shipping St']);
 });
 
-it('adds the address once when the billing address copies the shipping address', function () {
+it('adds the address once when the billing address copies the shipping address', function (): void {
     $this->customers = [$customer = saveInAddressBookCustomer()];
     $this->carts = [$cart = saveInAddressBookCart($customer)];
 
@@ -295,7 +295,7 @@ it('adds the address once when the billing address copies the shipping address',
         ->and(saveInAddressBookOf($customer))->toBe(['streets' => ['2 Shipping St'], 'billing' => '2 Shipping St', 'shipping' => '2 Shipping St']);
 });
 
-it('ignores saveInAddressBook on a guest cart', function () {
+it('ignores saveInAddressBook on a guest cart', function (): void {
     $this->carts = [$cart = saveInAddressBookCart(null)];
 
     $api = saveInAddressBookAddressViaApi($cart, 'shipping-address', saveInAddressBookApiAddress('2 Shipping St') + ['saveInAddressBook' => true]);

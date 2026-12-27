@@ -31,7 +31,7 @@ function storageTestRemoveDir(string $dir): void
     rmdir($dir);
 }
 
-describe('Maho\Storage\Mount on a local directory', function () {
+describe('Maho\Storage\Mount on a local directory', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_storage_' . uniqid();
         mkdir($this->root, 0777, true);

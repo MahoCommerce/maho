@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Api2_Model_Route_Chain', function () {
-    describe('Basic Route Chaining', function () {
-        it('chains two simple routes', function () {
+describe('Mage_Api2_Model_Route_Chain', function (): void {
+    describe('Basic Route Chaining', function (): void {
+        it('chains two simple routes', function (): void {
             $route1 = new Mage_Api2_Model_Route_Base('api/:api_type');
             $route2 = new Mage_Api2_Model_Route_Base('products/:id');
 
@@ -23,7 +23,7 @@ describe('Mage_Api2_Model_Route_Chain', function () {
             expect($result['id'])->toBe('123');
         });
 
-        it('merges parameters from both routes', function () {
+        it('merges parameters from both routes', function (): void {
             $route1 = new Mage_Api2_Model_Route_Base('store/:store_code', ['locale' => 'en']);
             $route2 = new Mage_Api2_Model_Route_Base('category/:category_id', ['format' => 'json']);
 
@@ -37,7 +37,7 @@ describe('Mage_Api2_Model_Route_Chain', function () {
             expect($result['format'])->toBe('json');
         });
 
-        it('fails when first route does not match', function () {
+        it('fails when first route does not match', function (): void {
             $route1 = new Mage_Api2_Model_Route_Base('api/v1');
             $route2 = new Mage_Api2_Model_Route_Base('products');
 
@@ -46,7 +46,7 @@ describe('Mage_Api2_Model_Route_Chain', function () {
             expect($chain->match('api/v2/products'))->toBeFalse();
         });
 
-        it('fails when second route does not match', function () {
+        it('fails when second route does not match', function (): void {
             $route1 = new Mage_Api2_Model_Route_Base('api');
             $route2 = new Mage_Api2_Model_Route_Base('products');
 
@@ -56,8 +56,8 @@ describe('Mage_Api2_Model_Route_Chain', function () {
         });
     });
 
-    describe('Route Chaining with Variables', function () {
-        it('chains routes with overlapping variable names', function () {
+    describe('Route Chaining with Variables', function (): void {
+        it('chains routes with overlapping variable names', function (): void {
             $route1 = new Mage_Api2_Model_Route_Base('v/:version', ['id' => 'default1']);
             $route2 = new Mage_Api2_Model_Route_Base('items/:id', ['id' => 'default2']);
 
@@ -69,7 +69,7 @@ describe('Mage_Api2_Model_Route_Chain', function () {
             expect($result['id'])->toBe('123'); // Second route should override
         });
 
-        it('chains routes with requirements', function () {
+        it('chains routes with requirements', function (): void {
             $route1 = new Mage_Api2_Model_Route_Base(
                 'year/:year',
                 [],
@@ -93,8 +93,8 @@ describe('Mage_Api2_Model_Route_Chain', function () {
         });
     });
 
-    describe('Custom Separators', function () {
-        it('chains routes with the given separator', function (string $separator, string $path) {
+    describe('Custom Separators', function (): void {
+        it('chains routes with the given separator', function (string $separator, string $path): void {
             $chain = new Mage_Api2_Model_Route_Chain(
                 new Mage_Api2_Model_Route_Base('api'),
                 $separator,
@@ -108,7 +108,7 @@ describe('Mage_Api2_Model_Route_Chain', function () {
             'several characters' => ['::', 'api::products'],
         ]);
 
-        it('does not match a path that uses another separator', function () {
+        it('does not match a path that uses another separator', function (): void {
             $chain = new Mage_Api2_Model_Route_Chain(
                 new Mage_Api2_Model_Route_Base('api'),
                 '-',
@@ -119,8 +119,8 @@ describe('Mage_Api2_Model_Route_Chain', function () {
         });
     });
 
-    describe('Partial Matching', function () {
-        it('supports partial matching on chained routes', function () {
+    describe('Partial Matching', function (): void {
+        it('supports partial matching on chained routes', function (): void {
             $route1 = new Mage_Api2_Model_Route_Base('api/:version');
             $route2 = new Mage_Api2_Model_Route_Base('products/:id');
 
@@ -134,8 +134,8 @@ describe('Mage_Api2_Model_Route_Chain', function () {
         });
     });
 
-    describe('Complex Chaining Scenarios', function () {
-        it('chains multiple levels of routes', function () {
+    describe('Complex Chaining Scenarios', function (): void {
+        it('chains multiple levels of routes', function (): void {
             // Create a chain of chains
             $route1 = new Mage_Api2_Model_Route_Base('api');
             $route2 = new Mage_Api2_Model_Route_Base(':version');
@@ -150,7 +150,7 @@ describe('Mage_Api2_Model_Route_Chain', function () {
             expect($result['id'])->toBe('123');
         });
 
-        it('handles store and locale patterns', function () {
+        it('handles store and locale patterns', function (): void {
             $storeRoute = new Mage_Api2_Model_Route_Base(
                 'stores/:store_code',
                 ['store_code' => 'default'],
@@ -169,8 +169,8 @@ describe('Mage_Api2_Model_Route_Chain', function () {
         });
     });
 
-    describe('Chain Information Methods', function () {
-        it('returns combined defaults from both routes', function () {
+    describe('Chain Information Methods', function (): void {
+        it('returns combined defaults from both routes', function (): void {
             $route1 = new Mage_Api2_Model_Route_Base('path1', ['key1' => 'value1']);
             $route2 = new Mage_Api2_Model_Route_Base('path2', ['key2' => 'value2']);
 
@@ -183,7 +183,7 @@ describe('Mage_Api2_Model_Route_Chain', function () {
             expect($defaults['key2'])->toBe('value2');
         });
 
-        it('retrieves specific default values', function () {
+        it('retrieves specific default values', function (): void {
             $route1 = new Mage_Api2_Model_Route_Base('test', ['controller' => 'index']);
             $route2 = new Mage_Api2_Model_Route_Base('action', ['action' => 'list']);
 
@@ -195,8 +195,8 @@ describe('Mage_Api2_Model_Route_Chain', function () {
         });
     });
 
-    describe('Edge Cases', function () {
-        it('handles an empty route in the chain', function (string $first, string $second, string $path) {
+    describe('Edge Cases', function (): void {
+        it('handles an empty route in the chain', function (string $first, string $second, string $path): void {
             $chain = new Mage_Api2_Model_Route_Chain(
                 new Mage_Api2_Model_Route_Base($first),
                 '/',
@@ -210,7 +210,7 @@ describe('Mage_Api2_Model_Route_Chain', function () {
             'both routes empty' => ['', '', '/'],
         ]);
 
-        it('preserves matched path through chain', function () {
+        it('preserves matched path through chain', function (): void {
             $route1 = new Mage_Api2_Model_Route_Base('start/:var1');
             $route2 = new Mage_Api2_Model_Route_Base('end/:var2');
 

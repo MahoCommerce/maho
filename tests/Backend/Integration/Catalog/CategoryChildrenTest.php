@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-test('getChildren() returns the active children of a category on every database', function () {
+test('getChildren() returns the active children of a category on every database', function (): void {
     $store = Mage::app()->getDefaultStoreView();
     $parentId = Mage::getResourceModel('catalog/category_collection')
         ->addFieldToFilter('level', 2)

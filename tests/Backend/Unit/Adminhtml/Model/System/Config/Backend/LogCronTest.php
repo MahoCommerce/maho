@@ -54,16 +54,16 @@ function deleteLogCleanCronConfig(): void
     $adapter->delete('core_config_data', "path LIKE 'crontab/jobs/log_clean/%'");
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     deleteLogCleanCronConfig();
 });
 
 // Leave no row behind: another test asserts that the install carries no config residue.
-afterEach(function () {
+afterEach(function (): void {
     deleteLogCleanCronConfig();
 });
 
-it('builds the cron expression from the configured start time and frequency', function () {
+it('builds the cron expression from the configured start time and frequency', function (): void {
     saveSystemSectionWithLog([
         'enable_log' => ['value' => '2'],
         'enabled'    => ['value' => '1'],
@@ -75,7 +75,7 @@ it('builds the cron expression from the configured start time and frequency', fu
     expect(logCronExpr())->toBe('30 3 * * 1');
 });
 
-it('defaults an empty start time to midnight instead of erroring', function () {
+it('defaults an empty start time to midnight instead of erroring', function (): void {
     // The shipped default is an empty <time/>; this must not raise a warning or abort.
     saveSystemSectionWithLog([
         'enable_log' => ['value' => '2'],
@@ -87,7 +87,7 @@ it('defaults an empty start time to midnight instead of erroring', function () {
     expect(logCronExpr())->toBe('0 0 * * *');
 });
 
-it('does not choke when the time field is missing entirely', function () {
+it('does not choke when the time field is missing entirely', function (): void {
     saveSystemSectionWithLog([
         'enable_log' => ['value' => '2'],
         'enabled'    => ['value' => '1'],
@@ -97,7 +97,7 @@ it('does not choke when the time field is missing entirely', function () {
     expect(logCronExpr())->toBe('0 0 * * *');
 });
 
-it('clears the schedule when log cleaning is disabled', function () {
+it('clears the schedule when log cleaning is disabled', function (): void {
     saveSystemSectionWithLog([
         'enable_log' => ['value' => '2'],
         'enabled'    => ['value' => '0'],

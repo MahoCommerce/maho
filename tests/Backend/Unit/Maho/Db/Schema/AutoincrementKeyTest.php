@@ -17,7 +17,7 @@ use Tests\MahoBackendTestCase;
 
 uses(MahoBackendTestCase::class);
 
-it('declares every autoincrement column as the first column of a key', function () {
+it('declares every autoincrement column as the first column of a key', function (): void {
     [$schema] = Collector::collect();
     $offenders = [];
 

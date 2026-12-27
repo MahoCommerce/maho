@@ -44,7 +44,7 @@ $render = static fn(Mage_Catalog_Model_Product $product): string => Mage::app()-
 
 $money = static fn(float $price): string => trim(strip_tags(Mage::helper('core')->formatPrice($price, false)));
 
-it('crosses out the regular price without a price history', function () use ($product, $render, $money) {
+it('crosses out the regular price without a price history', function () use ($product, $render, $money): void {
     $html = $render($product());
 
     expect($html)->toContain('old-price')
@@ -52,7 +52,7 @@ it('crosses out the regular price without a price history', function () use ($pr
         ->toContain('-20%');
 });
 
-it('crosses out the price that the price history sets, and computes the discount from it', function () use ($product, $render, $money) {
+it('crosses out the price that the price history sets, and computes the discount from it', function () use ($product, $render, $money): void {
     $html = $render($product()->setCrossedOutPrice(90.0));
 
     expect($html)->toContain('old-price')
@@ -62,7 +62,7 @@ it('crosses out the price that the price history sets, and computes the discount
         ->not->toContain('-20%');
 });
 
-it('shows only the final price when the price history announces no reduction', function () use ($product, $render, $money) {
+it('shows only the final price when the price history announces no reduction', function () use ($product, $render, $money): void {
     $html = $render($product()->setCrossedOutPrice(null));
 
     expect($html)->not->toContain('old-price')
@@ -71,14 +71,14 @@ it('shows only the final price when the price history announces no reduction', f
         ->toContain($money(80.0));
 });
 
-it('shows no reduction when the crossed-out price is not above the final price', function () use ($product, $render) {
+it('shows no reduction when the crossed-out price is not above the final price', function () use ($product, $render): void {
     $html = $render($product()->setCrossedOutPrice(80.0));
 
     expect($html)->not->toContain('old-price')
         ->not->toContain('discount-percent');
 });
 
-it('gives the product page script the crossed-out price as the old price', function () use ($product) {
+it('gives the product page script the crossed-out price as the old price', function () use ($product): void {
     $helper = Mage::helper('catalog/product_type_composite');
 
     expect($helper->prepareJsonProductConfig($product())['productOldPrice'])->toBe(100.0)
@@ -87,7 +87,7 @@ it('gives the product page script the crossed-out price as the old price', funct
         ->and($helper->prepareOldPrice($product()->setCrossedOutPrice(90.0), 10.0, true))->toBe('9');
 });
 
-it('renders the lowest price notice, with the amount when the store shows it', function () use ($product, $money) {
+it('renders the lowest price notice, with the amount when the store shows it', function () use ($product, $money): void {
     $store = Mage::app()->getStore();
     $notice = static fn(int $days = 30): string => Mage::app()->getLayout()->createBlock('pricehistory/notice')
         ->setProduct($product()->setCrossedOutPrice(90.0)->setCrossedOutPricePeriodDays($days))
@@ -107,7 +107,7 @@ it('renders the lowest price notice, with the amount when the store shows it', f
     }
 });
 
-it('appends the notice after a price box that crosses out the price of the history', function () use ($product) {
+it('appends the notice after a price box that crosses out the price of the history', function () use ($product): void {
     $store = Mage::app()->getStore();
     $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, '1');
     $append = static function (Mage_Catalog_Model_Product $product, string $idSuffix = '', string $html = '<p class="old-price"></p>', bool $showsCrossedOutPrice = true): string {
@@ -138,7 +138,7 @@ it('appends the notice after a price box that crosses out the price of the histo
     }
 });
 
-it('crosses out the price of the history in the price alert and the stock alert emails', function (string $block) use ($product, $money) {
+it('crosses out the price of the history in the price alert and the stock alert emails', function (string $block) use ($product, $money): void {
     $render = static function (Mage_Catalog_Model_Product $product) use ($block): string {
         $alert = Mage::app()->getLayout()->createBlock($block);
         $alert->addProduct($product->setName('Alert Product'));
@@ -156,7 +156,7 @@ it('crosses out the price of the history in the price alert and the stock alert 
         ->not->toContain($money(100.0));
 })->with(['productalert/email_price', 'productalert/email_stock']);
 
-it('shows no reduction when the crossed-out price belongs to another final price', function () use ($product, $render) {
+it('shows no reduction when the crossed-out price belongs to another final price', function () use ($product, $render): void {
     $current = $product()->setCrossedOutPrice(90.0)->setCrossedOutFinalPrice(80.0);
     $outdated = $product()->setCrossedOutPrice(100.0)->setCrossedOutFinalPrice(90.0);
 
@@ -165,7 +165,7 @@ it('shows no reduction when the crossed-out price belongs to another final price
         ->and($render($outdated))->not->toContain('old-price');
 });
 
-it('adds the notice to the price template, but not to an MSRP', function (string $template, bool $hasNotice) use ($product) {
+it('adds the notice to the price template, but not to an MSRP', function (string $template, bool $hasNotice) use ($product): void {
     Mage::app()->loadAreaPart(Mage_Core_Model_App_Area::AREA_FRONTEND, Mage_Core_Model_App_Area::PART_EVENTS);
     $store = Mage::app()->getStore();
     $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, '1');
@@ -185,7 +185,7 @@ it('adds the notice to the price template, but not to an MSRP', function (string
     'MSRP' => ['catalog/product/price_msrp_noform.phtml', false],
 ]);
 
-it('gives the Markdown product page the crossed-out price', function () use ($product, $money) {
+it('gives the Markdown product page the crossed-out price', function () use ($product, $money): void {
     $price = static fn(Mage_Catalog_Model_Product $product): string => new ReflectionMethod(Maho_ContentNegotiation_Model_Renderer_Product::class, 'price')
         ->invoke(new Maho_ContentNegotiation_Model_Renderer_Product(), $product);
 
@@ -196,7 +196,7 @@ it('gives the Markdown product page the crossed-out price', function () use ($pr
         ->and($price($product()->setCrossedOutPrice(null)))->not->toContain('(');
 });
 
-it('adds the notice one time when the same block renders the tier prices after the price', function () use ($product) {
+it('adds the notice one time when the same block renders the tier prices after the price', function () use ($product): void {
     Mage::app()->loadAreaPart(Mage_Core_Model_App_Area::AREA_FRONTEND, Mage_Core_Model_App_Area::PART_EVENTS);
     $store = Mage::app()->getStore();
     $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, '1');

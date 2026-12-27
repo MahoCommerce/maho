@@ -29,8 +29,8 @@ function makeAgreement(string $content, string $checkboxText = 'I agree', bool $
         ->save();
 }
 
-describe('checkout agreement sanitization', function () {
-    it('strips a script tag from html content', function () {
+describe('checkout agreement sanitization', function (): void {
+    it('strips a script tag from html content', function (): void {
         $agreement = makeAgreement('<p>Terms</p><script>alert(document.cookie)</script>');
 
         expect($agreement->getContent())->not->toContain('<script');
@@ -38,7 +38,7 @@ describe('checkout agreement sanitization', function () {
         $agreement->delete();
     });
 
-    it('strips an event handler from the checkbox text', function () {
+    it('strips an event handler from the checkbox text', function (): void {
         $agreement = makeAgreement('<p>Terms</p>', '<span onclick="alert(1)">I agree</span>');
 
         expect($agreement->getCheckboxText())->not->toContain('onclick');
@@ -46,7 +46,7 @@ describe('checkout agreement sanitization', function () {
         $agreement->delete();
     });
 
-    it('records what it removed so the admin can be told', function () {
+    it('records what it removed so the admin can be told', function (): void {
         $agreement = makeAgreement('<p>Terms</p><iframe src="https://example.com/v"></iframe>');
 
         expect($agreement->getData('removed_html'))->toBe(['<iframe>']);
@@ -54,7 +54,7 @@ describe('checkout agreement sanitization', function () {
         $agreement->delete();
     });
 
-    it('keeps ordinary formatting and links', function () {
+    it('keeps ordinary formatting and links', function (): void {
         $content = '<h2>Terms</h2><p>Read the <a href="/privacy">privacy policy</a>.</p><ul><li>One</li></ul>';
         $agreement = makeAgreement($content);
 
@@ -66,7 +66,7 @@ describe('checkout agreement sanitization', function () {
         $agreement->delete();
     });
 
-    it('opens links in a new tab so checkout is not abandoned', function () {
+    it('opens links in a new tab so checkout is not abandoned', function (): void {
         $agreement = makeAgreement('<p><a href="/privacy">Privacy</a></p>');
 
         expect($agreement->getContent())->toContain('target="_blank"')
@@ -75,7 +75,7 @@ describe('checkout agreement sanitization', function () {
         $agreement->delete();
     });
 
-    it('keeps a directive, because the cms processor resolves it on output', function () {
+    it('keeps a directive, because the cms processor resolves it on output', function (): void {
         // The save must not escape the double quotes inside a directive: the block resolves
         // it with the CMS processor, and an escaped token would reach the browser as text.
         $agreement = makeAgreement('<p>See {{store url="privacy"}} for details</p>');
@@ -86,7 +86,7 @@ describe('checkout agreement sanitization', function () {
         $agreement->delete();
     });
 
-    it('leaves a plain text agreement exactly as authored', function () {
+    it('leaves a plain text agreement exactly as authored', function (): void {
         // With is_html off the checkout escapes the value. The brackets are text.
         $content = "Use <brackets> freely.\nThey are shown, not parsed.";
         $agreement = makeAgreement($content, 'I agree', false);

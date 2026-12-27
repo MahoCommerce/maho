@@ -19,7 +19,7 @@ uses(MahoBrowserTestCase::class)->group('browser');
 const ORDER_ADDRESS_ADMIN_USERNAME = 'pest_order_address';
 const ORDER_ADDRESS_ADMIN_PASSWORD = 'PestOrderAddress2026!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(ORDER_ADDRESS_ADMIN_USERNAME, ORDER_ADDRESS_ADMIN_PASSWORD);
 
     $address = Mage::getModel('sales/order_address')
@@ -45,7 +45,7 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     try {
         $this->order->delete();
@@ -55,7 +55,7 @@ afterEach(function () {
     deleteBrowserAdmin(ORDER_ADDRESS_ADMIN_USERNAME);
 });
 
-it('saves an order address without a postcode only for a country where it is optional', function () {
+it('saves an order address without a postcode only for a country where it is optional', function (): void {
     $addressId = (int) $this->order->getBillingAddress()->getId();
     $page = adminLoginAndVisit(
         ORDER_ADDRESS_ADMIN_USERNAME,

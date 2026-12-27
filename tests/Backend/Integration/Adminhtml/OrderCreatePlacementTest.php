@@ -43,7 +43,7 @@ function orderCreatePlacementModel(Mage_Sales_Model_Quote $quote, bool $sendConf
         ->setData('send_confirmation', $sendConfirmation ? 1 : 0);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->spy = new class extends Mage_Sales_Service_Order {
         /** @var list<string> */
         public array $newOrderEmails = [];
@@ -72,7 +72,7 @@ beforeEach(function () {
     $this->quotes = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     (function (): void {
         unset($this->_events['global']['checkout_submit_all_after']['observers']['order_create_placement_listener']);
     })->call(Mage::app());
@@ -90,7 +90,7 @@ afterEach(function () {
     }
 });
 
-it('places the order with one checkout_submit_all_after, and sends the email only when the admin asks for it', function () {
+it('places the order with one checkout_submit_all_after, and sends the email only when the admin asks for it', function (): void {
     $this->quotes = [$withEmail = orderCreatePlacementQuote(), $withoutEmail = orderCreatePlacementQuote()];
 
     $first = orderCreatePlacementModel($withEmail, true)->createOrder();
@@ -102,7 +102,7 @@ it('places the order with one checkout_submit_all_after, and sends the email onl
         ->and($this->events->count)->toBe(2);
 });
 
-it('refuses a quote without a shipping method with the message of the order service', function () {
+it('refuses a quote without a shipping method with the message of the order service', function (): void {
     $this->quotes = [$quote = orderCreatePlacementQuote(shippingMethod: false)];
 
     $errors = [];
@@ -128,7 +128,7 @@ function orderCreatePlacementEdit(?Mage_Sales_Model_Order $order): void
     })->call($session);
 }
 
-it('leaves the old order of an order edit and its payment as they are when the new order cannot be placed', function () {
+it('leaves the old order of an order edit and its payment as they are when the new order cannot be placed', function (): void {
     $this->quotes = [$first = orderCreatePlacementQuote(), $second = orderCreatePlacementQuote()];
     $old = orderCreatePlacementModel($first, false)->createOrder();
     $failing = new class extends Mage_Sales_Service_Order {
@@ -160,7 +160,7 @@ it('leaves the old order of an order edit and its payment as they are when the n
         ->and(Mage::getModel('sales/order')->load($old->getId())->isCanceled())->toBeFalse();
 });
 
-it('cancels the old order of an order edit and links it to the new order', function () {
+it('cancels the old order of an order edit and links it to the new order', function (): void {
     $this->quotes = [$first = orderCreatePlacementQuote(), $second = orderCreatePlacementQuote()];
     $old = orderCreatePlacementModel($first, false)->createOrder();
     $create = orderCreatePlacementModel($second, false);

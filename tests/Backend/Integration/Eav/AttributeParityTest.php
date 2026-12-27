@@ -99,16 +99,16 @@ function attributeParityCleanup(): void
     Mage::getSingleton('eav/config')->clear();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     attributeParityCleanup();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     attributeParityCleanup();
     Mage::unregister('entity_attribute');
 });
 
-it('creates a product attribute on both transports, with the storage of its input type and a label without tags', function () {
+it('creates a product attribute on both transports, with the storage of its input type and a label without tags', function (): void {
     $adminCode = attributeParityCode('admin');
     $apiCode = attributeParityCode('api');
 
@@ -129,7 +129,7 @@ it('creates a product attribute on both transports, with the storage of its inpu
         ->and($fromApi->getFrontendLabel())->toBe('Pest Price');
 });
 
-it('gives a file attribute the same models on both transports', function () {
+it('gives a file attribute the same models on both transports', function (): void {
     $adminCode = attributeParityCode('admin');
     $apiCode = attributeParityCode('api');
 
@@ -141,7 +141,7 @@ it('gives a file attribute the same models on both transports', function () {
         ->and(attributeParityLoad($apiCode)->getBackendModel())->toBe('catalog/product_attribute_backend_file');
 });
 
-it('refuses an invalid code on both transports', function () {
+it('refuses an invalid code on both transports', function (): void {
     $admin = attributeViaAdmin('save', ['attribute_code' => 'Bad-Code', 'frontend_input' => 'text', 'frontend_label' => ['Pest']]);
     $api = attributeViaApi('POST', ['attributeCode' => 'Bad-Code', 'frontendLabel' => 'Pest']);
 
@@ -150,7 +150,7 @@ it('refuses an invalid code on both transports', function () {
         ->and($admin['errors'])->toBe($api['errors']);
 });
 
-it('refuses a code that the product model reserves on both transports', function () {
+it('refuses a code that the product model reserves on both transports', function (): void {
     $admin = attributeViaAdmin('save', ['attribute_code' => 'stock_item', 'frontend_input' => 'text', 'frontend_label' => ['Pest']]);
     $api = attributeViaApi('POST', ['attributeCode' => 'stock_item', 'frontendLabel' => 'Pest']);
 
@@ -160,7 +160,7 @@ it('refuses a code that the product model reserves on both transports', function
         ->and($admin['errors'])->toBe($api['errors']);
 });
 
-it('refuses a code that another product attribute has on both transports', function () {
+it('refuses a code that another product attribute has on both transports', function (): void {
     $code = attributeParityCode('taken');
     attributeParityCreate($code);
 
@@ -172,7 +172,7 @@ it('refuses a code that another product attribute has on both transports', funct
         ->and($api['errors'])->toBe(['Attribute with the same code already exists']);
 });
 
-it('refuses an input type that products do not have on both transports', function () {
+it('refuses an input type that products do not have on both transports', function (): void {
     $admin = attributeViaAdmin('save', ['attribute_code' => attributeParityCode('admin'), 'frontend_input' => 'wysiwyg', 'frontend_label' => ['Pest']]);
     $api = attributeViaApi('POST', ['attributeCode' => attributeParityCode('api'), 'frontendInput' => 'wysiwyg', 'frontendLabel' => 'Pest']);
 
@@ -182,7 +182,7 @@ it('refuses an input type that products do not have on both transports', functio
         ->and($api['errors'])->toBe($admin['errors']);
 });
 
-it('keeps the input type of a saved attribute on both transports', function () {
+it('keeps the input type of a saved attribute on both transports', function (): void {
     $attribute = attributeParityCreate(attributeParityCode('fixed'));
 
     $admin = attributeViaAdmin('save', ['attribute_id' => $attribute->getId(), 'frontend_input' => 'select', 'frontend_label' => ['Pest']]);
@@ -195,7 +195,7 @@ it('keeps the input type of a saved attribute on both transports', function () {
         ->and(Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId())->getFrontendInput())->toBe('text');
 });
 
-it('keeps the unique flag of a system attribute on both transports', function () {
+it('keeps the unique flag of a system attribute on both transports', function (): void {
     $name = attributeParityLoad('name');
     $unique = !$name->getIsUnique();
 
@@ -209,7 +209,7 @@ it('keeps the unique flag of a system attribute on both transports', function ()
         ->and(attributeParityLoad('name')->getIsUnique())->toBe($name->getIsUnique());
 });
 
-it('refuses to delete a system attribute on both transports', function () {
+it('refuses to delete a system attribute on both transports', function (): void {
     $nameId = (int) attributeParityLoad('name')->getId();
 
     $admin = attributeViaAdmin('delete', ['attribute_id' => $nameId]);
@@ -221,7 +221,7 @@ it('refuses to delete a system attribute on both transports', function () {
         ->and(attributeParityLoad('name')->getId())->not->toBeNull();
 });
 
-it('deletes a user-defined attribute on both transports', function () {
+it('deletes a user-defined attribute on both transports', function (): void {
     $forAdmin = attributeParityCreate(attributeParityCode('admin'));
     $forApi = attributeParityCreate(attributeParityCode('api'));
 
@@ -234,7 +234,7 @@ it('deletes a user-defined attribute on both transports', function () {
         ->and(Mage::getModel('catalog/resource_eav_attribute')->load($forApi->getId())->getId())->toBeNull();
 });
 
-it('answers that an attribute of another entity type does not exist on both transports', function () {
+it('answers that an attribute of another entity type does not exist on both transports', function (): void {
     $categoryName = Mage::getModel('catalog/resource_eav_attribute')->loadByCode(Mage_Catalog_Model_Category::ENTITY, 'name');
 
     $admin = attributeViaAdmin('delete', ['attribute_id' => (int) $categoryName->getId()]);
@@ -245,7 +245,7 @@ it('answers that an attribute of another entity type does not exist on both tran
         ->and($api['errors'])->toBe($admin['errors']);
 });
 
-it('removes the tags from an option label on both transports', function () {
+it('removes the tags from an option label on both transports', function (): void {
     $adminCode = attributeParityCode('admin');
     $apiCode = attributeParityCode('api');
     attributeViaAdmin('save', [
@@ -262,7 +262,7 @@ it('removes the tags from an option label on both transports', function () {
         ->and(attributeParityOptionLabels($apiCode))->toBe([0 => 'Red']);
 });
 
-it('refuses an option without an admin label on both transports', function () {
+it('refuses an option without an admin label on both transports', function (): void {
     $code = attributeParityCode('admin');
     $admin = attributeViaAdmin('save', [
         'attribute_code' => $code,
@@ -280,7 +280,7 @@ it('refuses an option without an admin label on both transports', function () {
         ->and(attributeParityLoad($code)->getId())->toBeNull();
 });
 
-it('keeps the default option when the API adds another option', function () {
+it('keeps the default option when the API adds another option', function (): void {
     $code = attributeParityCode('default');
     $attribute = attributeParityCreate($code, 'select');
     attributeParityService()->saveOptions($attribute, ['option_0' => ['labels' => [0 => 'Matte'], 'default' => true]]);

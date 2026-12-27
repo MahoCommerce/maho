@@ -28,8 +28,8 @@ function soldOutConfigurable(): Mage_Catalog_Model_Product
         ->setIsSalable(false);
 }
 
-describe('Feed stock status of a composite product with all children sold out', function () {
-    it('writes out of stock in the feed row', function () {
+describe('Feed stock status of a composite product with all children sold out', function (): void {
+    it('writes out of stock in the feed row', function (): void {
         $feed = Mage::getModel('feedmanager/feed')->setPlatform('google')->setStoreId(1);
         $row = (new Maho_FeedManager_Model_Mapper($feed))->extractProductData(soldOutConfigurable());
 
@@ -37,7 +37,7 @@ describe('Feed stock status of a composite product with all children sold out', 
             ->and($row['stock_status'])->toBe(0);
     });
 
-    it('fails a Stock Availability condition that asks for in stock', function () {
+    it('fails a Stock Availability condition that asks for in stock', function (): void {
         $condition = Mage::getModel('feedmanager/rule_condition_product')
             ->setAttribute('is_in_stock')
             ->setOperator('==')
@@ -46,7 +46,7 @@ describe('Feed stock status of a composite product with all children sold out', 
         expect($condition->validate(soldOutConfigurable()))->toBeFalse();
     });
 
-    it('outputs 0 for the Is In Stock attribute of a dynamic rule', function () {
+    it('outputs 0 for the Is In Stock attribute of a dynamic rule', function (): void {
         $method = new ReflectionMethod(Maho_FeedManager_Model_DynamicRule::class, '_getProductAttributeValue');
 
         expect($method->invoke(Mage::getModel('feedmanager/dynamicRule'), soldOutConfigurable(), 'is_in_stock'))
@@ -54,9 +54,9 @@ describe('Feed stock status of a composite product with all children sold out', 
     });
 });
 
-describe('The stock field of a platform preset', function () {
+describe('The stock field of a platform preset', function (): void {
     // The XML and JSON builders write this value without the transform of the platform
-    it('gives the value that the platform accepts', function (string $platform, string $field, string $inStock, string $outOfStock) {
+    it('gives the value that the platform accepts', function (string $platform, string $field, string $inStock, string $outOfStock): void {
         $config = Maho_FeedManager_Model_Platform::getAdapter($platform)->getDefaultMappings()[$field];
         $mapper = new Maho_FeedManager_Model_Mapper(Mage::getModel('feedmanager/feed')->setPlatform($platform)->setStoreId(1));
         $product = Mage::getModel('catalog/product');
@@ -73,7 +73,7 @@ describe('The stock field of a platform preset', function () {
         'trovaprezzi' => ['trovaprezzi', 'Stock', 'Y', 'N'],
     ]);
 
-    it('has the same value after the transform of the platform', function (string $platform, string $field) {
+    it('has the same value after the transform of the platform', function (string $platform, string $field): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter($platform);
         $config = $adapter->getDefaultMappings()[$field];
         $mapper = new Maho_FeedManager_Model_Mapper(Mage::getModel('feedmanager/feed')->setPlatform($platform)->setStoreId(1));

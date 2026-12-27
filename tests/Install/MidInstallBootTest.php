@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoInstallTestCase::class);
 
-it('serves the wizard without touching the database while the store is not installed', function () {
+it('serves the wizard without touching the database while the store is not installed', function (): void {
     $varDir = sys_get_temp_dir() . '/maho-mid-install-' . getmypid();
     mkdir($varDir, 0777, true);
 

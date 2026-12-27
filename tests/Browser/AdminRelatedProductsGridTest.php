@@ -31,11 +31,11 @@ const RELATED_GRID_ADMIN_PASSWORD = 'PestRelatedGrid2026!';
 const RELATED_GRID_ALPHA = 'Pest Related Alpha';
 const RELATED_GRID_BETA = 'Pest Related Beta';
 
-beforeEach(function () {
+beforeEach(function (): void {
     deleteRelatedGridFixtures();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteRelatedGridFixtures();
 });
 
@@ -175,7 +175,7 @@ function relatedGridCheckbox(int $productId): string
     return '#related_product_grid_table input[type="checkbox"][value="' . $productId . '"]';
 }
 
-it('keeps the related products listed and checked after sorting a column', function () {
+it('keeps the related products listed and checked after sorting a column', function (): void {
     $ids = createRelatedGridFixtures();
 
     $page = sortRelatedGridBy(visitRelatedProductsTab($ids['parent']), 'name');
@@ -188,7 +188,7 @@ it('keeps the related products listed and checked after sorting a column', funct
         ->assertChecked(relatedGridCheckbox($ids['beta']));
 });
 
-it('carries an unchecked row through the sort instead of restoring it', function () {
+it('carries an unchecked row through the sort instead of restoring it', function (): void {
     $ids = createRelatedGridFixtures();
 
     $page = visitRelatedProductsTab($ids['parent'])

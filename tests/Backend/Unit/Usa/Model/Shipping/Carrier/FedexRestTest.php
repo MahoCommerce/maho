@@ -174,8 +174,8 @@ function fedexShippedDefaults(): SimpleXMLElement
     return $xml->default->carriers->fedex;
 }
 
-describe('FedEx REST rate request payload', function () {
-    it('builds the REST envelope and drops every SOAP-only block', function () {
+describe('FedEx REST rate request payload', function (): void {
+    it('builds the REST envelope and drops every SOAP-only block', function (): void {
         $probe = fedexProbe();
         $probe->setRawRequest(fedexRawRateRequest());
 
@@ -192,7 +192,7 @@ describe('FedEx REST rate request payload', function () {
         expect($payload['accountNumber']['value'])->toBe('510087020');
     });
 
-    it('maps origin and destination onto the REST shipper/recipient addresses', function () {
+    it('maps origin and destination onto the REST shipper/recipient addresses', function (): void {
         $probe = fedexProbe();
         $probe->setRawRequest(fedexRawRateRequest());
 
@@ -208,7 +208,7 @@ describe('FedEx REST rate request payload', function () {
         ]);
     });
 
-    it('sends pickupType, packagingType and a single weighted package line item', function () {
+    it('sends pickupType, packagingType and a single weighted package line item', function (): void {
         $probe = fedexProbe();
         $probe->setRawRequest(fedexRawRateRequest());
 
@@ -225,7 +225,7 @@ describe('FedEx REST rate request payload', function () {
         expect($shipment['requestedPackageLineItems'][0]['groupPackageCount'])->toBe(1);
     });
 
-    it('ships a shipDateStamp as a plain date, not a SOAP timestamp', function () {
+    it('ships a shipDateStamp as a plain date, not a SOAP timestamp', function (): void {
         $probe = fedexProbe();
         $probe->setRawRequest(fedexRawRateRequest());
 
@@ -236,7 +236,7 @@ describe('FedEx REST rate request payload', function () {
         expect($shipment['shipDateStamp'])->toMatch('/^\d{4}-\d{2}-\d{2}$/');
     });
 
-    it('adds customs clearance detail only when the shipment crosses a border', function () {
+    it('adds customs clearance detail only when the shipment crosses a border', function (): void {
         $domestic = fedexProbe();
         $domestic->setRawRequest(fedexRawRateRequest());
         $domesticShipment = $domestic->formRateRequest(
@@ -257,7 +257,7 @@ describe('FedEx REST rate request payload', function () {
         ]);
     });
 
-    it('switches to the SmartPost service with a weight-derived indicia', function () {
+    it('switches to the SmartPost service with a weight-derived indicia', function (): void {
         $light = fedexProbe();
         $light->setRawRequest(fedexRawRateRequest(['weight' => 0.5]));
         $lightShipment = $light->formRateRequest(
@@ -279,7 +279,7 @@ describe('FedEx REST rate request payload', function () {
         expect($heavyShipment['smartPostInfoDetail']['indicia'])->toBe('PARCEL_SELECT');
     });
 
-    it('leaves serviceType unset for a general quote so FedEx returns every service', function () {
+    it('leaves serviceType unset for a general quote so FedEx returns every service', function (): void {
         $probe = fedexProbe();
         $probe->setRawRequest(fedexRawRateRequest());
 
@@ -291,12 +291,12 @@ describe('FedEx REST rate request payload', function () {
     });
 });
 
-describe('FedEx REST rate response parsing', function () {
+describe('FedEx REST rate response parsing', function (): void {
     $reply = function (string $serviceType, array $ratedShipmentDetails): array {
         return ['serviceType' => $serviceType, 'ratedShipmentDetails' => $ratedShipmentDetails];
     };
 
-    it('reads rates out of output.rateReplyDetails and filters to the allowed methods', function () use ($reply) {
+    it('reads rates out of output.rateReplyDetails and filters to the allowed methods', function () use ($reply): void {
         $response = ['output' => ['rateReplyDetails' => [
             $reply('FEDEX_GROUND', [['rateType' => 'ACCOUNT', 'totalNetCharge' => 12.50, 'currency' => 'USD']]),
             $reply('FEDEX_2_DAY', [['rateType' => 'ACCOUNT', 'totalNetCharge' => 30.00, 'currency' => 'USD']]),
@@ -310,7 +310,7 @@ describe('FedEx REST rate response parsing', function () {
         expect($result->getAllRates()[0]->getCost())->toBe(12.50);
     });
 
-    it('sorts the returned rates by price', function () use ($reply) {
+    it('sorts the returned rates by price', function () use ($reply): void {
         $response = ['output' => ['rateReplyDetails' => [
             $reply('PRIORITY_OVERNIGHT', [['rateType' => 'ACCOUNT', 'totalNetCharge' => 55.00]]),
             $reply('FEDEX_GROUND', [['rateType' => 'ACCOUNT', 'totalNetCharge' => 12.50]]),
@@ -323,7 +323,7 @@ describe('FedEx REST rate response parsing', function () {
         expect($methods)->toBe(['FEDEX_GROUND', 'FEDEX_2_DAY', 'PRIORITY_OVERNIGHT']);
     });
 
-    it('skips a zero negotiated amount instead of quoting free shipping', function () use ($reply) {
+    it('skips a zero negotiated amount instead of quoting free shipping', function () use ($reply): void {
         $response = ['output' => ['rateReplyDetails' => [
             $reply('FEDEX_GROUND', [
                 ['rateType' => 'ACCOUNT', 'totalNetCharge' => 0],
@@ -334,7 +334,7 @@ describe('FedEx REST rate response parsing', function () {
         expect(fedexProbe()->prepareRateResponse($response)->getAllRates()[0]->getCost())->toBe(20.00);
     });
 
-    it('prefers the negotiated ACCOUNT rate over the published LIST rate', function () use ($reply) {
+    it('prefers the negotiated ACCOUNT rate over the published LIST rate', function () use ($reply): void {
         $response = ['output' => ['rateReplyDetails' => [
             $reply('FEDEX_GROUND', [
                 ['rateType' => 'LIST', 'totalNetCharge' => 20.00],
@@ -347,7 +347,7 @@ describe('FedEx REST rate response parsing', function () {
         expect($result->getAllRates()[0]->getCost())->toBe(12.50);
     });
 
-    it('falls back to shipmentRateDetail.totalNetCharge when the top-level charge is absent', function () use ($reply) {
+    it('falls back to shipmentRateDetail.totalNetCharge when the top-level charge is absent', function () use ($reply): void {
         $response = ['output' => ['rateReplyDetails' => [
             $reply('FEDEX_GROUND', [
                 ['rateType' => 'ACCOUNT', 'shipmentRateDetail' => ['totalNetCharge' => 17.25, 'currency' => 'USD']],
@@ -359,7 +359,7 @@ describe('FedEx REST rate response parsing', function () {
         expect($result->getAllRates()[0]->getCost())->toBe(17.25);
     });
 
-    it('keeps the two international priority services apart rather than collapsing them', function () use ($reply) {
+    it('keeps the two international priority services apart rather than collapsing them', function () use ($reply): void {
         $probe = fedexProbe([
             'allowed_methods' => 'FEDEX_INTERNATIONAL_PRIORITY,FEDEX_INTERNATIONAL_PRIORITY_EXPRESS',
         ]);
@@ -375,7 +375,7 @@ describe('FedEx REST rate response parsing', function () {
         expect(array_map(fn($rate) => $rate->getCost(), $rates))->toBe([88.00, 129.00]);
     });
 
-    it('returns the configured error message when FedEx replies with errors', function () {
+    it('returns the configured error message when FedEx replies with errors', function (): void {
         $response = ['errors' => [['code' => 'RATE.PACKAGE.WEIGHT.INVALID', 'message' => 'Weight is invalid.']]];
 
         $result = fedexProbe()->prepareRateResponse($response);
@@ -386,12 +386,12 @@ describe('FedEx REST rate response parsing', function () {
         expect($rates[0]->getErrorMessage())->toBe('This shipping method is currently unavailable.');
     });
 
-    it('returns an error result for an empty or malformed response', function () {
+    it('returns an error result for an empty or malformed response', function (): void {
         expect(fedexProbe()->prepareRateResponse([])->getAllRates()[0])
             ->toBeInstanceOf(Mage_Shipping_Model_Rate_Result_Error::class);
     });
 
-    it('parses a real sandbox rate response end to end', function () {
+    it('parses a real sandbox rate response end to end', function (): void {
         $probe = fedexProbe([
             'allowed_methods' => 'FEDEX_GROUND,FEDEX_EXPRESS_SAVER,FEDEX_2_DAY,FEDEX_2_DAY_AM,'
                 . 'STANDARD_OVERNIGHT,PRIORITY_OVERNIGHT,FIRST_OVERNIGHT',
@@ -420,7 +420,7 @@ describe('FedEx REST rate response parsing', function () {
         expect($rates[0]->getMethodTitle())->toBe('Ground');
     });
 
-    it('drops services missing from allowed_methods when parsing the real response', function () {
+    it('drops services missing from allowed_methods when parsing the real response', function (): void {
         $probe = fedexProbe(['allowed_methods' => 'FEDEX_GROUND']);
 
         $rates = $probe->prepareRateResponse(fedexFixture('rate-response'))->getAllRates();
@@ -430,28 +430,28 @@ describe('FedEx REST rate response parsing', function () {
     });
 });
 
-describe('FedEx REST rate endpoint selection', function () {
+describe('FedEx REST rate endpoint selection', function (): void {
     $client = function (string $rateEndpoint): Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient {
         $oauth = new Mage_Usa_Model_Shipping_Carrier_Fedex_OAuthClient('id', 'secret', 'https://example.test');
 
         return new Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient($oauth, true, false, $rateEndpoint);
     };
 
-    it('uses the standard Rate endpoint by default, matching other platforms', function () use ($client) {
+    it('uses the standard Rate endpoint by default, matching other platforms', function () use ($client): void {
         expect($client(Mage_Usa_Model_Shipping_Carrier_Fedex::RATE_ENDPOINT_STANDARD)->getRateEndpoint())
             ->toBe('/rate/v1/rates/quotes');
     });
 
-    it('switches to the comprehensive endpoint for Integrator Provider accounts', function () use ($client) {
+    it('switches to the comprehensive endpoint for Integrator Provider accounts', function () use ($client): void {
         expect($client(Mage_Usa_Model_Shipping_Carrier_Fedex::RATE_ENDPOINT_COMPREHENSIVE)->getRateEndpoint())
             ->toBe('/rate/v1/comprehensiverates/quotes');
     });
 
-    it('falls back to the standard endpoint for an unrecognised config value', function () use ($client) {
+    it('falls back to the standard endpoint for an unrecognised config value', function () use ($client): void {
         expect($client('')->getRateEndpoint())->toBe('/rate/v1/rates/quotes');
     });
 
-    it('resolves the sandbox and production hosts', function () {
+    it('resolves the sandbox and production hosts', function (): void {
         expect(Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient::getBaseUrl(true))
             ->toBe('https://apis-sandbox.fedex.com');
         expect(Mage_Usa_Model_Shipping_Carrier_Fedex_RestClient::getBaseUrl(false))
@@ -459,8 +459,8 @@ describe('FedEx REST rate endpoint selection', function () {
     });
 });
 
-describe('FedEx REST tracking response parsing', function () {
-    it('maps a real sandbox track response onto the tracking result', function () {
+describe('FedEx REST tracking response parsing', function (): void {
+    it('maps a real sandbox track response onto the tracking result', function (): void {
         $result = fedexProbe()->parseTrackingResponse('122816215025810', fedexTrackFixture());
         $trackings = $result->getAllTrackings();
 
@@ -480,7 +480,7 @@ describe('FedEx REST tracking response parsing', function () {
         expect($data['shippeddate'])->toBe('2020-08-15');
     });
 
-    it('turns every scan event into a progress detail row', function () {
+    it('turns every scan event into a progress detail row', function (): void {
         $result = fedexProbe()->parseTrackingResponse('122816215025810', fedexTrackFixture());
         $progress = $result->getAllTrackings()[0]->getAllData()['progressdetail'];
 
@@ -493,7 +493,7 @@ describe('FedEx REST tracking response parsing', function () {
         expect($progress[1]['deliverylocation'])->toBe('KINGSPORT, TN, US');
     });
 
-    it('returns a tracking result after the same carrier object collected rates', function () {
+    it('returns a tracking result after the same carrier object collected rates', function (): void {
         $probe = fedexProbe();
         $probe->useRateResult();
 
@@ -503,7 +503,7 @@ describe('FedEx REST tracking response parsing', function () {
             ->and($result->getAllTrackings())->toHaveCount(1);
     });
 
-    it('appends a tracking error when FedEx reports one for the number', function () {
+    it('appends a tracking error when FedEx reports one for the number', function (): void {
         $response = ['output' => ['completeTrackResults' => [[
             'trackingNumber' => '999999999999',
             'trackResults' => [[
@@ -520,7 +520,7 @@ describe('FedEx REST tracking response parsing', function () {
         expect($errors[0]->getData('error_message'))->toBe('Tracking number not found');
     });
 
-    it('appends a tracking error for a top-level REST error payload', function () {
+    it('appends a tracking error for a top-level REST error payload', function (): void {
         $response = ['errors' => [['code' => 'FORBIDDEN.ERROR', 'message' => 'We could not authorize your credentials.']]];
 
         $result = fedexProbe()->parseTrackingResponse('122816215025810', $response);
@@ -531,7 +531,7 @@ describe('FedEx REST tracking response parsing', function () {
     });
 });
 
-describe('FedEx REST shipment request payload', function () {
+describe('FedEx REST shipment request payload', function (): void {
     $shipmentRequest = function (array $overrides = []): \Maho\DataObject {
         $request = new \Maho\DataObject();
         $request->addData(array_merge([
@@ -575,7 +575,7 @@ describe('FedEx REST shipment request payload', function () {
         return $request;
     };
 
-    it('builds the REST ship envelope with no SOAP auth block', function () use ($shipmentRequest) {
+    it('builds the REST ship envelope with no SOAP auth block', function () use ($shipmentRequest): void {
         $payload = fedexProbe()->formShipmentRequest($shipmentRequest());
 
         expect($payload)->toHaveKey('accountNumber')
@@ -587,7 +587,7 @@ describe('FedEx REST shipment request payload', function () {
         expect($payload['labelResponseOptions'])->toBe('LABEL');
     });
 
-    it('maps shipper and recipient onto REST contact/address objects', function () use ($shipmentRequest) {
+    it('maps shipper and recipient onto REST contact/address objects', function () use ($shipmentRequest): void {
         $shipment = fedexProbe()->formShipmentRequest($shipmentRequest())['requestedShipment'];
 
         expect($shipment['shipper']['contact']['personName'])->toBe('Jane Shipper');
@@ -597,7 +597,7 @@ describe('FedEx REST shipment request payload', function () {
         expect($shipment['recipients'][0]['address']['postalCode'])->toBe('90210');
     });
 
-    it('requests a label and carries the package weight, dimensions and signature option', function () use ($shipmentRequest) {
+    it('requests a label and carries the package weight, dimensions and signature option', function () use ($shipmentRequest): void {
         $shipment = fedexProbe()->formShipmentRequest($shipmentRequest())['requestedShipment'];
         $lineItem = $shipment['requestedPackageLineItems'][0];
 
@@ -610,13 +610,13 @@ describe('FedEx REST shipment request payload', function () {
         expect($lineItem['packageSpecialServices']['signatureOptionType'])->toBe('ADULT');
     });
 
-    it('bills the recipient for a return shipment', function () use ($shipmentRequest) {
+    it('bills the recipient for a return shipment', function () use ($shipmentRequest): void {
         $shipment = fedexProbe()->formShipmentRequest($shipmentRequest(['is_return' => true]))['requestedShipment'];
 
         expect($shipment['shippingChargesPayment']['paymentType'])->toBe('RECIPIENT');
     });
 
-    it('maps a pre-migration SOAP service code onto its REST serviceType', function () use ($shipmentRequest) {
+    it('maps a pre-migration SOAP service code onto its REST serviceType', function () use ($shipmentRequest): void {
         $shipment = fedexProbe()->formShipmentRequest(
             $shipmentRequest(['shipping_method' => 'INTERNATIONAL_PRIORITY']),
         )['requestedShipment'];
@@ -625,7 +625,7 @@ describe('FedEx REST shipment request payload', function () {
     });
 });
 
-describe('FedEx REST shipment response parsing', function () {
+describe('FedEx REST shipment response parsing', function (): void {
     $shipmentRequest = function (): \Maho\DataObject {
         return new \Maho\DataObject([
             'store_id' => 1,
@@ -647,7 +647,7 @@ describe('FedEx REST shipment response parsing', function () {
         ]);
     };
 
-    it('stores the package tracking number, not the repeated master number', function () use ($shipmentRequest) {
+    it('stores the package tracking number, not the repeated master number', function () use ($shipmentRequest): void {
         $probe = fedexProbe();
         $probe->shipmentResponses = [[
             'output' => ['transactionShipments' => [[
@@ -666,7 +666,7 @@ describe('FedEx REST shipment response parsing', function () {
         expect($result->getShippingLabelContent())->toBe('%PDF-label');
     });
 
-    it('reports an error when FedEx answers success without a label', function () use ($shipmentRequest) {
+    it('reports an error when FedEx answers success without a label', function () use ($shipmentRequest): void {
         $probe = fedexProbe();
         $probe->shipmentResponses = [['output' => ['transactionShipments' => []]]];
 
@@ -677,11 +677,11 @@ describe('FedEx REST shipment response parsing', function () {
     });
 });
 
-describe('FedEx REST shipment rollback', function () {
+describe('FedEx REST shipment rollback', function (): void {
     $ok = ['output' => ['cancelledShipment' => true, 'message' => 'Shipment is successfully cancelled']];
     $refused = ['output' => ['cancelledShipment' => false, 'message' => 'We are unable to process this request.']];
 
-    it('cancels every package it is handed', function () use ($ok) {
+    it('cancels every package it is handed', function () use ($ok): void {
         $probe = fedexProbe(['account' => '510087020']);
         $probe->cancelResponses = [$ok, $ok];
 
@@ -699,14 +699,14 @@ describe('FedEx REST shipment rollback', function () {
         expect($probe->cancelRequests[1]['trackingNumber'])->toBe('794846963407');
     });
 
-    it('reports failure when FedEx refuses a cancel despite answering HTTP 200', function () use ($refused) {
+    it('reports failure when FedEx refuses a cancel despite answering HTTP 200', function () use ($refused): void {
         $probe = fedexProbe();
         $probe->cancelResponses = [$refused];
 
         expect($probe->rollBack([['tracking_number' => '794846961014']]))->toBeFalse();
     });
 
-    it('still attempts the remaining packages after one is refused', function () use ($ok, $refused) {
+    it('still attempts the remaining packages after one is refused', function () use ($ok, $refused): void {
         $probe = fedexProbe();
         $probe->cancelResponses = [$refused, $ok];
 
@@ -719,7 +719,7 @@ describe('FedEx REST shipment rollback', function () {
         expect($probe->cancelRequests)->toHaveCount(2);
     });
 
-    it('treats an empty or error response as a failed cancel', function () {
+    it('treats an empty or error response as a failed cancel', function (): void {
         $probe = fedexProbe();
         $probe->cancelResponses = [['errors' => [['code' => 'FORBIDDEN.ERROR', 'message' => 'nope']]]];
 
@@ -727,22 +727,22 @@ describe('FedEx REST shipment rollback', function () {
     });
 });
 
-describe('FedEx REST credential guard', function () {
-    it('collects no rates while the carrier is inactive', function () {
+describe('FedEx REST credential guard', function (): void {
+    it('collects no rates while the carrier is inactive', function (): void {
         $probe = fedexProbe(['active' => 0]);
 
         expect($probe->collectRates(new Mage_Shipping_Model_Rate_Request()))->toBeFalse();
     });
 
-    it('collects no rates when enabled without OAuth credentials', function () {
+    it('collects no rates when enabled without OAuth credentials', function (): void {
         $probe = fedexProbe(['active' => 1, 'client_id' => '', 'client_secret' => '']);
 
         expect($probe->collectRates(new Mage_Shipping_Model_Rate_Request()))->toBeFalse();
     });
 });
 
-describe('FedEx REST configuration', function () {
-    it('replaces the SOAP credentials with encrypted OAuth credentials', function () {
+describe('FedEx REST configuration', function (): void {
+    it('replaces the SOAP credentials with encrypted OAuth credentials', function (): void {
         $fedex = fedexShippedDefaults();
 
         expect($fedex->meter_number)->toBeEmpty();
@@ -755,7 +755,7 @@ describe('FedEx REST configuration', function () {
         }
     });
 
-    it('exposes Client ID and Client Secret as obscured admin fields', function () {
+    it('exposes Client ID and Client Secret as obscured admin fields', function (): void {
         $fields = Mage::getConfig()
             ->loadModulesConfiguration('system.xml')
             ->getNode('sections/carriers/groups/fedex/fields');
@@ -767,7 +767,7 @@ describe('FedEx REST configuration', function () {
         expect($fields->password)->toBeEmpty();
     });
 
-    it('defaults dropoff to a REST pickup type and offers only REST pickup types', function () {
+    it('defaults dropoff to a REST pickup type and offers only REST pickup types', function (): void {
         expect((string) fedexShippedDefaults()->dropoff)->toBe('USE_SCHEDULED_PICKUP');
 
         expect(array_keys(Mage::getModel('usa/shipping_carrier_fedex')->getCodes('dropoff')))
@@ -777,7 +777,7 @@ describe('FedEx REST configuration', function () {
             ]);
     });
 
-    it('ships canonical REST service codes in the default allowed_methods', function () {
+    it('ships canonical REST service codes in the default allowed_methods', function (): void {
         $allowed = explode(',', (string) fedexShippedDefaults()->allowed_methods);
 
         expect($allowed)->toContain('FEDEX_INTERNATIONAL_PRIORITY');
@@ -788,7 +788,7 @@ describe('FedEx REST configuration', function () {
         expect($allowed)->not->toContain('FEDEX_NATIONAL_FREIGHT');
     });
 
-    it('defaults to the standard rate endpoint and offers the comprehensive one', function () {
+    it('defaults to the standard rate endpoint and offers the comprehensive one', function (): void {
         expect((string) fedexShippedDefaults()->rate_endpoint)
             ->toBe(Mage_Usa_Model_Shipping_Carrier_Fedex::RATE_ENDPOINT_STANDARD);
 
@@ -796,7 +796,7 @@ describe('FedEx REST configuration', function () {
             ->toBe(['standard', 'comprehensive']);
     });
 
-    it('defaults the weight unit so the rate payload never sends a null unit', function () {
+    it('defaults the weight unit so the rate payload never sends a null unit', function (): void {
         // FedEx rejects weight.units: null outright, and this node had no default at all,
         // so an unsaved FedEx config produced an unquotable request.
         expect((string) fedexShippedDefaults()->unit_of_measure)->toBe('LB');
@@ -810,7 +810,7 @@ describe('FedEx REST configuration', function () {
         expect($shipment['requestedPackageLineItems'][0]['weight']['units'])->toBe('LB');
     });
 
-    it('no longer ships the SOAP WSDL files', function () {
+    it('no longer ships the SOAP WSDL files', function (): void {
         expect(is_dir(Mage::getModuleDir('etc', 'Mage_Usa') . DS . 'wsdl' . DS . 'FedEx'))->toBeFalse();
     });
 });

@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('saves a customer collection that has no store', function () {
+it('saves a customer collection that has no store', function (): void {
     $collection = new Mage_Customer_Model_Entity_Customer_Collection();
     $collection->addAttributeToFilter('entity_id', 0);
     $adapter = Mage::getModel('customer/convert_adapter_customer');
@@ -19,7 +19,7 @@ it('saves a customer collection that has no store', function () {
     expect($adapter->save())->toBe($adapter);
 });
 
-it('imports a new customer as confirmed, and keeps the key of a pending customer in a later row', function () {
+it('imports a new customer as confirmed, and keeps the key of a pending customer in a later row', function (): void {
     $pending = Mage::getModel('customer/customer')->setWebsiteId(1)
         ->addData(['email' => 'import-' . uniqid() . '@example.com', 'firstname' => 'Import', 'lastname' => 'Pending']);
     $pending->save();

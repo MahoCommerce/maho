@@ -127,7 +127,7 @@ function placeOrderSpy(): Mage_Sales_Service_Order
     return $spy;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -141,7 +141,7 @@ beforeEach(function () {
     $this->carts = [placeOrderCart(), placeOrderCart()];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::unregister('_service/sales/order');
     Mage::unregister('_helper/checkout');
     foreach ($this->carts as $cart) {
@@ -155,7 +155,7 @@ afterEach(function () {
     }
 });
 
-it('places the order with one new order email, one checkout_submit_all_after and a guest token on both transports', function () {
+it('places the order with one new order email, one checkout_submit_all_after and a guest token on both transports', function (): void {
     [$webCart, $apiCart] = $this->carts;
     $spy = $this->spy;
     $listener = new class ($spy) {
@@ -217,7 +217,7 @@ it('places the order with one new order email, one checkout_submit_all_after and
         ->and(placeOrderReload($apiCart)->getIsActive())->toBeFalse();
 });
 
-it('sends no new order email when an observer of checkout_type_onepage_save_order_after stops it', function () {
+it('sends no new order email when an observer of checkout_type_onepage_save_order_after stops it', function (): void {
     $listener = new class {
         public function stopEmail(Maho\Event\Observer $observer): void
         {
@@ -244,7 +244,7 @@ it('sends no new order email when an observer of checkout_type_onepage_save_orde
         ->and($this->spy->newOrderEmails)->toBe([]);
 });
 
-it('places a Staff order of the API without the email when the body asks for none', function () {
+it('places a Staff order of the API without the email when the body asks for none', function (): void {
     $api = placeOrderViaApi($this->carts[1], ['sendConfirmation' => false], asStaff: true);
 
     expect($api['status'])->toBe(200)
@@ -252,7 +252,7 @@ it('places a Staff order of the API without the email when the body asks for non
         ->and($this->spy->newOrderEmails)->toBe([]);
 });
 
-it('refuses a line with an error with the same message on both transports', function () {
+it('refuses a line with an error with the same message on both transports', function (): void {
     [$webCart, $apiCart] = $this->carts;
     $stockItem = Mage::getModel('cataloginventory/stock_item')->loadByProduct((int) $webCart->getItemsCollection()->getFirstItem()->getProductId());
     $stock = [$stockItem->getQty(), $stockItem->getIsInStock()];
@@ -276,7 +276,7 @@ it('refuses a line with an error with the same message on both transports', func
         ->and(array_unique($api['fields']))->toBe(['items']);
 });
 
-it('refuses a payment method that is no longer available, for a caller that selected it before', function () {
+it('refuses a payment method that is no longer available, for a caller that selected it before', function (): void {
     $quote = placeOrderReload($this->carts[0]);
     Mage::app()->getStore()->setConfig('payment/checkmo/active', '0');
 
@@ -293,7 +293,7 @@ it('refuses a payment method that is no longer available, for a caller that sele
         ->and(placeOrderOf($this->carts[0])->getId())->toBeNull();
 });
 
-it('refuses an order with a card method that the one-step checkout saved without its card fields', function () {
+it('refuses an order with a card method that the one-step checkout saved without its card fields', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig('payment/authorizenet/active', '1');
     $store->setConfig('payment/authorizenet/cctypes', 'VI');
@@ -307,18 +307,18 @@ it('refuses an order with a card method that the one-step checkout saved without
         ->and(placeOrderOf($this->carts[0])->getId())->toBeNull();
 });
 
-describe('the minimum order amount', function () {
-    beforeEach(function () {
+describe('the minimum order amount', function (): void {
+    beforeEach(function (): void {
         Mage::app()->getStore()->setConfig('sales/minimum_order/active', '1');
         Mage::app()->getStore()->setConfig('sales/minimum_order/amount', '1000000');
         Mage::app()->getStore()->setConfig('sales/minimum_order/error_message', '');
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::app()->getStore()->setConfig('sales/minimum_order/active', '0');
     });
 
-    it('refuses an order of a Customer with the same message on both transports', function () {
+    it('refuses an order of a Customer with the same message on both transports', function (): void {
         [$webCart, $apiCart] = $this->carts;
 
         $web = placeOrderViaWeb($webCart);
@@ -331,7 +331,7 @@ describe('the minimum order amount', function () {
             ->and($api['fields'])->toBe(['subtotal']);
     });
 
-    it('does not apply to Staff, as in the admin order create', function () {
+    it('does not apply to Staff, as in the admin order create', function (): void {
         $api = placeOrderViaApi($this->carts[1], asStaff: true);
 
         expect($api['status'])->toBe(200)
@@ -339,20 +339,20 @@ describe('the minimum order amount', function () {
     });
 });
 
-describe('the terms and conditions', function () {
-    beforeEach(function () {
+describe('the terms and conditions', function (): void {
+    beforeEach(function (): void {
         $this->agreement = Mage::getModel('checkout/agreement')->setData([
             'name' => 'Pest terms', 'content' => 'Terms', 'checkbox_text' => 'I agree', 'is_active' => 1, 'stores' => [0],
         ])->save();
         Mage::app()->getStore()->setConfig('checkout/options/enable_agreements', '1');
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::app()->getStore()->setConfig('checkout/options/enable_agreements', '0');
         $this->agreement->delete();
     });
 
-    it('refuses an order without them with the same message on both transports', function () {
+    it('refuses an order without them with the same message on both transports', function (): void {
         [$webCart, $apiCart] = $this->carts;
 
         $web = placeOrderViaWeb($webCart);
@@ -365,7 +365,7 @@ describe('the terms and conditions', function () {
             ->and($api['fields'])->toBe(['agreementIds']);
     });
 
-    it('places the order when the customer accepts them on both transports', function () {
+    it('places the order when the customer accepts them on both transports', function (): void {
         [$webCart, $apiCart] = $this->carts;
         $agreementId = (int) $this->agreement->getId();
 
@@ -376,7 +376,7 @@ describe('the terms and conditions', function () {
             ->and($api['status'])->toBe(200);
     });
 
-    it('keeps the proof of the acceptance with the order on both transports', function () {
+    it('keeps the proof of the acceptance with the order on both transports', function (): void {
         [$webCart, $apiCart] = $this->carts;
         $agreementId = (int) $this->agreement->getId();
 
@@ -396,7 +396,7 @@ describe('the terms and conditions', function () {
         }
     });
 
-    it('keeps no proof of an agreement that the checkout does not show', function () {
+    it('keeps no proof of an agreement that the checkout does not show', function (): void {
         [, $apiCart] = $this->carts;
         $agreementId = (int) $this->agreement->getId();
         $registrationOnly = Mage::getModel('checkout/agreement')->setData([
@@ -417,7 +417,7 @@ describe('the terms and conditions', function () {
     });
 });
 
-it('refuses a placement while another connection places the same cart, on both transports', function () {
+it('refuses a placement while another connection places the same cart, on both transports', function (): void {
     $connection = Mage::getSingleton('core/resource')->createUnsharedConnection();
     $locks = array_map(fn(Mage_Sales_Model_Quote $cart): string => 'maho_quote_place_order:' . $cart->getId(), $this->carts);
     foreach ($locks as $lock) {
@@ -441,7 +441,7 @@ it('refuses a placement while another connection places the same cart, on both t
         ->and(placeOrderOf($this->carts[1])->getId())->toBeNull();
 });
 
-it('refuses a gift card that another order spends during the placement, and sends the payment failed email, on both transports', function () {
+it('refuses a gift card that another order spends during the placement, and sends the payment failed email, on both transports', function (): void {
     $giftcards = [];
     foreach ($this->carts as $cart) {
         $giftcard = Mage::getModel('giftcard/giftcard')
@@ -507,8 +507,8 @@ function placeOrderViaAdminGraphQl(Mage_Sales_Model_Quote $quote, array $variabl
     return $handler->handlePlaceOrder(['cartId' => (int) $quote->getId()] + $variables);
 }
 
-describe('the REST API and the admin GraphQL API', function () {
-    it('refuse a guest email that is not valid', function () {
+describe('the REST API and the admin GraphQL API', function (): void {
+    it('refuse a guest email that is not valid', function (): void {
         [$staffCart, $apiCart] = $this->carts;
 
         $api = placeOrderViaApi($apiCart, ['guestEmail' => 'not-an-email']);
@@ -522,7 +522,7 @@ describe('the REST API and the admin GraphQL API', function () {
             ->and(placeOrderOf($apiCart)->getId())->toBeNull();
     });
 
-    it('dispatch sales_api_place_order_before once before each order', function () {
+    it('dispatch sales_api_place_order_before once before each order', function (): void {
         [$staffCart, $apiCart] = $this->carts;
         $listener = new class {
             /** @var list<array{quote: int, payment: ?string, shipping: ?string, ordered: bool}> */
@@ -564,7 +564,7 @@ describe('the REST API and the admin GraphQL API', function () {
     });
 });
 
-it('places no order in the one page checkout when the total is not the one that the page showed', function () {
+it('places no order in the one page checkout when the total is not the one that the page showed', function (): void {
     $cart = $this->carts[0];
     $total = (float) $cart->getGrandTotal();
 
@@ -581,7 +581,7 @@ it('places no order in the one page checkout when the total is not the one that 
         ->and((float) placeOrderOf($cart)->getGrandTotal())->toBe($total);
 });
 
-it('places no order when another order spends a part of the gift card after the check of the total', function () {
+it('places no order when another order spends a part of the gift card after the check of the total', function (): void {
     $cart = $this->carts[0];
     $giftcard = Mage::getModel('giftcard/giftcard')
         ->setCode(Mage::helper('giftcard')->generateCode())

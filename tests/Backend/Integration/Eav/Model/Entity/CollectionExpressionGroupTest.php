@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * groupByAttribute() on the alias of addExpressionAttributeToSelect() groups by the SQL expression. The select
  * quoted the expression as a column name before.
  */
-it('groups by the SQL expression of an expression attribute', function () {
+it('groups by the SQL expression of an expression attribute', function (): void {
     $collection = Mage::getResourceModel('customer/customer_collection')->addNameToSelect();
     $collection->groupByAttribute('name');
 
@@ -34,7 +34,7 @@ it('groups by the SQL expression of an expression attribute', function () {
     expect(fn() => $collection->getConnection()->fetchAll($select))->not->toThrow(Throwable::class);
 });
 
-it('filters on the name expression of a grouped customer collection', function () {
+it('filters on the name expression of a grouped customer collection', function (): void {
     $collection = Mage::getResourceModel('customer/customer_collection')->addNameToSelect();
     $collection->addAttributeToFilter('name', ['like' => '%a%'])->groupByAttribute('name');
 

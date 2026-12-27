@@ -32,8 +32,8 @@ function privacyCenterActionAfterPreDispatch(string $action): string
     return $request->getActionName();
 }
 
-describe('Privacy Center account controller when the module is off', function () {
-    beforeEach(function () {
+describe('Privacy Center account controller when the module is off', function (): void {
+    beforeEach(function (): void {
         // The session models would otherwise name a PHP session that another suite already started in this process
         Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
         $session = new Session(new MockArraySessionStorage());
@@ -45,19 +45,19 @@ describe('Privacy Center account controller when the module is off', function ()
         $this->store->setConfig('privacy/general/enabled', '0');
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->store->setConfig('privacy/general/enabled', $this->before);
     });
 
-    it('sends the other pages to the no-route page', function () {
+    it('sends the other pages to the no-route page', function (): void {
         expect(privacyCenterActionAfterPreDispatch('deletion'))->toBe('noRoute');
     });
 
-    it('still serves the terms and conditions page', function () {
+    it('still serves the terms and conditions page', function (): void {
         expect(privacyCenterActionAfterPreDispatch('agreements'))->toBe('agreements');
     });
 
-    it('still serves the acceptance of the terms and conditions', function () {
+    it('still serves the acceptance of the terms and conditions', function (): void {
         expect(privacyCenterActionAfterPreDispatch('accept'))->toBe('accept');
     });
 });

@@ -16,8 +16,8 @@ uses(Tests\MahoBackendTestCase::class);
  * identifier forwards to the no-route action, which answers 404, so that search engines
  * do not index it.
  */
-describe('CMS No Route Page URL', function () {
-    beforeEach(function () {
+describe('CMS No Route Page URL', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
         $this->store = Mage::app()->getStore();
         $this->savedNoRoute = $this->store->getConfig(Mage_Cms_Helper_Page::XML_PATH_NO_ROUTE_PAGE);
@@ -32,13 +32,13 @@ describe('CMS No Route Page URL', function () {
             ->save();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->store->setConfig(Mage_Cms_Helper_Page::XML_PATH_NO_ROUTE_PAGE, $this->savedNoRoute);
         $this->page->delete();
         Mage::unregister('_singleton/cms/page');
     });
 
-    it('forwards the identifier of the no-route page to the no-route action', function (bool $withPageId) {
+    it('forwards the identifier of the no-route page to the no-route action', function (bool $withPageId): void {
         $value = $this->page->getIdentifier() . ($withPageId ? '|' . $this->page->getId() : '');
         $this->store->setConfig(Mage_Cms_Helper_Page::XML_PATH_NO_ROUTE_PAGE, $value);
 
@@ -58,7 +58,7 @@ describe('CMS No Route Page URL', function () {
         'setting holds the identifier and the page id' => [true],
     ]);
 
-    it('does not resolve the identifier of the no-route page in the URL resolver API', function () {
+    it('does not resolve the identifier of the no-route page in the URL resolver API', function (): void {
         $resolve = fn(): string => new Mage\Core\Api\UrlResolverProvider()
             ->provide(new ApiPlatform\Metadata\Get(), [], ['filters' => ['path' => $this->page->getIdentifier()]])
             ->type;

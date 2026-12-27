@@ -9,54 +9,54 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Giftcard Product Type Constants', function () {
-    test('has correct type code constant', function () {
+describe('Giftcard Product Type Constants', function (): void {
+    test('has correct type code constant', function (): void {
         expect(Maho_Giftcard_Model_Product_Type_Giftcard::TYPE_CODE)->toBe('giftcard');
     });
 });
 
-describe('Giftcard Product Type Properties', function () {
-    beforeEach(function () {
+describe('Giftcard Product Type Properties', function (): void {
+    beforeEach(function (): void {
         $this->product = Mage::getModel('catalog/product');
         $this->product->setTypeId('giftcard');
         $this->typeInstance = Mage::getSingleton('catalog/product_type')->factory($this->product);
     });
 
-    test('isVirtual always returns true', function () {
+    test('isVirtual always returns true', function (): void {
         expect($this->typeInstance->isVirtual())->toBeTrue();
         expect($this->typeInstance->isVirtual($this->product))->toBeTrue();
     });
 
-    test('isSalable always returns true', function () {
+    test('isSalable always returns true', function (): void {
         expect($this->typeInstance->isSalable())->toBeTrue();
         expect($this->typeInstance->isSalable($this->product))->toBeTrue();
     });
 
-    test('canConfigure returns true', function () {
+    test('canConfigure returns true', function (): void {
         expect($this->typeInstance->canConfigure())->toBeTrue();
         expect($this->typeInstance->canConfigure($this->product))->toBeTrue();
     });
 
-    test('hasRequiredOptions returns true', function () {
+    test('hasRequiredOptions returns true', function (): void {
         expect($this->typeInstance->hasRequiredOptions())->toBeTrue();
         expect($this->typeInstance->hasRequiredOptions($this->product))->toBeTrue();
     });
 
-    test('hasOptions returns true', function () {
+    test('hasOptions returns true', function (): void {
         expect($this->typeInstance->hasOptions())->toBeTrue();
         expect($this->typeInstance->hasOptions($this->product))->toBeTrue();
     });
 });
 
-describe('Giftcard Product Type Price Calculation', function () {
-    beforeEach(function () {
+describe('Giftcard Product Type Price Calculation', function (): void {
+    beforeEach(function (): void {
         $this->product = Mage::getModel('catalog/product');
         $this->product->setTypeId('giftcard');
         $this->product->setStoreId(1);
         $this->typeInstance = Mage::getSingleton('catalog/product_type')->factory($this->product);
     });
 
-    test('getMinimumPrice returns lowest fixed amount', function () {
+    test('getMinimumPrice returns lowest fixed amount', function (): void {
         $this->product->setData('giftcard_amounts', '25, 50, 100');
         $this->product->setData('giftcard_type', 'fixed');
 
@@ -64,7 +64,7 @@ describe('Giftcard Product Type Price Calculation', function () {
         expect($minPrice)->toBe(25.0);
     });
 
-    test('getMinimumPrice returns min_amount for custom type', function () {
+    test('getMinimumPrice returns min_amount for custom type', function (): void {
         $this->product->setData('giftcard_type', 'custom');
         $this->product->setData('giftcard_min_amount', 10.00);
         $this->product->setData('giftcard_max_amount', 500.00);
@@ -73,7 +73,7 @@ describe('Giftcard Product Type Price Calculation', function () {
         expect($minPrice)->toBe(10.0);
     });
 
-    test('getMinimumPrice returns zero when no amounts configured', function () {
+    test('getMinimumPrice returns zero when no amounts configured', function (): void {
         $this->product->setData('giftcard_type', 'custom');
         // No min amount set
 
@@ -81,7 +81,7 @@ describe('Giftcard Product Type Price Calculation', function () {
         expect($minPrice)->toBe(0.0);
     });
 
-    test('getPrice returns custom price when set', function () {
+    test('getPrice returns custom price when set', function (): void {
         $this->product->setCustomPrice(75.00);
 
         $price = $this->typeInstance->getPrice($this->product);
@@ -89,14 +89,14 @@ describe('Giftcard Product Type Price Calculation', function () {
     });
 });
 
-describe('Giftcard Product Type processBuyRequest', function () {
-    beforeEach(function () {
+describe('Giftcard Product Type processBuyRequest', function (): void {
+    beforeEach(function (): void {
         $this->product = Mage::getModel('catalog/product');
         $this->product->setTypeId('giftcard');
         $this->typeInstance = Mage::getSingleton('catalog/product_type')->factory($this->product);
     });
 
-    test('extracts all gift card fields from buy request', function () {
+    test('extracts all gift card fields from buy request', function (): void {
         $buyRequest = new Maho\DataObject([
             'giftcard_amount' => 50.00,
             'giftcard_recipient_name' => 'John Doe',
@@ -119,7 +119,7 @@ describe('Giftcard Product Type processBuyRequest', function () {
         expect($result['giftcard_delivery_date'])->toBe('2025-12-25');
     });
 
-    test('handles missing fields gracefully', function () {
+    test('handles missing fields gracefully', function (): void {
         $buyRequest = new Maho\DataObject([
             'giftcard_amount' => 100.00,
         ]);

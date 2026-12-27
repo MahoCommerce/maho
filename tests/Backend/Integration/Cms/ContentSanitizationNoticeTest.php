@@ -15,8 +15,8 @@ uses(Tests\MahoBackendTestCase::class);
  * Before this change the admin only saw the message "The block has been saved."
  * The resource model now records each removal, and the controller shows a notice.
  */
-describe('sanitization notice', function () {
-    it('records the elements the sanitizer removed from a block', function () {
+describe('sanitization notice', function (): void {
+    it('records the elements the sanitizer removed from a block', function (): void {
         $block = Mage::getModel('cms/block')
             ->setTitle('Icon Block')
             ->setIdentifier('icon-block-' . uniqid())
@@ -30,7 +30,7 @@ describe('sanitization notice', function () {
         $block->delete();
     });
 
-    it('records the elements the sanitizer removed from a page', function () {
+    it('records the elements the sanitizer removed from a page', function (): void {
         $page = Mage::getModel('cms/page')
             ->setTitle('Icon Page')
             ->setIdentifier('icon-page-' . uniqid())
@@ -45,7 +45,7 @@ describe('sanitization notice', function () {
         $page->delete();
     });
 
-    it('records nothing for content the sanitizer keeps whole', function () {
+    it('records nothing for content the sanitizer keeps whole', function (): void {
         $block = Mage::getModel('cms/block')
             ->setTitle('Plain Block')
             ->setIdentifier('plain-block-' . uniqid())
@@ -59,7 +59,7 @@ describe('sanitization notice', function () {
         $block->delete();
     });
 
-    it('turns the record into a notice, so no controller needs a call of its own', function () {
+    it('turns the record into a notice, so no controller needs a call of its own', function (): void {
         Mage::getSingleton('adminhtml/session')->getMessages(true);
 
         $block = Mage::getModel('cms/block')->setData('removed_html', ['<iframe>', 'onclick on <p>']);
@@ -76,7 +76,7 @@ describe('sanitization notice', function () {
             ->and(implode(' ', $texts))->toContain('onclick on <p>');
     });
 
-    it('says nothing when the save removed nothing', function () {
+    it('says nothing when the save removed nothing', function (): void {
         Mage::getSingleton('adminhtml/session')->getMessages(true);
 
         Mage::getModel('adminhtml/observer')->displayRemovedHtml(
@@ -86,7 +86,7 @@ describe('sanitization notice', function () {
         expect(Mage::getSingleton('adminhtml/session')->getMessages(true)->getItems())->toBe([]);
     });
 
-    it('does not write the record to the content column', function () {
+    it('does not write the record to the content column', function (): void {
         $block = Mage::getModel('cms/block')
             ->setTitle('Reload Block')
             ->setIdentifier('reload-block-' . uniqid())

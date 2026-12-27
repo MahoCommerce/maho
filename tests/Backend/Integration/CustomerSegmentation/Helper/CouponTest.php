@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->rule = Mage::getModel('salesrule/rule')
         ->setName('Automation coupon recipient ' . uniqid())
         ->setIsActive()
@@ -25,11 +25,11 @@ beforeEach(function () {
     [$this->customerA, $this->customerB] = array_map(intval(...), $customerIds);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->rule->delete();
 });
 
-test('a customer gets back their own unused coupon and never the coupon of another customer', function () {
+test('a customer gets back their own unused coupon and never the coupon of another customer', function (): void {
     $helper = Mage::helper('customersegmentation/coupon');
     $ruleId = (int) $this->rule->getId();
 
@@ -44,7 +44,7 @@ test('a customer gets back their own unused coupon and never the coupon of anoth
         ->and($codeB)->not->toBe($codeA);
 });
 
-test('an automation coupon with no recorded recipient is not given to a customer', function () {
+test('an automation coupon with no recorded recipient is not given to a customer', function (): void {
     $legacyCode = 'LEGACY' . $this->customerB . strtoupper(bin2hex(random_bytes(3)));
     Mage::getModel('salesrule/coupon')
         ->setRuleId((int) $this->rule->getId())
@@ -61,7 +61,7 @@ test('an automation coupon with no recorded recipient is not given to a customer
         ->and($code)->not->toBe($legacyCode);
 });
 
-test('no coupon stays on the rule when its recipient cannot be recorded', function () {
+test('no coupon stays on the rule when its recipient cannot be recorded', function (): void {
     $ruleId = (int) $this->rule->getId();
 
     $code = Mage::helper('customersegmentation/coupon')->generateCustomerCoupon(999999, $ruleId, 'OWN', 30);
@@ -70,7 +70,7 @@ test('no coupon stays on the rule when its recipient cannot be recorded', functi
         ->and(Mage::getResourceModel('salesrule/coupon_collection')->addFieldToFilter('rule_id', $ruleId)->getSize())->toBe(0);
 });
 
-test('a used or expired coupon of the customer is not given again', function () {
+test('a used or expired coupon of the customer is not given again', function (): void {
     $helper = Mage::helper('customersegmentation/coupon');
     $ruleId = (int) $this->rule->getId();
 

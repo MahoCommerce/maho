@@ -143,7 +143,7 @@ function cachePrepare(string $code, bool $enabled): void
     Mage::app()->getCache()->save('parity', 'cache_parity_entry', ['BLOCK_HTML']);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -152,12 +152,12 @@ beforeEach(function () {
     $this->cacheOptions = cacheStoredOptions();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     cacheRestoreOptions($this->cacheOptions);
 });
 
-describe('disable', function () {
-    it('stores the type as disabled and removes its data on every transport', function (Closure $disable) {
+describe('disable', function (): void {
+    it('stores the type as disabled and removes its data on every transport', function (Closure $disable): void {
         cachePrepare(CACHE_PARITY_TYPE, true);
 
         $disable();
@@ -174,8 +174,8 @@ describe('disable', function () {
     ]);
 });
 
-describe('enable', function () {
-    it('stores the type as enabled on every transport', function (Closure $enable) {
+describe('enable', function (): void {
+    it('stores the type as enabled on every transport', function (Closure $enable): void {
         cachePrepare(CACHE_PARITY_TYPE, false);
 
         $enable();
@@ -189,7 +189,7 @@ describe('enable', function () {
         'cli' => fn() => expect(cacheViaCli(new CacheEnable()))->toBe(Command::SUCCESS),
     ]);
 
-    it('keeps the types that the request turned off in memory', function () {
+    it('keeps the types that the request turned off in memory', function (): void {
         cachePrepare(CACHE_PARITY_TYPE, true);
         cacheRestoreOptions(['layout' => 0] + cacheStoredOptions());
         Mage::app()->getCache()->banUse(CACHE_PARITY_TYPE);
@@ -200,8 +200,8 @@ describe('enable', function () {
     });
 });
 
-describe('refresh', function () {
-    it('removes the data and clears the invalidated state on the admin and the API', function (Closure $refresh) {
+describe('refresh', function (): void {
+    it('removes the data and clears the invalidated state on the admin and the API', function (Closure $refresh): void {
         cachePrepare(CACHE_PARITY_TYPE, true);
         Mage::app()->getCache()->invalidateType(CACHE_PARITY_TYPE);
 
@@ -215,8 +215,8 @@ describe('refresh', function () {
     ]);
 });
 
-describe('unknown cache type', function () {
-    it('refuses the same code with the same message on the admin and the API', function (string $action, Operation $operation, ?array $body) {
+describe('unknown cache type', function (): void {
+    it('refuses the same code with the same message on the admin and the API', function (string $action, Operation $operation, ?array $body): void {
         $before = cacheStoredOptions();
 
         $admin = cacheViaAdmin($action, ['no_such_type']);
@@ -233,8 +233,8 @@ describe('unknown cache type', function () {
     ]);
 });
 
-describe('flush', function () {
-    it('removes the data of every type on every transport', function (Closure $flush) {
+describe('flush', function (): void {
+    it('removes the data of every type on every transport', function (Closure $flush): void {
         cachePrepare(CACHE_PARITY_TYPE, true);
 
         $flush();
@@ -247,8 +247,8 @@ describe('flush', function () {
     ]);
 });
 
-describe('flush system', function () {
-    it('cleans the cache before the schema step of migrate, and runs no script on an up-to-date store', function () {
+describe('flush system', function (): void {
+    it('cleans the cache before the schema step of migrate, and runs no script on an up-to-date store', function (): void {
         cachePrepare(CACHE_PARITY_TYPE, true);
         $cleanedFirst = null;
 
@@ -260,7 +260,7 @@ describe('flush system', function () {
             ->and($scripts)->toBe(['schema' => 0, 'data' => 0]);
     });
 
-    it('runs the same flush from the admin button', function () {
+    it('runs the same flush from the admin button', function (): void {
         cachePrepare(CACHE_PARITY_TYPE, true);
 
         expect(cacheViaAdmin('flushSystem'))->toBe(['The Maho cache has been flushed and updates applied.'])

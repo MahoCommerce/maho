@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * status and visibility used Mage_Catalog_Model_Product_Status and Mage_Catalog_Model_Product_Visibility, which do not.
  */
 
-it('gives the product attributes status and visibility a source that lists their options', function (string $code, string $sourceClass, array $values) {
+it('gives the product attributes status and visibility a source that lists their options', function (string $code, string $sourceClass, array $values): void {
     $source = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $code)->getSource();
 
     expect($source)->toBeInstanceOf($sourceClass)
@@ -35,7 +35,7 @@ it('gives the product attributes status and visibility a source that lists their
     ]],
 ]);
 
-it('refuses a source model that does not extend the source base class', function () {
+it('refuses a source model that does not extend the source base class', function (): void {
     $attribute = Mage::getModel('catalog/resource_eav_attribute')
         ->setAttributeCode('pest_status')
         ->setSourceModel('catalog/product_status');

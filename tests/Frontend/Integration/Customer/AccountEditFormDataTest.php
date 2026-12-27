@@ -21,7 +21,7 @@ uses(Tests\MahoFrontendTestCase::class);
  * change the identity of the logged-in customer.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -30,7 +30,7 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->logout();
 });
 
-it('drops foreign attributes and keeps the logged-in identity when repopulating the edit form', function () {
+it('drops foreign attributes and keeps the logged-in identity when repopulating the edit form', function (): void {
     $customerId    = 999001;
     $originalGroup = 1;
 

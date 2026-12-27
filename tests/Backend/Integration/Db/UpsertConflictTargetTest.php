@@ -16,17 +16,17 @@ uses(Tests\MahoBackendTestCase::class);
 
 const UPSERT_TEST_ID_PATH = 'category/99000001';
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->resource = Mage::getSingleton('core/resource');
     $this->adapter  = $this->resource->getConnection('core_write');
     $this->table    = $this->resource->getTableName('core/url_rewrite');
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->adapter->delete($this->table, ['id_path = ?' => UPSERT_TEST_ID_PATH]);
 });
 
-it('updates the row that carries the same identity key', function () {
+it('updates the row that carries the same identity key', function (): void {
     $row = [
         'store_id'     => 1,
         'category_id'  => null,
@@ -51,7 +51,7 @@ it('updates the row that carries the same identity key', function () {
     expect($stored[0]['request_path'])->toBe('upsert-test-second');
 });
 
-it('keeps a unique index out of the conflict target when the caller updates it', function () {
+it('keeps a unique index out of the conflict target when the caller updates it', function (): void {
     $row = [
         'store_id'     => 1,
         'category_id'  => null,

@@ -86,7 +86,7 @@ function downloadParityItemOption(Mage_Sales_Model_Quote $quote, string $code, s
     return ['option' => $option, 'key' => $key, 'path' => $path];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     $this->cart = CartParity::cart();
     $productId = (int) $this->cart->getItemsCollection()->getFirstItem()->getProductId();
@@ -108,7 +108,7 @@ beforeEach(function () {
     $this->files = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->files as $path) {
         @unlink($path);
     }
@@ -118,7 +118,7 @@ afterEach(function () {
     $this->cart->delete();
 });
 
-it('sends the file of a file option for its secret key', function () {
+it('sends the file of a file option for its secret key', function (): void {
     $file = downloadParityItemOption($this->cart, 'option_' . $this->productOptions['file']->getId());
     $this->files[] = $file['path'];
 
@@ -129,7 +129,7 @@ it('sends the file of a file option for its secret key', function () {
         ->and($api['result']->getContent())->toBe('uploaded-by-the-shopper');
 });
 
-it('refuses a wrong key on both transports', function () {
+it('refuses a wrong key on both transports', function (): void {
     $file = downloadParityItemOption($this->cart, 'option_' . $this->productOptions['file']->getId());
     $this->files[] = $file['path'];
     $wrongKey = str_repeat('0', 20);
@@ -141,14 +141,14 @@ it('refuses a wrong key on both transports', function () {
         ->and($api['errors'])->toBe(['Invalid key']);
 });
 
-it('refuses an unknown cart item option on both transports', function () {
+it('refuses an unknown cart item option on both transports', function (): void {
     $api = downloadViaApi(999999999, str_repeat('a', 20));
 
     expect(downloadRefusedByWeb(999999999, str_repeat('a', 20)))->toBeTrue()
         ->and($api['status'])->toBe(404);
 });
 
-it('refuses the value of an option that is not a file option on both transports', function () {
+it('refuses the value of an option that is not a file option on both transports', function (): void {
     // The value of a text option is the text of the shopper, who can write the fields of a stored file into it
     $file = downloadParityItemOption($this->cart, 'option_' . $this->productOptions['field']->getId());
     $this->files[] = $file['path'];

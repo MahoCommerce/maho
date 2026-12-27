@@ -101,7 +101,7 @@ function giftcardCartCodes(Mage_Sales_Model_Quote $quote): array
     return array_map(floatval(...), $codes ? Mage::helper('core')->jsonDecode($codes) : []);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -112,14 +112,14 @@ beforeEach(function () {
     $this->giftcard = giftcardCartCard();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->carts as $cart) {
         $cart->delete();
     }
     $this->giftcard->delete();
 });
 
-it('applies a gift card on both transports', function () {
+it('applies a gift card on both transports', function (): void {
     [$webCart, $apiCart] = $this->carts;
     $code = (string) $this->giftcard->getCode();
 
@@ -132,7 +132,7 @@ it('applies a gift card on both transports', function () {
         ->and(giftcardCartCodes($apiCart))->toBe([$code => 5.0]);
 });
 
-it('refuses an unknown code with the same message', function () {
+it('refuses an unknown code with the same message', function (): void {
     [$webCart, $apiCart] = $this->carts;
 
     $web = giftcardCartViaWeb($webCart, 'apply', ['giftcard_code' => 'PEST-NO-SUCH-CARD']);
@@ -145,7 +145,7 @@ it('refuses an unknown code with the same message', function () {
         ->and(giftcardCartCodes($apiCart))->toBe([]);
 });
 
-it('refuses a card that is already on the cart with the same message', function () {
+it('refuses a card that is already on the cart with the same message', function (): void {
     [$webCart, $apiCart] = $this->carts;
     $code = (string) $this->giftcard->getCode();
     foreach ($this->carts as $cart) {
@@ -160,7 +160,7 @@ it('refuses a card that is already on the cart with the same message', function 
         ->and($api['errors'])->toBe(["Gift card \"{$code}\" is already applied."]);
 });
 
-it('removes a gift card on both transports, and the case of the code does not matter', function () {
+it('removes a gift card on both transports, and the case of the code does not matter', function (): void {
     [$webCart, $apiCart] = $this->carts;
     $code = (string) $this->giftcard->getCode();
     foreach ($this->carts as $cart) {
@@ -179,8 +179,8 @@ it('removes a gift card on both transports, and the case of the code does not ma
     }
 });
 
-describe('kept difference: a card that is not on the cart', function () {
-    it('is a 404 on the API, and the cart page shows no message', function () {
+describe('kept difference: a card that is not on the cart', function (): void {
+    it('is a 404 on the API, and the cart page shows no message', function (): void {
         [$webCart, $apiCart] = $this->carts;
         $code = (string) $this->giftcard->getCode();
 
@@ -193,8 +193,8 @@ describe('kept difference: a card that is not on the cart', function () {
     });
 });
 
-describe('the limit of codes', function () {
-    it('counts the codes of the cart page and of the API together, and not the codes of staff', function () {
+describe('the limit of codes', function (): void {
+    it('counts the codes of the cart page and of the API together, and not the codes of staff', function (): void {
         [$webCart, $apiCart] = $this->carts;
         Mage::app()->getStore()->setConfig(Maho_Giftcard_Service_Giftcard::XML_PATH_BALANCE_RATE_LIMIT, '2');
 

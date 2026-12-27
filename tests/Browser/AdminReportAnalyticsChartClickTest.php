@@ -68,7 +68,7 @@ const ANALYTICS_CLICK_LINE = <<<'JS'
     })()
     JS;
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(ANALYTICS_CLICK_ADMIN_USER, ANALYTICS_CLICK_ADMIN_PASSWORD);
 
     ReportFixture::snapshot();
@@ -79,7 +79,7 @@ beforeEach(function () {
     $this->productId = (int) $product->getId();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     try {
         ReportFixture::restore();
@@ -113,7 +113,7 @@ function openAnalyticsClickChart(int $productId, string $chartType): object
     return $page;
 }
 
-it('opens the drill menu of the bar under the pointer, not of the short bar beside it', function () {
+it('opens the drill menu of the bar under the pointer, not of the short bar beside it', function (): void {
     $page = openAnalyticsClickChart($this->productId, 'bar');
 
     $label = $page->script(ANALYTICS_CLICK_BAR);
@@ -122,7 +122,7 @@ it('opens the drill menu of the bar under the pointer, not of the short bar besi
     expect($page->script("document.querySelector('[role=menu] .d-menu-title').textContent"))->toContain($label);
 });
 
-it('opens the drill menu of the nearest point on a line chart, also between two points', function () {
+it('opens the drill menu of the nearest point on a line chart, also between two points', function (): void {
     $page = openAnalyticsClickChart($this->productId, 'line');
 
     $page->script(ANALYTICS_CLICK_LINE);

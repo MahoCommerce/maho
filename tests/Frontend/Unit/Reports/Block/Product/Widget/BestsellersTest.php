@@ -41,18 +41,18 @@ function bestsellerOrder(int $productId, int $storeId, int $qty): Mage_Sales_Mod
     return $order;
 }
 
-describe('Bestsellers widget block', function () {
-    beforeEach(function () {
+describe('Bestsellers widget block', function (): void {
+    beforeEach(function (): void {
         $this->block = new Mage_Reports_Block_Product_Widget_Bestsellers();
     });
 
-    it('exposes sensible defaults', function () {
+    it('exposes sensible defaults', function (): void {
         expect($this->block->getPeriod())->toBe('all_time');
         expect($this->block->getProductsCount())->toBe(5);
         expect($this->block->onlyInStock())->toBeTrue();
     });
 
-    it('includes the period in the cache key so different periods cache separately', function () {
+    it('includes the period in the cache key so different periods cache separately', function (): void {
         $this->block->setPeriod('last_7_days');
         expect($this->block->getCacheKeyInfo())->toContain('last_7_days');
 
@@ -60,12 +60,12 @@ describe('Bestsellers widget block', function () {
         expect($this->block->getCacheKeyInfo())->toContain('year');
     });
 
-    it('keys the cache by store date so rolling periods refresh daily', function () {
+    it('keys the cache by store date so rolling periods refresh daily', function (): void {
         $today = Mage::app()->getLocale()->utcToStore()->format(Mage_Core_Model_Locale::DATE_FORMAT);
         expect($this->block->getCacheKeyInfo())->toContain($today);
     });
 
-    it('puts the most sold product first, and ignores canceled orders and other stores', function () {
+    it('puts the most sold product first, and ignores canceled orders and other stores', function (): void {
         $prepare = new ReflectionMethod($this->block, '_prepareStorefrontCollection');
         $prepare->setAccessible(true);
 
@@ -116,7 +116,7 @@ describe('Bestsellers widget block', function () {
         }
     });
 
-    it('orders products by an explicit id list using portable SQL', function () {
+    it('orders products by an explicit id list using portable SQL', function (): void {
         $ids = Mage::getResourceModel('catalog/product_collection')
             ->setVisibility(Mage_Catalog_Model_Product_Visibility::getVisibleInCatalogIds())
             ->addStoreFilter()

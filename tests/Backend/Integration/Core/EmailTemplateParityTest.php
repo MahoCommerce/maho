@@ -78,15 +78,15 @@ function emailTemplateParityCleanup(): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     emailTemplateParityCleanup();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     emailTemplateParityCleanup();
 });
 
-it('saves the same template on both transports', function () {
+it('saves the same template on both transports', function (): void {
     $admin = emailTemplateViaAdmin(['template_code' => ' Pest parity admin ', 'template_subject' => 'Hello', 'template_text' => '<p>{{var name}}</p>']);
     $api = emailTemplateViaApi(['templateCode' => ' Pest parity api ', 'templateSubject' => 'Hello', 'templateText' => '<p>{{var name}}</p>']);
 
@@ -101,7 +101,7 @@ it('saves the same template on both transports', function () {
         ->and($api['result']->addedAt)->not->toBeNull();
 });
 
-it('saves a builder template without styles on both transports', function () {
+it('saves a builder template without styles on both transports', function (): void {
     $admin = emailTemplateViaAdmin(['template_code' => 'Pest parity builder admin', 'template_subject' => 'Hello', 'template_text' => '<p>Hi</p>',
         'template_type' => Mage_Core_Model_Template::TYPE_BUILDER, 'template_styles' => 'p{color:red}']);
     $api = emailTemplateViaApi(['templateCode' => 'Pest parity builder api', 'templateSubject' => 'Hello', 'templateText' => '<p>Hi</p>',
@@ -116,7 +116,7 @@ it('saves a builder template without styles on both transports', function () {
         ->and($api['result']->templateStyles)->toBeEmpty();
 });
 
-it('rejects a name that another template has on both transports', function () {
+it('rejects a name that another template has on both transports', function (): void {
     emailTemplateViaApi(['templateCode' => 'Pest parity taken', 'templateSubject' => 'Hello', 'templateText' => 'Body']);
 
     $message = "An email template with code 'Pest parity taken' already exists";
@@ -128,7 +128,7 @@ it('rejects a name that another template has on both transports', function () {
         ->and($api['errors'])->toBe([$message]);
 });
 
-it('gives the same field errors on both transports, and refuses HTML outside the body', function () {
+it('gives the same field errors on both transports, and refuses HTML outside the body', function (): void {
     $admin = emailTemplateViaAdmin(['template_code' => 'Pest parity bad', 'template_subject' => '<b>Hello</b>', 'template_text' => ' ']);
     $api = emailTemplateViaApi(['templateCode' => 'Pest parity bad', 'templateSubject' => '<b>Hello</b>', 'templateText' => ' ']);
 
@@ -138,7 +138,7 @@ it('gives the same field errors on both transports, and refuses HTML outside the
         ->and(emailTemplateParityId('Pest parity bad'))->toBeNull();
 });
 
-it('answers a missing template as not found on both transports', function () {
+it('answers a missing template as not found on both transports', function (): void {
     $admin = emailTemplateViaAdmin(['id' => 999999999, 'template_code' => 'Pest parity missing', 'template_subject' => 'Hello', 'template_text' => 'Body']);
     $api = emailTemplateViaApi(['templateSubject' => 'Hello'], 999999999);
 
@@ -146,7 +146,7 @@ it('answers a missing template as not found on both transports', function () {
         ->and($api['status'])->toBe(404);
 });
 
-it('resets the config path that uses a deleted template on both transports', function () {
+it('resets the config path that uses a deleted template on both transports', function (): void {
     $config = Mage::getModel('core/config');
     foreach (['admin', 'api'] as $transport) {
         emailTemplateViaApi(['templateCode' => "Pest parity {$transport} delete", 'templateSubject' => 'Hello', 'templateText' => 'Body']);
@@ -162,7 +162,7 @@ it('resets the config path that uses a deleted template on both transports', fun
     }
 });
 
-it('checks the name on a direct model save, and leaves the form rules to the service', function () {
+it('checks the name on a direct model save, and leaves the form rules to the service', function (): void {
     $noName = Mage::getModel('core/email_template')->setTemplateSubject('Hello')->setTemplateText('Body');
     expect(fn() => $noName->save())->toThrow(Mage_Core_Exception_Input::class, 'The template Name must not be empty.');
 

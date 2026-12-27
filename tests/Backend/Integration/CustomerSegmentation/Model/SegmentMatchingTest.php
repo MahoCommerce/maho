@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Segment Matching Integration', function () {
-    beforeEach(function () {
+describe('Segment Matching Integration', function (): void {
+    beforeEach(function (): void {
         createMatchingTestCustomers();
         createMatchingTestOrders();
     });
 
-    test('can match customers by email condition', function () {
+    test('can match customers by email condition', function (): void {
         $segment = createMatchingTestSegment('Email Domain Segment', [
             'type' => 'customersegmentation/segment_condition_customer_attributes',
             'attribute' => 'email',
@@ -35,7 +35,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers by order total condition', function () {
+    test('can match customers by order total condition', function (): void {
         $segment = createMatchingTestSegment('High Value Customers', [
             'type' => 'customersegmentation/segment_condition_order_attributes',
             'attribute' => 'grand_total',
@@ -63,7 +63,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers with combine conditions using AND logic', function () {
+    test('can match customers with combine conditions using AND logic', function (): void {
         $segment = createMatchingTestSegment('VIP Email Customers', [
             'type' => 'customersegmentation/segment_condition_combine',
             'aggregator' => 'all',
@@ -107,7 +107,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers with combine conditions using OR logic', function () {
+    test('can match customers with combine conditions using OR logic', function (): void {
         $segment = createMatchingTestSegment('Email or High Value Customers', [
             'type' => 'customersegmentation/segment_condition_combine',
             'aggregator' => 'any',
@@ -154,7 +154,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers by customer group condition', function () {
+    test('can match customers by customer group condition', function (): void {
         $segment = createMatchingTestSegment('General Customer Group', [
             'type' => 'customersegmentation/segment_condition_customer_attributes',
             'attribute' => 'group_id',
@@ -172,7 +172,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers by registration date condition', function () {
+    test('can match customers by registration date condition', function (): void {
         $yesterdayDate = date('Y-m-d', strtotime('-1 day'));
 
         $segment = createMatchingTestSegment('Recent Customers', [
@@ -193,7 +193,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('returns empty array when no customers match conditions', function () {
+    test('returns empty array when no customers match conditions', function (): void {
         $segment = createMatchingTestSegment('Non-matching Segment', [
             'type' => 'customersegmentation/segment_condition_customer_attributes',
             'attribute' => 'email',
@@ -207,7 +207,7 @@ describe('Segment Matching Integration', function () {
         expect(count($matchedCustomers))->toBe(0);
     });
 
-    test('can handle complex nested conditions', function () {
+    test('can handle complex nested conditions', function (): void {
         $segment = createMatchingTestSegment('Complex Nested Segment', [
             'type' => 'customersegmentation/segment_condition_combine',
             'aggregator' => 'any',
@@ -271,7 +271,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('segment properly excludes customers from different websites', function () {
+    test('segment properly excludes customers from different websites', function (): void {
         createMultiWebsiteTestCustomers();
 
         // Create segment that matches email pattern but restricted to website 1 only
@@ -311,7 +311,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('segment matching respects customer group restrictions', function () {
+    test('segment matching respects customer group restrictions', function (): void {
         createMultiGroupTestCustomers();
 
         // Create segment restricted to customer group 1 only
@@ -351,7 +351,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('segment matching respects multiple customer group restrictions', function () {
+    test('segment matching respects multiple customer group restrictions', function (): void {
         createMultiGroupTestCustomers();
 
         // Create segment restricted to customer groups 1 and 2
@@ -390,7 +390,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('segment matching works with combined website and customer group restrictions', function () {
+    test('segment matching works with combined website and customer group restrictions', function (): void {
         createMultiWebsiteAndGroupTestCustomers();
 
         // Create segment restricted to website 1 and customer group 2
@@ -432,7 +432,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('segment matching includes customer group 0 (not logged in) when specified', function () {
+    test('segment matching includes customer group 0 (not logged in) when specified', function (): void {
         createMultiGroupTestCustomers();
 
         // Create segment that includes group 0 (not logged in)
@@ -459,7 +459,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers with zero lifetime orders', function () {
+    test('can match customers with zero lifetime orders', function (): void {
         // Create customers specifically for CLV testing
         createClvTestCustomers();
 
@@ -485,7 +485,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers with lifetime orders less than or equal to 1', function () {
+    test('can match customers with lifetime orders less than or equal to 1', function (): void {
         createClvTestCustomers();
 
         $segment = createMatchingTestSegment('LE 1 Orders Segment', [
@@ -510,7 +510,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers with lifetime orders greater than 1', function () {
+    test('can match customers with lifetime orders greater than 1', function (): void {
         createClvTestCustomers();
 
         $segment = createMatchingTestSegment('GT 1 Orders Segment', [
@@ -534,7 +534,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers with zero lifetime sales', function () {
+    test('can match customers with zero lifetime sales', function (): void {
         createClvTestCustomers();
 
         $segment = createMatchingTestSegment('Zero Sales Segment', [
@@ -563,7 +563,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers with lifetime sales less than or equal to 100', function () {
+    test('can match customers with lifetime sales less than or equal to 100', function (): void {
         createClvTestCustomers();
 
         $segment = createMatchingTestSegment('LE 100 Sales Segment', [
@@ -591,7 +591,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('can match customers with zero average order value', function () {
+    test('can match customers with zero average order value', function (): void {
         createClvTestCustomers();
 
         $segment = createMatchingTestSegment('Zero AOV Segment', [
@@ -616,7 +616,7 @@ describe('Segment Matching Integration', function () {
         }
     });
 
-    test('CLV conditions work correctly with combine conditions', function () {
+    test('CLV conditions work correctly with combine conditions', function (): void {
         createClvTestCustomers();
 
         $segment = createMatchingTestSegment('Zero Orders General Group', [

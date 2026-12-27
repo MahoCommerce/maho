@@ -35,7 +35,7 @@ function paypalParityOrder(string $status): array
     ];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -63,14 +63,14 @@ beforeEach(function () {
     $this->helper = Mage::helper('paypal');
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->quote->delete();
     Mage::register('isSecureArea', true, true);
     Mage::getModel('catalog/product')->load($this->product->getId())->delete();
     Mage::unregister('isSecureArea');
 });
 
-it('selects the method and the first shipping rate of a cart that can use PayPal', function () {
+it('selects the method and the first shipping rate of a cart that can use PayPal', function (): void {
     $this->helper->prepareQuoteForPaypalOrder($this->quote, paypalParityOrder('APPROVED'), 'paypal_standard_checkout');
 
     $quote = Mage::getModel('sales/quote')->loadByIdWithoutStore($this->quote->getId());
@@ -78,7 +78,7 @@ it('selects the method and the first shipping rate of a cart that can use PayPal
         ->and($quote->getShippingAddress()->getShippingMethod())->toBe('flatrate_flatrate');
 });
 
-it('refuses a PayPal method that the cart cannot use before the capture, as the payment step of the checkout does', function () {
+it('refuses a PayPal method that the cart cannot use before the capture, as the payment step of the checkout does', function (): void {
     Mage::app()->getStore()->setConfig('payment/paypal_standard_checkout/allowspecific', '1');
     Mage::app()->getStore()->setConfig('payment/paypal_standard_checkout/specificcountry', 'FR');
     $message = 'The requested Payment Method is not available.';
@@ -90,8 +90,8 @@ it('refuses a PayPal method that the cart cannot use before the capture, as the 
         ->and($this->quote->getBillingAddress()->getCountryId())->toBe('GB');
 });
 
-describe('kept difference: the buyer already paid the PayPal order', function () {
-    it('gives the cart the method without the check, so that the paid order is placed', function () {
+describe('kept difference: the buyer already paid the PayPal order', function (): void {
+    it('gives the cart the method without the check, so that the paid order is placed', function (): void {
         Mage::app()->getStore()->setConfig('payment/paypal_standard_checkout/allowspecific', '1');
         Mage::app()->getStore()->setConfig('payment/paypal_standard_checkout/specificcountry', 'FR');
 

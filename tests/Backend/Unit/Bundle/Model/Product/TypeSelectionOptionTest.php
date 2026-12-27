@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function () {
+describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function (): void {
     beforeEach(function (): void {
         /**
          * Add selection 50 of option $selectionOptionId to a bundle with the options in $required. The request posts

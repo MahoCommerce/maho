@@ -53,7 +53,7 @@ function trackingHashShipment(Mage_Sales_Model_Order $order): array
     return ['ship_id' => $shipmentId, 'track_id' => (int) $adapter->lastInsertId($trackTable)];
 }
 
-afterEach(function () {
+afterEach(function (): void {
     if (isset($this->order)) {
         $this->order->delete();
     }

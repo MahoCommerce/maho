@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Customer Segment Model', function () {
-    beforeEach(function () {
+describe('Customer Segment Model', function (): void {
+    beforeEach(function (): void {
         $this->segment = Mage::getModel('customersegmentation/segment');
     });
 
-    test('has correct segmentation status constants', function () {
+    test('has correct segmentation status constants', function (): void {
         expect(Maho_CustomerSegmentation_Model_Segment::STATUS_PENDING)->toBe('pending');
         expect(Maho_CustomerSegmentation_Model_Segment::STATUS_PROCESSING)->toBe('processing');
         expect(Maho_CustomerSegmentation_Model_Segment::STATUS_COMPLETED)->toBe('completed');
@@ -24,7 +24,7 @@ describe('Customer Segment Model', function () {
         expect(Maho_CustomerSegmentation_Model_Segment::MODE_MANUAL)->toBe('manual');
     });
 
-    test('gets the column defaults of the table when a direct save leaves them out', function () {
+    test('gets the column defaults of the table when a direct save leaves them out', function (): void {
         $segment = Mage::getModel('customersegmentation/segment')
             ->setName('Pest table defaults ' . uniqid())
             ->setWebsiteIds([1]);
@@ -43,7 +43,7 @@ describe('Customer Segment Model', function () {
         }
     });
 
-    test('reads the website and customer group IDs from the column text and from the array of a load', function () {
+    test('reads the website and customer group IDs from the column text and from the array of a load', function (): void {
         $this->segment->setData('website_ids', '1,2')->setData('customer_group_ids', '0,3');
         expect($this->segment->getWebsiteIds())->toBe([1, 2])
             ->and($this->segment->getCustomerGroupIds())->toBe([0, 3]);
@@ -58,7 +58,7 @@ describe('Customer Segment Model', function () {
             ->and($this->segment->getCustomerGroupIds())->toBe([]);
     });
 
-    test('limits the customers of a loaded segment to its customer groups', function () {
+    test('limits the customers of a loaded segment to its customer groups', function (): void {
         $group = Mage::getModel('customer/group')
             ->setCode('Pest empty ' . substr(uniqid(), -6))
             ->setTaxClassId(3);

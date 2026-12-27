@@ -11,13 +11,13 @@ use Maho\Db\Adapter\AdapterInterface;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->testTable = $this->adapter->getTableName('core_config_data');
 });
 
-describe('Parameter Binding and SQL Injection Protection', function () {
-    it('properly binds single parameter with question mark placeholder', function () {
+describe('Parameter Binding and SQL Injection Protection', function (): void {
+    it('properly binds single parameter with question mark placeholder', function (): void {
         $value = "'OR'1'='1";
 
         $result = $this->adapter->fetchOne(
@@ -29,7 +29,7 @@ describe('Parameter Binding and SQL Injection Protection', function () {
         expect($result)->toBeFalse();
     });
 
-    it('properly binds multiple parameters', function () {
+    it('properly binds multiple parameters', function (): void {
         $scope = 'default';
         $scopeId = 0;
 
@@ -45,7 +45,7 @@ describe('Parameter Binding and SQL Injection Protection', function () {
         }
     });
 
-    it('handles special characters in parameters safely', function () {
+    it('handles special characters in parameters safely', function (): void {
         $maliciousStrings = [
             "'; DROP TABLE users; --",
             "1' OR '1'='1",
@@ -66,7 +66,7 @@ describe('Parameter Binding and SQL Injection Protection', function () {
         }
     });
 
-    it('properly quotes values in quoteInto', function () {
+    it('properly quotes values in quoteInto', function (): void {
         $malicious = "' OR '1'='1";
         $sql = $this->adapter->quoteInto(
             "SELECT * FROM {$this->testTable} WHERE path = ?",
@@ -79,7 +79,7 @@ describe('Parameter Binding and SQL Injection Protection', function () {
         expect($sql)->not->toContain("' OR '1'='1");
     });
 
-    it('handles array parameters for IN clauses', function () {
+    it('handles array parameters for IN clauses', function (): void {
         $scopes = ['default', 'websites', 'stores'];
 
         $select = $this->adapter->select()
@@ -92,7 +92,7 @@ describe('Parameter Binding and SQL Injection Protection', function () {
             ->and(array_diff($returnedScopes, $scopes))->toBe([]);
     });
 
-    it('handles NULL values correctly', function () {
+    it('handles NULL values correctly', function (): void {
         $result = $this->adapter->fetchOne(
             'SELECT ? as test_null',
             [null],
@@ -101,7 +101,7 @@ describe('Parameter Binding and SQL Injection Protection', function () {
         expect($result)->toBeNull();
     });
 
-    it('handles numeric types correctly', function () {
+    it('handles numeric types correctly', function (): void {
         $int = 42;
         $float = 3.14159;
 
@@ -117,7 +117,7 @@ describe('Parameter Binding and SQL Injection Protection', function () {
         expect($floatVal)->toBeLessThan(3.15);
     });
 
-    it('prevents second-order SQL injection', function () {
+    it('prevents second-order SQL injection', function (): void {
         // Insert data containing SQL-like strings
         $testPath = "test/injection/'" . uniqid();
         $testValue = "'; DELETE FROM admin_user WHERE '1'='1";
@@ -150,8 +150,8 @@ describe('Parameter Binding and SQL Injection Protection', function () {
     });
 });
 
-describe('Insert/Update/Delete Parameter Binding', function () {
-    it('safely inserts data with special characters', function () {
+describe('Insert/Update/Delete Parameter Binding', function (): void {
+    it('safely inserts data with special characters', function (): void {
         $uniquePath = 'test/special/' . uniqid();
         $specialValue = "'; DROP TABLE admin_user; --";
 
@@ -176,7 +176,7 @@ describe('Insert/Update/Delete Parameter Binding', function () {
         $this->adapter->delete($this->testTable, $this->adapter->quoteInto('path = ?', $uniquePath));
     });
 
-    it('safely updates data with parameters', function () {
+    it('safely updates data with parameters', function (): void {
         $uniquePath = 'test/update/' . uniqid();
 
         $this->adapter->insert($this->testTable, [
@@ -208,7 +208,7 @@ describe('Insert/Update/Delete Parameter Binding', function () {
         $this->adapter->delete($this->testTable, $this->adapter->quoteInto('path = ?', $uniquePath));
     });
 
-    it('safely deletes with parameter binding', function () {
+    it('safely deletes with parameter binding', function (): void {
         $uniquePath = 'test/delete/' . uniqid();
 
         $this->adapter->insert($this->testTable, [
@@ -236,8 +236,8 @@ describe('Insert/Update/Delete Parameter Binding', function () {
     });
 });
 
-describe('Quote Methods', function () {
-    it('quotes identifiers safely', function () {
+describe('Quote Methods', function (): void {
+    it('quotes identifiers safely', function (): void {
         $tableName = 'users';
         $quoted = $this->adapter->quoteIdentifier($tableName);
 
@@ -246,7 +246,7 @@ describe('Quote Methods', function () {
         expect($quoted)->toBe("{$q}users{$q}");
     });
 
-    it('quotes column names with aliases', function () {
+    it('quotes column names with aliases', function (): void {
         $column = 'user_id';
         $alias = 'id';
 
@@ -259,7 +259,7 @@ describe('Quote Methods', function () {
         expect($quoted)->toContain("{$q}id{$q}");
     });
 
-    it('quotes expressions correctly', function () {
+    it('quotes expressions correctly', function (): void {
         $expr = new Maho\Db\Expr('COUNT(*)');
         $quoted = $this->adapter->quote($expr);
 
@@ -267,7 +267,7 @@ describe('Quote Methods', function () {
         expect($quoted)->toBe('COUNT(*)');
     });
 
-    it('quotes arrays for IN clauses', function () {
+    it('quotes arrays for IN clauses', function (): void {
         $values = [1, 2, 3, null];
         $quoted = $this->adapter->quote($values);
 

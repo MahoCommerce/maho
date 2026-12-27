@@ -19,19 +19,19 @@ function orderCreateRequest(?string $action, array $post = []): void
     (fn(): Mage_Adminhtml_Sales_Order_CreateController => $this->_processActionData($action))->call($controller);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->quote = createPlaceableQuote(loadSimplePricedProduct(), 1);
     Mage::getSingleton('adminhtml/session_quote')->setStoreId(1);
     Mage::getSingleton('adminhtml/sales_order_create')->setQuote($this->quote)->setShippingAsBilling(true);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::unregister('_singleton/adminhtml/sales_order_create');
     Mage::getSingleton('adminhtml/session_quote')->clear();
     $this->quote->delete();
 });
 
-it('keeps "Same As Billing Address" on a reload that does not send the box, and clears it when the submitted form does not', function () {
+it('keeps "Same As Billing Address" on a reload that does not send the box, and clears it when the submitted form does not', function (): void {
     $shipping = $this->quote->getShippingAddress();
     expect($shipping->getShippingMethod())->not->toBeEmpty();
 
@@ -42,7 +42,7 @@ it('keeps "Same As Billing Address" on a reload that does not send the box, and 
     expect($shipping->getSameAsBilling())->toBeFalse();
 });
 
-it('keeps the delivery address when a reload sends an unticked box and a new billing address', function () {
+it('keeps the delivery address when a reload sends an unticked box and a new billing address', function (): void {
     $city = $this->quote->getShippingAddress()->getCity();
 
     orderCreateRequest(null, ['shipping_as_billing' => '0', 'order' => ['billing_address' => ['city' => 'Pasadena']]]);
@@ -51,7 +51,7 @@ it('keeps the delivery address when a reload sends an unticked box and a new bil
         ->and($this->quote->getShippingAddress()->getCity())->toBe($city)->not->toBe('Pasadena');
 });
 
-it('clears the state when the request sends a country without a state, and keeps it when the request sends no country', function () {
+it('clears the state when the request sends a country without a state, and keeps it when the request sends no country', function (): void {
     $billing = $this->quote->getBillingAddress();
     $shipping = $this->quote->getShippingAddress();
 

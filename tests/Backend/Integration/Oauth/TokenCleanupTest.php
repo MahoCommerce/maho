@@ -50,7 +50,7 @@ function oauthTokenExists(int $tokenId): bool
     return (bool) Mage::getModel('oauth/token')->load($tokenId)->getId();
 }
 
-it('deletes an old request token and keeps an old access token', function () {
+it('deletes an old request token and keeps an old access token', function (): void {
     $request = createOauthCleanupToken(Mage_Oauth_Model_Token::TYPE_REQUEST, 120);
     $access = createOauthCleanupToken(Mage_Oauth_Model_Token::TYPE_ACCESS, 120);
     $fresh = createOauthCleanupToken(Mage_Oauth_Model_Token::TYPE_REQUEST, 0);
@@ -62,7 +62,7 @@ it('deletes an old request token and keeps an old access token', function () {
         ->and(oauthTokenExists((int) $fresh->getId()))->toBeTrue();
 });
 
-it('deletes nothing when the cleanup period is zero', function () {
+it('deletes nothing when the cleanup period is zero', function (): void {
     $request = createOauthCleanupToken(Mage_Oauth_Model_Token::TYPE_REQUEST, 120);
 
     expect(Mage::getResourceModel('oauth/token')->deleteOldEntries(0))->toBe(0)

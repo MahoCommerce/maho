@@ -73,14 +73,14 @@ function setRemoveTestFirstGroupId(int $setId): int
         ->getId();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->suffix = substr(uniqid(), -6);
     $this->records = [];
     $this->user = AdminRoleFixture::login(['admin/system/attributes']);
     Mage::getSingleton('adminhtml/session')->getMessages(true);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (array_reverse($this->records) as $record) {
         if ($record->getId()) {
             $record->delete();
@@ -92,7 +92,7 @@ afterEach(function () {
     Mage::getSingleton('adminhtml/session')->getMessages(true);
 });
 
-it('asks before a save takes an attribute out of a category set, and names the categories with a value', function () {
+it('asks before a save takes an attribute out of a category set, and names the categories with a value', function (): void {
     $type = Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Category::ENTITY);
     $set = Mage::getModel('eav/entity_attribute_set')
         ->setEntityTypeId((int) $type->getId())
@@ -133,7 +133,7 @@ it('asks before a save takes an attribute out of a category set, and names the c
         ->and(setRemoveTestRowId($set, $attribute))->toBe(0);
 });
 
-it('says that the values of the customers stay when an attribute leaves a customer set', function () {
+it('says that the values of the customers stay when an attribute leaves a customer set', function (): void {
     $type = Mage::getSingleton('eav/config')->getEntityType('customer');
     $set = Mage::getModel('eav/entity_attribute_set')->load((int) $type->getDefaultAttributeSetId());
     $attribute = Mage::getModel('customer/attribute')->setData([
@@ -159,7 +159,7 @@ it('says that the values of the customers stay when an attribute leaves a custom
         ->and(setRemoveTestRowId($set, $attribute))->toBeGreaterThan(0);
 });
 
-it('saves a set without a question when no attribute leaves it', function () {
+it('saves a set without a question when no attribute leaves it', function (): void {
     $type = Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Category::ENTITY);
     $set = Mage::getModel('eav/entity_attribute_set')->load((int) $type->getDefaultAttributeSetId());
     $groups = [];
@@ -181,7 +181,7 @@ it('saves a set without a question when no attribute leaves it', function () {
     expect(Mage::helper('core')->jsonDecode($response->getBody()))->toHaveKey('url');
 });
 
-it('opens the one set of CMS pages instead of a set grid, and refuses a new set', function () {
+it('opens the one set of CMS pages instead of a set grid, and refuses a new set', function (): void {
     $setId = (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Cms_Model_Page::ENTITY)->getDefaultAttributeSetId();
     $sets = fn() => Mage::getResourceModel('eav/entity_attribute_set_collection')
         ->setEntityTypeFilter((int) Mage::getSingleton('eav/config')->getEntityType(Mage_Cms_Model_Page::ENTITY)->getId())

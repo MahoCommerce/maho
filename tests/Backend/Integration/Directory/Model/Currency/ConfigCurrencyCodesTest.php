@@ -23,7 +23,7 @@ function configCodesNode(string $path): ?string
     return $node === false ? null : (string) $node;
 }
 
-it('lists configured codes in the spelling the rate table answers on', function () {
+it('lists configured codes in the spelling the rate table answers on', function (): void {
     $store = Mage::app()->getStore(1);
     $storeCode = (string) $store->getCode();
     $basePath = "stores/{$storeCode}/currency/options/base";

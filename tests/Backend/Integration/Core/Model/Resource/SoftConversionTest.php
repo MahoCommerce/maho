@@ -21,8 +21,8 @@ uses(Tests\MahoBackendTestCase::class);
  * do NOT include the soft-conversion write-back. Those models rely entirely on
  * the migration script — no self-healing on load.
  */
-describe('Flag model save/load round-trip via DB', function () {
-    it('saves as JSON and loads back correctly', function () {
+describe('Flag model save/load round-trip via DB', function (): void {
+    it('saves as JSON and loads back correctly', function (): void {
         $original = ['test_key' => 'test_value', 'count' => 42];
         $flagCode = 'serialization_test_' . uniqid();
 
@@ -54,7 +54,7 @@ describe('Flag model save/load round-trip via DB', function () {
         $loaded->delete();
     });
 
-    it('reads legacy serialized flag_data from DB and re-saves as JSON', function () {
+    it('reads legacy serialized flag_data from DB and re-saves as JSON', function (): void {
         $original = ['is_built' => true, 'store_id' => 1];
         $flagCode = 'serialization_legacy_test_' . uniqid();
 
@@ -103,8 +103,8 @@ describe('Flag model save/load round-trip via DB', function () {
     });
 });
 
-describe('Sales Order Payment does NOT soft-convert on load', function () {
-    it('loads legacy serialized data but does NOT rewrite the DB row', function () {
+describe('Sales Order Payment does NOT soft-convert on load', function (): void {
+    it('loads legacy serialized data but does NOT rewrite the DB row', function (): void {
         // This documents that Sales resource models override _unserializeField
         // without the soft-conversion write-back. They rely on migration scripts.
         $resource = Mage::getSingleton('core/resource');

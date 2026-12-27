@@ -16,7 +16,7 @@ uses(Tests\MahoBackendTestCase::class);
  * in strict mode and PostgreSQL reject for an integer column, and which SQLite stores as text.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->tableName = 'test_bool_bind_' . uniqid();
 
@@ -26,13 +26,13 @@ beforeEach(function () {
     $this->adapter->createTable($table);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->adapter->isTableExists($this->tableName)) {
         $this->adapter->dropTable($this->tableName);
     }
 });
 
-it('stores a bool as 1 or 0 on insert and update', function () {
+it('stores a bool as 1 or 0 on insert and update', function (): void {
     $this->adapter->insert($this->tableName, ['id' => 1, 'flag' => false]);
     $this->adapter->insert($this->tableName, ['id' => 2, 'flag' => true]);
     $this->adapter->update($this->tableName, ['flag' => false], ['id = ?' => 2]);
@@ -44,7 +44,7 @@ it('stores a bool as 1 or 0 on insert and update', function () {
     expect(array_map(strval(...), $flags))->toBe([1 => '0', 2 => '0']);
 });
 
-it('matches a bound bool against an integer column', function () {
+it('matches a bound bool against an integer column', function (): void {
     $this->adapter->insert($this->tableName, ['id' => 1, 'flag' => 0]);
 
     $id = $this->adapter->fetchOne("SELECT id FROM {$this->tableName} WHERE flag = ?", [false]);

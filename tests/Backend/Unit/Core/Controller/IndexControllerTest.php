@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('the signed resize URL of earlier releases', function () {
+describe('the signed resize URL of earlier releases', function (): void {
     beforeEach(function (): void {
         $this->previousStore = Mage::app()->getStore()->getId();
         $this->previousAction = Mage::app()->getFrontController()->getAction();

@@ -9,17 +9,17 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Encrypted paths in the {{config}} allowlist', function () {
+describe('Encrypted paths in the {{config}} allowlist', function (): void {
     $path = 'paypal/credentials/client_secret';
 
-    afterEach(function () use ($path) {
+    afterEach(function () use ($path): void {
         $variable = Mage::getModel('admin/variable')->load($path, 'variable_name');
         if ($variable->getId()) {
             $variable->delete();
         }
     });
 
-    test('the variable model refuses an encrypted path', function () use ($path) {
+    test('the variable model refuses an encrypted path', function () use ($path): void {
         $variable = Mage::getModel('admin/variable')
             ->setVariableName($path)
             ->setIsAllowed('1');
@@ -30,7 +30,7 @@ describe('Encrypted paths in the {{config}} allowlist', function () {
             ->toContain('Encrypted configuration paths cannot be used as variables.');
     });
 
-    test('an allowlisted encrypted path is still not allowed', function () use ($path) {
+    test('an allowlisted encrypted path is still not allowed', function () use ($path): void {
         Mage::getModel('admin/variable')
             ->setVariableName($path)
             ->setIsAllowed('1')
@@ -42,7 +42,7 @@ describe('Encrypted paths in the {{config}} allowlist', function () {
             ->and($helper->isPathAllowed('web/unsecure/base_url'))->toBeTrue();
     });
 
-    test('the config directive renders empty for an allowlisted encrypted path', function () use ($path) {
+    test('the config directive renders empty for an allowlisted encrypted path', function () use ($path): void {
         Mage::getModel('admin/variable')
             ->setVariableName($path)
             ->setIsAllowed('1')

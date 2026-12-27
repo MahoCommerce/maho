@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * model (#1802). A Yes/No attribute never stores a source model, so its default is the Yes/No source.
  */
 
-it('gives the Yes/No source to a boolean customer attribute that the core creates', function (string $code) {
+it('gives the Yes/No source to a boolean customer attribute that the core creates', function (string $code): void {
     $attribute = Mage::getSingleton('eav/config')->getAttribute('customer', $code);
 
     expect($attribute->getFrontendInput())->toBe('boolean')
@@ -22,14 +22,14 @@ it('gives the Yes/No source to a boolean customer attribute that the core create
         ->and(array_column($attribute->getSource()->getAllOptions(), 'value'))->toEqualCanonicalizing([0, 1]);
 })->with(['is_active', 'disable_auto_group_change']);
 
-it('gives the Yes/No source to a new boolean attribute of each attribute model', function (string $alias) {
+it('gives the Yes/No source to a new boolean attribute of each attribute model', function (string $alias): void {
     $attribute = Mage::getModel($alias)->setAttributeCode('pest_flag')->setFrontendInput('boolean');
 
     expect($attribute->getDefaultSourceModel())->toBe('eav/entity_attribute_source_boolean')
         ->and($attribute->getSource())->toBeInstanceOf(Mage_Eav_Model_Entity_Attribute_Source_Boolean::class);
 })->with(['eav/entity_attribute', 'customer/attribute', 'catalog/resource_eav_attribute']);
 
-it('names a default source for an attribute that has no entity model', function () {
+it('names a default source for an attribute that has no entity model', function (): void {
     $attribute = Mage::getModel('customer/attribute')
         ->setEntityTypeId((int) Mage::getSingleton('eav/config')->getEntityType('customer')->getId())
         ->setAttributeCode('pest_choice')
@@ -38,19 +38,19 @@ it('names a default source for an attribute that has no entity model', function 
     expect($attribute->getDefaultSourceModel())->toBe(Mage_Eav_Model_Entity::DEFAULT_SOURCE_MODEL);
 });
 
-it('keeps the option table as the default source of a product attribute that is not boolean', function () {
+it('keeps the option table as the default source of a product attribute that is not boolean', function (): void {
     $attribute = Mage::getModel('catalog/resource_eav_attribute')->setAttributeCode('pest_choice')->setFrontendInput('select');
 
     expect($attribute->getDefaultSourceModel())->toBe('eav/entity_attribute_source_table');
 });
 
-it('keeps the store source of the store_id attribute', function () {
+it('keeps the store source of the store_id attribute', function (): void {
     $attribute = Mage::getModel('eav/entity_attribute')->setAttributeCode('store_id')->setFrontendInput('select');
 
     expect($attribute->getDefaultSourceModel())->toBe('eav/entity_attribute_source_store');
 });
 
-it('gives a new dropdown and a new multiple select of each managed type the option table, which holds their options', function (string $entityType, string $input) {
+it('gives a new dropdown and a new multiple select of each managed type the option table, which holds their options', function (string $entityType, string $input): void {
     /** @var Mage_Eav_Service_Attribute $service */
     $service = Mage::getService('eav/attribute');
     $code = 'pest_src_' . substr(uniqid(), -6);

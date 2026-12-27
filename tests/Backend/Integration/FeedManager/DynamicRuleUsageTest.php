@@ -101,7 +101,7 @@ function showUsageRuleForm(int $id): Maho_FeedManager_Model_DynamicRule
     return Mage::registry('current_dynamic_rule');
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
     Mage::register('isSecureArea', true, true);
     $this->used = createUsageRule('usage_used');
@@ -109,7 +109,7 @@ beforeEach(function () {
     $this->feed = createUsageFeed('usage_used');
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->feed->delete();
     $resource = Mage::getSingleton('core/resource');
     $resource->getConnection('core_write')->delete(
@@ -119,8 +119,8 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-describe('A dynamic rule that a feed uses', function () {
-    it('refuses a change that breaks the feed, and names the feed', function (Closure $change) {
+describe('A dynamic rule that a feed uses', function (): void {
+    it('refuses a change that breaks the feed, and names the feed', function (Closure $change): void {
         expect(fn() => $change($this->used))->toThrow(Mage_Core_Exception::class, 'Usage feed');
 
         $rule = Mage::getModel('feedmanager/dynamicRule')->load($this->used->getId());
@@ -132,7 +132,7 @@ describe('A dynamic rule that a feed uses', function () {
         'another code' => [fn(Maho_FeedManager_Model_DynamicRule $rule): Maho_FeedManager_Model_DynamicRule => $rule->setCode('usage_renamed')->save()],
     ]);
 
-    it('is also found in the attribute mapping of a feed', function () {
+    it('is also found in the attribute mapping of a feed', function (): void {
         $this->feed->setFileFormat('jsonl')->setCsvColumns(null)->save();
         Mage::getModel('feedmanager/attributeMapping')
             ->setFeedId((int) $this->feed->getId())
@@ -144,20 +144,20 @@ describe('A dynamic rule that a feed uses', function () {
         expect(fn() => $this->used->delete())->toThrow(Mage_Core_Exception::class, 'Usage feed');
     });
 
-    it('accepts another name', function () {
+    it('accepts another name', function (): void {
         $this->used->setName('New name')->save();
 
         expect(Mage::getModel('feedmanager/dynamicRule')->load($this->used->getId())->getName())->toBe('New name');
     });
 
-    it('can be deleted when no feed uses it any more', function () {
+    it('can be deleted when no feed uses it any more', function (): void {
         $this->feed->setCsvColumns('[{"name":"id","source_type":"attribute","source_value":"sku"}]')->save();
         $this->used->delete();
 
         expect(Mage::getModel('feedmanager/dynamicRule')->load($this->used->getId())->getId())->toBeNull();
     });
 
-    it('stays when the grid deletes or disables more rules, and the other rules change', function (string $action, array $params) {
+    it('stays when the grid deletes or disables more rules, and the other rules change', function (string $action, array $params): void {
         $messages = usageRuleAction($action, $params + ['rule_ids' => [$this->used->getId(), $this->free->getId()]]);
 
         expect($messages->getErrors())->toHaveCount(1)
@@ -170,15 +170,15 @@ describe('A dynamic rule that a feed uses', function () {
     ]);
 });
 
-describe('The generation of a feed whose dynamic rule is gone', function () {
-    beforeEach(function () {
+describe('The generation of a feed whose dynamic rule is gone', function (): void {
+    beforeEach(function (): void {
         $resource = Mage::getSingleton('core/resource');
         $this->setRule = fn(?array $data) => $data === null
             ? $resource->getConnection('core_write')->delete($resource->getTableName('feedmanager/dynamic_rule'), ['code = ?' => 'usage_used'])
             : $resource->getConnection('core_write')->update($resource->getTableName('feedmanager/dynamic_rule'), $data, ['code = ?' => 'usage_used']);
     });
 
-    it('fails and names the rule', function () {
+    it('fails and names the rule', function (): void {
         ($this->setRule)(null);
         $log = Mage::getService('feedmanager/feed')->generate($this->feed);
 
@@ -186,7 +186,7 @@ describe('The generation of a feed whose dynamic rule is gone', function () {
             ->and(implode(' ', $log->getErrorMessagesArray()))->toContain('usage_used');
     });
 
-    it('starts no batch', function () {
+    it('starts no batch', function (): void {
         ($this->setRule)(null);
 
         expect(fn() => Mage::getService('feedmanager/feed')->startBatch($this->feed))
@@ -194,7 +194,7 @@ describe('The generation of a feed whose dynamic rule is gone', function () {
         expect(Maho_FeedManager_Model_Generator::isGenerating((int) $this->feed->getId()))->toBeFalse();
     });
 
-    it('continues with a message when the rule is disabled', function () {
+    it('continues with a message when the rule is disabled', function (): void {
         ($this->setRule)(['is_enabled' => 0]);
         // A CSV file without a product is empty, and an empty file fails
         $product = Mage::getResourceModel('catalog/product_collection')
@@ -213,8 +213,8 @@ describe('The generation of a feed whose dynamic rule is gone', function () {
     });
 });
 
-describe('The form of a dynamic rule', function () {
-    it('shows the values of a refused save again, and only one time', function () {
+describe('The form of a dynamic rule', function (): void {
+    it('shows the values of a refused save again, and only one time', function (): void {
         usageRuleAction('save', [
             'id' => $this->free->getId(),
             'name' => 'Edited name',
@@ -231,7 +231,7 @@ describe('The form of a dynamic rule', function () {
         Mage::unregister('current_dynamic_rule');
     });
 
-    it('does not show the values of a refused save in the form of another rule', function () {
+    it('does not show the values of a refused save in the form of another rule', function (): void {
         usageRuleAction('save', [
             'id' => $this->free->getId(),
             'name' => 'Edited name',
@@ -244,7 +244,7 @@ describe('The form of a dynamic rule', function () {
         Mage::unregister('current_dynamic_rule');
     });
 
-    it('offers a new rule as enabled', function () {
+    it('offers a new rule as enabled', function (): void {
         Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
         Mage::unregister('current_dynamic_rule');
         $html = Mage::app()->getLayout()->createBlock('feedmanager/adminhtml_dynamicrule_edit_tab_general')->toHtml();

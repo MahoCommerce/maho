@@ -56,17 +56,17 @@ function advancedFilteredCollection(int $storeId, int $attributeId, array $value
     return $collection;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->previousStore = Mage::app()->getStore()->getId();
     $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     Mage::app()->setCurrentStore($this->storeId);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::app()->setCurrentStore($this->previousStore);
 });
 
-it('returns each matching product once', function () {
+it('returns each matching product once', function (): void {
     [$attributeId, $values] = indexedAttributeWithTwoValues($this->storeId);
     expect($values)->toHaveCount(2);
 
@@ -92,7 +92,7 @@ it('returns each matching product once', function () {
     expect($ids)->toBe($expected);
 });
 
-it('sorts by a store scoped attribute that the collection casts to an integer', function (string $kind) {
+it('sorts by a store scoped attribute that the collection casts to an integer', function (string $kind): void {
     [$attributeId, $values] = indexedAttributeWithTwoValues($this->storeId);
     $filter = $kind === 'range' ? ['from' => $values[0], 'to' => $values[1]] : $values;
 

@@ -42,7 +42,7 @@ function tagfkController(array $post): Mage_Tag_CustomerController
     return new Mage_Tag_CustomerController($request, new Mage_Core_Controller_Response_Http());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -53,14 +53,14 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->setCustomer($this->customer);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     $this->customer->delete();
     Mage::unregister('isSecureArea');
     Mage::getSingleton('customer/session')->logout();
 });
 
-it('refuses a tag removal without a form key', function () {
+it('refuses a tag removal without a form key', function (): void {
     $controller = tagfkController(['tagId' => 999999]);
 
     $controller->dispatch('remove');

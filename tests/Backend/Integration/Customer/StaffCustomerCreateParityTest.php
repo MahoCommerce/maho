@@ -67,7 +67,7 @@ function staffCreateViaAdminGraphQl(array $input, array $context = ['store_id' =
     return new CustomerQueryHandler(new CustomerProvider(AdminApiParity::adminSecurity()))->handleCreateCustomer(['input' => $input], $context);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     $this->spy = new class extends Mage_Customer_Service_Customer {
         /** @var list<array{string, string, int}> */
@@ -89,7 +89,7 @@ beforeEach(function () {
     Mage::register('_service/customer/customer', $this->spy);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::unregister('_service/customer/customer');
     Mage::unregister('current_customer');
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
@@ -101,7 +101,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('sends the link to set a password when the password is random, on each transport', function () {
+it('sends the link to set a password when the password is random, on each transport', function (): void {
     $emails = [staffCreateEmail(), staffCreateEmail(), staffCreateEmail()];
 
     $admin = staffCreateViaAdmin($emails[0], ['password' => 'auto', 'sendemail_store_id' => 1]);
@@ -117,7 +117,7 @@ it('sends the link to set a password when the password is random, on each transp
         ]);
 });
 
-it('sends the welcome email when staff gives the password, in the admin and on REST', function () {
+it('sends the welcome email when staff gives the password, in the admin and on REST', function (): void {
     $emails = [staffCreateEmail(), staffCreateEmail()];
 
     $admin = staffCreateViaAdmin($emails[0], ['password' => 'Password123!', 'sendemail' => 1, 'sendemail_store_id' => 1]);
@@ -128,7 +128,7 @@ it('sends the welcome email when staff gives the password, in the admin and on R
         ->and($this->spy->emails)->toBe([['registered', $emails[0], 1], ['registered', $emails[1], 1]]);
 });
 
-it('creates the customer of the admin GraphQL createCustomer on the store of the request, with a complete default address', function () {
+it('creates the customer of the admin GraphQL createCustomer on the store of the request, with a complete default address', function (): void {
     // The API starts in the admin store: the admin GraphQL createCustomer takes the store of its request, not the current one
     Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
     $fashion = Mage::app()->getStore('fashion');
@@ -152,7 +152,7 @@ it('creates the customer of the admin GraphQL createCustomer on the store of the
         ->and($this->spy->emails)->toBe([['password_link', $email, (int) $fashion->getId()]]);
 });
 
-it('refuses an address that is not complete in the admin GraphQL createCustomer, and creates no customer', function () {
+it('refuses an address that is not complete in the admin GraphQL createCustomer, and creates no customer', function (): void {
     $email = staffCreateEmail();
 
     expect(fn(): array => staffCreateViaAdminGraphQl(['email' => $email, 'firstName' => 'Staff', 'lastName' => 'Create', 'telephone' => '5550100']))
@@ -163,7 +163,7 @@ it('refuses an address that is not complete in the admin GraphQL createCustomer,
         ->and($this->spy->emails)->toBe([]);
 });
 
-it('refuses a customer group that does not exist in the admin, on REST and in the CLI', function () {
+it('refuses a customer group that does not exist in the admin, on REST and in the CLI', function (): void {
     $emails = [staffCreateEmail(), staffCreateEmail(), staffCreateEmail()];
     $message = Mage::helper('customer')->__('Customer group not found with ID: %s', 987654);
 
@@ -199,7 +199,7 @@ it('refuses a customer group that does not exist in the admin, on REST and in th
         ->and($saved)->toBe(0);
 });
 
-it('sets the password that the admin gives for a saved customer, and emails the customer one time', function () {
+it('sets the password that the admin gives for a saved customer, and emails the customer one time', function (): void {
     $email = staffCreateEmail();
     staffCreateViaAdmin($email, ['password' => 'Password123!']);
     $customer = Mage::getModel('customer/customer')->setWebsiteId(1)->loadByEmail($email);
@@ -237,7 +237,7 @@ it('sets the password that the admin gives for a saved customer, and emails the 
         ->and($spy->notified)->toBe([$email]);
 });
 
-it('tells the admin form that another customer has the email, with the rule of a save', function () {
+it('tells the admin form that another customer has the email, with the rule of a save', function (): void {
     $email = staffCreateEmail();
     staffCreateViaAdmin($email, ['password' => 'Password123!']);
     /** @var Mage_Customer_Service_Customer $service */

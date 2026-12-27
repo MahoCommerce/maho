@@ -55,14 +55,14 @@ function makePendingSchedule(): Mage_Cron_Model_Schedule
     return $schedule;
 }
 
-afterEach(function () {
+afterEach(function (): void {
     Maho\Db\TransactionCleanup::rollBackOpenTransactions(Mage::getSingleton('core/resource'));
     Mage::getModel('cron/schedule')->getCollection()
         ->addFieldToFilter('job_code', 'unit_test_failing_job')
         ->walk('delete');
 });
 
-it('records an error when a job throws an Error rather than an Exception', function () {
+it('records an error when a job throws an Error rather than an Exception', function (): void {
     $schedule = makePendingSchedule();
 
     cronFailureObserver()->runCallback($schedule, function (): void {
@@ -74,7 +74,7 @@ it('records an error when a job throws an Error rather than an Exception', funct
     expect($reloaded->getMessages())->toContain('unit test type error');
 });
 
-it('still records an error when a job throws an Exception', function () {
+it('still records an error when a job throws an Exception', function (): void {
     $schedule = makePendingSchedule();
 
     cronFailureObserver()->runCallback($schedule, function (): void {
@@ -119,7 +119,7 @@ it('refuses to start a job inside a caller transaction', function (): void {
     }
 });
 
-it('records a fatal error against a schedule still marked running', function () {
+it('records a fatal error against a schedule still marked running', function (): void {
     $schedule = makePendingSchedule();
     $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_RUNNING)->save();
 
@@ -155,7 +155,7 @@ it('restores the connection before recording a fatal outcome', function (): void
     expect($reloaded->getStatus())->toBe(Mage_Cron_Model_Schedule::STATUS_ERROR);
 });
 
-it('ignores a non-fatal last error', function () {
+it('ignores a non-fatal last error', function (): void {
     $schedule = makePendingSchedule();
     $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_RUNNING)->save();
 
@@ -171,7 +171,7 @@ it('ignores a non-fatal last error', function () {
     expect($reloaded->getMessages())->toBeEmpty();
 });
 
-it('ignores a schedule that already carries an outcome', function () {
+it('ignores a schedule that already carries an outcome', function (): void {
     $schedule = makePendingSchedule();
     $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_SUCCESS)->save();
 
@@ -186,7 +186,7 @@ it('ignores a schedule that already carries an outcome', function () {
     expect($reloaded->getStatus())->toBe(Mage_Cron_Model_Schedule::STATUS_SUCCESS);
 });
 
-it('does nothing when there was no last error', function () {
+it('does nothing when there was no last error', function (): void {
     $schedule = makePendingSchedule();
     $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_RUNNING)->save();
 

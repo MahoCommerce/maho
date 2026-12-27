@@ -18,11 +18,11 @@ uses(MahoBrowserTestCase::class)->group('browser', 'captcha');
  * accordion checkout is the template the bug was reported against.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     enableCaptchaCheckout();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     restoreCaptchaCheckoutConfig();
 });
 
@@ -82,7 +82,7 @@ function waitForCaptchaCheckoutBilling(string $firstname, int $timeoutSeconds = 
     return false;
 }
 
-it('saves the billing step twice instead of replaying the spent captcha payload', function () {
+it('saves the billing step twice instead of replaying the spent captcha payload', function (): void {
     $page = visit(MahoServer::baseUrl() . salableProductUrl())
         ->click('Add to Cart')
         ->waitForText('Cart Subtotal')

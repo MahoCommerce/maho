@@ -129,7 +129,7 @@ afterAll(function (): void {
     }
 });
 
-test('M1 blowfish-encrypted data decrypts and re-encrypts to sodium', function () {
+test('M1 blowfish-encrypted data decrypts and re-encrypts to sodium', function (): void {
     if (($installError = mcryptCompatEnsureInstalled()) !== null) {
         $this->fail($installError);
     }
@@ -195,7 +195,7 @@ test('M1 blowfish-encrypted data decrypts and re-encrypts to sodium', function (
         ->and($result['roundTrip'])->toBe($result['expected']);
 });
 
-test('M1 data yields an empty string when mcrypt support is absent', function () {
+test('M1 data yields an empty string when mcrypt support is absent', function (): void {
     if (function_exists('mcrypt_module_open')) {
         $this->fail('mcrypt functions leaked into the main test process; they must only ever load in the subprocess');
     }
@@ -324,7 +324,7 @@ function mcryptCompatHealthCheckMatrix(object $test, bool $withMcryptCompat): ar
     );
 }
 
-test('a Magento 1 / OpenMage store, with mcrypt-compat installed', function () {
+test('a Magento 1 / OpenMage store, with mcrypt-compat installed', function (): void {
     if (($installError = mcryptCompatEnsureModuleInstalled()) !== null) {
         $this->fail($installError);
     }
@@ -356,7 +356,7 @@ test('a Magento 1 / OpenMage store, with mcrypt-compat installed', function () {
         ->toContain('composer remove mahocommerce/module-mcrypt-compat');
 });
 
-test('a Maho store, without mcrypt-compat installed', function () {
+test('a Maho store, without mcrypt-compat installed', function (): void {
     $matrix = mcryptCompatHealthCheckMatrix($this, withMcryptCompat: false);
 
     expect($matrix)->toHaveCount(7)
@@ -376,7 +376,7 @@ test('a Maho store, without mcrypt-compat installed', function () {
         ->toContain('mahocommerce/module-mcrypt-compat');
 });
 
-test('sodium-encrypted data re-encrypts from old key to new key', function () {
+test('sodium-encrypted data re-encrypts from old key to new key', function (): void {
     $plaintext = 'already-modern-secret';
     $oldKey = sodium_bin2hex(random_bytes(SODIUM_CRYPTO_SECRETBOX_KEYBYTES));
     $newKey = sodium_bin2hex(random_bytes(SODIUM_CRYPTO_SECRETBOX_KEYBYTES));

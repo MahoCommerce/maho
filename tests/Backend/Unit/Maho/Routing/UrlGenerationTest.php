@@ -35,22 +35,22 @@ function resetAdminFrontNameCacheForUrl(): void
     $prop->setValue(null, null);
 }
 
-describe('Mage::getUrl() via compiled generator (routed frontend URLs)', function () {
-    it('generates a simple frontend URL with trailing slash', function () {
+describe('Mage::getUrl() via compiled generator (routed frontend URLs)', function (): void {
+    it('generates a simple frontend URL with trailing slash', function (): void {
         expect(urlPath('checkout/cart'))->toBe('/checkout/cart/');
     });
 
-    it('generates the customer login URL', function () {
+    it('generates the customer login URL', function (): void {
         expect(urlPath('customer/account/login'))->toBe('/customer/account/login/');
     });
 
-    it('substitutes path variables inline (no key/value segments)', function () {
+    it('substitutes path variables inline (no key/value segments)', function (): void {
         // catalog/product/view has #[Route('/catalog/product/view/{id}')] —
         // the id should land inline, not as an appended /id/14/ segment.
         expect(urlPath('catalog/product/view', ['id' => 14]))->toBe('/catalog/product/view/14/');
     });
 
-    it('appends non-path-variable params as query string on frontend URLs', function () {
+    it('appends non-path-variable params as query string on frontend URLs', function (): void {
         // 'category' is not a declared path variable of catalog.product.view —
         // it should end up in the query string.
         $path = urlPath('catalog/product/view', ['id' => 14, 'category' => 5]);
@@ -58,26 +58,26 @@ describe('Mage::getUrl() via compiled generator (routed frontend URLs)', functio
     });
 });
 
-describe('Mage::getUrl() admin URLs', function () {
-    beforeEach(function () {
+describe('Mage::getUrl() admin URLs', function (): void {
+    beforeEach(function (): void {
         resetAdminFrontNameCacheForUrl();
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_USE_CUSTOM_ADMIN_PATH, '0');
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_CUSTOM_ADMIN_PATH, '');
     });
     afterEach(fn() => resetAdminFrontNameCacheForUrl());
 
-    it('uses the configured admin frontName in generated admin URLs', function () {
+    it('uses the configured admin frontName in generated admin URLs', function (): void {
         // adminhtml/dashboard (no explicit action) uses the default action 'index'.
         expect(urlPath('adminhtml/dashboard'))->toBe('/admin/dashboard/index/');
     });
 
-    it('appends non-path-variable params as /key/value segments on admin URLs', function () {
+    it('appends non-path-variable params as /key/value segments on admin URLs', function (): void {
         // Admin URLs use path-style extras, not query string.
         $path = urlPath('adminhtml/dashboard', ['store' => 1]);
         expect($path)->toBe('/admin/dashboard/index/store/1/');
     });
 
-    it('substitutes a custom admin path when use_custom_admin_path is on', function () {
+    it('substitutes a custom admin path when use_custom_admin_path is on', function (): void {
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_USE_CUSTOM_ADMIN_PATH, '1');
         Mage::getConfig()->setNode(AdminhtmlHelper::XML_PATH_CUSTOM_ADMIN_PATH, 'backoffice');
         resetAdminFrontNameCacheForUrl();
@@ -86,34 +86,34 @@ describe('Mage::getUrl() admin URLs', function () {
     });
 });
 
-describe('Mage::getUrl() home and fallback', function () {
-    it('returns the base URL for an empty route', function () {
+describe('Mage::getUrl() home and fallback', function (): void {
+    it('returns the base URL for an empty route', function (): void {
         expect(urlPath(''))->toBe('/');
     });
 
-    it('accepts _query param and appends it as a query string', function () {
+    it('accepts _query param and appends it as a query string', function (): void {
         expect(urlPath('', ['_query' => ['foo' => 'bar']]))->toBe('/?foo=bar');
     });
 
-    it('falls back to legacy string-building for routes not in the compiled table', function () {
+    it('falls back to legacy string-building for routes not in the compiled table', function (): void {
         // No #[Route] attribute matches frontName 'paypaluk' (real route uses 'payflow'),
         // so Mage::getUrl('paypaluk/...') must fall through to legacy path construction.
         expect(urlPath('paypaluk/express/start'))->toBe('/paypaluk/express/start/');
     });
 
-    it('does not collapse the CMS no-route URL to its legacy aliases', function () {
+    it('does not collapse the CMS no-route URL to its legacy aliases', function (): void {
         // norouteAction declares the canonical /cms/index/noroute last, so getUrl()
         // resolves to it rather than the /cms or /cms/index inbound traps.
         expect(urlPath('cms/index/noroute'))->toBe('/cms/index/noroute/');
     });
 
-    it('resolves the module whose route frontName differs from module key (PaypalUk → payflow)', function () {
+    it('resolves the module whose route frontName differs from module key (PaypalUk → payflow)', function (): void {
         expect(urlPath('payflow/express/start'))->toBe('/payflow/express/start/');
     });
 });
 
-describe('Mage_Core_Model_Url::getUrl() for a store that is not the current store', function () {
-    it('applies the trailing slash style of the store of the URL model', function () {
+describe('Mage_Core_Model_Url::getUrl() for a store that is not the current store', function (): void {
+    it('applies the trailing slash style of the store of the URL model', function (): void {
         $path = 'web/url/trailing_slash_behavior';
         $store = Mage::app()->getDefaultStoreView();
         $adminStore = Mage::app()->getStore(Mage_Core_Model_App::ADMIN_STORE_ID);

@@ -27,12 +27,12 @@ function dataflowProfileFromActions(string $actionsXml): Mage_Dataflow_Model_Con
     return Mage::getModel('core/convert')->importXml($xml)->getProfile('default');
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     DataflowContainerProbe::$constructed = false;
 });
 
-describe('Dataflow profile XML types', function () {
-    it('refuses an action type that is not a container before it creates the class', function (string $type) {
+describe('Dataflow profile XML types', function (): void {
+    it('refuses an action type that is not a container before it creates the class', function (string $type): void {
         expect(fn(): Mage_Dataflow_Model_Convert_Profile => dataflowProfileFromActions('<action type="' . $type . '" method="probe"/>'))
             ->toThrow(Mage_Core_Exception::class, 'not a Dataflow container');
         expect(DataflowContainerProbe::$constructed)->toBeFalse();
@@ -45,7 +45,7 @@ describe('Dataflow profile XML types', function () {
         'empty' => [''],
     ]);
 
-    it('refuses a container type that is not a container before it creates the class', function () {
+    it('refuses a container type that is not a container before it creates the class', function (): void {
         $xml = '<convert version="1.0"><container name="x" type="' . DataflowContainerProbe::class . '"/></convert>';
 
         expect(fn() => Mage::getModel('core/convert')->importXml($xml))
@@ -53,7 +53,7 @@ describe('Dataflow profile XML types', function () {
         expect(DataflowContainerProbe::$constructed)->toBeFalse();
     });
 
-    it('accepts a real container as a model alias or as a class name', function (string $type) {
+    it('accepts a real container as a model alias or as a class name', function (string $type): void {
         $profile = dataflowProfileFromActions('<action type="' . $type . '" method="load"/>');
 
         $actions = (fn(): array => $this->_actions)->call($profile);
@@ -63,7 +63,7 @@ describe('Dataflow profile XML types', function () {
         'class name' => [Mage_Dataflow_Model_Convert_Adapter_Io::class],
     ]);
 
-    it('stops the action when the container has no such method', function () {
+    it('stops the action when the container has no such method', function (): void {
         $profile = dataflowProfileFromActions('<action type="dataflow/convert_adapter_io" method="doesNotExist"/>');
 
         $profile->run();
@@ -75,15 +75,15 @@ describe('Dataflow profile XML types', function () {
         }
     });
 
-    it('refuses a class that is not a container in Mage_Dataflow_Model_Convert::convert()', function () {
+    it('refuses a class that is not a container in Mage_Dataflow_Model_Convert::convert()', function (): void {
         expect(fn() => Mage_Dataflow_Model_Convert::convert(DataflowContainerProbe::class, 'probe', []))
             ->toThrow(Mage_Core_Exception::class, 'not a Dataflow container');
         expect(DataflowContainerProbe::$constructed)->toBeFalse();
     });
 });
 
-describe('Maho\Convert profile XML types', function () {
-    it('refuses a container type that is not a container before it creates the class', function () {
+describe('Maho\Convert profile XML types', function (): void {
+    it('refuses a container type that is not a container before it creates the class', function (): void {
         $xml = '<convert><container name="x" type="' . DataflowContainerProbe::class . '"/></convert>';
 
         expect(fn(): \Maho\Convert\Profile\Collection => new Maho\Convert\Profile\Collection()->importXml($xml))
@@ -91,21 +91,21 @@ describe('Maho\Convert profile XML types', function () {
         expect(DataflowContainerProbe::$constructed)->toBeFalse();
     });
 
-    it('refuses an action class that is not a container before it creates the class', function () {
+    it('refuses an action class that is not a container before it creates the class', function (): void {
         $action = new Maho\Convert\Action()->setParam('class', DataflowContainerProbe::class);
 
         expect(fn(): \Maho\Convert\Container\ContainerInterface => $action->getContainer())->toThrow(Maho\Convert\Exception::class, 'not a container');
         expect(DataflowContainerProbe::$constructed)->toBeFalse();
     });
 
-    it('accepts a real container class', function () {
+    it('accepts a real container class', function (): void {
         $action = new Maho\Convert\Action()->setParam('class', Maho\Convert\Container\Generic::class);
         $action->setProfile(new Maho\Convert\Profile());
 
         expect($action->getContainer())->toBeInstanceOf(Maho\Convert\Container\Generic::class);
     });
 
-    it('stops the action when the container has no such method', function () {
+    it('stops the action when the container has no such method', function (): void {
         $action = new Maho\Convert\Action()
             ->setParam('class', Maho\Convert\Container\Generic::class)
             ->setParam('method', 'doesNotExist');
@@ -115,7 +115,7 @@ describe('Maho\Convert profile XML types', function () {
             ->toThrow(Maho\Convert\Exception::class, 'Unable to run action method: doesNotExist');
     });
 
-    it('returns the action when it has no method', function () {
+    it('returns the action when it has no method', function (): void {
         $action = new Maho\Convert\Action()->setParam('class', Maho\Convert\Container\Generic::class);
         $action->setProfile(new Maho\Convert\Profile());
 

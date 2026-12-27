@@ -21,7 +21,7 @@ beforeEach(function (): void {
     $this->session->getMessages(true);
 });
 
-it('keeps two messages that share a text but not their arguments', function () {
+it('keeps two messages that share a text but not their arguments', function (): void {
     $this->session->addUniqueMessages([sessionNotice(STUCK_TEXT, '3')]);
     $this->session->addUniqueMessages([sessionNotice(STUCK_TEXT, '7')]);
 
@@ -36,21 +36,21 @@ it('keeps two messages that share a text but not their arguments', function () {
     ]);
 });
 
-it('drops a message whose text and arguments both repeat', function () {
+it('drops a message whose text and arguments both repeat', function (): void {
     $this->session->addUniqueMessages([sessionNotice(STUCK_TEXT, '3')]);
     $this->session->addUniqueMessages([sessionNotice(STUCK_TEXT, '3')]);
 
     expect($this->session->getMessages()->getItems())->toHaveCount(1);
 });
 
-it('still drops a plain duplicate that carries no arguments', function () {
+it('still drops a plain duplicate that carries no arguments', function (): void {
     $this->session->addUniqueMessages([Mage::getSingleton('core/message')->notice('Same text.')]);
     $this->session->addUniqueMessages([Mage::getSingleton('core/message')->notice('Same text.')]);
 
     expect($this->session->getMessages()->getItems())->toHaveCount(1);
 });
 
-it('reads two links as one message when the reader sees the same words', function () {
+it('reads two links as one message when the reader sees the same words', function (): void {
     $this->session->addUniqueMessages([sessionNotice('Open %s.', new \Maho\Message\Link('here', '/a'))]);
     $this->session->addUniqueMessages([sessionNotice('Open %s.', new \Maho\Message\Link('here', '/b'))]);
     $this->session->addUniqueMessages([sessionNotice('Open %s.', new \Maho\Message\Link('there', '/b'))]);

@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Cart Items Condition', function () {
-    beforeEach(function () {
+describe('Cart Items Condition', function (): void {
+    beforeEach(function (): void {
         $this->condition = Mage::getModel('customersegmentation/segment_condition_cart_items');
     });
 
-    test('can get cart item attribute options', function () {
+    test('can get cart item attribute options', function (): void {
         $options = $this->condition->getAttributeOption();
 
         expect($options)->toBeArray();
@@ -25,7 +25,7 @@ describe('Cart Items Condition', function () {
         expect($options)->toHaveKey('price');
     });
 
-    test('gives each cart item attribute its input type', function (string $attribute, string $inputType) {
+    test('gives each cart item attribute its input type', function (string $attribute, string $inputType): void {
         $this->condition->setAttribute($attribute);
         expect($this->condition->getInputType())->toBe($inputType);
     })->with([
@@ -36,7 +36,7 @@ describe('Cart Items Condition', function () {
         'row total' => ['row_total', 'numeric'],
     ]);
 
-    test('can handle product attribute conditions', function () {
+    test('can handle product attribute conditions', function (): void {
         $this->condition->setAttribute('name');
         $this->condition->setOperator('{}');  // contains
         $this->condition->setValue('Test');
@@ -48,7 +48,7 @@ describe('Cart Items Condition', function () {
         expect($this->condition->validate($cartItemData))->toBe(false);
     });
 
-    test('can get appropriate value element type', function () {
+    test('can get appropriate value element type', function (): void {
         // String attributes should use text
         $this->condition->setAttribute('sku');
         expect($this->condition->getValueElementType())->toBe('text');
@@ -63,7 +63,7 @@ describe('Cart Items Condition', function () {
         expect($elementType)->toBeIn(['text', 'multiselect']);
     });
 
-    test('handles empty cart conditions gracefully', function () {
+    test('handles empty cart conditions gracefully', function (): void {
         $this->condition->setAttribute('qty');
         $this->condition->setOperator('>');
         $this->condition->setValue('0');

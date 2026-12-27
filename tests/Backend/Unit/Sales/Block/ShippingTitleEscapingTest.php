@@ -84,7 +84,7 @@ function shippingTitleTotal(): Mage_Sales_Model_Quote_Address_Total
     return $total;
 }
 
-it('escapes the shipping total title in the storefront totals', function () {
+it('escapes the shipping total title in the storefront totals', function (): void {
     Mage::getDesign()->setArea('frontend')->setPackageName('base')->setTheme('default');
     $html = Mage::app()->getLayout()->createBlock(ShippingTitleTaxCheckoutStub::class)
         ->setTemplate('tax/checkout/shipping.phtml')
@@ -95,7 +95,7 @@ it('escapes the shipping total title in the storefront totals', function () {
         ->and($html)->not->toContain(SHIPPING_TITLE_PAYLOAD);
 });
 
-it('escapes the shipping total title in the admin order creation totals', function () {
+it('escapes the shipping total title in the admin order creation totals', function (): void {
     Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
     $html = Mage::app()->getLayout()->createBlock(ShippingTitleOrderCreateStub::class)
         ->setTemplate('sales/order/create/totals/shipping.phtml')
@@ -106,7 +106,7 @@ it('escapes the shipping total title in the admin order creation totals', functi
         ->and($html)->not->toContain(SHIPPING_TITLE_PAYLOAD);
 });
 
-it('escapes the shipping description in the checkout progress', function () {
+it('escapes the shipping description in the checkout progress', function (): void {
     Mage::getDesign()->setArea('frontend')->setPackageName('base')->setTheme('default');
     $html = Mage::app()->getLayout()->createBlock(ShippingTitleProgressStub::class)
         ->setTemplate('checkout/onepage/progress/shipping_method.phtml')

@@ -18,7 +18,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('storage:migrate', function () {
+describe('storage:migrate', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_storage_migrate_' . uniqid();
         mkdir($this->root . '/source/downloadable/files', 0777, true);

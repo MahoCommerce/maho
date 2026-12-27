@@ -15,7 +15,7 @@ uses(Tests\MahoBackendTestCase::class);
  * A full rebuild stages into a shadow table and swaps it in, so InnoDB never
  * accumulates the FULLTEXT entries of the rows it replaces.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if (!($adapter instanceof Mysql)) {
         $this->markTestSkipped('MySQL-only: other backends rebuild in place and have no FULLTEXT bloat.');
@@ -32,7 +32,7 @@ function fulltextIndexes(Mysql $adapter, string $table): array
     );
 }
 
-it('swaps in a rebuilt index without changing the table structure', function () {
+it('swaps in a rebuilt index without changing the table structure', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $resource = Mage::getResourceModel('catalogsearch/fulltext');
     $table = $resource->getMainTable();
@@ -49,7 +49,7 @@ it('swaps in a rebuilt index without changing the table structure', function () 
     expect($adapter->isTableExists($table . '_retired'))->toBeFalse();
 });
 
-it('stages the rebuild rather than emptying the live index', function () {
+it('stages the rebuild rather than emptying the live index', function (): void {
     $resource = Mage::getResourceModel('catalogsearch/fulltext');
 
     expect($resource)->toBeInstanceOf(Mage_CatalogSearch_Model_Resource_Fulltext::class);
@@ -58,7 +58,7 @@ it('stages the rebuild rather than emptying the live index', function () {
     expect($canStage->invoke($resource))->toBeTrue();
 });
 
-it('writes to the live table when no rebuild is staged', function () {
+it('writes to the live table when no rebuild is staged', function (): void {
     $engine = Mage::helper('catalogsearch')->getEngine();
 
     expect($engine->getIndexTable())->toBe($engine->getMainTable());

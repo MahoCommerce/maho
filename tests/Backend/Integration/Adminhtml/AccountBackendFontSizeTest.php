@@ -42,35 +42,35 @@ function saveAccountWithFontSize(Mage_Admin_Model_User $user, ?string $fontSize)
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->user = AdminRoleFixture::login(['admin/system/myaccount']);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     AdminRoleFixture::delete($this->user);
 });
 
-it('stores the backend font size that the account form posts', function () {
+it('stores the backend font size that the account form posts', function (): void {
     saveAccountWithFontSize($this->user, '110');
 
     expect(Mage::getModel('admin/user')->load($this->user->getId())->getBackendFontSize())->toBe(110);
 });
 
-it('clears the backend font size when the account form posts an empty value', function () {
+it('clears the backend font size when the account form posts an empty value', function (): void {
     saveAccountWithFontSize($this->user, '120');
     saveAccountWithFontSize(Mage::getModel('admin/user')->load($this->user->getId()), '');
 
     expect(Mage::getModel('admin/user')->load($this->user->getId())->getBackendFontSize())->toBeNull();
 });
 
-it('keeps the backend font size when the account form posts no value or a malformed value for it', function (?string $posted) {
+it('keeps the backend font size when the account form posts no value or a malformed value for it', function (?string $posted): void {
     saveAccountWithFontSize($this->user, '120');
     saveAccountWithFontSize(Mage::getModel('admin/user')->load($this->user->getId()), $posted);
 
     expect(Mage::getModel('admin/user')->load($this->user->getId())->getBackendFontSize())->toBe(120);
 })->with([[null], ['110abc'], ['1.1e2']]);
 
-it('refuses a backend font size that is not allowed and keeps the stored one', function () {
+it('refuses a backend font size that is not allowed and keeps the stored one', function (): void {
     saveAccountWithFontSize($this->user, '110');
     Mage::getSingleton('adminhtml/session')->getMessages(true);
     saveAccountWithFontSize(Mage::getModel('admin/user')->load($this->user->getId()), '95');
@@ -83,7 +83,7 @@ it('refuses a backend font size that is not allowed and keeps the stored one', f
         ->and(Mage::getModel('admin/user')->load($this->user->getId())->getBackendFontSize())->toBe(110);
 });
 
-it('shows the stored backend font size in the account form, and 100 when none is stored', function (?int $stored, int $expected) {
+it('shows the stored backend font size in the account form, and 100 when none is stored', function (?int $stored, int $expected): void {
     $this->user->setBackendFontSize($stored)->save();
     $block = new Mage_Adminhtml_Block_System_Account_Edit_Form();
     $block->setLayout(Mage::app()->getLayout());

@@ -21,12 +21,12 @@ function storeOfGroupScope(string $scopeCode): ?string
     return (new ReflectionProperty($app, '_currentStore'))->getValue($app);
 }
 
-it('runs the default store of the store group that the group scope code names', function () {
+it('runs the default store of the store group that the group scope code names', function (): void {
     $group = Mage::app()->getGroup(1);
 
     expect(storeOfGroupScope('1'))->toBe(Mage::app()->getStore($group->getDefaultStoreId())->getCode());
 });
 
-it('runs no store for a group scope code that is not a group ID', function (string $scopeCode) {
+it('runs no store for a group scope code that is not a group ID', function (string $scopeCode): void {
     expect(storeOfGroupScope($scopeCode))->toBeNull();
 })->with(['1-us', '01']);

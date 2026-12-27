@@ -32,7 +32,7 @@ it('preserves the recipient region in the UPS shipment payload', function (
     ?string $region,
     ?string $directoryCode,
     ?string $expectedRegion,
-) {
+): void {
     $store = Mage::app()->getStore();
     $config = [
         'general/store_information/name' => 'Shipment fixture',
@@ -120,7 +120,7 @@ it('preserves the recipient region in the UPS shipment payload', function (
     'absent region' => ['GB', null, null, null],
 ]);
 
-it('cuts the UPS shipment description at 35 bytes without splitting a character', function (string $name, string $expected) {
+it('cuts the UPS shipment description at 35 bytes without splitting a character', function (string $name, string $expected): void {
     $method = new ReflectionMethod(Mage_Usa_Model_Shipping_Carrier_Ups::class, 'generateShipmentDescription');
     $description = $method->invoke(new Mage_Usa_Model_Shipping_Carrier_Ups(), [['name' => $name]]);
 

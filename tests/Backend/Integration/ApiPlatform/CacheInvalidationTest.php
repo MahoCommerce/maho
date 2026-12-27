@@ -36,13 +36,13 @@ function apiPlatformEventObserver(string $key, mixed $object): Maho\Event\Observ
     return $eventObserver;
 }
 
-describe('API platform cache invalidation', function () {
-    beforeEach(function () {
+describe('API platform cache invalidation', function (): void {
+    beforeEach(function (): void {
         Mage::app()->getCache()->cleanType('api_data');
         $this->observer = new Maho_ApiPlatform_Model_Observer();
     });
 
-    it('does not flag the api_data type when a stock item save is dispatched', function () {
+    it('does not flag the api_data type when a stock item save is dispatched', function (): void {
         // Placing an order full-saves any item that goes out of stock or drops
         // below notify_stock_qty, so this event fires on ordinary storefront traffic.
         Mage::dispatchEvent('cataloginventory_stock_item_save_after', [
@@ -52,7 +52,7 @@ describe('API platform cache invalidation', function () {
         expect(apiDataIsFlaggedInvalid())->toBeFalse();
     });
 
-    it('does not flag the api_data type on a product save', function () {
+    it('does not flag the api_data type on a product save', function (): void {
         $product = Mage::getModel('catalog/product')->setId(1);
 
         $this->observer->invalidateProductCache(apiPlatformEventObserver('product', $product));
@@ -60,13 +60,13 @@ describe('API platform cache invalidation', function () {
         expect(apiDataIsFlaggedInvalid())->toBeFalse();
     });
 
-    it('does not flag the api_data type on a config save', function () {
+    it('does not flag the api_data type on a config save', function (): void {
         $this->observer->invalidateStoreConfigCache(apiPlatformEventObserver('data_object', null));
 
         expect(apiDataIsFlaggedInvalid())->toBeFalse();
     });
 
-    it('still cleans the API cache tags it is responsible for', function () {
+    it('still cleans the API cache tags it is responsible for', function (): void {
         $cache = Mage::app()->getCache();
         $cache->save('cached', 'test_api_products_entry', ['API_PRODUCTS']);
         $cache->save('cached', 'test_api_store_config_entry', ['API_STORE_CONFIG']);

@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('loads the rows of an entity type and saves a changed row', function () {
+it('loads the rows of an entity type and saves a changed row', function (): void {
     $customer = Mage::getModel('customer/customer')
         ->setWebsiteId((int) Mage::app()->getWebsite(true)->getId())
         ->setGroupId(1)
@@ -33,7 +33,7 @@ it('loads the rows of an entity type and saves a changed row', function () {
     }
 });
 
-it('records an error and saves nothing for an unknown entity type', function () {
+it('records an error and saves nothing for an unknown entity type', function (): void {
     $adapter = Mage::getModel('eav/convert_adapter_grid');
     $adapter->setData([['firstname' => 'Nobody']]);
 

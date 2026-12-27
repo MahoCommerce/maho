@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoInstallTestCase::class);
 
-it('can load Maho install classes and path is set correctly', function () {
+it('can load Maho install classes and path is set correctly', function (): void {
     // Test that install classes are available via autoloader
     expect(class_exists('Mage_Install_Model_Installer'))->toBeTrue();
 
@@ -17,8 +17,8 @@ it('can load Maho install classes and path is set correctly', function () {
     expect(Mage::getRoot())->toBe(dirname(__DIR__, 2));
 });
 
-describe('Sale Category Integration', function () {
-    test('sale category exists and contains products', function () {
+describe('Sale Category Integration', function (): void {
+    test('sale category exists and contains products', function (): void {
         // Find the Sale category
         $saleCategory = Mage::getResourceModel('catalog/category_collection')
             ->addAttributeToSelect('*')
@@ -46,7 +46,7 @@ describe('Sale Category Integration', function () {
         expect($productCollection->getSize())->toBeGreaterThan(0);
     });
 
-    test('sale category products have special prices or are on sale', function () {
+    test('sale category products have special prices or are on sale', function (): void {
         // Find the Sale category
         $saleCategory = Mage::getResourceModel('catalog/category_collection')
             ->addAttributeToSelect('*')

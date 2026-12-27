@@ -11,13 +11,13 @@ use Maho\Db\Adapter\AdapterInterface;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->testTable = $this->adapter->getTableName('admin_user');
 });
 
-describe('Nested Transaction Handling', function () {
-    it('starts and commits single transaction', function () {
+describe('Nested Transaction Handling', function (): void {
+    it('starts and commits single transaction', function (): void {
         expect($this->adapter->getTransactionLevel())->toBe(0);
 
         $this->adapter->beginTransaction();
@@ -27,7 +27,7 @@ describe('Nested Transaction Handling', function () {
         expect($this->adapter->getTransactionLevel())->toBe(0);
     });
 
-    it('handles nested transactions with proper counter', function () {
+    it('handles nested transactions with proper counter', function (): void {
         expect($this->adapter->getTransactionLevel())->toBe(0);
 
         // Level 1
@@ -55,7 +55,7 @@ describe('Nested Transaction Handling', function () {
         expect($this->adapter->getTransactionLevel())->toBe(0);
     });
 
-    it('only commits database at outermost level', function () {
+    it('only commits database at outermost level', function (): void {
         $initialCount = $this->adapter->fetchOne("SELECT COUNT(*) FROM {$this->testTable}");
 
         $this->adapter->beginTransaction();
@@ -85,7 +85,7 @@ describe('Nested Transaction Handling', function () {
         expect($finalCount)->toBe($initialCount);
     });
 
-    it('rolls back all nested transactions when outermost rolls back', function () {
+    it('rolls back all nested transactions when outermost rolls back', function (): void {
         $initialCount = $this->adapter->fetchOne("SELECT COUNT(*) FROM {$this->testTable}");
 
         $this->adapter->beginTransaction();
@@ -114,7 +114,7 @@ describe('Nested Transaction Handling', function () {
         expect($finalCount)->toBe($initialCount);
     });
 
-    it('detects transaction state correctly with isTransaction', function () {
+    it('detects transaction state correctly with isTransaction', function (): void {
         expect($this->adapter->isTransaction())->toBeFalse();
 
         $this->adapter->beginTransaction();
@@ -131,20 +131,20 @@ describe('Nested Transaction Handling', function () {
     });
 });
 
-describe('Transaction Rollback Edge Cases', function () {
-    it('handles rollback at level 0 gracefully', function () {
+describe('Transaction Rollback Edge Cases', function (): void {
+    it('handles rollback at level 0 gracefully', function (): void {
         expect($this->adapter->getTransactionLevel())->toBe(0);
         $this->adapter->rollBack(); // Should not throw
         expect($this->adapter->getTransactionLevel())->toBe(0);
     });
 
-    it('handles commit at level 0 gracefully', function () {
+    it('handles commit at level 0 gracefully', function (): void {
         expect($this->adapter->getTransactionLevel())->toBe(0);
         $this->adapter->commit(); // Should not throw
         expect($this->adapter->getTransactionLevel())->toBe(0);
     });
 
-    it('handles alternating begin/rollback correctly', function () {
+    it('handles alternating begin/rollback correctly', function (): void {
         $this->adapter->beginTransaction();
         expect($this->adapter->getTransactionLevel())->toBe(1);
 
@@ -165,7 +165,7 @@ describe('Transaction Rollback Edge Cases', function () {
     });
 });
 
-describe('Advisory Locks Inside Transactions', function () {
+describe('Advisory Locks Inside Transactions', function (): void {
     // Regression: on SQLite, getLock() used to run "CREATE TABLE IF NOT EXISTS" (a DDL
     // statement) on every call. SQLite forbids DDL inside a transaction, so acquiring a
     // lock while a transaction was open threw "DDL statements are not allowed in
@@ -177,7 +177,7 @@ describe('Advisory Locks Inside Transactions', function () {
     // The fix creates the locks table once at connection init (outside any transaction),
     // so getLock() never issues DDL — even the very first acquisition of a process, and
     // even inside an open transaction, is safe.
-    it('creates the SQLite locks table at connection init, before any lock is acquired', function () {
+    it('creates the SQLite locks table at connection init, before any lock is acquired', function (): void {
         if (!($this->adapter instanceof \Maho\Db\Adapter\Pdo\Sqlite)) {
             expect(true)->toBeTrue(); // native advisory locks on MySQL/PostgreSQL — nothing to assert
             return;
@@ -192,7 +192,7 @@ describe('Advisory Locks Inside Transactions', function () {
         expect((bool) $tableExists)->toBeTrue();
     });
 
-    it('acquires and releases an advisory lock while a transaction is open', function () {
+    it('acquires and releases an advisory lock while a transaction is open', function (): void {
         $lockName = 'maho_txn_lock_test';
         $this->adapter->releaseLock($lockName);
 

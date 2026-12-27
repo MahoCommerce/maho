@@ -20,11 +20,11 @@ const RULE_LABEL_ADMIN_USERNAME = 'pest_rule_label';
 const RULE_LABEL_ADMIN_PASSWORD = 'PestRuleLabel2026!';
 const RULE_LABEL_MARKUP = '<img src=x onerror="window.__ruleXss=1">';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(RULE_LABEL_ADMIN_USERNAME, RULE_LABEL_ADMIN_PASSWORD);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(RULE_LABEL_ADMIN_USERNAME);
 });
 
@@ -41,7 +41,7 @@ function ruleLabelText(object $page, string $innerHtml, string $prepare): string
     })()");
 }
 
-it('shows the typed value of a condition as text', function () {
+it('shows the typed value of a condition as text', function (): void {
     $page = adminLoginAndVisit(RULE_LABEL_ADMIN_USERNAME, RULE_LABEL_ADMIN_PASSWORD, '/admin/promo_quote/new', '#rule_conditions_fieldset');
 
     $text = ruleLabelText(
@@ -53,7 +53,7 @@ it('shows the typed value of a condition as text', function () {
     expect($text)->toBe(RULE_LABEL_MARKUP);
 });
 
-it('shows the chosen option of a condition as text', function () {
+it('shows the chosen option of a condition as text', function (): void {
     $page = adminLoginAndVisit(RULE_LABEL_ADMIN_USERNAME, RULE_LABEL_ADMIN_PASSWORD, '/admin/promo_quote/new', '#rule_conditions_fieldset');
 
     $text = ruleLabelText(

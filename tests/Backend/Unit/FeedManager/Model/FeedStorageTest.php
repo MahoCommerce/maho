@@ -142,7 +142,7 @@ class FeedStorageCollectionCounter extends Maho_FeedManager_Model_Generator
     }
 }
 
-describe('FeedManager on the media and feeds mounts', function () {
+describe('FeedManager on the media and feeds mounts', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_feeds_' . uniqid();
         mkdir($this->root . '/media', 0777, true);

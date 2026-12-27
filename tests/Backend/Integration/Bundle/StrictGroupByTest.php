@@ -148,7 +148,7 @@ function bundlePartofCleanFixture(array $optionIds): void
 // Requirement 1: the fixed query shape — IN-subquery prefilter, no GROUP BY
 // ---------------------------------------------------------------------------
 
-it('builds the part-of-bundles collection with an IN-subquery prefilter and no GROUP BY', function () {
+it('builds the part-of-bundles collection with an IN-subquery prefilter and no GROUP BY', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $selectionTable = $resource->getTableName('bundle/selection');
     $optionTable = $resource->getTableName('bundle/option');
@@ -171,7 +171,7 @@ it('builds the part-of-bundles collection with an IN-subquery prefilter and no G
 // Requirement 2: strict-mode execution (MySQL ONLY_FULL_GROUP_BY / PostgreSQL)
 // ---------------------------------------------------------------------------
 
-it('executes the part-of-bundles query without strict GROUP BY errors', function () {
+it('executes the part-of-bundles query without strict GROUP BY errors', function (): void {
     $liveAdapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     if ($liveAdapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite has no strict GROUP BY mode; test is MySQL/PostgreSQL only.');
@@ -225,7 +225,7 @@ it('executes the part-of-bundles query without strict GROUP BY errors', function
 // Requirement 3: dedup behavior — parent bundle returned exactly once
 // ---------------------------------------------------------------------------
 
-it('returns each parent bundle exactly once when the product sits in multiple options of the same bundle', function () {
+it('returns each parent bundle exactly once when the product sits in multiple options of the same bundle', function (): void {
     $parentId = bundlePartofFindListedProductId();
     if ($parentId === null) {
         $this->markTestSkipped('No listable product available to seed bundle fixtures.');
@@ -269,7 +269,7 @@ it('returns each parent bundle exactly once when the product sits in multiple op
 // Requirement 4: prefilter behavior — product in no bundle yields no items
 // ---------------------------------------------------------------------------
 
-it('returns an empty collection for a product that is not part of any bundle', function () {
+it('returns an empty collection for a product that is not part of any bundle', function (): void {
     // A nonexistent product id can be part of no bundle: the IN-subquery is empty.
     $collection = bundlePartofBuildCollection(99999999);
 

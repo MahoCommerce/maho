@@ -12,7 +12,7 @@ use Maho\DirectoryData\Paths;
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('checks the postcode format of the country', function (string $countryId, string $postcode, bool $valid) {
+it('checks the postcode format of the country', function (string $countryId, string $postcode, bool $valid): void {
     expect((new Mage_Directory_Model_AddressFormat())->isValidPostcode($countryId, $postcode))->toBe($valid);
 })->with([
     'IT valid' => ['IT', '00144', true],
@@ -28,7 +28,7 @@ it('checks the postcode format of the country', function (string $countryId, str
     'surrounding spaces' => ['IT', ' 00144 ', true],
 ]);
 
-it('accepts every postcode when it has no rule to apply', function (?string $countryId, ?string $postcode) {
+it('accepts every postcode when it has no rule to apply', function (?string $countryId, ?string $postcode): void {
     expect((new Mage_Directory_Model_AddressFormat())->isValidPostcode($countryId, $postcode))->toBeTrue();
 })->with([
     'unknown country' => ['XX', 'anything'],
@@ -40,7 +40,7 @@ it('accepts every postcode when it has no rule to apply', function (?string $cou
     'country without a postcode rule' => ['AE', 'anything'],
 ]);
 
-it('returns the first example and the pattern of a country', function () {
+it('returns the first example and the pattern of a country', function (): void {
     $addressFormat = new Mage_Directory_Model_AddressFormat();
 
     expect($addressFormat->getPostcodeExample('IT'))->toBe('00144')
@@ -49,13 +49,13 @@ it('returns the first example and the pattern of a country', function () {
         ->and($addressFormat->getPostcodePattern('AE'))->toBeNull();
 });
 
-it('lists the postcode formats only for the countries that have a rule', function () {
+it('lists the postcode formats only for the countries that have a rule', function (): void {
     $formats = (new Mage_Directory_Model_AddressFormat())->getPostcodeFormats(['IT', 'AE', 'XX']);
 
     expect($formats)->toBe(['IT' => ['pattern' => '\d{5}', 'example' => '00144']]);
 });
 
-it('accepts every postcode example of the package with the pattern of its country', function () {
+it('accepts every postcode example of the package with the pattern of its country', function (): void {
     $addressFormat = new Mage_Directory_Model_AddressFormat();
     $checked = 0;
     foreach (glob(Paths::formatsDir() . '/*.json') as $file) {

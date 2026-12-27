@@ -67,7 +67,7 @@ function batchEventsPending(Mage_Index_Model_Process $process): int
     );
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->products = [
         createPriceWebsiteProduct('batch-events-a', 11.0),
         createPriceWebsiteProduct('batch-events-b', 12.0),
@@ -85,13 +85,13 @@ beforeEach(function () {
     ]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->products as $product) {
         $product->delete();
     }
 });
 
-it('reindexes the products of pending save events in one batch', function () {
+it('reindexes the products of pending save events in one batch', function (): void {
     $process = batchEventsProcess();
     foreach ($this->ids as $id) {
         batchEventsLog($process, Mage_Index_Model_Event::TYPE_SAVE, $id);
@@ -109,7 +109,7 @@ it('reindexes the products of pending save events in one batch', function () {
     }
 });
 
-it('processes an event that cannot join a batch after the events before it', function () {
+it('processes an event that cannot join a batch after the events before it', function (): void {
     $process = batchEventsProcess();
     batchEventsLog($process, Mage_Index_Model_Event::TYPE_SAVE, $this->ids[0]);
     batchEventsLog($process, Mage_Index_Model_Event::TYPE_DELETE, $this->ids[1]);
@@ -121,7 +121,7 @@ it('processes an event that cannot join a batch after the events before it', fun
         ->and(batchEventsPending($process))->toBe(0);
 });
 
-it('processes the events of an indexer without batch support one by one', function () {
+it('processes the events of an indexer without batch support one by one', function (): void {
     expect(Mage::getSingleton('index/indexer')->getProcessByCode('tag_summary')->getIndexer()->supportsBatchEvents())
         ->toBeFalse();
 });

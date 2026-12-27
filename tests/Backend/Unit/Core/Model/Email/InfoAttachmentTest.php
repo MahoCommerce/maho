@@ -9,16 +9,16 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Core_Model_Email_Info attachments', function () {
-    beforeEach(function () {
+describe('Mage_Core_Model_Email_Info attachments', function (): void {
+    beforeEach(function (): void {
         $this->info = Mage::getModel('core/email_info');
     });
 
-    it('starts with no attachments', function () {
+    it('starts with no attachments', function (): void {
         expect($this->info->getAttachments())->toBe([]);
     });
 
-    it('accumulates attachments via addAttachment', function () {
+    it('accumulates attachments via addAttachment', function (): void {
         $attachment = new Mage_Core_Model_Email_Attachment('sales/order_pdf_invoice', 'sales/order_invoice', 1, 'a.pdf');
 
         $this->info->addAttachment($attachment);
@@ -26,7 +26,7 @@ describe('Mage_Core_Model_Email_Info attachments', function () {
         expect($this->info->getAttachments())->toBe([$attachment]);
     });
 
-    it('builds a pdf attachment descriptor via addPdfAttachment', function () {
+    it('builds a pdf attachment descriptor via addPdfAttachment', function (): void {
         $this->info->addPdfAttachment('sales/order_pdf_invoice', 'sales/order_invoice', 7, 'invoice-7.pdf');
 
         $attachments = $this->info->getAttachments();

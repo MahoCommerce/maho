@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Feed Collection', function () {
-    beforeEach(function () {
+describe('Feed Collection', function (): void {
+    beforeEach(function (): void {
         $this->createFeed = fn(string $name, string $platform, int $enabled, int $storeId): Maho_FeedManager_Model_Feed => Mage::getModel('feedmanager/feed')
             ->setName($name)
             ->setPlatform($platform)
@@ -27,27 +27,27 @@ describe('Feed Collection', function () {
         $this->ids = fn(Maho_FeedManager_Model_Resource_Feed_Collection $collection): array => array_map(intval(...), $collection->getAllIds());
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->enabledFeed->delete();
         $this->disabledFeed->delete();
     });
 
-    test('the enabled filter keeps only the enabled feeds', function () {
+    test('the enabled filter keeps only the enabled feeds', function (): void {
         expect(($this->ids)(($this->testCollection)()->addEnabledFilter()))
             ->toBe([(int) $this->enabledFeed->getId()]);
     });
 
-    test('the platform filter keeps only the feeds of the platform', function () {
+    test('the platform filter keeps only the feeds of the platform', function (): void {
         expect(($this->ids)(($this->testCollection)()->addPlatformFilter('facebook')))
             ->toBe([(int) $this->disabledFeed->getId()]);
     });
 
-    test('the store filter keeps only the feeds of the store', function () {
+    test('the store filter keeps only the feeds of the store', function (): void {
         expect(($this->ids)(($this->testCollection)()->addStoreFilter(1)))
             ->toBe([(int) $this->enabledFeed->getId()]);
     });
 
-    test('the option array gives the feed name for each feed ID', function () {
+    test('the option array gives the feed name for each feed ID', function (): void {
         $labels = array_column(($this->testCollection)()->toOptionArray(), 'label', 'value');
 
         expect($labels)->toHaveCount(2)
@@ -56,15 +56,15 @@ describe('Feed Collection', function () {
     });
 });
 
-describe('Destination Collection', function () {
-    test('returns correct collection class', function () {
+describe('Destination Collection', function (): void {
+    test('returns correct collection class', function (): void {
         $collection = Mage::getResourceModel('feedmanager/destination_collection');
         expect($collection)->toBeInstanceOf(Maho_FeedManager_Model_Resource_Destination_Collection::class);
     });
 });
 
-describe('DynamicRule Collection', function () {
-    test('returns correct collection class', function () {
+describe('DynamicRule Collection', function (): void {
+    test('returns correct collection class', function (): void {
         $collection = Mage::getResourceModel('feedmanager/dynamicRule_collection');
         expect($collection)->toBeInstanceOf(Maho_FeedManager_Model_Resource_DynamicRule_Collection::class);
     });

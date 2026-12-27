@@ -42,7 +42,7 @@ function emailTemplateSelectFields(): array
     return $fields;
 }
 
-it('registers a template for the code every email template select offers', function () {
+it('registers a template for the code every email template select offers', function (): void {
     $registered = Mage_Core_Model_Email_Template::getDefaultTemplates();
     $fields = emailTemplateSelectFields();
 
@@ -53,7 +53,7 @@ it('registers a template for the code every email template select offers', funct
     }
 });
 
-it('defaults every email template select to a resolvable template code', function () {
+it('defaults every email template select to a resolvable template code', function (): void {
     $registered = Mage_Core_Model_Email_Template::getDefaultTemplates();
 
     foreach (emailTemplateSelectFields() as ['path' => $path]) {

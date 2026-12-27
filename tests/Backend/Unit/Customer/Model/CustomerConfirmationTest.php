@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('keeps the confirmation key as a string', function () {
+it('keeps the confirmation key as a string', function (): void {
     $customer = Mage::getModel('customer/customer');
     $key = $customer->getRandomConfirmationKey();
     $customer->setConfirmation($key);
@@ -19,7 +19,7 @@ it('keeps the confirmation key as a string', function () {
         ->and($customer->getConfirmation())->toBe($key);
 });
 
-it('stores an integer tax class id', function () {
+it('stores an integer tax class id', function (): void {
     $customer = Mage::getModel('customer/customer');
     $customer->setTaxClassId(4);
 

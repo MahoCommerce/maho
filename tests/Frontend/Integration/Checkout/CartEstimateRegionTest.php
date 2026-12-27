@@ -28,7 +28,7 @@ function cerController(string $action, string $method, array $params = []): Mage
     return new Mage_Checkout_CartController($request, new Mage_Core_Controller_Response_Http());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -36,7 +36,7 @@ beforeEach(function () {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 });
 
-it('estimates shipping for a country without regions when the region is empty', function () {
+it('estimates shipping for a country without regions when the region is empty', function (): void {
     $controller = cerController('estimatePost', 'POST', [
         'form_key' => Mage::getSingleton('core/session')->getFormKey(),
         'country_id' => 'GB',
@@ -55,7 +55,7 @@ it('estimates shipping for a country without regions when the region is empty', 
     $checkoutSession->getQuote()->delete();
 });
 
-it('opens the cart when the session holds an estimate with an empty region and a coupon', function () {
+it('opens the cart when the session holds an estimate with an empty region and a coupon', function (): void {
     $product = Mage::getResourceModel('catalog/product_collection')
         ->addAttributeToFilter('type_id', 'simple')
         ->addAttributeToFilter('status', 1)

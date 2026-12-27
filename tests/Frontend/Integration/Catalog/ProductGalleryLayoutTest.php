@@ -18,17 +18,17 @@ function galleryLayoutBlock(): Mage_Catalog_Block_Product_View_Media
     return $block;
 }
 
-describe('Product image gallery layout', function () {
-    beforeEach(function () {
+describe('Product image gallery layout', function (): void {
+    beforeEach(function (): void {
         Mage::unregister('product');
         Mage::register('product', Mage::getModel('catalog/product')->setName('Gallery Test'));
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::unregister('product');
     });
 
-    it('shows the thumbnails below the image on a desktop, a carousel on a phone, and 2 grid columns by default', function () {
+    it('shows the thumbnails below the image on a desktop, a carousel on a phone, and 2 grid columns by default', function (): void {
         $block = galleryLayoutBlock();
 
         expect($block->getGalleryLayout())->toBe(Mage_Catalog_Block_Product_View_Media::GALLERY_LAYOUT_BELOW)
@@ -36,7 +36,7 @@ describe('Product image gallery layout', function () {
             ->and($block->getGalleryGridColumns())->toBe(2);
     });
 
-    it('reads the phone layout from the store config', function (string $value, string $expected) {
+    it('reads the phone layout from the store config', function (string $value, string $expected): void {
         Mage::app()->getStore()->setConfig(Mage_Catalog_Block_Product_View_Media::XML_PATH_GALLERY_PHONE_LAYOUT, $value);
 
         expect(galleryLayoutBlock()->getGalleryPhoneLayout())->toBe($expected);
@@ -46,7 +46,7 @@ describe('Product image gallery layout', function () {
         ['grid', 'carousel'],
     ]);
 
-    it('reads the layout and the grid columns from the store config', function (string $layout) {
+    it('reads the layout and the grid columns from the store config', function (string $layout): void {
         $store = Mage::app()->getStore();
         $store->setConfig(Mage_Catalog_Block_Product_View_Media::XML_PATH_GALLERY_LAYOUT, $layout);
         $store->setConfig(Mage_Catalog_Block_Product_View_Media::XML_PATH_GALLERY_GRID_COLUMNS, '3');
@@ -57,13 +57,13 @@ describe('Product image gallery layout', function () {
             ->and($block->getGalleryGridColumns())->toBe(3);
     })->with(['below', 'left', 'right', 'grid']);
 
-    it('shows the thumbnails below the image for an unknown layout', function () {
+    it('shows the thumbnails below the image for an unknown layout', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Catalog_Block_Product_View_Media::XML_PATH_GALLERY_LAYOUT, 'top');
 
         expect(galleryLayoutBlock()->getGalleryLayout())->toBe(Mage_Catalog_Block_Product_View_Media::GALLERY_LAYOUT_BELOW);
     });
 
-    it('keeps the grid columns between 1 and 3', function (string $value, int $expected) {
+    it('keeps the grid columns between 1 and 3', function (string $value, int $expected): void {
         Mage::app()->getStore()->setConfig(Mage_Catalog_Block_Product_View_Media::XML_PATH_GALLERY_GRID_COLUMNS, $value);
 
         expect(galleryLayoutBlock()->getGalleryGridColumns())->toBe($expected);
@@ -75,7 +75,7 @@ describe('Product image gallery layout', function () {
         ['', 2],
     ]);
 
-    it('marks the gallery image that is the main image, so a swatch image can take its cell', function () {
+    it('marks the gallery image that is the main image, so a swatch image can take its cell', function (): void {
         Mage::unregister('product');
         Mage::register('product', Mage::getModel('catalog/product')->setData([
             'name' => 'Gallery Test',
@@ -93,7 +93,7 @@ describe('Product image gallery layout', function () {
             ->and($html)->toMatch('/id="image-1"\s+class="gallery-image" loading="lazy" style="order: 1" data-main\s/');
     });
 
-    it('marks no gallery image when the main image is not in the gallery', function () {
+    it('marks no gallery image when the main image is not in the gallery', function (): void {
         Mage::unregister('product');
         Mage::register('product', Mage::getModel('catalog/product')->setData([
             'name' => 'Gallery Test',
@@ -109,7 +109,7 @@ describe('Product image gallery layout', function () {
             ->and($html)->not->toContain('--gallery-main-order');
     });
 
-    it('writes the layouts and the grid columns on the gallery', function () {
+    it('writes the layouts and the grid columns on the gallery', function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig(Mage_Catalog_Block_Product_View_Media::XML_PATH_GALLERY_LAYOUT, 'grid');
         $store->setConfig(Mage_Catalog_Block_Product_View_Media::XML_PATH_GALLERY_GRID_COLUMNS, '3');

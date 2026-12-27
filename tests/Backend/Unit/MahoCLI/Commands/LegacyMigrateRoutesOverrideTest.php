@@ -33,20 +33,20 @@ function invokeMigratePrivate(string $method, array $args): mixed
     return $ref->invokeArgs(overrideCommand(), $args);
 }
 
-describe('LegacyMigrateRoutes::controllerOwnsRoutes()', function () {
-    it('is true for a controller that declares #[Route] attributes', function () {
+describe('LegacyMigrateRoutes::controllerOwnsRoutes()', function (): void {
+    it('is true for a controller that declares #[Route] attributes', function (): void {
         expect(invokeMigratePrivate('controllerOwnsRoutes', [new ReflectionClass(Mage_Checkout_CartController::class)]))
             ->toBeTrue();
     });
 
-    it('is false for a plain controller with no route attributes', function () {
+    it('is false for a plain controller with no route attributes', function (): void {
         expect(invokeMigratePrivate('controllerOwnsRoutes', [new ReflectionClass(Test_Override_BaseController::class)]))
             ->toBeFalse();
     });
 });
 
-describe('LegacyMigrateRoutes::analyzeOverrideController()', function () {
-    it('classifies a clean override of a routed controller as pure', function () {
+describe('LegacyMigrateRoutes::analyzeOverrideController()', function (): void {
+    it('classifies a clean override of a routed controller as pure', function (): void {
         $result = invokeMigratePrivate('analyzeOverrideController', [Fixture_Xml_CartController::class]);
 
         expect($result['pure'])->toBeTrue();
@@ -54,7 +54,7 @@ describe('LegacyMigrateRoutes::analyzeOverrideController()', function () {
         expect($result['newActions'])->toBe([]);
     });
 
-    it('flags un-routed actions the subclass introduces', function () {
+    it('flags un-routed actions the subclass introduces', function (): void {
         $result = invokeMigratePrivate('analyzeOverrideController', [Fixture_NewAction_CartController::class]);
 
         expect($result['pure'])->toBeTrue();
@@ -62,7 +62,7 @@ describe('LegacyMigrateRoutes::analyzeOverrideController()', function () {
         expect($result['newActions'])->toBe(['brandNew']);
     });
 
-    it('is not pure when the class extends nothing', function () {
+    it('is not pure when the class extends nothing', function (): void {
         $result = invokeMigratePrivate('analyzeOverrideController', [Test_Override_UnrelatedController::class]);
 
         expect($result['pure'])->toBeFalse();
@@ -70,7 +70,7 @@ describe('LegacyMigrateRoutes::analyzeOverrideController()', function () {
         expect($result['reason'])->toContain('extends no controller');
     });
 
-    it('is not pure when the parent chain owns no routes', function () {
+    it('is not pure when the parent chain owns no routes', function (): void {
         $result = invokeMigratePrivate('analyzeOverrideController', [Test_Override_ChildController::class]);
 
         expect($result['pure'])->toBeFalse();
@@ -79,28 +79,28 @@ describe('LegacyMigrateRoutes::analyzeOverrideController()', function () {
     });
 });
 
-describe('LegacyMigrateRoutes::hasSiblingConflict()', function () {
-    it('is false for a single inheritance chain', function () {
+describe('LegacyMigrateRoutes::hasSiblingConflict()', function (): void {
+    it('is false for a single inheritance chain', function (): void {
         expect(invokeMigratePrivate('hasSiblingConflict', [[
             Test_Override_ChildController::class,
             Test_Override_GrandchildController::class,
         ]]))->toBeFalse();
     });
 
-    it('is true for two incomparable siblings', function () {
+    it('is true for two incomparable siblings', function (): void {
         expect(invokeMigratePrivate('hasSiblingConflict', [[
             Test_Override_SiblingAController::class,
             Test_Override_SiblingBController::class,
         ]]))->toBeTrue();
     });
 
-    it('is false for a single class', function () {
+    it('is false for a single class', function (): void {
         expect(invokeMigratePrivate('hasSiblingConflict', [[Test_Override_ChildController::class]]))
             ->toBeFalse();
     });
 });
 
-describe('LegacyMigrateRoutes::migrateOverrideModulesNode() — empty <modules>', function () {
+describe('LegacyMigrateRoutes::migrateOverrideModulesNode() — empty <modules>', function (): void {
     function callMigrateOverrideModulesNode(
         LegacyMigrateRoutes $cmd,
         DOMElement $modulesNode,
@@ -134,7 +134,7 @@ describe('LegacyMigrateRoutes::migrateOverrideModulesNode() — empty <modules>'
         return $node;
     }
 
-    it('counts an empty <modules> wrapper as removed (not skipped) in dry-run', function () {
+    it('counts an empty <modules> wrapper as removed (not skipped) in dry-run', function (): void {
         $node = modulesNodeFromXml('<config><frontend><routers><checkout><args><modules></modules></args></checkout></routers></frontend></config>');
         $removed = 0;
         $skipped = 0;
@@ -148,7 +148,7 @@ describe('LegacyMigrateRoutes::migrateOverrideModulesNode() — empty <modules>'
         expect($node->parentNode)->not->toBeNull();
     });
 
-    it('removes an empty <modules> wrapper and counts it as removed in apply mode', function () {
+    it('removes an empty <modules> wrapper and counts it as removed in apply mode', function (): void {
         $node = modulesNodeFromXml('<config><frontend><routers><checkout><args><modules></modules></args></checkout></routers></frontend></config>');
         $removed = 0;
         $skipped = 0;
@@ -163,8 +163,8 @@ describe('LegacyMigrateRoutes::migrateOverrideModulesNode() — empty <modules>'
     });
 });
 
-describe('LegacyMigrateRoutes — cross-file sibling conflict pre-pass', function () {
-    it('blocks removal when two modules independently override the same base across files', function () {
+describe('LegacyMigrateRoutes — cross-file sibling conflict pre-pass', function (): void {
+    it('blocks removal when two modules independently override the same base across files', function (): void {
         // Stand up two throwaway modules on disk so findControllers() discovers the sibling
         // override classes (already loaded as fixtures). Point userCodeDirs at the temp pool.
         // findControllers() builds paths from MAHO_ROOT_DIR, which only the CLI/web entry points

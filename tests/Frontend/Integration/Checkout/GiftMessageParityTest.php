@@ -84,7 +84,7 @@ function giftMessageStored(Mage_Sales_Model_Quote $quote): ?array
         : null;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -94,7 +94,7 @@ beforeEach(function () {
     $this->carts = [CartParity::cart(), CartParity::cart()];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->carts as $cart) {
         Mage::getService('checkout/cart')->removeGiftMessage($cart, null);
         foreach ($cart->getAllVisibleItems() as $item) {
@@ -104,7 +104,7 @@ afterEach(function () {
     }
 });
 
-it('saves the gift message of the cart on both transports', function () {
+it('saves the gift message of the cart on both transports', function (): void {
     [$webCart, $apiCart] = $this->carts;
 
     giftMessageViaWeb($webCart, ["quote_{$webCart->getId()}" => ['type' => 'quote', 'from' => ' Ann ', 'to' => 'Bob ', 'message' => 'Happy birthday']]);
@@ -116,7 +116,7 @@ it('saves the gift message of the cart on both transports', function () {
         ->and(giftMessageStored($apiCart))->toBe($expected);
 });
 
-it('removes the gift message of the cart for an empty message on both transports', function () {
+it('removes the gift message of the cart for an empty message on both transports', function (): void {
     [$webCart, $apiCart] = $this->carts;
     foreach ($this->carts as $cart) {
         Mage::getService('checkout/cart')->setGiftMessage($cart, null, 'Ann', 'Bob', 'Happy birthday');
@@ -130,8 +130,8 @@ it('removes the gift message of the cart for an empty message on both transports
         ->and(giftMessageStored($apiCart))->toBeNull();
 });
 
-describe('a store that does not allow gift messages on the order', function () {
-    it('saves no gift message, and only the API reports it, since the checkout step goes on', function () {
+describe('a store that does not allow gift messages on the order', function (): void {
+    it('saves no gift message, and only the API reports it, since the checkout step goes on', function (): void {
         Mage::app()->getStore()->setConfig(Mage_GiftMessage_Helper_Message::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ORDER, '0');
         [$webCart, $apiCart] = $this->carts;
 
@@ -145,7 +145,7 @@ describe('a store that does not allow gift messages on the order', function () {
     });
 });
 
-it('skips the message of an item that is not in the cart of the checkout', function () {
+it('skips the message of an item that is not in the cart of the checkout', function (): void {
     [$webCart, $otherCart] = $this->carts;
     $otherItemId = (int) $otherCart->getItemsCollection()->getFirstItem()->getId();
 
@@ -154,7 +154,7 @@ it('skips the message of an item that is not in the cart of the checkout', funct
     expect((int) Mage::getModel('sales/quote_item')->load($otherItemId)->getGiftMessageId())->toBe(0);
 });
 
-describe('the admin order page', function () {
+describe('the admin order page', function (): void {
     /**
      * Post the gift message fields of the admin order page for $quote, as its form names them.
      *
@@ -175,7 +175,7 @@ describe('the admin order page', function () {
         $save->setGiftmessages($giftMessages)->saveAllInQuote();
     }
 
-    it('trims the sender and the recipient, as the checkout and the API do', function () {
+    it('trims the sender and the recipient, as the checkout and the API do', function (): void {
         [$adminCart, $apiCart] = $this->carts;
 
         giftMessageViaAdmin($adminCart, [(int) $adminCart->getId() => ['type' => 'main', 'sender' => ' Ann ', 'recipient' => 'Bob ', 'message' => 'Happy birthday']]);
@@ -185,7 +185,7 @@ describe('the admin order page', function () {
             ->and(giftMessageStored($adminCart))->toBe(giftMessageStored($apiCart));
     });
 
-    it('saves no gift message when the store does not allow gift messages on the order', function () {
+    it('saves no gift message when the store does not allow gift messages on the order', function (): void {
         Mage::app()->getStore()->setConfig(Mage_GiftMessage_Helper_Message::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ORDER, '0');
         [$adminCart] = $this->carts;
 
@@ -196,7 +196,7 @@ describe('the admin order page', function () {
     });
 });
 
-it('shows the gift options form for an item with and without a gift message', function () {
+it('shows the gift options form for an item with and without a gift message', function (): void {
     Mage::app()->getStore()->setConfig(Mage_GiftMessage_Helper_Message::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ITEMS, '1');
     [$cart] = $this->carts;
     $itemId = (int) $cart->getAllVisibleItems()[0]->getId();

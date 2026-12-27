@@ -52,8 +52,8 @@ function invoiceShippingDiscountSave(Mage_Sales_Model_Order_Invoice $invoice): v
         ->save();
 }
 
-describe('Invoice shipping discount', function () {
-    test('deducts the shipping discount on the first invoice', function () {
+describe('Invoice shipping discount', function (): void {
+    test('deducts the shipping discount on the first invoice', function (): void {
         $invoice = Mage::getService('sales/order_document')->buildInvoice(invoiceShippingDiscountOrder());
 
         expect((float) $invoice->getBaseShippingAmount())->toBe(10.0)
@@ -61,7 +61,7 @@ describe('Invoice shipping discount', function () {
             ->and((float) $invoice->getBaseGrandTotal())->toBe(99.0);
     });
 
-    test('deducts the shipping discount again after the invoice with it is canceled', function () {
+    test('deducts the shipping discount again after the invoice with it is canceled', function (): void {
         $order = invoiceShippingDiscountOrder();
         // A pending payment transaction leaves the invoice open and unpaid, and an open invoice can be canceled.
         $order->getPayment()->setIsTransactionPending(true);
@@ -86,7 +86,7 @@ describe('Invoice shipping discount', function () {
             ->and((float) $invoice->getBaseGrandTotal())->toBe(99.0);
     });
 
-    test('does not deduct the shipping discount twice over partial invoices', function () {
+    test('does not deduct the shipping discount twice over partial invoices', function (): void {
         $order = invoiceShippingDiscountOrder();
         $itemId = (int) $order->getAllItems()[0]->getId();
         $first = Mage::getService('sales/order_document')->buildInvoice($order, [$itemId => 1]);

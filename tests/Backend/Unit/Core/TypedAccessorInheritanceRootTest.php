@@ -18,7 +18,7 @@ uses(Tests\MahoBackendTestCase::class);
  * Database-shaped input must come back typed, and an unset key must stay null.
  */
 
-it('casts the created_at column on any core model', function () {
+it('casts the created_at column on any core model', function (): void {
     $model = Mage::getModel('core/email_template');
     $model->setData('created_at', '2026-01-02 03:04:05');
 
@@ -26,7 +26,7 @@ it('casts the created_at column on any core model', function () {
         ->and(Mage::getModel('core/email_template')->getCreatedAt())->toBeNull();
 });
 
-it('reads the address keys on a core model', function () {
+it('reads the address keys on a core model', function (): void {
     $address = Mage::getModel('customer/address');
     $model = Mage::getModel('core/email_template');
 
@@ -40,12 +40,12 @@ it('reads the address keys on a core model', function () {
         ->and($model->getShippingAddress())->toBe($address);
 });
 
-it('returns null instead of false when an order has no billing address', function () {
+it('returns null instead of false when an order has no billing address', function (): void {
     expect(Mage::getModel('sales/order')->getBillingAddress())->toBeNull()
         ->and(Mage::getModel('sales/order')->getShippingAddress())->toBeNull();
 });
 
-it('types the eav attribute columns', function () {
+it('types the eav attribute columns', function (): void {
     /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
     $attribute = Mage::getModel('catalog/resource_eav_attribute');
     $attribute->setData('is_filterable', '2');
@@ -65,7 +65,7 @@ it('types the eav attribute columns', function () {
         ->and($attribute->getFrontendLabel())->toBe('Color');
 });
 
-it('returns null for eav attribute keys the model does not hold', function () {
+it('returns null for eav attribute keys the model does not hold', function (): void {
     $attribute = Mage::getModel('catalog/resource_eav_attribute');
 
     expect($attribute->getIsFilterable())->toBeNull()
@@ -73,7 +73,7 @@ it('returns null for eav attribute keys the model does not hold', function () {
         ->and($attribute->getAttributeSetInfo())->toBeNull();
 });
 
-it('types the rule condition keys', function () {
+it('types the rule condition keys', function (): void {
     /** @var Mage_Rule_Model_Condition_Abstract $condition */
     $condition = Mage::getModel('salesrule/rule_condition_address');
     $condition->setData('is_value_parsed', '1');
@@ -84,7 +84,7 @@ it('types the rule condition keys', function () {
         ->and(Mage::getModel('salesrule/rule_condition_address')->getIsValueParsed())->toBeNull();
 });
 
-it('reads the condition option maps without an index argument', function () {
+it('reads the condition option maps without an index argument', function (): void {
     /** @var Mage_Rule_Model_Condition_Abstract $condition */
     $condition = Mage::getModel('salesrule/rule_condition_address');
     $condition->setAttributeOption(['base_subtotal' => 'Subtotal']);
@@ -95,7 +95,7 @@ it('reads the condition option maps without an index argument', function () {
         ->and($condition->getOperatorName())->toBe('is');
 });
 
-it('keeps the payment method store key polymorphic', function () {
+it('keeps the payment method store key polymorphic', function (): void {
     /** @var Mage_Payment_Model_Method_Abstract $method */
     $method = Mage::getModel('payment/method_checkmo');
 
@@ -109,7 +109,7 @@ it('keeps the payment method store key polymorphic', function () {
     expect($method->getStore())->toBe($store);
 });
 
-it('types the carrier keys', function () {
+it('types the carrier keys', function (): void {
     /** @var Mage_Shipping_Model_Carrier_Abstract $carrier */
     $carrier = Mage::getModel('shipping/carrier_flatrate');
 
@@ -124,7 +124,7 @@ it('types the carrier keys', function () {
         ->and($carrier->getStore())->toBe(1);
 });
 
-it('types the payment info card keys', function () {
+it('types the payment info card keys', function (): void {
     $payment = Mage::getModel('sales/quote_payment');
     $payment->setData('cc_exp_month', 12);
     $payment->setData('cc_exp_year', 2030);

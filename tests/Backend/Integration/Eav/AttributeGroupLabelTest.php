@@ -57,13 +57,13 @@ function groupLabelTestAddAttribute(string $code, int $setId, int $groupId): Mah
     return $attribute;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     $this->suffix = substr(uniqid(), -6);
     $this->records = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (array_reverse($this->records) as $record) {
         if ($record->getId()) {
             $record->delete();
@@ -72,7 +72,7 @@ afterEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('saves the label of a group for each store view as plain text', function () {
+it('saves the label of a group for each store view as plain text', function (): void {
     $set = $this->records[] = groupLabelTestCreateSet('customer');
     $group = groupLabelTestAddGroup((int) $set->getId(), 'Company &amp; Tax', 50, [
         $this->storeId => ' <b>Azienda</b> ',
@@ -87,7 +87,7 @@ it('saves the label of a group for each store view as plain text', function () {
         ->and($loaded->getStoreLabel(0))->toBe('Company & Tax');
 });
 
-it('keeps the saved labels when a save does not post them, and copies them to a new set', function () {
+it('keeps the saved labels when a save does not post them, and copies them to a new set', function (): void {
     $set = $this->records[] = groupLabelTestCreateSet('customer');
     $group = groupLabelTestAddGroup((int) $set->getId(), 'Company', 50, [$this->storeId => 'Azienda']);
 
@@ -107,7 +107,7 @@ it('keeps the saved labels when a save does not post them, and copies them to a 
         ->and($copied->getStoreLabels())->toBe([$this->storeId => 'Azienda']);
 });
 
-it('saves the labels that the set editor posts with a group', function () {
+it('saves the labels that the set editor posts with a group', function (): void {
     $set = $this->records[] = groupLabelTestCreateSet('customer');
     $groups = Mage::getResourceModel('eav/entity_attribute_group_collection')
         ->setAttributeSetFilter((int) $set->getId())
@@ -136,7 +136,7 @@ it('saves the labels that the set editor posts with a group', function () {
         ->and(array_count_values($labels)['Generale'] ?? 0)->toBe(count($posted) - 1);
 });
 
-it('moves an attribute into a group that the same save of the set editor adds', function () {
+it('moves an attribute into a group that the same save of the set editor adds', function (): void {
     $set = $this->records[] = groupLabelTestCreateSet('customer');
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_read');
@@ -172,7 +172,7 @@ it('moves an attribute into a group that the same save of the set editor adds', 
         ->and($groupOf($attributeId))->toBe((int) $newGroup->getId());
 });
 
-it('splits attributes by group, with the first group and the attributes in no set first', function () {
+it('splits attributes by group, with the first group and the attributes in no set first', function (): void {
     $setId = (int) Mage::getSingleton('eav/config')->getEntityType(Maho_Blog_Model_Post::ENTITY)->getDefaultAttributeSetId();
     $firstGroupId = (int) Mage::getResourceModel('eav/entity_attribute_group_collection')
         ->setAttributeSetFilter($setId)->setSortOrder()->getFirstItem()->getId();
@@ -195,7 +195,7 @@ it('splits attributes by group, with the first group and the attributes in no se
     ]);
 });
 
-it('keeps an attribute that is not user-defined in the first part, also when its group is not the first group', function () {
+it('keeps an attribute that is not user-defined in the first part, also when its group is not the first group', function (): void {
     $setId = (int) Mage::getSingleton('eav/config')->getEntityType(Maho_Blog_Model_Post::ENTITY)->getDefaultAttributeSetId();
     $group = $this->records[] = groupLabelTestAddGroup($setId, 'Pest System ' . $this->suffix, 900);
     $attribute = $this->records[] = groupLabelTestAddAttribute('pest_system_' . $this->suffix, $setId, (int) $group->getId());
@@ -207,7 +207,7 @@ it('keeps an attribute that is not user-defined in the first part, also when its
         ->and($parts[0]['label'])->toBeNull();
 });
 
-it('shows one storefront table for each group of a blog post', function () {
+it('shows one storefront table for each group of a blog post', function (): void {
     $setId = (int) Mage::getSingleton('eav/config')->getEntityType(Maho_Blog_Model_Post::ENTITY)->getDefaultAttributeSetId();
     $firstGroupId = (int) Mage::getResourceModel('eav/entity_attribute_group_collection')
         ->setAttributeSetFilter($setId)->setSortOrder()->getFirstItem()->getId();

@@ -27,8 +27,8 @@ function callProtected(object $object, string $method, array $args = []): mixed
     return (new ReflectionMethod($object, $method))->invokeArgs($object, $args);
 }
 
-describe('CMS page save', function () {
-    beforeEach(function () {
+describe('CMS page save', function (): void {
+    beforeEach(function (): void {
         Mage::app()->getCache()->cleanType('layout');
         Mage::app()->getCache()->cleanType('block_html');
 
@@ -42,19 +42,19 @@ describe('CMS page save', function () {
             ->save();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::register('isSecureArea', true, true);
         $this->page->delete();
         Mage::unregister('isSecureArea');
     });
 
-    it('does not flag the layout type', function () {
+    it('does not flag the layout type', function (): void {
         $this->page->setContent('<p>after</p>')->save();
 
         expect(cacheTypeIsFlaggedInvalid('layout'))->toBeFalse();
     });
 
-    it('cleans the layout cache entries built from the cms_page handle', function () {
+    it('cleans the layout cache entries built from the cms_page handle', function (): void {
         $cache = Mage::app()->getCache();
         $cache->save('cached', 'test_layout_cms_page_handle', ['cms_page', Mage_Core_Model_Layout_Update::LAYOUT_GENERAL_CACHE_TAG]);
 
@@ -63,7 +63,7 @@ describe('CMS page save', function () {
         expect($cache->load('test_layout_cms_page_handle'))->toBeFalse();
     });
 
-    it('cleans the block html cached for this page', function () {
+    it('cleans the block html cached for this page', function (): void {
         $cache = Mage::app()->getCache();
         $cache->save('cached', 'test_block_html_cms_page', [Mage_Cms_Model_Page::CACHE_TAG . '_' . $this->page->getId()]);
 
@@ -73,14 +73,14 @@ describe('CMS page save', function () {
     });
 });
 
-describe('currency symbol save', function () {
-    beforeEach(function () {
+describe('currency symbol save', function (): void {
+    beforeEach(function (): void {
         foreach (['config', 'block_html', 'layout'] as $type) {
             Mage::app()->getCache()->cleanType($type);
         }
     });
 
-    it('does not flag the types it clears', function () {
+    it('does not flag the types it clears', function (): void {
         Mage::getSingleton('currencysymbol/system_currencysymbol')->clearCache();
 
         expect(cacheTypeIsFlaggedInvalid('config'))->toBeFalse();
@@ -88,7 +88,7 @@ describe('currency symbol save', function () {
         expect(cacheTypeIsFlaggedInvalid('layout'))->toBeFalse();
     });
 
-    it('cleans the cached prices rendered with the old symbol', function () {
+    it('cleans the cached prices rendered with the old symbol', function (): void {
         $cache = Mage::app()->getCache();
         $cache->save('cached', 'test_currency_block_html', [Mage_Core_Block_Abstract::CACHE_GROUP]);
         $cache->save('cached', 'test_currency_config', [Mage_Core_Model_Config::CACHE_TAG]);
@@ -100,13 +100,13 @@ describe('currency symbol save', function () {
     });
 });
 
-describe('catalog price rule', function () {
-    beforeEach(function () {
+describe('catalog price rule', function (): void {
+    beforeEach(function (): void {
         Mage::app()->getCache()->cleanType('block_html');
         $this->rule = Mage::getModel('catalogrule/rule');
     });
 
-    it('cleans its related cache types instead of flagging them', function () {
+    it('cleans its related cache types instead of flagging them', function (): void {
         $cache = Mage::app()->getCache();
         $cache->save('cached', 'test_rule_block_html', [Mage_Core_Block_Abstract::CACHE_GROUP]);
 
@@ -116,7 +116,7 @@ describe('catalog price rule', function () {
         expect(cacheTypeIsFlaggedInvalid(Mage_Core_Block_Abstract::CACHE_GROUP))->toBeFalse();
     });
 
-    it('cleans only the product tag when rules are applied to a single product', function () {
+    it('cleans only the product tag when rules are applied to a single product', function (): void {
         // Runs on every admin product save, so it must not flush the whole block html cache.
         $cache = Mage::app()->getCache();
         $product = Mage::getModel('catalog/product')->setId(1);
@@ -130,14 +130,14 @@ describe('catalog price rule', function () {
     });
 });
 
-describe('widget instance', function () {
-    beforeEach(function () {
+describe('widget instance', function (): void {
+    beforeEach(function (): void {
         Mage::app()->getCache()->cleanType('block_html');
         Mage::app()->getCache()->cleanType('layout');
         $this->instance = Mage::getModel('widget/widget_instance');
     });
 
-    it('cleans its related cache types instead of flagging them', function () {
+    it('cleans its related cache types instead of flagging them', function (): void {
         $cache = Mage::app()->getCache();
         $cache->save('cached', 'test_widget_block_html', [Mage_Core_Block_Abstract::CACHE_GROUP]);
         $cache->save('cached', 'test_widget_layout', [Mage_Core_Model_Layout_Update::LAYOUT_GENERAL_CACHE_TAG]);
@@ -151,12 +151,12 @@ describe('widget instance', function () {
     });
 });
 
-describe('RSS links config save', function () {
-    beforeEach(function () {
+describe('RSS links config save', function (): void {
+    beforeEach(function (): void {
         Mage::app()->getCache()->cleanType('block_html');
     });
 
-    it('cleans block html instead of flagging it', function () {
+    it('cleans block html instead of flagging it', function (): void {
         $cache = Mage::app()->getCache();
         $cache->save('cached', 'test_rss_block_html', [Mage_Core_Block_Abstract::CACHE_GROUP]);
 

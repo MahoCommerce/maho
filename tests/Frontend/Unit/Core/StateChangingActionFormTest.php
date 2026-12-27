@@ -139,24 +139,24 @@ dataset('state changing templates', [
     ],
 ]);
 
-describe('Storefront state-changing routes accept POST only', function () {
-    it('rejects GET', function (string $path, string $action) {
+describe('Storefront state-changing routes accept POST only', function (): void {
+    it('rejects GET', function (string $path, string $action): void {
         expect(fn() => stateChangingMatcher('GET')->match($path))
             ->toThrow(\Symfony\Component\Routing\Exception\MethodNotAllowedException::class);
     })->with('post only routes');
 
-    it('accepts POST', function (string $path, string $action) {
+    it('accepts POST', function (string $path, string $action): void {
         expect(stateChangingMatcher('POST')->match($path)['_maho_action'] ?? null)->toBe($action);
     })->with('post only routes');
 });
 
-it('no longer routes the product alert test observer endpoint', function () {
+it('no longer routes the product alert test observer endpoint', function (): void {
     expect(fn() => stateChangingMatcher('POST')->match('/productalert/add/testObserver'))
         ->toThrow(\Symfony\Component\Routing\Exception\ResourceNotFoundException::class);
 });
 
-describe('Storefront templates submit state changes with a form key', function () {
-    it('offers the action as a POST form', function (string $path, array $required, ?string $forbidden) {
+describe('Storefront templates submit state changes with a form key', function (): void {
+    it('offers the action as a POST form', function (string $path, array $required, ?string $forbidden): void {
         $template = stateChangingTemplate($path);
 
         foreach ($required as $needle) {

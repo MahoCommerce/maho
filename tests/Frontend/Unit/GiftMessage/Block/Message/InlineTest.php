@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class);
 
-it('escapes the default value when the gift message field is empty', function () {
+it('escapes the default value when the gift message field is empty', function (): void {
     $block = Mage::app()->getLayout()->createBlock('giftmessage/message_inline');
 
     expect($block->getEscaped('', 'Jane" onfocus="alert(1)'))->toBe('Jane&quot; onfocus=&quot;alert(1)')

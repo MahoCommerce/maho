@@ -146,7 +146,7 @@ function customerParityAddressDto(): AddressDto
     return $dto;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -161,7 +161,7 @@ beforeEach(function () {
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
     Mage::getSingleton('customer/session')->logout();
     Mage::register('isSecureArea', true, true);
@@ -172,8 +172,8 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-describe('registration', function () {
-    it('creates the account on the storefront and the API, and counts both against one registration limit', function () {
+describe('registration', function (): void {
+    it('creates the account on the storefront and the API, and counts both against one registration limit', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Customer_Service_Customer::XML_PATH_REGISTER_RATE_LIMIT, '1');
 
         $email = customerParityEmail();
@@ -199,7 +199,7 @@ describe('registration', function () {
             ->and(Mage::getService('customer/customer')->getByEmail($dto->email))->toBeNull();
     });
 
-    it('refuses a customer without a last name on the storefront and the API', function () {
+    it('refuses a customer without a last name on the storefront and the API', function (): void {
         $email = customerParityEmail();
         $web = customerParityWeb(Mage_Customer_AccountController::class, 'account', 'createPost', [
             'firstname' => 'Parity',
@@ -246,8 +246,8 @@ function customerParityRegisterWithTerms(array $agreementIds): array
     return [$web, $webEmail, $api, $dto->email];
 }
 
-describe('registration terms', function () {
-    beforeEach(function () {
+describe('registration terms', function (): void {
+    beforeEach(function (): void {
         $this->agreement = Mage::getModel('checkout/agreement')->setData([
             'name' => 'Pest terms', 'content' => 'Terms', 'checkbox_text' => 'I agree',
             'is_active' => 1, 'is_html' => 0, 'stores' => [0],
@@ -256,12 +256,12 @@ describe('registration terms', function () {
         Mage::app()->getStore()->setConfig('checkout/options/enable_agreements', '1');
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::app()->getStore()->setConfig('checkout/options/enable_agreements', '0');
         $this->agreement->delete();
     });
 
-    it('refuses a registration without them on the storefront and the API', function () {
+    it('refuses a registration without them on the storefront and the API', function (): void {
         [$web, $webEmail, $api, $apiEmail] = customerParityRegisterWithTerms([]);
 
         expect($web['errors'])->not->toBe([])
@@ -270,7 +270,7 @@ describe('registration terms', function () {
             ->and(Mage::getService('customer/customer')->getByEmail($apiEmail))->toBeNull();
     });
 
-    it('keeps the proof of the acceptance on the storefront and the API', function () {
+    it('keeps the proof of the acceptance on the storefront and the API', function (): void {
         $agreementId = (int) $this->agreement->getId();
         [$web, $webEmail, , $apiEmail] = customerParityRegisterWithTerms([$agreementId]);
 
@@ -285,8 +285,8 @@ describe('registration terms', function () {
     });
 });
 
-describe('registration with an address', function () {
-    it('requires an address field that a condition on a customer field of the same form shows', function () {
+describe('registration with an address', function (): void {
+    it('requires an address field that a condition on a customer field of the same form shows', function (): void {
         /** @var Mage_Eav_Service_Attribute $service */
         $service = Mage::getService('eav/attribute');
         $suffix = substr(uniqid(), -6);
@@ -354,8 +354,8 @@ describe('registration with an address', function () {
     });
 });
 
-describe('login', function () {
-    it('counts the storefront and the GraphQL login against one limit for each email', function () {
+describe('login', function (): void {
+    it('counts the storefront and the GraphQL login against one limit for each email', function (): void {
         $customer = customerParityCustomer();
         Mage::app()->getStore()->setConfig(Mage_Customer_Service_Authentication::XML_PATH_LOGIN_RATE_LIMIT, '1');
 
@@ -370,7 +370,7 @@ describe('login', function () {
             ->and($api['status'])->toBe(429);
     });
 
-    it('answers a wrong password with an error on the storefront and a 401 on GraphQL', function () {
+    it('answers a wrong password with an error on the storefront and a 401 on GraphQL', function (): void {
         $customer = customerParityCustomer();
 
         $web = customerParityWeb(Mage_Customer_AccountController::class, 'account', 'loginPost', [
@@ -385,7 +385,7 @@ describe('login', function () {
             ->and($api['status'])->toBe(401);
     });
 
-    it('does not find the account of another website on GraphQL, as the token endpoint does not', function () {
+    it('does not find the account of another website on GraphQL, as the token endpoint does not', function (): void {
         $customer = customerParityCustomer();
         $customer->setWebsiteId((int) Mage::app()->getStore('fashion')->getWebsiteId())->save();
         $store = Mage::app()->getStore();
@@ -404,8 +404,8 @@ describe('login', function () {
     });
 });
 
-describe('password change', function () {
-    it('ends the other sessions and invalidates the reset link on the storefront and the API', function (string $transport) {
+describe('password change', function (): void {
+    it('ends the other sessions and invalidates the reset link on the storefront and the API', function (string $transport): void {
         $customer = customerParityCustomer();
         $customer->setRpToken('parity-token')->setRpTokenCreatedAt(Mage_Core_Model_Locale::nowUtc())->setPasswordCreatedAt(1)->save();
         $newPassword = 'NewPassword456!';
@@ -437,7 +437,7 @@ describe('password change', function () {
             ->and($reloaded->getRpToken())->toBeNull();
     })->with(['web', 'api']);
 
-    it('refuses a wrong current password on the storefront and the API', function () {
+    it('refuses a wrong current password on the storefront and the API', function (): void {
         $customer = customerParityCustomer();
 
         Mage::getSingleton('customer/session')->setCustomerAsLoggedIn(customerParityReload($customer));
@@ -460,8 +460,8 @@ describe('password change', function () {
     });
 });
 
-describe('email change', function () {
-    it('needs the current password on the API, as the storefront form does, and waits for the link', function () {
+describe('email change', function (): void {
+    it('needs the current password on the API, as the storefront form does, and waits for the link', function (): void {
         $customer = customerParityCustomer();
         $oldEmail = $customer->getEmail();
         $update = fn(?string $currentPassword): array => TransportParity::api(function () use ($customer, $currentPassword) {
@@ -484,8 +484,8 @@ describe('email change', function () {
     });
 });
 
-describe('addresses', function () {
-    it('makes the first address of a customer the default billing and shipping address', function (string $transport) {
+describe('addresses', function (): void {
+    it('makes the first address of a customer the default billing and shipping address', function (string $transport): void {
         $customer = customerParityCustomer();
 
         if ($transport === 'web') {
@@ -505,7 +505,7 @@ describe('addresses', function () {
             ->and((int) $reloaded->getDefaultShipping())->toBe($addressIds[0]);
     })->with(['web', 'api']);
 
-    it('answers for the address of another customer as for an address that does not exist', function () {
+    it('answers for the address of another customer as for an address that does not exist', function (): void {
         $owner = customerParityCustomer();
         $address = Mage::getModel('customer/address')->addData(customerParityAddress())->setCustomerId((int) $owner->getId());
         Mage::getService('customer/address')->save($address);
@@ -522,7 +522,7 @@ describe('addresses', function () {
             ->and(Mage::getModel('customer/address')->load($address->getId())->getId())->not->toBeNull();
     });
 
-    it('removes a deleted default address from the customer on the storefront and the API', function (string $transport) {
+    it('removes a deleted default address from the customer on the storefront and the API', function (string $transport): void {
         $customer = customerParityCustomer();
         $address = Mage::getModel('customer/address')->addData(customerParityAddress())->setCustomerId((int) $customer->getId());
         Mage::getService('customer/address')->save($address);

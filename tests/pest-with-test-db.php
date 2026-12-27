@@ -106,7 +106,7 @@ class PestTestRunner
         }
 
         echo "Injecting PayPal sandbox configuration...\n";
-        $set = function (string $path, string $value, bool $encrypt = false) {
+        $set = function (string $path, string $value, bool $encrypt = false): void {
             $cmd = './maho config:set ' . escapeshellarg($path) . ' ' . escapeshellarg($value)
                 . ' --scope default --scope-id 0 --silent' . ($encrypt ? ' --encrypt' : '');
             // shell_exec (not the echoing executeCommand) so secrets never reach the log.

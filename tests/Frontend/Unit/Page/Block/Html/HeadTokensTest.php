@@ -31,25 +31,25 @@ function renderHeadWithTokens(array $values = []): string
         ->toHtml();
 }
 
-it('renders the token style after every stylesheet, so it beats theme.css', function () {
+it('renders the token style after every stylesheet, so it beats theme.css', function (): void {
     $html = renderHeadWithTokens(['color_primary' => '#0e7a5f']);
 
     expect($html)->toContain('<style id="design-tokens">');
     expect(strpos($html, '<style id="design-tokens">'))->toBeGreaterThan(strrpos($html, 'rel="stylesheet"'));
 });
 
-it('renders no style element while every field is empty', function () {
+it('renders no style element while every field is empty', function (): void {
     expect(renderHeadWithTokens())->not->toContain('<style id="design-tokens">');
 });
 
-it('links the configured stylesheet and derives its preconnect', function () {
+it('links the configured stylesheet and derives its preconnect', function (): void {
     $html = renderHeadWithTokens(['font_stylesheet' => 'https://fonts.bunny.net/css2?family=Karla&display=swap']);
 
     expect($html)->toContain('rel="preconnect" crossorigin href="https://fonts.bunny.net"')
         ->and($html)->toContain('family=Karla');
 });
 
-it('ignores a stylesheet URL that is not http or https', function (string $url) {
+it('ignores a stylesheet URL that is not http or https', function (string $url): void {
     expect(renderHeadWithTokens(['font_stylesheet' => $url]))->not->toContain('rel="preconnect"');
 })->with([
     ['javascript:alert(1)'],
@@ -57,7 +57,7 @@ it('ignores a stylesheet URL that is not http or https', function (string $url) 
     ['not a url'],
 ]);
 
-it('keeps the preview chrome rule out of the storefront itself', function () {
+it('keeps the preview chrome rule out of the storefront itself', function (): void {
     // The rule is injected by the admin preview only: a shopper's page never carries it
     expect(renderHeadWithTokens(['color_primary' => '#0e7a5f']))->not->toContain('data-preview-hide');
 });

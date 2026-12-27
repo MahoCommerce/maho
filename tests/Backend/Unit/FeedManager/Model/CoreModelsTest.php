@@ -9,23 +9,23 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Feed Model', function () {
-    beforeEach(function () {
+describe('Feed Model', function (): void {
+    beforeEach(function (): void {
         $this->feed = Mage::getModel('feedmanager/feed');
     });
 
-    test('has configurable mode constants', function () {
+    test('has configurable mode constants', function (): void {
         expect(Maho_FeedManager_Model_Feed::CONFIGURABLE_MODE_SIMPLE_ONLY)->toBe('simple_only');
         expect(Maho_FeedManager_Model_Feed::CONFIGURABLE_MODE_CHILDREN_ONLY)->toBe('children_only');
         expect(Maho_FeedManager_Model_Feed::CONFIGURABLE_MODE_BOTH)->toBe('both');
     });
 
-    test('has status constants', function () {
+    test('has status constants', function (): void {
         expect(Maho_FeedManager_Model_Feed::STATUS_ENABLED)->toBe(1);
         expect(Maho_FeedManager_Model_Feed::STATUS_DISABLED)->toBe(0);
     });
 
-    test('getConfigurableModeOptions returns non-empty array with 3 modes', function () {
+    test('getConfigurableModeOptions returns non-empty array with 3 modes', function (): void {
         $options = Maho_FeedManager_Model_Feed::getConfigurableModeOptions();
 
         expect($options)->toBeArray();
@@ -37,7 +37,7 @@ describe('Feed Model', function () {
         ]);
     });
 
-    test('can set and get basic attributes', function () {
+    test('can set and get basic attributes', function (): void {
         $this->feed->setName('Test Feed');
         $this->feed->setPlatform('google');
         $this->feed->setStoreId(1);
@@ -53,7 +53,7 @@ describe('Feed Model', function () {
         expect($this->feed->getFileFormat())->toBe('xml');
     });
 
-    test('isEnabled returns correct boolean', function () {
+    test('isEnabled returns correct boolean', function (): void {
         $this->feed->setIsEnabled(1);
         expect($this->feed->isEnabled())->toBeTrue();
 
@@ -61,7 +61,7 @@ describe('Feed Model', function () {
         expect($this->feed->isEnabled())->toBeFalse();
     });
 
-    test('can save and load feed', function () {
+    test('can save and load feed', function (): void {
         $filename = 'test-feed-' . uniqid();
         $this->feed->setName('Test Feed Save');
         $this->feed->setPlatform('google');
@@ -83,7 +83,7 @@ describe('Feed Model', function () {
         $loaded->delete();
     });
 
-    test('getOutputFilePath returns path with correct extension', function () {
+    test('getOutputFilePath returns path with correct extension', function (): void {
         $this->feed->setFilename('my-feed');
         $this->feed->setFileFormat('xml');
 
@@ -91,7 +91,7 @@ describe('Feed Model', function () {
         expect($path)->toEndWith('my-feed.xml');
     });
 
-    test('getOutputUrl returns URL with correct extension', function () {
+    test('getOutputUrl returns URL with correct extension', function (): void {
         $this->feed->setFilename('my-feed');
         $this->feed->setFileFormat('csv');
 
@@ -99,7 +99,7 @@ describe('Feed Model', function () {
         expect($url)->toEndWith('my-feed.csv');
     });
 
-    test('getLogs returns only the logs of the feed, newest first', function () {
+    test('getLogs returns only the logs of the feed, newest first', function (): void {
         $createFeed = fn(string $name): Maho_FeedManager_Model_Feed => Mage::getModel('feedmanager/feed')
             ->setName($name)
             ->setPlatform('google')
@@ -133,7 +133,7 @@ describe('Feed Model', function () {
         }
     });
 
-    test('beforeSave strips feed format extensions from filename', function () {
+    test('beforeSave strips feed format extensions from filename', function (): void {
         $this->feed->setName('Extension Strip Test');
         $this->feed->setPlatform('google');
         $this->feed->setStoreId(1);
@@ -148,25 +148,25 @@ describe('Feed Model', function () {
     });
 });
 
-describe('Log Model', function () {
-    beforeEach(function () {
+describe('Log Model', function (): void {
+    beforeEach(function (): void {
         $this->log = Mage::getModel('feedmanager/log');
     });
 
-    test('has status constants', function () {
+    test('has status constants', function (): void {
         expect(Maho_FeedManager_Model_Log::STATUS_RUNNING)->toBe('running');
         expect(Maho_FeedManager_Model_Log::STATUS_COMPLETED)->toBe('completed');
         expect(Maho_FeedManager_Model_Log::STATUS_FAILED)->toBe('failed');
     });
 
-    test('has upload status constants', function () {
+    test('has upload status constants', function (): void {
         expect(Maho_FeedManager_Model_Log::UPLOAD_STATUS_PENDING)->toBe('pending');
         expect(Maho_FeedManager_Model_Log::UPLOAD_STATUS_SUCCESS)->toBe('success');
         expect(Maho_FeedManager_Model_Log::UPLOAD_STATUS_FAILED)->toBe('failed');
         expect(Maho_FeedManager_Model_Log::UPLOAD_STATUS_SKIPPED)->toBe('skipped');
     });
 
-    test('can save and load log with feed_id and status', function () {
+    test('can save and load log with feed_id and status', function (): void {
         // Create a feed first
         $feed = Mage::getModel('feedmanager/feed');
         $feed->setName('Log Test Feed');
@@ -194,29 +194,29 @@ describe('Log Model', function () {
         $feed->delete();
     });
 
-    test('getErrorsArray returns empty array when no errors', function () {
+    test('getErrorsArray returns empty array when no errors', function (): void {
         expect($this->log->getErrorsArray())->toBe([]);
     });
 });
 
-describe('Destination Model', function () {
-    beforeEach(function () {
+describe('Destination Model', function (): void {
+    beforeEach(function (): void {
         $this->destination = Mage::getModel('feedmanager/destination');
     });
 
-    test('has type constants', function () {
+    test('has type constants', function (): void {
         expect(Maho_FeedManager_Model_Destination::TYPE_SFTP)->toBe('sftp');
         expect(Maho_FeedManager_Model_Destination::TYPE_FTP)->toBe('ftp');
         expect(Maho_FeedManager_Model_Destination::TYPE_GOOGLE_API)->toBe('google_api');
         expect(Maho_FeedManager_Model_Destination::TYPE_FACEBOOK_API)->toBe('facebook_api');
     });
 
-    test('has status constants', function () {
+    test('has status constants', function (): void {
         expect(Maho_FeedManager_Model_Destination::STATUS_SUCCESS)->toBe('success');
         expect(Maho_FeedManager_Model_Destination::STATUS_FAILED)->toBe('failed');
     });
 
-    test('can set and get attributes', function () {
+    test('can set and get attributes', function (): void {
         $this->destination->setName('Test Destination');
         $this->destination->setType('sftp');
         $this->destination->setIsEnabled(1);
@@ -226,28 +226,28 @@ describe('Destination Model', function () {
         expect((int) $this->destination->getIsEnabled())->toBe(1);
     });
 
-    test('getConfigArray returns empty array when config is null', function () {
+    test('getConfigArray returns empty array when config is null', function (): void {
         expect($this->destination->getConfigArray())->toBe([]);
     });
 
-    test('getConfigArray returns empty array when config is empty string', function () {
+    test('getConfigArray returns empty array when config is empty string', function (): void {
         $this->destination->setConfig('');
         expect($this->destination->getConfigArray())->toBe([]);
     });
 });
 
-describe('DynamicRule Model', function () {
-    beforeEach(function () {
+describe('DynamicRule Model', function (): void {
+    beforeEach(function (): void {
         $this->rule = Mage::getModel('feedmanager/dynamicRule');
     });
 
-    test('has output type constants', function () {
+    test('has output type constants', function (): void {
         expect(Maho_FeedManager_Model_DynamicRule::OUTPUT_TYPE_STATIC)->toBe('static');
         expect(Maho_FeedManager_Model_DynamicRule::OUTPUT_TYPE_ATTRIBUTE)->toBe('attribute');
         expect(Maho_FeedManager_Model_DynamicRule::OUTPUT_TYPE_COMBINED)->toBe('combined');
     });
 
-    test('can set and get attributes', function () {
+    test('can set and get attributes', function (): void {
         $this->rule->setName('Test Rule');
         $this->rule->setCode('test_rule');
         $this->rule->setIsEnabled(1);

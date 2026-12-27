@@ -22,7 +22,7 @@ function storageFactoryDefinition(string $type, array $options = [], ?string $pa
     return new MountDefinition(name: 'media', path: $path, adapterType: $type, adapterOptions: $options);
 }
 
-describe(\Maho\Storage\AdapterFactory::class, function () {
+describe(\Maho\Storage\AdapterFactory::class, function (): void {
     it('builds the local adapter', function (): void {
         $adapter = new AdapterFactory()->create(storageFactoryDefinition('local', path: sys_get_temp_dir()));
 

@@ -49,8 +49,8 @@ function catalogUrlCleanupResource(PHPUnit\Framework\TestCase $test, array $rewr
     return $resource;
 }
 
-describe('Mage_Catalog_Model_Resource_Url::clearStoreCategoriesInvalidRewrites()', function () {
-    test('sends no DELETE when the store has no rewrite of a category outside its tree', function () {
+describe('Mage_Catalog_Model_Resource_Url::clearStoreCategoriesInvalidRewrites()', function (): void {
+    test('sends no DELETE when the store has no rewrite of a category outside its tree', function (): void {
         // A DELETE with "category_id NOT IN (...)" locked every catalog rewrite of the store on each category save
         $resource = catalogUrlCleanupResource($this, []);
         $resource->adapter->expects($this->once())->method('fetchCol');
@@ -59,7 +59,7 @@ describe('Mage_Catalog_Model_Resource_Url::clearStoreCategoriesInvalidRewrites()
         expect($resource->clearStoreCategoriesInvalidRewrites(1))->toBe($resource);
     });
 
-    test('deletes the rewrites that the SELECT finds by their IDs', function () {
+    test('deletes the rewrites that the SELECT finds by their IDs', function (): void {
         $resource = catalogUrlCleanupResource($this, [5, 7]);
         $resource->adapter->expects($this->once())
             ->method('delete')
@@ -68,7 +68,7 @@ describe('Mage_Catalog_Model_Resource_Url::clearStoreCategoriesInvalidRewrites()
         $resource->clearStoreCategoriesInvalidRewrites(1);
     });
 
-    test('reads nothing for a store whose root category has no path', function () {
+    test('reads nothing for a store whose root category has no path', function (): void {
         $resource = catalogUrlCleanupResource($this, [5], '');
         $resource->adapter->expects($this->never())->method('fetchCol');
         $resource->adapter->expects($this->never())->method('delete');

@@ -19,11 +19,11 @@ const CATEGORY_TILES_SKU_PREFIX = 'pest-category-tiles-';
 const CATEGORY_TILES_ADMIN_USERNAME = 'pest_category_tiles';
 const CATEGORY_TILES_ADMIN_PASSWORD = 'PestCategoryTiles2026!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     deleteCategoryTilesFixtures();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteCategoryTilesFixtures();
 });
 
@@ -130,7 +130,7 @@ function categoryTilesOrder(object $page): string
     return (string) $page->script("[...document.querySelectorAll('.merchandiser-tile')].map((tile) => tile.dataset.id).join(',')");
 }
 
-it('keeps the order that the merchant drags after Save Category and a reload', function () {
+it('keeps the order that the merchant drags after Save Category and a reload', function (): void {
     $fixtures = createCategoryTilesFixtures();
     [$alpha, $beta, $gamma] = $fixtures['products'];
 
@@ -150,7 +150,7 @@ it('keeps the order that the merchant drags after Save Category and a reload', f
     expect(categoryTilesOrder($page))->toBe("$gamma,$alpha,$beta");
 });
 
-it('saves the product that the merchant pins', function () {
+it('saves the product that the merchant pins', function (): void {
     $fixtures = createCategoryTilesFixtures();
     [, $beta] = $fixtures['products'];
 
@@ -169,7 +169,7 @@ it('saves the product that the merchant pins', function () {
     expect((int) $isPinned)->toBe(1);
 });
 
-it('shows the actions for the selected tiles only while a tile is selected', function () {
+it('shows the actions for the selected tiles only while a tile is selected', function (): void {
     $fixtures = createCategoryTilesFixtures();
     [$alpha, $beta, $gamma] = $fixtures['products'];
 
@@ -189,7 +189,7 @@ it('shows the actions for the selected tiles only while a tile is selected', fun
     $page->assertMissing('#merchandiser_bulk');
 });
 
-it('shows read-only tiles and the reason when the category sorts by Bestsellers', function () {
+it('shows read-only tiles and the reason when the category sorts by Bestsellers', function (): void {
     $fixtures = createCategoryTilesFixtures('bestsellers');
 
     $page = visitCategoryTiles($fixtures['category']);
