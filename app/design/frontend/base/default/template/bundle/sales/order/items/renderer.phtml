@@ -358,9 +358,11 @@
         <?php if ($this->canDisplayGiftmessage()): ?>
             <?php $_giftMessage = $this->helper('giftmessage/message')->getGiftMessageForEntity($parentItem); ?>
             <details class="gift-message">
-                <summary class="toggle">
-                    <?= $this->getIconSvg('gift') ?>
-                    <?= Mage::helper('sales')->__('Gift Message') ?>
+                <summary class="cursor-pointer">
+                    <span class="inline-flex items-center gap-2 align-middle">
+                        <?= $this->getIconSvg('gift') ?>
+                        <?= Mage::helper('sales')->__('Gift Message') ?>
+                    </span>
                 </summary>
                 <div class="content">
                     <div class="header">

@@ -137,11 +137,11 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      */
     public function getGiftMessageForEntity(\Maho\DataObject $entity): ?Mage_GiftMessage_Model_Message
     {
-        if ($entity->getGiftMessageId() && !$entity->getGiftMessage()) {
-            $message = $this->getGiftMessage((int) $entity->getGiftMessageId());
-            $entity->setGiftMessage($message);
+        // setGiftMessage() of the sales models takes the message text, so cache the object with setData()
+        if ($entity->getGiftMessageId() && !$entity->getData('gift_message')) {
+            $entity->setData('gift_message', $this->getGiftMessage((int) $entity->getGiftMessageId()));
         }
-        return $entity->getGiftMessage();
+        return $entity->getData('gift_message');
     }
 
     /**

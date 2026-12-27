@@ -95,12 +95,9 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         }
 
         if ($entity) {
-            if (!$entity->getGiftMessage()) {
-                /** @var Mage_GiftMessage_Helper_Message $helper */
-                $helper = $this->helper('giftmessage/message');
-                $entity->setGiftMessage($helper->getGiftMessage($entity->getGiftMessageId() === null ? null : (int) $entity->getGiftMessageId()));
-            }
-            return $entity->getGiftMessage();
+            /** @var Mage_GiftMessage_Helper_Message $helper */
+            $helper = $this->helper('giftmessage/message');
+            return $helper->getGiftMessageForEntity($entity) ?? $helper->getGiftMessage();
         }
 
         return $this->_giftMessage;

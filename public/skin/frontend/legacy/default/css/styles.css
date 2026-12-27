@@ -5967,13 +5967,14 @@ ol#cart-sidebar-reorder p.product-name {
 }
 
 /* Gift Message Card */
-.customer-account .gift-message {
+.customer-account .gift-message,
+.sales-guest-view .gift-message {
   margin-top: 12px;
   border: 1px solid var(--maho-color-border-light);
   border-radius: 6px;
   background: var(--maho-color-background-alt);
 
-  .toggle {
+  > summary {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -5995,6 +5996,12 @@ ol#cart-sidebar-reorder p.product-name {
       transition: transform 0.2s ease;
     }
 
+    span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     svg {
       flex-shrink: 0;
       width: 18px;
@@ -6003,7 +6010,7 @@ ol#cart-sidebar-reorder p.product-name {
     }
   }
 
-  &[open] .toggle::after {
+  &[open] > summary::after {
     transform: rotate(180deg);
   }
 
@@ -6035,7 +6042,7 @@ ol#cart-sidebar-reorder p.product-name {
   &.order-level {
     margin: 30px 0;
     width: fit-content;
-    min-width: 380px;
+    min-width: min(380px, 100%);
 
     @media (max-width: 767px) {
       width: 100%;
