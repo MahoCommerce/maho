@@ -25,6 +25,7 @@ return RectorConfig::configure()
         __DIR__ . '/tests',
     ])
     ->withPhpSets()
+    ->withPHPStanConfigs([__DIR__ . '/.rector.phpstan.neon'])
     ->withSkip([
         // ReadOnlyClass / ReadOnlyProperty change the contract, not the code:
         // a readonly class cannot be extended by a normal child, and a readonly
@@ -34,15 +35,6 @@ return RectorConfig::configure()
         // Judges "extra" from the core signature alone, but a third-party
         // subclass may well declare the parameter the caller is passing.
         Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector::class,
-        // PHP turns a numeric string array key into an int, so (string) $key is
-        // needed there, although the static type of the key is a string.
-        DeadCode\Cast\RecastingRemovalRector::class => [
-            __DIR__ . '/app/code/core/Mage/Usa/Model/Shipping/Carrier/Usps.php',
-            __DIR__ . '/app/code/core/Maho/FeedManager/Block/Adminhtml/Feed/Edit/Tab/Mapping.php',
-            __DIR__ . '/lib/Maho/Import/Importer/Attributes.php',
-            __DIR__ . '/lib/Maho/Queue/PoolRegistry.php',
-            __DIR__ . '/lib/MahoCLI/Commands/QueueList.php',
-        ],
         // A denied record must give the same 404 as a missing one, so the denial
         // is not attached to the exception.
         CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class => [
