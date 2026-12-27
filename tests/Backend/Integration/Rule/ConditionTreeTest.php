@@ -113,7 +113,7 @@ describe('condition metadata', function (): void {
         $subselect = $types['salesrule/rule_condition_product_subselect'];
         expect(array_column($subselect['attributes'], 'code'))->toBe(['qty', 'base_row_total'])
             ->and($subselect['attributes'][0]['inputType'])->toBe('numeric')
-            ->and(count($subselect['attributes'][0]['operators']))->toBe(8)
+            ->and($subselect['attributes'][0]['operators'])->toHaveCount(8)
             ->and($subselect['value']['options'])->toBe([]);
 
         $address = array_column($types['salesrule/rule_condition_address']['attributes'], null, 'code');

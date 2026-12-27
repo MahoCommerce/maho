@@ -140,7 +140,7 @@ describe('Customer Address Integration Tests', function (): void {
 
             $matchedCustomers = $segment->getMatchingCustomerIds();
             expect($matchedCustomers)->toBeArray();
-            expect(count($matchedCustomers))->toBe(0);
+            expect($matchedCustomers)->toHaveCount(0);
         });
     });
 

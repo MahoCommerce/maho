@@ -461,7 +461,7 @@ describe('Complex Condition Combinations', function (): void {
         expect($exportedArray)->toBeArray();
         expect($exportedArray['type'])->toBe('customersegmentation/segment_condition_combine');
         expect($exportedArray['aggregator'])->toBe('any');
-        expect(count($exportedArray['conditions']))->toBe(2);
+        expect($exportedArray['conditions'])->toHaveCount(2);
 
         // Import conditions to new segment
         $newSegment = Mage::getModel('customersegmentation/segment');
@@ -475,7 +475,7 @@ describe('Complex Condition Combinations', function (): void {
 
         expect($reimportedArray['type'])->toBe($exportedArray['type']);
         expect($reimportedArray['aggregator'])->toBe($exportedArray['aggregator']);
-        expect(count($reimportedArray['conditions']))->toBe(count($exportedArray['conditions']));
+        expect($reimportedArray['conditions'])->toHaveCount(count($exportedArray['conditions']));
     });
 
     // Helper methods

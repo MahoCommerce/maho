@@ -80,7 +80,7 @@ it('writes complete chunks and the remainder with unchanged event data', functio
     expect($this->adapter->insertSizes)->toBe($chunks);
     expect($result->created)->toBe(1)->and($result->updated)->toBe(0);
     $events = $this->adapter->fetchAll($this->adapter->select()->from('memory_product_view_event')->order('event_id ASC'));
-    expect(count($events))->toBe($views);
+    expect($events)->toHaveCount($views);
     $seed = crc32('owned-product@owned-store');
     $invalidTimestamps = [];
     $invalidAttributes = [];

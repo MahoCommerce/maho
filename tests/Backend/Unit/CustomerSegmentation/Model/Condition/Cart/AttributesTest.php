@@ -18,7 +18,7 @@ describe('Cart Attributes Condition', function (): void {
         $options = $this->condition->getAttributeOption();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(10); // All expected cart attributes
+        expect($options)->toHaveCount(10); // All expected cart attributes
 
         // Verify all expected attributes are present
         $expectedAttributes = [
@@ -104,7 +104,7 @@ describe('Cart Attributes Condition', function (): void {
         $options = $this->condition->getValueSelectOptions();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(3);
+        expect($options)->toHaveCount(3);
 
         expect($options[0]['value'])->toBe('');
         expect($options[1]['value'])->toBe('1');
@@ -130,7 +130,7 @@ describe('Cart Attributes Condition', function (): void {
         $options = $this->condition->getValueSelectOptions();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(0);
+        expect($options)->toHaveCount(0);
     });
 
     test('generates SQL conditions for supported attributes', function (): void {

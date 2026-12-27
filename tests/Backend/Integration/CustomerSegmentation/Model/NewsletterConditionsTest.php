@@ -209,7 +209,7 @@ describe('Newsletter Customer Conditions', function (): void {
 
             // Should return empty array for invalid status
             expect($matchedCustomers)->toBeArray();
-            expect(count($matchedCustomers))->toBe(0);
+            expect($matchedCustomers)->toHaveCount(0);
         });
     });
 

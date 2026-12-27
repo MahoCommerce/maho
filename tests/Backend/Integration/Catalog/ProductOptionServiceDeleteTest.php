@@ -120,7 +120,7 @@ it('does not copy an option into the next product save', function (): void {
         Mage::getModel('catalog/product')->setStoreId(0)->load($otherId)->setDataChanges(true)->save();
 
         expect(optionDeleteStoredIds($otherId))->toBe($otherBefore)
-            ->and(count(optionDeleteStoredIds($productId)))->toBe(count($before) + 1);
+            ->and(optionDeleteStoredIds($productId))->toHaveCount(count($before) + 1);
     } finally {
         optionDeleteRestore($productId, $before, $flags);
         optionDeleteRestore($otherId, $otherBefore, $otherFlags);
@@ -141,7 +141,7 @@ it('does not save a refused option with the next option', function (): void {
         expect(fn() => $service->save($product, $refused))->toThrow(Mage_Core_Exception_Input::class);
         $service->save($product, optionDeleteNewOption());
 
-        expect(count(optionDeleteStoredIds($productId)))->toBe(count($before) + 1);
+        expect(optionDeleteStoredIds($productId))->toHaveCount(count($before) + 1);
     } finally {
         optionDeleteRestore($productId, $before, $flags);
     }

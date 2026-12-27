@@ -419,7 +419,7 @@ describe('Customer segment refresh', function (): void {
 
         $customers = apiGet(CSEG_PATH . "/{$id}/customers?itemsPerPage=100", $token);
         expect($customers['status'])->toBe(200)
-            ->and(count(csegMembers($customers)))->toBe(min(100, $refresh['json']['matchedCustomersCount']));
+            ->and(csegMembers($customers))->toHaveCount(min(100, $refresh['json']['matchedCustomersCount']));
         foreach (csegMembers($customers) as $customer) {
             expect($customer['websiteId'])->toBe(1)
                 ->and($customer['email'])->toBeString();

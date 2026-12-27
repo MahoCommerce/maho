@@ -204,7 +204,7 @@ describe('Segment Matching Integration', function (): void {
         $matchedCustomers = $segment->getMatchingCustomerIds();
 
         expect($matchedCustomers)->toBeArray();
-        expect(count($matchedCustomers))->toBe(0);
+        expect($matchedCustomers)->toHaveCount(0);
     });
 
     test('can handle complex nested conditions', function (): void {

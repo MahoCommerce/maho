@@ -23,7 +23,7 @@ describe('Product Viewed Condition Integration Tests', function (): void {
         $options = $this->condition->getAttributeOption();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(7);
+        expect($options)->toHaveCount(7);
 
         // Check all required attributes exist
         $expectedAttributes = [

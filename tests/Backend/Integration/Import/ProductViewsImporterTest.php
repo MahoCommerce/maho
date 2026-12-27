@@ -53,7 +53,7 @@ it('adds the missing views of a product over the last days, and none on rerun', 
         expect($result->created + $result->updated)->toBe(1);
 
         $after = productViewEvents((int) $product->getId(), 1);
-        expect(count($after))->toBe(count($before) + 4);
+        expect($after)->toHaveCount(count($before) + 4);
         foreach (array_slice($after, count($before)) as $event) {
             $age = time() - strtotime($event['logged_at'] . ' UTC');
             expect($age)->toBeGreaterThanOrEqual(0)->toBeLessThanOrEqual(3 * 86400);
@@ -61,7 +61,7 @@ it('adds the missing views of a product over the last days, and none on rerun', 
 
         $again = (new ProductViews())->import($path, [ProductViews::OPTION_SKIP_STATISTICS => true]);
         expect($again->created + $again->updated)->toBe(0);
-        expect(count(productViewEvents((int) $product->getId(), 1)))->toBe(count($before) + 4);
+        expect(productViewEvents((int) $product->getId(), 1))->toHaveCount(count($before) + 4);
     } finally {
         $adapter->delete($table, ['event_id > ?' => $lastId]);
         unlink($path);

@@ -140,6 +140,6 @@ describe('ControllerDispatcher::buildAdminModuleChain()', function (): void {
         $chain = callBuildAdminModuleChain(new ControllerDispatcher());
 
         expect($chain)->toContain('Mage_Adminhtml', 'Circ_A', 'Circ_B');
-        expect(count($chain))->toBe(3);
+        expect($chain)->toHaveCount(3);
     });
 });

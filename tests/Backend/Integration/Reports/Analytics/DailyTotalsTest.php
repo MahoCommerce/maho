@@ -73,7 +73,7 @@ function analyticsDailyBoth(Request $request): array
 function analyticsExpectSameResult(array $both): void
 {
     expect($both['daily']['totals']['values'])->toEqualWithDelta($both['live']['totals']['values'], 0.0001)
-        ->and(count($both['daily']['rows']))->toBe(count($both['live']['rows']));
+        ->and($both['daily']['rows'])->toHaveCount(count($both['live']['rows']));
     $daily = [];
     foreach ($both['daily']['rows'] as $row) {
         $daily[json_encode($row['dimensions'])] = $row['values'];

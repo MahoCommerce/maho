@@ -112,7 +112,7 @@ describe('Order Items Condition Integration Tests', function (): void {
 
             // Invalid product attribute should return empty results gracefully (no errors)
             // System should handle non-existent attributes by returning no matches
-            expect(count($matchedCustomers))->toBe(0);
+            expect($matchedCustomers)->toHaveCount(0);
 
             // Verify no exceptions were thrown - if we get here, error handling worked
             expect(true)->toBeTrue();

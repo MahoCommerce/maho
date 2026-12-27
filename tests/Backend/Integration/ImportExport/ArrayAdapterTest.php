@@ -55,7 +55,7 @@ describe('ImportExport Array Adapter', function (): void {
             $rows[] = $row;
         }
 
-        expect(count($rows))->toBe(2);
+        expect($rows)->toHaveCount(2);
         expect($rows[0])->toBe(['name' => 'John', 'email' => 'john@example.com']);
         expect($rows[1])->toBe(['name' => 'Jane', 'email' => 'jane@example.com']);
     });

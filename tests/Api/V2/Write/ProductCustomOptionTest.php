@@ -92,7 +92,7 @@ describe('Product Custom Options, CRUD Lifecycle', function (): void {
         $readAfterDelete = apiGet("/api/rest/v2/products/{$productId}/custom-options");
         $afterItems = getItems($readAfterDelete);
         $stillExists = array_filter($afterItems, fn($o): bool => ($o['id'] ?? 0) === $optionId);
-        expect(count($stillExists))->toBe(0);
+        expect($stillExists)->toHaveCount(0);
     });
 
     it('creates a drop_down option with values', function (): void {
@@ -116,11 +116,11 @@ describe('Product Custom Options, CRUD Lifecycle', function (): void {
         $read = apiGet("/api/rest/v2/products/{$productId}/custom-options");
         $items = getItems($read);
         $dropdown = array_filter($items, fn($o): bool => ($o['title'] ?? '') === 'Size Choice');
-        expect(count($dropdown))->toBe(1);
+        expect($dropdown)->toHaveCount(1);
 
         $dropdown = array_values($dropdown)[0];
         expect($dropdown['type'])->toBe('drop_down');
-        expect(count($dropdown['values']))->toBe(3);
+        expect($dropdown['values'])->toHaveCount(3);
 
         // Cleanup
         $optionId = $dropdown['id'];
