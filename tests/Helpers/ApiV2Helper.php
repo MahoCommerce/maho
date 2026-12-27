@@ -514,12 +514,10 @@ class ApiV2Helper
 
     private static function getJwtConfig(): Configuration
     {
-        if (self::$jwtConfig === null) {
-            self::$jwtConfig = Configuration::forSymmetricSigner(
-                new Sha256(),
-                InMemory::plainText(self::getJwtSecret()),
-            );
-        }
+        self::$jwtConfig ??= Configuration::forSymmetricSigner(
+            new Sha256(),
+            InMemory::plainText(self::getJwtSecret()),
+        );
         return self::$jwtConfig;
     }
 
