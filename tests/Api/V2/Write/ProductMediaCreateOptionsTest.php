@@ -64,7 +64,7 @@ describe('Product Media Gallery, Upload With Position & Disabled', function (): 
         $read = apiGet("/api/rest/v2/products/{$productId}/media");
         expect($read['status'])->toBe(200);
         $images = getItems($read);
-        expect(count($images))->toBe(1);
+        expect($images)->toHaveCount(1);
         expect($images[0]['position'])->toBe(7);
 
         // The gallery save runs at global scope: it must not clone attribute
@@ -110,7 +110,7 @@ describe('Product Media Gallery, Upload With Position & Disabled', function (): 
         // Disabled images are excluded from the public gallery listing
         $read = apiGet("/api/rest/v2/products/{$productId}/media");
         expect($read['status'])->toBe(200);
-        expect(count(getItems($read)))->toBe(0);
+        expect(getItems($read))->toHaveCount(0);
 
         // Re-enabling via PUT makes it visible
         $update = apiPut("/api/rest/v2/products/{$productId}/media", [
@@ -120,7 +120,7 @@ describe('Product Media Gallery, Upload With Position & Disabled', function (): 
         expect($update['status'])->toBe(200);
 
         $visible = apiGet("/api/rest/v2/products/{$productId}/media");
-        expect(count(getItems($visible)))->toBe(1);
+        expect(getItems($visible))->toHaveCount(1);
     });
 
 });

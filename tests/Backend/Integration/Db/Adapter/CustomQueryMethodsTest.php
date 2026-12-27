@@ -188,7 +188,7 @@ describe('updateFromSelect', function (): void {
 
             $this->adapter->query($this->adapter->updateFromSelect($select, ['t' => $this->tempTableTarget]));
 
-            expect(array_map('intval', ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 0]);
+            expect(array_map(intval(...), ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 0]);
         });
 
         it('keeps an orWhere() condition after the join conditions', function (): void {
@@ -199,7 +199,7 @@ describe('updateFromSelect', function (): void {
 
             $this->adapter->query($this->adapter->updateFromSelect($select, ['t' => $this->tempTableTarget]));
 
-            expect(array_map('intval', ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 300]);
+            expect(array_map(intval(...), ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 300]);
         });
     });
 });
@@ -454,7 +454,7 @@ describe('insertMultiple', function (): void {
             "SELECT name, value FROM {$this->tempTableTarget} WHERE name LIKE 'multi%' ORDER BY value",
         );
 
-        expect(count($results))->toBe(3);
+        expect($results)->toHaveCount(3);
         expect($results[0]['name'])->toBe('multi1');
         expect((int) $results[0]['value'])->toBe(111);
     });

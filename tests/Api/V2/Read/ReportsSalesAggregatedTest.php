@@ -99,7 +99,7 @@ describe('Aggregated sales reports', function (): void {
                 ->and((float) $values['refunded'])->toEqualWithDelta((float) $order->getBaseTotalRefunded() * (float) $order->getBaseToGlobalRate(), 0.0001)
                 ->and((float) $values['refunded'])->toBeGreaterThan(0.0)
                 ->and((float) $values['offlineRefunded'])->toEqual((float) $values['refunded'])
-                ->and((float) $values['onlineRefunded'])->toEqual(0.0);
+                ->and((float) $values['onlineRefunded'])->toBe(0.0);
         }
     });
 

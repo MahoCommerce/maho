@@ -215,7 +215,7 @@ it('executes the part-of-bundles query without strict GROUP BY errors', function
 
         // The fixture guarantees at least the parent bundle row.
         $parentRows = array_filter($rows, fn(array $row): bool => (int) $row['entity_id'] === $parentId);
-        expect(count($parentRows))->toBe(1);
+        expect($parentRows)->toHaveCount(1);
     } finally {
         bundlePartofCleanFixture($optionIds);
     }
@@ -273,6 +273,6 @@ it('returns an empty collection for a product that is not part of any bundle', f
     // A nonexistent product id can be part of no bundle: the IN-subquery is empty.
     $collection = bundlePartofBuildCollection(99999999);
 
-    expect(count($collection->getItems()))->toBe(0)
+    expect($collection->getItems())->toHaveCount(0)
         ->and($collection->getSize())->toBe(0);
 });

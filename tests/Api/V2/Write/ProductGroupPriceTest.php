@@ -84,7 +84,7 @@ describe('Product Group Prices, CRUD Lifecycle', function (): void {
         // Verify empty
         $empty = apiGet("/api/rest/v2/products/{$productId}/group-prices");
         expect($empty['status'])->toBe(200);
-        expect(count(getItems($empty)))->toBe(0);
+        expect(getItems($empty))->toHaveCount(0);
     });
 
     it('replaces existing group prices with new ones', function (): void {
@@ -103,7 +103,7 @@ describe('Product Group Prices, CRUD Lifecycle', function (): void {
 
         $read = apiGet("/api/rest/v2/products/{$productId}/group-prices", $token);
         $items = getItems($read);
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
 
         $prices = array_column($items, 'price');
         expect($prices)->not->toContain(29.95);
@@ -162,7 +162,7 @@ describe('Product Group Prices, Storefront Scoping', function (): void {
 
         // Backend tokens see the full matrix.
         $full = apiGet("/api/rest/v2/products/{$productId}/group-prices", $admin);
-        expect(count(getItems($full)))->toBe(3);
+        expect(getItems($full))->toHaveCount(3);
 
         // Anonymous callers are the NOT LOGGED IN group: only the all-groups row.
         $anon = apiGet("/api/rest/v2/products/{$productId}/group-prices");

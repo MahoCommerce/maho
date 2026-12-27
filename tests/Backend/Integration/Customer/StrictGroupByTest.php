@@ -202,7 +202,7 @@ it('counts distinct emails via getSize() consistently with the loaded rows', fun
         // Loaded item count must agree: 3 customer rows, 2 distinct emails
         $loadCollection = customerGroupByEmailCollection([$duplicateEmail, $uniqueEmail]);
         $loadCollection->load();
-        expect(count($loadCollection->getItems()))->toBe(2);
+        expect($loadCollection->getItems())->toHaveCount(2);
     } finally {
         customerGroupByEmailCleanFixture($ids);
     }
@@ -228,7 +228,7 @@ it('scopes the email dedup to the filtered set, not the whole customer table', f
         $collection->load();
 
         $items = array_values($collection->getItems());
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
         expect((int) $items[0]->getId())->toBe($survivorId);
         // email_count counts only rows matching the collection filters.
         expect((int) $items[0]->getEmailCount())->toBe(1);
@@ -246,7 +246,7 @@ it('composes groupByEmail with addNameToSelect and EAV attribute loading', funct
         $collection->addAttributeToSelect(['firstname', 'lastname']);
         $collection->load();
 
-        expect(count($collection->getItems()))->toBe(2);
+        expect($collection->getItems())->toHaveCount(2);
         foreach ($collection as $item) {
             expect((int) $item->getEmailCount())->toBeGreaterThanOrEqual(1);
         }

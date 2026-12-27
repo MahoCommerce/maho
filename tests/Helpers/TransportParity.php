@@ -35,8 +35,8 @@ final class TransportParity
         $user = new ApiUser('admin', ['ROLE_ADMIN'], null, 1);
         $storage->setToken(new UsernamePasswordToken($user, 'api', $user->getRoles()));
 
-        return new Security(new class ($storage) implements \Psr\Container\ContainerInterface {
-            public function __construct(private readonly TokenStorage $storage) {}
+        return new Security(new readonly class ($storage) implements \Psr\Container\ContainerInterface {
+            public function __construct(private TokenStorage $storage) {}
 
             #[\Override]
             public function get(string $id): mixed

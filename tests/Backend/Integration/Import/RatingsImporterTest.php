@@ -50,10 +50,10 @@ it('creates a rating with five options on every store, hides the others from the
     $rating = Mage::getModel('rating/rating')->load('Imp Rating', 'rating_code');
     expect($rating->getId())->not->toBeNull();
     expect((int) $rating->getPosition())->toBe(1);
-    expect(array_map('intval', (array) $rating->getStores()))->toContain(1);
+    expect(array_map(intval(...), (array) $rating->getStores()))->toContain(1);
     expect(Mage::getResourceModel('rating/rating_option_collection')->addRatingFilter($rating->getId())->count())->toBe(5);
     $quality = Mage::getModel('rating/rating')->load('Quality', 'rating_code');
-    expect(array_diff(array_map('intval', (array) $quality->getStores()), [0]))->toBe([]);
+    expect(array_diff(array_map(intval(...), (array) $quality->getStores()), [0]))->toBe([]);
 
     $again = (new Ratings())->import($path);
     expect($again->created)->toBe(0)->and($again->updated)->toBe(1);
@@ -69,7 +69,7 @@ it('limits a rating to the listed stores and the admin store', function (): void
     ]);
     (new Ratings())->import($path);
     $rating = Mage::getModel('rating/rating')->load('Imp Rating', 'rating_code');
-    $stores = array_map('intval', (array) $rating->getStores());
+    $stores = array_map(intval(...), (array) $rating->getStores());
     sort($stores);
     expect($stores)->toBe([0, 1]);
     unlink($path);

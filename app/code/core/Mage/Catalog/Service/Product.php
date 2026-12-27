@@ -540,7 +540,7 @@ class Mage_Catalog_Service_Product
         try {
             $product->validate();
         } catch (Mage_Eav_Model_Entity_Attribute_Exception_Unique $e) {
-            throw new Mage_Core_Exception_Conflict($e->getMessage());
+            throw new Mage_Core_Exception_Conflict($e->getMessage(), previous: $e);
         } catch (Mage_Eav_Model_Entity_Attribute_Exception $e) {
             throw new Mage_Core_Exception_Input()->addError((string) $e->getAttributeCode(), $e->getMessage());
         }

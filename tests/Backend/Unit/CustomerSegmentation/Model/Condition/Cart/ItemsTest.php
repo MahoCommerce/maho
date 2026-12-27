@@ -42,10 +42,10 @@ describe('Cart Items Condition', function (): void {
         $this->condition->setValue('Test');
 
         $cartItemData = new \Maho\DataObject(['name' => 'Test Product Name']);
-        expect($this->condition->validate($cartItemData))->toBe(true);
+        expect($this->condition->validate($cartItemData))->toBeTrue();
 
         $cartItemData->setName('Different Product');
-        expect($this->condition->validate($cartItemData))->toBe(false);
+        expect($this->condition->validate($cartItemData))->toBeFalse();
     });
 
     test('can get appropriate value element type', function (): void {
@@ -70,6 +70,6 @@ describe('Cart Items Condition', function (): void {
 
         // Empty cart item should not match quantity > 0
         $emptyCartData = new \Maho\DataObject([]);
-        expect($this->condition->validate($emptyCartData))->toBe(false);
+        expect($this->condition->validate($emptyCartData))->toBeFalse();
     });
 });

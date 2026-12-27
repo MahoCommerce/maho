@@ -61,7 +61,7 @@ describe('Bestsellers report', function (): void {
             ->and($json['statistics']['code'])->toBe('bestsellers')
             ->and(array_column($json['periods'], 'period'))->toBe(['2003-03-11', REPORT_BESTSELLERS_DAY])
             ->and($json['periods'][0]['rows'])->toBe([])
-            ->and((float) $json['totals']['qtyOrdered'])->toEqual(4.0);
+            ->and((float) $json['totals']['qtyOrdered'])->toBe(4.0);
 
         $rows = $json['periods'][1]['rows'];
         expect($rows)->toHaveCount(2)
@@ -69,11 +69,11 @@ describe('Bestsellers report', function (): void {
             ->and($rows[0]['productId'])->toBe((int) $first->getId())
             ->and($rows[0]['sku'])->toBe($first->getSku())
             ->and($rows[0]['name'])->toBe($first->getName())
-            ->and((float) $rows[0]['price'])->toEqual(12.5)
-            ->and((float) $rows[0]['qtyOrdered'])->toEqual(3.0)
+            ->and((float) $rows[0]['price'])->toBe(12.5)
+            ->and((float) $rows[0]['qtyOrdered'])->toBe(3.0)
             ->and($rows[1]['rank'])->toBe(2)
             ->and($rows[1]['productId'])->toBe((int) $second->getId())
-            ->and((float) $rows[1]['qtyOrdered'])->toEqual(1.0);
+            ->and((float) $rows[1]['qtyOrdered'])->toBe(1.0);
     });
 
     it('ranks the products of a month and of a year, complete or cut by the range', function (): void {
@@ -88,7 +88,7 @@ describe('Bestsellers report', function (): void {
             $rows = reportBestsellerRows($query, $period);
             expect($rows)->toHaveCount(2)
                 ->and($rows[0]['productId'])->toBe((int) $first->getId())
-                ->and((float) $rows[0]['qtyOrdered'])->toEqual(3.0);
+                ->and((float) $rows[0]['qtyOrdered'])->toBe(3.0);
         }
     });
 

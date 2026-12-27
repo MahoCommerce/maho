@@ -80,7 +80,7 @@ describe('Product Tier Prices, CRUD Lifecycle', function (): void {
         $empty = apiGet("/api/rest/v2/products/{$productId}/tier-prices");
         expect($empty['status'])->toBe(200);
         $emptyItems = getItems($empty);
-        expect(count($emptyItems))->toBe(0);
+        expect($emptyItems)->toHaveCount(0);
     });
 
     it('replaces existing tier prices with new ones', function (): void {
@@ -103,7 +103,7 @@ describe('Product Tier Prices, CRUD Lifecycle', function (): void {
         // Verify replacement
         $read = apiGet("/api/rest/v2/products/{$productId}/tier-prices");
         $items = getItems($read);
-        expect(count($items))->toBe(2);
+        expect($items)->toHaveCount(2);
 
         $prices = array_column($items, 'price');
         expect($prices)->not->toContain(29.95);

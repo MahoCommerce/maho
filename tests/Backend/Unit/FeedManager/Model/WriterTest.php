@@ -37,15 +37,15 @@ describe('CSV Writer', function (): void {
             expect(file_exists($tempFile))->toBeTrue();
 
             $lines = file($tempFile, FILE_IGNORE_NEW_LINES);
-            expect(count($lines))->toBe(3); // header + 2 data rows
+            expect($lines)->toHaveCount(3); // header + 2 data rows
 
-            $header = str_getcsv($lines[0]);
+            $header = str_getcsv($lines[0], escape: '\\');
             expect($header)->toBe(['id', 'title', 'price']);
 
-            $row1 = str_getcsv($lines[1]);
+            $row1 = str_getcsv($lines[1], escape: '\\');
             expect($row1)->toBe(['1', 'Test Product', '19.99']);
 
-            $row2 = str_getcsv($lines[2]);
+            $row2 = str_getcsv($lines[2], escape: '\\');
             expect($row2)->toBe(['2', 'Another Product', '29.99']);
         } finally {
             @unlink($tempFile);
@@ -63,8 +63,8 @@ describe('CSV Writer', function (): void {
             $writer->close();
 
             $lines = file($tempFile, FILE_IGNORE_NEW_LINES);
-            expect(count($lines))->toBe(1); // no header, just data
-            expect(str_getcsv($lines[0]))->toBe(['1', 'Product']);
+            expect($lines)->toHaveCount(1); // no header, just data
+            expect(str_getcsv($lines[0], escape: '\\'))->toBe(['1', 'Product']);
         } finally {
             @unlink($tempFile);
         }
@@ -96,7 +96,7 @@ describe('CSV Writer', function (): void {
             $writer->close();
 
             $lines = file($tempFile, FILE_IGNORE_NEW_LINES);
-            $row = str_getcsv($lines[1]);
+            $row = str_getcsv($lines[1], escape: '\\');
             expect($row[1])->toBe('red,blue,green');
         } finally {
             @unlink($tempFile);
@@ -122,7 +122,7 @@ describe('XML Writer', function (): void {
 
             expect($xml)->not()->toBeFalse();
             expect($xml->getName())->toBe('feed');
-            expect(count($xml->item))->toBe(2);
+            expect($xml->item)->toHaveCount(2);
             expect((string) $xml->item[0]->id)->toBe('1');
             expect((string) $xml->item[0]->title)->toBe('Test Product');
             expect((string) $xml->item[1]->id)->toBe('2');

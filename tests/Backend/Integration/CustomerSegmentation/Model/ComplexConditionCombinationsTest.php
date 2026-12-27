@@ -73,7 +73,7 @@ describe('Complex Condition Combinations', function (): void {
 
             // Check first nested condition
             $firstNameMatch = in_array($customer->getFirstname(), ['John', 'Jane']);
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
             $firstCondition = $firstNameMatch && $emailMatch;
 
             // Check second condition
@@ -87,7 +87,7 @@ describe('Complex Condition Combinations', function (): void {
                 }
             }
 
-            expect($firstCondition || $secondCondition)->toBe(true);
+            expect($firstCondition || $secondCondition)->toBeTrue();
         }
     });
 
@@ -199,11 +199,11 @@ describe('Complex Condition Combinations', function (): void {
 
             // Must match: (John OR Jane) AND (@test.com AND group_id=1)
             $firstNameMatch = in_array($customer->getFirstname(), ['John', 'Jane']);
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
             $groupMatch = (int) $customer->getGroupId() === 1;
 
-            expect($firstNameMatch)->toBe(true);
-            expect($emailMatch && $groupMatch)->toBe(true);
+            expect($firstNameMatch)->toBeTrue();
+            expect($emailMatch && $groupMatch)->toBeTrue();
         }
     });
 
@@ -306,13 +306,13 @@ describe('Complex Condition Combinations', function (): void {
             expect($lifetimeSales)->toBeGreaterThanOrEqual(500.0);
 
             // Second condition: email contains @test.com OR newsletter subscriber
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
 
             $subscriber = Mage::getModel('newsletter/subscriber')->loadByEmail($customer->getEmail());
             $newsletterMatch = $subscriber->isSubscribed();
 
             $secondCondition = $emailMatch || $newsletterMatch;
-            expect($secondCondition)->toBe(true);
+            expect($secondCondition)->toBeTrue();
         }
     });
 
@@ -461,7 +461,7 @@ describe('Complex Condition Combinations', function (): void {
         expect($exportedArray)->toBeArray();
         expect($exportedArray['type'])->toBe('customersegmentation/segment_condition_combine');
         expect($exportedArray['aggregator'])->toBe('any');
-        expect(count($exportedArray['conditions']))->toBe(2);
+        expect($exportedArray['conditions'])->toHaveCount(2);
 
         // Import conditions to new segment
         $newSegment = Mage::getModel('customersegmentation/segment');
@@ -475,7 +475,7 @@ describe('Complex Condition Combinations', function (): void {
 
         expect($reimportedArray['type'])->toBe($exportedArray['type']);
         expect($reimportedArray['aggregator'])->toBe($exportedArray['aggregator']);
-        expect(count($reimportedArray['conditions']))->toBe(count($exportedArray['conditions']));
+        expect($reimportedArray['conditions'])->toHaveCount(count($exportedArray['conditions']));
     });
 
     // Helper methods

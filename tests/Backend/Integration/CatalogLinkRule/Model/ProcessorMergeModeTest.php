@@ -161,7 +161,7 @@ describe('CatalogLinkRule processor merge modes', function (): void {
 
         // Both targets present, manual not duplicated.
         expect(array_keys($links))->toContain($manual, $ruleTarget);
-        expect(count($links))->toBe(2);
+        expect($links)->toHaveCount(2);
 
         // Manual position preserved, rule result appended after it.
         expect($links[$manual])->toBe(5);
@@ -185,7 +185,7 @@ describe('CatalogLinkRule processor merge modes', function (): void {
         (new Maho_CatalogLinkRule_Test_Processor())->runLinkType($linkType, [$rule]);
 
         $links = clrReadLinks($source, $linkType);
-        expect(count($links))->toBe(1);
+        expect($links)->toHaveCount(1);
         expect($links)->toHaveKey($manual);
         expect($links)->not->toHaveKey($ruleTarget);
     });

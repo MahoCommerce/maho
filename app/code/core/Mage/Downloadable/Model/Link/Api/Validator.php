@@ -226,8 +226,8 @@ class Mage_Downloadable_Model_Link_Api_Validator
         if (is_string($var) && $var !== '') {
             try {
                 \Maho\Security\OutboundUrl::parse($var);
-            } catch (\Maho\Security\OutboundUrlException) {
-                throw new Exception('url_not_valid');
+            } catch (\Maho\Security\OutboundUrlException $e) {
+                throw new Exception('url_not_valid', previous: $e);
             }
         } else {
             $var = '';

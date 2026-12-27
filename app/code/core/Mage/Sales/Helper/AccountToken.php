@@ -67,8 +67,8 @@ class Mage_Sales_Helper_AccountToken extends Mage_Core_Helper_Abstract
 
         try {
             $data = (array) \Mage::helper('core')->jsonDecode($payload);
-        } catch (\JsonException) {
-            throw new \Mage_Core_Exception('Invalid token payload.');
+        } catch (\JsonException $e) {
+            throw new \Mage_Core_Exception('Invalid token payload.', previous: $e);
         }
 
         if (!isset($data['orderId'], $data['email'], $data['timestamp'], $data['action'])) {

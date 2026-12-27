@@ -82,7 +82,7 @@ function segTimebasedMatchedIds(string $attribute, string $operator, string $val
     $sql = "SELECT e.entity_id FROM {$customerTable} AS e WHERE "
         . segTimebasedConditionSql($attribute, $operator, $value);
 
-    return array_map('intval', segTimebasedStrictAdapter()->fetchCol($sql));
+    return array_map(intval(...), segTimebasedStrictAdapter()->fetchCol($sql));
 }
 
 /**

@@ -17,7 +17,7 @@ beforeEach(function (): void {
 
     // Snapshot the categories that already exist (sample data + anything a prior
     // test left behind) so afterEach only removes what THIS test creates.
-    $this->preExistingCategoryIds = array_map('intval', Mage::getModel('catalog/category')->getCollection()->getAllIds());
+    $this->preExistingCategoryIds = array_map(intval(...), Mage::getModel('catalog/category')->getCollection()->getAllIds());
 });
 
 afterEach(function (): void {
@@ -36,7 +36,7 @@ afterEach(function (): void {
         }
         try {
             $category->delete();
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Ignore cleanup errors
         }
     }
@@ -93,7 +93,7 @@ it('handles very deep category hierarchies', function (): void {
 
     // Check path integrity
     $pathIds = explode('/', $deepestCategory->getPath());
-    expect(count($pathIds))->toBe(12); // 1 (root) + 1 (default) + 10 levels
+    expect($pathIds)->toHaveCount(12); // 1 (root) + 1 (default) + 10 levels
 });
 
 it('handles unicode characters in category names', function (): void {
@@ -148,7 +148,7 @@ it('handles missing required attributes', function (): void {
     $errors = $GLOBALS['testImportModelEdge']->getErrorMessages();
     $hasNameError = false;
     foreach ($errors as $message => $rows) {
-        if (strpos(strtolower($message), 'name') !== false) {
+        if (str_contains(strtolower($message), 'name')) {
             $hasNameError = true;
             break;
         }
@@ -319,7 +319,7 @@ function createAndImportEdgeCaseCsv(array $data, string $behavior = Mage_ImportE
     $handle = fopen($tmpFile, 'w');
 
     foreach ($data as $row) {
-        fputcsv($handle, $row);
+        fputcsv($handle, $row, escape: '\\');
     }
     fclose($handle);
 

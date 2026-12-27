@@ -100,7 +100,7 @@ describe('Segment Refresh Operations', function (): void {
         // Get current relationships
         $resource = $segment->getResource();
         $relationships = $resource->getCustomerSegmentRelations($segment->getId());
-        expect(count($relationships))->toBe($firstRefreshCount);
+        expect($relationships)->toHaveCount($firstRefreshCount);
 
         // Second refresh should maintain same relationships if conditions unchanged
         $segment->refreshCustomers();
@@ -109,7 +109,7 @@ describe('Segment Refresh Operations', function (): void {
         expect($secondRefreshCount)->toBe($firstRefreshCount);
 
         $newRelationships = $resource->getCustomerSegmentRelations($segment->getId());
-        expect(count($newRelationships))->toBe(count($relationships));
+        expect($newRelationships)->toHaveCount(count($relationships));
     });
 
     test('refresh updates last refresh timestamp', function (): void {

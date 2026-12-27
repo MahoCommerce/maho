@@ -117,7 +117,7 @@ function ruleDerivedPrices(int $productId, int $websiteId): array
 {
     $write = ruleDerivedWrite();
 
-    return array_map('floatval', $write->fetchCol(
+    return array_map(floatval(...), $write->fetchCol(
         $write->select()
             ->from(ruleDerivedTable('catalogrule/rule_product_price'), 'rule_price')
             ->where('product_id = ?', $productId)

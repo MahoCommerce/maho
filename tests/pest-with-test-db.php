@@ -156,7 +156,8 @@ class PestTestRunner
                 'name' => 'maho', // Used for testDbName generation
             ];
             return;
-        } elseif ($this->dbType === 'pgsql') {
+        }
+        if ($this->dbType === 'pgsql') {
             if (getenv('MAHO_PGSQL_HOST') || getenv('MAHO_PGSQL_USER')) {
                 $this->dbConfig = [
                     'host' => getenv('MAHO_PGSQL_HOST') ?: 'localhost',
@@ -559,7 +560,7 @@ class PestTestRunner
     {
         $pestCmd = './vendor/bin/pest --colors=always';
         if (!empty($args)) {
-            $pestCmd .= ' ' . implode(' ', array_map('escapeshellarg', $args));
+            $pestCmd .= ' ' . implode(' ', array_map(escapeshellarg(...), $args));
         }
 
         // The Browser suite needs Playwright; the plugin aborts the whole run when it isn't
@@ -578,7 +579,7 @@ class PestTestRunner
         try {
             $this->executeCommand($pestCmd);
             return 0;
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Extract exit code from the exception or return 1
             return 1;
         }

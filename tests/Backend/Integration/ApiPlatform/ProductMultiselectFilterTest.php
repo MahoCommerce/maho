@@ -210,7 +210,7 @@ function msCleanup(): void
             foreach ($collection as $product) {
                 $product->delete();
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Best effort - the runner rebuilds a fresh test DB each run anyway.
         }
 
@@ -220,7 +220,7 @@ function msCleanup(): void
                 if ($attribute->getId()) {
                     $attribute->delete();
                 }
-            } catch (\Throwable $e) {
+            } catch (\Throwable) {
                 // Best effort.
             }
         }

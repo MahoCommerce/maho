@@ -910,7 +910,7 @@ describe('DDL Operations - Foreign Key Management', function (): void {
             expect($indexesAfter[$keyName]['INDEX_TYPE'])->toBe($index['INDEX_TYPE']);
             expect($indexesAfter[$keyName]['COLUMNS_LIST'])->toBe($index['COLUMNS_LIST']);
         }
-        expect(count($this->adapter->getForeignKeys($this->testTableName)))->toBe(count($foreignKeysBefore) + 1);
+        expect($this->adapter->getForeignKeys($this->testTableName))->toHaveCount(count($foreignKeysBefore) + 1);
 
         $this->adapter->dropTable($this->testTableName);
         $this->adapter->dropTable($parentTable);

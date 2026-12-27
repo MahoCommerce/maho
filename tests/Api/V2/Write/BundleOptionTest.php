@@ -77,7 +77,7 @@ describe('Bundle Options, CRUD Lifecycle', function (): void {
         $option = $options[0];
         expect($option['title'])->toBe('Choose Color');
         expect($option['type'])->toBe('radio');
-        expect(count($option['selections']))->toBe(2);
+        expect($option['selections'])->toHaveCount(2);
 
         // Delete the option (RESTful path-param id, matching the PUT route)
         $delete = apiDelete("/api/rest/v2/products/{$bundleId}/bundle-options/{$optionId}", $token);
@@ -87,7 +87,7 @@ describe('Bundle Options, CRUD Lifecycle', function (): void {
         $empty = apiGet("/api/rest/v2/products/{$bundleId}/bundle-options");
         expect($empty['status'])->toBe(200);
         $emptyOptions = getItems($empty);
-        expect(count($emptyOptions))->toBe(0);
+        expect($emptyOptions)->toHaveCount(0);
     });
 
     it('keeps no option when a selection is rejected', function (): void {

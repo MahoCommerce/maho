@@ -103,7 +103,7 @@ describe('GET /api/rest/v2/guest-carts/{id} (Get Cart)', function (): void {
             'Items array should contain the added item, but was empty',
         );
 
-        expect(count($cart['items']))->toBe(
+        expect($cart['items'])->toHaveCount(
             (int) $cart['itemsCount'],
             'Items array length should match itemsCount',
         );

@@ -636,7 +636,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             if ($storeId !== null) {
                 // Check the category to be either store's root or its descendant
                 // First - check that category's start is the same as root category
-                if (substr((string) $row['path'], 0, $rootCategoryPathLength) != $rootCategoryPath) {
+                if (!str_starts_with((string) $row['path'], (string) $rootCategoryPath)) {
                     continue;
                 }
                 // Second - check non-root category - that it's really a descendant, not a simple string match

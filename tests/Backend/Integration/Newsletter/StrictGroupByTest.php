@@ -167,7 +167,7 @@ it('filters the queue collection by subscribers_total under strict GROUP BY and 
         $collection->addFieldToFilter('subscribers_total', ['gteq' => 2]);
         $collection->load();
 
-        $queueIds = array_map('intval', array_keys($collection->getItems()));
+        $queueIds = array_map(intval(...), array_keys($collection->getItems()));
         expect($queueIds)->toContain($fixture['queue_a_id']);   // 3 links
         expect($queueIds)->not->toContain($fixture['queue_b_id']); // 1 link
     } finally {
@@ -187,7 +187,7 @@ it('filters the queue collection by subscribers_sent under strict GROUP BY and r
         $collection->addFieldToFilter('subscribers_sent', ['gteq' => 1]);
         $collection->load();
 
-        $queueIds = array_map('intval', array_keys($collection->getItems()));
+        $queueIds = array_map(intval(...), array_keys($collection->getItems()));
         expect($queueIds)->toContain($fixture['queue_a_id']);   // 2 sent
         expect($queueIds)->not->toContain($fixture['queue_b_id']); // 0 sent
     } finally {
@@ -207,17 +207,17 @@ it('returns correct queue ids from _getIdsFromLink for exact aggregate counts', 
         $method = new \ReflectionMethod($collection, '_getIdsFromLink');
 
         // Queue A has exactly 3 links, queue B exactly 1.
-        $idsTotal3 = array_map('intval', $method->invoke($collection, 'subscribers_total', ['eq' => 3]));
+        $idsTotal3 = array_map(intval(...), $method->invoke($collection, 'subscribers_total', ['eq' => 3]));
         expect($idsTotal3)->toContain($fixture['queue_a_id'])
             ->and($idsTotal3)->not->toContain($fixture['queue_b_id']);
 
-        $idsTotal1 = array_map('intval', $method->invoke($collection, 'subscribers_total', ['eq' => 1]));
+        $idsTotal1 = array_map(intval(...), $method->invoke($collection, 'subscribers_total', ['eq' => 1]));
         expect($idsTotal1)->toContain($fixture['queue_b_id'])
             ->and($idsTotal1)->not->toContain($fixture['queue_a_id']);
 
         // Queue A has exactly 2 sent links; queue B has none (filtered out by
         // the letter_sent_at IS NOT NULL predicate before grouping).
-        $idsSent2 = array_map('intval', $method->invoke($collection, 'subscribers_sent', ['eq' => 2]));
+        $idsSent2 = array_map(intval(...), $method->invoke($collection, 'subscribers_sent', ['eq' => 2]));
         expect($idsSent2)->toContain($fixture['queue_a_id'])
             ->and($idsSent2)->not->toContain($fixture['queue_b_id']);
     } finally {

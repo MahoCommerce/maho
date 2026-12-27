@@ -92,11 +92,11 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
             // Make message saying about suffix, not request path
             switch ($e->getCode()) {
                 case self::VERR_MANYSLASHES:
-                    throw new Mage_Core_Exception($this->__('Two and more slashes together are not permitted in url rewrite suffix'));
+                    throw new Mage_Core_Exception($this->__('Two and more slashes together are not permitted in url rewrite suffix'), previous: $e);
                 case self::VERR_ANCHOR:
-                    throw new Mage_Core_Exception($this->__('Anchor symbol (#) is not supported in url rewrite suffix'));
+                    throw new Mage_Core_Exception($this->__('Anchor symbol (#) is not supported in url rewrite suffix'), previous: $e);
                 case self::VERR_CHARACTERS:
-                    throw new Mage_Core_Exception($this->__('Url rewrite suffix cannot contain whitespace, control characters, quotes, angle brackets, backslashes, backticks or HTML character references.'));
+                    throw new Mage_Core_Exception($this->__('Url rewrite suffix cannot contain whitespace, control characters, quotes, angle brackets, backslashes, backticks or HTML character references.'), previous: $e);
             }
             throw $e;
         }

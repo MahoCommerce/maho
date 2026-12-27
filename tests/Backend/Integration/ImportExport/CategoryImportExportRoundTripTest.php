@@ -21,7 +21,7 @@ beforeEach(function (): void {
 
     // Snapshot the categories that already exist (sample data + anything a prior
     // test left behind) so afterEach only removes what THIS test creates.
-    $this->preExistingCategoryIds = array_map('intval', Mage::getModel('catalog/category')->getCollection()->getAllIds());
+    $this->preExistingCategoryIds = array_map(intval(...), Mage::getModel('catalog/category')->getCollection()->getAllIds());
 });
 
 afterEach(function (): void {
@@ -40,7 +40,7 @@ afterEach(function (): void {
         }
         try {
             $category->delete();
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Ignore cleanup errors
         }
     }
@@ -255,7 +255,7 @@ function importFromCsvStringRoundTrip(string $csvContent): void
         throw new Exception('CSV content is too short');
     }
 
-    $header = str_getcsv($lines[0]);
+    $header = str_getcsv($lines[0], escape: '\\');
 
     // Find required column positions
     $categoryIdPos = array_search('category_id', $header);
@@ -280,7 +280,7 @@ function importFromCsvStringRoundTrip(string $csvContent): void
             continue;
         }
 
-        $cols = str_getcsv($line);
+        $cols = str_getcsv($line, escape: '\\');
         if (count($cols) <= max($categoryIdPos, $parentIdPos, $storePos, $namePos)) {
             continue;
         }

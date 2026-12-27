@@ -58,7 +58,7 @@ it('accepts one scalar value for each placeholder of a range condition', functio
         ->where('config_id >= ?', 1)
         ->where('config_id <= ?', 5);
 
-    $ids = array_map('intval', $this->adapter->fetchCol($select));
+    $ids = array_map(intval(...), $this->adapter->fetchCol($select));
 
     expect($ids)->not->toBeEmpty();
     foreach ($ids as $id) {

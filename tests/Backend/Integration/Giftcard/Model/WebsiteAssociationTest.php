@@ -246,11 +246,11 @@ describe('Giftcard 1.0.0 -> 1.1.0 website migration', function (): void {
             $select = $connection->select()
                 ->from($junctionTable, ['website_id'])
                 ->where('giftcard_id = ?', $giftcardId);
-            expect(array_map('intval', $connection->fetchCol($select)))->toBe([1]);
+            expect(array_map(intval(...), $connection->fetchCol($select)))->toBe([1]);
 
             expect($connection->tableColumnExists($giftcardTable, 'website_id'))->toBeFalse();
             $runScript();
-            expect(array_map('intval', $connection->fetchCol($select)))->toBe([1]);
+            expect(array_map(intval(...), $connection->fetchCol($select)))->toBe([1]);
         } finally {
             $connection->delete($giftcardTable, ['giftcard_id = ?' => $giftcardId]);
         }

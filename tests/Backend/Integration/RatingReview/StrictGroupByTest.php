@@ -30,7 +30,6 @@ beforeEach(function (): void {
     // Force a fresh connection so ONLY_FULL_GROUP_BY is applied on MySQL.
     $resource = Mage::getSingleton('core/resource');
     $reflProp = new ReflectionProperty($resource, '_connections');
-    $reflProp->setAccessible(true);
     $reflProp->setValue($resource, []);
 });
 

@@ -208,7 +208,7 @@ describe('GET /api/rest/v2/products - Category Filtering', function (): void {
         $items = getItems($response);
         expect($items)->not->toBeEmpty();
 
-        $womenSubcategoryIds = array_map('intval', Mage::getModel('catalog/category')->load($women)->getAllChildren(true));
+        $womenSubcategoryIds = array_map(intval(...), Mage::getModel('catalog/category')->load($women)->getAllChildren(true));
         foreach ($items as $product) {
             $hasValidCategory = !empty(array_intersect($product['categoryIds'], $womenSubcategoryIds));
             expect($hasValidCategory)->toBeTrue(

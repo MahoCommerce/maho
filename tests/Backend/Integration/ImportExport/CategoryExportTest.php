@@ -65,9 +65,7 @@ beforeEach(function (): void {
     // Cache export result for tests that don't modify data
     static $cachedExport = null;
     $this->getCachedExport = function () use (&$cachedExport) {
-        if ($cachedExport === null) {
-            $cachedExport = $this->exportModel->exportFile();
-        }
+        $cachedExport ??= $this->exportModel->exportFile();
         return $cachedExport;
     };
 });
@@ -99,7 +97,7 @@ it('generates correct parent-child relationships', function (): void {
 
     // Parse CSV to check parent-child relationships
     $categories = [];
-    $header = str_getcsv($lines[0]);
+    $header = str_getcsv($lines[0], escape: '\\');
     $categoryIdIndex = array_search('category_id', $header);
     $parentIdIndex = array_search('parent_id', $header);
     $nameIndex = array_search('name', $header);
@@ -110,7 +108,7 @@ it('generates correct parent-child relationships', function (): void {
             continue;
         }
 
-        $row = str_getcsv($lines[$i]);
+        $row = str_getcsv($lines[$i], escape: '\\');
         if (count($row) > max($categoryIdIndex, $parentIdIndex, $nameIndex)) {
             $categories[$row[$categoryIdIndex]] = [
                 'parent_id' => $row[$parentIdIndex],
@@ -153,13 +151,13 @@ it('exports multi-store data correctly', function (): void {
 
         foreach ($lines as $line) {
             // Look for lines that contain our test category
-            if (strpos($line, (string) $tempCategoryId) !== false) {
-                $columns = str_getcsv($line);
+            if (str_contains($line, (string) $tempCategoryId)) {
+                $columns = str_getcsv($line, escape: '\\');
                 if (count($columns) >= 3) {
                     $storeCode = $columns[2];
 
                     // Check for multi-store functionality
-                    if (strpos($line, 'Multi-Store') !== false || strpos($line, 'Elektronik') !== false) {
+                    if (str_contains($line, 'Multi-Store') || str_contains($line, 'Elektronik')) {
                         $foundMultiStoreData = true;
                         break;
                     }
@@ -197,7 +195,7 @@ it('maintains hierarchical order in export', function (): void {
 
     // Parse CSV to find parent-child relationships - limit processing for performance
     $categories = [];
-    $header = str_getcsv($lines[0]);
+    $header = str_getcsv($lines[0], escape: '\\');
     $categoryIdIndex = array_search('category_id', $header);
     $parentIdIndex = array_search('parent_id', $header);
 
@@ -207,7 +205,7 @@ it('maintains hierarchical order in export', function (): void {
             continue;
         }
 
-        $row = str_getcsv($lines[$i]);
+        $row = str_getcsv($lines[$i], escape: '\\');
         if (count($row) > max($categoryIdIndex, $parentIdIndex)) {
             $categoryId = (int) $row[$categoryIdIndex];
             $parentId = (int) $row[$parentIdIndex];
@@ -301,7 +299,7 @@ it('exports sample data categories correctly', function (): void {
     $foundCategoryWithName = false;
 
     foreach ($lines as $line) {
-        if (strpos($line, ',' . Mage::app()->getStore(1)->getRootCategoryId() . ',') !== false) { // Root category of store 1
+        if (str_contains($line, ',' . Mage::app()->getStore(1)->getRootCategoryId() . ',')) { // Root category of store 1
             $foundDefaultCategory = true;
         }
         // Check if any line (after header) contains letters - indicating category names

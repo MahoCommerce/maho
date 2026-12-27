@@ -32,13 +32,13 @@ describe('Customer Attributes Condition', function (): void {
 
         // Test equals
         $this->condition->setOperator('==');
-        expect($this->condition->validate(new \Maho\DataObject(['entity_id' => '100'])))->toBe(true);
-        expect($this->condition->validate(new \Maho\DataObject(['entity_id' => '101'])))->toBe(false);
+        expect($this->condition->validate(new \Maho\DataObject(['entity_id' => '100'])))->toBeTrue();
+        expect($this->condition->validate(new \Maho\DataObject(['entity_id' => '101'])))->toBeFalse();
 
         // Test not equals
         $this->condition->setOperator('!=');
-        expect($this->condition->validate(new \Maho\DataObject(['entity_id' => '100'])))->toBe(false);
-        expect($this->condition->validate(new \Maho\DataObject(['entity_id' => '101'])))->toBe(true);
+        expect($this->condition->validate(new \Maho\DataObject(['entity_id' => '100'])))->toBeFalse();
+        expect($this->condition->validate(new \Maho\DataObject(['entity_id' => '101'])))->toBeTrue();
     });
 
     test('offers the options of the gender attribute', function (): void {

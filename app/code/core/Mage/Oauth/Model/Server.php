@@ -174,7 +174,7 @@ class Mage_Oauth_Model_Server
     {
         $authHeaderValue = $this->_request->getHeader('Authorization');
 
-        if ($authHeaderValue && strtolower(substr($authHeaderValue, 0, 5)) === 'oauth') {
+        if ($authHeaderValue && str_starts_with(strtolower($authHeaderValue), 'oauth')) {
             $authHeaderValue = substr($authHeaderValue, 6); // ignore 'OAuth ' at the beginning
 
             foreach (explode(',', $authHeaderValue) as $paramStr) {

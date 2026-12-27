@@ -178,7 +178,7 @@ describe('Product Media Gallery, Upload & Manage', function (): void {
         $read = apiGet("/api/rest/v2/products/{$productId}/media");
         expect($read['status'])->toBe(200);
         $images = getItems($read);
-        expect(count($images))->toBe(1);
+        expect($images)->toHaveCount(1);
         expect($images[0]['types'])->toContain('image');
 
         // Update label
@@ -197,7 +197,7 @@ describe('Product Media Gallery, Upload & Manage', function (): void {
         $empty = apiGet("/api/rest/v2/products/{$productId}/media");
         expect($empty['status'])->toBe(200);
         $emptyImages = getItems($empty);
-        expect(count($emptyImages))->toBe(0);
+        expect($emptyImages)->toHaveCount(0);
     });
 
 });
