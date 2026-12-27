@@ -49,6 +49,11 @@ jobs:
       - name: Delete the pages of the files
         run: rm -rf .github/phpdoc/files .github/phpdoc/indices
 
+      # Without a 404 page, Cloudflare Pages answers every unknown URL with the home page and a status 200.
+      # The relative links on that page then lead crawlers to an endless number of false URLs.
+      - name: Add the 404 page
+        run: cp .github/phpdoc-404.html .github/phpdoc/404.html
+
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
