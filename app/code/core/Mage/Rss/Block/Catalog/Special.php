@@ -57,6 +57,7 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         $specials = $product->setStoreId($storeId)->getResourceCollection()
             ->addPriceDataFieldFilter('%s < %s', $fields)
             ->addPriceData($customerGroupId, $websiteId)
+            ->setVisibility(Mage_Catalog_Model_Product_Visibility::getVisibleInCatalogIds())
             ->addAttributeToSelect(
                 [
                     'name', 'short_description', 'description', 'price', 'image',
@@ -67,6 +68,12 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
             )
             ->addAttributeToSort('name', 'asc')
         ;
+
+        Mage::dispatchEvent('rss_catalog_special_collection_prepare', [
+            'collection' => $specials,
+            'store_id' => $storeId,
+            'customer_group_id' => $customerGroupId,
+        ]);
 
         $newurl = Mage::getUrl('rss/catalog/special/store_id/' . $storeId);
         $title = Mage::helper('rss')->__('%s - Special Products', Mage::app()->getStore()->getFrontendName());
@@ -85,8 +92,14 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         // The iterator loads one row at a time, so a large catalog does not fill the memory.
         Mage::getSingleton('core/resource_iterator')->walk(
             $specials->getSelect(),
-            [function (array $args) use (&$results, $rssObj): void {
-                $row = $this->addSpecialXmlCallback(['rssObj' => $rssObj, 'row' => $args['row'], 'idx' => $args['idx']]);
+            [function (array $args) use (&$results, $rssObj, $storeId, $customerGroupId): void {
+                $row = $this->addSpecialXmlCallback([
+                    'rssObj' => $rssObj,
+                    'row' => $args['row'],
+                    'idx' => $args['idx'],
+                    'store_id' => $storeId,
+                    'customer_group_id' => $customerGroupId,
+                ]);
                 if ($row !== null) {
                     $results[] = $row;
                 }
@@ -125,12 +138,19 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
                         if ($result['use_special']) {
                             $special = '<br>' . Mage::helper('catalog')->__('Special Expires On: %s', $this->formatDate($result['special_to_date'], Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM));
                         }
-                        $html .= sprintf(
-                            '<p>%s %s%s</p>',
-                            Mage::helper('catalog')->__('Price: %s', Mage::helper('core')->currency($result['price'])),
-                            Mage::helper('catalog')->__('Special Price: %s', Mage::helper('core')->currency($result['final_price'])),
-                            $special,
-                        );
+                        if ((float) $result['final_price'] < (float) $result['price']) {
+                            $crossedOutPrice = Mage::helper('core')->currency($result['price']);
+                            $html .= sprintf(
+                                '<p>%s %s%s</p>',
+                                $product->getCrossedOutPricePeriodDays() === null
+                                    ? Mage::helper('catalog')->__('Price: %s', $crossedOutPrice)
+                                    : Mage::helper('catalog/product')->getCrossedOutPriceLabel($product) . ' ' . $crossedOutPrice,
+                                Mage::helper('catalog')->__('Special Price: %s', Mage::helper('core')->currency($result['final_price'])),
+                                $special,
+                            );
+                        } else {
+                            $html .= sprintf('<p>%s</p>', Mage::helper('catalog')->__('Price: %s', Mage::helper('core')->currency($result['final_price'])));
+                        }
                     }
                 }
 
@@ -149,7 +169,7 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
     /**
      * Return the row of a special price product for the feed, or null if an observer excludes the product.
      *
-     * @param array{rssObj: Mage_Rss_Model_Rss, row: array<string, DbValue>, idx: int} $args
+     * @param array{rssObj: Mage_Rss_Model_Rss, row: array<string, DbValue>, idx: int, store_id: int, customer_group_id: int} $args
      * @return array<string, DbValue>|null
      */
     public function addSpecialXmlCallback(array $args): ?array
@@ -168,6 +188,11 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
         $row = $args['row'];
         $row['use_special'] = false;
         $row['allowed_price_in_rss'] = (bool) $product->getAllowedPriceInRss();
+        // The price history sets the price that the store crosses out
+        if ($product->getData('crossed_out_price') !== null) {
+            $row['price'] = $product->getData('crossed_out_price');
+            $row['crossed_out_price_period_days'] = $product->getData('crossed_out_price_period_days');
+        }
         if (isset($row['special_to_date']) && $row['final_price'] <= $row['special_price']
             && $row['allowed_price_in_rss']
         ) {
@@ -175,6 +200,9 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
             if ($specialToDate && self::$_currentDate <= $specialToDate) {
                 $row['use_special'] = true;
             }
+        }
+        if ($product->getData('reduced_price') !== null) {
+            $row['final_price'] = $product->getData('reduced_price');
         }
 
         return $row;

@@ -635,6 +635,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->addAttributeToSelect('url_key')
             ->addFieldToFilter('entity_id', ['in' => $pathIds])
             ->addFieldToFilter('is_active', 1)
+            ->joinUrlRewrite()
             ->load()
             ->getItems();
     }

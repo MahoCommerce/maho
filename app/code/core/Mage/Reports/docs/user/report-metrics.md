@@ -93,6 +93,23 @@ keeps a quantity (simple, virtual and downloadable products, for example).
 
 The stock data has no store view selector: the quantity and the sales count for all the store views.
 
+## Price reductions
+
+The price reductions have no period: they show the reductions now. They are empty until
+you enable the [price history](price-history.md). After you turn it off, a product stays in the data
+until its price changes. A product has one row for each website and customer group, and each metric
+counts a product one time.
+
+| Metric | What it counts |
+|--------|----------------|
+| Reduced products | The products with a final price below the regular price |
+| Products with an allowed reduction | The products that can show a crossed-out price, from the lowest price of the period |
+| Products with a reduction that is not allowed | The products for which the store must announce no reduction |
+| Average discount % | The average of the allowed discounts, over all the rows |
+
+A product can count in both the allowed and the not allowed products, when the result is different
+for two websites or customer groups.
+
 ## Carts
 
 Each row is one cart with items. The date is the last activity of the cart.

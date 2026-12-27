@@ -74,6 +74,16 @@ describe('ProtocolToggleListener', function (): void {
         '/api/rest/%762/products',
     ]);
 
+    it('gives the documented error body for a disabled protocol', function (): void {
+        $body = (string) dispatchProtocolToggle('/api/rest/v2/products')?->getContent();
+
+        expect(Mage::helper('core')->jsonDecode($body))->toBe([
+            'error' => 'protocol_disabled',
+            'message' => 'This API protocol is not enabled on this Maho instance.',
+            'code' => 404,
+        ]);
+    });
+
     it('lets a path of another protocol through', function (): void {
         expect(dispatchProtocolToggle('/api/rest/products'))->toBeNull();
     });

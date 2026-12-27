@@ -210,6 +210,50 @@ it('stores the selection attributes on each child line of a bundle', function ()
     }
 });
 
+it('orders each bundle choice once, at the last price, when its price changes between two adds', function (): void {
+    $bundleId = (int) orderDataBundle()->getId();
+    $cart = Mage::getService('checkout/cart');
+    $bundle = $cart->getProductById($bundleId, 1);
+    $type = $bundle->getTypeInstance(true);
+    $choices = [];
+    $productIds = [];
+    foreach ($type->getSelectionsCollection($type->getOptionsIds($bundle), $bundle) as $selection) {
+        $choices[(int) $selection->getOptionId()] = (int) $selection->getSelectionId();
+        $productIds[] = (int) $selection->getProductId();
+    }
+
+    $cartId = (int) orderDataQuote()->getId();
+    foreach ([10.0, 12.0] as $price) {
+        Mage::getModel('catalog/product')->setStoreId(0)->load(min($productIds))->setPrice($price)->save();
+        $cart->addProduct(
+            $cart->getById($cartId),
+            $cart->getProductById($bundleId, 1),
+            new \Maho\DataObject(['qty' => 1, 'bundle_option' => $choices]),
+        );
+    }
+    $order = orderDataPlace($cart->getById($cartId));
+
+    $qtys = [];
+    $prices = [];
+    foreach ($order->getAllItems() as $item) {
+        if ($item->getParentItemId() !== null) {
+            $qtys[] = (float) $item->getQtyOrdered();
+            $prices[] = (float) Mage::helper('core')->jsonDecode($item->getProductOptions()['bundle_selection_attributes'])['price'];
+        }
+    }
+    sort($prices);
+    expect($qtys)->toBe([2.0, 2.0])
+        ->and($prices)->toBe([10.0, 12.0])
+        ->and((float) $order->getBaseSubtotal())->toBe(44.0);
+});
+
+it('gives a weight to each bundle choice that the cart selects by itself', function (): void {
+    $quote = Mage::getService('checkout/cart')->addItem(orderDataQuote(), orderDataBundle()->getSku(), 1);
+
+    $children = $quote->getAllVisibleItems()[0]->getChildren();
+    expect(array_map(static fn(Mage_Sales_Model_Quote_Item_Abstract $child): float => (float) $child->getWeight(), $children))->toBe([1.0, 1.0]);
+});
+
 it('creates the purchased links of a downloadable line', function (): void {
     // A guest cannot buy a downloadable product by default
     Mage::app()->getStore(1)->setConfig(Mage_Downloadable_Model_Observer::XML_PATH_DISABLE_GUEST_CHECKOUT, '0');

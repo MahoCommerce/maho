@@ -107,9 +107,9 @@ class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
             && Mage::getStoreConfigFlag(Maho_Blog_Service_Category::XML_PATH_ENABLE_CATEGORIES, $storeId);
     }
 
-    public function getCategoryUrlPrefix(): string
+    public function getCategoryUrlPrefix(?int $storeId = null): string
     {
-        $prefix = Mage::getStoreConfig('blog/general/category_url_prefix');
+        $prefix = Mage::getStoreConfig('blog/general/category_url_prefix', $storeId);
         return $prefix ?: 'category';
     }
 

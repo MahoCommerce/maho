@@ -309,6 +309,19 @@
         @apply mt-1 text-13 text-error;
     }
 
+    /* Keeps a checkbox text with a paragraph beside its box, and the error message below both */
+    .checkout-agreements .agree {
+        @apply grid grid-cols-[auto_1fr] items-start gap-x-2;
+
+        label {
+            @apply leading-6 wrap-anywhere;
+        }
+
+        > .validation-advice {
+            @apply col-span-full;
+        }
+    }
+
     .form-list {
         @apply mb-4 flex list-none flex-col gap-4 p-0;
 
@@ -423,6 +436,10 @@
     .data-table,
     #wishlist-table {
         @apply table;
+
+        :is(thead, tfoot) {
+            @apply text-base-content/70;
+        }
 
         thead th {
             @apply text-xs uppercase tracking-wide text-base-content/70;
@@ -860,7 +877,7 @@
         }
 
         :is(.category-results-title, .blog-results-title, .product-results-title) {
-            @apply px-2.5 pb-1.5 pt-2 text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-base-content/65;
+            @apply px-2.5 pb-1.5 pt-2 text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-base-content/70;
         }
 
         :is(.category-list, .blog-list) {
@@ -871,7 +888,7 @@
             @apply flex flex-wrap items-baseline gap-x-1 rounded-field-max px-2.5 py-2 hover:bg-base-200;
 
             .category-path {
-                @apply text-13 text-base-content/65;
+                @apply text-13 text-base-content/70;
 
                 .path-item::after {
                     content: "›";
@@ -892,11 +909,11 @@
             }
 
             .blog-date {
-                @apply text-xs tabular-nums text-base-content/65;
+                @apply text-xs tabular-nums text-base-content/70;
             }
 
             .blog-excerpt {
-                @apply col-span-full mt-0.5 truncate text-13 text-base-content/65;
+                @apply col-span-full mt-0.5 truncate text-13 text-base-content/70;
             }
         }
 
@@ -1342,6 +1359,11 @@
      * Price box
      * ============================================ */
 
+    /* "Lowest price in the 30 days before the reduction" under a crossed-out price */
+    .price-history-notice {
+        @apply mt-1 text-xs leading-snug text-base-content/70;
+    }
+
     .price-box {
         @apply flex flex-wrap items-baseline gap-2 leading-tight;
 
@@ -1760,7 +1782,7 @@
                input paints over the symbol. Same text size as the sm input
                so symbol and digits align optically */
             .currency-symbol {
-                @apply pointer-events-none absolute left-2.5 top-1/2 z-[1] -translate-y-1/2 text-xs text-base-content/65;
+                @apply pointer-events-none absolute left-2.5 top-1/2 z-[1] -translate-y-1/2 text-xs text-base-content/70;
             }
 
             input {
@@ -2108,6 +2130,23 @@
 
             dd {
                 @apply mb-2;
+            }
+
+            /* Custom options, bundle options and downloadable links */
+            .options-list {
+                @apply flex flex-col gap-2;
+
+                li {
+                    @apply flex items-start gap-2.5;
+                }
+
+                input {
+                    @apply shrink-0;
+                }
+
+                label {
+                    @apply cursor-pointer;
+                }
             }
         }
 
@@ -2913,7 +2952,7 @@
 
                 &::before {
                     content: attr(data-rwd-label);
-                    @apply text-xs font-medium uppercase leading-4 tracking-wide text-base-content/60;
+                    @apply text-xs font-medium uppercase leading-4 tracking-wide text-base-content/70;
                 }
 
                 .cart-price {
@@ -3149,7 +3188,7 @@
             }
 
             th {
-                @apply p-0 text-left text-xs font-medium uppercase leading-4 tracking-wide text-base-content/60;
+                @apply p-0 text-left text-xs font-medium uppercase leading-4 tracking-wide text-base-content/70;
             }
 
             td {
@@ -3950,7 +3989,7 @@
         @apply flex items-center gap-1.5;
 
         a {
-            @apply inline-flex size-7 shrink-0 items-center justify-center rounded-field text-base-content/45 transition-colors hover:bg-base-200 hover:text-primary;
+            @apply inline-flex size-7 shrink-0 items-center justify-center rounded-field text-base-content/60 transition-colors hover:bg-base-200 hover:text-primary;
 
             svg { @apply size-4; }
         }
@@ -4075,7 +4114,7 @@
         }
 
         .wishlist-sku {
-            @apply mb-2.5 text-xs text-base-content/60;
+            @apply mb-2.5 text-xs text-base-content/70;
         }
 
         textarea {
@@ -4105,7 +4144,7 @@
         }
 
         .customer-wishlist-item-remove a {
-            @apply inline-flex items-center gap-1 whitespace-nowrap text-13 text-base-content/60 transition-colors hover:text-error;
+            @apply inline-flex items-center gap-1 whitespace-nowrap text-13 text-base-content/70 transition-colors hover:text-error;
 
             svg { @apply size-4; }
         }
@@ -4136,7 +4175,7 @@
         }
 
         h3.table-caption {
-            @apply mb-2 mt-4 text-xs font-semibold uppercase tracking-wide text-base-content/60;
+            @apply mb-2 mt-4 text-xs font-semibold uppercase tracking-wide text-base-content/70;
         }
     }
 
@@ -4379,6 +4418,12 @@ th.label {
    table cell and its bottom border ends above a value with many lines */
 th.label {
     display: table-cell;
+}
+
+/* Unlayered: the DaisyUI label stays on one line, so the title of a long product
+   option leaves the screen on a phone */
+.options-list .label {
+    white-space: normal;
 }
 
 /* Unlayered: the 2FA enable form lays out QR left / fields right on desktop.

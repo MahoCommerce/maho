@@ -1,0 +1,43 @@
+<?php
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: AFL-3.0
+ * @package default_default
+ */
+
+/** @var Maho_PriceHistory_Block_Adminhtml_Catalog_Product_SpecialPrice $this */
+
+$limits = $this->getLimits();
+if ($limits === []) {
+    return;
+}
+?>
+<ul class="messages" id="price-history-special-price" style="display: none"></ul>
+<script>
+    (() => {
+        const limits = <?= $this->jsEscape($limits) ?>;
+        const start = () => {
+            const input = document.getElementById(<?= $this->jsEscape($this->getElementId()) ?>);
+            const list = document.getElementById('price-history-special-price');
+            if (!input || !list) {
+                return;
+            }
+            input.parentElement.append(list);
+            const savedValue = input.value;
+            const check = () => {
+                const price = parseFloat(input.value.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.'));
+                const warnings = input.value === savedValue || isNaN(price) ? [] : limits.filter(({ limit }) => price >= limit);
+                list.replaceChildren(...warnings.map(({ message }) => {
+                    const item = document.createElement('li');
+                    item.className = 'warning-msg';
+                    item.textContent = message;
+                    return item;
+                }));
+                list.style.display = warnings.length ? '' : 'none';
+            };
+            input.addEventListener('input', check);
+            input.addEventListener('change', check);
+        };
+        document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+    })();
+</script>

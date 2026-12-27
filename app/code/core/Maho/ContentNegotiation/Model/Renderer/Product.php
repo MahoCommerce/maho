@@ -80,6 +80,11 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
             return '';
         }
 
+        $hiddenPriceMessage = $this->hiddenPriceMessage($product);
+        if ($hiddenPriceMessage !== '') {
+            return $hiddenPriceMessage;
+        }
+
         if ($product->getTypeId() === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE) {
             $priceModel = Mage::helper('bundle')->getPriceModel($product);
             $withTax = Mage::helper('structureddata')->displayPriceIncludesTax($product->getStoreId());
@@ -94,10 +99,15 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
         }
 
         $final = $this->displayPrice($product, (float) $product->getFinalPrice());
-        $regular = $this->displayPrice($product, (float) $product->getPrice());
+        $crossedOut = $this->displayPrice($product, (float) ($product->getCrossedOutPrice() ?? $product->getFinalPrice()));
         $price = $this->formatPrice($final);
-        if ($regular > $final) {
-            $price .= ' (' . $this->__('regular price %s', $this->formatPrice($regular)) . ')';
+        if ($crossedOut > $final) {
+            $periodDays = $product->getCrossedOutPricePeriodDays();
+            $price .= ' (' . match ($periodDays) {
+                null => $this->__('regular price %s', $this->formatPrice($crossedOut)),
+                0 => $this->__('lowest recorded price before the reduction: %s', $this->formatPrice($crossedOut)),
+                default => $this->__('lowest price in the %d days before the reduction: %s', $periodDays, $this->formatPrice($crossedOut)),
+            } . ')';
         }
 
         return $price;
@@ -241,6 +251,7 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
             'variants' => $transport,
         ]);
 
+        $hiddenPriceMessage = $this->cell($this->hiddenPriceMessage($product));
         $rows = [];
         foreach ((array) $transport->getData('variants') as $variant) {
             $cells = [];
@@ -250,7 +261,7 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
             $rows[] = [
                 ...$cells,
                 $this->cell((string) $variant['sku']),
-                $this->formatPrice($this->displayPrice($product, (float) $variant['price'])),
+                $hiddenPriceMessage ?: $this->formatPrice($this->displayPrice($product, (float) $variant['price'])),
                 $this->cell((string) $variant['availability']),
             ];
         }

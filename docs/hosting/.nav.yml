@@ -2,6 +2,7 @@
 # module in this folder, so list a module page by its file name.
 nav:
 - Web server configuration: web-server.md
+- Database connection: database-connection.md
 - Redis (cache & sessions): redis.md
 - Shared storage (S3): storage.md
 - Edge caching integration: edge-caching.md

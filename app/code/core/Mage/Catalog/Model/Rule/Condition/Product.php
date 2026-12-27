@@ -74,7 +74,8 @@ class Mage_Catalog_Model_Rule_Condition_Product extends Mage_Rule_Model_Conditio
             if (!$value) {
                 return null;
             }
-            $value = strtotime((string) $value);
+            // A date condition holds 'Y-m-d' text, so compare the day of the product as text too
+            $value = $this->getInputType() === 'date' ? substr((string) $value, 0, 10) : strtotime((string) $value);
         }
         return $value;
     }

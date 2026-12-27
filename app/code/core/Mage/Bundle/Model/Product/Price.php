@@ -207,6 +207,49 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     }
 
     /**
+     * The lowest configuration price as the catalog stores it, with no tax conversion. It has the same base as the
+     * price index.
+     */
+    public function getCatalogMinimalPrice(Mage_Catalog_Model_Product $product): float
+    {
+        $indexPrice = (float) $product->getData('min_price');
+        if ($indexPrice > 0) {
+            return (float) $product->getStore()->roundPrice($indexPrice);
+        }
+
+        $isFixed = $product->getPriceType() == self::PRICE_TYPE_FIXED;
+        $price = $isFixed ? (float) $product->getFinalPrice() : 0.0;
+        $hasRequiredOptions = $this->_hasRequiredOptions($product);
+        $optionalPrices = [];
+        foreach ($this->getOptions($product) as $option) {
+            $selectionPrices = [];
+            foreach ($option->getSelections() ?: [] as $selection) {
+                if ($selection->isSalable()) {
+                    $selectionPrices[] = (float) $selection->getSelectionQty()
+                        * $this->getSelectionFinalTotalPrice($product, $selection, 1, null, false, false);
+                }
+            }
+            if ($selectionPrices === []) {
+                continue;
+            }
+            if ($option->getRequired()) {
+                $price += min($selectionPrices);
+            } elseif (!$hasRequiredOptions) {
+                $optionalPrices[] = min($selectionPrices);
+            }
+        }
+        if ($optionalPrices !== []) {
+            $price += min($optionalPrices);
+        }
+        if ($isFixed) {
+            foreach ($product->getOptions() ?: [] as $customOption) {
+                $price += $this->_getMinimalCustomOptionPrice($customOption);
+            }
+        }
+        return (float) $product->getStore()->roundPrice($price);
+    }
+
+    /**
      * Get minimal possible price for bundle option
      *
      * @throws Mage_Core_Model_Store_Exception

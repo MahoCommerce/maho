@@ -275,21 +275,7 @@ class EmailTemplateEditForm {
     }
 
     openVariableChooser() {
-        const variables = [];
-        const addVariablesFromField = (fieldId) => {
-            try {
-                const field = document.getElementById(fieldId);
-                const value = JSON.parse(field?.value ?? null);
-                if (Array.isArray(value)) {
-                    variables.push(...value);
-                }
-            } catch (error) {
-                console.error(`Failed to parse ${fieldId}:`, error);
-            }
-        }
-
-        addVariablesFromField('variables');
-        addVariablesFromField('template_variables');
+        const variables = Variables.readFields(['variables', 'template_variables']);
 
         if (variables.length && this.elements.templateText?.id) {
             Variables.openVariableChooser(variables, { target_id: this.elements.templateText.id });

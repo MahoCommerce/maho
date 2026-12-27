@@ -308,7 +308,7 @@ export const MahoWidgetBlock = Node.create({
                 label = node.attrs.directiveObj.params.path;
                 dblclick = () => editor.commands.insertMahoVariable(node);
             }
-            else if (node.attrs.directiveObj.type === 'customvar') {
+            else if (node.attrs.directiveObj.type?.toLowerCase() === 'customvar') {
                 icon = 'variable';
                 label = node.attrs.directiveObj.params.code;
                 dblclick = () => editor.commands.insertMahoVariable(node);
@@ -318,9 +318,17 @@ export const MahoWidgetBlock = Node.create({
                 label = node.attrs.directiveObj.params.type;
                 dblclick = () => editor.commands.insertMahoWidget(node);
             }
+            else if (['htmlescape', 'store', 'layout'].includes(node.attrs.directiveObj.type)) {
+                icon = 'variable';
+                dblclick = () => editor.commands.insertMahoVariable(node);
+            }
             else if (node.attrs.directiveObj.type === 'block') {
                 icon = 'block';
                 label = node.attrs.directiveObj.params.block_id ?? node.attrs.directiveObj.params.id;
+                // A {{block type="..."}} is a template variable. A CMS block has an id.
+                if (label === undefined) {
+                    dblclick = () => editor.commands.insertMahoVariable(node);
+                }
                 // TODO: Add double-click to manage blocks
             }
 
@@ -383,19 +391,34 @@ export const MahoWidgetBlock = Node.create({
             insertMahoVariable: (node) => ({ editor, state }) => {
                 const { from, to } = state.selection;
                 const type = getWidgetTypeForSelection(state);
-
-                Variables.openDialog(this.options.variableUrl, {
+                const opts = {
                     onOpen: () => {
                         Variables.initSelected(renderDirective(node?.attrs.directiveObj));
                     },
                     onOk: (dialog) => {
                         const directiveObj = parseDirective(dialog.returnValue);
+                        // Insert with no selected variable keeps the content
+                        if (!directiveObj.type) {
+                            return;
+                        }
                         editor.commands.insertContentAt({ from, to }, {
                             type,
                             attrs: { directiveObj },
                         });
                     },
-                });
+                };
+                const variables = typeof this.options.getVariables === 'function' ? this.options.getVariables() : null;
+                if (Array.isArray(variables) && variables.length > 0) {
+                    Variables.openVariableChooser(variables, {
+                        ...opts,
+                        target_id: editor.options.wysiwygSetup?.id,
+                    });
+                    return;
+                }
+                // An editor with no list and no URL has no variables to offer
+                if (this.options.variableUrl) {
+                    Variables.openDialog(this.options.variableUrl, opts);
+                }
             },
         }
     },

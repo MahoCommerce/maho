@@ -92,6 +92,12 @@ test('a configurable child gets the parent prices plus its option price, not its
             ->and($row['special_price'])->toBe(23.0)
             ->and($row['parent_price'])->toBe($parentFinalPrice + 5.0)
             ->and($row['parent_special_price'])->toBe(23.0);
+
+        // A dynamic rule reads the price of the catalog, not the crossed-out price of the price history
+        $parent->setCrossedOutPrice(30.0);
+        new ReflectionProperty($mapper, '_variantPriceBasesCache')->setValue($mapper, []);
+        $ruleModel = (fn(): Mage_Catalog_Model_Product => $this->_withVariantPrices($child, $child))->call($mapper);
+        expect($ruleModel->getPrice())->toBe(25.0);
     } finally {
         $adapter->delete($pricingTable, $pricingWhere);
         foreach ($originalPricing as $pricingRow) {

@@ -315,7 +315,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
             ->where('o.customer_id IS NOT NULL')
             ->where('o.state NOT IN (?)', ['canceled'])
             ->group('o.customer_id')
-            ->having($this->buildSqlCondition($adapter, 'AVG(o.base_grand_total)', $operator, $this->prepareNumericValue($value)));
+            ->having($this->buildSqlCondition($adapter, 'AVG(o.base_grand_total)', $operator, $this->prepareNumericValue($value, $operator)));
 
         $this->filterCurrencyStores($subselect, 'o', $websiteId);
 
@@ -332,7 +332,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
             ->where('o.customer_id IS NOT NULL')
             ->where('o.state NOT IN (?)', ['canceled'])
             ->group('o.customer_id')
-            ->having($this->buildSqlCondition($adapter, 'SUM(o.base_grand_total)', $operator, $this->prepareNumericValue($value)));
+            ->having($this->buildSqlCondition($adapter, 'SUM(o.base_grand_total)', $operator, $this->prepareNumericValue($value, $operator)));
 
         $this->filterCurrencyStores($subselect, 'o', $websiteId);
 

@@ -122,6 +122,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         }
 
         $processStatus = $this->getStatus();
+        $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
+        $transactionLevel = $adapter->getTransactionLevel();
 
         $this->_getResource()->startProcess($this);
         $this->lock();
@@ -139,7 +141,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
                     try {
                         $this->_processEventsCollection($eventsCollection, false);
                         $this->_getResource()->commit();
-                    } catch (Exception $e) {
+                    } catch (Throwable $e) {
                         $this->_getResource()->rollBack();
                         throw $e;
                     }
@@ -156,19 +158,24 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
                 } finally {
                     \Maho\Profiler::stop('index.reindex');
                 }
-                Mage::getSingleton('core/resource')->getConnection('core_write')->optimizeStatistics();
+                $adapter->optimizeStatistics();
             }
-            $this->unlock();
 
             if ($this->getMode() == self::MODE_MANUAL && $eventResource->hasUnprocessedEvents($this)) {
                 $this->_getResource()->updateStatus($this, self::STATUS_REQUIRE_REINDEX);
             } else {
                 $this->_getResource()->endProcess($this);
             }
-        } catch (Exception $e) {
-            $this->unlock();
+        } catch (Throwable $e) {
+            // An indexer can leave its transaction open, and the new status would be lost with that transaction
+            while ($adapter->getTransactionLevel() > $transactionLevel) {
+                $adapter->rollBack();
+            }
             $this->_getResource()->failProcess($this);
             throw $e;
+        } finally {
+            // Write the status first: another run can start when the lock is free
+            $this->unlock();
         }
         Mage::dispatchEvent('after_reindex_process_' . $this->getIndexerCode());
         return $this;
@@ -299,7 +306,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
             $this->_processEventsCollection($eventsCollection);
             $this->unlock();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->unlock();
             throw $e;
         }
@@ -600,7 +607,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         try {
             $this->processEvent($event);
             $this->unlock();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->unlock();
             throw $e;
         }
@@ -620,7 +627,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         try {
             $this->getIndexer()->reindexEntity($entityIds);
             $this->unlock();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->unlock();
             throw $e;
         }

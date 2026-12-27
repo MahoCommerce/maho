@@ -33,7 +33,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
             '!{}' => 'NOT LIKE',
             '()' => 'IN',
             '!()' => 'NOT IN',
-            default => $operator,
+            default => throw new UnexpectedValueException('Unknown condition operator'),
         };
     }
 
@@ -60,28 +60,51 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
     }
 
     /**
-     * @param array<int|string>|bool|float|int|string|null $value
-     * @return array<int|string>|bool|float|int|string|null
+     * @param array<float|int|string>|bool|float|int|string|null $value
+     * @return array<float|int|string>|bool|float|int|string|null
      */
     public function prepareValueForSql(array|bool|float|int|string|null $value, string $operator): array|bool|float|int|string|null
     {
         return match ($operator) {
             'LIKE', 'NOT LIKE' => '%' . (is_array($value) ? implode(',', $value) : (string) $value) . '%',
-            'IN', 'NOT IN' => array_map(trim(...), is_array($value) ? $value : explode(',', (string) $value)),
+            // A number stays a number: SQLite does not find a total that is equal to the text '10.5'
+            'IN', 'NOT IN' => $this->getInputType() === 'numeric' ? $this->prepareNumericValue($value, $operator) : array_map(
+                fn(float|int|string $item): float|int|string => is_string($item) ? trim($item) : $item,
+                is_array($value) ? $value : explode(',', (string) $value),
+            ),
             default => $value,
         };
     }
 
     /**
-     * Prepare numeric value for SQL (cast string to float for SQLite compatibility)
+     * Prepare numeric value for SQL (cast string to float for SQLite compatibility).
+     * For "is one of" and "is not one of", return each number of the list, and skip an item that is not a number.
+     * A list without a number throws an exception.
+     * A comma or a semicolon separates the items, as in other rule conditions.
+     *
+     * @param array<float|int|string>|bool|float|int|string|null $value
+     * @return float|int|list<float|int>
      */
-    protected function prepareNumericValue(float|int|string|null $value): float|int
+    protected function prepareNumericValue(array|bool|float|int|string|null $value, string $operator = '='): float|int|array
     {
-        return str_contains((string) $value, '.') ? (float) $value : (int) $value;
+        $toNumber = function (bool|float|int|string|null $item): float|int {
+            $number = is_numeric($item) ? $item + 0 : (float) $item;
+            return is_finite($number) ? $number : 0;
+        };
+        if (in_array($operator, ['IN', 'NOT IN'], true)) {
+            $items = is_array($value) ? $value : preg_split('/[,;]/', (string) $value);
+            $numbers = array_map($toNumber, array_values(array_filter($items, is_numeric(...))));
+            // An empty list matches nothing, so a "FALSE" group around it would match every customer
+            if (!$numbers) {
+                Mage::throwException(Mage::helper('customersegmentation')->__('A segment condition has a list without a number.'));
+            }
+            return $numbers;
+        }
+        return $toNumber(is_array($value) ? (reset($value) ?: 0) : $value);
     }
 
     /**
-     * @param array<int|string>|bool|float|int|string|null $value
+     * @param array<float|int|string>|bool|float|int|string|null $value
      */
     protected function buildSqlCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, array|bool|float|int|string|null $value): string
     {
@@ -91,14 +114,21 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
 
         $value = $this->prepareValueForSql($value, $operator);
 
-        return match ($operator) {
-            'IN', 'NOT IN' => $adapter->quoteInto("{$field} {$operator} (?)", $value),
-            // The adapter ignores case on every engine: a plain LIKE does on MySQL and SQLite, but not on PostgreSQL.
-            'LIKE' => $adapter->prepareSqlCondition($field, ['like' => $value]),
-            'NOT LIKE' => $adapter->prepareSqlCondition($field, ['nlike' => $value]),
-            'IS', 'IS NOT' => "{$field} {$operator} " . (is_array($value) ? '' : (string) $value),
-            default => $adapter->quoteInto("{$field} {$operator} ?", $value),
+        // The adapter writes the operator, so $operator never becomes a part of the SQL
+        $key = match ($operator) {
+            '=' => 'eq',
+            '!=' => 'neq',
+            '>=' => 'gteq',
+            '<=' => 'lteq',
+            '>' => 'gt',
+            '<' => 'lt',
+            'LIKE' => 'like',
+            'NOT LIKE' => 'nlike',
+            'IN' => 'in',
+            'NOT IN' => 'nin',
+            default => throw new UnexpectedValueException('Unknown SQL operator'),
         };
+        return $adapter->prepareSqlCondition($field, [$key => $value]);
     }
 
     protected function getCustomerTable(): string

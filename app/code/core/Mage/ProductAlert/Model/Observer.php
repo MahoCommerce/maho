@@ -122,12 +122,21 @@ class Mage_ProductAlert_Model_Observer
                         continue;
                     }
                     $product->setCustomerGroupId($customer->getGroupId());
+                    // The load ran for the group of the cron, so a module that sets a price for the group sets it again
+                    Mage::dispatchEvent('catalog_product_customer_group_set_after', ['product' => $product]);
                     if ($alert->getPrice() > $product->getFinalPrice()) {
                         $productPrice = $product->getFinalPrice();
+                        $crossedOutPrice = $product->getCrossedOutPrice();
                         // The cart rounds the price to cents before it adds the tax, as the price template does.
                         $store = $website->getDefaultStore();
                         $product->setFinalPrice(Mage::helper('tax')->getPrice($product, $store->roundPrice($productPrice)));
                         $product->setPrice(Mage::helper('tax')->getPrice($product, $store->roundPrice($product->getPrice())));
+                        if ($product->hasData('crossed_out_price')) {
+                            // The final price now has the tax, so the comparison with the price of the history ends here
+                            $product->setCrossedOutFinalPrice(null)->setCrossedOutPrice(
+                                $crossedOutPrice === null ? null : Mage::helper('tax')->getPrice($product, $store->roundPrice($crossedOutPrice)),
+                            );
+                        }
                         $emailAlertModel->addPriceProduct($product);
 
                         $alert->setPrice($productPrice);
@@ -210,6 +219,8 @@ class Mage_ProductAlert_Model_Observer
                     }
 
                     $product->setCustomerGroupId($customer->getGroupId());
+                    // The load ran for the group of the cron, so a module that sets a price for the group sets it again
+                    Mage::dispatchEvent('catalog_product_customer_group_set_after', ['product' => $product]);
 
                     if ($product->isSalable()) {
                         $emailAlertModel->addStockProduct($product);

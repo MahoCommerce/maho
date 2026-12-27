@@ -604,7 +604,8 @@ comments in `.github/workflows/pest.yml` explain the CI shards and how to refres
   `\Maho\Filter\Template::isProcessingVariable()` is true: `decrypt()` returns an empty string, a store
   config value that is encrypted reads as empty, and a model save or delete throws.
   `tests/Backend/Unit/Maho/Filter/TemplateShippedExpressionsTest.php` fails on a shipped template that calls a method that the list refuses
-- Doctrine DBAL parameterized queries are automatic
+- Doctrine DBAL protects values only. An operator, a column name, a sort direction and a `Maho\Db\Expr` are
+  SQL code: take them from a fixed list in the code, never from input, and throw on a value that is not in the list
 
 ### Rate limiting & honeypot (shared `core` helper)
 

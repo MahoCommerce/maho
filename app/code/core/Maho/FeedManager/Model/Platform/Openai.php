@@ -281,7 +281,11 @@ class Maho_FeedManager_Model_Platform_Openai extends Maho_FeedManager_Model_Plat
         'gtin' => ['source_type' => 'static', 'source_value' => ''],
         'mpn' => ['source_type' => 'static', 'source_value' => ''],
         'condition' => ['source_type' => 'static', 'source_value' => 'new'],
-        'availability' => ['source_type' => 'rule', 'source_value' => 'stock_status'],
+        'availability' => [
+            'source_type' => 'attribute',
+            'source_value' => 'is_in_stock',
+            'transformers' => 'conditional:operator=eq,compare_value=1,true_value=in_stock,false_value=out_of_stock',
+        ],
         'color' => ['source_type' => 'attribute', 'source_value' => 'color'],
         'size' => ['source_type' => 'attribute', 'source_value' => 'size'],
         'size_system' => ['source_type' => 'attribute', 'source_value' => 'store_country'],

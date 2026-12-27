@@ -12,6 +12,9 @@ declare(strict_types=1);
 
 abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Product_Abstract
 {
+    #[\Override]
+    protected bool $_isCacheableInParent = false;
+
     /**
      * Product Index model name
      */

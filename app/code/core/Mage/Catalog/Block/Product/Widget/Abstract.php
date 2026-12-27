@@ -18,6 +18,9 @@ abstract class Mage_Catalog_Block_Product_Widget_Abstract extends Mage_Catalog_B
     public const int DEFAULT_PRODUCTS_COUNT = 5;
     public const int DEFAULT_PRODUCTS_PER_PAGE = 5;
 
+    #[\Override]
+    protected bool $_isCacheableInParent = false;
+
     /**
      * Request parameter name for the pager page number. Override per widget to avoid collisions.
      */

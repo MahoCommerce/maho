@@ -432,12 +432,12 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
             $cartService->collectAndSave($quote);
         }
 
+        // The billing country can change the payment methods. A cart with shipping loads them after its shipping method.
         $result = [
             'success' => true,
-            'update_section' => [
-                'name' => 'shipping-method',
-                'html' => $this->_getShippingMethodsHtml(),
-            ],
+            'update_section' => $quote->isVirtual()
+                ? ['name' => 'payment-method', 'html' => $this->_getPaymentMethodsHtml()]
+                : ['name' => 'shipping-method', 'html' => $this->_getShippingMethodsHtml()],
         ];
 
         $this->_prepareDataJSON($result);
@@ -606,6 +606,13 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
                     Mage::getService('checkout/cart')->selectPaymentMethod($this->getOnepage()->getQuote(), $data);
                 }
 
+                // A custom theme can send no total
+                $shownTotal = $this->getRequest()->getPost('shown_total');
+                $quote = $this->getOnepage()->getQuote()->setShownTotal(is_numeric($shownTotal) ? (float) $shownTotal : null);
+                if (!Mage::getService('sales/order')->isTotalUnchanged($quote)) {
+                    Mage::throwException(Mage::getService('sales/order')->getTotalChangedMessage($quote));
+                }
+
                 $this->getOnepage()->saveOrder(array_keys((array) $this->getRequest()->getPost('agreement', [])));
 
                 $redirectUrl = $this->getOnepage()->getCheckout()->getRedirectUrl();
@@ -626,6 +633,10 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
                 $result['error'] = true;
                 $result['error_messages'] = $e->getMessage();
 
+                if (!Mage::getService('sales/order')->isTotalUnchanged($this->getOnepage()->getQuote())) {
+                    $this->loadLayout('checkout_onepage_review');
+                    $this->getOnepage()->getCheckout()->setUpdateSection('review');
+                }
                 $gotoSection = $this->getOnepage()->getCheckout()->getGotoSection();
                 if ($gotoSection) {
                     $result['goto_section'] = $gotoSection;

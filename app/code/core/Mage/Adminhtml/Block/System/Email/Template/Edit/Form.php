@@ -166,8 +166,10 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
             'enabled' => true,
             'hidden' => !$isBuilder,
             'email_builder' => Mage::getSingleton('core/email_builder')->getEditorConfig(),
-            // The Insert Variable button of the form lists the variables of the template
+            // The Insert Variable button of the editor and the double-click on a variable read the template
+            // variables from the form fields, so the generic plugin and its URL stay off
             'add_variables' => false,
+            'variable_groups_fields' => ['variables', 'template_variables'],
             'add_widgets' => false,
             'add_slideshows' => false,
             ...Mage::helper('cms/preview')->getEditorConfig('email_template', $this->getEmailTemplate() ?? Mage::getModel('core/email_template')),

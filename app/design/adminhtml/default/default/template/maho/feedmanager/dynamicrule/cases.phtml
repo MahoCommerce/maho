@@ -200,7 +200,7 @@ $attributes = $this->getAttributeOptions();
 
         card.innerHTML = `
             <div class="case-header">
-                <span class="case-title">${config.translations.case} ${newIndex + 1}</span>
+                <span class="case-title"></span>
                 <button type="button" class="scalable delete case-remove" title="${config.translations.removeCase}">
                     <span>${config.translations.removeCase}</span>
                 </button>
@@ -246,6 +246,7 @@ $attributes = $this->getAttributeOptions();
         } else {
             casesList.appendChild(card);
         }
+        renumberCases();
 
         // Initialize the new case output visibility
         initCaseOutputVisibility(card);

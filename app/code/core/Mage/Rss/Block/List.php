@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Rss
@@ -32,7 +32,7 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
         $feeds  = $this->getRssMiscFeeds();
         if ($head && !empty($feeds)) {
             foreach ($feeds as $feed) {
-                $head->addItem('rss', $feed['url'], 'title="' . $feed['label'] . '"');
+                $head->addItem('rss', $feed['url'], 'title="' . $this->escapeHtml($feed['label']) . '"');
             }
         }
         return parent::_prepareLayout();

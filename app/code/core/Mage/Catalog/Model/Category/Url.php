@@ -46,7 +46,7 @@ class Mage_Catalog_Model_Category_Url
 
         \Maho\Profiler::start('REWRITE: ' . __METHOD__);
 
-        if ($category->hasData('request_path') && $category->getData('request_path') != '') {
+        if ($category->getData('request_path')) {
             $category->setData('url', $this->_getDirectUrl($category));
             \Maho\Profiler::stop('REWRITE: ' . __METHOD__);
             return $category->getData('url');

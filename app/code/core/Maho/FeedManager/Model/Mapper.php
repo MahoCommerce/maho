@@ -55,6 +55,7 @@ class Maho_FeedManager_Model_Mapper
         'tier_price',
         'group_price',
         'sale_price',
+        '_sale_price',
         'msrp',
         'cost',
     ];
@@ -302,7 +303,10 @@ class Maho_FeedManager_Model_Mapper
 
             $value = Maho_FeedManager_Model_Transformer::pipeline($value, $transformers, $rawData);
         } elseif ($this->_isPriceField($sourceValue) && is_numeric($value)) {
-            $value = $this->_formatPrice($value);
+            // A cast of "9,50 EUR" to a number gives 9
+            $value = ($config['type'] ?? '') === 'number'
+                ? round((float) $value, $this->_priceDecimals)
+                : $this->_formatPrice($value);
         }
 
         return $this->_applyUnitOfMeasure($value, $config);
@@ -453,6 +457,14 @@ class Maho_FeedManager_Model_Mapper
     }
 
     /**
+     * @return list<string>
+     */
+    public function getRuleCodes(): array
+    {
+        return Maho_FeedManager_Model_Feed_Fields::collectRuleCodes($this->_mappings);
+    }
+
+    /**
      * Whether a field definition writes a value at all.
      *
      * A definition with no source and no transformer writes an empty field whatever the
@@ -482,7 +494,8 @@ class Maho_FeedManager_Model_Mapper
         $data['short_description'] = $product->getShortDescription();
         $data['price'] = $product->getFinalPrice();
         $data['final_price'] = $product->getFinalPrice();
-        $data['regular_price'] = $product->getPrice();
+        // The price that the store crosses out: the regular price, or the lowest price of the period with the price history
+        $data['regular_price'] = $product->getCrossedOutPrice() ?? $product->getFinalPrice();
         $data['special_price'] = $product->getSpecialPrice();
         $data['special_from_date'] = $product->getSpecialFromDate();
         $data['special_to_date'] = $product->getSpecialToDate();
@@ -558,6 +571,11 @@ class Maho_FeedManager_Model_Mapper
         $isVariant = $this->_applyVariantPrices($data, $product);
         // Checkout taxes a variant with the tax class of the parent
         $this->_applyTaxMode($data, $isVariant ? $this->getParentProduct($product) : $product);
+
+        // The code of a product attribute starts with a letter, so the underscore prevents a clash
+        $data = array_replace($data, self::_getComputedValues($data, (bool) $isInStock));
+        // After the variant prices and the tax mode, which change both prices
+        $data['_sale_price'] = self::getSalePrice($data['regular_price'], $data['final_price']);
 
         // Currency from store
         $data['currency'] = Mage::app()->getStore($this->_storeId)->getCurrentCurrencyCode();
@@ -647,7 +665,7 @@ class Maho_FeedManager_Model_Mapper
         $data['short_description'] = $parent->getShortDescription();
         $data['price'] = $parent->getFinalPrice();
         $data['final_price'] = $parent->getFinalPrice();
-        $data['regular_price'] = $parent->getPrice();
+        $data['regular_price'] = $parent->getCrossedOutPrice() ?? $parent->getFinalPrice();
         $data['special_price'] = $parent->getSpecialPrice();
         $data['special_from_date'] = $parent->getSpecialFromDate();
         $data['special_to_date'] = $parent->getSpecialToDate();
@@ -691,6 +709,7 @@ class Maho_FeedManager_Model_Mapper
         }
 
         $this->_applyTaxMode($data, $parent);
+        $data = array_replace($data, self::_getComputedValues($data, Mage::helper('cataloginventory')->isInStock($parent)));
 
         // Cache the extracted data
         $this->_parentDataCache[$parentId] = $data;
@@ -711,6 +730,7 @@ class Maho_FeedManager_Model_Mapper
             return false;
         }
 
+        unset($prices['catalog_price']);
         $data = array_replace($data, $prices);
         return true;
     }
@@ -742,6 +762,12 @@ class Maho_FeedManager_Model_Mapper
             }
             $prices[$field] = max(0.0, $price);
         }
+        /** @var Mage_Catalog_Model_Product_Type_Configurable_Price $priceModel */
+        $priceModel = Mage_Catalog_Model_Product_Type::priceFactory(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
+        $crossedOutPrices = $priceModel->getVariantCrossedOutPrices($parent, [$product]);
+        if (array_key_exists((int) $product->getId(), $crossedOutPrices)) {
+            $prices['regular_price'] = $crossedOutPrices[(int) $product->getId()] ?? $prices['final_price'];
+        }
         $prices['price'] = $prices['final_price'];
         $prices['special_from_date'] = $parent->getSpecialFromDate();
         $prices['special_to_date'] = $parent->getSpecialToDate();
@@ -765,7 +791,7 @@ class Maho_FeedManager_Model_Mapper
         }
 
         return (clone $model)->addData([
-            'price' => $prices['regular_price'],
+            'price' => $prices['catalog_price'],
             'final_price' => $prices['final_price'],
             'special_price' => $prices['special_price'],
             'special_from_date' => $prices['special_from_date'],
@@ -792,13 +818,20 @@ class Maho_FeedManager_Model_Mapper
         /** @var Mage_Catalog_Model_Product_Type_Configurable_Price $priceModel */
         $priceModel = Mage_Catalog_Model_Product_Type::priceFactory(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
         $finalPrice = (float) $parent->getFinalPrice();
-        $regularPrice = (float) $parent->getPrice();
+        $crossedOutPrice = $parent->getCrossedOutPrice();
+        $catalogPrice = (float) $parent->getPrice();
         $specialPrice = $parent->getSpecialPrice();
+        // Only the final price takes the catalog price rules, as at checkout
+        $finalBase = [$finalPrice, $priceModel->getVariantPriceDeltas($attributes, $finalPrice, $parent)];
 
         return $this->_variantPriceBasesCache[$parentId] = [
-            // Only the final price takes the catalog price rules, as at checkout
-            'final_price' => [$finalPrice, $priceModel->getVariantPriceDeltas($attributes, $finalPrice, $parent)],
-            'regular_price' => [$regularPrice, $priceModel->getVariantPriceDeltas($attributes, $regularPrice)],
+            'final_price' => $finalBase,
+            // A dynamic rule reads the price of the catalog, which the crossed-out price does not change
+            'catalog_price' => [$catalogPrice, $priceModel->getVariantPriceDeltas($attributes, $catalogPrice)],
+            // With no crossed-out price, a variant shows no reduction either
+            'regular_price' => $crossedOutPrice === null
+                ? $finalBase
+                : [(float) $crossedOutPrice, $priceModel->getVariantPriceDeltas($attributes, (float) $crossedOutPrice)],
             'special_price' => is_numeric($specialPrice)
                 ? [(float) $specialPrice, $priceModel->getVariantPriceDeltas($attributes, (float) $specialPrice)]
                 : null,
@@ -944,7 +977,7 @@ class Maho_FeedManager_Model_Mapper
 
         $resolved = $rawData;
         foreach (array_keys($rawData) as $key) {
-            if (str_starts_with((string) $key, 'parent_') || str_starts_with((string) $key, '_')) {
+            if (str_starts_with((string) $key, 'parent_')) {
                 continue;
             }
             $resolved[$key] = self::getValueWithParentMode((string) $key, $rawData, $useParentMode);
@@ -1523,22 +1556,43 @@ class Maho_FeedManager_Model_Mapper
     }
 
     /**
-     * Get available rules for dropdown
+     * The current price when it is lower than the regular price, otherwise an empty string.
      *
-     * @return array<string, string>
+     * Compares at two decimals, as the Current Price transformer does.
      */
-    public static function getAvailableRules(): array
+    public static function getSalePrice(float|int|string|null $regularPrice, float|int|string|null $finalPrice): string
+    {
+        $finalPrice = round((float) $finalPrice, 2);
+
+        return $finalPrice > 0 && $finalPrice < round((float) $regularPrice, 2)
+            ? number_format($finalPrice, 2, '.', '')
+            : '';
+    }
+
+    /**
+     * The values that a product and its parent both have.
+     *
+     * @param array<string, mixed> $data Product row
+     * @return array<string, mixed>
+     */
+    protected static function _getComputedValues(array $data, bool $isInStock): array
     {
         return [
-            '' => '-- Select Rule --',
-            'stock_status' => 'Stock Status (in_stock/out_of_stock)',
-            'availability' => 'Availability (in stock/out of stock)',
-            'sale_price' => 'Sale Price (if on sale)',
-            'has_sale' => 'Has Sale (yes/no)',
-            'category_path' => 'Category Path',
-            'identifier_exists' => 'Identifier Exists (GTIN/MPN check)',
-            'item_group_id' => 'Item Group ID (parent for variants)',
+            '_availability' => $isInStock ? 'in stock' : 'out of stock',
+            '_availability_underscore' => $isInStock ? 'in_stock' : 'out_of_stock',
+            '_identifier_exists' => self::_getIdentifierExists($data),
+            // An item template writes other values into an empty gtin and mpn
+            '_gtin' => $data['gtin'] ?? null,
+            '_mpn' => $data['mpn'] ?? null,
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $data Product row
+     */
+    protected static function _getIdentifierExists(array $data): string
+    {
+        return trim((string) ($data['gtin'] ?? '')) !== '' || trim((string) ($data['mpn'] ?? '')) !== '' ? 'yes' : 'no';
     }
 
     /**
@@ -1626,6 +1680,14 @@ class Maho_FeedManager_Model_Mapper
             return null;
         }
 
+        // The text "no" is not empty, so the parent mode applies to the two values behind it
+        if ($attribute === '_identifier_exists' && $useParentMode !== '') {
+            return self::_getIdentifierExists([
+                'gtin' => self::getValueWithParentMode('_gtin', $productData, $useParentMode),
+                'mpn' => self::getValueWithParentMode('_mpn', $productData, $useParentMode),
+            ]);
+        }
+
         $parentKey = 'parent_' . $attribute;
 
         // "always" mode: always use parent value
@@ -1656,7 +1718,7 @@ class Maho_FeedManager_Model_Mapper
             if (is_array($columns) && $columns !== []) {
                 $this->setMappingsFromCsvColumns($columns);
             }
-        } elseif ($format === 'json' && $this->_feed->getJsonStructure()) {
+        } elseif (in_array($format, ['json', 'jsonl'], true) && $this->_feed->getJsonStructure()) {
             $structure = Mage::helper('core')->jsonDecode((string) $this->_feed->getJsonStructure());
             if (is_array($structure) && $structure !== []) {
                 $this->setMappingsFromJsonStructure($structure);
@@ -1751,15 +1813,20 @@ class Maho_FeedManager_Model_Mapper
     }
 
     /**
-     * Map product to JSON structure format
+     * Map product to JSON structure format.
+     *
+     * In a JSONL feed a missing value stays null, because a platform transform reads an empty string as a value:
+     * OpenAI gives the gender "unisex" for it.
      *
      * @param array<string, array<string, mixed>> $structure
      * @return array<string, mixed>
      */
     public function mapProductToJsonStructure(Mage_Catalog_Model_Product $product, array $structure): array
     {
-        $rawData = $this->extractProductData($product);
-        return $this->_buildJsonObject($structure, $rawData, $product);
+        $isJsonl = $this->_feed->getFileFormat() === 'jsonl';
+        $data = $this->_buildJsonObject($structure, $this->extractProductData($product), $product, $isJsonl);
+
+        return $isJsonl && $this->_platform ? $this->_platform->transformProductData($data) : $data;
     }
 
     /**
@@ -1769,7 +1836,7 @@ class Maho_FeedManager_Model_Mapper
      * @param array<string, mixed> $rawData
      * @return array<string, mixed>
      */
-    protected function _buildJsonObject(array $structure, array $rawData, Mage_Catalog_Model_Product $product): array
+    protected function _buildJsonObject(array $structure, array $rawData, Mage_Catalog_Model_Product $product, bool $keepNull = false): array
     {
         $result = [];
 
@@ -1777,7 +1844,7 @@ class Maho_FeedManager_Model_Mapper
             $type = $config['type'] ?? 'string';
 
             if ($type === 'object' && isset($config['properties'])) {
-                $result[$key] = $this->_buildJsonObject($config['properties'], $rawData, $product);
+                $result[$key] = $this->_buildJsonObject($config['properties'], $rawData, $product, $keepNull);
             } elseif ($type === 'array') {
                 // For now, handle simple arrays from comma-separated values or media gallery
                 $value = $this->_getSourceValue($config['items'] ?? $config, $rawData, $product);
@@ -1795,13 +1862,22 @@ class Maho_FeedManager_Model_Mapper
                 $value = $this->resolveFieldValue($fieldConfig, $rawData, $product);
 
                 // Cast to appropriate type
-                if ($type === 'number') {
+                if ($keepNull && ($value === null || ($value === '' && $type !== 'string'))) {
+                    $result[$key] = null;
+                } elseif ($type === 'number') {
                     // A measure carries its unit ("2.5 kg"), or is empty when the store declares
                     // none. A cast would strip the unit, or publish 0 for a missing value.
                     $isMeasure = $this->_getUnitSpec($fieldConfig)[0] !== '';
-                    $result[$key] = is_numeric($value) || !$isMeasure ? (float) $value : $value;
+                    $result[$key] = match (true) {
+                        is_numeric($value) => (float) $value,
+                        $isMeasure => $value,
+                        $value === null || $value === '' => null,
+                        default => (float) $value,
+                    };
                 } elseif ($type === 'boolean') {
-                    $result[$key] = (bool) $value;
+                    // A Yes/No attribute gives its translated label
+                    $result[$key] = $value !== Mage::helper('eav')->__('No')
+                        && (filter_var($value, FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE) ?? (bool) $value);
                 } else {
                     $result[$key] = (string) $value;
                 }

@@ -47,6 +47,7 @@ nav:
   - Accessibility scan: accessibility-scan.md
   - Captcha: captcha.md
   - Guest checkout: guest-checkout.md
+  - Price history (EU Omnibus): price-history.md
   - Revocation button: revocation-button.md
   - Shipping bridge: shipping-bridge.md
   - Tax in the cart and in the order: tax-calculation.md

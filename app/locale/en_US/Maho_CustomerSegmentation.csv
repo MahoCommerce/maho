@@ -15,6 +15,7 @@
 "Are you sure?","Are you sure?"
 "Are you sure you want to delete this sequence step?","Are you sure you want to delete this sequence step?"
 "Are you sure you want to refresh this segment?","Are you sure you want to refresh this segment?"
+"A segment condition has a list without a number.","A segment condition has a list without a number."
 "Assign to Website","Assign to Website"
 "At least one email sequence is required when automation is enabled.","At least one email sequence is required when automation is enabled."
 "Automatic","Automatic"

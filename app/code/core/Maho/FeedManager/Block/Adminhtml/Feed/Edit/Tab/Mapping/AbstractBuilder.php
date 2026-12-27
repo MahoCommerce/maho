@@ -37,6 +37,9 @@ abstract class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tab_Mapping_AbstractBu
         $html .= '<option value="url">Product URL</option>';
         $html .= '<option value="is_in_stock">In Stock (0/1)</option>';
         $html .= '<option value="stock_status">Stock Status (0/1)</option>';
+        $html .= '<option value="_availability">Availability (in stock / out of stock)</option>';
+        $html .= '<option value="_availability_underscore">Availability (in_stock / out_of_stock)</option>';
+        $html .= '<option value="_identifier_exists">Identifier Exists (yes / no, from GTIN or MPN)</option>';
         $html .= '<option value="qty">Quantity</option>';
         $html .= '<option value="is_variant">Is Variant (has parent)</option>';
         $html .= '<option value="has_parent">Has Parent</option>';
@@ -69,6 +72,7 @@ abstract class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tab_Mapping_AbstractBu
         $html .= '<optgroup label="' . $this->__('Price') . '">';
         $html .= '<option value="price">Final Price</option>';
         $html .= '<option value="regular_price">Regular Price</option>';
+        $html .= '<option value="_sale_price">Sale Price (empty without a sale)</option>';
         $html .= '<option value="special_price">Special Price</option>';
         $html .= '<option value="special_from_date">Special Price From Date</option>';
         $html .= '<option value="special_to_date">Special Price To Date</option>';

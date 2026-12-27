@@ -76,7 +76,7 @@ if (!$canApplyMAP && $_product->getCanShowPrice() !== false && !$this->getWithou
                         <?php endif ?>
 
                         <?= $_weeeSeparator ?>
-                        <?= $_weeeTaxAttribute->getName() ?>: <?= Mage::helper('core')->currency($amount, true, true) ?>
+                        <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= Mage::helper('core')->currency($amount, true, true) ?>
                         <?php $_weeeSeparator = ' + '; ?>
                     <?php endforeach ?>
                 </small>)</span>
@@ -107,7 +107,7 @@ if (!$canApplyMAP && $_product->getCanShowPrice() !== false && !$this->getWithou
                     <?php endif ?>
 
                     <?= $_weeeSeparator ?>
-                    <?= $_weeeTaxAttribute->getName() ?>: <?= Mage::helper('core')->currency($amount, true, true) ?>
+                    <?= $this->escapeHtml($_weeeTaxAttribute->getName()) ?>: <?= Mage::helper('core')->currency($amount, true, true) ?>
                     <?php $_weeeSeparator = ' + '; ?>
                 <?php endforeach ?>
             </small>)</span>

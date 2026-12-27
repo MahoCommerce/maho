@@ -28,7 +28,11 @@ class Maho_Paypal_Block_Paylater_Message extends Mage_Core_Block_Template
 
         if ($isInCatalog) {
             $currentProduct = Mage::registry('current_product');
-            if ($currentProduct === null || !$currentProduct->isSaleable()) {
+            // PayPal shows the amount in the message, so a price that MAP hides gets no message.
+            if ($currentProduct === null
+                || !$currentProduct->isSaleable()
+                || Mage::helper('catalog')->canApplyMsrp($currentProduct)
+            ) {
                 $this->_shouldRender = false;
                 return $result;
             }

@@ -152,6 +152,19 @@ within our GitHub repository.
 
 All commands should be self-explanatory, also thanks to the inline descriptions.
 
+### Database client
+
+`db:connect` opens the native client of the configured engine (`mysql` or `mariadb`, `psql` or
+`sqlite3`). `db:query` runs one query with that client. By default, if the client is not installed,
+`db:query` uses the Maho database connection. With `--driver=client`, it does not. The
+`--driver=adapter` option always uses the Maho connection. The native client reads the
+[database connection](../hosting/database-connection.md) of `default_setup` in `app/etc/local.xml`.
+The Maho connection is `core_write`, which your `local.xml` can point to a different database.
+
+On MySQL and MariaDB, a `user=` or `password=` line in `~/.my.cnf` has priority over `local.xml`
+in the native client. If the client shows "Access denied", remove that line or make it match
+`local.xml`.
+
 ### Database dumps
 
 <span class="version-badge">v26.11+</span> `db:export` and `db:import` write and load a database

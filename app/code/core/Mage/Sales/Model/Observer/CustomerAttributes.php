@@ -223,6 +223,7 @@ class Mage_Sales_Model_Observer_CustomerAttributes
                 ->addFieldToFilter('is_user_defined', 1)
                 ->addFieldToFilter('frontend_input', ['nin' => ['file', 'image']])
                 ->setOrder('sort_order', 'ASC')
+                ->setOrder('main_table.attribute_id', 'ASC')
                 ->getColumnValues('attribute_code');
             foreach ($codes as $code) {
                 $attribute = Mage::getSingleton('eav/config')->getAttribute('customer', $code);

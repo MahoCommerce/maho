@@ -329,9 +329,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Check object state (true - if it is object without id on object just created)
-     * This method can help detect if object just created in _afterSave method
-     * problem is what in after save object has id and we can't detect what object was
-     * created in this transaction
+     * Some resource models, such as the sales documents, set it to false after the insert, before _afterSave()
      */
     public function isObjectNew(?bool $flag = null): bool
     {

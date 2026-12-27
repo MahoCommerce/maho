@@ -162,16 +162,13 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
 
         $variables = [$storeContactVariabls, $customVariables];
 
-        // Add newsletter-specific variables if target element is from newsletter template
-        $targetId = $this->getRequest()->getParam('variable_target_id');
-        if ($targetId === 'text' && $this->getRequest()->getServer('HTTP_REFERER')) {
-            $referer = $this->getRequest()->getServer('HTTP_REFERER');
-            if (str_contains($referer, 'newsletter_template')) {
-                $block = Mage::app()->getLayout()->createBlock('adminhtml/newsletter_template_edit_form');
-                $newsletterVars = $block->getNewsletterVariables();
-                // Merge newsletter variables (skip first element as it's store contact which is already included)
-                $variables = array_merge($variables, array_slice($newsletterVars, 1));
-            }
+        // Add newsletter-specific variables on the pages of a newsletter template or queue
+        $referer = (string) $this->getRequest()->getServer('HTTP_REFERER');
+        if (preg_match('/newsletter_(template|queue)/', $referer)) {
+            $block = Mage::app()->getLayout()->createBlock('adminhtml/newsletter_template_edit_form');
+            $newsletterVars = $block->getNewsletterVariables();
+            // Merge newsletter variables (skip first element as it's store contact which is already included)
+            $variables = array_merge($variables, array_slice($newsletterVars, 1));
         }
 
         $this->getResponse()->setBodyJson($variables);

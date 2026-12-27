@@ -22,12 +22,4 @@ class Mage_Install_Model_Observer
         }
         return $this;
     }
-
-    #[Maho\Config\Observer('mage_run_exception', area: 'install')]
-    public function installFailure(Maho\Event\Observer $observer): void
-    {
-        echo '<h2>There was a problem proceeding with Maho installation.</h2>';
-        echo '<p>Please contact developers with error messages on this page.</p>';
-        Mage::printException($observer->getEvent()->getException());
-    }
 }

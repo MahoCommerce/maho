@@ -163,49 +163,16 @@ class DBQuery extends BaseMahoCommand
 
     private function executeMysql(\Maho\Simplexml\Element|false $connConfig, string $query): int
     {
-        $host = (string) $connConfig->host;
-        $dbname = (string) $connConfig->dbname;
-        $user = (string) $connConfig->username;
-        $password = (string) $connConfig->password;
-
-        $configFile = $this->createTempMySQLConfig($host, $user, $password);
-
-        // Prefer whichever client is installed: "mariadb" on modern MariaDB, "mysql" elsewhere
-        // (and as the MariaDB compat symlink). Both accept the same flags.
-        $binary = $this->resolveClientBinary('mysql') ?? 'mysql';
-
-        $command = sprintf(
-            '%s --defaults-extra-file=%s %s -e %s',
-            escapeshellarg($binary),
-            escapeshellarg($configFile),
-            escapeshellarg($dbname),
-            escapeshellarg($query),
+        return $this->runInteractiveCommand(
+            $this->mysqlClientCommand($connConfig) . ' -e ' . escapeshellarg($query),
         );
-
-        return $this->runInteractiveCommand($command);
     }
 
     private function executePgsql(\Maho\Simplexml\Element|false $connConfig, string $query): int
     {
-        $host = (string) $connConfig->host;
-        $dbname = (string) $connConfig->dbname;
-        $user = (string) $connConfig->username;
-        $password = (string) $connConfig->password;
-        $port = empty($connConfig->port) ? '5432' : (string) $connConfig->port;
-
-        $configFile = $this->createTempPgpassFile($host, $port, $dbname, $user, $password);
-
-        $command = sprintf(
-            'PGPASSFILE=%s psql -h %s -p %s -U %s -d %s -c %s',
-            escapeshellarg($configFile),
-            escapeshellarg($host),
-            escapeshellarg($port),
-            escapeshellarg($user),
-            escapeshellarg($dbname),
-            escapeshellarg($query),
+        return $this->runInteractiveCommand(
+            $this->pgsqlClientCommand($connConfig) . ' -c ' . escapeshellarg($query),
         );
-
-        return $this->runInteractiveCommand($command);
     }
 
     private function executeSqlite(\Maho\Simplexml\Element|false $connConfig, string $query): int

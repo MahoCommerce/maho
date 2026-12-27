@@ -693,7 +693,7 @@ class Mage_CatalogInventory_Model_Observer
     {
         /** @var Mage_Sales_Model_Order_Creditmemo $creditmemo */
         $creditmemo = $observer->getEvent()->getCreditmemo();
-        if (!$creditmemo->isObjectNew()) {
+        if (!$creditmemo->isCreatedInCurrentSave()) {
             return;
         }
         $items = [];

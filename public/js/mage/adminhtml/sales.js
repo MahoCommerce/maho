@@ -27,7 +27,6 @@ class AdminOrder
             store_id: false,
             currency_symbol: '',
             addresses: {},
-            shippingAsBilling: false,
             shipping_method_reseted: false,
             ...data,
         }
@@ -39,10 +38,13 @@ class AdminOrder
         this.currencyId              = false;
         this.currencySymbol          = data.currency_symbol;
         this.addresses               = data.addresses;
-        this.shippingAsBilling       = data.shippingAsBilling;
         this.isShippingMethodReseted = data.shipping_method_reseted;
 
         document.addEventListener('DOMContentLoaded', this.initAreas.bind(this));
+    }
+
+    get shippingAsBilling() {
+        return document.getElementById('order-shipping_as_billing')?.checked ?? false;
     }
 
     initAreas() {
@@ -130,6 +132,7 @@ class AdminOrder
         const data = {
             ...this.serializeData(container),
             [el.name]: addressId,
+            ...this.untickedBoxData(),
         };
 
         if (this.isShippingField(container) && !this.isShippingMethodReseted) {
@@ -137,6 +140,11 @@ class AdminOrder
         } else {
             this.saveData(data);
         }
+    }
+
+    // Never the ticked state: an old tab must not copy billing over another delivery address
+    untickedBoxData() {
+        return this.shippingAsBilling ? {} : { shipping_as_billing: 0 };
     }
 
     isShippingField(fieldId) {
@@ -168,9 +176,10 @@ class AdminOrder
 
         const type = matchRes[1];
         const name = matchRes[2];
-        const data = this.isBillingField(field.id)
-              ? this.serializeData(this.billingAddressContainer)
-              : this.serializeData(this.shippingAddressContainer);
+        const data = {
+            ...this.serializeData(this.isBillingField(field.id) ? this.billingAddressContainer : this.shippingAddressContainer),
+            ...this.untickedBoxData(),
+        };
 
         if (type === 'billing' && this.shippingAsBilling && !this.isShippingMethodReseted) {
             data['reset_shipping'] = true;
@@ -260,8 +269,6 @@ class AdminOrder
     }
 
     disableShippingAddress(flag) {
-        this.shippingAsBilling = flag;
-
         const addressSelectEl = document.getElementById('order-shipping_address_customer_address_id');
         if (addressSelectEl) {
             addressSelectEl.disabled = flag;

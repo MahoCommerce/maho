@@ -66,6 +66,18 @@ describe('the watermark of the live image settings', function () {
     });
 });
 
+it('gives the resized images a quality of 100 at most', function (): void {
+    Mage::app()->getStore()->setConfig('system/media_storage_configuration/image_quality', '101');
+    $config = Mage::getSingleton('core/image_config');
+    $config->reset();
+
+    try {
+        expect($config->getSettings('product', (int) Mage::app()->getStore()->getId())->quality)->toBe(100);
+    } finally {
+        $config->reset();
+    }
+});
+
 describe('the image settings of a theme and its parents', function () {
     it('takes a value of the child theme first, a missing value from the parent, and the slot list of an entity from the child only', function (): void {
         $child = new \Maho\Simplexml\Element(

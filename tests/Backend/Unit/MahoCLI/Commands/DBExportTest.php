@@ -214,8 +214,8 @@ it('splits a host:port value and sends a socket path to --socket', function () {
     $socket = dbExportReflect('buildExportCommand', dbExportConnection(['host' => '/run/mysqld/mysqld.sock']), '/tmp/dump.sql', 'none', null);
 
     expect($split)->toContain("-h 'db' -P '3307'")
-        ->and($socket)->toContain("--socket='/run/mysqld/mysqld.sock'")
-        ->not->toContain('-h ');
+        ->and($socket)->toContain("-h 'localhost' --protocol=socket --socket='/run/mysqld/mysqld.sock'")
+        ->not->toContain('-P ');
 });
 
 it('splits a host in brackets, with or without a port', function (string $host, string $expected) {
@@ -227,6 +227,35 @@ it('splits a host in brackets, with or without a port', function (string $host, 
     ['[fd00::5]', "-h 'fd00::5'"],
     ['::1', "-h '::1'"],
 ]);
+
+it('splits a host:port value for PostgreSQL', function (string $host, string $expected) {
+    $command = dbExportReflect('buildExportCommand', dbExportConnection(['engine' => 'pgsql', 'host' => $host]), '/tmp/dump.sql', 'none', null);
+
+    expect($command)->toContain($expected);
+})->with([
+    ['db:5433', "-h 'db' -p '5433'"],
+    ['[::1]:5433', "-h '::1' -p '5433'"],
+    ['/run/postgresql', "-h '/run/postgresql'"],
+]);
+
+it('connects mysqldump to the socket of the unix_socket value', function () {
+    $command = dbExportReflect('buildExportCommand', dbExportConnection(['port' => '3307', 'unix_socket' => '/run/db.sock']), '/tmp/dump.sql', 'none', null);
+
+    expect($command)->toContain("--socket='/run/db.sock'")->not->toContain('-P ');
+});
+
+it('passes a PostgreSQL port that is the default port', function () {
+    $command = dbExportReflect('buildExportCommand', dbExportConnection(['engine' => 'pgsql', 'host' => 'db:5432']), '/tmp/dump.sql', 'none', null);
+
+    expect($command)->toContain("-h 'db' -p '5432'");
+});
+
+it('gives the PostgreSQL tools the SSL and GSS settings of the connection, in a connection string', function () {
+    $conn = dbExportConnection(['engine' => 'pgsql', 'sslmode' => 'verify-full', 'gssencmode' => 'require']);
+    $command = dbExportReflect('buildExportCommand', $conn, '/tmp/dump.sql', 'none', null);
+
+    expect($command)->toContain(escapeshellarg("dbname='maho' sslmode='verify-full' gssencmode='require'"));
+});
 
 it('removes the first line that MariaDB writes, but not a data row with the same text', function (string $suffix) {
     $pipeline = dbExportReflect('buildExportCommand', dbExportConnection(), '/tmp/dump.sql', 'none', null);

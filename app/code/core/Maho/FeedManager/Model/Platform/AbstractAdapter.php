@@ -272,9 +272,9 @@ abstract class Maho_FeedManager_Model_Platform_AbstractAdapter implements Maho_F
     /**
      * Sanitize text for feed output
      */
-    protected function _sanitizeText(string $text): string
+    protected function _sanitizeText(string|int|float $text): string
     {
-        return Mage::helper('core/string')->htmlToText($text);
+        return Mage::helper('core/string')->htmlToText((string) $text);
     }
 
     /**

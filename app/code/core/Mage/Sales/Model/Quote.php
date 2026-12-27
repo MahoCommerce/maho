@@ -883,11 +883,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             $newItem = true;
         }
 
-        /**
-         * We can't modify existing child items
-         */
+        // A saved child item keeps its qty and its product. The order shows the options of the last add
         if ($item->getId() && $product->getParentProductId()) {
-            return $item;
+            // The cart saves the options of a changed item only, and setOptions() does not mark the item as changed
+            return $item->setOptions($product->getCustomOptions())->setDataChanges(true);
         }
 
         $item->setOptions($product->getCustomOptions())
@@ -1396,6 +1395,21 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             $this->setData('messages', $messages);
         }
         return $this;
+    }
+
+    /**
+     * The grand total that the page showed to the customer, or null when the flow shows none. Mage_Sales_Service_Order
+     * refuses the order when the total is a different one. This value is not saved.
+     */
+    public function getShownTotal(): ?float
+    {
+        $value = $this->getData('shown_total');
+        return $value === null ? null : (float) $value;
+    }
+
+    public function setShownTotal(?float $value): static
+    {
+        return $this->setData('shown_total', $value);
     }
 
     /**

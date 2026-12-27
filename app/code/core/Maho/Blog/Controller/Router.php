@@ -58,6 +58,7 @@ class Maho_Blog_Controller_Router extends Mage_Core_Controller_Varien_Router_Abs
             Mage::app()->getResponse()
                 ->setRedirect(Mage::getUrl($urlPrefix), 301)
                 ->sendResponse();
+            $request->setDispatched(true);
             return true;
         }
 

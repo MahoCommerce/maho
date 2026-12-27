@@ -912,6 +912,19 @@ class Review
         // Placeholder for 3rd party modules
     }
 
+    /**
+     * For a payment that does not send the agreements form.
+     * @returns {number[]|null} The IDs of the accepted terms and conditions, or null after a message when one is not accepted
+     */
+    static acceptedAgreementIds() {
+        const boxes = [...document.querySelectorAll('.checkout-agreements input[type="checkbox"]')];
+        if (!boxes.every((box) => box.checked)) {
+            alert(Translator.translate('Please agree to all the terms and conditions before placing the order.'));
+            return null;
+        }
+        return boxes.map((box) => parseInt(box.name.match(/^agreement\[(\d+)\]$/)?.[1], 10)).filter(Boolean);
+    }
+
     async save() {
         if (checkout.loadWaiting !== false) return;
         checkout.setLoadWaiting('review');
@@ -925,6 +938,10 @@ class Review
             }
         }
         formData.append('save', true);
+        const shownTotal = document.getElementById('checkout-review-total');
+        if (shownTotal) {
+            formData.append('shown_total', shownTotal.value);
+        }
 
         try {
             const response = await fetch(this.saveUrl, {

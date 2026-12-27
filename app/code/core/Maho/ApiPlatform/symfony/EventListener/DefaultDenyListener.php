@@ -11,9 +11,10 @@ declare(strict_types=1);
 namespace Maho\ApiPlatform\EventListener;
 
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
+use Maho\ApiPlatform\Http\ErrorResponse;
 use Maho\ApiPlatform\Security\OperationAccessChecker;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
-use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
@@ -75,9 +76,11 @@ class DefaultDenyListener
         }
 
         // No Bearer token and operation requires auth (or has no security attr) → 401
-        $event->setResponse(new JsonResponse([
-            'error' => 'unauthorized',
-            'message' => 'Authentication required',
-        ], 401, ['WWW-Authenticate' => \Mage::helper('apiplatform')->getBearerChallenge()]));
+        $event->setResponse(new ErrorResponse(
+            Response::HTTP_UNAUTHORIZED,
+            'unauthorized',
+            'Authentication required',
+            ['WWW-Authenticate' => \Mage::helper('apiplatform')->getBearerChallenge()],
+        ));
     }
 }

@@ -38,8 +38,9 @@ format of the default template.
 4. Edit the content in the page builder. Open the fullscreen view for the **Blocks** pane and the **Preview**
    pane.
 5. Click **Insert Variable...** to add a value of the email, such as the order number or the name of the
-   customer. Some variables print a whole block, such as **Order Items Grid**: put such a variable in its own
-   paragraph.
+   customer. You can also use **Insert Variable** in the editor toolbar or in the **Blocks** pane, and
+   double-click a variable in the content to change it. Some variables print a whole block, such as
+   **Order Items Grid**: put such a variable in its own paragraph.
 6. Click **Preview Template** to see the email in a new window, with the theme of the default store view.
 7. Click **Save**.
 8. Select the template in the configuration of the email, for example under **System → Configuration → Sales

@@ -50,6 +50,7 @@
 <?= $this->getChildHtml('items_after') ?>
 <script>truncateOptions();</script>
 <div id="checkout-review-submit">
+    <input type="hidden" id="checkout-review-total" value="<?= $this->getGrandTotal() ?>">
     <?= $this->getChildHtml('agreements') ?>
     <?= $this->getChildHtml('paypal_standard') ?>
     <div class="buttons-set" id="review-buttons-container">

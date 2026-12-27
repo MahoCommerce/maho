@@ -12,6 +12,9 @@ declare(strict_types=1);
 
 class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
 {
+    #[\Override]
+    protected bool $_isCacheableInParent = false;
+
     /**
      * Default value for products count that will be shown
      */

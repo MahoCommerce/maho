@@ -71,6 +71,14 @@ class Mage_CatalogRule_Block_Product_Widget_Onsale extends Mage_Catalog_Block_Pr
             : $resource->getActiveRuleProductPricesForRule($ruleId, $websiteId, $customerGroupId, $now);
 
         $productIds = array_map(intval(...), array_keys($rulePrices));
+        // A module that decides what the store announces, such as the price history, removes products here
+        $transport = new \Maho\DataObject(['product_ids' => $productIds]);
+        Mage::dispatchEvent('catalog_product_reduction_ids_filter', [
+            'transport' => $transport,
+            'store' => $store,
+            'customer_group_id' => $customerGroupId,
+        ]);
+        $productIds = array_values(array_map(intval(...), (array) $transport->getData('product_ids')));
 
         $collection = $this->_prepareStorefrontCollection($productIds);
         if (!empty($productIds)) {

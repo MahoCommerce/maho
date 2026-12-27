@@ -205,3 +205,56 @@ describe('Item template field syntax', function () {
             ->toBe(['type' => 'attribute', 'value' => 'weight', 'length' => '50']);
     });
 });
+
+describe('The dynamic rules of a feed', function () {
+    it('reads a field below another field', function (array $data) {
+        expect(Maho_FeedManager_Model_Feed_Fields::ruleCodes(fieldsFeed($data, 'custom')))->toBe(['my_rule']);
+    })->with([
+        'XML builder' => [[
+            'file_format' => 'xml',
+            'xml_structure' => '[{"tag":"group","children":[{"tag":"stock","source_type":"rule","source_value":"my_rule"}]}]',
+        ]],
+        'JSON builder' => [[
+            'file_format' => 'json',
+            'json_structure' => '{"offer":{"type":"object","properties":{"stock":{"source_type":"rule","source_value":"my_rule"}}}}',
+        ]],
+        'JSONL builder' => [[
+            'file_format' => 'jsonl',
+            'json_structure' => '{"offer":{"type":"object","properties":{"stock":{"source_type":"rule","source_value":"my_rule"}}}}',
+        ]],
+        'JSON array' => [[
+            'file_format' => 'json',
+            'json_structure' => '{"labels":{"type":"array","items":{"source_type":"rule","source_value":"my_rule"}}}',
+        ]],
+    ]);
+
+    it('leaves out the old settings of a field whose type changed', function (string $field) {
+        $data = ['file_format' => 'json', 'json_structure' => '{"offer":' . $field . '}'];
+
+        expect(Maho_FeedManager_Model_Feed_Fields::ruleCodes(fieldsFeed($data, 'custom')))->toBe([]);
+    })->with([
+        'object to string' => '{"type":"string","source_type":"static","source_value":"a",'
+            . '"properties":{"stock":{"source_type":"rule","source_value":"my_rule"}}}',
+        'array to string' => '{"type":"string","source_type":"static","source_value":"a",'
+            . '"items":{"source_type":"rule","source_value":"my_rule"}}',
+        'string to object' => '{"type":"object","source_type":"rule","source_value":"my_rule","properties":{}}',
+    ]);
+});
+
+describe('A boolean field of the JSON builder', function () {
+    it('reads the translated label of a Yes/No attribute', function () {
+        $translator = Mage::app()->getTranslator();
+        $original = (fn() => $this->_data)->call($translator);
+        (fn() => $this->_data = ['Mage_Eav::No' => 'Nein'] + $original)->call($translator);
+        $field = static fn(string $value): array => ['type' => 'boolean', 'source_type' => 'static', 'source_value' => $value];
+
+        try {
+            $data = Mage::getModel('feedmanager/mapper', fieldsFeed(['file_format' => 'json'], 'custom'))
+                ->mapProductToJsonStructure(Mage::getModel('catalog/product'), ['no' => $field('Nein'), 'yes' => $field('Ja')]);
+        } finally {
+            (fn() => $this->_data = $original)->call($translator);
+        }
+
+        expect($data)->toBe(['no' => false, 'yes' => true]);
+    });
+});

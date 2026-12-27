@@ -32,6 +32,19 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     public const string CACHE_TAGS_DATA_KEY = 'cache_tags';
 
     /**
+     * Whether the cache entry of a block around this one can hold the output of this block.
+     *
+     * Set it to false when the output depends on the visitor or the request, such as a customer
+     * group, a currency or a page number. The block can still have a cache entry of its own.
+     */
+    protected bool $_isCacheableInParent = true;
+
+    /**
+     * How many blocks with $_isCacheableInParent = false rendered in this request
+     */
+    private static int $uncacheableInParentCount = 0;
+
+    /**
      * Block name in layout
      */
     protected string $_nameInLayout = '';
@@ -741,9 +754,16 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
             }
             $html = $this->_loadCache();
             if ($html === false) {
+                $uncacheableInParentCount = self::$uncacheableInParentCount;
                 $this->_beforeToHtml();
                 $html = $this->_toHtml();
-                $this->_saveCache($html);
+                if ($uncacheableInParentCount === self::$uncacheableInParentCount) {
+                    $this->_saveCache($html);
+                }
+            }
+            // Also when this block comes from its own cache entry
+            if (!$this->_isCacheableInParent) {
+                self::$uncacheableInParentCount++;
             }
             $html = $this->_afterToHtml($html);
 

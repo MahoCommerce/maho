@@ -282,7 +282,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
             }
 
             $this->_afterPlainReindex($stores, $products);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $flag->delete();
             throw $e;
         }
@@ -428,7 +428,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
                 } else {
                     $this->_getResource()->commit();
                 }
-            } catch (Exception $e) {
+            } catch (Throwable $e) {
                 $this->_getResource()->rollBack();
                 throw $e;
             }

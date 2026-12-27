@@ -87,58 +87,31 @@ class Mage_Core_Model_File_Validator_Image
             return;
         }
 
-        [$imageWidth, $imageHeight, $fileType] = \Maho\Io::getImageSize($filePath);
-        if ($fileType) {
-            if ($this->isImageType((int) $fileType)) {
-                $imageQuality = Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality');
-                //replace tmp image with re-sampled copy to exclude images with malicious data
-                $image = imagecreatefromstring((string) file_get_contents($filePath));
-                if ($image !== false) {
-                    $imageWidth = max(1, (int) $imageWidth);
-                    $imageHeight = max(1, (int) $imageHeight);
-                    $img = imagecreatetruecolor($imageWidth, $imageHeight);
-                    imagealphablending($img, false);
-                    imagecopyresampled($img, $image, 0, 0, 0, 0, $imageWidth, $imageHeight, $imageWidth, $imageHeight);
-                    imagesavealpha($img, true);
-
-                    switch ($fileType) {
-                        case IMAGETYPE_GIF:
-                            $transparencyIndex = imagecolortransparent($image);
-                            if ($transparencyIndex >= 0) {
-                                imagecolortransparent($img, $transparencyIndex);
-                                for ($y = 0; $y < $imageHeight; ++$y) {
-                                    for ($x = 0; $x < $imageWidth; ++$x) {
-                                        if (((imagecolorat($img, $x, $y) >> 24) & 0x7F)) {
-                                            imagesetpixel($img, $x, $y, $transparencyIndex);
-                                        }
-                                    }
-                                }
-                            }
-                            if (!imageistruecolor($image)) {
-                                imagetruecolortopalette($img, false, imagecolorstotal($image));
-                            }
-                            imagegif($img, $filePath);
-                            break;
-                        case IMAGETYPE_JPEG:
-                            imagejpeg($img, $filePath, $imageQuality);
-                            break;
-                        case IMAGETYPE_WEBP:
-                            imagewebp($img, $filePath, $imageQuality);
-                            break;
-                        case IMAGETYPE_AVIF:
-                            imageavif($img, $filePath, $imageQuality);
-                            break;
-                        case IMAGETYPE_PNG:
-                            imagepng($img, $filePath);
-                            break;
-                        default:
-                            break;
+        $fileType = \Maho\Io::getImageSize($filePath)[2] ?? null;
+        if ($fileType && $this->isImageType((int) $fileType)) {
+            try {
+                $bytes = (string) file_get_contents($filePath);
+                try {
+                    $image = Maho::getImageManager()->decodeBinary($bytes);
+                } catch (\Intervention\Image\Exceptions\ImageException $e) {
+                    if ((int) $fileType !== IMAGETYPE_GIF) {
+                        throw $e;
                     }
-
-                    return;
+                    // Browsers show some GIF files that the animation reader refuses: keep their first frame.
+                    $image = Maho::getImageManager(['decodeAnimation' => false])->decodeBinary($bytes);
                 }
+                // Encode the image again to remove malicious data
+                $encoded = (string) $image->encodeUsingMediaType(
+                    image_type_to_mime_type((int) $fileType),
+                    quality: Maho::getConfiguredImageQuality(),
+                );
+            } catch (\Intervention\Image\Exceptions\ImageException) {
                 throw Mage::exception('Mage_Core', Mage::helper('core')->__('Invalid image.'));
             }
+            if (file_put_contents($filePath, $encoded) !== strlen($encoded)) {
+                throw Mage::exception('Mage_Core', Mage::helper('core')->__('Could not write the image file.'));
+            }
+            return;
         }
         throw Mage::exception('Mage_Core', Mage::helper('core')->__('Invalid MIME type.'));
     }

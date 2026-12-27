@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!--
+SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+SPDX-License-Identifier: AFL-3.0
+-->
+<layout>
+    <adminhtml_catalog_product_edit>
+        <reference name="product_tabs">
+            <action method="addTab"><name>price_history</name><block>pricehistory/adminhtml_catalog_product_tab_history</block></action>
+        </reference>
+    </adminhtml_catalog_product_edit>
+</layout>

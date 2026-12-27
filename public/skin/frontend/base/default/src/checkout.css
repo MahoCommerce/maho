@@ -65,7 +65,7 @@
         }
 
         dt {
-            @apply mt-4 flex items-center gap-2 text-sm font-semibold text-base-content/50 first:mt-0;
+            @apply mt-4 flex items-center gap-2 text-sm font-semibold text-base-content/70 first:mt-0;
 
             &::before {
                 content: '';
@@ -93,7 +93,7 @@
             }
 
             .subtitle {
-                @apply mb-0.5 mt-2 block text-[0.75rem] font-semibold uppercase tracking-wide text-base-content/65;
+                @apply mb-0.5 mt-2 block text-[0.75rem] font-semibold uppercase tracking-wide text-base-content/70;
             }
         }
     }
@@ -106,7 +106,7 @@
             @apply overflow-hidden rounded-box border border-line bg-base-100;
 
             .step-title {
-                @apply flex items-center gap-3 px-5 py-4 text-base-content/45;
+                @apply flex items-center gap-3 px-5 py-4 text-base-content/70;
 
                 .number {
                     @apply flex size-7 shrink-0 items-center justify-center rounded-full bg-base-200 text-13 font-bold;
@@ -167,7 +167,7 @@
             @apply m-0 list-none p-0;
 
             dt {
-                @apply mb-2 text-13 font-semibold uppercase tracking-wide text-base-content/65;
+                @apply mb-2 text-13 font-semibold uppercase tracking-wide text-base-content/70;
             }
 
             dd {
@@ -237,7 +237,7 @@
             /* The label lives inside the flex input row; w-full wraps it
                onto its own line as the group heading */
             label {
-                @apply not-sr-only block w-full text-13 font-semibold uppercase tracking-wide text-base-content/65;
+                @apply not-sr-only block w-full text-13 font-semibold uppercase tracking-wide text-base-content/70;
             }
 
             .coupon-input-group {
@@ -261,7 +261,7 @@
             }
 
             .btn-remove-code {
-                @apply cursor-pointer border-0 bg-transparent p-0 text-base-content/60 hover:text-error;
+                @apply cursor-pointer border-0 bg-transparent p-0 text-base-content/70 hover:text-error;
             }
         }
     }

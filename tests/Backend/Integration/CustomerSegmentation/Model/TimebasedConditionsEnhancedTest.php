@@ -166,7 +166,7 @@ describe('Enhanced Time-based Customer Conditions', function () {
             $segment = createTimebasedTestSegment('Precise Date Test', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => 'days_since_last_order',
-                'operator' => '=',
+                'operator' => '==',
                 'value' => '7',
             ]);
 
@@ -175,6 +175,37 @@ describe('Enhanced Time-based Customer Conditions', function () {
             expect($matchedCustomers)->toContain($this->customers['Precise Week'])
                 ->and($matchedCustomers)->not->toContain($this->customers['Recent Order']);
         });
+    });
+
+    describe('lists of days', function () {
+        test('uses every number of the list', function (string $attribute) {
+            $match = fn(string $operator): array => createTimebasedTestSegment("List {$attribute} {$operator}", [
+                'type' => 'customersegmentation/segment_condition_customer_timebased',
+                'attribute' => $attribute,
+                'operator' => $operator,
+                'value' => '5, 7',
+            ])->getMatchingCustomerIds();
+
+            expect($match('()'))->toContain($this->customers['Recent Order'], $this->customers['Precise Week'])
+                ->not->toContain($this->customers['Old Activity']);
+            expect($match('!()'))->toContain($this->customers['Old Activity'])
+                ->not->toContain($this->customers['Recent Order'])
+                ->not->toContain($this->customers['Precise Week']);
+        })->with(['days_without_purchase', 'days_since_last_order']);
+
+        test('keeps a very large number of days positive', function (string $operator, string $value) {
+            $matched = createTimebasedTestSegment("Large number of days {$operator}", [
+                'type' => 'customersegmentation/segment_condition_customer_timebased',
+                'attribute' => 'days_since_last_order',
+                'operator' => $operator,
+                'value' => $value,
+            ])->getMatchingCustomerIds();
+
+            expect($matched)->toContain($this->customers['Recent Order']);
+        })->with([
+            'one number' => ['<=', '10000000000000000000'],
+            'a list' => ['()', '5, 10000000000000000000'],
+        ]);
     });
 
     describe('negative and null value handling', function () {

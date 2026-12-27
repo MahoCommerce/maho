@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<!--
+SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+SPDX-FileCopyrightText: 2026 Tony MageMEGA <https://magemega.com>
+SPDX-License-Identifier: AFL-3.0
+-->
+<config>
+    <sections>
+        <catalog>
+            <groups>
+                <price_history translate="label comment" module="pricehistory">
+                    <label>Price History and Reduced Prices (EU Omnibus Directive)</label>
+                    <comment><![CDATA[The store records the price that shoppers see. When it announces a reduction, it crosses out the lowest price of the period before the reduction and computes the discount from that price.]]></comment>
+                    <sort_order>410</sort_order>
+                    <show_in_default>1</show_in_default>
+                    <show_in_website>1</show_in_website>
+                    <show_in_store>1</show_in_store>
+                    <fields>
+                        <warnings translate="label">
+                            <frontend_model>pricehistory/adminhtml_system_config_warnings</frontend_model>
+                            <sort_order>1</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                        </warnings>
+                        <enabled translate="label comment">
+                            <label>Enable</label>
+                            <comment>The history starts when you enable it. Until a product has a full period of history, the store crosses out no price. To fill the history first, set Crossed-Out Price to "Record and report only".</comment>
+                            <frontend_type>select</frontend_type>
+                            <source_model>adminhtml/system_config_source_yesno</source_model>
+                            <sort_order>10</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                        </enabled>
+                        <period_days translate="label comment">
+                            <label>Period (days)</label>
+                            <comment>The number of days before a reduction in which the store finds the lowest price. The EU Omnibus Directive requires 30.</comment>
+                            <frontend_type>text</frontend_type>
+                            <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                            <sort_order>30</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>0</show_in_store>
+                        </period_days>
+                        <customer_groups translate="label comment">
+                            <label>Customer Groups</label>
+                            <comment>Select every group of consumers. A group that you do not select, such as wholesale, keeps the regular crossed-out price, which the directive does not allow for consumers.</comment>
+                            <frontend_type>multiselect</frontend_type>
+                            <source_model>pricehistory/source_customerGroup</source_model>
+                            <can_be_empty>1</can_be_empty>
+                            <sort_order>40</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>0</show_in_store>
+                        </customer_groups>
+                        <display_mode translate="label comment">
+                            <label>Crossed-Out Price</label>
+                            <comment>With "Record and report only", the store keeps its prices and the report lists the reductions that the rule does not allow.</comment>
+                            <frontend_type>select</frontend_type>
+                            <source_model>pricehistory/source_displayMode</source_model>
+                            <sort_order>50</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                        </display_mode>
+                        <incomplete_history translate="label comment">
+                            <label>When the History Is Shorter Than the Period</label>
+                            <comment>For example a new product, or the first days after you enable the history.</comment>
+                            <frontend_type>select</frontend_type>
+                            <source_model>pricehistory/source_incompleteHistory</source_model>
+                            <sort_order>60</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>0</show_in_store>
+                        </incomplete_history>
+                        <show_notice translate="label comment">
+                            <label>Show the Lowest Price Notice</label>
+                            <comment>Shows "Lowest price in the 30 days before the reduction" under a crossed-out price.</comment>
+                            <frontend_type>select</frontend_type>
+                            <source_model>adminhtml/system_config_source_yesno</source_model>
+                            <sort_order>70</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                            <depends>
+                                <display_mode>override</display_mode>
+                            </depends>
+                        </show_notice>
+                        <notice_shows_amount translate="label">
+                            <label>Show the Amount in the Notice</label>
+                            <frontend_type>select</frontend_type>
+                            <source_model>adminhtml/system_config_source_yesno</source_model>
+                            <sort_order>80</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                            <depends>
+                                <display_mode>override</display_mode>
+                                <show_notice>1</show_notice>
+                            </depends>
+                        </notice_shows_amount>
+                        <retention_days translate="label comment">
+                            <label>Keep the History (days)</label>
+                            <comment>The store always keeps at least two periods.</comment>
+                            <frontend_type>text</frontend_type>
+                            <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                            <sort_order>90</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>0</show_in_website>
+                            <show_in_store>0</show_in_store>
+                        </retention_days>
+                    </fields>
+                </price_history>
+            </groups>
+        </catalog>
+    </sections>
+</config>

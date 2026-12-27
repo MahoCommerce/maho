@@ -81,6 +81,15 @@ Every offer also carries **priceValidUntil**, which Google recommends:
   the day before it begins.
 - Otherwise a rolling fallback of **today plus 30 days** is emitted.
 
+### Minimum Advertised Price
+
+When MAP hides the price of a product (**Sales > Sales > Minimum Advertised Price**), the
+JSON-LD has no `offers` for that product, with every value of **Display Actual Price**: In Cart,
+Before Order Confirmation and On Gesture. Google then shows no price for the product.
+
+- A configurable product keeps its variants, but no variant has an offer.
+- A grouped product uses only the prices of the associated products that MAP does not hide.
+
 ## Product identity fields
 
 - **brand**, **GTIN** and **MPN** come from the product attributes you map in the settings
@@ -169,6 +178,7 @@ Configurable products emit **ProductGroup + hasVariant**, Google's supported var
 | Missing field | Check this |
 |---|---|
 | The whole JSON-LD block | Enable Structured Data = Yes; flush the Configuration cache. |
+| offers | The product has a price above zero, and the Minimum Advertised Price does not hide it. |
 | brand / gtin / mpn | The mapped attribute is selected in the settings, and the product has a value in it. |
 | gtin13 shows as gtin | The value is not a 8/12/13/14 digit number. Fix the value; Merchant Center reports invalid GTINs. |
 | shippingDetails | A rate must resolve (Shipping Rate override, or Free Shipping / Flat Rate carrier enabled) and a destination country must resolve. Virtual and downloadable products never carry it. |

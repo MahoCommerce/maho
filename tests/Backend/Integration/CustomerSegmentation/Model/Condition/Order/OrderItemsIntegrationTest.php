@@ -43,7 +43,7 @@ describe('Order Items Condition Integration Tests', function () {
             }
         })->with([
             // LIKE ignores case, so a "T-shirt" matches too
-            'product name' => ['product_name', 'like', '%T-Shirt%', 'orderitemstest1', fn($i) => stripos((string) $i->getName(), 'T-Shirt') !== false],
+            'product name' => ['product_name', '{}', 'T-Shirt', 'orderitemstest1', fn($i) => stripos((string) $i->getName(), 'T-Shirt') !== false],
             'product SKU' => ['product_sku', '==', 'TEST-SKU-001', 'orderitemstest1', fn($i) => $i->getSku() === 'TEST-SKU-001'],
             'product type' => ['product_type', '==', 'simple', 'orderitemstest1', fn($i) => $i->getProductType() === 'simple'],
             'quantity ordered' => ['qty_ordered', '>=', '5', 'orderitemstest1', fn($i) => (float) $i->getQtyOrdered() >= 5],
@@ -62,8 +62,8 @@ describe('Order Items Condition Integration Tests', function () {
                     [
                         'type' => 'customersegmentation/segment_condition_order_items',
                         'attribute' => 'product_name',
-                        'operator' => 'like',
-                        'value' => '%T-Shirt%',
+                        'operator' => '{}',
+                        'value' => 'T-Shirt',
                     ],
                     [
                         'type' => 'customersegmentation/segment_condition_order_items',
@@ -87,7 +87,7 @@ describe('Order Items Condition Integration Tests', function () {
                 foreach ($orders as $order) {
                     $orderItems = $order->getAllItems();
                     foreach ($orderItems as $item) {
-                        if (strpos($item->getName(), 'T-Shirt') !== false && (float) $item->getQtyOrdered() >= 3) {
+                        if (str_contains($item->getName(), 'T-Shirt') && (float) $item->getQtyOrdered() >= 3) {
                             $hasHighQtyTShirt = true;
                             break 2;
                         }
@@ -174,7 +174,7 @@ function createOrderItemsTestData(): array
     // Also clean up any stray customers that might interfere
     for ($i = 1; $i <= 10; $i++) {
         $testCustomer = Mage::getModel('customer/customer')->load($i);
-        if ($testCustomer->getId() && strpos($testCustomer->getEmail() ?? '', 'orderitemstest') !== false) {
+        if ($testCustomer->getId() && str_contains($testCustomer->getEmail() ?? '', 'orderitemstest')) {
             $testCustomer->delete();
         }
     }

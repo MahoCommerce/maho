@@ -117,6 +117,12 @@ describe('AdapterInterface compliance', function () {
             }
         });
 
+        // A dynamic rule belongs to the merchant, who can change it or delete it
+        test("{$code} default mappings use no dynamic rule", function () use ($code) {
+            $mappings = Maho_FeedManager_Model_Platform::getAdapter($code)->getDefaultMappings();
+            expect(Maho_FeedManager_Model_Feed_Fields::collectRuleCodes($mappings))->toBe([]);
+        });
+
         test("{$code} transformProductData keeps a plain title", function () use ($code) {
             $adapter = Maho_FeedManager_Model_Platform::getAdapter($code);
             $result = $adapter->transformProductData(['title' => 'Test Product']);

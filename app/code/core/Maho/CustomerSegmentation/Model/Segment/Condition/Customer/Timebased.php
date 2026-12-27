@@ -74,7 +74,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Timebased exten
     {
         $attribute = $this->getAttribute();
         $operator = $this->getMappedSqlOperator();
-        $value = (int) $this->getValue();
+        $value = $this->prepareNumericValue($this->getValue(), $operator);
+        // PostgreSQL counts days in a 32-bit integer and refuses a larger number
+        $toDays = fn(float|int $days): int => (int) max(-2147483648, min(2147483647, $days));
+        $value = is_array($value) ? array_map($toDays, $value) : $toDays($value);
 
         $resource = Mage::getSingleton('core/resource');
         $adapter = $resource->getConnection('core_read');
@@ -172,7 +175,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Timebased exten
                 $dateDiff = $adapter->getDateDiffSql("'{$now}'", 'lo.last_order');
                 $select = $adapter->select()
                     ->from(['lo' => new Maho\Db\Expr("({$lastOrderSelect})")], ['customer_id'])
-                    ->where("{$dateDiff} {$operator} {$value}");
+                    ->where($this->buildSqlCondition($adapter, (string) $dateDiff, $operator, $value));
 
                 // Also include customers with no orders if operator allows
                 if (in_array($operator, ['>=', '>'])) {

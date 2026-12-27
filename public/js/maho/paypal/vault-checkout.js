@@ -19,6 +19,9 @@ class MahoPaypalVaultCheckout {
             return;
         }
 
+        const agreementIds = Review.acceptedAgreementIds();
+        if (!agreementIds) return;
+
         this.submitting = true;
         checkout.setLoadWaiting('review');
 
@@ -29,8 +32,14 @@ class MahoPaypalVaultCheckout {
                 body: JSON.stringify({
                     method: this.methodCode,
                     vault_token_id: tokenSelect.value,
+                    agreement_ids: agreementIds,
+                    shown_total: document.getElementById('checkout-review-total')?.value,
                 }),
             });
+
+            if (createResponse.total_changed) {
+                checkout.reloadReviewBlock();
+            }
 
             if (!createResponse.success || !createResponse.paypal_order_id) {
                 throw new Error(createResponse.message || 'Failed to create order');
@@ -42,6 +51,7 @@ class MahoPaypalVaultCheckout {
                 body: JSON.stringify({
                     paypal_order_id: createResponse.paypal_order_id,
                     method: this.methodCode,
+                    agreement_ids: agreementIds,
                 }),
             });
 
@@ -81,8 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
     Review.prototype.save = function() {
         const vault = MahoPaypalVaultCheckout.getActiveInstance();
         if (vault) {
-            vault.submit();
-            return;
+            return vault.submit();
         }
         return _origReviewSave.call(this);
     };

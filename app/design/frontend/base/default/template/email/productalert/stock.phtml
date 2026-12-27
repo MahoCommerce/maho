@@ -21,11 +21,12 @@
             <?php if ($shortDescription): ?>
                 <p><small><?= $shortDescription ?></small></p>
             <?php endif ?>
-            <p><?php if ($product->getPrice() != $product->getFinalPrice()): ?>
-                <?= $this->__('Regular Price:') ?> <strong style="text-decoration:line-through;"><?= Mage::helper('core')->currency($product->getPrice()) ?></strong><br>
+            <?php $crossedOutPrice = $product->getCrossedOutPrice() ?>
+            <p><?php if ($crossedOutPrice !== null && $crossedOutPrice > $product->getFinalPrice()): ?>
+                <?= Mage::helper('catalog/product')->getCrossedOutPriceLabel($product) ?> <strong style="text-decoration:line-through;"><?= Mage::helper('core')->currency($crossedOutPrice) ?></strong><br>
                 <strong><?= $this->__('Special price:') ?> <span style="color:#FF0000;"><?= Mage::helper('core')->currency($product->getFinalPrice()) ?></span></strong>
             <?php else: ?>
-                <strong><?= $this->__('Price:') ?></strong> <?= Mage::helper('core')->currency($product->getPrice()) ?>
+                <strong><?= $this->__('Price:') ?></strong> <?= Mage::helper('core')->currency($product->getFinalPrice()) ?>
             <?php endif ?></p>
             <p><small><a href="<?= $this->getProductUnsubscribeUrl($product->getId()) ?>"><?= $this->__('Click here not to receive alerts for this product') ?></a></small></p>
         </td>

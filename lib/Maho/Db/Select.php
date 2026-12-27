@@ -353,6 +353,8 @@ class Select implements \Stringable
      */
     public function where(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
+        // Without a value, $cond is complete: keep each "?" that it holds
+        $type = func_num_args() === 1 ? self::TYPE_CONDITION : $type;
         $this->_parts[self::WHERE][] = $this->_where($cond, $value, $type, true);
         return $this;
     }
@@ -364,6 +366,7 @@ class Select implements \Stringable
      */
     public function orWhere(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
+        $type = func_num_args() === 1 ? self::TYPE_CONDITION : $type;
         $this->_parts[self::WHERE][] = $this->_where($cond, $value, $type, false);
         return $this;
     }

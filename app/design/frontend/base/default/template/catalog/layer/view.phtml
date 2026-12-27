@@ -26,7 +26,7 @@
                 <?php $_filters = $this->getFilters() ?>
                 <?php foreach ($_filters as $_filter): ?>
                 <?php if ($_filter->getItemsCount() || method_exists($_filter, 'isInputMode') && $_filter->isInputMode()): ?>
-                    <dt><?= $this->__($_filter->getName()) ?></dt>
+                    <dt><?= $this->escapeHtml($this->__($_filter->getName())) ?></dt>
                     <dd><?= $_filter->getHtml() ?></dd>
                 <?php endif ?>
                 <?php endforeach ?>

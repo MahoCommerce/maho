@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+SPDX-License-Identifier: AFL-3.0
+-->
+<config>
+    <modules>
+        <Maho_PriceHistory>
+            <active>true</active>
+            <codePool>core</codePool>
+            <depends>
+                <Mage_Catalog/>
+                <Mage_CatalogRule/>
+                <Mage_Customer/>
+                <Mage_Index/>
+                <Mage_Reports/>
+            </depends>
+        </Maho_PriceHistory>
+    </modules>
+</config>

@@ -66,6 +66,8 @@ class Maho_FeedManager_Model_Generator_Batch
         $this->_platform = Maho_FeedManager_Model_Platform::getAdapter($feed->getPlatform());
         $this->_mapper = Mage::getModel('feedmanager/mapper', $feed);
         $this->_configureMapperFromBuilder();
+        // Before the lock, because a failure after it leaves a running log
+        $this->_checkDynamicRules();
 
         // Generate unique job ID
         $this->_jobId = 'feed_' . $feed->getId() . '_' . uniqid();

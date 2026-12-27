@@ -11,57 +11,48 @@ uses(Tests\MahoBackendTestCase::class);
 
 /**
  * A category move deletes the index rows of the old and the new parent. When a parent is a root category that is
- * not an anchor, the indexer must put back the root rows of the products that no category holds.
+ * not an anchor, the indexer must put back the root rows for each store view.
  */
 beforeEach(function (): void {
     $this->db = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->db->beginTransaction();
-});
 
-afterEach(function (): void {
-    $this->db->rollBack();
-});
-
-it('keeps the root category rows when a category moves directly under a root category that is not an anchor', function (): void {
     $resource = Mage::getSingleton('core/resource');
-    $db = $this->db;
     $store = Mage::app()->getDefaultStoreView();
-    $storeId = (int) $store->getId();
-    $rootId = (int) $store->getRootCategoryId();
+    $this->rootId = (int) $store->getRootCategoryId();
     $categoryTable = $resource->getTableName('catalog/category');
     $productTable = $resource->getTableName('catalog/product');
-    $indexTable = $resource->getTableName('catalog/category_product_index');
 
     $isAnchor = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Category::ENTITY, 'is_anchor');
-    $db->delete($isAnchor->getBackend()->getTable(), [
-        'entity_id = ?' => $rootId,
+    $this->db->delete($isAnchor->getBackend()->getTable(), [
+        'entity_id = ?' => $this->rootId,
         'attribute_id = ?' => (int) $isAnchor->getId(),
     ]);
-    $db->insert($isAnchor->getBackend()->getTable(), [
+    $this->db->insert($isAnchor->getBackend()->getTable(), [
         'entity_type_id' => (int) $isAnchor->getEntityTypeId(),
         'attribute_id' => (int) $isAnchor->getId(),
         'store_id' => 0,
-        'entity_id' => $rootId,
+        'entity_id' => $this->rootId,
         'value' => 0,
     ]);
 
-    $childId = (int) $db->fetchOne($db->select()
+    $this->childId = (int) $this->db->fetchOne($this->db->select()
         ->from($categoryTable, ['entity_id'])
-        ->where('parent_id = ?', $rootId)
+        ->where('parent_id = ?', $this->rootId)
         ->order('entity_id')
         ->limit(1));
-    expect($childId)->toBeGreaterThan(0);
+    expect($this->childId)->toBeGreaterThan(0);
 
     $productType = Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Product::ENTITY);
-    $db->insert($productTable, [
+    $this->db->insert($productTable, [
         'entity_type_id' => (int) $productType->getId(),
         'attribute_set_id' => (int) $productType->getDefaultAttributeSetId(),
         'type_id' => 'simple',
         'sku' => 'category-index-move-' . uniqid(),
     ]);
-    $productId = (int) $db->lastInsertId($productTable);
-    $db->insert($resource->getTableName('catalog/product_website'), [
-        'product_id' => $productId,
+    $this->productId = (int) $this->db->lastInsertId($productTable);
+    $this->db->insert($resource->getTableName('catalog/product_website'), [
+        'product_id' => $this->productId,
         'website_id' => (int) $store->getWebsiteId(),
     ]);
     $values = [
@@ -70,23 +61,59 @@ it('keeps the root category rows when a category moves directly under a root cat
     ];
     foreach ($values as $code => $value) {
         $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $code);
-        $db->insert($attribute->getBackend()->getTable(), [
+        $this->db->insert($attribute->getBackend()->getTable(), [
             'entity_type_id' => (int) $productType->getId(),
             'attribute_id' => (int) $attribute->getId(),
             'store_id' => 0,
-            'entity_id' => $productId,
+            'entity_id' => $this->productId,
             'value' => $value,
         ]);
     }
 
-    $event = Mage::getModel('index/event');
-    $event->addNewData('affected_category_ids', [$childId, $rootId]);
-    Mage::getResourceSingleton('catalog/category_indexer_product')->catalogCategorySave($event);
+    // The visibility of the product in the root category, by store ID
+    $this->moveAndReadRootRows = function (): array {
+        $event = Mage::getModel('index/event');
+        $event->addNewData('affected_category_ids', [$this->childId, $this->rootId]);
+        Mage::getResourceSingleton('catalog/category_indexer_product')->catalogCategorySave($event);
 
-    $rows = (int) $db->fetchOne($db->select()
-        ->from($indexTable, [new Maho\Db\Expr('COUNT(*)')])
-        ->where('category_id = ?', $rootId)
-        ->where('product_id = ?', $productId)
-        ->where('store_id = ?', $storeId));
-    expect($rows)->toBe(1);
+        return array_map(intval(...), $this->db->fetchPairs($this->db->select()
+            ->from(Mage::getSingleton('core/resource')->getTableName('catalog/category_product_index'), ['store_id', 'visibility'])
+            ->where('category_id = ?', $this->rootId)
+            ->where('product_id = ?', $this->productId)));
+    };
+});
+
+afterEach(function (): void {
+    $this->db->rollBack();
+});
+
+it('keeps the root category rows when a category moves directly under a root category that is not an anchor', function (): void {
+    $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
+
+    expect(($this->moveAndReadRootRows)())->toHaveKey($storeId);
+});
+
+it('gives each store view its own visibility of a subcategory product after a category move', function (): void {
+    $store = Mage::app()->getDefaultStoreView();
+    $otherStoreId = (int) array_find(
+        $store->getGroup()->getStores(),
+        fn(Mage_Core_Model_Store $other): bool => $other->getId() !== $store->getId(),
+    )?->getId();
+    expect($otherStoreId)->toBeGreaterThan(0);
+
+    $this->db->insert(Mage::getSingleton('core/resource')->getTableName('catalog/category_product'), [
+        'category_id' => $this->childId,
+        'product_id' => $this->productId,
+        'position' => 0,
+    ]);
+    Mage::getSingleton('catalog/product_action')->updateAttributes(
+        [$this->productId],
+        ['visibility' => Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE],
+        $otherStoreId,
+    );
+
+    $rows = ($this->moveAndReadRootRows)();
+
+    expect($rows[(int) $store->getId()] ?? null)->toBe(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
+        ->and($rows[$otherStoreId] ?? null)->toBe(Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE);
 });

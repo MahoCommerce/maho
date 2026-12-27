@@ -10,10 +10,10 @@ declare(strict_types=1);
 
 namespace Maho\ApiPlatform\Security;
 
+use Maho\ApiPlatform\Http\ErrorResponse;
 use Maho\ApiPlatform\Http\RequestPath;
 use Maho\ApiPlatform\Service\JwtService;
 use Maho\ApiPlatform\Service\TokenBlacklist;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -167,14 +167,16 @@ class OAuth2Authenticator extends AbstractAuthenticator
     #[\Override]
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): Response
     {
-        $data = [
-            'error' => 'authentication_error',
-            'message' => strtr($exception->getMessageKey(), $exception->getMessageData()),
-        ];
+        // The MCP endpoint is its own protected resource, so its challenge names its own metadata document
+        $mcpPath = \Maho_ApiPlatform_Helper_Data::MCP_PATH;
+        $resourcePath = str_starts_with(RequestPath::of($request), $mcpPath) ? $mcpPath : '';
 
-        return new JsonResponse($data, Response::HTTP_UNAUTHORIZED, [
-            'WWW-Authenticate' => \Mage::helper('apiplatform')->getBearerChallenge(),
-        ]);
+        return new ErrorResponse(
+            Response::HTTP_UNAUTHORIZED,
+            'unauthorized',
+            strtr($exception->getMessageKey(), $exception->getMessageData()),
+            ['WWW-Authenticate' => \Mage::helper('apiplatform')->getBearerChallenge($resourcePath)],
+        );
     }
 
     /**

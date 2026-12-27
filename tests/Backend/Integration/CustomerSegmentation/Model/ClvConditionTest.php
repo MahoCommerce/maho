@@ -181,6 +181,46 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
         });
     });
 
+    describe('Lists of numbers', function () {
+        test('matches a decimal amount of a list', function (string $type, string $attribute, string $list) {
+            $order = Mage::getModel('sales/order');
+            $order->setCustomerId($this->customers['No Orders']);
+            $order->setGrandTotal(150.50);
+            $order->setBaseGrandTotal(150.50);
+            $order->setStoreId(1);
+            $order->setData('state', orderStateForStatus('complete'));
+            $order->setStatus('complete');
+            $order->save();
+
+            $match = fn(string $operator): array => createClvConditionTestSegment("Decimal list {$attribute} {$operator}", [
+                'type' => $type,
+                'attribute' => $attribute,
+                'operator' => $operator,
+                'value' => $list,
+            ])->getMatchingCustomerIds();
+
+            expect($match('()'))->toContain($this->customers['No Orders']);
+            expect($match('!()'))->not->toContain($this->customers['No Orders']);
+        })->with([
+            'lifetime sales' => ['customersegmentation/segment_condition_customer_clv', 'lifetime_sales'],
+            'average order amount' => ['customersegmentation/segment_condition_order_attributes', 'average_order_amount'],
+            'total ordered amount' => ['customersegmentation/segment_condition_order_attributes', 'total_ordered_amount'],
+            'grand total' => ['customersegmentation/segment_condition_order_attributes', 'grand_total'],
+        ])->with(['7, 150.50', '7; 150.50']);
+
+        test('skips an item of a list that is not a number', function () {
+            $matched = createClvConditionTestSegment('List with an empty item', [
+                'type' => 'customersegmentation/segment_condition_customer_clv',
+                'attribute' => 'number_of_orders',
+                'operator' => '()',
+                'value' => '1, ',
+            ])->getMatchingCustomerIds();
+
+            expect($matched)->toContain($this->customers['Zero Profit'])
+                ->not->toContain($this->customers['No Orders']);
+        });
+    });
+
     describe('Existing CLV Attributes Regression Tests', function () {
         test('lifetime_sales still works correctly', function () {
             $segment = createClvConditionTestSegment('Sales Regression', [
@@ -378,7 +418,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
                 $order->setGrandTotal($orderData['total']);
                 $order->setBaseGrandTotal($orderData['total']);
                 $order->setStoreId(1);
-                $order->setCreatedAt(date('Y-m-d H:i:s', strtotime('-' . rand(1, 90) . ' days')));
+                $order->setCreatedAt(date('Y-m-d H:i:s', strtotime('-' . random_int(1, 90) . ' days')));
 
                 $order->setData('state', orderStateForStatus($orderData['status']));
                 $order->setStatus($orderData['status']);
@@ -404,7 +444,7 @@ describe('CLV Condition Tests - Profit and Refunds Focus', function () {
                     $creditmemo->setBaseGrandTotal($refundAmount);
                     $creditmemo->setBaseSubtotal($refundAmount);
                     $creditmemo->setState(Mage_Sales_Model_Order_Creditmemo::STATE_REFUNDED);
-                    $creditmemo->setCreatedAt(date('Y-m-d H:i:s', strtotime('-' . rand(1, 30) . ' days')));
+                    $creditmemo->setCreatedAt(date('Y-m-d H:i:s', strtotime('-' . random_int(1, 30) . ' days')));
                     $creditmemo->save();
 
                 }

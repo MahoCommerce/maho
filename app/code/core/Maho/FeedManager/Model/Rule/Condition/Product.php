@@ -8,8 +8,37 @@
 
 declare(strict_types=1);
 
-class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Condition_Product_Abstract
+class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Catalog_Model_Rule_Condition_Product
 {
+    /**
+     * These special attributes are not product attributes, so they have no attribute values to load.
+     */
+    #[\Override]
+    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
+    {
+        switch ($this->getAttribute()) {
+            case 'qty':
+                // joinField() refuses the same alias twice, and a filter can hold more than one Quantity condition
+                if (!$productCollection->hasFlag('feed_qty_joined')) {
+                    $productCollection
+                        ->joinField(
+                            'qty',
+                            'cataloginventory/stock_item',
+                            'qty',
+                            'product_id=entity_id',
+                            ['stock_id' => Mage_CatalogInventory_Model_Stock::DEFAULT_STOCK_ID],
+                            'left',
+                        )
+                        ->setFlag('feed_qty_joined', true);
+                }
+                return $this;
+            case 'is_in_stock':
+                return $this;
+        }
+
+        return parent::collectValidatedAttributes($productCollection);
+    }
+
     /**
      * Validate product attribute value for condition
      */
@@ -18,29 +47,12 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
     {
         $attrCode = $this->getAttribute();
 
-        if ($attrCode === 'category_ids') {
-            return $this->validateAttribute($object->getCategoryIds());
-        }
-
-        if ($attrCode === 'attribute_set_id') {
-            return $this->validateAttribute($object->getData($attrCode));
-        }
-
-        if ($attrCode === 'type_id') {
-            return $this->validateAttribute($object->getData($attrCode));
-        }
-
         // Handle stock attributes specially
         if ($attrCode === 'is_in_stock' || $attrCode === 'qty') {
             return $this->_validateStockAttribute($object);
         }
 
-        $oldAttrValue = $object->hasData($attrCode) ? $object->getData($attrCode) : null;
-        $object->setData($attrCode, $this->_getAttributeValue($object));
-        $result = $this->_validateProduct($object);
-        $this->_restoreOldAttrValue($object, $oldAttrValue);
-
-        return (bool) $result;
+        return parent::validate($object);
     }
 
     /**
@@ -51,19 +63,17 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
         $attrCode = $this->getAttribute();
 
         if ($attrCode === 'is_in_stock' && $object instanceof Mage_Catalog_Model_Product) {
-            return $this->validateAttribute((int) Mage::helper('cataloginventory')->isInStock($object));
+            // Without a stock index row, the stock item decides
+            $stockItem = $object->getData('is_salable') === null ? $this->_getLoadedStockItem($object) : null;
+            return $this->validateAttribute((int) Mage::helper('cataloginventory')->isInStock($object, $stockItem));
         }
 
         if ($object->hasData($attrCode)) {
-            return $this->validateAttribute($object->getData($attrCode));
+            $value = $object->getData($attrCode);
+            return $this->validateAttribute($attrCode === 'qty' ? (float) $value : $value);
         }
 
-        // Try to get from stock item
-        $stockItem = $object->getStockItem();
-        if (!$stockItem) {
-            $stockItem = Mage::getModel('cataloginventory/stock_item');
-            $stockItem->loadByProduct((int) $object->getId());
-        }
+        $stockItem = $this->_getLoadedStockItem($object);
 
         if ($attrCode === 'is_in_stock') {
             return $this->validateAttribute((int) $stockItem->getIsInStock());
@@ -76,64 +86,15 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
         return false;
     }
 
-    protected function _validateProduct(\Maho\DataObject $object): bool
-    {
-        return Mage_Rule_Model_Condition_Abstract::validate($object);
-    }
-
     /**
-     * Restore old attribute value
+     * A product collection sets a stock item without an ID, which holds the stock status only.
      */
-    protected function _restoreOldAttrValue(\Maho\DataObject $object, mixed $oldAttrValue): void
+    protected function _getLoadedStockItem(\Maho\DataObject $object): Mage_CatalogInventory_Model_Stock_Item
     {
-        $attrCode = $this->getAttribute();
-        if (is_null($oldAttrValue)) {
-            $object->unsetData($attrCode);
-        } else {
-            $object->setData($attrCode, $oldAttrValue);
-        }
-    }
-
-    protected function _getAttributeValue(\Maho\DataObject $object): mixed
-    {
-        $attrCode = $this->getAttribute();
-        $storeId = $object->getStoreId();
-        $defaultStoreId = Mage_Core_Model_App::ADMIN_STORE_ID;
-        $productValues = $this->_entityAttributeValues[$object->getId()] ?? [];
-        $defaultValue = $productValues[$defaultStoreId] ?? $object->getData($attrCode);
-        $value = $productValues[$storeId] ?? $defaultValue;
-
-        $value = $this->_prepareDatetimeValue($value, $object);
-        $value = $this->_prepareMultiselectValue($value, $object);
-
-        return $value;
-    }
-
-    /**
-     * Prepare datetime attribute value
-     */
-    protected function _prepareDatetimeValue(mixed $value, \Maho\DataObject $object): mixed
-    {
-        $attribute = $object->getResource()->getAttribute($this->getAttribute());
-        if ($attribute && $attribute->getBackendType() === 'datetime') {
-            if (!$value) {
-                return null;
-            }
-            $value = strtotime($value);
-        }
-        return $value;
-    }
-
-    /**
-     * Prepare multiselect attribute value
-     */
-    protected function _prepareMultiselectValue(mixed $value, \Maho\DataObject $object): mixed
-    {
-        $attribute = $object->getResource()->getAttribute($this->getAttribute());
-        if ($attribute && $attribute->getFrontendInput() === 'multiselect') {
-            $value = strlen((string) $value) ? explode(',', (string) $value) : [];
-        }
-        return $value;
+        $stockItem = $object->getStockItem();
+        return $stockItem?->getId()
+            ? $stockItem
+            : Mage::getModel('cataloginventory/stock_item')->loadByProduct((int) $object->getId());
     }
 
     /**

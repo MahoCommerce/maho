@@ -1,0 +1,83 @@
+<?php
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026 Tony MageMEGA <https://magemega.com>
+ * SPDX-License-Identifier: AFL-3.0
+ * @package default_default
+ */
+
+/** @var Maho_PriceHistory_Block_Adminhtml_Catalog_Product_Tab_History $this */
+
+$references = $this->getReferences();
+$rows = $this->getRows();
+$isBundle = $this->isBundle((int) $this->getProductId());
+?>
+<div class="entry-edit" id="price_history">
+    <div class="entry-edit-head">
+        <h4 class="icon-head head-edit-form fieldset-legend"><?= $this->__('Price History') ?></h4>
+    </div>
+    <div class="fieldset">
+        <?php if ($references === []): ?>
+            <p><?= $this->__('The store has recorded no price of this product yet. Enable the price history in System > Configuration > Catalog > Catalog > Price History and Reduced Prices.') ?></p>
+        <?php else: ?>
+            <?php foreach ($references as $index => $reference): ?>
+                <?php $chartId = 'price-history-chart-' . $index ?>
+                <h4><?= $this->escapeHtml($this->getWebsiteName((int) $reference->getWebsiteId())) ?>, <?= $this->escapeHtml($this->getCustomerGroupName((int) $reference->getCustomerGroupId())) ?></h4>
+                <ul class="messages">
+                    <li class="<?= $reference->getReferencePrice() !== null ? 'success-msg' : 'notice-msg' ?>"><ul><li><span><?= $this->escapeHtml($this->getStatusText($reference)) ?></span></li></ul></li>
+                </ul>
+                <div style="position: relative; height: 240px; margin-bottom: 1.5rem;">
+                    <canvas id="<?= $chartId ?>" data-chart="<?= $this->escapeHtml(Mage::helper('core')->jsonEncode($this->getChartData($reference))) ?>"></canvas>
+                </div>
+            <?php endforeach ?>
+            <div class="grid">
+                <table class="data" cellspacing="0">
+                    <thead>
+                        <tr class="headings">
+                            <th><?= $this->__('Price Since') ?></th>
+                            <th><?= $this->__('Website') ?></th>
+                            <th><?= $this->__('Customer Group') ?></th>
+                            <th class="a-right"><?= $this->__('Regular Price') ?></th>
+                            <th class="a-right"><?= $this->__('Final Price') ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($rows as $row): ?>
+                            <?php $currency = Mage::app()->getWebsite((int) $row->getWebsiteId())->getBaseCurrency() ?>
+                            <tr>
+                                <td><?= $this->escapeHtml($this->formatDate($row->getRecordedAt(), Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM, true)) ?></td>
+                                <td><?= $this->escapeHtml($this->getWebsiteName((int) $row->getWebsiteId())) ?></td>
+                                <td><?= $this->escapeHtml($this->getCustomerGroupName((int) $row->getCustomerGroupId())) ?></td>
+                                <td class="a-right"><?= $isBundle || $row->getPrice() === null ? '' : $currency->formatTxt($row->getPrice()) ?></td>
+                                <td class="a-right"><?php $finalPrice = $isBundle ? $row->getMinPrice() : $row->getFinalPrice() ?><?= $finalPrice === null ? '' : $currency->formatTxt($finalPrice) ?></td>
+                            </tr>
+                        <?php endforeach ?>
+                    </tbody>
+                </table>
+            </div>
+            <script>
+                (() => {
+                    const draw = () => document.querySelectorAll('#price_history canvas[data-chart]').forEach((canvas) => {
+                        const data = JSON.parse(canvas.dataset.chart);
+                        const datasets = [
+                            { label: <?= $this->jsEscape($this->__('Final Price')) ?>, data: data.final, stepped: true, borderColor: '#e11d48', pointRadius: 0 },
+                            { label: <?= $this->jsEscape($this->__('Regular Price')) ?>, data: data.price, stepped: true, borderColor: '#64748b', borderDash: [4, 4], pointRadius: 0 },
+                        ];
+                        if (data.lowest !== null) {
+                            datasets.push({ label: <?= $this->jsEscape($this->__('Lowest Price of the Period')) ?>, data: data.labels.map(() => data.lowest), borderColor: '#16a34a', pointRadius: 0 });
+                        }
+                        new Chart(canvas, { type: 'line', data: { labels: data.labels, datasets }, options: { responsive: true, maintainAspectRatio: false, animation: false } });
+                    });
+                    if (window.Chart) {
+                        draw();
+                        return;
+                    }
+                    const script = document.createElement('script');
+                    script.src = '<?= $this->jsQuoteEscape(Mage::getBaseUrl('js')) ?>chart.min.js';
+                    script.onload = draw;
+                    document.head.appendChild(script);
+                })();
+            </script>
+        <?php endif ?>
+    </div>
+</div>

@@ -143,7 +143,7 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
         foreach ($collection->toOptionArray() as $variable) {
             $variables[] = [
                 'value' => '{{customVar code=' . $variable['value'] . '}}',
-                'label' => Mage::helper('core')->escapeHtml($variable['label']),
+                'label' => $variable['label'],
             ];
         }
         if ($withGroup && $variables) {

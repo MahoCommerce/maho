@@ -103,9 +103,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
             // insert new index
             $this->insertFromTable($this->getIdxTable(), $this->getMainTable());
+            Mage::dispatchEvent('catalog_product_index_price_update_after', ['entity_ids' => $processIds]);
 
             $this->commit();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->rollBack();
             throw $e;
         }
@@ -355,6 +356,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
             }
 
             $this->syncData();
+            Mage::dispatchEvent('catalog_product_index_price_update_after', ['entity_ids' => null]);
         });
         return $this;
     }
@@ -544,7 +546,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
                 $write->insertMultiple($table, $data);
             }
             $write->commit();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $write->rollBack();
             throw $e;
         }

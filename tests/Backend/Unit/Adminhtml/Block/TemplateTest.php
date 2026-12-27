@@ -14,10 +14,10 @@ describe('Mage_Adminhtml_Block_Template::maliciousCodeFilter', function () {
         $this->block = Mage::app()->getLayout()->createBlock('adminhtml/template');
     });
 
-    it('strips script tags', function () {
-        $result = $this->block->maliciousCodeFilter('<p>hi</p><script>alert(1)</script>');
+    it('removes a script with its content and keeps the content after it', function () {
+        $result = $this->block->maliciousCodeFilter('<p>hi</p><script>window.onload=init;</script><p>bye</p>');
 
-        expect($result)->not->toContain('<script');
+        expect($result)->toBe('<p>hi</p><p>bye</p>');
     });
 
     it('does not let content wrapped in {{ }} bypass sanitization', function () {

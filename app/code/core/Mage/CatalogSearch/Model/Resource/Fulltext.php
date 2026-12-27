@@ -99,7 +99,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
                 $this->_rebuildStoreIndex($storeId, $productIds);
             }
             $this->commit();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->rollBack();
             throw $e;
         }
@@ -158,7 +158,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             foreach ($storeIds as $storeId) {
                 $this->_rebuildStoreIndex($storeId);
             }
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->_engine->setIndexTable(null);
             $adapter->dropTable($shadow);
             throw $e;

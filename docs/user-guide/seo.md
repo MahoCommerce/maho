@@ -203,8 +203,18 @@ When a website has more than one active store view, Maho automatically emits
 `<link rel="alternate" hreflang="...">` tags pointing to the equivalent URL in each other store
 view, based on each store's locale. This tells search engines which language/region version to
 serve and prevents the variants from being treated as duplicate content. No configuration is
-required: the tags appear automatically once a second active store view exists and the matching URL
-rewrite is present.
+required: the tags appear automatically once a second active store view exists.
+
+A page gets a tag for another store view only when that store view shows the page:
+
+- **Products and categories**: the product is enabled and visible there, or the category is active
+  there. The tag uses the URL key of that store view.
+- **CMS pages and blog pages**: a page, post or blog category with the same URL key is enabled and
+  assigned to that store view. A post must also be published.
+- **Main blog page**: the blog is enabled in that store view.
+- **Home page**: always.
+
+Other pages, such as the cart, the customer account and the search results, get no tags.
 
 ## XML sitemap
 

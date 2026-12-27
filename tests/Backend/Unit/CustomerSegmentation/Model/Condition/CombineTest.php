@@ -60,7 +60,6 @@ describe('Segment Condition Combine', function () {
     });
 
     test('validates a nested ALL combine inside an ANY combine', function () {
-        // A new combine has no prefix, and addCondition() drops a child of a combine without a prefix
         $this->combine->setPrefix('conditions')->setAggregator('any')->setValue(1);
 
         $nestedCombine = Mage::getModel('customersegmentation/segment_condition_combine');
