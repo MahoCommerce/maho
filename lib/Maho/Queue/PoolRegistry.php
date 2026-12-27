@@ -124,12 +124,12 @@ final class PoolRegistry
             }
 
             $pools[$name] = new Pool(
-                name: $name,
+                name: (string) $name,
                 queues: $queuesByPool[$name],
                 excludedQueues: $excluded,
                 count: max(1, (int) ($child->count ?? 1)),
                 idleTimeout: isset($child->idle_timeout) ? max(0, (int) $child->idle_timeout) : null,
-                memoryLimit: self::memoryLimit($child, $name),
+                memoryLimit: self::memoryLimit($child, (string) $name),
                 timeLimit: max(0, (int) ($child->time_limit ?? 3600)),
             );
         }

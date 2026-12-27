@@ -344,6 +344,7 @@ XML;
 
         $messages = [];
         foreach ($groups as $target => $fields) {
+            $target = (string) $target;
             $names = implode(', ', $fields);
             if ($target === '') {
                 $messages[] = $this->__('Maho exports these fields as a number plus the store weight unit "%s": %s.', $unit, $names);

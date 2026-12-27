@@ -310,7 +310,7 @@ class Attributes extends AbstractImporter
             $byAttribute[$row['attribute_code']][$line] = $row;
         }
         foreach ($byAttribute as $code => $rows) {
-            $attribute = $service->getByCode($code, self::ENTITY_TYPE);
+            $attribute = $service->getByCode((string) $code, self::ENTITY_TYPE);
             if (!$service->hasOwnOptions($attribute)) {
                 $result->notices[] = "$code is not a select attribute, its options were skipped";
                 continue;
@@ -348,7 +348,7 @@ class Attributes extends AbstractImporter
             if ($hasSwatches && !Mage::helper('core')->isModuleEnabled('Mage_ConfigurableSwatches')) {
                 $result->notices[] = "$code: the Configurable Swatches module is disabled, its swatches were skipped";
             }
-            $this->saveAt($file, array_key_first($rows), fn(): \Mage_Eav_Model_Entity_Attribute => $service->saveOptions($attribute, $changes));
+            $this->saveAt($file, (int) array_key_first($rows), fn(): \Mage_Eav_Model_Entity_Attribute => $service->saveOptions($attribute, $changes));
             $reporter->info("$code: " . count($rows) . ' option rows');
         }
         $this->clearEavCache();
