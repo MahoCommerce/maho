@@ -543,38 +543,88 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
             $this->_data['hreflang'] = [];
             $currentStoreId = Mage::app()->getStore()->getId();
             $activeStores = array_filter(Mage::app()->getWebsite()->getStores(), fn(Mage_Core_Model_Store $store): bool => (bool) $store->getIsActive());
-            if (count($activeStores) > 1) {
-                $currentUrl = Mage::app()->getRequest()->getQuery('resource') ?? '';
-                $currentIdPath = Mage::getModel('core/url_rewrite')
-                    ->setStoreId($currentStoreId)
-                    ->loadByRequestPath($currentUrl)
-                    ->getIdPathForOtherStores();
+            $requestPath = $this->_getHreflangRequestPath();
+            if ($requestPath !== null && count($activeStores) > 1 && Mage::app()->getResponse()->getHttpResponseCode() < 400) {
+                $rewrite = Mage::getModel('core/url_rewrite')->setStoreId($currentStoreId);
+                if ($requestPath) {
+                    $rewrite->loadByRequestPath($requestPath);
+                }
+                $idPath = $rewrite->getId() ? $rewrite->getIdPathForOtherStores() : null;
 
                 foreach ($activeStores as $store) {
                     if ($store->getId() === $currentStoreId) {
                         continue;
                     }
 
-                    $language = explode('_', $store->getConfig('general/locale/code'))[0];
-                    $targetRequestPath = Mage::getModel('core/url_rewrite')
-                        ->setStoreId($store->getId())
-                        ->loadByIdPath($currentIdPath)
-                        ->getRequestPath();
-
-                    $targetUrl = $store->getUrl($targetRequestPath, [
-                        '_use_rewrite' => true,
-                        '_secure' => Mage::app()->getFrontController()->getRequest()->isSecure(),
-                    ]);
-                    if (!$targetUrl) {
+                    $targetPath = $requestPath === '' ? '' : $this->_getHreflangPathInStore($requestPath, $idPath, $store);
+                    if ($targetPath === null) {
                         continue;
                     }
 
+                    $language = explode('_', $store->getConfig('general/locale/code'))[0];
+                    $targetUrl = $this->escapeHtml($store->getUrl('', [
+                        '_direct' => $targetPath,
+                        '_secure' => Mage::app()->getRequest()->isSecure(),
+                    ]));
                     $this->_data['hreflang'][] = "<link rel=\"alternate\" hreflang=\"$language\" href=\"$targetUrl\">\n";
                 }
             }
         }
 
         return implode('', $this->_data['hreflang']);
+    }
+
+    /**
+     * Return the request path of the current page, an empty string for the home page, or null for a page without a
+     * request path of its own, such as the cart.
+     */
+    protected function _getHreflangRequestPath(): ?string
+    {
+        $request = Mage::app()->getRequest();
+        $alias = $request->getAlias(Mage_Core_Model_Url_Rewrite::REWRITE_REQUEST_PATH_ALIAS);
+        if ($alias !== null) {
+            return $alias;
+        }
+        return trim($request->getPathInfo(), '/') === '' ? '' : null;
+    }
+
+    /**
+     * Return the request path of the current page in the store view $store, or null when $store does not show the page.
+     * $idPath is the ID path of the page in the other store views, or null when the page has no rewrite.
+     */
+    protected function _getHreflangPathInStore(string $requestPath, ?string $idPath, Mage_Core_Model_Store $store): ?string
+    {
+        $storeId = (int) $store->getId();
+        if ($idPath !== null) {
+            $target = Mage::getModel('core/url_rewrite')->setStoreId($storeId)->loadByIdPathWithFallback($idPath);
+            return $target->getId() && $this->_isRewriteVisibleInStore($target, $storeId) ? $target->getRequestPath() : null;
+        }
+
+        if (Mage::app()->getRequest()->getModuleName() === 'cms') {
+            return Mage::getModel('cms/page')->checkIdentifier($requestPath, $storeId) ? $requestPath : null;
+        }
+
+        $transport = new \Maho\DataObject();
+        Mage::dispatchEvent('page_html_head_hreflang_path', ['store' => $store, 'transport' => $transport]);
+        return $transport->getData('path');
+    }
+
+    /**
+     * Read only the attributes that decide the visibility: each page calls this method for each other store view.
+     */
+    protected function _isRewriteVisibleInStore(Mage_Core_Model_Url_Rewrite $rewrite, int $storeId): bool
+    {
+        if ($productId = $rewrite->getProductId()) {
+            $values = Mage::getResourceSingleton('catalog/product')->getAttributeRawValue($productId, ['status', 'visibility'], $storeId);
+            $product = Mage::getModel('catalog/product')->addData($values ?: [])->setId($productId);
+            return Mage::helper('catalog/product')->canShow($product);
+        }
+        if ($categoryId = $rewrite->getCategoryId()) {
+            $values = Mage::getResourceSingleton('catalog/category')->getAttributeRawValue($categoryId, ['path', 'is_active'], $storeId);
+            $category = Mage::getModel('catalog/category')->addData($values ?: [])->setId($categoryId);
+            return Mage::getService('catalog/category')->isVisibleInStore($category, $storeId);
+        }
+        return true;
     }
 
     /**
