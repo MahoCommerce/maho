@@ -40,7 +40,7 @@ final class OutboundUrl
     ];
 
     /** @var \Closure(string): list<string> */
-    private \Closure $resolver;
+    private readonly \Closure $resolver;
 
     /**
      * @param \Closure(string): list<string>|null $resolver returns every A and AAAA address of a host name

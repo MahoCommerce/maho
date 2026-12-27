@@ -18,7 +18,7 @@ namespace Maho\Import;
 final class CsvFile implements \IteratorAggregate
 {
     /** @var list<string> */
-    private array $columns;
+    private readonly array $columns;
 
     /**
      * @param list<string> $required
