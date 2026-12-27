@@ -1638,7 +1638,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         $serviceCode = $request->getShippingMethod();
         $mailClass = $this->mapServiceToMailClass($serviceCode);
 
-        $labelData = [
+        return [
             'imageInfo' => [
                 'imageType' => 'PDF',
                 'labelType' => '4X6LABEL',
@@ -1688,8 +1688,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
                 'customsItems' => $this->buildCustomsItems($request),
             ],
         ];
-
-        return $labelData;
     }
 
     /**

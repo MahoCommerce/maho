@@ -163,14 +163,12 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     protected function _getRangeExpression(?string $range): Maho\Db\Expr
     {
-        $expression = match ($range) {
+        return match ($range) {
             // The minutes are part of the format: SQLite quotes the string '00' as the number 0.
             '24h' => $this->getConnection()->getDateFormatSql('{{attribute}}', '%Y-%m-%d %H:00'),
             '7d', '1m' => $this->getConnection()->getDateFormatSql('{{attribute}}', '%Y-%m-%d'),
             default => $this->getConnection()->getDateFormatSql('{{attribute}}', '%Y-%m'),
         };
-
-        return $expression;
     }
 
     /**
