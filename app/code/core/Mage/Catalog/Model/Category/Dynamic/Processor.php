@@ -101,7 +101,7 @@ class Mage_Catalog_Model_Category_Dynamic_Processor
         $toAdd = array_diff($productIds, $currentProductIds);
         $toRemove = array_diff($currentProductIds, $productIds);
 
-        if (!empty($toAdd) || !empty($toRemove)) {
+        if ($toAdd !== [] || $toRemove !== []) {
             // Carry the existing positions forward; only products entering the category default to 0
             $newPositions = [];
             foreach ($productIds as $productId) {

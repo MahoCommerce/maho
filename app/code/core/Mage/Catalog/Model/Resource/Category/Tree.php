@@ -457,7 +457,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
             array_shift($pathIds);
         }
         $result = [];
-        if (!empty($pathIds)) {
+        if ($pathIds !== []) {
             if ($addCollectionData) {
                 $select = $this->_createCollectionDataSelect(false);
             } else {
@@ -572,7 +572,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      */
     public function getExistingCategoryIdsBySpecifiedIds(array $ids): array
     {
-        if (empty($ids)) {
+        if ($ids === []) {
             return [];
         }
         $select = $this->_conn->select()

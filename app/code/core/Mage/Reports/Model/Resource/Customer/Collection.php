@@ -129,7 +129,7 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
     {
         $customerIds = $this->getColumnValues($this->getResource()->getIdFieldName());
 
-        if ($this->_addOrderStatistics && !empty($customerIds)) {
+        if ($this->_addOrderStatistics && $customerIds !== []) {
             $adapter = $this->getConnection();
             $baseSubtotalRefunded   = $adapter->getIfNullSql('orders.base_subtotal_refunded', 0);
             $baseSubtotalCanceled   = $adapter->getIfNullSql('orders.base_subtotal_canceled', 0);

@@ -27,7 +27,7 @@ describe('Product Media Gallery, Read', function (): void {
         expect($read['status'])->toBe(200);
         $images = getItems($read);
         // May or may not have images, just verify format
-        if (!empty($images)) {
+        if ($images !== []) {
             expect($images[0])->toHaveKey('file');
             expect($images[0])->toHaveKey('url');
             expect($images[0])->toHaveKey('position');

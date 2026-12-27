@@ -212,7 +212,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_CategoryController extends Mage_Adm
 
                 // Try to find matching taxonomy
                 $results = $adapter->searchTaxonomy($category->getName(), 1);
-                if (!empty($results)) {
+                if ($results !== []) {
                     $match = $results[0];
                     Mage::getModel('feedmanager/categoryMapping')
                         ->setPlatform($platform)

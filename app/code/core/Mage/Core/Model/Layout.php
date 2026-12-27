@@ -488,7 +488,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     public function getOutput(): string
     {
         $out = '';
-        if (!empty($this->_output)) {
+        if ($this->_output !== []) {
             foreach ($this->_output as $callback) {
                 $out .= $this->getBlock($callback[0])->{$callback[1]}();
             }

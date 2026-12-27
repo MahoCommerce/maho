@@ -79,7 +79,7 @@ class SysDirectoryRegionsImport extends BaseMahoCommand
      */
     private function showDryRunDetails(OutputInterface $output, array $importRecords, array $updateRecords, array $skipRecords): void
     {
-        if (!empty($importRecords)) {
+        if ($importRecords !== []) {
             $output->writeln("\n<info>Regions to be imported:</info>");
             $table = new Table($output);
 
@@ -111,7 +111,7 @@ class SysDirectoryRegionsImport extends BaseMahoCommand
             $table->render();
         }
 
-        if (!empty($updateRecords)) {
+        if ($updateRecords !== []) {
             $output->writeln("\n<info>Regions to be updated:</info>");
             $table = new Table($output);
 
@@ -168,7 +168,7 @@ class SysDirectoryRegionsImport extends BaseMahoCommand
             $table->render();
         }
 
-        if (!empty($skipRecords) && $output->isVerbose()) {
+        if ($skipRecords !== [] && $output->isVerbose()) {
             $output->writeln("\n<info>Regions to be skipped (already exist):</info>");
             $table = new Table($output);
             $table->setHeaders(['Code', 'Name']);

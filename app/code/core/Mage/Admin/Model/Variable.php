@@ -49,7 +49,7 @@ class Mage_Admin_Model_Variable extends Mage_Core_Model_Abstract
             $errors[] = Mage::helper('adminhtml')->__('Is Allowed is required field.');
         }
 
-        if (empty($errors)) {
+        if ($errors === []) {
             return true;
         }
         return $errors;

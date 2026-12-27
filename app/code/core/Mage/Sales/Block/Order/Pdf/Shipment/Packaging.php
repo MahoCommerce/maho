@@ -124,7 +124,7 @@ class Mage_Sales_Block_Order_Pdf_Shipment_Packaging extends Mage_Sales_Block_Ord
                 $dimensions[] = $packageObj->getHeight();
             }
 
-            if (!empty($dimensions)) {
+            if ($dimensions !== []) {
                 $html .= '<div class="package-dimensions">' . $this->__('Dimensions: %s', $this->escapeHtml(implode(' x ', $dimensions))) . '</div>';
             }
         }

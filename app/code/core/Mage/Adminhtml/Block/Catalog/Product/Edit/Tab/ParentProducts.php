@@ -66,7 +66,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_ParentProducts extends Mage_
         $collection = Mage::getResourceModel('catalog/product_collection')
             ->addAttributeToSelect(['name', 'sku', 'type_id', 'status']);
 
-        if (empty($parentIds)) {
+        if ($parentIds === []) {
             // No parents - filter to empty result
             $collection->addFieldToFilter('entity_id', ['in' => [0]]);
         } else {

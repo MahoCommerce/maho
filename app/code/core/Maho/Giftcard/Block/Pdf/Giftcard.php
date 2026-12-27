@@ -38,7 +38,7 @@ class Maho_Giftcard_Block_Pdf_Giftcard extends Mage_Core_Block_Pdf
         $this->setData('giftcards', $giftcards);
 
         // Auto-detect store from first gift card if not already set
-        if (!$this->_store && !empty($giftcards)) {
+        if (!$this->_store && $giftcards !== []) {
             $firstCard = reset($giftcards);
             if ($firstCard->getStoreId()) {
                 $this->setStore(Mage::app()->getStore($firstCard->getStoreId()));

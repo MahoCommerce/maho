@@ -498,7 +498,7 @@ class Table
             $position++;
         }
 
-        if (empty($columns)) {
+        if ($columns === []) {
             throw new \Maho\Db\Exception('Columns for index are not defined');
         }
 

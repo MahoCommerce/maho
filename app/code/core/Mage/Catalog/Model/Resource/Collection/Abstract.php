@@ -67,7 +67,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
     #[\Override]
     protected function _getLoadAttributesSelect(string $table, array $attributeIds = []): Maho\Db\Select
     {
-        if (empty($attributeIds)) {
+        if ($attributeIds === []) {
             $attributeIds = $this->_selectAttributes;
         }
         $storeId = $this->getStoreId();

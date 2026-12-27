@@ -125,7 +125,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
                 $_to = max($_to, $_categoryInfo['children_count']);
             }
         }
-        if (empty($pathFilter)) {
+        if ($pathFilter === []) {
             $pathFilter = $this->_storeRootCategoryPath . '/';
         }
         $collection = $this->getCollection();

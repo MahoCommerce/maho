@@ -50,7 +50,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
         // Set custom filter for in product flag
         if ($column->getId() === 'in_products') {
             $productIds = $this->_getSelectedProducts();
-            if (empty($productIds)) {
+            if ($productIds === []) {
                 $productIds = 0;
             }
             if ($column->getFilter()->getValue()) {
@@ -82,7 +82,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
 
         if ($this->isReadonly()) {
             $productIds = $this->_getSelectedProducts();
-            if (empty($productIds)) {
+            if ($productIds === []) {
                 $productIds = [0];
             }
             $collection->addFieldToFilter('entity_id', ['in' => $productIds]);

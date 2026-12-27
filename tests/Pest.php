@@ -267,7 +267,7 @@ function getItems(array $response): array
     if (isset($json['hydra:member'])) {
         return $json['hydra:member'];
     }
-    if (is_array($json) && (empty($json) || isset($json[0]))) {
+    if (is_array($json) && ($json === [] || isset($json[0]))) {
         return $json;
     }
     return [];

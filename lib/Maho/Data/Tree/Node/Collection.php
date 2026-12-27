@@ -135,7 +135,7 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
 
     public function lastNode(): ?Node
     {
-        return empty($this->_nodes) ? null : $this->_nodes[count($this->_nodes) - 1];
+        return $this->_nodes === [] ? null : $this->_nodes[count($this->_nodes) - 1];
     }
 
     public function searchById(int|string|null $nodeId): ?Node

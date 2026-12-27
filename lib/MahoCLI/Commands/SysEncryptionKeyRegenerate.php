@@ -100,7 +100,7 @@ class SysEncryptionKeyRegenerate extends BaseMahoCommand
 
             $allFailures = $this->validateAllEncryptedData($output, $readConnection);
 
-            if (!empty($allFailures)) {
+            if ($allFailures !== []) {
                 $output->writeln('');
                 $output->writeln('<error>Decryption validation failed! The following values could not be decrypted:</error>');
                 $failureTable = new Table($output);
@@ -287,7 +287,7 @@ class SysEncryptionKeyRegenerate extends BaseMahoCommand
             ->where('value IS NOT NULL AND path IN (?)', $encryptedPaths);
         $encryptedData = $readConnection->fetchAll($select);
 
-        if (empty($encryptedData)) {
+        if ($encryptedData === []) {
             $output->writeln('<info>No encrypted configurations to re-encrypt.</info>');
             return;
         }

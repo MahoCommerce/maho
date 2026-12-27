@@ -199,7 +199,7 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
      */
     public function getEnv(): array
     {
-        if (empty($this->envStore)) {
+        if ($this->envStore === []) {
             $this->envStore = getenv();
         }
         return $this->envStore;

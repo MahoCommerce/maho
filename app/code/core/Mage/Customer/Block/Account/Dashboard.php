@@ -76,7 +76,7 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
     public function getPrimaryAddresses(): false|array
     {
         $addresses = $this->getCustomer()->getPrimaryAddresses();
-        if (empty($addresses)) {
+        if ($addresses === []) {
             return false;
         }
         return $addresses;

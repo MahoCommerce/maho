@@ -190,7 +190,7 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
     public function convertStreetLines(array $origStreets, int $toCount): array
     {
         $lines = [];
-        if (!empty($origStreets) && $toCount > 0) {
+        if ($origStreets !== [] && $toCount > 0) {
             $countArgs = (int) floor(count($origStreets) / $toCount);
             $modulo = count($origStreets) % $toCount;
             $offset = 0;

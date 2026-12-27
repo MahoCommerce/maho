@@ -1100,7 +1100,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         }
         $errors = [...$errors, ...array_values($fieldErrors)];
 
-        if (empty($errors)) {
+        if ($errors === []) {
             return true;
         }
         return $errors;
@@ -1187,7 +1187,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
             $errors[] = Mage::helper('customer')->__('Please make sure your passwords match.');
         }
 
-        if (empty($errors)) {
+        if ($errors === []) {
             return true;
         }
         return $errors;

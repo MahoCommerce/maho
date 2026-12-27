@@ -104,7 +104,7 @@ function createTestProductWithOptions(): array
             if (!empty($spec['imageSizeY'])) {
                 $updates[] = 'image_size_y = ' . (int) $spec['imageSizeY'];
             }
-            if (!empty($updates)) {
+            if ($updates !== []) {
                 $write->query('UPDATE catalog_product_option SET ' . implode(', ', $updates) . " WHERE option_id = {$optId}");
             }
         }
@@ -221,7 +221,7 @@ function addItemWithOptions(array $options, array $optionsFiles = []): array
         'options' => $options,
     ];
 
-    if (!empty($optionsFiles)) {
+    if ($optionsFiles !== []) {
         $payload['options_files'] = $optionsFiles;
     }
 

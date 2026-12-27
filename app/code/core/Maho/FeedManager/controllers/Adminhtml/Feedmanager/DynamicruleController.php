@@ -212,7 +212,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_DynamicruleController extends Mage_
         // Convert flat form data to recursive structure (same logic as Mage_Rule_Model_Abstract)
         $arr = $this->_convertFlatToRecursive($conditionsData);
 
-        if (empty($arr) || !isset($arr[1])) {
+        if ($arr === [] || !isset($arr[1])) {
             return [];
         }
 

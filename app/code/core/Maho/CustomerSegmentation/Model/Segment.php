@@ -66,7 +66,7 @@ class Maho_CustomerSegmentation_Model_Segment extends Mage_Rule_Model_Abstract
             $conditions = $this->getConditionsSerialized();
             if (!empty($conditions)) {
                 $conditions = $this->_decodeRuleData($conditions, 'conditions_serialized');
-                if (is_array($conditions) && !empty($conditions)) {
+                if (is_array($conditions) && $conditions !== []) {
                     // Force reset conditions before loading to prevent duplicates
                     $this->_conditions->setConditions([]);
                     $this->_conditions->loadArray($conditions);

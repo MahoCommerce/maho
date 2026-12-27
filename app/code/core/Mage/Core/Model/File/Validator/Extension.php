@@ -135,7 +135,7 @@ class Mage_Core_Model_File_Validator_Extension
         }
 
         // ALWAYS check forbidden list first (security priority)
-        if (!empty($this->forbiddenExtensions) && in_array($extension, $this->forbiddenExtensions)) {
+        if ($this->forbiddenExtensions !== [] && in_array($extension, $this->forbiddenExtensions)) {
             $this->messages[] = sprintf($this->messageTemplates[self::FORBIDDEN_EXTENSION], $extension);
             return false;
         }

@@ -106,7 +106,7 @@ class Maho_Giftcard_Model_Resource_Giftcard extends Mage_Core_Model_Resource_Db_
     protected function _validateWebsiteIds(Mage_Core_Model_Abstract $object, array $ids): void
     {
         // An empty set would orphan the card on every website; delete the card instead
-        if (empty($ids)) {
+        if ($ids === []) {
             throw new Mage_Core_Exception(
                 Mage::helper('giftcard')->__('A gift card must be associated with at least one website.'),
             );

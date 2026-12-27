@@ -519,7 +519,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
             }
         }
 
-        if (!empty($products)) {
+        if ($products !== []) {
             foreach ($products as $productId) {
                 $product = Mage::getModel('catalog/product')
                     ->setStoreId($this->getStoreId())
@@ -1826,7 +1826,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
                 $attributesForSave[] = 'shipping_address_id';
             }
 
-            if (!empty($attributesForSave)) {
+            if ($attributesForSave !== []) {
                 $this->_getResource()->saveAttribute($this, $attributesForSave);
             }
         }

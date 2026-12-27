@@ -250,7 +250,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
      */
     protected function &_applyDecorators(string $value, array $decorators): string
     {
-        if (empty($decorators)) {
+        if ($decorators === []) {
             return $value;
         }
         switch (array_shift($decorators)) {
@@ -258,7 +258,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
                 $value = '<span class="nobr">' . $value . '</span>';
                 break;
         }
-        if (!empty($decorators)) {
+        if ($decorators !== []) {
             return $this->_applyDecorators($value, $decorators);
         }
         return $value;

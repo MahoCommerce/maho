@@ -267,7 +267,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
      */
     protected function _getNextAddressRow(array &$customerAddress): array
     {
-        if (!empty($customerAddress)) {
+        if ($customerAddress !== []) {
             $addressId  = array_key_first($customerAddress);
             $addressRow = current($customerAddress);
             unset($customerAddress[$addressId]);

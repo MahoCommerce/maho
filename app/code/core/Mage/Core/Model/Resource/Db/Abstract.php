@@ -353,7 +353,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
                 if ($this->_getWriteAdapter()->fetchOne($select) !== false) {
                     $data = $this->_prepareDataForSave($object);
                     unset($data[$this->getIdFieldName()]);
-                    if (!empty($data)) {
+                    if ($data !== []) {
                         $this->_getWriteAdapter()->update($this->getMainTable(), $data, $condition);
                     }
                 } else {
@@ -509,7 +509,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     {
         $existent = [];
         $fields = $this->getUniqueFields();
-        if (!empty($fields)) {
+        if ($fields !== []) {
             $data = new \Maho\DataObject($this->_prepareDataForSave($object));
             $select = $this->_getWriteAdapter()->select()
                 ->from($this->getMainTable());
@@ -538,7 +538,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
             }
         }
 
-        if (!empty($existent)) {
+        if ($existent !== []) {
             if (count($existent) === 1) {
                 $error = Mage::helper('core')->__('%s already exists.', $existent[0]);
             } else {

@@ -504,7 +504,7 @@ class ApiV2Helper
     public static function graphql(string $query, array $variables = [], ?string $token = null): array
     {
         $data = ['query' => $query];
-        if (!empty($variables)) {
+        if ($variables !== []) {
             $data['variables'] = $variables;
         }
         return self::request('POST', '/api/graphql', $data, $token);
@@ -814,7 +814,7 @@ class ApiV2Helper
 
         $status = 500;
         $responseHeaders = http_get_last_response_headers() ?? [];
-        if (!empty($responseHeaders)) {
+        if ($responseHeaders !== []) {
             if (preg_match('/HTTP\/\d+\.?\d*\s+(\d+)/', $responseHeaders[0], $matches)) {
                 $status = (int) $matches[1];
             }
@@ -1010,7 +1010,7 @@ class ApiV2Helper
 
         $status = 500;
         $responseHeaders = http_get_last_response_headers() ?? [];
-        if (!empty($responseHeaders)) {
+        if ($responseHeaders !== []) {
             if (preg_match('/HTTP\/\d+\.?\d*\s+(\d+)/', $responseHeaders[0], $matches)) {
                 $status = (int) $matches[1];
             }

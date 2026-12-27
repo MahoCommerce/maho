@@ -152,7 +152,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
             ->from($this->_reviewStoreTable, ['store_id'])
             ->where('review_id = :review_id');
         $stores = $adapter->fetchCol($select, [':review_id' => $object->getId()]);
-        if (empty($stores) && Mage::app()->isSingleStoreMode()) {
+        if ($stores === [] && Mage::app()->isSingleStoreMode()) {
             $object->setStores([Mage::app()->getStore(true)->getId()]);
         } else {
             $object->setStores($stores);

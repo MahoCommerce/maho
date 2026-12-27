@@ -123,7 +123,7 @@ class Maho_FeedManager_Model_Validator
             $this->_warnings[] = 'XML contains no product items';
         }
 
-        return empty($this->_errors);
+        return $this->_errors === [];
     }
 
     /**
@@ -205,7 +205,7 @@ class Maho_FeedManager_Model_Validator
             $this->_warnings[] = 'CSV contains only headers, no data rows';
         }
 
-        return empty($this->_errors);
+        return $this->_errors === [];
     }
 
     /**
@@ -268,11 +268,11 @@ class Maho_FeedManager_Model_Validator
         $products = $data['products'] ?? $data;
         if (!is_array($products)) {
             $this->_warnings[] = 'Could not find products array in JSON';
-        } elseif (empty($products)) {
+        } elseif ($products === []) {
             $this->_warnings[] = 'JSON contains no products';
         }
 
-        return empty($this->_errors);
+        return $this->_errors === [];
     }
 
     /**
@@ -378,7 +378,7 @@ class Maho_FeedManager_Model_Validator
             return false;
         }
 
-        return empty($this->_errors);
+        return $this->_errors === [];
     }
 
     /**
@@ -430,7 +430,7 @@ class Maho_FeedManager_Model_Validator
      */
     public function isValid(): bool
     {
-        return empty($this->_errors);
+        return $this->_errors === [];
     }
 
     /**

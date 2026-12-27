@@ -191,7 +191,7 @@ class Mysql extends AbstractPdoAdapter
             // Use Pdo\Mysql class constants (PHP 8.4+) or fallback to PDO constants (PHP 8.3)
             $driverOptions[class_exists(\Pdo\Mysql::class) ? \Pdo\Mysql::ATTR_USE_BUFFERED_QUERY : \Pdo\Mysql::ATTR_USE_BUFFERED_QUERY] = true;
         }
-        if (!empty($driverOptions)) {
+        if ($driverOptions !== []) {
             $params['driverOptions'] = $driverOptions;
         }
 
@@ -1749,7 +1749,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         $updateFields = [];
-        if (empty($fields)) {
+        if ($fields === []) {
             $fields = $cols;
         }
 
@@ -2069,7 +2069,7 @@ class Mysql extends AbstractPdoAdapter
         $definition = [];
         $primary    = [];
         $columns    = $table->getColumns();
-        if (empty($columns)) {
+        if ($columns === []) {
             throw new \Maho\Db\Exception('Table columns are not defined');
         }
 
@@ -2087,7 +2087,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         // PRIMARY KEY
-        if (!empty($primary)) {
+        if ($primary !== []) {
             asort($primary, SORT_NUMERIC);
             $primary      = array_map($this->quoteIdentifier(...), array_keys($primary));
             $definition[] = sprintf('  PRIMARY KEY (%s)', implode(', ', $primary));
@@ -2105,7 +2105,7 @@ class Mysql extends AbstractPdoAdapter
     {
         $definition = [];
         $indexes    = $table->getIndexes();
-        if (!empty($indexes)) {
+        if ($indexes !== []) {
             foreach ($indexes as $indexData) {
                 if (!empty($indexData['TYPE'])) {
                     switch ($indexData['TYPE']) {
@@ -2152,7 +2152,7 @@ class Mysql extends AbstractPdoAdapter
         $definition = [];
         $relations  = $table->getForeignKeys();
 
-        if (!empty($relations)) {
+        if ($relations !== []) {
             foreach ($relations as $fkData) {
                 $onDelete = $this->_getDdlAction($fkData['ON_DELETE']);
                 $onUpdate = $this->_getDdlAction($fkData['ON_UPDATE']);
@@ -3546,7 +3546,7 @@ class Mysql extends AbstractPdoAdapter
                 $tmp = '';
 
                 // Add join type for all but the first table
-                if (!empty($from)) {
+                if ($from !== []) {
                     $tmp .= ' ' . strtoupper($tableInfo['joinType']) . ' ';
                 }
 
@@ -3554,7 +3554,7 @@ class Mysql extends AbstractPdoAdapter
                 $tmp .= $this->quoteTableAs($tableInfo['tableName'], $correlationName, true);
 
                 // Add join condition
-                if (!empty($tableInfo['joinCondition']) && !empty($from)) {
+                if (!empty($tableInfo['joinCondition']) && $from !== []) {
                     $tmp .= ' ON ' . $tableInfo['joinCondition'];
                 }
 

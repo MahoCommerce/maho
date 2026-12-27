@@ -220,7 +220,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      */
     public function reindexProductIds(array $ids): static
     {
-        if (empty($ids)) {
+        if ($ids === []) {
             return $this;
         }
         self::runWithTmpTableLock(function () use ($ids): void {

@@ -763,7 +763,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
                 if (is_array($value)) {
                     if (is_array($validatedValue)) {
                         $result = array_intersect($value, $validatedValue);
-                        $result = !empty($result);
+                        $result = $result !== [];
                     } else {
                         return false;
                     }
@@ -804,7 +804,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
                 } elseif (is_array($value)) {
                     if (is_array($validatedValue)) {
                         $result = array_intersect($value, $validatedValue);
-                        $result = !empty($result);
+                        $result = $result !== [];
                     } else {
                         return false;
                     }

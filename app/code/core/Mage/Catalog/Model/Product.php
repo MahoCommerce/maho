@@ -1658,7 +1658,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     public function canConfigure(): bool
     {
         $options = $this->getOptions();
-        return !empty($options) || $this->getTypeInstance(true)->canConfigure($this);
+        return $options !== [] || $this->getTypeInstance(true)->canConfigure($this);
     }
 
     /**
@@ -2034,7 +2034,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         /**
          * unload product options
          */
-        if (!empty($this->_options)) {
+        if ($this->_options !== []) {
             foreach ($this->_options as $option) {
                 $option->setProduct();
                 $option->clearInstance();

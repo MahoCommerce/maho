@@ -185,7 +185,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
             }
         }
 
-        return empty($containersFiltered) ? $containersAll : $containersFiltered;
+        return $containersFiltered === [] ? $containersAll : $containersFiltered;
     }
 
     /**

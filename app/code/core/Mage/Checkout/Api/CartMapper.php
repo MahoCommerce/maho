@@ -254,7 +254,7 @@ class CartMapper
             }
         }
 
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
 
@@ -290,7 +290,7 @@ class CartMapper
             }
         }
 
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
 

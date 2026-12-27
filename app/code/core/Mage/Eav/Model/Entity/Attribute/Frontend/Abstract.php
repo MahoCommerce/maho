@@ -118,7 +118,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
             $out[] = $inputRuleClass;
         }
 
-        if (!empty($out)) {
+        if ($out !== []) {
             $out = implode(' ', $out);
         } else {
             $out = '';

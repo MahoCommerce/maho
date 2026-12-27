@@ -21,7 +21,7 @@ class Mage_Tag_Block_Customer_Tags extends Mage_Customer_Block_Account_Dashboard
 
     protected function _loadTags(): void
     {
-        if (empty($this->_tags)) {
+        if ($this->_tags === []) {
             $this->_tags = [];
 
             $tags = Mage::getResourceModel('tag/tag_collection')

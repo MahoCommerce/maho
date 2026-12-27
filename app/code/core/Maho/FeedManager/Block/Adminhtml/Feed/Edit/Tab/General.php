@@ -311,7 +311,7 @@ JS;
             ];
         }
 
-        if (!empty($platformOptions)) {
+        if ($platformOptions !== []) {
             $options[] = ['label' => $this->__('Platform Templates'), 'value' => $platformOptions];
         }
 

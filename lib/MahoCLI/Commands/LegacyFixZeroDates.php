@@ -55,7 +55,7 @@ class LegacyFixZeroDates extends BaseMahoCommand
         $defaults = ZeroDateScanner::findZeroDateDefaults($adapter);
         $values = ZeroDateScanner::findZeroDateValues($adapter);
 
-        if (empty($defaults) && empty($values)) {
+        if ($defaults === [] && $values === []) {
             $output->writeln('<info>No zero dates found, nothing to fix.</info>');
             return Command::SUCCESS;
         }
@@ -104,7 +104,7 @@ class LegacyFixZeroDates extends BaseMahoCommand
             }
         }
 
-        if (!empty($manual)) {
+        if ($manual !== []) {
             $output->writeln('');
             $output->writeln('<comment>Manual attention needed (a NULL fix would violate the column definition):</comment>');
             foreach ($manual as $line) {

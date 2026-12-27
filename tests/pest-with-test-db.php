@@ -559,7 +559,7 @@ class PestTestRunner
     private function runPest(array $args): int
     {
         $pestCmd = './vendor/bin/pest --colors=always';
-        if (!empty($args)) {
+        if ($args !== []) {
             $pestCmd .= ' ' . implode(' ', array_map(escapeshellarg(...), $args));
         }
 

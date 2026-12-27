@@ -55,7 +55,7 @@ class Mage_Sales_Model_Order_Pdf_Invoice extends Mage_Sales_Model_Order_Pdf_Abst
             $invoices = $invoices->getItems();
         }
 
-        if (empty($invoices)) {
+        if ($invoices === []) {
             return '';
         }
 

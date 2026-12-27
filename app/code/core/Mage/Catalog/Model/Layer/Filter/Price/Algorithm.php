@@ -108,7 +108,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      */
     protected function _binarySearch(float|int $value, ?array $limits = null): int
     {
-        if (empty($this->_prices)) {
+        if ($this->_prices === []) {
             return -1;
         }
 
@@ -419,7 +419,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
             }
         }
 
-        return empty($result) ? [1 => []] : $result;
+        return $result === [] ? [1 => []] : $result;
     }
 
     /**
@@ -434,7 +434,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
         $i = 0;
         $pricesCount = count($this->_prices);
-        while ($i < $pricesCount && !empty($separators)) {
+        while ($i < $pricesCount && $separators !== []) {
             $i = $this->_binarySearch($separators[0], [$i]);
             if ($i === -1) {
                 break;
@@ -477,7 +477,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
             $newLastSeparator = $lastSeparator;
 
             $pricesPerInterval = $this->_count / $this->_getCalculatedIntervalsNumber();
-            while (!empty($separator) && !array_key_exists($i, $result)) {
+            while ($separator !== [] && !array_key_exists($i, $result)) {
                 $separatorsPortion = array_shift($separator);
                 $bestSeparator = $this->_findBestSeparator($i, $separatorsPortion);
                 if ($bestSeparator && $bestSeparator[2] > 0) {

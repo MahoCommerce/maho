@@ -98,7 +98,7 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
     public function getCompositeProductIds(array $productIds): array
     {
         $compositeTypes = Mage::getSingleton('catalog/product_type')->getCompositeTypes();
-        if (empty($compositeTypes) || empty($productIds)) {
+        if (empty($compositeTypes) || $productIds === []) {
             return [];
         }
 

@@ -123,7 +123,7 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
                 break;
             }
         }
-        if (empty($result)) {
+        if ($result === []) {
             $this->_critical('Product image not found', Mage_Api2_Model_Server::HTTP_NOT_FOUND);
         }
         return $result;

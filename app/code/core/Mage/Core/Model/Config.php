@@ -775,7 +775,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
             $moduleFiles[basename($file)] = $file;
         }
 
-        if (empty($moduleFiles)) {
+        if ($moduleFiles === []) {
             return false;
         }
 
@@ -1469,7 +1469,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
             $pathValue = (string) $store->descend($path);
 
-            if (empty($allowValues)) {
+            if ($allowValues === []) {
                 $storeValues[$key] = $pathValue;
             } elseif (in_array($pathValue, $allowValues)) {
                 $storeValues[$key] = $pathValue;

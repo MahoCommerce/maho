@@ -250,7 +250,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
             $entityIds = array_keys($chunk);
 
             // Load attributes efficiently for just these categories
-            if ($includeImages && !empty($entityIds)) {
+            if ($includeImages && $entityIds !== []) {
                 $attributes = $categoryResource->loadAttributesForIds($entityIds, $storeId);
 
                 // Merge attribute data back into collection items
@@ -303,7 +303,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
             $entityIds = array_keys($chunk);
 
             // Load attributes efficiently for just these products
-            if ($includeImages && !empty($entityIds)) {
+            if ($includeImages && $entityIds !== []) {
                 $attributes = $productResource->loadAttributesForIds($entityIds, $storeId);
 
                 // Merge attribute data back into collection items
@@ -392,7 +392,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
      */
     public function writeSingleSitemapFile(string $type, array $items, string $baseUrl, string $lastmod, string $changefreq, float $priority, int $pageNumber, int $totalItems, int $maxUrlsPerFile): void
     {
-        if (empty($items)) {
+        if ($items === []) {
             return;
         }
 
@@ -456,7 +456,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
      */
     protected function generateSitemapIndex(int $storeId, string $baseUrl, string $date): void
     {
-        if (empty($this->_sitemapFiles)) {
+        if ($this->_sitemapFiles === []) {
             return;
         }
 

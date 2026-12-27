@@ -40,7 +40,7 @@ class Maho_FeedManager_Model_Transformer_DefaultValue extends Maho_FeedManager_M
         $default = $this->_getOption($options, 'default', '');
         $emptyIncludesZero = (bool) $this->_getOption($options, 'empty_includes_zero', false);
 
-        $isEmpty = $value === null || $value === '' || (is_array($value) && empty($value));
+        $isEmpty = $value === null || $value === '' || (is_array($value) && $value === []);
 
         if ($emptyIncludesZero && ($value === 0 || $value === '0' || $value === 0.0)) {
             $isEmpty = true;

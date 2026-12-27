@@ -56,7 +56,7 @@ class Maho_FeedManager_Model_Writer_Csv implements Maho_FeedManager_Model_Writer
         }
 
         // Pre-define headers from platform if available AND no custom headers already set
-        if ($platform && empty($this->_headers)) {
+        if ($platform && $this->_headers === []) {
             $this->_headers = array_keys($platform->getAllAttributes());
         }
 
@@ -73,7 +73,7 @@ class Maho_FeedManager_Model_Writer_Csv implements Maho_FeedManager_Model_Writer
         // Write headers on first product (if enabled)
         if (!$this->_headerWritten) {
             // If no predefined headers, use keys from first product
-            if (empty($this->_headers)) {
+            if ($this->_headers === []) {
                 $this->_headers = array_keys($productData);
             }
             if ($this->_includeHeader) {
@@ -112,7 +112,7 @@ class Maho_FeedManager_Model_Writer_Csv implements Maho_FeedManager_Model_Writer
         }
 
         // Restore headers from platform so writeProduct() maintains column order
-        if ($platform && empty($this->_headers)) {
+        if ($platform && $this->_headers === []) {
             $this->_headers = array_keys($platform->getAllAttributes());
         }
 
@@ -251,7 +251,7 @@ class Maho_FeedManager_Model_Writer_Csv implements Maho_FeedManager_Model_Writer
         $csvColumns = $feed->getCsvColumns();
         if ($csvColumns) {
             $columns = Mage::helper('core')->jsonDecode($csvColumns);
-            if (is_array($columns) && !empty($columns)) {
+            if (is_array($columns) && $columns !== []) {
                 $this->setColumns($columns);
             }
         }

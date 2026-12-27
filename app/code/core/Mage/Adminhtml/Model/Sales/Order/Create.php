@@ -293,7 +293,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         if ($orderShippingAddress) {
             $addressDiff = array_diff_assoc($orderShippingAddress->getData(), $order->getBillingAddress()->getData());
             unset($addressDiff['address_type'], $addressDiff['entity_id']);
-            $orderShippingAddress->setSameAsBilling(empty($addressDiff));
+            $orderShippingAddress->setSameAsBilling($addressDiff === []);
         }
 
         $this->_initBillingAddressFromOrder($order);
@@ -1573,7 +1573,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
             Mage::throwException(Mage::helper('adminhtml')->__('Please select a store.'));
         }
 
-        if (!empty($this->_errors)) {
+        if ($this->_errors !== []) {
             foreach ($this->_errors as $error) {
                 $this->getSession()->addError($error);
             }

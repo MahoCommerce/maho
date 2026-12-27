@@ -240,7 +240,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
         $dbRanges   = $this->getRangeItemCounts($range);
         $data       = [];
 
-        if (!empty($dbRanges)) {
+        if ($dbRanges !== []) {
             $lastIndex = array_keys($dbRanges);
             $lastIndex = $lastIndex[count($lastIndex) - 1];
 

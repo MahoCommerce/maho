@@ -136,7 +136,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
             $select->where($alias . '.' . $whereColumn . ' <= ?', $to);
         }
 
-        if (!empty($additionalWhere)) {
+        if ($additionalWhere !== []) {
             foreach ($additionalWhere as $condition) {
                 if (is_array($condition) && count($condition) === 2) {
                     $condition = $adapter->quoteInto($condition[0], $condition[1]);
@@ -239,7 +239,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
             $select->where($relatedAlias . '.' . $whereColumn . ' <= ?', $to);
         }
 
-        if (!empty($additionalWhere)) {
+        if ($additionalWhere !== []) {
             foreach ($additionalWhere as $condition) {
                 if (is_array($condition) && count($condition) === 2) {
                     $condition = $adapter->quoteInto($condition[0], $condition[1]);
@@ -304,7 +304,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
             $from ?: null,
             $to,
         );
-        if (empty($periods)) {
+        if ($periods === []) {
             return $column;
         }
 

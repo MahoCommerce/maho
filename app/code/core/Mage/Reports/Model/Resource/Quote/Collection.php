@@ -65,7 +65,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
             ->addSubtotal($storeIds, $filter)
             ->addCustomerData($filter)
             ->setOrder('updated_at');
-        if (!empty($storeIds)) {
+        if ($storeIds !== []) {
             $this->addFieldToFilter('store_id', ['in' => $storeIds]);
         }
 

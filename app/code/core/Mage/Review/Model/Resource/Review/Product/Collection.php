@@ -60,7 +60,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
         $storeId = [$storeId];
 
-        if (!empty($this->_storesIds)) {
+        if ($this->_storesIds !== []) {
             $this->_storesIds = array_intersect($this->_storesIds, $storeId);
         } else {
             $this->_storesIds = $storeId;
@@ -84,7 +84,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
             $storeId = [$storeId];
         }
 
-        if (!empty($this->_storesIds)) {
+        if ($this->_storesIds !== []) {
             $this->_storesIds = array_intersect($this->_storesIds, $storeId);
         } else {
             $this->_storesIds = $storeId;
@@ -106,7 +106,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
             $storesIds = array_shift($storesIds);
         }
 
-        if (is_array($storesIds) && !empty($storesIds)) {
+        if (is_array($storesIds) && $storesIds !== []) {
             // Use a subquery instead of JOIN+GROUP BY to avoid ONLY_FULL_GROUP_BY violations.
             // The subquery filters to reviews that exist in any of the requested stores
             // without adding extra rows (no GROUP BY needed, cardinality is preserved).

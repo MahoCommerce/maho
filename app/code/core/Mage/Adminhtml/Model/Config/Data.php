@@ -325,7 +325,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     public function extendConfig(string $path, bool $full = true, array $oldConfig = []): array
     {
         $extended = $this->_getPathConfig($path, $full);
-        if (!empty($oldConfig)) {
+        if ($oldConfig !== []) {
             return $oldConfig + $extended;
         }
         return $extended;

@@ -64,7 +64,7 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
      */
     public function loadAttributesForIds(array $entityIds, int $storeId): array
     {
-        if (empty($entityIds)) {
+        if ($entityIds === []) {
             return [];
         }
 

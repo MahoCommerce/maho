@@ -221,7 +221,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
      */
     protected function _updateIndexTable(array $data): static
     {
-        if (empty($data)) {
+        if ($data === []) {
             return $this;
         }
 

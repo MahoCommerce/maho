@@ -555,7 +555,7 @@ class Mage_Core_Model_Resource_Setup
             }
         }
 
-        if (empty($typeFiles) && empty($dbFiles)) {
+        if ($typeFiles === [] && $dbFiles === []) {
             return [];
         }
 
@@ -600,7 +600,7 @@ class Mage_Core_Model_Resource_Setup
             }
         }
 
-        if (empty($files)) {
+        if ($files === []) {
             return [];
         }
 

@@ -169,7 +169,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
                     $messages[] = $error['detail'];
                 }
             }
-            if (!empty($messages)) {
+            if ($messages !== []) {
                 return 'USPS API Error: ' . implode('; ', $messages);
             }
         }

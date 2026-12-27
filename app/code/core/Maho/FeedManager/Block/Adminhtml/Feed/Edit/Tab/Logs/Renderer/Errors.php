@@ -23,7 +23,7 @@ class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tab_Logs_Renderer_Errors extend
         }
 
         $errors = Mage::helper('core')->jsonDecode($errorMessages);
-        if (!is_array($errors) || empty($errors)) {
+        if (!is_array($errors) || $errors === []) {
             return '<span class="grid-severity-notice"><span>' . $this->__('None') . '</span></span>';
         }
 

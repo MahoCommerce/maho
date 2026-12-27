@@ -716,7 +716,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
             $result[] = Mage::helper('adminhtml')->__('Invalid current password.');
         }
 
-        if (empty($result)) {
+        if ($result === []) {
             $result = true;
         }
         return $result;

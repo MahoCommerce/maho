@@ -57,7 +57,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     #[\Override]
     protected function _afterSave(): static
     {
-        if (!empty($this->_relatedOrders)) {
+        if ($this->_relatedOrders !== []) {
             $this->_saveOrderRelations();
         }
         return parent::_afterSave();

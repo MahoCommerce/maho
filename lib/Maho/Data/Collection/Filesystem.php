@@ -204,7 +204,7 @@ class Filesystem extends Collection
                 }
             }
         }
-        if (empty($collectedResult)) {
+        if ($collectedResult === []) {
             return;
         }
 
@@ -238,7 +238,7 @@ class Filesystem extends Collection
         if ($this->isLoaded()) {
             return $this;
         }
-        if (empty($this->_targetDirs)) {
+        if ($this->_targetDirs === []) {
             throw new \Exception('Please specify at least one target directory.');
         }
 

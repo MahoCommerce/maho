@@ -62,7 +62,7 @@ abstract class Mage_Catalog_Block_Product_Widget_Abstract extends Mage_Catalog_B
      */
     protected function _getOrderByIdsExpr(array $ids, string $field = 'e.entity_id'): Maho\Db\Expr
     {
-        if (empty($ids)) {
+        if ($ids === []) {
             return new Maho\Db\Expr('NULL');
         }
         $cases = '';
@@ -122,7 +122,7 @@ abstract class Mage_Catalog_Block_Product_Widget_Abstract extends Mage_Catalog_B
     protected function _prepareStorefrontCollection(array $productIds): Mage_Catalog_Model_Resource_Product_Collection
     {
         $collection = $this->_newStorefrontCollection();
-        if (empty($productIds)) {
+        if ($productIds === []) {
             $collection->getSelect()->where('1 = 0');
             return $collection;
         }

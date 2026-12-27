@@ -330,7 +330,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         $dto->childrenIds = $childrenIds;
 
         // Include children categories if requested
-        if ($includeChildren && !empty($dto->childrenIds)) {
+        if ($includeChildren && $dto->childrenIds !== []) {
             $childCollection = \Mage::getModel('catalog/category')
                 ->getCollection()
                 ->addAttributeToSelect(['name', 'url_key', 'url_path', 'image', 'is_active', 'is_anchor', 'include_in_menu', 'position', 'level', 'description', 'display_mode', 'landing_page', 'page_layout', 'available_sort_by', 'default_sort_by', 'meta_robots', 'filter_price_range', 'custom_design', 'custom_design_from', 'custom_design_to', 'custom_layout_update', 'custom_use_parent_settings', 'custom_apply_to_products'])
