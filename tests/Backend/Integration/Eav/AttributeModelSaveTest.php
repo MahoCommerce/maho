@@ -61,13 +61,13 @@ it('refuses the same attribute in the service', function (): void {
 it('refuses a code that is too long in a direct save of the model', function (): void {
     $attribute = attributeModelNew('Pest_Model_' . str_repeat('a', Mage_Eav_Model_Entity_Attribute::ATTRIBUTE_CODE_MAX_LENGTH));
 
-    expect(fn() => $attribute->save())->toThrow(Mage_Eav_Exception::class);
+    expect(fn(): Mage_Catalog_Model_Resource_Eav_Attribute => $attribute->save())->toThrow(Mage_Eav_Exception::class);
 });
 
 it('refuses a code that the product model reserves in a direct save of the model', function (): void {
     $attribute = attributeModelNew('type_instance');
 
-    expect(fn() => $attribute->save())->toThrow(Mage_Core_Exception::class, "The attribute code 'type_instance' is reserved by system.");
+    expect(fn(): Mage_Catalog_Model_Resource_Eav_Attribute => $attribute->save())->toThrow(Mage_Core_Exception::class, "The attribute code 'type_instance' is reserved by system.");
 });
 
 it('keeps the deprecated observer of the reserved codes', function (): void {

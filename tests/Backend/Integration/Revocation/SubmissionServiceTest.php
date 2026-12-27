@@ -271,9 +271,9 @@ describe('Revocation submission service', function () {
     it('rejects submissions with missing required fields without writing a row', function () {
         $countBefore = Mage::getResourceModel('revocation/request_collection')->getSize();
 
-        expect(fn() => revocation_submit(revocation_submit_input(['customer_name' => '  '])))
+        expect(fn(): ?Maho_Revocation_Model_Request => revocation_submit(revocation_submit_input(['customer_name' => '  '])))
             ->toThrow(Mage_Core_Exception::class);
-        expect(fn() => revocation_submit(revocation_submit_input(['email' => 'not-an-email'])))
+        expect(fn(): ?Maho_Revocation_Model_Request => revocation_submit(revocation_submit_input(['email' => 'not-an-email'])))
             ->toThrow(Mage_Core_Exception::class);
 
         expect(Mage::getResourceModel('revocation/request_collection')->getSize())->toBe($countBefore);

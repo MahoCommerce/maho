@@ -113,7 +113,7 @@ it('keeps worker claims outside business transactions', function (): void {
     $adapter = queueAdapter();
     $adapter->beginTransaction();
     try {
-        expect(fn() => [...$transport->get()])->toThrow(\Symfony\Component\Messenger\Exception\TransportException::class);
+        expect(fn(): array => [...$transport->get()])->toThrow(\Symfony\Component\Messenger\Exception\TransportException::class);
     } finally {
         $adapter->rollBack();
     }

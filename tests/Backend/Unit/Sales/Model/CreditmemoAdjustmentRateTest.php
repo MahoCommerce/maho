@@ -43,7 +43,7 @@ it('records no adjustment in an order currency it cannot convert into', function
 it('takes a partial refund notification on an order that has no rate', function () {
     $creditmemo = creditmemoForOrder(null);
 
-    expect(fn() => $creditmemo->setAdjustmentNegative(120.0))->not->toThrow(Mage_Core_Exception::class);
+    expect(fn(): Mage_Sales_Model_Order_Creditmemo => $creditmemo->setAdjustmentNegative(120.0))->not->toThrow(Mage_Core_Exception::class);
     expect((float) $creditmemo->getData('base_adjustment_negative'))->toBe(120.0);
 });
 

@@ -37,7 +37,7 @@ it('restores the error level after the call', function () {
     $level = error_reporting(E_ALL);
 
     try {
-        withoutDeprecations(fn() => null);
+        withoutDeprecations(fn(): null => null);
 
         expect(error_reporting())->toBe(E_ALL);
     } finally {

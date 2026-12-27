@@ -79,6 +79,6 @@ it('places the order with the new order email, unless the mutation asks for none
 });
 
 it('refuses a shipping method without a rate with the message of the cart service', function () {
-    expect(fn() => adminGraphQlPlaceOrder($this->quote, ['shippingMethod' => 'pest_none']))
+    expect(fn(): array => adminGraphQlPlaceOrder($this->quote, ['shippingMethod' => 'pest_none']))
         ->toThrow(Mage_Core_Exception::class, 'Shipping method is not available for this address');
 });

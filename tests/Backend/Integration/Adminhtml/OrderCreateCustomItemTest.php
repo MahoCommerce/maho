@@ -47,7 +47,7 @@ function customItemsOf(Mage_Sales_Model_Quote $quote): array
 {
     return array_values(array_filter(
         $quote->getAllItems(),
-        fn(Mage_Sales_Model_Quote_Item $item) => $item->isCustomItem(),
+        fn(Mage_Sales_Model_Quote_Item $item): bool => $item->isCustomItem(),
     ));
 }
 
@@ -78,7 +78,7 @@ function customItemPlace(Mage_Sales_Model_Quote $quote): Mage_Sales_Model_Order
 function customItemFailOnPhpError(callable $body): void
 {
     set_error_handler(
-        fn(int $errno, string $errstr, string $errfile, int $errline) => throw new ErrorException($errstr, 0, $errno, $errfile, $errline),
+        fn(int $errno, string $errstr, string $errfile, int $errline): never => throw new ErrorException($errstr, 0, $errno, $errfile, $errline),
         E_WARNING | E_DEPRECATED,
     );
     try {
@@ -102,7 +102,7 @@ afterEach(function () {
 it('adds a line with the entered name, price and tax class', function () {
     $quote = customItemEmptyQuote();
     customItemOrderCreate($quote)->addCustomItem('Installation', 40.0, CUSTOM_ITEM_TAX_CLASS, false, 0.0);
-    customItemFailOnPhpError(fn() => $quote->collectTotals()->save());
+    customItemFailOnPhpError(fn(): Mage_Sales_Model_Quote => $quote->collectTotals()->save());
 
     $items = customItemsOf($quote);
     expect($items)->toHaveCount(1);

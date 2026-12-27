@@ -145,13 +145,13 @@ describe('Customer Attributes Integration Tests', function () {
                 expect($passes($customer))->toBeTrue("Customer {$customerId} does not pass {$attribute} {$operator} {$value}");
             }
         })->with([
-            'gender' => ['gender', '==', '1', 'Birthday Today', fn($c) => (int) $c->getGender() === 1],
-            'first name' => ['firstname', '==', 'John', 'John BigSpender', fn($c) => $c->getFirstname() === 'John'],
-            'customer group' => ['group_id', '==', '2', 'Birthday Yesterday', fn($c) => (int) $c->getGroupId() === 2],
-            'date of birth' => ['dob', '==', '1990-06-15', 'Single Purchase', fn($c) => !empty($c->getDob()) && date('Y-m-d', strtotime($c->getDob())) === '1990-06-15'],
-            'registered in the last year' => ['created_at', '>=', $registeredSince, 'New Customer', fn($c) => date('Y-m-d', strtotime($c->getCreatedAt())) >= $registeredSince],
-            'registered since 2020' => ['created_at', '>=', '2020-01-01', 'New Customer', fn($c) => date('Y-m-d', strtotime($c->getCreatedAt())) >= '2020-01-01'],
-            'store view' => ['store_id', '==', '1', null, fn($c) => (int) $c->getStoreId() === 1],
+            'gender' => ['gender', '==', '1', 'Birthday Today', fn($c): bool => (int) $c->getGender() === 1],
+            'first name' => ['firstname', '==', 'John', 'John BigSpender', fn($c): bool => $c->getFirstname() === 'John'],
+            'customer group' => ['group_id', '==', '2', 'Birthday Yesterday', fn($c): bool => (int) $c->getGroupId() === 2],
+            'date of birth' => ['dob', '==', '1990-06-15', 'Single Purchase', fn($c): bool => !empty($c->getDob()) && date('Y-m-d', strtotime($c->getDob())) === '1990-06-15'],
+            'registered in the last year' => ['created_at', '>=', $registeredSince, 'New Customer', fn($c): bool => date('Y-m-d', strtotime($c->getCreatedAt())) >= $registeredSince],
+            'registered since 2020' => ['created_at', '>=', '2020-01-01', 'New Customer', fn($c): bool => date('Y-m-d', strtotime($c->getCreatedAt())) >= '2020-01-01'],
+            'store view' => ['store_id', '==', '1', null, fn($c): bool => (int) $c->getStoreId() === 1],
         ]);
     });
 

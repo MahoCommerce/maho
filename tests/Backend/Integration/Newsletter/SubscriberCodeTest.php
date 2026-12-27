@@ -87,7 +87,7 @@ describe('the model', function () {
     it('does not unsubscribe with a check code that is only loosely equal', function () {
         $subscriber = codeTestSubscriber('1000', Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 
-        expect(fn() => $subscriber->setCheckCode('1e3')->unsubscribe())
+        expect(fn(): Mage_Newsletter_Model_Subscriber => $subscriber->setCheckCode('1e3')->unsubscribe())
             ->toThrow(Mage_Core_Exception::class, 'Invalid subscription confirmation code.')
             ->and(codeTestStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
     });
@@ -95,7 +95,7 @@ describe('the model', function () {
     it('does not unsubscribe with an empty check code when the subscriber has no code', function () {
         $subscriber = codeTestSubscriber(null, Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 
-        expect(fn() => $subscriber->setCheckCode('')->unsubscribe())
+        expect(fn(): Mage_Newsletter_Model_Subscriber => $subscriber->setCheckCode('')->unsubscribe())
             ->toThrow(Mage_Core_Exception::class, 'Invalid subscription confirmation code.')
             ->and(codeTestStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
     });

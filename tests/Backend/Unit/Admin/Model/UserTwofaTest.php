@@ -34,7 +34,7 @@ function currentTotpCode(Mage_Admin_Model_User $user): string
 it('refuses to turn 2FA on without a verification code', function () {
     $user = makeTwofaAdminUser();
 
-    expect(fn() => $user->applyTwofaChange(true, ''))
+    expect(fn(): Mage_Admin_Model_User => $user->applyTwofaChange(true, ''))
         ->toThrow(Mage_Core_Exception::class);
     expect((bool) $user->getTwofaEnabled())->toBeFalse();
 });
@@ -42,7 +42,7 @@ it('refuses to turn 2FA on without a verification code', function () {
 it('refuses to turn 2FA on with a wrong verification code', function () {
     $user = makeTwofaAdminUser();
 
-    expect(fn() => $user->applyTwofaChange(true, '000000'))
+    expect(fn(): Mage_Admin_Model_User => $user->applyTwofaChange(true, '000000'))
         ->toThrow(Mage_Core_Exception::class);
     expect((bool) $user->getTwofaEnabled())->toBeFalse();
 });

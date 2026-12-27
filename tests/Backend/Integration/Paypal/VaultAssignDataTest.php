@@ -107,7 +107,7 @@ describe('paypal vault assignData ownership', function (): void {
             $method->setInfoInstance($payment);
             $method->setApiClient($client);
 
-            expect(fn() => $method->initialize('authorize', new \Maho\DataObject()))
+            expect(fn(): Maho_Paypal_Model_Method_Vault => $method->initialize('authorize', new \Maho\DataObject()))
                 ->toThrow(Mage_Core_Exception::class, 'Failed to create PayPal order: pest stop');
             expect($client->sent['body']['payment_source']['paypal']['vault_id'] ?? null)
                 ->toBe(Mage::getModel('paypal/vault_token')->load($token->getId())->getPaypalTokenId());
@@ -131,7 +131,7 @@ describe('paypal vault assignData ownership', function (): void {
             $method = new Maho_Paypal_Model_Method_Vault();
             $method->setInfoInstance($payment);
 
-            expect(fn() => $method->initialize('authorize', new \Maho\DataObject()))
+            expect(fn(): Maho_Paypal_Model_Method_Vault => $method->initialize('authorize', new \Maho\DataObject()))
                 ->toThrow(Mage_Core_Exception::class, 'No saved payment methods available for this customer.');
         } finally {
             $token->delete();
@@ -179,7 +179,7 @@ describe('paypal vault assignData ownership', function (): void {
             $method = new Maho_Paypal_Model_Method_Vault();
             $method->setInfoInstance($payment);
 
-            expect(fn() => $method->initialize('authorize', new \Maho\DataObject()))
+            expect(fn(): Maho_Paypal_Model_Method_Vault => $method->initialize('authorize', new \Maho\DataObject()))
                 ->toThrow(Mage_Core_Exception::class, 'No saved payment methods available for this customer.');
         } finally {
             $token->delete();

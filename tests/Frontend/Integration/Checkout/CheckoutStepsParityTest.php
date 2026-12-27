@@ -8,8 +8,10 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Put;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -76,7 +78,7 @@ function checkoutStepsApi(Mage_Sales_Model_Quote $quote, string $operation, stri
     $request = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/guest-carts/{$maskedId}/{$path}", $body);
     $processor = new CartProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Put(name: $operation), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Put(name: $operation), ['id' => $maskedId], ['request' => $request]));
 }
 
 /**
@@ -430,7 +432,7 @@ describe('the shipping method step of the storefront', function () {
                 expect($observer->getEvent()->getRequest()->getPost('shipping_method'))->toBe('flatrate_flatrate');
                 $observer->getEvent()->getQuote()->setCustomerNote('Set by an observer of the step');
             },
-            fn() => checkoutOnepagePost($this->carts[0], 'saveShippingMethod', ['shipping_method' => 'flatrate_flatrate']),
+            fn(): array => checkoutOnepagePost($this->carts[0], 'saveShippingMethod', ['shipping_method' => 'flatrate_flatrate']),
         );
 
         $saved = checkoutStepsReload($this->carts[0]);
@@ -446,7 +448,7 @@ describe('the shipping method step of the storefront', function () {
             function () use (&$calls): void {
                 $calls++;
             },
-            fn() => checkoutOnepagePost($this->carts[0], 'saveShippingMethod', ['shipping_method' => 'pest_none']),
+            fn(): array => checkoutOnepagePost($this->carts[0], 'saveShippingMethod', ['shipping_method' => 'pest_none']),
         );
 
         expect($calls)->toBe(0);

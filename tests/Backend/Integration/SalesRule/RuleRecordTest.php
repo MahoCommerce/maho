@@ -63,7 +63,7 @@ it('lists the four core actions', function (): void {
 });
 
 it('refuses an action that the configuration does not list', function (): void {
-    expect(fn() => ruleRecordNew()->setSimpleAction('pest_action')->save())
+    expect(fn(): Mage_SalesRule_Model_Rule => ruleRecordNew()->setSimpleAction('pest_action')->save())
         ->toThrow(Mage_Core_Exception_Input::class, 'The action must be one of: by_percent, by_fixed, cart_fixed, buy_x_get_y.');
 });
 
@@ -125,7 +125,7 @@ it('refuses a condition whose attribute holds an HTML tag, in the model and on t
         ],
     ]);
 
-    expect(fn() => $rule->save())->toThrow(Mage_Core_Exception_Input::class, 'Wrong rule specified');
+    expect(fn(): Mage_SalesRule_Model_Rule => $rule->save())->toThrow(Mage_Core_Exception_Input::class, 'Wrong rule specified');
 
     Mage::unregister('current_promo_quote_rule');
     $admin = AdminApiParity::admin(Mage_Adminhtml_Promo_QuoteController::class, 'save', [

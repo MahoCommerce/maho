@@ -44,7 +44,7 @@ describe('cart mutation totals collection count', function (): void {
 
         $handler = new CartMutationHandler(new CartMapper());
         try {
-            $collections = cartCountTotalsCollections(fn() => $handler->handleAddToCart([
+            $collections = cartCountTotalsCollections(fn(): array => $handler->handleAddToCart([
                 'cartId' => (int) $quote->getId(),
                 'sku' => $product->getSku(),
                 'qty' => 1,
@@ -63,7 +63,7 @@ describe('cart mutation totals collection count', function (): void {
 
         $handler = new CartMutationHandler(new CartMapper());
         try {
-            $collections = cartCountTotalsCollections(fn() => $handler->handleUpdateQty([
+            $collections = cartCountTotalsCollections(fn(): array => $handler->handleUpdateQty([
                 'cartId' => (int) $quote->getId(),
                 'itemId' => $itemId,
                 'qty' => 3,
@@ -98,7 +98,7 @@ describe('cart mutation totals collection count', function (): void {
 
         $handler = new CartMutationHandler(new CartMapper());
         try {
-            $collections = cartCountTotalsCollections(fn() => $handler->handleGetCart([
+            $collections = cartCountTotalsCollections(fn(): array => $handler->handleGetCart([
                 'cartId' => (int) $quote->getId(),
             ]));
 

@@ -58,7 +58,7 @@ describe('Cart store currency', function (): void {
         StoreContext::setRequestedCurrencyCode('EUR');
         StoreContext::setStore(0);
 
-        expect(fn() => CartRequest::load((int) $this->quote->getId()))
+        expect(fn(): ?Mage_Sales_Model_Quote => CartRequest::load((int) $this->quote->getId()))
             ->toThrow(Mage_Core_Exception::class);
     });
 

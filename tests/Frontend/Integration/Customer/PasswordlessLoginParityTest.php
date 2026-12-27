@@ -10,6 +10,7 @@ declare(strict_types=1);
 use ApiPlatform\Metadata\Post;
 use Mage\Customer\Api\Customer as CustomerDto;
 use Mage\Customer\Api\CustomerProcessor;
+use Maho\ApiPlatform\Api\AuthToken;
 use Maho\ApiPlatform\Api\AuthTokenProcessor;
 use Maho\ApiPlatform\Service\JwtService;
 use Maho\ApiPlatform\Service\TokenBlacklist;
@@ -133,7 +134,7 @@ function passwordlessParityToken(array $body): array
     $request = SymfonyRequest::create('/api/rest/v2/auth/token', 'POST', content: (string) json_encode($body));
     $processor = new AuthTokenProcessor(TransportParity::adminSecurity(), new PasswordlessParityJwtService(), new TokenBlacklist());
 
-    return TransportParity::api(fn() => $processor->process(null, new Post(name: 'get_token'), [], ['request' => $request]));
+    return TransportParity::api(fn(): AuthToken => $processor->process(null, new Post(name: 'get_token'), [], ['request' => $request]));
 }
 
 /**
@@ -144,7 +145,7 @@ function passwordlessParityToken(array $body): array
  */
 function passwordlessParityApi(string $operation, array $input): array
 {
-    return TransportParity::api(fn() => new CustomerProcessor()->process(new CustomerDto(), new Post(name: $operation), [], ['args' => ['input' => $input]]));
+    return TransportParity::api(fn(): CustomerDto => new CustomerProcessor()->process(new CustomerDto(), new Post(name: $operation), [], ['args' => ['input' => $input]]));
 }
 
 beforeEach(function () {

@@ -127,7 +127,7 @@ it('saves the titles of the values of a select option in a store view', function
     $optionId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), $option)->getId();
     $product = optionStoreTitleProduct($this->productId, $this->storeId);
     $option = $this->service->getById($product, $optionId);
-    [$small, $large] = array_map(fn($value) => (int) $value->getId(), array_values($option->getValuesCollection()->getItems()));
+    [$small, $large] = array_map(fn($value): int => (int) $value->getId(), array_values($option->getValuesCollection()->getItems()));
 
     $saved = $this->service->save($product, $option->setTitle('Größe')->setData('values', [
         ['option_type_id' => $small, 'title' => 'Klein'],

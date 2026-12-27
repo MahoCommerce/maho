@@ -203,7 +203,7 @@ it('stores the selection attributes on each child line of a bundle', function ()
     $quote = Mage::getService('checkout/cart')->addItem(orderDataQuote(), $bundle->getSku(), 1, ['bundle_option' => $selections]);
     $order = orderDataPlace($quote);
 
-    $children = array_filter($order->getAllItems(), fn(Mage_Sales_Model_Order_Item $item) => $item->getParentItemId() !== null);
+    $children = array_filter($order->getAllItems(), fn(Mage_Sales_Model_Order_Item $item): bool => $item->getParentItemId() !== null);
     expect($children)->not->toBeEmpty();
     foreach ($children as $child) {
         expect($child->getProductOptions())->toHaveKey('bundle_selection_attributes');
@@ -264,7 +264,7 @@ it('creates the purchased links of a downloadable line', function (): void {
     $order = orderDataPlace($quote);
 
     $item = $order->getAllVisibleItems()[0];
-    $countLinks = fn() => [
+    $countLinks = fn(): array => [
         Mage::getModel('downloadable/link_purchased')->getCollection()->addFieldToFilter('order_item_id', $item->getId())->getSize(),
         Mage::getModel('downloadable/link_purchased_item')->getCollection()->addFieldToFilter('order_item_id', $item->getId())->getSize(),
     ];

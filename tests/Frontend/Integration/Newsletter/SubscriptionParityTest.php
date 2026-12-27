@@ -115,7 +115,7 @@ function newsletterViaFooter(string $email, ?string $captchaToken = null): array
         'email' => $email,
         'form_key' => Mage::getSingleton('core/session')->getFormKey(),
         'maho_captcha' => $captchaToken,
-    ], fn($value) => $value !== null));
+    ], fn($value): bool => $value !== null));
     $request->setControllerName('subscriber');
     $request->setActionName('new');
     new Mage_Newsletter_SubscriberController($request, new Mage_Core_Controller_Response_Http())->newAction();
@@ -223,7 +223,7 @@ function newsletterViaApi(string $operation, ?string $email = null, ?int $custom
     $data = new NewsletterSubscription();
     $context = ['request' => $request];
     if ($graphQl) {
-        $context['args']['input'] = array_filter(['email' => $email, 'captchaToken' => $captchaToken], fn($value) => $value !== null);
+        $context['args']['input'] = array_filter(['email' => $email, 'captchaToken' => $captchaToken], fn($value): bool => $value !== null);
     } else {
         $data->email = $email;
         $data->captchaToken = $captchaToken;

@@ -45,7 +45,7 @@ it('stamps no rate rather than a rate of zero on a quote whose currency has none
 it('refuses a forced currency the quote cannot be priced in', function () {
     $quote = quoteToStamp();
 
-    expect(fn() => $quote->setForcedCurrency(quoteStampCurrency()))
+    expect(fn(): Mage_Sales_Model_Quote => $quote->setForcedCurrency(quoteStampCurrency()))
         ->toThrow(Mage_Core_Exception::class);
     expect($quote->hasForcedCurrency())->toBeFalse();
 });

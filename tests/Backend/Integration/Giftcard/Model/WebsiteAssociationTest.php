@@ -79,7 +79,7 @@ describe('Giftcard Website Associations (junction)', function () {
         $card = createActiveCard();
         $card->setData('website_ids', []);
 
-        expect(fn() => $card->save())->toThrow(
+        expect(fn(): Maho_Giftcard_Model_Giftcard => $card->save())->toThrow(
             Mage_Core_Exception::class,
             'A gift card must be associated with at least one website.',
         );
@@ -150,7 +150,7 @@ describe('Giftcard Website Associations (junction)', function () {
             $card = createActiveCard();
             $card->setWebsiteIds([1, (int) $website->getId()]);
 
-            expect(fn() => $card->save())->toThrow(
+            expect(fn(): Maho_Giftcard_Model_Giftcard => $card->save())->toThrow(
                 Mage_Core_Exception::class,
                 'A gift card can only be assigned to websites that share the same base currency.',
             );

@@ -125,7 +125,7 @@ describe('Import/Export in the queue', function () {
         qieTakeMessages(Mage_ImportExport_Model_ImportMessage::class);
         $import = new Qie_Test_ImportThatProbes();
 
-        expect(fn() => $import->validateSource([]))->toThrow(Mage_Core_Exception::class, 'qie-stop');
+        expect(fn(): bool => $import->validateSource([]))->toThrow(Mage_Core_Exception::class, 'qie-stop');
         expect($import->inProgressDuringValidation)->toBeTrue()
             ->and(Mage_ImportExport_Model_Import::isImportInProgress())->toBeFalse();
     });

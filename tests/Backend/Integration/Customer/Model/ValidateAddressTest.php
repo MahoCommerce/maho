@@ -19,7 +19,7 @@ function importAddressRow(string $country, ?string $region): array
         'billing_telephone' => '5551234567',
         'billing_street1' => '1 Main St',
         'billing_region' => $region,
-    ], fn($value) => $value !== null);
+    ], fn($value): bool => $value !== null);
 }
 
 it('accepts a US or CA address whose region matches by name or by code', function (string $country, string $region) {

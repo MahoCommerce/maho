@@ -48,5 +48,5 @@ it('refuses to load the modules when Maho_Queue is disabled', function (): void 
     $config = new QueueModuleDependencyProbe();
     $config->files = glob($this->dir . '/*.xml');
 
-    expect(fn() => $config->loadDeclarations())->toThrow(Mage_Core_Exception::class, 'requires module "Maho_Queue"');
+    expect(fn(): QueueModuleDependencyProbe => $config->loadDeclarations())->toThrow(Mage_Core_Exception::class, 'requires module "Maho_Queue"');
 });

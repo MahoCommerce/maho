@@ -12,6 +12,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use ApiPlatform\State\Pagination\TraversablePaginator;
+use Mage\Customer\Api\Address;
 use Mage\Customer\Api\AddressProcessor;
 use Mage\Customer\Api\AddressProvider;
 use Mage\Customer\Api\Customer as CustomerDto;
@@ -223,7 +225,7 @@ it('asks no CAPTCHA of a registration in the checkout or through a sign-in provi
     $captcha = CaptchaStub::install();
 
     $checkout = accountRulesNewCustomer();
-    $this->spy->registerAtCheckout($checkout, 1, fn() => $checkout->save());
+    $this->spy->registerAtCheckout($checkout, 1, fn(): Mage_Customer_Model_Customer => $checkout->save());
     $provider = $this->spy->registerFromProvider(accountRulesNewCustomer(), 1);
 
     expect((int) $checkout->getId())->toBeGreaterThan(0)
@@ -255,12 +257,12 @@ it('asks the CAPTCHA on POST /customers and on the forgot password operation, an
         $dto->lastname = 'Rules';
         $dto->password = ACCOUNT_RULES_PASSWORD;
         $dto->captchaToken = $captchaToken;
-        return AdminApiParity::api(AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers'), fn() => new CustomerProcessor($security)->process($dto, new Post()))['status'];
+        return AdminApiParity::api(AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers'), fn(): CustomerDto => new CustomerProcessor($security)->process($dto, new Post()))['status'];
     };
     $forgot = function (?Security $security, array $input): array {
         return AdminApiParity::api(
             AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers/forgot-password'),
-            fn() => new CustomerProcessor($security)->process(new CustomerDto(), new Post(name: 'forgot_password_rest'), [], ['args' => ['input' => $input]]),
+            fn(): CustomerDto => new CustomerProcessor($security)->process(new CustomerDto(), new Post(name: 'forgot_password_rest'), [], ['args' => ['input' => $input]]),
         );
     };
     $email = accountRulesEmail();
@@ -286,7 +288,7 @@ it('validates the customer that staff saves', function () {
     $dto->firstname = '';
     $rest = AdminApiParity::api(
         AdminApiParity::jsonRequest('PUT', '/api/rest/v2/customers/' . $customer->getId()),
-        fn() => new CustomerProcessor(AdminApiParity::adminSecurity())->process($dto, new Put(), ['id' => (int) $customer->getId()]),
+        fn(): CustomerDto => new CustomerProcessor(AdminApiParity::adminSecurity())->process($dto, new Put(), ['id' => (int) $customer->getId()]),
     );
 
     expect($rest['status'])->toBe(422)
@@ -491,15 +493,15 @@ it('gives a service token the addresses of a customer of its websites only', fun
     };
     $list = fn(Security $security): array => AdminApiParity::api(
         $request('GET', $uri),
-        fn() => new AddressProvider($security)->provide(new GetCollection(name: 'get_customer_addresses'), ['customerId' => (int) $customer->getId()]),
+        fn(): TraversablePaginator|Address|null => new AddressProvider($security)->provide(new GetCollection(name: 'get_customer_addresses'), ['customerId' => (int) $customer->getId()]),
     );
     $item = fn(Security $security): array => AdminApiParity::api(
         $request('GET', '/api/rest/v2/addresses/' . $address->getId()),
-        fn() => new AddressProvider($security)->provide(new Get(name: 'get_address'), ['id' => (int) $address->getId()]),
+        fn(): TraversablePaginator|Address|null => new AddressProvider($security)->provide(new Get(name: 'get_address'), ['id' => (int) $address->getId()]),
     );
     $delete = fn(Security $security): array => AdminApiParity::api(
         $request('DELETE', '/api/rest/v2/addresses/' . $address->getId()),
-        fn() => new AddressProcessor($security)->process(null, new \ApiPlatform\Metadata\Delete(name: 'delete_address'), ['id' => (int) $address->getId()]),
+        fn(): ?Address => new AddressProcessor($security)->process(null, new \ApiPlatform\Metadata\Delete(name: 'delete_address'), ['id' => (int) $address->getId()]),
     );
 
     expect($list($allowed)['status'])->toBe(200)
@@ -564,7 +566,7 @@ it('confirms an account and turns 2FA on through the API operations', function (
     $security = accountRulesSecurity(new ApiUser('customer', ['ROLE_CUSTOMER'], (int) $customer->getId()));
     $call = fn(?Security $security, string $operation, array $input): array => AdminApiParity::api(
         AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers/' . $operation),
-        fn() => new CustomerProcessor($security)->process(new CustomerDto(), new Post(name: $operation), [], ['args' => ['input' => $input]]),
+        fn(): CustomerDto => new CustomerProcessor($security)->process(new CustomerDto(), new Post(name: $operation), [], ['args' => ['input' => $input]]),
     );
 
     $wrongKey = $call(null, 'confirm_rest', ['customerId' => (int) $pending->getId(), 'key' => 'wrong']);

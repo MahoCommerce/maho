@@ -276,7 +276,7 @@ it('fails the CLI check for a script in a sanitized field and not for a script t
 
     $errors = array_filter(
         StoredScriptScanner::scan(),
-        fn(array $finding) => $finding['severity'] === StoredScriptScanner::SEVERITY_ERROR,
+        fn(array $finding): bool => $finding['severity'] === StoredScriptScanner::SEVERITY_ERROR,
     );
     if ($errors !== []) {
         $this->markTestSkipped('The test database already holds a script that a save removes.');
@@ -334,7 +334,7 @@ it('reports a script in a sanitized field as an error on the admin page', functi
     try {
         $rows = array_values(array_filter(
             HealthCheck::getCheckResults(),
-            fn(array $row) => $row['check'] === 'Scripts in Stored Content',
+            fn(array $row): bool => $row['check'] === 'Scripts in Stored Content',
         ));
 
         expect($rows)->toHaveCount(1)

@@ -83,7 +83,7 @@ it('accepts a request to the MCP endpoint from the origin of another store base 
     try {
         $store->setConfig('web/secure/base_url', 'https://other-store.example:8443/');
         $store->setConfig('web/secure/base_link_url', 'https://other-store.example:8443/');
-        (fn() => $this->_baseUrlCache = [])->call($store);
+        (fn(): array => $this->_baseUrlCache = [])->call($store);
 
         expect(mcpOriginStatus('https://other-store.example:8443'))->toBe(200);
         expect(mcpOriginStatus('https://attacker.example'))->toBe(403);
@@ -91,7 +91,7 @@ it('accepts a request to the MCP endpoint from the origin of another store base 
         foreach ($previous as $path => $value) {
             $store->setConfig($path, $value);
         }
-        (fn() => $this->_baseUrlCache = [])->call($store);
+        (fn(): array => $this->_baseUrlCache = [])->call($store);
     }
 });
 

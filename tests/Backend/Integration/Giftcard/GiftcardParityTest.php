@@ -39,7 +39,7 @@ function giftcardParityApi(array $body, ?int $id = null): array
     foreach ($body as $property => $value) {
         $dto->{$property} = $value;
     }
-    return AdminApiParity::api($request, fn() => new GiftCardProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): GiftCard => new GiftCardProcessor(AdminApiParity::adminSecurity())
         ->process($dto, $id ? new Put() : new Post(), $id ? ['id' => $id] : [], ['request' => $request]));
 }
 
@@ -49,7 +49,7 @@ function giftcardParityApi(array $body, ?int $id = null): array
 function giftcardParityApiBalance(string $code): array
 {
     $request = AdminApiParity::jsonRequest('POST', '/api/graphql');
-    return AdminApiParity::api($request, fn() => new GiftCardProvider()
+    return AdminApiParity::api($request, fn(): object|array|null => new GiftCardProvider()
         ->provide(new Query(name: 'checkBalance', class: GiftCard::class), [], ['args' => ['code' => $code]]));
 }
 
@@ -78,7 +78,7 @@ function giftcardParityMaxBalance(string $value): void
 {
     $website = Mage::app()->getWebsite(Mage::app()->getStore()->getWebsiteId());
     Mage::getConfig()->setNode('websites/' . $website->getCode() . '/' . Maho_Giftcard_Model_Giftcard::XML_PATH_MAX_BALANCE, $value);
-    (fn() => $this->_configCache = [])->call($website);
+    (fn(): array => $this->_configCache = [])->call($website);
 }
 
 beforeEach(function (): void {
@@ -366,7 +366,7 @@ function giftcardParityAdminEmail(int $id): array
 function giftcardParityApiEmail(int $id): array
 {
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/giftcards/{$id}/send-email");
-    return AdminApiParity::api($request, fn() => new GiftCardProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): GiftCard => new GiftCardProcessor(AdminApiParity::adminSecurity())
         ->process(null, new Post(name: 'giftcard_send_email'), ['id' => $id], ['request' => $request]));
 }
 

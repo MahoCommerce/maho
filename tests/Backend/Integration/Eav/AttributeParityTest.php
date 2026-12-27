@@ -10,6 +10,7 @@ declare(strict_types=1);
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use Mage\Catalog\Api\ProductAttribute;
 use Mage\Catalog\Api\ProductAttributeProcessor;
 use Mage\Catalog\Api\ProductAttributeProvider;
 use Tests\Helpers\AdminApiParity;
@@ -58,7 +59,7 @@ function attributeViaApi(string $method, array $body = [], ?int $id = null, ?str
     };
     $uriVariables = array_filter(['id' => $id, 'optionId' => $optionId]);
     $security = AdminApiParity::adminSecurity();
-    return AdminApiParity::api($request, fn() => new ProductAttributeProcessor($security, new ProductAttributeProvider($security))
+    return AdminApiParity::api($request, fn(): ?ProductAttribute => new ProductAttributeProcessor($security, new ProductAttributeProvider($security))
         ->process(null, $operation, $uriVariables, ['request' => $request]));
 }
 

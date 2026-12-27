@@ -25,7 +25,7 @@ describe('Maho\Storage\Mount on Google Cloud Storage', function () {
         expect($mount->isLocal())->toBeFalse()
             ->and($mount->publicUrl('catalog/a.jpg'))->toBe('https://storage.googleapis.com/maho-test/media/catalog/a.jpg');
     })->skip(
-        fn() => !class_exists(\League\Flysystem\GoogleCloudStorage\GoogleCloudStorageAdapter::class),
+        fn(): bool => !class_exists(\League\Flysystem\GoogleCloudStorage\GoogleCloudStorageAdapter::class),
         'league/flysystem-google-cloud-storage is not installed',
     );
 })->group('storage-gcs');

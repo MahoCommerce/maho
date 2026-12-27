@@ -52,14 +52,14 @@ it('refuses the sets, the groups and the attributes of another entity type', fun
     $productAttributeId = (int) Mage::getSingleton('eav/config')->getAttribute('catalog_product', 'name')->getId();
 
     $run = match ($call) {
-        'create' => fn() => $api->create('Scope test ' . uniqid(), $customerSetId),
-        'remove' => fn() => $api->remove($customerSetId, true),
-        'attributeAdd customer attribute' => fn() => $api->attributeAdd($customerAttributeId, $productSetId),
-        'attributeAdd customer set' => fn() => $api->attributeAdd($productAttributeId, $customerSetId),
-        'attributeRemove' => fn() => $api->attributeRemove($customerAttributeId, $customerSetId),
-        'groupAdd' => fn() => $api->groupAdd($customerSetId, 'Scope test'),
-        'groupRename' => fn() => $api->groupRename($customerGroupId, 'Scope test'),
-        'groupRemove' => fn() => $api->groupRemove($customerGroupId),
+        'create' => fn(): int => $api->create('Scope test ' . uniqid(), $customerSetId),
+        'remove' => fn(): bool => $api->remove($customerSetId, true),
+        'attributeAdd customer attribute' => fn(): bool => $api->attributeAdd($customerAttributeId, $productSetId),
+        'attributeAdd customer set' => fn(): bool => $api->attributeAdd($productAttributeId, $customerSetId),
+        'attributeRemove' => fn(): bool => $api->attributeRemove($customerAttributeId, $customerSetId),
+        'groupAdd' => fn(): int => $api->groupAdd($customerSetId, 'Scope test'),
+        'groupRename' => fn(): bool => $api->groupRename($customerGroupId, 'Scope test'),
+        'groupRemove' => fn(): bool => $api->groupRemove($customerGroupId),
     };
 
     expect($run)->toThrow(Mage_Api_Exception::class, $fault);

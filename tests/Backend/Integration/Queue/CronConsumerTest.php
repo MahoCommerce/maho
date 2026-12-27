@@ -20,7 +20,7 @@ uses(Tests\MahoBackendTestCase::class);
 function pendingWorkers(): array
 {
     return array_map(
-        fn(array $worker) => $worker[0]->name . ':' . $worker[1],
+        fn(array $worker): string => $worker[0]->name . ':' . $worker[1],
         Mage::getModel('queue/cron')->workersToSpawn(),
     );
 }

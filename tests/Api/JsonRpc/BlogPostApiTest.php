@@ -21,7 +21,7 @@ describe('Blog Post JSON-RPC API', function () {
         it('fails authentication with invalid credentials', function () {
             $client = new Tests\Api\Client\JsonRpcClient($this->apiConfig['base_url']);
 
-            expect(fn() => $client->login('invalid_user', 'invalid_password'))
+            expect(fn(): string => $client->login('invalid_user', 'invalid_password'))
                 ->toThrow(Exception::class, 'Login failed');
         });
     });

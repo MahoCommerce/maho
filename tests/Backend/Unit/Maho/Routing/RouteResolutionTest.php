@@ -131,7 +131,7 @@ describe('Compiled matcher route table integrity', function () {
     });
 
     it('rejects paths outside the route table via ResourceNotFoundException', function () {
-        expect(fn() => matchPath('/definitely-not-a-real-path'))
+        expect(fn(): array => matchPath('/definitely-not-a-real-path'))
             ->toThrow(ResourceNotFoundException::class);
     });
 });

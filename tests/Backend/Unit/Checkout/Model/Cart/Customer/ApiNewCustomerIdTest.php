@@ -88,7 +88,7 @@ describe('Mage_Checkout_Model_Api_Resource_Customer::prepareCustomerForQuote()',
         $quote->method('getCheckoutMethod')->willReturn(Mage_Checkout_Model_Api_Resource_Customer::MODE_REGISTER);
         $quote->setCustomerEmail('eve@example.com');
 
-        $e = cartCustomerApiFault(fn() => (new Mage_Checkout_Model_Api_Resource_Customer())->prepareCustomerForQuote($quote));
+        $e = cartCustomerApiFault(fn(): bool => (new Mage_Checkout_Model_Api_Resource_Customer())->prepareCustomerForQuote($quote));
 
         expect($e->getMessage())->toBe('create_order_fault')
             ->and($e->getCustomMessage())->toBe(Mage::helper('checkout')->__('The quote is set to register a new customer but is assigned to an existing customer.'))

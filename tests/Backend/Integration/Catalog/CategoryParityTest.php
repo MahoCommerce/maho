@@ -73,7 +73,7 @@ function categoryViaApi(array $body, ?int $id = null, bool $delete = false): arr
         'PUT' => new Put(),
         default => new Post(),
     };
-    return AdminApiParity::api($request, fn() => new CategoryProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): ?Category => new CategoryProcessor(AdminApiParity::adminSecurity())
         ->process($delete ? null : $dto, $operation, $id ? ['id' => $id] : [], ['request' => $request]));
 }
 

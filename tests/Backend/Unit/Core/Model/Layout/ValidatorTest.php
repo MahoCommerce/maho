@@ -17,7 +17,7 @@ class LayoutValidatorTestAdminBlock extends Mage_Adminhtml_Block_Template {}
 function withLayoutValidatorTranslation(string $text, string $translation, callable $callback): mixed
 {
     $translator = Mage::app()->getTranslator();
-    $original = (fn() => $this->_data)->call($translator);
+    $original = (fn(): array => $this->_data)->call($translator);
     (fn() => $this->_data = [$text => $translation] + ($original ?? []))->call($translator);
 
     try {

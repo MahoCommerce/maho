@@ -16,7 +16,7 @@ uses(Tests\MahoBackendTestCase::class);
  */
 function designBreakpoints(string ...$themes): Mage_Core_Model_Design_Breakpoints
 {
-    $nodes = array_map(fn(string $xml) => new \Maho\Simplexml\Element("<breakpoints>{$xml}</breakpoints>"), $themes);
+    $nodes = array_map(fn(string $xml): \Maho\Simplexml\Element => new \Maho\Simplexml\Element("<breakpoints>{$xml}</breakpoints>"), $themes);
     return new class ($nodes) extends Mage_Core_Model_Design_Breakpoints {
         /** @param list<\Maho\Simplexml\Element> $nodes */
         public function __construct(private array $nodes) {}

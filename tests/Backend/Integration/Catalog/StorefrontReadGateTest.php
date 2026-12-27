@@ -196,11 +196,11 @@ describe('the reviews of a product', function (): void {
             ->setStores([1])
             ->save();
 
-        $list = fn() => new ReviewProvider(null)->provide(
+        $list = fn(): object|array|null => new ReviewProvider(null)->provide(
             new GetCollection(class: Review::class),
             ['productId' => (int) $product->getId()],
         );
-        $one = fn() => new ReviewProvider(null)->provide(new Get(class: Review::class), ['id' => (int) $review->getId()]);
+        $one = fn(): object|array|null => new ReviewProvider(null)->provide(new Get(class: Review::class), ['id' => (int) $review->getId()]);
 
         expect($list)->toThrow(Mage_Core_Exception_NoSuchEntity::class)
             ->and($one)->toThrow(Mage_Core_Exception_NoSuchEntity::class);

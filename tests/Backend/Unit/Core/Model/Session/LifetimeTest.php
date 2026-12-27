@@ -271,6 +271,6 @@ describe('storage keyspace', function () {
     it('rejects a session name that cannot be a safe directory name', function () {
         // The keyspace becomes a directory under the save path, so a name an extension derives
         // from anything request-shaped must fail before it reaches the filesystem
-        expect(fn() => sessionKeyspace('../evil'))->toThrow(Mage_Core_Exception::class);
+        expect(fn(): string => sessionKeyspace('../evil'))->toThrow(Mage_Core_Exception::class);
     });
 });

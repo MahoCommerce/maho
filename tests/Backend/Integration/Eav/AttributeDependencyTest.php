@@ -90,7 +90,7 @@ it('refuses a condition that a form cannot apply', function (array $condition, s
         'frontend_label' => ['Pest Dependency'],
     ])->setDependsOn($condition);
 
-    expect(fn() => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, $message);
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, $message);
 })->with([
     'unknown field' => [['pest_missing' => ['1']], 'which this form does not have'],
     'unknown value' => [['country_id' => ['XX']], 'has no option with the value XX'],
@@ -107,7 +107,7 @@ it('refuses a condition that reads the attribute itself', function () {
     $optionId = array_key_first(dependencyService()->getOptions($attribute));
     $attribute->setDependsOn([$this->code => [(string) $optionId]]);
 
-    expect(fn() => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, 'cannot read the attribute itself');
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, 'cannot read the attribute itself');
 });
 
 it('refuses a chain: a condition that reads a field with a condition, and a condition on a field that a condition reads', function () {
@@ -124,7 +124,7 @@ it('refuses a chain: a condition that reads a field with a condition, and a cond
         'frontend_input' => 'text',
         'frontend_label' => ['Pest Reader'],
     ])->setDependsOn([$this->code => [$optionId]]);
-    expect(fn() => dependencyService()->save($reader))->toThrow(Mage_Core_Exception_Input::class, 'has a condition of its own');
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($reader))->toThrow(Mage_Core_Exception_Input::class, 'has a condition of its own');
 
     $source->setDependsOn(null);
     dependencyService()->save($source);
@@ -132,7 +132,7 @@ it('refuses a chain: a condition that reads a field with a condition, and a cond
     $this->created[] = dependencyService()->save($reader->setDependsOn([$this->code => [$optionId]]));
 
     $source = dependencyService()->getByCode($this->code, 'customer_address')->setDependsOn(dependencyItaly());
-    expect(fn() => dependencyService()->save($source))->toThrow(Mage_Core_Exception_Input::class, 'reads it');
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($source))->toThrow(Mage_Core_Exception_Input::class, 'reads it');
 });
 
 it('refuses to delete an attribute that the condition of another attribute reads', function () {
@@ -365,7 +365,7 @@ it('refuses a condition that is not valid JSON', function () {
         'depends_on' => '{bad',
     ]);
 
-    expect(fn() => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, 'The condition is not valid JSON.');
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, 'The condition is not valid JSON.');
 });
 
 it('lets the condition of a blog attribute read the status', function (string $entityType) {
@@ -521,9 +521,9 @@ it('refuses a condition on a standard field that the address always requires', f
     $required = dependencyService()->getByCode('telephone', 'customer_address');
 
     try {
-        expect(fn() => dependencyService()->save($telephone->setDependsOn(dependencyItaly())))
+        expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($telephone->setDependsOn(dependencyItaly())))
             ->toThrow(Mage_Core_Exception_Input::class, 'The store always requires this field')
-            ->and(fn() => dependencyService()->save($required->setRequiredWhen(dependencyItaly())))
+            ->and(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($required->setRequiredWhen(dependencyItaly())))
             ->toThrow(Mage_Core_Exception_Input::class, 'The store always requires this field');
     } finally {
         // A failed check must not leave a condition on a field that every address test fills in
@@ -563,7 +563,7 @@ it('refuses a fixed value on a text field, which has no options', function () {
         'used_in_forms' => ['customer_address_edit'],
     ]);
 
-    expect(fn() => dependencyAttribute('customer_address', ['attribute_code' => $this->code . '_r'], [$this->code => ['Maho']]))
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyAttribute('customer_address', ['attribute_code' => $this->code . '_r'], [$this->code => ['Maho']]))
         ->toThrow(Mage_Core_Exception_Input::class, 'has no option with the value Maho');
 });
 
@@ -608,7 +608,7 @@ it('requires PEC only while SdI is empty, for an Italian company, and lets the r
     $message = '"Pest Dependency" is a required value.';
     /** @var Mage_Customer_Model_Form $form */
     $form = Mage::getModel('customer/form')->setFormCode('customer_address_edit')->setEntity(Mage::getModel('customer/address'));
-    $errors = fn(array $data) => is_array($result = $form->validateData($data)) ? $result : [];
+    $errors = fn(array $data): array => is_array($result = $form->validateData($data)) ? $result : [];
 
     expect($helper->isRequired(new \Maho\DataObject(['country_id' => 'IT', $this->code . '_sdi' => '']), $pec))->toBeTrue()
         ->and($helper->isRequired(new \Maho\DataObject(['country_id' => 'IT', $this->code . '_sdi' => 'ABC1234']), $pec))->toBeFalse()
@@ -682,6 +682,6 @@ it('refuses to delete a customer field that an address condition reads, and lets
     $customerField = dependencyService()->getByCode($this->code, 'customer');
 
     expect(fn() => dependencyService()->delete($customerField))->toThrow(Mage_Core_Exception_Conflict::class)
-        ->and(fn() => dependencyService()->save($customerField->setDependsOn(['website_id' => [(string) Mage::app()->getStore()->getWebsiteId()]])))
+        ->and(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($customerField->setDependsOn(['website_id' => [(string) Mage::app()->getStore()->getWebsiteId()]])))
         ->not->toThrow(Mage_Core_Exception_Input::class);
 });

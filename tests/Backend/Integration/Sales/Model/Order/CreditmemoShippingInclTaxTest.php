@@ -167,7 +167,7 @@ describe('Credit memo shipping displayed incl. tax', function () {
         $order = creditmemoShippingInclTaxPlainOrder();
         creditmemoShippingInclTaxRefund($order, ['shipping_amount' => 5.25]);
 
-        expect(fn() => creditmemoShippingInclTaxMemo($order, ['shipping_amount' => 5.3]))
+        expect(fn(): Mage_Sales_Model_Order_Creditmemo => creditmemoShippingInclTaxMemo($order, ['shipping_amount' => 5.3]))
             ->toThrow(Mage_Core_Exception::class, 'Maximum shipping amount allowed to refund is');
     });
 

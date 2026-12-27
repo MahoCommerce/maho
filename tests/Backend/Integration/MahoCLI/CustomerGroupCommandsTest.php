@@ -109,7 +109,7 @@ it('saves a customer group with the code and the tax class of the arguments', fu
 });
 
 it('fails without asking when the tax class is missing', function (): void {
-    expect(fn() => customerGroupRun(new CustomerGroupCreate('customer:group:create'), ['code' => CUSTOMER_GROUP_CODE]))
+    expect(fn(): ExecutionResult => customerGroupRun(new CustomerGroupCreate('customer:group:create'), ['code' => CUSTOMER_GROUP_CODE]))
         ->toThrow(Symfony\Component\Console\Exception\RuntimeException::class, 'Not enough arguments (missing: "tax_class_id")');
 });
 

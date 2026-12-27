@@ -8,8 +8,10 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -63,7 +65,7 @@ function giftcardDateViaApi(Mage_Sales_Model_Quote $quote, Mage_Catalog_Model_Pr
     ]);
     $processor = new CartProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'add_guest_item'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Post(name: 'add_guest_item'), ['id' => $maskedId], ['request' => $request]));
 }
 
 /**

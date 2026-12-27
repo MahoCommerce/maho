@@ -91,7 +91,7 @@ describe('RequestInput', function (): void {
         expect(RequestInput::decodeRows(Request::create('/', 'PUT', [], [], [], [], '[]'), 'link'))->toBe([]);
         expect(RequestInput::decodeRows(Request::create('/', 'PUT'), 'link'))->toBe([]);
         foreach (['{}', '{"a":{"b":1}}'] as $content) {
-            expect(fn() => RequestInput::decodeRows(Request::create('/', 'PUT', [], [], [], [], $content), 'link'))
+            expect(fn(): array => RequestInput::decodeRows(Request::create('/', 'PUT', [], [], [], [], $content), 'link'))
                 ->toThrow(BadRequestHttpException::class, 'Request body must be an array of links');
         }
     });
@@ -99,7 +99,7 @@ describe('RequestInput', function (): void {
     it('answers 400 for a body that is not a JSON object or array, or null when asked to try', function (string $content): void {
         $request = Request::create('/', 'PUT', [], [], [], [], $content);
 
-        expect(fn() => RequestInput::decode($request))->toThrow(BadRequestHttpException::class, 'Invalid JSON in request body');
+        expect(fn(): array => RequestInput::decode($request))->toThrow(BadRequestHttpException::class, 'Invalid JSON in request body');
         expect(RequestInput::tryDecode($request))->toBeNull();
     })->with(['not JSON' => ['{oops'], 'a string' => ['"abc"'], 'a number' => ['12'], 'null' => ['null']]);
 
@@ -147,9 +147,9 @@ describe('RequestInput', function (): void {
         ]);
 
         expect(fn() => $input->intList('ids'))->toThrow(NotNormalizableValueException::class, 'The type of the "ids[1]" attribute must be "int", "string" given.');
-        expect(fn() => RequestInput::of(['ids' => [1, null]])->intList('ids'))
+        expect(fn(): ?array => RequestInput::of(['ids' => [1, null]])->intList('ids'))
             ->toThrow(NotNormalizableValueException::class, 'The type of the "ids[1]" attribute must be "int", "NULL" given.');
-        expect(fn() => RequestInput::of(['roles' => [null, 'image']])->stringList('roles'))
+        expect(fn(): ?array => RequestInput::of(['roles' => [null, 'image']])->stringList('roles'))
             ->toThrow(NotNormalizableValueException::class, 'The type of the "roles[0]" attribute must be "string", "NULL" given.');
 
         $rows = $input->rows('rows');

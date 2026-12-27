@@ -10,9 +10,11 @@ declare(strict_types=1);
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -122,7 +124,7 @@ function cartAddViaApi(Mage_Sales_Model_Quote $quote, Mage_Catalog_Model_Product
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/guest-carts/{$maskedId}/items", ['sku' => $product->getSku()] + $body);
     $processor = new CartProcessor($security ?? CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'add_guest_item'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Post(name: 'add_guest_item'), ['id' => $maskedId], ['request' => $request]));
 }
 
 /**
@@ -238,7 +240,7 @@ it('opens the page of the parent when the parent of a variant misses a required 
         $this->markTestSkipped('The store has no configurable product with a variant that the storefront does not show');
     }
     [$child, $parent] = $variant;
-    $web = cartAddParityWithRequiredOption($parent, fn() => cartAddViaWeb($this->carts[0], $child));
+    $web = cartAddParityWithRequiredOption($parent, fn(): array => cartAddViaWeb($this->carts[0], $child));
 
     // The configurable product gives its own message for any missing option
     expect($web['errors'])->toBe(["Please specify the product's option(s)."])
@@ -439,7 +441,7 @@ describe('a qty of 0 on an update (D4)', function () {
 
         $maskedId = (string) $apiCart->getData('masked_quote_id');
         $apiRequest = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/guest-carts/{$maskedId}/items/{$apiItemId}", ['qty' => 0]);
-        $api = AdminApiParity::api($apiRequest, fn() => new CartProcessor(CartParity::guestSecurity())
+        $api = AdminApiParity::api($apiRequest, fn(): Cart|Response => new CartProcessor(CartParity::guestSecurity())
             ->process(null, new Put(name: 'update_guest_item'), ['id' => $maskedId, 'itemId' => $apiItemId], ['request' => $apiRequest]));
 
         expect(cartAddParityLines($webCart))->toBe([])
@@ -486,7 +488,7 @@ describe('the removal of a line', function () {
         $request = AdminApiParity::jsonRequest('DELETE', "/api/rest/v2/guest-carts/{$maskedId}/items/{$itemId}");
         $processor = new CartProcessor(CartParity::guestSecurity());
 
-        return AdminApiParity::api($request, fn() => $processor->process(null, new Delete(name: 'remove_guest_item'), ['id' => $maskedId, 'itemId' => $itemId], ['request' => $request]));
+        return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Delete(name: 'remove_guest_item'), ['id' => $maskedId, 'itemId' => $itemId], ['request' => $request]));
     }
 
     beforeEach(function () {

@@ -112,7 +112,7 @@ it('places no new order when the cancel of the old order fails', function () {
     });
 
     try {
-        expect(fn() => orderEditStockCreate($second, $old))->toThrow(Mage_Core_Exception_Conflict::class);
+        expect(fn(): Mage_Sales_Model_Order => orderEditStockCreate($second, $old))->toThrow(Mage_Core_Exception_Conflict::class);
     } finally {
         Mage::unregister('_service/sales/order');
     }
@@ -143,7 +143,7 @@ it('keeps the old order and its stock when the new order cannot be placed', func
     });
 
     try {
-        expect(fn() => orderEditStockCreate($second, $old))->toThrow(Mage_Core_Exception::class, 'The payment of the new order failed');
+        expect(fn(): Mage_Sales_Model_Order => orderEditStockCreate($second, $old))->toThrow(Mage_Core_Exception::class, 'The payment of the new order failed');
     } finally {
         Mage::unregister('_service/sales/order');
     }

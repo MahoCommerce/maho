@@ -71,7 +71,7 @@ describe('API v2 Wishlist - cross-tenant isolation', function (): void {
         $intruderList = apiGet('/api/rest/v2/customers/me/wishlist', customerToken($intruderId));
         expect($intruderList['status'])->toBe(200);
         $intruderIds = array_map(
-            static fn($m) => (int) ($m['id'] ?? 0),
+            static fn($m): int => (int) ($m['id'] ?? 0),
             $intruderList['json']['member'] ?? [],
         );
         expect($intruderIds)->not->toContain($itemId);
@@ -86,7 +86,7 @@ describe('API v2 Wishlist - cross-tenant isolation', function (): void {
         // The item must still exist for its owner.
         $ownerList = apiGet('/api/rest/v2/customers/me/wishlist', customerToken($ownerId));
         $ownerIds = array_map(
-            static fn($m) => (int) ($m['id'] ?? 0),
+            static fn($m): int => (int) ($m['id'] ?? 0),
             $ownerList['json']['member'] ?? [],
         );
         expect($ownerIds)->toContain($itemId);

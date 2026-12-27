@@ -120,7 +120,7 @@ describe('Maho\File\Uploader::saveToStorage', function () {
         $uploader = new UploaderStorageTestUploader('image');
         $uploader->setAllowedExtensions(['jpg']);
 
-        expect(fn() => $uploader->saveToStorage($this->mount, 'blog'))->toThrow(Exception::class, 'Disallowed file type.');
+        expect(fn(): array|false => $uploader->saveToStorage($this->mount, 'blog'))->toThrow(Exception::class, 'Disallowed file type.');
     });
 });
 

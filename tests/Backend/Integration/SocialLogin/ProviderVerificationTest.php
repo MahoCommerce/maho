@@ -178,7 +178,7 @@ function slFacebookProvider(array $responses): Maho_SocialLogin_Model_Provider_F
 
     $provider = Mage::getModel('sociallogin/provider_facebook');
     $provider->setHttpClient(new MockHttpClient(array_map(
-        fn(array $body) => new MockResponse(json_encode($body)),
+        fn(array $body): MockResponse => new MockResponse(json_encode($body)),
         $responses,
     )));
     return $provider;

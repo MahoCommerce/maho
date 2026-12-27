@@ -180,7 +180,7 @@ describe('Maho\Security\SvgDocumentSanitizer', function () {
     });
 
     it('refuses a document that it cannot make safe', function (string $svg) {
-        expect(fn() => (new SvgDocumentSanitizer())->sanitize($svg))->toThrow(RuntimeException::class);
+        expect(fn(): string => (new SvgDocumentSanitizer())->sanitize($svg))->toThrow(RuntimeException::class);
     })->with([
         '<!DOCTYPE svg [<!ENTITY x SYSTEM "file:///etc/passwd">]><svg xmlns="http://www.w3.org/2000/svg"/>',
         '<!DOCTYPE svg SYSTEM "http://127.0.0.1:1/x.dtd"><svg xmlns="http://www.w3.org/2000/svg"><text>&xxe;</text></svg>',

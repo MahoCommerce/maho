@@ -111,7 +111,7 @@ it('gives the gallery element the product of its form, and throws without one', 
     $gallery = new Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery();
     $gallery->setForm($form);
 
-    expect(fn() => $gallery->getDataObject())->toThrow(LogicException::class);
+    expect(fn(): Mage_Catalog_Model_Product|Mage_Catalog_Model_Category => $gallery->getDataObject())->toThrow(LogicException::class);
 
     $product = Mage::getModel('catalog/product');
     $form->setDataObject($product);

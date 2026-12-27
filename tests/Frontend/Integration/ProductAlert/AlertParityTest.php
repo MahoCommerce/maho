@@ -100,7 +100,7 @@ function productAlertViaApi(int $customerId, string $type, int $productId, bool 
         $data->productId = $productId;
     }
 
-    return AdminApiParity::api($request, fn() => new ProductAlertProcessor(productAlertSecurity($customerId))
+    return AdminApiParity::api($request, fn(): ?ProductAlert => new ProductAlertProcessor(productAlertSecurity($customerId))
         ->process($data, new Post(name: $graphQl ? 'subscribe' : 'post'), [], ['request' => $request, 'args' => ['input' => $graphQl ? $body : []]]));
 }
 
@@ -243,7 +243,7 @@ it('lists and deletes the alerts of the customer on the API', function () {
     expect(array_map(fn(ProductAlert $alert): ?string => $alert->id, $list))->toBe(["price-{$productId}", "stock-{$productId}"]);
 
     $request = AdminApiParity::jsonRequest('DELETE', "/api/rest/v2/customers/me/product-alerts/price-{$productId}");
-    $delete = fn() => new ProductAlertProcessor($security)->process(null, new Delete(), ['id' => "price-{$productId}"], ['request' => $request]);
+    $delete = fn(): ?ProductAlert => new ProductAlertProcessor($security)->process(null, new Delete(), ['id' => "price-{$productId}"], ['request' => $request]);
     expect(AdminApiParity::api($request, $delete)['errors'])->toBe([])
         ->and(productAlertProducts(Type::Price, $customerId))->toBe([])
         ->and(productAlertProducts(Type::Stock, $customerId))->toBe([$productId])

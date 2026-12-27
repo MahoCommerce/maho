@@ -43,12 +43,12 @@ describe('Order Items Condition Integration Tests', function () {
             }
         })->with([
             // LIKE ignores case, so a "T-shirt" matches too
-            'product name' => ['product_name', '{}', 'T-Shirt', 'orderitemstest1', fn($i) => stripos((string) $i->getName(), 'T-Shirt') !== false],
-            'product SKU' => ['product_sku', '==', 'TEST-SKU-001', 'orderitemstest1', fn($i) => $i->getSku() === 'TEST-SKU-001'],
-            'product type' => ['product_type', '==', 'simple', 'orderitemstest1', fn($i) => $i->getProductType() === 'simple'],
-            'quantity ordered' => ['qty_ordered', '>=', '5', 'orderitemstest1', fn($i) => (float) $i->getQtyOrdered() >= 5],
-            'row total' => ['row_total', '>=', '100.00', 'orderitemstest2', fn($i) => (float) $i->getRowTotal() >= 100.00],
-            'discount amount' => ['discount_amount', '>', '0', 'orderitemstest3', fn($i) => (float) $i->getDiscountAmount() > 0],
+            'product name' => ['product_name', '{}', 'T-Shirt', 'orderitemstest1', fn($i): bool => stripos((string) $i->getName(), 'T-Shirt') !== false],
+            'product SKU' => ['product_sku', '==', 'TEST-SKU-001', 'orderitemstest1', fn($i): bool => $i->getSku() === 'TEST-SKU-001'],
+            'product type' => ['product_type', '==', 'simple', 'orderitemstest1', fn($i): bool => $i->getProductType() === 'simple'],
+            'quantity ordered' => ['qty_ordered', '>=', '5', 'orderitemstest1', fn($i): bool => (float) $i->getQtyOrdered() >= 5],
+            'row total' => ['row_total', '>=', '100.00', 'orderitemstest2', fn($i): bool => (float) $i->getRowTotal() >= 100.00],
+            'discount amount' => ['discount_amount', '>', '0', 'orderitemstest3', fn($i): bool => (float) $i->getDiscountAmount() > 0],
         ]);
     });
 

@@ -13,7 +13,7 @@ describe('protected upload extensions', function () {
     it('lists every PHP executable extension in the default configuration', function () {
         $extensions = Mage::helper('core')->getProtectedFileExtensions();
         $extensions = is_array($extensions) ? $extensions : explode(',', (string) $extensions);
-        $extensions = array_map(fn($ext) => strtolower(trim((string) $ext)), $extensions);
+        $extensions = array_map(fn($ext): string => strtolower(trim((string) $ext)), $extensions);
 
         foreach (['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phar', 'phps', 'phtml', 'pht', 'htaccess'] as $ext) {
             expect($extensions)->toContain($ext);

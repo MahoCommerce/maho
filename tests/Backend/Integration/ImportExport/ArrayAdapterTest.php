@@ -90,7 +90,7 @@ describe('ImportExport Array Adapter', function () {
     });
 
     it('throws exception for empty data', function () {
-        expect(fn() => Mage_ImportExport_Model_Import_Adapter::createArrayAdapter([]))
+        expect(fn(): Mage_ImportExport_Model_Import_Adapter_Abstract => Mage_ImportExport_Model_Import_Adapter::createArrayAdapter([]))
             ->toThrow(Mage_Core_Exception::class, 'Source data array cannot be empty');
     });
 
@@ -100,7 +100,7 @@ describe('ImportExport Array Adapter', function () {
             ['John', 'Doe', 'john@example.com'],
         ];
 
-        expect(fn() => Mage_ImportExport_Model_Import_Adapter::createArrayAdapter($data))
+        expect(fn(): Mage_ImportExport_Model_Import_Adapter_Abstract => Mage_ImportExport_Model_Import_Adapter::createArrayAdapter($data))
             ->toThrow(Mage_Core_Exception::class, 'Column names have duplicates');
     });
 

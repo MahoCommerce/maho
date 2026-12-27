@@ -118,10 +118,10 @@ it('reads the table again after', function (Closure $change, array $columns): vo
         ->and($this->store->loads)->toHaveCount(2);
 })->with([
     'a new column' => [
-        static fn(AdapterInterface $adapter) => $adapter
+        static fn(AdapterInterface $adapter): AdapterInterface => $adapter
             ->addColumn(DDL_CACHE_TABLE, 'label', ['type' => Table::TYPE_TEXT, 'length' => 64, 'comment' => 'Label']),
         ['id', 'label'],
     ],
-    'a reset for the table' => [static fn(AdapterInterface $adapter) => $adapter->resetDdlCache(DDL_CACHE_TABLE), ['id']],
-    'a reset for all tables' => [static fn(AdapterInterface $adapter) => $adapter->resetDdlCache(), ['id']],
+    'a reset for the table' => [static fn(AdapterInterface $adapter): AdapterInterface => $adapter->resetDdlCache(DDL_CACHE_TABLE), ['id']],
+    'a reset for all tables' => [static fn(AdapterInterface $adapter): AdapterInterface => $adapter->resetDdlCache(), ['id']],
 ]);

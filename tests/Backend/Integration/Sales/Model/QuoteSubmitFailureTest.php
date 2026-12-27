@@ -82,7 +82,7 @@ it('keeps the ID of an existing customer when the order fails, without a custome
     $quote = quoteSubmitFailureQuote($customer);
 
     try {
-        expect(fn() => new Mage_Sales_Model_Service_Quote($quote)->submitOrder())
+        expect(fn(): Mage_Sales_Model_Order => new Mage_Sales_Model_Service_Quote($quote)->submitOrder())
             ->toThrow(RuntimeException::class, 'The database refused the cart.');
         expect((int) $quote->getCustomer()->getId())->toBe($customerId);
     } finally {
@@ -94,7 +94,7 @@ it('removes the ID of a customer who registers in the checkout when the order fa
     $customer = quoteSubmitFailureCustomer();
     $quote = quoteSubmitFailureQuote($customer);
 
-    expect(fn() => new Mage_Sales_Model_Service_Quote($quote)->submitOrder())
+    expect(fn(): Mage_Sales_Model_Order => new Mage_Sales_Model_Service_Quote($quote)->submitOrder())
         ->toThrow(RuntimeException::class, 'The database refused the cart.');
     expect($customer->getId())->toBeNull()
         ->and(Mage::getModel('customer/customer')->setWebsiteId(1)->loadByEmail((string) $customer->getEmail())->getId())->toBeNull();

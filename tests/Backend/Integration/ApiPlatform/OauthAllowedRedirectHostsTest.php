@@ -56,7 +56,7 @@ describe('The allowed redirect hosts', function (): void {
     it('refuses to register an application with a host that is not on the list', function (): void {
         allowedHostsSet('claude.ai');
 
-        expect(fn() => allowedHostsRegister('https://attacker.example/cb'))
+        expect(fn(): array => allowedHostsRegister('https://attacker.example/cb'))
             ->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
     });
 

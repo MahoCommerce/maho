@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
 use Mage\Checkout\Api\CartRequest;
+use Mage\Sales\Api\Order;
 use Mage\Sales\Api\OrderProcessor;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -51,7 +52,7 @@ function applyCheckoutStateViaApi(Mage_Sales_Model_Quote $quote, array $body): a
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/guest-carts/{$maskedId}/place-order", $body);
     $processor = new OrderProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'place_guest_order'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Order => $processor->process(null, new Post(name: 'place_guest_order'), ['id' => $maskedId], ['request' => $request]));
 }
 
 beforeEach(function () {

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Mage\Wishlist\Api\WishlistItem;
 use Mage\Wishlist\Api\WishlistProcessor;
 use Maho\ApiPlatform\Security\ApiUser;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -109,7 +110,7 @@ function wishlistItemViaAdmin(int $customerId, int $itemId, array $fields): arra
 function wishlistItemMoveViaApi(int $customerId, int $itemId): array
 {
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/customers/me/wishlist/{$itemId}/move-to-cart");
-    return AdminApiParity::api($request, fn() => new WishlistProcessor(wishlistItemSecurity($customerId))
+    return AdminApiParity::api($request, fn(): ?WishlistItem => new WishlistProcessor(wishlistItemSecurity($customerId))
         ->process(null, new Post(name: 'moveToCart'), [], ['request' => $request, 'args' => ['input' => ['itemId' => $itemId, 'qty' => 1]]]));
 }
 

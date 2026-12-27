@@ -38,7 +38,7 @@ final class CatalogUrlCleanupTestResource extends Mage_Catalog_Model_Resource_Ur
 function catalogUrlCleanupResource(PHPUnit\Framework\TestCase $test, array $rewriteIds, string $rootPath = '1/2'): CatalogUrlCleanupTestResource
 {
     $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
-    $adapter = (fn() => $this->createMock(Maho\Db\Adapter\AdapterInterface::class))->call($test);
+    $adapter = (fn(): \PHPUnit\Framework\MockObject\MockObject => $this->createMock(Maho\Db\Adapter\AdapterInterface::class))->call($test);
     $adapter->method('select')->willReturnCallback(fn() => $connection->select());
     $adapter->method('fetchCol')->willReturn($rewriteIds);
 

@@ -169,7 +169,7 @@ test('builds the image URLs from the media URL of the feed store', function () {
         'media_gallery' => ['images' => [['file' => '/g/gear.jpg', 'disabled' => 0]]],
     ]);
 
-    [$image, $gallery] = Mage::app()->withStore(Mage_Core_Model_App::ADMIN_STORE_ID, fn() => [
+    [$image, $gallery] = Mage::app()->withStore(Mage_Core_Model_App::ADMIN_STORE_ID, fn(): array => [
         new ReflectionMethod($mapper, '_getImageUrl')->invoke($mapper, $product, 'image'),
         new ReflectionMethod($mapper, '_getGalleryImages')->invoke($mapper, $product),
     ]);

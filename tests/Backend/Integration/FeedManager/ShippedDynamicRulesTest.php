@@ -418,7 +418,7 @@ describe('A feed filter', function () {
     ]);
 
     it('fails on a product attribute that does not exist', function () {
-        expect(fn() => selectFilterProducts(feedWithFilter(['deleted_attribute', '!=', '1'])))->toThrow(Error::class);
+        expect(fn(): array => selectFilterProducts(feedWithFilter(['deleted_attribute', '!=', '1'])))->toThrow(Error::class);
     });
 
     it('changes no value of the feed row when it reads the quantity', function () {

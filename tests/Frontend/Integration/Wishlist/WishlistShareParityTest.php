@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Mage\Wishlist\Api\WishlistItem;
 use Mage\Wishlist\Api\WishlistProcessor;
 use Maho\ApiPlatform\Security\ApiUser;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -86,11 +87,11 @@ function wishlistShareViaPage(string $emails, string $message = '', ?string $cap
  */
 function wishlistShareViaApi(int $customerId, array $emails, string $message = '', bool $graphQl = false, ?string $captchaToken = null): array
 {
-    $body = array_filter(['emails' => $emails, 'message' => $message, 'captchaToken' => $captchaToken], fn($value) => $value !== null);
+    $body = array_filter(['emails' => $emails, 'message' => $message, 'captchaToken' => $captchaToken], fn($value): bool => $value !== null);
     $request = AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers/me/wishlist/share', $body);
     $processor = new WishlistProcessor(wishlistShareSecurity($customerId));
 
-    return AdminApiParity::api($request, fn() => $graphQl
+    return AdminApiParity::api($request, fn(): ?WishlistItem => $graphQl
         ? $processor->process(null, new Post(name: 'share'), [], ['request' => $request, 'args' => ['input' => $body]])
         : $processor->process(new Mage\Wishlist\Api\WishlistItem(), new Post(name: 'share_wishlist'), [], ['request' => $request]));
 }

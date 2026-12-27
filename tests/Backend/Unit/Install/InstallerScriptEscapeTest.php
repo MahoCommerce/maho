@@ -12,7 +12,7 @@ uses(Tests\MahoBackendTestCase::class);
 function withInstallTranslation(string $text, string $translation, callable $callback): string
 {
     $translator = Mage::app()->getTranslator();
-    $original = (fn() => $this->_data)->call($translator);
+    $original = (fn(): array => $this->_data)->call($translator);
     (fn() => $this->_data = [$text => $translation] + ($original ?? []))->call($translator);
 
     try {

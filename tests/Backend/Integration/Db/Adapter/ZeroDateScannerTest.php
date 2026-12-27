@@ -42,7 +42,7 @@ it('detects legacy zero-date values and defaults, and rescans clean after the NU
 
         $values = array_values(array_filter(
             ZeroDateScanner::findZeroDateValues($adapter),
-            fn(array $f) => $f['table'] === $table,
+            fn(array $f): bool => $f['table'] === $table,
         ));
         $byColumn = array_column($values, null, 'column');
         expect(array_keys($byColumn))->toEqualCanonicalizing(['d', 'dt', 'locked']);
@@ -52,7 +52,7 @@ it('detects legacy zero-date values and defaults, and rescans clean after the NU
 
         $defaults = array_values(array_filter(
             ZeroDateScanner::findZeroDateDefaults($adapter),
-            fn(array $f) => $f['table'] === $table,
+            fn(array $f): bool => $f['table'] === $table,
         ));
         expect(array_column($defaults, 'column'))->toBe(['d_def']);
 
@@ -68,13 +68,13 @@ it('detects legacy zero-date values and defaults, and rescans clean after the NU
 
         $remainingValues = array_values(array_filter(
             ZeroDateScanner::findZeroDateValues($adapter),
-            fn(array $f) => $f['table'] === $table,
+            fn(array $f): bool => $f['table'] === $table,
         ));
         // Only the NOT NULL column is left, flagged for manual attention
         expect(array_column($remainingValues, 'column'))->toBe(['locked']);
         $remainingDefaults = array_filter(
             ZeroDateScanner::findZeroDateDefaults($adapter),
-            fn(array $f) => $f['table'] === $table,
+            fn(array $f): bool => $f['table'] === $table,
         );
         expect($remainingDefaults)->toBeEmpty();
     } finally {
@@ -96,8 +96,8 @@ it('ignores views that select a zero-date column', function () {
         $adapter->query("CREATE VIEW {$view} AS SELECT id, d, d_def FROM {$table}");
         $adapter->query('SET SESSION sql_mode = ' . $adapter->quote($modeBefore));
 
-        $tables = fn(array $findings) => array_unique(array_column(
-            array_filter($findings, fn(array $f) => str_starts_with($f['table'], 'zero_date_scanner_view')),
+        $tables = fn(array $findings): array => array_unique(array_column(
+            array_filter($findings, fn(array $f): bool => str_starts_with($f['table'], 'zero_date_scanner_view')),
             'table',
         ));
         expect($tables(ZeroDateScanner::findZeroDateValues($adapter)))->toBe([$table]);

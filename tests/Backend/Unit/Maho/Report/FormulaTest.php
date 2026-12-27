@@ -32,5 +32,5 @@ it('renders a division that is decimal and safe from zero on every engine', func
 });
 
 it('rejects a formula with a syntax error', function (string $formula) {
-    expect(fn() => Formula::parse($formula))->toThrow(InvalidArgumentException::class);
+    expect(fn(): Formula => Formula::parse($formula))->toThrow(InvalidArgumentException::class);
 })->with(['a +', '(a + b', 'a $ b', '', 'a b']);

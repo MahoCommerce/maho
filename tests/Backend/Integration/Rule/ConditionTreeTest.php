@@ -154,7 +154,7 @@ describe('condition metadata', function (): void {
         Mage_Rule_Model_Condition_Abstract::setTranslateLabels(false);
         $inside = Mage_Rule_Model_Condition_Metadata::runInLocale(
             'en_US',
-            fn() => [Mage_Rule_Model_Condition_Abstract::getTranslateLabels(), (int) Mage::app()->getStore()->getId()],
+            fn(): array => [Mage_Rule_Model_Condition_Abstract::getTranslateLabels(), (int) Mage::app()->getStore()->getId()],
         );
         expect($inside)->toBe([true, 0])
             ->and(Mage_Rule_Model_Condition_Abstract::getTranslateLabels())->toBeFalse();
@@ -323,7 +323,7 @@ describe('condition tree writer', function (): void {
         ])));
         $writer->replaceTree($rule, 'conditions', $clean);
 
-        $wire = Mage_Rule_Model_Condition_Metadata::runInLocale('en_US', fn() => $writer->readTree($rule, 'conditions'));
+        $wire = Mage_Rule_Model_Condition_Metadata::runInLocale('en_US', fn(): array => $writer->readTree($rule, 'conditions'));
         expect(treeWithoutLabels($wire))->toBe([
             'type' => 'salesrule/rule_condition_combine',
             'aggregator' => 'all',

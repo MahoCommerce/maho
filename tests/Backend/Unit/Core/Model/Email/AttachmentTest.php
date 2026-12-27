@@ -58,7 +58,7 @@ describe('Mage_Core_Model_Email_Attachment', function () {
 
     it('serializes to a size that fits the queue TEXT column', function () {
         $descriptors = array_map(
-            fn($i) => (new Mage_Core_Model_Email_Attachment('sales/order_pdf_invoice', 'sales/order_invoice', $i, "invoice-{$i}.pdf"))->toArray(),
+            fn($i): array => (new Mage_Core_Model_Email_Attachment('sales/order_pdf_invoice', 'sales/order_invoice', $i, "invoice-{$i}.pdf"))->toArray(),
             range(1, 10),
         );
 

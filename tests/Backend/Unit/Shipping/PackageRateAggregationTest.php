@@ -53,7 +53,7 @@ it('offers only the methods of every package, at the price and cost of all packa
     bool $showErrors,
     array $expected,
 ): void {
-    $carrier = new PackageCarrierStub(fn(float $weight) => packageAnswer($answers[(int) $weight]), showErrors: $showErrors);
+    $carrier = new PackageCarrierStub(fn(float $weight): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Error|false => packageAnswer($answers[(int) $weight]), showErrors: $showErrors);
     $shipping = new ShippingStub(['test' => $carrier], $packages);
 
     $shipping->collectCarrierRates('test', new Mage_Shipping_Model_Rate_Request());

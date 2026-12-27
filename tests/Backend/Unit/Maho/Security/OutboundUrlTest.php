@@ -17,11 +17,11 @@ function outboundUrl(array $records = []): OutboundUrl
 
 describe('OutboundUrl', function (): void {
     it('rejects schemes other than http and https', function (string $url): void {
-        expect(fn() => outboundUrl()->validate($url))->toThrow(OutboundUrlException::class);
+        expect(fn(): \Maho\Security\OutboundTarget => outboundUrl()->validate($url))->toThrow(OutboundUrlException::class);
     })->with(['ftp://example.com/file', 'file:///etc/passwd', 'gopher://example.com', '//example.com', 'example.com/path']);
 
     it('rejects private, loopback, link-local and reserved literals', function (string $url): void {
-        expect(fn() => outboundUrl()->validate($url))->toThrow(OutboundUrlException::class, 'private or reserved');
+        expect(fn(): \Maho\Security\OutboundTarget => outboundUrl()->validate($url))->toThrow(OutboundUrlException::class, 'private or reserved');
     })->with([
         'http://127.0.0.1/',
         'http://127.1.2.3:8080/x',
@@ -46,21 +46,21 @@ describe('OutboundUrl', function (): void {
 
     it('rejects a host that resolves to a non-public address', function (): void {
         $helper = outboundUrl(['internal.example' => ['127.0.0.1'], 'dual.example' => ['93.184.216.34', '10.0.0.1']]);
-        expect(fn() => $helper->validate('http://internal.example/'))->toThrow(OutboundUrlException::class, 'private or reserved');
-        expect(fn() => $helper->validate('http://dual.example/'))->toThrow(OutboundUrlException::class, 'private or reserved');
+        expect(fn(): \Maho\Security\OutboundTarget => $helper->validate('http://internal.example/'))->toThrow(OutboundUrlException::class, 'private or reserved');
+        expect(fn(): \Maho\Security\OutboundTarget => $helper->validate('http://dual.example/'))->toThrow(OutboundUrlException::class, 'private or reserved');
     });
 
     it('rejects a host that does not resolve', function (): void {
-        expect(fn() => outboundUrl()->validate('http://nowhere.example/'))->toThrow(OutboundUrlException::class, 'resolved');
+        expect(fn(): \Maho\Security\OutboundTarget => outboundUrl()->validate('http://nowhere.example/'))->toThrow(OutboundUrlException::class, 'resolved');
     });
 
     it('reads a URL with three slashes as a host name, as a browser does', function (): void {
-        expect(fn() => outboundUrl(['path' => ['10.0.0.1']])->validate('http:///path'))
+        expect(fn(): \Maho\Security\OutboundTarget => outboundUrl(['path' => ['10.0.0.1']])->validate('http:///path'))
             ->toThrow(OutboundUrlException::class, 'private or reserved');
     });
 
     it('rejects a malformed URL and a URL with a control character', function (string $url): void {
-        expect(fn() => outboundUrl(['good.example' => ['93.184.216.34']])->validate($url))
+        expect(fn(): \Maho\Security\OutboundTarget => outboundUrl(['good.example' => ['93.184.216.34']])->validate($url))
             ->toThrow(OutboundUrlException::class, 'malformed');
     })->with([
         "http://good.example/a\r\nX-Injected: 1",
@@ -122,7 +122,7 @@ describe('OutboundUrl', function (): void {
             ->and($target->pinnedUrl())->toBe('http://intranet.example/files/a.zip')
             ->and($target->socketAddress())->toBe('tcp://intranet.example:80')
             ->and($target->httpClientOptions())->not->toHaveKey('resolve');
-        expect(fn() => outboundUrl()->validate('http://intranet.example/other', ['http://intranet.example/files/']))
+        expect(fn(): \Maho\Security\OutboundTarget => outboundUrl()->validate('http://intranet.example/other', ['http://intranet.example/files/']))
             ->toThrow(OutboundUrlException::class);
     });
 
@@ -133,7 +133,7 @@ describe('OutboundUrl', function (): void {
     });
 
     it('does not let a dot segment leave the path of an allowed prefix', function (string $url): void {
-        expect(fn() => outboundUrl(['intranet.example' => ['10.0.0.5']])->validate($url, ['http://intranet.example/files/']))
+        expect(fn(): \Maho\Security\OutboundTarget => outboundUrl(['intranet.example' => ['10.0.0.5']])->validate($url, ['http://intranet.example/files/']))
             ->toThrow(OutboundUrlException::class, 'private or reserved');
     })->with([
         'http://intranet.example/files/../admin',

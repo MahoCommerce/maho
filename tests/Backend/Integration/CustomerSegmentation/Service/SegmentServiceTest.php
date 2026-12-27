@@ -61,7 +61,7 @@ describe('Customer segment service', function () {
             pestSegmentService()->delete($segment);
         }
 
-        expect(fn() => pestSegmentService()->getById((int) $segment->getId()))
+        expect(fn(): Maho_CustomerSegmentation_Model_Segment => pestSegmentService()->getById((int) $segment->getId()))
             ->toThrow(Mage_Core_Exception_NoSuchEntity::class);
     });
 
@@ -78,7 +78,7 @@ describe('Customer segment service', function () {
 
         try {
             expect(pestSegmentService()->save(pestSegmentService()->getById((int) $segment->getId())->setPriority(2))->getPriority())->toBe(2)
-                ->and(fn() => pestSegmentService()->save(pestSegmentService()->getById((int) $segment->getId())->setCustomerGroupIds([1, $groupId, 99999])))
+                ->and(fn(): Maho_CustomerSegmentation_Model_Segment => pestSegmentService()->save(pestSegmentService()->getById((int) $segment->getId())->setCustomerGroupIds([1, $groupId, 99999])))
                 ->toThrow(Mage_Core_Exception_Input::class);
         } finally {
             pestSegmentService()->delete($segment);
@@ -92,9 +92,9 @@ describe('Customer segment service', function () {
 
         try {
             expect(pestSegmentService()->getById((int) $segment->getId(), [1])->getId())->toBe($segment->getId())
-                ->and(fn() => pestSegmentService()->getById((int) $segment->getId(), [999]))
+                ->and(fn(): Maho_CustomerSegmentation_Model_Segment => pestSegmentService()->getById((int) $segment->getId(), [999]))
                 ->toThrow(Mage_Core_Exception_NoSuchEntity::class)
-                ->and(fn() => pestSegmentService()->getById((int) $segment->getId(), []))
+                ->and(fn(): Maho_CustomerSegmentation_Model_Segment => pestSegmentService()->getById((int) $segment->getId(), []))
                 ->toThrow(Mage_Core_Exception_NoSuchEntity::class);
         } finally {
             pestSegmentService()->delete($segment);
@@ -149,13 +149,13 @@ describe('Customer segment service', function () {
         $id = (int) $segment->getId();
 
         try {
-            expect(fn() => pestSegmentService()->save(pestSegmentService()->getById($id)->setPriority(4), [999]))
+            expect(fn(): Maho_CustomerSegmentation_Model_Segment => pestSegmentService()->save(pestSegmentService()->getById($id)->setPriority(4), [999]))
                 ->toThrow(Mage_Core_Exception_Forbidden::class)
-                ->and(fn() => pestSegmentService()->save(pestSegmentService()->getById($id)->setWebsiteIds([1, 999]), [1]))
+                ->and(fn(): Maho_CustomerSegmentation_Model_Segment => pestSegmentService()->save(pestSegmentService()->getById($id)->setWebsiteIds([1, 999]), [1]))
                 ->toThrow(Mage_Core_Exception_Forbidden::class)
                 ->and(fn() => pestSegmentService()->delete(pestSegmentService()->getById($id), [999]))
                 ->toThrow(Mage_Core_Exception_Forbidden::class)
-                ->and(fn() => pestSegmentService()->refresh(pestSegmentService()->getById($id), websiteIds: [999]))
+                ->and(fn(): Maho_CustomerSegmentation_Model_Segment => pestSegmentService()->refresh(pestSegmentService()->getById($id), websiteIds: [999]))
                 ->toThrow(Mage_Core_Exception_Forbidden::class)
                 ->and(pestSegmentService()->getById($id)->getPriority())->toBe(0)
                 ->and(pestSegmentService()->save(pestSegmentService()->getById($id)->setPriority(4), [1])->getPriority())->toBe(4);

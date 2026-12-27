@@ -49,7 +49,7 @@ describe('Store emulation restores the translator', function () {
         $translator = $startAdmin(Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, 1));
 
         Mage::app()->emulate(1, function () use ($translator): void {
-            Mage::app()->emulate(Mage_Core_Model_App::ADMIN_STORE_ID, fn() => null);
+            Mage::app()->emulate(Mage_Core_Model_App::ADMIN_STORE_ID, fn(): null => null);
 
             expect($translator->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_AREA))->toBe(Mage_Core_Model_App_Area::AREA_FRONTEND)
                 ->and((int) $translator->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_STORE))->toBe(1);
@@ -69,7 +69,7 @@ describe('Store emulation restores the translator', function () {
         $string = 'Emulation restore marker';
         $write->insert($table, ['string' => $string, 'translate' => 'Reloaded', 'store_id' => 0, 'locale' => $locale, 'crc_string' => crc32($string)]);
         try {
-            Mage::app()->emulate(1, fn() => null);
+            Mage::app()->emulate(1, fn(): null => null);
 
             expect($translator->getData())->toBe($before);
         } finally {
@@ -83,7 +83,7 @@ describe('Store emulation restores the translator', function () {
         $translator = Mage::app()->getTranslator();
         expect($translator->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_AREA))->toBeNull();
 
-        Mage::app()->emulate(1, fn() => null);
+        Mage::app()->emulate(1, fn(): null => null);
 
         expect($translator->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_AREA))->toBeNull()
             ->and($translator->getData())->toBe([]);

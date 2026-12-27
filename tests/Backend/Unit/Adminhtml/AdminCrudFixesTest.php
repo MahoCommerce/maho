@@ -15,7 +15,7 @@ uses(Tests\MahoBackendTestCase::class);
  */
 function throwOnDeprecation(callable $run): mixed
 {
-    set_error_handler(fn(int $level, string $message) => throw new ErrorException($message, 0, $level));
+    set_error_handler(fn(int $level, string $message): never => throw new ErrorException($message, 0, $level));
     try {
         return $run();
     } finally {

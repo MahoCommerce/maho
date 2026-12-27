@@ -51,7 +51,7 @@ function emailTemplateViaApi(array $body, ?int $id = null, bool $delete = false)
         'PUT' => new Put(),
         default => new Post(),
     };
-    return AdminApiParity::api($request, fn() => new EmailTemplateProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): ?EmailTemplate => new EmailTemplateProcessor(AdminApiParity::adminSecurity())
         ->process($delete ? null : $dto, $operation, $id ? ['id' => $id] : [], ['request' => $request]));
 }
 

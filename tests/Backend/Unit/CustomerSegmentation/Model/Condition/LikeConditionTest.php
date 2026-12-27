@@ -15,7 +15,7 @@ describe('Segment Condition LIKE', function () {
         $adapter = $this->createMock(Maho\Db\Adapter\AdapterInterface::class);
         $adapter->expects($this->exactly(2))
             ->method('prepareSqlCondition')
-            ->willReturnCallback(fn(string $field, array $condition) => $field . ' ' . array_key_first($condition) . ' ' . current($condition));
+            ->willReturnCallback(fn(string $field, array $condition): string => $field . ' ' . array_key_first($condition) . ' ' . current($condition));
 
         $condition = Mage::getModel('customersegmentation/segment_condition_order_items');
         $build = new ReflectionMethod($condition, 'buildSqlCondition');

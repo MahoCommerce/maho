@@ -86,7 +86,7 @@ it('keeps the cart active when a subclass sets _shouldInactivateQuote to false',
 });
 
 it('runs the check that a subclass adds to _validate() before it places the order', function (): void {
-    expect(fn() => new ServiceQuoteAdapterTestRefuses($this->quote)->submitOrder())
+    expect(fn(): Mage_Sales_Model_Order => new ServiceQuoteAdapterTestRefuses($this->quote)->submitOrder())
         ->toThrow(Mage_Core_Exception::class, 'The extension refuses this cart.');
 
     expect(Mage::getModel('sales/order')->load($this->quote->getId(), 'quote_id')->getId())->toBeNull();

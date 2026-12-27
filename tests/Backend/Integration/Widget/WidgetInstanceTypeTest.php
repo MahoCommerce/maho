@@ -153,7 +153,7 @@ describe('generateLayoutUpdateXml()', function () {
     });
 
     it('refuses a block reference with markup characters', function () {
-        expect(fn() => widgetTestInstance(WIDGET_TEST_DECLARED_TYPE)->generateLayoutUpdateXml('content"><x a="'))
+        expect(fn(): string => widgetTestInstance(WIDGET_TEST_DECLARED_TYPE)->generateLayoutUpdateXml('content"><x a="'))
             ->toThrow(Mage_Core_Exception::class);
     });
 });

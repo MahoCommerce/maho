@@ -153,7 +153,7 @@ function salesRuleFixtureRows(array $rows): array
 {
     return array_values(array_filter(
         $rows,
-        fn(array $row) => in_array($row['coupon_code'] ?? null, ['MAHO-SGB-A', 'MAHO-SGB-B'], true),
+        fn(array $row): bool => in_array($row['coupon_code'] ?? null, ['MAHO-SGB-A', 'MAHO-SGB-B'], true),
     ));
 }
 
@@ -190,7 +190,7 @@ it('loads the daily coupon report collection without strict GROUP BY errors and 
         expect($rows)->toHaveCount(3);
         $fixtureItems = array_filter(
             $collection->getItems(),
-            fn($item) => in_array($item->getData('coupon_code'), ['MAHO-SGB-A', 'MAHO-SGB-B'], true),
+            fn($item): bool => in_array($item->getData('coupon_code'), ['MAHO-SGB-A', 'MAHO-SGB-B'], true),
         );
         expect($fixtureItems)->toHaveCount(3);
 
