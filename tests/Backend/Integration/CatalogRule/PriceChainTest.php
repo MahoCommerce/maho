@@ -115,13 +115,13 @@ afterEach(function (): void {
     $ruleIds = $write->fetchCol(
         $write->select()->from(chainTable('catalogrule/rule'), 'rule_id')->where('name = ?', CHAIN_RULE_NAME),
     );
-    if ($ruleIds) {
+    if ($ruleIds !== []) {
         $productIds = $write->fetchCol(
             $write->select()->from(chainTable('catalogrule/rule_product'), 'product_id')->where('rule_id IN (?)', $ruleIds),
         );
         $write->delete(chainTable('catalogrule/rule_product'), ['rule_id IN (?)' => $ruleIds]);
         $write->delete(chainTable('catalogrule/rule'), ['rule_id IN (?)' => $ruleIds]);
-        if ($productIds) {
+        if ($productIds !== []) {
             $write->delete(chainTable('catalogrule/rule_product_price'), ['product_id IN (?)' => $productIds]);
         }
     }

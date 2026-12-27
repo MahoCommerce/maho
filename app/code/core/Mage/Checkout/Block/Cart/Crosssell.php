@@ -28,7 +28,7 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
         if (is_null($items)) {
             $items = [];
             $ninProductIds = $this->_getCartProductIds();
-            if ($ninProductIds) {
+            if ($ninProductIds !== []) {
                 $lastAdded = (int) $this->_getLastAddedProductId();
                 if ($lastAdded) {
                     $collection = $this->_getCollection()

@@ -76,7 +76,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
             $attrIds    = [$attributeId];
         }
 
-        if (!$attrIds) {
+        if ($attrIds === []) {
             return $this;
         }
 
@@ -155,7 +155,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
             $attrIds    = [$attributeId];
         }
 
-        if (!$attrIds) {
+        if ($attrIds === []) {
             return $this;
         }
 
@@ -248,7 +248,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Source extends Mage_Catalo
      */
     protected function _saveIndexData(array $data): static
     {
-        if (!$data) {
+        if ($data === []) {
             return $this;
         }
         $adapter = $this->_getWriteAdapter();

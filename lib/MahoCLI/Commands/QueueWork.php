@@ -114,7 +114,7 @@ class QueueWork extends BaseMahoCommand implements SignalableCommandInterface
             // `--pool=slow --queue=email` consuming nothing at all. Without an
             // allow-list the pool's own exclusions stay: they are the catch-all's
             // isolation boundary, and an extra --exclude-queue must not erase it.
-            excludedQueues: $queues
+            excludedQueues: $queues !== []
                 ? $excludeQueue
                 : array_values(array_unique(array_merge($base->excludedQueues, $excludeQueue))),
             idleTimeout: match (true) {

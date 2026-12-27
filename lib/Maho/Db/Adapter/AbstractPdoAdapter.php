@@ -901,7 +901,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
                 $term = [Select::SQL_AND => $term];
             }
             foreach ($term as $type => $cond) {
-                if ($where) {
+                if ($where !== []) {
                     $where[] = $type;
                 }
                 $where[] = $cond;
@@ -936,8 +936,8 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             $where[] = '(' . $selectWhere . ')';
         }
 
-        return ($fromTables ? ' FROM ' . implode(', ', $fromTables) : '')
-            . ($where ? ' WHERE ' . implode(' AND ', $where) : '');
+        return ($fromTables !== [] ? ' FROM ' . implode(', ', $fromTables) : '')
+            . ($where !== [] ? ' WHERE ' . implode(' AND ', $where) : '');
     }
 
     // =========================================================================

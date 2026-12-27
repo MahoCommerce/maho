@@ -198,7 +198,7 @@ class Mage_Index_Adminhtml_ProcessController extends Mage_Adminhtml_Controller_A
         $runner = Mage::getModel('index/runner');
         $queue = $this->processService()->getQueue($processIds);
 
-        if (!$queue) {
+        if ($queue === []) {
             $this->getResponse()->setBodyJson([
                 'error' => true,
                 'message' => Mage::helper('index')->__('Cannot initialize the indexer process.'),

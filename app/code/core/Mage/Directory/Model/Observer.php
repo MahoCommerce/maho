@@ -49,7 +49,7 @@ class Mage_Directory_Model_Observer
         }
 
         if ($rates === null) {
-            if (!$importWarnings) {
+            if ($importWarnings === []) {
                 $importWarnings[] = Mage::helper('directory')->__('FATAL ERROR:') . ' ' . Mage::helper('directory')->__('Invalid Import Service specified.');
             }
             $this->_sendImportWarnings($importWarnings);
@@ -58,7 +58,7 @@ class Mage_Directory_Model_Observer
 
         Mage::getModel('directory/currency')->saveRates($rates);
 
-        if ($importWarnings) {
+        if ($importWarnings !== []) {
             array_unshift($importWarnings, Mage::helper('directory')->__('Rates were imported from "%s" after the services below failed.', $usedService));
             $this->_sendImportWarnings($importWarnings);
         }

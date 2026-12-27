@@ -694,7 +694,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
                     $bind[$k] = $this->getConnection()->prepareColumnValue($attributeFields[$k], $v);
                 }
             }
-            if (!$bind) {
+            if ($bind === []) {
                 return $this;
             }
             $field = $bind;
@@ -737,7 +737,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
                         $bind[$k] = $this->getConnection()->prepareColumnValue($attributeFields[$k], $v);
                     }
                 }
-                if (!$bind) {
+                if ($bind === []) {
                     return $this;
                 }
                 $field = $bind;
@@ -1068,7 +1068,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
                 $bind[$k] = $this->getConnection()->prepareColumnValue($fields[$k], $v);
             }
         }
-        if (!$bind) {
+        if ($bind === []) {
             return $this;
         }
 
@@ -1101,7 +1101,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
                     $bind[$k] = $this->getConnection()->prepareColumnValue($fields[$k], $v);
                 }
             }
-            if (!$bind) {
+            if ($bind === []) {
                 return $this;
             }
             $this->getConnection()->insert($this->getTable($additionalTable), $bind);

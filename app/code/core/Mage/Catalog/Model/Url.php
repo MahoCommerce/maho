@@ -387,7 +387,7 @@ class Mage_Catalog_Model_Url
         $productIds = $this->getResource()->getProductIdsByCategory($category);
         foreach (array_chunk($productIds, 250) as $chunkIds) {
             $products = $this->getResource()->getProductsByIds($chunkIds, (int) $category->getStoreId());
-            if (!$products) {
+            if ($products === []) {
                 continue;
             }
 
@@ -501,7 +501,7 @@ class Mage_Catalog_Model_Url
             if ($products && !isset($chunkCategories[$storeRootCategoryId])) {
                 $rootCategory ??= $this->getResource()->getCategory($storeRootCategoryId, $storeId);
             }
-            $this->_rewrites = $products ? $this->getResource()->prepareRewrites($storeId, [], array_keys($products)) : [];
+            $this->_rewrites = $products !== [] ? $this->getResource()->prepareRewrites($storeId, [], array_keys($products)) : [];
 
             foreach ($chunkIds as $productId) {
                 $product = $products[$productId] ?? null;
@@ -547,7 +547,7 @@ class Mage_Catalog_Model_Url
 
         while (true) {
             $products = $this->getResource()->getProductsByStore($storeId, $lastEntityId);
-            if (!$products) {
+            if ($products === []) {
                 break;
             }
 

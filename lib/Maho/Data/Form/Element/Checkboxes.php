@@ -79,7 +79,7 @@ class Checkboxes extends AbstractElement
     {
         $values = $this->_prepareValues();
 
-        if (!$values) {
+        if ($values === []) {
             return '';
         }
 

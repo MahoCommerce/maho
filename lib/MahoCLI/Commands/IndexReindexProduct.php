@@ -58,7 +58,7 @@ class IndexReindexProduct extends BaseMahoCommand
         }
 
         $indexCollection = Mage::getResourceModel('index/process_collection');
-        if ($specificIndexers) {
+        if ($specificIndexers !== []) {
             $indexCollection->addFieldToFilter('indexer_code', ['in' => $specificIndexers]);
         }
 

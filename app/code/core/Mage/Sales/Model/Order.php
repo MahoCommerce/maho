@@ -1149,7 +1149,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
                 ->setOrderFilter($this)
                 ->addOrder('item_id', Mage_Sales_Model_Resource_Order_Item_Collection::SORT_ORDER_ASC);
 
-            if ($filterByTypes) {
+            if ($filterByTypes !== []) {
                 $this->_items->filterByTypes($filterByTypes);
             }
             if ($nonChildrenOnly) {
@@ -2575,7 +2575,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      */
     public function setCustomerAttributeLabels(array $value): static
     {
-        return $this->setData('customer_attribute_labels', $value ? Mage::helper('core')->jsonEncode($value) : null);
+        return $this->setData('customer_attribute_labels', $value !== [] ? Mage::helper('core')->jsonEncode($value) : null);
     }
 
     public function getCustomerDob(): ?string

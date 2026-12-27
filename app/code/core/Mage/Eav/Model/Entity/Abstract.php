@@ -689,7 +689,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
                 $errors[$attributeCode] = $error;
             }
         }
-        if (!$errors) {
+        if ($errors === []) {
             return true;
         }
 

@@ -266,7 +266,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
             ->from(['a' => $this->getTable('eav/attribute')], ['a.attribute_id'])
             ->where('a.attribute_code IN (?)', $attributes);
         $attributesFound = $this->_getReadAdapter()->fetchAll($select);
-        if ($attributesFound) {
+        if ($attributesFound !== []) {
             foreach ($attributesFound as $attribute) {
                 $attributeIds[] = $attribute['attribute_id'];
             }

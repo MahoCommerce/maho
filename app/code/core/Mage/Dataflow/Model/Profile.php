@@ -193,7 +193,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
                         $attributes = $this->_productTablePermanentAttributes;
                     }
                     $colsAbsent = array_diff($attributes, $fileData);
-                    if ($colsAbsent) {
+                    if ($colsAbsent !== []) {
                         foreach ($newUploadedFilenames as $v) {
                             $helper->getUploadMount()->delete((string) $helper->getUploadPath($v));
                         }

@@ -57,7 +57,7 @@ class Mage_Cms_Model_Resource_Page_Service extends Mage_Core_Model_Resource_Db_A
         $pageIds = $readAdapter->fetchCol($select);
 
         // Unlink found pages
-        if ($pageIds) {
+        if ($pageIds !== []) {
             $writeAdapter = $this->_getWriteAdapter();
             $where = [
                 'page_id IN (?)'   => $pageIds,

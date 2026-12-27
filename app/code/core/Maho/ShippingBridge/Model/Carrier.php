@@ -238,7 +238,7 @@ class Maho_ShippingBridge_Model_Carrier extends Mage_Shipping_Model_Carrier_Abst
 
                     // Always include super attributes for configurables
                     $superCodes = $superAttributeMap[$parentProductId] ?? [];
-                    if ($superCodes) {
+                    if ($superCodes !== []) {
                         $this->_mergeAttributeValues($itemData, $attrProductId, $superCodes, $products, $parentProductId);
                     }
 

@@ -149,7 +149,7 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
             $lines[] = $label . ': ' . $data[$code];
         }
 
-        return $lines ? $separator . implode($separator, $lines) : '';
+        return $lines !== [] ? $separator . implode($separator, $lines) : '';
     }
 
     /**

@@ -73,7 +73,7 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
             $fullInfo = $this->_getFullRateInfo();
             $taxInfo = [];
 
-            if ($fullInfo) {
+            if ($fullInfo !== []) {
                 foreach ($fullInfo as $info) {
                     if (isset($info['hidden']) && $info['hidden']) {
                         continue;

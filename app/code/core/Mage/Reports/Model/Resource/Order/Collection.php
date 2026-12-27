@@ -524,7 +524,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
         $select->reset(Maho\Db\Select::COLUMNS)
             ->columns(['customer_id' => 'main_table.customer_id']);
-        if ($preserved) {
+        if ($preserved !== []) {
             $select->setPart(
                 Maho\Db\Select::COLUMNS,
                 array_merge($select->getPart(Maho\Db\Select::COLUMNS), $preserved),

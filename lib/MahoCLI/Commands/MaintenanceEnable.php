@@ -38,7 +38,7 @@ class MaintenanceEnable extends Command
 
         if ($ipOption !== null) {
             $ips = array_filter(array_map(trim(...), explode(',', $ipOption)), boolval(...));
-            if ($ips) {
+            if ($ips !== []) {
                 if (file_put_contents($maintenanceIpFile, implode("\n", $ips)) === false) {
                     $output->writeln('<error>Failed to create maintenance.ip file</error>');
                     return Command::FAILURE;

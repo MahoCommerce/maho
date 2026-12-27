@@ -111,7 +111,7 @@ class CustomerAddressCreate extends BaseMahoCommand
         }
 
         $customers = $this->findCustomersByEmail($email, $website);
-        if (!$customers) {
+        if ($customers === []) {
             $io->writeln('<error>Customer not found.</error>');
             return Command::FAILURE;
         }
@@ -136,7 +136,7 @@ class CustomerAddressCreate extends BaseMahoCommand
         }
 
         $errors = $this->validateAndCompactData($form, $this->askMissingAttributes($input, $io, $form, $data));
-        if (!$errors) {
+        if ($errors === []) {
             $address->setCustomerId((int) $customer->getId())
                 ->setIsDefaultBilling($defaultBilling ?: null)
                 ->setIsDefaultShipping($defaultShipping ?: null);
@@ -146,7 +146,7 @@ class CustomerAddressCreate extends BaseMahoCommand
                 $errors = array_column($e->getErrors(), 'message');
             }
         }
-        if ($errors) {
+        if ($errors !== []) {
             foreach ($errors as $error) {
                 $io->writeln("<error>$error</error>");
             }
@@ -172,7 +172,7 @@ class CustomerAddressCreate extends BaseMahoCommand
             foreach (Mage::getModel('directory/country')->load($country)->getRegions() as $region) {
                 $regions[$region->getCode()] = $region->getName();
             }
-            if ($regions) {
+            if ($regions !== []) {
                 $input->setOption('region', (string) $io->choice('State/province:', $regions));
             }
         }

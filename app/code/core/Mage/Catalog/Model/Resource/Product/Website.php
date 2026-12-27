@@ -92,7 +92,7 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
 
                 // Refresh product enabled index
                 $storeIds = Mage::app()->getWebsite($websiteId)->getStoreIds();
-                if ($indexProductIds) {
+                if ($indexProductIds !== []) {
                     foreach ($storeIds as $storeId) {
                         $this->_getProductResource()->refreshEnabledIndex(Mage::app()->getStore($storeId), $indexProductIds);
                     }

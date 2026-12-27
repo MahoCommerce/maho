@@ -624,7 +624,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
                     $invalidColumns[] = $colName;
                 }
             }
-            if ($invalidColumns) {
+            if ($invalidColumns !== []) {
                 Mage::throwException(
                     Mage::helper('importexport')->__('Column names: "%s" are invalid', implode('", "', $invalidColumns)),
                 );

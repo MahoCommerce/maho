@@ -74,7 +74,7 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
         $model = Mage::getModel('oauth/consumer');
 
         $formData = $this->_getFormData();
-        if ($formData) {
+        if ($formData !== []) {
             $this->_setFormData($formData);
             $model->addData($formData);
         } else {
@@ -184,7 +184,7 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
             }
         } else {
             $dataForm = $this->_getFormData();
-            if ($dataForm) {
+            if ($dataForm !== []) {
                 $data['key']    = $dataForm['key'];
                 $data['secret'] = $dataForm['secret'];
             } else {

@@ -114,7 +114,7 @@ class Mage_Customer_Block_Form_Attributes extends Mage_Core_Block_Template
                 $sortOrders[] = (int) $attribute->getSortOrder();
             }
         }
-        return $sortOrders ? min($sortOrders) : null;
+        return $sortOrders !== [] ? min($sortOrders) : null;
     }
 
     /**
@@ -127,7 +127,7 @@ class Mage_Customer_Block_Form_Attributes extends Mage_Core_Block_Template
     public function getAttributeGroups(): array
     {
         $attributes = $this->getAttributes();
-        if (!$attributes) {
+        if ($attributes === []) {
             return [];
         }
         return Mage::helper('eav')->groupAttributesBySet($attributes, $this->form?->getAttributeSetId());

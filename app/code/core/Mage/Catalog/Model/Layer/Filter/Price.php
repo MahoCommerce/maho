@@ -350,7 +350,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
                 break;
             }
         }
-        if ($priorFilters) {
+        if ($priorFilters !== []) {
             $this->setPriorIntervals($priorFilters);
         }
 
@@ -451,7 +451,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
     public function loadPrices(float|int $limit, float|int|null $offset = null, float|int|null $lowerPrice = null, float|int|null $upperPrice = null): array
     {
         $prices = $this->_getResource()->loadPrices($this, $limit, $offset, $lowerPrice, $upperPrice);
-        if ($prices) {
+        if ($prices !== []) {
             $prices = array_map(\floatval(...), $prices);
         }
 

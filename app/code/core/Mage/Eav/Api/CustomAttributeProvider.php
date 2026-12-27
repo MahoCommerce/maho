@@ -83,7 +83,7 @@ final class CustomAttributeProvider extends \Maho\ApiPlatform\Provider
      */
     private function getSetsOf(array $attributeIds): array
     {
-        if (!$attributeIds) {
+        if ($attributeIds === []) {
             return [];
         }
         $resource = \Mage::getSingleton('core/resource');

@@ -477,7 +477,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         $this->setOptionId(null);
         $newOption = $this->__toArray();
         $values = $this->getValues();
-        if ($values) {
+        if ($values !== []) {
             $newValuesArray = [];
             foreach ($values as $value) {
                 $newValuesArray[] = $value->prepareValueForDuplicate();

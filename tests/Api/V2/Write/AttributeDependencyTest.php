@@ -44,7 +44,7 @@ function depAttrAddress(string $countryId, array $customAttributes = []): array
         $address['regionId'] = 12;
         $address['postcode'] = '90001';
     }
-    return $customAttributes ? $address + ['customAttributes' => $customAttributes] : $address;
+    return $customAttributes !== [] ? $address + ['customAttributes' => $customAttributes] : $address;
 }
 
 beforeAll(function (): void {

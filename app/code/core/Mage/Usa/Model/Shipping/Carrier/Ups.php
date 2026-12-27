@@ -713,7 +713,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
                             $resultArr['status'] = (string) $activityTag['status']['description'];
                             $resultArr['deliverydate'] = implode('-', $dateArr); //YYYY-MM-DD
                             $resultArr['deliverytime'] = implode(':', $timeArr); //HH:MM:SS
-                            if ($addressArr) {
+                            if ($addressArr !== []) {
                                 $resultArr['deliveryto'] = implode(', ', $addressArr);
                             }
                         } else {
@@ -721,7 +721,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
                             $tempArr['activity'] = (string) $activityTag['status']['description'];
                             $tempArr['deliverydate'] = implode('-', $dateArr); //YYYY-MM-DD
                             $tempArr['deliverytime'] = implode(':', $timeArr); //HH:MM:SS
-                            if ($addressArr) {
+                            if ($addressArr !== []) {
                                 $tempArr['deliverylocation'] = implode(', ', $addressArr);
                             }
                             $packageProgress[] = $tempArr;
@@ -749,7 +749,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
             $this->_trackingResult = Mage::getModel('shipping/tracking_result');
         }
 
-        if ($resultArr) {
+        if ($resultArr !== []) {
             /** @var Mage_Shipping_Model_Tracking_Result_Status $tracking */
             $tracking = Mage::getModel('shipping/tracking_result_status');
             $tracking->setCarrier('ups');

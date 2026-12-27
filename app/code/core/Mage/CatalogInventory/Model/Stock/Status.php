@@ -230,7 +230,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
         }
 
         $requiredChildrenIds = $typeInstance->getChildrenIds($productId, true);
-        if ($requiredChildrenIds) {
+        if ($requiredChildrenIds !== []) {
             $childrenIds = [];
             foreach ($requiredChildrenIds as $groupedChildrenIds) {
                 $childrenIds = array_merge($childrenIds, $groupedChildrenIds);
@@ -281,7 +281,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
             $parentIds = array_merge($parentIds, $typeInstance->getParentIdsByChild($productId));
         }
 
-        if (!$parentIds) {
+        if ($parentIds === []) {
             return $this;
         }
 

@@ -525,7 +525,7 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
             }
         }
 
-        if ($children) {
+        if ($children !== []) {
             $prices = [];
             foreach ($children as $child) {
                 $childPrice = (float) $child->getFinalPrice();

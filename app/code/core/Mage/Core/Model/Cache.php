@@ -409,7 +409,7 @@ class Mage_Core_Model_Cache
     {
         $invalidatedTypes = [];
         $types = $this->_getInvalidatedTypes();
-        if ($types) {
+        if ($types !== []) {
             $allTypes = $this->getTypes();
             foreach (array_keys($types) as $type) {
                 if (isset($allTypes[$type]) && $this->canUse($type)) {

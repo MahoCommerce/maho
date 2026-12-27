@@ -83,7 +83,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
             ];
         }
 
-        if ($data) {
+        if ($data !== []) {
             $helper = Mage::getResourceHelper('catalogsearch');
             $helper->insertOnDuplicate($this->getIndexTable(), $data, ['data_index']);
         }

@@ -80,7 +80,7 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
             $errorMessages[] = Mage::helper('newsletter')->__('Sender name is required');
         }
 
-        if ($errorMessages) {
+        if ($errorMessages !== []) {
             Mage::throwException(implode("\n", $errorMessages));
         }
     }

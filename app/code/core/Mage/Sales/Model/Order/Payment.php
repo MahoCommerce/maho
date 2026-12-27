@@ -1109,7 +1109,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
         $data = $this->getMethodInstance()
             ->setStore($this->getOrder()->getStoreId())
             ->fetchTransactionInfo($this, $transactionTo->getTxnId());
-        if ($data) {
+        if ($data !== []) {
             $transactionTo->setAdditionalInformation(Mage_Sales_Model_Order_Payment_Transaction::RAW_DETAILS, $data);
         }
         return $this;
