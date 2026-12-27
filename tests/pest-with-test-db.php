@@ -566,13 +566,7 @@ class PestTestRunner
         // installed, even just from loading the browser test files. So when Playwright is
         // absent and the caller didn't pick a suite explicitly, run only the non-browser
         // suites, keeping the default run working for contributors without the toolchain.
-        $explicitSuite = false;
-        foreach ($args as $arg) {
-            if (str_contains($arg, 'testsuite')) {
-                $explicitSuite = true;
-                break;
-            }
-        }
+        $explicitSuite = array_any($args, fn($arg) => str_contains($arg, 'testsuite'));
         if (!$explicitSuite && !is_file(__DIR__ . '/../node_modules/.bin/playwright')) {
             $pestCmd .= ' --testsuite ' . escapeshellarg('Install,Backend,Frontend');
         }

@@ -98,13 +98,7 @@ describe('GET /api/rest/v2/products - Sorting by Name', function (): void {
         ];
         for ($i = 1, $n = count($names); $i < $n; $i++) {
             [$a, $b] = $descending ? [$names[$i], $names[$i - 1]] : [$names[$i - 1], $names[$i]];
-            $inOrder = false;
-            foreach ($comparators as $cmp) {
-                if ($cmp($a, $b) <= 0) {
-                    $inOrder = true;
-                    break;
-                }
-            }
+            $inOrder = array_any($comparators, fn($cmp) => $cmp($a, $b) <= 0);
             if (!$inOrder) {
                 return false;
             }

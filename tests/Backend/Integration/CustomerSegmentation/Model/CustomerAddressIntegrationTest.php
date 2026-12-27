@@ -27,13 +27,7 @@ describe('Customer Address Integration Tests', function (): void {
             expect($matchedCustomers)->toContain($this->customers[$member]);
 
             foreach ($matchedCustomers as $customerId) {
-                $hasMatchingAddress = false;
-                foreach (getCustomerAddresses((int) $customerId) as $address) {
-                    if ($matches($address)) {
-                        $hasMatchingAddress = true;
-                        break;
-                    }
-                }
+                $hasMatchingAddress = array_any(getCustomerAddresses((int) $customerId), fn($address) => $matches($address));
                 expect($hasMatchingAddress)->toBe(true, "Customer {$customerId} has no address with {$attribute} {$operator} {$value}");
             }
         })->with([
@@ -173,13 +167,7 @@ describe('Customer Address Integration Tests', function (): void {
 
             foreach ($matchedCustomers as $customerId) {
                 $addresses = getCustomerAddresses((int) $customerId);
-                $hasNonEmptyCompany = false;
-                foreach ($addresses as $address) {
-                    if (!empty($address->getCompany())) {
-                        $hasNonEmptyCompany = true;
-                        break;
-                    }
-                }
+                $hasNonEmptyCompany = array_any($addresses, fn($address) => !empty($address->getCompany()));
                 expect($hasNonEmptyCompany)->toBe(true);
             }
         });
