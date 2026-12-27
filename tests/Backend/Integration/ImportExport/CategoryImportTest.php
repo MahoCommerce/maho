@@ -154,7 +154,7 @@ it('validates required parent_id field for new categories', function (): void {
     $errors = $GLOBALS['testImportModel']->getErrorMessages();
     $hasPathEmptyError = false;
     foreach ($errors as $message => $rows) {
-        if (strpos($message, 'Category path is empty') !== false) {
+        if (str_contains($message, 'Category path is empty')) {
             $hasPathEmptyError = true;
             break;
         }
@@ -189,7 +189,7 @@ it('validates parent category exists', function (): void {
     $errors = $GLOBALS['testImportModel']->getErrorMessages();
     $hasParentError = false;
     foreach ($errors as $message => $rows) {
-        if (strpos($message, 'not found') !== false) {
+        if (str_contains($message, 'not found')) {
             $hasParentError = true;
             break;
         }

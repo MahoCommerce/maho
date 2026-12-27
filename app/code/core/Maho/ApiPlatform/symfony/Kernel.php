@@ -839,7 +839,7 @@ class Kernel extends BaseKernel
         spl_autoload_register(function (string $class) use ($namespaces): void {
             foreach ($namespaces as $prefix => $baseDir) {
                 $prefixLen = strlen($prefix);
-                if (strncmp($prefix, $class, $prefixLen) === 0) {
+                if (str_starts_with($class, $prefix)) {
                     $relativeClass = substr($class, $prefixLen);
                     $file = $baseDir . '/' . str_replace('\\', '/', $relativeClass) . '.php';
                     if (file_exists($file)) {

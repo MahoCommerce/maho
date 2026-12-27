@@ -73,7 +73,7 @@ describe('Complex Condition Combinations', function (): void {
 
             // Check first nested condition
             $firstNameMatch = in_array($customer->getFirstname(), ['John', 'Jane']);
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
             $firstCondition = $firstNameMatch && $emailMatch;
 
             // Check second condition
@@ -199,7 +199,7 @@ describe('Complex Condition Combinations', function (): void {
 
             // Must match: (John OR Jane) AND (@test.com AND group_id=1)
             $firstNameMatch = in_array($customer->getFirstname(), ['John', 'Jane']);
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
             $groupMatch = (int) $customer->getGroupId() === 1;
 
             expect($firstNameMatch)->toBe(true);
@@ -306,7 +306,7 @@ describe('Complex Condition Combinations', function (): void {
             expect($lifetimeSales)->toBeGreaterThanOrEqual(500.0);
 
             // Second condition: email contains @test.com OR newsletter subscriber
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
 
             $subscriber = Mage::getModel('newsletter/subscriber')->loadByEmail($customer->getEmail());
             $newsletterMatch = $subscriber->isSubscribed();

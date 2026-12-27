@@ -148,7 +148,7 @@ it('handles missing required attributes', function (): void {
     $errors = $GLOBALS['testImportModelEdge']->getErrorMessages();
     $hasNameError = false;
     foreach ($errors as $message => $rows) {
-        if (strpos(strtolower($message), 'name') !== false) {
+        if (str_contains(strtolower($message), 'name')) {
             $hasNameError = true;
             break;
         }
