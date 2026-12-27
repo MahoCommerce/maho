@@ -252,7 +252,7 @@ describe('Segment Matching Integration', function (): void {
 
             // First condition: John AND @test.com
             $firstNameMatch = $customer->getFirstname() === 'John';
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
             $firstCondition = $firstNameMatch && $emailMatch;
 
             // Second condition: has order >= 500

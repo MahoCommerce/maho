@@ -218,7 +218,7 @@ describe('Order Attributes Condition Integration Tests', function (): void {
             // Should include flatrate shipping options
             $hasFlatrate = false;
             foreach ($options as $option) {
-                if (strpos($option['value'], 'flatrate') !== false) {
+                if (str_contains($option['value'], 'flatrate')) {
                     $hasFlatrate = true;
                     break;
                 }

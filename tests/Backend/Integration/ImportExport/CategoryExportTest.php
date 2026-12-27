@@ -159,13 +159,13 @@ it('exports multi-store data correctly', function (): void {
 
         foreach ($lines as $line) {
             // Look for lines that contain our test category
-            if (strpos($line, (string) $tempCategoryId) !== false) {
+            if (str_contains($line, (string) $tempCategoryId)) {
                 $columns = str_getcsv($line);
                 if (count($columns) >= 3) {
                     $storeCode = $columns[2];
 
                     // Check for multi-store functionality
-                    if (strpos($line, 'Multi-Store') !== false || strpos($line, 'Elektronik') !== false) {
+                    if (str_contains($line, 'Multi-Store') || str_contains($line, 'Elektronik')) {
                         $foundMultiStoreData = true;
                         break;
                     }
@@ -307,7 +307,7 @@ it('exports sample data categories correctly', function (): void {
     $foundCategoryWithName = false;
 
     foreach ($lines as $line) {
-        if (strpos($line, ',' . Mage::app()->getStore(1)->getRootCategoryId() . ',') !== false) { // Root category of store 1
+        if (str_contains($line, ',' . Mage::app()->getStore(1)->getRootCategoryId() . ',')) { // Root category of store 1
             $foundDefaultCategory = true;
         }
         // Check if any line (after header) contains letters - indicating category names
