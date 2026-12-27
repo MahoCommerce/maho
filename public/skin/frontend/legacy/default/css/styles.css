@@ -5974,7 +5974,7 @@ ol#cart-sidebar-reorder p.product-name {
   border-radius: 6px;
   background: var(--maho-color-background-alt);
 
-  .gift-message-toggle {
+  > summary {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -5996,6 +5996,12 @@ ol#cart-sidebar-reorder p.product-name {
       transition: transform 0.2s ease;
     }
 
+    span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     svg {
       flex-shrink: 0;
       width: 18px;
@@ -6004,7 +6010,7 @@ ol#cart-sidebar-reorder p.product-name {
     }
   }
 
-  &[open] .gift-message-toggle::after {
+  &[open] > summary::after {
     transform: rotate(180deg);
   }
 

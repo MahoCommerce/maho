@@ -170,7 +170,7 @@ afterEach(function (): void {
     $created = ['orders' => [], 'quotes' => [], 'products' => [], 'files' => []];
 });
 
-it('copies the gift messages of the cart and of a cart line to the order', function (): void {
+it('copies the gift messages of the cart and of a cart line to the order, and the order page shows the message', function (): void {
     $store = Mage::app()->getStore(1);
     $store->setConfig(Mage_GiftMessage_Helper_Message::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ORDER, '1');
     $store->setConfig(Mage_GiftMessage_Helper_Message::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ITEMS, '1');
@@ -185,6 +185,9 @@ it('copies the gift messages of the cart and of a cart line to the order', funct
 
     expect(Mage::getModel('giftmessage/message')->load($order->getGiftMessageId())->getMessage())->toBe('Order message')
         ->and(Mage::getModel('giftmessage/message')->load($order->getAllVisibleItems()[0]->getGiftMessageId())->getMessage())->toBe('Line message');
+
+    Mage::register('current_order', $order);
+    expect(Mage::app()->getLayout()->createBlock('sales/order_view')->toHtml())->toContain('Order message');
 });
 
 it('stores the selection attributes on each child line of a bundle', function (): void {
