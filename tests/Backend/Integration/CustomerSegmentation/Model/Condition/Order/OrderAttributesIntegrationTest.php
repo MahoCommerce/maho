@@ -39,7 +39,7 @@ describe('Order Attributes Condition Integration Tests', function (): void {
                         break;
                     }
                 }
-                expect($hasMatchingOrder)->toBe(true, "Customer {$customerId} has no order with {$attribute} {$operator} {$value}");
+                expect($hasMatchingOrder)->toBeTrue("Customer {$customerId} has no order with {$attribute} {$operator} {$value}");
             }
         })->with([
             'total quantity' => ['total_qty', '>=', '5', 'High Value', fn($o): bool => (float) $o->getTotalQtyOrdered() >= 5],
@@ -183,7 +183,7 @@ describe('Order Attributes Condition Integration Tests', function (): void {
                     break;
                 }
             }
-            expect($hasStatusOptions)->toBe(true);
+            expect($hasStatusOptions)->toBeTrue();
         });
 
         test('loads payment method options dynamically', function (): void {
@@ -203,7 +203,7 @@ describe('Order Attributes Condition Integration Tests', function (): void {
                     break;
                 }
             }
-            expect($hasCheckmo)->toBe(true);
+            expect($hasCheckmo)->toBeTrue();
         });
 
         test('loads shipping method options dynamically', function (): void {
@@ -218,12 +218,12 @@ describe('Order Attributes Condition Integration Tests', function (): void {
             // Should include flatrate shipping options
             $hasFlatrate = false;
             foreach ($options as $option) {
-                if (strpos($option['value'], 'flatrate') !== false) {
+                if (str_contains($option['value'], 'flatrate')) {
                     $hasFlatrate = true;
                     break;
                 }
             }
-            expect($hasFlatrate)->toBe(true);
+            expect($hasFlatrate)->toBeTrue();
         });
 
         test('loads currency options dynamically', function (): void {
@@ -243,7 +243,7 @@ describe('Order Attributes Condition Integration Tests', function (): void {
                     break;
                 }
             }
-            expect($hasUSD)->toBe(true);
+            expect($hasUSD)->toBeTrue();
         });
 
         test('loads store options dynamically', function (): void {
@@ -292,7 +292,7 @@ describe('Order Attributes Condition Integration Tests', function (): void {
                 $sql = $condition->getConditionsSql($adapter);
 
                 // Check that SQL is either a string or false
-                expect(is_string($sql) || $sql === false)->toBe(true, "Attribute '{$attribute}' must return string or false, got: " . gettype($sql));
+                expect(is_string($sql) || $sql === false)->toBeTrue("Attribute '{$attribute}' must return string or false, got: " . gettype($sql));
 
                 if ($sql !== false && $sql !== null) {
                     expect($sql)->toContain('e.entity_id IN');

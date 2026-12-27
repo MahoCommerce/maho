@@ -27,14 +27,8 @@ describe('Customer Address Integration Tests', function (): void {
             expect($matchedCustomers)->toContain($this->customers[$member]);
 
             foreach ($matchedCustomers as $customerId) {
-                $hasMatchingAddress = false;
-                foreach (getCustomerAddresses((int) $customerId) as $address) {
-                    if ($matches($address)) {
-                        $hasMatchingAddress = true;
-                        break;
-                    }
-                }
-                expect($hasMatchingAddress)->toBe(true, "Customer {$customerId} has no address with {$attribute} {$operator} {$value}");
+                $hasMatchingAddress = array_any(getCustomerAddresses((int) $customerId), fn($address) => $matches($address));
+                expect($hasMatchingAddress)->toBeTrue("Customer {$customerId} has no address with {$attribute} {$operator} {$value}");
             }
         })->with([
             'first name' => ['firstname', '==', 'John', 'Single', fn($a): bool => $a->getFirstname() === 'John'],
@@ -94,7 +88,7 @@ describe('Customer Address Integration Tests', function (): void {
                         break;
                     }
                 }
-                expect($hasMatchingAddress)->toBe(true);
+                expect($hasMatchingAddress)->toBeTrue();
             }
         });
 
@@ -140,7 +134,7 @@ describe('Customer Address Integration Tests', function (): void {
 
             $matchedCustomers = $segment->getMatchingCustomerIds();
             expect($matchedCustomers)->toBeArray();
-            expect(count($matchedCustomers))->toBe(0);
+            expect($matchedCustomers)->toHaveCount(0);
         });
     });
 
@@ -173,14 +167,8 @@ describe('Customer Address Integration Tests', function (): void {
 
             foreach ($matchedCustomers as $customerId) {
                 $addresses = getCustomerAddresses((int) $customerId);
-                $hasNonEmptyCompany = false;
-                foreach ($addresses as $address) {
-                    if (!empty($address->getCompany())) {
-                        $hasNonEmptyCompany = true;
-                        break;
-                    }
-                }
-                expect($hasNonEmptyCompany)->toBe(true);
+                $hasNonEmptyCompany = array_any($addresses, fn($address) => !empty($address->getCompany()));
+                expect($hasNonEmptyCompany)->toBeTrue();
             }
         });
 
@@ -272,7 +260,7 @@ describe('Customer Address Integration Tests', function (): void {
             ];
 
             foreach ($expectedAttributes as $attr) {
-                expect(isset($options[$attr]))->toBe(true);
+                expect(isset($options[$attr]))->toBeTrue();
                 expect($options[$attr])->toBeString();
                 expect(strlen($options[$attr]))->toBeGreaterThan(0);
             }

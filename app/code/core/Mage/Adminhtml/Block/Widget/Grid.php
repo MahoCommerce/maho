@@ -1044,7 +1044,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
             'rm'    => true, // can delete file after use
         ];
 
-        return (!empty($fileName) && ($limit != 0)) ? [str_replace('.csv', '-' . $count . '-' . Mage::app()->getLocale()->utcToStore()->format('Ymd-His') . '.csv', $fileName), $data, 'text/csv'] : $data;
+        return (!empty($fileName) && ($limit !== 0)) ? [str_replace('.csv', '-' . $count . '-' . Mage::app()->getLocale()->utcToStore()->format('Ymd-His') . '.csv', $fileName), $data, 'text/csv'] : $data;
     }
 
     /**
@@ -1245,7 +1245,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
             'rm'    => true, // can delete file after use
         ];
 
-        return (!empty($sheetName) && ($limit != 0)) ? [str_replace('.xml', '-' . $count . '-' . Mage::app()->getLocale()->utcToStore()->format('Ymd-His') . '.xml', $sheetName), $data, 'application/vnd.ms-excel'] : $data;
+        return (!empty($sheetName) && ($limit !== 0)) ? [str_replace('.xml', '-' . $count . '-' . Mage::app()->getLocale()->utcToStore()->format('Ymd-His') . '.xml', $sheetName), $data, 'application/vnd.ms-excel'] : $data;
     }
 
     /**

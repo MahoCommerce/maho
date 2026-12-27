@@ -52,7 +52,7 @@ function restoreSecurityHardeningConfig(): void
             $config->saveConfig($path, (string) ($value ?? ''), 'default', 0);
         }
         \Mage::app()->getCache()->cleanType('config');
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         // DB not available; nothing to restore.
     }
 }

@@ -24,7 +24,7 @@ it('sorts the days in the wishlist by the reverse of the date added', function (
     new ReflectionMethod($collection, '_renderOrders')->invoke($collection);
     $select = $collection->getSelect();
 
-    expect(array_map('strval', $select->getPart(Maho\Db\Select::ORDER)))->toBe(['added_at ' . $expected])
+    expect(array_map(strval(...), $select->getPart(Maho\Db\Select::ORDER)))->toBe(['added_at ' . $expected])
         ->and(fn() => $collection->getConnection()->fetchAll($select->limit(1)))->not->toThrow(Throwable::class);
 })->with([
     'fewest days first' => ['asc', 'DESC'],

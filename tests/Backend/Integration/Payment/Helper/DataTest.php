@@ -20,6 +20,7 @@ class PaymentHelperDataTestInfoBlock extends Mage_Payment_Block_Info
 
 class PaymentHelperDataTestMethod extends Mage_Payment_Model_Method_Checkmo
 {
+    #[\Override]
     protected string $_infoBlockType = PaymentHelperDataTestInfoBlock::class;
 }
 

@@ -53,7 +53,7 @@ afterEach(function (): void {
 function optionStoreTitleOptionIds(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_option'), ['option_id'])
             ->where('product_id = ?', $productId),
@@ -72,7 +72,7 @@ function optionStoreTitleRows(string $table, string $idField, int $id): array
             ->where("{$idField} = ?", $id)
             ->order('store_id'),
     );
-    return array_combine(array_map('intval', array_keys($rows)), array_values($rows));
+    return array_combine(array_map(intval(...), array_keys($rows)), array_values($rows));
 }
 
 function optionStoreTitleProduct(int $productId, int $storeId): Mage_Catalog_Model_Product
@@ -275,7 +275,7 @@ it('accepts in a store view the converted prices that GET returns when the store
         Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE => (string) $store->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
     ];
     $rate = (float) Mage::helper('directory')->getRate('USD', 'EUR');
-    if ($rate <= 0 || $rate == 1.0) {
+    if ($rate <= 0 || $rate === 1.0) {
         $this->markTestSkipped('USD to EUR rate not available or 1');
     }
     $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [

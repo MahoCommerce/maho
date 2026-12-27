@@ -243,7 +243,7 @@ it('keeps the customer name populated when joinCustomerName() runs before groupB
         $collection->load();
 
         $items = array_values($collection->getItems());
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
         expect((int) $items[0]->getOrdersCount())->toBe(1);
         // The name column must survive groupByCustomer() and be populated.
         expect((string) $items[0]->getName())->toContain('StrictFirst');
@@ -448,7 +448,7 @@ function reportsGbCleanupProducts(): void
             foreach ($collection as $product) {
                 $product->delete();
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Best effort.
         }
     } finally {

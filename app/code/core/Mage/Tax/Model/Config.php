@@ -151,7 +151,7 @@ class Mage_Tax_Model_Config
      */
     public function discountTax(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
-        return ((int) $this->_getStoreConfig(self::CONFIG_XML_PATH_DISCOUNT_TAX, $store) == 1);
+        return ((int) $this->_getStoreConfig(self::CONFIG_XML_PATH_DISCOUNT_TAX, $store) === 1);
     }
 
     /**
@@ -523,8 +523,8 @@ class Mage_Tax_Model_Config
         if ($this->getAlgorithm($store) == Mage_Tax_Model_Calculation::CALC_UNIT_BASE) {
             return true;
         }
-        return $this->getPriceDisplayType($store) != self::DISPLAY_TYPE_BOTH
-            && $this->getShippingPriceDisplayType($store) != self::DISPLAY_TYPE_BOTH
+        return $this->getPriceDisplayType($store) !== self::DISPLAY_TYPE_BOTH
+            && $this->getShippingPriceDisplayType($store) !== self::DISPLAY_TYPE_BOTH
             && !$this->displayCartPricesBoth($store)
             && !$this->displayCartSubtotalBoth($store)
             && !$this->displayCartShippingBoth($store)

@@ -282,7 +282,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
      */
     protected function _resizeProductImage(Mage_Catalog_Model_Product $product, string $type, bool $keepFrame, ?string $image = null, bool $placeholder = false): string|false
     {
-        $hasImage = $product->getImage() && $product->getImage() != 'no_selection';
+        $hasImage = $product->getImage() && $product->getImage() !== 'no_selection';
         if ($image == 'no_selection') {
             $image = null;
         }

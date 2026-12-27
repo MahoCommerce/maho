@@ -501,9 +501,9 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
         $captureCase = $this->getRequestedCaptureCase();
         if ($this->canCapture()) {
             if ($captureCase) {
-                if ($captureCase == self::CAPTURE_ONLINE) {
+                if ($captureCase === self::CAPTURE_ONLINE) {
                     $this->capture();
-                } elseif ($captureCase == self::CAPTURE_OFFLINE) {
+                } elseif ($captureCase === self::CAPTURE_OFFLINE) {
                     $this->setCanVoidFlag(false);
                     $this->pay();
                 }

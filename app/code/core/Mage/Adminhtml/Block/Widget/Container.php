@@ -101,7 +101,7 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
                     if ($child = $this->getChild($id . '_button')) {
                         $child->setData($key, $data);
                     }
-                    if ($key == 'level') {
+                    if ($key === 'level') {
                         $this->_buttons[$data][$id] = $this->_buttons[$level][$id];
                         unset($this->_buttons[$level][$id]);
                     } else {

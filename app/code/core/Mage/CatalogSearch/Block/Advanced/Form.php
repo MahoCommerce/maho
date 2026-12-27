@@ -229,7 +229,7 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
         return $this->_getDateBlock()
             ->setName($name)
-            ->setId($attribute->getAttributeCode() . ($part == 'from' ? '' : '_' . $part))
+            ->setId($attribute->getAttributeCode() . ($part === 'from' ? '' : '_' . $part))
             ->setTitle($this->getAttributeLabel($attribute))
             ->setValue($value)
             ->setFormat('%m/%d/%y')

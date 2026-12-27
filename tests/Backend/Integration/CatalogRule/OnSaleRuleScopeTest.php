@@ -86,7 +86,7 @@ it('lists products for the selected On Sale rule only while it applies in the st
         foreach ($cases as [$view, $groupId, $timestamp, $day, $price]) {
             $write->insertOnDuplicate($priceTable, [
                 'product_id' => $productId,
-                'website_id' => (int) $view->getWebsiteId(),
+                'website_id' => $view->getWebsiteId(),
                 'customer_group_id' => $groupId,
                 'rule_date' => $day,
                 'rule_price' => $price,

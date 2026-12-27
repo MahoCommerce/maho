@@ -244,7 +244,7 @@ it('filters by an array of attribute set ids via subquery without strict GROUP B
         $onlyNewSet = Mage::getResourceModel('eav/entity_attribute_collection');
         $onlyNewSet->setAttributeSetFilter([$newSetId]);
         $onlyNewSet->load();
-        expect(count($onlyNewSet->getItems()))->toBe(1);
+        expect($onlyNewSet->getItems())->toHaveCount(1);
         expect((int) $onlyNewSet->getFirstItem()->getId())->toBe($linkedAttributeId);
         expect($onlyNewSet->getSize())->toBe(1);
 

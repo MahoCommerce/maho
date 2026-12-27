@@ -106,12 +106,12 @@ describe('Rule Condition Segment', function (): void {
         ]);
 
         $result = $this->segmentCondition->validate($testObject);
-        expect($result)->toBe(false);
+        expect($result)->toBeFalse();
 
         // Test with customer ID 0 (also guest)
         $testObject->setCustomerId(0);
         $result = $this->segmentCondition->validate($testObject);
-        expect($result)->toBe(false);
+        expect($result)->toBeFalse();
     });
 
     test('applies each operator to a member of the segment', function (string $operator, bool $expected): void {

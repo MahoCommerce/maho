@@ -1353,7 +1353,7 @@ class Pgsql extends AbstractPdoAdapter
         $columnNames = array_values($columns);
         $columnsCount = count($columns);
         foreach ($data as $row) {
-            if ($columnsCount != count($row)) {
+            if ($columnsCount !== count($row)) {
                 throw new \Maho\Db\Exception('Invalid data for insert');
             }
             $values[] = $this->_prepareInsertData($row, $bind);
@@ -2382,7 +2382,7 @@ class Pgsql extends AbstractPdoAdapter
         }
 
         // Branch covers both TYPE_DATETIME and TYPE_TIMESTAMP (value-equal aliases).
-        if ($ddlType == \Maho\Db\Ddl\Table::TYPE_DATETIME) {
+        if ($ddlType === \Maho\Db\Ddl\Table::TYPE_DATETIME) {
             if ($cDefault === null) {
                 $cDefault = new \Maho\Db\Expr('NULL');
             } elseif ($cDefault == \Maho\Db\Ddl\Table::TIMESTAMP_INIT) {
@@ -2402,9 +2402,9 @@ class Pgsql extends AbstractPdoAdapter
 
         // For identity columns in PostgreSQL, use SERIAL/BIGSERIAL
         if ($cIdentity) {
-            if ($ddlType == \Maho\Db\Ddl\Table::TYPE_BIGINT) {
+            if ($ddlType === \Maho\Db\Ddl\Table::TYPE_BIGINT) {
                 $cType = 'BIGSERIAL';
-            } elseif ($ddlType == \Maho\Db\Ddl\Table::TYPE_SMALLINT) {
+            } elseif ($ddlType === \Maho\Db\Ddl\Table::TYPE_SMALLINT) {
                 $cType = 'SMALLSERIAL';
             } else {
                 $cType = 'SERIAL';
@@ -2782,7 +2782,7 @@ class Pgsql extends AbstractPdoAdapter
     public function renameTablesBatch(array $tablePairs): bool
     {
         $this->_assertTransactionUsable();
-        if (count($tablePairs) == 0) {
+        if (count($tablePairs) === 0) {
             throw new \Maho\Db\Exception('Please provide tables for rename');
         }
 
@@ -2903,7 +2903,7 @@ class Pgsql extends AbstractPdoAdapter
             return true;
         }
 
-        if ($keyName == 'PRIMARY') {
+        if ($keyName === 'PRIMARY') {
             $sql = sprintf(
                 'ALTER TABLE %s DROP CONSTRAINT %s_pkey',
                 $this->quoteIdentifier($this->_getTableName($tableName, $schemaName)),
@@ -3031,7 +3031,7 @@ class Pgsql extends AbstractPdoAdapter
                 }
             } elseif ($key !== null && array_key_exists($key, $conditionKeyMap)) {
                 $value = $condition[$key];
-                if (($key == 'seq') || ($key == 'sneq')) {
+                if (($key === 'seq') || ($key === 'sneq')) {
                     $key = $this->_transformStringSqlCondition($key, $value);
                 }
                 $query = $this->_prepareQuotedSqlCondition($conditionKeyMap[$key], $value, $fieldName);
@@ -3055,9 +3055,9 @@ class Pgsql extends AbstractPdoAdapter
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
-            return ($conditionKey == 'seq') ? 'null' : 'notnull';
+            return ($conditionKey === 'seq') ? 'null' : 'notnull';
         }
-        return ($conditionKey == 'seq') ? 'eq' : 'neq';
+        return ($conditionKey === 'seq') ? 'eq' : 'neq';
     }
 
     /**
@@ -3190,8 +3190,8 @@ class Pgsql extends AbstractPdoAdapter
     ): self {
         $onDelete = strtoupper($onDelete);
 
-        if ($onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_CASCADE
-            || $onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_RESTRICT
+        if ($onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_CASCADE
+            || $onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_RESTRICT
         ) {
             // PostgreSQL DELETE syntax with subquery instead of JOIN
             $sql = sprintf(
@@ -3203,7 +3203,7 @@ class Pgsql extends AbstractPdoAdapter
                 $this->quoteIdentifier($refColumnName),
             );
             $this->raw_query($sql);
-        } elseif ($onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_SET_NULL) {
+        } elseif ($onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_SET_NULL) {
             // Set NULL for orphan records
             $sql = sprintf(
                 'UPDATE %s SET %s = NULL WHERE %s NOT IN (SELECT %s FROM %s WHERE %s IS NOT NULL)',

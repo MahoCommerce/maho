@@ -358,7 +358,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
         }
 
         $qty = 0.0;
-        if ($itemId == 0) {
+        if ($itemId === 0) {
             foreach ($this->getAllItems() as $item) {
                 $qty += $item->getQty();
             }
@@ -837,7 +837,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     public function setTotalAmount(string $code, ?float $amount): static
     {
         $this->_totalAmounts[$code] = $amount;
-        if ($code != 'subtotal') {
+        if ($code !== 'subtotal') {
             $code = $code . '_amount';
         }
         $this->setData($code, $amount);
@@ -850,7 +850,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     public function setBaseTotalAmount(string $code, ?float $amount): static
     {
         $this->_baseTotalAmounts[$code] = $amount;
-        if ($code != 'subtotal') {
+        if ($code !== 'subtotal') {
             $code = $code . '_amount';
         }
         $this->setData('base_' . $code, $amount);

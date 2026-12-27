@@ -61,7 +61,7 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
         $charsetSize = count($charset);
         for ($i = 0; $i < $length; $i++) {
             $char = $charset[random_int(0, $charsetSize - 1)];
-            if ($split > 0 && ($i % $split) == 0 && $i != 0) {
+            if ($split > 0 && ($i % $split) === 0 && $i !== 0) {
                 $char = $splitChar . $char;
             }
             $code .= $char;

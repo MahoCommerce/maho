@@ -11,7 +11,7 @@
 ?>
 <div class="block block-banner">
     <div class="block-content">
-        <?php if (strtolower(substr($this->getLinkUrl(), 0, 4)) === 'http'): ?>
+        <?php if (str_starts_with(strtolower($this->getLinkUrl()), 'http')): ?>
             <a href="<?= $this->getLinkUrl() ?>" title="<?= $this->quoteEscape($this->__($this->getImgAlt())) ?>">
         <?php elseif ($this->getLinkUrl()): ?>
             <a href="<?= $this->getUrl($this->getLinkUrl()) ?>" title="<?= $this->quoteEscape($this->__($this->getImgAlt())) ?>">

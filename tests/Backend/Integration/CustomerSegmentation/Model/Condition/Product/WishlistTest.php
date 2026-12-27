@@ -22,7 +22,7 @@ describe('Product Wishlist Condition Integration Tests', function (): void {
         $options = $this->condition->getAttributeOption();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(8);
+        expect($options)->toHaveCount(8);
 
         // Check all required attributes exist
         $expectedAttributes = [
@@ -78,7 +78,7 @@ describe('Product Wishlist Condition Integration Tests', function (): void {
         $options = $this->condition->getValueSelectOptions();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(3); // Please select, Yes, No
+        expect($options)->toHaveCount(3); // Please select, Yes, No
 
         expect($options[0]['value'])->toBe('');
         expect($options[1]['value'])->toBe('1');
@@ -186,7 +186,7 @@ describe('Product Wishlist Condition Integration Tests', function (): void {
 
             $sql = $this->condition->getConditionsSql($this->adapter);
 
-            expect($sql)->toBe(false);
+            expect($sql)->toBeFalse();
         });
 
         test('handles empty values correctly', function (): void {
@@ -705,7 +705,7 @@ describe('Product Wishlist Condition Integration Tests', function (): void {
                     ->fetchColumn();
 
                 $hasItemsOrShared = ((int) $itemCount > 0) || ((int) $sharedWishlistCount > 0);
-                expect($hasItemsOrShared)->toBe(true, "Customer {$customerId} should have either wishlist items or shared wishlist");
+                expect($hasItemsOrShared)->toBeTrue("Customer {$customerId} should have either wishlist items or shared wishlist");
             }
         });
     });

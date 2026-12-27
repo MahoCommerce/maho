@@ -243,7 +243,7 @@ class Mysql extends AbstractPdoAdapter
                     }
                 }
                 // Check to reconnect
-                if ($tries < 10 && $e->getMessage() == $lostConnectionMessage) {
+                if ($tries < 10 && $e->getMessage() === $lostConnectionMessage) {
                     $retry = true;
                     $tries++;
                 } else {
@@ -611,8 +611,8 @@ class Mysql extends AbstractPdoAdapter
         string $onDelete = \Maho\Db\Adapter\AdapterInterface::FK_ACTION_CASCADE,
     ): self {
         $onDelete = strtoupper($onDelete);
-        if ($onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_CASCADE
-            || $onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_RESTRICT
+        if ($onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_CASCADE
+            || $onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_RESTRICT
         ) {
             $sql = sprintf(
                 'DELETE p.* FROM %s AS p LEFT JOIN %s AS r ON p.%s = r.%s WHERE r.%s IS NULL',
@@ -623,7 +623,7 @@ class Mysql extends AbstractPdoAdapter
                 $this->quoteIdentifier($refColumnName),
             );
             $this->raw_query($sql);
-        } elseif ($onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_SET_NULL) {
+        } elseif ($onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_SET_NULL) {
             $sql = sprintf(
                 'UPDATE %s AS p LEFT JOIN %s AS r ON p.%s = r.%s SET p.%s = NULL WHERE r.%s IS NULL',
                 $this->quoteIdentifier($tableName),
@@ -1066,11 +1066,11 @@ class Mysql extends AbstractPdoAdapter
                 $fieldColumn    = 'Column_name';
                 $fieldIndexType = 'Index_type';
 
-                if (strtolower($row[$fieldKeyName]) == \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_PRIMARY) {
+                if (strtolower($row[$fieldKeyName]) === \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_PRIMARY) {
                     $indexType  = \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_PRIMARY;
                 } elseif ($row[$fieldNonUnique] == 0) {
                     $indexType  = \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_UNIQUE;
-                } elseif (strtolower($row[$fieldIndexType]) == \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_FULLTEXT) {
+                } elseif (strtolower($row[$fieldIndexType]) === \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_FULLTEXT) {
                     $indexType  = \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_FULLTEXT;
                 } else {
                     $indexType  = \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_INDEX;
@@ -1499,7 +1499,7 @@ class Mysql extends AbstractPdoAdapter
             $options['unsigned'] = true;
         }
         if ($columnData['NULLABLE'] === false
-            && !($type == \Maho\Db\Ddl\Table::TYPE_TEXT && isset($columnData['DEFAULT']) && strlen($columnData['DEFAULT']) != 0)
+            && !($type === \Maho\Db\Ddl\Table::TYPE_TEXT && isset($columnData['DEFAULT']) && strlen($columnData['DEFAULT']) !== 0)
         ) {
             $options['nullable'] = false;
         }
@@ -1507,7 +1507,7 @@ class Mysql extends AbstractPdoAdapter
             $options['primary'] = true;
         }
         if (!is_null($columnData['DEFAULT'])
-            && $type != \Maho\Db\Ddl\Table::TYPE_TEXT
+            && $type !== \Maho\Db\Ddl\Table::TYPE_TEXT
         ) {
             $options['default'] = $this->quote($columnData['DEFAULT']);
         }
@@ -1833,7 +1833,7 @@ class Mysql extends AbstractPdoAdapter
         $bind         = [];
         $columnsCount = count($columns);
         foreach ($data as $row) {
-            if ($columnsCount != count($row)) {
+            if ($columnsCount !== count($row)) {
                 throw new \Maho\Db\Exception('Invalid data for insert');
             }
             $values[] = $this->_prepareInsertData($row, $bind);
@@ -2295,8 +2295,8 @@ class Mysql extends AbstractPdoAdapter
                 } else {
                     $length = $this->_parseTextSize($options['LENGTH']);
                 }
-                $isText = $ddlType == \Maho\Db\Ddl\Table::TYPE_TEXT
-                    || $ddlType == \Maho\Db\Ddl\Table::TYPE_VARCHAR;
+                $isText = $ddlType === \Maho\Db\Ddl\Table::TYPE_TEXT
+                    || $ddlType === \Maho\Db\Ddl\Table::TYPE_VARCHAR;
                 if ($length <= 255) {
                     $cType = $isText ? 'varchar' : 'varbinary';
                     $cType = sprintf('%s(%d)', $cType, $length);
@@ -2329,7 +2329,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         // Branch covers both TYPE_DATETIME and TYPE_TIMESTAMP (value-equal aliases).
-        if ($ddlType == \Maho\Db\Ddl\Table::TYPE_DATETIME) {
+        if ($ddlType === \Maho\Db\Ddl\Table::TYPE_DATETIME) {
             if ($cDefault === null) {
                 $cDefault = new \Maho\Db\Expr('NULL');
             } elseif ($cDefault == \Maho\Db\Ddl\Table::TIMESTAMP_INIT) {
@@ -2473,7 +2473,7 @@ class Mysql extends AbstractPdoAdapter
     #[\Override]
     public function renameTablesBatch(array $tablePairs): bool
     {
-        if (count($tablePairs) == 0) {
+        if (count($tablePairs) === 0) {
             throw new \Maho\Db\Exception('Please provide tables for rename');
         }
 
@@ -2568,7 +2568,7 @@ class Mysql extends AbstractPdoAdapter
             return true;
         }
 
-        if ($keyName == 'PRIMARY') {
+        if ($keyName === 'PRIMARY') {
             $cond = 'DROP PRIMARY KEY';
         } else {
             $cond = 'DROP KEY ' . $this->quoteIdentifier($indexList[$keyName]['KEY_NAME']);
@@ -2760,7 +2760,7 @@ class Mysql extends AbstractPdoAdapter
                 }
             } elseif ($key !== null && array_key_exists($key, $conditionKeyMap)) {
                 $value = $condition[$key];
-                if (($key == 'seq') || ($key == 'sneq')) {
+                if (($key === 'seq') || ($key === 'sneq')) {
                     $key = $this->_transformStringSqlCondition($key, $value);
                 }
                 $query = $this->_prepareQuotedSqlCondition($conditionKeyMap[$key], $value, $fieldName);
@@ -2790,9 +2790,9 @@ class Mysql extends AbstractPdoAdapter
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
-            return ($conditionKey == 'seq') ? 'null' : 'notnull';
+            return ($conditionKey === 'seq') ? 'null' : 'notnull';
         }
-        return ($conditionKey == 'seq') ? 'eq' : 'neq';
+        return ($conditionKey === 'seq') ? 'eq' : 'neq';
     }
 
     /**

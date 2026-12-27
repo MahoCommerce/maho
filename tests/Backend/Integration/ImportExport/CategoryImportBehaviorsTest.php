@@ -16,7 +16,7 @@ beforeEach(function (): void {
 
     // Snapshot the categories that already exist (sample data + anything a prior
     // test left behind) so afterEach only removes what THIS test creates.
-    $this->preExistingCategoryIds = array_map('intval', Mage::getModel('catalog/category')->getCollection()->getAllIds());
+    $this->preExistingCategoryIds = array_map(intval(...), Mage::getModel('catalog/category')->getCollection()->getAllIds());
 });
 
 afterEach(function (): void {
@@ -35,7 +35,7 @@ afterEach(function (): void {
         }
         try {
             $category->delete();
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Ignore cleanup errors
         }
     }
@@ -499,7 +499,7 @@ describe('Behavior Comparison', function (): void {
         foreach ($collection as $category) {
             try {
                 $category->delete();
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -545,7 +545,7 @@ function createAndImportBehaviorCsv(array $data, string $behavior): void
     $handle = fopen($tmpFile, 'w');
 
     foreach ($data as $row) {
-        fputcsv($handle, $row);
+        fputcsv($handle, $row, escape: '\\');
     }
     fclose($handle);
 

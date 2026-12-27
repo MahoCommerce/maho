@@ -202,7 +202,7 @@ describe('Select Query Builder - DISTINCT and LIMIT', function (): void {
 
         // Verify no duplicates
         $scopes = array_column($results, 'scope');
-        expect(count($scopes))->toBe(count(array_unique($scopes)));
+        expect($scopes)->toHaveCount(count(array_unique($scopes)));
     });
 
     it('handles LIMIT with OFFSET', function (): void {

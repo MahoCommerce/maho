@@ -153,7 +153,7 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
                     }
                 }
             } elseif ($attribute->isIndexable()) {
-                if (!is_string($value) || strlen($value) != 0) {
+                if (!is_string($value) || strlen($value) !== 0) {
                     if ($this->_getResource()
                         ->addIndexableAttributeModifiedFilter(
                             $this->getProductCollection(),

@@ -34,7 +34,7 @@ afterEach(function (): void {
 function decodeReportFilter(string $url): array
 {
     preg_match('#/filter/([^/]+)#', (string) parse_url($url, PHP_URL_PATH), $matches);
-    parse_str((string) base64_decode(rawurldecode($matches[1] ?? '')), $filter);
+    parse_str(base64_decode(rawurldecode($matches[1] ?? '')), $filter);
 
     return $filter;
 }

@@ -156,7 +156,8 @@ class PestTestRunner
                 'name' => 'maho', // Used for testDbName generation
             ];
             return;
-        } elseif ($this->dbType === 'pgsql') {
+        }
+        if ($this->dbType === 'pgsql') {
             if (getenv('MAHO_PGSQL_HOST') || getenv('MAHO_PGSQL_USER')) {
                 $this->dbConfig = [
                     'host' => getenv('MAHO_PGSQL_HOST') ?: 'localhost',
@@ -559,20 +560,14 @@ class PestTestRunner
     {
         $pestCmd = './vendor/bin/pest --colors=always';
         if (!empty($args)) {
-            $pestCmd .= ' ' . implode(' ', array_map('escapeshellarg', $args));
+            $pestCmd .= ' ' . implode(' ', array_map(escapeshellarg(...), $args));
         }
 
         // The Browser suite needs Playwright; the plugin aborts the whole run when it isn't
         // installed, even just from loading the browser test files. So when Playwright is
         // absent and the caller didn't pick a suite explicitly, run only the non-browser
         // suites, keeping the default run working for contributors without the toolchain.
-        $explicitSuite = false;
-        foreach ($args as $arg) {
-            if (str_contains($arg, 'testsuite')) {
-                $explicitSuite = true;
-                break;
-            }
-        }
+        $explicitSuite = array_any($args, fn($arg) => str_contains($arg, 'testsuite'));
         if (!$explicitSuite && !is_file(__DIR__ . '/../node_modules/.bin/playwright')) {
             $pestCmd .= ' --testsuite ' . escapeshellarg('Install,Backend,Frontend');
         }
@@ -584,7 +579,7 @@ class PestTestRunner
         try {
             $this->executeCommand($pestCmd);
             return 0;
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Extract exit code from the exception or return 1
             return 1;
         }

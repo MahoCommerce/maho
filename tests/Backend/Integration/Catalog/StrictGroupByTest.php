@@ -139,7 +139,7 @@ function catalogStrictGroupByCleanup(): void
             foreach ($collection as $product) {
                 $product->delete();
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Best effort.
         }
     } finally {
@@ -247,7 +247,7 @@ it('buckets products by the underlying range expression in getAttributeValueCoun
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     try {
         $adapter->fetchOne('SELECT CEIL(1.2)');
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         $this->markTestSkipped('CEIL() is not available on this database build');
     }
 

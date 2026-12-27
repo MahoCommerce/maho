@@ -267,7 +267,7 @@ function findOrderIdByPredicate(callable $canDo): ?int
                 return (int) $order->getId();
             }
         }
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         // fall through
     }
     return null;
@@ -300,7 +300,7 @@ function findAnyShipmentIdForTracks(): ?int
             $read->select()->from('sales_flat_shipment', ['entity_id'])->limit(1),
         );
         return $row ? (int) $row['entity_id'] : null;
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         return null;
     }
 }

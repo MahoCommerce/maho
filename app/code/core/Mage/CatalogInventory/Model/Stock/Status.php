@@ -364,7 +364,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
         $stockId ??= Mage_CatalogInventory_Model_Stock::DEFAULT_STOCK_ID;
         if ($websiteId === null) {
             $websiteId = Mage::app()->getStore()->getWebsiteId();
-            if ($websiteId == 0 && $productCollection->getStoreId()) {
+            if ($websiteId === 0 && $productCollection->getStoreId()) {
                 $websiteId = Mage::app()->getStore($productCollection->getStoreId())->getWebsiteId();
             }
         }

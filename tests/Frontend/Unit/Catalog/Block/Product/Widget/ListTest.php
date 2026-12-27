@@ -188,7 +188,7 @@ describe('Products List widget block', function (): void {
         }
 
         $this->block->setSkus(implode(',', $skus))->setProductsCount(2)->setOnlyInStock(false);
-        expect(count(productsListWidgetCollection($this->block)->getItems()))->toBe(2);
+        expect(productsListWidgetCollection($this->block)->getItems())->toHaveCount(2);
     });
 
     it('renders an empty collection for a category of another store', function (): void {

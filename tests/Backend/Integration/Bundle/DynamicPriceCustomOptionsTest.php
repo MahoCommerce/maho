@@ -32,7 +32,7 @@ function dynamicBundleProductId(): int
 function dynamicBundleStoredOptionIds(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_option'), ['option_id'])
             ->where('product_id = ?', $productId)
@@ -55,7 +55,7 @@ function dynamicBundleInsertOption(int $productId): int
         'is_require' => 0,
         'sort_order' => 0,
     ]);
-    $optionId = (int) max(array_diff(dynamicBundleStoredOptionIds($productId), $before));
+    $optionId = max(array_diff(dynamicBundleStoredOptionIds($productId), $before));
     $adapter->insert($resource->getTableName('catalog/product_option_title'), [
         'option_id' => $optionId,
         'store_id' => 0,

@@ -1390,7 +1390,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         } elseif (!is_string($message)) {
             return $this;
         }
-        if ($message == $text) {
+        if ($message === $text) {
             unset($messages[$type]);
             $this->setData('messages', $messages);
         }
@@ -1460,7 +1460,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
                 break;
             }
         }
-        return $countItems == 0 ? false : $isVirtual;
+        return $countItems === 0 ? false : $isVirtual;
     }
 
     /**

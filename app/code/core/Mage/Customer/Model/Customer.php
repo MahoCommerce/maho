@@ -1086,11 +1086,11 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
             // A field that its condition hides is not required, and a condition can make an optional field required
             $isRequired = fn(Mage_Customer_Model_Attribute $attribute): bool => Mage::helper('eav')->isRequired($this, $attribute);
             $attribute = Mage::getModel('customer/attribute')->loadByCode($entityType, 'dob');
-            if ($isRequired($attribute) && trim((string) $this->getDob()) == '') {
+            if ($isRequired($attribute) && trim((string) $this->getDob()) === '') {
                 $errors[] = Mage::helper('customer')->__('The Date of Birth is required.');
             }
             $attribute = Mage::getModel('customer/attribute')->loadByCode($entityType, 'taxvat');
-            if ($isRequired($attribute) && trim((string) $this->getTaxvat()) == '') {
+            if ($isRequired($attribute) && trim((string) $this->getTaxvat()) === '') {
                 $errors[] = Mage::helper('customer')->__('The TAX/VAT number is required.');
             }
             $attribute = Mage::getModel('customer/attribute')->loadByCode($entityType, 'gender');
@@ -1440,7 +1440,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
                 if (!isset($data[$prefix . $field])) {
                     return false;
                 }
-                if ($field != 'country') {
+                if ($field !== 'country') {
                     continue;
                 }
                 $countryId = strtoupper((string) $data[$prefix . $field]);

@@ -194,7 +194,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     public function isFirstPage(): bool
     {
-        return $this->getCollection()->getCurPage() == 1;
+        return $this->getCollection()->getCurPage() === 1;
     }
 
     public function getLastPageNum(): int
@@ -214,7 +214,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     public function isPageCurrent(int $page): bool
     {
-        return $page == $this->getCurrentPage();
+        return $page === $this->getCurrentPage();
     }
 
     /**

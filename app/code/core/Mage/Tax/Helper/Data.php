@@ -488,7 +488,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayPriceIncludingTax(): bool
     {
-        return $this->getPriceDisplayType() == Mage_Tax_Model_Config::DISPLAY_TYPE_INCLUDING_TAX;
+        return $this->getPriceDisplayType() === Mage_Tax_Model_Config::DISPLAY_TYPE_INCLUDING_TAX;
     }
 
     /**
@@ -496,7 +496,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayPriceExcludingTax(): bool
     {
-        return $this->getPriceDisplayType() == Mage_Tax_Model_Config::DISPLAY_TYPE_EXCLUDING_TAX;
+        return $this->getPriceDisplayType() === Mage_Tax_Model_Config::DISPLAY_TYPE_EXCLUDING_TAX;
     }
 
     /**
@@ -504,7 +504,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayBothPrices(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
-        return $this->getPriceDisplayType($store) == Mage_Tax_Model_Config::DISPLAY_TYPE_BOTH;
+        return $this->getPriceDisplayType($store) === Mage_Tax_Model_Config::DISPLAY_TYPE_BOTH;
     }
 
     /**
@@ -567,7 +567,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayShippingPriceIncludingTax(): bool
     {
-        return $this->getShippingPriceDisplayType() == Mage_Tax_Model_Config::DISPLAY_TYPE_INCLUDING_TAX;
+        return $this->getShippingPriceDisplayType() === Mage_Tax_Model_Config::DISPLAY_TYPE_INCLUDING_TAX;
     }
 
     /**
@@ -575,7 +575,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayShippingPriceExcludingTax(): bool
     {
-        return $this->getShippingPriceDisplayType() == Mage_Tax_Model_Config::DISPLAY_TYPE_EXCLUDING_TAX;
+        return $this->getShippingPriceDisplayType() === Mage_Tax_Model_Config::DISPLAY_TYPE_EXCLUDING_TAX;
     }
 
     /**
@@ -583,7 +583,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayShippingBothPrices(): bool
     {
-        return $this->getShippingPriceDisplayType() == Mage_Tax_Model_Config::DISPLAY_TYPE_BOTH;
+        return $this->getShippingPriceDisplayType() === Mage_Tax_Model_Config::DISPLAY_TYPE_BOTH;
     }
 
     /**
@@ -722,7 +722,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function applyTaxOnCustomPrice(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
-        return Mage::getStoreConfigAsInt(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, $store) == 0;
+        return Mage::getStoreConfigAsInt(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, $store) === 0;
     }
 
     /**
@@ -730,7 +730,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function applyTaxOnOriginalPrice(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
-        return Mage::getStoreConfigAsInt(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, $store) == 1;
+        return Mage::getStoreConfigAsInt(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, $store) === 1;
     }
 
     /**

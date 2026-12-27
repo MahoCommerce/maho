@@ -84,7 +84,7 @@ class Mage_Adminhtml_Block_Api_Buttons extends Mage_Adminhtml_Block_Template
 
     public function getDeleteButtonHtml(): ?string
     {
-        if ((int) $this->getRequest()->getParam('rid') == 0) {
+        if ((int) $this->getRequest()->getParam('rid') === 0) {
             return null;
         }
         return $this->getChildHtml('deleteButton');

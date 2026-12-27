@@ -240,16 +240,16 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
             if (isset($exportFilter[$attrCode])) {
                 $attrFilterType = Mage_ImportExport_Model_Export::getAttributeFilterType($attribute);
 
-                if (Mage_ImportExport_Model_Export::FILTER_TYPE_SELECT == $attrFilterType) {
+                if (Mage_ImportExport_Model_Export::FILTER_TYPE_SELECT === $attrFilterType) {
                     if (is_scalar($exportFilter[$attrCode]) && trim($exportFilter[$attrCode])) {
                         $collection->addAttributeToFilter($attrCode, ['eq' => $exportFilter[$attrCode]]);
                     }
-                } elseif (Mage_ImportExport_Model_Export::FILTER_TYPE_INPUT == $attrFilterType) {
+                } elseif (Mage_ImportExport_Model_Export::FILTER_TYPE_INPUT === $attrFilterType) {
                     if (is_scalar($exportFilter[$attrCode]) && trim($exportFilter[$attrCode])) {
                         $collection->addAttributeToFilter($attrCode, ['like' => "%{$exportFilter[$attrCode]}%"]);
                     }
-                } elseif (Mage_ImportExport_Model_Export::FILTER_TYPE_DATE == $attrFilterType) {
-                    if (is_array($exportFilter[$attrCode]) && count($exportFilter[$attrCode]) == 2) {
+                } elseif (Mage_ImportExport_Model_Export::FILTER_TYPE_DATE === $attrFilterType) {
+                    if (is_array($exportFilter[$attrCode]) && count($exportFilter[$attrCode]) === 2) {
                         $from = array_shift($exportFilter[$attrCode]);
                         $to   = array_shift($exportFilter[$attrCode]);
 
@@ -262,8 +262,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
                             $collection->addAttributeToFilter($attrCode, ['to' => $date, 'date' => true]);
                         }
                     }
-                } elseif (Mage_ImportExport_Model_Export::FILTER_TYPE_NUMBER == $attrFilterType) {
-                    if (is_array($exportFilter[$attrCode]) && count($exportFilter[$attrCode]) == 2) {
+                } elseif (Mage_ImportExport_Model_Export::FILTER_TYPE_NUMBER === $attrFilterType) {
+                    if (is_array($exportFilter[$attrCode]) && count($exportFilter[$attrCode]) === 2) {
                         $from = array_shift($exportFilter[$attrCode]);
                         $to   = array_shift($exportFilter[$attrCode]);
 

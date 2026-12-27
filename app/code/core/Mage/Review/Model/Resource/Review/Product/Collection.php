@@ -102,7 +102,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         $storesIds = $this->_storesIds;
         $select ??= $this->getSelect();
 
-        if (count($storesIds) == 1) {
+        if (count($storesIds) === 1) {
             $storesIds = array_shift($storesIds);
         }
 

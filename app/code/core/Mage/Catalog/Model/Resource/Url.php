@@ -397,7 +397,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
                     ['value' => $attributeCode, 'entity_id' => 'entity_id'],
                 )
                 ->where('entity_id IN(?)', $categoryIds);
-        } elseif ($this->_categoryAttributes[$attributeCode]['is_global'] || $storeId == 0) {
+        } elseif ($this->_categoryAttributes[$attributeCode]['is_global'] || $storeId === 0) {
             $select
                 ->from($attributeTable, ['entity_id', 'value'])
                 ->where('attribute_id = :attribute_id')
@@ -500,7 +500,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         $bind = ['attribute_id' => $this->_productAttributes[$attributeCode]['attribute_id']];
         $select = $adapter->select();
         $attributeTable = $this->_productAttributes[$attributeCode]['table'];
-        if ($this->_productAttributes[$attributeCode]['is_global'] || $storeId == 0) {
+        if ($this->_productAttributes[$attributeCode]['is_global'] || $storeId === 0) {
             $select
                 ->from($attributeTable, ['entity_id', 'value'])
                 ->where('attribute_id = :attribute_id')
@@ -636,7 +636,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             if ($storeId !== null) {
                 // Check the category to be either store's root or its descendant
                 // First - check that category's start is the same as root category
-                if (substr((string) $row['path'], 0, $rootCategoryPathLength) != $rootCategoryPath) {
+                if (!str_starts_with((string) $row['path'], (string) $rootCategoryPath)) {
                     continue;
                 }
                 // Second - check non-root category - that it's really a descendant, not a simple string match

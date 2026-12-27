@@ -67,7 +67,7 @@ it('keeps catalog prices when a cart changes date, website or customer group', f
         foreach ($cases as [$view, $groupId, $timestamp, $day, $price]) {
             $write->insert($priceTable, [
                 'product_id' => $productId,
-                'website_id' => (int) $view->getWebsiteId(),
+                'website_id' => $view->getWebsiteId(),
                 'customer_group_id' => $groupId,
                 'rule_date' => $day,
                 'rule_price' => $price,

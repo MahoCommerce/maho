@@ -59,7 +59,7 @@ describe('Segment Matching Integration', function (): void {
                     break;
                 }
             }
-            expect($hasHighValueOrder)->toBe(true);
+            expect($hasHighValueOrder)->toBeTrue();
         }
     });
 
@@ -103,7 +103,7 @@ describe('Segment Matching Integration', function (): void {
                     break;
                 }
             }
-            expect($hasQualifyingOrder)->toBe(true);
+            expect($hasQualifyingOrder)->toBeTrue();
         }
     });
 
@@ -150,7 +150,7 @@ describe('Segment Matching Integration', function (): void {
                 }
             }
 
-            expect($meetsFirstCondition || $meetsSecondCondition)->toBe(true);
+            expect($meetsFirstCondition || $meetsSecondCondition)->toBeTrue();
         }
     });
 
@@ -204,7 +204,7 @@ describe('Segment Matching Integration', function (): void {
         $matchedCustomers = $segment->getMatchingCustomerIds();
 
         expect($matchedCustomers)->toBeArray();
-        expect(count($matchedCustomers))->toBe(0);
+        expect($matchedCustomers)->toHaveCount(0);
     });
 
     test('can handle complex nested conditions', function (): void {
@@ -252,7 +252,7 @@ describe('Segment Matching Integration', function (): void {
 
             // First condition: John AND @test.com
             $firstNameMatch = $customer->getFirstname() === 'John';
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
             $firstCondition = $firstNameMatch && $emailMatch;
 
             // Second condition: has order >= 500
@@ -267,7 +267,7 @@ describe('Segment Matching Integration', function (): void {
             }
 
             // Customer must meet at least one condition (ANY aggregator)
-            expect($firstCondition || $secondCondition)->toBe(true);
+            expect($firstCondition || $secondCondition)->toBeTrue();
         }
     });
 
@@ -374,7 +374,7 @@ describe('Segment Matching Integration', function (): void {
         // Verify all matched customers are in groups 1 or 2
         foreach ($matchedCustomers as $customerId) {
             $customer = Mage::getModel('customer/customer')->load($customerId);
-            expect(in_array((int) $customer->getGroupId(), [1, 2]))->toBe(true);
+            expect(in_array((int) $customer->getGroupId(), [1, 2]))->toBeTrue();
             expect($customer->getEmail())->toContain('@grouptest.com');
         }
 
@@ -454,7 +454,7 @@ describe('Segment Matching Integration', function (): void {
         // Verify matched customers are only in groups 0 or 1
         foreach ($matchedCustomers as $customerId) {
             $customer = Mage::getModel('customer/customer')->load($customerId);
-            expect(in_array((int) $customer->getGroupId(), [0, 1]))->toBe(true);
+            expect(in_array((int) $customer->getGroupId(), [0, 1]))->toBeTrue();
             expect($customer->getEmail())->toContain('@grouptest.com');
         }
     });

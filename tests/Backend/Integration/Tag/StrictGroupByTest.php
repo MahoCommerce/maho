@@ -480,7 +480,7 @@ it('returns one row per tag with MAX-aggregated summary values when summary span
 
         $collection->load();
         $items = array_values($collection->getItems());
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
         expect((int) $items[0]->getPopularity())->toBe(9);
     } finally {
         tagTestCleanFixture($fixture);
@@ -515,7 +515,7 @@ it('deduplicates tags via joinRel with product filter and tag group without stri
             $collection->getItems(),
             fn($tag): bool => (int) $tag->getId() === $fixture['tag_id'],
         );
-        expect(count($matched))->toBe(1);
+        expect($matched)->toHaveCount(1);
     } finally {
         tagTestCleanFixture($fixture);
     }
@@ -546,7 +546,7 @@ it('loads the tag collection via joinRel with store filter without strict GROUP 
             $collection->getItems(),
             fn($tag): bool => (int) $tag->getId() === $fixture['tag_id'],
         );
-        expect(count($matched))->toBe(1);
+        expect($matched)->toHaveCount(1);
     } finally {
         tagTestCleanFixture($fixture);
     }
@@ -583,7 +583,7 @@ it('deduplicates tag customer rows with addGroupByTag and counts grouped rows co
 
         $collection->load();
         $items = array_values($collection->getItems());
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
         // Aggregated relation columns keep their aliases: tag_relation_id = MAX(tr.tag_relation_id)
         expect((int) $items[0]->getData('tag_relation_id'))->toBe(max($relationIdOne, $relationIdTwo));
         expect((int) $items[0]->getProductId())->toBe($fixture['product_id']);
@@ -623,7 +623,7 @@ it('collapses tag customer rows to one per customer with addGroupByCustomer', fu
 
         $collection->load();
         $items = array_values($collection->getItems());
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
         expect($items[0]->getEmail())->toBe($customer->getEmail());
     } finally {
         tagTestCleanFixture($fixture);
@@ -675,7 +675,7 @@ it('orders tagged products by most recent tag relation via setDescOrder without 
         tagRunInStrictMode($collection->getSelect());
 
         $items = array_values($collection->getItems());
-        expect(count($items))->toBe(2);
+        expect($items)->toHaveCount(2);
         expect((int) $items[0]->getId())->toBe($secondProductId);
         expect((int) $items[1]->getId())->toBe($fixture['product_id']);
     } finally {

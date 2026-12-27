@@ -78,7 +78,7 @@ describe('Amount conditions of a customer segment', function (): void {
         $otherStoreId = null;
         foreach (Mage::app()->getWebsites() as $website) {
             if ((int) $website->getId() !== 1 && $website->getBaseCurrencyCode() === $this->baseCurrency && $website->getStoreIds() !== []) {
-                $otherStoreId = (int) array_values($website->getStoreIds())[0];
+                $otherStoreId = array_first($website->getStoreIds());
                 break;
             }
         }

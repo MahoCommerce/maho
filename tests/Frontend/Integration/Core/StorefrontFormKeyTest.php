@@ -150,7 +150,6 @@ function sfkRedirectUrl(Mage_Core_Controller_Response_Http $response): ?string
 function sfkIsFormKeyRequired(Mage_Core_Controller_Front_Action $controller): bool
 {
     $method = new ReflectionMethod($controller, '_isFormKeyRequired');
-    $method->setAccessible(true);
     return (bool) $method->invoke($controller);
 }
 

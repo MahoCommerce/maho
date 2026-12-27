@@ -45,8 +45,8 @@ function wishlistDtoSecurity(int $customerId): Security
     $storage = new TokenStorage();
     $storage->setToken(new UsernamePasswordToken($user, 'api', $user->getRoles()));
 
-    $container = new class ($storage) implements \Psr\Container\ContainerInterface {
-        public function __construct(private readonly TokenStorage $storage) {}
+    $container = new readonly class ($storage) implements \Psr\Container\ContainerInterface {
+        public function __construct(private TokenStorage $storage) {}
 
         #[\Override]
         public function get(string $id): mixed

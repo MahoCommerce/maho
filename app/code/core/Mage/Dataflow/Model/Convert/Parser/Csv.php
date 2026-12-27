@@ -87,7 +87,7 @@ class Mage_Dataflow_Model_Convert_Parser_Csv extends Mage_Dataflow_Model_Convert
 
         $countRows = 0;
         while (($csvData = $batchIoAdapter->readCsv($fDel, $fEnc)) !== false) {
-            if (count($csvData) == 1 && $csvData[0] === null) {
+            if (count($csvData) === 1 && $csvData[0] === null) {
                 continue;
             }
             $csvData = Mage::helper('core')->unEscapeCSVData($csvData);
@@ -130,7 +130,7 @@ class Mage_Dataflow_Model_Convert_Parser_Csv extends Mage_Dataflow_Model_Convert
             return false;
         }
 
-        if ($i == 0) {
+        if ($i === 0) {
             if ($this->getVar('fieldnames')) {
                 $this->_fields = $line;
                 return null;

@@ -36,7 +36,7 @@ function optionDeleteSampleProductId(string $typeId): int
 function optionDeleteStoredIds(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_option'), ['option_id'])
             ->where('product_id = ?', $productId),
@@ -58,7 +58,7 @@ function optionDeleteNewOption(): Mage_Catalog_Model_Product_Option
 function optionDeleteFlags(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchRow(
+    return array_map(intval(...), $adapter->fetchRow(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product'), ['has_options', 'required_options'])
             ->where('entity_id = ?', $productId),
@@ -120,7 +120,7 @@ it('does not copy an option into the next product save', function (): void {
         Mage::getModel('catalog/product')->setStoreId(0)->load($otherId)->setDataChanges(true)->save();
 
         expect(optionDeleteStoredIds($otherId))->toBe($otherBefore)
-            ->and(count(optionDeleteStoredIds($productId)))->toBe(count($before) + 1);
+            ->and(optionDeleteStoredIds($productId))->toHaveCount(count($before) + 1);
     } finally {
         optionDeleteRestore($productId, $before, $flags);
         optionDeleteRestore($otherId, $otherBefore, $otherFlags);
@@ -141,7 +141,7 @@ it('does not save a refused option with the next option', function (): void {
         expect(fn() => $service->save($product, $refused))->toThrow(Mage_Core_Exception_Input::class);
         $service->save($product, optionDeleteNewOption());
 
-        expect(count(optionDeleteStoredIds($productId)))->toBe(count($before) + 1);
+        expect(optionDeleteStoredIds($productId))->toHaveCount(count($before) + 1);
     } finally {
         optionDeleteRestore($productId, $before, $flags);
     }

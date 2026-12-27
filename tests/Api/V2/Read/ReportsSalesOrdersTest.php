@@ -56,13 +56,13 @@ describe('Orders report', function (): void {
 
         $day = $json['periods'][1]['values'];
         expect($day['ordersCount'])->toBe(1)
-            ->and((float) $day['qtyOrdered'])->toEqual(2.0)
+            ->and((float) $day['qtyOrdered'])->toBe(2.0)
             ->and((float) $day['salesTotal'])->toEqualWithDelta((float) $order->getBaseGrandTotal() * $rate, 0.0001)
             ->and((float) $day['invoiced'])->toEqualWithDelta((float) $order->getBaseTotalInvoiced() * $rate, 0.0001)
             ->and((float) $day['invoiced'])->toBeGreaterThan(0.0);
 
         expect($json['periods'][0]['values']['ordersCount'])->toBe(0)
-            ->and((float) $json['periods'][0]['values']['salesTotal'])->toEqual(0.0)
+            ->and((float) $json['periods'][0]['values']['salesTotal'])->toBe(0.0)
             ->and($json['totals']['ordersCount'])->toBe(1)
             ->and((float) $json['totals']['salesTotal'])->toEqual((float) $day['salesTotal']);
     });

@@ -75,10 +75,10 @@ class Mage_Core_Model_Encryption
         if (self::HASH_VERSION_LATEST === $version) {
             return password_hash($data, PASSWORD_DEFAULT);
         }
-        if (self::HASH_VERSION_SHA256 == $version) {
+        if (self::HASH_VERSION_SHA256 === $version) {
             return hash('sha256', $data);
         }
-        if (self::HASH_VERSION_SHA512 == $version) {
+        if (self::HASH_VERSION_SHA512 === $version) {
             return hash('sha512', $data);
         }
         return md5($data);
@@ -105,7 +105,7 @@ class Mage_Core_Model_Encryption
     {
         $password = (string) $password;
         $hash = (string) $hash;
-        if ($version == self::HASH_VERSION_LATEST) {
+        if ($version === self::HASH_VERSION_LATEST) {
             return password_verify($password, $hash);
         }
         // look for salt

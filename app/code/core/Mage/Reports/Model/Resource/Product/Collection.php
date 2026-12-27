@@ -103,7 +103,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {
-        if ($this->_selectCountSqlType == self::SELECT_COUNT_SQL_TYPE_CART) {
+        if ($this->_selectCountSqlType === self::SELECT_COUNT_SQL_TYPE_CART) {
             $countSelect = clone $this->getSelect();
             $countSelect->reset()
                 ->from(
@@ -172,7 +172,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
             ->group($productFieldName);
 
         $dateFilter = ['order_items2.item_id = order_items.item_id'];
-        if ($from != '' && $to != '') {
+        if ($from !== '' && $to !== '') {
             $dateFilter[] = $this->_prepareBetweenSql('order_items2.created_at', $from, $to);
         }
 
@@ -207,7 +207,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
             $adapter->quoteInto('e.entity_type_id = ?', $this->getProductEntityTypeId()),
         ];
 
-        if ($from != '' && $to != '') {
+        if ($from !== '' && $to !== '') {
             $fieldName            = $orderTableAliasName . '.created_at';
             $orderJoinCondition[] = $this->_prepareBetweenSql($fieldName, $from, $to);
         }
@@ -291,7 +291,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
             ->order('views ' . self::SORT_ORDER_DESC)
             ->having('COUNT(report_table_views.event_id) > ?', 0);
 
-        if ($from != '' && $to != '') {
+        if ($from !== '' && $to !== '') {
             $this->getSelect()
                 ->where('logged_at >= ?', $from)
                 ->where('logged_at <= ?', $to);

@@ -89,7 +89,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Grouped extends Mage_Im
                 }
 
                 $scope = $this->_entityModel->getRowScope($rowData);
-                if (Mage_ImportExport_Model_Import_Entity_Product::SCOPE_DEFAULT == $scope) {
+                if (Mage_ImportExport_Model_Import_Entity_Product::SCOPE_DEFAULT === $scope) {
                     $productData = $newSku[$rowData[Mage_ImportExport_Model_Import_Entity_Product::COL_SKU]];
                 } else {
                     $rowData[Mage_ImportExport_Model_Import_Entity_Product::COL_TYPE] = $productData['type_id'];
@@ -122,7 +122,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Grouped extends Mage_Im
                 }
             }
             // save links and relations
-            if ($linksData['product_ids'] && $this->getBehavior() != Mage_ImportExport_Model_Import::BEHAVIOR_APPEND) {
+            if ($linksData['product_ids'] && $this->getBehavior() !== Mage_ImportExport_Model_Import::BEHAVIOR_APPEND) {
                 $connection->delete(
                     $mainTable,
                     $connection->quoteInto(

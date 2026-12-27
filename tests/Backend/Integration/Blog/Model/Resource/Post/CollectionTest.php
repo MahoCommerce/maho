@@ -91,7 +91,7 @@ describe('Blog Post Collection', function (): void {
         $futurePost->save();
         $this->testPosts[] = $futurePost;
 
-        $ids = array_map('intval', Mage::getResourceModel('blog/post_collection')->addPublishedFilter()->getAllIds());
+        $ids = array_map(intval(...), Mage::getResourceModel('blog/post_collection')->addPublishedFilter()->getAllIds());
 
         expect($ids)->toContain((int) $this->testPosts[0]->getId())
             ->toContain((int) $this->testPosts[3]->getId())

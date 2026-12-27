@@ -65,7 +65,7 @@ class Mage_Customer_Block_Form_Login extends Mage_Core_Block_Template
             $url = Mage::helper('customer')->getDashboardUrl();
         } else {
             $pathInfo = $request->getOriginalPathInfo();
-            if (strtolower(substr($pathInfo, -5)) === '.html') {
+            if (str_ends_with(strtolower($pathInfo), '.html')) {
                 $url = Mage::getBaseUrl() . ltrim($pathInfo, '/');
             } else {
                 $url = $this->getUrl('*/*/*', ['_current' => true]);

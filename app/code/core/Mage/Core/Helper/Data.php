@@ -563,7 +563,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
             $value = $source->getDataUsingMethod($code);
 
             $targetCode = (string) $node->$aspect;
-            $targetCode = $targetCode == '*' ? $code : $targetCode;
+            $targetCode = $targetCode === '*' ? $code : $targetCode;
 
             $target->setDataUsingMethod($targetCode, $value);
 

@@ -417,7 +417,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
             $this->_productLimitationFilters['category_is_anchor'] = 1;
         }
 
-        if ($this->getStoreId() == Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID) {
+        if ($this->getStoreId() === Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID) {
             $this->_applyZeroStoreProductLimitations();
         } else {
             $this->_applyProductLimitations();
@@ -965,7 +965,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         $this->_allIdsCache = null;
         $attribute = Mage_Catalog_Helper_Image::mapDeprecatedAttribute($attribute);
 
-        if (is_string($attribute) && $attribute == 'is_saleable') {
+        if (is_string($attribute) && $attribute === 'is_saleable') {
             $columns = $this->getSelect()->getPart(Maho\Db\Select::COLUMNS);
             foreach ($columns as $columnEntry) {
                 [$correlationName, $column, $alias] = $columnEntry;
@@ -1092,7 +1092,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         }
 
         $storeId = $this->getStoreId();
-        if ($attribute == 'price' && $storeId != 0) {
+        if ($attribute == 'price' && $storeId !== 0) {
             $this->addPriceData();
             $this->getSelect()->order("price_index.min_price {$dir}");
 

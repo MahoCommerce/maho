@@ -930,8 +930,8 @@ class Mage_Checkout_Service_Cart
         if (\Mage::helper('core')->isModuleEnabled('Maho_Giftcard')) {
             try {
                 \Mage::getService('giftcard/giftcard')->getByCode($code, $quote->getStore()->getWebsiteId());
-            } catch (\Mage_Core_Exception_NoSuchEntity) {
-                throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Promo code "%s" is not valid.', $code));
+            } catch (\Mage_Core_Exception_NoSuchEntity $e) {
+                throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Promo code "%s" is not valid.', $code), previous: $e);
             }
             \Mage::getService('giftcard/giftcard')->applyToCart($quote, $code, null, $actor);
             return 'giftcard';
@@ -1488,7 +1488,7 @@ class Mage_Checkout_Service_Cart
         try {
             $this->importPayment($quote, $paymentData);
         } catch (\Mage_Core_Exception $e) {
-            throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Payment method is not available: %s', $e->getMessage()));
+            throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Payment method is not available: %s', $e->getMessage()), previous: $e);
         }
         $this->backupPaymentAdditionalData($quote->getPayment(), $paymentData);
     }

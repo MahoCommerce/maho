@@ -84,7 +84,7 @@ describe('Blog Recent Posts widget block', function (): void {
         $this->posts[] = blogWidgetPost('Widget Count Two', 1, '2025-01-01');
 
         $this->block->setPostsCount(1);
-        expect(count($this->block->getPosts()->getItems()))->toBe(1);
+        expect($this->block->getPosts()->getItems())->toHaveCount(1);
     });
 
     it('restricts the list to one category and its descendants', function (): void {

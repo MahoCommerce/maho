@@ -111,7 +111,7 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
     protected function _prepareAdditionalFields(array &$data, string $groupType): void
     {
         if (is_array($data['additional_fields'])) {
-            if ($groupType != Mage_Catalog_Model_Product_Option::OPTION_GROUP_SELECT) {
+            if ($groupType !== Mage_Catalog_Model_Product_Option::OPTION_GROUP_SELECT) {
                 // reset can be used as there should be the only
                 // element in 'additional_fields' for options of all types except those from Select group
                 $field = reset($data['additional_fields']);

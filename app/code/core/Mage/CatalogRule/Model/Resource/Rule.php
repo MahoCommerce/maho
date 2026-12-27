@@ -155,7 +155,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $subActionAmount = (float) $rule->getSubDiscountAmount();
         $actionStop = (int) $rule->getStopRulesProcessing();
 
-        if (count($productIds) == 0) {
+        if (count($productIds) === 0) {
             \Maho\Profiler::start('__MATCH_PRODUCTS__');
             $productIds = $rule->getMatchingProductIds();
             \Maho\Profiler::stop('__MATCH_PRODUCTS__');
@@ -187,7 +187,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
                         'sub_discount_amount' => $subActionAmount,
                     ];
 
-                    if (count($rows) == 1000) {
+                    if (count($rows) === 1000) {
                         $write->insertMultiple($this->getTable('catalogrule/rule_product'), $rows);
                         $rows = [];
                     }

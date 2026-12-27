@@ -165,8 +165,8 @@ function newsletterParitySecurity(?int $customerId): ?Security
     $user = new ApiUser('customer', ['ROLE_CUSTOMER'], $customerId);
     $storage->setToken(new UsernamePasswordToken($user, 'api', $user->getRoles()));
 
-    return new Security(new class ($storage) implements \Psr\Container\ContainerInterface {
-        public function __construct(private readonly TokenStorage $storage) {}
+    return new Security(new readonly class ($storage) implements \Psr\Container\ContainerInterface {
+        public function __construct(private TokenStorage $storage) {}
 
         #[\Override]
         public function get(string $id): mixed

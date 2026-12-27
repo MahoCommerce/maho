@@ -717,7 +717,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
                 $bodyXml = new SimpleXMLElement($responseBody);
                 $code = $bodyXml->xpath('//GetQuoteResponse/Note/Condition/ConditionCode');
-                if (isset($code[0]) && (int) $code[0] == self::CONDITION_CODE_SERVICE_DATE_UNAVAILABLE) {
+                if (isset($code[0]) && (int) $code[0] === self::CONDITION_CODE_SERVICE_DATE_UNAVAILABLE) {
                     $debugPoint['info'] = sprintf(
                         Mage::helper('usa')->__('DHL service is not available at %s date'),
                         $date,
@@ -925,7 +925,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             $baseCurrencyCode       = Mage::app()->getWebsite($this->_request->getWebsiteId())->getBaseCurrencyCode();
             $dhlProductDescription  = $this->getDhlProductTitle($dhlProduct);
 
-            if ($currencyCode != $baseCurrencyCode) {
+            if ($currencyCode !== $baseCurrencyCode) {
                 $rate = Mage::helper('directory')->getAnyRate($currencyCode, $baseCurrencyCode);
                 if ($rate === null) {
                     $this->_errors[] = Mage::helper('usa')->__('Exchange rate %s (Base Currency) -> %s not found. DHL method %s skipped', $currencyCode, $baseCurrencyCode, $dhlProductDescription);
@@ -1141,7 +1141,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             Mage::throwException(Mage::helper('usa')->__('Wrong Region.'));
         }
 
-        if ($originRegion == 'AM') {
+        if ($originRegion === 'AM') {
             $originRegion = '';
         }
 
@@ -1594,7 +1594,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     #[\Override]
     protected function _getPerpackagePrice(float $cost, string $handlingType, float $handlingFee): float
     {
-        if ($handlingType == Mage_Shipping_Model_Carrier_Abstract::HANDLING_TYPE_PERCENT) {
+        if ($handlingType === Mage_Shipping_Model_Carrier_Abstract::HANDLING_TYPE_PERCENT) {
             return $cost + ($cost * $this->_numBoxes * $handlingFee / 100);
         }
 
@@ -1636,7 +1636,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         $destCountry = (string) $this->getCountryParams($destCountryCode)->getName();
         $isDomestic = (string) $this->getCountryParams($destCountryCode)->getDomestic();
 
-        if ($origCountry == $destCountry && $isDomestic) {
+        if ($origCountry === $destCountry && $isDomestic) {
             $this->_isDomestic = true;
         }
 

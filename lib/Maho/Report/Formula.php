@@ -103,7 +103,7 @@ final class Formula
                 '+' => $left + $right,
                 '-' => $left - $right,
                 '*' => $left * $right,
-                '/' => $right == 0.0 ? null : $left / $right,
+                '/' => $right === 0.0 ? null : $left / $right,
                 default => throw new \LogicException('Unknown operator in formula'),
             };
         };

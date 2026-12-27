@@ -85,7 +85,7 @@ it('returns one row per page when the same page is assigned to multiple stores',
         $collection->load();
 
         $items = $collection->getItems();
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
     } finally {
         // Clean up test data
         $adapter->delete($pageStoreTable, ['page_id = ?' => $pageId]);
@@ -125,7 +125,7 @@ it('returns one row per block when the same block is assigned to multiple stores
         $collection->load();
 
         $items = $collection->getItems();
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
     } finally {
         // Clean up test data
         $adapter->delete($blockStoreTable, ['block_id = ?' => $blockId]);

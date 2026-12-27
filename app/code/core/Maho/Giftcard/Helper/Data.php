@@ -373,7 +373,7 @@ class Maho_Giftcard_Helper_Data extends Mage_Core_Helper_Abstract
             return true;
         } catch (Exception $e) {
             Mage::logException($e);
-            throw new Mage_Core_Exception('Email sending failed: ' . $e->getMessage());
+            throw new Mage_Core_Exception('Email sending failed: ' . $e->getMessage(), previous: $e);
         }
     }
 

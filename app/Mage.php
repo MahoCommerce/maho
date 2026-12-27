@@ -363,7 +363,7 @@ final class Mage
      */
     public static function addObserver(string $eventName, array|callable $callback, array $data = [], string $observerName = '', string $observerClass = ''): \Maho\Event\Collection
     {
-        if ($observerClass == '') {
+        if ($observerClass === '') {
             $observerClass = \Maho\Event\Observer::class;
         }
         if (!class_exists($observerClass)) {

@@ -36,7 +36,7 @@ describe('Blog Post JSON-RPC API', function (): void {
             foreach ($this->testPostIds as $postId) {
                 try {
                     $this->authenticatedCall('blog_post.delete', [$postId]);
-                } catch (Exception $e) {
+                } catch (Exception) {
                     // Ignore cleanup errors
                 }
             }
@@ -141,7 +141,7 @@ describe('Blog Post JSON-RPC API', function (): void {
 
             $updateResponse = $this->authenticatedCall('blog_post.update', [$postId, $updateData]);
             $this->assertSuccessfulResponse($updateResponse, 'Failed to update blog post');
-            expect($updateResponse->getResult())->toBe(true);
+            expect($updateResponse->getResult())->toBeTrue();
 
             // Verify the update
             $infoResponse = $this->authenticatedCall('blog_post.info', [$postId]);
@@ -169,7 +169,7 @@ describe('Blog Post JSON-RPC API', function (): void {
             // Delete the post
             $deleteResponse = $this->authenticatedCall('blog_post.delete', [$postId]);
             $this->assertSuccessfulResponse($deleteResponse, 'Failed to delete blog post');
-            expect($deleteResponse->getResult())->toBe(true);
+            expect($deleteResponse->getResult())->toBeTrue();
 
             // Verify it's deleted (should return error)
             $infoResponse = $this->authenticatedCall('blog_post.info', [$postId]);
@@ -227,7 +227,7 @@ describe('Blog Post JSON-RPC API', function (): void {
             foreach ($this->testPostIds as $postId) {
                 try {
                     $this->authenticatedCall('blog_post.delete', [$postId]);
-                } catch (Exception $e) {
+                } catch (Exception) {
                     // Ignore cleanup errors
                 }
             }
@@ -266,7 +266,7 @@ describe('Blog Post JSON-RPC API', function (): void {
             foreach ($posts as $post) {
                 expect($post['is_active'])->toBe(1);
             }
-            $ids = array_map('intval', array_column($posts, 'post_id'));
+            $ids = array_map(intval(...), array_column($posts, 'post_id'));
             expect($ids)->toContain($activeId);
             expect($ids)->not->toContain($inactiveId);
         });

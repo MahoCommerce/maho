@@ -288,12 +288,12 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
             ];
         }
 
-        if ($purpose == self::RATE_REQUEST_GENERAL) {
+        if ($purpose === self::RATE_REQUEST_GENERAL) {
             $requestedShipment['requestedPackageLineItems'][0]['declaredValue'] = [
                 'amount' => $value,
                 'currency' => $currencyCode,
             ];
-        } elseif ($purpose == self::RATE_REQUEST_SMARTPOST) {
+        } elseif ($purpose === self::RATE_REQUEST_SMARTPOST) {
             $requestedShipment['serviceType'] = self::RATE_REQUEST_SMARTPOST;
             $requestedShipment['smartPostInfoDetail'] = [
                 'indicia' => $weight >= 1 ? 'PARCEL_SELECT' : 'PRESORTED_STANDARD',

@@ -89,7 +89,7 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
                         $time['start'] = ($firstInterval) ? $dateStart->format(Mage_Core_Model_Locale::DATE_FORMAT . ' 00:00:00')
                             : $dateStart->format('Y-m-01 00:00:00');
 
-                        $lastInterval = ($dateStart->format('n') == $dateEnd->format('n') && $dateStart->format('Y') == $dateEnd->format('Y'));
+                        $lastInterval = ($dateStart->format('n') === $dateEnd->format('n') && $dateStart->format('Y') === $dateEnd->format('Y'));
 
                         $time['end'] = ($lastInterval) ? $dateStart->setDate((int) $dateStart->format('Y'), (int) $dateStart->format('n'), (int) $dateEnd->format('j'))
                             ->format(Mage_Core_Model_Locale::DATE_FORMAT . ' 23:59:59')
@@ -97,7 +97,7 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
 
                         $dateStart->modify('+1 month');
 
-                        if ($dateStart->format('n') == $dateEnd->format('n') && $dateStart->format('Y') == $dateEnd->format('Y')) {
+                        if ($dateStart->format('n') === $dateEnd->format('n') && $dateStart->format('Y') === $dateEnd->format('Y')) {
                             $dateStart->setDate((int) $dateStart->format('Y'), (int) $dateStart->format('n'), 1);
                         }
 
@@ -108,14 +108,14 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
                         $time['start'] = ($firstInterval) ? $dateStart->format(Mage_Core_Model_Locale::DATE_FORMAT . ' 00:00:00')
                             : $dateStart->format('Y-01-01 00:00:00');
 
-                        $lastInterval = ($dateStart->format('Y') == $dateEnd->format('Y'));
+                        $lastInterval = ($dateStart->format('Y') === $dateEnd->format('Y'));
 
                         $time['end'] = ($lastInterval) ? $dateStart->setDate((int) $dateStart->format('Y'), (int) $dateEnd->format('n'), (int) $dateEnd->format('j'))
                             ->format(Mage_Core_Model_Locale::DATE_FORMAT . ' 23:59:59')
                             : $dateStart->format('Y-12-31 23:59:59');
                         $dateStart->modify('+1 year');
 
-                        if ($dateStart->format('Y') == $dateEnd->format('Y')) {
+                        if ($dateStart->format('Y') === $dateEnd->format('Y')) {
                             $dateStart->setDate((int) $dateStart->format('Y'), 1, 1);
                         }
 

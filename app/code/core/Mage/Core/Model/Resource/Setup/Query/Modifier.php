@@ -56,7 +56,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
             }
             foreach ($matches as $match) {
                 $gotColumn = $this->_prepareIdentifier($match[1]);
-                if ($gotColumn != $column) {
+                if ($gotColumn !== $column) {
                     continue;
                 }
 
@@ -155,7 +155,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
         $description = $this->_adapter->fetchAll('DESCRIBE ' . $table);
         foreach ($description as $columnData) {
             $columnName = $this->_prepareIdentifier((string) $columnData['Field']);
-            if ($columnName != $column) {
+            if ($columnName !== $column) {
                 continue;
             }
             $definition = $refColumnDefinition['type'];
@@ -206,7 +206,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
         $rows = $this->_adapter->fetchAll('SHOW TABLES');
         foreach ($rows as $row) {
             $tableFound = strtolower((string) current($row));
-            if ($table == $tableFound) {
+            if ($table === $tableFound) {
                 return true;
             }
         }
@@ -254,7 +254,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
             $refColumn = $this->_prepareIdentifier($match[3]);
 
             // Check tables existence
-            if (($operation != 'create') && !($this->_tableExists($table))) {
+            if (($operation !== 'create') && !($this->_tableExists($table))) {
                 continue;
             }
             if (!$this->_tableExists($refTable)) {
@@ -262,12 +262,12 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
             }
 
             // Self references are out of our fix scope
-            if ($refTable == $table) {
+            if ($refTable === $table) {
                 continue;
             }
 
             // Extract column type
-            if ($operation == 'create') {
+            if ($operation === 'create') {
                 $columnDefinition = $this->_getColumnDefinitionFromSql($sql, $column);
             } else {
                 $columnDefinition = $this->_getColumnDefinitionFromTable($table, $column);
@@ -295,7 +295,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
             }
 
             // Fix column to be the same type as referenced one
-            if ($operation == 'create') {
+            if ($operation === 'create') {
                 $this->_fixColumnDefinitionInSql($sql, $column, $refColumnDefinition);
             } else {
                 $this->_fixColumnDefinitionInTable($table, $column, $refColumnDefinition);

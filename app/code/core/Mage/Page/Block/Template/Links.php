@@ -113,7 +113,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     public function removeLinkBlock(string $blockName): static
     {
         foreach ($this->_links as $key => $link) {
-            if ($link instanceof Mage_Core_Block_Abstract && $link->getNameInLayout() == $blockName) {
+            if ($link instanceof Mage_Core_Block_Abstract && $link->getNameInLayout() === $blockName) {
                 unset($this->_links[$key]);
             }
         }

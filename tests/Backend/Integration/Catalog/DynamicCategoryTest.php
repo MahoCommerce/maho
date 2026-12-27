@@ -127,7 +127,7 @@ function dynPositions(Mage_Catalog_Model_Category $category): array
     $category = Mage::getModel('catalog/category')->load($category->getId());
     $positions = $category->getResource()->getProductsPosition($category);
 
-    return is_array($positions) ? array_map('intval', $positions) : [];
+    return is_array($positions) ? array_map(intval(...), $positions) : [];
 }
 
 // ---------------------------------------------------------------------------

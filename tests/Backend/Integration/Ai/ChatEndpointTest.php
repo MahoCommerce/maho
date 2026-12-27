@@ -765,7 +765,7 @@ it('attaches a CSV to a message, lets the model read it, and shows an attached i
         expect($csv['json']['mime'])->toBe('text/csv');
         expect(aiChatUpload('run.exe', 'MZ', 'application/octet-stream')['status'])->toBe(422);
         expect(aiChatUpload('fake.png', 'not an image', 'image/png')['status'])->toBe(422);
-        $png = aiChatUpload('dot.png', (string) base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', true), 'image/png');
+        $png = aiChatUpload('dot.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', true), 'image/png');
         expect($png['status'])->toBe(200);
 
         AiChatScript::reset(
@@ -1268,13 +1268,7 @@ it('opens an admin page in the browser through the local page tool', function ()
 
 it('ignores the storefront store cookie: reads the default store view and builds admin urls without a store code', function (): void {
     $admin = aiChatAdmin('ai_chat_store_cookie', ['all']);
-    $other = null;
-    foreach (Mage::app()->getStores() as $candidate) {
-        if ((int) $candidate->getId() !== (int) Mage::app()->getDefaultStoreView()->getId()) {
-            $other = $candidate;
-            break;
-        }
-    }
+    $other = array_find(Mage::app()->getStores(), fn($candidate) => (int) $candidate->getId() !== (int) Mage::app()->getDefaultStoreView()->getId());
     $createdStore = $other === null;
     if ($createdStore) {
         $group = Mage::app()->getDefaultStoreView()->getGroup();

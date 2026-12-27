@@ -383,7 +383,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
             return $destPath;
         }
 
-        $sourcePath = $tag == 'product'
+        $sourcePath = $tag === 'product'
             ? \Maho\Io::getPathWithinMount($mount, Mage::getSingleton('catalog/product_media_config')->getBaseMediaStoragePath(), $filename)
             : \Maho\Io::getPathWithinMount($mount, self::SWATCH_FALLBACK_MEDIA_DIR, $filename);
         if ($sourcePath === null || !$this->fileExists($mount, $sourcePath)) {

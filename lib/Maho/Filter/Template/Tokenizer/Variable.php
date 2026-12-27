@@ -29,17 +29,17 @@ class Variable extends AbstractTokenizer
                 // Ignore white spaces
                 continue;
             }
-            if ($this->char() != '.' && $this->char() != '(') {
+            if ($this->char() !== '.' && $this->char() !== '(') {
                 // Property or method name
                 $parameterName .= $this->char();
-            } elseif ($this->char() == '(') {
+            } elseif ($this->char() === '(') {
                 // Method declaration
                 $methodArgs = $this->getMethodArgs();
                 $actions[] = ['type' => 'method',
                     'name' => $parameterName,
                     'args' => $methodArgs];
                 $parameterName = '';
-            } elseif ($parameterName != '') {
+            } elseif ($parameterName !== '') {
                 // Property or variable declaration
                 if ($variableSet) {
                     $actions[] = ['type' => 'property',
@@ -53,7 +53,7 @@ class Variable extends AbstractTokenizer
             }
         } while ($this->next());
 
-        if ($parameterName != '') {
+        if ($parameterName !== '') {
             if ($variableSet) {
                 $actions[] = ['type' => 'property',
                     'name' => $parameterName];
@@ -86,12 +86,12 @@ class Variable extends AbstractTokenizer
         }
 
         while ($this->next()) {
-            if (!$breakSymbol && ($this->isWhiteSpace() || $this->char() == ',' || $this->char() == ')')) {
+            if (!$breakSymbol && ($this->isWhiteSpace() || $this->char() === ',' || $this->char() === ')')) {
                 $this->prev();
                 break;
-            } elseif ($breakSymbol && $this->char() == $breakSymbol) {
+            } elseif ($breakSymbol && $this->char() === $breakSymbol) {
                 break;
-            } elseif ($this->char() == '\\') {
+            } elseif ($this->char() === '\\') {
                 $this->next();
                 $value .= $this->char();
             } else {
@@ -115,7 +115,7 @@ class Variable extends AbstractTokenizer
      */
     public function isQuote(): bool
     {
-        return $this->char() == '"' || $this->char() == "'";
+        return $this->char() === '"' || $this->char() === "'";
     }
 
     /**
@@ -127,8 +127,8 @@ class Variable extends AbstractTokenizer
     {
         $value = [];
 
-        while ($this->next() && $this->char() != ')') {
-            if ($this->isWhiteSpace() || $this->char() == ',') {
+        while ($this->next() && $this->char() !== ')') {
+            if ($this->isWhiteSpace() || $this->char() === ',') {
                 continue;
             }
             if ($this->isNumeric()) {
@@ -147,7 +147,7 @@ class Variable extends AbstractTokenizer
     public function getNumber(): float
     {
         $value = $this->char();
-        while (($this->isNumeric() || $this->char() == '.') && $this->next()) {
+        while (($this->isNumeric() || $this->char() === '.') && $this->next()) {
             $value .= $this->char();
         }
 

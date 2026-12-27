@@ -999,13 +999,7 @@ describe('Product Type Fields - Read Verification', function (): void {
         expect($response['status'])->toBe(200);
 
         $items = getItems($response);
-        $configurable = null;
-        foreach ($items as $item) {
-            if (($item['sku'] ?? '') === $sku && ($item['type'] ?? '') === 'configurable') {
-                $configurable = $item;
-                break;
-            }
-        }
+        $configurable = array_find($items, fn($item) => ($item['sku'] ?? '') === $sku && ($item['type'] ?? '') === 'configurable');
 
         if ($configurable === null) {
             test()->markTestSkipped("Configurable product {$sku} not found in search results");

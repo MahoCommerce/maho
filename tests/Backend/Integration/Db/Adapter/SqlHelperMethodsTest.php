@@ -467,7 +467,7 @@ describe('SQL Helper Methods - JSON Functions', function (): void {
             "SELECT id FROM test_json_helpers WHERE {$expr} ORDER BY id",
         );
 
-        expect(array_map('intval', $results))->toBe([4, 5]);
+        expect(array_map(intval(...), $results))->toBe([4, 5]);
     });
 
     it('finds a value containing double quotes with recursive wildcard', function (): void {

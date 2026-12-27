@@ -269,7 +269,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
                      * if previous option has different group from one is came now
                      * need to remove all data of previous group
                      */
-                    if ($this->getGroupByType($previousType) != $this->getGroupByType($this->getData('type'))) {
+                    if ($this->getGroupByType($previousType) !== $this->getGroupByType($this->getData('type'))) {
                         switch ($this->getGroupByType($previousType)) {
                             case self::OPTION_GROUP_SELECT:
                                 $this->unsetData('values');
@@ -288,7 +288,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
                             case self::OPTION_GROUP_DATE:
                                 break;
                         }
-                        if ($this->getGroupByType($this->getData('type')) == self::OPTION_GROUP_SELECT) {
+                        if ($this->getGroupByType($this->getData('type')) === self::OPTION_GROUP_SELECT) {
                             $this->setData('sku', '');
                             $this->unsetData('price');
                             $this->unsetData('price_type');
@@ -389,7 +389,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
             $this->getValueInstance()->setOption($this)
                 ->saveValues();
-        } elseif ($this->getGroupByType($this->getType()) == self::OPTION_GROUP_SELECT) {
+        } elseif ($this->getGroupByType($this->getType()) === self::OPTION_GROUP_SELECT) {
             Mage::throwException(Mage::helper('catalog')->__('Select type options required values rows.'));
         }
 

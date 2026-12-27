@@ -46,7 +46,7 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
             $valuesCollection = $option->getOptionValuesByOptionId($value, $this->getProduct()->getStoreId())
                 ->load();
             $valueCount = empty($value) ? 0 : (is_countable($value) ? count($value) : 1);
-            if ($valuesCollection->count() != $valueCount) {
+            if ($valuesCollection->count() !== $valueCount) {
                 $this->setIsValid(false);
                 Mage::throwException(Mage::helper('catalog')->__('Please specify the product required option "%s".', $option->getTitle()));
             }

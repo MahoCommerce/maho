@@ -64,12 +64,12 @@ describe('Customer Segment Resource Model', function (): void {
         // Verify relationships were saved
         foreach ($customerIds as $customerId) {
             $isInSegment = $this->resource->isCustomerInSegment((int) $segmentId, (int) $customerId);
-            expect($isInSegment)->toBe(true);
+            expect($isInSegment)->toBeTrue();
         }
 
         // Test removing relationships
         $this->resource->updateCustomerMembership($segment, []);
-        expect($this->resource->isCustomerInSegment((int) $segmentId, (int) $customerIds[0]))->toBe(false);
+        expect($this->resource->isCustomerInSegment((int) $segmentId, (int) $customerIds[0]))->toBeFalse();
     });
 
     test('can get active segments by website - segmentation specific functionality', function (): void {

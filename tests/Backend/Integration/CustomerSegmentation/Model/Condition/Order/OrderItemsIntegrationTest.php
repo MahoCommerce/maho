@@ -39,7 +39,7 @@ describe('Order Items Condition Integration Tests', function (): void {
                         }
                     }
                 }
-                expect($hasMatchingItem)->toBe(true, "Customer {$customerId} has no item with {$attribute} {$operator} {$value}");
+                expect($hasMatchingItem)->toBeTrue("Customer {$customerId} has no item with {$attribute} {$operator} {$value}");
             }
         })->with([
             // LIKE ignores case, so a "T-shirt" matches too
@@ -93,7 +93,7 @@ describe('Order Items Condition Integration Tests', function (): void {
                         }
                     }
                 }
-                expect($hasHighQtyTShirt)->toBe(true);
+                expect($hasHighQtyTShirt)->toBeTrue();
             }
         });
     });
@@ -112,10 +112,10 @@ describe('Order Items Condition Integration Tests', function (): void {
 
             // Invalid product attribute should return empty results gracefully (no errors)
             // System should handle non-existent attributes by returning no matches
-            expect(count($matchedCustomers))->toBe(0);
+            expect($matchedCustomers)->toHaveCount(0);
 
             // Verify no exceptions were thrown - if we get here, error handling worked
-            expect(true)->toBe(true);
+            expect(true)->toBeTrue();
         });
 
         test('excludes canceled orders', function (): void {
@@ -297,7 +297,7 @@ function createOrderItemsTestOrder(int $customerId, array $items, string $state 
             }
 
         } catch (Exception $e) {
-            throw new Exception('Exception saving order item: ' . $itemData['name'] . ' - ' . $e->getMessage());
+            throw new Exception('Exception saving order item: ' . $itemData['name'] . ' - ' . $e->getMessage(), previous: $e);
         }
     }
 

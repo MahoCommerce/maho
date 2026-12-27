@@ -288,7 +288,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
     public function afterSave(Maho\DataObject $object): static
     {
         $websiteId  = Mage::app()->getStore($object->getStoreId())->getWebsiteId();
-        $isGlobal   = $this->getAttribute()->isScopeGlobal() || $websiteId == 0;
+        $isGlobal   = $this->getAttribute()->isScopeGlobal() || $websiteId === 0;
 
         $priceRows = $object->getData($this->getAttribute()->getName());
         if (empty($priceRows)) {
@@ -327,7 +327,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
             if ($this->getAttribute()->isScopeGlobal() && $data['website_id'] > 0) {
                 continue;
             }
-            if (!$isGlobal && (int) $data['website_id'] == 0) {
+            if (!$isGlobal && (int) $data['website_id'] === 0) {
                 continue;
             }
 

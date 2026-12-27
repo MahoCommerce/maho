@@ -405,7 +405,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     protected function _isCanada(string $countryId): bool
     {
-        return $countryId == 'CA';
+        return $countryId === 'CA';
     }
 
     /**

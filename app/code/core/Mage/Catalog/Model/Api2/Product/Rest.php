@@ -103,7 +103,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
         $this->addAttribute('is_saleable', $productData, $product);
         $this->addPrices($productData, $product);
 
-        if ($this->getActionType() == self::ACTION_TYPE_ENTITY) {
+        if ($this->getActionType() === self::ACTION_TYPE_ENTITY) {
             $this->addAttribute('buy_now_url', $productData, $product);
             $this->addAttribute('has_custom_options', $productData, $product);
             $this->addAttribute('is_in_stock', $productData, $product);

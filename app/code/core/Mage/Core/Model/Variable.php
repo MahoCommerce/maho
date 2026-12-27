@@ -65,10 +65,10 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
     public function getValue(?string $type = null): ?string
     {
         $type ??= self::TYPE_HTML;
-        if ($type == self::TYPE_TEXT || !(strlen((string) $this->getData('html_value')))) {
+        if ($type === self::TYPE_TEXT || !(strlen((string) $this->getData('html_value')))) {
             $value = $this->getData('plain_value');
             //escape html if type is html, but html value is not defined
-            if ($type == self::TYPE_HTML) {
+            if ($type === self::TYPE_HTML) {
                 $value = nl2br(Mage::helper('core')->escapeHtml((string) $value));
             }
             return $value;

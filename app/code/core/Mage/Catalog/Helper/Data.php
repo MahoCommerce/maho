@@ -179,7 +179,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     public function isPriceGlobal(): bool
     {
-        return $this->getPriceScope() == self::PRICE_SCOPE_GLOBAL;
+        return $this->getPriceScope() === self::PRICE_SCOPE_GLOBAL;
     }
 
     /**

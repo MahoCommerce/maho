@@ -92,7 +92,7 @@ describe('Minsaleqty helper _serializeValue writes JSON', function (): void {
         $result = $this->unserialize->invoke($this->helper, $serialized);
 
         // Values should match (int/float difference is OK for arithmetic)
-        expect(count($result))->toBe(3)
+        expect($result)->toHaveCount(3)
             ->and((float) $result[0])->toBe(1.0)
             ->and((float) $result[1])->toBe(5.0)
             ->and((float) $result[2])->toBe(10.0);
