@@ -84,8 +84,8 @@ final class ReviewProcessor extends \Maho\ApiPlatform\Processor
         if ($data->stores) {
             try {
                 $storeIds = $this->resolveStoreIds(array_map(strval(...), $data->stores), $user);
-            } catch (\Mage_Core_Model_Store_Exception) {
-                throw new \Mage_Core_Exception('stores contains an unknown store');
+            } catch (\Mage_Core_Model_Store_Exception $e) {
+                throw new \Mage_Core_Exception('stores contains an unknown store', previous: $e);
             }
         }
         $service->moderate($review, $data->status === null ? null : self::STATUS_MAP[$data->status], $storeIds);

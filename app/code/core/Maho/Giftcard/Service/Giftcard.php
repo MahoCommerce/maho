@@ -306,8 +306,8 @@ class Maho_Giftcard_Service_Giftcard
         // A card of another website gets the same message as an unknown code
         try {
             $giftcard = $this->getByCode($code, (int) $quote->getStore()->getWebsiteId());
-        } catch (Mage_Core_Exception_NoSuchEntity) {
-            throw new Mage_Core_Exception($helper->__('Gift card "%s" is not valid.', $code));
+        } catch (Mage_Core_Exception_NoSuchEntity $e) {
+            throw new Mage_Core_Exception($helper->__('Gift card "%s" is not valid.', $code), previous: $e);
         }
         $code = (string) $giftcard->getCode();
 

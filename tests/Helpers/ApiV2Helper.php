@@ -1141,7 +1141,7 @@ class ApiV2Helper
         try {
             self::$jwtSecret = self::jwtService()->getSecret();
         } catch (\Throwable $e) {
-            throw new \RuntimeException('Cannot get JWT secret: ' . $e->getMessage());
+            throw new \RuntimeException('Cannot get JWT secret: ' . $e->getMessage(), previous: $e);
         }
 
         return self::$jwtSecret;

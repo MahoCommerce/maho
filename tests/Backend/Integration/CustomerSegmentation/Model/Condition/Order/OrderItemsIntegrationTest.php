@@ -297,7 +297,7 @@ function createOrderItemsTestOrder(int $customerId, array $items, string $state 
             }
 
         } catch (Exception $e) {
-            throw new Exception('Exception saving order item: ' . $itemData['name'] . ' - ' . $e->getMessage());
+            throw new Exception('Exception saving order item: ' . $itemData['name'] . ' - ' . $e->getMessage(), previous: $e);
         }
     }
 

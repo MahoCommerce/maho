@@ -306,10 +306,10 @@ final class Assistant
                 }
                 try {
                     $execution = $this->stream($agent, $bag, $sse, $roundText);
-                } catch (Maho_Ai_Model_Chat_ToolsetChanged) {
+                } catch (Maho_Ai_Model_Chat_ToolsetChanged $e) {
                     $restart = ++$restarts < 4;
                     if (!$restart) {
-                        throw new \Mage_Core_Exception(\Mage::helper('ai')->__('The assistant loaded tools too many times in one turn.'));
+                        throw new \Mage_Core_Exception(\Mage::helper('ai')->__('The assistant loaded tools too many times in one turn.'), previous: $e);
                     }
                 } catch (MaxIterationsExceededException $e) {
                     if ($wrapUp) {

@@ -46,7 +46,7 @@ trait ReportCommandTrait
             try {
                 $data = Mage::helper('core')->jsonDecode((string) $json);
             } catch (\JsonException $e) {
-                throw new \Mage_Core_Exception('The --request option is not valid JSON: ' . $e->getMessage());
+                throw new \Mage_Core_Exception('The --request option is not valid JSON: ' . $e->getMessage(), previous: $e);
             }
             if (!is_array($data)) {
                 throw new \Mage_Core_Exception('The --request option must be a JSON object.');
