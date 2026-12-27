@@ -30,6 +30,12 @@ class Maho_Paypal_Model_Webhook_Processor
         'VAULT.PAYMENT-TOKEN.DELETED'    => 'paypal/webhook_handler_vaultTokenDeleted',
     ];
 
+    /** Events that place an order. A second attempt must first check the cart and the payment again. */
+    protected const array NOT_RETRIED = ['CHECKOUT.ORDER.APPROVED', 'CHECKOUT.ORDER.COMPLETED'];
+
+    /** Seconds after which an event that is still in progress has lost its process, for example in a PHP fatal error. */
+    protected const int PROCESSING_TIMEOUT = 3600;
+
     /**
      * @param WebhookEvent $payload
      */
@@ -44,6 +50,9 @@ class Maho_Paypal_Model_Webhook_Processor
         }
 
         $event = $this->_createEventRecord($payload);
+        if ($event === null && !in_array($eventType, self::NOT_RETRIED, true)) {
+            $event = $this->_retryEventRecord($payload);
+        }
         if ($event === null) {
             Mage::log("Duplicate webhook event: {$eventId}", Mage::LOG_INFO, 'paypal.log');
             return;
@@ -110,5 +119,33 @@ class Maho_Paypal_Model_Webhook_Processor
         }
 
         return $event;
+    }
+
+    /**
+     * Return a new record for an event that failed before, or null when Maho already handled the event.
+     *
+     * @param WebhookEvent $payload
+     * @throws RuntimeException when another delivery handles the event now, so that PayPal sends it again
+     */
+    protected function _retryEventRecord(array $payload): ?Maho_Paypal_Model_Webhook_Event
+    {
+        /** @var Maho_Paypal_Model_Webhook_Event $previous */
+        $previous = Mage::getModel('paypal/webhook_event')->load($payload['id'], 'paypal_event_id');
+        $status = $previous->getStatus();
+        if (in_array($status, ['processed', 'skipped'], true)) {
+            return null;
+        }
+
+        $deadline = Mage::app()->getLocale()->formatDateForDb('-' . self::PROCESSING_TIMEOUT . ' seconds');
+        if ($status === 'error' || ($status === 'processing' && $previous->getCreatedAt() < $deadline)) {
+            // Two deliveries can both delete the record, but the unique key lets only one of them create the new one
+            $previous->delete();
+            $event = $this->_createEventRecord($payload);
+            if ($event !== null) {
+                return $event;
+            }
+        }
+
+        throw new RuntimeException("PayPal webhook event {$payload['id']} is already in progress");
     }
 }

@@ -49,6 +49,14 @@ class Maho_Paypal_Model_Webhook_Handler_VaultTokenCreated extends Maho_Paypal_Mo
             return;
         }
 
+        // This event can come again after the buyer has deleted the token
+        /** @var Maho_Paypal_Model_Resource_Webhook_Event $events */
+        $events = Mage::getResourceSingleton('paypal/webhook_event');
+        if ($events->hasEvent('VAULT.PAYMENT-TOKEN.DELETED', $paypalTokenId)) {
+            $this->_log("VaultTokenCreated: token {$paypalTokenId} is deleted, skipping");
+            return;
+        }
+
         $paymentSource = $resource['payment_source'] ?? [];
         $cardLastFour = null;
         $cardBrand = null;
