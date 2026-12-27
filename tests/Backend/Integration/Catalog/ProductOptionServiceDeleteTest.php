@@ -36,7 +36,7 @@ function optionDeleteSampleProductId(string $typeId): int
 function optionDeleteStoredIds(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_option'), ['option_id'])
             ->where('product_id = ?', $productId),
@@ -58,7 +58,7 @@ function optionDeleteNewOption(): Mage_Catalog_Model_Product_Option
 function optionDeleteFlags(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchRow(
+    return array_map(intval(...), $adapter->fetchRow(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product'), ['has_options', 'required_options'])
             ->where('entity_id = ?', $productId),

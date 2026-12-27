@@ -116,7 +116,7 @@ function middlenameVisibility(): array
 {
     $resource = Mage::getSingleton('core/resource');
     $read = $resource->getConnection('core_read');
-    return array_map('intval', $read->fetchPairs(
+    return array_map(intval(...), $read->fetchPairs(
         $read->select()
             ->from(['cea' => $resource->getTableName('customer/eav_attribute')], [])
             ->join(['ea' => $resource->getTableName('eav/attribute')], 'ea.attribute_id = cea.attribute_id', [])

@@ -559,7 +559,7 @@ class PestTestRunner
     {
         $pestCmd = './vendor/bin/pest --colors=always';
         if (!empty($args)) {
-            $pestCmd .= ' ' . implode(' ', array_map('escapeshellarg', $args));
+            $pestCmd .= ' ' . implode(' ', array_map(escapeshellarg(...), $args));
         }
 
         // The Browser suite needs Playwright; the plugin aborts the whole run when it isn't

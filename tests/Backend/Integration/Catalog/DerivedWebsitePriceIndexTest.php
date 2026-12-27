@@ -177,7 +177,7 @@ function derivedIndexMaxPrices(int $productId): array
             ->where('customer_group_id = ?', 0),
     );
 
-    return array_map('floatval', $prices);
+    return array_map(floatval(...), $prices);
 }
 
 /*

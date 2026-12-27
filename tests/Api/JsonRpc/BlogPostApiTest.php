@@ -266,7 +266,7 @@ describe('Blog Post JSON-RPC API', function (): void {
             foreach ($posts as $post) {
                 expect($post['is_active'])->toBe(1);
             }
-            $ids = array_map('intval', array_column($posts, 'post_id'));
+            $ids = array_map(intval(...), array_column($posts, 'post_id'));
             expect($ids)->toContain($activeId);
             expect($ids)->not->toContain($inactiveId);
         });

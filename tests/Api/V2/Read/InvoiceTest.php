@@ -33,7 +33,7 @@ describe('API v2 Invoices', function (): void {
             $own = apiGet("/api/rest/v2/orders/{$orderId}/invoices", customerToken());
             expect($own['status'])->toBe(200);
             $invoices = $own['json']['invoices'] ?? getItems($own);
-            expect(array_map('intval', array_column($invoices, 'id')))->toContain((int) $invoiceId);
+            expect(array_map(intval(...), array_column($invoices, 'id')))->toContain((int) $invoiceId);
 
             expect(apiGet("/api/rest/v2/orders/{$otherOrderId}/invoices", customerToken())['status'])->toBe(404);
         });
@@ -61,7 +61,7 @@ describe('API v2 Invoices', function (): void {
 
             expect($response['status'])->toBe(200);
             $invoices = $response['json']['invoices'] ?? getItems($response);
-            expect(array_map('intval', array_column($invoices, 'id')))->toContain((int) $invoiceId);
+            expect(array_map(intval(...), array_column($invoices, 'id')))->toContain((int) $invoiceId);
         });
 
         it('returns 404 for orders not belonging to customer', function (): void {

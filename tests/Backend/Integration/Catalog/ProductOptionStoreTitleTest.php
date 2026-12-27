@@ -53,7 +53,7 @@ afterEach(function (): void {
 function optionStoreTitleOptionIds(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_option'), ['option_id'])
             ->where('product_id = ?', $productId),
@@ -72,7 +72,7 @@ function optionStoreTitleRows(string $table, string $idField, int $id): array
             ->where("{$idField} = ?", $id)
             ->order('store_id'),
     );
-    return array_combine(array_map('intval', array_keys($rows)), array_values($rows));
+    return array_combine(array_map(intval(...), array_keys($rows)), array_values($rows));
 }
 
 function optionStoreTitleProduct(int $productId, int $storeId): Mage_Catalog_Model_Product

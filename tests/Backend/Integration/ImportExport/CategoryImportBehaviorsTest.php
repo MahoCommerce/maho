@@ -16,7 +16,7 @@ beforeEach(function (): void {
 
     // Snapshot the categories that already exist (sample data + anything a prior
     // test left behind) so afterEach only removes what THIS test creates.
-    $this->preExistingCategoryIds = array_map('intval', Mage::getModel('catalog/category')->getCollection()->getAllIds());
+    $this->preExistingCategoryIds = array_map(intval(...), Mage::getModel('catalog/category')->getCollection()->getAllIds());
 });
 
 afterEach(function (): void {

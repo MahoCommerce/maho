@@ -112,7 +112,7 @@ it('puts the country first in the admin address forms', function (): void {
         ->join(['cea' => $resource->getTableName('customer/eav_attribute')], 'cea.attribute_id = ea.attribute_id', ['sort_order'])
         ->where('ea.entity_type_id = ?', (int) Mage::getSingleton('eav/config')->getEntityType('customer_address')->getId())
         ->where('ea.attribute_code IN (?)', ['country_id', 'region_id', 'postcode', 'city', 'street']);
-    $sortOrders = array_map('intval', $adapter->fetchPairs($select));
+    $sortOrders = array_map(intval(...), $adapter->fetchPairs($select));
 
     expect($sortOrders['country_id'])->toBeLessThan($sortOrders['region_id'])
         ->and($sortOrders['region_id'])->toBeLessThan($sortOrders['postcode'])

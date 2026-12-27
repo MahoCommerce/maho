@@ -22,7 +22,7 @@ beforeEach(function (): void {
         ->addWebsiteFilter(1)
         ->setOrder('entity_id', 'ASC')
         ->setPageSize(2);
-    $this->productIds = array_map('intval', $products->getColumnValues('entity_id'));
+    $this->productIds = array_map(intval(...), $products->getColumnValues('entity_id'));
     if (count($this->productIds) < 2) {
         $this->markTestSkipped('Two visible simple products are needed');
     }
@@ -79,5 +79,5 @@ it('keeps an item that has no options when another product is added to the wishl
         ->setWishlist($wishlist)
         ->getColumnValues('product_id');
 
-    expect(array_map('intval', $productIds))->toEqualCanonicalizing($this->productIds);
+    expect(array_map(intval(...), $productIds))->toEqualCanonicalizing($this->productIds);
 });
