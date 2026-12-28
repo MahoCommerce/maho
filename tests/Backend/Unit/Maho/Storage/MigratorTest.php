@@ -29,7 +29,7 @@ final class MigratorTestFailingAdapter extends LocalFilesystemAdapter
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Maho\Storage\Migrator', function (): void {
+describe(Migrator::class, function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_migrator_' . uniqid();
         mkdir($this->root . '/source', 0777, true);

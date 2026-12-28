@@ -59,7 +59,7 @@ describe('the check for image settings whose files do not exist yet', function (
         $rows = ($this->resizeAllRows)();
         expect($rows)->toHaveCount(1)
             ->and((string) $rows[0]['dedupe_key'])->toStartWith('image_resize_all_')
-            ->and(unserialize((string) $rows[0]['body'])->entity)->toBe('product');
+            ->and(unserialize((string) $rows[0]['body'], ['allowed_classes' => [Mage_Core_Model_Image_ResizeAllMessage::class]])->entity)->toBe('product');
     });
 
     it('queues nothing when the files of every settings exist', function (): void {
