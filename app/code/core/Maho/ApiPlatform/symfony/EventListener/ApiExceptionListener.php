@@ -403,7 +403,7 @@ class ApiExceptionListener implements EventSubscriberInterface
      *
      * @return list<array{field: string, message: string}>
      */
-    private static function serializerErrors(\Throwable $exception, ?string $resourceClass = null): array
+    public static function serializerErrors(\Throwable $exception, ?string $resourceClass = null): array
     {
         $typeErrors = match (true) {
             $exception instanceof PartialDenormalizationException => $exception->getNotNormalizableValueErrors(),
