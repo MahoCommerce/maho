@@ -63,7 +63,7 @@
     <?php endforeach ?>
     </dl>
     <script>
-        <?php if (!empty($shippingCodePrice)): ?>
+        <?php if ($shippingCodePrice !== []): ?>
         var shippingCodePrice = {<?= implode(',', $shippingCodePrice) ?>};
         <?php endif ?>
 
@@ -71,7 +71,7 @@
             el.addEventListener('click', function() {
                 if (el.checked) {
                     var getShippingCode = el.value;
-                    <?php if (!empty($shippingCodePrice)): ?>
+                    <?php if ($shippingCodePrice !== []): ?>
                     var newPrice = shippingCodePrice[getShippingCode];
                     if (!lastPrice) {
                         lastPrice = newPrice;
