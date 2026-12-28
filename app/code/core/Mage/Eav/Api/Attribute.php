@@ -267,10 +267,9 @@ class Attribute extends \Maho\ApiPlatform\Resource
     public ?string $frontendLabel = null;
 
     /**
-     * With an int key in @var, API Platform reads this map as a list, and GraphQL loses the keys.
+     * With an int key, API Platform reads this map as a list, and GraphQL loses the keys.
      *
-     * @var array<string, string>|null
-     * @phpstan-var array<int, string>|null
+     * @var array<numeric-string, string>|null
      */
     #[ApiProperty(description: 'Labels by store view ID, for example {"2": "Farbe"}. A store view with no label shows the admin label. A write changes only the store views in the object, and null or an empty text removes a label. A read leaves the field out when no store view has a label', openapiContext: self::LABEL_MAP)]
     public ?array $storeLabels = null;
@@ -383,10 +382,9 @@ class Attribute extends \Maho\ApiPlatform\Resource
     public ?array $usedInForms = null;
 
     /**
-     * With an int key in @var, API Platform reads this map as a list, and GraphQL loses the keys.
+     * With an int key, API Platform reads this map as a list, and GraphQL loses the keys.
      *
-     * @var array<string, string>|null
-     * @phpstan-var array<int, string>|null
+     * @var array<numeric-string, string>|null
      */
     #[ApiProperty(description: 'Customers and addresses: the mode of the field on a website, by website ID: hidden, optional or required, for example {"1": "required"}. A website that is not in the object uses isVisible and isRequired. '
         . 'A write changes only the websites in the object, and null removes the mode of a website. A read leaves the field out when no website has a mode', openapiContext: ['type' => 'object', 'additionalProperties' => ['type' => ['string', 'null']]])]

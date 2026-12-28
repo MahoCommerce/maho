@@ -127,7 +127,7 @@ public string $status = 'enabled';
 
 A PHPDoc array shape on a property, such as `list<array{productId: int, qty?: float}>`, becomes part of the JSON Schema. The MCP server checks each tool call against that schema: a key without `?` is required, and a key that the shape does not name is refused. Put a `?` on each key that a write can leave out, also when a read always returns it.
 
-A map with an ID as key needs a string key in `@var`, such as `array<string, string>`. With an `int` or `int|string` key, the JSON Schema is a list, so the MCP server refuses an object such as `{"2": "Farbe"}`. GraphQL also returns numbers and texts as a list without the keys.
+A map with an ID as key needs a `numeric-string` key in `@var`, such as `array<numeric-string, string>`. With an `int` or `int|string` key, the JSON Schema is a list, so the MCP server refuses an object such as `{"2": "Farbe"}`. GraphQL also returns numbers and texts as a list without the keys.
 
 ## Extending the API (Third-Party Modules)
 
