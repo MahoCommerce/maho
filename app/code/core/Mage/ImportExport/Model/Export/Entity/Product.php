@@ -408,11 +408,11 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _updateDataWithCategoryColumns(array &$dataRow, array &$rowCategories, int $productId): bool
     {
-        if (!isset($rowCategories[$productId])) {
+        if (empty($rowCategories[$productId])) {
             return false;
         }
 
-        $categoryId = array_shift($rowCategories[$productId]) ?? '';
+        $categoryId = array_shift($rowCategories[$productId]);
         if (isset($this->_rootCategories[$categoryId])) {
             $dataRow[self::COL_ROOT_CATEGORY] = $this->_rootCategories[$categoryId];
         }
