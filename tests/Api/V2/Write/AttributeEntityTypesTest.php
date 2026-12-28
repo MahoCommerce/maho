@@ -112,7 +112,9 @@ describe('Attributes of every entity type', function (): void {
         expect(apiPatch($path, $patch['json'], $token)['status'])->toBe(200);
         $readOnly = apiPatch($path, ['backendType' => 'datetime', 'options' => [], 'isRequired' => false], $token);
         expect($readOnly['status'])->toBe(400)
-            ->and(etypeFields($readOnly))->toBe(['backendType', 'options']);
+            ->and(etypeFields($readOnly))->toBe(['backendType', 'options'])
+            ->and(etypeFields(apiPatch($path, ['backendType' => true, 'options' => true], $token)))->toBe(['backendType', 'options'])
+            ->and(apiPatch($path, ['options' => array_map(array_reverse(...), $patch['json']['options'])], $token)['status'])->toBe(200);
         $list = apiGet(ETYPE_ATTRIBUTES . "?entityType={$entityType}&code={$create['json']['attributeCode']}", $token);
         expect(getItems($list))->toHaveCount(1)
             ->and(getItems(apiGet(ETYPE_ATTRIBUTES . "?entityType={$entityType}&search={$create['json']['attributeCode']}", $token))[0])

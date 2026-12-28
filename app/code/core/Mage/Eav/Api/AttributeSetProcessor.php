@@ -179,8 +179,8 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         $dto = $this->provider->setDto($set);
         $lines = [];
         foreach ($dto->groups as $group) {
-            $labels = json_encode($group['labels'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-            $lines[] = "{$group['name']} (ID {$group['id']}, position {$group['sortOrder']}, labels {$labels})";
+            // JSON keeps a line break of the name on the same line
+            $lines[] = json_encode(array_diff_key($group, ['attributes' => true]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
             foreach ($group['attributes'] as $attribute) {
                 $lines[] = "  {$attribute['code']} {$attribute['sortOrder']}";
             }

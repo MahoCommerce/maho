@@ -34,11 +34,11 @@ class Mage_Eav_Model_Entity_Attribute_Group extends Mage_Core_Model_Abstract
 
     /**
      * Return the plain text $name as the database holds it: with &, < and > as HTML entities, as the set editor
-     * posts it. A name that already has these entities does not change, and any other entity becomes its character.
+     * posts it. A name that already has the entities does not change.
      */
     public static function encodeName(string $name): string
     {
-        return htmlspecialchars(self::decodeName($name), ENT_NOQUOTES | ENT_HTML5, 'UTF-8');
+        return htmlspecialchars($name, ENT_NOQUOTES | ENT_HTML5, 'UTF-8', false);
     }
 
     /**
