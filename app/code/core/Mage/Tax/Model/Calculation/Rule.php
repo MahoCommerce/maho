@@ -153,9 +153,9 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
 
     public function saveCalculationData(): void
     {
-        $ctc = $this->getData('tax_customer_class');
-        $ptc = $this->getData('tax_product_class');
-        $rates = $this->getData('tax_rate');
+        $ctc = array_unique((array) $this->getData('tax_customer_class'));
+        $ptc = array_unique((array) $this->getData('tax_product_class'));
+        $rates = array_unique((array) $this->getData('tax_rate'));
 
         Mage::getSingleton('tax/calculation')->deleteByRuleId((int) $this->getId());
         foreach ($ctc as $c) {

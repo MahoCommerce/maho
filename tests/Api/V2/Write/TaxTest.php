@@ -219,16 +219,24 @@ describe('Tax rules', function (): void {
             'taxPostcode' => '*',
             'rate' => 10,
         ], $token);
+        $secondRate = apiPost('/api/rest/v2/tax-rates', [
+            'code' => 'APIRuleRate2' . substr(uniqid(), -6),
+            'taxCountryId' => 'CA',
+            'taxPostcode' => '*',
+            'rate' => 5,
+        ], $token);
 
-        foreach ([$custClass, $prodClass, $rate] as $r) {
+        foreach ([$custClass, $prodClass, $rate, $secondRate] as $r) {
             expect($r['status'])->toBeSuccessful();
         }
         $custId = (int) $custClass['json']['id'];
         $prodId = (int) $prodClass['json']['id'];
         $rateId = (int) $rate['json']['id'];
+        $secondRateId = (int) $secondRate['json']['id'];
         trackCreated('tax_class', $custId);
         trackCreated('tax_class', $prodId);
         trackCreated('tax_rate', $rateId);
+        trackCreated('tax_rate', $secondRateId);
 
         $create = apiPost('/api/rest/v2/tax-rules', [
             'code' => 'APIRule ' . substr(uniqid(), -6),
@@ -236,22 +244,23 @@ describe('Tax rules', function (): void {
             'position' => 0,
             'customerTaxClassIds' => [$custId],
             'productTaxClassIds' => [$prodId],
-            'taxRateIds' => [$rateId],
+            'taxRateIds' => [$rateId, $secondRateId],
         ], $token);
 
         expect($create['status'])->toBeSuccessful();
         $ruleId = (int) $create['json']['id'];
         trackCreated('tax_rule', $ruleId);
 
-        // Associations should round-trip on read.
+        // A read gives each ID one time, so a client can write the lists back.
         $get = apiGet("/api/rest/v2/tax-rules/{$ruleId}", $token);
         expect($get['status'])->toBe(200);
-        expect($get['json']['customerTaxClassIds'])->toContain($custId);
-        expect($get['json']['productTaxClassIds'])->toContain($prodId);
-        expect($get['json']['taxRateIds'])->toContain($rateId);
+        expect($get['json']['customerTaxClassIds'])->toBe([$custId]);
+        expect($get['json']['productTaxClassIds'])->toBe([$prodId]);
+        expect($get['json']['taxRateIds'])->toBe([$rateId, $secondRateId]);
 
         expect(apiDelete("/api/rest/v2/tax-rules/{$ruleId}", $token)['status'])->toBeSuccessful();
         apiDelete("/api/rest/v2/tax-rates/{$rateId}", $token);
+        apiDelete("/api/rest/v2/tax-rates/{$secondRateId}", $token);
         apiDelete("/api/rest/v2/tax-classes/{$custId}", $token);
         apiDelete("/api/rest/v2/tax-classes/{$prodId}", $token);
     });
