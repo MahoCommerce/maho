@@ -17,6 +17,8 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 trait BodyFieldsTrait
 {
+    private const array IGNORED_FIELDS = ['extensions', '@context', '@id', '@type'];
+
     /**
      * Return the entityType field of a body that creates a record.
      *

@@ -96,12 +96,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
     {
         $attribute = $this->_initProductAttribute($attributeId);
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);
-        if (!empty($attributeGroupId)) {
-            $this->_initProductAttributeGroup($attributeGroupId, (int) $attributeSet->getId());
-        } else {
-            // define default attribute group id for current attribute set
-            $attributeGroupId = $attributeSet->getDefaultGroupId();
-        }
+        $attributeGroupId = $attributeGroupId ?: $attributeSet->getDefaultGroupId();
+        $this->_initProductAttributeGroup($attributeGroupId, (int) $attributeSet->getId());
         $attribute->setAttributeSetId($attributeSet->getId())->loadEntityAttributeIdBySet();
         if ($attribute->getEntityAttributeId()) {
             $this->_fault('attribute_is_already_in_set');
@@ -109,8 +105,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
         try {
             $attribute->setEntityTypeId($attributeSet->getEntityTypeId())
                     ->setAttributeSetId($attributeSet->getId())
-                    ->setAttributeGroupId($attributeGroupId)
-                    ->setSortOrder($sortOrder)
+                    ->setAttributeGroupId((int) $attributeGroupId)
+                    ->setSortOrder((int) $sortOrder)
                     ->save();
         } catch (Exception $e) {
             $this->_fault('add_attribute_error', $e->getMessage());
