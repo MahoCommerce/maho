@@ -20,6 +20,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
@@ -46,11 +47,19 @@ use Maho\ApiPlatform\CrudResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('blog-categories/write')",
             description: 'Creates a new blog category',
         ),
+        new Patch(
+            uriTemplate: '/blog-categories/{id}',
+            processor: BlogCategoryProcessor::class,
+            security: "is_granted('ROLE_ADMIN') or is_granted('blog-categories/write')",
+            description: 'Change some fields of a blog category (JSON merge patch): only the fields in the body change, and null resets a field to its default. customAttributes changes only the attributes that it holds',
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             uriTemplate: '/blog-categories/{id}',
             processor: BlogCategoryProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('blog-categories/write')",
-            description: 'Updates a blog category',
+            description: 'Replace a blog category: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/blog-categories/{id}',
@@ -123,17 +132,20 @@ class BlogCategory extends CrudResource
     public ?string $updatedAt = null;
 
     #[\Override]
-    public function applyToModel(object $model, ?array $sentProperties = null): void
+    public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
         $customAttributes = $this->customAttributes;
         $this->customAttributes = null;
         try {
-            parent::applyToModel($model, $sentProperties);
+            parent::applyToModel($model, $sentProperties, $newModel);
         } finally {
             $this->customAttributes = $customAttributes;
         }
-        if ($customAttributes !== null || !$model->getId()) {
-            CustomAttributes::apply($model, $customAttributes ?? []);
+        // A PUT replaces the custom attributes, and so does a null. A PATCH merges the attributes that it sends
+        $isReplace = $newModel !== null
+            && ($sentProperties === null || ($customAttributes === null && in_array('customAttributes', $sentProperties, true)));
+        if ($customAttributes !== null || $isReplace || !$model->getId()) {
+            CustomAttributes::apply($model, $customAttributes ?? [], $isReplace);
         }
     }
 

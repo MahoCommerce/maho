@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Mage\Cms\Api\CmsBlock;
 use Mage\Cms\Api\CmsBlockProcessor;
 use Mage\Cms\Api\CmsPage;
@@ -59,9 +59,9 @@ function cmsParityApiUpdate(int $id, array $body): array
     foreach ($body as $property => $value) {
         $dto->{$property} = $value;
     }
-    $request = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/cms-pages/{$id}", $body);
+    $request = AdminApiParity::jsonRequest('PATCH', "/api/rest/v2/cms-pages/{$id}", $body);
     return AdminApiParity::api($request, fn() => new CmsPageProcessor(AdminApiParity::adminSecurity())
-        ->process($dto, new Put(class: CmsPage::class), ['id' => $id], ['request' => $request]));
+        ->process($dto, new Patch(class: CmsPage::class), ['id' => $id], ['request' => $request]));
 }
 
 /**

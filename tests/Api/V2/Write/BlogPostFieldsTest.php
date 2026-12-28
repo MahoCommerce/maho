@@ -88,7 +88,7 @@ describe('Blog Post shortContent and metaRobots', function (): void {
         expect($read['json']['metaRobots'])->toBe('noindex,follow');
 
         // Partial update of shortContent only
-        $update = apiPut("/api/rest/v2/blog-posts/{$postId}", [
+        $update = apiPatch("/api/rest/v2/blog-posts/{$postId}", [
             'shortContent' => '<p>Updated short version</p>',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -140,7 +140,7 @@ describe('Blog Post writable categoryIds', function (): void {
         expect((int) $rows[$catB])->toBe(5);
 
         // Update replaces the assignment set
-        $update = apiPut("/api/rest/v2/blog-posts/{$postId}", [
+        $update = apiPatch("/api/rest/v2/blog-posts/{$postId}", [
             'categoryIds' => [['id' => $catB, 'position' => 2]],
         ], $token);
         expect($update['status'])->toBe(200);

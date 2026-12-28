@@ -113,7 +113,7 @@ describe('Blog Category CRUD Lifecycle (REST)', function (): void {
         expect($read['json']['metaRobots'])->toBe('noindex,nofollow');
 
         // Partial update
-        $update = apiPut("/api/rest/v2/blog-categories/{$categoryId}", [
+        $update = apiPatch("/api/rest/v2/blog-categories/{$categoryId}", [
             'name' => 'Test CRUD Category Updated',
             'metaRobots' => 'index,follow',
             'position' => 7,
@@ -238,7 +238,7 @@ describe('Blog Category CRUD Lifecycle (REST)', function (): void {
         expect($c['json']['level'])->toBe(3);
 
         // Move the middle category to the root: the child must follow it.
-        $move = apiPut("/api/rest/v2/blog-categories/{$bId}", [
+        $move = apiPatch("/api/rest/v2/blog-categories/{$bId}", [
             'parentId' => 0,
         ], $token);
         expect($move['status'])->toBe(200);

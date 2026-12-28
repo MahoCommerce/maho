@@ -164,6 +164,20 @@ final class CustomAttributes
     }
 
     /**
+     * Give each attribute of $attributes that $values leaves out the value that a new record has.
+     *
+     * @param array<string, \Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
+     * @param array<string, mixed> $values
+     */
+    public static function resetMissing(\Maho\DataObject $model, array $attributes, array $values): void
+    {
+        foreach (array_diff_key($attributes, $values) as $code => $attribute) {
+            $default = (string) $attribute->getDefaultValue();
+            $model->setData($code, $default === '' ? null : $default);
+        }
+    }
+
+    /**
      * Add an error for each required attribute of $attributes that has no default value and that $values
      * leaves out. When $allowed is a list, an attribute that is not in it is skipped. When $data is an
      * array, the conditions of the attribute decide with $data whether it is required. Each error names the field

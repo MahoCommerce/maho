@@ -11,7 +11,7 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Maho\ApiPlatform\Service\StoreContext;
 use Maho\Blog\Api\BlogCategory;
 use Maho\Blog\Api\BlogCategoryProcessor;
@@ -63,7 +63,7 @@ function blogParityAdmin(string $controller, string $action, array $fields): arr
 function blogParityApi(string $dtoClass, array $body, ?int $id = null, bool $delete = false): array
 {
     $path = $dtoClass === BlogPost::class ? '/api/rest/v2/blog-posts' : '/api/rest/v2/blog-categories';
-    $method = $delete ? 'DELETE' : ($id ? 'PUT' : 'POST');
+    $method = $delete ? 'DELETE' : ($id ? 'PATCH' : 'POST');
     $request = AdminApiParity::jsonRequest($method, $path . ($id ? "/{$id}" : ''), $body);
     $dto = new $dtoClass();
     foreach ($body as $property => $value) {
@@ -72,7 +72,7 @@ function blogParityApi(string $dtoClass, array $body, ?int $id = null, bool $del
     $processor = $dtoClass === BlogPost::class
         ? new BlogPostProcessor(AdminApiParity::adminSecurity())
         : new BlogCategoryProcessor(AdminApiParity::adminSecurity());
-    $operation = $delete ? new Delete() : ($id ? new Put() : new Post());
+    $operation = $delete ? new Delete() : ($id ? new Patch() : new Post());
 
     return AdminApiParity::api($request, fn() => $processor->process($dto, $operation, $id ? ['id' => $id] : [], ['request' => $request]));
 }

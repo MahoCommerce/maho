@@ -391,6 +391,8 @@ use Maho\Config\ApiResource;
             processor: {{PROCESSOR_CLASS}}::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('{{ID}}/write')",
             description: 'Change some fields of a {{SHORT_NAME}} (JSON merge patch)',
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '{{ROUTE}}/{id}',

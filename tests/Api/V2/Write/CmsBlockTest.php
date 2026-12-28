@@ -85,7 +85,7 @@ describe('CMS Block CRUD Lifecycle (REST)', function (): void {
         expect($read['json']['identifier'])->toBe('test-pest-crud-block');
 
         // 3. Update
-        $update = apiPut("/api/rest/v2/cms-blocks/{$blockId}", [
+        $update = apiPatch("/api/rest/v2/cms-blocks/{$blockId}", [
             'title' => 'Test CRUD Block Updated',
             'content' => '<p>Updated by Pest test suite</p>',
         ], $writeToken);
@@ -136,7 +136,7 @@ describe('CMS Block CRUD with "all" permission', function (): void {
         expect($read['status'])->toBe(200);
 
         // Update
-        $update = apiPut("/api/rest/v2/cms-blocks/{$blockId}", [
+        $update = apiPatch("/api/rest/v2/cms-blocks/{$blockId}", [
             'title' => 'All Permission Block Updated',
         ], $token);
         expect($update['status'])->toBe(200);

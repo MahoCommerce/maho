@@ -40,8 +40,8 @@ final class BlogCategoryProcessor extends \Maho\ApiPlatform\Processor
         }
 
         /** @var BlogCategory $data */
-        $sent = $oldData === null ? null : array_map(strval(...), array_keys($this->parseRequestBody($context['request'] ?? null)));
-        $data->applyToModel($category, $sent);
+        $sent = $this->sentProperties($operation, $context);
+        $data->applyToModel($category, $sent, $oldData === null ? null : $service->newCategory());
         if ($data->stores !== null && ($sent === null || in_array('stores', $sent, true))) {
             $category->setData('stores', $this->resolveStoreIds($data->stores, $user));
         }

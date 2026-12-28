@@ -16,6 +16,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudProvider;
@@ -46,12 +47,21 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('scheduled-tasks/write')",
             description: 'Create a scheduled task. title, instruction and cronExpr are required. The caller becomes the owner, so only an administrator can create one.',
         ),
+        new Patch(
+            uriTemplate: '/scheduled-tasks/{id}',
+            requirements: ['id' => '\d+'],
+            processor: ScheduledTaskProcessor::class,
+            security: "is_granted('ROLE_ADMIN') or is_granted('scheduled-tasks/write')",
+            description: 'Change some fields of a scheduled task (JSON merge patch): only the fields in the body change, and null resets a field to its default. The caller becomes the owner. Set isActive to false to pause it',
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             uriTemplate: '/scheduled-tasks/{id}',
             requirements: ['id' => '\d+'],
             processor: ScheduledTaskProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('scheduled-tasks/write')",
-            description: 'Update a scheduled task. Only the fields in the request body change, and the caller becomes the owner. Set isActive to false to pause it.',
+            description: 'Replace a scheduled task: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields. The caller becomes the owner',
         ),
         new Delete(
             uriTemplate: '/scheduled-tasks/{id}',

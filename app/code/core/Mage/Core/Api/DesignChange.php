@@ -17,6 +17,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
@@ -46,12 +47,21 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('design-changes/write')",
             description: 'Schedule a design change. storeId and design are required. dateFrom and dateTo are Y-m-d dates; omit both for a permanent change.',
         ),
+        new Patch(
+            uriTemplate: '/design-changes/{id}',
+            requirements: ['id' => '\d+'],
+            processor: DesignChangeProcessor::class,
+            security: "is_granted('ROLE_ADMIN') or is_granted('design-changes/write')",
+            description: 'Change some fields of a scheduled design change (JSON merge patch): only the fields in the body change, and null resets a field to its default. Send dateFrom or dateTo as null to remove that bound',
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             uriTemplate: '/design-changes/{id}',
             requirements: ['id' => '\d+'],
             processor: DesignChangeProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('design-changes/write')",
-            description: 'Update a scheduled design change. Only the fields in the request body change. Send dateFrom or dateTo as null to remove that bound.',
+            description: 'Replace a scheduled design change: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/design-changes/{id}',

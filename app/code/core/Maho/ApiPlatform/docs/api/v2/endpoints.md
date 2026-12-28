@@ -656,15 +656,17 @@ REST `GET /giftcards/{id}` is **admin-only and keyed by numeric ID**. A public *
 | GET | `/cms-pages` | None | List CMS pages |
 | GET | `/cms-pages/{id}` | None | Get CMS page |
 | POST | `/cms-pages` | Admin/API | Create CMS page |
-| PUT | `/cms-pages/{id}` | Admin/API | Update CMS page |
+| PATCH | `/cms-pages/{id}` | Admin/API | Change some fields of a CMS page |
+| PUT | `/cms-pages/{id}` | Admin/API | Replace a CMS page |
 | DELETE | `/cms-pages/{id}` | Admin/API | Delete CMS page |
 | GET | `/cms-blocks` | None | List CMS blocks |
 | GET | `/cms-blocks/{id}` | None | Get CMS block |
 | POST | `/cms-blocks` | Admin/API | Create CMS block |
-| PUT | `/cms-blocks/{id}` | Admin/API | Update CMS block |
+| PATCH | `/cms-blocks/{id}` | Admin/API | Change some fields of a CMS block |
+| PUT | `/cms-blocks/{id}` | Admin/API | Replace a CMS block |
 | DELETE | `/cms-blocks/{id}` | Admin/API | Delete CMS block |
 
-`POST /cms-pages` requires a non-empty `identifier` (the page's URL key) and rejects a create without one with a `422`. On `PUT`, `identifier` is optional (an omitted field is left unchanged).
+`POST /cms-pages` requires a non-empty `identifier` (the page's URL key) and rejects a create without one with a `422`. On `PATCH`, `identifier` is optional (an omitted field is left unchanged). On `PUT`, a page without an `identifier` gets one from its title.
 
 ---
 
@@ -675,7 +677,8 @@ REST `GET /giftcards/{id}` is **admin-only and keyed by numeric ID**. A public *
 | GET | `/blog-posts` | None | List blog posts |
 | GET | `/blog-posts/{id}` | None | Get blog post |
 | POST | `/blog-posts` | Admin/API | Create blog post |
-| PUT | `/blog-posts/{id}` | Admin/API | Update blog post |
+| PATCH | `/blog-posts/{id}` | Admin/API | Change some fields of a blog post |
+| PUT | `/blog-posts/{id}` | Admin/API | Replace a blog post |
 | DELETE | `/blog-posts/{id}` | Admin/API | Delete blog post |
 | GET | `/blog-categories` | None | List blog categories |
 | GET | `/blog-categories/{id}` | None | Get blog category |
@@ -851,11 +854,11 @@ Tax classes, rates, and rules are admin-only configuration data.
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | GET / POST | `/tax-classes` | Admin/API | List / create tax classes (`{className, classType: PRODUCT\|CUSTOMER}`) |
-| GET / PUT / DELETE | `/tax-classes/{id}` | Admin/API | Read / update / delete a tax class |
+| GET / PATCH / PUT / DELETE | `/tax-classes/{id}` | Admin/API | Read / change / replace / delete a tax class |
 | GET / POST | `/tax-rates` | Admin/API | List / create rates (`{code, taxCountryId, taxPostcode, rate, …}`) |
-| GET / PUT / DELETE | `/tax-rates/{id}` | Admin/API | Read / update / delete a rate |
+| GET / PATCH / PUT / DELETE | `/tax-rates/{id}` | Admin/API | Read / change / replace / delete a rate |
 | GET / POST | `/tax-rules` | Admin/API | List / create rules (`{code, priority, customerTaxClassIds, productTaxClassIds, taxRateIds}`) |
-| GET / PUT / DELETE | `/tax-rules/{id}` | Admin/API | Read / update / delete a rule |
+| GET / PATCH / PUT / DELETE | `/tax-rules/{id}` | Admin/API | Read / change / replace / delete a rule |
 
 A rule's `customerTaxClassIds`, `productTaxClassIds`, and `taxRateIds` round-trip on read.
 
@@ -868,7 +871,7 @@ Admin-only. Used for group-based pricing and tax-class assignment.
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | GET / POST | `/customer-groups` | Admin/API | List / create groups (`{code, taxClassId}`) |
-| GET / PUT / DELETE | `/customer-groups/{id}` | Admin/API | Read / update / delete a group |
+| GET / PATCH / PUT / DELETE | `/customer-groups/{id}` | Admin/API | Read / change / replace / delete a group |
 
 ---
 

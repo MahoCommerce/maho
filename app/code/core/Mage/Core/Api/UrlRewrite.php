@@ -17,6 +17,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
@@ -46,12 +47,21 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('url-rewrites/write')",
             description: 'Create a custom URL rewrite. storeId and requestPath are required. Give productId and/or categoryId to point at a catalog entity (idPath and targetPath are then generated), or give idPath and targetPath for a custom target. options: empty for an internal rewrite, "R" for a 302 redirect, "RP" for a 301 permanent redirect.',
         ),
+        new Patch(
+            uriTemplate: '/url-rewrites/{id}',
+            requirements: ['id' => '\d+'],
+            processor: UrlRewriteProcessor::class,
+            security: "is_granted('ROLE_ADMIN') or is_granted('url-rewrites/write')",
+            description: 'Change some fields of a URL rewrite (JSON merge patch): only the fields in the body change, and null resets a field to its default. A system rewrite keeps its store view, and the indexer can write it again',
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             uriTemplate: '/url-rewrites/{id}',
             requirements: ['id' => '\d+'],
             processor: UrlRewriteProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('url-rewrites/write')",
-            description: 'Update a URL rewrite. Only the fields in the request body change. A system rewrite keeps its store view, and the indexer can write it again.',
+            description: 'Replace a URL rewrite: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields. A system rewrite keeps its store view, and the indexer can write it again',
         ),
         new Delete(
             uriTemplate: '/url-rewrites/{id}',

@@ -240,7 +240,7 @@ describe('Blog Post Image Path Field', function (): void {
         expect($create['status'])->toBe(422);
 
         $postId = createBlogImageTestPost($token);
-        $update = apiPut("/api/rest/v2/blog-posts/{$postId}", ['image' => $path], $token);
+        $update = apiPatch("/api/rest/v2/blog-posts/{$postId}", ['image' => $path], $token);
         expect($update['status'])->toBe(422);
     })->with([
         'absolute path' => ['/etc/passwd'],
@@ -261,11 +261,11 @@ describe('Blog Post Image Path Field', function (): void {
         expect($read['json']['image'])->toBe('pest/first-image.webp');
         expect($read['json']['imageUrl'])->toEndWith('/blog/pest/first-image.webp');
 
-        $update = apiPut("/api/rest/v2/blog-posts/{$postId}", ['image' => 'pest/second..image.webp'], $token);
+        $update = apiPatch("/api/rest/v2/blog-posts/{$postId}", ['image' => 'pest/second..image.webp'], $token);
         expect($update['status'])->toBe(200);
         expect($update['json']['image'])->toBe('pest/second..image.webp');
 
-        $clear = apiPut("/api/rest/v2/blog-posts/{$postId}", ['image' => ''], $token);
+        $clear = apiPatch("/api/rest/v2/blog-posts/{$postId}", ['image' => ''], $token);
         expect($clear['status'])->toBe(200);
         expect($clear['json']['image'] ?? null)->toBeEmpty();
         expect($clear['json']['imageUrl'] ?? null)->toBeNull();

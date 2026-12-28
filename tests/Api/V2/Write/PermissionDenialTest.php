@@ -39,7 +39,7 @@ describe('Permission Boundaries - Token Types', function (): void {
         trackCreated('cms_page', $pageId);
 
         // Update it
-        $update = apiPut("/api/rest/v2/cms-pages/{$pageId}", ['title' => 'Updated'], $token);
+        $update = apiPatch("/api/rest/v2/cms-pages/{$pageId}", ['title' => 'Updated'], $token);
         expect($update['status'])->toBe(200);
 
         // Delete it
@@ -152,7 +152,7 @@ describe('Permission Boundaries - Operation-Level Denial', function (): void {
         trackCreated('cms_page', $pageId);
 
         // Update succeeds with write permission
-        $update = apiPut("/api/rest/v2/cms-pages/{$pageId}", ['title' => 'Updated'], $writeToken);
+        $update = apiPatch("/api/rest/v2/cms-pages/{$pageId}", ['title' => 'Updated'], $writeToken);
         expect($update['status'])->toBe(200);
 
         // Delete denied with only write permission

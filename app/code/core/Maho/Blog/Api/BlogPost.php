@@ -20,6 +20,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
@@ -50,11 +51,19 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
             security: "is_granted('ROLE_ADMIN') or is_granted('blog-posts/write')",
             description: 'Creates a new blog post',
         ),
+        new Patch(
+            uriTemplate: '/blog-posts/{id}',
+            processor: BlogPostProcessor::class,
+            security: "is_granted('ROLE_ADMIN') or is_granted('blog-posts/write')",
+            description: 'Change some fields of a blog post (JSON merge patch): only the fields in the body change, and null resets a field to its default. customAttributes changes only the attributes that it holds',
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             uriTemplate: '/blog-posts/{id}',
             processor: BlogPostProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('blog-posts/write')",
-            description: 'Updates a blog post',
+            description: 'Replace a blog post: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/blog-posts/{id}',
@@ -193,7 +202,7 @@ class BlogPost extends CrudResource
     public ?string $updatedAt = null;
 
     #[\Override]
-    public function applyToModel(object $model, ?array $sentProperties = null): void
+    public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
         // The generic mapping would write the raw input, which can hold {id, position} objects, to category_ids
         $categoryIds = $this->categoryIds;
@@ -201,17 +210,20 @@ class BlogPost extends CrudResource
         $this->categoryIds = null;
         $this->customAttributes = null;
         try {
-            parent::applyToModel($model, $sentProperties);
+            parent::applyToModel($model, $sentProperties, $newModel);
         } finally {
             $this->categoryIds = $categoryIds;
             $this->customAttributes = $customAttributes;
         }
-        if ($customAttributes !== null || !$model->getId()) {
-            CustomAttributes::apply($model, $customAttributes ?? []);
+        // A PUT replaces the custom attributes, and so does a null. A PATCH merges the attributes that it sends
+        $isReplace = $newModel !== null
+            && ($sentProperties === null || ($customAttributes === null && in_array('customAttributes', $sentProperties, true)));
+        if ($customAttributes !== null || $isReplace || !$model->getId()) {
+            CustomAttributes::apply($model, $customAttributes ?? [], $isReplace);
         }
 
-        if ($categoryIds !== null) {
-            [$ids, $positions] = self::normalizeCategoryInput($categoryIds);
+        if ($categoryIds !== null || ($newModel !== null && ($sentProperties === null || in_array('categoryIds', $sentProperties, true)))) {
+            [$ids, $positions] = self::normalizeCategoryInput($categoryIds ?? []);
             $model->setData('categories', $ids);
             $model->setData('category_positions', $positions);
         }

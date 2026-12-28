@@ -150,7 +150,7 @@ v2 also has the order actions that the legacy REST API did not have: invoices, s
 | `GET /blog/posts` | `GET /blog-posts` |
 | `GET /blog/posts/:id` | `GET /blog-posts/{id}` |
 | `POST /blog/posts` | `POST /blog-posts` |
-| `PUT /blog/posts/:id` | `PUT /blog-posts/{id}` |
+| `PUT /blog/posts/:id` | `PATCH /blog-posts/{id}` |
 | `DELETE /blog/posts/:id` | `DELETE /blog-posts/{id}` |
 
 The legacy REST routes of blog posts answer `404` for every user type, so only the SOAP `blog_post.list` gives the posts, and it gives all of them. The v2 list gives only the published posts: active, with no publish date or a publish date that is not in the future. To also get the disabled posts and the scheduled posts, send `GET /blog-posts?scope=all`. Only a token of an admin or an API user can send `scope=all`.

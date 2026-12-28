@@ -86,7 +86,7 @@ describe('CMS Page CRUD Lifecycle (REST)', function (): void {
         expect($read['json']['identifier'])->toBe('test-pest-crud-page');
 
         // 3. Update
-        $update = apiPut("/api/rest/v2/cms-pages/{$pageId}", [
+        $update = apiPatch("/api/rest/v2/cms-pages/{$pageId}", [
             'title' => 'Test CRUD Page Updated',
             'content' => '<p>Updated by Pest test suite</p>',
         ], $writeToken);
@@ -130,7 +130,7 @@ describe('CMS Page CRUD Lifecycle (REST)', function (): void {
 
         // Only sortOrder. Blanking the omitted identifier would fail the model's URL
         // key validation, so a regression here surfaces as a 422 rather than bad data.
-        $update = apiPut("/api/rest/v2/cms-pages/{$pageId}", ['sortOrder' => 3], $token);
+        $update = apiPatch("/api/rest/v2/cms-pages/{$pageId}", ['sortOrder' => 3], $token);
         expect($update['status'])->toBe(200);
         expect($update['json']['identifier'])->toBe("test-pest-partial-{$suffix}");
         expect($update['json']['title'])->toBe('Partial Update Page');
@@ -171,7 +171,7 @@ describe('CMS Page CRUD with "all" permission', function (): void {
         expect($read['status'])->toBe(200);
 
         // Update
-        $update = apiPut("/api/rest/v2/cms-pages/{$pageId}", [
+        $update = apiPatch("/api/rest/v2/cms-pages/{$pageId}", [
             'title' => 'All Permission Page Updated',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -261,7 +261,7 @@ describe('CMS Page layout and meta fields (REST)', function (): void {
         expect($adminMember['customLayoutUpdateXml'])->toBe('<reference name="root"/>');
         expect($adminMember['customTheme'])->toBe('default/custom');
 
-        $update = apiPut("/api/rest/v2/cms-pages/{$pageId}", [
+        $update = apiPatch("/api/rest/v2/cms-pages/{$pageId}", [
             'customThemeFrom' => '',
             'customThemeTo' => '',
         ], $token);
@@ -319,7 +319,7 @@ describe('CMS Page layout and meta fields (REST)', function (): void {
             ['page_id = ?' => $pageId],
         );
 
-        $update = apiPut("/api/rest/v2/cms-pages/{$pageId}", [
+        $update = apiPatch("/api/rest/v2/cms-pages/{$pageId}", [
             'title' => 'Legacy Robots Page Updated',
         ], $token);
         expect($update['status'])->toBe(200);

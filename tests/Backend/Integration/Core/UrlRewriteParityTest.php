@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Mage\Core\Api\UrlRewrite;
 use Mage\Core\Api\UrlRewriteProcessor;
 use Tests\Helpers\AdminApiParity;
@@ -39,7 +39,7 @@ function urlRewriteViaAdmin(array $fields): array
  */
 function urlRewriteViaApi(array $body, ?int $id = null, bool $delete = false): array
 {
-    $method = $delete ? 'DELETE' : ($id ? 'PUT' : 'POST');
+    $method = $delete ? 'DELETE' : ($id ? 'PATCH' : 'POST');
     $request = AdminApiParity::jsonRequest($method, '/api/rest/v2/url-rewrites' . ($id ? "/{$id}" : ''), $body);
     $dto = new UrlRewrite();
     foreach ($body as $property => $value) {
@@ -47,7 +47,7 @@ function urlRewriteViaApi(array $body, ?int $id = null, bool $delete = false): a
     }
     $operation = match ($method) {
         'DELETE' => new Delete(),
-        'PUT' => new Put(),
+        'PATCH' => new Patch(),
         default => new Post(),
     };
     return AdminApiParity::api($request, fn(): ?UrlRewrite => new UrlRewriteProcessor(AdminApiParity::adminSecurity())

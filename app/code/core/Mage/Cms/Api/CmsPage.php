@@ -20,6 +20,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
@@ -40,11 +41,19 @@ use Maho\ApiPlatform\Service\CustomAttributes;
             security: "is_granted('ROLE_ADMIN') or is_granted('cms-pages/write')",
             description: 'Creates a new CMS page',
         ),
+        new Patch(
+            uriTemplate: '/cms-pages/{id}',
+            processor: CmsPageProcessor::class,
+            security: "is_granted('ROLE_ADMIN') or is_granted('cms-pages/write')",
+            description: 'Change some fields of a CMS page (JSON merge patch): only the fields in the body change, and null resets a field to its default. customAttributes changes only the attributes that it holds',
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             uriTemplate: '/cms-pages/{id}',
             processor: CmsPageProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('cms-pages/write')",
-            description: 'Updates a CMS page',
+            description: 'Replace a CMS page: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/cms-pages/{id}',
@@ -146,18 +155,24 @@ class CmsPage extends CrudResource
     public ?array $customAttributes = null;
 
     #[\Override]
-    public function applyToModel(object $model, ?array $sentProperties = null): void
+    public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
         $customAttributes = $this->customAttributes;
         $this->customAttributes = null;
         try {
-            parent::applyToModel($model, $sentProperties);
+            parent::applyToModel($model, $sentProperties, $newModel);
         } finally {
             $this->customAttributes = $customAttributes;
         }
 
         /** @var \Mage_Cms_Model_Resource_Page $resource */
         $resource = \Mage::getResourceSingleton('cms/page');
+        // A PUT replaces the custom attributes, and so does a null. A PATCH merges the attributes that it sends
+        $isReplace = $newModel !== null
+            && ($sentProperties === null || ($customAttributes === null && in_array('customAttributes', $sentProperties, true)));
+        if ($isReplace) {
+            CustomAttributes::resetMissing($model, $resource->getCustomAttributes(), $customAttributes ?? []);
+        }
         if ($customAttributes) {
             CustomAttributes::apply($model, $customAttributes, $resource->getCustomAttributes());
         }

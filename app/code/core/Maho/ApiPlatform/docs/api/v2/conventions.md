@@ -18,6 +18,21 @@ description: Request conventions for the Maho v2 API - headers, pagination, stor
 
 ---
 
+## Updates <span class="version-badge">v27.1+</span>
+
+| Method | What it changes |
+|--------|-----------------|
+| `PATCH` | Only the fields in the body (JSON merge patch, RFC 7396). `null` resets a field to the value that a new record has |
+| `PUT` | The whole record. A field that the body leaves out gets the value that a new record has, as with a `POST` |
+
+A list in the body, such as `stores`, replaces the stored list. `customAttributes` is an object: a `PATCH` changes only the attributes in it, and a `PUT` resets the others.
+
+Use `PATCH` to change some fields. The API returns the `content` of a CMS or blog record with its directives resolved, so a client that sends back the whole record with a `PUT` stores the resolved text.
+
+These resources do not follow the table yet, and their `PUT` changes only the sent fields: products and their parts, categories, stock, customers, addresses, coupons, gift cards, reviews and revocation requests.
+
+---
+
 ## Pagination
 
 Collection endpoints support pagination via query parameters (REST) or arguments (GraphQL):

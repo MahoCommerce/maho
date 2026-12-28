@@ -26,18 +26,18 @@ final class TaxRateProcessor extends CrudProcessor
     }
 
     /**
-     * A body without titles keeps the stored ones.
+     * A PATCH without titles keeps the stored ones.
      */
     #[\Override]
     protected function beforeSave(object $model, CrudResource $data, ApiUser $user): void
     {
         /** @var TaxRate $data */
         /** @var \Mage_Tax_Model_Calculation_Rate $model */
-        if ($data->titles === null) {
+        if (!$this->isWritten('titles')) {
             return;
         }
         $titles = [];
-        foreach ($data->titles as $entry) {
+        foreach ($data->titles ?? [] as $entry) {
             if (!is_array($entry) || !isset($entry['storeId']) || !is_numeric($entry['storeId']) || !array_key_exists('title', $entry)) {
                 throw new BadRequestHttpException('titles must be a list of {storeId, title} objects.');
             }

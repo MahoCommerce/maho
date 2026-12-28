@@ -34,8 +34,7 @@ final class UrlRewriteProcessor extends \Maho\ApiPlatform\Processor
         }
 
         /** @var UrlRewrite $data */
-        $body = $this->parseRequestBody($context['request'] ?? null);
-        $data->applyToModel($rewrite, $oldData === null ? null : array_map(strval(...), array_keys($body)));
+        $data->applyToModel($rewrite, $this->sentProperties($operation, $context), $oldData === null ? null : $service->newRewrite());
         if ($rewrite->getStoreId() !== null) {
             $this->validateEntityStoreAccess([(int) $rewrite->getStoreId()], $user, 'URL rewrite');
         }

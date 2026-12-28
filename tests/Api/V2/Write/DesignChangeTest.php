@@ -144,19 +144,24 @@ describe('Design change CRUD lifecycle', function (): void {
             ], $writeToken);
             expect($overlap['status'])->toBe(409);
 
-            $update = apiPut("/api/rest/v2/design-changes/{$id}", [
+            $update = apiPatch("/api/rest/v2/design-changes/{$id}", [
                 'dateTo' => '2090-02-28',
             ], $writeToken);
             expect($update['status'])->toBe(200);
             expect($update['json']['dateTo'])->toBe('2090-02-28');
             expect($update['json']['dateFrom'])->toBe('2090-01-01');
 
-            $clear = apiPut("/api/rest/v2/design-changes/{$id}", [
+            $clear = apiPatch("/api/rest/v2/design-changes/{$id}", [
                 'dateTo' => null,
             ], $writeToken);
             expect($clear['status'])->toBe(200);
             // Null fields are omitted from REST responses (skip_null_values)
             expect($clear['json'])->not->toHaveKey('dateTo');
+
+            // A PUT replaces the change, and a change without dates is permanent
+            $replace = apiPut("/api/rest/v2/design-changes/{$id}", ['storeId' => 1, 'design' => 'base/default'], $writeToken);
+            expect($replace['status'])->toBe(200);
+            expect($replace['json'])->not->toHaveKey('dateFrom');
 
             expect(apiDelete("/api/rest/v2/design-changes/{$id}", $writeToken)['status'])->toBeForbidden();
 

@@ -88,7 +88,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         // Strip HTML tags from string fields
         $stringFields = ['name', 'url_key', 'meta_title', 'meta_keywords', 'meta_description'];
         foreach ($stringFields as $field) {
-            if ($object->hasData($field)) {
+            if ($object->getData($field) !== null) {
                 $value = $coreHelper->filterStripTags($object->getData($field));
                 $object->setData($field, trim($value));
             }
