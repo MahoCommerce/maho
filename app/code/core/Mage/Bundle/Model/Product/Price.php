@@ -420,6 +420,10 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
             $productType->getOptionsIds($product),
             $product,
         );
+        // A fixed price bundle does not use the price of the selected product
+        if ($product->getPriceType() != self::PRICE_TYPE_FIXED) {
+            $selectionCollection->addTierGroupAndRulePrices();
+        }
 
         return $optionCollection->appendSelections($selectionCollection, false, false);
     }
