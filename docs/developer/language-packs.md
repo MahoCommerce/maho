@@ -81,7 +81,8 @@ database. In each of these, Maho looks for the text in this order:
 2. Its fallback locale, `de_DE`
 
 A translation that is equal to the English source text counts as missing. If no translation exists, the store shows the
-English source text.
+English source text. To keep an English word in the regional pack, put the module name in the key:
+`"Mage_Customer::Newsletter","Newsletter"`.
 
 Put each text of the regional pack in the same CSV file as in the pack of the fallback locale. A text in
 `Mage_Sales.csv` does not replace the text of the fallback locale in `Mage_Customer.csv`.
