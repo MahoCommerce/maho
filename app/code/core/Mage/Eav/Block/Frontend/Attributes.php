@@ -91,7 +91,7 @@ class Mage_Eav_Block_Frontend_Attributes extends Mage_Core_Block_Template
     public function getAttributeGroups(): array
     {
         $rows = $this->getAttributeValues();
-        if (!$rows) {
+        if ($rows === []) {
             return [];
         }
         $entity = $this->getEntity();

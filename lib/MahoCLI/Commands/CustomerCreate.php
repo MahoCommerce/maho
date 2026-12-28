@@ -108,7 +108,7 @@ class CustomerCreate extends BaseMahoCommand
             'website_id' => (int) $websiteModel->getId(),
             'group_id' => $group,
         ]));
-        if (!$errors) {
+        if ($errors === []) {
             try {
                 Mage::getService('customer/customer')->create($customer->setPassword($password), \Mage_Core_Model_App::ADMIN_STORE_ID);
             } catch (\Mage_Core_Exception_Input $e) {
@@ -117,7 +117,7 @@ class CustomerCreate extends BaseMahoCommand
                 $errors = [$e->getMessage()];
             }
         }
-        if ($errors) {
+        if ($errors !== []) {
             foreach ($errors as $error) {
                 $io->writeln("<error>$error</error>");
             }

@@ -1223,7 +1223,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
         $this->reservedForLaterItems = [];
         $this->fixedItemAmount = null;
 
-        if (!$items) {
+        if ($items === []) {
             return $this;
         }
 

@@ -70,7 +70,7 @@ class Mage_Bundle_Block_Checkout_Cart_Item_Renderer extends Mage_Checkout_Block_
 
         // Add basic messages occurring during this page load
         $baseMessages = (array) $quoteItem->getMessage(false);
-        if ($baseMessages) {
+        if ($baseMessages !== []) {
             foreach ($baseMessages as $message) {
                 $messages[] = [
                     'text' => $message,

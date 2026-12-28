@@ -239,7 +239,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         }
         $absent = array_values(array_diff(array_unique($fields), $formFields));
         $values = [];
-        if ($absent) {
+        if ($absent !== []) {
             /** @var Mage_Customer_Model_Customer $customer */
             $customer = Mage::registry('current_customer');
             $newAddress = Mage::getModel('customer/address')->setCustomer($customer);

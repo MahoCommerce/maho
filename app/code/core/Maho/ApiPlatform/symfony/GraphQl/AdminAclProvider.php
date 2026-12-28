@@ -24,14 +24,14 @@ use Maho\ApiPlatform\Security\OperationAccessChecker;
  *
  * @implements ProviderInterface<object>
  */
-final class AdminAclProvider implements ProviderInterface
+final readonly class AdminAclProvider implements ProviderInterface
 {
     /**
      * @param ProviderInterface<object> $inner
      */
     public function __construct(
-        private readonly ProviderInterface $inner,
-        private readonly OperationAccessChecker $accessChecker,
+        private ProviderInterface $inner,
+        private OperationAccessChecker $accessChecker,
     ) {}
 
     #[\Override]

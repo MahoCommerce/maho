@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 use Maho\Report\Definition\Dataset;
 
-final class Mage_Reports_Model_Analytics_Access
+final readonly class Mage_Reports_Model_Analytics_Access
 {
     /**
      * @param list<string>|null $datasets the dataset codes that the caller may read; null reads every dataset
@@ -21,10 +21,10 @@ final class Mage_Reports_Model_Analytics_Access
      * @param list<string>|null $records the dataset codes whose rows the caller may list; null lists every dataset
      */
     public function __construct(
-        public readonly ?array $datasets = null,
-        public readonly bool $personalData = false,
-        public readonly ?array $storeIds = null,
-        public readonly ?array $records = [],
+        public ?array $datasets = null,
+        public bool $personalData = false,
+        public ?array $storeIds = null,
+        public ?array $records = [],
     ) {}
 
     /** Every dataset, every store and the personal data: for the CLI and for a full administrator. */

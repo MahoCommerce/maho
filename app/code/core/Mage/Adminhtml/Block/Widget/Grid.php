@@ -665,7 +665,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
                 ? [preg_replace('/\s+(ASC|DESC)$/i', '', $term->__toString()), preg_match('/\sDESC$/i', $term->__toString()) ? 'DESC' : 'ASC']
                 : [$term[0], strtoupper($term[1]) === 'DESC' ? 'DESC' : 'ASC'];
         }
-        if (!$terms) {
+        if ($terms === []) {
             $terms[] = [$this->_entityIdField, 'DESC'];
         } elseif (!$hasIdInOrder) {
             $terms[] = [$this->_entityIdField, end($terms)[1]];

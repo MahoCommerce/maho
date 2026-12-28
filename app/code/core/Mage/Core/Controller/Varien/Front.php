@@ -101,7 +101,7 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
 
         $routersInfo = (array) Mage::app()->getStore()->getConfig(self::XML_STORE_ROUTERS_PATH);
 
-        if ($routersInfo) {
+        if ($routersInfo !== []) {
             foreach ($routersInfo as $routerCode => $routerInfo) {
                 if (isset($routerInfo['disabled']) && $routerInfo['disabled']) {
                     continue;

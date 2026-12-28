@@ -13,7 +13,7 @@
 
 declare(strict_types=1);
 
-final class Mage_Sitemap_Model_File
+final readonly class Mage_Sitemap_Model_File
 {
     public const string URLSET_HEADER = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
         . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
@@ -22,8 +22,8 @@ final class Mage_Sitemap_Model_File
     private mixed $stream;
 
     public function __construct(
-        private readonly \Maho\Storage\Mount $mount,
-        private readonly string $path,
+        private \Maho\Storage\Mount $mount,
+        private string $path,
     ) {
         $stream = fopen('php://temp', 'w+b');
         if ($stream === false) {

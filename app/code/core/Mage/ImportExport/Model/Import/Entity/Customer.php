@@ -213,7 +213,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                     $idToDelete[] = $this->_oldCustomers[$rowData[self::COL_EMAIL]][$rowData[self::COL_WEBSITE]];
                 }
             }
-            if ($idToDelete) {
+            if ($idToDelete !== []) {
                 $this->_connection->query(
                     $this->_connection->quoteInto(
                         "DELETE FROM {$this->_entityTable} WHERE entity_id IN (?)",
@@ -452,10 +452,10 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
      */
     protected function _saveCustomerEntity(array $entityRowsIn, array $entityRowsUp): static
     {
-        if ($entityRowsIn) {
+        if ($entityRowsIn !== []) {
             $this->_connection->insertMultiple($this->_entityTable, $entityRowsIn);
         }
-        if ($entityRowsUp) {
+        if ($entityRowsUp !== []) {
             $this->_connection->insertOnDuplicate(
                 $this->_entityTable,
                 $entityRowsUp,

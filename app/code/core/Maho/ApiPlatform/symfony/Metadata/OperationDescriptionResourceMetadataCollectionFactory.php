@@ -22,10 +22,10 @@ use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
  * Without this factory, the OpenAPI document shows a generated text, such as "Retrieves a Product resource.",
  * for each operation that has its description only in `description:`. An `openapi:` description wins.
  */
-final class OperationDescriptionResourceMetadataCollectionFactory implements ResourceMetadataCollectionFactoryInterface
+final readonly class OperationDescriptionResourceMetadataCollectionFactory implements ResourceMetadataCollectionFactoryInterface
 {
     public function __construct(
-        private readonly ResourceMetadataCollectionFactoryInterface $decorated,
+        private ResourceMetadataCollectionFactoryInterface $decorated,
     ) {}
 
     #[\Override]

@@ -65,7 +65,7 @@ class Mage_Sales_Model_Status_List
     public function removeItemsByParams(array $params): array
     {
         $items = $this->getItems();
-        if (!$items) {
+        if ($items === []) {
             return [];
         }
 
@@ -99,12 +99,12 @@ class Mage_Sales_Model_Status_List
      */
     public function removeItems(array $indexes): array
     {
-        if (!$indexes) {
+        if ($indexes === []) {
             return [];
         }
 
         $items = $this->getItems();
-        if (!$items) {
+        if ($items === []) {
             return [];
         }
 

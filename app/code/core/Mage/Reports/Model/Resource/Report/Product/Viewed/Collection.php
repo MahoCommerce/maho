@@ -271,7 +271,7 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed_Collection extends Mage_
             $this->_applyDateRangeFilter();
 
             // add unions to select
-            if ($selectUnions) {
+            if ($selectUnions !== []) {
                 $unionParts = [];
                 $cloneSelect = clone $this->getSelect();
                 $helper = Mage::getResourceHelper('core');

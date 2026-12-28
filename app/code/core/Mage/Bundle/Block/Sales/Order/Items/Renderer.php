@@ -134,7 +134,7 @@ class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Orde
             $orderItems = $item->getCreditmemo()->getAllItems();
         }
 
-        if ($orderItems) {
+        if ($orderItems !== []) {
             foreach ($orderItems as $orderItem) {
                 if ($parentItem = $orderItem->getOrderItem()->getParentItem()) {
                     $itemsArray[$parentItem->getId()][$orderItem->getOrderItemId()] = $orderItem;

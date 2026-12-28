@@ -260,7 +260,7 @@ class Maho_Ai_Helper_Data extends Mage_Core_Helper_Abstract
             'platform'        => $data['platform'] ?? null,
             'model'           => $data['model'] ?? null,
             'messages'        => Mage::helper('core')->jsonEncode([['role' => 'user', 'content' => $data['text'] ?? '']]),
-            'context'         => $context ? Mage::helper('core')->jsonEncode($context) : null,
+            'context'         => $context !== [] ? Mage::helper('core')->jsonEncode($context) : null,
             'callback_class'  => $data['callback_class'] ?? null,
             'callback_method' => $data['callback_method'] ?? null,
             'max_retries'     => $data['max_retries'] ?? 3,

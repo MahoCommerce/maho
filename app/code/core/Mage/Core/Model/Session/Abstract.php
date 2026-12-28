@@ -849,7 +849,7 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
         if (!is_array($messages)) {
             $messages = [$messages];
         }
-        if (!$messages) {
+        if ($messages === []) {
             return $this;
         }
 

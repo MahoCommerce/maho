@@ -362,7 +362,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
                 }
             }
         }
-        if ($qtyByItemId) {
+        if ($qtyByItemId !== []) {
             $this->_getService()->updateItems($this->getQuote(), $qtyByItemId);
         }
 

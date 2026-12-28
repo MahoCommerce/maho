@@ -480,7 +480,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
             $data = $this->getRequest()->getPost('shipping_method', '');
             $result = $this->getOnepage()->saveShippingMethod(is_string($data) ? $data : null);
             // $result will contain error data if shipping method is empty
-            if (!$result) {
+            if ($result === []) {
                 Mage::dispatchEvent(
                     'checkout_controller_onepage_save_shipping_method',
                     [

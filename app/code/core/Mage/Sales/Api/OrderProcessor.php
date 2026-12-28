@@ -37,9 +37,9 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
     /** The fields of a comment body. note is the name of the comment in statusHistory, so a client can send it back. */
     private const array COMMENT_FIELDS = ['comment', 'note', 'status', 'notifyCustomer', 'visibleOnFront'];
 
-    private \Mage_Checkout_Service_Cart $cartService;
-    private OrderProvider $orderProvider;
-    private \Mage_Sales_Service_Order $orderService;
+    private readonly \Mage_Checkout_Service_Cart $cartService;
+    private readonly OrderProvider $orderProvider;
+    private readonly \Mage_Sales_Service_Order $orderService;
 
     public function __construct(Security $security)
     {

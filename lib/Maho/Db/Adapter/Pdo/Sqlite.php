@@ -315,7 +315,7 @@ class Sqlite extends AbstractPdoAdapter
 
         // Convert named bind to positional
         $isNamedBind = false;
-        if ($bind) {
+        if ($bind !== []) {
             foreach ($bind as $k => $v) {
                 if (!is_int($k)) {
                     $isNamedBind = true;
@@ -880,7 +880,7 @@ class Sqlite extends AbstractPdoAdapter
 
         $insertSql = $this->_getInsertSqlQuery($table, $cols, $values);
 
-        if ($updateFields) {
+        if ($updateFields !== []) {
             $conflictCols = array_map($this->quoteIdentifier(...), $conflictColumns);
             $insertSql .= sprintf(
                 ' ON CONFLICT (%s) DO UPDATE SET %s',
@@ -1164,14 +1164,10 @@ class Sqlite extends AbstractPdoAdapter
     #[\Override]
     public function multiQuery(string $sql): array
     {
-        try {
-            $stmts = $this->_splitMultiQuery($sql);
-            $result = [];
-            foreach ($stmts as $stmt) {
-                $result[] = $this->raw_query($stmt);
-            }
-        } catch (\Exception $e) {
-            throw $e;
+        $stmts = $this->_splitMultiQuery($sql);
+        $result = [];
+        foreach ($stmts as $stmt) {
+            $result[] = $this->raw_query($stmt);
         }
 
         $this->resetDdlCache();
@@ -1650,7 +1646,7 @@ class Sqlite extends AbstractPdoAdapter
         };
 
         $query = sprintf('%s %s', $insertType, $this->quoteIdentifier($table));
-        if ($fields) {
+        if ($fields !== []) {
             $columns = array_map($this->quoteIdentifier(...), $fields);
             $query = sprintf('%s (%s)', $query, implode(', ', $columns));
         }
@@ -1712,7 +1708,7 @@ class Sqlite extends AbstractPdoAdapter
             }
         }
 
-        if ($setClauses) {
+        if ($setClauses !== []) {
             $query .= sprintf(' SET %s', implode(', ', $setClauses));
         }
 

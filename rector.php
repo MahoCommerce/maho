@@ -27,11 +27,9 @@ return RectorConfig::configure()
     ->withPhpSets()
     ->withPHPStanConfigs([__DIR__ . '/.rector.phpstan.neon'])
     ->withSkip([
-        // ReadOnlyClass / ReadOnlyProperty change the contract, not the code:
-        // a readonly class cannot be extended by a normal child, and a readonly
-        // property cannot be written from one. Maho classes exist to be extended.
+        // A readonly property cannot be written from a child class, and Maho classes
+        // exist to be extended. The rule cannot be limited to final classes.
         Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
-        Rector\Php82\Rector\Class_\ReadOnlyClassRector::class,
         // Judges "extra" from the core signature alone, but a third-party
         // subclass may well declare the parameter the caller is passing.
         Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector::class,
@@ -61,6 +59,7 @@ return RectorConfig::configure()
         CodeQuality\Identical\SimplifyArraySearchRector::class,
         CodeQuality\Identical\SimplifyConditionsRector::class,
         CodeQuality\Identical\StrlenZeroToIdenticalEmptyStringRector::class,
+        CodeQuality\If_\ArrayExplicitBoolCompareRector::class,
         CodeQuality\LogicalAnd\LogicalToBooleanRector::class,
         CodeQuality\NotEqual\CommonNotEqualRector::class,
         CodeQuality\Ternary\SimplifyTautologyTernaryRector::class,
@@ -71,6 +70,7 @@ return RectorConfig::configure()
         DeadCode\Concat\RemoveConcatAutocastRector::class,
         DeadCode\MethodCall\RemoveNullArgOnNullDefaultParamRector::class,
         DeadCode\Property\RemoveUselessVarTagRector::class,
+        DeadCode\TryCatch\RemoveDeadTryCatchRector::class,
         EarlyReturn\If_\RemoveAlwaysElseRector::class,
         TypeDeclaration\StmtsAwareInterface\SafeDeclareStrictTypesRector::class,
         // Must run with (after) SafeDeclareStrictTypesRector: it repairs the

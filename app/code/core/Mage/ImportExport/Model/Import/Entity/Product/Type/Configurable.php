@@ -267,7 +267,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      */
     protected function _processSuperData(array $superData, array &$superAttributes): static
     {
-        if ($superData) {
+        if ($superData !== []) {
             $usedCombs = [];
             // is associated products applicable?
             foreach (array_keys($superData['assoc_ids']) as $assocId) {
@@ -427,7 +427,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                     $mainData[]          = $row;
                 }
             }
-            if ($mainData) {
+            if ($mainData !== []) {
                 $connection->insertOnDuplicate($mainTable, $mainData);
             }
             if ($superAttributes['labels']) {

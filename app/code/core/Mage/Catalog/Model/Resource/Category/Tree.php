@@ -105,7 +105,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
         $collection->addIdFilter($nodeIds);
         if ($onlyActive) {
             $disabledIds = $this->_getDisabledIds($collection);
-            if ($disabledIds) {
+            if ($disabledIds !== []) {
                 $collection->addFieldToFilter('entity_id', ['nin' => $disabledIds]);
             }
             $collection->addAttributeToFilter('is_active', 1);
@@ -428,7 +428,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
         // get array of records and add them as nodes to the tree
         $arrNodes = $this->_conn->fetchAll($select);
-        if (!$arrNodes) {
+        if ($arrNodes === []) {
             return false;
         }
         if ($updateAnchorProductCount) {
@@ -500,7 +500,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
             ->getSelect();
         // add attributes to select
         $attributes = ['name', 'is_active', 'is_anchor'];
-        if ($optionalAttributes) {
+        if ($optionalAttributes !== []) {
             $attributes = array_unique(array_merge($attributes, $optionalAttributes));
         }
         foreach ($attributes as $attributeCode) {

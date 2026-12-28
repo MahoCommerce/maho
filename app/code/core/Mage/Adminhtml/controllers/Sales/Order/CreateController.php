@@ -482,7 +482,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
             $this->_processActionData('save');
             $paymentData = $this->getPostedPaymentData();
-            if ($paymentData) {
+            if ($paymentData !== []) {
                 $this->_getOrderCreateModel()->setPaymentData($paymentData);
                 $this->_getOrderCreateModel()->getQuote()->getPayment()->addData($paymentData);
             }

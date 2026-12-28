@@ -370,7 +370,7 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
             foreach ($group as $entry) {
                 $pending[] = $entry;
             }
-            if ($pending) {
+            if ($pending !== []) {
                 $this->_connection->insertMultiple($table, $pending);
             }
 

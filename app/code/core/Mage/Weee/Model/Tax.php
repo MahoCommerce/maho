@@ -135,7 +135,7 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
     ): array {
         $result = [];
         $allWeee = $this->getWeeeTaxAttributeCodes();
-        if (!$allWeee) {
+        if ($allWeee === []) {
             return $result;
         }
 

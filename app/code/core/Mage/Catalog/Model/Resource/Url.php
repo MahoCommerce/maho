@@ -232,7 +232,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
         if ($productIds === null) {
             $select->where('product_id IS NULL');
-        } elseif ($productIds) {
+        } elseif ($productIds !== []) {
             $select->where('product_id IN(?)', $productIds);
         }
 
@@ -560,7 +560,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             $rootCategoryId = (int) $store->getRootCategoryId();
             $rootCategoryIds[$rootCategoryId] = $rootCategoryId;
         }
-        if ($rootCategoryIds) {
+        if ($rootCategoryIds !== []) {
             $categories = $this->_getCategories($rootCategoryIds);
         }
         foreach ($stores as $store) {
@@ -804,7 +804,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
         unset($rowSet);
 
-        if ($products) {
+        if ($products !== []) {
             $select = $adapter->select()
                 ->from(
                     $this->getTable('catalog/category_product'),
@@ -853,7 +853,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     public function getProductsByCategory(\Maho\DataObject $category, int &$lastEntityId): array
     {
         $productIds = $this->getProductIdsByCategory($category);
-        if (!$productIds) {
+        if ($productIds === []) {
             return [];
         }
         return $this->_getProducts($productIds, (int) $category->getStoreId(), $lastEntityId, $lastEntityId);
@@ -895,7 +895,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             ->where('tur.product_id IS NOT NULL')
             ->where('tcp.category_id IS NULL');
         $rewriteIds = $adapter->fetchCol($select, ['store_id' => $storeId]);
-        if ($rewriteIds) {
+        if ($rewriteIds !== []) {
             $where = [$this->getIdFieldName() . ' IN(?)' => $rewriteIds];
             $adapter->delete($this->getMainTable(), $where);
         }
@@ -1063,7 +1063,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         $select->where('website.website_id IS NULL');
 
         $rewriteIds = $adapter->fetchCol($select, $bind);
-        if ($rewriteIds) {
+        if ($rewriteIds !== []) {
             $where = [$this->getIdFieldName() . ' IN(?)' => $rewriteIds];
             $this->_getWriteAdapter()->delete($this->getMainTable(), $where);
         }

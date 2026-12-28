@@ -52,7 +52,7 @@ class CustomerChangepassword extends BaseMahoCommand
         }
 
         $customers = $this->findCustomersByEmail($email, $website);
-        if (!$customers) {
+        if ($customers === []) {
             $io->writeln('<error>Customer not found.</error>');
             return Command::FAILURE;
         }

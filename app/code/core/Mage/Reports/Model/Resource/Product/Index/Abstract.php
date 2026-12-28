@@ -136,7 +136,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
                 ->limit(100);
             $indexIds = $this->_getReadAdapter()->fetchCol($select);
 
-            if (!$indexIds) {
+            if ($indexIds === []) {
                 break;
             }
 

@@ -18,12 +18,12 @@ use Doctrine\DBAL\Driver\Middleware as MiddlewareInterface;
  * DBAL closes a connection that the server dropped, and opens a new one on the next query.
  * Only a driver sees every open, so the session settings cannot live in the adapter.
  */
-final class Middleware implements MiddlewareInterface
+final readonly class Middleware implements MiddlewareInterface
 {
     /**
      * @param ?string $sqlMode Replaces the default SQL mode when set
      */
-    public function __construct(private readonly ?string $sqlMode = null) {}
+    public function __construct(private ?string $sqlMode = null) {}
 
     #[\Override]
     public function wrap(DriverInterface $driver): DriverInterface

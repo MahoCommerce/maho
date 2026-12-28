@@ -1259,7 +1259,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
         $r = explode(self::RESPONSE_DELIM_CHAR, $responseBody);
 
-        if ($r) {
+        if ($r !== []) {
             $result->setResponseCode((int) str_replace('"', '', $r[0]))
                 ->setResponseSubcode((int) str_replace('"', '', $r[1]))
                 ->setResponseReasonCode((int) str_replace('"', '', $r[2]))

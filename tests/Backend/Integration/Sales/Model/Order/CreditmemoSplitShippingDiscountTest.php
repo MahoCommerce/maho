@@ -324,7 +324,7 @@ it('keeps a refundable cent on each whole item when its tax covers the shipping 
         if ($smallTax > 0.0) {
             $prices['small'] = 1.0;
         }
-        $capture = $expectedPayments ? round(array_sum($expectedPayments), 2) : (1 + $largeQty) * 0.01;
+        $capture = $expectedPayments !== [] ? round(array_sum($expectedPayments), 2) : (1 + $largeQty) * 0.01;
         $expectedPayments = $expectedPayments ?: array_fill(0, count($skus), 0.01);
         $taxTotal = $largeTax + $smallTax;
         $shippingDiscount = round($taxTotal - $capture, 2);

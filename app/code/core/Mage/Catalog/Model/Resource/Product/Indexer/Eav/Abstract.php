@@ -42,11 +42,11 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
             $this->clearTemporaryIndexTable();
 
             $parentIds = array_map(intval(...), $this->getRelationsByChild($processIds));
-            if ($parentIds) {
+            if ($parentIds !== []) {
                 $processIds = array_unique(array_merge($processIds, $parentIds));
             }
             $childIds  = array_map(intval(...), $this->getRelationsByParent($processIds));
-            if ($childIds) {
+            if ($childIds !== []) {
                 $processIds = array_unique(array_merge($processIds, $childIds));
             }
 

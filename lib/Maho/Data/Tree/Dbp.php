@@ -278,14 +278,14 @@ class Dbp extends Tree
         $select = clone $this->_select;
         $select->order($this->_table . '.' . $this->_orderField . ' ASC');
 
-        if ($pathIds) {
+        if ($pathIds !== []) {
             $condition = $this->_conn->quoteInto("$this->_table.$this->_idField in (?)", $pathIds);
             $select->where($condition);
         }
 
         $arrNodes = $this->_conn->fetchAll($select);
 
-        if ($arrNodes) {
+        if ($arrNodes !== []) {
             $childrenItems = [];
             foreach ($arrNodes as $nodeInfo) {
                 $nodeId = $nodeInfo[$this->_idField];

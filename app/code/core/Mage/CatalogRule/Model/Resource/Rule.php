@@ -572,7 +572,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $write->beginTransaction();
         try {
             $this->cleanProductData((int) $rule->getId(), [(int) $product->getId()]);
-            if ($websiteIds) {
+            if ($websiteIds !== []) {
                 $rule->setProductsFilter([(int) $product->getId()]);
                 $rule->resetMatchingProductIds();
                 $this->insertRuleData($rule, $websiteIds);

@@ -179,7 +179,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
         if (is_null($this->_comparableAttributes)) {
             $this->_comparableAttributes = [];
             $setIds = $this->_getAttributeSetIds();
-            if ($setIds) {
+            if ($setIds !== []) {
                 $eavConfig = Mage::getSingleton('eav/config');
                 $attributeIds = $eavConfig->getAttributeSetAttributeIds($setIds);
                 $this->_comparableAttributes = [];

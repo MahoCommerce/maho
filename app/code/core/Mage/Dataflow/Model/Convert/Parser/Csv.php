@@ -162,7 +162,7 @@ class Mage_Dataflow_Model_Convert_Parser_Csv extends Mage_Dataflow_Model_Convert
         $io = $this->getBatchModel()->getIoAdapter();
         $io->open();
 
-        if (!$batchExportIds) {
+        if ($batchExportIds === []) {
             $io->write('');
             $io->close();
             return $this;

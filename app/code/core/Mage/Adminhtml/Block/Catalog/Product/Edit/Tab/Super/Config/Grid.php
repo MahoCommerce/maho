@@ -357,7 +357,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
         parent::_afterLoadCollection();
 
         $attributeCodes = $this->_getConfigAttributeCodes();
-        if (!$attributeCodes) {
+        if ($attributeCodes === []) {
             return $this;
         }
 

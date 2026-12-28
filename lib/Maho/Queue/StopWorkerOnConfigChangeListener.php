@@ -25,7 +25,7 @@ use Symfony\Component\Messenger\Event\WorkerRunningEvent;
  */
 final class StopWorkerOnConfigChangeListener implements EventSubscriberInterface
 {
-    private string $checksum;
+    private readonly string $checksum;
     private float $lastCheckedAt;
 
     public function __construct(

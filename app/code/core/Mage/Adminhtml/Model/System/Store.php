@@ -198,7 +198,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
                         'label' => $store->getName(),
                     ];
                 }
-                if ($stores) {
+                if ($stores !== []) {
                     $groups[$groupId] = [
                         'value' => $groupId,
                         'label' => $group->getName(),
@@ -206,7 +206,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
                     ];
                 }
             }
-            if ($groups) {
+            if ($groups !== []) {
                 $out[$websiteId] = [
                     'value' => $websiteId,
                     'label' => $website->getName(),

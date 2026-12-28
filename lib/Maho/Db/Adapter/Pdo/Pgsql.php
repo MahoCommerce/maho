@@ -341,7 +341,7 @@ class Pgsql extends AbstractPdoAdapter
 
         // Convert named bind to positional
         $isNamedBind = false;
-        if ($bind) {
+        if ($bind !== []) {
             foreach ($bind as $k => $v) {
                 if (!is_int($k)) {
                     $isNamedBind = true;
@@ -1184,7 +1184,7 @@ class Pgsql extends AbstractPdoAdapter
         $returningColumn = $primaryKey === [] ? null : $primaryKey[0];
 
         $conflictSql = '';
-        if ($updateFields) {
+        if ($updateFields !== []) {
             $conflictCols = array_map($this->quoteIdentifier(...), $conflictColumns);
             $conflictSql = sprintf(
                 ' ON CONFLICT (%s) DO UPDATE SET %s',
@@ -1194,7 +1194,7 @@ class Pgsql extends AbstractPdoAdapter
         }
         $returningSql = $returningColumn === null ? '' : sprintf(' RETURNING %s', $this->quoteIdentifier($returningColumn));
 
-        $runs = $updateFields ? $this->_splitRowsByConflictKey($rows, $conflictColumns) : [$rows];
+        $runs = $updateFields !== [] ? $this->_splitRowsByConflictKey($rows, $conflictColumns) : [$rows];
         $useTransaction = count($runs) > 1;
         if ($useTransaction) {
             $this->beginTransaction();
@@ -1552,14 +1552,10 @@ class Pgsql extends AbstractPdoAdapter
     #[\Override]
     public function multiQuery(string $sql): array
     {
-        try {
-            $stmts = $this->_splitMultiQuery($sql);
-            $result = [];
-            foreach ($stmts as $stmt) {
-                $result[] = $this->raw_query($stmt);
-            }
-        } catch (\Exception $e) {
-            throw $e;
+        $stmts = $this->_splitMultiQuery($sql);
+        $result = [];
+        foreach ($stmts as $stmt) {
+            $result[] = $this->raw_query($stmt);
         }
 
         $this->resetDdlCache();
@@ -2005,7 +2001,7 @@ class Pgsql extends AbstractPdoAdapter
     public function insertFromSelect(\Maho\Db\Select $select, string $table, array $fields = [], bool|int $mode = false): string
     {
         $query = sprintf('INSERT INTO %s', $this->quoteIdentifier($table));
-        if ($fields) {
+        if ($fields !== []) {
             $columns = array_map($this->quoteIdentifier(...), $fields);
             $query = sprintf('%s (%s)', $query, implode(', ', $columns));
         }
@@ -2015,7 +2011,7 @@ class Pgsql extends AbstractPdoAdapter
         if ($mode == self::INSERT_IGNORE) {
             $query .= ' ON CONFLICT DO NOTHING';
         } elseif ($mode == self::INSERT_ON_DUPLICATE) {
-            if ($fields) {
+            if ($fields !== []) {
                 $insertCols = array_values(array_filter($fields, is_string(...)));
             } else {
                 $describe = $this->describeTable($table);
@@ -2053,7 +2049,7 @@ class Pgsql extends AbstractPdoAdapter
                     }
                 }
 
-                if ($update) {
+                if ($update !== []) {
                     $conflictCols = array_map($this->quoteIdentifier(...), $primaryKeys);
                     $query .= sprintf(
                         ' ON CONFLICT (%s) DO UPDATE SET %s',
@@ -2133,7 +2129,7 @@ class Pgsql extends AbstractPdoAdapter
             }
         }
 
-        if ($setClauses) {
+        if ($setClauses !== []) {
             $query .= sprintf(' SET %s', implode(', ', $setClauses));
         }
 

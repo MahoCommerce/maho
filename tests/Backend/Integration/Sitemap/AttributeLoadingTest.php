@@ -84,7 +84,7 @@ it('preserves sitemap attribute fallback and ordered entity keys', function (str
                 if (array_key_exists(0, $values)) {
                     $expected[$id][$code] = $values[0];
                 }
-            } elseif ($values) {
+            } elseif ($values !== []) {
                 $expected[$id][$code] = $values[$storeId] ?? $values[0];
             }
         }

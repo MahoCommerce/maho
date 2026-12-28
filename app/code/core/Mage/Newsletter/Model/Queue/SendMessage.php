@@ -10,9 +10,9 @@
 
 declare(strict_types=1);
 
-final class Mage_Newsletter_Model_Queue_SendMessage
+final readonly class Mage_Newsletter_Model_Queue_SendMessage
 {
     public function __construct(
-        public readonly int $queueId,
+        public int $queueId,
     ) {}
 }

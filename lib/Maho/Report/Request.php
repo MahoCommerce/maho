@@ -13,7 +13,7 @@ namespace Maho\Report;
 
 use Maho\Report\Definition\Granularity;
 
-final class Request
+final readonly class Request
 {
     public const int DEFAULT_LIMIT = 100;
 
@@ -27,22 +27,22 @@ final class Request
      * @param list<array{field: string, message: string}> $errors the parts of the input that {@see fromArray()} could not read
      */
     public function __construct(
-        public readonly string $dataset,
-        public readonly ?string $scope = null,
-        public readonly ?string $dateField = null,
-        public readonly array $metrics = [],
-        public readonly array $dimensions = [],
-        public readonly array $filters = [],
-        public readonly ?string $sortKey = null,
-        public readonly bool $sortDescending = true,
-        public readonly ?DateRange $range = null,
-        public readonly ?string $from = null,
-        public readonly ?string $to = null,
-        public readonly Comparison $compare = Comparison::None,
-        public readonly ?array $storeIds = null,
-        public readonly int $limit = self::DEFAULT_LIMIT,
-        public readonly int $offset = 0,
-        public readonly array $errors = [],
+        public string $dataset,
+        public ?string $scope = null,
+        public ?string $dateField = null,
+        public array $metrics = [],
+        public array $dimensions = [],
+        public array $filters = [],
+        public ?string $sortKey = null,
+        public bool $sortDescending = true,
+        public ?DateRange $range = null,
+        public ?string $from = null,
+        public ?string $to = null,
+        public Comparison $compare = Comparison::None,
+        public ?array $storeIds = null,
+        public int $limit = self::DEFAULT_LIMIT,
+        public int $offset = 0,
+        public array $errors = [],
     ) {}
 
     /**

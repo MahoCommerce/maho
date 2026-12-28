@@ -38,7 +38,7 @@ abstract class AbstractThemeBuild extends BaseMahoCommand
         bool $force,
     ): int {
         $entries = $this->discoverEntries($themeFilter);
-        if (!$entries) {
+        if ($entries === []) {
             if ($themeFilter !== null) {
                 $io->error([
                     "No buildable sources found for theme '{$themeFilter}'.",

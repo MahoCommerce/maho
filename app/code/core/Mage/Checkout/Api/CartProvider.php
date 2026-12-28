@@ -24,8 +24,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final class CartProvider extends \Maho\ApiPlatform\Provider
 {
-    private CartMapper $cartMapper;
-    private \Mage_Checkout_Service_Cart $cartService;
+    private readonly CartMapper $cartMapper;
+    private readonly \Mage_Checkout_Service_Cart $cartService;
 
     public function __construct(Security $security)
     {

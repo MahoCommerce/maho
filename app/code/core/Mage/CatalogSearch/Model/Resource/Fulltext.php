@@ -207,7 +207,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
         $lastProductId = 0;
         while (true) {
             $products = $this->_getSearchableProducts($storeId, $staticFields, $productIds, $lastProductId, $batchSize);
-            if (!$products) {
+            if ($products === []) {
                 break;
             }
 
@@ -394,7 +394,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
                 $like[] = $helper->getCILike('s.data_index', $word, ['position' => 'any']);
             }
 
-            if ($like) {
+            if ($like !== []) {
                 $separator = Mage::getStoreConfig(Mage_CatalogSearch_Model_Fulltext::XML_PATH_CATALOG_SEARCH_SEPARATOR);
                 $likeCond = '(' . implode(' ' . $separator . ' ', $like) . ')';
             } elseif ($searchType === Mage_CatalogSearch_Model_Fulltext::SEARCH_TYPE_LIKE) {
@@ -613,7 +613,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             }
         }
 
-        if ($selects) {
+        if ($selects !== []) {
             $select = $adapter->select()->union($selects, Maho\Db\Select::SQL_UNION_ALL);
             $query = $adapter->query($select);
             while ($row = $query->fetch()) {

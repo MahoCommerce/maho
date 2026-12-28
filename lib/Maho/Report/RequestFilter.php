@@ -11,15 +11,15 @@ declare(strict_types=1);
 
 namespace Maho\Report;
 
-final class RequestFilter
+final readonly class RequestFilter
 {
     /**
      * @param string|int|float|bool|list<string|int|float>|null $value
      */
     public function __construct(
-        public readonly string $field,
-        public readonly Operator $operator,
-        public readonly string|int|float|bool|array|null $value = null,
+        public string $field,
+        public Operator $operator,
+        public string|int|float|bool|array|null $value = null,
     ) {}
 
     /** @return array{field: string, operator: string, value: string|int|float|bool|list<string|int|float>|null} */

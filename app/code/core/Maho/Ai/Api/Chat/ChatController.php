@@ -41,11 +41,11 @@ use Symfony\Component\Routing\Attribute\Route;
  * same-origin check against cross-site requests.
  */
 #[AsController]
-final class ChatController
+final readonly class ChatController
 {
     public function __construct(
-        private readonly Assistant $assistant,
-        private readonly RequestStack $requestStack,
+        private Assistant $assistant,
+        private RequestStack $requestStack,
     ) {}
 
     #[Route('/api/admin/ai/chat', name: 'api_admin_ai_chat', methods: ['POST'])]

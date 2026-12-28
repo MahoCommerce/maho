@@ -13,17 +13,17 @@ namespace Maho\Report\Definition;
 
 use Maho\Report\Context;
 
-final class Scope
+final readonly class Scope
 {
     /**
      * @param string|\Closure(Context): string|null $condition SQL on the dataset aliases; null filters nothing
      * @param list<string> $joins the aliases of the joins that the condition reads
      */
     public function __construct(
-        public readonly string $code,
-        public readonly string $label,
-        private readonly string|\Closure|null $condition,
-        public readonly array $joins = [],
+        public string $code,
+        public string $label,
+        private string|\Closure|null $condition,
+        public array $joins = [],
     ) {}
 
     public function sql(Context $context): ?string

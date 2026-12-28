@@ -81,7 +81,7 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
     #[\Override]
     public function getSetRemoveQuestion(Mage_Eav_Model_Entity_Attribute_Set $set, array $attributes): ?string
     {
-        if (!$attributes) {
+        if ($attributes === []) {
             return null;
         }
         return Mage::helper('cms')->__('The CMS pages stop showing these fields: %s. The pages keep their values. Save the set?', self::getQuestionLabels($attributes));

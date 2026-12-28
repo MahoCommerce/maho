@@ -66,7 +66,7 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
 
             $visitorIds = $readAdapter->fetchCol($select);
 
-            if (!$visitorIds) {
+            if ($visitorIds === []) {
                 break;
             }
 
@@ -159,7 +159,7 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
                 break;
             }
 
-            if ($visitorIds) {
+            if ($visitorIds !== []) {
                 $condition = ['visitor_id IN (?)' => $visitorIds];
 
                 // remove visitors from log/quote
@@ -210,7 +210,7 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
 
             $urlIds = $readAdapter->fetchCol($select);
 
-            if (!$urlIds) {
+            if ($urlIds === []) {
                 break;
             }
 

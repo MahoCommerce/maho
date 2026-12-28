@@ -130,7 +130,7 @@ function bundlePartofInsertFixture(int $parentId, int $childId): array
  */
 function bundlePartofCleanFixture(array $optionIds): void
 {
-    if (!$optionIds) {
+    if ($optionIds === []) {
         return;
     }
     $resource = Mage::getSingleton('core/resource');

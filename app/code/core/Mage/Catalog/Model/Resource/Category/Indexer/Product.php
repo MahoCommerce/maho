@@ -230,10 +230,10 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
         );
 
         $directIds = array_diff($categoryIds, $anchorIds);
-        if ($anchorIds) {
+        if ($anchorIds !== []) {
             $this->_refreshAnchorRelations($anchorIds);
         }
-        if ($directIds) {
+        if ($directIds !== []) {
             $this->_refreshDirectRelations($directIds);
         }
 
@@ -242,7 +242,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
          */
         if ($processRootCategories) {
             $reindexRootCategoryIds = array_diff($affectedRootCategoryIds, $anchorIds);
-            if ($reindexRootCategoryIds) {
+            if ($reindexRootCategoryIds !== []) {
                 $this->_refreshNotAnchorRootCategories($reindexRootCategoryIds);
             }
         }

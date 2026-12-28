@@ -96,7 +96,7 @@ class Mage_Sales_Model_Resource_Order extends Mage_Sales_Model_Resource_Order_Ab
             ->where('o.order_id=?', $orderId)
             ->group('o.product_type')
         ;
-        if ($productTypeIds) {
+        if ($productTypeIds !== []) {
             $select->where(
                 sprintf('(o.product_type %s (?))', ($isProductTypeIn ? 'IN' : 'NOT IN')),
                 $productTypeIds,

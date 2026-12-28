@@ -405,7 +405,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
                 // get store ids
                 $storeIds = $this->getStoreIds($this->_toNullableString($row['store'] ?? $this->getVar('store')));
-                if (!$storeIds) {
+                if ($storeIds === []) {
                     $this->addException(Mage::helper('customer')->__('Invalid store specified, skipping the record.'), \Maho\Convert\Exception::ERROR);
                     continue;
                 }

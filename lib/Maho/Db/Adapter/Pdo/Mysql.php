@@ -361,7 +361,7 @@ class Mysql extends AbstractPdoAdapter
 
         // Mixed bind is not supported - so remember whether it is named bind, to normalize later if required
         $isNamedBind = false;
-        if ($bind) {
+        if ($bind !== []) {
             foreach ($bind as $k => $v) {
                 if (!is_int($k)) {
                     $isNamedBind = true;
@@ -532,19 +532,10 @@ class Mysql extends AbstractPdoAdapter
      */
     public function multi_query(string $sql): array
     {
-        ##$result = $this->raw_query($sql);
-
-        #$this->beginTransaction();
-        try {
-            $stmts = $this->_splitMultiQuery($sql);
-            $result = [];
-            foreach ($stmts as $stmt) {
-                $result[] = $this->raw_query($stmt);
-            }
-            #$this->commit();
-        } catch (\Exception $e) {
-            #$this->rollback();
-            throw $e;
+        $stmts = $this->_splitMultiQuery($sql);
+        $result = [];
+        foreach ($stmts as $stmt) {
+            $result[] = $this->raw_query($stmt);
         }
 
         $this->resetDdlCache();
@@ -1126,7 +1117,7 @@ class Mysql extends AbstractPdoAdapter
             case self::DEBUG_QUERY:
                 $code .= 'QUERY' . $nl;
                 $code .= 'SQL: ' . $sql . $nl;
-                if ($bind) {
+                if ($bind !== []) {
                     $code .= 'BIND: ' . var_export($bind, true) . $nl;
                 }
                 if ($result instanceof \Maho\Db\Statement\Pdo\Mysql) {
@@ -1779,7 +1770,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         $insertSql = $this->_getInsertSqlQuery($table, $cols, $values);
-        if ($updateFields) {
+        if ($updateFields !== []) {
             $insertSql .= ' ON DUPLICATE KEY UPDATE ' . implode(', ', $updateFields);
         }
         // execute the statement and return the number of affected rows
@@ -3267,7 +3258,7 @@ class Mysql extends AbstractPdoAdapter
             $query .= ' IGNORE';
         }
         $query = sprintf('%s INTO %s', $query, $this->quoteIdentifier($table));
-        if ($fields) {
+        if ($fields !== []) {
             $columns = array_map($this->quoteIdentifier(...), $fields);
             $query = sprintf('%s (%s)', $query, implode(', ', $columns));
         }
@@ -3275,7 +3266,7 @@ class Mysql extends AbstractPdoAdapter
         $query = sprintf('%s %s', $query, $select->assemble());
 
         if ($mode == self::INSERT_ON_DUPLICATE) {
-            if (!$fields) {
+            if ($fields === []) {
                 $describe = $this->describeTable($table);
                 foreach ($describe as $column) {
                     if ($column['PRIMARY'] === false) {
@@ -3305,7 +3296,7 @@ class Mysql extends AbstractPdoAdapter
                     $update[] = sprintf('%s = %s', $field, $value);
                 }
             }
-            if ($update) {
+            if ($update !== []) {
                 $query = sprintf('%s ON DUPLICATE KEY UPDATE %s', $query, implode(', ', $update));
             }
         }
@@ -3479,7 +3470,7 @@ class Mysql extends AbstractPdoAdapter
             $joinConds[] = $join;
         }
 
-        if ($joinConds) {
+        if ($joinConds !== []) {
             $query = sprintf("%s\n%s", $query, implode("\n", $joinConds));
         }
 
@@ -3509,7 +3500,7 @@ class Mysql extends AbstractPdoAdapter
             $columns[] = sprintf('%s = %s', $this->quoteIdentifier([$tableAlias, $alias]), $columnValue);
         }
 
-        if (!$columns) {
+        if ($columns === []) {
             throw new \Maho\Db\Exception('The columns for UPDATE statement are not defined');
         }
 

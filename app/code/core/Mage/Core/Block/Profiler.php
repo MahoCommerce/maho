@@ -38,7 +38,7 @@ class Mage_Core_Block_Profiler extends Mage_Core_Block_Abstract
         $out .= '<div id="profiler_section" style="background:white;display:block">';
         $out .= 'Memory usage: real: ' . $memoryUsage . '(' . $memoryUsageMB . 'MB), emalloc: ' . $emalloc . '(' . $emallocMB . 'MB)<br>';
 
-        if ($timers) {
+        if ($timers !== []) {
             $out .= '<table border="1" cellspacing="0" cellpadding="2" style="width:auto">';
             $out .= '<tr><th>Code Profiler</th><th>Time</th><th>Cnt</th><th>Emalloc</th><th>RealMem</th></tr>';
             foreach (array_keys($timers) as $name) {

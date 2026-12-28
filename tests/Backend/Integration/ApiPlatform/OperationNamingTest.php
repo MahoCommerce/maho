@@ -102,7 +102,7 @@ it('has no resource with a REST op name colliding with a GraphQL op name', funct
     foreach (apiResourceClasses() as $class) {
         ['rest' => $rest, 'graphql' => $graphql] = operationNamesOf($class);
         $shared = array_intersect($rest, $graphql);
-        if ($shared) {
+        if ($shared !== []) {
             $collisions[$class] = array_values($shared);
         }
     }

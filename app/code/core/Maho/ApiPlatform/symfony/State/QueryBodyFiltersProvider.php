@@ -26,12 +26,12 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @implements ProviderInterface<object>
  */
-final class QueryBodyFiltersProvider implements ProviderInterface
+final readonly class QueryBodyFiltersProvider implements ProviderInterface
 {
     /**
      * @param ProviderInterface<object> $decorated
      */
-    public function __construct(private readonly ProviderInterface $decorated) {}
+    public function __construct(private ProviderInterface $decorated) {}
 
     #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): object|array|null

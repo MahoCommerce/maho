@@ -177,7 +177,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                         $sampleModel->save();
                     }
                 }
-                if ($_deleteItems) {
+                if ($_deleteItems !== []) {
                     Mage::getResourceModel('downloadable/sample')->deleteItems($_deleteItems);
                 }
             }
@@ -250,7 +250,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                         $linkModel->save();
                     }
                 }
-                if ($_deleteItems) {
+                if ($_deleteItems !== []) {
                     Mage::getResourceModel('downloadable/link')->deleteItems($_deleteItems);
                 }
                 if ($this->getProduct($product)->getLinksPurchasedSeparately()) {
@@ -300,7 +300,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
             $this->getProduct($product)
                 ->setLinksPurchasedSeparately($originalLinksPurchasedSeparately);
         }
-        if ($preparedLinks) {
+        if ($preparedLinks !== []) {
             $this->getProduct($product)->addCustomOption('downloadable_link_ids', implode(',', $preparedLinks));
             return $result;
         }

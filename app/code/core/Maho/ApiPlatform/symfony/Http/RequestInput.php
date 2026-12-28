@@ -26,13 +26,13 @@ use Symfony\Component\Serializer\Exception\NotNormalizableValueException;
  * value of the wrong type throws the exception the serializer throws for a field of a resource, so both answer
  * 400 with the same body. InputBag itself is final, and its parent ParameterBag throws errors that answer 500.
  */
-final class RequestInput
+final readonly class RequestInput
 {
     /**
      * @param array<array-key, mixed> $input
      * @param string $path where $input sits in the request, for the error of a nested row, e.g. "items[0]"
      */
-    public function __construct(private readonly array $input = [], private readonly string $path = '') {}
+    public function __construct(private array $input = [], private string $path = '') {}
 
     /**
      * @param array<array-key, mixed> $input

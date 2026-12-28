@@ -165,7 +165,7 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
      */
     public function getMinimalPrices(array $ids): array
     {
-        if (!$ids) {
+        if ($ids === []) {
             return [];
         }
         $select = $this->_getReadAdapter()->select();

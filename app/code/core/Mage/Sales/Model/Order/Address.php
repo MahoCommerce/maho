@@ -133,7 +133,7 @@ class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstrac
      */
     public function setCustomAttributeLabels(array $value): static
     {
-        return $this->setData('custom_attribute_labels', $value ? Mage::helper('core')->jsonEncode($value) : null);
+        return $this->setData('custom_attribute_labels', $value !== [] ? Mage::helper('core')->jsonEncode($value) : null);
     }
 
     public function setCustomerAddressId(?int $value): static

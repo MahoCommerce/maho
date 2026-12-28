@@ -35,7 +35,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Decimal extends Mage_Catal
             $attrIds    = [$attributeId];
         }
 
-        if (!$attrIds) {
+        if ($attrIds === []) {
             return $this;
         }
 

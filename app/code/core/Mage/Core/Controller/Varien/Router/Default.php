@@ -104,7 +104,7 @@ class Mage_Core_Controller_Varien_Router_Default extends Mage_Core_Controller_Va
         \Maho\Routing\ControllerDispatcher $dispatcher,
     ): bool {
         $legacyMap = \Maho\Routing\RouteCollectionBuilder::getLegacyFrontNames();
-        if (!$legacyMap) {
+        if ($legacyMap === []) {
             return false;
         }
 
