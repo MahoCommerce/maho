@@ -31,7 +31,7 @@
         <div class="a-center dashboard-chart"
              style="<?= $_containerStyle ?>"
              data-chart-labels="<?= $this->escapeHtml(json_encode($this->getAxisLabels('x'))) ?>"
-             data-chart-data="<?= $this->escapeHtml(json_encode($allSeries[array_key_first($allSeries)])) ?>">
+             data-chart-data="<?= $this->escapeHtml(json_encode(array_first($allSeries))) ?>">
             <canvas></canvas>
         </div>
     <?php else: ?>
