@@ -1048,8 +1048,7 @@ class Maho_FeedManager_Model_Mapper
 
             // The url model drops the category segment, because a feed product has no category
             // context. Load the product and category rewrite here instead. If the store has no
-            // such rewrite, keep the plain product URL. The url model would answer with a
-            // catalog/product/view query URL.
+            // such rewrite, keep the plain product URL.
             $categoryId = $this->_getDeepestCategoryId($product);
             if ($categoryId !== null) {
                 $rewrite = Mage::getModel('core/url_rewrite')
