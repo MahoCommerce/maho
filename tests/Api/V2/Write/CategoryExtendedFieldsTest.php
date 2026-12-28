@@ -80,7 +80,7 @@ describe('Category Extended Fields (REST)', function (): void {
             ->toBe([['store_id' => 0, 'value' => 'name']]);
 
         // Update: flip anchor off, narrow sort-by
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}", [
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}", [
             'isAnchor' => false,
             'availableSortBy' => ['position'],
             'defaultSortBy' => '',
@@ -120,7 +120,7 @@ describe('Category Extended Fields (REST)', function (): void {
         trackCreated('category', $categoryId);
 
         // Touch an unrelated field only
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}", [
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}", [
             'description' => 'Unrelated change',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -168,7 +168,7 @@ describe('Category Extended Fields (REST)', function (): void {
         expect($read['json']['landingPageId'])->toBe($blockId);
 
         // 0 clears the landing page; the write response already answers null.
-        $clear = apiPut("/api/rest/v2/categories/{$categoryId}", [
+        $clear = apiPatch("/api/rest/v2/categories/{$categoryId}", [
             'landingPageId' => 0,
         ], $categoryToken);
         expect($clear['status'])->toBe(200);
@@ -211,7 +211,7 @@ describe('Category Extended Fields (REST)', function (): void {
         expect($read['json']['customDesignTo'])->toBe('2026-12-31');
         expect($read['json']['customApplyToProducts'])->toBeTrue();
 
-        $clear = apiPut("/api/rest/v2/categories/{$categoryId}", [
+        $clear = apiPatch("/api/rest/v2/categories/{$categoryId}", [
             'customDesignFrom' => '',
             'customDesignTo' => '',
         ], $token);

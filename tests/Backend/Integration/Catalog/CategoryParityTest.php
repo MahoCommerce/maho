@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Mage\Catalog\Api\Category;
 use Mage\Catalog\Api\CategoryProcessor;
 use Tests\Helpers\AdminApiParity;
@@ -62,7 +62,7 @@ function categoryMoveViaAdmin(array $fields): array
  */
 function categoryViaApi(array $body, ?int $id = null, bool $delete = false): array
 {
-    $method = $delete ? 'DELETE' : ($id ? 'PUT' : 'POST');
+    $method = $delete ? 'DELETE' : ($id ? 'PATCH' : 'POST');
     $request = AdminApiParity::jsonRequest($method, '/api/rest/v2/categories' . ($id ? "/{$id}" : ''), $body);
     $dto = new Category();
     foreach ($body as $property => $value) {
@@ -70,7 +70,7 @@ function categoryViaApi(array $body, ?int $id = null, bool $delete = false): arr
     }
     $operation = match ($method) {
         'DELETE' => new Delete(),
-        'PUT' => new Put(),
+        'PATCH' => new Patch(),
         default => new Post(),
     };
     return AdminApiParity::api($request, fn(): ?Category => new CategoryProcessor(AdminApiParity::adminSecurity())

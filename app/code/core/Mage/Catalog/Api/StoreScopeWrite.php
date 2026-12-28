@@ -23,26 +23,34 @@ namespace Mage\Catalog\Api;
 final class StoreScopeWrite
 {
     /**
-     * Attribute codes of the fields that the request body sets. A request DTO holds
-     * only the body fields; the other properties keep their class default.
+     * Give each attribute of $codes the value of a new record. In a store view, an attribute that can have a value for
+     * each store view shows the default value again. Each other attribute gets its value of $defaults, or the default
+     * value of the attribute.
      *
-     * @param list<string> $extraCodes codes that a field sets under another name
-     * @return array<string, true>
+     * @param list<string> $codes
+     * @param array<string, mixed> $defaults
+     * @return array{array<string, mixed>, list<string>} the values to write by code, and the codes for useDefault()
      */
-    public static function requestedCodes(Product|Category $data, array $extraCodes = []): array
+    public static function resetValues(\Mage_Catalog_Model_Abstract $model, array $codes, array $defaults): array
     {
-        $codes = array_fill_keys($extraCodes, true);
-        foreach ($data::metadata()->fields as $field) {
-            $property = new \ReflectionProperty($data, $field->property);
-            $default = $property->hasDefaultValue() ? $property->getDefaultValue() : null;
-            if ($property->isInitialized($data) && $property->getValue($data) !== $default) {
-                $codes[$field->modelField] = true;
+        $isStoreView = (int) $model->getStoreId() !== \Mage_Core_Model_App::ADMIN_STORE_ID;
+        $resource = $model->getResource();
+        assert($resource instanceof \Mage_Catalog_Model_Resource_Abstract);
+        $values = [];
+        $useDefault = [];
+        foreach ($codes as $code) {
+            $attribute = $resource->getAttribute($code);
+            if (!$attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute || !$attribute->getId()) {
+                continue;
             }
+            if ($isStoreView && !$attribute->isScopeGlobal() && !$attribute->getBackend()->isStatic()) {
+                $useDefault[] = $code;
+                continue;
+            }
+            $default = (string) $attribute->getDefaultValue();
+            $values[$code] = $defaults[$code] ?? ($default === '' ? null : $default);
         }
-        foreach (array_keys($data->customAttributes ?? []) as $code) {
-            $codes[(string) $code] = true;
-        }
-        return $codes;
+        return [$values, $useDefault];
     }
 
     /**
@@ -52,9 +60,9 @@ final class StoreScopeWrite
      * names it, or when its value changed after the load.
      *
      * @param array<string, mixed> $loadedData the model data after the load
-     * @param array<string, true> $requestedCodes
+     * @param array<string, mixed> $requestedValues the values that the request writes, by attribute code
      */
-    public static function keepInheritedValues(\Mage_Catalog_Model_Abstract $model, array $loadedData, array $requestedCodes): void
+    public static function keepInheritedValues(\Mage_Catalog_Model_Abstract $model, array $loadedData, array $requestedValues): void
     {
         $storeId = (int) $model->getStoreId();
         if ($storeId === \Mage_Core_Model_App::ADMIN_STORE_ID) {
@@ -73,7 +81,7 @@ final class StoreScopeWrite
                 || $attribute->isScopeGlobal()
                 || $attribute->getBackend()->isStatic()
                 || $model->getExistsStoreValueFlag($code)
-                || isset($requestedCodes[$code])
+                || array_key_exists($code, $requestedValues)
             ) {
                 continue;
             }

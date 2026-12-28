@@ -42,8 +42,19 @@ Country listings live under [Directory](#directory) (`/countries`).
 | GET | `/products` | None | List products (paginated) |
 | GET | `/products/{id}` | None | Get product by ID |
 | POST | `/products` | Admin/API | Create product |
-| PUT | `/products/{id}` | Admin/API | Update product |
+| PATCH | `/products/{id}` <span class="version-badge">v27.1+</span> | Admin/API | Change some fields of a product |
+| PUT | `/products/{id}` | Admin/API | Replace a product |
 | DELETE | `/products/{id}` | Admin/API | Delete product |
+
+**Replace a product** <span class="version-badge">v27.1+</span>**:** a `PUT` gives the same product as a `POST` of the same body. For example, a product without `categoryIds` is in no category, and one without `attributeSetId` gets the default attribute set. These parts stay:
+
+- The stock, when the body has no `stockQty` and no `stockData`. The stock is a record of its own: change it with `PATCH /inventory/{sku}`.
+- The records below the product: images, custom options, bundle options, downloadable links, tier prices, group prices and linked products.
+- The type. A `type` that is not the type of the product gives a 422.
+
+**Store views** <span class="version-badge">v27.1+</span>**:** with `?store=`, `null` in a `PATCH` of a product or a category removes the value of the store view, as `useDefault` does. A `PUT` removes the store view value of each field that the body leaves out. The fields with one value for all store views, such as the SKU, stay.
+
+**Fast update:** the `X-Fast-Update: true` header or `?fast=true` works with `PATCH` only. A `PUT` always saves the product.
 
 **Sub-resources** (parent path parameter is `{productId}` throughout):
 
@@ -127,8 +138,11 @@ The `customAttributes` field of products, categories, customers, addresses, CMS 
 | GET | `/categories` | None | List categories (tree) |
 | GET | `/categories/{id}` | None | Get category by ID |
 | POST | `/categories` | Admin/API | Create category |
-| PUT | `/categories/{id}` | Admin/API | Update category |
+| PATCH | `/categories/{id}` <span class="version-badge">v27.1+</span> | Admin/API | Change some fields of a category |
+| PUT | `/categories/{id}` | Admin/API | Replace a category |
 | DELETE | `/categories/{id}` | Admin/API | Delete category |
+
+**Replace a category** <span class="version-badge">v27.1+</span>**:** a `PUT` needs `parentId`, because a category without one must not move to the root of the store. The `position` and the `productPositions` stay when the body leaves them out.
 
 ---
 

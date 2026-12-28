@@ -60,7 +60,7 @@ Send the token in each request: `Authorization: Bearer <token>`. A token expires
 
 ## Route map
 
-The paths of this section are relative to `/api/rest` (legacy) and `/api/rest/v2` (v2). In v2, a `PUT` on these resources changes only the fields in the body, as the legacy `PUT` did.
+The paths of this section are relative to `/api/rest` (legacy) and `/api/rest/v2` (v2). The legacy `PUT` changes only the fields in the body. In v2, use `PATCH` for this, with the content type `application/merge-patch+json`: a v2 `PUT` replaces the record.
 
 ### Products
 
@@ -72,8 +72,8 @@ The paths of this section are relative to `/api/rest` (legacy) and `/api/rest/v2
 | `GET /products/:id` | `GET /products/{id}` | |
 | `GET /products/:id/store/:store` | `GET /products/{id}?store=<code>` | |
 | `POST /products` | `POST /products` | |
-| `PUT /products/:id` | `PUT /products/{id}` | |
-| `PUT /products/:id/store/:store` | `PUT /products/{id}?store=<code>` | Writes the values of the store view. `useDefault` lists the attributes that go back to the default value. |
+| `PUT /products/:id` | `PATCH /products/{id}` | |
+| `PUT /products/:id/store/:store` | `PATCH /products/{id}?store=<code>` | Writes the values of the store view. `useDefault` lists the attributes that go back to the default value. |
 | `DELETE /products/:id` | `DELETE /products/{id}` | |
 
 ### Product categories and websites
@@ -83,11 +83,11 @@ v2 has no sub-resource for the categories and the websites of a product. Read an
 | Legacy | v2 |
 |--------|----|
 | `GET /products/:id/categories` | `GET /products/{id}`, field `categoryIds` |
-| `POST /products/:id/categories` | `PUT /products/{id}` with `categoryIds` that includes the new ID |
-| `DELETE /products/:id/categories/:category_id` | `PUT /products/{id}` with `categoryIds` that does not include the ID |
+| `POST /products/:id/categories` | `PATCH /products/{id}` with `categoryIds` that includes the new ID |
+| `DELETE /products/:id/categories/:category_id` | `PATCH /products/{id}` with `categoryIds` that does not include the ID |
 | `GET /products/:product_id/websites` | `GET /products/{id}`, field `websiteIds` |
-| `POST /products/:product_id/websites` | `PUT /products/{id}` with `websiteIds` that includes the new ID |
-| `DELETE /products/:product_id/websites/:website_id` | `PUT /products/{id}` with `websiteIds` that does not include the ID |
+| `POST /products/:product_id/websites` | `PATCH /products/{id}` with `websiteIds` that includes the new ID |
+| `DELETE /products/:product_id/websites/:website_id` | `PATCH /products/{id}` with `websiteIds` that does not include the ID |
 
 ### Product images
 
@@ -255,7 +255,7 @@ Replace `login()` with a token of the `client_credentials` grant, see [Authentic
 | `catalog_product_custom_option`, `catalog_product_custom_option_value` | `/products/{productId}/custom-options` |
 | `catalog_product_downloadable_link` | `/products/{productId}/downloadable-links` |
 | `catalog_product_type` | No route. The enum of the `type` field of a product in the OpenAPI document lists the product types. |
-| `catalog_category` | `/categories`. `move` sets `parentId` with `PUT /categories/{id}`. `assignedProducts` is `GET /products?categoryId=<id>`. `assignProduct` and `removeProduct` change `categoryIds` of the product. |
+| `catalog_category` | `/categories`. `move` sets `parentId` with `PATCH /categories/{id}`. `assignedProducts` is `GET /products?categoryId=<id>`. `assignProduct` and `removeProduct` change `categoryIds` of the product. |
 | `cataloginventory_stock_item` | `/inventory/{sku}`, `/inventory/bulk`, and `stockItem` of the product |
 | `cart`, `cart_product`, `cart_customer`, `cart_shipping`, `cart_payment`, `cart_coupon` | `/carts` and `/carts/{id}/...`, see [Cart](endpoints.md#cart-authenticated) |
 | `giftmessage` | `/carts/{id}/gift-message`, `/carts/{id}/items/{itemId}/gift-message` |

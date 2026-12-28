@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use ApiPlatform\Metadata\Patch;
 use Maho\ApiPlatform\Metadata\CustomAttributeSchema;
 use Maho\Config\ApiResource;
 use Maho\ApiPlatform\Metadata\EnumSource;
@@ -25,7 +26,6 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response as OpenApiResponse;
-use ApiPlatform\State\SerializerContextBuilderInterface;
 use Maho\ApiPlatform\CrudResource;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -52,14 +52,22 @@ use Symfony\Component\Serializer\Attribute\Groups;
             description: 'Creates a new category',
             normalizationContext: ['groups' => ['category:read', 'category:detail']],
         ),
+        new Patch(
+            uriTemplate: '/categories/{id}',
+            processor: CategoryProcessor::class,
+            security: "is_granted('ROLE_ADMIN') or is_granted('categories/write')",
+            description: 'Change some fields of a category (JSON merge patch): only the fields in the body change, and null resets a field to its default. With ?store=, null makes the store view show the default value',
+            normalizationContext: ['groups' => ['category:read', 'category:detail']],
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             uriTemplate: '/categories/{id}',
             processor: CategoryProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('categories/write')",
-            description: 'Updates a category',
+            description: 'Replace a category: a field that the body leaves out gets the value that a new one has. parentId is required without ?store=, and the position stays. With ?store=, the store view shows the default value for each field that the body leaves out. Use PATCH to change only some fields',
             normalizationContext: ['groups' => ['category:read', 'category:detail']],
-            // MCP then gives the processor only the fields that the client sent, as REST does
-            denormalizationContext: [SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE => false],
+            read: false,
         ),
         new Delete(
             uriTemplate: '/categories/{id}',

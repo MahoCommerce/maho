@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use ApiPlatform\Metadata\Patch;
 use Maho\ApiPlatform\Metadata\CustomAttributeSchema;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
@@ -23,7 +24,6 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Query as HttpQuery;
-use ApiPlatform\State\SerializerContextBuilderInterface;
 use Maho\ApiPlatform\CrudResource;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -94,14 +94,22 @@ use Symfony\Component\Serializer\Attribute\Groups;
             description: 'Creates a new product',
             normalizationContext: ['groups' => ['product:read', 'product:detail']],
         ),
+        new Patch(
+            uriTemplate: '/products/{id}',
+            processor: ProductProcessor::class,
+            security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
+            description: 'Change some fields of a product (JSON merge patch): only the fields in the body change, and null resets a field to its default. With ?store=, null makes the store view show the default value',
+            normalizationContext: ['groups' => ['product:read', 'product:detail']],
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             uriTemplate: '/products/{id}',
             processor: ProductProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
-            description: 'Updates a product',
+            description: 'Replace a product: a field that the body leaves out gets the value that a new one has. The type, the stock, the images, the options, the links and the prices for groups and quantities stay. With ?store=, the store view shows the default value for each field that the body leaves out. Use PATCH to change only some fields',
             normalizationContext: ['groups' => ['product:read', 'product:detail']],
-            // MCP then gives the processor only the fields that the client sent, as REST does
-            denormalizationContext: [SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE => false],
+            read: false,
         ),
         new Delete(
             uriTemplate: '/products/{id}',

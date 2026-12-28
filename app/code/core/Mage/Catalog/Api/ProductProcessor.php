@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use Mage_Core_Model_App;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use Mage;
@@ -41,8 +43,12 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         'catalog_search' => Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH,
     ];
 
-    /** The attribute that each scalar field of the DTO sets. A null field leaves the attribute as it is. */
+    /** The attribute that each scalar field of the DTO sets. */
     private const array SCALAR_ATTRIBUTE_FIELDS = [
+        'name' => 'name',
+        'isActive' => 'status',
+        'visibility' => 'visibility',
+        'taxClassId' => 'tax_class_id',
         'description' => 'description',
         'shortDescription' => 'short_description',
         'price' => 'price',
@@ -110,14 +116,14 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         }
 
         $request = $context['request'] ?? null;
-        // The DTO default of categoryIds is [], so only the body tells an empty list from an absent field
-        $categoryIdsSent = array_key_exists('categoryIds', $this->parseRequestBody($request));
-        $fast = $request?->headers->get('X-Fast-Update') === 'true' || $request?->query->get('fast') === 'true';
+        $sent = array_map(strval(...), array_keys($this->parseRequestBody($request)));
+        $isMergePatch = $operation instanceof Patch;
+        $isFast = $request?->headers->get('X-Fast-Update') === 'true' || $request?->query->get('fast') === 'true';
         // The fast path writes attribute values only, so a change of the SKU or the attribute set takes the full path
-        if ($fast && $data->sku === '' && $data->attributeSetId === null) {
-            return $this->fastUpdate((int) $uriVariables['id'], $data, $user, $categoryIdsSent);
+        if ($isFast && $isMergePatch && array_intersect(['sku', 'attributeSetId'], $sent) === []) {
+            return $this->fastUpdate((int) $uriVariables['id'], $data, $user, $sent);
         }
-        return $this->update((int) $uriVariables['id'], $data, $user, $categoryIdsSent);
+        return $this->update((int) $uriVariables['id'], $data, $user, $sent, $isMergePatch);
     }
 
     private static function service(): Mage_Catalog_Service_Product
@@ -130,108 +136,85 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
     {
         $service = self::service();
         $product = $service->newProduct($data->type ?: Mage_Catalog_Model_Product_Type::TYPE_SIMPLE, $data->attributeSetId ?: null);
-        $product->setSku($data->sku)->setName($data->name);
-        if ($data->isActive === false) {
-            $product->setStatus(Mage_Catalog_Model_Product_Status::STATUS_DISABLED);
-        }
-        $visibility = $this->toVisibility($data->visibility);
-        if ($visibility !== null) {
-            $product->setVisibility($visibility);
-        }
-        if ($data->taxClassId !== null) {
-            $product->setTaxClassId($data->taxClassId);
-        }
-        $product->addData($this->collectAttributeData($data));
-        $product->addData($this->collectCustomAttributeData($product, $data));
+        $product->setSku($data->sku);
+        [$values] = $this->readAttributes($product, $data, [], false);
+        $product->addData(array_filter($values, static fn(mixed $value): bool => $value !== null));
         $allowedStoreIds = $user->getAllowedStoreIds();
         $service->setWebsiteIds($product, $data->websiteIds ?? $service->getDefaultWebsiteIds(StoreContext::getStoreId(), $allowedStoreIds), $allowedStoreIds);
         if ($data->categoryIds !== []) {
             $product->setCategoryIds(array_map(intval(...), $data->categoryIds));
         }
-        $this->applyStockData($product, $data);
+        $this->applyStockData($product, $this->toStockData($data));
         $service->save($product);
         $this->logApiActivity('catalog/product', 'create', null, $product);
 
         return $this->refreshDto($product);
     }
 
-    private function update(int $id, Product $data, ApiUser $user, bool $categoryIdsSent): Product
+    /**
+     * Change the fields $sent of the product $id, or with $isMergePatch false, also give each other field the value of
+     * a new product. The stock changes only with stockData or stockQty: it is a record of its own at /inventory/{sku}.
+     *
+     * @param list<string> $sent
+     */
+    private function update(int $id, Product $data, ApiUser $user, array $sent, bool $isMergePatch): Product
     {
         $service = self::service();
         $product = $service->getById($id, $this->resolveWriteScope($user));
         $service->assertInStores($product, $user->getAllowedStoreIds());
+        $this->assertSameType($product, $data, $sent);
         $oldData = $product->getData();
+        // In a store view, only the attributes with a value for each store view get the value of a new product
+        $isReplace = !$isMergePatch && (int) $product->getStoreId() === Mage_Core_Model_App::ADMIN_STORE_ID;
+        $isWritten = static fn(string $field): bool => $isReplace || in_array($field, $sent, true);
 
-        if ($data->name !== '') {
-            $product->setName($data->name);
-        }
-        if ($data->sku !== '') {
+        if ($isWritten('sku')) {
             $product->setSku($data->sku);
         }
-        if ($data->isActive !== null) {
-            $product->setStatus($data->isActive ? Mage_Catalog_Model_Product_Status::STATUS_ENABLED : Mage_Catalog_Model_Product_Status::STATUS_DISABLED);
+        if ($isWritten('attributeSetId')) {
+            $product->setAttributeSetId($data->attributeSetId ?? $service->newProduct()->getAttributeSetId());
         }
-        if ($data->visibility !== null) {
-            $product->setVisibility($this->toVisibility($data->visibility));
+        [$values, $useDefault] = $this->readAttributes($product, $data, $sent, $isMergePatch);
+        $product->addData($values);
+        $service->useDefault($product, $useDefault);
+        if ($isWritten('websiteIds')) {
+            $allowedStoreIds = $user->getAllowedStoreIds();
+            $service->setWebsiteIds($product, $data->websiteIds ?? $service->getDefaultWebsiteIds(StoreContext::getStoreId(), $allowedStoreIds), $allowedStoreIds);
         }
-        if ($data->attributeSetId !== null) {
-            $product->setAttributeSetId($data->attributeSetId);
-        }
-        if ($data->taxClassId !== null) {
-            $product->setTaxClassId($data->taxClassId);
-        }
-        $product->addData($this->collectAttributeData($data));
-        $product->addData($this->collectCustomAttributeData($product, $data));
-        $service->useDefault($product, array_map(strval(...), $data->useDefault ?? []));
-        if ($data->websiteIds !== null) {
-            $service->setWebsiteIds($product, $data->websiteIds, $user->getAllowedStoreIds());
-        }
-        if ($categoryIdsSent) {
+        if ($isWritten('categoryIds')) {
             $product->setCategoryIds(array_map(intval(...), $data->categoryIds));
         }
-        $this->applyStockData($product, $data);
+        $this->applyStockData($product, $this->toStockData($data, $isMergePatch));
 
         // A store view write stores only the fields of the request.
-        StoreScopeWrite::keepInheritedValues(
-            $product,
-            $oldData,
-            StoreScopeWrite::requestedCodes($data, $data->isActive !== null ? ['status'] : []),
-        );
+        StoreScopeWrite::keepInheritedValues($product, $oldData, $values);
         $service->save($product);
         $this->logApiActivity('catalog/product', 'update', $oldData, $product);
 
         return $this->refreshDto($product);
     }
 
-    private function fastUpdate(int $id, Product $data, ApiUser $user, bool $categoryIdsSent): Product
+    /**
+     * @param list<string> $sent
+     */
+    private function fastUpdate(int $id, Product $data, ApiUser $user, array $sent): Product
     {
         $service = self::service();
-        $storeId = $this->resolveWriteScope($user);
-        $product = $service->getById($id, $storeId);
+        $product = $service->getById($id, $this->resolveWriteScope($user));
         $service->assertInStores($product, $user->getAllowedStoreIds());
+        $this->assertSameType($product, $data, $sent);
         $oldData = $product->getData();
 
-        $attrData = $this->collectAttributeData($data) + $this->collectCustomAttributeData($product, $data);
-        if ($data->name !== '') {
-            $attrData['name'] = $data->name;
-        }
-        if ($data->visibility !== null) {
-            $attrData['visibility'] = $this->toVisibility($data->visibility);
-        }
-        if ($data->isActive !== null) {
-            $attrData['status'] = $data->isActive ? Mage_Catalog_Model_Product_Status::STATUS_ENABLED : Mage_Catalog_Model_Product_Status::STATUS_DISABLED;
-        }
-        if ($data->taxClassId !== null) {
-            $attrData['tax_class_id'] = $data->taxClassId;
-        }
+        [$values, $useDefault] = $this->readAttributes($product, $data, $sent, true);
+        $allowedStoreIds = $user->getAllowedStoreIds();
         $service->updateWithoutSave(
             $product,
-            $attrData,
-            array_map(strval(...), $data->useDefault ?? []),
-            $this->toStockData($data),
-            $categoryIdsSent ? $data->categoryIds : null,
-            $data->websiteIds,
-            $user->getAllowedStoreIds(),
+            $values,
+            $useDefault,
+            $this->toStockData($data, true),
+            in_array('categoryIds', $sent, true) ? $data->categoryIds : null,
+            in_array('websiteIds', $sent, true) ? $data->websiteIds ?? $service->getDefaultWebsiteIds(StoreContext::getStoreId(), $allowedStoreIds) : null,
+            $allowedStoreIds,
         );
 
         $this->logApiActivity('catalog/product', 'update', $oldData, $product);
@@ -240,33 +223,79 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Return the attribute values that the dedicated fields of the request set, by code: a date in the midnight form
-     * of the admin, a flag as 0 or 1.
-     *
-     * @return array<string, mixed>
-     * @throws Mage_Core_Exception_Input for an invalid date
+     * @param list<string> $sent
+     * @throws Mage_Core_Exception_Input when the request changes the type of $product
      */
-    private function collectAttributeData(Product $data): array
+    private function assertSameType(Mage_Catalog_Model_Product $product, Product $data, array $sent): void
     {
-        $attrData = [];
-        foreach (self::SCALAR_ATTRIBUTE_FIELDS as $property => $code) {
-            if ($data->$property !== null) {
-                $attrData[$code] = is_bool($data->$property) ? (int) $data->$property : $data->$property;
-            }
+        if (in_array('type', $sent, true) && $data->type !== $product->getTypeId()) {
+            throw new Mage_Core_Exception_Input()->addError('type', Mage::helper('catalog')->__('The type of a product cannot change.'));
         }
-        foreach (self::DATE_ATTRIBUTE_FIELDS as $property => $code) {
-            if ($data->$property !== null) {
-                $attrData[$code] = $this->toDate($data->$property, $code);
-            }
+    }
+
+    /**
+     * Return the attribute values that a write of $product sets, by code, and the codes of the attributes whose
+     * store view value goes back to the default value. A null field, and with $isMergePatch false a field that is not
+     * in $sent, gets the value of a new product.
+     *
+     * @param list<string> $sent
+     * @return array{array<string, mixed>, list<string>}
+     */
+    private function readAttributes(Mage_Catalog_Model_Product $product, Product $data, array $sent, bool $isMergePatch): array
+    {
+        $isStoreReplace = !$isMergePatch && (int) $product->getStoreId() !== Mage_Core_Model_App::ADMIN_STORE_ID;
+        [$values, $resets] = $this->collectAttributeData($data, $isMergePatch || $isStoreReplace ? $sent : null);
+        $custom = $data->customAttributes ?? [];
+        $values += array_diff_key($this->collectCustomAttributeData($product, $data), array_filter($custom, is_null(...)));
+        $isCustomReplace = !$isMergePatch || in_array('customAttributes', $sent, true) && $data->customAttributes === null;
+        $resets = [
+            ...$resets,
+            ...array_keys(array_filter($custom, is_null(...))),
+            ...($isCustomReplace ? array_keys(array_diff_key(Product::customAttributeDefinitions($product), $custom)) : []),
+        ];
+        if ($isStoreReplace) {
+            $left = array_values(array_diff_key(self::SCALAR_ATTRIBUTE_FIELDS + self::DATE_ATTRIBUTE_FIELDS, array_flip($sent)));
+            $resets = array_values(array_filter([...$resets, ...$left], $product->getExistsStoreValueFlag(...)));
         }
-        // An attribute that this install does not have, such as gtin on an old install, is skipped
-        foreach (array_keys($attrData) as $code) {
+        [$defaults, $useDefault] = StoreScopeWrite::resetValues($product, $resets, self::service()->newProduct()->getData());
+        return [$values + $defaults, [...array_map(strval(...), $data->useDefault ?? []), ...$useDefault]];
+    }
+
+    /**
+     * Return the attribute values that the dedicated fields of the request set, by code, and the codes of the fields
+     * that have no value. A date is in the midnight form of the admin, and a flag is 0 or 1.
+     *
+     * @param list<string>|null $fields the fields to read, or null for all of them
+     * @return array{array<string, mixed>, list<string>}
+     * @throws Mage_Core_Exception_Input for an invalid date or visibility
+     */
+    private function collectAttributeData(Product $data, ?array $fields): array
+    {
+        $values = [];
+        $missing = [];
+        foreach (self::SCALAR_ATTRIBUTE_FIELDS + self::DATE_ATTRIBUTE_FIELDS as $property => $code) {
+            if ($fields !== null && !in_array($property, $fields, true)) {
+                continue;
+            }
             $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $code);
             if (!$attribute || !$attribute->getId()) {
-                unset($attrData[$code]);
+                // An attribute that this install does not have, such as gtin on an old install, is skipped
+                continue;
             }
+            $value = $data->$property;
+            if ($value === null) {
+                $missing[] = $code;
+                continue;
+            }
+            $values[$code] = match (true) {
+                $property === 'isActive' => $value ? Mage_Catalog_Model_Product_Status::STATUS_ENABLED : Mage_Catalog_Model_Product_Status::STATUS_DISABLED,
+                $property === 'visibility' => $this->toVisibility($value),
+                isset(self::DATE_ATTRIBUTE_FIELDS[$property]) => $this->toDate($value, $code),
+                is_bool($value) => (int) $value,
+                default => $value,
+            };
         }
-        return $attrData;
+        return [$values, $missing];
     }
 
     /**
@@ -294,22 +323,24 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Return the stock change of the request: the stockData map, in snake case or camel case, and the stockQty
-     * shortcut.
+     * shortcut. With $isMergePatch, a null in the map gives the value of a new stock item.
      *
      * @return array<string, float|int>
      */
-    private function toStockData(Product $data): array
+    private function toStockData(Product $data, bool $isMergePatch = false): array
     {
-        $stockData = StockUpdateProcessor::readColumns($data->stockData ?? [], 'stockData');
+        $stockData = StockUpdateProcessor::readColumns($data->stockData ?? [], 'stockData', $isMergePatch);
         if (!isset($stockData['qty']) && $data->stockQty !== null) {
             $stockData['qty'] = $data->stockQty;
         }
         return $stockData;
     }
 
-    private function applyStockData(Mage_Catalog_Model_Product $product, Product $data): void
+    /**
+     * @param array<string, float|int> $stockData
+     */
+    private function applyStockData(Mage_Catalog_Model_Product $product, array $stockData): void
     {
-        $stockData = $this->toStockData($data);
         if ($stockData !== []) {
             $product->setStockData($stockData);
         }
@@ -318,11 +349,8 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
     /**
      * @throws Mage_Core_Exception_Input for an unknown visibility
      */
-    private function toVisibility(?string $visibility): ?int
+    private function toVisibility(string $visibility): int
     {
-        if ($visibility === null) {
-            return null;
-        }
         return self::VISIBILITY_MAP[$visibility] ?? throw new Mage_Core_Exception_Input()->addError(
             'visibility',
             'visibility must be one of: ' . implode(', ', array_keys(self::VISIBILITY_MAP)),

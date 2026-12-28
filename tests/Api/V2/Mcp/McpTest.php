@@ -508,7 +508,7 @@ describe('MCP tool dispatch', function (): void {
         expect(mcpRefusal($updated))->toBeNull();
 
         // The store view inherits the description, so it shows a later change of the global value
-        expect(apiPut("/api/rest/v2/products/{$id}", ['description' => 'New'], $token)['status'])->toBe(200);
+        expect(apiPatch("/api/rest/v2/products/{$id}", ['description' => 'New'], $token)['status'])->toBe(200);
         $read = apiGet("/api/rest/v2/products/{$id}?store={$store}", $token)['json'];
         expect($read['name'])->toBe('Store name')
             ->and($read['description'])->toBe('New');

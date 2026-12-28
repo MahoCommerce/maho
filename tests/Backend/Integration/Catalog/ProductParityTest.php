@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Mage\Catalog\Api\Product;
 use Mage\Catalog\Api\ProductProcessor;
 use Tests\Helpers\AdminApiParity;
@@ -67,7 +67,7 @@ function productAdminFields(string $sku, array $product = []): array
  */
 function productViaApi(array $body, ?int $id = null, bool $delete = false, ?array $allowedStoreIds = null): array
 {
-    $method = $delete ? 'DELETE' : ($id ? 'PUT' : 'POST');
+    $method = $delete ? 'DELETE' : ($id ? 'PATCH' : 'POST');
     $request = AdminApiParity::jsonRequest($method, '/api/rest/v2/products' . ($id ? "/{$id}" : ''), $body);
     $dto = new Product();
     foreach ($body as $property => $value) {
@@ -75,7 +75,7 @@ function productViaApi(array $body, ?int $id = null, bool $delete = false, ?arra
     }
     $operation = match ($method) {
         'DELETE' => new Delete(),
-        'PUT' => new Put(),
+        'PATCH' => new Patch(),
         default => new Post(),
     };
     return AdminApiParity::api($request, fn(): ?Product => new ProductProcessor(AdminApiParity::adminSecurity($allowedStoreIds))
@@ -90,13 +90,13 @@ function productViaApi(array $body, ?int $id = null, bool $delete = false, ?arra
  */
 function productViaApiFast(array $body, int $id): array
 {
-    $request = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/products/{$id}?fast=true", $body);
+    $request = AdminApiParity::jsonRequest('PATCH', "/api/rest/v2/products/{$id}?fast=true", $body);
     $dto = new Product();
     foreach ($body as $property => $value) {
         $dto->{$property} = $value;
     }
     return AdminApiParity::api($request, fn(): ?Product => new ProductProcessor(AdminApiParity::adminSecurity())
-        ->process($dto, new Put(), ['id' => $id], ['request' => $request]));
+        ->process($dto, new Patch(), ['id' => $id], ['request' => $request]));
 }
 
 function productParityCreate(string $sku): Mage_Catalog_Model_Product

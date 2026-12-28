@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use Mage_Core_Model_App;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use Mage;
@@ -26,6 +28,36 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
  */
 final class CategoryProcessor extends \Maho\ApiPlatform\Processor
 {
+    /** The attribute that each field of the DTO sets. */
+    private const array ATTRIBUTE_FIELDS = [
+        'name' => 'name',
+        'isActive' => 'is_active',
+        'includeInMenu' => 'include_in_menu',
+        'urlKey' => 'url_key',
+        'description' => 'description',
+        'position' => 'position',
+        'metaTitle' => 'meta_title',
+        'metaDescription' => 'meta_description',
+        'metaKeywords' => 'meta_keywords',
+        'displayMode' => 'display_mode',
+        'pageLayout' => 'page_layout',
+        'metaRobots' => 'meta_robots',
+        'isAnchor' => 'is_anchor',
+        'availableSortBy' => 'available_sort_by',
+        'defaultSortBy' => 'default_sort_by',
+        'landingPageId' => 'landing_page',
+        'image' => 'image',
+        'customDesign' => 'custom_design',
+        'customDesignFrom' => 'custom_design_from',
+        'customDesignTo' => 'custom_design_to',
+        'customLayoutUpdate' => 'custom_layout_update',
+        'customUseParentSettings' => 'custom_use_parent_settings',
+        'customApplyToProducts' => 'custom_apply_to_products',
+        'filterPriceRange' => 'filter_price_range',
+    ];
+
+    private const array NEW_CATEGORY = ['is_active' => 1, 'include_in_menu' => 1];
+
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?Category
     {
@@ -46,15 +78,17 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         $this->normalizeProductPositions($data);
 
         if (isset($uriVariables['id'])) {
-            return $this->handleUpdate((int) $uriVariables['id'], $data, $user);
+            $sent = array_map(strval(...), array_keys($this->parseRequestBody($context['request'] ?? null)));
+            return $this->handleUpdate((int) $uriVariables['id'], $data, $user, $sent, $operation instanceof Patch);
         }
 
         $category = $service->newCategory($data->parentId ?? StoreContext::getRootCategoryId(), $user->getAllowedStoreIds());
-        $category->setName($data->name)
-            ->setIsActive(($data->isActive ?? true) ? 1 : 0)
-            ->setIncludeInMenu(($data->includeInMenu ?? true) ? 1 : 0)
-            ->setUrlKey($data->urlKey);
-        $this->applyCategoryData($category, $data);
+        $category->assignAttributeSet($data->attributeSetId);
+        [$values] = $this->readAttributes($category, $data, [], false);
+        $category->addData(array_filter($values, static fn(mixed $value): bool => $value !== null));
+        if (!empty($data->productPositions)) {
+            $service->setProductPositions($category, $data->productPositions);
+        }
         $service->save($category, 'customAttributes.');
         $this->logApiActivity('catalog/category', 'create', null, $category);
 
@@ -67,75 +101,101 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         return Mage::getService('catalog/category');
     }
 
-    private function handleUpdate(int $id, Category $data, ApiUser $user): Category
+    /**
+     * Change the fields $sent of the category $id, or with $isMergePatch false, also give each other field the value of
+     * a new category. The position in the tree changes only with parentId and position.
+     *
+     * @param list<string> $sent
+     */
+    private function handleUpdate(int $id, Category $data, ApiUser $user, array $sent, bool $isMergePatch): Category
     {
         $service = self::service();
-        $storeId = $this->resolveWriteScope($user);
-        $category = $service->getById($id, $storeId);
+        $category = $service->getById($id, $this->resolveWriteScope($user));
         $service->assertInStores($category, $user->getAllowedStoreIds());
         $oldData = $category->getData();
+        // In a store view, only the attributes with a value for each store view get the value of a new category
+        $isReplace = !$isMergePatch && (int) $category->getStoreId() === Mage_Core_Model_App::ADMIN_STORE_ID;
+        $isWritten = static fn(string $field): bool => $isReplace || in_array($field, $sent, true);
 
-        if ($data->name !== '') {
-            $category->setName($data->name);
-        }
-        if ($data->isActive !== null) {
-            $category->setIsActive($data->isActive ? 1 : 0);
-        }
-        if ($data->includeInMenu !== null) {
-            $category->setIncludeInMenu($data->includeInMenu ? 1 : 0);
-        }
-        if ($data->urlKey !== null) {
-            $category->setUrlKey($data->urlKey);
+        if ($isWritten('parentId') && $data->parentId === null) {
+            throw new \Mage_Core_Exception_Input()->addError('parent_id', Mage::helper('catalog')->__('A category must have a parent category.'));
         }
         if ($data->parentId !== null && $data->parentId !== $category->getParentId()) {
             $service->move($category, $data->parentId, storeIds: $user->getAllowedStoreIds());
         }
+        if ($isWritten('attributeSetId')) {
+            // Without a set, a category takes the set of its parent, as a new one
+            ($data->attributeSetId === null ? $category->unsetData('attribute_set_id') : $category)->assignAttributeSet($data->attributeSetId);
+        }
 
-        $this->applyCategoryData($category, $data);
-        $service->useDefault($category, array_map(strval(...), $data->useDefault ?? []));
+        [$values, $useDefault] = $this->readAttributes($category, $data, $sent, $isMergePatch);
+        $category->addData($values);
+        if (!empty($data->productPositions)) {
+            $service->setProductPositions($category, $data->productPositions);
+        }
+        $service->useDefault($category, $useDefault);
 
         // A store view write stores only the fields of the request.
-        StoreScopeWrite::keepInheritedValues($category, $oldData, StoreScopeWrite::requestedCodes($data));
+        StoreScopeWrite::keepInheritedValues($category, $oldData, $values);
         $service->save($category, 'customAttributes.');
         $this->logApiActivity('catalog/category', 'update', $oldData, $category);
 
         return $this->refreshDto($category);
     }
 
-    private function applyCategoryData(Mage_Catalog_Model_Category $category, Category $data): void
+    /**
+     * Return the attribute values that a write of $category sets, by code, and the codes of the attributes whose
+     * store view value goes back to the default value. A null field, and with $isMergePatch false a field that is not
+     * in $sent, gets the value of a new category.
+     *
+     * @param list<string> $sent
+     * @return array{array<string, mixed>, list<string>}
+     */
+    private function readAttributes(Mage_Catalog_Model_Category $category, Category $data, array $sent, bool $isMergePatch): array
     {
-        $category->assignAttributeSet($data->attributeSetId);
-        $fields = [
-            'description' => $data->description,
-            'position' => $data->position,
-            'meta_title' => $data->metaTitle,
-            'meta_description' => $data->metaDescription,
-            'meta_keywords' => $data->metaKeywords,
-            'display_mode' => $data->displayMode,
-            'page_layout' => $data->pageLayout,
-            'meta_robots' => $data->metaRobots,
-            'is_anchor' => $data->isAnchor,
-            'available_sort_by' => $data->availableSortBy,
-            'default_sort_by' => $data->defaultSortBy,
-            'landing_page' => $data->landingPageId,
-            'image' => $data->image,
-            'custom_design' => $data->customDesign,
-            'custom_design_from' => $data->customDesignFrom,
-            'custom_design_to' => $data->customDesignTo,
-            'custom_layout_update' => $data->customLayoutUpdate,
-            'custom_use_parent_settings' => $data->customUseParentSettings,
-            'custom_apply_to_products' => $data->customApplyToProducts,
-            'filter_price_range' => $data->filterPriceRange,
+        $isStoreReplace = !$isMergePatch && (int) $category->getStoreId() !== Mage_Core_Model_App::ADMIN_STORE_ID;
+        [$values, $resets] = $this->collectAttributeData($category, $data, $isMergePatch || $isStoreReplace ? $sent : null);
+        $custom = $data->customAttributes ?? [];
+        $definitions = array_intersect_key(CustomAttributes::userDefined(Mage_Catalog_Model_Category::ENTITY), $category->getAttributes());
+        $values += array_diff_key($this->collectCustomAttributeData($category, $custom), array_filter($custom, is_null(...)));
+        $isCustomReplace = !$isMergePatch || in_array('customAttributes', $sent, true) && $data->customAttributes === null;
+        $resets = [
+            ...array_values(array_diff($resets, ['position'])),
+            ...array_keys(array_filter($custom, is_null(...))),
+            ...($isCustomReplace ? array_keys(array_diff_key($definitions, $custom)) : []),
         ];
-        foreach ($fields as $code => $value) {
-            if ($value !== null) {
-                $category->setData($code, $this->toModelValue($code, $value));
+        if ($isStoreReplace) {
+            $left = array_values(array_diff_key(self::ATTRIBUTE_FIELDS, array_flip($sent)));
+            $resets = array_values(array_filter([...$resets, ...$left], $category->getExistsStoreValueFlag(...)));
+        }
+        [$defaults, $useDefault] = StoreScopeWrite::resetValues($category, $resets, self::NEW_CATEGORY);
+        return [$values + $defaults, [...array_map(strval(...), $data->useDefault ?? []), ...$useDefault]];
+    }
+
+    /**
+     * Return the attribute values that the dedicated fields of the request set, by code, and the codes of the fields
+     * that have no value.
+     *
+     * @param list<string>|null $fields the fields to read, or null for all of them
+     * @return array{array<string, mixed>, list<string>}
+     */
+    private function collectAttributeData(Mage_Catalog_Model_Category $category, Category $data, ?array $fields): array
+    {
+        $values = [];
+        $missing = [];
+        foreach (self::ATTRIBUTE_FIELDS as $property => $code) {
+            if ($fields !== null && !in_array($property, $fields, true)) {
+                continue;
+            }
+            $value = $data->$property;
+            if ($value === null) {
+                $missing[] = $code;
+            } elseif ($property !== 'image' || $value === '' || $value !== $category->getImageUrl()) {
+                // A read gives the URL of the image, so a client that sends it back keeps the image
+                $values[$code] = $this->toModelValue($code, $value);
             }
         }
-        $this->applyCustomAttributes($category, $data->customAttributes ?? []);
-        if (!empty($data->productPositions)) {
-            self::service()->setProductPositions($category, $data->productPositions);
-        }
+        return [$values, $missing];
     }
 
     /**
@@ -161,7 +221,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
     private function toModelValue(string $code, array|bool|float|int|string $value): array|bool|float|int|string|null
     {
         return match ($code) {
-            'is_anchor', 'custom_use_parent_settings', 'custom_apply_to_products' => $value ? 1 : 0,
+            'is_active', 'include_in_menu', 'is_anchor', 'custom_use_parent_settings', 'custom_apply_to_products' => $value ? 1 : 0,
             'filter_price_range' => (float) $value > 0 ? (float) $value : null,
             'landing_page' => (int) $this->scalarValue($code, $value) > 0 ? (int) $value : null,
             'available_sort_by' => $this->toSortByCodes($value),
@@ -211,24 +271,27 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Apply the values of the customAttributes map: the user-defined attributes of the category. A
+     * Return the values of the customAttributes map, by code: the user-defined attributes of the category. A
      * user-defined attribute must be in the set of the category, because the nightly
      * eav_clean_orphaned_records cron deletes a value whose attribute is not in the set.
      *
      * @param array<string, mixed> $attributes
+     * @return array<string, mixed>
      * @throws \Mage_Core_Exception_Input
      */
-    private function applyCustomAttributes(Mage_Catalog_Model_Category $category, array $attributes): void
+    private function collectCustomAttributeData(Mage_Catalog_Model_Category $category, array $attributes): array
     {
         if ($attributes === []) {
-            return;
+            return [];
         }
+        $values = new \Maho\DataObject();
         CustomAttributes::apply(
-            $category,
+            $values,
             $attributes,
             CustomAttributes::userDefined(Mage_Catalog_Model_Category::ENTITY),
             array_keys($category->getAttributes()),
         );
+        return $values->getData();
     }
 
     /**
