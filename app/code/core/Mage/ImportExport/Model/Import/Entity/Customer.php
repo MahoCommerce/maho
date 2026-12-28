@@ -210,7 +210,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
             foreach ($bunch as $rowNum => $rowData) {
                 if (self::SCOPE_DEFAULT === $this->getRowScope($rowData) && $this->validateRow($rowData, $rowNum)) {
-                    $idToDelete[] = $this->_oldCustomers[$rowData[self::COL_EMAIL]][$rowData[self::COL_WEBSITE]];
+                    $idToDelete[] = $this->_oldCustomers[$rowData[self::COL_EMAIL]][$rowData[self::COL_WEBSITE] ?? ''];
                 }
             }
             if ($idToDelete !== []) {
@@ -541,7 +541,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         if (self::SCOPE_DEFAULT === $rowScope) {
             $this->_processedEntitiesCount++;
             $email   = $rowData[self::COL_EMAIL];
-            $website = $rowData[self::COL_WEBSITE];
+            $website = $rowData[self::COL_WEBSITE] ?? '';
         }
 
         $emailToLower = strtolower((string) $rowData[self::COL_EMAIL]);
