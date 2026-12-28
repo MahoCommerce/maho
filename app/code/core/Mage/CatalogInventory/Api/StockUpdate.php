@@ -95,6 +95,9 @@ class StockUpdate extends CrudResource
     /** Admin ACL gate. Stock changes are gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
+    /** Stock has no admin page of its own: it is a tab of the product page. */
+    public const bool ADMIN_RECORD_PAGE = false;
+
     #[ApiProperty(identifier: true)]
     public string $sku = '';
 
