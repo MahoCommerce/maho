@@ -65,6 +65,9 @@ function cprcRoot(array $children, string $type = 'salesrule/rule_condition_comb
     return ['type' => $type, 'aggregator' => 'all', 'value' => true, 'conditions' => $children];
 }
 
+/**
+ * @return array<string, string>
+ */
 function cprcSubtotal(string $value = '50'): array
 {
     return ['type' => 'salesrule/rule_condition_address', 'attribute' => 'base_subtotal', 'operator' => '>=', 'value' => $value];
@@ -134,6 +137,9 @@ function cprcAllGroupIds(): array
     return array_map(intval(...), Mage::getResourceModel('customer/group_collection')->getAllIds());
 }
 
+/**
+ * @param array{json: array{details?: array{errors?: list<array{field: string, message: string}>, ...}, ...}, ...} $response
+ */
 function cprcErrorFields(array $response): array
 {
     return array_column($response['json']['details']['errors'] ?? [], 'field');

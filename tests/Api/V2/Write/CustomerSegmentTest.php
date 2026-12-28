@@ -60,6 +60,9 @@ function csegCreate(
     return $response;
 }
 
+/**
+ * @param array{json: array{member?: list<array{id?: int|string|null, ...}>, ...}|list<array{id?: int|string|null, ...}>, ...} $response
+ */
 function csegMembers(array $response): array
 {
     return $response['json']['member'] ?? $response['json']['hydra:member'] ?? (array_is_list($response['json']) ? $response['json'] : []);

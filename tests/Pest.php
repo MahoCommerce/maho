@@ -257,6 +257,8 @@ function cleanupTestData(): void
 /**
  * Helper to extract items from API Platform collection responses.
  * Handles both JSON-LD (hydra:member / member) and plain array formats.
+ *
+ * @param array{json: array{member?: list<array{id?: int|string|null, ...}>, ...}|list<array{id?: int|string|null, ...}>, ...} $response
  */
 function getItems(array $response): array
 {

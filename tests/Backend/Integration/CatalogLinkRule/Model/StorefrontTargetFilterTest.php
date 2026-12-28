@@ -38,6 +38,9 @@ function clsfProduct(string $sku, array $data = [], bool $inStock = true): int
     return (int) $product->getId();
 }
 
+/**
+ * @return array<string, string>
+ */
 function clsfSkuCondition(string $type, string $operator, string $value): array
 {
     return ['type' => $type, 'attribute' => 'sku', 'operator' => $operator, 'value' => $value];

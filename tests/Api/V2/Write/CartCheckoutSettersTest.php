@@ -23,6 +23,8 @@ afterAll(function (): void {
 
 /**
  * A complete US checkout address in the API camelCase shape.
+ *
+ * @return array<string, string[]|string>
  */
 function checkoutSetterAddress(): array
 {

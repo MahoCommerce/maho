@@ -37,7 +37,11 @@ function withShippingConfig(array $values, callable $body): mixed
     }
 }
 
-/** The configuration that makes flat rate an error row for a US address. */
+/**
+ * The configuration that makes flat rate an error row for a US address.
+ *
+ * @return array<string, string>
+ */
 function flatrateErrorRowConfig(): array
 {
     return [

@@ -93,6 +93,9 @@ function dynRule(
     return $rule;
 }
 
+/**
+ * @return array<string, string>
+ */
 function dynStockCondition(string $attribute, string $operator, string $value): array
 {
     return [
@@ -103,6 +106,9 @@ function dynStockCondition(string $attribute, string $operator, string $value): 
     ];
 }
 
+/**
+ * @return array<string, string>
+ */
 function dynSkuCondition(string $operator, string $value): array
 {
     return [
@@ -529,6 +535,9 @@ function dynMultiselectAttribute(bool $global): array
     return ['code' => $code, 'optionA' => (int) $options['A']];
 }
 
+/**
+ * @param array{code: string, optionA: int} $attribute
+ */
 function dynMultiselectCondition(string $type, array $attribute): array
 {
     return [

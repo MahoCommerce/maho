@@ -77,6 +77,8 @@ function newsletterStrictQueueCollection(): Mage_Newsletter_Model_Resource_Queue
  * - queue B with 1 queue_link row (unsent)
  *
  * Returns ['template_id', 'queue_a_id', 'queue_b_id', 'subscriber_ids'].
+ *
+ * @return array{template_id: int, queue_a_id: int, queue_b_id: int, subscriber_ids: list<int>}
  */
 function newsletterInsertQueueFixture(): array
 {
@@ -137,6 +139,8 @@ function newsletterInsertQueueFixture(): array
 
 /**
  * Remove newsletter fixture data (links, queues, template, subscribers).
+ *
+ * @param array{template_id: int, queue_a_id: int, queue_b_id: int, subscriber_ids: list<int>} $fixture
  */
 function newsletterCleanQueueFixture(array $fixture): void
 {

@@ -269,6 +269,9 @@ describe('layered navigation block', function (): void {
                 return $this->testLayer;
             }
 
+            /**
+             * @return \Maho\DataObject[]
+             */
             #[\Override]
             public function getFilters(): array
             {

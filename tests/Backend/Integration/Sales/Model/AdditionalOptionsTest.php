@@ -17,6 +17,9 @@ function additionalOptionsProduct(): Mage_Catalog_Model_Product
     return $product;
 }
 
+/**
+ * @return array<int, array<string, string>>
+ */
 function additionalOptionsNote(): array
 {
     return [['label' => 'Note', 'value' => 'Hello']];

@@ -48,6 +48,9 @@ function fakeProcess(string $code, ?Throwable $failWith = null): RunnerFakeProce
     return $process;
 }
 
+/**
+ * @param string[] $codes
+ */
 function runnerProgress(array $codes): Mage_Index_Model_Progress
 {
     $steps = array_map(fn(string $code): array => ['code' => $code, 'name' => ucfirst($code)], $codes);

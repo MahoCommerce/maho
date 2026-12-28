@@ -61,6 +61,8 @@ function tagStrictAdapter(): \Maho\Db\Adapter\AdapterInterface
 /**
  * Insert minimal fixture data for tag tests.
  * Returns an array with keys: tag_id, product_id, customer_id, store_id, tag_relation_id.
+ *
+ * @return array{tag_id: int, product_id: int, customer_id: int, store_id: int, tag_relation_id: int}
  */
 function tagTestInsertFixture(): array
 {
@@ -113,6 +115,8 @@ function tagTestInsertFixture(): array
 
 /**
  * Remove tag fixture data (relation + summary + tag).
+ *
+ * @param array{tag_id: int, ...} $fixture
  */
 function tagTestCleanFixture(array $fixture): void
 {

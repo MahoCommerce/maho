@@ -95,6 +95,9 @@ class JsonRpcClient
         ]);
     }
 
+    /**
+     * @param array{id: int, ...} $payload
+     */
     private function makeRequest(array $payload): JsonRpcResponse
     {
         // The base URL is the api.php entry point; the legacy JSON-RPC adapter

@@ -507,6 +507,9 @@ class PriceTemplateTest_WeeeHelper extends Mage_Weee_Helper_Data
         return $this->getPriceDisplayType() === $compareTo;
     }
 
+    /**
+     * @return \Maho\DataObject[]
+     */
     #[\Override]
     public function getProductWeeeAttributesForRenderer($product, $shipping = null, $billing = null, $website = null, $calculateTaxes = false): array
     {

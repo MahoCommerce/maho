@@ -42,6 +42,7 @@ const CUSTOMER_PARITY_PASSWORD = 'Password123!';
  * Post $params to $action of a storefront controller of the customer module, as the browser does.
  *
  * @param class-string<Mage_Core_Controller_Front_Action> $controllerClass
+ * @param array<string, int|string|array<int|string, string>> $params
  * @return array{success: list<string>, errors: list<string>}
  */
 function customerParityWeb(string $controllerClass, string $controller, string $action, array $params): array

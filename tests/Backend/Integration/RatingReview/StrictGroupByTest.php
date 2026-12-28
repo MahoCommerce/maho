@@ -39,6 +39,8 @@ beforeEach(function (): void {
  * Insert a minimal review + rating vote fixture.
  * Returns an array of IDs for cleanup, including:
  *   review_id, vote_id, entity_pk_value, rating_id, option_id, aggregate_ids
+ *
+ * @return array{review_id: int, vote_id: int, entity_pk_value: int, rating_id: int, option_id: int, store_id: int, rating_store_inserted: bool}
  */
 function ratingReviewInsertFixture(): array
 {
@@ -138,6 +140,8 @@ function ratingReviewInsertFixture(): array
 
 /**
  * Remove the fixture created by ratingReviewInsertFixture().
+ *
+ * @param array{review_id: int, vote_id: int, entity_pk_value: int, rating_id: int, option_id: int, store_id: int, rating_store_inserted: bool} $fixture
  */
 function ratingReviewCleanFixture(array $fixture): void
 {

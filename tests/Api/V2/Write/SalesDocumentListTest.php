@@ -113,6 +113,9 @@ function salesListOrderOrSkip(): array
     return $order;
 }
 
+/**
+ * @param array{json: array{member?: list<array{id: int, ...}>, ...}, ...} $response
+ */
 function salesListIds(array $response): array
 {
     return array_map(intval(...), array_column($response['json']['member'] ?? [], 'id'));

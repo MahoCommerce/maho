@@ -98,6 +98,8 @@ function salesGroupByFirstProduct(): array
 /**
  * Create an order with a gift message, a payment record and two tax rows.
  * Returns ['order_id' => ..., 'gift_message_id' => ...].
+ *
+ * @return array{order_id: int, gift_message_id: int}
  */
 function salesGroupByCreateApi2OrderFixture(): array
 {
@@ -164,6 +166,8 @@ function salesGroupByCreateApi2OrderFixture(): array
 
 /**
  * Remove the Api2 order fixture (payment and tax rows cascade with the order).
+ *
+ * @param array{order_id: int, gift_message_id: int} $fixture
  */
 function salesGroupByCleanApi2OrderFixture(array $fixture): void
 {
