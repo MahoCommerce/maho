@@ -323,7 +323,7 @@ class Validation {
             errorMsg = customError;
         }
         try {
-            if (typeof Translator !== 'undefined'){
+            if (typeof Translator !== 'undefined' && typeof Translator.translate === 'function') {
                 errorMsg = Translator.translate(errorMsg);
             }
         }

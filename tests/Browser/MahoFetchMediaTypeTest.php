@@ -71,6 +71,8 @@ it('recognises JSON media types with parameters while preserving fetch behaviour
     // The standalone login page does not load the shared helper used by admin pages.
     $page->script(<<<'JS'
         new Promise((resolve, reject) => {
+            // Chrome has its own Translator, without translate(), but only on HTTPS and localhost.
+            window.Translator = class {};
             const script = document.createElement('script');
             script.src = '/js/varien/js.js';
             script.onload = () => resolve(true);

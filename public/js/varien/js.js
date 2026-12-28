@@ -12,7 +12,8 @@ class MahoError extends Error {
      * @param {Any} ...args - sprintf like replacements
      */
     constructor(message, ...args) {
-        if (typeof Translator !== 'undefined') {
+        // Chrome has its own Translator object, without a translate() method
+        if (typeof Translator !== 'undefined' && typeof Translator.translate === 'function') {
             super(Translator.translate(message, ...args));
         } else {
             const formatted = message.replaceAll(/%[ds]/g, (match) => args.shift() ?? match);
