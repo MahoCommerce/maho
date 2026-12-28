@@ -278,6 +278,8 @@ class Category extends CrudResource
     public ?array $customAttributes = null;
 
     /**
+     * With an int key in @var, API Platform reads this map as a list, and MCP refuses it.
+     *
      * @var array<string, int>|null Map of productId => position (write only, existing assignments)
      * @phpstan-var array<int|string, int>|null
      */

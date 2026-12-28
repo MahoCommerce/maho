@@ -43,6 +43,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
 
         assert($data instanceof Category);
         StoreContext::ensureStore();
+        $this->normalizeProductPositions($data);
 
         if (isset($uriVariables['id'])) {
             return $this->handleUpdate((int) $uriVariables['id'], $data, $user);
@@ -133,14 +134,21 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         }
         $this->applyCustomAttributes($category, $data->customAttributes ?? []);
         if (!empty($data->productPositions)) {
-            $input = RequestInput::of($data->productPositions, 'productPositions');
-            $positions = [];
-            foreach (array_keys($data->productPositions) as $productId) {
-                $positions[$productId] = $input->int((string) $productId);
-            }
-            // As for the other fields, null leaves the stored value
-            self::service()->setProductPositions($category, array_filter($positions, is_int(...)));
+            self::service()->setProductPositions($category, $data->productPositions);
         }
+    }
+
+    /**
+     * Make each product position an integer. As for the other fields, null leaves the stored value.
+     */
+    private function normalizeProductPositions(Category $data): void
+    {
+        $input = RequestInput::of($data->productPositions ?? [], 'productPositions');
+        $positions = [];
+        foreach (array_keys($data->productPositions ?? []) as $productId) {
+            $positions[$productId] = $input->int((string) $productId);
+        }
+        $data->productPositions = array_filter($positions, is_int(...)) ?: null;
     }
 
     /**
