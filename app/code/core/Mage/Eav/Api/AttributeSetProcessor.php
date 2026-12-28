@@ -56,7 +56,7 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
             return null;
         }
 
-        $body = $this->parseRequestBody($context['request'] ?? null);
+        $body = self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables);
 
         try {
             return match ($name) {

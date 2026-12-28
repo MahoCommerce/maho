@@ -70,7 +70,7 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
             return null;
         }
 
-        $body = $this->parseRequestBody($context['request'] ?? null);
+        $body = self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables);
 
         if ($name === 'attribute_option_create' || $name === 'attribute_option_update') {
             $attribute = $this->load($id, 'write');
