@@ -1519,11 +1519,20 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     }
 
     /**
-     * Add group price data to loaded items
+     * Load the tier and group prices of all items, one query each. On the storefront and in the API, also the catalog
+     * rule prices.
      */
-    public function addGroupPriceData(): static
+    public function addTierGroupAndRulePrices(?int $customerGroupId = null): static
     {
-        return $this->addPriceRows('group_price', 'catalog/product_attribute_group_price', 'is_percent', 'is_percent');
+        $this->addTierPriceData();
+        $this->addPriceRows('group_price', 'catalog/product_attribute_group_price', 'is_percent', 'is_percent');
+
+        $eventData = ['collection' => $this, 'store_id' => $this->getStoreId()];
+        if ($customerGroupId !== null) {
+            $eventData['customer_group_id'] = $customerGroupId;
+        }
+        Mage::dispatchEvent('prepare_catalog_product_collection_prices', $eventData);
+        return $this;
     }
 
     /**

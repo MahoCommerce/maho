@@ -450,9 +450,7 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
             return ['@type' => 'Offer', 'price' => $helper->formatPrice($uniquePrices[0])] + $base;
         }
 
-        // offerCount is the total number of offers (variants), not the number of distinct price
-        // points — schema.org/AggregateOffer.offerCount is the count of offers in the set, and
-        // Google's Rich Results Test flags a mismatch against the actual variant count.
+        // offerCount: a grouped product counts each associated product with a price, a bundle counts lowest and highest.
         return [
             '@type' => 'AggregateOffer',
             'lowPrice' => $helper->formatPrice(min($uniquePrices)),

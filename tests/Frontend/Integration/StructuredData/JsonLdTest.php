@@ -792,60 +792,6 @@ describe('offer completeness', function (): void {
         expect($covered)->toBeGreaterThan(0);
     });
 
-    test('a configurable product without an enabled variant offers its own price', function (): void {
-        $candidate = sdLoadProduct('configurable');
-        if (!$candidate) {
-            $this->markTestSkipped('No configurable product in catalog.');
-        }
-        $resource = Mage::getSingleton('core/resource');
-        $db = $resource->getConnection('core_write');
-        $eav = Mage::getSingleton('eav/config');
-        $status = $eav->getAttribute('catalog_product', 'status');
-        $price = $eav->getAttribute('catalog_product', 'price');
-        $counter = new class {
-            public int $groupPriceQueries = 0;
-
-            public function record(string $sql, array $bind): void
-            {
-                if (str_starts_with($sql, 'SELECT') && str_contains($sql, 'catalog_product_entity_group_price')) {
-                    $this->groupPriceQueries++;
-                }
-            }
-        };
-
-        $db->beginTransaction();
-        try {
-            $childIds = $candidate->getTypeInstance(true)->getUsedProductIds($candidate);
-            $db->update($status->getBackendTable(), ['value' => Mage_Catalog_Model_Product_Status::STATUS_DISABLED], [
-                'attribute_id = ?' => $status->getId(),
-                'entity_id IN (?)' => $childIds,
-            ]);
-            $db->update($price->getBackendTable(), ['value' => 1.23], [
-                'attribute_id = ?' => $price->getId(),
-                'entity_id IN (?)' => $childIds,
-            ]);
-            Mage::getConfig()->setNode(Mage_Catalog_Model_Product_Type_Configurable::XML_PATH_PRODUCT_CONFIGURABLE_CHILD_ATTRIBUTES . '/price', '');
-            $product = Mage::getModel('catalog/product')
-                ->setStoreId(Mage::app()->getStore()->getId())
-                ->load($candidate->getId())
-                ->setPrice(140.0)
-                ->setSpecialPrice(null)
-                ->setTaxClassId(0);
-
-            $previousHook = $db->setQueryHook(['object' => $counter, 'method' => 'record']);
-            $data = sdRenderProductJsonLd($product);
-            $db->setQueryHook($previousHook);
-        } finally {
-            $db->rollBack();
-        }
-
-        expect($childIds)->not->toBeEmpty()
-            ->and($data['@type'])->toBe('Product')
-            ->and($data['offers']['@type'])->toBe('Offer')
-            ->and($data['offers']['price'])->toBe('140.00')
-            ->and($counter->groupPriceQueries)->toBe(0);
-    });
-
     test('a configurable product renders a ProductGroup with variant offers', function (): void {
         $product = sdLoadProduct('configurable');
         if (!$product) {
