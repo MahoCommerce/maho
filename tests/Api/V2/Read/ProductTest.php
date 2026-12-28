@@ -135,7 +135,7 @@ describe('GET /api/rest/v2/products - Sorting by Price', function (): void {
         expect($items)->not->toBeEmpty();
 
         $prices = array_filter(
-            array_map(fn($p): float => (float) ($p['finalPrice'] ?? $p['price'] ?? 0), $items),
+            array_map(fn(array $p): float => (float) ($p['finalPrice'] ?? $p['price'] ?? 0), $items),
             fn(float $p): bool => $p > 0,
         );
         $prices = array_values($prices);
@@ -153,7 +153,7 @@ describe('GET /api/rest/v2/products - Sorting by Price', function (): void {
         $items = getItems($response);
         expect($items)->not->toBeEmpty();
 
-        $prices = array_map(fn($p): float => (float) ($p['price'] ?? 0), $items);
+        $prices = array_map(fn(array $p): float => (float) ($p['price'] ?? 0), $items);
 
         $sorted = $prices;
         rsort($sorted);

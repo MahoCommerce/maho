@@ -298,7 +298,7 @@ function importFromCsvStringRoundTrip(string $csvContent): void
                 $descriptionPos !== false ? $cols[$descriptionPos] : '',
             ];
 
-            $simplifiedLines[] = implode(',', array_map(function ($field): string {
+            $simplifiedLines[] = implode(',', array_map(function (?string $field): string {
                 return '"' . str_replace('"', '""', $field) . '"';
             }, $simplifiedRow));
         }

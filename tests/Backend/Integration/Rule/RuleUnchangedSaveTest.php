@@ -128,7 +128,7 @@ function ruleEditFields(string $html): array
             continue;
         }
         $options = iterator_to_array($field->querySelectorAll('option'));
-        $selected = array_values(array_filter($options, fn($option) => $option->hasAttribute('selected')));
+        $selected = array_values(array_filter($options, fn(\Dom\Element $option) => $option->hasAttribute('selected')));
         if (!$field->hasAttribute('multiple')) {
             $selected = $selected === [] ? array_slice($options, 0, 1) : array_slice($selected, -1);
         }

@@ -601,7 +601,7 @@ function priceHistoryConfigurable(float $optionPrice): array
             'id' => null, 'label' => 'Option', 'use_default' => 1, 'position' => 0, 'attribute_id' => $attributeId,
             'attribute_code' => $attribute->getAttributeCode(), 'values' => [],
         ]],
-        'configurable_products_data' => array_fill_keys(array_map(static fn($child): int => (int) $child->getId(), $children), []),
+        'configurable_products_data' => array_fill_keys(array_map(static fn(Mage_Catalog_Model_Product $child): int => (int) $child->getId(), $children), []),
     ]);
     $resource = Mage::getSingleton('core/resource');
     $superAttributeId = (int) $adapter->fetchOne(
@@ -620,7 +620,7 @@ function priceHistoryConfigurable(float $optionPrice): array
 it('finds the crossed-out price of each variant from the history of its option price', function (): void {
     $setup = priceHistoryConfigurable(10.0);
     $id = (int) $setup['parent']->getId();
-    [$first, $second] = array_map(static fn($child): int => (int) $child->getId(), $setup['children']);
+    [$first, $second] = array_map(static fn(Mage_Catalog_Model_Product $child): int => (int) $child->getId(), $setup['children']);
     $prices = static function () use ($id, $setup): array {
         $parent = priceHistoryStorefrontProduct($id, 0);
         return $parent->getPriceModel()->getVariantCrossedOutPrices($parent, $setup['children']);

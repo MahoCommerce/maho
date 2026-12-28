@@ -517,7 +517,7 @@ it('deduplicates tags via joinRel with product filter and tag group without stri
         $collection->load();
         $matched = array_filter(
             $collection->getItems(),
-            fn($tag): bool => (int) $tag->getId() === $fixture['tag_id'],
+            fn(Mage_Core_Model_Abstract $tag): bool => (int) $tag->getId() === $fixture['tag_id'],
         );
         expect($matched)->toHaveCount(1);
     } finally {
@@ -548,7 +548,7 @@ it('loads the tag collection via joinRel with store filter without strict GROUP 
         $collection->load();
         $matched = array_filter(
             $collection->getItems(),
-            fn($tag): bool => (int) $tag->getId() === $fixture['tag_id'],
+            fn(Mage_Core_Model_Abstract $tag): bool => (int) $tag->getId() === $fixture['tag_id'],
         );
         expect($matched)->toHaveCount(1);
     } finally {

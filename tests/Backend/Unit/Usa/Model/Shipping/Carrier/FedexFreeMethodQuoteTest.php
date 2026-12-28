@@ -155,7 +155,7 @@ it('keeps original rates and price when a partial-weight re-quote has two errors
 
     expect($result)->toBeInstanceOf(Mage_Shipping_Model_Rate_Result::class);
     expect(fedexFreeMethodRates($result))->toBe(['SMART_POST', 'FEDEX_GROUND']);
-    expect(array_map(static fn($rate) => $rate->getPrice(), $result->getAllRates()))->toBe([10.0, 20.0]);
+    expect(array_map(static fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getPrice(), $result->getAllRates()))->toBe([10.0, 20.0]);
     fedexFreeMethodAssertCalls($probe, 4.0);
 });
 
