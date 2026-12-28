@@ -15,7 +15,7 @@ function httpClientDefaultOptions(\Symfony\Contracts\HttpClient\HttpClientInterf
     return new ReflectionProperty($client, 'defaultOptions')->getValue($client);
 }
 
-describe('Maho\Http\Client', function (): void {
+describe(\Maho\Http\Client::class, function (): void {
     it('caps the connect phase by default', function (): void {
         $client = \Maho\Http\Client::create(['timeout' => 5]);
 

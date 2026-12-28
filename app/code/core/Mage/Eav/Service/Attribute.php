@@ -376,6 +376,7 @@ class Mage_Eav_Service_Attribute
             return;
         }
         $helper = Mage::helper('eav');
+        $maxPosition = $this->getMaxOptionPosition();
         $found = [];
         foreach ($option['value'] as $key => $labels) {
             if (!empty($option['delete'][$key])) {
@@ -392,13 +393,21 @@ class Mage_Eav_Service_Attribute
                 }
             }
             $order = $option['order'][$key] ?? null;
-            $range = ['min_range' => 0, 'max_range' => self::OPTION_POSITION_MAX];
+            $range = ['min_range' => 0, 'max_range' => $maxPosition];
             if ($order !== null && $order !== '' && filter_var($order, FILTER_VALIDATE_INT, ['options' => $range]) === false) {
-                $found['sort_order'] = $helper->__('The position of an option must be an integer from 0 to %d.', self::OPTION_POSITION_MAX);
+                $found['sort_order'] = $helper->__('The position of an option must be an integer from 0 to %d.', $maxPosition);
             }
         }
         foreach ($found as $field => $message) {
             $errors->addError($field, $message);
         }
+    }
+
+    private function getMaxOptionPosition(): int
+    {
+        $resource = Mage::getSingleton('core/resource');
+        $adapter = $resource->getConnection('core_read');
+        $column = $adapter->describeTable($resource->getTableName('eav/attribute_option'))['sort_order'];
+        return $adapter->canColumnHoldValue($column, self::OPTION_POSITION_MAX) ? self::OPTION_POSITION_MAX : Attribute::SORT_ORDER_MAX;
     }
 }

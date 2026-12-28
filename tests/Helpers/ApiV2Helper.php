@@ -184,7 +184,7 @@ class ApiV2Helper
                             $write->query('DELETE FROM catalog_product_entity WHERE entity_id = ' . (int) $id);
                         }
                     }
-                }, \Mage_Core_Model_App_Area::AREA_ADMINHTML);
+                });
             } catch (\Exception) {
                 // Ignore cleanup errors
             }

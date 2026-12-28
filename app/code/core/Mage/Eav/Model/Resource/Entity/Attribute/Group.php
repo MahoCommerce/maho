@@ -58,6 +58,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
         if ($name === '' || mb_strlen($name) > 255) {
             $errors->addError('attribute_group_name', $helper->__('The name of a group must have 1 to 255 characters.'));
         }
+        if (!$object->getSortOrder()) {
+            $object->setSortOrder($this->_getMaxSortOrder($object) + 1);
+        }
         $maxSortOrder = Mage_Eav_Model_Entity_Attribute::SORT_ORDER_MAX;
         if ((int) $object->getSortOrder() < 0 || (int) $object->getSortOrder() > $maxSortOrder) {
             $errors->addError('sort_order', $helper->__('The sort order must be from 0 to %d.', $maxSortOrder));
@@ -76,9 +79,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
             throw new Mage_Core_Exception_Conflict($helper->__('Attribute group with the "%s" name already exists', $object::decodeName($name)));
         }
 
-        if (!$object->getSortOrder()) {
-            $object->setSortOrder($this->_getMaxSortOrder($object) + 1);
-        }
         return parent::_beforeSave($object);
     }
 

@@ -229,6 +229,11 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         return $this;
     }
 
+    /**
+     * Put the attribute into its group of its set. With no sort order, it goes after the last attribute of the group.
+     *
+     * @throws Mage_Core_Exception_Input for a sort order that the column cannot hold
+     */
     public function saveInSetIncluding(Mage_Core_Model_Abstract $object): static
     {
         $attributeId = (int) $object->getId();
@@ -240,6 +245,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
             $table   = $this->getTable('eav/entity_attribute');
 
             $sortOrder = ($object->getSortOrder() ?: $this->_getMaxSortOrder($object) + 1);
+            if ($sortOrder > Mage_Eav_Model_Entity_Attribute::SORT_ORDER_MAX) {
+                throw new Mage_Core_Exception_Input()->addError('sort_order', Mage::helper('eav')->__('The sort order must be from 0 to %d.', Mage_Eav_Model_Entity_Attribute::SORT_ORDER_MAX));
+            }
             $data = [
                 'entity_type_id'     => $object->getEntityTypeId(),
                 'attribute_set_id'   => $setId,

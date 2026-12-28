@@ -23,8 +23,6 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
     use BodyFieldsTrait;
     use EntityTypeAccessTrait;
 
-    private const array IGNORED_FIELDS = ['extensions', '@context', '@id', '@type'];
-
     /** The request body has shorter names for some fields of the models, so an error gives the name of the body */
     private const array ERROR_FIELDS = ['attribute_set_name' => 'name', 'attribute_group_name' => 'name', 'store_labels' => 'labels'];
 
@@ -58,7 +56,7 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
             return null;
         }
 
-        $body = $this->parseRequestBody($context['request'] ?? null);
+        $body = self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables);
 
         try {
             return match ($name) {
@@ -169,19 +167,27 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Return the fields of $set for the activity log. The groups are text with one value on each line, so that the
-     * log marks the lines that change.
+     * Return the fields of $set for the activity log. The groups are text with one group or attribute on each line,
+     * so that the log marks the lines that change. The text is short, because the log column holds 64 KB.
      *
      * @return array<string, mixed>
      */
     private function snapshot(\Mage_Eav_Model_Entity_Attribute_Set $set): array
     {
         $dto = $this->provider->setDto($set);
+        $lines = [];
+        foreach ($dto->groups as $group) {
+            // JSON keeps a line break of the name on the same line
+            $lines[] = json_encode(array_diff_key($group, ['attributes' => true]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+            foreach ($group['attributes'] as $attribute) {
+                $lines[] = "  {$attribute['code']} {$attribute['sortOrder']}";
+            }
+        }
         return [
             'attribute_set_id' => $dto->id,
             'entity_type' => $dto->entityType,
             'attribute_set_name' => $dto->attributeSetName,
-            'groups' => json_encode($dto->groups, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
+            'groups' => implode("\n", $lines),
         ];
     }
 

@@ -35,7 +35,11 @@ return RectorConfig::configure()
         Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
         // Judges "extra" from the core signature alone, but a third-party
         // subclass may well declare the parameter the caller is passing.
-        Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector::class,
+        Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector::class => [
+            __DIR__ . '/app',
+            __DIR__ . '/lib',
+            __DIR__ . '/public',
+        ],
         // A denied record must give the same 404 as a missing one, so the denial
         // is not attached to the exception.
         CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class => [
@@ -45,10 +49,6 @@ return RectorConfig::configure()
         TypeDeclaration\StmtsAwareInterface\SafeDeclareStrictTypesRector::class => ['*.phtml'],
         // The tokens and emails of a test are fake, and a stack trace must show them.
         AddSensitiveParameterAttributeRector::class => [__DIR__ . '/tests'],
-        // A test restores real objects, such as a queue message, to check them.
-        SecureUnserializeRector::class => [__DIR__ . '/tests'],
-        // A class name in a string is test input: ::class drops its leading backslash.
-        Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [__DIR__ . '/tests'],
     ])
     ->withRules([
         RemoveDuplicateParentMethodRector::class,

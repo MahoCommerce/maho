@@ -444,14 +444,18 @@ final class AdminPageTool
     }
 
     /**
-     * The admin page of one record, or null when the resource names no admin page or the
-     * administrator may not open it. An API resource class names its admin ACL resource in
-     * ADMIN_RESOURCE, and the admin menu names the ACL resource of each entry: the two meet here.
+     * The admin page of one record, or null when the resource names no admin page, the ID has
+     * a character that a link cannot hold, or the administrator may not open the page. An API
+     * resource class names its admin ACL resource in ADMIN_RESOURCE, and the admin menu names
+     * the ACL resource of each entry: the two meet here.
      * A resource whose records have no page of their own sets ADMIN_RECORD_PAGE to false.
      */
     public function recordUrl(string $resource, string $id): ?string
     {
-        $acl = $this->resourceAcl()[$resource] ?? $this->productRecordAcl($resource, (int) $id);
+        if ($this->cleanValue($id) !== $id) {
+            return null;
+        }
+        $acl = $this->resourceAcl()[$resource] ?? $this->productRecordAcl($resource, $id);
         if ($acl === null) {
             return null;
         }
@@ -462,7 +466,7 @@ final class AdminPageTool
                 if ($record !== null) {
                     [$route, $idParam] = $record;
 
-                    return \Mage::helper('adminnotification')->getAdminUrl($route, [$idParam => $this->cleanValue($id)]);
+                    return \Mage::helper('adminnotification')->getAdminUrl($route, [$idParam => $id]);
                 }
             }
         }
@@ -474,18 +478,18 @@ final class AdminPageTool
      * The attributes and the sets of every entity type share a resource. Only the edit pages of the product ones
      * take the ID alone.
      */
-    private function productRecordAcl(string $resource, int $id): ?string
+    private function productRecordAcl(string $resource, string $id): ?string
     {
         [$service, $acl] = match ($resource) {
             'attributes' => ['eav/attribute', Attribute::PRODUCT_ADMIN_RESOURCE],
             'attribute-sets' => ['eav/attribute_set', AttributeSet::PRODUCT_ADMIN_RESOURCE],
             default => [null, null],
         };
-        if ($service === null) {
+        if ($service === null || !ctype_digit($id)) {
             return null;
         }
         try {
-            \Mage::getService($service)->getById($id, \Mage_Catalog_Model_Product::ENTITY);
+            \Mage::getService($service)->getById((int) $id, \Mage_Catalog_Model_Product::ENTITY);
         } catch (\Mage_Core_Exception_NoSuchEntity) {
             return null;
         }

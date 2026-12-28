@@ -33,7 +33,7 @@ test('an error report never stores a PHP tag', function (): void {
     unlink($created[0]);
 
     expect($content)->not->toContain('<?')
-        ->and(unserialize($content))->toBe([
+        ->and(unserialize($content, ['allowed_classes' => false]))->toBe([
             'url' => '/checkout/onepage?x=',
             'script_name' => '',
             'trace' => 'short tag  in trace',

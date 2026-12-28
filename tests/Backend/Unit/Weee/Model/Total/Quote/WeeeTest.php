@@ -66,7 +66,7 @@ class WeeeTest_MockHelper extends Mage_Weee_Helper_Data
     public function getApplied($item): array
     {
         $applied = $item->getWeeeTaxApplied();
-        return $applied ? unserialize($applied) : [];
+        return $applied ? unserialize($applied, ['allowed_classes' => false]) : [];
     }
 }
 
