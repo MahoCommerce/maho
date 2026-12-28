@@ -45,8 +45,6 @@ return RectorConfig::configure()
         TypeDeclaration\StmtsAwareInterface\SafeDeclareStrictTypesRector::class => ['*.phtml'],
         // The tokens and emails of a test are fake, and a stack trace must show them.
         AddSensitiveParameterAttributeRector::class => [__DIR__ . '/tests'],
-        // A class name in a string is test input: ::class drops its leading backslash.
-        Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [__DIR__ . '/tests'],
     ])
     ->withRules([
         RemoveDuplicateParentMethodRector::class,

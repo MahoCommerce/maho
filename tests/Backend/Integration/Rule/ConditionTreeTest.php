@@ -189,7 +189,7 @@ describe('condition tree validator', function (): void {
         'class name' => ['Mage_Core_Model_Config'],
         'alias of a model that is not a condition' => ['core/config'],
         'the rule itself' => ['salesrule/rule'],
-        'namespaced class' => ['\\Maho\\DataObject'],
+        'namespaced class' => ['\\' . Maho\DataObject::class],
         'action of catalog rules' => ['salesrule/rule_action_product'],
     ]);
 

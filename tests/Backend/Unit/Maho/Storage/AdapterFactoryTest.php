@@ -126,9 +126,9 @@ describe(\Maho\Storage\AdapterFactory::class, function (): void {
         expect(fn(): FilesystemAdapter => new AdapterFactory()->create(storageFactoryDefinition($type, $options)))
             ->toThrow(AdapterNotInstalledException::class, 'composer require ' . $package);
     })->with([
-        ['s3', ['bucket' => 'b'], 'league/flysystem-aws-s3-v3', 'League\Flysystem\AwsS3V3\AwsS3V3Adapter'],
-        ['gcs', ['bucket' => 'b'], 'league/flysystem-google-cloud-storage', 'League\Flysystem\GoogleCloudStorage\GoogleCloudStorageAdapter'],
-        ['azure', ['container' => 'c', 'connection_string' => 'x'], 'azure-oss/storage-blob-flysystem', 'AzureOss\Storage\BlobFlysystem\AzureBlobStorageAdapter'],
+        ['s3', ['bucket' => 'b'], 'league/flysystem-aws-s3-v3', AwsS3V3Adapter::class],
+        ['gcs', ['bucket' => 'b'], 'league/flysystem-google-cloud-storage', \League\Flysystem\GoogleCloudStorage\GoogleCloudStorageAdapter::class],
+        ['azure', ['container' => 'c', 'connection_string' => 'x'], 'azure-oss/storage-blob-flysystem', \AzureOss\Storage\BlobFlysystem\AzureBlobStorageAdapter::class],
     ]);
 
     it('requires a bucket for gcs', function (): void {

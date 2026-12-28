@@ -165,7 +165,7 @@ describe('Mage_Core_Model_File_Validator_Svg', function (): void {
     });
 });
 
-describe('Maho\Security\SvgDocumentSanitizer', function (): void {
+describe(SvgDocumentSanitizer::class, function (): void {
     // The XML half of the policy answers the interface that the HTML half answers, so a reader
     // sees two instances of one idea, and a test reaches it without a file on disk.
     it('removes the same markup that the content sanitizer removes', function (): void {
@@ -215,7 +215,7 @@ describe('Maho\Security\SvgDocumentSanitizer', function (): void {
     });
 });
 
-describe('Maho\Security\SvgAllowlist', function (): void {
+describe(SvgAllowlist::class, function (): void {
     it('never allows an element that runs code or reads another document', function (): void {
         foreach (SvgAllowlist::NEVER_ALLOWED as $element) {
             expect(SvgAllowlist::canonicalElement($element))->toBeNull();
