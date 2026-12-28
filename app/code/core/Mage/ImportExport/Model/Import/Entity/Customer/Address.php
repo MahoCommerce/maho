@@ -47,6 +47,13 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     protected array $_attributes = [];
 
     /**
+     * The IDs of the customers whose old addresses this import deleted.
+     *
+     * @var array<int, true>
+     */
+    protected array $_cleanedCustomers = [];
+
+    /**
      * Countrys and its regions.
      *
      * [
@@ -151,6 +158,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
         $regionIdAttrId = $regionIdAttr->getId();
         $isAppendMode   = Mage_ImportExport_Model_Import::BEHAVIOR_APPEND === $this->_customer->getBehavior();
         $multiSelect    = [];
+        $this->_cleanedCustomers = [];
 
         while (($bunch = $this->_dataSourceModel->getNextBunch()) !== null && $bunch !== []) {
             $entityRows = [];
@@ -353,10 +361,15 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
                 foreach ($entityRows as $entityData) {
                     $customersToClean[$entityData['parent_id']] = true;
                 }
-                $this->_connection->delete(
-                    $this->_entityTable,
-                    $this->_connection->quoteInto('parent_id IN (?)', array_keys($customersToClean)),
-                );
+                // the addresses of one customer can be in two groups of rows
+                $customersToClean = array_diff_key($customersToClean, $this->_cleanedCustomers);
+                $this->_cleanedCustomers += $customersToClean;
+                if ($customersToClean !== []) {
+                    $this->_connection->delete(
+                        $this->_entityTable,
+                        $this->_connection->quoteInto('parent_id IN (?)', array_keys($customersToClean)),
+                    );
+                }
             }
             $this->_connection->insertMultiple($this->_entityTable, $entityRows);
         }

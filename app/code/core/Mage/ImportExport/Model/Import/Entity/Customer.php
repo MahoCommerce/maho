@@ -157,6 +157,13 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     protected array $_oldCustomers = [];
 
     /**
+     * The same as $_oldCustomers, with each email in lower case.
+     *
+     * @var array<string, array<string, int>>
+     */
+    protected array $_oldCustomersToLower = [];
+
+    /**
      * Column names that holds values with particular meaning.
      *
      * @var list<string>
@@ -210,7 +217,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
             foreach ($bunch as $rowNum => $rowData) {
                 if (self::SCOPE_DEFAULT === $this->getRowScope($rowData) && $this->validateRow($rowData, $rowNum)) {
-                    $idToDelete[] = $this->_oldCustomers[$rowData[self::COL_EMAIL]][$rowData[self::COL_WEBSITE]];
+                    $idToDelete[] = $this->_oldCustomers[$rowData[self::COL_EMAIL]][$rowData[self::COL_WEBSITE] ?? ''];
                 }
             }
             if ($idToDelete !== []) {
@@ -281,10 +288,11 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     protected function _initCustomers(): static
     {
         foreach (Mage::getResourceModel('customer/customer_collection') as $customer) {
-            $email = $customer->getEmail();
+            $email   = (string) $customer->getEmail();
+            $website = $this->_websiteIdToCode[$customer->getWebsiteId() ?? ''] ?? '';
 
-            $this->_oldCustomers[$email] ??= [];
-            $this->_oldCustomers[$email][$this->_websiteIdToCode[$customer->getWebsiteId()]] = (int) $customer->getId();
+            $this->_oldCustomers[$email][$website] = (int) $customer->getId();
+            $this->_oldCustomersToLower[strtolower($email)][$website] = (int) $customer->getId();
         }
         $this->_customerGlobal = Mage::getModel('customer/customer')->getSharingConfig()->isGlobalScope();
 
@@ -324,14 +332,12 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         $passId         = $resource->getAttribute('password_hash')->getId();
         $passTable      = $resource->getAttribute('password_hash')->getBackend()->getTable();
         $multiSelect    = [];
+        $entityId       = null;
 
         while (($bunch = $this->_dataSourceModel->getNextBunch()) !== null && $bunch !== []) {
             $entityRowsIn = [];
             $entityRowsUp = [];
             $attributes   = [];
-            $entityId     = null;
-
-            $oldCustomersToLower = array_change_key_case($this->_oldCustomers, CASE_LOWER);
 
             foreach ($bunch as $rowNum => $rowData) {
                 if (!$this->validateRow($rowData, $rowNum)) {
@@ -349,9 +355,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                         'updated_at' => $now,
                     ];
 
-                    $emailToLower = strtolower((string) $rowData[self::COL_EMAIL]);
-                    if (isset($oldCustomersToLower[$emailToLower][$rowData[self::COL_WEBSITE]])) { // edit
-                        $entityId = $oldCustomersToLower[$emailToLower][$rowData[self::COL_WEBSITE]];
+                    $oldCustomerId = $this->_getOldCustomerId((string) $rowData[self::COL_EMAIL], (string) $rowData[self::COL_WEBSITE]);
+                    if ($oldCustomerId !== null) { // edit
+                        $entityId = $oldCustomerId;
                         $entityRow['entity_id'] = $entityId;
                         $entityRowsUp[] = $entityRow;
                     } else { // create
@@ -475,8 +481,19 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         string $email,
         string $websiteCode,
     ): ?int {
-        $customerId = $this->_oldCustomers[$email][$websiteCode] ?? $this->_newCustomers[$email][$websiteCode] ?? null;
+        $customerId = $this->_getOldCustomerId($email, $websiteCode) ?? $this->_newCustomers[$email][$websiteCode] ?? null;
         return $customerId === false ? null : $customerId;
+    }
+
+    /**
+     * Two customers can have emails that differ only in case, so the exact email comes first.
+     */
+    protected function _getOldCustomerId(
+        #[\SensitiveParameter]
+        string $email,
+        string $websiteCode,
+    ): ?int {
+        return $this->_oldCustomers[$email][$websiteCode] ?? $this->_oldCustomersToLower[strtolower($email)][$websiteCode] ?? null;
     }
 
     /**
@@ -499,7 +516,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     {
         $foundOptions = false;
         foreach (array_keys($this->_multiSelectAttributes) as $attrCode) {
-            if ($rowData[$attrCode]) {
+            if (!empty($rowData[$attrCode])) {
                 $foundOptions = true;
             }
         }
@@ -540,19 +557,18 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
         if (self::SCOPE_DEFAULT === $rowScope) {
             $this->_processedEntitiesCount++;
+            $email   = $rowData[self::COL_EMAIL];
+            $website = $rowData[self::COL_WEBSITE] ?? '';
         }
 
-        $email        = $rowData[self::COL_EMAIL];
         $emailToLower = strtolower((string) $rowData[self::COL_EMAIL]);
-        $website      = $rowData[self::COL_WEBSITE];
 
-        $oldCustomersToLower = array_change_key_case($this->_oldCustomers, CASE_LOWER);
         $newCustomersToLower = array_change_key_case($this->_newCustomers, CASE_LOWER);
 
         // BEHAVIOR_DELETE use specific validation logic
         if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE === $this->getBehavior()) {
             if (self::SCOPE_DEFAULT === $rowScope
-                && !isset($oldCustomersToLower[$emailToLower][$website])
+                && !isset($this->_oldCustomers[$email][$website]) // a delete needs the exact email
             ) {
                 $this->addRowError(self::ERROR_EMAIL_SITE_NOT_FOUND, $rowNum);
             }
@@ -583,15 +599,12 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                     }
                     if (isset($rowData[$attrCode]) && strlen((string) $rowData[$attrCode])) {
                         $this->isAttributeValid($attrCode, $attrParams, $rowData, $rowNum);
-                    } elseif ($attrParams['is_required'] && !isset($oldCustomersToLower[$emailToLower][$website])) {
+                    } elseif ($attrParams['is_required'] && $this->_getOldCustomerId($email, $website) === null) {
                         $this->addRowError(self::ERROR_VALUE_IS_REQUIRED, $rowNum, $attrCode);
                     }
                 }
             }
-            if (isset($this->_invalidRows[$rowNum])) {
-                $email = false; // mark row as invalid for next address rows
-            }
-        } elseif (self::SCOPE_OPTIONS !== $rowScope) {
+        } else {
             if ($email === null) { // first row is not SCOPE_DEFAULT
                 $this->addRowError(self::ERROR_EMAIL_IS_EMPTY, $rowNum);
             } elseif ($email === false) { // SCOPE_DEFAULT row is invalid
@@ -601,6 +614,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
         if ($rowScope !== self::SCOPE_OPTIONS) {
             $this->_addressEntity->validateRow($rowData, $rowNum);
+        }
+        if (self::SCOPE_DEFAULT === $rowScope && isset($this->_invalidRows[$rowNum])) {
+            $email = false; // mark row as invalid for next address and option rows
         }
 
         return !isset($this->_invalidRows[$rowNum]);

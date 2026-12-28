@@ -408,7 +408,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _updateDataWithCategoryColumns(array &$dataRow, array &$rowCategories, int $productId): bool
     {
-        if (!isset($rowCategories[$productId])) {
+        if (empty($rowCategories[$productId])) {
             return false;
         }
 
@@ -573,7 +573,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
                                     $rowMultiselects[$itemId][$storeId][$attrCode] = $attrValue;
                                     $rowIsEmpty = false;
                                 }
-                            } elseif (isset($this->_attributeValues[$attrCode][$attrValue])) {
+                            } elseif (isset($this->_attributeValues[$attrCode][$attrValue ?? ''])) {
                                 $attrValue = $this->_attributeValues[$attrCode][$attrValue];
                             } else {
                                 $attrValue = null;

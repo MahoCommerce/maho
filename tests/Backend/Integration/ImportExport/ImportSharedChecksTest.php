@@ -125,3 +125,35 @@ describe('the category import', function (): void {
         expect($import)->toBe([]);
     });
 });
+
+describe('the customer import', function (): void {
+    it('refuses the address row of an invalid customer, and does not give it to the customer before it', function (): void {
+        $customer = ['_website' => 'base', 'group_id' => '1', 'firstname' => 'Pest', 'lastname' => 'Import'];
+        $address = [
+            '_address_firstname' => 'Pest',
+            '_address_lastname' => 'Import',
+            '_address_street' => '1 Street',
+            '_address_city' => 'London',
+            '_address_country_id' => 'GB',
+            '_address_postcode' => 'N1 1AA',
+            '_address_telephone' => '555-0100',
+        ];
+        $noAddress = array_fill_keys(array_keys($address), '');
+        $noCustomer = array_fill_keys(array_keys($customer), '');
+
+        /** @var Mage_ImportExport_Model_Import_Entity_Customer $import */
+        $import = Mage::getModel('importexport/import_entity_customer');
+        $import->setSource(Mage_ImportExport_Model_Import_Adapter::createArrayAdapter([
+            ['email' => 'pest-import-' . uniqid() . '@example.com', '_store' => ''] + $customer + $noAddress,
+            ['email' => 'pest-import-' . uniqid() . '@example.com', '_store' => '', '_address_city' => ''] + $customer + $address,
+            ['email' => '', '_store' => ''] + $noCustomer + $address,
+        ]));
+        $import->setParameters(['behavior' => Mage_ImportExport_Model_Import::BEHAVIOR_APPEND]);
+        $import->validateData();
+
+        expect($import->getErrorMessages())->toBe([
+            "Required attribute '_address_city' has an empty value" => [2],
+            'Orphan rows that will be skipped due default row errors' => [3],
+        ]);
+    });
+});

@@ -263,7 +263,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     /**
      * @param array<int, ExportRow> $customerAddress
      * @param-out array<int, ExportRow> $customerAddress
-     * @return array{int, ExportRow}|array{null, null}
+     * @return array{int, ExportRow|null}
      */
     protected function _getNextAddressRow(array &$customerAddress): array
     {
@@ -274,7 +274,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
 
             return [$addressId, $addressRow];
         }
-        return [null, null];
+        return [0, null];
     }
 
     /**
@@ -356,9 +356,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
                     $attributeMultiSelect[$attrCode] = $optionText;
                     $attrValue                       = null;
                 }
-            } elseif (isset($this->_attributeValues[$attrCode])
-                && isset($this->_attributeValues[$attrCode][$attrValue])
-            ) {
+            } elseif (isset($this->_attributeValues[$attrCode][$attrValue ?? ''])) {
                 $attrValue = $this->_attributeValues[$attrCode][$attrValue];
             }
             if ($attrValue !== null) {
@@ -366,7 +364,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
             }
         }
         $row[self::COL_WEBSITE] = $this->_websiteIdToCode[$customer['website_id'] ?? 0];
-        $row[self::COL_STORE]   = $this->_storeIdToCode[$customer['store_id']];
+        $row[self::COL_STORE]   = $this->_storeIdToCode[$customer['store_id'] ?? 0];
 
         return $row;
     }

@@ -57,6 +57,39 @@ it('imports a customer with an address and reruns without duplicates', function 
     unlink($path);
 });
 
+it('saves the address of a customer whose email has another letter case in the file', function (): void {
+    $website = Mage::app()->getStore(1)->getWebsite();
+    $customer = Mage::getModel('customer/customer');
+    $customer->setWebsiteId((int) $website->getId())->setEmail('imp-one@example.com')->setFirstname('Imp')->setLastname('One')->save();
+    $path = customersCsv([
+        ['email', '_website', '_address_firstname', '_address_lastname', '_address_street', '_address_city', '_address_country_id', '_address_postcode', '_address_telephone'],
+        ['Imp-One@example.com', $website->getCode(), 'Imp', 'One', 'Main 1', 'Town', 'US', '10001', '555'],
+    ]);
+
+    (new Customers())->import($path);
+    unlink($path);
+
+    $addresses = Mage::getModel('customer/customer')->load($customer->getId())->getAddressesCollection();
+    expect($addresses->getColumnValues('city'))->toBe(['Town']);
+});
+
+it('keeps every address of a customer whose rows are in two groups of a replace import', function (): void {
+    $website = Mage::app()->getStore(1)->getWebsite();
+    $address = ['Imp', 'One', 'Main 1', 'Town', 'US', '10001', '555'];
+    $groupSize = Mage::helper('importexport')->getBunchSize();
+    $path = customersCsv([
+        ['email', '_website', 'firstname', 'lastname', 'group_id', '_address_firstname', '_address_lastname', '_address_street', '_address_city', '_address_country_id', '_address_postcode', '_address_telephone'],
+        ['imp-one@example.com', $website->getCode(), 'Imp', 'One', '1', ...$address],
+        ...array_fill(0, $groupSize, ['', '', '', '', '', ...$address]),
+    ]);
+
+    (new Customers())->import($path, [Customers::OPTION_BEHAVIOR => Mage_ImportExport_Model_Import::BEHAVIOR_REPLACE]);
+    unlink($path);
+
+    $customer = Mage::getModel('customer/customer')->setWebsiteId((int) $website->getId())->loadByEmail('imp-one@example.com');
+    expect($customer->getAddressesCollection()->count())->toBe($groupSize + 1);
+});
+
 it('rejects an unknown website and a bad email before writing', function (): void {
     $importer = new Customers();
     $header = ['email', '_website', 'firstname', 'lastname'];
