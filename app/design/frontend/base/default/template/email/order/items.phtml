@@ -38,9 +38,8 @@
             foreach ($_order->getAllItems() as $_item): ?>
             <?php if ($_item->getParentItem()) {
             continue;
-            } else {
-            $i++;
-            } ?>
+            }
+            $i++; ?>
                 <?= $this->getItemHtml($_item) ?>
             <?php endforeach ?>
             </table>

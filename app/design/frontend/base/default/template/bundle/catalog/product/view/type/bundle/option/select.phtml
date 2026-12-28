@@ -10,7 +10,7 @@
 /** @var Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option_Select $this */
 $option = $this->getOption();
 $selections = $option->getSelections();
-list($defaultQty, $canChangeQty) = $this->_getDefaultValues();
+[$defaultQty, $canChangeQty] = $this->_getDefaultValues();
 $tierPriceHtml = '';
 ?>
 <dt>

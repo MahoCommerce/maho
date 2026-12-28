@@ -1,5 +1,6 @@
 <?php
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: AFL-3.0
@@ -24,7 +25,7 @@ $itemPositionClassPrefix = $parentPositionClass ? $parentPositionClass . '-' : '
 
 foreach ($children as $child) {
     $child->setLevel($childLevel);
-    $child->setIsFirst($counter == 1);
+    $child->setIsFirst($counter === 1);
     $child->setIsLast($counter == $childrenCount);
     $child->setPositionClass($itemPositionClassPrefix . $counter);
 

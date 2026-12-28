@@ -41,7 +41,7 @@ if (Mage::helper('configurableswatches')->isEnabled() && $_product && $_product-
         if (Mage::helper('configurableswatches/productlist')->swatchMatchesFilter($_optionValue)) {
             $_liClasses[] = 'filter-match';
         }
-        $_liClass = (!empty($_liClasses)) ? ' ' . implode(' ', $_liClasses) : '';
+        $_liClass = ($_liClasses !== []) ? ' ' . implode(' ', $_liClasses) : '';
         ?>
     <li class="option-<?= $_optionCode ?><?= $_liClass ?>" data-product-id="<?= $_product->getId() ?>" data-option-id="<?= (int) $_optionValue ?>" data-option-label="<?= $this->escapeHtml($_optionLabel) ?>">
         <a href="javascript:void(0)" name="<?= $_optionCode ?>" class="<?= $_aClass ?>" title="<?= $this->escapeHtml($_optionLabel) ?>"

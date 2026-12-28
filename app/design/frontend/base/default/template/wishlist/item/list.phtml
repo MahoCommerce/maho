@@ -36,7 +36,7 @@
                             if ($column->getRwdTitle()) {
                                 $_rwdLabel = $column->getRwdTitle();
                             } else {
-                                $_rwdLabel = ($column->getTitle()) ? $column->getTitle() : false;
+                                $_rwdLabel = $column->getTitle() ?: false;
                             }
                     ?>
                         <td class="<?= 'wishlist-cell' . $key ?> <?= $_blockName ?>"

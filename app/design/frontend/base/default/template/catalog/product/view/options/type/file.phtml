@@ -16,7 +16,7 @@ $fileName = "options_{$option->getId()}_file";
 $fieldNameAction = "{$fileName}_action";
 $fieldValueAction = $fileExists ? 'save_old' : 'save_new';
 $fileNamed = "{$fileName}_name";
-$jsVarName = 'opFile' . rand();
+$jsVarName = 'opFile' . random_int(0, mt_getrandmax());
 ?>
 
 <dt>

@@ -17,10 +17,6 @@ class Mage_ImportExport_Model_Resource_Helper_Mysql extends Mage_Core_Model_Reso
      */
     public const int DB_MAX_PACKET_SIZE        = 1048576; // Maximal packet length by default in MySQL
     public const float DB_MAX_PACKET_COEFFICIENT = 0.85; // The coefficient of useful data from maximum packet length
-    /**
-     * Semaphore to disable schema stats only once
-     */
-    private static bool $instantInformationSchemaStatsExpiry = false;
 
     /**
      * Returns maximum size of packet, that we can send to DB
@@ -73,16 +69,14 @@ class Mage_ImportExport_Model_Resource_Helper_Mysql extends Mage_Core_Model_Reso
     }
 
     /**
-     * Set information_schema_stats_expiry to 0 if not already set.
+     * Turn off the cache of the table statistics. The setting is lost when the connection closes, so set it before each read.
      */
     public function setInformationSchemaStatsExpiry(): void
     {
-        if (!self::$instantInformationSchemaStatsExpiry) {
-            try {
-                $this->_getReadAdapter()->query('SET information_schema_stats_expiry = 0;');
-            } catch (Exception) {
-            }
-            self::$instantInformationSchemaStatsExpiry = true;
+        try {
+            $this->_getReadAdapter()->query('SET SESSION information_schema_stats_expiry = 0');
+        } catch (Exception) {
+            // MariaDB has no such variable and no cache
         }
     }
 }
