@@ -305,13 +305,13 @@ This is a usability measure, not the security boundary. Enforcement happens on t
 
 ## Denials
 
-A refused call comes back as a tool result with `isError: true`, and the text gives the reason:
+A refused call comes back in one of two forms, so a client must read both. The first form is a tool result with `isError: true`, for example when the admin role does not give access:
 
 ```json
 {"jsonrpc": "2.0", "id": 3, "result": {"content": [{"type": "text", "text": "Your admin role does not grant access to \"sales/order\"."}], "isError": true}}
 ```
 
-A record that does not exist, or a value that the resource does not accept, has the same form. A call without a token that needs one, a call whose arguments do not match the input schema, and an internal error come back as a JSON-RPC error, so a client must read both forms:
+The second form is a JSON-RPC `error`. Most rules of the store use it. Examples are a missing field, a value that the store refuses, and an unknown ID in the body of a write. A missing token, arguments that do not match the input schema, and an internal error use it too:
 
 ```json
 {"jsonrpc": "2.0", "id": 3, "error": {"code": -32603, "message": "Authentication required: send a Maho API bearer token with the MCP request."}}

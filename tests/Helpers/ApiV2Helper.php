@@ -395,7 +395,7 @@ class ApiV2Helper
     /**
      * Return the reason of a refused tool call, or null when the call was not refused.
      *
-     * A client error is a tool result with `isError: true`. Every other failure is a JSON-RPC `error`.
+     * A refusal is a tool result with `isError: true` or a JSON-RPC `error`.
      *
      * @param array{json: array, ...} $response
      */

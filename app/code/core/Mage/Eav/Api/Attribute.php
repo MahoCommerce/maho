@@ -267,7 +267,7 @@ class Attribute extends \Maho\ApiPlatform\Resource
     public ?string $frontendLabel = null;
 
     /**
-     * The key is the store view ID. API Platform takes an int key for a list, and GraphQL then loses the keys.
+     * With an int key in @var, API Platform reads this map as a list, and GraphQL loses the keys.
      *
      * @var array<string, string>|null
      * @phpstan-var array<int, string>|null
@@ -383,7 +383,7 @@ class Attribute extends \Maho\ApiPlatform\Resource
     public ?array $usedInForms = null;
 
     /**
-     * The key is the website ID. API Platform takes an int key for a list, and GraphQL then loses the keys.
+     * With an int key in @var, API Platform reads this map as a list, and GraphQL loses the keys.
      *
      * @var array<string, string>|null
      * @phpstan-var array<int, string>|null
