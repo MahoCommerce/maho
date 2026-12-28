@@ -621,7 +621,9 @@ class Product extends CrudResource
         try {
             // The cart charges a tier price for a qty of 1, and the price model applies it only when it gets a qty
             $finalPrice = $model->getFinalPrice(1);
-            $dto->finalPrice = $finalPrice ? (float) $finalPrice : null;
+            $dto->finalPrice = $finalPrice === null || ($finalPrice === 0.0 && $dto->price === null)
+                ? null
+                : (float) $finalPrice;
         } catch (\Throwable) {
             $dto->finalPrice = $dto->specialPrice ?? $dto->price;
         }

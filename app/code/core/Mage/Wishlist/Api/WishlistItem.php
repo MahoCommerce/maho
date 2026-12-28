@@ -182,7 +182,10 @@ class WishlistItem extends CrudResource
         // after catalog rules and specials (null when the type yields none).
         $dto->productPrice = $product->getData('price') !== null ? (float) $product->getPrice() : null;
         try {
-            $dto->productFinalPrice = $product->getFinalPrice() ? (float) $product->getFinalPrice() : null;
+            $finalPrice = $product->getFinalPrice();
+            $dto->productFinalPrice = $finalPrice === null || ($finalPrice === 0.0 && $dto->productPrice === null)
+                ? null
+                : (float) $finalPrice;
         } catch (\Throwable) {
             $dto->productFinalPrice = $dto->productPrice;
         }
