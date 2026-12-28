@@ -93,7 +93,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Specify type instance product, if not used as a singleton
      */
-    public function setProduct(Mage_Catalog_Model_Product $product): Mage_Catalog_Model_Product_Type_Abstract
+    public function setProduct(Mage_Catalog_Model_Product $product): self
     {
         $this->_product = $product;
         return $this;
@@ -102,7 +102,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Specify type identifier
      */
-    public function setTypeId(string $typeId): Mage_Catalog_Model_Product_Type_Abstract
+    public function setTypeId(string $typeId): self
     {
         $this->_typeId = $typeId;
         return $this;
@@ -349,7 +349,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
         return $this->prepareForCartAdvanced($buyRequest, $product, self::PROCESS_MODE_FULL);
     }
 
-    public function processFileQueue(): Mage_Catalog_Model_Product_Type_Abstract
+    public function processFileQueue(): self
     {
         if ($this->_fileQueue === []) {
             return $this;
@@ -460,7 +460,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @throws Mage_Core_Exception
      */
-    public function checkProductBuyState(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Product_Type_Abstract
+    public function checkProductBuyState(?Mage_Catalog_Model_Product $product = null): self
     {
         if (!$this->getProduct($product)->getSkipCheckRequiredOption()) {
             foreach ($this->getProduct($product)->getOptions() as $option) {
@@ -570,7 +570,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Before save type related data
      */
-    public function beforeSave(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Product_Type_Abstract
+    public function beforeSave(?Mage_Catalog_Model_Product $product = null): self
     {
         $this->_removeNotApplicableAttributes($product);
         $this->getProduct($product)->canAffectOptions(true);
@@ -779,7 +779,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Implementation of product specify logic of which product needs to be assigned to option.
      * For example if product which was added to option already removed from catalog.
      */
-    public function assignProductToOption(?\Mage_Catalog_Model_Product $optionProduct, Mage_Sales_Model_Quote_Item_Option $option, ?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Product_Type_Abstract
+    public function assignProductToOption(?\Mage_Catalog_Model_Product $optionProduct, Mage_Sales_Model_Quote_Item_Option $option, ?Mage_Catalog_Model_Product $product = null): self
     {
         $option->setProduct($optionProduct ?: $this->getProduct($product));
         return $this;
@@ -790,7 +790,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param array<string, mixed> $config the node of the product type in global/catalog/product/type
      */
-    public function setConfig(array $config): Mage_Catalog_Model_Product_Type_Abstract
+    public function setConfig(array $config): self
     {
         if (isset($config['composite'])) {
             $this->_isComposite = (bool) $config['composite'];

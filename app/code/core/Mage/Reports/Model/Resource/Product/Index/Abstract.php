@@ -15,7 +15,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
     /**
      * Update Customer from visitor (Customer logged in)
      */
-    public function updateCustomerFromVisitor(Mage_Reports_Model_Product_Index_Abstract $object): Mage_Reports_Model_Resource_Product_Index_Abstract
+    public function updateCustomerFromVisitor(Mage_Reports_Model_Product_Index_Abstract $object): self
     {
         /**
          * Do nothing if customer not logged in
@@ -68,7 +68,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
     /**
      * Purge visitor data by customer (logout)
      */
-    public function purgeVisitorByCustomer(Mage_Reports_Model_Product_Index_Abstract $object): Mage_Reports_Model_Resource_Product_Index_Abstract
+    public function purgeVisitorByCustomer(Mage_Reports_Model_Product_Index_Abstract $object): self
     {
         /**
          * Do nothing if customer not logged in
@@ -121,7 +121,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
     /**
      * Clean index (visitor)
      */
-    public function clean(): Mage_Reports_Model_Resource_Product_Index_Abstract
+    public function clean(): self
     {
         while (true) {
             $select = $this->_getReadAdapter()->select()

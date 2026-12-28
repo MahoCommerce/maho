@@ -59,7 +59,7 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
     /**
      * Register data required by process in event object
      */
-    public function register(Mage_Index_Model_Event $event): Mage_Index_Model_Indexer_Abstract
+    public function register(Mage_Index_Model_Event $event): self
     {
         if ($this->matchEvent($event)) {
             $this->_registerEvent($event);
@@ -67,7 +67,7 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
         return $this;
     }
 
-    public function processEvent(Mage_Index_Model_Event $event): Mage_Index_Model_Indexer_Abstract
+    public function processEvent(Mage_Index_Model_Event $event): self
     {
         if ($this->matchEvent($event)) {
             $this->_processEvent($event);
@@ -113,7 +113,7 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
      * Try dynamically detect and call event handler from resource model.
      * Handler name will be generated from event entity and type code
      */
-    public function callEventHandler(Mage_Index_Model_Event $event): Mage_Index_Model_Indexer_Abstract
+    public function callEventHandler(Mage_Index_Model_Event $event): self
     {
         if ($event->getEntity()) {
             $method = $this->_camelize($event->getEntity() . '_' . $event->getType());
@@ -131,7 +131,7 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
     /**
      * Disable resource table keys
      */
-    public function disableKeys(): Mage_Index_Model_Indexer_Abstract
+    public function disableKeys(): self
     {
         if (empty($this->_resourceName)) {
             return $this;
@@ -148,7 +148,7 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
     /**
      * Enable resource table keys
      */
-    public function enableKeys(): Mage_Index_Model_Indexer_Abstract
+    public function enableKeys(): self
     {
         if (empty($this->_resourceName)) {
             return $this;

@@ -37,7 +37,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     /**
      * Parent item for sub items for bundle product, configurable product, etc.
      */
-    protected ?Mage_Sales_Model_Quote_Item_Abstract $_parentItem  = null;
+    protected ?self $_parentItem  = null;
 
     /**
      * Children items in bundle product, configurable product, etc.
@@ -110,7 +110,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     /**
      * @param static|null $parentItem An item of the same class as this item
      */
-    public function setParentItem(?Mage_Sales_Model_Quote_Item_Abstract $parentItem): static
+    public function setParentItem(?self $parentItem): static
     {
         if ($parentItem) {
             $this->_parentItem = $parentItem;
@@ -122,7 +122,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $this;
     }
 
-    public function getParentItem(): ?Mage_Sales_Model_Quote_Item_Abstract
+    public function getParentItem(): ?self
     {
         return $this->_parentItem;
     }
@@ -142,7 +142,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      *
      * @param static $child An item of the same class as this item
      */
-    public function addChild(Mage_Sales_Model_Quote_Item_Abstract $child): static
+    public function addChild(self $child): static
     {
         $this->setHasChildren();
         $this->_children[] = $child;

@@ -29,7 +29,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Saves flag
      */
-    protected function _setFlagData(string $code, mixed $value = null): Mage_Reports_Model_Resource_Report_Abstract
+    protected function _setFlagData(string $code, mixed $value = null): self
     {
         $this->_getFlag()
             ->setReportFlagCode($code)
@@ -59,7 +59,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
         return $this->_getFlag()->getFlagData();
     }
 
-    protected function _truncateTable(string $table): Mage_Reports_Model_Resource_Report_Abstract
+    protected function _truncateTable(string $table): self
     {
         if ($this->_getWriteAdapter()->getTransactionLevel() > 0) {
             $this->_getWriteAdapter()->delete($table);
@@ -80,7 +80,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
         ?string $to = null,
         Maho\Db\Select|string|null $subSelect = null,
         bool $doNotUseTruncate = false,
-    ): Mage_Reports_Model_Resource_Report_Abstract {
+    ): self {
         if ($from === null && $to === null && !$doNotUseTruncate) {
             $this->_truncateTable($table);
             return $this;
@@ -267,7 +267,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * @param-out string|null $from
      * @param-out string|null $to
      */
-    protected function _checkDates(DateTime|DateTimeImmutable|int|string|null &$from, DateTime|DateTimeImmutable|int|string|null &$to): Mage_Reports_Model_Resource_Report_Abstract
+    protected function _checkDates(DateTime|DateTimeImmutable|int|string|null &$from, DateTime|DateTimeImmutable|int|string|null &$to): self
     {
         if ($from !== null) {
             $from = Mage::app()->getLocale()->formatDateForDb($from);

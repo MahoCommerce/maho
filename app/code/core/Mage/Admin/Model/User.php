@@ -574,7 +574,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      *
      * @return list<array<string, DbValue>>|null
      */
-    public function hasAssigned2Role(Mage_Admin_Model_User|int $user): ?array
+    public function hasAssigned2Role(self|int $user): ?array
     {
         return $this->getResource()->hasAssigned2Role($user);
     }
@@ -802,7 +802,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Send notification to general Contact and additional emails when new admin user created.
      * You can declare additional emails in Mage_Core general/additional_notification_emails/admin_user_create node.
      */
-    public function sendAdminNotification(Mage_Admin_Model_User $user): static
+    public function sendAdminNotification(self $user): static
     {
         // define general contact Name and Email
         $generalContactName = Mage::getStoreConfig('trans_email/ident_general/name');

@@ -116,7 +116,7 @@ abstract class AbstractElement extends AbstractForm
      * Add form element
      */
     #[\Override]
-    public function addElement(AbstractElement $element, string|false $after = false): static
+    public function addElement(self $element, string|false $after = false): static
     {
         if ($this->getForm()) {
             $this->getForm()->checkElementId((string) $element->getId());

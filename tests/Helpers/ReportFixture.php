@@ -490,7 +490,7 @@ final class ReportFixture
                         $product->delete();
                     }
                 }
-            }, \Mage_Core_Model_App_Area::AREA_ADMINHTML);
+            });
             self::$productIds = [];
         }
     }

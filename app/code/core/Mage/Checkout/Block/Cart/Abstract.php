@@ -34,7 +34,7 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
     /**
      * Add renderer for item product type
      */
-    public function addItemRender(string $productType, string $blockType, string $template): Mage_Checkout_Block_Cart_Abstract
+    public function addItemRender(string $productType, string $blockType, string $template): self
     {
         $this->_itemRenders[$productType] = [
             'block' => $blockType,

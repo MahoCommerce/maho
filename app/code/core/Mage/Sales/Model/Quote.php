@@ -1491,7 +1491,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Merge quotes
      */
-    public function merge(Mage_Sales_Model_Quote $quote): static
+    public function merge(self $quote): static
     {
         Mage::dispatchEvent(
             $this->_eventPrefix . '_merge_before',

@@ -231,7 +231,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Combine extends Mage_Rul
 
         foreach ($this->getConditions() as $condition) {
             if ($condition instanceof Maho_CustomerSegmentation_Model_Segment_Condition_Abstract
-                || $condition instanceof Maho_CustomerSegmentation_Model_Segment_Condition_Combine) {
+                || $condition instanceof self) {
                 $sql = $condition->getConditionsSql($adapter, $websiteId);
                 if ($sql) {
                     $conditions[] = '(' . $sql . ')';

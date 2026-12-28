@@ -342,7 +342,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Compare item
      */
-    public function compare(Mage_Sales_Model_Quote_Item $item): bool
+    public function compare(self $item): bool
     {
         if ($this->getProductId() != $item->getProductId()) {
             return false;

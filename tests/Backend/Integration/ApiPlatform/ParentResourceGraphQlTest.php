@@ -58,15 +58,15 @@ function parentResourceGraphQlResources(): array
 
 it('finds the product sub-resources', function (): void {
     expect(array_keys(parentResourceGraphQlResources()))->toContain(
-        'Mage\Catalog\Api\BundleOption',
-        'Mage\Catalog\Api\ConfigurableSetup',
-        'Mage\Catalog\Api\DownloadableLink',
-        'Mage\Catalog\Api\GroupedProductLink',
-        'Mage\Catalog\Api\ProductCustomOption',
-        'Mage\Catalog\Api\ProductGroupPrice',
-        'Mage\Catalog\Api\ProductLink',
-        'Mage\Catalog\Api\ProductMedia',
-        'Mage\Catalog\Api\ProductTierPrice',
+        Mage\Catalog\Api\BundleOption::class,
+        Mage\Catalog\Api\ConfigurableSetup::class,
+        Mage\Catalog\Api\DownloadableLink::class,
+        Mage\Catalog\Api\GroupedProductLink::class,
+        Mage\Catalog\Api\ProductCustomOption::class,
+        Mage\Catalog\Api\ProductGroupPrice::class,
+        Mage\Catalog\Api\ProductLink::class,
+        Mage\Catalog\Api\ProductMedia::class,
+        Mage\Catalog\Api\ProductTierPrice::class,
     );
 });
 

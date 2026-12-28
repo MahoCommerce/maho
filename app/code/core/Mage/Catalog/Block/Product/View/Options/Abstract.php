@@ -34,7 +34,7 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
         return $this->_product;
     }
 
-    public function setOption(Mage_Catalog_Model_Product_Option $option): Mage_Catalog_Block_Product_View_Options_Abstract
+    public function setOption(Mage_Catalog_Model_Product_Option $option): self
     {
         $this->_option = $option;
         return $this;

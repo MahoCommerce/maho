@@ -59,7 +59,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
     /**
      * Start webservice session
      */
-    protected function _startSession(?string $sessionId = null): Mage_Api_Model_Server_Handler_Abstract
+    protected function _startSession(?string $sessionId = null): self
     {
         $this->_getSession()->setSessionId($sessionId);
         $this->_getSession()->init('api', 'api');

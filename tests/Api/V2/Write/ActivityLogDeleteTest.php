@@ -14,6 +14,12 @@ declare(strict_types=1);
  * @group write
  */
 
+beforeEach(function (): void {
+    if (!Mage::helper('adminactivitylog')->isEnabled()) {
+        $this->markTestSkipped('The admin activity log is off');
+    }
+});
+
 afterAll(function (): void {
     cleanupTestData();
 });
@@ -43,9 +49,6 @@ function logDeleteTrack(string $type, string $path, array $body): int
  */
 function logDeleteExpectEntry(string $entityType, string $path, int $id): void
 {
-    if (!Mage::helper('adminactivitylog')->isEnabled()) {
-        test()->markTestSkipped('The admin activity log is off');
-    }
     $entries = fn(int $entityId): int => Mage::getResourceModel('adminactivitylog/activity_collection')
         ->addFieldToFilter('entity_type', $entityType)
         ->addFieldToFilter('action_type', 'delete')

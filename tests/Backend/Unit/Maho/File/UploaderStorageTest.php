@@ -42,7 +42,7 @@ function uploaderStorageTestRemoveDir(string $dir): void
     rmdir($dir);
 }
 
-describe('Maho\File\Uploader::saveToStorage', function (): void {
+describe(Uploader::class . '::saveToStorage', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_uploader_' . uniqid();
         mkdir($this->root, 0777, true);
