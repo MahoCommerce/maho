@@ -842,9 +842,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
         foreach ($installed['packages'] ?? [] as $package) {
             foreach ($package['extra']['maho']['locale-fallback'] ?? [] as $locale => $fallback) {
-                if (preg_match('/^\w+$/', (string) $locale) && is_string($fallback) && preg_match('/^\w+$/', $fallback)) {
-                    $this->setNode(Mage_Core_Model_Locale::XML_PATH_FALLBACK . '/' . $locale, $fallback);
-                }
+                $this->setNode(Mage_Core_Model_Locale::XML_PATH_FALLBACK . '/' . $locale, $fallback);
             }
         }
         return $this;
