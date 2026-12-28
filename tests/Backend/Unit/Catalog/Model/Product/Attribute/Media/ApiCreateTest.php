@@ -15,7 +15,7 @@ it('writes the decoded content, never a copy of the local file that the content 
         ->encodeUsingFormat(\Intervention\Image\Format::PNG)->toString());
     $added = [];
     $backend = $this->createMock(Mage_Catalog_Model_Product_Attribute_Backend_Media::class);
-    $backend->method('addImage')->willReturnCallback(function ($product, $file) use (&$added) {
+    $backend->method('addImage')->willReturnCallback(function ($product, $file) use (&$added): string {
         $added[] = $file;
         return '/l/o/local.png';
     });

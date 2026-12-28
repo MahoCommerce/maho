@@ -320,11 +320,11 @@ it('keeps fixed tax discounts and the paid amounts across partial documents', fu
         foreach (['invoices' => $invoices, 'credit memos' => $creditmemos] as $kind => $records) {
             $adjustment = $kind === 'credit memos' && $variant === 'manual' ? $creditmemos[0]->getAdjustmentNegative() : 0.0;
             $baseAdjustment = $kind === 'credit memos' && $variant === 'manual' ? $creditmemos[0]->getBaseAdjustmentNegative() : 0.0;
-            expect(array_sum(array_map(static fn($record) => $cents($record->getGrandTotal()), $records)))->toBe($cents($order->getGrandTotal() - $adjustment))
-                ->and(array_sum(array_map(static fn($record) => $cents($record->getBaseGrandTotal()), $records)))->toBe($cents($order->getBaseGrandTotal() - $baseAdjustment));
+            expect(array_sum(array_map(static fn($record): int => $cents($record->getGrandTotal()), $records)))->toBe($cents($order->getGrandTotal() - $adjustment))
+                ->and(array_sum(array_map(static fn($record): int => $cents($record->getBaseGrandTotal()), $records)))->toBe($cents($order->getBaseGrandTotal() - $baseAdjustment));
             if ($subcent && !$changedMode) {
-                expect(array_sum(array_map(static fn($record) => $cents($record->getTaxAmount()), $records)))->toBe(1)
-                    ->and(array_sum(array_map(static fn($record) => $cents($record->getBaseTaxAmount()), $records)))->toBe(1);
+                expect(array_sum(array_map(static fn($record): int => $cents($record->getTaxAmount()), $records)))->toBe(1)
+                    ->and(array_sum(array_map(static fn($record): int => $cents($record->getBaseTaxAmount()), $records)))->toBe(1);
             }
             $allocated = $baseAllocated = 0;
             $byTitle = [];
@@ -391,8 +391,8 @@ it('keeps fixed tax discounts and the paid amounts across partial documents', fu
                     }
                 }
             }
-            $orderDiscount = array_sum(array_map(static fn($item) => $cents((float) $item->getDiscountAppliedForWeeeTax()), $orderItems));
-            $baseOrderDiscount = array_sum(array_map(static fn($item) => $cents((float) $item->getBaseDiscountAppliedForWeeeTax()), $orderItems));
+            $orderDiscount = array_sum(array_map(static fn($item): int => $cents((float) $item->getDiscountAppliedForWeeeTax()), $orderItems));
+            $baseOrderDiscount = array_sum(array_map(static fn($item): int => $cents((float) $item->getBaseDiscountAppliedForWeeeTax()), $orderItems));
             expect($allocated)->toBe($orderDiscount)->and($baseAllocated)->toBe($baseOrderDiscount);
             if ($twoFees && !in_array($variant, ['duplicated historic fees', 'same title'], true)) {
                 $orderFees = Mage::helper('weee')->getApplied($orderItem);

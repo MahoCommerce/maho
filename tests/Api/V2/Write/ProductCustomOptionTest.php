@@ -64,7 +64,7 @@ describe('Product Custom Options, CRUD Lifecycle', function (): void {
         $read = apiGet("/api/rest/v2/products/{$productId}/custom-options");
         expect($read['status'])->toBe(200);
         $items = getItems($read);
-        $found = array_filter($items, fn($o): bool => ($o['title'] ?? '') === 'Engraving Text');
+        $found = array_filter($items, fn(array $o): bool => ($o['title'] ?? '') === 'Engraving Text');
         expect(count($found))->toBeGreaterThanOrEqual(1);
 
         $option = array_first($found);
@@ -79,7 +79,7 @@ describe('Product Custom Options, CRUD Lifecycle', function (): void {
         // Verify update
         $readUpdated = apiGet("/api/rest/v2/products/{$productId}/custom-options");
         $updatedItems = getItems($readUpdated);
-        $updatedOption = array_filter($updatedItems, fn($o): bool => ($o['id'] ?? 0) === $optionId);
+        $updatedOption = array_filter($updatedItems, fn(array $o): bool => ($o['id'] ?? 0) === $optionId);
         $updatedOption = array_first($updatedOption);
         expect($updatedOption)->not->toBeNull();
         expect($updatedOption['title'])->toBe('Custom Engraving');
@@ -91,7 +91,7 @@ describe('Product Custom Options, CRUD Lifecycle', function (): void {
         // Verify gone
         $readAfterDelete = apiGet("/api/rest/v2/products/{$productId}/custom-options");
         $afterItems = getItems($readAfterDelete);
-        $stillExists = array_filter($afterItems, fn($o): bool => ($o['id'] ?? 0) === $optionId);
+        $stillExists = array_filter($afterItems, fn(array $o): bool => ($o['id'] ?? 0) === $optionId);
         expect($stillExists)->toHaveCount(0);
     });
 
@@ -115,7 +115,7 @@ describe('Product Custom Options, CRUD Lifecycle', function (): void {
         // Read and verify values
         $read = apiGet("/api/rest/v2/products/{$productId}/custom-options");
         $items = getItems($read);
-        $dropdown = array_filter($items, fn($o): bool => ($o['title'] ?? '') === 'Size Choice');
+        $dropdown = array_filter($items, fn(array $o): bool => ($o['title'] ?? '') === 'Size Choice');
         expect($dropdown)->toHaveCount(1);
 
         $dropdown = array_first($dropdown);

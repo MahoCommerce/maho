@@ -181,7 +181,7 @@ describe('Category attribute sets (REST)', function (): void {
                 'name' => 'Pest Set Required ' . uniqid(),
                 'attributeSetId' => (int) $set->getId(),
                 'customAttributes' => $customAttributes,
-            ], fn($value): bool => $value !== []), $token);
+            ], fn(string|int|array $value): bool => $value !== []), $token);
             if (in_array($response['status'], [200, 201], true)) {
                 trackCreated('category', (int) $response['json']['id']);
             }

@@ -141,7 +141,7 @@ it('does not hand the catch-all worker a message belonging to another pool', fun
 
     $processing = array_values(array_filter(
         fetchQueueRows(),
-        fn($row): bool => $row['status'] === DbTransport::STATUS_PROCESSING,
+        fn(array $row): bool => $row['status'] === DbTransport::STATUS_PROCESSING,
     ));
     expect($processing)->toHaveCount(1);
     expect($processing[0]['queue'])->toBe('newsletter');

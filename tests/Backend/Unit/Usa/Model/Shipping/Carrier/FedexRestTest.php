@@ -304,7 +304,7 @@ describe('FedEx REST rate response parsing', function (): void {
         ]]];
 
         $result = fedexProbe()->prepareRateResponse($response);
-        $methods = array_map(fn($rate) => $rate->getMethod(), $result->getAllRates());
+        $methods = array_map(fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getMethod(), $result->getAllRates());
 
         expect($methods)->toBe(['FEDEX_GROUND', 'FEDEX_2_DAY']);
         expect($result->getAllRates()[0]->getCost())->toBe(12.50);
@@ -318,7 +318,7 @@ describe('FedEx REST rate response parsing', function (): void {
         ]]];
 
         $result = fedexProbe()->prepareRateResponse($response);
-        $methods = array_map(fn($rate) => $rate->getMethod(), $result->getAllRates());
+        $methods = array_map(fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getMethod(), $result->getAllRates());
 
         expect($methods)->toBe(['FEDEX_GROUND', 'FEDEX_2_DAY', 'PRIORITY_OVERNIGHT']);
     });
@@ -370,9 +370,9 @@ describe('FedEx REST rate response parsing', function (): void {
 
         $rates = $probe->prepareRateResponse($response)->getAllRates();
 
-        expect(array_map(fn($rate) => $rate->getMethod(), $rates))
+        expect(array_map(fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getMethod(), $rates))
             ->toBe(['FEDEX_INTERNATIONAL_PRIORITY', 'FEDEX_INTERNATIONAL_PRIORITY_EXPRESS']);
-        expect(array_map(fn($rate) => $rate->getCost(), $rates))->toBe([88.00, 129.00]);
+        expect(array_map(fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getCost(), $rates))->toBe([88.00, 129.00]);
     });
 
     it('returns the configured error message when FedEx replies with errors', function (): void {
@@ -405,7 +405,7 @@ describe('FedEx REST rate response parsing', function (): void {
         }
 
         // Cheapest first, and the amounts are the ACCOUNT charges FedEx actually returned.
-        expect(array_map(fn($rate) => $rate->getMethod(), $rates))->toBe([
+        expect(array_map(fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getMethod(), $rates))->toBe([
             'FEDEX_GROUND',
             'FEDEX_EXPRESS_SAVER',
             'FEDEX_2_DAY',
@@ -414,7 +414,7 @@ describe('FedEx REST rate response parsing', function (): void {
             'PRIORITY_OVERNIGHT',
             'FIRST_OVERNIGHT',
         ]);
-        expect(array_map(fn($rate) => $rate->getCost(), $rates))->toBe([
+        expect(array_map(fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getCost(), $rates))->toBe([
             25.18, 100.71, 133.78, 150.43, 193.26, 204.19, 236.74,
         ]);
         expect($rates[0]->getMethodTitle())->toBe('Ground');

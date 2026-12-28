@@ -87,6 +87,11 @@ return RectorConfig::configure()
         EarlyReturn\If_\RemoveAlwaysElseRector::class,
         TypeDeclaration\ClassLike\OwnClassNameToSelfRector::class,
         TypeDeclaration\ClassLike\OwnClassTypeToSelfRector::class,
+        TypeDeclaration\Closure\AddClosureNeverReturnTypeRector::class,
+        TypeDeclaration\Closure\ClosureReturnTypeRector::class,
+        TypeDeclaration\FuncCall\AddArrayAnyAllClosureParamTypeRector::class,
+        TypeDeclaration\FuncCall\AddArrayFunctionClosureParamTypeRector::class,
+        TypeDeclaration\FuncCall\AddArrowFunctionParamArrayWhereDimFetchRector::class,
         TypeDeclaration\StmtsAwareInterface\SafeDeclareStrictTypesRector::class,
         // Must run with (after) SafeDeclareStrictTypesRector: it repairs the
         // docblock-below-declare layout that rule leaves behind

@@ -199,7 +199,7 @@ it('maps the ownership denial to 404 on every REST item read carrying the clause
         }
 
         foreach ($thrownClasses as $thrownClass) {
-            $mapsTo404 = array_any($operation->getExceptionToStatus() ?? [], fn($status, $class) => $status === 404 && is_a($thrownClass, $class, true));
+            $mapsTo404 = array_any($operation->getExceptionToStatus() ?? [], fn($status, $class): bool => $status === 404 && is_a($thrownClass, $class, true));
             if (!$mapsTo404) {
                 $unmapped[] = $row['label'] . ' (' . $thrownClass . ')';
             }

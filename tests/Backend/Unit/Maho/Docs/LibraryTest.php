@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 use Maho\Docs\Library;
+use Maho\Docs\Page;
 use Maho\Docs\Source;
 
 uses(Tests\MahoBackendTestCase::class);
@@ -39,7 +40,7 @@ it('lists the pages of a folder with their title and description, in path order'
     ]);
     $pages = new Library([new Source('Acme_Swatches', Library::AUDIENCE_USER, $dir)])->pages([Library::AUDIENCE_USER]);
 
-    expect(array_map(fn($page) => $page->id, $pages))->toBe(['Acme_Swatches/advanced/labels.md', 'Acme_Swatches/notes.md', 'Acme_Swatches/swatches.md']);
+    expect(array_map(fn(Page $page): string => $page->id, $pages))->toBe(['Acme_Swatches/advanced/labels.md', 'Acme_Swatches/notes.md', 'Acme_Swatches/swatches.md']);
     expect($pages[2]->title)->toBe('Swatches');
     expect($pages[2]->description)->toBe('Show colors instead of dropdowns.');
     expect($pages[1]->title)->toBe('notes');
@@ -52,7 +53,7 @@ it('returns only the pages of the audiences asked for', function (): void {
         new Source('core', Library::AUDIENCE_DEVELOPER, docsLibraryFolder(['b.md' => '# Developer page'])),
     ]);
 
-    expect(array_map(fn($page) => $page->title, $library->pages([Library::AUDIENCE_USER])))->toBe(['User page']);
+    expect(array_map(fn(Page $page): string => $page->title, $library->pages([Library::AUDIENCE_USER])))->toBe(['User page']);
     expect($library->page('core/b.md', [Library::AUDIENCE_USER]))->toBeNull();
     expect($library->page('core/b.md', [Library::AUDIENCE_DEVELOPER])?->title)->toBe('Developer page');
 });
@@ -63,7 +64,7 @@ it('skips a symbolic link to a file outside the folder', function (): void {
     file_put_contents($outside, '# Secret');
     symlink($outside, "$dir/secret.md");
 
-    $ids = array_map(static fn($page) => $page->id, new Library([new Source('core', Library::AUDIENCE_USER, $dir)])->pages([Library::AUDIENCE_USER]));
+    $ids = array_map(static fn(Page $page): string => $page->id, new Library([new Source('core', Library::AUDIENCE_USER, $dir)])->pages([Library::AUDIENCE_USER]));
 
     expect($ids)->toBe(['core/a.md']);
 });

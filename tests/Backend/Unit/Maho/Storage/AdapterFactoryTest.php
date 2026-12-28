@@ -11,6 +11,7 @@ declare(strict_types=1);
 use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 use League\Flysystem\FilesystemAdapter;
 use League\Flysystem\Local\LocalFilesystemAdapter;
+use League\Flysystem\StorageAttributes;
 use Maho\Storage\AdapterFactory;
 use Maho\Storage\AdapterNotInstalledException;
 use Maho\Storage\Mount;
@@ -84,7 +85,7 @@ describe(\Maho\Storage\AdapterFactory::class, function (): void {
         $mount->write('a.txt', 'x');
         symlink($dir . '/a.txt', $dir . '/link.txt');
 
-        $paths = array_map(fn($item) => $item->path(), $mount->listContents('', true)->toArray());
+        $paths = array_map(fn(StorageAttributes $item) => $item->path(), $mount->listContents('', true)->toArray());
 
         expect($paths)->toBe(['a.txt']);
 

@@ -193,7 +193,7 @@ it('runs the pending schedule of the job on the CLI, so that the scheduler does 
 });
 
 it('records the error of a job and frees the lock after it', function (): void {
-    CronParity_Model_Job::$onRun = function (): void {
+    CronParity_Model_Job::$onRun = function (): never {
         throw new RuntimeException('cron parity failure');
     };
 
@@ -279,7 +279,7 @@ it('stores the message of the exception for a run of the scheduler, as for a run
         ->setCreatedAt($now)
         ->setScheduledAt($now)
         ->save();
-    CronParity_Model_Job::$onRun = function (): void {
+    CronParity_Model_Job::$onRun = function (): never {
         throw new RuntimeException('cron parity failure');
     };
 

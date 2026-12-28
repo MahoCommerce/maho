@@ -12,6 +12,7 @@ use Maho\Ai\Api\Agent\NotifyTool;
 use Maho\ApiPlatform\Kernel;
 use Maho\ApiPlatform\Security\SameOriginGuard;
 use Symfony\AI\Platform\Event\InvocationEvent;
+use Symfony\AI\Platform\Message\MessageInterface;
 use Symfony\AI\Platform\Result\ResultInterface;
 use Symfony\AI\Platform\Result\TextResult;
 use Symfony\AI\Platform\Result\ToolCall;
@@ -895,7 +896,7 @@ it('runs a read tool at once, streams the answer and stores the conversation', f
         expect($conversation->getAdminUserId())->toBe((int) $admin->getId());
         expect($conversation->getTitle())->toBe('How many products are there?');
         expect($conversation->getContextRoute())->toBe('catalog_product/index');
-        $roles = array_map(static fn($m) => $m->getRole(), array_values($conversation->messagesCollection()->getItems()));
+        $roles = array_map(static fn(Maho_Ai_Model_Conversation_Message $m) => $m->getRole(), array_values($conversation->messagesCollection()->getItems()));
         expect($roles)->toBe(['user', 'assistant', 'tool', 'assistant']);
         expect($conversation->getLockedUntil())->toBeNull();
     } finally {
@@ -998,7 +999,7 @@ it('ends the turn on Stop and leaves a note that the history shows', function ()
         expect((string) $last->getContent())->toBe('Stopped.');
         // The note is for the administrator: the model never sees it.
         $bag = new Maho_Ai_Model_Chat_MessageBagBuilder()->build($conversation, 40);
-        $contents = array_map(static fn($m) => $m instanceof Symfony\AI\Platform\Message\AssistantMessage ? $m->getContent() : null, $bag->getMessages());
+        $contents = array_map(static fn(MessageInterface $m) => $m instanceof Symfony\AI\Platform\Message\AssistantMessage ? $m->getContent() : null, $bag->getMessages());
         expect($contents)->not->toContain('Stopped.');
     } finally {
         aiChatDeleteConversations((int) $admin->getId());
@@ -1100,7 +1101,7 @@ it('runs a tool call that the stream reported twice only once', function (): voi
         /** @var Maho_Ai_Model_Conversation $conversation */
         $conversation = Mage::getModel('ai/conversation')->load((int) $done[0]['conversation_id']);
         $messages = array_values($conversation->messagesCollection()->getItems());
-        expect(array_map(static fn($m) => $m->getRole(), $messages))->toBe(['user', 'assistant', 'tool', 'assistant']);
+        expect(array_map(static fn(Maho_Ai_Model_Conversation_Message $m) => $m->getRole(), $messages))->toBe(['user', 'assistant', 'tool', 'assistant']);
         expect($messages[1]->getToolCalls())->toHaveCount(1);
     } finally {
         aiChatDeleteConversations((int) $admin->getId());
@@ -1174,8 +1175,8 @@ it('pauses a write for confirmation, then runs or denies it as the admin decides
         expect(aiChatEvents($denied['events'], 'done')[0]['state'])->toBe('complete');
         expect($conversation->getPendingWrites())->toBe([]);
         $statuses = array_map(
-            static fn($m) => $m->getToolStatus(),
-            array_values(array_filter($conversation->messagesCollection()->getItems(), static fn($m): bool => $m->getRole() === 'tool')),
+            static fn(Maho_Ai_Model_Conversation_Message $m) => $m->getToolStatus(),
+            array_values(array_filter($conversation->messagesCollection()->getItems(), static fn(Maho_Ai_Model_Conversation_Message $m): bool => $m->getRole() === 'tool')),
         );
         expect($statuses)->toBe(['denied']);
 
@@ -1209,7 +1210,7 @@ it('pauses a write for confirmation, then runs or denies it as the admin decides
         expect($conversation->getPendingWrites())->toBe([]);
         $cancelled = array_filter(
             $conversation->messagesCollection()->getItems(),
-            static fn($m): bool => $m->getToolStatus() === Maho_Ai_Model_Conversation_Message::TOOL_CANCELLED,
+            static fn(Maho_Ai_Model_Conversation_Message $m): bool => $m->getToolStatus() === Maho_Ai_Model_Conversation_Message::TOOL_CANCELLED,
         );
         expect($cancelled)->toHaveCount(1);
     } finally {
@@ -1268,7 +1269,7 @@ it('opens an admin page in the browser through the local page tool', function ()
 
 it('ignores the storefront store cookie: reads the default store view and builds admin urls without a store code', function (): void {
     $admin = aiChatAdmin('ai_chat_store_cookie', ['all']);
-    $other = array_find(Mage::app()->getStores(), fn($candidate) => (int) $candidate->getId() !== (int) Mage::app()->getDefaultStoreView()->getId());
+    $other = array_find(Mage::app()->getStores(), fn($candidate): bool => (int) $candidate->getId() !== (int) Mage::app()->getDefaultStoreView()->getId());
     $createdStore = $other === null;
     if ($createdStore) {
         $group = Mage::app()->getDefaultStoreView()->getGroup();

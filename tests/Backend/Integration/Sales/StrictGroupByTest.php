@@ -472,7 +472,7 @@ it('loads the monthly bestsellers collection with a mid-month boundary range wit
 
         // Re-execute the assembled union under a guaranteed-strict adapter and
         // check the boundary rows keep the correct period label and summed qty.
-        $matched = array_find(salesGroupByRunInStrictMode($collection->getSelect()), fn($row) => (int) $row['product_id'] === $product['id']);
+        $matched = array_find(salesGroupByRunInStrictMode($collection->getSelect()), fn($row): bool => (int) $row['product_id'] === $product['id']);
         expect($matched)->not->toBeNull();
         expect((string) $matched['period'])->toBe('2026-03');
         expect((float) $matched['qty_ordered'])->toBe(5.0);
@@ -505,7 +505,7 @@ it('loads the yearly bestsellers collection with a mid-year boundary range witho
         expect((string) $item->getPeriod())->toBe('2026');
         expect((float) $item->getQtyOrdered())->toBe(5.0);
 
-        $matched = array_find(salesGroupByRunInStrictMode($collection->getSelect()), fn($row) => (int) $row['product_id'] === $product['id']);
+        $matched = array_find(salesGroupByRunInStrictMode($collection->getSelect()), fn($row): bool => (int) $row['product_id'] === $product['id']);
         expect($matched)->not->toBeNull();
         expect((string) $matched['period'])->toBe('2026');
         expect((float) $matched['qty_ordered'])->toBe(5.0);

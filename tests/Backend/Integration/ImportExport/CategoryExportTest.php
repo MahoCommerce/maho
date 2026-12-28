@@ -121,7 +121,7 @@ it('generates correct parent-child relationships', function (): void {
     expect(count($categories))->toBeGreaterThan(0);
 
     // Check that categories have proper parent references
-    $foundValidParentChild = array_any($categories, fn($data) => !empty($data['parent_id']) && isset($categories[$data['parent_id']]));
+    $foundValidParentChild = array_any($categories, fn(array $data): bool => !empty($data['parent_id']) && isset($categories[$data['parent_id']]));
 
     expect($foundValidParentChild)->toBeTrue();
 });

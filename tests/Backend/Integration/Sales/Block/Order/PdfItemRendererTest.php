@@ -55,7 +55,7 @@ it('prints the item cells in the column order of the document header, with the i
     preg_match_all('/<td class="col-([a-z]+)/', $html, $cells);
     expect($cells[1])->toBe($columns)
         ->and($html)->toContain('PDF-ITEM-SKU');
-})->with(function () {
+})->with(function (): array {
     $invoice = ['products', 'sku', 'price', 'qty', 'tax', 'subtotal'];
     $creditmemo = ['products', 'sku', 'price', 'discount', 'qty', 'tax', 'subtotal'];
     $shipment = ['qty', 'products', 'sku'];
