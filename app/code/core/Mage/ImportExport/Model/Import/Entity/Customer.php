@@ -540,11 +540,11 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
         if (self::SCOPE_DEFAULT === $rowScope) {
             $this->_processedEntitiesCount++;
+            $email   = $rowData[self::COL_EMAIL];
+            $website = $rowData[self::COL_WEBSITE];
         }
 
-        $email        = $rowData[self::COL_EMAIL];
         $emailToLower = strtolower((string) $rowData[self::COL_EMAIL]);
-        $website      = $rowData[self::COL_WEBSITE];
 
         $oldCustomersToLower = array_change_key_case($this->_oldCustomers, CASE_LOWER);
         $newCustomersToLower = array_change_key_case($this->_newCustomers, CASE_LOWER);
@@ -589,9 +589,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                 }
             }
             if (isset($this->_invalidRows[$rowNum])) {
-                $email = false; // mark row as invalid for next address rows
+                $email = false; // mark row as invalid for next address and option rows
             }
-        } elseif (self::SCOPE_OPTIONS !== $rowScope) {
+        } else {
             if ($email === null) { // first row is not SCOPE_DEFAULT
                 $this->addRowError(self::ERROR_EMAIL_IS_EMPTY, $rowNum);
             } elseif ($email === false) { // SCOPE_DEFAULT row is invalid
