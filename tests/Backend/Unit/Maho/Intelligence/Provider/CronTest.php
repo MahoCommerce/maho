@@ -44,7 +44,7 @@ describe('Provider_Cron attribute-based jobs', function (): void {
 
         expect($jobs)->not->toBeEmpty();
 
-        $attributeJobs = array_filter($jobs, fn($j): bool => ($j['source'] ?? null) === 'attribute');
+        $attributeJobs = array_filter($jobs, fn(array $j): bool => ($j['source'] ?? null) === 'attribute');
         expect($attributeJobs)->not->toBeEmpty();
     });
 

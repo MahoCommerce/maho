@@ -190,7 +190,7 @@ it('loads the daily coupon report collection without strict GROUP BY errors and 
         expect($rows)->toHaveCount(3);
         $fixtureItems = array_filter(
             $collection->getItems(),
-            fn($item): bool => in_array($item->getData('coupon_code'), ['MAHO-SGB-A', 'MAHO-SGB-B'], true),
+            fn(Mage_Adminhtml_Model_Report_Item $item): bool => in_array($item->getData('coupon_code'), ['MAHO-SGB-A', 'MAHO-SGB-B'], true),
         );
         expect($fixtureItems)->toHaveCount(3);
 

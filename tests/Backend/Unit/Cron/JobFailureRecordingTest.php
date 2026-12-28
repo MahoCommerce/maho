@@ -65,7 +65,7 @@ afterEach(function (): void {
 it('records an error when a job throws an Error rather than an Exception', function (): void {
     $schedule = makePendingSchedule();
 
-    cronFailureObserver()->runCallback($schedule, function (): void {
+    cronFailureObserver()->runCallback($schedule, function (): never {
         throw new TypeError('unit test type error');
     });
 
@@ -77,7 +77,7 @@ it('records an error when a job throws an Error rather than an Exception', funct
 it('still records an error when a job throws an Exception', function (): void {
     $schedule = makePendingSchedule();
 
-    cronFailureObserver()->runCallback($schedule, function (): void {
+    cronFailureObserver()->runCallback($schedule, function (): never {
         throw new RuntimeException('unit test runtime exception');
     });
 

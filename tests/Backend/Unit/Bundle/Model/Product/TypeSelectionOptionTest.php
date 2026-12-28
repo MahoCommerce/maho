@@ -28,7 +28,7 @@ describe('Mage_Bundle_Model_Product_Type::prepareForCartAdvanced()', function ()
 
             $options = $this->createMock(Mage_Bundle_Model_Resource_Option_Collection::class);
             $options->method('getItems')->willReturn($bundleOptions);
-            $options->method('getItemById')->willReturnCallback(fn(mixed $id) => $bundleOptions[(int) $id] ?? null);
+            $options->method('getItemById')->willReturnCallback(fn(mixed $id): ?Mage_Bundle_Model_Option => $bundleOptions[(int) $id] ?? null);
             $options->method('appendSelections')->willReturn($bundleOptions);
 
             $selection = Mage::getModel('catalog/product')->setIdFieldName('entity_id')

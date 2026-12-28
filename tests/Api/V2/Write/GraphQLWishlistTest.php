@@ -174,7 +174,7 @@ describe('GraphQL Wishlist - Add Then Query Round-Trip (Regression)', function (
         expect($edges)->not->toBeEmpty();
 
         // Verify the added item is present
-        $foundIds = array_map(fn($edge) => $edge['node']['_id'], $edges);
+        $foundIds = array_map(fn(array $edge) => $edge['node']['_id'], $edges);
         expect($foundIds)->toContain((int) $addedId);
     });
 
@@ -256,7 +256,7 @@ describe('GraphQL Wishlist - Remove From Wishlist Mutation', function (): void {
         expect($listResponse['status'])->toBe(200);
 
         $foundIds = array_map(
-            fn($edge) => $edge['node']['_id'],
+            fn(array $edge) => $edge['node']['_id'],
             $listResponse['json']['data']['myWishlistItems']['edges'] ?? [],
         );
         expect($foundIds)->not->toContain((int) $itemId);

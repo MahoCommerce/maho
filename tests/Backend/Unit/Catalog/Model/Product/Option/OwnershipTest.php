@@ -35,7 +35,7 @@ beforeEach(function (): void {
         $model->method('getCollection')->willReturn($collection);
         $model->method('setId')->willReturnCallback(static fn($id) => $model->setData($idField, $id));
         $model->method('getId')->willReturnCallback(static fn() => $model->getData($idField));
-        $model->method('save')->willReturnCallback(static function () use ($model, &$saved) {
+        $model->method('save')->willReturnCallback(static function () use ($model, &$saved): Option|Value {
             $saved[] = $model->getId();
             return $model;
         });

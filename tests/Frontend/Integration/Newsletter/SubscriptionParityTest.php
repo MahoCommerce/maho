@@ -223,7 +223,7 @@ function newsletterViaApi(string $operation, ?string $email = null, ?int $custom
     $data = new NewsletterSubscription();
     $context = ['request' => $request];
     if ($graphQl) {
-        $context['args']['input'] = array_filter(['email' => $email, 'captchaToken' => $captchaToken], fn($value): bool => $value !== null);
+        $context['args']['input'] = array_filter(['email' => $email, 'captchaToken' => $captchaToken], fn(?string $value): bool => $value !== null);
     } else {
         $data->email = $email;
         $data->captchaToken = $captchaToken;

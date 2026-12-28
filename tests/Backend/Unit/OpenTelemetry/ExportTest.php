@@ -279,7 +279,7 @@ it('propagates trace context to the outgoing request headers', function (): void
 
     $sent = [];
     $client = new Maho_OpenTelemetry_Model_Http_TracedClient();
-    $client->setClient(new MockHttpClient(function (string $method, string $url, array $options) use (&$sent) {
+    $client->setClient(new MockHttpClient(function (string $method, string $url, array $options) use (&$sent): MockResponse {
         $sent = $options['headers'] ?? [];
         return new MockResponse('{}');
     }));

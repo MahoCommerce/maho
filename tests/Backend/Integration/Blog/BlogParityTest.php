@@ -184,7 +184,7 @@ describe('blog posts', function (): void {
 
         new BlogPosts()->import($csv, [AbstractCmsImporter::OPTION_CONTENT_DIR => $contentDir]);
 
-        expect(array_map(fn($post) => $post->getUrlKey(), $spy->saved))->toBe(['blog-parity-import']);
+        expect(array_map(fn(Maho_Blog_Model_Post $post) => $post->getUrlKey(), $spy->saved))->toBe(['blog-parity-import']);
         unlink($csv);
         unlink($contentDir . '/post.html');
         rmdir($contentDir);

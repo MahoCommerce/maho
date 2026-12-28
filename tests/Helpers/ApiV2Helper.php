@@ -970,7 +970,7 @@ class ApiV2Helper
         ];
 
         if ($token !== null) {
-            $headers = array_filter($headers, fn($h): bool => !str_starts_with($h, 'Authorization:'));
+            $headers = array_filter($headers, fn(string $h): bool => !str_starts_with($h, 'Authorization:'));
             $headers[] = 'Authorization: Bearer ' . $token;
         }
 
@@ -978,7 +978,7 @@ class ApiV2Helper
             // If a caller explicitly overrides one of the defaults (Accept,
             // Content-Type, Authorization), drop the default rather than
             // sending two of the same header.
-            $headers = array_filter($headers, fn($h): bool => stripos($h, $name . ':') !== 0);
+            $headers = array_filter($headers, fn(string $h): bool => stripos($h, $name . ':') !== 0);
             $headers[] = $name . ': ' . $value;
         }
 

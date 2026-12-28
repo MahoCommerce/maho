@@ -167,7 +167,7 @@ describe('Customer Address Integration Tests', function (): void {
 
             foreach ($matchedCustomers as $customerId) {
                 $addresses = getCustomerAddresses((int) $customerId);
-                $hasNonEmptyCompany = array_any($addresses, fn($address) => !empty($address->getCompany()));
+                $hasNonEmptyCompany = array_any($addresses, fn($address): bool => !empty($address->getCompany()));
                 expect($hasNonEmptyCompany)->toBeTrue();
             }
         });

@@ -465,7 +465,7 @@ describe('email change', function (): void {
     it('needs the current password on the API, as the storefront form does, and waits for the link', function (): void {
         $customer = customerParityCustomer();
         $oldEmail = $customer->getEmail();
-        $update = fn(?string $currentPassword): array => TransportParity::api(function () use ($customer, $currentPassword) {
+        $update = fn(?string $currentPassword): array => TransportParity::api(function () use ($customer, $currentPassword): CustomerDto {
             $dto = new CustomerDto();
             $dto->email = 'changed-' . $customer->getEmail();
             $dto->currentPassword = $currentPassword;
@@ -500,7 +500,7 @@ describe('addresses', function (): void {
         }
 
         $reloaded = customerParityReload($customer);
-        $addressIds = array_values(array_map(fn($address): int => (int) $address->getId(), $reloaded->getAddresses()));
+        $addressIds = array_values(array_map(fn(Mage_Customer_Model_Address $address): int => (int) $address->getId(), $reloaded->getAddresses()));
         expect($addressIds)->toHaveCount(1)
             ->and((int) $reloaded->getDefaultBilling())->toBe($addressIds[0])
             ->and((int) $reloaded->getDefaultShipping())->toBe($addressIds[0]);

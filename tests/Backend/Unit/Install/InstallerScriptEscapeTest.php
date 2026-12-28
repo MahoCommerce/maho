@@ -27,7 +27,7 @@ it('keeps the sample data script valid when a translation holds an apostrophe', 
     $html = withInstallTranslation(
         'Failed to start installation. Please try again.',
         "Impossibile avviare l'installazione. Riprova.",
-        fn() => Mage::app()->getLayout()->createBlock('install/sampleData')->toHtml(),
+        fn(): string => Mage::app()->getLayout()->createBlock('install/sampleData')->toHtml(),
     );
 
     expect($html)->not->toContain("'Impossibile avviare l'installazione")
@@ -38,7 +38,7 @@ it('keeps the administrator script valid when a translation holds an apostrophe'
     $html = withInstallTranslation(
         'Passwords do not match.',
         "Le password non sono uguali, riprova l'inserimento.",
-        fn() => Mage::app()->getLayout()->createBlock('install/administrator')->toHtml(),
+        fn(): string => Mage::app()->getLayout()->createBlock('install/administrator')->toHtml(),
     );
 
     expect($html)->toContain('setCustomValidity("Le password non sono uguali, riprova l\u0027inserimento.")');

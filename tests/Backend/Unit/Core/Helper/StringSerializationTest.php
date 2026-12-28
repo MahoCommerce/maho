@@ -212,7 +212,7 @@ describe('unserialize tolerates non-serialized input (issue #980)', function ():
         // logged/displayed when it survives the active error_reporting() mask. The @ in
         // the helper zeroes that mask, so a suppressed warning must not count here.
         $warned = false;
-        set_error_handler(function (int $errno) use (&$warned) {
+        set_error_handler(function (int $errno) use (&$warned): bool {
             if ($errno & error_reporting()) {
                 $warned = true;
             }

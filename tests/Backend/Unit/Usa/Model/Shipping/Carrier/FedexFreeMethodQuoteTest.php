@@ -134,7 +134,7 @@ function fedexFreeMethodExpectedCalls(?float $partialWeight = null): array
 
 function fedexFreeMethodRates(Mage_Shipping_Model_Rate_Result $result): array
 {
-    return array_map(static fn($rate) => $rate->getMethod(), $result->getAllRates());
+    return array_map(static fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getMethod(), $result->getAllRates());
 }
 
 function fedexFreeMethodAssertCalls(FedexFreeMethodQuoteProbe $probe, ?float $partialWeight = null): void
@@ -155,7 +155,7 @@ it('keeps original rates and price when a partial-weight re-quote has two errors
 
     expect($result)->toBeInstanceOf(Mage_Shipping_Model_Rate_Result::class);
     expect(fedexFreeMethodRates($result))->toBe(['SMART_POST', 'FEDEX_GROUND']);
-    expect(array_map(static fn($rate) => $rate->getPrice(), $result->getAllRates()))->toBe([10.0, 20.0]);
+    expect(array_map(static fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getPrice(), $result->getAllRates()))->toBe([10.0, 20.0]);
     fedexFreeMethodAssertCalls($probe, 4.0);
 });
 
@@ -183,7 +183,7 @@ it('does not re-quote when free-method weight equals package weight', function (
     $result = $probe->collectRates(fedexFreeMethodRequest(10.0));
 
     expect(fedexFreeMethodRates($result))->toBe(['SMART_POST', 'FEDEX_GROUND']);
-    expect(array_map(static fn($rate) => $rate->getPrice(), $result->getAllRates()))->toBe([10.0, 20.0]);
+    expect(array_map(static fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getPrice(), $result->getAllRates()))->toBe([10.0, 20.0]);
     fedexFreeMethodAssertCalls($probe);
 });
 
@@ -196,7 +196,7 @@ it('sets only the free-method price to zero for zero free-method weight', functi
     $result = $probe->collectRates(fedexFreeMethodRequest(0.0));
 
     expect(fedexFreeMethodRates($result))->toBe(['SMART_POST', 'FEDEX_GROUND']);
-    expect(array_map(static fn($rate) => $rate->getPrice(), $result->getAllRates()))->toBe([10.0, 0.0]);
+    expect(array_map(static fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getPrice(), $result->getAllRates()))->toBe([10.0, 0.0]);
     fedexFreeMethodAssertCalls($probe);
 });
 
@@ -211,8 +211,8 @@ it('updates only the original free-method price after a successful re-quote', fu
     $result = $probe->collectRates(fedexFreeMethodRequest(4.0));
 
     expect(fedexFreeMethodRates($result))->toBe(['SMART_POST', 'FEDEX_GROUND']);
-    expect(array_map(static fn($rate) => $rate->getPrice(), $result->getAllRates()))->toBe([10.0, 8.0]);
-    expect(array_map(static fn($rate) => $rate->getCost(), $result->getAllRates()))->toBe([10.0, 20.0]);
+    expect(array_map(static fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getPrice(), $result->getAllRates()))->toBe([10.0, 8.0]);
+    expect(array_map(static fn(Mage_Shipping_Model_Rate_Result_Abstract $rate) => $rate->getCost(), $result->getAllRates()))->toBe([10.0, 20.0]);
     fedexFreeMethodAssertCalls($probe, 4.0);
 });
 

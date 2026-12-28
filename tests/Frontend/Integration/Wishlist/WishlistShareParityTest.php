@@ -87,7 +87,7 @@ function wishlistShareViaPage(string $emails, string $message = '', ?string $cap
  */
 function wishlistShareViaApi(int $customerId, array $emails, string $message = '', bool $graphQl = false, ?string $captchaToken = null): array
 {
-    $body = array_filter(['emails' => $emails, 'message' => $message, 'captchaToken' => $captchaToken], fn($value): bool => $value !== null);
+    $body = array_filter(['emails' => $emails, 'message' => $message, 'captchaToken' => $captchaToken], fn(string|array|null $value): bool => $value !== null);
     $request = AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers/me/wishlist/share', $body);
     $processor = new WishlistProcessor(wishlistShareSecurity($customerId));
 
