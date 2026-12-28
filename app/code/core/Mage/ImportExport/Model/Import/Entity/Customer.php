@@ -324,12 +324,12 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         $passId         = $resource->getAttribute('password_hash')->getId();
         $passTable      = $resource->getAttribute('password_hash')->getBackend()->getTable();
         $multiSelect    = [];
+        $entityId       = null;
 
         while (($bunch = $this->_dataSourceModel->getNextBunch()) !== null && $bunch !== []) {
             $entityRowsIn = [];
             $entityRowsUp = [];
             $attributes   = [];
-            $entityId     = null;
 
             $oldCustomersToLower = array_change_key_case($this->_oldCustomers, CASE_LOWER);
 
