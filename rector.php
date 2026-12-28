@@ -40,9 +40,16 @@ return RectorConfig::configure()
             __DIR__ . '/lib',
             __DIR__ . '/public',
         ],
+        // Since Rector 2.9.8 it also wraps $object->$name, which is only a style change.
+        Rector\Php70\Rector\Variable\WrapVariableVariableNameInCurlyBracesRector::class,
+        // Since Rector 2.9.8 it also splits sentences that mention a class, and a text
+        // passed to __() must stay one literal string.
+        Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class,
         // A denied record must give the same 404 as a missing one, so the denial
         // is not attached to the exception.
         CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class => [
+            // The database exception carries the values of the query.
+            __DIR__ . '/app/code/core/Maho/ApiPlatform/symfony/EventListener/IdempotencyListener.php',
             __DIR__ . '/app/code/core/Maho/ApiPlatform/symfony/State/McpDispatchProvider.php',
         ],
         // No template declares strict types.
