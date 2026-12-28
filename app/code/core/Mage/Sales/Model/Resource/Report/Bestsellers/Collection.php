@@ -290,7 +290,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
             $this->_applyProductTypeFilter($this->getSelect());
 
             // add unions to select
-            if ($selectUnions) {
+            if ($selectUnions !== []) {
                 $unionParts = [];
                 $cloneSelect = clone $this->getSelect();
                 $helper = Mage::getResourceHelper('core');

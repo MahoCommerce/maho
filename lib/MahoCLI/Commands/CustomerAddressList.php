@@ -40,7 +40,7 @@ class CustomerAddressList extends BaseMahoCommand
         $this->initMaho();
 
         $customers = $this->findCustomersByEmail(trim($email), $website);
-        if (!$customers) {
+        if ($customers === []) {
             $io->writeln('<error>Customer not found.</error>');
             return Command::FAILURE;
         }

@@ -277,7 +277,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
                     'position'    => 1,
                 ];
             }
-            if ($data) {
+            if ($data !== []) {
                 $write->insertMultiple($this->_productCategoryTable, $data);
             }
         }
@@ -342,7 +342,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
         $storeId    = $store->getId();
         $websiteId  = $store->getWebsiteId();
 
-        if ($productIds) {
+        if ($productIds !== []) {
             $condition[] = $adapter->quoteInto('product_id IN (?)', $productIds);
         }
 
@@ -407,7 +407,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             ->where('t_v_default.store_id = ?', 0)
             ->where(sprintf('%s = ?', $valueCondition), Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
 
-        if ($productIds) {
+        if ($productIds !== []) {
             $select->where('t_v_default.entity_id IN (?)', $productIds);
         }
 

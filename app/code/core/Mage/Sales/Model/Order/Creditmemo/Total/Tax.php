@@ -360,7 +360,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
             return [];
         }
         $memos = $this->getPriorCreditmemos($creditmemo, $order);
-        if (!$memos) {
+        if ($memos === []) {
             return [];
         }
         $lines = Mage::getResourceModel('sales/order_creditmemo_item_collection')
@@ -459,7 +459,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                 }
             }
         }
-        if ($confirmed) {
+        if ($confirmed !== []) {
             // A rate inferred from the order is usable only if every invoice actually charged it.
             $quantities = $billed = [];
             foreach ($invoices as $invoice) {
@@ -663,7 +663,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
     private function getTaxWithSign(array $amounts, ?float $source, ?float $total, array $paid = []): array
     {
         $missing = array_keys($amounts, null, true);
-        if ($missing) {
+        if ($missing !== []) {
             if ($total === null) {
                 return [null, 0.0];
             }
@@ -773,7 +773,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
         }
 
         $quantities = $this->getItemQuantities($memo);
-        if (!$quantities) {
+        if ($quantities === []) {
             return null;
         }
         $source = null;

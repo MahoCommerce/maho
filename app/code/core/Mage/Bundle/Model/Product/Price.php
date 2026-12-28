@@ -263,7 +263,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         $selectionMinimalPrices = [];
         $selectionMinimalPricesWithTax = [];
 
-        if (!$options) {
+        if ($options === []) {
             return 0.0;
         }
 
@@ -318,7 +318,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         $maximalPrice = 0.0;
         $options = $this->getOptions($product);
 
-        if (!$options) {
+        if ($options === []) {
             return $maximalPrice;
         }
 
@@ -874,7 +874,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     protected function _hasRequiredOptions(Mage_Catalog_Model_Product $product): bool
     {
         $options = $this->getOptions($product);
-        if ($options) {
+        if ($options !== []) {
             foreach ($options as $option) {
                 if ($option->getRequired()) {
                     return true;
@@ -890,7 +890,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     protected function _getMinimalCustomOptionPrice(Mage_Catalog_Model_Product_Option $option): float
     {
         $prices = $this->_getCustomOptionValuesPrices($option);
-        $minimalOptionPrice = ($prices) ? min($prices) : (float) $option->getPrice(true);
+        $minimalOptionPrice = ($prices !== []) ? min($prices) : (float) $option->getPrice(true);
         return ($option->getIsRequire()) ? $minimalOptionPrice : 0;
     }
 
@@ -900,7 +900,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     protected function _getMaximalCustomOptionPrice(Mage_Catalog_Model_Product_Option $option): float
     {
         $prices = $this->_getCustomOptionValuesPrices($option);
-        if ($prices) {
+        if ($prices !== []) {
             $maximalPrice = ($option->isMultipleType()) ? array_sum($prices) : max($prices);
         } else {
             $maximalPrice = (float) ($option->getPrice(true));
@@ -915,7 +915,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     {
         $values = $option->getValues();
         $prices = [];
-        if ($values) {
+        if ($values !== []) {
             foreach ($values as $value) {
                 $prices[] = $value->getPrice(true);
             }

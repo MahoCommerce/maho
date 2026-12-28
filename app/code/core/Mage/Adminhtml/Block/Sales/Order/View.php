@@ -49,7 +49,7 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
                     ->asArray()),
                 false,
             ));
-            if ($nonEditableTypes) {
+            if ($nonEditableTypes !== []) {
                 $typeLabels = [];
                 foreach ($nonEditableTypes as $typeId) {
                     $typeLabels[] = Mage_Catalog_Model_Product_Type::getOptionText((string) $typeId)

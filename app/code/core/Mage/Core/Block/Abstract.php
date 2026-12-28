@@ -944,7 +944,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     {
         $svg = $this->getIconSvg($name, $variant);
 
-        if ($attributes) {
+        if ($attributes !== []) {
             $attributesSearch = $attributesReplace = [];
             foreach ($attributes as $key => $value) {
                 $attributesSearch[] = "/$key=\".*?\"/";

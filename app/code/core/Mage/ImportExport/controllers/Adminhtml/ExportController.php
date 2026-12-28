@@ -119,7 +119,7 @@ class Mage_ImportExport_Adminhtml_ExportController extends Mage_Adminhtml_Contro
     public function getFilterAction(): void
     {
         $data = $this->getRequest()->getParams();
-        if ($data) {
+        if ($data !== []) {
             try {
                 $this->loadLayout();
 

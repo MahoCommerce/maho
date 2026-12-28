@@ -758,7 +758,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
         $baseCode = $this->getBaseCurrencyCode();
         $allowed = array_values($this->getAvailableCurrencyCodes(true));
         $needRates = array_values(array_diff($allowed, [$baseCode]));
-        $rates = $needRates ? Mage::getModel('directory/currency')->getCurrencyRates($baseCode, $needRates) : [];
+        $rates = $needRates !== [] ? Mage::getModel('directory/currency')->getCurrencyRates($baseCode, $needRates) : [];
 
         $serveable = [];
         foreach ($allowed as $code) {
@@ -1038,7 +1038,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
         return $storeParsedUrl['scheme'] . '://' . $storeParsedUrl['host']
             . (isset($storeParsedUrl['port']) ? ':' . $storeParsedUrl['port'] : '')
             . $storeParsedUrl['path'] . $requestString
-            . ($storeParsedQuery ? '?' . http_build_query($storeParsedQuery, '', '&amp;') : '');
+            . ($storeParsedQuery !== [] ? '?' . http_build_query($storeParsedQuery, '', '&amp;') : '');
     }
 
     /**

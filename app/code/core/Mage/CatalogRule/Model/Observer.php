@@ -117,7 +117,7 @@ class Mage_CatalogRule_Model_Observer
             }
         }
 
-        if ($missing) {
+        if ($missing !== []) {
             $prices = Mage::getResourceSingleton('catalogrule/rule')
                 ->getRulePrices($date, $websiteId, $groupId, array_values($missing));
             foreach ($missing as $key => $productId) {

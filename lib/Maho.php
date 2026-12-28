@@ -290,7 +290,7 @@ final class Maho
     public static function errorReport(array $reportData = [], int $httpResponseCode = 503): void
     {
         $reportIdMessage = '';
-        if ($reportData) {
+        if ($reportData !== []) {
             $reportId   = abs((int) (microtime(true) * random_int(100, 1000)));
             $reportDir = Mage::getBaseDir('var') . '/report';
             if (!file_exists($reportDir)) {

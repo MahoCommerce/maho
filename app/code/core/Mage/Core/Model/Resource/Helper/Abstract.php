@@ -104,7 +104,7 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
             $from[] = '%';
             $to[] = '\%';
         }
-        if ($from) {
+        if ($from !== []) {
             $value = str_replace($from, $to, $value);
         }
 

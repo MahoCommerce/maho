@@ -55,7 +55,7 @@ class Maho_Ai_Model_Safety_OutputSanitizer
             }
         }
 
-        if ($foundTypes) {
+        if ($foundTypes !== []) {
             $metadata['pii_flagged'] = true;
             $metadata['pii_types'] = $foundTypes;
             Mage::log(

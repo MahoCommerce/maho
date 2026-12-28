@@ -23,7 +23,7 @@ trait Mage_Adminhtml_Block_Cms_Page_Edit_AttributeFieldsTrait
      */
     protected function addAttributeFields(\Maho\Data\Form\Element\Fieldset $fieldset, array $attributes, Mage_Cms_Model_Page $page): void
     {
-        if (!$attributes) {
+        if ($attributes === []) {
             return;
         }
         $this->setData('attribute_dependence_values', $page->getData());

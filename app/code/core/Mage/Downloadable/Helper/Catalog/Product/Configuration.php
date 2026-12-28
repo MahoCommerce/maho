@@ -67,7 +67,7 @@ class Mage_Downloadable_Helper_Catalog_Product_Configuration extends Mage_Core_H
         $options = Mage::helper('catalog/product_configuration')->getOptions($item);
 
         $links = $this->getLinks($item);
-        if ($links) {
+        if ($links !== []) {
             $linksOption = [
                 'label' => $this->getLinksTitle($item->getProduct()),
                 'value' => [],

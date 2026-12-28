@@ -191,7 +191,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
             $ratingIds[] = $item->getId();
             $item->setStores([]);
         }
-        if (!$ratingIds) {
+        if ($ratingIds === []) {
             return $this;
         }
         $adapter = $this->getConnection();

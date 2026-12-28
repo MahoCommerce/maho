@@ -157,7 +157,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
     protected function _addRelevanceSorting(): static
     {
         $foundIds = $this->getFoundIds();
-        if (!$foundIds) {
+        if ($foundIds === []) {
             return $this;
         }
 

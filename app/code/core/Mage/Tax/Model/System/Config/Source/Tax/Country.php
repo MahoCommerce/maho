@@ -21,7 +21,7 @@ class Mage_Tax_Model_System_Config_Source_Tax_Country extends Mage_Adminhtml_Mod
         $options = parent::toOptionArray($noEmpty);
 
         if (!$noEmpty) {
-            if ($options) {
+            if ($options !== []) {
                 $options[0]['label'] = Mage::helper('tax')->__('None');
             } else {
                 $options = [['value' => '', 'label' => Mage::helper('tax')->__('None')]];

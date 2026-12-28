@@ -202,7 +202,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
         }
 
         $this->_weeeHelper->setApplied($item, array_merge($this->_weeeHelper->getApplied($item), $productTaxes));
-        if ($applied) {
+        if ($applied !== []) {
             $this->_saveAppliedTaxes(
                 $address,
                 $applied,

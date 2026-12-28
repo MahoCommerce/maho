@@ -140,7 +140,7 @@ afterEach(function (): void {
     $ruleIds = $write->fetchCol(
         $write->select()->from(ruleDerivedTable('catalogrule/rule'), 'rule_id')->where('name = ?', RULE_DERIVED_RULE_NAME),
     );
-    if ($ruleIds) {
+    if ($ruleIds !== []) {
         $write->delete(ruleDerivedTable('catalogrule/rule_product'), ['rule_id IN (?)' => $ruleIds]);
         $write->delete(ruleDerivedTable('catalogrule/rule'), ['rule_id IN (?)' => $ruleIds]);
     }

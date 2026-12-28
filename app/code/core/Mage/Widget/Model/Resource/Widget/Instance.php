@@ -203,7 +203,7 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
     protected function _deleteWidgetInstancePages(array $pageIds): static
     {
         $writeAdapter = $this->_getWriteAdapter();
-        if ($pageIds) {
+        if ($pageIds !== []) {
             $inCond = $writeAdapter->prepareSqlCondition('page_id', [
                 'in' => $pageIds,
             ]);
@@ -223,7 +223,7 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
     protected function _deleteLayoutUpdates(array $layoutUpdateIds): static
     {
         $writeAdapter = $this->_getWriteAdapter();
-        if ($layoutUpdateIds) {
+        if ($layoutUpdateIds !== []) {
             $inCond = $writeAdapter->prepareSqlCondition('layout_update_id', [
                 'in' => $layoutUpdateIds,
             ]);

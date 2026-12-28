@@ -23,7 +23,7 @@ function segmentCustomAttribute(string $entityTypeCode, string $code, string $in
         'is_system' => 0,
         'used_in_forms' => [$entityTypeCode === 'customer' ? 'adminhtml_customer' : 'adminhtml_customer_address'],
     ];
-    if ($options) {
+    if ($options !== []) {
         $data['source_model'] = 'eav/entity_attribute_source_table';
         $data['option'] = ['value' => [], 'order' => []];
         foreach ($options as $i => $label) {

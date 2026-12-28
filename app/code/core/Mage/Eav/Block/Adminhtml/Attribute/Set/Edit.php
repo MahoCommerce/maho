@@ -392,7 +392,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
             foreach ($website->getStores() as $store) {
                 $stores[] = ['id' => (int) $store->getId(), 'name' => $store->getName()];
             }
-            if ($stores) {
+            if ($stores !== []) {
                 $websites[] = ['name' => $website->getName(), 'stores' => $stores];
             }
         }

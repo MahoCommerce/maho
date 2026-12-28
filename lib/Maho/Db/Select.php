@@ -328,7 +328,7 @@ class Select implements \Stringable
             }
         }
 
-        if ($columnValues) {
+        if ($columnValues !== []) {
             if ($afterCorrelationName == null || !in_array($afterCorrelationName, $this->_tableCols)) {
                 $this->_parts[self::COLUMNS] = array_merge($this->_parts[self::COLUMNS], $columnValues);
             } else {
@@ -880,7 +880,7 @@ class Select implements \Stringable
             }
         }
 
-        if (!$needle) {
+        if ($needle === []) {
             return false;
         }
 
@@ -1148,7 +1148,7 @@ class Select implements \Stringable
                         $orderParts[] = $term[0] . ' ' . $term[1];
                     }
                 }
-                if ($orderParts) {
+                if ($orderParts !== []) {
                     $sql .= ' ORDER BY ' . implode(', ', $orderParts);
                 }
             }

@@ -25,7 +25,7 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
      */
     public function updateCustomerType(Mage_Reports_Model_Event $model, ?int $visitorId, ?int $customerId, array $types = []): static
     {
-        if ($types) {
+        if ($types !== []) {
             $this->_getWriteAdapter()->update(
                 $this->getMainTable(),
                 ['subject_id' => (int) $customerId, 'subtype' => 0],
@@ -66,7 +66,7 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
             ->where('store_id IN(?)', $this->getCurrentStoreIds())
             ->group('object_id');
 
-        if ($skipIds) {
+        if ($skipIds !== []) {
             $derivedSelect->where('object_id NOT IN(?)', $skipIds);
         }
 
@@ -132,7 +132,7 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
                 ->limit(1000);
             $eventIds = $this->_getReadAdapter()->fetchCol($select);
 
-            if (!$eventIds) {
+            if ($eventIds === []) {
                 break;
             }
 

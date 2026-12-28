@@ -110,7 +110,7 @@ class Mage_Eav_Service_Attribute
     public function delete(Attribute $attribute): void
     {
         $dependents = $attribute->getDependentAttributeCodes(['depends_on', 'required_when'], otherTypes: true);
-        if ($dependents) {
+        if ($dependents !== []) {
             throw new Mage_Core_Exception_Conflict(Mage::helper('eav')->__('The condition of %s reads this attribute. Remove the condition first.', implode(', ', $dependents)));
         }
         $attribute->delete();

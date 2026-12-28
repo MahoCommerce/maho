@@ -205,7 +205,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
                 $attributeTable ??= $attribute->getBackend()->getTable();
             }
         }
-        if ($attributeIds) {
+        if ($attributeIds !== []) {
             $selects['attribute'] = [
                 'select' => $adapter->select()
                     ->from(['s' => $attributeTable], [])

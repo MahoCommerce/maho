@@ -22,7 +22,7 @@ class Mage_CatalogSearch_Model_Resource_Advanced_Collection extends Mage_Catalog
      */
     public function addFieldsToFilter(array $fields): static
     {
-        if ($fields) {
+        if ($fields !== []) {
             $previousSelect = null;
             $conn = $this->getConnection();
             foreach ($fields as $table => $conditions) {

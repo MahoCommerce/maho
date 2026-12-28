@@ -41,7 +41,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
             $orderItems = $item->getCreditmemo()->getAllItems();
         }
 
-        if ($orderItems) {
+        if ($orderItems !== []) {
             foreach ($orderItems as $orderItem) {
                 $parentItem = $orderItem->getOrderItem()->getParentItem();
                 if ($parentItem) {

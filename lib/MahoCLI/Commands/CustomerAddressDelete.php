@@ -56,7 +56,7 @@ class CustomerAddressDelete extends BaseMahoCommand
 
         $this->initMaho();
         $customers = $this->findCustomersByEmail(trim((string) $io->ask('Email:')), null);
-        $customer = $customers ? $this->pickCustomers($input, $io, $customers)[0] ?? null : null;
+        $customer = $customers !== [] ? $this->pickCustomers($input, $io, $customers)[0] ?? null : null;
         if ($customer === null) {
             $io->writeln('<error>Customer not found.</error>');
             return;
@@ -66,7 +66,7 @@ class CustomerAddressDelete extends BaseMahoCommand
         foreach ($customer->getAddresses() as $address) {
             $addresses[$address->getId()] = "{$address->getId()}: {$address->format('oneline')}";
         }
-        if (!$addresses) {
+        if ($addresses === []) {
             $io->writeln('No addresses found.');
             return;
         }

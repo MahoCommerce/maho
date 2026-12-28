@@ -263,7 +263,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
         $buyRequest->unsetData('_processing_params'); // One-time params only
         $product->addCustomOption('info_buyRequest', Mage::helper('core')->jsonEncode($buyRequest->getData()));
 
-        if ($options) {
+        if ($options !== []) {
             $optionIds = array_keys($options);
             $product->addCustomOption('option_ids', implode(',', $optionIds));
             foreach ($options as $optionId => $optionValue) {

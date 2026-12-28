@@ -1535,7 +1535,7 @@ class Mage_Checkout_Service_Cart
     public function backupPaymentAdditionalData(\Mage_Sales_Model_Quote_Payment $payment, array $paymentImportData): void
     {
         $backup = array_diff_key($paymentImportData, array_flip(['method', 'checks']));
-        if ($backup) {
+        if ($backup !== []) {
             $payment->setAdditionalInformation(self::PAYMENT_ADDITIONAL_DATA_KEY, $backup);
         } else {
             // Clear a previous selection's backup so a method switch cannot carry it onto the order

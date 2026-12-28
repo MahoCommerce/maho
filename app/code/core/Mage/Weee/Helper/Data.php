@@ -705,7 +705,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
             ));
         }
         $applied = $this->getApplied($item);
-        if (!$applied) {
+        if ($applied === []) {
             return 0.0;
         }
 
