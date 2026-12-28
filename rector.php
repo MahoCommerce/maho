@@ -35,7 +35,11 @@ return RectorConfig::configure()
         Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
         // Judges "extra" from the core signature alone, but a third-party
         // subclass may well declare the parameter the caller is passing.
-        Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector::class,
+        Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector::class => [
+            __DIR__ . '/app',
+            __DIR__ . '/lib',
+            __DIR__ . '/public',
+        ],
         // A denied record must give the same 404 as a missing one, so the denial
         // is not attached to the exception.
         CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class => [
