@@ -22,12 +22,8 @@ use ApiPlatform\Metadata\Put;
 // facet, not a separately-grantable resource), so this uses the plain API
 // Platform attribute and is intentionally absent from the permission registry.
 #[ApiResource(
-    security: 'true',
     shortName: 'ProductLink',
     description: 'Product links (related, cross-sell, up-sell)',
-    // URL segments are kebab-case (cross-sell, up-sell); the internal Magento
-    // link-type codes (cross_sell, up_sell) are restored in extractLinkType().
-    provider: ProductLinkProvider::class,
     operations: [
         // --- Related ---
         new GetCollection(
@@ -150,14 +146,18 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove an up-sell link',
         ),
     ],
+    security: 'true',
     graphQlOperations: [],
+    // URL segments are kebab-case (cross-sell, up-sell); the internal Magento
+    // link-type codes (cross_sell, up_sell) are restored in extractLinkType().
+    provider: ProductLinkProvider::class,
 )]
 class ProductLink extends \Maho\ApiPlatform\Resource
 {
     /** Admin ACL gate. Gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Composite identifier')]
+    #[ApiProperty(description: 'Composite identifier', identifier: true)]
     public ?string $id = null;
 
     #[ApiProperty(description: 'Linked product ID')]

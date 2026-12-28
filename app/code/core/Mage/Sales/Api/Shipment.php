@@ -29,8 +29,6 @@ use Maho\ApiPlatform\Metadata\ListFilter;
 #[ApiResource(
     shortName: 'Shipment',
     description: 'Order shipment resource',
-    provider: ShipmentProvider::class,
-    processor: ShipmentProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/shipments',
@@ -220,6 +218,8 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             security: "is_granted('ROLE_ADMIN') or is_granted('shipments/create')",
         ),
     ],
+    provider: ShipmentProvider::class,
+    processor: ShipmentProcessor::class,
 )]
 class Shipment extends CrudResource
 {
@@ -228,7 +228,7 @@ class Shipment extends CrudResource
     /** Admin ACL gate. References backend abstract controller's constant. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Controller_Sales_Shipment::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(writable: false)]

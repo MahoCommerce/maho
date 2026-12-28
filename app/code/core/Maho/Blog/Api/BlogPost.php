@@ -33,7 +33,6 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'BlogPost',
     description: 'Blog post resource',
-    provider: BlogPostProvider::class,
     operations: [
         new Get(
             uriTemplate: '/blog-posts/{id}',
@@ -132,6 +131,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
             description: 'Get blog posts, optionally filter by URL key',
         ),
     ],
+    provider: BlogPostProvider::class,
 )]
 class BlogPost extends CrudResource
 {
@@ -140,7 +140,7 @@ class BlogPost extends CrudResource
     /** Admin ACL gate. Mirrors backend Maho_Blog_Adminhtml_Blog_PostController. */
     public const string ADMIN_RESOURCE = \Maho_Blog_Adminhtml_Blog_PostController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public string $title = '';

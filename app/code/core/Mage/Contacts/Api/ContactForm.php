@@ -16,10 +16,6 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 
 #[ApiResource(
-    // No MCP tools: a public endpoint that emails the merchant is a spam vector, and
-    // an agent operating the store has no reason to email it.
-    mcp: [],
-    security: 'true',
     shortName: 'ContactForm',
     description: 'Contact form submission and configuration',
     operations: [
@@ -38,25 +34,29 @@ use ApiPlatform\Metadata\Post;
             description: 'Submit a contact form message',
         ),
     ],
+    security: 'true',
+    // No MCP tools: a public endpoint that emails the merchant is a spam vector, and
+    // an agent operating the store has no reason to email it.
+    mcp: [],
 )]
 class ContactForm extends \Maho\ApiPlatform\Resource
 {
     #[ApiProperty(identifier: true)]
     public ?string $id = 'contact';
 
-    #[ApiProperty(description: 'Contact name', writable: true, readable: false)]
+    #[ApiProperty(description: 'Contact name', readable: false, writable: true)]
     public ?string $name = null;
 
-    #[ApiProperty(description: 'Contact email', writable: true, readable: false)]
+    #[ApiProperty(description: 'Contact email', readable: false, writable: true)]
     public ?string $email = null;
 
-    #[ApiProperty(description: 'Message body', writable: true, readable: false)]
+    #[ApiProperty(description: 'Message body', readable: false, writable: true)]
     public ?string $comment = null;
 
-    #[ApiProperty(description: 'Phone number', writable: true, readable: false)]
+    #[ApiProperty(description: 'Phone number', readable: false, writable: true)]
     public ?string $telephone = null;
 
-    #[ApiProperty(description: 'CAPTCHA token from client-side widget', writable: true, readable: false)]
+    #[ApiProperty(description: 'CAPTCHA token from client-side widget', readable: false, writable: true)]
     public ?string $captchaToken = null;
 
     #[ApiProperty(description: 'Whether the contact form is enabled')]

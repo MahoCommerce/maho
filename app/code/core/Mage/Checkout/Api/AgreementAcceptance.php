@@ -23,16 +23,12 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
 
 #[ApiResource(
-    // API Platform still adds a nested GraphQL item query, which takes this expression and has no owner check.
-    security: 'false',
     mahoLabel: 'Accepted Terms and Conditions',
     mahoSection: 'Customers',
     mahoOperations: ['read' => 'View', 'write' => 'Accept'],
     mahoCustomerScoped: true,
     shortName: 'AgreementAcceptance',
     description: 'The terms and conditions that the logged-in customer accepted, with the version and the date',
-    provider: AgreementAcceptanceProvider::class,
-    processor: AgreementAcceptanceProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/customers/me/agreement-acceptances',
@@ -52,12 +48,16 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             ]]]))),
         ),
     ],
+    // API Platform still adds a nested GraphQL item query, which takes this expression and has no owner check.
+    security: 'false',
     graphQlOperations: [],
+    provider: AgreementAcceptanceProvider::class,
+    processor: AgreementAcceptanceProcessor::class,
 )]
 #[Map(target: Acceptance::class)]
 class AgreementAcceptance extends \Maho\ApiPlatform\Resource
 {
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $id = null;
 
@@ -65,23 +65,23 @@ class AgreementAcceptance extends \Maho\ApiPlatform\Resource
     #[Map(if: new TargetClass(self::class))]
     public ?int $agreementId = null;
 
-    #[ApiProperty(writable: false, description: 'The name of the terms when the customer accepted them')]
+    #[ApiProperty(description: 'The name of the terms when the customer accepted them', writable: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?string $agreementName = null;
 
-    #[ApiProperty(writable: false, description: 'The version of the text that the customer accepted')]
+    #[ApiProperty(description: 'The version of the text that the customer accepted', writable: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $agreementVersion = null;
 
-    #[ApiProperty(writable: false, description: 'Where the customer accepted: checkout, registration or account', example: 'checkout')]
+    #[ApiProperty(description: 'Where the customer accepted: checkout, registration or account', writable: false, example: 'checkout')]
     #[Map(if: new TargetClass(self::class))]
     public ?string $context = null;
 
-    #[ApiProperty(writable: false, description: 'The order of a checkout acceptance')]
+    #[ApiProperty(description: 'The order of a checkout acceptance', writable: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $orderId = null;
 
-    #[ApiProperty(writable: false, description: 'In UTC')]
+    #[ApiProperty(description: 'In UTC', writable: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?string $createdAt = null;
 }

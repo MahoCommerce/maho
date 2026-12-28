@@ -25,13 +25,8 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
 
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'ReportAnnotation',
     description: 'Notes on the days of the report charts, such as "newsletter sent" or "site down". The reports also show the start of each active cart price rule',
-    provider: ReportAnnotationProvider::class,
-    processor: ReportAnnotationProcessor::class,
-    denormalizationContext: ['allow_extra_attributes' => false, 'collect_denormalization_errors' => true],
-    extraProperties: ['maho_mcp_section' => 'analytics'],
     operations: [
         new GetCollection(
             uriTemplate: '/reports/annotations',
@@ -73,14 +68,19 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             description: 'Delete an own note, or a note whose author was deleted',
         ),
     ],
+    denormalizationContext: ['allow_extra_attributes' => false, 'collect_denormalization_errors' => true],
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: ReportAnnotationProvider::class,
+    processor: ReportAnnotationProcessor::class,
+    extraProperties: ['maho_mcp_section' => 'analytics'],
 )]
 #[Map(target: \Mage_Reports_Model_Annotation::class)]
 class ReportAnnotation extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/analytics';
 
-    #[ApiProperty(identifier: true, writable: false, example: 4)]
+    #[ApiProperty(writable: false, identifier: true, example: 4)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $id = null;
 
@@ -93,7 +93,7 @@ class ReportAnnotation extends \Maho\ApiPlatform\Resource
     #[Map]
     public ?string $title = null;
 
-    #[ApiProperty(writable: false, description: 'The ID of the administrator who wrote the note, null when that administrator was deleted', example: 1)]
+    #[ApiProperty(description: 'The ID of the administrator who wrote the note, null when that administrator was deleted', writable: false, example: 1)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $adminUserId = null;
 }

@@ -23,7 +23,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View'],
     shortName: 'Theme',
     description: 'Storefront theme installed on disk, identified as "package/theme". Read-only: themes are files, not database rows. Use the id as the design value of a design change.',
-    provider: ThemeProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/themes',
@@ -49,6 +48,7 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('themes/read')",
         ),
     ],
+    provider: ThemeProvider::class,
 )]
 class Theme extends \Maho\ApiPlatform\Resource
 {
@@ -58,7 +58,7 @@ class Theme extends \Maho\ApiPlatform\Resource
     /** A theme has no admin page: the page of its ACL resource edits design changes. */
     public const bool ADMIN_RECORD_PAGE = false;
 
-    #[ApiProperty(identifier: true, description: 'Theme id as "package/theme"')]
+    #[ApiProperty(description: 'Theme id as "package/theme"', identifier: true)]
     public string $id = '';
 
     #[ApiProperty(description: 'Design package (the folder under app/design/frontend)')]

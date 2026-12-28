@@ -16,13 +16,8 @@ use ApiPlatform\Metadata\Post;
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ApiResource(
-    // No MCP tools: this endpoint exchanges browser-held provider credentials
-    // and has no use in an agent session.
-    mcp: [],
-    security: "is_granted('ROLE_ADMIN')",
     shortName: 'SocialAuth',
     description: 'Social sign-in token exchange',
-    processor: SocialAuthProcessor::class,
     operations: [
         new Post(
             uriTemplate: '/customers/social-auth',
@@ -32,6 +27,11 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
             description: 'Verify a social provider credential (Google/Apple/Facebook) and return a Maho customer JWT',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN')",
+    processor: SocialAuthProcessor::class,
+    // No MCP tools: this endpoint exchanges browser-held provider credentials
+    // and has no use in an agent session.
+    mcp: [],
 )]
 class SocialAuth extends \Maho\ApiPlatform\Resource
 {
@@ -41,19 +41,19 @@ class SocialAuth extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Provider code: google, apple, or facebook')]
     public ?string $provider = null;
 
-    #[ApiProperty(description: 'Provider credential: ID token (Google/Apple) or access token (Facebook)', writable: true, readable: false)]
+    #[ApiProperty(description: 'Provider credential: ID token (Google/Apple) or access token (Facebook)', readable: false, writable: true)]
     public ?string $providerToken = null;
 
-    #[ApiProperty(description: 'Nonce the caller passed to the provider SDK; when present, the ID token must echo it', writable: true, readable: false)]
+    #[ApiProperty(description: 'Nonce the caller passed to the provider SDK; when present, the ID token must echo it', readable: false, writable: true)]
     public ?string $nonce = null;
 
-    #[ApiProperty(description: 'First name from the first Apple authorization response; used only when a new account is created', writable: true, readable: false)]
+    #[ApiProperty(description: 'First name from the first Apple authorization response; used only when a new account is created', readable: false, writable: true)]
     public ?string $firstName = null;
 
-    #[ApiProperty(description: 'Last name from the first Apple authorization response; used only when a new account is created', writable: true, readable: false)]
+    #[ApiProperty(description: 'Last name from the first Apple authorization response; used only when a new account is created', readable: false, writable: true)]
     public ?string $lastName = null;
 
-    #[ApiProperty(description: 'TOTP code; required when the customer has two-factor authentication enabled', writable: true, readable: false)]
+    #[ApiProperty(description: 'TOTP code; required when the customer has two-factor authentication enabled', readable: false, writable: true)]
     public ?string $twofaCode = null;
 
     #[ApiProperty(description: 'JWT token', writable: false)]

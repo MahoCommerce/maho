@@ -36,8 +36,6 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
     mahoCustomerScoped: true,
     shortName: 'Order',
     description: 'View order history, place orders at checkout',
-    provider: OrderProvider::class,
-    processor: OrderProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/orders/{id}',
@@ -289,6 +287,8 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             security: "is_granted('ROLE_ADMIN') or is_granted('orders/write')",
         ),
     ],
+    provider: OrderProvider::class,
+    processor: OrderProcessor::class,
 )]
 class Order extends CrudResource
 {
@@ -297,63 +297,63 @@ class Order extends CrudResource
     /** Admin ACL gate for admin-token requests. Mirrors backend Mage_Adminhtml_Sales_OrderController. */
     public const string ADMIN_RESOURCE = 'sales/order';
 
-    #[ApiProperty(identifier: true, writable: false, description: 'Order entity ID')]
+    #[ApiProperty(description: 'Order entity ID', writable: false, identifier: true)]
     public ?int $id = null;
 
-    #[ApiProperty(writable: false, description: 'Human-readable order number (e.g., 100000123)')]
+    #[ApiProperty(description: 'Human-readable order number (e.g., 100000123)', writable: false)]
     public ?string $incrementId = null;
 
-    #[ApiProperty(writable: false, description: 'Customer ID, null for guest orders')]
+    #[ApiProperty(description: 'Customer ID, null for guest orders', writable: false)]
     public ?int $customerId = null;
 
-    #[ApiProperty(writable: false, description: 'Customer email address')]
+    #[ApiProperty(description: 'Customer email address', writable: false)]
     public ?string $customerEmail = null;
 
-    #[ApiProperty(writable: false, description: 'Customer first name')]
+    #[ApiProperty(description: 'Customer first name', writable: false)]
     public ?string $customerFirstname = null;
 
-    #[ApiProperty(writable: false, description: 'Customer last name')]
+    #[ApiProperty(description: 'Customer last name', writable: false)]
     public ?string $customerLastname = null;
 
-    #[ApiProperty(writable: false, description: 'Customer middle name snapshot')]
+    #[ApiProperty(description: 'Customer middle name snapshot', writable: false)]
     public ?string $customerMiddlename = null;
 
-    #[ApiProperty(writable: false, description: 'Customer name prefix snapshot')]
+    #[ApiProperty(description: 'Customer name prefix snapshot', writable: false)]
     public ?string $customerPrefix = null;
 
-    #[ApiProperty(writable: false, description: 'Customer name suffix snapshot')]
+    #[ApiProperty(description: 'Customer name suffix snapshot', writable: false)]
     public ?string $customerSuffix = null;
 
-    #[ApiProperty(writable: false, description: 'Customer VAT/tax number snapshot')]
+    #[ApiProperty(description: 'Customer VAT/tax number snapshot', writable: false)]
     public ?string $customerTaxvat = null;
 
-    #[ApiProperty(writable: false, description: 'Customer date of birth snapshot')]
+    #[ApiProperty(description: 'Customer date of birth snapshot', writable: false)]
     public ?string $customerDob = null;
 
-    #[ApiProperty(writable: false, description: 'Customer gender option ID snapshot')]
+    #[ApiProperty(description: 'Customer gender option ID snapshot', writable: false)]
     public ?int $customerGender = null;
 
-    #[ApiProperty(writable: false, description: 'Customer group ID')]
+    #[ApiProperty(description: 'Customer group ID', writable: false)]
     public ?int $customerGroupId = null;
 
-    #[ApiProperty(writable: false, description: 'Whether the order was placed as a guest')]
+    #[ApiProperty(description: 'Whether the order was placed as a guest', writable: false)]
     public bool $customerIsGuest = false;
 
     /** @var array<string, mixed>|null */
-    #[ApiProperty(writable: false, description: 'Values of the user-defined customer attributes when the order was placed, keyed by attribute code, in the shape of customAttributes of a customer. A customer or a guest gets the attributes of the storefront customer forms only', extraProperties: [CustomAttributeSchema::KEY => 'customer'])]
+    #[ApiProperty(description: 'Values of the user-defined customer attributes when the order was placed, keyed by attribute code, in the shape of customAttributes of a customer. A customer or a guest gets the attributes of the storefront customer forms only', writable: false, extraProperties: [CustomAttributeSchema::KEY => 'customer'])]
     public ?array $customerCustomAttributes = null;
 
     /** @var array<string, string|list<string>>|null */
-    #[ApiProperty(writable: false, description: 'The option labels of the dropdown, multiselect and Yes/No values of customerCustomAttributes, keyed by attribute code, as the customer saw them when the order was placed. A multiselect has a list of labels', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'The option labels of the dropdown, multiselect and Yes/No values of customerCustomAttributes, keyed by attribute code, as the customer saw them when the order was placed. A multiselect has a list of labels', writable: false, extraProperties: ['computed' => true])]
     public ?array $customerCustomAttributeLabels = null;
 
-    #[ApiProperty(writable: false, description: 'Customer note captured at checkout (orderNote at placement)')]
+    #[ApiProperty(description: 'Customer note captured at checkout (orderNote at placement)', writable: false)]
     public ?string $customerNote = null;
 
-    #[ApiProperty(writable: false, description: 'Order status (pending, processing, complete, canceled, etc.)', extraProperties: [EnumSource::KEY => 'sales/order_config::getStatuses'])]
+    #[ApiProperty(description: 'Order status (pending, processing, complete, canceled, etc.)', writable: false, extraProperties: [EnumSource::KEY => 'sales/order_config::getStatuses'])]
     public ?string $status = null;
 
-    #[ApiProperty(writable: false, description: 'Order state (new, processing, complete, closed, canceled)', extraProperties: [EnumSource::KEY => 'sales/order_config::getStates'])]
+    #[ApiProperty(description: 'Order state (new, processing, complete, closed, canceled)', writable: false, extraProperties: [EnumSource::KEY => 'sales/order_config::getStates'])]
     public ?string $state = null;
 
     /**
@@ -364,131 +364,131 @@ class Order extends CrudResource
      * element type and returns null edges.
      * @var array<int, array<string, mixed>>
      */
-    #[ApiProperty(writable: false, description: 'Order line items', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Order line items', writable: false, extraProperties: ['computed' => true])]
     public array $items = [];
 
-    #[ApiProperty(readableLink: true, writable: false, description: 'Billing address', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Billing address', writable: false, readableLink: true, extraProperties: ['computed' => true])]
     public ?Address $billingAddress = null;
 
-    #[ApiProperty(readableLink: true, writable: false, description: 'Shipping address', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Shipping address', writable: false, readableLink: true, extraProperties: ['computed' => true])]
     public ?Address $shippingAddress = null;
 
     /** @var array<string, float|null> */
-    #[ApiProperty(writable: false, description: 'Order price totals', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Order price totals', writable: false, extraProperties: ['computed' => true])]
     public array $prices = [];
 
-    #[ApiProperty(writable: false, description: 'Payment method code', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Payment method code', writable: false, extraProperties: ['computed' => true])]
     public ?string $paymentMethod = null;
 
-    #[ApiProperty(writable: false, description: 'Payment method display title', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Payment method display title', writable: false, extraProperties: ['computed' => true])]
     public ?string $paymentMethodTitle = null;
 
-    #[ApiProperty(writable: false, description: 'Shipping method code (carrier_method)')]
+    #[ApiProperty(description: 'Shipping method code (carrier_method)', writable: false)]
     public ?string $shippingMethod = null;
 
-    #[ApiProperty(writable: false, description: 'Shipping method description')]
+    #[ApiProperty(description: 'Shipping method description', writable: false)]
     public ?string $shippingDescription = null;
 
-    #[ApiProperty(writable: false, description: 'Applied coupon code')]
+    #[ApiProperty(description: 'Applied coupon code', writable: false)]
     public ?string $couponCode = null;
 
-    #[ApiProperty(writable: false, description: 'Display name of the coupon rule')]
+    #[ApiProperty(description: 'Display name of the coupon rule', writable: false)]
     public ?string $couponRuleName = null;
 
-    #[ApiProperty(writable: false, description: 'Description of the applied discount')]
+    #[ApiProperty(description: 'Description of the applied discount', writable: false)]
     public ?string $discountDescription = null;
 
     /** @var int[] */
-    #[ApiProperty(writable: false, description: 'Sales rule IDs applied to the order', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Sales rule IDs applied to the order', writable: false, extraProperties: ['computed' => true])]
     public array $appliedRuleIds = [];
 
     /** @var array<string, float> */
-    #[ApiProperty(writable: false, description: 'Applied gift card codes with the amount consumed per code', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Applied gift card codes with the amount consumed per code', writable: false, extraProperties: ['computed' => true])]
     public array $giftcardCodes = [];
 
-    #[ApiProperty(writable: false, description: 'Store ID')]
+    #[ApiProperty(description: 'Store ID', writable: false)]
     public int $storeId = 1;
 
-    #[ApiProperty(writable: false, description: 'Store name snapshot at placement')]
+    #[ApiProperty(description: 'Store name snapshot at placement', writable: false)]
     public ?string $storeName = null;
 
-    #[ApiProperty(writable: false, description: 'Quote (cart) ID the order was placed from')]
+    #[ApiProperty(description: 'Quote (cart) ID the order was placed from', writable: false)]
     public ?int $quoteId = null;
 
-    #[ApiProperty(writable: false, description: 'Whether the order contains only virtual products')]
+    #[ApiProperty(description: 'Whether the order contains only virtual products', writable: false)]
     public bool $isVirtual = false;
 
-    #[ApiProperty(writable: false, description: 'Total order weight')]
+    #[ApiProperty(description: 'Total order weight', writable: false)]
     public ?float $weight = null;
 
-    #[ApiProperty(writable: false, description: 'Whether the order confirmation email was sent')]
+    #[ApiProperty(description: 'Whether the order confirmation email was sent', writable: false)]
     public bool $emailSent = false;
 
-    #[ApiProperty(writable: false, description: 'External system order ID')]
+    #[ApiProperty(description: 'External system order ID', writable: false)]
     public ?string $extOrderId = null;
 
-    #[ApiProperty(writable: false, description: 'External system customer ID')]
+    #[ApiProperty(description: 'External system customer ID', writable: false)]
     public ?string $extCustomerId = null;
 
-    #[ApiProperty(writable: false, description: 'Order currency code', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Order currency code', writable: false, extraProperties: ['computed' => true])]
     public string $currency = 'USD';
 
-    #[ApiProperty(writable: false, description: 'Base (website) currency code')]
+    #[ApiProperty(description: 'Base (website) currency code', writable: false)]
     public ?string $baseCurrencyCode = null;
 
-    #[ApiProperty(writable: false, description: 'Global currency code')]
+    #[ApiProperty(description: 'Global currency code', writable: false)]
     public ?string $globalCurrencyCode = null;
 
-    #[ApiProperty(writable: false, description: 'Order state before it was put on hold')]
+    #[ApiProperty(description: 'Order state before it was put on hold', writable: false)]
     public ?string $holdBeforeState = null;
 
-    #[ApiProperty(writable: false, description: 'Order status before it was put on hold')]
+    #[ApiProperty(description: 'Order status before it was put on hold', writable: false)]
     public ?string $holdBeforeStatus = null;
 
     // Fraud-relevant request metadata, never echoed to a customer or
     // guest-token reader.
-    #[ApiProperty(writable: false, description: 'Client IP the order was placed from (admin/API readers only)', security: "has_backend_access('orders')", extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Client IP the order was placed from (admin/API readers only)', writable: false, security: "has_backend_access('orders')", extraProperties: ['computed' => true])]
     public ?string $remoteIp = null;
 
-    #[ApiProperty(writable: false, description: 'X-Forwarded-For header at placement (admin/API readers only)', security: "has_backend_access('orders')", extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'X-Forwarded-For header at placement (admin/API readers only)', writable: false, security: "has_backend_access('orders')", extraProperties: ['computed' => true])]
     public ?string $xForwardedFor = null;
 
-    #[ApiProperty(writable: false, description: 'Total number of distinct items')]
+    #[ApiProperty(description: 'Total number of distinct items', writable: false)]
     public int $totalItemCount = 0;
 
-    #[ApiProperty(writable: false, description: 'Total quantity ordered')]
+    #[ApiProperty(description: 'Total quantity ordered', writable: false)]
     public float $totalQtyOrdered = 0;
 
-    #[ApiProperty(writable: false, description: 'Access token for guest order lookup', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Access token for guest order lookup', writable: false, extraProperties: ['computed' => true])]
     public ?string $accessToken = null;
 
-    #[ApiProperty(writable: false, description: 'One-time HMAC token to create a customer account from a guest order (only set when looking up a guest order whose email has no account yet)', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'One-time HMAC token to create a customer account from a guest order (only set when looking up a guest order whose email has no account yet)', writable: false, extraProperties: ['computed' => true])]
     public ?string $accountToken = null;
 
-    #[ApiProperty(writable: false, description: 'Order creation date (UTC)')]
+    #[ApiProperty(description: 'Order creation date (UTC)', writable: false)]
     public ?string $createdAt = null;
 
-    #[ApiProperty(writable: false, description: 'Last update date (UTC)')]
+    #[ApiProperty(description: 'Last update date (UTC)', writable: false)]
     public ?string $updatedAt = null;
 
     /** @var array<array{note: string|null, status: string|null, createdAt: string, isCustomerNotified: bool, isVisibleOnFront: bool}> */
-    #[ApiProperty(writable: false, description: 'Order status change history', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Order status change history', writable: false, extraProperties: ['computed' => true])]
     public array $statusHistory = [];
 
     /** @var Shipment[] */
-    #[ApiProperty(writable: false, description: 'Order shipments', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Order shipments', writable: false, extraProperties: ['computed' => true])]
     public array $shipments = [];
 
     /** @var array<array{code: string, label: string}> */
-    #[ApiProperty(writable: false, description: 'Statuses that a comment may set: the ones assigned to the current state (admin/API readers only, single-order views)', security: "has_backend_access('orders')", extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Statuses that a comment may set: the ones assigned to the current state (admin/API readers only, single-order views)', writable: false, security: "has_backend_access('orders')", extraProperties: ['computed' => true])]
     public array $availableStatuses = [];
 
     /** @var string[] */
-    #[ApiProperty(writable: false, description: 'Actions the order allows now, as the order model decides them: invoice, ship, creditmemo, hold, unhold, cancel, comment (admin/API readers only, single-order views). The admin role can still deny an action.', security: "has_backend_access('orders')", extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Actions the order allows now, as the order model decides them: invoice, ship, creditmemo, hold, unhold, cancel, comment (admin/API readers only, single-order views). The admin role can still deny an action.', writable: false, security: "has_backend_access('orders')", extraProperties: ['computed' => true])]
     public array $availableActions = [];
 
     /** @var array<array{code: string, title: string}> */
-    #[ApiProperty(writable: false, description: 'Carriers of the order\'s store that support tracking, as the admin shipment form lists them; "custom" with any title is also accepted (admin/API readers only, single-order views)', security: "has_backend_access('orders')", extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Carriers of the order\'s store that support tracking, as the admin shipment form lists them; "custom" with any title is also accepted (admin/API readers only, single-order views)', writable: false, security: "has_backend_access('orders')", extraProperties: ['computed' => true])]
     public array $trackingCarriers = [];
 
     public function __construct() {}

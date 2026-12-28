@@ -26,8 +26,6 @@ use Maho\Config\ApiResource;
 use Maho\ApiPlatform\Metadata\ListFilter;
 
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('catalog-price-rules/read')",
     mahoLabel: 'Catalog Price Rules',
     mahoSection: 'Promotions',
     mahoOperations: ['read' => 'View', 'write' => 'Create, Update & Apply', 'delete' => 'Delete'],
@@ -35,8 +33,6 @@ use Maho\ApiPlatform\Metadata\ListFilter;
     mahoSelfResolvingWrites: true,
     shortName: 'CatalogPriceRule',
     description: 'Catalog price rules: discounts on product prices by website and customer group',
-    provider: CatalogPriceRuleProvider::class,
-    processor: CatalogPriceRuleProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/catalog-price-rules',
@@ -95,7 +91,11 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             ),
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('catalog-price-rules/read')",
     graphQlOperations: [],
+    provider: CatalogPriceRuleProvider::class,
+    processor: CatalogPriceRuleProcessor::class,
 )]
 class CatalogPriceRule extends \Maho\ApiPlatform\Resource
 {
@@ -121,7 +121,7 @@ class CatalogPriceRule extends \Maho\ApiPlatform\Resource
         ],
     ];
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Name, at most 255 characters')]

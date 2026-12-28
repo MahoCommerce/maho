@@ -30,8 +30,6 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
     mahoOperations: ['read' => 'Check Balance', 'create' => 'Create', 'write' => 'Update Status, Adjust Balance & Send Email'],
     shortName: 'GiftCard',
     description: 'Gift Card resource',
-    provider: GiftCardProvider::class,
-    processor: GiftCardProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/giftcards/{id}',
@@ -111,6 +109,8 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             security: "is_granted('ROLE_ADMIN') or is_granted('giftcards/write')",
         ),
     ],
+    provider: GiftCardProvider::class,
+    processor: GiftCardProcessor::class,
 )]
 class GiftCard extends CrudResource
 {
@@ -119,7 +119,7 @@ class GiftCard extends CrudResource
     /** Admin ACL gate. Mirrors backend Maho_Giftcard_Adminhtml_GiftcardController. */
     public const string ADMIN_RESOURCE = \Maho_Giftcard_Adminhtml_GiftcardController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public ?string $code = null;

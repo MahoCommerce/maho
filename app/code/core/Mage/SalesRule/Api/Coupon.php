@@ -26,11 +26,9 @@ use Maho\ApiPlatform\CrudResource;
 use Maho\Config\ApiResource;
 
 #[ApiResource(
-    shortName: 'Coupon',
     mahoSection: 'Sales',
+    shortName: 'Coupon',
     description: 'Coupon / price rule management resource',
-    provider: CouponProvider::class,
-    processor: CouponProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/coupons/{id}',
@@ -151,6 +149,8 @@ use Maho\Config\ApiResource;
             security: 'true',
         ),
     ],
+    provider: CouponProvider::class,
+    processor: CouponProcessor::class,
 )]
 class Coupon extends CrudResource
 {
@@ -169,7 +169,7 @@ class Coupon extends CrudResource
         'buy_x_get_y' => 'buy_x_get_y',
     ];
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'The code, at most 255 characters')]

@@ -28,8 +28,6 @@ use Maho\ApiPlatform\CrudResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'TaxClass',
     description: 'Tax Class resource',
-    provider: TaxClassProvider::class,
-    processor: TaxClassProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/tax-classes/{id}',
@@ -76,6 +74,8 @@ use Maho\ApiPlatform\CrudResource;
             ],
         ),
     ],
+    provider: TaxClassProvider::class,
+    processor: TaxClassProcessor::class,
 )]
 class TaxClass extends CrudResource
 {
@@ -90,7 +90,7 @@ class TaxClass extends CrudResource
      */
     public const string ADMIN_RESOURCE = 'sales/tax';
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(extraProperties: ['modelField' => 'class_name'])]

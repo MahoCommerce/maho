@@ -21,14 +21,12 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
 
 #[ApiResource(
-    security: 'true',
     mahoLabel: 'Terms and Conditions',
     mahoSection: 'Sales',
     mahoOperations: ['read' => 'View'],
     mahoCustomerScoped: true,
     shortName: 'CheckoutAgreement',
     description: 'The terms and conditions of the store. The checkout sends the IDs of the accepted ones as agreementIds, and so does a registration',
-    provider: CheckoutAgreementProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/checkout-agreements',
@@ -47,14 +45,16 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             paginationEnabled: false,
         ),
     ],
+    security: 'true',
     graphQlOperations: [],
+    provider: CheckoutAgreementProvider::class,
 )]
 #[Map(target: Agreement::class)]
 class CheckoutAgreement extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'sales/checkoutagreement';
 
-    #[ApiProperty(identifier: true, writable: false, example: 1)]
+    #[ApiProperty(writable: false, identifier: true, example: 1)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $id = null;
 
@@ -62,11 +62,11 @@ class CheckoutAgreement extends \Maho\ApiPlatform\Resource
     #[Map(if: new TargetClass(self::class))]
     public ?string $name = null;
 
-    #[ApiProperty(writable: false, description: 'The text to show. HTML when isHtml is true, plain text otherwise')]
+    #[ApiProperty(description: 'The text to show. HTML when isHtml is true, plain text otherwise', writable: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?string $content = null;
 
-    #[ApiProperty(writable: false, description: 'The label of the checkbox. HTML when isHtml is true', example: 'I accept the terms of sale')]
+    #[ApiProperty(description: 'The label of the checkbox. HTML when isHtml is true', writable: false, example: 'I accept the terms of sale')]
     #[Map(if: new TargetClass(self::class))]
     public ?string $checkboxText = null;
 
@@ -74,7 +74,7 @@ class CheckoutAgreement extends \Maho\ApiPlatform\Resource
     #[Map(if: new TargetClass(self::class))]
     public ?bool $isHtml = null;
 
-    #[ApiProperty(writable: false, description: 'The CSS height of the box of the text', example: '200px')]
+    #[ApiProperty(description: 'The CSS height of the box of the text', writable: false, example: '200px')]
     #[Map(if: new TargetClass(self::class))]
     public ?string $contentHeight = null;
 
@@ -82,7 +82,7 @@ class CheckoutAgreement extends \Maho\ApiPlatform\Resource
     #[Map(if: new TargetClass(self::class))]
     public ?int $position = null;
 
-    #[ApiProperty(writable: false, description: 'The number of the current text. A change of the text makes a new version', example: 2)]
+    #[ApiProperty(description: 'The number of the current text. A change of the text makes a new version', writable: false, example: 2)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $version = null;
 }

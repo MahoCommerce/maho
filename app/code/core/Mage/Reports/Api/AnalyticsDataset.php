@@ -17,11 +17,8 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
 
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'AnalyticsDataset',
     description: 'The datasets of Analytics',
-    provider: AnalyticsDatasetProvider::class,
-    extraProperties: ['maho_mcp_section' => 'analytics'],
     operations: [
         new GetCollection(
             uriTemplate: '/reports/explore/datasets',
@@ -31,12 +28,15 @@ use ApiPlatform\Metadata\GetCollection;
                 . 'Use the codes in the report tool.',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: AnalyticsDatasetProvider::class,
+    extraProperties: ['maho_mcp_section' => 'analytics'],
 )]
 class AnalyticsDataset extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/analytics';
 
-    #[ApiProperty(identifier: true, description: 'Dataset code')]
+    #[ApiProperty(description: 'Dataset code', identifier: true)]
     public string $code = '';
 }

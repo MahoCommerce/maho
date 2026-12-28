@@ -32,8 +32,6 @@ use Mage\Customer\Api\Address;
     mahoSelfResolvingWrites: true,
     shortName: 'Cart',
     description: 'View cart, add/remove items, apply coupons, set shipping & payment',
-    provider: CartProvider::class,
-    processor: CartProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/carts/{id}',
@@ -517,6 +515,8 @@ use Mage\Customer\Api\Address;
             description: 'Remove the gift message from the cart or a cart item',
         ),
     ],
+    provider: CartProvider::class,
+    processor: CartProcessor::class,
 )]
 class Cart extends \Maho\ApiPlatform\Resource
 {

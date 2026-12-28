@@ -22,11 +22,8 @@ use Maho\Config\ApiResource;
     mahoLabel: 'Dashboard',
     mahoSection: 'Reports',
     mahoOperations: ['read' => 'View'],
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('dashboard/read')",
     shortName: 'Dashboard',
     description: 'Data of the admin dashboard',
-    provider: DashboardProvider::class,
     operations: [
         new Get(
             uriTemplate: '/dashboard',
@@ -39,12 +36,15 @@ use Maho\Config\ApiResource;
                 . 'hours for 24h, days for 7d and 1m, months for 3m to 2y. Orders count only the orders that are not in the states new and pending_payment.',
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('dashboard/read')",
     graphQlOperations: [],
+    provider: DashboardProvider::class,
 )]
 class Dashboard extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_DashboardController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Period of the totals and of the chart', extraProperties: [EnumSource::KEY => ['24h', '7d', '1m', '3m', '6m', '1y', '2y']])]
+    #[ApiProperty(description: 'Period of the totals and of the chart', identifier: true, extraProperties: [EnumSource::KEY => ['24h', '7d', '1m', '3m', '6m', '1y', '2y']])]
     public string $period = '24h';
 }

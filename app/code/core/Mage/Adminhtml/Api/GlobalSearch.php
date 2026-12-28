@@ -21,11 +21,8 @@ use Maho\Config\ApiResource;
     mahoLabel: 'Global search',
     mahoSection: 'System',
     mahoOperations: ['read' => 'Search'],
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('global-search/read')",
     shortName: 'GlobalSearch',
     description: 'Global search of the admin',
-    provider: GlobalSearchProvider::class,
     operations: [
         new Get(
             uriTemplate: '/global-search',
@@ -38,12 +35,15 @@ use Maho\Config\ApiResource;
                 . 'Response: query and items: source, type, entity, entityId, name, description.',
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('global-search/read')",
     graphQlOperations: [],
+    provider: GlobalSearchProvider::class,
 )]
 class GlobalSearch extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'global_search';
 
-    #[ApiProperty(identifier: true, description: 'Search text')]
+    #[ApiProperty(description: 'Search text', identifier: true)]
     public string $query = '';
 }

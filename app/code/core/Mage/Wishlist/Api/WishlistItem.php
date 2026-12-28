@@ -22,15 +22,12 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
-    security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('wishlists/read')",
     mahoId: 'wishlists',
     mahoSection: 'Customers',
     mahoOperations: ['read' => 'View', 'write' => 'Add/Remove'],
     mahoCustomerScoped: true,
     shortName: 'WishlistItem',
     description: 'View wishlist, add/remove items, move to cart',
-    provider: WishlistProvider::class,
-    processor: WishlistProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/customers/me/wishlist',
@@ -66,6 +63,7 @@ use Maho\ApiPlatform\CrudResource;
             description: 'Send the wishlist by email. Body: emails (1 to 5 addresses), message (optional), captchaToken (when the store uses a CAPTCHA)',
         ),
     ],
+    security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('wishlists/read')",
     graphQlOperations: [
         // Row-level denial is converted to a null result by OwnershipDenialProvider.
         new Query(name: 'item_query', description: 'Get a wishlist item by ID', security: "has_backend_access('wishlists') or is_owner(object, 'customerId')"),
@@ -121,12 +119,14 @@ use Maho\ApiPlatform\CrudResource;
             security: "is_granted('ROLE_CUSTOMER')",
         ),
     ],
+    provider: WishlistProvider::class,
+    processor: WishlistProcessor::class,
 )]
 class WishlistItem extends CrudResource
 {
     public const string MODEL = 'wishlist/item';
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     // Owner of the parent wishlist, set by WishlistProvider from the wishlist it

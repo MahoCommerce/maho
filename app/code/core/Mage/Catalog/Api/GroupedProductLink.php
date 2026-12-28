@@ -19,10 +19,8 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 
 #[ApiResource(
-    security: 'true',
     shortName: 'GroupedProductLink',
     description: 'Grouped product child associations',
-    provider: GroupedProductLinkProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/products/{productId}/grouped',
@@ -60,14 +58,16 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a grouped association',
         ),
     ],
+    security: 'true',
     graphQlOperations: [],
+    provider: GroupedProductLinkProvider::class,
 )]
 class GroupedProductLink extends \Maho\ApiPlatform\Resource
 {
     /** Admin ACL gate. Gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Composite identifier')]
+    #[ApiProperty(description: 'Composite identifier', identifier: true)]
     public ?string $id = null;
 
     #[ApiProperty(description: 'Child product ID')]

@@ -28,8 +28,6 @@ use Maho\ApiPlatform\CrudResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'CmsBlock',
     description: 'CMS Block resource',
-    provider: CmsBlockProvider::class,
-    processor: CmsBlockProcessor::class,
     operations: [
         new Get(uriTemplate: '/cms-blocks/{id}', security: 'true', description: 'Get a CMS block by ID. A guest or a customer gets an enabled block of the store view. Admin and API tokens with CMS block access also get disabled blocks and the blocks of other store views'),
         new GetCollection(uriTemplate: '/cms-blocks', security: 'true', description: 'Get CMS blocks. A guest or a customer gets the enabled blocks of the store view. With identifier, it returns the one block that the store view shows. With scope "all", admin and API tokens get the blocks of every store view, the disabled ones too'),
@@ -68,6 +66,8 @@ use Maho\ApiPlatform\CrudResource;
             ],
         ),
     ],
+    provider: CmsBlockProvider::class,
+    processor: CmsBlockProcessor::class,
 )]
 class CmsBlock extends CrudResource
 {
@@ -76,7 +76,7 @@ class CmsBlock extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_Cms_BlockController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Cms_BlockController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public string $identifier = '';

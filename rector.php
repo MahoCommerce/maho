@@ -62,6 +62,7 @@ return RectorConfig::configure()
         SecureGetImageSizeRector::class,
         SecureUnserializeRector::class,
         SplitBetweenBindRector::class,
+        CodeQuality\Attribute\SortAttributeNamedArgsRector::class,
         CodeQuality\BooleanNot\ReplaceMultipleBooleanNotRector::class,
         CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class,
         CodeQuality\Empty_\SimplifyEmptyCheckOnEmptyArrayRector::class,

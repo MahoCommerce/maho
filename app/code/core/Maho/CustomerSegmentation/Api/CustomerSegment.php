@@ -26,15 +26,11 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
 
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('customer-segments/read')",
     mahoLabel: 'Customer Segments',
     mahoSection: 'Customers',
     mahoOperations: ['read' => 'View', 'write' => 'Create, Update & Refresh', 'delete' => 'Delete'],
     shortName: 'CustomerSegment',
     description: 'Customer segments: groups of customers by behavior, such as the customers who spent the most, who did not order for a long time, or who left a cart',
-    provider: CustomerSegmentProvider::class,
-    processor: CustomerSegmentProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/customer-segments',
@@ -87,7 +83,11 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
                 . 'An inactive segment gets no customers. It takes no body. List the customers with the segment customers tool',
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('customer-segments/read')",
     graphQlOperations: [],
+    provider: CustomerSegmentProvider::class,
+    processor: CustomerSegmentProcessor::class,
 )]
 #[Map(target: \Maho_CustomerSegmentation_Model_Segment::class)]
 class CustomerSegment extends \Maho\ApiPlatform\Resource
@@ -133,7 +133,7 @@ class CustomerSegment extends \Maho\ApiPlatform\Resource
         ]],
     ];
 
-    #[ApiProperty(identifier: true, writable: false, example: 4)]
+    #[ApiProperty(writable: false, identifier: true, example: 4)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $id = null;
 
@@ -175,20 +175,20 @@ class CustomerSegment extends \Maho\ApiPlatform\Resource
     #[Map]
     public bool $allowOverlappingSequences = false;
 
-    #[ApiProperty(writable: false, description: 'Count of the customers that the last refresh found', example: 42)]
+    #[ApiProperty(description: 'Count of the customers that the last refresh found', writable: false, example: 42)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $matchedCustomersCount = null;
 
-    #[ApiProperty(writable: false, description: 'State of the last refresh: pending (not refreshed yet, or a refresh waits in the queue), processing, completed or error', example: 'completed', extraProperties: [EnumSource::KEY => ['pending', 'processing', 'completed', 'error']])]
+    #[ApiProperty(description: 'State of the last refresh: pending (not refreshed yet, or a refresh waits in the queue), processing, completed or error', writable: false, example: 'completed', extraProperties: [EnumSource::KEY => ['pending', 'processing', 'completed', 'error']])]
     #[Map(if: new TargetClass(self::class))]
     public ?string $refreshStatus = null;
 
-    #[ApiProperty(writable: false, description: 'Time of the last refresh, in UTC', example: '2026-10-07 05:00:12')]
+    #[ApiProperty(description: 'Time of the last refresh, in UTC', writable: false, example: '2026-10-07 05:00:12')]
     #[Map(if: new TargetClass(self::class))]
     public ?string $lastRefreshAt = null;
 
     /** @var array<string, mixed>|null */
-    #[ApiProperty(description: 'Conditions tree: the customers that belong to the segment', openapiContext: self::TREE_SCHEMA, example: self::TREE_EXAMPLE)]
+    #[ApiProperty(description: 'Conditions tree: the customers that belong to the segment', example: self::TREE_EXAMPLE, openapiContext: self::TREE_SCHEMA)]
     #[Map(transform: CustomerSegmentConditionsTransform::class)]
     public ?array $conditions = null;
 }

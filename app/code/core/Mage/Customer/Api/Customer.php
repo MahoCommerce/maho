@@ -33,8 +33,6 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
     mahoOperations: ['read' => 'View', 'create' => 'Register', 'write' => 'Update'],
     shortName: 'Customer',
     description: 'Customer resource',
-    provider: CustomerProvider::class,
-    processor: CustomerProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/customers/me',
@@ -276,6 +274,8 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             security: "is_granted('ROLE_CUSTOMER') or is_granted('customers/write')",
         ),
     ],
+    provider: CustomerProvider::class,
+    processor: CustomerProcessor::class,
 )]
 class Customer extends CrudResource
 {
@@ -284,7 +284,7 @@ class Customer extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_CustomerController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_CustomerController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public string $email = '';
@@ -365,28 +365,28 @@ class Customer extends CrudResource
     public ?array $customAttributes = null;
 
     /** @var string|null Write-only password for registration */
-    #[ApiProperty(writable: true, readable: false)]
+    #[ApiProperty(readable: false, writable: true)]
     public ?string $password = null;
 
     /** @var string|null Current password for a password change, or for a profile update that changes the email */
-    #[ApiProperty(writable: true, readable: false)]
+    #[ApiProperty(readable: false, writable: true)]
     public ?string $currentPassword = null;
 
     /** @var string|null New password for password change */
-    #[ApiProperty(writable: true, readable: false)]
+    #[ApiProperty(readable: false, writable: true)]
     public ?string $newPassword = null;
 
-    #[ApiProperty(description: 'CAPTCHA token from the client-side widget, when the store uses a CAPTCHA. For a registration, a password reset email and a confirmation email', writable: true, readable: false, extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'CAPTCHA token from the client-side widget, when the store uses a CAPTCHA. For a registration, a password reset email and a confirmation email', readable: false, writable: true, extraProperties: ['computed' => true])]
     public ?string $captchaToken = null;
 
     /** @var list<int>|null */
-    #[ApiProperty(description: 'For a registration: the IDs of the terms and conditions that the customer accepted. Each agreement that GET /checkout-agreements?location=registration lists must be in it', writable: true, readable: false, extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'For a registration: the IDs of the terms and conditions that the customer accepted. Each agreement that GET /checkout-agreements?location=registration lists must be in it', readable: false, writable: true, extraProperties: ['computed' => true])]
     public ?array $agreementIds = null;
 
-    #[ApiProperty(description: 'true turns two-factor authentication on, false turns it off (POST /customers/me/two-factor)', writable: true, readable: false, extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'true turns two-factor authentication on, false turns it off (POST /customers/me/two-factor)', readable: false, writable: true, extraProperties: ['computed' => true])]
     public ?bool $twofaEnabled = null;
 
-    #[ApiProperty(description: 'Code of the authenticator app, required to turn two-factor authentication on', writable: true, readable: false, extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Code of the authenticator app, required to turn two-factor authentication on', readable: false, writable: true, extraProperties: ['computed' => true])]
     public ?string $twofaCode = null;
 
     #[ApiProperty(description: 'Secret for the authenticator app. Only POST /customers/me/two-factor/secret returns it', writable: false, security: "is_granted('ROLE_CUSTOMER')", extraProperties: ['computed' => true])]

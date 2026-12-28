@@ -19,7 +19,6 @@ use ApiPlatform\Metadata\Post;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
-    security: 'true',
     mahoLabel: 'Stores & Store Views',
     mahoSection: 'System',
     mahoOperations: ['read' => 'View', 'write' => 'Manage'],
@@ -55,12 +54,13 @@ use Maho\ApiPlatform\CrudResource;
             extraProperties: ['maho_mcp' => false],
         ),
     ],
+    security: 'true',
 )]
 class Store extends CrudResource
 {
     public const string MODEL = 'core/store';
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(writable: false)]

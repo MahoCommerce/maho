@@ -24,15 +24,11 @@ use Maho\Config\ApiResource;
 use Maho\ApiPlatform\Metadata\ListFilter;
 
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('cart-price-rules/read')",
     mahoSection: 'Sales',
     // The processor loads and checks the rule itself, so writes skip the provider read
     mahoSelfResolvingWrites: true,
     shortName: 'CartPriceRule',
     description: 'Cart price rules with their conditions and actions',
-    provider: CartPriceRuleProvider::class,
-    processor: CartPriceRuleProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/cart-price-rules',
@@ -78,7 +74,11 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             description: 'Delete a cart price rule and all its coupons',
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('cart-price-rules/read')",
     graphQlOperations: [],
+    provider: CartPriceRuleProvider::class,
+    processor: CartPriceRuleProcessor::class,
 )]
 class CartPriceRule extends \Maho\ApiPlatform\Resource
 {
@@ -102,7 +102,7 @@ class CartPriceRule extends \Maho\ApiPlatform\Resource
         ],
     ];
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Name, at most 255 characters')]
@@ -177,7 +177,7 @@ class CartPriceRule extends \Maho\ApiPlatform\Resource
     #[ApiProperty(writable: false)]
     public int $timesUsed = 0;
 
-    #[ApiProperty(writable: false, description: 'Number of coupons of the rule, the generated coupons included')]
+    #[ApiProperty(description: 'Number of coupons of the rule, the generated coupons included', writable: false)]
     public int $couponCount = 0;
 
     #[ApiProperty(writable: false)]

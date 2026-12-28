@@ -22,12 +22,8 @@ use ApiPlatform\OpenApi\Model\RequestBody;
 // The grants of ReportsPermission give access, so this uses the plain
 // API Platform attribute and is not in the permission registry.
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'ReportStatistic',
     description: 'Statistics of the aggregated reports',
-    provider: ReportStatisticsProvider::class,
-    processor: ReportStatisticsProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/reports/statistics',
@@ -68,13 +64,17 @@ use ApiPlatform\OpenApi\Model\RequestBody;
             extraProperties: ['maho_mcp' => false],
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: ReportStatisticsProvider::class,
+    processor: ReportStatisticsProcessor::class,
 )]
 class ReportStatistic extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Report_StatisticsController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Report code: sales, tax, shipping, invoiced, refunded, coupons, bestsellers or viewed')]
+    #[ApiProperty(description: 'Report code: sales, tax, shipping, invoiced, refunded, coupons, bestsellers or viewed', identifier: true)]
     public string $code = '';
 
     #[ApiProperty(description: 'Name of the report')]

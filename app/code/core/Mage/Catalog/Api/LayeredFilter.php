@@ -24,10 +24,8 @@ use ApiPlatform\Metadata\GraphQl\Query;
  * @phpstan-type FilterOptionRow array{value: string, label: string, count: int, swatch: array{type: 'image'|'color', value: string}|null}
  */
 #[ApiResource(
-    security: 'true',
     shortName: 'LayeredFilter',
     description: 'Layered navigation filters (facets) for a category',
-    provider: LayeredFilterProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/layered-filters',
@@ -35,6 +33,7 @@ use ApiPlatform\Metadata\GraphQl\Query;
             description: 'Get available filters for a category',
         ),
     ],
+    security: 'true',
     graphQlOperations: [
         new Query(name: 'item_query', description: 'Get a layered filter', security: 'true'),
         // Field `layeredFilters`; category-scoped navigation filters.
@@ -47,10 +46,11 @@ use ApiPlatform\Metadata\GraphQl\Query;
             ],
         ),
     ],
+    provider: LayeredFilterProvider::class,
 )]
 class LayeredFilter extends \Maho\ApiPlatform\Resource
 {
-    #[ApiProperty(identifier: true, description: 'Attribute code')]
+    #[ApiProperty(description: 'Attribute code', identifier: true)]
     public string $code = '';
 
     #[ApiProperty(description: 'Display label')]

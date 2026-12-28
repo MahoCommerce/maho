@@ -28,8 +28,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'DesignChange',
     description: 'Scheduled design change: applies a theme ("package/theme") to one store view for a date range. A change with no dates is permanent. Two changes for the same store view must not overlap. Use the themes resource to find the valid design values.',
-    provider: DesignChangeProvider::class,
-    processor: DesignChangeProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/design-changes/{id}',
@@ -79,6 +77,8 @@ use Maho\Config\ApiResource;
             ],
         ),
     ],
+    provider: DesignChangeProvider::class,
+    processor: DesignChangeProcessor::class,
 )]
 class DesignChange extends CrudResource
 {
@@ -88,7 +88,7 @@ class DesignChange extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_System_DesignController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_System_DesignController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Store view id the change applies to')]
