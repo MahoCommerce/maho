@@ -154,9 +154,8 @@ class Mage_Core_Service_Cache
             // saveUseCache() does not change the options in memory, so the rest of the request reads the new state
             $enabled ? $cache->unbanUse($code) : $cache->banUse($code);
         }
-        if ($changes !== []) {
-            Mage::app()->saveUseCache($changes);
-        }
+        // Also without a change, because this call removes an old copy of the options from the cache
+        Mage::app()->saveUseCache($changes);
         return count($changes);
     }
 
