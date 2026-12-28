@@ -232,6 +232,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         );
         Mage::app()->cleanCache([self::CACHE_TAG]);
 
+        // getParentId() reads the parents from this value, and a later save would store the old parent
+        $this->unsetData('path_ids');
+
         return $this;
     }
 

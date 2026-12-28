@@ -106,7 +106,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
     }
 
     /**
-     * Load the rewrite for $idPath in the store view of this model. $idPath comes from getIdPathForOtherStores().
+     * Load the rewrite for $idPath in the store view of this model.
      * When a product has no rewrite with the category, load its rewrite without the category.
      */
     public function loadByIdPathWithFallback(?string $idPath): static
