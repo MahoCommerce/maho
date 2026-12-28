@@ -30,7 +30,7 @@
     <h1><?= ($this->getHeaderText() || $this->getHeaderText() === false) ? $this->getHeaderText() : $this->__("Search results for '%s'", $this->helper('catalogsearch')->getEscapedQueryText()) ?></h1>
 </div>
 <p class="note-msg">
-    <?= ($this->getNoResultText()) ? $this->getNoResultText() : $this->__('Your search returns no results.') ?>
+    <?= $this->getNoResultText() ?: $this->__('Your search returns no results.') ?>
     <?= $this->getAdditionalHtml() ?>
     <?php if ($messages = $this->getNoteMessages()): ?>
         <?php foreach ($messages as $message): ?>
