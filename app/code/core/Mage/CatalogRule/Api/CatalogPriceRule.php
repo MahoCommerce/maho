@@ -22,6 +22,7 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
+use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response as OpenApiResponse;
 use Maho\Config\ApiResource;
 use Maho\ApiPlatform\Metadata\ListFilter;
@@ -88,11 +89,16 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             status: 200,
             read: false,
             deserialize: false,
-            input: CatalogPriceRuleApplyInput::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('catalog-price-rules/write')",
             description: 'Apply all catalog price rules to the products, as the "Apply Rules" button of the admin does, and refresh the price index. '
                 . 'Saving, updating or deleting a rule does not change product prices until this runs. It takes no body and can take a long time on a large catalog. Response: {success: true}',
             openapi: new OpenApiOperation(
+                // Without this body, OpenAPI and MCP offer the fields of a rule
+                requestBody: new RequestBody(
+                    description: 'No fields',
+                    content: new \ArrayObject(['application/json' => ['schema' => ['type' => 'object']]]),
+                    required: false,
+                ),
                 responses: ['200' => new OpenApiResponse(description: 'The rules are applied')],
                 summary: 'Apply all catalog price rules',
                 description: 'Recalculates the catalog rule prices of every product and refreshes the price index. Saving a rule marks the rules as changed but does not apply them.',

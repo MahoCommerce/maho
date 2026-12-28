@@ -46,8 +46,9 @@ The settings are in **System > Configuration > Catalog > Catalog > Search Engine
 A product URL can differ from the URL key for three reasons, each explained below:
 
 - The URL is already in use in the store view, so the store adds a number.
-- The customer came from a category page, and **Use Categories Path for Product URLs** is Yes, so
-  the URL starts with the category path.
+- The customer came from a category page, or from a **Catalog Product Link** widget that names a
+  category, and **Use Categories Path for Product URLs** is Yes, so the URL starts with the category
+  path.
 - The product has no rewrite in the store view, so the URL is the technical address.
 
 The URL of a product must be unique in its store view. When the URL that the store builds is
@@ -64,6 +65,9 @@ The product link that a customer clicks also depends on the page:
 
 - In a category page, with **Use Categories Path for Product URLs** set to Yes, the link uses the
   URL under that category.
+- In a **Catalog Product Link** widget that names a category, with **Use Categories Path for Product
+  URLs** set to Yes, the link uses the URL under that category, on every page. If that category shows
+  the product only because the product is in a subcategory, the link uses the short URL of the product.
 - In other places, such as search results, the link uses the short URL of the product.
 - When a product has no rewrite in the store view, the link is the technical address of the
   product page, which contains the product ID. This happens, for example, before the
@@ -154,7 +158,7 @@ With 0, it keeps them forever.
 |--------------|-----|------------|
 | The product URL ends with the product ID, such as `summer-dress-42` | Another product, a category or a custom rewrite already uses `summer-dress` in that store view | Find the other URL in **Catalog > URL Rewrite Management** and change one of the two URL keys |
 | The product URL ends with a number above the product ID, such as `summer-dress-43`, or the category URL ends with a number, such as `dresses-1` | The same reason: the plain URL key, and for a product the URL key with the ID, are already in use | The same action as above |
-| The product URL contains the category path | **Use Categories Path for Product URLs** is Yes and the customer came from a category page | Set the setting to No if you want only short product URLs |
+| The product URL contains the category path | **Use Categories Path for Product URLs** is Yes and the customer came from a category page, or from a **Catalog Product Link** widget that names a category | Set the setting to No if you want only short product URLs |
 | The URL contains `catalog/product/view/id/` | The product has no rewrite in this store view | Check that the product is assigned to the website, then reindex **Catalog URL Rewrites** |
 | An old link gives "page not found" after you changed the URL key | **Create Permanent Redirect for old URL** was cleared when you saved | Add a custom rewrite from the old URL to the new one, with **Redirect** set to **Permanent (301)** |
 | An old link of a deleted product gives "410 Gone" | The store remembers the URLs of deleted products | Add a custom rewrite with a redirect to a replacement page, if you have one |

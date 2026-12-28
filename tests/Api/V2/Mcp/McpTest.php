@@ -297,10 +297,9 @@ describe('MCP tool dispatch', function (): void {
 
         expect($response['status'])->toBe(200);
 
-        $result = $response['json']['result'] ?? [];
-        expect($result['isError'] ?? false)->toBeFalse();
+        expect(mcpRefusal($response))->toBeNull();
 
-        $payload = json_decode($result['content'][0]['text'] ?? '[]', true);
+        $payload = json_decode($response['json']['result']['content'][0]['text'] ?? '[]', true);
         expect($payload['totalItems'] ?? null)->toBeInt();
         expect($payload['member'] ?? null)->toBeArray();
     });
@@ -353,10 +352,9 @@ describe('MCP tool dispatch', function (): void {
         $token = adminToken();
         $response = mcpTool('sales_cart_price_rules_condition_metadata_get', [], $token, mcpSession($token));
 
-        $result = $response['json']['result'] ?? [];
-        expect($result['isError'] ?? false)->toBeFalse();
+        expect(mcpRefusal($response))->toBeNull();
 
-        $payload = json_decode($result['content'][0]['text'] ?? '[]', true);
+        $payload = json_decode($response['json']['result']['content'][0]['text'] ?? '[]', true);
         expect($payload)->toHaveKeys(['version', 'roots', 'types']);
         expect($payload)->not->toHaveKey('statusCode');
     });
@@ -439,7 +437,7 @@ describe('MCP tool dispatch', function (): void {
         $session = mcpSession($token);
         $response = mcpTool('catalog_products_links_related_list', ['productId' => 1], $token, $session);
 
-        expect($response['json']['error']['message'] ?? '')->not->toContain('Invalid link type');
+        expect(mcpRefusal($response))->toBeNull();
     });
 
     it('emits the same hypermedia links the REST response carries', function (): void {
@@ -465,7 +463,7 @@ describe('MCP tool dispatch', function (): void {
 
         foreach (['content_cms_pages_list', 'sales_orders_list'] as $name) {
             $response = mcpTool($name, [], $token, $session);
-            expect($response['json']['error'] ?? null)->toBeNull("{$name} was refused");
+            expect(mcpRefusal($response))->toBeNull("{$name} was refused");
 
             $payload = json_decode($response['json']['result']['content'][0]['text'] ?? '{}', true);
             expect($payload['@type'] ?? null)->toBe('Collection', "{$name} did not return a collection");
@@ -490,7 +488,30 @@ describe('MCP tool dispatch', function (): void {
         trackCreated('cms_block', $id);
 
         $deleted = mcpTool('content_cms_blocks_delete', ['id' => $id], $token, $session);
-        expect($deleted['json']['error'] ?? null)->toBeNull();
+        expect(mcpRefusal($deleted))->toBeNull();
+    });
+
+    it('writes only the sent fields when a tool updates a product in a store view', function (): void {
+        $token = adminToken();
+        $create = apiPost('/api/rest/v2/products', [
+            'sku' => 'MCP-SCOPE-' . substr(uniqid(), -6),
+            'name' => 'MCP scope',
+            'description' => 'Old',
+            'price' => 5,
+        ], $token);
+        expect($create['status'])->toBe(201);
+        $id = (int) $create['json']['id'];
+        trackCreated('product', $id);
+
+        $store = Mage::app()->getDefaultStoreView()->getCode();
+        $updated = mcpTool('catalog_products_update', ['id' => $id, 'name' => 'Store name'], $token, mcpSession($token), ['X-Store-Code' => $store]);
+        expect(mcpRefusal($updated))->toBeNull();
+
+        // The store view inherits the description, so it shows a later change of the global value
+        expect(apiPut("/api/rest/v2/products/{$id}", ['description' => 'New'], $token)['status'])->toBe(200);
+        $read = apiGet("/api/rest/v2/products/{$id}?store={$store}", $token)['json'];
+        expect($read['name'])->toBe('Store name')
+            ->and($read['description'])->toBe('New');
     });
 
     it('scopes an idempotency key to the tool it was sent with', function (): void {
@@ -560,9 +581,7 @@ describe('MCP tool dispatch', function (): void {
         trackCreated('cms_block', $id);
 
         $missing = mcpTool('content_cms_blocks_update', ['id' => 999999999, 'title' => 'Nope'], $token, $session, ['X-Idempotency-Key' => $key]);
-        $refused = ($missing['json']['error'] ?? null) !== null
-            || ($missing['json']['result']['isError'] ?? false) === true;
-        expect($refused)->toBeTrue('updating a missing block was not refused');
+        expect(mcpRefusal($missing))->not->toBeNull('updating a missing block was not refused');
 
         $retried = mcpTool('content_cms_blocks_update', ['id' => $id, 'title' => 'MCP idempotent retry fixed'], $token, $session, ['X-Idempotency-Key' => $key]);
         $payload = json_decode($retried['json']['result']['content'][0]['text'] ?? '{}', true);
@@ -574,7 +593,7 @@ describe('MCP tool dispatch', function (): void {
         $session = mcpSession();
         $response = mcpTool('catalog_products_delete', ['id' => 1], null, $session);
 
-        expect($response['json']['error']['message'] ?? '')->toContain('Authentication required');
+        expect(mcpRefusal($response))->toContain('Authentication required');
     });
 
     it('refuses a write tool the token has no permission for', function (): void {
@@ -584,8 +603,7 @@ describe('MCP tool dispatch', function (): void {
         $session = mcpSession($token);
         $response = mcpTool('catalog_products_create', ['sku' => 'mcp-denied', 'name' => 'Denied'], $token, $session);
 
-        expect($response['json']['result'] ?? null)->toBeNull();
-        expect($response['json']['error'] ?? null)->not->toBeNull();
+        expect(mcpRefusal($response))->toContain('Access Denied');
     });
 
     it('reports a foreign customer order exactly like a missing one', function (): void {
@@ -603,10 +621,10 @@ describe('MCP tool dispatch', function (): void {
         $foreign = mcpTool('sales_orders_get', ['id' => (int) $orderId], $token, $session);
         $missing = mcpTool('sales_orders_get', ['id' => 99999999], $token, $session);
 
-        $foreignError = $foreign['json']['error']['message'] ?? null;
+        $foreignError = mcpRefusal($foreign);
         expect($foreignError)->not->toBeNull();
         expect($foreignError)->not->toContain('Access Denied');
-        expect($foreignError)->toBe($missing['json']['error']['message'] ?? null);
+        expect($foreignError)->toBe(mcpRefusal($missing));
     });
 
     it('applies admin ACL to admin tokens', function (): void {
@@ -617,7 +635,7 @@ describe('MCP tool dispatch', function (): void {
         $session = mcpSession($token);
         $response = mcpTool('sales_orders_list', [], $token, $session);
 
-        expect($response['json']['error']['message'] ?? '')->toContain('does not grant access');
+        expect(mcpRefusal($response))->toContain('does not grant access');
     });
 });
 

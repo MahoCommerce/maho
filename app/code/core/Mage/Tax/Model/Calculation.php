@@ -155,6 +155,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     public function deleteByRuleId(int $ruleId): static
     {
         $this->_getResource()->deleteByRuleId($ruleId);
+        unset($this->_rates[$ruleId], $this->_ctc[$ruleId], $this->_ptc[$ruleId]);
         return $this;
     }
 

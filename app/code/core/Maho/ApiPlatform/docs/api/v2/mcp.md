@@ -305,17 +305,19 @@ This is a usability measure, not the security boundary. Enforcement happens on t
 
 ## Denials
 
-A refused call comes back as a JSON-RPC error with the reason in the message:
+A refused call comes back in one of two forms, so a client must read both. The first form is a tool result with `isError: true`, for example when the admin role does not give access:
 
 ```json
-{"jsonrpc": "2.0", "id": 3, "error": {"code": -32603, "message": "Your admin role does not grant access to \"sales/order\"."}}
+{"jsonrpc": "2.0", "id": 3, "result": {"content": [{"type": "text", "text": "Your admin role does not grant access to \"sales/order\"."}], "isError": true}}
 ```
+
+The second form is a JSON-RPC `error`. Most rules of the store use it. Examples are a missing field, a value that the store refuses, and an unknown ID in the body of a write. A missing token, arguments that do not match the input schema, and an internal error use it too:
 
 ```json
 {"jsonrpc": "2.0", "id": 3, "error": {"code": -32603, "message": "Authentication required: send a Maho API bearer token with the MCP request."}}
 ```
 
-The second one also comes with HTTP `401` and the `WWW-Authenticate` challenge, so a client that supports the [browser login](#connecting-with-a-browser-login) can start it.
+This one also comes with HTTP `401` and the `WWW-Authenticate` challenge, so a client that supports the [browser login](#connecting-with-a-browser-login) can start it.
 
 ## Keeping something out of the catalogue
 
