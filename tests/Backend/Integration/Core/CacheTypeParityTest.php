@@ -153,6 +153,7 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
+    Mage::unregister('_resource_singleton/core/cache');
     cacheRestoreOptions($this->cacheOptions);
 });
 
@@ -197,6 +198,46 @@ describe('enable', function (): void {
         expect(cacheViaAdmin('massEnable', ['layout']))->toBe(['1 cache type(s) enabled.'])
             ->and(cacheStoredOptions()['layout'])->toBe(1)
             ->and(cacheStoredOptions()[CACHE_PARITY_TYPE])->toBe(1);
+    });
+});
+
+describe('a request that runs during a save', function (): void {
+    it('keeps the change that the other request makes to another type', function (): void {
+        cachePrepare(CACHE_PARITY_TYPE, true);
+        cachePrepare('layout', true);
+        Mage::unregister('_resource_singleton/core/cache');
+        Mage::register('_resource_singleton/core/cache', new class extends Mage_Core_Model_Resource_Cache {
+            #[\Override]
+            public function getAllOptions(): array|false
+            {
+                $options = parent::getAllOptions();
+                $this->_getWriteAdapter()->update($this->getMainTable(), ['value' => 0], ['code = ?' => 'layout']);
+                return $options;
+            }
+        });
+
+        Mage::getService('core/cache')->disable([CACHE_PARITY_TYPE]);
+
+        expect(cacheStoredOptions())->toMatchArray([CACHE_PARITY_TYPE => 0, 'layout' => 0]);
+    });
+
+    it('does not leave the old options in the cache', function (): void {
+        cachePrepare(CACHE_PARITY_TYPE, true);
+        Mage::unregister('_resource_singleton/core/cache');
+        Mage::register('_resource_singleton/core/cache', new class extends Mage_Core_Model_Resource_Cache {
+            #[\Override]
+            public function saveAllOptions(array $options): static
+            {
+                // The other request finds no options in the cache, so it caches the rows of the database
+                Mage::app()->getCache()->save($this->getAllOptions(), Mage_Core_Model_Cache::OPTIONS_CACHE_ID);
+                return parent::saveAllOptions($options);
+            }
+        });
+
+        Mage::getService('core/cache')->disable([CACHE_PARITY_TYPE]);
+
+        expect(cacheStoredOptions()[CACHE_PARITY_TYPE])->toBe(0)
+            ->and(Mage::app()->getCache()->load(Mage_Core_Model_Cache::OPTIONS_CACHE_ID))->toBeFalse();
     });
 });
 
