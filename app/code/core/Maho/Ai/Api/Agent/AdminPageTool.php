@@ -444,9 +444,10 @@ final class AdminPageTool
     }
 
     /**
-     * The admin page of one record, or null when the resource names no admin page or the
-     * administrator may not open it. An API resource class names its admin ACL resource in
-     * ADMIN_RESOURCE, and the admin menu names the ACL resource of each entry: the two meet here.
+     * The admin page of one record, or null when the resource names no admin page, the ID has
+     * a character that a link cannot hold, or the administrator may not open the page. An API
+     * resource class names its admin ACL resource in ADMIN_RESOURCE, and the admin menu names
+     * the ACL resource of each entry: the two meet here.
      * A resource whose records have no page of their own sets ADMIN_RECORD_PAGE to false.
      */
     public function recordUrl(string $resource, string $id): ?string
