@@ -237,7 +237,7 @@ class Product extends CrudResource
     public ?float $price = null;
 
     #[Groups(['product:read'])]
-    #[ApiProperty(description: 'Special/sale price')]
+    #[ApiProperty(description: 'Special price. During its dates it replaces a higher regular price, also when it is 0. For a bundle it is the percent of the price to pay, and 0 has no effect. To end a special price, set specialFromDate and specialToDate to past dates')]
     public ?float $specialPrice = null;
 
     #[Groups(['product:read'])]
@@ -620,20 +620,17 @@ class Product extends CrudResource
 
         try {
             // The cart charges a tier price for a qty of 1, and the price model applies it only when it gets a qty
-            $finalPrice = $model->getFinalPrice(1);
-            $dto->finalPrice = $finalPrice === null || ($finalPrice === 0.0 && $dto->price === null)
-                ? null
-                : (float) $finalPrice;
+            $dto->finalPrice = self::getKnownFinalPrice($model, 1);
         } catch (\Throwable) {
             $dto->finalPrice = $dto->specialPrice ?? $dto->price;
         }
 
         if ($dto->price === null || $dto->price === 0.0) {
-            $minPrice = $model->getMinimalPrice() ?: $model->getData('min_price');
-            if (!$minPrice && in_array($dto->type, ['grouped', 'bundle'])) {
+            $minPrice = $model->getMinimalPrice() ?? $model->getData('min_price');
+            if ($minPrice === null && in_array($dto->type, ['grouped', 'bundle'])) {
                 $minPrice = self::getLowestChildPrice($model);
             }
-            if ($minPrice) {
+            if ($minPrice !== null) {
                 $dto->price = (float) $minPrice;
                 if ($dto->finalPrice === null || $dto->finalPrice === 0.0) {
                     $dto->finalPrice = (float) $minPrice;
@@ -641,11 +638,11 @@ class Product extends CrudResource
             }
         }
 
-        $minimalPrice = $model->getMinimalPrice() ?: $model->getData('min_price');
-        if (!$minimalPrice && in_array($dto->type, ['bundle', 'grouped'])) {
+        $minimalPrice = $model->getMinimalPrice() ?? $model->getData('min_price');
+        if ($minimalPrice === null && in_array($dto->type, ['bundle', 'grouped'])) {
             $minimalPrice = self::getLowestChildPrice($model);
         }
-        if ($minimalPrice) {
+        if ($minimalPrice !== null) {
             $dto->minimalPrice = (float) $minimalPrice;
         }
 
@@ -667,18 +664,32 @@ class Product extends CrudResource
         $dto->smallImageLabel = $dto->thumbnailLabel = $dto->imageLabel;
     }
 
+    /**
+     * Return the final price of the product, or null when the product has no price of its own: the 0 of a bundle
+     * leaves out its options.
+     */
+    public static function getKnownFinalPrice(\Mage_Catalog_Model_Product $product, ?float $qty = null): ?float
+    {
+        $finalPrice = $product->getFinalPrice($qty);
+        $hasOwnPrice = $product->getTypeId() !== \Mage_Catalog_Model_Product_Type::TYPE_BUNDLE
+            && $product->getPriceAttributeValue('price') !== null;
+        return $finalPrice === 0.0 && !$hasOwnPrice ? null : $finalPrice;
+    }
+
     private static function getLowestChildPrice(object $product): ?float
     {
         try {
             if ($product->getTypeId() === \Mage_Catalog_Model_Product_Type::TYPE_BUNDLE) {
-                return \Mage::helper('bundle')->getPriceModel($product)->getCatalogMinimalPrice($product) ?: null;
+                $price = \Mage::helper('bundle')->getPriceModel($product)->getCatalogMinimalPrice($product);
+                // The price is also 0 when no selection can be bought
+                return $price > 0 || $product->isSalable() ? $price : null;
             }
             $typeInstance = $product->getTypeInstance(true);
             $associated = $typeInstance->getAssociatedProducts($product);
             $prices = [];
             foreach ($associated as $child) {
-                $price = (float) $child->getFinalPrice();
-                if ($price > 0) {
+                $price = self::getKnownFinalPrice($child);
+                if ($price !== null) {
                     $prices[] = $price;
                 }
             }

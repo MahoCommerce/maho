@@ -68,7 +68,7 @@ describe('REST Wishlist - Add Item', function (): void {
         trackCreated('wishlist_item', (int) $item['id']);
     });
 
-    it('exposes base and final price separately for a discounted product', function (): void {
+    it('exposes base and final price separately for a discounted product', function (float $specialPrice): void {
         // Create a product with a special price, wish it, and verify the API returns
         // the regular-vs-sale pair clients derive "on sale" from.
         $token = serviceToken(['products/write', 'products/delete']);
@@ -78,12 +78,13 @@ describe('REST Wishlist - Add Item', function (): void {
             'sku' => "PEST-WISHSALE-{$suffix}",
             'name' => 'Pest Wishlist Sale Product',
             'price' => 49.99,
-            'specialPrice' => 39.99,
+            'specialPrice' => $specialPrice,
             'websiteIds' => [1],
         ], $token);
 
         expect($create['status'])->toBeIn([200, 201]);
         trackCreated('product', $create['json']['id']);
+        expect($create['json']['finalPrice'] ?? null)->toBeNumeric()->toEqual($specialPrice);
 
         $response = apiPost('/api/rest/v2/customers/me/wishlist', [
             'productId' => $create['json']['id'],
@@ -95,9 +96,9 @@ describe('REST Wishlist - Add Item', function (): void {
         trackCreated('wishlist_item', (int) $item['id']);
 
         expect($item['productPrice'])->toBe(49.99);
-        expect($item['productFinalPrice'])->toBe(39.99);
+        expect($item['productFinalPrice'] ?? null)->toBeNumeric()->toEqual($specialPrice);
         expect($item['productPrice'])->toBeGreaterThan($item['productFinalPrice']);
-    });
+    })->with([39.99, 0.0]);
 
     it('rejects adding to wishlist without authentication', function (): void {
         $response = apiPost('/api/rest/v2/customers/me/wishlist', [
