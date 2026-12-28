@@ -87,8 +87,10 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     public function getDistinct(string $field, int $ruleId): array
     {
         $select = $this->_getReadAdapter()->select();
-        $select->from($this->getMainTable(), $field)
-            ->where('tax_calculation_rule_id = ?', $ruleId);
+        $select->distinct()
+            ->from($this->getMainTable(), $field)
+            ->where('tax_calculation_rule_id = ?', $ruleId)
+            ->order($field);
 
         return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }

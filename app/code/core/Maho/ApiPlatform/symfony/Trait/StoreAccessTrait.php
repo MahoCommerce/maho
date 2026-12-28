@@ -78,7 +78,7 @@ trait StoreAccessTrait
             $storeIds[] = $storeId;
         }
 
-        return $storeIds;
+        return array_values(array_unique($storeIds));
     }
 
     /**

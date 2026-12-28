@@ -190,7 +190,7 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
         }
         $rewrite = $this->getUrlRewrite();
         $rewrite->setStoreId($product->getStoreId())
-            ->loadByIdPath($idPath);
+            ->loadByIdPathWithFallback($idPath);
         if ($rewrite->getId()) {
             return $rewrite->getRequestPath();
         }
