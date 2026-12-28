@@ -35,8 +35,36 @@ Do not use it with a released Maho version. Its email templates can need feature
 
 ## Regional locales
 
-A regional locale, such as `de_CH`, can use the language pack of another locale. Install the `de_DE` pack and
-select `German (Switzerland)` as the locale of the store. The number and date formats stay Swiss.
+The language pack of a regional locale, such as `de_CH`, can use the texts of a parent pack, such as `de_DE`. The
+regional pack then has only the texts that are different, or no texts at all. The number and date formats stay those
+of the regional locale.
+
+The regional pack declares its parent in two files. Its `composer.json` requires the parent pack, so that Composer
+installs both:
+
+```json
+{
+    "name": "mahocommerce/maho-language-de_ch",
+    "type": "maho-module",
+    "require": {
+        "mahocommerce/maho-language-de_de": "*"
+    }
+}
+```
+
+Its `app/etc/modules/Maho_Language_de_CH.xml` tells Maho which locale is the fallback. This file needs no module:
+
+```xml
+<config>
+    <global>
+        <locale>
+            <fallback>
+                <de_CH>de_DE</de_CH>
+            </fallback>
+        </locale>
+    </global>
+</config>
+```
 
 Maho looks for each text in this order:
 
@@ -44,27 +72,10 @@ Maho looks for each text in this order:
 2. Its fallback locale, `de_DE`
 3. The English source text
 
-A translation that is equal to the English source text counts as missing. A regional pack can thus have all the
-texts, or only the texts that are different.
+A translation that is equal to the English source text counts as missing.
 
 An email template is one file, so Maho uses the full template of the first locale that has it: the regional locale,
 its fallback locale, the default locale, the fallback of the default locale, then `en_US`.
-
-The pack declares the regional locales that it serves in `app/etc/modules/Maho_Language_de_DE.xml`. This file needs
-no module:
-
-```xml
-<config>
-    <global>
-        <locale>
-            <fallback>
-                <de_AT>de_DE</de_AT>
-                <de_CH>de_DE</de_CH>
-            </fallback>
-        </locale>
-    </global>
-</config>
-```
 
 Maho uses one fallback for each locale. It does not read the fallback of the fallback locale.
 
