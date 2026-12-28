@@ -64,8 +64,8 @@ trait AnalyticsAccessTrait
         if (is_string($input['filters'] ?? null) && $input['filters'] !== '') {
             try {
                 json_decode($input['filters'], true, 8, JSON_THROW_ON_ERROR);
-            } catch (\JsonException) {
-                throw new BadRequestHttpException('The filters parameter must be a JSON list.');
+            } catch (\JsonException $e) {
+                throw new BadRequestHttpException('The filters parameter must be a JSON list.', previous: $e);
             }
         }
         return $input;

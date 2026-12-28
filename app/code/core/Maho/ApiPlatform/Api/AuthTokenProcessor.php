@@ -315,10 +315,10 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             $service = \Mage::getService('customer/customer');
             try {
                 $customer = $service->requireActiveById((int) $payload->customer_id);
-            } catch (\Mage_Core_Exception_NoSuchEntity) {
-                throw new UnauthorizedHttpException('Bearer', 'Customer not found');
-            } catch (\Mage_Core_Exception_Forbidden) {
-                throw new UnauthorizedHttpException('Bearer', 'Customer account is inactive');
+            } catch (\Mage_Core_Exception_NoSuchEntity $e) {
+                throw new UnauthorizedHttpException('Bearer', 'Customer not found', $e);
+            } catch (\Mage_Core_Exception_Forbidden $e) {
+                throw new UnauthorizedHttpException('Bearer', 'Customer account is inactive', $e);
             }
 
             // Issue the replacement token first; only revoke the old one once we
@@ -335,8 +335,8 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             return $dto;
         } catch (UnauthorizedHttpException $e) {
             throw $e;
-        } catch (\Exception) {
-            throw new UnauthorizedHttpException('Bearer', 'Invalid or expired token');
+        } catch (\Exception $e) {
+            throw new UnauthorizedHttpException('Bearer', 'Invalid or expired token', $e);
         }
     }
 

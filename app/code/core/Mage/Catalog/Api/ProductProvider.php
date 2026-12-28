@@ -560,8 +560,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         } elseif (is_string($rawAttributeFilters) && $rawAttributeFilters !== '') {
             try {
                 $decoded = \Mage::helper('core')->jsonDecode($rawAttributeFilters);
-            } catch (\JsonException) {
-                throw new BadRequestHttpException('attributeFilters must be a valid JSON object');
+            } catch (\JsonException $e) {
+                throw new BadRequestHttpException('attributeFilters must be a valid JSON object', previous: $e);
             }
             if (is_array($decoded)) {
                 $attributeFilters = $decoded;

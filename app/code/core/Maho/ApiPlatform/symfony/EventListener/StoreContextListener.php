@@ -58,8 +58,8 @@ class StoreContextListener
 
         try {
             $store = \Mage::app()->getStore($storeCode);
-        } catch (Mage_Core_Model_Store_Exception) {
-            throw new BadRequestHttpException("Unknown store: {$storeCode}");
+        } catch (Mage_Core_Model_Store_Exception $e) {
+            throw new BadRequestHttpException("Unknown store: {$storeCode}", previous: $e);
         }
 
         // Store id 0 is the admin store: a legitimate explicit request for the
