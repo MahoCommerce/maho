@@ -149,4 +149,6 @@ and an API token can read and write them:
   option of a Dropdown. A new post or category must get each required attribute. A Dropdown is an option ID, a Multiple
   Select a list of option IDs, and a Yes/No `true` or `false`.
 
-`GET /api/rest/v2/custom-attributes?entityType=blog_post` (or `blog_category`) lists the attributes, their options and their sets.
+`GET /api/rest/v2/attributes?entityType=blog_post` (or `blog_category`) lists the attributes, their options and their sets.
+The same path creates, changes and deletes an attribute and its options, and `/api/rest/v2/attribute-sets` does
+the same for the sets, the groups and the labels of a group for each store view.

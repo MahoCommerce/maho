@@ -128,7 +128,7 @@ abstract class Processor implements ProcessorInterface
         $this->authorizeEntity($model, $user);
         $oldData = $model->getData();
         $this->deleteModel($model);
-        $this->logApiActivity($this->entityType, 'delete', $oldData, null);
+        $this->logApiActivity($this->entityType, 'delete', $oldData, null, $id);
         return null;
     }
 

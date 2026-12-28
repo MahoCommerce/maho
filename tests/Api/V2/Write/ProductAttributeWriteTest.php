@@ -24,7 +24,7 @@ afterAll(function (): void {
 describe('Product attribute-set / tax-class / custom attribute writes', function (): void {
 
     it('creates a product with an explicit attribute set and tax class', function (): void {
-        $sets = apiGet('/api/rest/v2/attribute-sets', adminToken());
+        $sets = apiGet('/api/rest/v2/attribute-sets?entityType=catalog_product', adminToken());
         $setId = (int) (getItems($sets)[0]['id'] ?? 0);
         expect($setId)->toBeGreaterThan(0);
 

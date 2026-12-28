@@ -1,0 +1,210 @@
+<?php
+
+/**
+ * Give the writes of attribute sets, their groups and their attributes to the attribute set service.
+ *
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package Mage_Eav
+ */
+
+declare(strict_types=1);
+
+namespace Mage\Eav\Api;
+
+use ApiPlatform\Metadata\DeleteOperationInterface;
+use ApiPlatform\Metadata\Operation;
+use Maho\ApiPlatform\Http\RequestInput;
+use Maho\DataObject;
+use Symfony\Bundle\SecurityBundle\Security;
+
+final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
+{
+    use BodyFieldsTrait;
+    use EntityTypeAccessTrait;
+
+    private const array IGNORED_FIELDS = ['extensions', '@context', '@id', '@type'];
+
+    /** The request body has shorter names for some fields of the models, so an error gives the name of the body */
+    private const array ERROR_FIELDS = ['attribute_set_name' => 'name', 'attribute_group_name' => 'name', 'store_labels' => 'labels'];
+
+    public function __construct(
+        Security $security,
+        private readonly AttributeSetProvider $provider,
+    ) {
+        parent::__construct($security);
+    }
+
+    #[\Override]
+    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?AttributeSet
+    {
+        $this->requireUser();
+        $id = (int) ($uriVariables['id'] ?? 0);
+        $name = (string) $operation->getName();
+
+        if ($operation instanceof DeleteOperationInterface) {
+            $isPart = in_array($name, ['attribute_set_attribute_unassign', 'attribute_set_group_delete'], true);
+            $set = $this->load($id, $isPart ? 'write' : 'delete');
+            $oldData = $this->snapshot($set);
+            if ($isPart) {
+                $name === 'attribute_set_group_delete'
+                    ? $this->setService()->deleteGroup($set, (int) ($uriVariables['groupId'] ?? 0))
+                    : $this->setService()->unassignAttribute($set, (int) ($uriVariables['attributeId'] ?? 0));
+                $this->logUpdate($set, $oldData);
+            } else {
+                $this->setService()->delete($set);
+                $this->logApiActivity('attribute_set', 'delete', $oldData, null, $id);
+            }
+            return null;
+        }
+
+        $body = $this->parseRequestBody($context['request'] ?? null);
+
+        try {
+            return match ($name) {
+                'attribute_set_group_create' => $this->saveGroup($id, null, $body),
+                'attribute_set_group_update' => $this->saveGroup($id, (int) ($uriVariables['groupId'] ?? 0), $body),
+                'attribute_set_attribute_assign' => $this->assignAttribute($id, $body),
+                default => isset($uriVariables['id']) ? $this->rename($id, $body) : $this->create($body),
+            };
+        } catch (\Mage_Core_Exception_Input $e) {
+            throw $e->withFieldNames(self::ERROR_FIELDS);
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     */
+    private function create(array $body): AttributeSet
+    {
+        self::rejectUnknownFields($body, ['entityType', 'name', 'skeletonId', ...self::IGNORED_FIELDS]);
+        $input = RequestInput::of($body);
+        $entityType = $this->readEntityType($input, withSets: true);
+        $this->checkEntityTypeAccess(AttributeSet::class, $entityType, 'write');
+        $set = $this->setService()->newSet($entityType)
+            ->setAttributeSetName($input->string('name'));
+        $this->setService()->save($set, $input->int('skeletonId'));
+        $this->logApiActivity('attribute_set', 'create', null, new DataObject($this->snapshot($set)), (int) $set->getId());
+
+        return $this->toDto((int) $set->getId());
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     */
+    private function rename(int $id, array $body): AttributeSet
+    {
+        self::rejectUnknownFields($body, ['name', ...self::IGNORED_FIELDS]);
+        $set = $this->load($id, 'write');
+        $oldData = $this->snapshot($set);
+        $name = RequestInput::of($body)->string('name');
+        if ($name !== null) {
+            $set->setAttributeSetName($name);
+        }
+        $this->setService()->save($set);
+        $this->logUpdate($set, $oldData);
+
+        return $this->toDto($id);
+    }
+
+    /**
+     * Add a group to the set $id, or change its group $groupId. A field that the body leaves out does not change.
+     *
+     * @param array<string, mixed> $body
+     */
+    private function saveGroup(int $id, ?int $groupId, array $body): AttributeSet
+    {
+        self::rejectUnknownFields($body, ['name', 'sortOrder', 'labels', ...self::IGNORED_FIELDS]);
+        $set = $this->load($id, 'write');
+        /** @var \Mage_Eav_Model_Entity_Attribute_Group $group */
+        $group = $groupId === null ? \Mage::getModel('eav/entity_attribute_group') : $this->setService()->getGroup($set, $groupId);
+        $input = RequestInput::of($body);
+        $name = $input->string('name');
+        if ($name !== null) {
+            $group->setAttributeGroupName(\Mage_Eav_Model_Entity_Attribute_Group::encodeName($name));
+        }
+        $sortOrder = $input->int('sortOrder');
+        if ($sortOrder !== null) {
+            $group->setSortOrder($sortOrder);
+        }
+        $labels = $this->readIdMap($body, 'labels');
+        if ($labels !== null) {
+            $group->setStoreLabels($labels + $group->getStoreLabels());
+        }
+        $oldData = $this->snapshot($set);
+        $this->setService()->saveGroup($set, $group);
+        $this->logUpdate($set, $oldData);
+
+        return $this->toDto($id);
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     */
+    private function assignAttribute(int $id, array $body): AttributeSet
+    {
+        self::rejectUnknownFields($body, ['attributeId', 'attributeCode', 'groupId', 'groupName', 'sortOrder', ...self::IGNORED_FIELDS]);
+        $input = RequestInput::of($body);
+        $set = $this->load($id, 'write');
+        $oldData = $this->snapshot($set);
+        $this->setService()->assignAttribute(
+            $set,
+            $input->int('attributeId') ?? $input->string('attributeCode'),
+            $input->int('groupId') ?? $input->string('groupName'),
+            $input->int('sortOrder') ?? 0,
+        );
+        $this->logUpdate($set, $oldData);
+
+        return $this->toDto($id);
+    }
+
+    /**
+     * @param 'write'|'delete' $operation
+     */
+    private function load(int $id, string $operation): \Mage_Eav_Model_Entity_Attribute_Set
+    {
+        $set = $this->setService()->getManagedById($id);
+        $this->checkEntityTypeAccess(AttributeSet::class, $this->setService()->getEntityTypeCode($set), $operation);
+        return $set;
+    }
+
+    /**
+     * Return the fields of $set for the activity log. The groups are text with one value on each line, so that the
+     * log marks the lines that change.
+     *
+     * @return array<string, mixed>
+     */
+    private function snapshot(\Mage_Eav_Model_Entity_Attribute_Set $set): array
+    {
+        $dto = $this->provider->setDto($set);
+        return [
+            'attribute_set_id' => $dto->id,
+            'entity_type' => $dto->entityType,
+            'attribute_set_name' => $dto->attributeSetName,
+            'groups' => json_encode($dto->groups, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $oldData the snapshot of $set before the change
+     */
+    private function logUpdate(\Mage_Eav_Model_Entity_Attribute_Set $set, array $oldData): void
+    {
+        $newData = $this->snapshot($set);
+        if ($newData['groups'] === $oldData['groups']) {
+            unset($newData['groups'], $oldData['groups']);
+        }
+        $this->logApiActivity('attribute_set', 'update', $oldData, new DataObject($newData), (int) $set->getId());
+    }
+
+    private function toDto(int $id): AttributeSet
+    {
+        return $this->provider->setDto($this->setService()->getManagedById($id));
+    }
+
+    private function setService(): \Mage_Eav_Service_Attribute_Set
+    {
+        /** @var \Mage_Eav_Service_Attribute_Set */
+        return \Mage::getService('eav/attribute_set');
+    }
+}

@@ -15,6 +15,8 @@ namespace Maho\Ai\Api\Agent;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\Factory\ResourceNameCollectionFactoryInterface;
+use Mage\Eav\Api\Attribute;
+use Mage\Eav\Api\AttributeSet;
 use Maho\Routing\RouteCollectionBuilder;
 use Symfony\AI\Platform\Tool\ExecutionReference;
 use Symfony\AI\Platform\Tool\Tool;
@@ -449,7 +451,7 @@ final class AdminPageTool
      */
     public function recordUrl(string $resource, string $id): ?string
     {
-        $acl = $this->resourceAcl()[$resource] ?? null;
+        $acl = $this->resourceAcl()[$resource] ?? $this->productRecordAcl($resource, (int) $id);
         if ($acl === null) {
             return null;
         }
@@ -466,6 +468,28 @@ final class AdminPageTool
         }
 
         return null;
+    }
+
+    /**
+     * The attributes and the sets of every entity type share a resource. Only the edit pages of the product ones
+     * take the ID alone.
+     */
+    private function productRecordAcl(string $resource, int $id): ?string
+    {
+        [$service, $acl] = match ($resource) {
+            'attributes' => ['eav/attribute', Attribute::PRODUCT_ADMIN_RESOURCE],
+            'attribute-sets' => ['eav/attribute_set', AttributeSet::PRODUCT_ADMIN_RESOURCE],
+            default => [null, null],
+        };
+        if ($service === null) {
+            return null;
+        }
+        try {
+            \Mage::getService($service)->getById($id, \Mage_Catalog_Model_Product::ENTITY);
+        } catch (\Mage_Core_Exception_NoSuchEntity) {
+            return null;
+        }
+        return $acl;
     }
 
     /** @return array<string, string> */

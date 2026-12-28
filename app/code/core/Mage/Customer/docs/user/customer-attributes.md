@@ -361,8 +361,23 @@ A **Dropdown** is an option ID, a **Multiple Select** a list of option IDs, and 
 too, and `customAttributeLabels` returns the labels that the customer saw.
 
 An admin token or an API token reads and writes the attributes of the **Admin Customer** and the
-**Admin Customer Address** forms. `GET /api/rest/v2/custom-attributes?entityType=customer` and
+**Admin Customer Address** forms. `GET /api/rest/v2/attributes?entityType=customer` and
 `?entityType=customer_address` list the attributes, their options and their attribute sets.
+
+The same path creates, changes and deletes an attribute and its options, with the settings of the admin page:
+
+| Setting of the admin | Field of the API |
+|---|---|
+| **Default** | `isVisible` and `isRequired`. **Hidden** is `isVisible: false`. |
+| **Websites** | `websiteModes`, by website ID: `hidden`, `optional` or `required`. `null` is **Use Default**. |
+| **Used in Forms** | `usedInForms`, a list of form codes, such as `customer_account_create` |
+| **Sort Order** | `sortOrder` |
+| **Lines Count** | `multilineCount`, for an address attribute |
+| **Input Filter** | `inputFilter`: `striptags` or `escapehtml` |
+| **Minimum Text Length**, **Maximum Text Length** and **Value Format** | `validateRules`, with the keys `min_text_length`, `max_text_length` and `input_validation` |
+
+`/api/rest/v2/attribute-sets` creates, renames and deletes the sets, and changes their groups and the labels of a
+group for each store view. To use a set, give its ID to a customer group.
 
 A customer token, and a guest who registers or checks out, reads and writes only the attributes that
 the storefront forms show to the customer group on the website, as on the storefront:

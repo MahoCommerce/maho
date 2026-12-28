@@ -562,7 +562,7 @@ class Product extends CrudResource
 
     /** @var array<string, mixed>|null EAV attribute values keyed by attribute_code */
     #[Groups(['product:detail'])]
-    #[ApiProperty(description: 'Values of the user-defined attributes without a dedicated field, keyed by attribute code. A write takes the attributes of the attribute set of the product. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d. GET /product-attributes lists the attributes and their options. Admin and API tokens only', security: "has_backend_access('products')", extraProperties: [CustomAttributeSchema::KEY => self::class . '::customAttributeDefinitions', 'computed' => true])]
+    #[ApiProperty(description: 'Values of the user-defined attributes without a dedicated field, keyed by attribute code. A write takes the attributes of the attribute set of the product. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d. GET /attributes?entityType=catalog_product lists the attributes and their options. Admin and API tokens only', security: "has_backend_access('products')", extraProperties: [CustomAttributeSchema::KEY => self::class . '::customAttributeDefinitions', 'computed' => true])]
     public ?array $customAttributes = null;
 
     /** @var array<string, mixed>|null Full inventory settings keyed by cataloginventory_stock_item column */

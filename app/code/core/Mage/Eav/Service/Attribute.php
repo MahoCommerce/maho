@@ -19,15 +19,17 @@ class Mage_Eav_Service_Attribute
 
     private const string OPTION_SOURCE_MODEL = 'eav/entity_attribute_source_table';
 
+    /** The largest value of the unsigned SMALLINT column on MySQL. A stored position must stay valid */
+    private const int OPTION_POSITION_MAX = 65535;
+
     /**
-     * Return a new attribute of the entity type $entityTypeCode, with the attribute model of the type.
+     * Return a new attribute of the entity type $entityTypeCode, with the attribute model and the default settings of
+     * the type.
      */
     public function newAttribute(string $entityTypeCode): Attribute
     {
-        $type = Mage::getSingleton('eav/config')->getEntityType($entityTypeCode);
-        /** @var Attribute $attribute */
-        $attribute = Mage::getModel($type->getAttributeModel());
-        return $attribute->setEntityTypeId((int) $type->getId());
+        $attribute = $this->createModel($entityTypeCode);
+        return $attribute->addData($attribute->getDefaultSettings());
     }
 
     /**
@@ -35,7 +37,7 @@ class Mage_Eav_Service_Attribute
      */
     public function getById(int $id, string $entityTypeCode): Attribute
     {
-        $attribute = $this->newAttribute($entityTypeCode);
+        $attribute = $this->createModel($entityTypeCode);
         $entityTypeId = (int) $attribute->getEntityTypeId();
         $attribute->load($id);
         if (!$attribute->getId() || (int) $attribute->getEntityTypeId() !== $entityTypeId) {
@@ -49,12 +51,37 @@ class Mage_Eav_Service_Attribute
      */
     public function getByCode(string $code, string $entityTypeCode): Attribute
     {
-        $attribute = $this->newAttribute($entityTypeCode);
+        $attribute = $this->createModel($entityTypeCode);
         $attribute->loadByCode((int) $attribute->getEntityTypeId(), $code);
         if (!$attribute->getId()) {
             throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('eav')->__('This attribute no longer exists.'));
         }
         return $attribute;
+    }
+
+    /**
+     * Load the attribute $id of any entity type that the admin manages.
+     *
+     * @throws Mage_Core_Exception_NoSuchEntity when no admin page manages the attribute, as isManaged() tells
+     */
+    public function getManagedById(int $id): Attribute
+    {
+        /** @var Attribute $row */
+        $row = Mage::getModel('eav/entity_attribute')->load($id);
+        $code = $row->getId() ? (string) $row->getEntityType()->getEntityTypeCode() : '';
+        if (!in_array($code, Mage::helper('eav')->getManagedEntityTypeCodes(), true) || !$this->isManaged($row)) {
+            throw new Mage_Core_Exception_NoSuchEntity(Mage::helper('eav')->__('This attribute no longer exists.'));
+        }
+        return $this->getById($id, $code);
+    }
+
+    /**
+     * Tell whether an admin can edit $attribute. System > Attributes shows only the attributes that an admin added,
+     * because the edit pages and the templates place the system attributes themselves. Products have no such limit.
+     */
+    public function isManaged(Attribute $attribute): bool
+    {
+        return $attribute->getIsUserDefined() || $attribute->getEntityType()->getEntityTypeCode() === Mage_Catalog_Model_Product::ENTITY;
     }
 
     /**
@@ -76,6 +103,7 @@ class Mage_Eav_Service_Attribute
             $errors->addError($error['field'], $error['message']);
         }
         $this->addOptionErrors($attribute, $errors);
+        $this->addDefaultOptionError($attribute, $errors);
         $errors->throwIfErrors();
 
         $code = (string) $attribute->getAttributeCode();
@@ -235,6 +263,21 @@ class Mage_Eav_Service_Attribute
     }
 
     /**
+     * Return an empty attribute model of the entity type. A form attribute gets the admin website, so a load and a save
+     * use the default values and not the values of the website of the current store.
+     */
+    private function createModel(string $entityTypeCode): Attribute
+    {
+        $type = Mage::getSingleton('eav/config')->getEntityType($entityTypeCode);
+        /** @var Attribute $attribute */
+        $attribute = Mage::getModel($type->getAttributeModel());
+        if ($attribute instanceof Mage_Eav_Model_Attribute) {
+            $attribute->setWebsite(0);
+        }
+        return $attribute->setEntityTypeId((int) $type->getId());
+    }
+
+    /**
      * @return list<int>
      */
     private function getDefaultOptionIds(Attribute $attribute): array
@@ -309,8 +352,22 @@ class Mage_Eav_Service_Attribute
     }
 
     /**
+     * Refuse a new default value that is not an option ID of $attribute.
+     */
+    private function addDefaultOptionError(Attribute $attribute, Mage_Core_Exception_Input $errors): void
+    {
+        $value = (string) $attribute->getData('default_value');
+        if ($value === '' || !$this->hasOwnOptions($attribute) || $value === (string) $attribute->getOrigData('default_value')) {
+            return;
+        }
+        if (array_diff(explode(',', $value), array_keys($this->getOptions($attribute))) !== []) {
+            $errors->addError('default_value', Mage::helper('eav')->__('The default value must be the ID of an option of the attribute.'));
+        }
+    }
+
+    /**
      * Check the options of the option data of the admin form: an admin label for each option that stays, labels
-     * of known store views with at most 255 characters, and a position of 0 or more.
+     * of known store views with at most 255 characters, and a valid position.
      */
     private function addOptionErrors(Attribute $attribute, Mage_Core_Exception_Input $errors): void
     {
@@ -319,7 +376,6 @@ class Mage_Eav_Service_Attribute
             return;
         }
         $helper = Mage::helper('eav');
-        $storeIds = array_map(intval(...), array_keys(Mage::app()->getStores(true)));
         $found = [];
         foreach ($option['value'] as $key => $labels) {
             if (!empty($option['delete'][$key])) {
@@ -330,16 +386,15 @@ class Mage_Eav_Service_Attribute
                 $found['label'] = $helper->__('An option must have an admin label.');
             }
             foreach ($labels as $storeId => $label) {
-                $field = (int) $storeId === 0 ? 'label' : 'store_labels';
-                if (!in_array((int) $storeId, $storeIds, true)) {
-                    $found['store_labels'] = $helper->__('Store view %s does not exist.', $storeId);
-                } elseif (is_string($label) && mb_strlen($label) > Attribute::LABEL_MAX_LENGTH) {
-                    $found[$field] = $helper->__('A label can have at most %d characters.', Attribute::LABEL_MAX_LENGTH);
+                $message = $helper->getStoreLabelError($storeId, $label);
+                if ($message !== null) {
+                    $found[$storeId === 0 ? 'label' : 'store_labels'] = $message;
                 }
             }
             $order = $option['order'][$key] ?? null;
-            if ($order !== null && $order !== '' && (!is_scalar($order) || filter_var($order, FILTER_VALIDATE_INT) === false || (int) $order < 0)) {
-                $found['sort_order'] = $helper->__('The position of an option must be an integer of 0 or more.');
+            $range = ['min_range' => 0, 'max_range' => self::OPTION_POSITION_MAX];
+            if ($order !== null && $order !== '' && filter_var($order, FILTER_VALIDATE_INT, ['options' => $range]) === false) {
+                $found['sort_order'] = $helper->__('The position of an option must be an integer from 0 to %d.', self::OPTION_POSITION_MAX);
             }
         }
         foreach ($found as $field => $message) {

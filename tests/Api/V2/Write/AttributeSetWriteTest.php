@@ -54,7 +54,7 @@ function asetCreate(
     #[\SensitiveParameter]
     ?string $token = null,
 ): array {
-    $response = apiPost(ASET_PATH, $fields + ['name' => 'Pest set ' . substr(uniqid(), -6)], $token ?? adminToken());
+    $response = apiPost(ASET_PATH, $fields + ['entityType' => 'catalog_product', 'name' => 'Pest set ' . substr(uniqid(), -6)], $token ?? adminToken());
     if (isset($response['json']['id'])) {
         asetIds()[] = (int) $response['json']['id'];
     }
@@ -63,7 +63,8 @@ function asetCreate(
 
 function asetCreateAttribute(): array
 {
-    $response = apiPost('/api/rest/v2/product-attributes', [
+    $response = apiPost('/api/rest/v2/attributes', [
+        'entityType' => 'catalog_product',
         'attributeCode' => 'pest_set_' . strtolower(substr(uniqid(), -6)),
         'frontendLabel' => 'Pest set attribute',
     ], adminToken());
@@ -83,28 +84,28 @@ function asetFields(array $response): array
 describe('Attribute set access', function (): void {
 
     it('denies writes without authentication', function (): void {
-        expect(apiPost(ASET_PATH, ['name' => 'x'])['status'])->toBe(401);
+        expect(apiPost(ASET_PATH, ['entityType' => 'catalog_product', 'name' => 'x'])['status'])->toBe(401);
         expect(apiDelete(ASET_PATH . '/' . asetDefaultId())['status'])->toBe(401);
     });
 
     it('denies writes to a token without the permission', function (): void {
-        $readToken = serviceToken(['attribute-sets/read']);
-        expect(apiPost(ASET_PATH, ['name' => 'x'], $readToken)['status'])->toBeForbidden();
-        expect(apiPut(ASET_PATH . '/' . asetDefaultId(), ['name' => 'x'], $readToken)['status'])->toBeForbidden();
+        $readToken = serviceToken(['attribute-sets/catalog_product.read']);
+        expect(apiPost(ASET_PATH, ['entityType' => 'catalog_product', 'name' => 'x'], $readToken)['status'])->toBeForbidden();
+        expect(apiPatch(ASET_PATH . '/' . asetDefaultId(), ['name' => 'x'], $readToken)['status'])->toBeForbidden();
         expect(apiDelete(ASET_PATH . '/' . asetDefaultId(), $readToken)['status'])->toBeForbidden();
         expect(apiPost(ASET_PATH . '/' . asetDefaultId() . '/groups', ['name' => 'x'], $readToken)['status'])->toBeForbidden();
     });
 
     it('denies an admin whose role does not allow the attribute sets', function (): void {
         $token = adminTokenWithAcl(['catalog/products'], 'pest_set_acl_deny');
-        expect(apiPost(ASET_PATH, ['name' => 'x'], $token)['status'])->toBe(403);
+        expect(apiPost(ASET_PATH, ['entityType' => 'catalog_product', 'name' => 'x'], $token)['status'])->toBe(403);
     });
 });
 
 describe('Attribute set lifecycle', function (): void {
 
     it('creates a set from the default skeleton, renames it and deletes it', function (): void {
-        $token = serviceToken(['attribute-sets/write', 'attribute-sets/delete', 'attribute-sets/read']);
+        $token = serviceToken(['attribute-sets/catalog_product.write', 'attribute-sets/catalog_product.delete', 'attribute-sets/catalog_product.read']);
         $default = apiGet(ASET_PATH . '/' . asetDefaultId(), $token)['json'];
 
         $create = asetCreate(['name' => 'Pest skeleton copy ' . substr(uniqid(), -6), 'skeletonId' => asetDefaultId()], $token);
@@ -115,29 +116,29 @@ describe('Attribute set lifecycle', function (): void {
             ->and($create['json']['groups'][0])->toHaveKeys(['id', 'name', 'sortOrder', 'attributes']);
 
         // A name that another set has is a conflict with the state of the store, not an error in the body
-        $duplicate = apiPost(ASET_PATH, ['name' => $create['json']['attributeSetName']], $token);
+        $duplicate = apiPost(ASET_PATH, ['entityType' => 'catalog_product', 'name' => $create['json']['attributeSetName']], $token);
         expect($duplicate['status'])->toBe(409)
             ->and($duplicate['json']['message'])->toBe("Attribute set with the \"{$create['json']['attributeSetName']}\" name already exists.");
 
-        $emptyName = apiPut(ASET_PATH . "/{$id}", ['name' => ''], $token);
+        $emptyName = apiPatch(ASET_PATH . "/{$id}", ['name' => ''], $token);
         expect($emptyName['status'])->toBe(422)
             ->and(asetFields($emptyName))->toBe(['name']);
 
-        $rename = apiPut(ASET_PATH . "/{$id}", ['name' => 'Pest renamed ' . substr(uniqid(), -6)], $token);
+        $rename = apiPatch(ASET_PATH . "/{$id}", ['name' => 'Pest renamed ' . substr(uniqid(), -6)], $token);
         expect($rename['status'])->toBe(200)
             ->and($rename['json']['attributeSetName'])->toStartWith('Pest renamed');
 
-        expect(apiDelete(ASET_PATH . "/{$id}", serviceToken(['attribute-sets/write']))['status'])->toBeForbidden();
+        expect(apiDelete(ASET_PATH . "/{$id}", serviceToken(['attribute-sets/catalog_product.write']))['status'])->toBeForbidden();
         expect(apiDelete(ASET_PATH . "/{$id}", $token)['status'])->toBe(204)
             ->and(apiGet(ASET_PATH . "/{$id}", $token)['status'])->toBe(404);
     });
 
     it('rejects a missing name, an unknown skeleton and a value of the wrong type', function (): void {
-        $missing = apiPost(ASET_PATH, [], adminToken());
+        $missing = apiPost(ASET_PATH, ['entityType' => 'catalog_product'], adminToken());
         expect($missing['status'])->toBe(422)
             ->and(asetFields($missing))->toBe(['name']);
 
-        $wrongType = apiPost(ASET_PATH, ['name' => 'Pest wrong type', 'skeletonId' => 'abc'], adminToken());
+        $wrongType = apiPost(ASET_PATH, ['entityType' => 'catalog_product', 'name' => 'Pest wrong type', 'skeletonId' => 'abc'], adminToken());
         expect($wrongType['status'])->toBe(400)
             ->and(asetFields($wrongType))->toBe(['skeletonId']);
 
@@ -195,6 +196,27 @@ describe('Attribute set groups and attributes', function (): void {
         expect(apiDelete(ASET_PATH . "/{$setId}/attributes/{$attribute['id']}", $token)['status'])->toBe(204);
         expect(apiGet(ASET_PATH . "/{$setId}", $token)['json']['attributeCodes'])->not->toContain($attribute['attributeCode']);
         expect(apiDelete(ASET_PATH . "/{$setId}/attributes/{$attribute['id']}", $token)['status'])->toBe(404);
+    });
+
+    it('writes the changed groups and the ID of the set to the admin activity log', function (): void {
+        if (!Mage::helper('adminactivitylog')->isEnabled()) {
+            $this->markTestSkipped('The admin activity log is off');
+        }
+        $token = adminToken();
+        $id = (int) asetCreate()['json']['id'];
+        apiPost(ASET_PATH . "/{$id}/groups", ['name' => 'Pest group'], $token);
+        apiDelete(ASET_PATH . "/{$id}", $token);
+
+        $activities = array_values(Mage::getResourceModel('adminactivitylog/activity_collection')
+            ->addFieldToFilter('entity_type', 'attribute_set')
+            ->addFieldToFilter('entity_id', $id)
+            ->setOrder('activity_id', 'ASC')
+            ->getItems());
+        expect(array_map(static fn(Maho_AdminActivityLog_Model_Activity $activity): string => $activity->getActionType(), $activities))
+            ->toBe(['create', 'update', 'delete'])
+            ->and($activities[1]->getOldData()['groups'])->not->toContain('Pest group')
+            ->and($activities[1]->getNewData()['groups'])->toContain('Pest group')
+            ->and($activities[2]->getOldData()['groups'])->toContain('Pest group');
     });
 
     it('refuses to remove a system attribute from a set', function (): void {

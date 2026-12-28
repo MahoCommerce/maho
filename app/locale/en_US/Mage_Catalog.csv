@@ -816,7 +816,7 @@
 "The model collection resource name is not defined.","The model collection resource name is not defined."
 "The order has unsaved changes. Click Save Category to keep them.","The order has unsaved changes. Click Save Category to keep them."
 "The order of the products has unsaved changes. Discard them?","The order of the products has unsaved changes. Discard them?"
-"The position must be an integer of 0 or more.","The position must be an integer of 0 or more."
+"The position must be an integer from 0 to %d.","The position must be an integer from 0 to %d."
 "The product %s has been added to comparison list.","The product %s has been added to comparison list."
 "The product %s has been removed from comparison list.","The product %s has been removed from comparison list."
 "The product attribute has been deleted.","The product attribute has been deleted."

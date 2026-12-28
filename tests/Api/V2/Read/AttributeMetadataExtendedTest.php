@@ -23,7 +23,7 @@ declare(strict_types=1);
  */
 function attributeByCode(string $code): ?array
 {
-    $response = apiGet('/api/rest/v2/product-attributes?search=' . $code, adminToken());
+    $response = apiGet('/api/rest/v2/attributes?entityType=catalog_product&search=' . $code, adminToken());
     expect($response['status'])->toBe(200);
 
     foreach (getItems($response) as $attribute) {
@@ -38,7 +38,7 @@ function attributeByCode(string $code): ?array
 describe('Product Attribute Extended Flags', function (): void {
 
     it('exposes search, frontend, and listing flags on the collection', function (): void {
-        $response = apiGet('/api/rest/v2/product-attributes', adminToken());
+        $response = apiGet('/api/rest/v2/attributes?entityType=catalog_product', adminToken());
         expect($response['status'])->toBe(200);
         $items = getItems($response);
         expect($items)->not->toBeEmpty();
@@ -81,7 +81,7 @@ describe('Product Attribute Extended Flags', function (): void {
     });
 
     it('keeps the derived scope string consistent with the raw isGlobal flag', function (): void {
-        $response = apiGet('/api/rest/v2/product-attributes', adminToken());
+        $response = apiGet('/api/rest/v2/attributes?entityType=catalog_product', adminToken());
         expect($response['status'])->toBe(200);
 
         foreach (getItems($response) as $attribute) {
@@ -95,11 +95,11 @@ describe('Product Attribute Extended Flags', function (): void {
     });
 
     it('returns extended flags on a single attribute', function (): void {
-        $list = apiGet('/api/rest/v2/product-attributes', adminToken());
+        $list = apiGet('/api/rest/v2/attributes?entityType=catalog_product', adminToken());
         $first = getItems($list)[0] ?? null;
         expect($first)->not->toBeNull();
 
-        $response = apiGet('/api/rest/v2/product-attributes/' . (int) $first['id'], adminToken());
+        $response = apiGet('/api/rest/v2/attributes/' . (int) $first['id'], adminToken());
         expect($response['status'])->toBe(200);
         expect($response['json'])->toHaveKey('isSearchable');
         expect($response['json'])->toHaveKey('applyTo');
@@ -111,7 +111,7 @@ describe('Product Attribute Extended Flags', function (): void {
 describe('Attribute Set Groups', function (): void {
 
     it('exposes groups with sorted attributes on a single set', function (): void {
-        $list = apiGet('/api/rest/v2/attribute-sets', adminToken());
+        $list = apiGet('/api/rest/v2/attribute-sets?entityType=catalog_product', adminToken());
         expect($list['status'])->toBe(200);
         $first = getItems($list)[0] ?? null;
         expect($first)->not->toBeNull();

@@ -153,4 +153,7 @@ read them:
   read of one category by its ID and the response of a create or an update have this field. The
   list of categories, the children of a category and a read by URL key do not have it.
 
-To find the attribute codes and the option IDs, read `GET /api/rest/v2/custom-attributes?entityType=catalog_category`.
+To find the attribute codes and the option IDs, read `GET /api/rest/v2/attributes?entityType=catalog_category`.
+The same path creates, changes and deletes an attribute and its options, and `/api/rest/v2/attribute-sets`
+does the same for the sets, the groups and the labels of a group for each store view. The API follows
+the rules of the pages of **System > Attributes**.

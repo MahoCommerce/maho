@@ -27,7 +27,7 @@ final class EmailTemplateProcessor extends \Maho\ApiPlatform\Processor
 
         if ($operation instanceof DeleteOperationInterface) {
             $service->delete($template);
-            $this->logApiActivity('email_template', 'delete', $oldData, null);
+            $this->logApiActivity('email_template', 'delete', $oldData, null, (int) $uriVariables['id']);
             return null;
         }
 

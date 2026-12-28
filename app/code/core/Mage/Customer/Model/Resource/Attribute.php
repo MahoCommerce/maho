@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @extends Mage_Eav_Model_Resource_Attribute<Mage_Customer_Model_Attribute>
+ */
 class Mage_Customer_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Attribute
 {
     /**
@@ -29,6 +32,20 @@ class Mage_Customer_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Att
     protected function _getFormAttributeTable(): string
     {
         return $this->getTable('customer/form_attribute');
+    }
+
+    /**
+     * Save the modes of the websites that the data key website_modes gives. Each other website keeps its mode.
+     */
+    #[\Override]
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
+    {
+        parent::_afterSave($object);
+        $modes = $object->getData('website_modes');
+        if (is_array($modes)) {
+            $this->saveWebsiteValues((int) $object->getId(), $modes);
+        }
+        return $this;
     }
 
     /**

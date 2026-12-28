@@ -277,7 +277,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
             $this->_fault('invalid_data');
         }
 
-        return $groupName;
+        return Mage_Eav_Model_Entity_Attribute_Group::encodeName($groupName);
     }
 
     protected function _getProductEntityTypeId(): int

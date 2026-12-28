@@ -32,6 +32,34 @@ class Mage_Eav_Model_Entity_Attribute_Group extends Mage_Core_Model_Abstract
         return $this->_getResource()->itemExists($this);
     }
 
+    /**
+     * Return the plain text $name as the database holds it: with &, < and > as HTML entities, as the set editor
+     * posts it. A name that already has the entities does not change.
+     */
+    public static function encodeName(string $name): string
+    {
+        return htmlspecialchars($name, ENT_NOQUOTES | ENT_HTML5, 'UTF-8', false);
+    }
+
+    /**
+     * Return the saved name $name as plain text.
+     */
+    public static function decodeName(string $name): string
+    {
+        return html_entity_decode($name, ENT_QUOTES | ENT_HTML5);
+    }
+
+    /**
+     * Return the values that the database can hold for $name. An earlier version saved the name of some groups
+     * without the HTML entities.
+     *
+     * @return list<string>
+     */
+    public static function getSavedNames(string $name): array
+    {
+        return array_values(array_unique([self::encodeName($name), self::decodeName($name)]));
+    }
+
     public function getAttributeGroupName(): ?string
     {
         $value = $this->getData('attribute_group_name');
@@ -107,7 +135,7 @@ class Mage_Eav_Model_Entity_Attribute_Group extends Mage_Core_Model_Abstract
 
     /**
      * Return the label of the group in $storeId as plain text, or the group name when the store
-     * view has no label. The set editor saves the group name with HTML entities, so this decodes it.
+     * view has no label.
      */
     public function getStoreLabel(?int $storeId = null): string
     {
@@ -116,7 +144,7 @@ class Mage_Eav_Model_Entity_Attribute_Group extends Mage_Core_Model_Abstract
         if ($label !== null && $label !== '') {
             return (string) $label;
         }
-        return html_entity_decode((string) $this->getAttributeGroupName(), ENT_QUOTES | ENT_HTML5);
+        return self::decodeName((string) $this->getAttributeGroupName());
     }
 
     public function getSortOrder(): ?int

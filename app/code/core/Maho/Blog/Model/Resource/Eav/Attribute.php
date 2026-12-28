@@ -68,6 +68,12 @@ class Maho_Blog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_Attri
         );
     }
 
+    #[\Override]
+    public function getEditableFields(): array
+    {
+        return [...parent::getEditableFields(), 'is_wysiwyg_enabled', 'is_html_allowed_on_front', 'is_visible_on_front'];
+    }
+
     /**
      * Processing object before save data
      *

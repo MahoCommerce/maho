@@ -11,20 +11,20 @@ declare(strict_types=1);
 /**
  * API v2 Product Attribute / Attribute Set metadata Tests (READ)
  *
- * Covers /product-attributes and /attribute-sets, scoped to catalog_product.
+ * Covers /attributes and /attribute-sets for the products.
  * Attribute metadata is admin-or-grant only.
  *
  * @group read
  */
 
-describe('GET /api/rest/v2/product-attributes', function (): void {
+describe('GET /api/rest/v2/attributes', function (): void {
 
     it('rejects anonymous access', function (): void {
-        expect(apiGet('/api/rest/v2/product-attributes')['status'])->toBeUnauthorized();
+        expect(apiGet('/api/rest/v2/attributes?entityType=catalog_product')['status'])->toBeUnauthorized();
     });
 
     it('lists product attributes for an admin', function (): void {
-        $response = apiGet('/api/rest/v2/product-attributes', adminToken());
+        $response = apiGet('/api/rest/v2/attributes?entityType=catalog_product', adminToken());
 
         expect($response['status'])->toBe(200);
         $items = getItems($response);
@@ -34,11 +34,11 @@ describe('GET /api/rest/v2/product-attributes', function (): void {
     });
 
     it('returns a single attribute with metadata fields', function (): void {
-        $list = apiGet('/api/rest/v2/product-attributes', adminToken());
+        $list = apiGet('/api/rest/v2/attributes?entityType=catalog_product', adminToken());
         $first = getItems($list)[0] ?? null;
         expect($first)->not->toBeNull();
 
-        $response = apiGet('/api/rest/v2/product-attributes/' . (int) $first['id'], adminToken());
+        $response = apiGet('/api/rest/v2/attributes/' . (int) $first['id'], adminToken());
 
         expect($response['status'])->toBe(200);
         foreach (['attributeCode', 'frontendInput', 'backendType', 'isRequired', 'scope'] as $key) {
@@ -47,7 +47,7 @@ describe('GET /api/rest/v2/product-attributes', function (): void {
     });
 
     it('returns 404 for a non-existent attribute', function (): void {
-        expect(apiGet('/api/rest/v2/product-attributes/999999', adminToken())['status'])->toBeNotFound();
+        expect(apiGet('/api/rest/v2/attributes/999999', adminToken())['status'])->toBeNotFound();
     });
 
 });
@@ -55,11 +55,11 @@ describe('GET /api/rest/v2/product-attributes', function (): void {
 describe('GET /api/rest/v2/attribute-sets', function (): void {
 
     it('rejects anonymous access', function (): void {
-        expect(apiGet('/api/rest/v2/attribute-sets')['status'])->toBeUnauthorized();
+        expect(apiGet('/api/rest/v2/attribute-sets?entityType=catalog_product')['status'])->toBeUnauthorized();
     });
 
     it('lists product attribute sets and exposes attribute codes', function (): void {
-        $response = apiGet('/api/rest/v2/attribute-sets', adminToken());
+        $response = apiGet('/api/rest/v2/attribute-sets?entityType=catalog_product', adminToken());
 
         expect($response['status'])->toBe(200);
         $items = getItems($response);
@@ -78,10 +78,10 @@ describe('GraphQL product attribute metadata', function (): void {
 
     it('resolves an attribute by code', function (): void {
         // `name` is a core product attribute present in every install.
-        // Alternate-key lookup folded into the collection: productAttributes(code:).
+        // Alternate-key lookup folded into the collection: attributes(entityType:, code:).
         $query = <<<'GRAPHQL'
         query GetAttr($code: String!) {
-            productAttributes(code: $code) {
+            attributes(entityType: "catalog_product", code: $code) {
                 edges { node {
                     attributeCode
                     frontendInput
@@ -95,7 +95,7 @@ describe('GraphQL product attribute metadata', function (): void {
 
         expect($response['status'])->toBe(200);
         expect($response['json'])->not->toHaveKey('errors');
-        expect($response['json']['data']['productAttributes']['edges'][0]['node']['attributeCode'])->toBe('name');
+        expect($response['json']['data']['attributes']['edges'][0]['node']['attributeCode'])->toBe('name');
     });
 
 });

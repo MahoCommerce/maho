@@ -113,7 +113,7 @@ final class CartPriceRuleCouponProcessor extends \Maho\ApiPlatform\Processor
     private function deleteOne(\Mage_SalesRule_Service_Rule $service, \Mage_SalesRule_Model_Rule $rule, int $couponId): null
     {
         $coupon = $service->deleteGeneratedCoupon($rule, $couponId);
-        $this->logApiActivity('coupon', 'delete', $coupon->getData(), null);
+        $this->logApiActivity('coupon', 'delete', $coupon->getData(), null, $couponId);
         return null;
     }
 }

@@ -1113,8 +1113,8 @@ it('does not offer tools the admin role cannot use and refuses a forced call', f
     try {
         aiChatLogin($admin);
         AiChatScript::reset(
-            new ToolCallResult([new ToolCall('call_0', 'enable_tools', ['sections' => ['catalog']])]),
-            new ToolCallResult([new ToolCall('call_1', 'catalog_product_attributes_list', [])]),
+            new ToolCallResult([new ToolCall('call_0', 'enable_tools', ['sections' => ['catalog', 'system']])]),
+            new ToolCallResult([new ToolCall('call_1', 'system_attributes_list', ['entityType' => 'catalog_product'])]),
             new TextResult('I cannot read the attributes.'),
         );
 
@@ -1124,7 +1124,7 @@ it('does not offer tools the admin role cannot use and refuses a forced call', f
         $offered = AiChatScript::$offeredTools[1];
         // Public storefront reads stay available; admin-gated catalog tools do not.
         expect($offered)->toContain('catalog_products_list', 'content_cms_blocks_list');
-        $gated = array_values(array_filter($offered, static fn(string $n): bool => str_starts_with($n, 'catalog_product_attributes_') || str_ends_with($n, '_update') && str_starts_with($n, 'catalog_products')));
+        $gated = array_values(array_filter($offered, static fn(string $n): bool => str_starts_with($n, 'system_attribute') || str_ends_with($n, '_update') && str_starts_with($n, 'catalog_products')));
         expect($gated)->toBe([], 'Offered to a role without catalog access: ' . implode(', ', $gated));
         $toolResults = aiChatEvents($result['events'], 'tool_result');
         expect($toolResults)->toHaveCount(2);

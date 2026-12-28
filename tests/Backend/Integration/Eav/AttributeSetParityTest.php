@@ -10,9 +10,9 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
-use Mage\Catalog\Api\AttributeSet;
-use Mage\Catalog\Api\AttributeSetProcessor;
-use Mage\Catalog\Api\AttributeSetProvider;
+use Mage\Eav\Api\AttributeSet;
+use Mage\Eav\Api\AttributeSetProcessor;
+use Mage\Eav\Api\AttributeSetProvider;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -107,6 +107,9 @@ function setParityGroups(Mage_Eav_Model_Entity_Attribute_Set $set): array
  */
 function setParityApi(string $method, string $path, array $body, array $uriVariables = [], ?string $operationName = null): array
 {
+    if ($method === 'POST' && $operationName === null) {
+        $body += ['entityType' => Mage_Catalog_Model_Product::ENTITY];
+    }
     $request = AdminApiParity::jsonRequest($method, $path, $body);
     $operation = $method === 'DELETE' ? new Delete(name: $operationName) : new Post(name: $operationName);
     return AdminApiParity::api($request, fn(): ?AttributeSet => new AttributeSetProcessor(AdminApiParity::adminSecurity(), new AttributeSetProvider())
@@ -210,11 +213,6 @@ it('refuses to delete the default set and an unknown set on each transport', fun
         ->and($api)->toMatchArray(['status' => $status, 'errors' => [$message]]);
 })->with([
     'the default set' => [fn(): array => [setParityDefaultId(), 409, 'The default attribute set cannot be deleted.']],
-    'a set of another entity type' => [fn(): array => [
-        (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Category::ENTITY)->getDefaultAttributeSetId(),
-        404,
-        'Attribute set not found',
-    ]],
     'an unknown ID' => [fn(): array => [999999999, 404, 'Attribute set not found']],
 ]);
 
@@ -231,6 +229,40 @@ it('refuses a group name that another group of the set has on each transport', f
     expect($admin)->toBe(['error' => true, 'message' => $message])
         ->and($api)->toMatchArray(['status' => 409, 'errors' => [$message]])
         ->and(array_column(setParityGroups($set), 1))->toContain($second[1]);
+});
+
+it('saves, reads and finds a group name with special characters in the same way on each transport', function (): void {
+    $set = setParityCreate($this->name);
+    $uri = ['id' => (int) $set->getId()];
+    $path = "/api/rest/v2/attribute-sets/{$set->getId()}";
+    // The set editor posts a name with HTML entities
+    setParityAdminTree($set, ['groups' => [...setParityGroups($set), ['node-pest01', 'Size &amp; Fit &lt;M&gt;', 98]]]);
+
+    $added = setParityApi('POST', "{$path}/groups", ['name' => 'Width & Height <M>'], $uri, 'attribute_set_group_create');
+    expect(array_column($added['result']->groups, 'name'))->toContain('Size & Fit <M>', 'Width & Height <M>')
+        ->and(array_column(setParityGroups($set), 1))->toContain('Size &amp; Fit &lt;M&gt;', 'Width &amp; Height &lt;M&gt;');
+
+    $duplicate = setParityApi('POST', "{$path}/groups", ['name' => 'Size & Fit <M>'], $uri, 'attribute_set_group_create');
+    expect($duplicate)->toMatchArray(['status' => 409, 'errors' => ['Attribute group with the "Size & Fit <M>" name already exists']]);
+
+    $assigned = setParityApi('POST', "{$path}/attributes", ['attributeCode' => 'name', 'groupName' => 'Size & Fit <M>'], $uri, 'attribute_set_attribute_assign');
+    $groups = array_column($assigned['result']->groups, null, 'name');
+    expect(array_column($groups['Size & Fit <M>']['attributes'], 'code'))->toBe(['name']);
+});
+
+it('finds a group that an earlier version saved without HTML entities', function (): void {
+    $set = setParityCreate($this->name);
+    $uri = ['id' => (int) $set->getId()];
+    $path = "/api/rest/v2/attribute-sets/{$set->getId()}";
+    $resource = Mage::getSingleton('core/resource');
+    $resource->getConnection('core_write')->insert($resource->getTableName('eav/attribute_group'), [
+        'attribute_set_id' => (int) $set->getId(),
+        'attribute_group_name' => 'Size & Fit',
+        'sort_order' => 98,
+    ]);
+
+    expect(setParityApi('POST', "{$path}/groups", ['name' => 'Size & Fit'], $uri, 'attribute_set_group_create')['status'])->toBe(409)
+        ->and(setParityApi('POST', "{$path}/attributes", ['attributeCode' => 'name', 'groupName' => 'Size & Fit'], $uri, 'attribute_set_attribute_assign')['status'])->toBe(200);
 });
 
 it('names the field of an empty group name as the request body does', function (): void {

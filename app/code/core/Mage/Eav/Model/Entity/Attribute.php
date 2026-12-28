@@ -50,6 +50,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
     public const int LABEL_MAX_LENGTH = 255;
 
+    /** The largest value of a SMALLINT column on every database */
+    public const int SORT_ORDER_MAX = 32767;
+
     /**
      * Parameter name in event
      *
@@ -195,8 +198,8 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
                 $this->setFrontendModel('eav/entity_attribute_frontend_datetime');
             }
 
-            // save default date value as timestamp
-            if ($hasDefaultValue) {
+            // Save a new default date as a timestamp. A date that did not change is a timestamp already
+            if ($hasDefaultValue && (string) $defaultValue !== (string) $this->getOrigData('default_value')) {
                 $format = Mage::app()->getLocale()->getDateFormat(Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
                 try {
                     $parsed = DateTime::createFromFormat($format, $defaultValue);
@@ -278,6 +281,15 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
                     $errors->addError('frontend_label', $helper->__('A label can have at most %d characters.', self::LABEL_MAX_LENGTH));
                     break;
                 }
+            }
+        }
+
+        // A saved attribute also holds the admin label here, under the store view 0
+        $storeLabels = $this->getData('store_labels');
+        foreach (is_array($storeLabels) ? $storeLabels : [] as $storeId => $text) {
+            $message = $helper->getStoreLabelError($storeId, $text);
+            if ($message !== null) {
+                $errors->addError('store_labels', $message);
             }
         }
 
@@ -575,6 +587,27 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     }
 
     /**
+     * Return the fields that the admin page and the API can write. The API refuses a field that belongs to another
+     * entity type. A subclass adds the fields of its entity type.
+     *
+     * @return list<string>
+     */
+    public function getEditableFields(): array
+    {
+        return ['frontend_label', 'store_labels', 'is_required', 'is_unique', 'default_value', 'frontend_class', 'note', 'depends_on', 'required_when'];
+    }
+
+    /**
+     * Return the settings that a new attribute of this entity type starts with, for the admin page and the API.
+     *
+     * @return array<string, mixed>
+     */
+    public function getDefaultSettings(): array
+    {
+        return [];
+    }
+
+    /**
      * Return the summary that the edit page of this attribute shows above the properties, or null for no summary.
      *
      * Each row names one setting and lists its values. A value that does not show the attribute has
@@ -677,13 +710,6 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     {
         return $data;
     }
-
-    /**
-     * Save the posted values of the admin attribute form that the attribute does not save itself.
-     *
-     * @param array<string, mixed> $data The values that the admin form posts
-     */
-    public function saveAdminData(array $data): void {}
 
     /**
      * Return the input types that the admin offers for the entity type of this attribute.
