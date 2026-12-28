@@ -179,7 +179,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Return the locale that gives the translations that $localeCode does not have, or null when there is none.
-     * The language pack of $localeCode declares it in its app/etc/modules/*.xml file.
+     * The language pack of $localeCode declares it in its composer.json.
      */
     public function getFallbackLocale(string $localeCode): ?string
     {

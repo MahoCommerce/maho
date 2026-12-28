@@ -397,6 +397,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     public function loadModules(): static
     {
         \Maho\Profiler::start('config/load-modules');
+        $this->_loadLocaleFallbacks();
         $this->_loadDeclaredModules();
 
         $resourceConfig = sprintf('config.%s.xml', $this->_getResourceConnectionModel('core'));
@@ -828,6 +829,33 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
             return true;
         }
         return in_array($moduleName, $this->_allowedModules);
+    }
+
+    /**
+     * Load the fallback locales that the installed packages declare in their composer.json, under
+     * extra.maho.locale-fallback. An XML file can change them, because Maho loads it later.
+     */
+    protected function _loadLocaleFallbacks(): static
+    {
+        $file = $this->_getInstalledPackagesFile();
+        $installed = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+
+        foreach ($installed['packages'] ?? [] as $package) {
+            foreach ($package['extra']['maho']['locale-fallback'] ?? [] as $locale => $fallback) {
+                if (preg_match('/^\w+$/', (string) $locale) && is_string($fallback) && preg_match('/^\w+$/', $fallback)) {
+                    $this->setNode(Mage_Core_Model_Locale::XML_PATH_FALLBACK . '/' . $locale, $fallback);
+                }
+            }
+        }
+        return $this;
+    }
+
+    /**
+     * Return the file where Composer writes the composer.json data of each installed package
+     */
+    protected function _getInstalledPackagesFile(): string
+    {
+        return Maho::getBasePath() . '/vendor/composer/installed.json';
     }
 
     /**

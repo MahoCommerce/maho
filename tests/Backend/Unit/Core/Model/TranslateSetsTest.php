@@ -185,4 +185,25 @@ describe('Fallback locale', function (): void {
         expect($this->translator->getTemplateFile('both.html', 'email'))->toBe('Regional')
             ->and($this->translator->getTemplateFile('account_new.html', 'email'))->toBe('Main');
     });
+
+    it('comes from the composer.json of an installed package', function (): void {
+        $config = new class extends Mage_Core_Model_Config {
+            public string $installedPackagesFile = '';
+
+            #[\Override]
+            protected function _getInstalledPackagesFile(): string
+            {
+                return $this->installedPackagesFile;
+            }
+        };
+        $config->installedPackagesFile = "{$this->folders[0]}/installed.json";
+        file_put_contents($config->installedPackagesFile, json_encode(['packages' => [
+            ['name' => 'vendor/no-extra'],
+            ['name' => 'vendor/language-de_ch', 'extra' => ['maho' => ['locale-fallback' => ['de_CH' => 'de_DE']]]],
+        ]]));
+
+        $config->loadBase()->loadModules();
+
+        expect((string) $config->getNode(Mage_Core_Model_Locale::XML_PATH_FALLBACK . '/de_CH'))->toBe('de_DE');
+    });
 });

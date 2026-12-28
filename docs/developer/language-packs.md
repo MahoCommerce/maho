@@ -39,20 +39,26 @@ The language pack of a regional locale, such as `de_CH`, can use the texts of a 
 regional pack then has only the texts that are different, or no texts at all. The number and date formats stay those
 of the regional locale.
 
-The regional pack declares its parent in two files. Its `composer.json` requires the parent pack, so that Composer
-installs both:
+The regional pack names the fallback locale in its `composer.json`:
 
 ```json
 {
     "name": "mahocommerce/maho-language-de_ch",
     "type": "maho-module",
-    "require": {
-        "mahocommerce/maho-language-de_de": "*"
+    "extra": {
+        "maho": {
+            "locale-fallback": {
+                "de_CH": "de_DE"
+            }
+        }
     }
 }
 ```
 
-Its `app/etc/modules/Maho_Language_de_CH.xml` tells Maho which locale is the fallback. This file needs no module:
+The pack does not have to require the parent pack. If the parent pack is not installed, the store shows the English
+source text. Add the parent pack to `require` when Composer must install both.
+
+A project can set or change a fallback without a pack, in an XML file in `app/etc/modules/`:
 
 ```xml
 <config>
@@ -65,6 +71,8 @@ Its `app/etc/modules/Maho_Language_de_CH.xml` tells Maho which locale is the fal
     </global>
 </config>
 ```
+
+Flush the cache after you change a fallback.
 
 Maho looks for each text in this order:
 
