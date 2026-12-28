@@ -57,6 +57,22 @@ it('imports a customer with an address and reruns without duplicates', function 
     unlink($path);
 });
 
+it('saves the address of a customer whose email has another letter case in the file', function (): void {
+    $website = Mage::app()->getStore(1)->getWebsite();
+    $customer = Mage::getModel('customer/customer');
+    $customer->setWebsiteId((int) $website->getId())->setEmail('imp-one@example.com')->setFirstname('Imp')->setLastname('One')->save();
+    $path = customersCsv([
+        ['email', '_website', '_address_firstname', '_address_lastname', '_address_street', '_address_city', '_address_country_id', '_address_postcode', '_address_telephone'],
+        ['Imp-One@example.com', $website->getCode(), 'Imp', 'One', 'Main 1', 'Town', 'US', '10001', '555'],
+    ]);
+
+    (new Customers())->import($path);
+    unlink($path);
+
+    $addresses = Mage::getModel('customer/customer')->load($customer->getId())->getAddressesCollection();
+    expect($addresses->getColumnValues('city'))->toBe(['Town']);
+});
+
 it('rejects an unknown website and a bad email before writing', function (): void {
     $importer = new Customers();
     $header = ['email', '_website', 'firstname', 'lastname'];
