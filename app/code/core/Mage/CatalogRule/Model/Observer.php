@@ -386,6 +386,7 @@ class Mage_CatalogRule_Model_Observer
      * @throws Mage_Core_Model_Store_Exception
      */
     #[Maho\Config\Observer('prepare_catalog_product_collection_prices', area: 'frontend', type: 'singleton')]
+    #[Maho\Config\Observer('prepare_catalog_product_collection_prices', area: 'api', type: 'singleton')]
     public function prepareCatalogProductCollectionPrices(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */

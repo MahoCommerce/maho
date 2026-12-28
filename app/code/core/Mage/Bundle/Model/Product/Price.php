@@ -66,14 +66,9 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
                 $selectionIds = Mage::helper('core/string')->unserialize($customOption->getValue());
                 /** @var Mage_Bundle_Model_Product_Type $productType */
                 $productType = $product->getTypeInstance(true);
-                $selections = $productType->getSelectionsByIds($selectionIds, $product);
-                $selections->addTierPriceData();
                 $groupId = $product->getCustomerGroupId();
-                $eventData = ['collection' => $selections, 'store_id' => $product->getStoreId()];
-                if ($groupId !== null) {
-                    $eventData['customer_group_id'] = $groupId;
-                }
-                Mage::dispatchEvent('prepare_catalog_product_collection_prices', $eventData);
+                $selections = $productType->getSelectionsByIds($selectionIds, $product)
+                    ->addTierGroupAndRulePrices($groupId);
                 foreach ($selections->getItems() as $selection) {
                     if ($groupId !== null) {
                         $selection->setCustomerGroupId($groupId);
@@ -425,6 +420,10 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
             $productType->getOptionsIds($product),
             $product,
         );
+        // A fixed price bundle does not use the price of the selected product
+        if ($product->getPriceType() != self::PRICE_TYPE_FIXED) {
+            $selectionCollection->addTierGroupAndRulePrices();
+        }
 
         return $optionCollection->appendSelections($selectionCollection, false, false);
     }

@@ -442,17 +442,15 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
             $base['shippingDetails'] = $shippingDetails;
         }
 
-        // Collapse to a single Offer when every candidate price is the same (e.g. a configurable
-        // whose variants carry no price differential). Emitting AggregateOffer with
+        // Collapse to a single Offer when every candidate price is the same (e.g. a grouped product
+        // whose associated products have one price). Emitting AggregateOffer with
         // lowPrice === highPrice is flagged by validators and misrepresents the offer set.
         $uniquePrices = array_values(array_unique($prices));
         if (count($uniquePrices) === 1) {
             return ['@type' => 'Offer', 'price' => $helper->formatPrice($uniquePrices[0])] + $base;
         }
 
-        // offerCount is the total number of offers (variants), not the number of distinct price
-        // points — schema.org/AggregateOffer.offerCount is the count of offers in the set, and
-        // Google's Rich Results Test flags a mismatch against the actual variant count.
+        // offerCount: a grouped product counts each associated product with a price, a bundle counts lowest and highest.
         return [
             '@type' => 'AggregateOffer',
             'lowPrice' => $helper->formatPrice(min($uniquePrices)),
@@ -511,9 +509,8 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
 
         $typeInstance = $product->getTypeInstance(true);
         $children = [];
-        if ($typeInstance instanceof Mage_Catalog_Model_Product_Type_Configurable) {
-            $children = $typeInstance->getUsedProducts(null, $product);
-        } elseif ($typeInstance instanceof Mage_Catalog_Model_Product_Type_Grouped) {
+        // A configurable product uses its own price: the buyer never pays the price of a variant.
+        if ($typeInstance instanceof Mage_Catalog_Model_Product_Type_Grouped) {
             // MAP never applies to the grouped product itself, only to each associated product.
             $associatedProducts = $typeInstance->getAssociatedProducts($product);
             $children = array_filter(
