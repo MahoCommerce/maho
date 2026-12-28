@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use ApiPlatform\Metadata\ApiResource;
@@ -40,23 +41,40 @@ use ApiPlatform\Metadata\Put;
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
             description: 'Add a bundle option with selections',
         ),
+        new Patch(
+            uriTemplate: '/products/{productId}/bundle-options/{id}',
+            uriVariables: [
+                'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
+                'id' => new Link(fromClass: self::class, identifiers: ['id']),
+            ],
+            processor: BundleOptionProcessor::class,
+            security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
+            description: 'Change some fields of a bundle option (JSON merge patch): only the fields in the body change, and null resets a field to its default',
+            read: false,
+            deserialize: false,
+        ),
         new Put(
             uriTemplate: '/products/{productId}/bundle-options/{id}',
             uriVariables: [
                 'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
+                'id' => new Link(fromClass: self::class, identifiers: ['id']),
             ],
             processor: BundleOptionProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
-            description: 'Update a bundle option',
+            description: 'Replace a bundle option: a field that the body leaves out gets the value that a new one has. Use PATCH to change only some fields',
+            read: false,
+            deserialize: false,
         ),
         new Delete(
             uriTemplate: '/products/{productId}/bundle-options/{id}',
             uriVariables: [
                 'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
+                'id' => new Link(fromClass: self::class, identifiers: ['id']),
             ],
             processor: BundleOptionProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/delete')",
             description: 'Remove a bundle option',
+            read: false,
         ),
     ],
     security: 'true',
@@ -84,6 +102,6 @@ class BundleOption extends \Maho\ApiPlatform\Resource
     public int $position = 0;
 
     /** @var list<array{selectionId?: int, productId: int, sku?: string, name?: string, price?: float, priceType?: string, qty?: float, canChangeQty?: bool, isDefault?: bool, position?: int}> A read returns every field; a write needs only productId */
-    #[ApiProperty(description: 'Bundle selections')]
+    #[ApiProperty(description: 'Bundle selections. A write sets the list: an entry with the selectionId of a selection changes that selection (a PATCH keeps the fields that the entry leaves out, a PUT resets them); an entry without a selectionId adds a selection and needs a productId; a selection that the list leaves out is deleted')]
     public array $selections = [];
 }

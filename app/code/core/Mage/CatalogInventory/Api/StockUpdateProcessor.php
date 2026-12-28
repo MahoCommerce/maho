@@ -29,14 +29,29 @@ final class StockUpdateProcessor extends \Maho\ApiPlatform\Processor
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): StockUpdate
     {
         $name = (string) $operation->getName();
-        $input = match ($name) {
-            'update', 'bulkUpdate' => $context['args']['input'] ?? [],
-            default => $this->parseRequestBody($context['request'] ?? null),
-        };
+        if ($name === 'bulkUpdate' || $name === 'update') {
+            $input = $context['args']['input'] ?? [];
+            return $name === 'update' ? $this->updateOne($input) : $this->updateMany(RequestInput::of($input)->list('items') ?? []);
+        }
 
-        return $name === 'bulkUpdate' || str_contains($name, 'bulk')
-            ? $this->updateMany(RequestInput::of($input)->list('items') ?? [])
-            : $this->updateOne($input);
+        $body = self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables);
+        if (isset($uriVariables['sku'])) {
+            self::rejectUnknownFields($body, self::fields());
+            return $this->updateOne(['sku' => (string) $uriVariables['sku']] + $body, isMergePatch: true);
+        }
+        self::rejectUnknownFields($body, ['items']);
+        return $this->updateMany(RequestInput::of($body)->list('items') ?? []);
+    }
+
+    /**
+     * @return list<string> the stock fields of a write, in camel case
+     */
+    private static function fields(): array
+    {
+        return array_map(
+            static fn(string $column): string => lcfirst(str_replace('_', '', ucwords($column, '_'))),
+            array_keys(Mage_CatalogInventory_Service_Stock::COLUMNS),
+        );
     }
 
     private static function stock(): Mage_CatalogInventory_Service_Stock
@@ -54,14 +69,14 @@ final class StockUpdateProcessor extends \Maho\ApiPlatform\Processor
     /**
      * @param array<string, mixed> $input
      */
-    private function updateOne(array $input): StockUpdate
+    private function updateOne(array $input, bool $isMergePatch = false): StockUpdate
     {
         $sku = RequestInput::of($input)->string('sku') ?? '';
         if ($sku === '') {
             throw new \Mage_Core_Exception_Input()->addError('sku', 'SKU is required');
         }
         // A missing qty leaves the stored quantity as it is, so a request that only changes the flags keeps the stock
-        $columns = self::readColumns($input);
+        $columns = self::readColumns($input, isMergePatch: $isMergePatch);
         if ($columns === []) {
             throw new Mage_Core_Exception('At least one stock field must be provided');
         }
@@ -81,12 +96,14 @@ final class StockUpdateProcessor extends \Maho\ApiPlatform\Processor
      *
      * @param array<array-key, mixed> $input
      * @param string $path where $input sits in the request, for its errors
+     * @param bool $isMergePatch true to give a field that is null the value of a new stock item, false to skip it
      * @return array<string, float|int>
      */
-    public static function readColumns(array $input, string $path = ''): array
+    public static function readColumns(array $input, string $path = '', bool $isMergePatch = false): array
     {
         $request = RequestInput::of($input, $path);
         $values = [];
+        $defaults = [];
         foreach (array_keys($input) as $key) {
             $column = self::stock()->columnOf((string) $key);
             if ($column === null) {
@@ -99,9 +116,11 @@ final class StockUpdateProcessor extends \Maho\ApiPlatform\Processor
             };
             if ($value !== null) {
                 $values[$column] = is_bool($value) ? (int) $value : $value;
+            } elseif ($isMergePatch) {
+                $defaults += self::stock()->getDefaultChange($column);
             }
         }
-        return $values;
+        return $values + $defaults;
     }
 
     /**

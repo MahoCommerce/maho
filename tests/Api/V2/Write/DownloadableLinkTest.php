@@ -71,15 +71,14 @@ describe('Downloadable Links, CRUD Lifecycle', function (): void {
         expect($links[0]['linkUrl'])->toBe('https://example.com/test-file.zip');
 
         // Update the title
-        $update = apiPut("/api/rest/v2/products/{$productId}/downloadable-links", [
-            'linkId' => $linkId,
+        $update = apiPatch("/api/rest/v2/products/{$productId}/downloadable-links/{$linkId}", [
             'title' => 'Updated Download',
             'price' => 7.99,
         ], $token);
         expect($update['status'])->toBe(200);
 
         // Delete the link
-        $delete = apiDelete("/api/rest/v2/products/{$productId}/downloadable-links?linkId={$linkId}", $token);
+        $delete = apiDelete("/api/rest/v2/products/{$productId}/downloadable-links/{$linkId}", $token);
         expect($delete['status'])->toBeIn([200, 204]);
 
         // Verify empty

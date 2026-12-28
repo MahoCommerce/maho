@@ -64,6 +64,20 @@ class Mage_CatalogInventory_Service_Stock
     }
 
     /**
+     * Return the change that gives $column the value of a new stock item. A value of USE_CONFIG_FLAGS takes the
+     * configuration again.
+     *
+     * @return array<string, float|int>
+     */
+    public function getDefaultChange(string $column): array
+    {
+        $resource = Mage::getResourceSingleton('cataloginventory/stock_item');
+        $default = $resource->getReadConnection()->describeTable($resource->getMainTable())[$column]['DEFAULT'] ?? 0;
+        $change = [$column => self::COLUMNS[$column] === 'float' ? (float) $default : (int) $default];
+        return isset(self::USE_CONFIG_FLAGS[$column]) ? $change + [self::USE_CONFIG_FLAGS[$column] => 1] : $change;
+    }
+
+    /**
      * Check the stock change $data and return it with the stock status: a quantity without a stock status puts the
      * product in stock when the quantity is above 0. The quantity can be negative: with backorders it is the
      * number of units that customers ordered and the store does not have, and without backorders the product is

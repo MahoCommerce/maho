@@ -98,8 +98,8 @@ v2 has no sub-resource for the categories and the websites of a product. Read an
 | `GET /products/:id/images/:image` | `GET /products/{productId}/media` | Find the image by `id` in the list. |
 | `GET /products/:id/images/:image/store/:store` | `GET /products/{productId}/media?store=<code>` | Find the image by `id` in the list. |
 | `POST /products/:id/images` | `POST /products/{productId}/media` | Send `base64` and `filename`, or `imageUrl`. |
-| `PUT /products/:id/images/:image` | `PUT /products/{productId}/media` | Send the image `id` in the body. |
-| `DELETE /products/:id/images/:image` | `DELETE /products/{productId}/media?valueId=<id>` | |
+| `PUT /products/:id/images/:image` | `PATCH /products/{productId}/media/{id}` | |
+| `DELETE /products/:id/images/:image` | `DELETE /products/{productId}/media/{id}` | |
 
 ### Stock items
 
@@ -109,8 +109,8 @@ The legacy routes use the ID of the stock item. v2 uses the SKU to write and the
 |--------|----|-------|
 | `GET /stockitems` | `GET /products` | Each product has `stockQty` and `stockStatus`. v2 has no list of the stock settings. |
 | `GET /stockitems/:id` | `GET /products/{id}`, field `stockItem` | Use the `product_id` of the stock item, not its `item_id`. |
-| `PUT /stockitems/:id` | `PUT /inventory` | Send the `sku` of the product in the body. |
-| `PUT /stockitems` | `PUT /inventory/bulk` | Maximum 100 items in one request |
+| `PUT /stockitems/:id` | `PATCH /inventory/{sku}` | |
+| `PUT /stockitems` | `POST /inventory/bulk` | Maximum 100 items in one request |
 
 ### Customers and addresses
 
@@ -191,8 +191,8 @@ The general rule is: change `snake_case` to `camelCase`, and change `entity_id` 
 
 | Legacy | v2 |
 |--------|----|
-| `item_id`, `product_id`, `stock_id` | `sku` in `PUT /inventory` |
-| The other fields, in `snake_case` | `PUT /inventory` takes them in `camelCase`: `qty`, `isInStock`, `manageStock`, `useConfigManageStock` |
+| `item_id`, `product_id`, `stock_id` | `sku` in the path of `PATCH /inventory/{sku}` |
+| The other fields, in `snake_case` | `PATCH /inventory/{sku}` takes them in `camelCase`: `qty`, `isInStock`, `manageStock`, `useConfigManageStock` |
 | `low_stock_date`, `stock_status_changed_auto` | None |
 
 ### Customers and addresses
@@ -256,7 +256,7 @@ Replace `login()` with a token of the `client_credentials` grant, see [Authentic
 | `catalog_product_downloadable_link` | `/products/{productId}/downloadable-links` |
 | `catalog_product_type` | No route. The enum of the `type` field of a product in the OpenAPI document lists the product types. |
 | `catalog_category` | `/categories`. `move` sets `parentId` with `PUT /categories/{id}`. `assignedProducts` is `GET /products?categoryId=<id>`. `assignProduct` and `removeProduct` change `categoryIds` of the product. |
-| `cataloginventory_stock_item` | `/inventory`, `/inventory/bulk`, and `stockItem` of the product |
+| `cataloginventory_stock_item` | `/inventory/{sku}`, `/inventory/bulk`, and `stockItem` of the product |
 | `cart`, `cart_product`, `cart_customer`, `cart_shipping`, `cart_payment`, `cart_coupon` | `/carts` and `/carts/{id}/...`, see [Cart](endpoints.md#cart-authenticated) |
 | `giftmessage` | `/carts/{id}/gift-message`, `/carts/{id}/items/{itemId}/gift-message` |
 | `customer` | `/customers` |

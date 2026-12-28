@@ -70,14 +70,14 @@ describe('Request body types', function (): void {
         'a tier price that is a word' => ['PUT', '/api/rest/v2/products/{id}/tier-prices', [['qty' => 2, 'price' => 'abc']], ['products/write'], '[0].price', 'The type of the "[0].price" attribute must be "float", "string" given.'],
         'an image URL that is a list' => ['POST', '/api/rest/v2/products/{id}/media', ['imageUrl' => ['x']], ['products/write'], 'imageUrl', 'The type of the "imageUrl" attribute must be "string", "array" given.'],
         'a linked product id that is a list' => ['POST', '/api/rest/v2/products/{id}/links/related', ['linked_product_id' => [1]], ['products/write'], 'linked_product_id', 'The type of the "linked_product_id" attribute must be "int", "array" given.'],
-        'a bulk stock quantity that is a word' => ['PUT', '/api/rest/v2/inventory/bulk', ['items' => [['sku' => '{sku}', 'qty' => 'abc']]], ['inventory/write'], 'items[0].qty', 'The type of the "items[0].qty" attribute must be "float", "string" given.'],
+        'a bulk stock quantity that is a word' => ['POST', '/api/rest/v2/inventory/bulk', ['items' => [['sku' => '{sku}', 'qty' => 'abc']]], ['inventory/write'], 'items[0].qty', 'The type of the "items[0].qty" attribute must be "float", "string" given.'],
         'a coupon cart id that is a list' => ['POST', '/api/rest/v2/coupons/validate', ['code' => 'PEST-NONE', 'cartId' => [1]], [], 'cartId', 'The type of the "cartId" attribute must be "int", "array" given.'],
-        'bulk stock items that are not a list' => ['PUT', '/api/rest/v2/inventory/bulk', ['items' => 'x'], ['inventory/write'], 'items', 'The type of the "items" attribute must be "list", "string" given.'],
+        'bulk stock items that are not a list' => ['POST', '/api/rest/v2/inventory/bulk', ['items' => 'x'], ['inventory/write'], 'items', 'The type of the "items" attribute must be "list", "string" given.'],
         'a product stock quantity that is a word' => ['PUT', '/api/rest/v2/products/{id}', ['stockData' => ['qty' => 'abc']], ['products/write'], 'stockData.qty', 'The type of the "stockData.qty" attribute must be "float", "string" given.'],
     ]);
 
     it('answers a field of a resource of the wrong type the same way', function (): void {
-        $response = apiPut('/api/rest/v2/inventory', ['sku' => $this->sku, 'qty' => 'abc'], serviceToken(['inventory/write']));
+        $response = apiPatch('/api/rest/v2/inventory/' . $this->sku, ['qty' => 'abc'], serviceToken(['inventory/write']));
 
         expect($response['status'])->toBe(400);
         expect($response['json']['details']['errors'] ?? [])->toBe([['field' => 'qty', 'message' => 'The type of the "qty" attribute must be "float", "string" given.']]);
@@ -106,7 +106,7 @@ describe('Request body types', function (): void {
     });
 
     it('reads the string "false" as false', function (): void {
-        $response = apiPut('/api/rest/v2/inventory/bulk', ['items' => [['sku' => $this->sku, 'manageStock' => 'false']]], serviceToken(['inventory/write']));
+        $response = apiPost('/api/rest/v2/inventory/bulk', ['items' => [['sku' => $this->sku, 'manageStock' => 'false']]], serviceToken(['inventory/write']));
 
         expect($response['status'])->toBe(200);
         expect(requestBodyTypesManageStock($this->productId))->toBe(0);

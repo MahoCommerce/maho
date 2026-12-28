@@ -57,8 +57,7 @@ describe('Downloadable Links, Shareable & Samples', function (): void {
         expect($links[0])->not->toHaveKey('sampleUrl');
 
         // Update shareable and add a sample URL
-        $update = apiPut("/api/rest/v2/products/{$productId}/downloadable-links", [
-            'linkId' => $linkId,
+        $update = apiPatch("/api/rest/v2/products/{$productId}/downloadable-links/{$linkId}", [
             'isShareable' => 0,
             'sampleUrl' => 'https://example.com/sample.pdf',
         ], $token);
@@ -71,8 +70,7 @@ describe('Downloadable Links, Shareable & Samples', function (): void {
         expect($links[0]['sampleType'])->toBe('url');
 
         // Clear the sample with an empty string
-        $clear = apiPut("/api/rest/v2/products/{$productId}/downloadable-links", [
-            'linkId' => $linkId,
+        $clear = apiPatch("/api/rest/v2/products/{$productId}/downloadable-links/{$linkId}", [
             'sampleUrl' => '',
         ], $token);
         expect($clear['status'])->toBe(200);

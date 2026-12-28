@@ -30,6 +30,12 @@ final class BundleOptionProvider extends \Maho\ApiPlatform\Provider
         return $this->getBundleOptions($product);
     }
 
+    public function getBundleOption(Mage_Catalog_Model_Product $product, int $optionId): BundleOption
+    {
+        return array_find($this->getBundleOptions($product), static fn(BundleOption $option): bool => $option->id === $optionId)
+            ?? throw new \Mage_Core_Exception_NoSuchEntity(\Mage::helper('bundle')->__('Bundle option not found'));
+    }
+
     /**
      * @return BundleOption[]
      */

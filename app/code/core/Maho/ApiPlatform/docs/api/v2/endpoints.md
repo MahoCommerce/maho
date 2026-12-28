@@ -49,17 +49,19 @@ Country listings live under [Directory](#directory) (`/countries`).
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| GET / POST / PUT / DELETE | `/products/{productId}/media` | GET=None, writes=Admin/API | Product images |
+| GET / POST | `/products/{productId}/media` | GET=None, POST=Admin/API | Product images |
+| PATCH / PUT / DELETE | `/products/{productId}/media/{id}` <span class="version-badge">v27.1+</span> | Admin/API | Change / replace / remove an image: `label`, `position`, `disabled`, `types`. The file cannot change. `types` is the list of all the roles of the image, so an empty list removes its role |
 | GET / POST / DELETE | `/products/{productId}/tier-prices` | Admin/API | Tier pricing (POST replaces, DELETE clears all) |
 | GET / POST | `/products/{productId}/custom-options` | GET=None, POST=Admin/API | Custom options, with the titles of the store view of the request. A POST with `?store=` or `X-Store-Code` <span class="version-badge">v27.1+</span> saves the title as the default title and as the title of that store view. The entries of `values` in a POST have no `id` |
-| PUT / DELETE | `/products/{productId}/custom-options/{id}` | Admin/API | Update/remove a custom option. A PUT with `?store=` or `X-Store-Code` <span class="version-badge">v27.1+</span> changes only the titles of that store view: `title`, and the `title` of each entry of `values`, which names its value by `id`. A change of another field gives a 422. `"useDefault": ["title"]`, on the option or on an entry of `values` with its `id`, removes the title of that store view, so the store view shows the default title; it wins over a `title` in the same object, and another code, or `useDefault` without a store view, gives a 422. Without a store view, `values` <span class="version-badge">v27.1+</span> is the list of values after the PUT: an entry with the `id` of a value changes the fields that it sends, and the value keeps its `id` and its store view titles; an entry without `id` adds a value; a value that the list leaves out is deleted. An `id` that is not a value of this option, or that the list repeats, gives a 422 |
+| PATCH / PUT / DELETE | `/products/{productId}/custom-options/{id}` | Admin/API | Change / replace / remove a custom option. A PATCH or a PUT with `?store=` or `X-Store-Code` <span class="version-badge">v27.1+</span> writes only the titles of that store view: `title`, and the `title` of each entry of `values`, which names its value by `id`. A change of another field gives a 422. `"useDefault": ["title"]`, on the option or on an entry of `values` with its `id`, removes the title of that store view, so the store view shows the default title; it wins over a `title` in the same object, and another code, or `useDefault` without a store view, gives a 422. A PUT in a store view removes each title that it leaves out. Without a store view, `values` <span class="version-badge">v27.1+</span> is the list of values after the write: an entry with the `id` of a value changes that value, which keeps its `id` and its store view titles (a PATCH keeps the fields that the entry leaves out, a PUT resets them); an entry without `id` adds a value; a value that the list leaves out is deleted. An `id` that is not a value of this option, or that the list repeats, gives a 422 |
 | GET | `/custom-option-file/{optionId}/{key}` | None | Download the file that a shopper uploaded for a file option. A wrong key gives a 403, an option that is not a file option a 404 |
-| GET / POST / PUT / DELETE | `/products/{productId}/bundle-options` | GET=None, writes=Admin/API | Bundle product options |
-| PUT / DELETE | `/products/{productId}/bundle-options/{id}` | Admin/API | Update/remove a bundle option |
+| GET / POST | `/products/{productId}/bundle-options` | GET=None, POST=Admin/API | Bundle product options |
+| PATCH / PUT / DELETE | `/products/{productId}/bundle-options/{id}` | Admin/API | Change / replace / remove a bundle option. `selections` <span class="version-badge">v27.1+</span> is the list of selections after the write: an entry with the `selectionId` of a selection changes that selection (a PATCH keeps the fields that the entry leaves out, a PUT resets them), an entry without it adds a selection and needs a `productId`, and a selection that the list leaves out is deleted |
 | GET / PUT | `/products/{productId}/configurable` | GET=None, PUT=Admin/API | Read super-attributes + child IDs / set them all |
 | POST | `/products/{productId}/configurable/children` | Admin/API | Add a child product (body: `{childId: int}`) |
 | DELETE | `/products/{productId}/configurable/children/{childId}` | Admin/API | Remove a child product |
-| GET / POST / PUT / DELETE | `/products/{productId}/downloadable-links` | GET=None, writes=Admin/API | Downloadable links. `linkUrl` is null without an admin or API token that can read products |
+| GET / POST | `/products/{productId}/downloadable-links` | GET=None, POST=Admin/API | Downloadable links. `linkUrl` is null without an admin or API token that can read products |
+| PATCH / PUT / DELETE | `/products/{productId}/downloadable-links/{id}` <span class="version-badge">v27.1+</span> | Admin/API | Change / replace / remove a downloadable link |
 | GET / POST / PUT | `/products/{productId}/grouped` | GET=None, writes=Admin/API | Grouped product links (PUT replaces all) |
 | DELETE | `/products/{productId}/grouped/{childProductId}` | Admin/API | Remove a grouped child |
 | GET / POST / PUT | `/products/{productId}/links/related` | GET=None, writes=Admin/API | Related products (POST adds one, PUT replaces all) |
@@ -490,16 +492,15 @@ the same stock rules (see the Stock Status page of the user guide).
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| PUT | `/inventory` | Admin/API | Update single SKU stock |
-| PUT | `/inventory/bulk` | Admin/API | Bulk update (max 100 items) |
+| PATCH | `/inventory/{sku}` <span class="version-badge">v27.1+</span> | Admin/API | Change some stock fields of one SKU |
+| POST | `/inventory/bulk` <span class="version-badge">v27.1+</span> | Admin/API | Change some stock fields of several SKUs (max 100 items) |
 
 **Single update:**
 ```bash
-curl -X PUT /api/rest/v2/inventory \
+curl -X PATCH /api/rest/v2/inventory/TENNIS-BALL-3PK \
   -H 'Authorization: Bearer eyJ...' \
-  -H 'Content-Type: application/json' \
+  -H 'Content-Type: application/merge-patch+json' \
   -d '{
-    "sku": "TENNIS-BALL-3PK",
     "qty": 150,
     "isInStock": true,
     "manageStock": true
@@ -520,7 +521,7 @@ curl -X PUT /api/rest/v2/inventory \
 
 **Bulk update:**
 ```bash
-curl -X PUT /api/rest/v2/inventory/bulk \
+curl -X POST /api/rest/v2/inventory/bulk \
   -H 'Authorization: Bearer eyJ...' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -537,7 +538,8 @@ curl -X PUT /api/rest/v2/inventory/bulk \
   below its out-of-stock threshold goes out of stock, and **Sync Stock Availability with Qty** puts a
   product above the threshold back in stock.
 - A field such as `manageStock` or `minQty` sent without its `useConfig...` flag stops the product from
-  taking the store-wide value.
+  taking the store-wide value. In a `PATCH`, `null` makes the product take the store-wide value again.
+- Stock has no `PUT`: a request without `qty` must not set the quantity to 0.
 - Qty must be 0-99,999,999.9999.
 - Bulk limit: 100 items per request (validated upfront, executed in a DB transaction).
 - A stock change updates the Stock Status index when the index runs on save.

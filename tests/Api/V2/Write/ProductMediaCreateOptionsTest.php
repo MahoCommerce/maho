@@ -112,9 +112,8 @@ describe('Product Media Gallery, Upload With Position & Disabled', function (): 
         expect($read['status'])->toBe(200);
         expect(getItems($read))->toHaveCount(0);
 
-        // Re-enabling via PUT makes it visible
-        $update = apiPut("/api/rest/v2/products/{$productId}/media", [
-            'valueId' => $imageId,
+        // Re-enabling via PATCH makes it visible
+        $update = apiPatch("/api/rest/v2/products/{$productId}/media/{$imageId}", [
             'disabled' => false,
         ], $token);
         expect($update['status'])->toBe(200);

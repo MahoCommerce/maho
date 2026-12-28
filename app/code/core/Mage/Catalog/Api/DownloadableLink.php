@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use ApiPlatform\Metadata\ApiResource;
@@ -40,23 +41,40 @@ use ApiPlatform\Metadata\Put;
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
             description: 'Add a downloadable link',
         ),
-        new Put(
-            uriTemplate: '/products/{productId}/downloadable-links',
+        new Patch(
+            uriTemplate: '/products/{productId}/downloadable-links/{id}',
             uriVariables: [
                 'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
+                'id' => new Link(fromClass: self::class, identifiers: ['id']),
             ],
             processor: DownloadableLinkProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
-            description: 'Update a downloadable link',
+            description: 'Change some fields of a downloadable link (JSON merge patch): only the fields in the body change, and null resets a field to its default',
+            read: false,
+            deserialize: false,
         ),
-        new Delete(
-            uriTemplate: '/products/{productId}/downloadable-links',
+        new Put(
+            uriTemplate: '/products/{productId}/downloadable-links/{id}',
             uriVariables: [
                 'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
+                'id' => new Link(fromClass: self::class, identifiers: ['id']),
+            ],
+            processor: DownloadableLinkProcessor::class,
+            security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
+            description: 'Replace a downloadable link: a field that the body leaves out gets the value that a new one has. Use PATCH to change only some fields',
+            read: false,
+            deserialize: false,
+        ),
+        new Delete(
+            uriTemplate: '/products/{productId}/downloadable-links/{id}',
+            uriVariables: [
+                'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
+                'id' => new Link(fromClass: self::class, identifiers: ['id']),
             ],
             processor: DownloadableLinkProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/delete')",
             description: 'Remove a downloadable link',
+            read: false,
         ),
     ],
     security: 'true',

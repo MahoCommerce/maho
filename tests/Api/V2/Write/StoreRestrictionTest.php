@@ -246,12 +246,12 @@ describe('Store-restricted product sub-resource writes', function (): void {
         // The request-level gate passes (store 1 is the ambient default), but
         // without ?store= the write would resolve the global (store 0) scope.
         $restricted = serviceToken(['products/read', 'products/write'], [1]);
-        $denied = apiPut("/api/rest/v2/products/{$productId}/media", ['valueId' => 999999, 'label' => 'x'], $restricted);
+        $denied = apiPatch("/api/rest/v2/products/{$productId}/media/999999", ['label' => 'x'], $restricted);
         expect($denied['status'])->toBe(403);
 
         // Naming an allowlisted store passes the guard on to normal validation.
         $storeCode = Mage::app()->getStore(1)->getCode();
-        $scoped = apiPut("/api/rest/v2/products/{$productId}/media?store={$storeCode}", ['valueId' => 999999, 'label' => 'x'], $restricted);
+        $scoped = apiPatch("/api/rest/v2/products/{$productId}/media/999999?store={$storeCode}", ['label' => 'x'], $restricted);
         expect($scoped['status'])->not->toBe(403);
     });
 
@@ -479,13 +479,12 @@ describe('Store-restricted stock updates', function (): void {
         $sku = fixtures('product_sku');
         $restricted = serviceToken(['inventory/write'], [restrictStoreId()]);
 
-        $denied = apiPut('/api/rest/v2/inventory?store=' . RESTRICT_STORE_CODE, [
-            'sku' => $sku,
+        $denied = apiPatch('/api/rest/v2/inventory/' . $sku . '?store=' . RESTRICT_STORE_CODE, [
             'isInStock' => true,
         ], $restricted);
         expect($denied['status'])->toBe(403);
 
-        $deniedBulk = apiPut('/api/rest/v2/inventory/bulk?store=' . RESTRICT_STORE_CODE, [
+        $deniedBulk = apiPost('/api/rest/v2/inventory/bulk?store=' . RESTRICT_STORE_CODE, [
             'items' => [['sku' => $sku, 'isInStock' => true]],
         ], $restricted);
         expect($deniedBulk['status'])->toBe(403);
@@ -494,8 +493,7 @@ describe('Store-restricted stock updates', function (): void {
     it('allows an unrestricted token to update the same SKU', function (): void {
         $sku = fixtures('product_sku');
 
-        $response = apiPut('/api/rest/v2/inventory', [
-            'sku' => $sku,
+        $response = apiPatch('/api/rest/v2/inventory/' . $sku, [
             'isInStock' => true,
         ], serviceToken(['inventory/write']));
 

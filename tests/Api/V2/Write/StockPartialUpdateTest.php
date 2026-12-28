@@ -22,7 +22,7 @@ afterAll(function (): void {
     cleanupTestData();
 });
 
-describe('PUT /api/rest/v2/inventory partial update', function (): void {
+describe('PATCH /api/rest/v2/inventory partial update', function (): void {
 
     /**
      * Create a simple product with a known stock qty via the API. Returns
@@ -48,7 +48,7 @@ describe('PUT /api/rest/v2/inventory partial update', function (): void {
         trackCreated('product', (int) $create['json']['id']);
 
         // Ensure the qty is set regardless of whether create accepted stockData.
-        apiPut('/api/rest/v2/inventory', ['sku' => $sku, 'qty' => $qty, 'isInStock' => true], $token);
+        apiPatch('/api/rest/v2/inventory/' . $sku, ['qty' => $qty, 'isInStock' => true], $token);
 
         return [$sku, (int) $create['json']['id']];
     }
@@ -62,7 +62,7 @@ describe('PUT /api/rest/v2/inventory partial update', function (): void {
         $token = serviceToken(['inventory/write']);
 
         // Flip availability only — no qty in the body.
-        $response = apiPut('/api/rest/v2/inventory', ['sku' => $sku, 'isInStock' => false], $token);
+        $response = apiPatch('/api/rest/v2/inventory/' . $sku, ['isInStock' => false], $token);
         expect($response['status'])->toBeIn([200, 201]);
 
         // qty must be preserved, not zeroed. The stock item model applies Sync Stock Availability with Qty,
@@ -71,7 +71,7 @@ describe('PUT /api/rest/v2/inventory partial update', function (): void {
         expect($response['json']['isInStock'])->toBeTrue();
 
         // Confirm against a fresh read of the row too.
-        $verify = apiPut('/api/rest/v2/inventory', ['sku' => $sku, 'isInStock' => true], $token);
+        $verify = apiPatch('/api/rest/v2/inventory/' . $sku, ['isInStock' => true], $token);
         expect((float) $verify['json']['qty'])->toBe(50.0);
     });
 
@@ -83,7 +83,7 @@ describe('PUT /api/rest/v2/inventory partial update', function (): void {
         [$sku] = $seed;
         $token = serviceToken(['inventory/write']);
 
-        $response = apiPut('/api/rest/v2/inventory', ['sku' => $sku, 'qty' => 0], $token);
+        $response = apiPatch('/api/rest/v2/inventory/' . $sku, ['qty' => 0], $token);
         expect($response['status'])->toBeIn([200, 201]);
         expect((float) $response['json']['qty'])->toBe(0.0);
     });
@@ -96,7 +96,7 @@ describe('PUT /api/rest/v2/inventory partial update', function (): void {
         [$sku] = $seed;
         $token = serviceToken(['inventory/write']);
 
-        $response = apiPut('/api/rest/v2/inventory', ['sku' => $sku], $token);
+        $response = apiPatch('/api/rest/v2/inventory/' . $sku, [], $token);
         expect($response['status'])->toBe(422);
     });
 });

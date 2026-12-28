@@ -45,6 +45,8 @@ abstract class Processor implements ProcessorInterface
     use RawResponseTrait;
     use StoreAccessTrait;
     use StoreRestrictionTrait;
+    /** The fields of each GET that a write accepts and does not read, so that a client can send a record back. */
+    protected const array IGNORED_FIELDS = ['extensions', '@context', '@id', '@type'];
 
     protected ?string $modelAlias = null;
     protected ?string $entityType = null;

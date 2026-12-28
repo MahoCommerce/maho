@@ -88,18 +88,12 @@ final readonly class StrictBodyResourceMetadataCollectionFactory implements Reso
         'PUT /guest-carts/{id}/payment-method',
         'PUT /guest-carts/{id}/shipping-address',
         'PUT /guest-carts/{id}/shipping-method',
-        'PUT /inventory',
-        'PUT /inventory/bulk',
-        'PUT /products/{productId}/bundle-options/{id}',
         'PUT /products/{productId}/configurable',
-        'PUT /products/{productId}/custom-options/{id}',
-        'PUT /products/{productId}/downloadable-links',
         'PUT /products/{productId}/group-prices',
         'PUT /products/{productId}/grouped',
         'PUT /products/{productId}/links/cross-sell',
         'PUT /products/{productId}/links/related',
         'PUT /products/{productId}/links/up-sell',
-        'PUT /products/{productId}/media',
         'PUT /products/{productId}/tier-prices',
     ];
 

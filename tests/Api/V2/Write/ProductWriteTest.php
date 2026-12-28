@@ -743,26 +743,24 @@ describe('Product Extended Fields (REST)', function (): void {
         expect($create['status'])->toBeIn([200, 201]);
         trackCreated('product', $create['json']['id']);
 
-        $badBackorders = apiPut('/api/rest/v2/inventory', [
-            'sku' => $sku,
+        $badBackorders = apiPatch('/api/rest/v2/inventory/' . $sku, [
             'backorders' => 5,
         ], $token);
         expect($badBackorders['status'])->toBe(422);
 
-        $negativeMinQty = apiPut('/api/rest/v2/inventory', [
-            'sku' => $sku,
+        $negativeMinQty = apiPatch('/api/rest/v2/inventory/' . $sku, [
             'minQty' => -3,
         ], $token);
         expect($negativeMinQty['status'])->toBe(422);
 
-        $goodBulk = apiPut('/api/rest/v2/inventory/bulk', [
+        $goodBulk = apiPost('/api/rest/v2/inventory/bulk', [
             'items' => [
                 ['sku' => $sku, 'qty' => 2, 'qtyIncrements' => 1],
             ],
         ], $token);
         expect($goodBulk['status'])->toBeIn([200, 201]);
 
-        $badBulk = apiPut('/api/rest/v2/inventory/bulk', [
+        $badBulk = apiPost('/api/rest/v2/inventory/bulk', [
             'items' => [
                 ['sku' => $sku, 'qty' => 2, 'qtyIncrements' => -1],
             ],
@@ -921,8 +919,7 @@ describe('Product Extended Fields (REST)', function (): void {
         $productId = $create['json']['id'];
         trackCreated('product', $productId);
 
-        $update = apiPut('/api/rest/v2/inventory', [
-            'sku' => $sku,
+        $update = apiPatch('/api/rest/v2/inventory/' . $sku, [
             'qty' => 7,
             'minSaleQty' => 2,
             'backorders' => 2,

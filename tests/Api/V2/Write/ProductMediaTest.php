@@ -65,14 +65,14 @@ describe('Product Media Gallery, Permission Enforcement', function (): void {
 
     it('denies media delete without authentication', function (): void {
         $productId = fixtures('product_id');
-        $response = apiDelete("/api/rest/v2/products/{$productId}/media?valueId=1");
+        $response = apiDelete("/api/rest/v2/products/{$productId}/media/1");
         expect($response['status'])->toBe(401);
     });
 
     it('denies media delete without correct permission', function (): void {
         $productId = fixtures('product_id');
         $token = serviceToken(['cms-pages/write']);
-        $response = apiDelete("/api/rest/v2/products/{$productId}/media?valueId=1", $token);
+        $response = apiDelete("/api/rest/v2/products/{$productId}/media/1", $token);
         expect($response['status'])->toBeForbidden();
     });
 
@@ -125,8 +125,7 @@ describe('Product Media Gallery, Upload & Manage', function (): void {
             'filename' => 'update-roles-image.png',
         ], $token);
         $before = getItems(apiGet("/api/rest/v2/products/{$productId}/media"));
-        $update = apiPut("/api/rest/v2/products/{$productId}/media", [
-            'valueId' => $upload['json']['id'],
+        $update = apiPatch("/api/rest/v2/products/{$productId}/media/{$upload['json']['id']}", [
             'types' => ['thumbnail'],
         ], $token);
         $after = getItems(apiGet("/api/rest/v2/products/{$productId}/media"));
@@ -182,15 +181,14 @@ describe('Product Media Gallery, Upload & Manage', function (): void {
         expect($images[0]['types'])->toContain('image');
 
         // Update label
-        $update = apiPut("/api/rest/v2/products/{$productId}/media", [
-            'valueId' => $imageId,
+        $update = apiPatch("/api/rest/v2/products/{$productId}/media/{$imageId}", [
             'label' => 'Updated Label',
             'position' => 5,
         ], $token);
         expect($update['status'])->toBe(200);
 
         // Delete image
-        $delete = apiDelete("/api/rest/v2/products/{$productId}/media?valueId={$imageId}", $token);
+        $delete = apiDelete("/api/rest/v2/products/{$productId}/media/{$imageId}", $token);
         expect($delete['status'])->toBeIn([200, 204]);
 
         // Verify empty
