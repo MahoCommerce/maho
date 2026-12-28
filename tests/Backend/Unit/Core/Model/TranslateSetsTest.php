@@ -154,6 +154,7 @@ describe('Fallback locale', function (): void {
         }
         file_put_contents("{$this->folders[0]}/Mage_Customer.csv", "\"Text one\",\"Regional one\"\n\"Text two\",\"Text two\"\n");
         file_put_contents("{$this->folders[1]}/Mage_Customer.csv", "\"Text one\",\"Main one\"\n\"Text two\",\"Main two\"\n\"Text three\",\"Main three\"\n");
+        file_put_contents("{$this->folders[1]}/Mage_Sales.csv", "\"Text one\",\"Main one of sales\"\n");
         file_put_contents("{$this->folders[1]}/template/email/account_new.html", 'Main');
 
         Mage::getConfig()->setNode(Mage_Core_Model_Locale::XML_PATH_FALLBACK . '/de_XA', 'de_XB');
@@ -161,21 +162,17 @@ describe('Fallback locale', function (): void {
     });
 
     afterEach(function (): void {
-        unset(Mage::getConfig()->getNode(Mage_Core_Model_Locale::XML_PATH_FALLBACK)->de_XA);
         foreach ($this->folders as $folder) {
             \Maho\Io\File::rmdirRecursive($folder);
         }
     });
 
-    it('translates each text that the regional locale does not translate, also after a restored state', function (): void {
-        $translate = fn(string $text): string => $this->translator->translate([new Mage_Core_Model_Translate_Expr($text, 'Mage_Customer')]);
-        $state = $this->translator->init(Mage_Core_Model_App_Area::AREA_FRONTEND, true)->getState();
-        $this->translator->setLocale('en_US')->init(Mage_Core_Model_App_Area::AREA_FRONTEND, true);
-        expect($translate('Text three'))->toBe('Text three');
-
-        $this->translator->setState($state);
+    it('translates each text that the regional locale does not translate, for each module', function (): void {
+        $translate = fn(string $text, string $module = 'Mage_Customer'): string => $this->translator->translate([new Mage_Core_Model_Translate_Expr($text, $module)]);
+        $this->translator->init(Mage_Core_Model_App_Area::AREA_FRONTEND, true);
 
         expect($translate('Text one'))->toBe('Regional one')
+            ->and($translate('Text one', 'Mage_Sales'))->toBe('Main one of sales')
             ->and($translate('Text two'))->toBe('Main two')
             ->and($translate('Text three'))->toBe('Main three')
             ->and($translate('Text four'))->toBe('Text four');

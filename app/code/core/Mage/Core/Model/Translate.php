@@ -66,31 +66,9 @@ class Mage_Core_Model_Translate
     protected array $_dataScope = [];
 
     /**
-     * Translations of the fallback locale, for the texts that the locale does not translate
-     *
-     * @var array<string, string>
-     */
-    protected array $_fallbackData = [];
-
-    /**
      * Initialization translation data
      */
     public function init(string $area, bool $forceReload = false): static
-    {
-        $this->_fallbackData = [];
-        $fallbackLocale = Mage::app()->getLocale()->getFallbackLocale($this->getLocale());
-        if ($fallbackLocale !== null) {
-            $fallback = clone $this;
-            $this->_fallbackData = $fallback->setLocale($fallbackLocale)->_loadTranslations($area, $forceReload)->getData();
-        }
-
-        return $this->_loadTranslations($area, $forceReload);
-    }
-
-    /**
-     * Load the translations of the locale, without the fallback locale
-     */
-    protected function _loadTranslations(string $area, bool $forceReload): static
     {
         $this->setConfig([self::CONFIG_KEY_AREA => $area]);
 
@@ -174,10 +152,28 @@ class Mage_Core_Model_Translate
     protected function _loadModuleTranslation(string $moduleName, array $files): static
     {
         foreach ($files as $file) {
-            $file = $this->_getModuleFilePath($moduleName, $file);
-            $this->_addData($this->_getFileData($file), $moduleName);
+            $read = fn(self $translator): array => $translator->_getFileData($translator->_getModuleFilePath($moduleName, $file));
+            $this->_addData($this->_readWithFallback($read), $moduleName);
         }
         return $this;
+    }
+
+    /**
+     * Read a file or the database for the locale, and add the texts that only its fallback locale translates
+     *
+     * @param \Closure(self): array<int|string, ?string> $read
+     * @return array<int|string, ?string> the translations, by source text
+     */
+    protected function _readWithFallback(\Closure $read): array
+    {
+        $data = $read($this);
+        $fallbackLocale = Mage::app()->getLocale()->getFallbackLocale($this->getLocale());
+        if ($fallbackLocale === null) {
+            return $data;
+        }
+
+        $isTranslated = fn(?string $translation, int|string $text): bool => $translation !== (string) $text;
+        return array_filter($data, $isTranslated, ARRAY_FILTER_USE_BOTH) + $read((clone $this)->setLocale($fallbackLocale));
     }
 
     /**
@@ -229,8 +225,10 @@ class Mage_Core_Model_Translate
      */
     protected function _loadThemeTranslation(): static
     {
-        $file = Mage::getDesign()->getLocaleFileName('translate.csv', ['_locale' => $this->getLocale()]);
-        $this->_addData($this->_getFileData($file), '');
+        $read = fn(self $translator): array => $translator->_getFileData(
+            Mage::getDesign()->getLocaleFileName('translate.csv', ['_locale' => $translator->getLocale()]),
+        );
+        $this->_addData($this->_readWithFallback($read), '');
         return $this;
     }
 
@@ -239,8 +237,8 @@ class Mage_Core_Model_Translate
      */
     protected function _loadDbTranslation(): static
     {
-        $arr = $this->getResource()->getTranslationArray(null, $this->getLocale());
-        $this->_addData($arr, (string) $this->getConfig(self::CONFIG_KEY_STORE));
+        $read = fn(self $translator): array => $translator->getResource()->getTranslationArray(null, $translator->getLocale());
+        $this->_addData($this->_readWithFallback($read), (string) $this->getConfig(self::CONFIG_KEY_STORE));
         return $this;
     }
 
@@ -300,7 +298,6 @@ class Mage_Core_Model_Translate
             cacheId: $this->_cacheId,
             data: $this->_data,
             dataScope: $this->_dataScope,
-            fallbackData: $this->_fallbackData,
         );
     }
 
@@ -311,7 +308,6 @@ class Mage_Core_Model_Translate
         $this->_cacheId = $state->cacheId;
         $this->_data = $state->data;
         $this->_dataScope = $state->dataScope;
-        $this->_fallbackData = $state->fallbackData;
         return $this;
     }
 
@@ -476,9 +472,13 @@ class Mage_Core_Model_Translate
     protected function _getTranslatedString(DateTimeInterface|float|int|string|Stringable|true $text, ?string $code): string
     {
         $text = $text instanceof DateTimeInterface ? $text->format(Mage_Core_Model_Locale::DATETIME_FORMAT) : (string) $text;
-        $code = (string) $code;
-        return $this->_data[$code] ?? $this->_data[$text]
-            ?? $this->_fallbackData[$code] ?? $this->_fallbackData[$text]
-            ?? $text;
+        if (array_key_exists((string) $code, $this->getData())) {
+            $translated = $this->_data[$code];
+        } elseif (array_key_exists($text, $this->getData())) {
+            $translated = $this->_data[$text];
+        } else {
+            $translated = $text;
+        }
+        return $translated;
     }
 }

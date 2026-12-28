@@ -19,7 +19,6 @@ final readonly class Mage_Core_Model_Translate_State
      * @param TranslateConfig $config the area, the locale, the store, the package and the theme
      * @param array<string, string> $data the translations, by source text
      * @param array<string, string> $dataScope the scope of each source text: the module, the store ID, or an empty string for the theme
-     * @param array<string, string> $fallbackData the translations of the fallback locale, by source text
      */
     public function __construct(
         public ?string $locale,
@@ -27,6 +26,5 @@ final readonly class Mage_Core_Model_Translate_State
         public ?string $cacheId,
         public array $data,
         public array $dataScope,
-        public array $fallbackData = [],
     ) {}
 }

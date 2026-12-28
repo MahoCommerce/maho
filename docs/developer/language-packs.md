@@ -35,7 +35,7 @@ Do not use it with a released Maho version. Its email templates can need feature
 
 ## Regional locales
 
-The language pack of a regional locale, such as `de_CH`, can use the texts of a parent pack, such as `de_DE`. The
+The language pack of a regional locale, such as `de_CH`, can use the texts of a fallback locale, such as `de_DE`. The
 regional pack then has only the texts that are different, or no texts at all. The number and date formats stay those
 of the regional locale.
 
@@ -55,8 +55,8 @@ The regional pack names the fallback locale in its `composer.json`:
 }
 ```
 
-The pack does not have to require the parent pack. If the parent pack is not installed, the store shows the English
-source text. Add the parent pack to `require` when Composer must install both.
+The pack does not have to require the pack of the fallback locale. If that pack is not installed, the store shows the
+English source text. Add it to `require` when Composer must install both.
 
 A project can set or change a fallback without a pack, in an XML file in `app/etc/modules/`:
 
@@ -74,13 +74,20 @@ A project can set or change a fallback without a pack, in an XML file in `app/et
 
 Flush the cache after you change a fallback.
 
-Maho looks for each text in this order:
+Maho reads the translations of a text from the CSV files of the modules, the `translate.csv` of the theme and the
+database. In each of these, Maho looks for the text in this order:
 
 1. The regional locale, `de_CH`
 2. Its fallback locale, `de_DE`
-3. The English source text
 
-A translation that is equal to the English source text counts as missing.
+A translation that is equal to the English source text counts as missing. If no translation exists, the store shows the
+English source text.
+
+Put each text of the regional pack in the same CSV file as in the pack of the fallback locale. A text in
+`Mage_Sales.csv` does not replace the text of the fallback locale in `Mage_Customer.csv`.
+
+A text in the theme or in the database can win over a text in a CSV file of a module, also when it is a text of the
+fallback locale.
 
 An email template is one file, so Maho uses the full template of the first locale that has it: the regional locale,
 its fallback locale, the default locale, the fallback of the default locale, then `en_US`.
