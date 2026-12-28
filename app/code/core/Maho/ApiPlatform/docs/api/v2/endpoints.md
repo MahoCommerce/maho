@@ -202,7 +202,8 @@ The cart page and the checkout of the storefront and the API use the same rules 
 | GET | `/customers` | Admin/API | List customers |
 | GET | `/customers/{id}` | Customer/Admin/API | Get customer by ID |
 | POST | `/customers` | None | Register a customer |
-| PUT | `/customers/me` | Customer/API | Update current customer profile |
+| PATCH | `/customers/me` | Customer/API | Change some fields of the current customer profile |
+| PUT | `/customers/me` | Customer/API | Replace the current customer profile |
 | POST | `/customers/me/password` | Customer/API | Change password |
 | GET | `/customers/me` | Customer/API | Get current authenticated customer |
 | GET | `/customers/me/orders` | Customer/API | List own orders |
@@ -223,13 +224,13 @@ The cart page and the checkout of the storefront and the API use the same rules 
 
 **Account that is not active:** a customer with `isActive` set to `false` cannot log in. The `customer` and `magic_link` grants, the GraphQL login and the social sign-in give a 403, and `/auth/refresh` gives a 401.
 
-**Profile update:** `PUT /customers/me` and the `updateCustomer` mutation need `currentPassword` when the request changes the email. Without it, the answer is a 422 with an entry for `current_password` in `details.errors`. When the request sends `currentPassword` for another change, the API checks it too. A store that registers customers without a password does not ask for it.
+**Profile update:** `PATCH /customers/me`, `PUT /customers/me` and the `updateCustomer` mutation need `currentPassword` when the request changes the email. Without it, the answer is a 422 with an entry for `current_password` in `details.errors`. When the request sends `currentPassword` for another change, the API checks it too. A store that registers customers without a password does not ask for it.
 
 **Password reset:** a website that takes a magic link only (the **No Password** mode of [Magic Link Authentication](../../user-guide/magic-link-authentication.md)) refuses `POST /customers/forgot-password` and `POST /customers/reset-password`, and the `forgotPasswordCustomer` and `resetPasswordCustomer` mutations, with a 403. A reset link that the store sent before does not work either.
 
-**Email change:** a new email in `PUT /customers/me` or in the `updateCustomer` mutation does not change the account at once. The account keeps the old email, `pendingEmail` holds the new one, and the store emails a link to the new email. The other changes of the request apply at once. Another customer of the website with the new email gives a 409. The link opens the storefront with a `token` parameter, and the link works once for 24 hours. A headless storefront sends that value to `POST /customers/email-change/confirm`, or to the `confirmEmailChangeCustomer` mutation. A token that is not valid, that a request already used or that expired gives a 422. When another customer took the email after the request, the answer is a 409. After the change, the storefront sessions of the customer end, the password reset link stops working, and the old email gets a notice. `GET /customers/me` returns `pendingEmail` until the customer opens the link or the link expires.
+**Email change:** a new email in `PATCH /customers/me`, in `PUT /customers/me` or in the `updateCustomer` mutation does not change the account at once. The account keeps the old email, `pendingEmail` holds the new one, and the store emails a link to the new email. The other changes of the request apply at once. Another customer of the website with the new email gives a 409. The link opens the storefront with a `token` parameter, and the link works once for 24 hours. A headless storefront sends that value to `POST /customers/email-change/confirm`, or to the `confirmEmailChangeCustomer` mutation. A token that is not valid, that a request already used or that expired gives a 422. When another customer took the email after the request, the answer is a 409. After the change, the storefront sessions of the customer end, the password reset link stops working, and the old email gets a notice. `GET /customers/me` returns `pendingEmail` until the customer opens the link or the link expires.
 
-**Staff update:** `PUT /customers/{id}` applies the checks of the admin customer form: the first name, the last name and the email must not be empty, and a required date of birth, tax number or gender must have a value. A problem gives a 422 with the messages in `details.errors`.
+**Staff update:** `PATCH /customers/{id}` changes the fields in the body. `PUT /customers/{id}` replaces the customer: without `groupId`, the customer gets the default group of the store. The website and the password stay. Both apply the checks of the admin customer form: the first name, the last name and the email must not be empty, and a required date of birth, tax number or gender must have a value. A problem gives a 422 with the messages in `details.errors`.
 
 **Confirmation:** the registration sends an email with a link that has the customer ID (`id`) and the key (`key`). `POST /customers/confirm` takes both values. It sends the welcome email of a confirmed account, and the answer has only the `id` of the customer. A wrong key gives a 422, and each wrong key counts in the **Reset password** rate limit. `POST /customers/confirmation-link` sends the email again. Its answer is the same whether an account waits for a confirmation or not.
 
@@ -246,15 +247,19 @@ An admin token or an API token with the `customers/create` grant creates an acco
 | GET | `/customers/me/addresses` | Customer/API | List own addresses |
 | POST | `/customers/me/addresses` | Customer/API | Create an address for the current customer |
 | GET | `/customers/me/addresses/{id}` | Customer/API | Get one of the current customer's addresses |
-| PUT | `/customers/me/addresses/{id}` | Customer/API | Update an address |
+| PATCH | `/customers/me/addresses/{id}` | Customer/API | Change some fields of an address |
+| PUT | `/customers/me/addresses/{id}` | Customer/API | Replace an address |
 | DELETE | `/customers/me/addresses/{id}` | Customer/API | Delete an address |
 | GET | `/addresses` | Customer/API | List own addresses (alias of `/customers/me/addresses`) |
 | POST | `/addresses` | Customer/API | Create an address |
 | GET | `/addresses/{id}` | Customer/API | Get an address by ID |
-| PUT | `/addresses/{id}` | Customer/API | Update an address |
+| PATCH | `/addresses/{id}` | Customer/API | Change some fields of an address |
+| PUT | `/addresses/{id}` | Customer/API | Replace an address |
 | DELETE | `/addresses/{id}` | Customer/API | Delete an address |
 | GET | `/customers/{customerId}/addresses` | Admin/API | List a customer's addresses |
 | POST | `/customers/{customerId}/addresses` | Admin/API | Create an address for a customer |
+
+A `PUT` <span class="version-badge">v27.1+</span> without `isDefaultBilling` or `isDefaultShipping` makes the address a normal address, as a new one is. A `PATCH` with `region` alone finds the new `regionId`, and a `PATCH` with `regionId` alone sets the name of the region.
 
 An admin token or a service token with an `addresses` permission reads and writes the addresses of each customer of a website that the token can access. A token with a store restriction gets a 403 for a customer of another website, as `GET /customers/{id}` gives.
 
@@ -548,7 +553,8 @@ Full CRUD for coupon/discount rule management + validation.
 | GET | `/coupons` | Admin/API | List coupons (paginated, filterable) |
 | GET | `/coupons/{id}` | Admin/API | Get coupon by ID |
 | POST | `/coupons` | Admin/API | Create coupon + rule |
-| PUT | `/coupons/{id}` | Admin/API | Update coupon/rule |
+| PATCH | `/coupons/{id}` | Admin/API | Change some fields of a coupon and its rule |
+| PUT | `/coupons/{id}` | Admin/API | Replace a coupon and the values of its rule |
 | DELETE | `/coupons/{id}` | Admin/API | Delete coupon + rule |
 | POST | `/coupons/validate` | None | Validate a coupon code (public, used by storefront checkouts) |
 
@@ -627,7 +633,7 @@ GET /api/rest/v2/coupons?page=2&itemsPerPage=50
 |--------|----------|------|-------------|
 | GET | `/giftcards/{id}` | Admin/API | Get a gift card by numeric ID |
 | POST | `/giftcards` | Admin/API | Create a new gift card |
-| PUT | `/giftcards/{id}` | Admin/API | Update the status and adjust the balance |
+| PATCH | `/giftcards/{id}` | Admin/API | Change the `status` and adjust the `balance`, with an optional `comment`. The other fields cannot change |
 | POST | `/giftcards/{id}/send-email` | Admin/API | Email the gift card to its recipient |
 
 REST `GET /giftcards/{id}` is **admin-only and keyed by numeric ID**. A public **balance check by code** (no recipient/sender PII) is exposed over GraphQL only - see the [GraphQL reference](graphql.md#inventory-promotions).
@@ -707,6 +713,7 @@ blog is off. The same rule applies to the GraphQL queries `blogPost`, `blogPosts
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | GET | `/reviews/{id}` | None | Get review by ID |
+| PATCH | `/reviews/{id}` | Admin/API | Moderate a review: change its `status` and/or its `stores` |
 | GET | `/products/{productId}/reviews` | None | List reviews for product |
 | POST | `/products/{productId}/reviews` | Customer/API | Submit a review (requires authentication) |
 | GET | `/customers/me/reviews` | Customer/API | List own reviews |
@@ -759,7 +766,7 @@ Contract revocation declarations under EU Directive 2023/2673 (the "revocation b
 | GET | `/customers/me/revocation-requests` | Customer/API | List your own declarations |
 | GET | `/revocation-requests` | Admin/API | List all declarations |
 | GET | `/revocation-requests/{id}` | Customer/Admin/API | Get one declaration (own request for customers, any for admins) |
-| PUT | `/revocation-requests/{id}` | Admin/API | Set the processing status and internal note |
+| PATCH | `/revocation-requests/{id}` | Admin/API | Set the processing status and internal note |
 
 **Submit body:**
 ```bash
@@ -778,9 +785,9 @@ curl -X POST /api/rest/v2/customers/me/revocation-requests \
 
 **Admin processing:**
 ```bash
-curl -X PUT /api/rest/v2/revocation-requests/1234 \
+curl -X PATCH /api/rest/v2/revocation-requests/1234 \
   -H 'Authorization: Bearer <admin_jwt>' \
-  -H 'Content-Type: application/json' \
+  -H 'Content-Type: application/merge-patch+json' \
   -d '{"processedStatus": "accepted", "adminNote": "Refund issued"}'
 ```
 - `processedStatus` must be one of `accepted`, `rejected`, `info_requested`; anything else returns `422`. Setting it stamps `processedAt`.

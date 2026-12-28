@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Customer\Api;
 
+use ApiPlatform\Metadata\Patch;
 use Maho\ApiPlatform\Metadata\CustomAttributeSchema;
 use Maho\Config\ApiResource;
 use ApiPlatform\Metadata\ApiProperty;
@@ -42,9 +43,16 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             security: "has_backend_access('addresses') or is_owner(object, 'customerId')",
             exceptionToStatus: [AccessDeniedException::class => 404, MetadataAccessDeniedException::class => 404],
         ),
+        new Patch(
+            uriTemplate: '/addresses/{id}',
+            description: 'Change some fields of an address (JSON merge patch): only the fields in the body change, and null resets a field to its default',
+            security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/write')",
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             uriTemplate: '/addresses/{id}',
-            description: 'Update an address',
+            description: 'Replace an address: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/write')",
         ),
         new Delete(
@@ -83,10 +91,18 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             security: "has_backend_access('addresses') or is_owner(object, 'customerId')",
             exceptionToStatus: [AccessDeniedException::class => 404, MetadataAccessDeniedException::class => 404],
         ),
+        new Patch(
+            name: 'patch_me_address',
+            uriTemplate: '/customers/me/addresses/{id}',
+            description: 'Change some fields of an address of the authenticated customer (JSON merge patch): only the fields in the body change, and null resets a field to its default',
+            security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/write')",
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             name: 'update_me_address',
             uriTemplate: '/customers/me/addresses/{id}',
-            description: 'Update an address for the authenticated customer',
+            description: 'Replace an address of the authenticated customer: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/write')",
         ),
         new Delete(

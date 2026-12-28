@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Maho\Revocation\Api;
 
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use ApiPlatform\Metadata\Get;
@@ -18,7 +19,6 @@ use ApiPlatform\Metadata\GraphQl\Mutation;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\Resource;
 use Maho\Config\ApiResource;
 use ApiPlatform\Metadata\Exception\AccessDeniedException as MetadataAccessDeniedException;
@@ -59,11 +59,13 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             security: "is_granted('ROLE_ADMIN') or is_granted('revocation-requests/read')",
             description: 'List all revocation requests (admin only)',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/revocation-requests/{id}',
             security: "is_granted('ROLE_ADMIN') or is_granted('revocation-requests/write')",
             requirements: ['id' => '\d+'],
-            description: 'Update the processing status and internal note of a revocation request (admin only)',
+            description: 'Change the processing status and the internal note of a revocation request (admin only). Body: processedStatus, adminNote. The declaration itself cannot change',
+            // The processor loads the record itself
+            read: false,
         ),
     ],
     graphQlOperations: [

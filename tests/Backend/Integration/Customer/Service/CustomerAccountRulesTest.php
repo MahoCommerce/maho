@@ -11,7 +11,7 @@ declare(strict_types=1);
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\State\Pagination\TraversablePaginator;
 use Mage\Customer\Api\Address;
 use Mage\Customer\Api\AddressProcessor;
@@ -286,9 +286,10 @@ it('validates the customer that staff saves', function (): void {
 
     $dto = new CustomerDto();
     $dto->firstname = '';
+    $request = AdminApiParity::jsonRequest('PATCH', '/api/rest/v2/customers/' . $customer->getId(), ['firstname' => '']);
     $rest = AdminApiParity::api(
-        AdminApiParity::jsonRequest('PUT', '/api/rest/v2/customers/' . $customer->getId()),
-        fn(): CustomerDto => new CustomerProcessor(AdminApiParity::adminSecurity())->process($dto, new Put(), ['id' => (int) $customer->getId()]),
+        $request,
+        fn(): CustomerDto => new CustomerProcessor(AdminApiParity::adminSecurity())->process($dto, new Patch(), ['id' => (int) $customer->getId()], ['request' => $request]),
     );
 
     expect($rest['status'])->toBe(422)

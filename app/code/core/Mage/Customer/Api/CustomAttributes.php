@@ -163,6 +163,7 @@ final class CustomAttributes
      * @param bool|null $isNew true when $values replace every value of $entity, null for a new $entity only
      * @param string $field the field that each error names, as $field.<code>
      * @param array<string, mixed> $context the other fields of the request, which the entity does not hold yet
+     * @param bool $isReplace true to give each attribute of the form that $values leaves out the value of a new $entity
      * @throws \Mage_Core_Exception_Input
      */
     public static function apply(
@@ -172,6 +173,7 @@ final class CustomAttributes
         ?bool $isNew = null,
         string $field = 'customAttributes',
         array $context = [],
+        bool $isReplace = false,
     ): void {
         $form = \Mage::getModel('customer/form');
         $form->setFormCode($formCode)
@@ -192,7 +194,7 @@ final class CustomAttributes
 
         $errors = new \Mage_Core_Exception_Input();
         $models = [];
-        if ($isNew ?? !$entity->getId()) {
+        if ($isReplace || ($isNew ?? !$entity->getId())) {
             Values::addMissingRequired($errors, $attributes, $values, field: $field, data: $data);
         }
         foreach ($values as $code => $value) {
@@ -231,6 +233,9 @@ final class CustomAttributes
         }
         $errors->throwIfErrors();
 
+        if ($isReplace) {
+            Values::resetMissing($entity, $attributes, $values);
+        }
         foreach ($models as [$model, $value]) {
             $model->compactValue($value);
         }

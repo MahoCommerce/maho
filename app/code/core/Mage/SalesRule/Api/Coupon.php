@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\SalesRule\Api;
 
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\ApiPlatform\Metadata\ValueLists;
@@ -45,10 +46,17 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('coupons/create')",
             description: 'Create a new coupon with price rule',
         ),
+        new Patch(
+            uriTemplate: '/coupons/{id}',
+            security: "is_granted('ROLE_ADMIN') or is_granted('coupons/write')",
+            description: 'Change some fields of a coupon and its price rule (JSON merge patch): only the fields in the body change, and null resets a field to its default',
+            // The processor loads the record itself
+            read: false,
+        ),
         new Put(
             uriTemplate: '/coupons/{id}',
             security: "is_granted('ROLE_ADMIN') or is_granted('coupons/write')",
-            description: 'Update a coupon and its price rule',
+            description: 'Replace a coupon and its price rule: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields. Required: code and discountType',
         ),
         new Delete(
             uriTemplate: '/coupons/{id}',

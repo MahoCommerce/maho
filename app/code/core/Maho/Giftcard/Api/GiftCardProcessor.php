@@ -19,6 +19,8 @@ use Maho\ApiPlatform\Service\StoreContext;
 
 final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
 {
+    private const array UPDATE_FIELDS = ['status', 'balance', 'comment', 'websiteIds'];
+
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): GiftCard
     {
@@ -30,7 +32,7 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
             $operation->getName() === 'adjustBalance' => $this->adjustBalance($user, $input),
             $operation->getName() === 'giftcard_send_email' => $this->sendEmail($user, (int) $uriVariables['id']),
             $operation->getName() === 'sendEmail' => $this->sendEmail($user, $input->int('giftCardId') ?? 0),
-            isset($uriVariables['id']) => $this->update($user, (int) $uriVariables['id'], $data),
+            isset($uriVariables['id']) => $this->update($user, (int) $uriVariables['id'], $data, self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables)),
             default => $this->create($user, $input, $data),
         };
     }
@@ -73,10 +75,21 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * A PUT changes only the status and the balance. A read-modify-write PUT sends the stored websites back, so only a change is refused.
+     * A card changes only its status and its balance. A client can send the stored websites back, so only a change is refused.
+     *
+     * @param array<array-key, mixed> $body
      */
-    private function update(ApiUser $user, int $id, GiftCard $data): GiftCard
+    private function update(ApiUser $user, int $id, GiftCard $data, array $body): GiftCard
     {
+        self::rejectUnknownFields($body, self::UPDATE_FIELDS);
+        $errors = new \Mage_Core_Exception_Input();
+        foreach (['status', 'balance'] as $field) {
+            if (array_key_exists($field, $body) && $body[$field] === null) {
+                $errors->addError($field, \Mage::helper('giftcard')->__('A gift card must have a status and a balance.'));
+            }
+        }
+        $errors->throwIfErrors();
+
         /** @var \Maho_Giftcard_Service_Giftcard $service */
         $service = \Mage::getService('giftcard/giftcard');
         $giftcard = $service->getById($id);

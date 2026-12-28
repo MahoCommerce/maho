@@ -10,13 +10,13 @@ declare(strict_types=1);
 
 namespace Maho\Giftcard\Api;
 
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\ApiPlatform\Metadata\ValueLists;
 use Maho\Config\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\GraphQl\Mutation;
@@ -41,10 +41,12 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             security: "is_granted('ROLE_ADMIN') or is_granted('giftcards/create')",
             description: 'Create a new gift card',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/giftcards/{id}',
             security: "is_granted('ROLE_ADMIN') or is_granted('giftcards/write')",
-            description: 'Update gift card status and/or adjust its balance (records a history entry)',
+            description: 'Change the status of a gift card and/or adjust its balance (records a history entry). Body: status, balance, comment. The other fields cannot change',
+            // The processor loads the record itself
+            read: false,
         ),
         new Post(
             uriTemplate: '/giftcards/{id}/send-email',
@@ -124,13 +126,13 @@ class GiftCard extends CrudResource
 
     public ?string $code = null;
 
-    /** Writable only through the admin/service-gated Post and Put operations. */
+    /** Writable only through the admin/service-gated Post and Patch operations. */
     public ?float $balance = null;
 
     /** Nullable so an omitted field isn't written as 0.0, letting the model mirror balance into it. */
     public ?float $initialBalance = null;
 
-    /** Writable only through the admin/service-gated Post and Put operations. */
+    /** Writable only through the admin/service-gated Post and Patch operations. */
     #[ApiProperty(extraProperties: [EnumSource::KEY => ['active', 'used', 'expired', 'disabled']])]
     public ?string $status = null;
 

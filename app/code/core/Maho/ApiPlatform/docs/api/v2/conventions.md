@@ -29,7 +29,9 @@ A list in the body, such as `stores`, replaces the stored list. `customAttribute
 
 Use `PATCH` to change some fields. The API returns the `content` of a CMS or blog record with its directives resolved, so a client that sends back the whole record with a `PUT` stores the resolved text.
 
-These resources do not follow the table yet, and their `PUT` changes only the sent fields: products and their parts, categories, stock, customers, addresses, coupons, gift cards, reviews and revocation requests.
+Gift cards, reviews and revocation requests have no `PUT`, because most of their fields never change. Their `PATCH` answers `400` to a field that cannot change.
+
+These resources do not follow the table yet, and their `PUT` changes only the sent fields: products and their parts, categories and stock.
 
 ---
 

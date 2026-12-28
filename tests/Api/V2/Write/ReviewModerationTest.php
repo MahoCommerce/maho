@@ -55,7 +55,7 @@ describe('Review moderation', function (): void {
     it('denies status changes with a customer token', function (): void {
         $reviewId = pestModerationReviewId();
 
-        $response = apiPut("/api/rest/v2/reviews/{$reviewId}", [
+        $response = apiPatch("/api/rest/v2/reviews/{$reviewId}", [
             'status' => 'approved',
         ], customerToken());
 
@@ -68,7 +68,7 @@ describe('Review moderation', function (): void {
     });
 
     it('denies status changes without the reviews/write permission', function (): void {
-        $response = apiPut('/api/rest/v2/reviews/' . pestModerationReviewId(), [
+        $response = apiPatch('/api/rest/v2/reviews/' . pestModerationReviewId(), [
             'status' => 'approved',
         ], serviceToken(['cms-pages/write']));
 
@@ -79,7 +79,7 @@ describe('Review moderation', function (): void {
         $reviewId = pestModerationReviewId();
         $token = serviceToken(['reviews/write', 'reviews/read']);
 
-        $approve = apiPut("/api/rest/v2/reviews/{$reviewId}", [
+        $approve = apiPatch("/api/rest/v2/reviews/{$reviewId}", [
             'status' => 'approved',
         ], $token);
 
@@ -99,12 +99,12 @@ describe('Review moderation', function (): void {
         }
     });
 
-    it('keeps the status when a moderation Put only touches stores', function (): void {
+    it('keeps the status when a moderation Patch only touches stores', function (): void {
         // Approved by the previous test; a stores-only body must not demote it.
         $reviewId = pestModerationReviewId();
         $token = serviceToken(['reviews/write', 'reviews/read']);
 
-        $response = apiPut("/api/rest/v2/reviews/{$reviewId}", [
+        $response = apiPatch("/api/rest/v2/reviews/{$reviewId}", [
             'stores' => [1],
         ], $token);
 
@@ -112,8 +112,8 @@ describe('Review moderation', function (): void {
         expect($response['json']['status'])->toBe('approved');
     });
 
-    it('rejects a moderation Put with neither status nor stores', function (): void {
-        $response = apiPut('/api/rest/v2/reviews/' . pestModerationReviewId(), [], adminToken());
+    it('rejects a moderation Patch with neither status nor stores', function (): void {
+        $response = apiPatch('/api/rest/v2/reviews/' . pestModerationReviewId(), [], adminToken());
 
         expect($response['status'])->toBe(422);
     });
@@ -121,7 +121,7 @@ describe('Review moderation', function (): void {
     it('lets an admin token move the review to not_approved', function (): void {
         $reviewId = pestModerationReviewId();
 
-        $reject = apiPut("/api/rest/v2/reviews/{$reviewId}", [
+        $reject = apiPatch("/api/rest/v2/reviews/{$reviewId}", [
             'status' => 'not_approved',
         ], adminToken());
 
@@ -189,7 +189,7 @@ describe('Review moderation', function (): void {
     });
 
     it('rejects an invalid status value', function (): void {
-        $response = apiPut('/api/rest/v2/reviews/' . pestModerationReviewId(), [
+        $response = apiPatch('/api/rest/v2/reviews/' . pestModerationReviewId(), [
             'status' => 'sideways',
         ], adminToken());
 

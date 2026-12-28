@@ -20,6 +20,8 @@ use Maho\ApiPlatform\Service\StoreContext;
  */
 final class RevocationRequestProcessor extends Processor
 {
+    private const array UPDATE_FIELDS = ['processedStatus', 'adminNote'];
+
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): RevocationRequest
     {
@@ -28,12 +30,15 @@ final class RevocationRequestProcessor extends Processor
         $dto = $data instanceof RevocationRequest ? $data : null;
 
         if (isset($uriVariables['id'])) {
+            $body = self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables);
+            self::rejectUnknownFields($body, self::UPDATE_FIELDS);
             $model = $service->getById((int) $uriVariables['id']);
-            if ($dto?->adminNote !== null) {
-                $model->setAdminNote($dto->adminNote);
+            if (array_key_exists('adminNote', $body)) {
+                $model->setAdminNote($dto?->adminNote);
             }
-            return RevocationRequest::fromModel($dto?->processedStatus !== null && $dto->processedStatus !== ''
-                ? $service->decide($model, $dto->processedStatus)
+            // The service refuses an empty status: a request that has a decision keeps one
+            return RevocationRequest::fromModel(array_key_exists('processedStatus', $body)
+                ? $service->decide($model, (string) $dto?->processedStatus)
                 : $service->save($model));
         }
 

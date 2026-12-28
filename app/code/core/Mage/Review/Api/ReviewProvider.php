@@ -12,7 +12,6 @@ namespace Mage\Review\Api;
 
 use ApiPlatform\Metadata\CollectionOperationInterface;
 use ApiPlatform\Metadata\Operation;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\State\Pagination\TraversablePaginator;
 use Maho\ApiPlatform\CrudProvider;
 use Maho\ApiPlatform\CrudResource;
@@ -81,11 +80,7 @@ final class ReviewProvider extends CrudProvider
 
         $reviewId = (int) ($uriVariables['id'] ?? 0);
         if ($reviewId) {
-            // The moderation Put reads the current state through this provider
-            // before the processor runs. Authorization for writes lives in the
-            // processor (403 on a review outside the token's store allowlist),
-            // so the read-visibility gates must not turn that into a 404 here.
-            return $this->getReview($reviewId, checkVisibility: !$operation instanceof Put);
+            return $this->getReview($reviewId);
         }
 
         return null;
@@ -274,7 +269,7 @@ final class ReviewProvider extends CrudProvider
         return $votes->load();
     }
 
-    private function getReview(int $reviewId, bool $checkVisibility = true): Review
+    private function getReview(int $reviewId): Review
     {
         $review = $this->service()->getById($reviewId);
 
@@ -288,7 +283,7 @@ final class ReviewProvider extends CrudProvider
             array_map(intval(...), (array) $review->getStores()),
             static fn(int $id): bool => $id !== 0,
         ));
-        if ($checkVisibility && !$this->isAdmin() && $storeIds !== []) {
+        if (!$this->isAdmin() && $storeIds !== []) {
             if ($this->isApiUser()) {
                 $allowedStoreIds = $this->requireUser()->getAllowedStoreIds();
                 if ($allowedStoreIds !== null && array_intersect($storeIds, $allowedStoreIds) === []) {
@@ -301,7 +296,7 @@ final class ReviewProvider extends CrudProvider
 
         // Their author, admins and service tokens scoped for moderation see every review. Everyone else sees an
         // approved review of a product that the storefront shows, and gets 404 for the rest.
-        if ($checkVisibility && !$this->hasBackendAccess('reviews')) {
+        if (!$this->hasBackendAccess('reviews')) {
             $customerId = $this->getAuthenticatedCustomerId();
             if (!$customerId || (int) $review->getCustomerId() !== $customerId) {
                 if ((int) $review->getStatusId() !== \Mage_Review_Model_Review::STATUS_APPROVED) {

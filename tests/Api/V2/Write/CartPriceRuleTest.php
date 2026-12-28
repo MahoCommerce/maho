@@ -255,7 +255,7 @@ describe('Cart price rule fields', function (): void {
         $rule = cprwCreate(['couponType' => 'specific', 'couponCode' => cprwCode()]);
         $couponId = $rule['json']['primaryCouponId'];
 
-        expect(apiPut("/api/rest/v2/coupons/{$couponId}", ['expirationDate' => '2031-05-05'], $token)['status'])->toBe(200);
+        expect(apiPatch("/api/rest/v2/coupons/{$couponId}", ['expirationDate' => '2031-05-05'], $token)['status'])->toBe(200);
         expect(apiPatch(CPRW_PATH . "/{$rule['json']['id']}", ['name' => 'Pest expiration kept'], $token)['status'])->toBe(200);
         expect((string) apiGet("/api/rest/v2/coupons/{$couponId}", $token)['json']['expirationDate'])->toContain('2031-05-05');
     });
@@ -265,7 +265,7 @@ describe('Cart price rule fields', function (): void {
         $rule = cprwCreate(['couponType' => 'specific', 'couponCode' => cprwCode(), 'toDate' => '2030-12-31']);
         $couponId = $rule['json']['primaryCouponId'];
 
-        expect(apiPut("/api/rest/v2/coupons/{$couponId}", ['expirationDate' => '2031-05-05'], $token)['status'])->toBe(200);
+        expect(apiPatch("/api/rest/v2/coupons/{$couponId}", ['expirationDate' => '2031-05-05'], $token)['status'])->toBe(200);
         expect(apiPatch(CPRW_PATH . "/{$rule['json']['id']}", ['toDate' => '2031-12-31'], $token)['status'])->toBe(200);
         expect((string) apiGet("/api/rest/v2/coupons/{$couponId}", $token)['json']['expirationDate'])->toContain('2031-05-05');
     });

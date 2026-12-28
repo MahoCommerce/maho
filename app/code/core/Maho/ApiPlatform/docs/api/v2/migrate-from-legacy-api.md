@@ -118,12 +118,12 @@ The legacy routes use the ID of the stock item. v2 uses the SKU to write and the
 |--------|----|-------|
 | `GET /customers` | `GET /customers` | |
 | `GET /customers/:id` | `GET /customers/{id}` | A customer token reads `GET /customers/me`. |
-| `PUT /customers/:id` | `PUT /customers/{id}` | A customer token writes `PUT /customers/me`. |
+| `PUT /customers/:id` | `PATCH /customers/{id}` | A customer token writes `PATCH /customers/me`. |
 | `DELETE /customers/:id` | None | See [No counterpart in v2](#no-counterpart-in-v2). |
 | `GET /customers/:customer_id/addresses` | `GET /customers/{customerId}/addresses` | A customer token reads `GET /customers/me/addresses`. |
 | `POST /customers/:customer_id/addresses` | `POST /customers/{customerId}/addresses` | A customer token writes `POST /customers/me/addresses`. |
 | `GET /customers/addresses/:id` | `GET /addresses/{id}` | |
-| `PUT /customers/addresses/:id` | `PUT /addresses/{id}` | |
+| `PUT /customers/addresses/:id` | `PATCH /addresses/{id}` | |
 | `DELETE /customers/addresses/:id` | `DELETE /addresses/{id}` | |
 
 ### Orders
@@ -278,7 +278,7 @@ These legacy operations have no v2 counterpart in this version.
 | Legacy | What to do |
 |--------|------------|
 | Delete a customer: `DELETE /customers/:id`, SOAP `customer.delete` | Delete the customer in the admin. |
-| Set the password of a customer as an admin | The customer sets it with `POST /customers/forgot-password` and `POST /customers/reset-password`, or with `POST /customers/me/password`. `PUT /customers/{id}` answers `400` to a `password` field. |
+| Set the password of a customer as an admin | The customer sets it with `POST /customers/forgot-password` and `POST /customers/reset-password`, or with `POST /customers/me/password`. `PATCH /customers/{id}` and `PUT /customers/{id}` answer `400` to a `password` field. |
 | The gift message of an order: `gift_message_from`, `gift_message_to`, `gift_message_body` | None |
 | A list of the stock settings of all products | Read `stockItem` with `GET /products/{id}` for each product. |
 | Copy the website values to the store views: `copy_to_stores` in `POST /products/:product_id/websites` | None |
