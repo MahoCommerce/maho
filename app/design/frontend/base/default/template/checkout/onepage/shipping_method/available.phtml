@@ -14,12 +14,12 @@
 <?php else: ?>
     <dl class="sp-methods">
     <?php $shippingCodePrice = []; ?>
-    <?php $_sole = count($_shippingRateGroups) == 1;
+    <?php $_sole = count($_shippingRateGroups) === 1;
     foreach ($_shippingRateGroups as $code => $_rates): ?>
         <dt><?= $this->escapeHtml($this->getCarrierName($code)) ?></dt>
         <dd>
             <ul>
-            <?php $_sole = $_sole && count($_rates) == 1;
+            <?php $_sole = $_sole && count($_rates) === 1;
             foreach ($_rates as $_rate): ?>
                 <?php $shippingCodePrice[] = "'" . $_rate->getCode() . "':" . (float) $_rate->getPrice(); ?>
                 <li style="display: block;">
@@ -63,7 +63,7 @@
     <?php endforeach ?>
     </dl>
     <script>
-        <?php if (!empty($shippingCodePrice)): ?>
+        <?php if ($shippingCodePrice !== []): ?>
         var shippingCodePrice = {<?= implode(',', $shippingCodePrice) ?>};
         <?php endif ?>
 
@@ -71,7 +71,7 @@
             el.addEventListener('click', function() {
                 if (el.checked) {
                     var getShippingCode = el.value;
-                    <?php if (!empty($shippingCodePrice)): ?>
+                    <?php if ($shippingCodePrice !== []): ?>
                     var newPrice = shippingCodePrice[getShippingCode];
                     if (!lastPrice) {
                         lastPrice = newPrice;

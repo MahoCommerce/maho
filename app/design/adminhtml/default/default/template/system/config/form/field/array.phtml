@@ -11,7 +11,7 @@
 ?>
 
 <?php
-$_htmlId = $this->getHtmlId() ? $this->getHtmlId() : '_' . uniqid();
+$_htmlId = $this->getHtmlId() ?: '_' . uniqid();
 
 $_colspan = 2;
 if (!$this->getAddAfter()) {

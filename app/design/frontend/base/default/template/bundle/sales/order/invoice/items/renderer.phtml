@@ -43,7 +43,7 @@
             <?php $_prevOptionId = $attributes['option_id'] ?>
         <?php endif ?>
     <?php endif ?>
-    <tr<?= (++$_index == $_count && !$_showlastRow) ? ' class="border"' : '' ?>
+    <tr<?= (++$_index === $_count && !$_showlastRow) ? ' class="border"' : '' ?>
         id="order-item-row-<?= $_item->getId() ?>">
     <?php if (!$_item->getOrderItem()->getParentItem()): ?>
         <td><h4 class="product-name"><?= $this->escapeHtml($_item->getName()) ?></h4></td>
@@ -353,7 +353,7 @@
                                 <?php endif ?>
                             </dd>
                         <?php else: ?>
-                            <dd><?= $this->escapeHtml((isset($_option['print_value']) ? $_option['print_value'] : $_option['value'])) ?></dd>
+                            <dd><?= $this->escapeHtml(($_option['print_value'] ?? $_option['value'])) ?></dd>
                         <?php endif ?>
                     <?php endforeach ?>
                 </dl>

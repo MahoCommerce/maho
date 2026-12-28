@@ -42,9 +42,8 @@
         foreach ($_items as $_item): ?>
             <?php if ($_item->getParentItem()) {
             continue;
-            } else {
-            $i++;
-            }?>
+            }
+            $i++;?>
             <tbody class="<?= $i % 2 ? 'even' : 'odd' ?>">
                 <?= $this->getItemHtml($_item) ?>
                 <?= $this->getItemExtraInfoHtml($_item) ?>

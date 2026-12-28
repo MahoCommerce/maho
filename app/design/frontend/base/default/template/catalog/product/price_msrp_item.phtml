@@ -23,7 +23,7 @@
     $_product = $this->getProduct();
     $_id = $_product->getId();
     $_msrpPrice = '';
-    $priceElementIdPrefix = $this->getPriceElementIdPrefix() ? $this->getPriceElementIdPrefix() : 'product-price-';
+    $priceElementIdPrefix = $this->getPriceElementIdPrefix() ?: 'product-price-';
 ?>
     <div class="price-box map-info">
     <?php $_price = $this->helper('tax')->getPrice($_product, $_product->getMsrp()) ?>

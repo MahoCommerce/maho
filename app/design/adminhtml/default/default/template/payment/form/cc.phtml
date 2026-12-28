@@ -41,7 +41,7 @@
             <?php $_ccExpYear = $this->getInfoData('cc_exp_year') ?>
             <select id="<?= $_code ?>_expiration_yr" style="width:103px;" name="payment[cc_exp_year]" class="required-entry">
             <?php foreach ($this->getCcYears() as $k => $v): ?>
-                <option value="<?= $k ? $k : '' ?>" <?php if ($k == $_ccExpYear): ?>selected="selected"<?php endif ?>><?= $v ?></option>
+                <option value="<?= $k ?: '' ?>" <?php if ($k == $_ccExpYear): ?>selected="selected"<?php endif ?>><?= $v ?></option>
             <?php endforeach ?>
             </select>
         </div>
@@ -71,12 +71,12 @@
                 <div class="input-box">
                         <select id="<?= $_code ?>_start_month" name="payment[cc_ss_start_month]" class="validate-cc-ukss month">
                         <?php foreach ($this->getCcMonths() as $k => $v): ?>
-                            <option value="<?= $k ? $k : '' ?>"<?php if ($k == $this->getInfoData('cc_ss_start_month')): ?> selected="selected"<?php endif ?>><?= $v ?></option>
+                            <option value="<?= $k ?: '' ?>"<?php if ($k == $this->getInfoData('cc_ss_start_month')): ?> selected="selected"<?php endif ?>><?= $v ?></option>
                         <?php endforeach ?>
                         </select>
                         <select id="<?= $_code ?>_start_year" name="payment[cc_ss_start_year]" class="validate-cc-ukss year">
                         <?php foreach ($this->getSsStartYears() as $k => $v): ?>
-                            <option value="<?= $k ? $k : '' ?>"<?php if ($k == $this->getInfoData('cc_ss_start_year')): ?> selected="selected"<?php endif ?>><?= $v ?></option>
+                            <option value="<?= $k ?: '' ?>"<?php if ($k == $this->getInfoData('cc_ss_start_year')): ?> selected="selected"<?php endif ?>><?= $v ?></option>
                         <?php endforeach ?>
                         </select>
                 </div>

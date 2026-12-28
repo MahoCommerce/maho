@@ -18,7 +18,7 @@ $selections = $option->getSelections();
 </dt>
 <dd>
     <div class="input-box">
-    <?php if (count($selections) == 1 && $option->getRequired()): ?>
+    <?php if (count($selections) === 1 && $option->getRequired()): ?>
         <?= $this->getSelectionQtyTitlePrice($selections[0]) ?>
         <input type="hidden" name="bundle_option[<?= $option->getId() ?>]" value="<?= $selections[0]->getSelectionId() ?>">
     <?php else: ?>

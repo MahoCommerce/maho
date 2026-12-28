@@ -11,7 +11,7 @@
 $option = $this->getOption();
 $selections  = $option->getSelections();
 $default     = $option->getDefaultSelection();
-list($defaultQty, $canChangeQty) = $this->_getDefaultValues();
+[$defaultQty, $canChangeQty] = $this->_getDefaultValues();
 $tierPriceHtml = '';
 ?>
 <dt>

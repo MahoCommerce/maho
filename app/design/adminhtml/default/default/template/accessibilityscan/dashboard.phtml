@@ -20,7 +20,7 @@ if (!$requirementIssues && !$helper->isRuntimeInstalled()) {
     <h3 class="icon-head"><?= $helper->__('Accessibility Scan') ?></h3>
 </div>
 
-<?php if ($requirementIssues): ?>
+<?php if ($requirementIssues !== []): ?>
     <div class="notice-msg a11yscan-warning">
         <strong><?= $helper->__('The scanner cannot run on this server yet:') ?></strong>
         <ul>
@@ -66,7 +66,7 @@ if (!$requirementIssues && !$helper->isRuntimeInstalled()) {
                     </option>
                 <?php endforeach ?>
             </select>
-            <button type="submit" class="scalable add"<?= $requirementIssues ? ' disabled' : '' ?>><span><?= $helper->__('Start Scan') ?></span></button>
+            <button type="submit" class="scalable add"<?= $requirementIssues !== [] ? ' disabled' : '' ?>><span><?= $helper->__('Start Scan') ?></span></button>
         </div>
         <p id="a11yscan-status" class="a11yscan-status" role="status"
            data-running-message="<?= $this->quoteEscape($helper->__('Scanning... this can take a couple of minutes.')) ?>"></p>

@@ -130,7 +130,7 @@ $numColumns = count($this->getColumns());
 
                 <?php if ($this->shouldRenderCell($_item, $_column)): ?>
                     <?php $_rowspan = $this->getRowspan($_item, $_column); ?>
-                    <td <?= $_rowspan ? 'rowspan="' . $_rowspan . '" ' : '' ?>class="<?= $_column->getCssProperty() ?> <?= ++$i == $numColumns ? 'last' : '' ?>">
+                    <td <?= $_rowspan ? 'rowspan="' . $_rowspan . '" ' : '' ?>class="<?= $_column->getCssProperty() ?> <?= ++$i === $numColumns ? 'last' : '' ?>">
                         <?= ($_html = $_column->getRowField($_item)) != '' ? $_html : '&nbsp;' ?>
                     </td>
                     <?php if ($this->shouldRenderEmptyCell($_item, $_column)): ?>
@@ -145,7 +145,7 @@ $numColumns = count($this->getColumns());
                 <tr>
                     <?php $i = 0;
                     foreach ($this->getMultipleRowColumns() as $_column): ?>
-                        <td class="<?= $_column->getCssProperty() ?> <?= ++$i == $numColumns - 1 ? 'last' : '' ?>">
+                        <td class="<?= $_column->getCssProperty() ?> <?= ++$i === $numColumns - 1 ? 'last' : '' ?>">
                             <?= (($_html = $_column->getRowField($_i)) != '' ? $_html : '&nbsp;') ?>
                         </td>
                     <?php endforeach ?>
@@ -157,7 +157,7 @@ $numColumns = count($this->getColumns());
                 <tr class="subtotals">
                     <?php $i = 0;
                     foreach ($this->getSubTotalColumns() as $_column): ?>
-                        <td class="<?= $_column->getCssProperty() ?> <?= ++$i == $numColumns ? 'last' : '' ?>">
+                        <td class="<?= $_column->getCssProperty() ?> <?= ++$i === $numColumns ? 'last' : '' ?>">
                             <?=  $_column->hasSubtotalsLabel() ? $_column->getSubtotalsLabel()
                                 : $_column->getRowField($this->getSubTotalItem($_item)) ?>
                         </td>

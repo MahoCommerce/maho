@@ -12,8 +12,7 @@
 <?php $_element = $this->getElement() ?>
 <?php $this->checkFieldDisable() ?>
 <?php
-$elementToggleCode = $_element->getToggleCode() ? $_element->getToggleCode()
-    : "toggleValueElements(this, this.closest('tr'))";
+$elementToggleCode = $_element->getToggleCode() ?: "toggleValueElements(this, this.closest('tr'))";
 $checkboxId = $_element->getHtmlId() . '_default';
 $checkboxHtml = '';
 if ($this->canDisplayUseDefault()) {

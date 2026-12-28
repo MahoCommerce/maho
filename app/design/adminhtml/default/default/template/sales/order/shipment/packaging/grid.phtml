@@ -41,7 +41,7 @@
                             <input type="text" name="customs_value" class="input-text<?= $this->displayCustomsValue() ? ' validate-zero-or-greater' : '' ?>" value="<?= $this->formatPrice($item->getPrice()) ?>" size="10" onblur="packaging.recalcContainerWeightAndCustomsValue(this);">
                         </td>
                         <td class="a-center">
-                            <input type="checkbox" name="" value="<?= $item->getId() ? $item->getId() : $item->getOrderItemId() ?>" class="checkbox">
+                            <input type="checkbox" name="" value="<?= $item->getId() ?: $item->getOrderItemId() ?>" class="checkbox">
                         </td>
                         <td class="a-center">
                             <?= $item->getOrderItem()->getQtyOrdered() * 1 ?>

@@ -49,7 +49,7 @@
                 <?php if ($this->canDisplayItemQty()): ?>
                 <td class="a-center">
                     <?php if ($_item->getProduct()->getTypeId() != Mage_Catalog_Model_Product_Type_Grouped::TYPE_CODE): ?>
-                        <?= $_item->getQty() * 1 ? $_item->getQty() * 1 : 1 ?>
+                        <?= $_item->getQty() * 1 ?: 1 ?>
                     <?php endif ?>
                 </td>
                 <?php endif ?>
