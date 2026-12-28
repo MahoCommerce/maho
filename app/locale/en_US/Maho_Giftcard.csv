@@ -3,6 +3,7 @@
 "* Required Fields","* Required Fields"
 "-- Please Select --","-- Please Select --"
 "0 = never expires. Can be overridden per product.","0 = never expires. Can be overridden per product."
+"A gift card must have a status and a balance.","A gift card must have a status and a balance."
 "Action","Action"
 "Active","Active"
 "Add a message...","Add a message..."
