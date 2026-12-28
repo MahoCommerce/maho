@@ -49,7 +49,7 @@ function cprwCreate(
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{details?: array{errors?: list<array{field: string, message: string}>, ...}, ...}, ...} $response
  */
 function cprwFields(array $response): array
 {
@@ -62,7 +62,7 @@ function cprwCode(string $prefix = 'PESTCPR'): string
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{member?: list<array{id: int, ...}>, ...}, ...} $response
  */
 function cprwMembers(array $response): array
 {

@@ -61,7 +61,7 @@ function csegCreate(
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{member?: list<array{id?: int|string|null, ...}>, ...}|list<array{id?: int|string|null, ...}>, ...} $response
  */
 function csegMembers(array $response): array
 {

@@ -33,7 +33,7 @@ function treeRoot(array $children, string $type = 'salesrule/rule_condition_comb
 }
 
 /**
- * @param array<string, mixed> $result
+ * @param array{errors: list<array{field: string, message: string}>, ...} $result
  */
 function treeErrorFields(array $result): array
 {
@@ -64,7 +64,7 @@ function treeCategoryId(): int
 }
 
 /**
- * @param array<string, mixed> $tree
+ * @param array{type: string, label?: string, conditions?: list<array>, ...} $tree
  */
 function treeWithoutLabels(array $tree): array
 {

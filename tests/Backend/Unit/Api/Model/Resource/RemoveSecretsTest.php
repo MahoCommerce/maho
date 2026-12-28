@@ -39,7 +39,7 @@ function apiSecretPaymentData(): array
 }
 
 /**
- * @param array<string, mixed> $result
+ * @param array<string, array<string, string>|string> $result
  */
 function expectNoApiPaymentSecrets(array $result): void
 {

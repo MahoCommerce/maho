@@ -96,7 +96,7 @@ class JsonRpcClient
     }
 
     /**
-     * @param array<string, mixed> $payload
+     * @param array{id: int, ...} $payload
      */
     private function makeRequest(array $payload): JsonRpcResponse
     {

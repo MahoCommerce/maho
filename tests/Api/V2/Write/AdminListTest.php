@@ -118,7 +118,7 @@ function adminListCatalog(): array
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{member?: list<array{id: int, ...}>, ...}, ...} $response
  */
 function adminListIds(array $response): array
 {

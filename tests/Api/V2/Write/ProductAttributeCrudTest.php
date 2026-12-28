@@ -53,7 +53,7 @@ function pattrCreate(
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{details?: array{errors?: list<array{field: string, message: string}>, ...}, ...}, ...} $response
  */
 function pattrFields(array $response): array
 {

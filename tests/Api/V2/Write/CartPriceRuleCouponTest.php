@@ -51,7 +51,7 @@ function cprcpGenerate(int $ruleId, array $body, ?string $token = null): array
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{member?: list<array{id: int, ...}>, ...}, ...} $response
  */
 function cprcpMembers(array $response): array
 {

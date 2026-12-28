@@ -114,7 +114,7 @@ function salesListOrderOrSkip(): array
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{member?: list<array{id: int, ...}>, ...}, ...} $response
  */
 function salesListIds(array $response): array
 {

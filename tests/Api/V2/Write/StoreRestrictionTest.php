@@ -43,7 +43,7 @@ function trackRestrictGiftCard(string $code): void
 /**
  * Collection items regardless of the hydra/plain response shape.
  *
- * @param array<string, mixed> $response
+ * @param array{json: array{member?: list<array{id?: int|string|null, ...}>, ...}|list<array{id?: int|string|null, ...}>, ...} $response
  */
 function restrictMembers(array $response): array
 {

@@ -49,7 +49,7 @@ function catrCreate(
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{details?: array{errors?: list<array{field: string, message: string}>, ...}, ...}, ...} $response
  */
 function catrFields(array $response): array
 {
@@ -57,7 +57,7 @@ function catrFields(array $response): array
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{member?: list<array{id: int, ...}>, ...}, ...} $response
  */
 function catrMembers(array $response): array
 {

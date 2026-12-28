@@ -10,7 +10,7 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * @param array<string, mixed> $data
+ * @param array{increment_id?: string, state?: string, status?: string, customer_email?: string, customer_firstname?: string, customer_lastname?: string, customer_id?: int} $data
  */
 function revocation_create_order(array $data = []): Mage_Sales_Model_Order
 {

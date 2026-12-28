@@ -594,7 +594,7 @@ class Mage_Oauth_Model_Server
     /**
      * Generate base signature string for OAuth
      *
-     * @param array<string, mixed> $params Request parameters
+     * @param array<string, string> $params Request parameters
      * @param string|null $method HTTP method
      * @return string Base signature string (METHOD&URL&PARAMS)
      */

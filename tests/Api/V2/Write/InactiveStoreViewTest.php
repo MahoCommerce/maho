@@ -29,8 +29,8 @@ function inactiveStoreId(): int
 }
 
 /**
- * @param array<string, mixed> $response
- * @return array{status: int, error: mixed, message: string}
+ * @param array{status: int, json: array{error?: string, message?: string, ...}, ...} $response
+ * @return array{status: int, error: ?string, message: string}
  */
 function inactiveStoreAnswer(array $response, string $storeCode): array
 {

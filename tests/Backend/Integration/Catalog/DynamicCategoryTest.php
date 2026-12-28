@@ -536,7 +536,7 @@ function dynMultiselectAttribute(bool $global): array
 }
 
 /**
- * @param array<string, mixed> $attribute
+ * @param array{code: string, optionA: int} $attribute
  */
 function dynMultiselectCondition(string $type, array $attribute): array
 {

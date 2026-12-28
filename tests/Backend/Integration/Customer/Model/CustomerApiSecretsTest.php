@@ -33,7 +33,7 @@ afterEach(function (): void {
 });
 
 /**
- * @param array<string, mixed> $data
+ * @param array{confirmation: bool, ...} $data
  */
 function expectNoCustomerApiSecrets(array $data): void
 {

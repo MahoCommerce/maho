@@ -11,7 +11,7 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * @param array<string, mixed> $data
+ * @param array{attribute_code: string, ...<string, int|string|array<string, array<string, int|string[]>>>} $data
  */
 function pageAttributeTestAttribute(array $data): Mage_Cms_Model_Attribute
 {

@@ -28,7 +28,7 @@ afterAll(function (): void {
 });
 
 /**
- * @param array<string, mixed> $json
+ * @param array{member: list<array{code: string, updatedAt: ?string, ...}>, ...} $json
  */
 function reportStatisticsUpdatedAt(array $json, string $code): ?string
 {

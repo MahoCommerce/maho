@@ -73,6 +73,8 @@ function adminActivityLogGridCollection(): Maho_AdminActivityLog_Model_Resource_
 /**
  * Insert one action group (3 activities sharing an action_group_id) plus two
  * standalone activities (action_group_id NULL). Returns the fixture layout.
+ *
+ * @return array{username: string, group_id: string, grouped_ids: list<int>, standalone_ids: list<int>}
  */
 function adminActivityLogInsertFixture(): array
 {
@@ -121,7 +123,7 @@ function adminActivityLogInsertFixture(): array
 }
 
 /**
- * @param array<string, mixed> $fixture
+ * @param array{username: string, group_id: string, grouped_ids: list<int>, standalone_ids: list<int>} $fixture
  */
 function adminActivityLogCleanFixture(array $fixture): void
 {

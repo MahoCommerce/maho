@@ -134,7 +134,7 @@ class Mage_Core_Model_File_Validator_AvailablePath
     }
 
     /**
-     * @param array<string, mixed> $paths
+     * @param array{available?: string[], protected?: string[]} $paths
      */
     public function setPaths(array $paths): self
     {
@@ -154,7 +154,7 @@ class Mage_Core_Model_File_Validator_AvailablePath
     }
 
     /**
-     * @param array<string, mixed> $valuePathInfo
+     * @param array{dirname: string, basename: string, filename: string, extension?: string} $valuePathInfo
      */
     protected function _isValidByPaths(array $valuePathInfo, array $paths, bool $protected): bool
     {

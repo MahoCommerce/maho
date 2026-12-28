@@ -138,7 +138,7 @@ function cprcAllGroupIds(): array
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{details?: array{errors?: list<array{field: string, message: string}>, ...}, ...}, ...} $response
  */
 function cprcErrorFields(array $response): array
 {

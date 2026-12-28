@@ -73,7 +73,7 @@ function asetCreateAttribute(): array
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{details?: array{errors?: list<array{field: string, message: string}>, ...}, ...}, ...} $response
  */
 function asetFields(array $response): array
 {

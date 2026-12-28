@@ -51,7 +51,7 @@ function customerScopeSetSharing(int $scope): void
 }
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{id?: int, ...}, ...} $response
  */
 function customerScopeTrackCart(array $response): void
 {

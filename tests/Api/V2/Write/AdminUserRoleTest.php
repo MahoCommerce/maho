@@ -24,7 +24,7 @@ afterAll(function (): void {
 });
 
 /**
- * @param array<string, mixed> $response
+ * @param array{json: array{member?: list<array{id: int, ...}>, ...}, ...} $response
  */
 function ausrMembers(array $response): array
 {
