@@ -27,9 +27,9 @@ describe('Configurable Setup, Read', function (): void {
         $search = apiGet("/api/rest/v2/products?search={$sku}");
         expect($search['status'])->toBe(200);
         $items = getItems($search);
-        $configurable = array_filter($items, fn($p) => ($p['sku'] ?? '') === $sku);
+        $configurable = array_filter($items, fn($p): bool => ($p['sku'] ?? '') === $sku);
 
-        if (empty($configurable)) {
+        if ($configurable === []) {
             $this->markTestSkipped("No configurable product found for SKU {$sku}");
         }
 
@@ -75,9 +75,9 @@ describe('Configurable Setup, Child Management', function (): void {
         $sku = fixtures('configurable_sku');
         $search = apiGet("/api/rest/v2/products?search={$sku}");
         $items = getItems($search);
-        $configurable = array_filter($items, fn($p) => ($p['sku'] ?? '') === $sku);
+        $configurable = array_filter($items, fn($p): bool => ($p['sku'] ?? '') === $sku);
 
-        if (empty($configurable)) {
+        if ($configurable === []) {
             $this->markTestSkipped("No configurable product found for SKU {$sku}");
         }
 

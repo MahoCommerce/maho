@@ -137,7 +137,7 @@ class Mage_Checkout_Model_Type_Onepage
      */
     public function getAddress(int $addressId): Mage_Customer_Model_Address
     {
-        $address = Mage::getModel('customer/address')->load((int) $addressId);
+        $address = Mage::getModel('customer/address')->load($addressId);
         $address->explodeStreetAddress();
         if ($address->getRegionId()) {
             $address->setRegion((string) $address->getRegionId());
@@ -370,7 +370,7 @@ class Mage_Checkout_Model_Type_Onepage
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid shipping method.')];
         }
         try {
-            $this->_getCartService()->selectShippingMethod($this->getQuote(), (string) $shippingMethod);
+            $this->_getCartService()->selectShippingMethod($this->getQuote(), $shippingMethod);
         } catch (Mage_Core_Exception $e) {
             return ['error' => -1, 'message' => $e->getMessage()];
         }
@@ -394,7 +394,7 @@ class Mage_Checkout_Model_Type_Onepage
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
         }
-        $this->_getCartService()->selectPaymentMethod($this->getQuote(), (array) $data);
+        $this->_getCartService()->selectPaymentMethod($this->getQuote(), $data);
         $this->_completePaymentStep();
 
         return [];

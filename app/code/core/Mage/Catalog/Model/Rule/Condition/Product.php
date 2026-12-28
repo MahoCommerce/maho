@@ -34,7 +34,7 @@ class Mage_Catalog_Model_Rule_Condition_Product extends Mage_Rule_Model_Conditio
         $result = $this->_validateProduct($object);
         $this->_restoreOldAttrValue($object, $oldAttrValue);
 
-        return (bool) $result;
+        return $result;
     }
 
     protected function _validateProduct(\Maho\DataObject $object): bool

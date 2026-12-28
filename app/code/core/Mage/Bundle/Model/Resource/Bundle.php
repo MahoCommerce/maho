@@ -60,7 +60,7 @@ class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource
             ['product_id' => $productId],
         );
 
-        if ($quoteItemIds) {
+        if ($quoteItemIds !== []) {
             $this->_getWriteAdapter()->delete(
                 $this->getTable('sales/quote_item'),
                 ['parent_item_id IN(?)' => $quoteItemIds],
@@ -78,7 +78,7 @@ class Mage_Bundle_Model_Resource_Bundle extends Mage_CatalogIndex_Model_Resource
         $where = [
             'parent_product_id = ?' => $productId,
         ];
-        if (!empty($ids)) {
+        if ($ids !== []) {
             $where['selection_id NOT IN (?) '] = $ids;
         }
         $this->_getWriteAdapter()

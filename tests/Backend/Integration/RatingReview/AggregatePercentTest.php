@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('stores a whole percent when the average of the votes is a fraction', function () {
+it('stores a whole percent when the average of the votes is a fraction', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     $rating = Mage::getModel('rating/rating')->getCollection()->addEntityFilter('product')->getFirstItem();

@@ -93,6 +93,9 @@ function dynRule(
     return $rule;
 }
 
+/**
+ * @return array<string, string>
+ */
 function dynStockCondition(string $attribute, string $operator, string $value): array
 {
     return [
@@ -103,6 +106,9 @@ function dynStockCondition(string $attribute, string $operator, string $value): 
     ];
 }
 
+/**
+ * @return array<string, string>
+ */
 function dynSkuCondition(string $operator, string $value): array
 {
     return [
@@ -127,14 +133,14 @@ function dynPositions(Mage_Catalog_Model_Category $category): array
     $category = Mage::getModel('catalog/category')->load($category->getId());
     $positions = $category->getResource()->getProductsPosition($category);
 
-    return is_array($positions) ? array_map('intval', $positions) : [];
+    return is_array($positions) ? array_map(intval(...), $positions) : [];
 }
 
 // ---------------------------------------------------------------------------
 // 1. Manual positions must survive recalculation
 // ---------------------------------------------------------------------------
 
-it('keeps manual product positions when the matched set changes', function () {
+it('keeps manual product positions when the matched set changes', function (): void {
     $token = uniqid();
     $first  = dynProduct("dyn-pos-a-$token");
     $second = dynProduct("dyn-pos-b-$token");
@@ -160,7 +166,7 @@ it('keeps manual product positions when the matched set changes', function () {
         ->and($positions[(int) $third->getId()])->toBe(0);
 });
 
-it('still removes products that stop matching', function () {
+it('still removes products that stop matching', function (): void {
     $token = uniqid();
     $keep = dynProduct("dyn-rm-keep-$token");
     $drop = dynProduct("dyn-rm-drop-$token");
@@ -177,7 +183,7 @@ it('still removes products that stop matching', function () {
 });
 
 // Covers the reindex entry point; dynProcess() only exercises processDynamicCategory()
-it('keeps attributes it does not manage when processing every dynamic category', function () {
+it('keeps attributes it does not manage when processing every dynamic category', function (): void {
     $token = uniqid();
     $product = dynProduct("dyn-all-$token");
 
@@ -203,7 +209,7 @@ it('keeps attributes it does not manage when processing every dynamic category',
 // 2. Stock conditions
 // ---------------------------------------------------------------------------
 
-it('offers the stock conditions in the dynamic category condition dropdown', function () {
+it('offers the stock conditions in the dynamic category condition dropdown', function (): void {
     $combine = Mage::getModel('catalog/category_dynamic_rule_condition_combine');
 
     $stockGroup = null;
@@ -222,7 +228,7 @@ it('offers the stock conditions in the dynamic category condition dropdown', fun
         ]);
 });
 
-it('matches on quantity in stock', function () {
+it('matches on quantity in stock', function (): void {
     $token = uniqid();
     $plenty = dynProduct("dyn-qty-a-$token", ['qty' => 50, 'is_in_stock' => 1]);
     $few    = dynProduct("dyn-qty-b-$token", ['qty' => 2, 'is_in_stock' => 1]);
@@ -235,7 +241,7 @@ it('matches on quantity in stock', function () {
         ->and(array_keys(dynPositions($category)))->not->toContain((int) $few->getId());
 });
 
-it('matches on in stock', function () {
+it('matches on in stock', function (): void {
     $token = uniqid();
     $inStock  = dynProduct("dyn-instock-a-$token", ['qty' => 5, 'is_in_stock' => 1]);
     $outStock = dynProduct("dyn-instock-b-$token", ['qty' => 0, 'is_in_stock' => 0]);
@@ -248,7 +254,7 @@ it('matches on in stock', function () {
         ->and(array_keys(dynPositions($category)))->not->toContain((int) $outStock->getId());
 });
 
-it('matches on salability from the stock status index', function () {
+it('matches on salability from the stock status index', function (): void {
     $token = uniqid();
     $salable    = dynProduct("dyn-sal-a-$token", ['qty' => 5, 'is_in_stock' => 1]);
     $notSalable = dynProduct("dyn-sal-b-$token", ['qty' => 0, 'is_in_stock' => 0]);
@@ -263,7 +269,7 @@ it('matches on salability from the stock status index', function () {
         ->and(array_keys(dynPositions($category)))->not->toContain((int) $notSalable->getId());
 });
 
-it('matches on the summed quantity of child products', function () {
+it('matches on the summed quantity of child products', function (): void {
     $token = uniqid();
     $parent = dynProduct("dyn-childqty-p-$token", ['qty' => 0, 'is_in_stock' => 1]);
     $lonely = dynProduct("dyn-childqty-l-$token", ['qty' => 0, 'is_in_stock' => 1]);
@@ -281,7 +287,7 @@ it('matches on the summed quantity of child products', function () {
         ->and(array_keys(dynPositions($category)))->not->toContain((int) $lonely->getId());
 });
 
-it('treats a product with no children as having zero child quantity', function () {
+it('treats a product with no children as having zero child quantity', function (): void {
     $token = uniqid();
     $lonely = dynProduct("dyn-zeroqty-$token", ['qty' => 99, 'is_in_stock' => 1]);
 
@@ -292,7 +298,7 @@ it('treats a product with no children as having zero child quantity', function (
     expect(array_keys(dynPositions($category)))->toBe([(int) $lonely->getId()]);
 });
 
-it('does not let a joined stock column shadow a product attribute of the same name', function () {
+it('does not let a joined stock column shadow a product attribute of the same name', function (): void {
     $token = uniqid();
     $product = dynProduct("dyn-shadow-$token", ['qty' => 3, 'is_in_stock' => 1]);
 
@@ -311,7 +317,7 @@ it('does not let a joined stock column shadow a product attribute of the same na
 // 3. Replace matched products with their parents
 // ---------------------------------------------------------------------------
 
-it('leaves the matched set alone by default', function () {
+it('leaves the matched set alone by default', function (): void {
     $token = uniqid();
     $parent = dynProduct("dyn-none-p-$token");
     $child  = dynProduct("dyn-none-c-$token");
@@ -324,7 +330,7 @@ it('leaves the matched set alone by default', function () {
     expect(array_keys(dynPositions($category)))->toBe([(int) $child->getId()]);
 });
 
-it('replaces a matched child with its parent', function () {
+it('replaces a matched child with its parent', function (): void {
     $token = uniqid();
     $parent = dynProduct("dyn-parent-p-$token");
     $child  = dynProduct("dyn-parent-c-$token");
@@ -341,7 +347,7 @@ it('replaces a matched child with its parent', function () {
     expect(array_keys(dynPositions($category)))->toBe([(int) $parent->getId()]);
 });
 
-it('returns every parent of a child that belongs to more than one', function () {
+it('returns every parent of a child that belongs to more than one', function (): void {
     $token = uniqid();
     $parentA = dynProduct("dyn-multi-p1-$token");
     $parentB = dynProduct("dyn-multi-p2-$token");
@@ -356,7 +362,7 @@ it('returns every parent of a child that belongs to more than one', function () 
         ->toEqualCanonicalizing([(int) $parentA->getId(), (int) $parentB->getId()]);
 });
 
-it('dedupes two matched children that share a parent', function () {
+it('dedupes two matched children that share a parent', function (): void {
     $token = uniqid();
     $parent = dynProduct("dyn-dedup-p-$token");
     $childA = dynProduct("dyn-dedup-c1-$token");
@@ -371,7 +377,7 @@ it('dedupes two matched children that share a parent', function () {
         ->toBe([(int) $parent->getId()]);
 });
 
-it('keeps a matched product with no parent when orphans are kept', function () {
+it('keeps a matched product with no parent when orphans are kept', function (): void {
     $token = uniqid();
     $orphan = dynProduct("dyn-keep-o-$token");
 
@@ -381,7 +387,7 @@ it('keeps a matched product with no parent when orphans are kept', function () {
     expect($rule->resolveParents([(int) $orphan->getId()]))->toBe([(int) $orphan->getId()]);
 });
 
-it('drops a matched simple with no parent when orphans are discarded', function () {
+it('drops a matched simple with no parent when orphans are discarded', function (): void {
     $token = uniqid();
     $parent = dynProduct("dyn-disc-p-$token");
     $child  = dynProduct("dyn-disc-c-$token");
@@ -395,7 +401,7 @@ it('drops a matched simple with no parent when orphans are discarded', function 
         ->toBe([(int) $parent->getId()]);
 });
 
-it('keeps a composite product that matched the rule directly even when orphans are discarded', function () {
+it('keeps a composite product that matched the rule directly even when orphans are discarded', function (): void {
     $token = uniqid();
     // A configurable that matched on its own data is parentless by nature, not an orphan simple
     $configurable = dynProduct("dyn-comp-$token", [], ['type_id' => Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE]);
@@ -406,7 +412,7 @@ it('keeps a composite product that matched the rule directly even when orphans a
     expect($rule->resolveParents([(int) $configurable->getId()]))->toBe([(int) $configurable->getId()]);
 });
 
-it('persists the parent resolution setting through the category save path', function () {
+it('persists the parent resolution setting through the category save path', function (): void {
     $category = dynCategory();
     $category->setDynamicRuleData([
         'conditions' => [1 => ['type' => 'catalog/category_dynamic_rule_condition_combine', 'aggregator' => 'all', 'value' => 1]],
@@ -422,7 +428,7 @@ it('persists the parent resolution setting through the category save path', func
         ->toBe(Mage_Catalog_Model_Category_Dynamic_Rule::PARENT_RESOLUTION_DISCARD_ORPHANS);
 });
 
-it('falls back to no replacement when the posted setting is not a known option', function () {
+it('falls back to no replacement when the posted setting is not a known option', function (): void {
     $category = dynCategory();
     $category->setDynamicRuleData([
         'conditions' => [1 => ['type' => 'catalog/category_dynamic_rule_condition_combine', 'aggregator' => 'all', 'value' => 1]],
@@ -444,7 +450,7 @@ it('falls back to no replacement when the posted setting is not a known option',
  * through the category form's "general" name suffix and land in general[rule]. saveAction() has to
  * merge both — reading only one key silently drops half the rule.
  */
-it('merges both posted rule keys when saving through the category controller', function () {
+it('merges both posted rule keys when saving through the category controller', function (): void {
     $category = dynCategory();
     $sku = 'dyn-post-' . uniqid();
 
@@ -486,7 +492,7 @@ it('merges both posted rule keys when saving through the category controller', f
 // Multi-rule intersection
 // ---------------------------------------------------------------------------
 
-it('empties the category when one of several rules matches nothing', function () {
+it('empties the category when one of several rules matches nothing', function (): void {
     $token = uniqid();
     $product = dynProduct("dyn-inter-$token");
 
@@ -529,6 +535,9 @@ function dynMultiselectAttribute(bool $global): array
     return ['code' => $code, 'optionA' => (int) $options['A']];
 }
 
+/**
+ * @param array{code: string, optionA: int} $attribute
+ */
 function dynMultiselectCondition(string $type, array $attribute): array
 {
     return [
@@ -573,7 +582,7 @@ function dynDeleteMultiselectFixture(string $code, Mage_Catalog_Model_Product ..
         ->delete();
 }
 
-it('matches a multiselect attribute without a deprecation for a product that has no value', function (bool $global) {
+it('matches a multiselect attribute without a deprecation for a product that has no value', function (bool $global): void {
     $attribute = dynMultiselectAttribute($global);
     $token = uniqid();
     $with = dynProduct("dyn-ms-with-$token", [], [$attribute['code'] => [$attribute['optionA']]]);
@@ -592,7 +601,7 @@ it('matches a multiselect attribute without a deprecation for a product that has
     }
 })->with(['global' => [true], 'store view' => [false]]);
 
-it('matches a multiselect attribute in a catalog price rule without a deprecation for a product that has no value', function (bool $global) {
+it('matches a multiselect attribute in a catalog price rule without a deprecation for a product that has no value', function (bool $global): void {
     $attribute = dynMultiselectAttribute($global);
     $token = uniqid();
     $with = dynProduct("dyn-ms-cr-with-$token", [], [$attribute['code'] => [$attribute['optionA']]]);

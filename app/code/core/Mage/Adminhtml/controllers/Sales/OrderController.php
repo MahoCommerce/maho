@@ -400,7 +400,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
                 }
             }
 
-            if (!empty($allInvoices)) {
+            if ($allInvoices !== []) {
                 $pdf = Mage::getModel('sales/order_pdf_invoice')->getPdf($allInvoices);
                 return $this->_prepareDownloadResponse(
                     'invoice' . Mage::app()->getLocale()->utcToStore()->format('Y-m-d_H-i-s') . '.pdf',
@@ -435,7 +435,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
                 }
             }
 
-            if (!empty($allShipments)) {
+            if ($allShipments !== []) {
                 $pdf = Mage::getModel('sales/order_pdf_shipment')->getPdf($allShipments);
                 return $this->_prepareDownloadResponse(
                     'packingslip' . Mage::app()->getLocale()->utcToStore()->format('Y-m-d_H-i-s') . '.pdf',
@@ -470,7 +470,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
                 }
             }
 
-            if (!empty($allCreditmemos)) {
+            if ($allCreditmemos !== []) {
                 $pdf = Mage::getModel('sales/order_pdf_creditmemo')->getPdf($allCreditmemos);
                 return $this->_prepareDownloadResponse(
                     'creditmemo' . Mage::app()->getLocale()->utcToStore()->format('Y-m-d_H-i-s') . '.pdf',

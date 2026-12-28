@@ -127,7 +127,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      */
     public function getBlocks(): array
     {
-        if (empty($this->_blocks)) {
+        if ($this->_blocks === []) {
             $update = Mage::getModel('core/layout')->getUpdate();
             $this->_layoutHandlesXml = $update->getFileLayoutUpdatesXml(
                 $this->getArea(),
@@ -163,7 +163,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     {
         foreach ($this->_layoutHandlesXml->{$handle} as $updateXml) {
             foreach ($updateXml->children() as $child) {
-                if (strtolower($child->getName()) == 'update' && isset($child['handle'])) {
+                if (strtolower($child->getName()) === 'update' && isset($child['handle'])) {
                     $this->_mergeLayoutHandles((string) $child['handle']);
                 }
             }

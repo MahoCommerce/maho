@@ -32,8 +32,8 @@ function notFoundObserverSend(string $path, int $status): void
     Mage::dispatchEvent('controller_front_send_response_before', ['front' => Mage::app()->getFrontController()]);
 }
 
-describe('404 Errors report observer', function () {
-    beforeEach(function () {
+describe('404 Errors report observer', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
         $this->store = Mage::app()->getStore();
         $this->store->setConfig(Mage_Reports_Model_NotFound::XML_PATH_ENABLED, '1');
@@ -42,7 +42,7 @@ describe('404 Errors report observer', function () {
         Mage::app()->addEventArea(Mage_Core_Model_App_Area::AREA_FRONTEND);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $resource = Mage::getSingleton('core/resource');
         $resource->getConnection('core_write')->delete(
             $resource->getTableName('reports/not_found'),
@@ -50,13 +50,13 @@ describe('404 Errors report observer', function () {
         );
     });
 
-    it('counts a 404 when the storefront sends its response', function () {
+    it('counts a 404 when the storefront sends its response', function (): void {
         notFoundObserverSend($this->path, 404);
 
         expect(notFoundObserverHits($this->path, (int) $this->store->getId()))->toBe(1);
     });
 
-    it('ignores a response that is not 404', function () {
+    it('ignores a response that is not 404', function (): void {
         notFoundObserverSend($this->path, 200);
 
         expect(notFoundObserverHits($this->path, (int) $this->store->getId()))->toBe(0);

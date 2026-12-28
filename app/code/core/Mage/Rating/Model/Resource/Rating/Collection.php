@@ -68,7 +68,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         if (!is_array($storeId)) {
             $storeId = [$storeId ?? -1];
         }
-        if (empty($storeId)) {
+        if ($storeId === []) {
             return $this;
         }
         if (!$this->_isStoreJoined) {
@@ -97,7 +97,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
     {
         $arrRatingId = $this->getColumnValues('rating_id');
 
-        if (!empty($arrRatingId)) {
+        if ($arrRatingId !== []) {
             $collection = Mage::getResourceModel('rating/rating_option_collection')
                 ->addRatingFilter($arrRatingId)
                 ->setPositionOrder()
@@ -114,7 +114,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
     public function addEntitySummaryToItem(?int $entityPkValue, ?int $storeId): static
     {
         $arrRatingId = $this->getColumnValues('rating_id');
-        if (count($arrRatingId) == 0) {
+        if (count($arrRatingId) === 0) {
             return $this;
         }
 
@@ -191,7 +191,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
             $ratingIds[] = $item->getId();
             $item->setStores([]);
         }
-        if (!$ratingIds) {
+        if ($ratingIds === []) {
             return $this;
         }
         $adapter = $this->getConnection();

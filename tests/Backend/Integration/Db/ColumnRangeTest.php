@@ -17,7 +17,7 @@ uses(Tests\MahoBackendTestCase::class);
  * SQLite stores each integer column in 64 bits, so only a value above 64 bits is out of range there.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->isSqlite = $this->adapter instanceof Maho\Db\Adapter\Pdo\Sqlite;
     $this->tableName = 'test_column_range_' . uniqid();
@@ -31,14 +31,14 @@ beforeEach(function () {
     $this->columns = $this->adapter->describeTable($this->tableName);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->adapter->isTableExists($this->tableName)) {
         $this->adapter->dropTable($this->tableName);
     }
 });
 
-describe('AdapterInterface::canColumnHoldValue()', function () {
-    it('accepts a whole number in the range of the column', function (string $column, mixed $value) {
+describe('AdapterInterface::canColumnHoldValue()', function (): void {
+    it('accepts a whole number in the range of the column', function (string $column, mixed $value): void {
         expect($this->adapter->canColumnHoldValue($this->columns[$column], $value))->toBeTrue();
     })->with([
         'int' => ['id', 1],
@@ -56,7 +56,7 @@ describe('AdapterInterface::canColumnHoldValue()', function () {
         'null' => ['id', null],
     ]);
 
-    it('refuses a number out of the range of the column', function (string $column, mixed $value) {
+    it('refuses a number out of the range of the column', function (string $column, mixed $value): void {
         if ($this->isSqlite) {
             $this->markTestSkipped('An integer column of SQLite holds 64 bits.');
         }
@@ -71,7 +71,7 @@ describe('AdapterInterface::canColumnHoldValue()', function () {
         'below SMALLINT' => ['small', -70000],
     ]);
 
-    it('refuses a value that no integer column holds', function (string $column, mixed $value) {
+    it('refuses a value that no integer column holds', function (string $column, mixed $value): void {
         expect($this->adapter->canColumnHoldValue($this->columns[$column], $value))->toBeFalse();
     })->with([
         'text' => ['id', 'abc'],
@@ -84,13 +84,13 @@ describe('AdapterInterface::canColumnHoldValue()', function () {
         'text above 64 bits in INTEGER' => ['id', '99999999999999999999999'],
     ]);
 
-    it('accepts any value for a column that is not an integer column', function () {
+    it('accepts any value for a column that is not an integer column', function (): void {
         expect($this->adapter->canColumnHoldValue($this->columns['code'], 'abc'))->toBeTrue()
             ->and($this->adapter->canColumnHoldValue($this->columns['code'], 99999999999))->toBeTrue()
             ->and($this->adapter->canColumnHoldValue([], 'abc'))->toBeTrue();
     });
 
-    it('accepts 64 bits in each integer column on SQLite', function () {
+    it('accepts 64 bits in each integer column on SQLite', function (): void {
         if (!$this->isSqlite) {
             $this->markTestSkipped('This test covers the SQLite adapter.');
         }
@@ -99,8 +99,8 @@ describe('AdapterInterface::canColumnHoldValue()', function () {
     });
 });
 
-describe('a model load with an ID that the column cannot hold', function () {
-    it('gives an empty model for a flat table', function (string $alias, mixed $id, ?string $field) {
+describe('a model load with an ID that the column cannot hold', function (): void {
+    it('gives an empty model for a flat table', function (string $alias, mixed $id, ?string $field): void {
         $model = Mage::getModel($alias)->load($id, $field);
 
         expect($model->getId())->toBeNull();
@@ -116,7 +116,7 @@ describe('a model load with an ID that the column cannot hold', function () {
         'SMALLINT field that is not the ID' => ['core/store', 70000, 'website_id'],
     ]);
 
-    it('gives an empty model for an EAV entity', function (string $alias, mixed $id) {
+    it('gives an empty model for an EAV entity', function (string $alias, mixed $id): void {
         $model = Mage::getModel($alias)->load($id);
 
         expect($model->getId())->toBeNull();
@@ -130,7 +130,7 @@ describe('a model load with an ID that the column cannot hold', function () {
         'customer address' => ['customer/address', 99999999999],
     ]);
 
-    it('still loads a row by an ID in range, as an int or as text', function () {
+    it('still loads a row by an ID in range, as an int or as text', function (): void {
         $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
         $productId = (int) Mage::getResourceModel('catalog/product_collection')->getFirstItem()->getId();
 

@@ -28,7 +28,7 @@ it('apportions cart discounts on fixed product taxes in each currency on every c
         Mage::getModel('directory/currency')->saveRates(['USD' => ['EUR' => 0.8]]);
         $store = setStoreDisplayCurrency($currency, 'USD,EUR');
         $storeId = (int) $store->getId();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         Mage::app()->setCurrentStore($storeId);
         $store->setConfig(Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED, '1');
         $store->setConfig('tax/weee/discount', '1');

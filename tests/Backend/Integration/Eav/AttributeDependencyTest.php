@@ -42,13 +42,13 @@ function dependencyItaly(): array
     return [['operator' => 'AND', 'condition' => ['country_id' => ['IT']]]];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->code = 'pest_dep_' . substr(uniqid(), -6);
     $this->created = [];
     $this->customer = null;
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->customer?->delete();
     foreach (array_reverse($this->created) as $attribute) {
         Mage::getModel('eav/entity_attribute')->load($attribute->getId())->delete();
@@ -68,7 +68,7 @@ afterEach(function () {
     Mage::unregister('_helper/customer/address');
 });
 
-it('stores the condition and reads the source field with its options', function () {
+it('stores the condition and reads the source field with its options', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'used_in_forms' => ['customer_address_edit'],
@@ -83,21 +83,21 @@ it('stores the condition and reads the source field with its options', function 
         ->and($sources)->not->toHaveKey($this->code);
 });
 
-it('refuses a condition that a form cannot apply', function (array $condition, string $message) {
+it('refuses a condition that a form cannot apply', function (array $condition, string $message): void {
     $attribute = dependencyService()->newAttribute('customer_address')->addData([
         'attribute_code' => $this->code,
         'frontend_input' => 'text',
         'frontend_label' => ['Pest Dependency'],
     ])->setDependsOn($condition);
 
-    expect(fn() => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, $message);
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, $message);
 })->with([
     'unknown field' => [['pest_missing' => ['1']], 'which this form does not have'],
     'unknown value' => [['country_id' => ['XX']], 'has no option with the value XX'],
     'bad operator' => [[['operator' => 'NAND', 'condition' => ['country_id' => ['IT']]]], 'Invalid operator'],
 ]);
 
-it('refuses a condition that reads the attribute itself', function () {
+it('refuses a condition that reads the attribute itself', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'frontend_input' => 'select',
@@ -107,10 +107,10 @@ it('refuses a condition that reads the attribute itself', function () {
     $optionId = array_key_first(dependencyService()->getOptions($attribute));
     $attribute->setDependsOn([$this->code => [(string) $optionId]]);
 
-    expect(fn() => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, 'cannot read the attribute itself');
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, 'cannot read the attribute itself');
 });
 
-it('refuses a chain: a condition that reads a field with a condition, and a condition on a field that a condition reads', function () {
+it('refuses a chain: a condition that reads a field with a condition, and a condition on a field that a condition reads', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'frontend_input' => 'select',
@@ -124,7 +124,7 @@ it('refuses a chain: a condition that reads a field with a condition, and a cond
         'frontend_input' => 'text',
         'frontend_label' => ['Pest Reader'],
     ])->setDependsOn([$this->code => [$optionId]]);
-    expect(fn() => dependencyService()->save($reader))->toThrow(Mage_Core_Exception_Input::class, 'has a condition of its own');
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($reader))->toThrow(Mage_Core_Exception_Input::class, 'has a condition of its own');
 
     $source->setDependsOn(null);
     dependencyService()->save($source);
@@ -132,10 +132,10 @@ it('refuses a chain: a condition that reads a field with a condition, and a cond
     $this->created[] = dependencyService()->save($reader->setDependsOn([$this->code => [$optionId]]));
 
     $source = dependencyService()->getByCode($this->code, 'customer_address')->setDependsOn(dependencyItaly());
-    expect(fn() => dependencyService()->save($source))->toThrow(Mage_Core_Exception_Input::class, 'reads it');
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($source))->toThrow(Mage_Core_Exception_Input::class, 'reads it');
 });
 
-it('refuses to delete an attribute that the condition of another attribute reads', function () {
+it('refuses to delete an attribute that the condition of another attribute reads', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'frontend_input' => 'boolean',
@@ -146,7 +146,7 @@ it('refuses to delete an attribute that the condition of another attribute reads
     expect(fn() => dependencyService()->delete($source))->toThrow(Mage_Core_Exception_Conflict::class, $this->code . '_r');
 });
 
-it('does not require a hidden field in the address form, and keeps its value', function () {
+it('does not require a hidden field in the address form, and keeps its value', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'is_required' => 1,
@@ -168,7 +168,7 @@ it('does not require a hidden field in the address form, and keeps its value', f
         ->and($address->getData($this->code))->toBe('old');
 });
 
-it('keeps the value of a hidden field when an address is saved, and does not print it', function () {
+it('keeps the value of a hidden field when an address is saved, and does not print it', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'is_visible' => 1,
@@ -203,7 +203,7 @@ it('keeps the value of a hidden field when an address is saved, and does not pri
         ->and($american->format('text'))->not->toContain('IT123');
 });
 
-it('gives its default value to a hidden field of a new address', function () {
+it('gives its default value to a hidden field of a new address', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'default_value' => 'DEFAULT',
@@ -230,7 +230,7 @@ it('gives its default value to a hidden field of a new address', function () {
     expect(Mage::getModel('customer/address')->load($address->getId())->getData($this->code))->toBe('DEFAULT');
 });
 
-it('does not require a field that a condition can hide in the admin order address forms', function () {
+it('does not require a field that a condition can hide in the admin order address forms', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'is_required' => 1,
@@ -266,7 +266,7 @@ it('does not require a field that a condition can hide in the admin order addres
         ->and($form->getElement($this->code . '_a')->getRequired())->toBeTrue();
 });
 
-it('takes a field that the record does not hold as empty, as the forms do', function () {
+it('takes a field that the record does not hold as empty, as the forms do', function (): void {
     $this->created[] = $attribute = dependencyAttribute('customer_address', ['attribute_code' => $this->code], dependencyItaly());
 
     // A loaded EAV address holds no key for an empty attribute, and its form shows no value there
@@ -275,7 +275,7 @@ it('takes a field that the record does not hold as empty, as the forms do', func
         ->and(Mage::helper('eav')->isHidden(new \Maho\DataObject(['country_id' => 'IT']), $attribute))->toBeFalse();
 });
 
-it('does not require a hidden field in the API values, and keeps the value that the request sends', function () {
+it('does not require a hidden field in the API values, and keeps the value that the request sends', function (): void {
     $this->created[] = dependencyAttribute('cms_page', [
         'attribute_code' => $this->code,
         'is_required' => 1,
@@ -291,7 +291,7 @@ it('does not require a hidden field in the API values, and keeps the value that 
         ->toThrow(Mage_Core_Exception_Input::class, 'required');
 });
 
-it('does not require a hidden field on a CMS page save, and keeps its value', function () {
+it('does not require a hidden field on a CMS page save, and keeps its value', function (): void {
     $this->created[] = dependencyAttribute('cms_page', [
         'attribute_code' => $this->code,
         'is_required' => 1,
@@ -307,13 +307,13 @@ it('does not require a hidden field on a CMS page save, and keeps its value', fu
         ->and(fn() => $resource->prepareCustomAttributes($enabled))->toThrow(Mage_Core_Exception_Input::class, 'required');
 });
 
-it('does not hide a field when the field that the condition reads is false, the value of a store view that uses the default', function () {
+it('does not hide a field when the field that the condition reads is false, the value of a store view that uses the default', function (): void {
     $this->created[] = $attribute = dependencyAttribute('customer_address', ['attribute_code' => $this->code], dependencyItaly());
 
     expect(Mage::helper('eav')->isHidden(new \Maho\DataObject(['country_id' => false]), $attribute))->toBeFalse();
 });
 
-it('offers the Yes and No options of a Yes/No field that stores no source model', function () {
+it('offers the Yes and No options of a Yes/No field that stores no source model', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'frontend_input' => 'boolean',
@@ -323,7 +323,7 @@ it('offers the Yes and No options of a Yes/No field that stores no source model'
     expect(array_column($reader->getDependencySources()[$this->code]['options'] ?? [], 'value'))->toEqualCanonicalizing(['0', '1']);
 });
 
-it('reads the website of the store for a new customer, as the save gives it', function () {
+it('reads the website of the store for a new customer, as the save gives it', function (): void {
     $this->created[] = $attribute = dependencyAttribute('customer', ['attribute_code' => $this->code], [
         'website_id' => [(string) Mage::app()->getStore()->getWebsiteId()],
     ]);
@@ -331,7 +331,7 @@ it('reads the website of the store for a new customer, as the save gives it', fu
     expect(dependencyService()->getByCode($this->code, 'customer')->isDependencyMet([]))->toBeTrue();
 });
 
-it('applies the defaults and the status of a new CMS page before it checks a condition', function () {
+it('applies the defaults and the status of a new CMS page before it checks a condition', function (): void {
     $this->created[] = $source = dependencyAttribute('cms_page', [
         'attribute_code' => $this->code,
         'frontend_input' => 'boolean',
@@ -357,7 +357,7 @@ it('applies the defaults and the status of a new CMS page before it checks a con
         ->and($page->getData($this->code . '_s'))->toBeNull();
 });
 
-it('refuses a condition that is not valid JSON', function () {
+it('refuses a condition that is not valid JSON', function (): void {
     $attribute = dependencyService()->newAttribute('customer_address')->addData([
         'attribute_code' => $this->code,
         'frontend_input' => 'text',
@@ -365,17 +365,17 @@ it('refuses a condition that is not valid JSON', function () {
         'depends_on' => '{bad',
     ]);
 
-    expect(fn() => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, 'The condition is not valid JSON.');
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($attribute))->toThrow(Mage_Core_Exception_Input::class, 'The condition is not valid JSON.');
 });
 
-it('lets the condition of a blog attribute read the status', function (string $entityType) {
+it('lets the condition of a blog attribute read the status', function (string $entityType): void {
     $condition = [['operator' => 'AND', 'condition' => ['is_active' => ['1']]]];
     $this->created[] = dependencyAttribute($entityType, ['attribute_code' => $this->code], $condition);
 
     expect(dependencyService()->getByCode($this->code, $entityType)->getDependsOn())->toBe($condition);
 })->with([Maho_Blog_Model_Post::ENTITY, Maho_Blog_Model_Category::ENTITY]);
 
-it('does not require a hidden field when the cart checks an address, and keeps the value of another one', function () {
+it('does not require a hidden field when the cart checks an address, and keeps the value of another one', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'used_in_forms' => ['customer_address_edit'],
@@ -403,7 +403,7 @@ it('does not require a hidden field when the cart checks an address, and keeps t
         ->and($address->getData($this->code . '_r'))->toBeNull();
 });
 
-it('does not require a hidden category field, and keeps its value', function () {
+it('does not require a hidden category field, and keeps its value', function (): void {
     $setId = (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Category::ENTITY)->getDefaultAttributeSetId();
     $inSet = [
         'attribute_set_id' => $setId,
@@ -417,7 +417,7 @@ it('does not require a hidden category field, and keeps its value', function () 
     );
     /** @var Mage_Catalog_Service_Category $service */
     $service = Mage::getService('catalog/category');
-    $parentId = (int) Mage::app()->getDefaultStoreView()->getRootCategoryId();
+    $parentId = Mage::app()->getDefaultStoreView()->getRootCategoryId();
     $newCategory = fn(string $isBrand) => $service->newCategory($parentId)
         ->setName('Pest Dependency ' . uniqid())->setIsActive(1)->setIncludeInMenu(1)
         ->setAvailableSortBy(['position'])->setDefaultSortBy('position')->setData($this->code, $isBrand);
@@ -443,7 +443,7 @@ it('does not require a hidden category field, and keeps its value', function () 
     }
 });
 
-it('gives the storefront form the website of the store for a new customer', function () {
+it('gives the storefront form the website of the store for a new customer', function (): void {
     $websiteId = (string) Mage::app()->getStore()->getWebsiteId();
     $this->created[] = dependencyAttribute('customer', [
         'attribute_code' => $this->code,
@@ -458,7 +458,7 @@ it('gives the storefront form the website of the store for a new customer', func
         ->and($json['values']['website_id'] ?? null)->toBe([$websiteId]);
 });
 
-it('keeps a field that the admin form disabled out of the reach of a condition', function () {
+it('keeps a field that the admin form disabled out of the reach of a condition', function (): void {
     $this->created[] = dependencyAttribute('customer', ['attribute_code' => $this->code], [
         'website_id' => [(string) Mage::app()->getStore()->getWebsiteId()],
     ]);
@@ -472,7 +472,7 @@ it('keeps a field that the admin form disabled out of the reach of a condition',
     expect($block->toHtml())->toContain('"keep_disabled":["' . $disabled->getHtmlId() . '"]');
 });
 
-it('gives the storefront form the condition of a standard field that the template shows itself', function () {
+it('gives the storefront form the condition of a standard field that the template shows itself', function (): void {
     $company = dependencyService()->getByCode('company', 'customer_address');
     dependencyService()->save($company->setDependsOn(dependencyItaly()));
     Mage::getSingleton('eav/config')->clear();
@@ -489,7 +489,7 @@ it('gives the storefront form the condition of a standard field that the templat
     }
 });
 
-it('does not require a standard customer field that its condition hides', function () {
+it('does not require a standard customer field that its condition hides', function (): void {
     $taxvat = dependencyService()->getByCode('taxvat', 'customer');
     $wasRequired = (bool) $taxvat->getIsRequired();
     dependencyService()->save($taxvat->setIsRequired(true)->setDependsOn(['gender' => ['1']]));
@@ -516,14 +516,14 @@ it('does not require a standard customer field that its condition hides', functi
     }
 });
 
-it('refuses a condition on a standard field that the address always requires', function () {
+it('refuses a condition on a standard field that the address always requires', function (): void {
     $telephone = dependencyService()->getByCode('telephone', 'customer_address');
     $required = dependencyService()->getByCode('telephone', 'customer_address');
 
     try {
-        expect(fn() => dependencyService()->save($telephone->setDependsOn(dependencyItaly())))
+        expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($telephone->setDependsOn(dependencyItaly())))
             ->toThrow(Mage_Core_Exception_Input::class, 'The store always requires this field')
-            ->and(fn() => dependencyService()->save($required->setRequiredWhen(dependencyItaly())))
+            ->and(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($required->setRequiredWhen(dependencyItaly())))
             ->toThrow(Mage_Core_Exception_Input::class, 'The store always requires this field');
     } finally {
         // A failed check must not leave a condition on a field that every address test fills in
@@ -537,7 +537,7 @@ it('refuses a condition on a standard field that the address always requires', f
     }
 });
 
-it('reads a text field with Any Value, and offers Any Value in the editor', function () {
+it('reads a text field with Any Value, and offers Any Value in the editor', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'is_visible' => 1,
@@ -556,18 +556,18 @@ it('reads a text field with Any Value, and offers Any Value in the editor', func
         ->and(array_column($editor->getSources()['country_id']['options'] ?? [], 'value'))->toContain('__any__', 'IT');
 });
 
-it('refuses a fixed value on a text field, which has no options', function () {
+it('refuses a fixed value on a text field, which has no options', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'is_visible' => 1,
         'used_in_forms' => ['customer_address_edit'],
     ]);
 
-    expect(fn() => dependencyAttribute('customer_address', ['attribute_code' => $this->code . '_r'], [$this->code => ['Maho']]))
+    expect(fn(): Mage_Eav_Model_Entity_Attribute => dependencyAttribute('customer_address', ['attribute_code' => $this->code . '_r'], [$this->code => ['Maho']]))
         ->toThrow(Mage_Core_Exception_Input::class, 'has no option with the value Maho');
 });
 
-it('gives no image of a field that its condition hides', function () {
+it('gives no image of a field that its condition hides', function (): void {
     $setId = (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Category::ENTITY)->getDefaultAttributeSetId();
     $inSet = [
         'attribute_set_id' => $setId,
@@ -589,7 +589,7 @@ it('gives no image of a field that its condition hides', function () {
         ->and(Mage::helper('eav')->getImageSet($category('1'), $this->code))->toBeNull();
 });
 
-it('requires PEC only while SdI is empty, for an Italian company, and lets the required condition read a field with a condition', function () {
+it('requires PEC only while SdI is empty, for an Italian company, and lets the required condition read a field with a condition', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code . '_sdi',
         'is_visible' => 1,
@@ -608,7 +608,7 @@ it('requires PEC only while SdI is empty, for an Italian company, and lets the r
     $message = '"Pest Dependency" is a required value.';
     /** @var Mage_Customer_Model_Form $form */
     $form = Mage::getModel('customer/form')->setFormCode('customer_address_edit')->setEntity(Mage::getModel('customer/address'));
-    $errors = fn(array $data) => is_array($result = $form->validateData($data)) ? $result : [];
+    $errors = fn(array $data): array => is_array($result = $form->validateData($data)) ? $result : [];
 
     expect($helper->isRequired(new \Maho\DataObject(['country_id' => 'IT', $this->code . '_sdi' => '']), $pec))->toBeTrue()
         ->and($helper->isRequired(new \Maho\DataObject(['country_id' => 'IT', $this->code . '_sdi' => 'ABC1234']), $pec))->toBeFalse()
@@ -625,7 +625,7 @@ it('requires PEC only while SdI is empty, for an Italian company, and lets the r
         ->and($helper->isRequired(new \Maho\DataObject(['country_id' => 'IT', $this->code . '_pec' => 'a@pec.it']), $sdi))->toBeFalse();
 });
 
-it('gives the storefront form and the API the condition that makes a field required', function () {
+it('gives the storefront form and the API the condition that makes a field required', function (): void {
     $this->created[] = dependencyAttribute('customer_address', [
         'attribute_code' => $this->code,
         'is_visible' => 1,
@@ -650,7 +650,7 @@ it('gives the storefront form and the API the condition that makes a field requi
     \Maho\ApiPlatform\Service\CustomAttributes::apply(new \Maho\DataObject([$this->code => '']), [], $attributes, isNew: true);
 });
 
-it('shows an address field for one customer group, read as customer.group_id', function () {
+it('shows an address field for one customer group, read as customer.group_id', function (): void {
     $groups = Mage::getResourceModel('customer/group_collection')->setRealGroupsFilter()->getAllIds();
     [$wholesale, $other] = [(string) $groups[0], (string) $groups[1]];
     $this->created[] = $attribute = dependencyAttribute('customer_address', [
@@ -669,7 +669,7 @@ it('shows an address field for one customer group, read as customer.group_id', f
         ->and(Mage::helper('eav')->isHidden($guestAddress, $attribute))->toBeTrue();
 });
 
-it('refuses to delete a customer field that an address condition reads, and lets that field have a condition of its own', function () {
+it('refuses to delete a customer field that an address condition reads, and lets that field have a condition of its own', function (): void {
     $this->created[] = $customerField = dependencyAttribute('customer', [
         'attribute_code' => $this->code,
         'frontend_input' => 'boolean',
@@ -682,6 +682,6 @@ it('refuses to delete a customer field that an address condition reads, and lets
     $customerField = dependencyService()->getByCode($this->code, 'customer');
 
     expect(fn() => dependencyService()->delete($customerField))->toThrow(Mage_Core_Exception_Conflict::class)
-        ->and(fn() => dependencyService()->save($customerField->setDependsOn(['website_id' => [(string) Mage::app()->getStore()->getWebsiteId()]])))
+        ->and(fn(): Mage_Eav_Model_Entity_Attribute => dependencyService()->save($customerField->setDependsOn(['website_id' => [(string) Mage::app()->getStore()->getWebsiteId()]])))
         ->not->toThrow(Mage_Core_Exception_Input::class);
 });

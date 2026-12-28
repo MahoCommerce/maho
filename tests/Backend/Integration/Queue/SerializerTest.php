@@ -14,7 +14,7 @@ use Symfony\Component\Messenger\Stamp\RedeliveryStamp;
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('roundtrips a registered message class', function () {
+it('roundtrips a registered message class', function (): void {
     $serializer = new Serializer();
     $encoded = $serializer->encode(new Envelope(makeEmailMessage('roundtrip')));
 
@@ -26,7 +26,7 @@ it('roundtrips a registered message class', function () {
     expect($message->subject)->toBe('roundtrip');
 });
 
-it('carries the retry count through encode and decode', function () {
+it('carries the retry count through encode and decode', function (): void {
     $serializer = new Serializer();
     $encoded = $serializer->encode(new Envelope(makeEmailMessage(), [new RedeliveryStamp(2)]));
     expect($encoded['headers']['retries'])->toBe('2');
@@ -35,19 +35,19 @@ it('carries the retry count through encode and decode', function () {
     expect($decoded->last(RedeliveryStamp::class)?->getRetryCount())->toBe(2);
 });
 
-it('refuses to decode a class without a registered handler', function () {
+it('refuses to decode a class without a registered handler', function (): void {
     $serializer = new Serializer();
 
-    expect(fn() => $serializer->decode([
+    expect(fn(): Envelope => $serializer->decode([
         'body' => serialize(new stdClass()),
         'headers' => ['type' => stdClass::class],
     ]))->toThrow(MessageDecodingFailedException::class);
 });
 
-it('refuses a body that does not unserialize to the declared type', function () {
+it('refuses a body that does not unserialize to the declared type', function (): void {
     $serializer = new Serializer();
 
-    expect(fn() => $serializer->decode([
+    expect(fn(): Envelope => $serializer->decode([
         'body' => serialize(new stdClass()),
         'headers' => ['type' => Mage_Core_Model_Email_SendMessage::class],
     ]))->toThrow(MessageDecodingFailedException::class);

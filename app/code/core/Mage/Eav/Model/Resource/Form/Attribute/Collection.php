@@ -205,7 +205,7 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
             $joinWebsiteExpression = $connection
                 ->quoteInto(
                     'sa.attribute_id = main_table.attribute_id AND sa.website_id = ?',
-                    (int) $store->getWebsiteId(),
+                    $store->getWebsiteId(),
                 );
             $select->joinLeft(
                 ['sa' => $this->_getEavWebsiteTable()],

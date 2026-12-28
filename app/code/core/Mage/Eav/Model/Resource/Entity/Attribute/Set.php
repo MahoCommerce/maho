@@ -174,7 +174,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [
-            'attribute_set_id' => (int) $setId,
+            'attribute_set_id' => $setId,
         ];
         $select = $adapter->select()
             ->from($this->getTable('eav/attribute_group'), 'attribute_group_id')
@@ -230,7 +230,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
         if (!$adapter->isTableExists($valueTable) || !$adapter->tableColumnExists($entityTable, 'attribute_set_id')) {
             return null;
         }
-        $idField = (string) ($entityType->getEntityIdField() ?: 'entity_id');
+        $idField = $entityType->getEntityIdField() ?: 'entity_id';
         return (int) $adapter->fetchOne(
             $adapter->select()
                 ->from(['v' => $valueTable], [new Maho\Db\Expr('COUNT(DISTINCT v.entity_id)')])

@@ -8,8 +8,10 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Put;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -76,7 +78,7 @@ function checkoutStepsApi(Mage_Sales_Model_Quote $quote, string $operation, stri
     $request = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/guest-carts/{$maskedId}/{$path}", $body);
     $processor = new CartProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Put(name: $operation), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Put(name: $operation), ['id' => $maskedId], ['request' => $request]));
 }
 
 /**
@@ -125,7 +127,7 @@ function checkoutStepsObserve(string $event, Closure $callback, Closure $call): 
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -136,13 +138,13 @@ beforeEach(function () {
     $this->carts = [CartParity::cart(), CartParity::cart()];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->carts as $cart) {
         $cart->delete();
     }
 });
 
-it('refuses an incomplete address with the same messages', function () {
+it('refuses an incomplete address with the same messages', function (): void {
     [$webCart, $apiCart] = $this->carts;
 
     $web = checkoutOnepagePost($webCart, 'saveBilling', ['billing' => checkoutStepsWebAddress(['city' => ''])]);
@@ -154,14 +156,14 @@ it('refuses an incomplete address with the same messages', function () {
         ->and(array_unique($api['fields']))->toBe(['city']);
 });
 
-it('names the fields of an address error as the API client sends them', function () {
+it('names the fields of an address error as the API client sends them', function (): void {
     $api = checkoutStepsApi($this->carts[1], 'set_guest_billing_address', 'billing-address', checkoutStepsApiAddress(['firstName' => '', 'lastName' => '']));
 
     expect($api['status'])->toBe(422)
         ->and(array_values(array_unique($api['fields'])))->toBe(['firstName', 'lastName']);
 });
 
-it('stores the prefix, the middle name, the suffix and the VAT number of an API address', function () {
+it('stores the prefix, the middle name, the suffix and the VAT number of an API address', function (): void {
     $api = checkoutStepsApi($this->carts[1], 'set_guest_shipping_address', 'shipping-address', checkoutStepsApiAddress([
         'prefix' => 'Dr.', 'middleName' => 'Quinn', 'suffix' => 'Jr.', 'vatId' => 'IT12345678901',
     ]));
@@ -172,7 +174,7 @@ it('stores the prefix, the middle name, the suffix and the VAT number of an API 
         ->toBe(['Dr.', 'Quinn', 'Jr.', 'IT12345678901']);
 });
 
-it('stores the address text without HTML tags on both transports', function () {
+it('stores the address text without HTML tags on both transports', function (): void {
     [$webCart, $apiCart] = $this->carts;
 
     $web = checkoutOnepagePost($webCart, 'saveBilling', ['billing' => checkoutStepsWebAddress(['firstname' => 'Step <b>One</b>'])]);
@@ -184,7 +186,7 @@ it('stores the address text without HTML tags on both transports', function () {
         ->and(checkoutStepsReload($apiCart)->getBillingAddress()->getFirstname())->toBe('Step One');
 });
 
-it('stores the place of a shipping estimate without HTML tags', function () {
+it('stores the place of a shipping estimate without HTML tags', function (): void {
     $estimate = Mage::getModel('sales/quote_address')->setCountryId('US')->setCity('<i>Los Angeles</i>')->setPostcode('90210');
 
     Mage::getService('checkout/cart')->estimateShipping(checkoutStepsReload($this->carts[0]), $estimate);
@@ -192,7 +194,7 @@ it('stores the place of a shipping estimate without HTML tags', function () {
     expect(checkoutStepsReload($this->carts[0])->getShippingAddress()->getCity())->toBe('Los Angeles');
 });
 
-it('uses a saved address of the customer of the cart, and refuses an address of another customer', function () {
+it('uses a saved address of the customer of the cart, and refuses an address of another customer', function (): void {
     $addresses = Mage::getResourceModel('customer/address_collection')->setPageSize(50);
     $own = $addresses->getFirstItem();
     $foreign = null;
@@ -219,8 +221,8 @@ it('uses a saved address of the customer of the cart, and refuses an address of 
         ->and($saved->getShippingAddress()->getSameAsBilling())->toBeTrue();
 });
 
-describe('a shipping method', function () {
-    beforeEach(function () {
+describe('a shipping method', function (): void {
+    beforeEach(function (): void {
         foreach ($this->carts as $cart) {
             Mage::getService('checkout/cart')->setShippingAddress(
                 checkoutStepsReload($cart),
@@ -229,7 +231,7 @@ describe('a shipping method', function () {
         }
     });
 
-    it('that has a rate is selected on both transports', function () {
+    it('that has a rate is selected on both transports', function (): void {
         [$webCart, $apiCart] = $this->carts;
 
         $web = checkoutOnepagePost($webCart, 'saveShippingMethod', ['shipping_method' => 'flatrate_flatrate']);
@@ -242,7 +244,7 @@ describe('a shipping method', function () {
             ->and(checkoutStepsReload($apiCart)->getShippingAddress()->getShippingMethod())->toBe('flatrate_flatrate');
     });
 
-    it('that has no rate is refused with the same message', function () {
+    it('that has no rate is refused with the same message', function (): void {
         [$webCart, $apiCart] = $this->carts;
 
         $web = checkoutOnepagePost($webCart, 'saveShippingMethod', ['shipping_method' => 'pest_none']);
@@ -253,7 +255,7 @@ describe('a shipping method', function () {
             ->and($api['errors'])->toBe(['Shipping method is not available for this address']);
     });
 
-    it('whose carrier gives an error is refused on both transports', function () {
+    it('whose carrier gives an error is refused on both transports', function (): void {
         [$webCart, $apiCart] = $this->carts;
         checkoutStepsAddErrorRate($webCart, 'pesterror_down');
         checkoutStepsAddErrorRate($apiCart, 'pesterror_down');
@@ -266,7 +268,7 @@ describe('a shipping method', function () {
             ->and(checkoutStepsReload($webCart)->getShippingAddress()->getShippingMethod())->not->toBe('pesterror_down');
     });
 
-    it('without a rate is refused on the cart page', function () {
+    it('without a rate is refused on the cart page', function (): void {
         $quote = checkoutStepsReload($this->carts[0]);
         Mage::getSingleton('checkout/session')->replaceQuote($quote);
         $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/checkout/cart/estimateUpdatePost', 'POST', [
@@ -287,8 +289,8 @@ describe('a shipping method', function () {
     });
 });
 
-describe('a payment method', function () {
-    it('does not let the storefront form write the payment of another cart', function () {
+describe('a payment method', function (): void {
+    it('does not let the storefront form write the payment of another cart', function (): void {
         [$cart, $otherCart] = $this->carts;
         Mage::app()->getStore()->setConfig('payment/banktransfer/active', '1');
         checkoutOnepagePost($otherCart, 'savePayment', ['payment' => ['method' => 'checkmo']]);
@@ -301,7 +303,7 @@ describe('a payment method', function () {
             ->and($otherPayment->getMethod())->toBe('checkmo');
     });
 
-    it('does not take the additional information of the storefront form', function () {
+    it('does not take the additional information of the storefront form', function (): void {
         Mage::app()->getStore()->setConfig('payment/banktransfer/active', '1');
 
         $web = checkoutOnepagePost($this->carts[0], 'savePayment', ['payment' => [
@@ -313,7 +315,7 @@ describe('a payment method', function () {
             ->and(checkoutStepsReload($this->carts[0])->getPayment()->getAdditionalInformation('paypal_capture_id'))->toBeNull();
     });
 
-    it('that is available is selected on both transports', function () {
+    it('that is available is selected on both transports', function (): void {
         [$webCart, $apiCart] = $this->carts;
 
         $web = checkoutOnepagePost($webCart, 'savePayment', ['payment' => ['method' => 'checkmo']]);
@@ -328,7 +330,7 @@ describe('a payment method', function () {
         }
     });
 
-    it('that the cart cannot use is refused on both transports', function () {
+    it('that the cart cannot use is refused on both transports', function (): void {
         [$webCart, $apiCart] = $this->carts;
         Mage::app()->getStore()->setConfig('payment/checkmo/min_order_total', '999999');
 
@@ -342,14 +344,14 @@ describe('a payment method', function () {
             ->and(checkoutStepsReload($apiCart)->getPayment()->getMethod())->toBeNull();
     });
 
-    it('that the store does not have is refused on the storefront', function () {
+    it('that the store does not have is refused on the storefront', function (): void {
         expect(checkoutOnepagePost($this->carts[0], 'savePayment', ['payment' => ['method' => 'pest_unknown']]))
             ->toBe(['error' => 'The requested Payment Method is not available.']);
     });
 });
 
-describe('a card method (D12)', function () {
-    it('takes the card fields of the storefront form, and the API refuses it', function () {
+describe('a card method (D12)', function (): void {
+    it('takes the card fields of the storefront form, and the API refuses it', function (): void {
         [$webCart, $apiCart] = $this->carts;
         $store = Mage::app()->getStore();
         $store->setConfig('payment/authorizenet/active', '1');
@@ -366,15 +368,15 @@ describe('a card method (D12)', function () {
     });
 });
 
-describe('the one-step checkout auto-save of a payment method (method_only)', function () {
-    beforeEach(function () {
+describe('the one-step checkout auto-save of a payment method (method_only)', function (): void {
+    beforeEach(function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig('payment/authorizenet/active', '1');
         $store->setConfig('payment/authorizenet/cctypes', 'VI');
         $store->setConfig('payment/authorizenet/useccv', '0');
     });
 
-    it('selects a card method before its card fields are filled in', function () {
+    it('selects a card method before its card fields are filled in', function (): void {
         $web = checkoutOnepagePost($this->carts[0], 'savePayment', ['payment' => ['method' => 'authorizenet'], 'method_only' => '1']);
 
         expect($web)->not->toHaveKey('error')
@@ -382,7 +384,7 @@ describe('the one-step checkout auto-save of a payment method (method_only)', fu
             ->and(checkoutStepsReload($this->carts[0])->getPayment()->getMethod())->toBe('authorizenet');
     });
 
-    it('replaces the method that the cart already has with a card method', function () {
+    it('replaces the method that the cart already has with a card method', function (): void {
         checkoutOnepagePost($this->carts[0], 'savePayment', ['payment' => ['method' => 'checkmo']]);
 
         $web = checkoutOnepagePost($this->carts[0], 'savePayment', ['payment' => ['method' => 'authorizenet'], 'method_only' => '1']);
@@ -391,14 +393,14 @@ describe('the one-step checkout auto-save of a payment method (method_only)', fu
             ->and(checkoutStepsReload($this->carts[0])->getPayment()->getMethod())->toBe('authorizenet');
     });
 
-    it('does not change the full save, which still refuses a card method without its card fields', function () {
+    it('does not change the full save, which still refuses a card method without its card fields', function (): void {
         $web = checkoutOnepagePost($this->carts[0], 'savePayment', ['payment' => ['method' => 'authorizenet']]);
 
         expect($web)->toHaveKey('error')
             ->and(checkoutStepsReload($this->carts[0])->getPayment()->getMethod())->toBeNull();
     });
 
-    it('refuses a method that the cart cannot use', function () {
+    it('refuses a method that the cart cannot use', function (): void {
         Mage::app()->getStore()->setConfig('payment/checkmo/min_order_total', '999999');
 
         expect(checkoutOnepagePost($this->carts[0], 'savePayment', ['payment' => ['method' => 'checkmo'], 'method_only' => '1']))
@@ -406,22 +408,22 @@ describe('the one-step checkout auto-save of a payment method (method_only)', fu
             ->and(checkoutStepsReload($this->carts[0])->getPayment()->getMethod())->toBeNull();
     });
 
-    it('refuses a method that the store does not have', function () {
+    it('refuses a method that the store does not have', function (): void {
         expect(checkoutOnepagePost($this->carts[0], 'savePayment', ['payment' => ['method' => 'pest_unknown'], 'method_only' => '1']))
             ->toBe(['error' => 'The requested Payment Method is not available.'])
             ->and(checkoutStepsReload($this->carts[0])->getPayment()->getMethod())->toBeNull();
     });
 });
 
-describe('the shipping method step of the storefront', function () {
-    beforeEach(function () {
+describe('the shipping method step of the storefront', function (): void {
+    beforeEach(function (): void {
         Mage::getService('checkout/cart')->setShippingAddress(
             checkoutStepsReload($this->carts[0]),
             \Mage\Checkout\Api\CartRequest::mapAddress(checkoutStepsApiAddress()),
         );
     });
 
-    it('fires its event once with the request, and saves what an observer of the event changes', function () {
+    it('fires its event once with the request, and saves what an observer of the event changes', function (): void {
         $calls = 0;
         checkoutStepsObserve(
             'checkout_controller_onepage_save_shipping_method',
@@ -430,7 +432,7 @@ describe('the shipping method step of the storefront', function () {
                 expect($observer->getEvent()->getRequest()->getPost('shipping_method'))->toBe('flatrate_flatrate');
                 $observer->getEvent()->getQuote()->setCustomerNote('Set by an observer of the step');
             },
-            fn() => checkoutOnepagePost($this->carts[0], 'saveShippingMethod', ['shipping_method' => 'flatrate_flatrate']),
+            fn(): array => checkoutOnepagePost($this->carts[0], 'saveShippingMethod', ['shipping_method' => 'flatrate_flatrate']),
         );
 
         $saved = checkoutStepsReload($this->carts[0]);
@@ -439,14 +441,14 @@ describe('the shipping method step of the storefront', function () {
             ->and($saved->getShippingAddress()->getShippingMethod())->toBe('flatrate_flatrate');
     });
 
-    it('does not fire its event for a shipping method that has no rate', function () {
+    it('does not fire its event for a shipping method that has no rate', function (): void {
         $calls = 0;
         checkoutStepsObserve(
             'checkout_controller_onepage_save_shipping_method',
             function () use (&$calls): void {
                 $calls++;
             },
-            fn() => checkoutOnepagePost($this->carts[0], 'saveShippingMethod', ['shipping_method' => 'pest_none']),
+            fn(): array => checkoutOnepagePost($this->carts[0], 'saveShippingMethod', ['shipping_method' => 'pest_none']),
         );
 
         expect($calls)->toBe(0);

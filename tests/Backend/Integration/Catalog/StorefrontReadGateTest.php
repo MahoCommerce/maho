@@ -70,7 +70,7 @@ function readGateCategory(string $name, bool $active): Mage_Catalog_Model_Catego
 {
     /** @var Mage_Catalog_Service_Category $service */
     $service = Mage::getService('catalog/category');
-    $category = $service->newCategory((int) Mage::app()->getStore(1)->getRootCategoryId());
+    $category = $service->newCategory(Mage::app()->getStore(1)->getRootCategoryId());
     $category->setName('Pest Read Gate ' . $name)
         ->setUrlKey(READ_GATE_PREFIX . $name . '-' . uniqid())
         ->setIsActive($active ? 1 : 0)
@@ -196,11 +196,11 @@ describe('the reviews of a product', function (): void {
             ->setStores([1])
             ->save();
 
-        $list = fn() => new ReviewProvider(null)->provide(
+        $list = fn(): object|array|null => new ReviewProvider(null)->provide(
             new GetCollection(class: Review::class),
             ['productId' => (int) $product->getId()],
         );
-        $one = fn() => new ReviewProvider(null)->provide(new Get(class: Review::class), ['id' => (int) $review->getId()]);
+        $one = fn(): object|array|null => new ReviewProvider(null)->provide(new Get(class: Review::class), ['id' => (int) $review->getId()]);
 
         expect($list)->toThrow(Mage_Core_Exception_NoSuchEntity::class)
             ->and($one)->toThrow(Mage_Core_Exception_NoSuchEntity::class);

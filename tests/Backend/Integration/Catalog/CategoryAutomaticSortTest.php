@@ -61,13 +61,13 @@ function automaticSortIds(array $ids, int $storeId, string $sort, string $direct
     return array_map(intval(...), $collection->getColumnValues('entity_id'));
 }
 
-it('offers the three automatic sorts next to position', function () {
+it('offers the three automatic sorts next to position', function (): void {
     $options = Mage::getSingleton('catalog/config')->getAttributeUsedForSortByArray();
 
     expect(array_keys($options))->toContain('position', 'newest', 'bestsellers', 'most_viewed');
 });
 
-it('offers Most Viewed only when the store records the views of products', function () {
+it('offers Most Viewed only when the store records the views of products', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig('catalog/recently_products/enabled_recently_viewed', '0');
     expect(array_keys(Mage::getSingleton('catalog/config')->getAutomaticSortOptions()))->not->toContain('most_viewed');
@@ -76,14 +76,14 @@ it('offers Most Viewed only when the store records the views of products', funct
     expect(array_keys(Mage::getSingleton('catalog/config')->getAutomaticSortOptions()))->toContain('most_viewed');
 });
 
-it('sorts by the date of creation for Newest', function () {
+it('sorts by the date of creation for Newest', function (): void {
     [$a, $b, $c] = $this->ids;
 
     expect(automaticSortIds($this->ids, $this->storeId, 'newest', 'desc'))->toBe([$a, $b, $c])
         ->and(automaticSortIds($this->ids, $this->storeId, 'newest', 'asc'))->toBe([$c, $b, $a]);
 });
 
-it('sorts by the units sold of the store for Bestsellers, and a product with no row goes last in both directions', function () {
+it('sorts by the units sold of the store for Bestsellers, and a product with no row goes last in both directions', function (): void {
     [$a, $b, $c] = $this->ids;
     $this->db->insertMultiple($this->tables['sales'], [
         ['product_id' => $a, 'store_id' => $this->storeId, 'qty_ordered' => 3, 'revenue' => 300],
@@ -97,7 +97,7 @@ it('sorts by the units sold of the store for Bestsellers, and a product with no 
         ->and(automaticSortIds($this->ids, 0, 'bestsellers', 'desc'))->toBe([$c, $a, $b]);
 });
 
-it('sorts by the views of the store for Most viewed, and a product with no row goes last in both directions', function () {
+it('sorts by the views of the store for Most viewed, and a product with no row goes last in both directions', function (): void {
     [$a, $b, $c] = $this->ids;
     $this->db->insertMultiple($this->tables['views'], [
         ['product_id' => $a, 'store_id' => $this->storeId, 'views_num' => 50],
@@ -108,9 +108,9 @@ it('sorts by the views of the store for Most viewed, and a product with no row g
         ->and(automaticSortIds($this->ids, $this->storeId, 'most_viewed', 'asc'))->toBe([$c, $a, $b]);
 });
 
-it('sorts the products that are out of stock last with every sort', function () {
+it('sorts the products that are out of stock last with every sort', function (): void {
     [$a, $b, $c] = $this->ids;
-    $websiteId = (int) Mage::app()->getStore($this->storeId)->getWebsiteId();
+    $websiteId = Mage::app()->getStore($this->storeId)->getWebsiteId();
     foreach ([$a => 0, $b => 1, $c => 1] as $productId => $status) {
         $this->db->insertOnDuplicate($this->tables['stock'], [
             'product_id' => $productId, 'website_id' => $websiteId, 'stock_id' => 1, 'qty' => $status, 'stock_status' => $status,
@@ -122,7 +122,7 @@ it('sorts the products that are out of stock last with every sort', function () 
         ->and(automaticSortIds($this->ids, $this->storeId, 'newest', 'asc', true))->toBe([$c, $b, $a]);
 });
 
-it('lists the highest value first for the automatic sorts, unless the shopper picks a direction', function () {
+it('lists the highest value first for the automatic sorts, unless the shopper picks a direction', function (): void {
     $toolbar = Mage::app()->getLayout()->createBlock('catalog/product_list_toolbar');
 
     expect($toolbar->getOrderDirection('bestsellers'))->toBe('desc')
@@ -135,7 +135,7 @@ it('lists the highest value first for the automatic sorts, unless the shopper pi
     expect($toolbar->getCurrentDirection())->toBe('desc');
 });
 
-it('gives the default direction of the page to the first sort when the default sort is not available', function () {
+it('gives the default direction of the page to the first sort when the default sort is not available', function (): void {
     $toolbar = Mage::app()->getLayout()->createBlock('catalog/product_list_toolbar')
         ->setDefaultOrder('position')
         ->setAvailableOrders(['name' => 'Name', 'price' => 'Price'])
@@ -146,7 +146,7 @@ it('gives the default direction of the page to the first sort when the default s
         ->and($toolbar->getOrderDirection('price'))->toBe('asc');
 });
 
-it('gives the default direction of the page to the default sort only', function () {
+it('gives the default direction of the page to the default sort only', function (): void {
     $toolbar = Mage::app()->getLayout()->createBlock('catalog/product_list_toolbar')
         ->setAvailableOrders(['relevance' => 'Relevance', 'name' => 'Name', 'price' => 'Price'])
         ->setDefaultOrder('relevance')

@@ -95,7 +95,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
 
         // Delete removed stores
         $delete = array_diff($oldStores, $newStores);
-        if (!empty($delete)) {
+        if ($delete !== []) {
             $adapter->delete($table, [
                 'post_id = ?' => (int) $post->getId(),
                 'store_id IN (?)' => $delete,
@@ -104,7 +104,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
 
         // Insert new stores
         $insert = array_diff($newStores, $oldStores);
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $data = [];
             foreach ($insert as $storeId) {
                 $data[] = [
@@ -124,7 +124,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
             ->from($this->_storeTable, 'store_id')
-            ->where('post_id = ?', (int) $postId);
+            ->where('post_id = ?', $postId);
 
         return $adapter->fetchCol($select);
     }
@@ -311,7 +311,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         $table = $this->getEntityTable();
         $data = array_intersect_key($this->_prepareDataForTable($object, $table), array_flip($this->getStaticAttributeCodes()));
 
-        if (!empty($data) && $object->getId()) {
+        if ($data !== [] && $object->getId()) {
             $this->_getWriteAdapter()->update($table, $data, ['entity_id = ?' => $object->getId()]);
         }
 
@@ -343,7 +343,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
             ->from($this->getTable('blog/post_category'), 'category_id')
-            ->where('post_id = ?', (int) $postId);
+            ->where('post_id = ?', $postId);
 
         return $adapter->fetchCol($select);
     }
@@ -358,7 +358,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         $adapter = $this->_getWriteAdapter();
 
         $delete = array_diff($oldCategoryIds, $newCategoryIds);
-        if (!empty($delete)) {
+        if ($delete !== []) {
             $adapter->delete($table, [
                 'post_id = ?' => (int) $post->getId(),
                 'category_id IN (?)' => $delete,
@@ -366,7 +366,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         }
 
         $insert = array_diff($newCategoryIds, $oldCategoryIds);
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $data = [];
             foreach ($insert as $categoryId) {
                 $data[] = [

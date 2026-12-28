@@ -17,10 +17,10 @@ use Symfony\AI\Agent\Agent;
 use Symfony\AI\Agent\InputProcessor\SystemPromptInputProcessor;
 use Symfony\AI\Agent\Toolbox\ToolExecutorInterface;
 
-final class AgentFactory
+final readonly class AgentFactory
 {
     public function __construct(
-        private readonly McpToolbox $toolbox,
+        private McpToolbox $toolbox,
     ) {}
 
     public function create(string $systemPrompt, ToolExecutorInterface $executor, ?int $storeId = null, ?int $maxToolCalls = null): Agent

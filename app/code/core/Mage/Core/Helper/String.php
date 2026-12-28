@@ -281,7 +281,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         if (is_null($string)) {
             return '';
         }
-        return '"libiconv"' == ICONV_IMPL
+        return '"libiconv"' === ICONV_IMPL
             ? iconv(self::ICONV_CHARSET, self::ICONV_CHARSET . '//IGNORE', (string) $string)
             : (string) $string;
     }
@@ -291,7 +291,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      */
     public function strpos(string $haystack, string $needle, int $offset = 0): int|false
     {
-        return iconv_strpos((string) $haystack, (string) $needle, $offset, self::ICONV_CHARSET);
+        return iconv_strpos($haystack, $needle, $offset, self::ICONV_CHARSET);
     }
 
     /**
@@ -303,7 +303,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      */
     public function sortMultibyte(array &$sort, bool $preserveKeys = false): array|false
     {
-        if (empty($sort)) {
+        if ($sort === []) {
             return false;
         }
         $sorted = $this->sortByStoreLocale($sort);
@@ -322,7 +322,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      */
     public function ksortMultibyte(array &$sort): array|false
     {
-        if (empty($sort)) {
+        if ($sort === []) {
             return false;
         }
         $order = array_flip(array_values($this->sortByStoreLocale(array_keys($sort))));
@@ -399,7 +399,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     {
         $preparedParam = [];
         $param = explode('=', $str);
-        $preparedParam['key'] = urldecode((string) array_shift($param));
+        $preparedParam['key'] = urldecode(array_shift($param));
         $preparedParam['value'] = urldecode((string) array_shift($param));
 
         return $preparedParam;

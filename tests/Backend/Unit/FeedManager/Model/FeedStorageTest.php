@@ -142,7 +142,7 @@ class FeedStorageCollectionCounter extends Maho_FeedManager_Model_Generator
     }
 }
 
-describe('FeedManager on the media and feeds mounts', function () {
+describe('FeedManager on the media and feeds mounts', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_feeds_' . uniqid();
         mkdir($this->root . '/media', 0777, true);
@@ -282,7 +282,7 @@ describe('FeedManager on the media and feeds mounts', function () {
             $processCalls++;
         } while ($result['status'] === Maho_FeedManager_Model_Generator_Batch::STATUS_PROCESSING && $processCalls < $init['batches_total']);
         $parts = array_map(
-            fn($item) => basename($item->path()),
+            fn($item): string => basename($item->path()),
             iterator_to_array($this->feeds->listContents($jobId, false)),
         );
         $final = new Maho_FeedManager_Model_Generator_Batch()->finalize($jobId);

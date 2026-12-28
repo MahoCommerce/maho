@@ -13,7 +13,7 @@ uses(Tests\MahoBackendTestCase::class);
  * Mage_Core_Model_App::emulate() runs a callback in another store. After the callback, the store, the design,
  * the locale and the translator must be the ones of the caller, also when the callback throws.
  */
-describe('Store emulation puts back the environment of the caller', function () {
+describe('Store emulation puts back the environment of the caller', function (): void {
     $otherLocale = fn(): string => Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, 1) === 'de_DE' ? 'fr_FR' : 'de_DE';
 
     $startAdmin = function (string $locale): void {
@@ -30,7 +30,7 @@ describe('Store emulation puts back the environment of the caller', function () 
             ->and(Mage::app()->getTranslator()->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_AREA))->toBe(Mage_Core_Model_App_Area::AREA_ADMINHTML);
     };
 
-    it('runs the callback in the emulated store and returns its result', function () use ($startAdmin, $otherLocale) {
+    it('runs the callback in the emulated store and returns its result', function () use ($startAdmin, $otherLocale): void {
         $startAdmin($otherLocale());
 
         $inside = Mage::app()->emulate(1, fn(): array => [
@@ -42,16 +42,16 @@ describe('Store emulation puts back the environment of the caller', function () 
         expect($inside)->toBe([1, Mage_Core_Model_App_Area::AREA_FRONTEND, Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, 1)]);
     });
 
-    it('puts back the environment when the callback throws an Error', function () use ($startAdmin, $expectAdmin, $otherLocale) {
+    it('puts back the environment when the callback throws an Error', function () use ($startAdmin, $expectAdmin, $otherLocale): void {
         $locale = $otherLocale();
         $startAdmin($locale);
 
-        expect(fn() => Mage::app()->emulate(1, fn() => throw new \Error('Render failed')))->toThrow(\Error::class, 'Render failed');
+        expect(fn() => Mage::app()->emulate(1, fn(): never => throw new \Error('Render failed')))->toThrow(\Error::class, 'Render failed');
 
         $expectAdmin($locale);
     });
 
-    it('keeps the locale of the caller when the request already runs in the store and the area', function () use ($startAdmin, $otherLocale) {
+    it('keeps the locale of the caller when the request already runs in the store and the area', function () use ($startAdmin, $otherLocale): void {
         $locale = $otherLocale();
         $startAdmin($locale);
         $translator = Mage::app()->getTranslator()->getState();
@@ -62,7 +62,7 @@ describe('Store emulation puts back the environment of the caller', function () 
             ->and(Mage::app()->getTranslator()->getState())->toEqual($translator);
     });
 
-    it('puts back what the callback changes when the request already runs in the store', function () use ($otherLocale) {
+    it('puts back what the callback changes when the request already runs in the store', function () use ($otherLocale): void {
         Mage::app()->setCurrentStore(1);
         $design = Mage::getDesign()->setStore(1)->setArea(Mage_Core_Model_App_Area::AREA_FRONTEND);
         Mage::app()->getTranslator()->init(Mage_Core_Model_App_Area::AREA_FRONTEND);
@@ -81,29 +81,29 @@ describe('Store emulation puts back the environment of the caller', function () 
             ->and(Mage::app()->getTranslator()->getState())->toEqual($translator);
     });
 
-    it('loads the translations when the request runs in the store but has none for the area', function () {
+    it('loads the translations when the request runs in the store but has none for the area', function (): void {
         Mage::app()->setCurrentStore(1);
         Mage::getDesign()->setStore(1)->setArea(Mage_Core_Model_App_Area::AREA_FRONTEND);
 
-        $area = Mage::app()->emulate(1, fn() => Mage::app()->getTranslator()->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_AREA));
+        $area = Mage::app()->emulate(1, fn(): false|int|string|null => Mage::app()->getTranslator()->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_AREA));
 
         expect($area)->toBe(Mage_Core_Model_App_Area::AREA_FRONTEND);
     });
 
-    it('loads the translations of the store when only the current store changed', function () {
+    it('loads the translations of the store when only the current store changed', function (): void {
         Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
         Mage::getDesign()->setArea(Mage_Core_Model_App_Area::AREA_FRONTEND);
         Mage::app()->getTranslator()->init(Mage_Core_Model_App_Area::AREA_FRONTEND);
 
         $translatorStore = Mage::app()->withStore(1, fn() => Mage::app()->emulate(
             1,
-            fn() => Mage::app()->getTranslator()->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_STORE),
+            fn(): false|int|string|null => Mage::app()->getTranslator()->getConfig(Mage_Core_Model_Translate::CONFIG_KEY_STORE),
         ));
 
         expect((int) $translatorStore)->toBe(1);
     });
 
-    it('puts back the package and the theme of the caller', function () {
+    it('puts back the package and the theme of the caller', function (): void {
         Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
         $design = Mage::getDesign();
         $design->setStore(Mage_Core_Model_App::ADMIN_STORE_ID)->setArea(Mage_Core_Model_App_Area::AREA_FRONTEND)->setTheme('emulation_test');
@@ -116,7 +116,7 @@ describe('Store emulation puts back the environment of the caller', function () 
             ->and($design->getTheme('template'))->toBe('emulation_test');
     });
 
-    it('runs the admin store in the admin area, with the package of the admin', function () {
+    it('runs the admin store in the admin area, with the package of the admin', function (): void {
         Mage::app()->setCurrentStore(1);
         Mage::getDesign()->setStore(1)->setArea(Mage_Core_Model_App_Area::AREA_FRONTEND);
 
@@ -131,7 +131,7 @@ describe('Store emulation puts back the environment of the caller', function () 
         ])->and(Mage::getDesign()->getArea())->toBe(Mage_Core_Model_App_Area::AREA_FRONTEND);
     });
 
-    it('puts back the environment when an email template throws an Error', function () use ($startAdmin, $expectAdmin, $otherLocale) {
+    it('puts back the environment when an email template throws an Error', function () use ($startAdmin, $expectAdmin, $otherLocale): void {
         $locale = $otherLocale();
         $startAdmin($locale);
 
@@ -166,7 +166,7 @@ describe('Store emulation puts back the environment of the caller', function () 
         return $template->getProcessedTemplate([]);
     };
 
-    it('renders an email template in the store that its design config names by code', function () use ($startAdmin, $otherLocale, $renderStoreAndArea) {
+    it('renders an email template in the store that its design config names by code', function () use ($startAdmin, $otherLocale, $renderStoreAndArea): void {
         $startAdmin($otherLocale());
 
         $rendered = $renderStoreAndArea(['area' => Mage_Core_Model_App_Area::AREA_FRONTEND, 'store' => Mage::app()->getStore(1)->getCode()]);
@@ -174,7 +174,7 @@ describe('Store emulation puts back the environment of the caller', function () 
         expect($rendered)->toBe('1|' . Mage_Core_Model_App_Area::AREA_FRONTEND);
     });
 
-    it('renders an email template for the admin store in the admin area', function () use ($renderStoreAndArea) {
+    it('renders an email template for the admin store in the admin area', function () use ($renderStoreAndArea): void {
         Mage::app()->setCurrentStore(1);
         Mage::getDesign()->setStore(1)->setArea(Mage_Core_Model_App_Area::AREA_FRONTEND);
 
@@ -184,7 +184,7 @@ describe('Store emulation puts back the environment of the caller', function () 
             ->and(Mage::getDesign()->getArea())->toBe(Mage_Core_Model_App_Area::AREA_FRONTEND);
     });
 
-    it('dispatches the event of an email in the store of its design config', function () {
+    it('dispatches the event of an email in the store of its design config', function (): void {
         Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
         $observer = new class {
             public ?int $storeId = null;
@@ -213,12 +213,12 @@ describe('Store emulation puts back the environment of the caller', function () 
             ->and((int) Mage::app()->getStore()->getId())->toBe(Mage_Core_Model_App::ADMIN_STORE_ID);
     });
 
-    it('keeps startEnvironmentEmulation() and stopEnvironmentEmulation() working', function () use ($startAdmin, $expectAdmin, $otherLocale) {
+    it('keeps startEnvironmentEmulation() and stopEnvironmentEmulation() working', function () use ($startAdmin, $expectAdmin, $otherLocale): void {
         $locale = $otherLocale();
         $startAdmin($locale);
 
         // The methods are deprecated, and developer mode turns the deprecation into an exception
-        withoutDeprecations(function () {
+        withoutDeprecations(function (): void {
             $emulation = Mage::getModel('core/app_emulation');
             $environment = $emulation->startEnvironmentEmulation(1);
             expect((int) Mage::app()->getStore()->getId())->toBe(1);
@@ -228,12 +228,12 @@ describe('Store emulation puts back the environment of the caller', function () 
         $expectAdmin($locale);
     });
 
-    it('keeps emulateDesign() and revertDesign() working', function () use ($startAdmin, $expectAdmin, $otherLocale) {
+    it('keeps emulateDesign() and revertDesign() working', function () use ($startAdmin, $expectAdmin, $otherLocale): void {
         $locale = $otherLocale();
         $startAdmin($locale);
         Mage::getDesign()->setStore(Mage_Core_Model_App::ADMIN_STORE_ID);
 
-        withoutDeprecations(function () {
+        withoutDeprecations(function (): void {
             $template = Mage::getModel('core/email_template');
             $template->emulateDesign(1);
             expect((int) Mage::app()->getStore()->getId())->toBe(1);

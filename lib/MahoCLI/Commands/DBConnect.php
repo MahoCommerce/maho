@@ -50,7 +50,7 @@ class DBConnect extends BaseMahoCommand
 
     private function connectSqlite(\Maho\Simplexml\Element|false $connConfig): int
     {
-        $dbPath = BP . DS . 'var' . DS . 'db' . DS . (string) $connConfig->dbname;
+        $dbPath = BP . DS . 'var' . DS . 'db' . DS . $connConfig->dbname;
 
         $command = sprintf(
             'sqlite3 %s',

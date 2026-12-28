@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
+use Mage\Core\Api\Store;
+use Mage\Core\Api\StoreConfig;
 use Mage\Core\Api\StoreConfigProvider;
 use Mage\Core\Api\StoreProcessor;
 use Mage\Core\Api\StoreProvider;
@@ -108,8 +110,8 @@ it('saves a store view through the service on the admin page and in the importer
         ->and($savedStores)->toBe(['parity_admin', 'parity_import'])
         ->and(storeParityStore('parity_admin')->getName())->toBe('Admin View')
         ->and(storeParityStore('parity_import')->getName())->toBe('Import View')
-        ->and((int) storeParityStore('parity_admin')->getWebsiteId())->toBe((int) $this->website->getId())
-        ->and((int) storeParityStore('parity_import')->getWebsiteId())->toBe((int) $this->website->getId());
+        ->and(storeParityStore('parity_admin')->getWebsiteId())->toBe((int) $this->website->getId())
+        ->and(storeParityStore('parity_import')->getWebsiteId())->toBe((int) $this->website->getId());
 });
 
 it('refuses a store view code with the same rule on the admin page and in the importer', function (): void {
@@ -133,7 +135,7 @@ it('refuses to delete the default store view, store group and website of a websi
 })->with([
     'the default store view' => ['store', fn(Mage_Core_Model_Website $website): int => (int) $website->getDefaultStore()->getId(), 'This store view cannot be deleted.'],
     'the default store group' => ['group', fn(Mage_Core_Model_Website $website): int => (int) $website->getDefaultGroupId(), 'This store cannot be deleted.'],
-    'the default website' => ['website', fn(Mage_Core_Model_Website $website): int => (int) Mage::app()->getDefaultStoreView()->getWebsiteId(), 'This website cannot be deleted.'],
+    'the default website' => ['website', fn(Mage_Core_Model_Website $website): int => Mage::app()->getDefaultStoreView()->getWebsiteId(), 'This website cannot be deleted.'],
     'an unknown store view' => ['store', fn(Mage_Core_Model_Website $website): int => 9999, "Store view doesn't exist"],
 ]);
 
@@ -144,10 +146,10 @@ it('shows only the active store views in the API', function (): void {
     $provider = new StoreProvider(TransportParity::adminSecurity());
 
     $codes = array_map(fn($dto): string => $dto->code, $provider->provide(new Get(), []));
-    $item = TransportParity::api(fn() => $provider->provide(new Get(), ['id' => (int) $store->getId()]));
-    $switch = TransportParity::api(fn() => new StoreProcessor(TransportParity::adminSecurity())
+    $item = TransportParity::api(fn(): array|Store => $provider->provide(new Get(), ['id' => (int) $store->getId()]));
+    $switch = TransportParity::api(fn(): Store => new StoreProcessor(TransportParity::adminSecurity())
         ->process(null, new Post(), ['storeCode' => STORE_PARITY_WEBSITE]));
-    $config = TransportParity::api(fn() => new StoreConfigProvider(TransportParity::adminSecurity())
+    $config = TransportParity::api(fn(): StoreConfig => new StoreConfigProvider(TransportParity::adminSecurity())
         ->provide(new Get(), ['storeCode' => STORE_PARITY_WEBSITE]));
 
     expect($codes)->not->toContain(STORE_PARITY_WEBSITE)

@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * rescan it for directives, otherwise a customer name or a payment failure reason becomes
  * a code execution vector.
  */
-describe('Email template variable values stay inert', function () {
+describe('Email template variable values stay inert', function (): void {
     $payloads = [
         'block' => '{{block type="core/template" template="page/html/head.phtml"}}',
         'method call' => '{{var this.getTemplateText()}}',
@@ -23,7 +23,7 @@ describe('Email template variable values stay inert', function () {
     ];
 
     foreach ($payloads as $label => $payload) {
-        test("a $label directive inside a variable value renders as literal text", function () use ($payload) {
+        test("a $label directive inside a variable value renders as literal text", function () use ($payload): void {
             $template = Mage::getModel('core/email_template');
             $template->setTemplateType(Mage_Core_Model_Email_Template::TYPE_HTML);
             $template->setTemplateText('<p>Reason: {{var reason}}</p>');
@@ -34,7 +34,7 @@ describe('Email template variable values stay inert', function () {
         });
     }
 
-    test('a directive inside the template styles renders as literal text', function () {
+    test('a directive inside the template styles renders as literal text', function (): void {
         $payload = '{{block type="core/template" template="page/html/head.phtml"}}';
         $template = Mage::getModel('core/email_template');
         $template->setTemplateType(Mage_Core_Model_Email_Template::TYPE_HTML);
@@ -46,7 +46,7 @@ describe('Email template variable values stay inert', function () {
         expect($html)->toContain($payload);
     });
 
-    test('a directive inside the subject variable renders as literal text', function () {
+    test('a directive inside the subject variable renders as literal text', function (): void {
         $payload = '{{var this.getTemplateText()}}';
         $template = Mage::getModel('core/email_template');
         $template->setTemplateSubject('Order {{var reason}}');
@@ -54,7 +54,7 @@ describe('Email template variable values stay inert', function () {
         expect($template->getProcessedTemplateSubject(['reason' => $payload]))->toContain($payload);
     });
 
-    test('a variable value that repeats a later directive of the template renders as literal text', function () {
+    test('a variable value that repeats a later directive of the template renders as literal text', function (): void {
         $template = Mage::getModel('core/email_template');
         $template->setTemplateType(Mage_Core_Model_Email_Template::TYPE_HTML);
         $template->setTemplateText('<p>{{var reason}}</p><p>{{var secret}}</p>');

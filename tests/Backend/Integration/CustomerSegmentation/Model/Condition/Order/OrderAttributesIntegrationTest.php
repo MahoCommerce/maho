@@ -9,16 +9,16 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Order Attributes Condition Integration Tests', function () {
-    beforeEach(function () {
+describe('Order Attributes Condition Integration Tests', function (): void {
+    beforeEach(function (): void {
         $this->customers = createOrderAttributesTestData();
     });
 
-    describe('Basic Order Field Attributes', function () {
+    describe('Basic Order Field Attributes', function (): void {
         $createdSince = date('Y-m-d', strtotime('-30 days'));
         $updatedSince = date('Y-m-d', strtotime('-15 days'));
 
-        test('matches the customers by a field of one of their orders', function (string $attribute, string $operator, string $value, ?string $member, Closure $matches) {
+        test('matches the customers by a field of one of their orders', function (string $attribute, string $operator, string $value, ?string $member, Closure $matches): void {
             $segment = createOrderAttributesTestSegment('Order ' . $attribute, [
                 'type' => 'customersegmentation/segment_condition_order_attributes',
                 'attribute' => $attribute,
@@ -39,32 +39,32 @@ describe('Order Attributes Condition Integration Tests', function () {
                         break;
                     }
                 }
-                expect($hasMatchingOrder)->toBe(true, "Customer {$customerId} has no order with {$attribute} {$operator} {$value}");
+                expect($hasMatchingOrder)->toBeTrue("Customer {$customerId} has no order with {$attribute} {$operator} {$value}");
             }
         })->with([
-            'total quantity' => ['total_qty', '>=', '5', 'High Value', fn($o) => (float) $o->getTotalQtyOrdered() >= 5],
-            'total amount' => ['total_amount', '>=', '200.00', 'High Value', fn($o) => (float) $o->getGrandTotal() >= 200.00],
-            'subtotal' => ['subtotal', '>=', '150.00', 'High Value', fn($o) => (float) $o->getSubtotal() >= 150.00],
-            'tax amount' => ['tax_amount', '>=', '15.00', 'High Value', fn($o) => (float) $o->getTaxAmount() >= 15.00],
-            'shipping amount' => ['shipping_amount', '>=', '20.00', null, fn($o) => (float) $o->getShippingAmount() >= 20.00],
-            'discount amount' => ['discount_amount', '>=', '10.00', null, fn($o) => abs((float) $o->getDiscountAmount()) >= 10.00],
-            'grand total' => ['grand_total', '>=', '500.00', null, fn($o) => (float) $o->getGrandTotal() >= 500.00],
-            'status' => ['status', '==', 'complete', 'High Value', fn($o) => $o->getStatus() === 'complete'],
-            'status is not canceled' => ['status', '!=', 'canceled', 'Recent Buyer', fn($o) => $o->getStatus() !== 'canceled'],
-            'creation date' => ['created_at', '>=', $createdSince, 'Recent Buyer', fn($o) => date('Y-m-d', strtotime($o->getCreatedAt())) >= $createdSince],
-            'update date' => ['updated_at', '>=', $updatedSince, 'Recent Buyer', fn($o) => date('Y-m-d', strtotime($o->getUpdatedAt())) >= $updatedSince],
-            'currency' => ['currency_code', '==', 'USD', 'High Value', fn($o) => $o->getOrderCurrencyCode() === 'USD'],
-            'store' => ['store_id', '==', '1', 'High Value', fn($o) => (int) $o->getStoreId() === 1],
-            'payment method' => ['payment_method', '==', 'checkmo', 'High Value', fn($o) => $o->getPayment() && $o->getPayment()->getMethod() === 'checkmo'],
-            'shipping method' => ['shipping_method', '{}', 'flatrate', 'High Value', fn($o) => str_contains((string) $o->getShippingMethod(), 'flatrate')],
-            'any coupon' => ['coupon_code', '!=', '', 'High Value', fn($o) => !empty($o->getCouponCode())],
-            'specific coupon' => ['coupon_code', '==', 'SAVE10', 'High Value', fn($o) => $o->getCouponCode() === 'SAVE10'],
-            'positive amount' => ['total_amount', '>', '0', 'Recent Buyer', fn($o) => (float) $o->getGrandTotal() > 0],
+            'total quantity' => ['total_qty', '>=', '5', 'High Value', fn($o): bool => (float) $o->getTotalQtyOrdered() >= 5],
+            'total amount' => ['total_amount', '>=', '200.00', 'High Value', fn($o): bool => (float) $o->getGrandTotal() >= 200.00],
+            'subtotal' => ['subtotal', '>=', '150.00', 'High Value', fn($o): bool => (float) $o->getSubtotal() >= 150.00],
+            'tax amount' => ['tax_amount', '>=', '15.00', 'High Value', fn($o): bool => (float) $o->getTaxAmount() >= 15.00],
+            'shipping amount' => ['shipping_amount', '>=', '20.00', null, fn($o): bool => (float) $o->getShippingAmount() >= 20.00],
+            'discount amount' => ['discount_amount', '>=', '10.00', null, fn($o): bool => abs((float) $o->getDiscountAmount()) >= 10.00],
+            'grand total' => ['grand_total', '>=', '500.00', null, fn($o): bool => (float) $o->getGrandTotal() >= 500.00],
+            'status' => ['status', '==', 'complete', 'High Value', fn($o): bool => $o->getStatus() === 'complete'],
+            'status is not canceled' => ['status', '!=', 'canceled', 'Recent Buyer', fn($o): bool => $o->getStatus() !== 'canceled'],
+            'creation date' => ['created_at', '>=', $createdSince, 'Recent Buyer', fn($o): bool => date('Y-m-d', strtotime($o->getCreatedAt())) >= $createdSince],
+            'update date' => ['updated_at', '>=', $updatedSince, 'Recent Buyer', fn($o): bool => date('Y-m-d', strtotime($o->getUpdatedAt())) >= $updatedSince],
+            'currency' => ['currency_code', '==', 'USD', 'High Value', fn($o): bool => $o->getOrderCurrencyCode() === 'USD'],
+            'store' => ['store_id', '==', '1', 'High Value', fn($o): bool => (int) $o->getStoreId() === 1],
+            'payment method' => ['payment_method', '==', 'checkmo', 'High Value', fn($o): bool => $o->getPayment() && $o->getPayment()->getMethod() === 'checkmo'],
+            'shipping method' => ['shipping_method', '{}', 'flatrate', 'High Value', fn($o): bool => str_contains((string) $o->getShippingMethod(), 'flatrate')],
+            'any coupon' => ['coupon_code', '!=', '', 'High Value', fn($o): bool => !empty($o->getCouponCode())],
+            'specific coupon' => ['coupon_code', '==', 'SAVE10', 'High Value', fn($o): bool => $o->getCouponCode() === 'SAVE10'],
+            'positive amount' => ['total_amount', '>', '0', 'Recent Buyer', fn($o): bool => (float) $o->getGrandTotal() > 0],
         ]);
     });
 
-    describe('Payment Method Conditions (with SQL Join)', function () {
-        test('payment method condition generates correct SQL with join', function () {
+    describe('Payment Method Conditions (with SQL Join)', function (): void {
+        test('payment method condition generates correct SQL with join', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('payment_method');
             $condition->setOperator('==');
@@ -80,8 +80,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         });
     });
 
-    describe('Calculated Fields - Days Since Last Order', function () {
-        test('matches the customers by the days since their last order', function (string $operator, string $value, string $member, string $other) {
+    describe('Calculated Fields - Days Since Last Order', function (): void {
+        test('matches the customers by the days since their last order', function (string $operator, string $value, string $member, string $other): void {
             $segment = createOrderAttributesTestSegment('Last Order ' . $operator . ' ' . $value, [
                 'type' => 'customersegmentation/segment_condition_order_attributes',
                 'attribute' => 'days_since_last_order',
@@ -112,8 +112,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         ]);
     });
 
-    describe('Calculated Fields - Average Order Amount', function () {
-        test('finds customers with high average order value', function () {
+    describe('Calculated Fields - Average Order Amount', function (): void {
+        test('finds customers with high average order value', function (): void {
             $segment = createOrderAttributesTestSegment('High AOV Customers', [
                 'type' => 'customersegmentation/segment_condition_order_attributes',
                 'attribute' => 'average_order_amount',
@@ -140,8 +140,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         });
     });
 
-    describe('Calculated Fields - Total Ordered Amount', function () {
-        test('finds customers with high total order amount', function () {
+    describe('Calculated Fields - Total Ordered Amount', function (): void {
+        test('finds customers with high total order amount', function (): void {
             $segment = createOrderAttributesTestSegment('High Total Customers', [
                 'type' => 'customersegmentation/segment_condition_order_attributes',
                 'attribute' => 'total_ordered_amount',
@@ -166,8 +166,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         });
     });
 
-    describe('Dynamic Option Loading', function () {
-        test('loads order status options dynamically', function () {
+    describe('Dynamic Option Loading', function (): void {
+        test('loads order status options dynamically', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('status');
 
@@ -183,10 +183,10 @@ describe('Order Attributes Condition Integration Tests', function () {
                     break;
                 }
             }
-            expect($hasStatusOptions)->toBe(true);
+            expect($hasStatusOptions)->toBeTrue();
         });
 
-        test('loads payment method options dynamically', function () {
+        test('loads payment method options dynamically', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('payment_method');
 
@@ -203,10 +203,10 @@ describe('Order Attributes Condition Integration Tests', function () {
                     break;
                 }
             }
-            expect($hasCheckmo)->toBe(true);
+            expect($hasCheckmo)->toBeTrue();
         });
 
-        test('loads shipping method options dynamically', function () {
+        test('loads shipping method options dynamically', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('shipping_method');
 
@@ -218,15 +218,15 @@ describe('Order Attributes Condition Integration Tests', function () {
             // Should include flatrate shipping options
             $hasFlatrate = false;
             foreach ($options as $option) {
-                if (strpos($option['value'], 'flatrate') !== false) {
+                if (str_contains($option['value'], 'flatrate')) {
                     $hasFlatrate = true;
                     break;
                 }
             }
-            expect($hasFlatrate)->toBe(true);
+            expect($hasFlatrate)->toBeTrue();
         });
 
-        test('loads currency options dynamically', function () {
+        test('loads currency options dynamically', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('currency_code');
 
@@ -243,10 +243,10 @@ describe('Order Attributes Condition Integration Tests', function () {
                     break;
                 }
             }
-            expect($hasUSD)->toBe(true);
+            expect($hasUSD)->toBeTrue();
         });
 
-        test('loads store options dynamically', function () {
+        test('loads store options dynamically', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes');
             $condition->setAttribute('store_id');
 
@@ -260,8 +260,8 @@ describe('Order Attributes Condition Integration Tests', function () {
         });
     });
 
-    describe('SQL Generation and Performance', function () {
-        test('generates valid SQL for all supported attributes', function () {
+    describe('SQL Generation and Performance', function (): void {
+        test('generates valid SQL for all supported attributes', function (): void {
             $attributes = [
                 'total_qty', 'total_amount', 'subtotal', 'tax_amount', 'shipping_amount',
                 'discount_amount', 'grand_total', 'status', 'created_at', 'updated_at',
@@ -292,7 +292,7 @@ describe('Order Attributes Condition Integration Tests', function () {
                 $sql = $condition->getConditionsSql($adapter);
 
                 // Check that SQL is either a string or false
-                expect(is_string($sql) || $sql === false)->toBe(true, "Attribute '{$attribute}' must return string or false, got: " . gettype($sql));
+                expect(is_string($sql) || $sql === false)->toBeTrue("Attribute '{$attribute}' must return string or false, got: " . gettype($sql));
 
                 if ($sql !== false && $sql !== null) {
                     expect($sql)->toContain('e.entity_id IN');
@@ -300,7 +300,7 @@ describe('Order Attributes Condition Integration Tests', function () {
             }
         });
 
-        test('SQL contains proper subqueries for calculated fields', function () {
+        test('SQL contains proper subqueries for calculated fields', function (): void {
             $calculatedFields = [
                 'days_since_last_order' => ['pattern' => '/DATEDIFF|::date|DATE\\(|JULIANDAY/', 'contains' => ['MAX(o.created_at)', 'HAVING']],
                 'average_order_amount' => ['contains' => ['AVG(o.base_grand_total)', "o.state NOT IN ('canceled')", 'HAVING']],

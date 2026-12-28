@@ -97,14 +97,14 @@ function customerSetTestTaxClassId(): int
     return (int) Mage::getModel('customer/group')->load(1)->getData('tax_class_id');
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->suffix = substr(uniqid(), -6);
     $this->attributes = [];
     $this->sets = [];
     $this->groups = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->attributes as $attribute) {
         $attribute->delete();
     }
@@ -117,7 +117,7 @@ afterEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('shows a customer attribute only to the groups whose set holds it', function () {
+it('shows a customer attribute only to the groups whose set holds it', function (): void {
     $set = $this->sets[] = customerSetTestCreateSet('customer', 'Pest Wholesale ' . $this->suffix);
     $code = 'pest_reg_' . $this->suffix;
     $this->attributes[] = customerSetTestCreateAttribute('customer', $code, (int) $set->getId(), ['customer_account_create']);
@@ -141,7 +141,7 @@ it('shows a customer attribute only to the groups whose set holds it', function 
         ->and(customerSetTestFormCodes('customer_account_create', $retailCustomer))->toContain('email');
 });
 
-it('uses the address set of the group of the quote for a quote address', function () {
+it('uses the address set of the group of the quote for a quote address', function (): void {
     $set = $this->sets[] = customerSetTestCreateSet('customer_address', 'Pest B2B Address ' . $this->suffix);
     $code = 'pest_hours_' . $this->suffix;
     $this->attributes[] = customerSetTestCreateAttribute('customer_address', $code, (int) $set->getId(), ['customer_address_edit']);
@@ -164,7 +164,7 @@ it('uses the address set of the group of the quote for a quote address', functio
         ->and(customerSetTestFormCodes('customer_address_edit', $guestAddress))->toContain('city');
 });
 
-it('keeps the order of the address forms when a set is made from the default set', function () {
+it('keeps the order of the address forms when a set is made from the default set', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_read');
     $formOrders = fn(): array => array_map(intval(...), $adapter->fetchPairs($adapter->select()
@@ -178,7 +178,7 @@ it('keeps the order of the address forms when a set is made from the default set
     expect($formOrders())->toBe($before);
 });
 
-it('puts a new attribute that names no set into the default set, which every group without a set uses', function () {
+it('puts a new attribute that names no set into the default set, which every group without a set uses', function (): void {
     $code = 'pest_default_' . $this->suffix;
     $attribute = $this->attributes[] = customerSetTestCreateAttribute('customer', $code, null, ['customer_account_edit']);
     $defaultSetId = (int) Mage::getSingleton('eav/config')->getEntityType('customer')->getDefaultAttributeSetId();
@@ -192,7 +192,7 @@ it('puts a new attribute that names no set into the default set, which every gro
         ->and(customerSetTestFormCodes('customer_account_edit', Mage::getModel('customer/customer')->setGroupId(1)))->toContain($code);
 });
 
-it('hides an attribute that is in no set from every group', function () {
+it('hides an attribute that is in no set from every group', function (): void {
     $code = 'pest_loose_' . $this->suffix;
     $this->attributes[] = customerSetTestCreateAttribute('customer', $code, null, ['customer_account_edit']);
     Mage::getSingleton('core/resource')->getConnection('core_write')->delete(
@@ -206,7 +206,7 @@ it('hides an attribute that is in no set from every group', function () {
         ->and(customerSetTestFormCodes('customer_account_edit', $customer))->toContain('email');
 });
 
-it('puts each form attribute that is in no set into the default set during the upgrade', function () {
+it('puts each form attribute that is in no set into the default set during the upgrade', function (): void {
     $code = 'pest_upgrade_' . $this->suffix;
     $attribute = $this->attributes[] = customerSetTestCreateAttribute('customer_address', $code, null, ['customer_address_edit']);
     $resource = Mage::getSingleton('core/resource');
@@ -226,7 +226,7 @@ it('puts each form attribute that is in no set into the default set during the u
     expect($setIds)->toBe([(int) Mage::getSingleton('eav/config')->getEntityType('customer_address')->getDefaultAttributeSetId()]);
 });
 
-it('refuses a group set of another entity type', function () {
+it('refuses a group set of another entity type', function (): void {
     $productSetId = (int) Mage::getSingleton('eav/config')->getEntityType('catalog_product')->getDefaultAttributeSetId();
     $group = Mage::getModel('customer/group')
         ->setCode('Pest Bad ' . $this->suffix)
@@ -236,7 +236,7 @@ it('refuses a group set of another entity type', function () {
     expect(fn() => $group->save())->toThrow(Mage_Core_Exception::class);
 });
 
-it('saves the forms, the rules and the website modes of a new customer attribute from the admin', function () {
+it('saves the forms, the rules and the website modes of a new customer attribute from the admin', function (): void {
     $code = 'pest_admin_' . $this->suffix;
     $websiteId = (int) Mage::app()->getWebsite(true)->getId();
     customerSetTestAdminSave([
@@ -266,7 +266,7 @@ it('saves the forms, the rules and the website modes of a new customer attribute
         ->toBe([$websiteId => ['is_visible' => 1, 'is_required' => 1]]);
 });
 
-it('keeps a filter and a rule that the admin form does not offer', function () {
+it('keeps a filter and a rule that the admin form does not offer', function (): void {
     $before = Mage::getModel('customer/attribute')->loadByCode('customer', 'dob');
     $filter = $before->getInputFilter();
     $rules = $before->getValidateRules();
@@ -296,7 +296,7 @@ it('keeps a filter and a rule that the admin form does not offer', function () {
     }
 });
 
-it('lists only the attributes that an admin added on the pages of System > Attributes', function (string $entityTypeCode, string $systemCode) {
+it('lists only the attributes that an admin added on the pages of System > Attributes', function (string $entityTypeCode, string $systemCode): void {
     $code = 'pest_list_' . $this->suffix;
     $this->attributes[] = customerSetTestCreateAttribute($entityTypeCode, $code, null, []);
     $type = Mage::getSingleton('eav/config')->getEntityType($entityTypeCode);
@@ -307,7 +307,7 @@ it('lists only the attributes that an admin added on the pages of System > Attri
         ->and($codes)->not->toContain($systemCode);
 })->with([['customer', 'firstname'], ['customer', 'created_in'], ['customer_address', 'city']]);
 
-it('lists a customer attribute that the admin set to Hidden', function () {
+it('lists a customer attribute that the admin set to Hidden', function (): void {
     $code = 'pest_hidden_' . $this->suffix;
     $attribute = $this->attributes[] = customerSetTestCreateAttribute('customer', $code, null, []);
     $attribute->setData('is_visible', 0)->save();
@@ -316,7 +316,7 @@ it('lists a customer attribute that the admin set to Hidden', function () {
     expect(Mage::helper('eav')->getManagedAttributeCollection($type)->getColumnValues('attribute_code'))->toContain($code);
 });
 
-it('turns the Default field into is_visible and is_required', function () {
+it('turns the Default field into is_visible and is_required', function (): void {
     $new = Mage::getModel('customer/attribute')
         ->setEntityTypeId((int) Mage::getSingleton('eav/config')->getEntityType('customer')->getId());
 
@@ -328,7 +328,7 @@ it('turns the Default field into is_visible and is_required', function () {
         ->and($new->prepareAdminData(['default_mode' => 'hidden']))->toMatchArray(['is_visible' => 0, 'is_required' => 0]);
 });
 
-it('names the default mode in the website options of a customer attribute', function () {
+it('names the default mode in the website options of a customer attribute', function (): void {
     if (count(Mage::app()->getWebsites()) < 2) {
         $this->markTestSkipped('The store has one website, so the form shows no website options');
     }
@@ -350,7 +350,7 @@ it('names the default mode in the website options of a customer attribute', func
     expect($labels()[''])->toBe('Use Default (Hidden)');
 });
 
-it('puts the attributes of a later group of the set in a fieldset with the label of the store view', function () {
+it('puts the attributes of a later group of the set in a fieldset with the label of the store view', function (): void {
     $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     $set = $this->sets[] = customerSetTestCreateSet('customer', 'Pest Company ' . $this->suffix);
     $group = Mage::getModel('eav/entity_attribute_group')
@@ -380,7 +380,7 @@ it('puts the attributes of a later group of the set in a fieldset with the label
     } finally {
         Mage::app()->setCurrentStore($previousStoreId);
     }
-    $summary = array_map(fn(array $part) => [
+    $summary = array_map(fn(array $part): array => [
         $part['label'],
         array_map(fn($attribute) => $attribute->getAttributeCode(), $part['attributes']),
     ], $groups);
@@ -391,7 +391,7 @@ it('puts the attributes of a later group of the set in a fieldset with the label
     ]);
 });
 
-it('names the customer groups of a set on its edit page, and keeps the values when the set goes', function () {
+it('names the customer groups of a set on its edit page, and keeps the values when the set goes', function (): void {
     $set = $this->sets[] = customerSetTestCreateSet('customer', 'Pest Note ' . $this->suffix);
     $group = $this->groups[] = Mage::getModel('customer/group')
         ->setCode('Pest Note Group ' . $this->suffix)
@@ -410,7 +410,7 @@ it('names the customer groups of a set on its edit page, and keeps the values wh
         ->and($helper->getSetDeleteQuestion($set))->toContain('The values of the customers stay');
 });
 
-it('puts a field whose sort order is lower than every standard field at the top of the form', function () {
+it('puts a field whose sort order is lower than every standard field at the top of the form', function (): void {
     $top = $this->attributes[] = customerSetTestCreateAttribute('customer_address', 'pest_top_' . $this->suffix, null, ['customer_address_edit']);
     $top->setSortOrder(1)->save();
     $bottom = $this->attributes[] = customerSetTestCreateAttribute('customer_address', 'pest_bottom_' . $this->suffix, null, ['customer_address_edit']);
@@ -431,7 +431,7 @@ it('puts a field whose sort order is lower than every standard field at the top 
         ->and($codes(null))->toContain($top->getAttributeCode(), $bottom->getAttributeCode());
 });
 
-it('starts the condition controller only in the block at the bottom of the form', function () {
+it('starts the condition controller only in the block at the bottom of the form', function (): void {
     $type = $this->attributes[] = customerSetTestCreateAttribute('customer_address', 'pest_type_' . $this->suffix, null, ['customer_address_edit']);
     $type->setSortOrder(1)->save();
     $note = $this->attributes[] = customerSetTestCreateAttribute('customer_address', 'pest_note_' . $this->suffix, null, ['customer_address_edit']);

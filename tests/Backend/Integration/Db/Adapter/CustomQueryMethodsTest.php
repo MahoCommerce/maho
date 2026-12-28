@@ -11,7 +11,7 @@ use Maho\Db\Adapter\AdapterInterface;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->sourceTable = $this->adapter->getTableName('core_config_data');
 
@@ -52,13 +52,13 @@ beforeEach(function () {
     $this->adapter->insert($this->tempTableSource, ['name' => 'test3', 'value' => 300]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->adapter->dropTable($this->tempTableSource);
     $this->adapter->dropTable($this->tempTableTarget);
 });
 
-describe('insertFromSelect', function () {
-    it('inserts data from select query', function () {
+describe('insertFromSelect', function (): void {
+    it('inserts data from select query', function (): void {
         $select = $this->adapter->select()
             ->from($this->tempTableSource, ['name', 'value'])
             ->where('value > ?', 100);
@@ -81,7 +81,7 @@ describe('insertFromSelect', function () {
         expect((int) $result[1]['value'])->toBe(300);
     });
 
-    it('handles INSERT ON DUPLICATE UPDATE correctly', function () {
+    it('handles INSERT ON DUPLICATE UPDATE correctly', function (): void {
         // PostgreSQL's ON CONFLICT uses primary key columns, while MySQL's ON DUPLICATE KEY
         // triggers on any unique constraint. This test uses insertOnDuplicate which handles
         // this correctly for both databases.
@@ -109,7 +109,7 @@ describe('insertFromSelect', function () {
         expect((int) $value)->toBe(200);
     });
 
-    it('handles INSERT IGNORE correctly', function () {
+    it('handles INSERT IGNORE correctly', function (): void {
         // Insert initial data
         $this->adapter->insert($this->tempTableTarget, ['name' => 'test1', 'value' => 100]);
 
@@ -131,8 +131,8 @@ describe('insertFromSelect', function () {
     });
 });
 
-describe('updateFromSelect', function () {
-    it('generates update from select SQL', function () {
+describe('updateFromSelect', function (): void {
+    it('generates update from select SQL', function (): void {
         // Test that the method generates proper SQL structure
         $select = $this->adapter->select()
             ->from(['t' => $this->tempTableTarget])
@@ -154,7 +154,7 @@ describe('updateFromSelect', function () {
         expect($sql)->toBeString();
     });
 
-    it('handles cross-table updates with WHERE conditions', function () {
+    it('handles cross-table updates with WHERE conditions', function (): void {
         $select = $this->adapter->select()
             ->from(['t' => $this->tempTableTarget])
             ->join(
@@ -170,8 +170,8 @@ describe('updateFromSelect', function () {
         expect($sql)->toContain('UPDATE');
     });
 
-    describe('with rows', function () {
-        beforeEach(function () {
+    describe('with rows', function (): void {
+        beforeEach(function (): void {
             foreach (['test1', 'test2', 'test3'] as $index => $name) {
                 $this->adapter->insert($this->tempTableTarget, ['name' => $name, 'value' => 0]);
                 $this->adapter->update($this->tempTableSource, ['status' => $index + 1], ['name = ?' => $name]);
@@ -181,17 +181,17 @@ describe('updateFromSelect', function () {
             );
         });
 
-        it('applies the WHERE conditions to every row that a join condition with OR matches', function () {
+        it('applies the WHERE conditions to every row that a join condition with OR matches', function (): void {
             $select = $this->adapter->select()
                 ->join(['s' => $this->tempTableSource], 't.name = s.name OR t.value = s.value', ['value' => 'value'])
                 ->where('s.status = ?', 1);
 
             $this->adapter->query($this->adapter->updateFromSelect($select, ['t' => $this->tempTableTarget]));
 
-            expect(array_map('intval', ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 0]);
+            expect(array_map(intval(...), ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 0]);
         });
 
-        it('keeps an orWhere() condition after the join conditions', function () {
+        it('keeps an orWhere() condition after the join conditions', function (): void {
             $select = $this->adapter->select()
                 ->join(['s' => $this->tempTableSource], 't.name = s.name', ['value' => 'value'])
                 ->where('s.status = ?', 1)
@@ -199,13 +199,13 @@ describe('updateFromSelect', function () {
 
             $this->adapter->query($this->adapter->updateFromSelect($select, ['t' => $this->tempTableTarget]));
 
-            expect(array_map('intval', ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 300]);
+            expect(array_map(intval(...), ($this->targetValues)()))->toBe(['test1' => 100, 'test2' => 0, 'test3' => 300]);
         });
     });
 });
 
-describe('deleteFromSelect', function () {
-    it('deletes rows based on select query', function () {
+describe('deleteFromSelect', function (): void {
+    it('deletes rows based on select query', function (): void {
         // Insert target data
         $this->adapter->insert($this->tempTableTarget, ['name' => 'test1', 'value' => 100]);
         $this->adapter->insert($this->tempTableTarget, ['name' => 'test2', 'value' => 200]);
@@ -231,7 +231,7 @@ describe('deleteFromSelect', function () {
         expect($remaining)->toBe('test1');
     });
 
-    it('deletes with JOIN conditions', function () {
+    it('deletes with JOIN conditions', function (): void {
         $this->adapter->insert($this->tempTableTarget, ['name' => 'test1', 'value' => 100]);
         $this->adapter->insert($this->tempTableTarget, ['name' => 'test4', 'value' => 400]);
 
@@ -252,8 +252,8 @@ describe('deleteFromSelect', function () {
     });
 });
 
-describe('insertOnDuplicate', function () {
-    it('inserts new row when no duplicate exists', function () {
+describe('insertOnDuplicate', function (): void {
+    it('inserts new row when no duplicate exists', function (): void {
         $data = [
             'name' => 'new_item',
             'value' => 999,
@@ -276,7 +276,7 @@ describe('insertOnDuplicate', function () {
         expect((int) $result['value'])->toBe(999);
     });
 
-    it('updates existing row on duplicate key', function () {
+    it('updates existing row on duplicate key', function (): void {
         $this->adapter->insert($this->tempTableTarget, ['name' => 'duplicate_test', 'value' => 100]);
 
         $data = [
@@ -301,7 +301,7 @@ describe('insertOnDuplicate', function () {
         expect((int) $result)->toBe(200);
     });
 
-    it('inserts multiple rows at once', function () {
+    it('inserts multiple rows at once', function (): void {
         $data = [
             ['name' => 'bulk1', 'value' => 11],
             ['name' => 'bulk2', 'value' => 22],
@@ -323,7 +323,7 @@ describe('insertOnDuplicate', function () {
         expect((int) $count)->toBe(3);
     });
 
-    it('writes each value into its column when the rows list their keys in different orders', function () {
+    it('writes each value into its column when the rows list their keys in different orders', function (): void {
         $this->adapter->insertOnDuplicate(
             $this->tempTableTarget,
             [
@@ -340,7 +340,7 @@ describe('insertOnDuplicate', function () {
         expect(array_map(intval(...), $values))->toBe(['order1' => 1, 'order2' => 2]);
     });
 
-    it('rejects a row that does not have the same columns as the first row', function (array $secondRow) {
+    it('rejects a row that does not have the same columns as the first row', function (array $secondRow): void {
         expect(fn() => $this->adapter->insertOnDuplicate(
             $this->tempTableTarget,
             [['name' => 'keys1', 'value' => 1], $secondRow],
@@ -351,14 +351,14 @@ describe('insertOnDuplicate', function () {
         'an extra column' => [['name' => 'keys2', 'value' => 2, 'status' => 0]],
     ]);
 
-    it('rejects empty data without a write', function () {
+    it('rejects empty data without a write', function (): void {
         expect(fn() => $this->adapter->insertOnDuplicate($this->tempTableTarget, [], ['value']))
             ->toThrow(\Maho\Db\Exception::class, 'Invalid data for insert');
 
         expect((int) $this->adapter->fetchOne("SELECT COUNT(*) FROM {$this->tempTableTarget}"))->toBe(0);
     });
 
-    it('applies two rows with the same key in order, so the last row wins', function () {
+    it('applies two rows with the same key in order, so the last row wins', function (): void {
         $this->adapter->insertOnDuplicate(
             $this->tempTableTarget,
             [
@@ -376,7 +376,7 @@ describe('insertOnDuplicate', function () {
         expect(array_map(intval(...), $values))->toBe(['other' => 5, 'repeat' => 2]);
     });
 
-    it('applies two rows in order when their keys differ as text but are the same number', function (int $firstId, string $secondId) {
+    it('applies two rows in order when their keys differ as text but are the same number', function (int $firstId, string $secondId): void {
         $table = 'test_numeric_key_' . uniqid();
         $this->adapter->createTable(
             $this->adapter->newTable($table)
@@ -405,7 +405,7 @@ describe('insertOnDuplicate', function () {
         'a negative zero' => [0, '-0'],
     ]);
 
-    it('keeps the bytes of a binary column when an expression in the same row takes no bind position', function () {
+    it('keeps the bytes of a binary column when an expression in the same row takes no bind position', function (): void {
         $table = 'test_binary_' . uniqid();
         $this->adapter->createTable(
             $this->adapter->newTable($table)
@@ -438,8 +438,8 @@ describe('insertOnDuplicate', function () {
     });
 });
 
-describe('insertMultiple', function () {
-    it('inserts multiple rows efficiently', function () {
+describe('insertMultiple', function (): void {
+    it('inserts multiple rows efficiently', function (): void {
         $data = [
             ['name' => 'multi1', 'value' => 111],
             ['name' => 'multi2', 'value' => 222],
@@ -454,7 +454,7 @@ describe('insertMultiple', function () {
             "SELECT name, value FROM {$this->tempTableTarget} WHERE name LIKE 'multi%' ORDER BY value",
         );
 
-        expect(count($results))->toBe(3);
+        expect($results)->toHaveCount(3);
         expect($results[0]['name'])->toBe('multi1');
         expect((int) $results[0]['value'])->toBe(111);
     });

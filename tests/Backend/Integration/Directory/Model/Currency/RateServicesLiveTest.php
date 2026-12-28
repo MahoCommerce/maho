@@ -38,10 +38,10 @@ function expectUsableRates(Mage_Directory_Model_Currency_Import_Eurbased $import
     expect((float) $rates['EUR']['USD'] * (float) $rates['USD']['EUR'])->toEqualWithDelta(1.0, 0.000001);
 }
 
-it('imports usable rates from Frankfurter', function () {
+it('imports usable rates from Frankfurter', function (): void {
     expectUsableRates((new FrankfurterHarness())->setCurrencies(['EUR', 'GBP', 'USD'], ['EUR', 'USD']));
 });
 
-it('imports usable rates from ExchangeRate-API', function () {
+it('imports usable rates from ExchangeRate-API', function (): void {
     expectUsableRates((new ExchangerateapiHarness())->setCurrencies(['EUR', 'GBP', 'USD'], ['EUR', 'USD']));
 });

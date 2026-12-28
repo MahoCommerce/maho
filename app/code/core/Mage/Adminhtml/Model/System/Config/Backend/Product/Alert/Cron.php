@@ -42,8 +42,8 @@ class Mage_Adminhtml_Model_System_Config_Backend_Product_Alert_Cron extends Mage
                 ->setValue($cronExprString)
                 ->setPath(self::CRON_STRING_PATH)
                 ->save();
-        } catch (Exception) {
-            throw new Exception(Mage::helper('cron')->__('Unable to save the cron expression.'));
+        } catch (Exception $e) {
+            throw new Exception(Mage::helper('cron')->__('Unable to save the cron expression.'), previous: $e);
         }
         return $this;
     }

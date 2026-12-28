@@ -78,7 +78,7 @@ function productViaApi(array $body, ?int $id = null, bool $delete = false, ?arra
         'PUT' => new Put(),
         default => new Post(),
     };
-    return AdminApiParity::api($request, fn() => new ProductProcessor(AdminApiParity::adminSecurity($allowedStoreIds))
+    return AdminApiParity::api($request, fn(): ?Product => new ProductProcessor(AdminApiParity::adminSecurity($allowedStoreIds))
         ->process($delete ? null : $dto, $operation, $id ? ['id' => $id] : [], ['request' => $request]));
 }
 
@@ -95,7 +95,7 @@ function productViaApiFast(array $body, int $id): array
     foreach ($body as $property => $value) {
         $dto->{$property} = $value;
     }
-    return AdminApiParity::api($request, fn() => new ProductProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): ?Product => new ProductProcessor(AdminApiParity::adminSecurity())
         ->process($dto, new Put(), ['id' => $id], ['request' => $request]));
 }
 
@@ -123,16 +123,16 @@ function productParityCleanup(): void
     Mage::unregister('isSecureArea');
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     productParityCleanup();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     productParityCleanup();
     productParityUnregister();
 });
 
-it('creates a product on both transports', function () {
+it('creates a product on both transports', function (): void {
     $admin = productViaAdmin('save', productAdminFields('PEST-PARITY-ADMIN'));
     $api = productViaApi(['sku' => 'PEST-PARITY-API', 'name' => 'Pest Parity Product', 'price' => 10.0, 'websiteIds' => [1], 'stockData' => ['qty' => 5]]);
 
@@ -146,7 +146,7 @@ it('creates a product on both transports', function () {
         ->and($api['result']->stockQty)->toBe(5.0);
 });
 
-it('refuses a SKU that another product has on both transports, and keeps the other product', function () {
+it('refuses a SKU that another product has on both transports, and keeps the other product', function (): void {
     $existing = productParityCreate('PEST-PARITY-TAKEN');
 
     $admin = productViaAdmin('save', productAdminFields('PEST-PARITY-TAKEN'));
@@ -158,7 +158,7 @@ it('refuses a SKU that another product has on both transports, and keeps the oth
         ->and(Mage::getModel('catalog/product')->load($existing->getId())->getName())->toBe('Pest Parity Existing');
 });
 
-it('refuses HTML tags in the SKU on both transports', function () {
+it('refuses HTML tags in the SKU on both transports', function (): void {
     $admin = productViaAdmin('save', productAdminFields('PEST-PARITY-<b>HTML</b>'));
     $api = productViaApi(['sku' => 'PEST-PARITY-<b>HTML</b>', 'name' => 'Pest Parity Product', 'websiteIds' => [1]]);
 
@@ -168,7 +168,7 @@ it('refuses HTML tags in the SKU on both transports', function () {
         ->and($api['errors'])->toBe(['HTML tags are not allowed in SKU attribute.']);
 });
 
-it('refuses a special price date range that starts after it ends on both transports', function () {
+it('refuses a special price date range that starts after it ends on both transports', function (): void {
     $admin = productViaAdmin('save', productAdminFields('PEST-PARITY-DATES', ['special_from_date' => '2026-08-10', 'special_to_date' => '2026-08-01']));
     $api = productViaApi(['sku' => 'PEST-PARITY-DATES', 'name' => 'Pest Parity Product', 'websiteIds' => [1], 'specialFromDate' => '2026-08-10', 'specialToDate' => '2026-08-01']);
 
@@ -179,7 +179,7 @@ it('refuses a special price date range that starts after it ends on both transpo
         ->and($api['errors'])->toBe([$message]);
 });
 
-it('refuses a quantity that the stock column cannot hold on both transports', function () {
+it('refuses a quantity that the stock column cannot hold on both transports', function (): void {
     $fields = productAdminFields('PEST-PARITY-QTY');
     $fields['product']['stock_data']['qty'] = -100000000;
     $admin = productViaAdmin('save', $fields);
@@ -192,7 +192,7 @@ it('refuses a quantity that the stock column cannot hold on both transports', fu
         ->and($api['errors'])->toBe([$message]);
 });
 
-it('deletes a product through the service, which sends the delete event, on both transports', function () {
+it('deletes a product through the service, which sends the delete event, on both transports', function (): void {
     $forAdmin = productParityCreate('PEST-PARITY-DELETE-ADMIN');
     $forApi = productParityCreate('PEST-PARITY-DELETE-API');
     $spy = new class extends Mage_Catalog_Service_Product {
@@ -219,7 +219,7 @@ it('deletes a product through the service, which sends the delete event, on both
         ->and(Mage::getModel('catalog/product')->load($forApi->getId())->getId())->toBeNull();
 });
 
-it('reverts a store view value with use default, which the API refuses without a store view', function () {
+it('reverts a store view value with use default, which the API refuses without a store view', function (): void {
     $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     $product = productParityCreate('PEST-PARITY-DEFAULT');
     Mage::getModel('catalog/product')->setStoreId($storeId)->load($product->getId())->setData('meta_title', 'Store title')->save();
@@ -234,8 +234,8 @@ it('reverts a store view value with use default, which the API refuses without a
         ->and($api['fields'])->toBe(['useDefault']);
 });
 
-describe('the mass status action of the admin', function () {
-    it('refuses a status that does not exist', function () {
+describe('the mass status action of the admin', function (): void {
+    it('refuses a status that does not exist', function (): void {
         $product = productParityCreate('PEST-PARITY-STATUS');
 
         $admin = productViaAdmin('massStatus', ['product' => [(int) $product->getId()], 'status' => 7]);
@@ -245,8 +245,8 @@ describe('the mass status action of the admin', function () {
     });
 });
 
-describe('a store-restricted API token', function () {
-    it('cannot delete a product outside the websites of its store views', function () {
+describe('a store-restricted API token', function (): void {
+    it('cannot delete a product outside the websites of its store views', function (): void {
         $product = productParityCreate('PEST-PARITY-SCOPE');
 
         $api = productViaApi([], (int) $product->getId(), delete: true, allowedStoreIds: [999999]);
@@ -257,8 +257,8 @@ describe('a store-restricted API token', function () {
     });
 });
 
-describe('the change of the attribute set', function () {
-    it('refuses a set that does not exist on both transports', function () {
+describe('the change of the attribute set', function (): void {
+    it('refuses a set that does not exist on both transports', function (): void {
         $product = productParityCreate('PEST-PARITY-SET');
         $setId = (int) $product->getAttributeSetId();
 
@@ -271,7 +271,7 @@ describe('the change of the attribute set', function () {
             ->and((int) Mage::getModel('catalog/product')->load($product->getId())->getAttributeSetId())->toBe($setId);
     });
 
-    it('refuses the attribute set of another entity type in the mass action of the admin', function () {
+    it('refuses the attribute set of another entity type in the mass action of the admin', function (): void {
         $product = productParityCreate('PEST-PARITY-SET-TYPE');
         $setId = (int) $product->getAttributeSetId();
         $categorySetId = (int) Mage::getModel('catalog/category')->getDefaultAttributeSetId();
@@ -283,8 +283,8 @@ describe('the change of the attribute set', function () {
     });
 });
 
-describe('a fast update of the API', function () {
-    it('writes the tax class', function () {
+describe('a fast update of the API', function (): void {
+    it('writes the tax class', function (): void {
         $product = productParityCreate('PEST-PARITY-FAST-TAX');
 
         $api = productViaApiFast(['taxClassId' => 2], (int) $product->getId());
@@ -293,7 +293,7 @@ describe('a fast update of the API', function () {
             ->and((int) Mage::getModel('catalog/product')->load($product->getId())->getTaxClassId())->toBe(2);
     });
 
-    it('saves the product for a change of the SKU, as an update without the fast flag does', function () {
+    it('saves the product for a change of the SKU, as an update without the fast flag does', function (): void {
         $product = productParityCreate('PEST-PARITY-FAST-SKU');
 
         $api = productViaApiFast(['sku' => 'PEST-PARITY-FAST-SKU-NEW'], (int) $product->getId());
@@ -302,7 +302,7 @@ describe('a fast update of the API', function () {
             ->and(Mage::getModel('catalog/product')->load($product->getId())->getSku())->toBe('PEST-PARITY-FAST-SKU-NEW');
     });
 
-    it('refuses an attribute set that does not exist, as an update without the fast flag does', function () {
+    it('refuses an attribute set that does not exist, as an update without the fast flag does', function (): void {
         $product = productParityCreate('PEST-PARITY-FAST-SET');
 
         $full = productViaApi(['attributeSetId' => 999999], (int) $product->getId());
@@ -312,7 +312,7 @@ describe('a fast update of the API', function () {
             ->and($fast['errors'])->toBe($full['errors']);
     });
 
-    it('stores the URL key in the format of an update without the fast flag', function () {
+    it('stores the URL key in the format of an update without the fast flag', function (): void {
         $full = productParityCreate('PEST-PARITY-FAST-KEY-A');
         $fast = productParityCreate('PEST-PARITY-FAST-KEY-B');
 
@@ -326,8 +326,8 @@ describe('a fast update of the API', function () {
     });
 });
 
-describe('a mass change of products', function () {
-    it('changes the attributes on the mass update page of the admin', function () {
+describe('a mass change of products', function (): void {
+    it('changes the attributes on the mass update page of the admin', function (): void {
         $productId = (int) productParityCreate('PEST-PARITY-MASS')->getId();
 
         Mage::getSingleton('adminhtml/session')->setProductIds([$productId]);
@@ -339,7 +339,7 @@ describe('a mass change of products', function () {
             ->and(Mage::getModel('catalog/product')->load($productId)->getName())->toBe('Pest Parity Renamed');
     });
 
-    it('refuses the attributes, the stock and the websites when a product has no SKU', function () {
+    it('refuses the attributes, the stock and the websites when a product has no SKU', function (): void {
         $product = productParityCreate('PEST-PARITY-NO-SKU');
         $productId = (int) $product->getId();
         $resource = Mage::getSingleton('core/resource');
@@ -371,8 +371,8 @@ describe('a mass change of products', function () {
     });
 });
 
-describe('single store mode', function () {
-    it('puts a product of the API in the one website, as the admin product page does', function () {
+describe('single store mode', function (): void {
+    it('puts a product of the API in the one website, as the admin product page does', function (): void {
         $app = Mage::app();
         $property = new ReflectionProperty(Mage_Core_Model_App::class, '_isSingleStore');
         $before = $property->getValue($app);
@@ -384,7 +384,7 @@ describe('single store mode', function () {
 
             expect($api['status'])->toBe(200)
                 ->and(array_map(intval(...), Mage::getModel('catalog/product')->load($productId)->getWebsiteIds()))
-                ->toBe([(int) Mage::app()->getStore(true)->getWebsiteId()]);
+                ->toBe([Mage::app()->getStore(true)->getWebsiteId()]);
         } finally {
             $property->setValue($app, $before);
         }

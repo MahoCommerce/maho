@@ -116,7 +116,7 @@ class Mage_ConfigurableSwatches_Model_Observer extends Mage_Core_Model_Abstract
             $mediaProductIds[] = $childProduct->getId();
         }
 
-        if (empty($mediaProductIds)) { // no children product IDs found
+        if ($mediaProductIds === []) { // no children product IDs found
             return; // stop execution of method
         }
 
@@ -141,7 +141,7 @@ class Mage_ConfigurableSwatches_Model_Observer extends Mage_Core_Model_Abstract
             || ($front == 'catalogsearch' && $controller == 'result' && $action == 'index')
         ) {
             $blockName = 'catalog.leftnav';
-            if ($front == 'catalogsearch') {
+            if ($front === 'catalogsearch') {
                 $blockName = 'catalogsearch.leftnav';
             }
             Mage::helper('configurableswatches/productlist')->convertLayerBlock($blockName);

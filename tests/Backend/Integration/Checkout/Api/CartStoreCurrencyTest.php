@@ -26,7 +26,7 @@ describe('Cart store currency', function (): void {
         $this->store = setStoreDisplayCurrency('USD', 'USD,EUR');
         Mage::app()->setCurrentStore(1);
 
-        if ((float) Mage::helper('directory')->getRate((string) $this->store->getBaseCurrencyCode(), 'EUR') <= 0) {
+        if ((float) Mage::helper('directory')->getRate($this->store->getBaseCurrencyCode(), 'EUR') <= 0) {
             test()->markTestSkipped('USD to EUR rate not available');
         }
 
@@ -58,7 +58,7 @@ describe('Cart store currency', function (): void {
         StoreContext::setRequestedCurrencyCode('EUR');
         StoreContext::setStore(0);
 
-        expect(fn() => CartRequest::load((int) $this->quote->getId()))
+        expect(fn(): ?Mage_Sales_Model_Quote => CartRequest::load((int) $this->quote->getId()))
             ->toThrow(Mage_Core_Exception::class);
     });
 

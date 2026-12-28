@@ -162,7 +162,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
                             $optionTexts[$optionId] = $optionText;
                         }
                         $addrAttributeMultiSelect[$address['parent_id']][$address->getId()][$column] = $optionTexts;
-                    } elseif ($attrValues) {
+                    } elseif ($attrValues !== []) {
                         $value = $attrValues[$value];
                     }
                     $addrRow[$column] = $value;
@@ -267,7 +267,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
      */
     protected function _getNextAddressRow(array &$customerAddress): array
     {
-        if (!empty($customerAddress)) {
+        if ($customerAddress !== []) {
             $addressId  = array_key_first($customerAddress);
             $addressRow = current($customerAddress);
             unset($customerAddress[$addressId]);
@@ -352,7 +352,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
 
             if ($attribute && $attribute->getFrontendInput() == 'multiselect') {
                 $optionText = (array) $attribute->getSource()->getOptionText($attrValue);
-                if ($optionText) {
+                if ($optionText !== []) {
                     $attributeMultiSelect[$attrCode] = $optionText;
                     $attrValue                       = null;
                 }

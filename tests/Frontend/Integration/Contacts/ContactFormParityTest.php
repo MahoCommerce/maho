@@ -65,6 +65,7 @@ class ContactParitySpyService extends Mage_Contacts_Service_Message
 /**
  * Post $fields to the storefront form, as the browser does. With $dispatch, run preDispatch() before the action.
  *
+ * @param array<string, string> $fields
  * @return array{accepted: bool, errors: list<string>}
  */
 function contactViaWeb(array $fields, bool $dispatch = false): array
@@ -153,7 +154,7 @@ function contactFields(array $overrides = []): array
     ], $overrides);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -177,7 +178,7 @@ beforeEach(function () {
     Mage::register('_service/contacts/message', $this->spy);
 });
 
-it('accepts a valid message on both transports and emails the same data to the store', function () {
+it('accepts a valid message on both transports and emails the same data to the store', function (): void {
     $fields = contactFields();
 
     expect(contactViaWeb($fields)['accepted'])->toBeTrue()
@@ -195,7 +196,7 @@ it('accepts a valid message on both transports and emails the same data to the s
         ]);
 });
 
-it('rejects the same fields with the same messages on both transports', function (array $overrides, array $fields) {
+it('rejects the same fields with the same messages on both transports', function (array $overrides, array $fields): void {
     $input = contactFields($overrides);
 
     $web = contactViaWeb($input);
@@ -215,7 +216,7 @@ it('rejects the same fields with the same messages on both transports', function
     'nothing' => [['name' => '', 'email' => '', 'comment' => ''], ['name', 'email', 'comment']],
 ]);
 
-it('accepts a message that fills the honeypot on both transports and sends nothing', function () {
+it('accepts a message that fills the honeypot on both transports and sends nothing', function (): void {
     $fields = contactFields([Mage::helper('core')->getHoneypotFieldName() => 'I am a bot']);
 
     expect(contactViaWeb($fields)['accepted'])->toBeTrue()
@@ -223,7 +224,7 @@ it('accepts a message that fills the honeypot on both transports and sends nothi
         ->and($this->spy->sent)->toBe([]);
 });
 
-it('shares the limit for one email address between the form and the API', function () {
+it('shares the limit for one email address between the form and the API', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Contacts_Service_Message::XML_PATH_RATE_LIMIT, '1');
     $fields = contactFields();
 
@@ -241,7 +242,7 @@ it('shares the limit for one email address between the form and the API', functi
         ->and($this->spy->sentToStore())->toHaveCount(2);
 });
 
-it('shares the limit for one client between the form and the API, for any email address', function () {
+it('shares the limit for one client between the form and the API, for any email address', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Contacts_Service_Message::XML_PATH_IP_RATE_LIMIT, '1');
 
     expect(contactViaWeb(contactFields())['accepted'])->toBeTrue();
@@ -253,14 +254,14 @@ it('shares the limit for one client between the form and the API, for any email 
         ->and($this->spy->sentToStore())->toHaveCount(1);
 });
 
-it('gives one client more messages than one email address by default', function () {
+it('gives one client more messages than one email address by default', function (): void {
     $defaults = Mage::getConfig()->getNode('default/system/rate_limit');
 
     expect((int) $defaults->contact)->toBe(3)
         ->and((int) $defaults->contact_ip)->toBe(10);
 });
 
-it('limits the auto-replies to one address across both transports', function () {
+it('limits the auto-replies to one address across both transports', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig(Mage_Contacts_Service_Message::XML_PATH_AUTO_REPLY_ENABLED, '1');
     $store->setConfig(Mage_Contacts_Service_Message::XML_PATH_RECIPIENT_RATE_LIMIT, '1');
@@ -276,7 +277,7 @@ it('limits the auto-replies to one address across both transports', function () 
         ->and($autoReplies[0]['reply_to'])->toBe(CONTACT_STORE_EMAIL);
 });
 
-it('accepts the message when only the auto-reply fails', function () {
+it('accepts the message when only the auto-reply fails', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Contacts_Service_Message::XML_PATH_AUTO_REPLY_ENABLED, '1');
     $this->spy->failAutoReply = true;
     $fields = contactFields();
@@ -286,7 +287,7 @@ it('accepts the message when only the auto-reply fails', function () {
         ->and($this->spy->sentToStore())->toHaveCount(2);
 });
 
-it('gives the other fields of a custom form to the email template without markup', function () {
+it('gives the other fields of a custom form to the email template without markup', function (): void {
     $fields = contactFields(['subject' => '<b>Order</b> 100000001', 'captchaToken' => 'abc']);
 
     contactViaWeb($fields);
@@ -298,7 +299,7 @@ it('gives the other fields of a custom form to the email template without markup
         ->and($sent[0]['data'])->not->toHaveKeys(['form_key', 'captchaToken']);
 });
 
-it('answers 404 on the API when its channel is disabled', function () {
+it('answers 404 on the API when its channel is disabled', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Contacts_Helper_Data::XML_PATH_API_ENABLED, '0');
     $fields = contactFields();
 
@@ -308,7 +309,7 @@ it('answers 404 on the API when its channel is disabled', function () {
         ->and(contactViaWeb($fields)['accepted'])->toBeTrue();
 });
 
-it('sends nothing from the storefront form when the form is disabled, and the API still accepts', function () {
+it('sends nothing from the storefront form when the form is disabled, and the API still accepts', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Contacts_Helper_Data::XML_PATH_ENABLED, '0');
     $fields = contactFields();
 
@@ -317,10 +318,10 @@ it('sends nothing from the storefront form when the form is disabled, and the AP
         ->and(contactViaApi($fields)['accepted'])->toBeTrue();
 });
 
-describe('the abuse checks', function () {
+describe('the abuse checks', function (): void {
     afterEach(fn() => CaptchaStub::uninstall());
 
-    it('refuses on both transports a message that the CAPTCHA module of the store refuses', function () {
+    it('refuses on both transports a message that the CAPTCHA module of the store refuses', function (): void {
         $captcha = CaptchaStub::install();
         $fields = contactFields(['maho_captcha' => 'wrong', 'captchaToken' => 'wrong']);
 
@@ -336,7 +337,7 @@ describe('the abuse checks', function () {
             ->and($captcha->checks[1]['captchaToken'])->toBe('wrong');
     });
 
-    it('reads one honeypot switch for both transports', function () {
+    it('reads one honeypot switch for both transports', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Contacts_Service_Message::XML_PATH_HONEYPOT_ENABLED, '0');
         $fields = contactFields([Mage::helper('core')->getHoneypotFieldName() => 'I am a bot']);
 

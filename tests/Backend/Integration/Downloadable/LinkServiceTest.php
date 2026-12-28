@@ -68,7 +68,7 @@ function linkServiceRestore(int $productId, array $keep): void
     }
 }
 
-it('refuses a link with a negative price', function () {
+it('refuses a link with a negative price', function (): void {
     $product = linkServiceProduct();
     $before = array_keys(linkServiceStoredUrls((int) $product->getId()));
     $link = linkServiceNewLink('https://files.example/a.zip')->setPrice(-1.0);
@@ -88,7 +88,7 @@ it('refuses a link with a negative price', function () {
     }
 });
 
-it('does not escape a stored URL again in a later write', function () {
+it('does not escape a stored URL again in a later write', function (): void {
     $product = linkServiceProduct();
     $productId = (int) $product->getId();
     $before = array_keys(linkServiceStoredUrls($productId));

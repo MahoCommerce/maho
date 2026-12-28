@@ -13,6 +13,8 @@ uses(Tests\MahoBackendTestCase::class);
 /**
  * The manual order of a category (issue #1624, rules 4 and 5): a product that enters the category goes to the
  * top or to the bottom, and a pinned product keeps its slot when other products enter or leave.
+ *
+ * @return int[]
  */
 function manualOrderProducts(int $count): array
 {
@@ -95,7 +97,7 @@ function manualOrderList(Mage_Catalog_Model_Category $category): array
     return array_keys($rows);
 }
 
-it('puts a product that enters the category at the top when the category says top', function () {
+it('puts a product that enters the category at the top when the category says top', function (): void {
     [$a, $b, $c] = manualOrderProducts(3);
     $category = manualOrderCategory('top');
     manualOrderSave($category, [$a => 1, $b => 2]);
@@ -105,7 +107,7 @@ it('puts a product that enters the category at the top when the category says to
     expect(manualOrderList($category))->toBe([$c, $a, $b]);
 });
 
-it('puts a product that enters the category before a product at position 0 when the category says top', function () {
+it('puts a product that enters the category before a product at position 0 when the category says top', function (): void {
     [$a, $b, $c] = manualOrderProducts(3);
     $category = manualOrderCategory('top');
     manualOrderSave($category, [$a => 0, $b => 1]);
@@ -118,7 +120,7 @@ it('puts a product that enters the category before a product at position 0 when 
         ->and($rows[$a]['position'])->toBe(0);
 });
 
-it('puts a product that enters the category at the bottom when the category says bottom', function () {
+it('puts a product that enters the category at the bottom when the category says bottom', function (): void {
     [$a, $b, $c] = manualOrderProducts(3);
     $category = manualOrderCategory('bottom');
     manualOrderSave($category, [$a => 1, $b => 2]);
@@ -129,7 +131,7 @@ it('puts a product that enters the category at the bottom when the category says
         ->and(manualOrderRows($category)[$c]['position'])->toBe(3);
 });
 
-it('keeps the position that the admin types for a product that enters the category', function () {
+it('keeps the position that the admin types for a product that enters the category', function (): void {
     [$a, $b, $c] = manualOrderProducts(3);
     $category = manualOrderCategory('bottom');
     manualOrderSave($category, [$a => 1, $b => 2]);
@@ -140,7 +142,7 @@ it('keeps the position that the admin types for a product that enters the catego
         ->and(manualOrderRows($category)[$a]['position'])->toBe(1);
 });
 
-it('leaves the positions of the other products unchanged when a product enters and nothing is pinned', function () {
+it('leaves the positions of the other products unchanged when a product enters and nothing is pinned', function (): void {
     [$a, $b, $c] = manualOrderProducts(3);
     $category = manualOrderCategory('top');
     manualOrderSave($category, [$a => 10, $b => 20]);
@@ -153,7 +155,7 @@ it('leaves the positions of the other products unchanged when a product enters a
         ->and($rows[$c]['position'])->toBeLessThan(10);
 });
 
-it('keeps a pinned product in its slot when another product enters', function () {
+it('keeps a pinned product in its slot when another product enters', function (): void {
     [$a, $b, $c, $d, $e] = manualOrderProducts(5);
     $category = manualOrderCategory('top');
     manualOrderSave($category, [$a => 1, $b => 2, $c => 3, $d => 4], [$b]);
@@ -164,7 +166,7 @@ it('keeps a pinned product in its slot when another product enters', function ()
         ->and(manualOrderRows($category)[$b])->toBe(['position' => 2, 'is_pinned' => 1]);
 });
 
-it('keeps a pinned product in its slot when another product leaves', function () {
+it('keeps a pinned product in its slot when another product leaves', function (): void {
     [$a, $b, $c, $d, $e] = manualOrderProducts(5);
     $category = manualOrderCategory('top');
     manualOrderSave($category, [$a => 1, $b => 2, $c => 3, $d => 4, $e => 5], [$c]);
@@ -175,7 +177,7 @@ it('keeps a pinned product in its slot when another product leaves', function ()
         ->and(manualOrderRows($category)[$c]['position'])->toBe(3);
 });
 
-it('writes the pins, keeps them when the post holds none, and removes them when the post is empty', function () {
+it('writes the pins, keeps them when the post holds none, and removes them when the post is empty', function (): void {
     [$a, $b] = manualOrderProducts(2);
     $category = manualOrderCategory();
 
@@ -190,7 +192,7 @@ it('writes the pins, keeps them when the post holds none, and removes them when 
     expect(manualOrderRows($category)[$a]['is_pinned'])->toBe(0);
 });
 
-it('ignores a pin for a product that is not in the category', function () {
+it('ignores a pin for a product that is not in the category', function (): void {
     [$a, $b] = manualOrderProducts(2);
     $category = manualOrderCategory();
 
@@ -199,7 +201,7 @@ it('ignores a pin for a product that is not in the category', function () {
     expect(array_keys(manualOrderRows($category)))->toBe([$a]);
 });
 
-it('puts the products that a dynamic category rule adds at the place that the category says', function (string $placement, string $order) {
+it('puts the products that a dynamic category rule adds at the place that the category says', function (string $placement, string $order): void {
     [$a, $b, $c] = manualOrderProducts(3);
     $prefix = substr((string) Mage::getModel('catalog/product')->load($a)->getSku(), 0, -1);
 
@@ -242,7 +244,7 @@ it('puts the products that a dynamic category rule adds at the place that the ca
     'bottom' => ['bottom', 'abc'],
 ]);
 
-it('keeps a pinned product in the last slot when its slot is past the end of the list after other products leave', function () {
+it('keeps a pinned product in the last slot when its slot is past the end of the list after other products leave', function (): void {
     [$a, $b, $c, $d, $e] = manualOrderProducts(5);
     $category = manualOrderCategory();
     manualOrderSave($category, [$a => 1, $b => 2, $c => 3, $d => 4, $e => 5], [$e]);

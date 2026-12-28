@@ -57,7 +57,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Theme extends Mage_Adminh
      */
     protected function _getValueLabel(array $options, ?string $value): string|false
     {
-        if (empty($options)) {
+        if ($options === []) {
             return false;
         }
 

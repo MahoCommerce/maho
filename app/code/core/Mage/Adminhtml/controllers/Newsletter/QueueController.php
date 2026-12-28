@@ -75,7 +75,7 @@ class Mage_Adminhtml_Newsletter_QueueController extends Mage_Adminhtml_Controlle
     {
         $this->loadLayout();
         $data = $this->getRequest()->getParams();
-        if (empty($data) || !isset($data['id'])) {
+        if ($data === [] || !isset($data['id'])) {
             $this->_forward('noRoute');
             return;
         }

@@ -136,7 +136,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      */
     public function addTotal(\Maho\DataObject $total, ?string $after = null): static
     {
-        if ($after !== null && $after != 'last' && $after != 'first') {
+        if ($after !== null && $after !== 'last' && $after !== 'first') {
             $totals = [];
             $added = false;
             foreach ($this->_totals as $code => $item) {
@@ -243,7 +243,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
         } else {
             foreach ($this->_totals as $total) {
                 $totalArea = (string) $total->getArea();
-                if ($totalArea == $area) {
+                if ($totalArea === $area) {
                     $totals[] = $total;
                 }
             }

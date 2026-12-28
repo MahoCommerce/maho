@@ -136,9 +136,9 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
             $select->where($alias . '.' . $whereColumn . ' <= ?', $to);
         }
 
-        if (!empty($additionalWhere)) {
+        if ($additionalWhere !== []) {
             foreach ($additionalWhere as $condition) {
-                if (is_array($condition) && count($condition) == 2) {
+                if (is_array($condition) && count($condition) === 2) {
                     $condition = $adapter->quoteInto($condition[0], $condition[1]);
                 } elseif (is_array($condition)) { // Invalid condition
                     continue;
@@ -239,9 +239,9 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
             $select->where($relatedAlias . '.' . $whereColumn . ' <= ?', $to);
         }
 
-        if (!empty($additionalWhere)) {
+        if ($additionalWhere !== []) {
             foreach ($additionalWhere as $condition) {
-                if (is_array($condition) && count($condition) == 2) {
+                if (is_array($condition) && count($condition) === 2) {
                     $condition = $adapter->quoteInto($condition[0], $condition[1]);
                 } elseif (is_array($condition)) { // Invalid condition
                     continue;
@@ -304,7 +304,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
             $from ?: null,
             $to,
         );
-        if (empty($periods)) {
+        if ($periods === []) {
             return $column;
         }
 
@@ -322,7 +322,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
                 ? $this->_getWriteAdapter()->getDateTimeAddSql($column, $offset, Maho\Db\Adapter\AdapterInterface::INTERVAL_SECOND)
                 : $this->_getWriteAdapter()->getDateAddSql($column, $offset, Maho\Db\Adapter\AdapterInterface::INTERVAL_SECOND);
 
-            $query .= (++$i == $periodsCount) ? $then : 'CASE WHEN ' . implode(' OR ', $subParts) . " THEN $then ELSE ";
+            $query .= (++$i === $periodsCount) ? $then : 'CASE WHEN ' . implode(' OR ', $subParts) . " THEN $then ELSE ";
         }
 
         // A space before each END: on PostgreSQL the last expression ends with a type cast such as ::date

@@ -12,7 +12,7 @@ uses(Tests\MahoBackendTestCase::class);
 /**
  * The fulltext indexer writes the value of a searchable date attribute in the short date format of the store.
  */
-it('formats the value of a date attribute for the search index', function () {
+it('formats the value of a date attribute for the search index', function (): void {
     $resource = Mage::getResourceSingleton('catalogsearch/fulltext');
     $method = new ReflectionMethod($resource, '_getStoreDate');
     $storeId = (int) Mage::app()->getDefaultStoreView()->getId();

@@ -55,7 +55,7 @@ it('refuses a code with a line break at the end in the attribute service', funct
 });
 
 it('refuses a new code that is not an identifier in a direct save of the model', function (mixed $code): void {
-    expect(fn() => attributeCodeFormatNew($code)->save())->toThrow(Mage_Eav_Exception::class);
+    expect(fn(): Mage_Catalog_Model_Resource_Eav_Attribute => attributeCodeFormatNew($code)->save())->toThrow(Mage_Eav_Exception::class);
 })->with([
     'backtick' => ['pest_fmt` = 1 OR 1=1 OR `sku'],
     'comment' => ['pest_fmt/**/OR/**/1'],

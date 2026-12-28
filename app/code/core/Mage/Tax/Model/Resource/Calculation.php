@@ -73,7 +73,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     public function deleteByRuleId(int $ruleId): static
     {
         $conn = $this->_getWriteAdapter();
-        $where = $conn->quoteInto('tax_calculation_rule_id = ?', (int) $ruleId);
+        $where = $conn->quoteInto('tax_calculation_rule_id = ?', $ruleId);
         $conn->delete($this->getMainTable(), $where);
 
         return $this;
@@ -88,7 +88,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     {
         $select = $this->_getReadAdapter()->select();
         $select->from($this->getMainTable(), $field)
-            ->where('tax_calculation_rule_id = ?', (int) $ruleId);
+            ->where('tax_calculation_rule_id = ?', $ruleId);
 
         return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
@@ -259,7 +259,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
             $strlen = $len;
         }
 
-        $strArr = [(string) $postcode, $postcode . '*'];
+        $strArr = [$postcode, $postcode . '*'];
         if ($strlen > 1) {
             for ($i = 1; $i < $strlen; $i++) {
                 $strArr[] = sprintf('%s*', mb_substr($postcode, 0, - $i));
@@ -365,7 +365,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
             }
             $select->where('rate.zip_is_range IS NULL');
 
-            if ($postcode != '*' || $postcodeIsRange) {
+            if ($postcode !== '*' || $postcodeIsRange) {
                 $select
                     ->where(
                         $this->_getPostcodeCondition(
@@ -520,14 +520,14 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     public function getRatesByCustomerTaxClass(int $customerTaxClass, ?int $productTaxClass = null): array
     {
         $adapter = $this->_getReadAdapter();
-        $customerTaxClassId = (int) $customerTaxClass;
+        $customerTaxClassId = $customerTaxClass;
         $calcJoinConditions = [
             'calc_table.tax_calculation_rate_id = main_table.tax_calculation_rate_id',
             $adapter->quoteInto('calc_table.customer_tax_class_id = ?', $customerTaxClassId),
 
         ];
         if ($productTaxClass !== null) {
-            $productTaxClassId = (int) $productTaxClass;
+            $productTaxClassId = $productTaxClass;
             $calcJoinConditions[] = $adapter->quoteInto('calc_table.product_tax_class_id = ?', $productTaxClassId);
         }
 

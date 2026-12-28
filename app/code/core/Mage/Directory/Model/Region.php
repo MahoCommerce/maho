@@ -102,7 +102,7 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
             }
         }
 
-        if (empty($errors)) {
+        if ($errors === []) {
             return true;
         }
         return $errors;
@@ -154,7 +154,7 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
             }
         }
 
-        if (empty($errors)) {
+        if ($errors === []) {
             return true;
         }
         return $errors;

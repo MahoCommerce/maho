@@ -150,7 +150,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             throw $e;
         } catch (\Exception $e) {
             \Mage::logException($e);
-            throw new HttpException(500, 'An error occurred during authentication');
+            throw new HttpException(500, 'An error occurred during authentication', previous: $e);
         }
     }
 
@@ -169,7 +169,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
         /** @var \Mage_Customer_Service_Authentication $service */
         $service = \Mage::getService('customer/authentication');
 
-        return $service->authenticate($email, $password, (int) \Mage::app()->getStore()->getWebsiteId(), $twofaCode);
+        return $service->authenticate($email, $password, \Mage::app()->getStore()->getWebsiteId(), $twofaCode);
     }
 
     /**
@@ -215,7 +215,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             throw $e;
         } catch (\Exception $e) {
             \Mage::logException($e);
-            throw new HttpException(500, 'An error occurred during authentication');
+            throw new HttpException(500, 'An error occurred during authentication', previous: $e);
         }
     }
 
@@ -259,7 +259,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             throw $e;
         } catch (\Exception $e) {
             \Mage::logException($e);
-            throw new HttpException(500, 'An error occurred during authentication');
+            throw new HttpException(500, 'An error occurred during authentication', previous: $e);
         }
     }
 
@@ -315,10 +315,10 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             $service = \Mage::getService('customer/customer');
             try {
                 $customer = $service->requireActiveById((int) $payload->customer_id);
-            } catch (\Mage_Core_Exception_NoSuchEntity) {
-                throw new UnauthorizedHttpException('Bearer', 'Customer not found');
-            } catch (\Mage_Core_Exception_Forbidden) {
-                throw new UnauthorizedHttpException('Bearer', 'Customer account is inactive');
+            } catch (\Mage_Core_Exception_NoSuchEntity $e) {
+                throw new UnauthorizedHttpException('Bearer', 'Customer not found', $e);
+            } catch (\Mage_Core_Exception_Forbidden $e) {
+                throw new UnauthorizedHttpException('Bearer', 'Customer account is inactive', $e);
             }
 
             // Issue the replacement token first; only revoke the old one once we
@@ -335,8 +335,8 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             return $dto;
         } catch (UnauthorizedHttpException $e) {
             throw $e;
-        } catch (\Exception) {
-            throw new UnauthorizedHttpException('Bearer', 'Invalid or expired token');
+        } catch (\Exception $e) {
+            throw new UnauthorizedHttpException('Bearer', 'Invalid or expired token', $e);
         }
     }
 

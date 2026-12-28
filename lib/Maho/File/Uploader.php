@@ -397,7 +397,7 @@ class Uploader
 
     protected static function _addDirSeparator(string $dir): string
     {
-        if (substr($dir, -1) != DIRECTORY_SEPARATOR) {
+        if (substr($dir, -1) !== DIRECTORY_SEPARATOR) {
             $dir .= DIRECTORY_SEPARATOR;
         }
         return $dir;
@@ -491,7 +491,7 @@ class Uploader
     public function setValidMimeTypes(array $mimeTypes = []): static
     {
         $this->_validMimeTypes = [];
-        foreach ((array) $mimeTypes as $mimeType) {
+        foreach ($mimeTypes as $mimeType) {
             $this->_validMimeTypes[] = $mimeType;
         }
         return $this;
@@ -544,7 +544,7 @@ class Uploader
             } elseif (!empty($fileId) && isset($_FILES[$fileId])) {
                 $this->_uploadType = self::SINGLE_STYLE;
                 $this->_file = $_FILES[$fileId];
-            } elseif ($fileId == '') {
+            } elseif ($fileId === '') {
                 throw new \Exception('Invalid parameter given. A valid $_FILES[] identifier is expected.');
             }
         }
@@ -556,7 +556,7 @@ class Uploader
             return $this;
         }
 
-        if (substr($destinationFolder, -1) == DIRECTORY_SEPARATOR) {
+        if (substr($destinationFolder, -1) === DIRECTORY_SEPARATOR) {
             $destinationFolder = substr($destinationFolder, 0, -1);
         }
 

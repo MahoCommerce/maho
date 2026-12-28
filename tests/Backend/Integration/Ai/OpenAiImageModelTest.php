@@ -16,7 +16,7 @@ uses(Tests\MahoBackendTestCase::class);
  * The configured OpenAI image model replaces the catalog entry with the same name.
  * It pointed at the DallE class, which the bridge no longer has, so image generation failed.
  */
-it('resolves the configured OpenAI image model to the bridge image class', function () {
+it('resolves the configured OpenAI image model to the bridge image class', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig('ai/general/openai_api_key', Mage::helper('core')->encrypt('sk-test'));
     $store->setConfig('ai/image/openai_model', 'gpt-image-1');

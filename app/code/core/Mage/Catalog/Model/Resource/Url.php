@@ -102,7 +102,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             ->where('store_id = :store_id')
             ->where('id_path = :id_path');
         $bind = [
-            'store_id' => (int) $storeId,
+            'store_id' => $storeId,
             'id_path'  => $idPath,
         ];
         $row = $adapter->fetchRow($select, $bind);
@@ -164,7 +164,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
                 'regexp' => '^' . preg_quote($prefix) . '[0-9]*' . preg_quote($suffix) . '$',
             ]));
         $bind = [
-            'store_id'            => (int) $storeId,
+            'store_id'            => $storeId,
             'request_path'        => $prefix . '%' . $suffix,
         ];
 
@@ -185,7 +185,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             ->where('request_path IN (?)', $paths);
         $data = $adapter->fetchCol($select, ['store_id' => $storeId]);
         $paths = array_diff($paths, $data);
-        if (empty($paths)) {
+        if ($paths === []) {
             return false;
         }
         reset($paths);
@@ -232,7 +232,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
         if ($productIds === null) {
             $select->where('product_id IS NULL');
-        } elseif ($productIds) {
+        } elseif ($productIds !== []) {
             $select->where('product_id IN(?)', $productIds);
         }
 
@@ -397,7 +397,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
                     ['value' => $attributeCode, 'entity_id' => 'entity_id'],
                 )
                 ->where('entity_id IN(?)', $categoryIds);
-        } elseif ($this->_categoryAttributes[$attributeCode]['is_global'] || $storeId == 0) {
+        } elseif ($this->_categoryAttributes[$attributeCode]['is_global'] || $storeId === 0) {
             $select
                 ->from($attributeTable, ['entity_id', 'value'])
                 ->where('attribute_id = :attribute_id')
@@ -500,7 +500,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         $bind = ['attribute_id' => $this->_productAttributes[$attributeCode]['attribute_id']];
         $select = $adapter->select();
         $attributeTable = $this->_productAttributes[$attributeCode]['table'];
-        if ($this->_productAttributes[$attributeCode]['is_global'] || $storeId == 0) {
+        if ($this->_productAttributes[$attributeCode]['is_global'] || $storeId === 0) {
             $select
                 ->from($attributeTable, ['entity_id', 'value'])
                 ->where('attribute_id = :attribute_id')
@@ -560,7 +560,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             $rootCategoryId = (int) $store->getRootCategoryId();
             $rootCategoryIds[$rootCategoryId] = $rootCategoryId;
         }
-        if ($rootCategoryIds) {
+        if ($rootCategoryIds !== []) {
             $categories = $this->_getCategories($rootCategoryIds);
         }
         foreach ($stores as $store) {
@@ -636,7 +636,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             if ($storeId !== null) {
                 // Check the category to be either store's root or its descendant
                 // First - check that category's start is the same as root category
-                if (substr((string) $row['path'], 0, $rootCategoryPathLength) != $rootCategoryPath) {
+                if (!str_starts_with((string) $row['path'], (string) $rootCategoryPath)) {
                     continue;
                 }
                 // Second - check non-root category - that it's really a descendant, not a simple string match
@@ -774,8 +774,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         $websiteId  = Mage::app()->getStore($storeId)->getWebsiteId();
         $adapter    = $this->_getReadAdapter();
         $bind = [
-            'website_id' => (int) $websiteId,
-            'entity_id'  => (int) $entityId,
+            'website_id' => $websiteId,
+            'entity_id'  => $entityId,
         ];
         $select = $adapter->select()
             ->useStraightJoin(true)
@@ -804,7 +804,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
         unset($rowSet);
 
-        if ($products) {
+        if ($products !== []) {
             $select = $adapter->select()
                 ->from(
                     $this->getTable('catalog/category_product'),
@@ -853,7 +853,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     public function getProductsByCategory(\Maho\DataObject $category, int &$lastEntityId): array
     {
         $productIds = $this->getProductIdsByCategory($category);
-        if (!$productIds) {
+        if ($productIds === []) {
             return [];
         }
         return $this->_getProducts($productIds, (int) $category->getStoreId(), $lastEntityId, $lastEntityId);
@@ -895,7 +895,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             ->where('tur.product_id IS NOT NULL')
             ->where('tcp.category_id IS NULL');
         $rewriteIds = $adapter->fetchCol($select, ['store_id' => $storeId]);
-        if ($rewriteIds) {
+        if ($rewriteIds !== []) {
             $where = [$this->getIdFieldName() . ' IN(?)' => $rewriteIds];
             $adapter->delete($this->getMainTable(), $where);
         }
@@ -920,7 +920,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             'store_id = ?' => $storeId,
         ];
 
-        if (!empty($excludeCategoryIds)) {
+        if ($excludeCategoryIds !== []) {
             $where['category_id NOT IN (?)'] = $excludeCategoryIds;
             // If there's at least one category to skip, also skip root category, because product belongs to website
             $where[] = 'category_id IS NOT NULL';
@@ -1002,7 +1002,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             return $this;
         }
 
-        $rootCategoryId = (int) $store->getRootCategoryId();
+        $rootCategoryId = $store->getRootCategoryId();
         $rootCategoryPath = (string) $store->getRootCategoryPath();
         // Without the root path, NOT LIKE matches every category
         if (!$rootCategoryId || $rootCategoryPath === '') {
@@ -1014,7 +1014,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         $select = $adapter->select()
             ->from(['rewrite' => $this->getMainTable()], ['rewrite.' . $this->getIdFieldName()])
             ->join(['category' => $this->getTable('catalog/category')], 'category.entity_id = rewrite.category_id', [])
-            ->where('rewrite.store_id = ?', (int) $storeId)
+            ->where('rewrite.store_id = ?', $storeId)
             ->where('category.entity_id <> ?', $rootCategoryId)
             ->where('category.path NOT LIKE ?', $rootCategoryPath . '/%');
 
@@ -1044,8 +1044,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
         $adapter = $this->_getReadAdapter();
         $bind    = [
-            'website_id' => (int) $store->getWebsiteId(),
-            'store_id'   => (int) $storeId,
+            'website_id' => $store->getWebsiteId(),
+            'store_id'   => $storeId,
         ];
         $select = $adapter->select()
             ->from(['rewrite' => $this->getMainTable()], $this->getIdFieldName())
@@ -1063,7 +1063,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         $select->where('website.website_id IS NULL');
 
         $rewriteIds = $adapter->fetchCol($select, $bind);
-        if ($rewriteIds) {
+        if ($rewriteIds !== []) {
             $where = [$this->getIdFieldName() . ' IN(?)' => $rewriteIds];
             $this->_getWriteAdapter()->delete($this->getMainTable(), $where);
         }
@@ -1135,7 +1135,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     {
         $result = [];
 
-        if (empty($products)) {
+        if ($products === []) {
             return $result;
         }
         $adapter = $this->_getReadAdapter();

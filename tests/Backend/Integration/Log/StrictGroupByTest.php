@@ -17,7 +17,7 @@ uses(Tests\MahoBackendTestCase::class);
  * MySQL needs developer mode + fresh connection for ONLY_FULL_GROUP_BY.
  * PostgreSQL always enforces strict GROUP BY (SQLSTATE 42803).
  */
-beforeEach(function () {
+beforeEach(function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     if ($adapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite does not enforce strict GROUP BY; test is MySQL/PostgreSQL only.');
@@ -27,14 +27,13 @@ beforeEach(function () {
     // Force fresh connection so ONLY_FULL_GROUP_BY applies on MySQL
     $resource = Mage::getSingleton('core/resource');
     $reflProp = new ReflectionProperty($resource, '_connections');
-    $reflProp->setAccessible(true);
     $reflProp->setValue($resource, []);
 });
 
 // ---------------------------------------------------------------------------
 // Requirement 1: Log Visitor collection with showCustomersOnly
 // ---------------------------------------------------------------------------
-it('loads the Log Visitor collection with showCustomersOnly applied without strict GROUP BY errors', function () {
+it('loads the Log Visitor collection with showCustomersOnly applied without strict GROUP BY errors', function (): void {
     /** @var Mage_Log_Model_Resource_Visitor_Collection $collection */
     $collection = Mage::getResourceModel('log/visitor_collection');
     $collection->showCustomersOnly();
@@ -46,7 +45,7 @@ it('loads the Log Visitor collection with showCustomersOnly applied without stri
 // ---------------------------------------------------------------------------
 // Requirement 2: Admin dashboard Online Customers widget query
 // ---------------------------------------------------------------------------
-it('loads the admin dashboard Online Customers widget query without strict GROUP BY errors', function () {
+it('loads the admin dashboard Online Customers widget query without strict GROUP BY errors', function (): void {
     // The Online Customers grid uses log/visitor_online with addCustomerData()
     // which performs multiple LEFT JOINs on customer EAV tables.
     // We exercise the same path the dashboard/grid uses.
@@ -63,7 +62,7 @@ it('loads the admin dashboard Online Customers widget query without strict GROUP
 // ---------------------------------------------------------------------------
 // Requirement 3: Admin dashboard Online Visitors widget query
 // ---------------------------------------------------------------------------
-it('loads the admin dashboard Online Visitors widget query without strict GROUP BY errors', function () {
+it('loads the admin dashboard Online Visitors widget query without strict GROUP BY errors', function (): void {
     // The Online Visitors grid loads all entries from log/visitor_online.
     /** @var Mage_Log_Model_Resource_Visitor_Online_Collection $collection */
     $collection = Mage::getResourceModel('log/visitor_online_collection');
@@ -76,7 +75,7 @@ it('loads the admin dashboard Online Visitors widget query without strict GROUP 
 // ---------------------------------------------------------------------------
 // Requirement 4: Fixed showCustomersOnly returns same unique customer count
 // ---------------------------------------------------------------------------
-it('returns the same number of unique customers as the previous implementation for a fixture data set', function () {
+it('returns the same number of unique customers as the previous implementation for a fixture data set', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $visitorTable = Mage::getSingleton('core/resource')->getTableName('log/visitor');
     $customerTable = Mage::getSingleton('core/resource')->getTableName('log/customer');

@@ -42,7 +42,7 @@ function tokenLimiter(): \Maho\Security\RateLimiter
     );
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -64,14 +64,14 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     tokenLimiter()->clear();
     Mage::register('isSecureArea', true, true);
     $this->customer->delete();
     Mage::unregister('isSecureArea');
 });
 
-it('rejects a valid confirmation key after too many failed attempts', function () {
+it('rejects a valid confirmation key after too many failed attempts', function (): void {
     $this->customer->setConfirmation($this->customer->getRandomConfirmationKey())->save();
     $key = $this->customer->getConfirmation();
 
@@ -86,7 +86,7 @@ it('rejects a valid confirmation key after too many failed attempts', function (
         ->and(Mage::getSingleton('customer/session')->isLoggedIn())->toBeFalse();
 });
 
-it('confirms the account when the key is right and the limit is not reached', function () {
+it('confirms the account when the key is right and the limit is not reached', function (): void {
     $this->customer->setConfirmation($this->customer->getRandomConfirmationKey())->save();
 
     dispatchAccountAction('confirm', ['id' => $this->customer->getId(), 'key' => $this->customer->getConfirmation()]);
@@ -95,7 +95,7 @@ it('confirms the account when the key is right and the limit is not reached', fu
     expect($reloaded->getConfirmation())->toBeNull();
 });
 
-it('rejects a valid magic link after too many failed attempts', function () {
+it('rejects a valid magic link after too many failed attempts', function (): void {
     Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '1');
     $token = $this->customer->generateMagicLinkToken();
     $this->customer->changeResetPasswordLinkToken($token);
@@ -109,7 +109,7 @@ it('rejects a valid magic link after too many failed attempts', function () {
     expect(Mage::getSingleton('customer/session')->isLoggedIn())->toBeFalse();
 });
 
-it('rejects a valid reset link after too many failed attempts', function () {
+it('rejects a valid reset link after too many failed attempts', function (): void {
     $token = Mage::helper('customer')->generateResetPasswordLinkToken();
     $this->customer->changeResetPasswordLinkToken($token);
 

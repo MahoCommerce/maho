@@ -21,7 +21,7 @@ uses(Tests\MahoBackendTestCase::class);
  * On PostgreSQL strict GROUP BY is always enforced (flag irrelevant).
  * On SQLite there is no strict GROUP BY; tests are skipped.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::setIsDeveloperMode(true);
 
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
@@ -65,7 +65,7 @@ function findFirstProductId(): ?int
 // ---------------------------------------------------------------------------
 // Requirement 1: Recently Viewed
 // ---------------------------------------------------------------------------
-it('loads the Recently Viewed product collection without strict GROUP BY errors', function () {
+it('loads the Recently Viewed product collection without strict GROUP BY errors', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     $indexTable = $resource->getTableName('reports/viewed_product_index');
@@ -107,7 +107,7 @@ it('loads the Recently Viewed product collection without strict GROUP BY errors'
 // ---------------------------------------------------------------------------
 // Requirement 2: Recently Compared
 // ---------------------------------------------------------------------------
-it('loads the Recently Compared product collection without strict GROUP BY errors', function () {
+it('loads the Recently Compared product collection without strict GROUP BY errors', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     $indexTable = $resource->getTableName('reports/compared_product_index');
@@ -149,7 +149,7 @@ it('loads the Recently Compared product collection without strict GROUP BY error
 // ---------------------------------------------------------------------------
 // Requirement 3: Reports Product collection helpers
 // ---------------------------------------------------------------------------
-it('loads each Reports Product collection helper (addCartsCount, addOrdersCount, addOrderedQty, addViewsCount) without strict GROUP BY errors', function () {
+it('loads each Reports Product collection helper (addCartsCount, addOrdersCount, addOrderedQty, addViewsCount) without strict GROUP BY errors', function (): void {
     // addCartsCount
     $cartsCollection = Mage::getResourceModel('reports/product_collection');
     $cartsCollection->addAttributeToSelect('name');
@@ -176,7 +176,7 @@ it('loads each Reports Product collection helper (addCartsCount, addOrdersCount,
 // ---------------------------------------------------------------------------
 // Requirement 4: Reports Order Collection date-range and customer-group modes
 // ---------------------------------------------------------------------------
-it('loads the Reports Order Collection in date-range and customer-group modes without strict GROUP BY errors', function () {
+it('loads the Reports Order Collection in date-range and customer-group modes without strict GROUP BY errors', function (): void {
     // Date-range mode via setDateRange
     $dateRangeCollection = Mage::getResourceModel('reports/order_collection');
     $dateRangeCollection->setDateRange('2020-01-01', '2030-12-31');
@@ -196,7 +196,7 @@ it('loads the Reports Order Collection in date-range and customer-group modes wi
 // used by the real Customer Orders/Totals report collections — must keep the
 // customer name column populated (groupByCustomer() may not wipe it)
 // ---------------------------------------------------------------------------
-it('keeps the customer name populated when joinCustomerName() runs before groupByCustomer()', function () {
+it('keeps the customer name populated when joinCustomerName() runs before groupByCustomer()', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
 
@@ -243,7 +243,7 @@ it('keeps the customer name populated when joinCustomerName() runs before groupB
         $collection->load();
 
         $items = array_values($collection->getItems());
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
         expect((int) $items[0]->getOrdersCount())->toBe(1);
         // The name column must survive groupByCustomer() and be populated.
         expect((string) $items[0]->getName())->toContain('StrictFirst');
@@ -257,7 +257,7 @@ it('keeps the customer name populated when joinCustomerName() runs before groupB
 // ---------------------------------------------------------------------------
 // Requirement 5: Quote, Event, Customer, Wishlist, Review, Tag, Downloads
 // ---------------------------------------------------------------------------
-it('loads the Reports Quote, Event, Customer, Wishlist, Review, Tag, and Downloads collections without strict GROUP BY errors', function () {
+it('loads the Reports Quote, Event, Customer, Wishlist, Review, Tag, and Downloads collections without strict GROUP BY errors', function (): void {
     // Quote: prepareForProductsInCarts — use load() since getSelectCountSql resets GROUP BY
     $quoteCollection = Mage::getResourceModel('reports/quote_collection');
     $quoteCollection->prepareForProductsInCarts();
@@ -317,7 +317,7 @@ it('loads the Reports Quote, Event, Customer, Wishlist, Review, Tag, and Downloa
 // ---------------------------------------------------------------------------
 // Requirement 6: Recently Viewed ordering (most recent first)
 // ---------------------------------------------------------------------------
-it('preserves Recently Viewed ordering by most recent view (not earliest) after the fix', function () {
+it('preserves Recently Viewed ordering by most recent view (not earliest) after the fix', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     $indexTable = $resource->getTableName('reports/viewed_product_index');
@@ -364,7 +364,7 @@ it('preserves Recently Viewed ordering by most recent view (not earliest) after 
 // ---------------------------------------------------------------------------
 // Requirement 7: Recently Compared ordering (most recent comparison first)
 // ---------------------------------------------------------------------------
-it('preserves Recently Compared ordering by most recent comparison after the fix', function () {
+it('preserves Recently Compared ordering by most recent comparison after the fix', function (): void {
     $collection = Mage::getModel('reports/product_index_compared')->getCollection();
     $collection->addIndexFilter();
     $collection->setAddedAtOrder('DESC');
@@ -448,7 +448,7 @@ function reportsGbCleanupProducts(): void
             foreach ($collection as $product) {
                 $product->delete();
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Best effort.
         }
     } finally {
@@ -490,7 +490,7 @@ function reportsGbCleanPeriods(array $tables, array $periods): void
 // Requirement 8: updateReportRatingPos (reports resource helper) — day, month
 // and year aggregation of the most-viewed report under strict GROUP BY
 // ---------------------------------------------------------------------------
-it('computes day, month and year viewed-product rating positions via updateReportRatingPos', function () {
+it('computes day, month and year viewed-product rating positions via updateReportRatingPos', function (): void {
     $ids = reportsGbProductIds(2);
     $storeId = reportsGbStoreId();
     if (!$ids || !$storeId) {
@@ -595,7 +595,7 @@ it('computes day, month and year viewed-product rating positions via updateRepor
 // Requirement 9: updateReportRatingPos qty_ordered variant — composite product
 // types must rank after simple ones (the ORDER BY tiebreaker moved into MAX())
 // ---------------------------------------------------------------------------
-it('ranks composite products after simple ones in the qty_ordered rating aggregation', function () {
+it('ranks composite products after simple ones in the qty_ordered rating aggregation', function (): void {
     $ids = reportsGbProductIds(2);
     $storeId = reportsGbStoreId();
     if (!$ids || !$storeId) {
@@ -663,7 +663,7 @@ it('ranks composite products after simple ones in the qty_ordered rating aggrega
 // Requirement 10: Most Viewed report collection boundary select
 // (_makeBoundarySelect wraps the period expression in MAX())
 // ---------------------------------------------------------------------------
-it('loads the Most Viewed monthly report with mid-month date boundaries and sums views per product', function () {
+it('loads the Most Viewed monthly report with mid-month date boundaries and sums views per product', function (): void {
     $ids = reportsGbProductIds(1);
     $storeId = reportsGbStoreId();
     if (!$ids || !$storeId) {
@@ -715,7 +715,7 @@ it('loads the Most Viewed monthly report with mid-month date boundaries and sums
 // ---------------------------------------------------------------------------
 // Requirement 11: addOrderedQty loads and sums quantities per product
 // ---------------------------------------------------------------------------
-it('sums ordered quantities per product in addOrderedQty and loads without strict GROUP BY errors', function () {
+it('sums ordered quantities per product in addOrderedQty and loads without strict GROUP BY errors', function (): void {
     $ids = reportsGbProductIds(1);
     $storeId = reportsGbStoreId();
     if (!$ids || !$storeId) {
@@ -775,7 +775,7 @@ it('sums ordered quantities per product in addOrderedQty and loads without stric
 // getSize() matches the number of loaded rows (WHERE EXISTS survives the
 // GROUP/HAVING reset in getSelectCountSql)
 // ---------------------------------------------------------------------------
-it('counts products in carts via addCartsCount with getSize matching the loaded rows', function () {
+it('counts products in carts via addCartsCount with getSize matching the loaded rows', function (): void {
     $ids = reportsGbProductIds(1);
     $storeId = reportsGbStoreId();
     if (!$ids || !$storeId) {
@@ -844,7 +844,7 @@ it('counts products in carts via addCartsCount with getSize matching the loaded 
 // Requirement 13: Reports Tag Product collection — MIN()-wrapped tag columns in
 // _joinFields keep both grouping paths valid and preserve tag data
 // ---------------------------------------------------------------------------
-it('loads the Reports Tag Product collection grouped by tag and by product with correct tag data', function () {
+it('loads the Reports Tag Product collection grouped by tag and by product with correct tag data', function (): void {
     $ids = reportsGbProductIds(1);
     $storeId = reportsGbStoreId();
     if (!$ids || !$storeId) {
@@ -904,7 +904,7 @@ it('loads the Reports Tag Product collection grouped by tag and by product with 
 // Requirement 14: Downloads collection addSummary with link_title ordering
 // (load() executes the grouped SELECT that getSize() cannot exercise)
 // ---------------------------------------------------------------------------
-it('loads the Downloads collection with addSummary and link_title ordering without strict GROUP BY errors', function () {
+it('loads the Downloads collection with addSummary and link_title ordering without strict GROUP BY errors', function (): void {
     $collection = Mage::getResourceModel('reports/product_downloads_collection');
     $collection->addSummary()->setOrder('link_title', 'ASC');
     $collection->load();
@@ -916,12 +916,12 @@ it('loads the Downloads collection with addSummary and link_title ordering witho
 // derived idx_table join must leave price_index columns legal (the shape used
 // by Mage_Reports_Block_Product_Abstract::getItemsCollection)
 // ---------------------------------------------------------------------------
-it('loads the Recently Viewed collection with price data joined without strict GROUP BY errors', function () {
+it('loads the Recently Viewed collection with price data joined without strict GROUP BY errors', function (): void {
     $storeId = reportsGbStoreId();
     if (!$storeId) {
         $this->markTestSkipped('Need a non-admin store for the price data join');
     }
-    $websiteId = (int) Mage::app()->getStore($storeId)->getWebsiteId();
+    $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
 
     $collection = Mage::getModel('reports/product_index_viewed')->getCollection();
     $collection->addAttributeToSelect('name');

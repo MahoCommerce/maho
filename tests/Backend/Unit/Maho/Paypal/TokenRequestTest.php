@@ -37,7 +37,7 @@ function paypalTokenResponse(#[\SensitiveParameter] string $token, int $expiresI
     return new MockResponse(json_encode(['access_token' => $token, 'expires_in' => $expiresIn]));
 }
 
-it('requests a new client token only when the cached one has less than 10 minutes left', function (int $expiresIn, int $expectedRequests) {
+it('requests a new client token only when the cached one has less than 10 minutes left', function (int $expiresIn, int $expectedRequests): void {
     $requests = 0;
     $http = new MockHttpClient(function () use (&$requests, $expiresIn) {
         $requests++;
@@ -54,7 +54,7 @@ it('requests a new client token only when the cached one has less than 10 minute
     'a token that expires in 8 minutes' => [480, 2],
 ]);
 
-it('retries the token request once when it does not reach PayPal', function () {
+it('retries the token request once when it does not reach PayPal', function (): void {
     $durations = [];
     $responses = [
         new MockResponse('', ['error' => 'Recv failure: Connection reset by peer']),
@@ -72,7 +72,7 @@ it('retries the token request once when it does not reach PayPal', function () {
         ->and(max($durations))->toBeLessThanOrEqual(10.0);
 });
 
-it('throws when the retried token request does not reach PayPal either', function () {
+it('throws when the retried token request does not reach PayPal either', function (): void {
     $requests = 0;
     $http = new MockHttpClient(function () use (&$requests) {
         $requests++;
@@ -80,6 +80,6 @@ it('throws when the retried token request does not reach PayPal either', functio
     });
     $client = paypalTokenClient($http, uniqid('client-', true));
 
-    expect(fn() => $client->generateClientToken())->toThrow(TransportException::class)
+    expect(fn(): string => $client->generateClientToken())->toThrow(TransportException::class)
         ->and($requests)->toBe(2);
 });

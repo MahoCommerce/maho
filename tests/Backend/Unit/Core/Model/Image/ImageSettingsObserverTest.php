@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('the check for image settings whose files do not exist yet', function () {
+describe('the check for image settings whose files do not exist yet', function (): void {
     beforeEach(function (): void {
         $this->table = \Maho\Queue\QueueManager::tableName();
         $this->config = Mage::getSingleton('core/image_config');

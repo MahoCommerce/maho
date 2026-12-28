@@ -70,15 +70,15 @@ function importRatesEmptyService(): Mage_Directory_Model_Currency_Import_Abstrac
     };
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     importRatesClear();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     importRatesClear();
 });
 
-it('writes an imported rate to the table the resource model owns', function () {
+it('writes an imported rate to the table the resource model owns', function (): void {
     importRatesService(2.5)->importRates();
 
     expect(Mage::helper('directory')->getRate(IMPORT_RATES_FROM, IMPORT_RATES_TO))->toBe(2.5);
@@ -87,7 +87,7 @@ it('writes an imported rate to the table the resource model owns', function () {
 /*
  * The lookup before the import primes the resource's process-long static cache.
  */
-it('drops the cached rate the import replaces', function () {
+it('drops the cached rate the import replaces', function (): void {
     importRatesService(2.5)->importRates();
     expect(Mage::helper('directory')->getRate(IMPORT_RATES_FROM, IMPORT_RATES_TO))->toBe(2.5);
 
@@ -100,7 +100,7 @@ it('drops the cached rate the import replaces', function () {
  * Pins the event, not the write: everything outside the resource memoises the table off the
  * event, and the store's serveable map is the memo furthest from Mage_Directory.
  */
-it('announces an import, so the memos the rate table feeds are dropped', function () {
+it('announces an import, so the memos the rate table feeds are dropped', function (): void {
     $store = Mage::app()->getStore(1);
     $store->getServeableCurrencyRates();
     expect($store->getData('serveable_currency_rates'))->toBeArray();
@@ -110,7 +110,7 @@ it('announces an import, so the memos the rate table feeds are dropped', functio
     expect($store->getData('serveable_currency_rates'))->toBeNull();
 });
 
-it('leaves the table alone when a service answers with nothing', function () {
+it('leaves the table alone when a service answers with nothing', function (): void {
     $before = Mage::helper('directory')->getRate(IMPORT_RATES_FROM, IMPORT_RATES_TO);
 
     importRatesService(2.5)->importRates();

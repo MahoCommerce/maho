@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('asks for an address at registration when the setting or a layout turns it on', function () {
+it('asks for an address at registration when the setting or a layout turns it on', function (): void {
     $store = Mage::app()->getStore();
     $previous = $store->getConfig(Mage_Customer_Block_Form_Register::XML_PATH_SHOW_ADDRESS_FIELDS);
     try {

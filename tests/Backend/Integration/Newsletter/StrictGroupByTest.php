@@ -77,6 +77,8 @@ function newsletterStrictQueueCollection(): Mage_Newsletter_Model_Resource_Queue
  * - queue B with 1 queue_link row (unsent)
  *
  * Returns ['template_id', 'queue_a_id', 'queue_b_id', 'subscriber_ids'].
+ *
+ * @return array{template_id: int, queue_a_id: int, queue_b_id: int, subscriber_ids: list<int>}
  */
 function newsletterInsertQueueFixture(): array
 {
@@ -137,6 +139,8 @@ function newsletterInsertQueueFixture(): array
 
 /**
  * Remove newsletter fixture data (links, queues, template, subscribers).
+ *
+ * @param array{template_id: int, queue_a_id: int, queue_b_id: int, subscriber_ids: list<int>} $fixture
  */
 function newsletterCleanQueueFixture(array $fixture): void
 {
@@ -156,7 +160,7 @@ function newsletterCleanQueueFixture(array $fixture): void
 // Requirement 1: subscribers_total filter (public path through _getIdsFromLink)
 // ---------------------------------------------------------------------------
 
-it('filters the queue collection by subscribers_total under strict GROUP BY and returns matching queues', function () {
+it('filters the queue collection by subscribers_total under strict GROUP BY and returns matching queues', function (): void {
     $fixture = newsletterInsertQueueFixture();
 
     try {
@@ -167,7 +171,7 @@ it('filters the queue collection by subscribers_total under strict GROUP BY and 
         $collection->addFieldToFilter('subscribers_total', ['gteq' => 2]);
         $collection->load();
 
-        $queueIds = array_map('intval', array_keys($collection->getItems()));
+        $queueIds = array_map(intval(...), array_keys($collection->getItems()));
         expect($queueIds)->toContain($fixture['queue_a_id']);   // 3 links
         expect($queueIds)->not->toContain($fixture['queue_b_id']); // 1 link
     } finally {
@@ -179,7 +183,7 @@ it('filters the queue collection by subscribers_total under strict GROUP BY and 
 // Requirement 2: subscribers_sent filter (adds letter_sent_at IS NOT NULL)
 // ---------------------------------------------------------------------------
 
-it('filters the queue collection by subscribers_sent under strict GROUP BY and returns matching queues', function () {
+it('filters the queue collection by subscribers_sent under strict GROUP BY and returns matching queues', function (): void {
     $fixture = newsletterInsertQueueFixture();
 
     try {
@@ -187,7 +191,7 @@ it('filters the queue collection by subscribers_sent under strict GROUP BY and r
         $collection->addFieldToFilter('subscribers_sent', ['gteq' => 1]);
         $collection->load();
 
-        $queueIds = array_map('intval', array_keys($collection->getItems()));
+        $queueIds = array_map(intval(...), array_keys($collection->getItems()));
         expect($queueIds)->toContain($fixture['queue_a_id']);   // 2 sent
         expect($queueIds)->not->toContain($fixture['queue_b_id']); // 0 sent
     } finally {
@@ -199,7 +203,7 @@ it('filters the queue collection by subscribers_sent under strict GROUP BY and r
 // Requirement 3: _getIdsFromLink direct — exact aggregate counts per queue
 // ---------------------------------------------------------------------------
 
-it('returns correct queue ids from _getIdsFromLink for exact aggregate counts', function () {
+it('returns correct queue ids from _getIdsFromLink for exact aggregate counts', function (): void {
     $fixture = newsletterInsertQueueFixture();
 
     try {
@@ -207,17 +211,17 @@ it('returns correct queue ids from _getIdsFromLink for exact aggregate counts', 
         $method = new \ReflectionMethod($collection, '_getIdsFromLink');
 
         // Queue A has exactly 3 links, queue B exactly 1.
-        $idsTotal3 = array_map('intval', $method->invoke($collection, 'subscribers_total', ['eq' => 3]));
+        $idsTotal3 = array_map(intval(...), $method->invoke($collection, 'subscribers_total', ['eq' => 3]));
         expect($idsTotal3)->toContain($fixture['queue_a_id'])
             ->and($idsTotal3)->not->toContain($fixture['queue_b_id']);
 
-        $idsTotal1 = array_map('intval', $method->invoke($collection, 'subscribers_total', ['eq' => 1]));
+        $idsTotal1 = array_map(intval(...), $method->invoke($collection, 'subscribers_total', ['eq' => 1]));
         expect($idsTotal1)->toContain($fixture['queue_b_id'])
             ->and($idsTotal1)->not->toContain($fixture['queue_a_id']);
 
         // Queue A has exactly 2 sent links; queue B has none (filtered out by
         // the letter_sent_at IS NOT NULL predicate before grouping).
-        $idsSent2 = array_map('intval', $method->invoke($collection, 'subscribers_sent', ['eq' => 2]));
+        $idsSent2 = array_map(intval(...), $method->invoke($collection, 'subscribers_sent', ['eq' => 2]));
         expect($idsSent2)->toContain($fixture['queue_a_id'])
             ->and($idsSent2)->not->toContain($fixture['queue_b_id']);
     } finally {
@@ -229,7 +233,7 @@ it('returns correct queue ids from _getIdsFromLink for exact aggregate counts', 
 // Requirement 4: _getIdsFromLink no-match fallback returns [0]
 // ---------------------------------------------------------------------------
 
-it('returns the [0] fallback from _getIdsFromLink when no queue matches the condition', function () {
+it('returns the [0] fallback from _getIdsFromLink when no queue matches the condition', function (): void {
     $collection = newsletterStrictQueueCollection();
     $method = new \ReflectionMethod($collection, '_getIdsFromLink');
 

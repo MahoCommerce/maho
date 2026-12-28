@@ -12,9 +12,9 @@ namespace Maho\Db\Driver\Sqlite;
 use Doctrine\DBAL\Driver\Statement as StatementInterface;
 use Doctrine\DBAL\ParameterType;
 
-final class Statement implements StatementInterface
+final readonly class Statement implements StatementInterface
 {
-    public function __construct(private readonly \PDOStatement $statement) {}
+    public function __construct(private \PDOStatement $statement) {}
 
     #[\Override]
     public function bindValue(int|string $param, mixed $value, ParameterType $type): void

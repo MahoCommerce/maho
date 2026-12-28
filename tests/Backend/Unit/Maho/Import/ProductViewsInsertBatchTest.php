@@ -39,7 +39,7 @@ class ProductViewsTestImporter extends ProductViews
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->oldResource = Mage::registry('_singleton/core/resource');
     Mage::unregister('_singleton/core/resource');
     $this->adapter = new InsertSizeRecordingAdapter(['path' => ':memory:']);
@@ -63,7 +63,7 @@ beforeEach(function () {
     $this->importer = new ProductViewsTestImporter();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::unregister('_singleton/core/resource');
     if ($this->oldResource !== null) {
         Mage::register('_singleton/core/resource', $this->oldResource);
@@ -71,7 +71,7 @@ afterEach(function () {
     unlink($this->csvPath);
 });
 
-it('writes complete chunks and the remainder with unchanged event data', function (int $views, array $chunks) {
+it('writes complete chunks and the remainder with unchanged event data', function (int $views, array $chunks): void {
     $row = ['sku' => 'owned-product', 'store_code' => 'owned-store', 'product_id' => 41, 'store_id' => 7, 'views' => (string) $views, 'days' => '3'];
     $before = time();
     $result = $this->importer->writeRows($this->file, [$row]);
@@ -80,7 +80,7 @@ it('writes complete chunks and the remainder with unchanged event data', functio
     expect($this->adapter->insertSizes)->toBe($chunks);
     expect($result->created)->toBe(1)->and($result->updated)->toBe(0);
     $events = $this->adapter->fetchAll($this->adapter->select()->from('memory_product_view_event')->order('event_id ASC'));
-    expect(count($events))->toBe($views);
+    expect($events)->toHaveCount($views);
     $seed = crc32('owned-product@owned-store');
     $invalidTimestamps = [];
     $invalidAttributes = [];
@@ -105,7 +105,7 @@ it('writes complete chunks and the remainder with unchanged event data', functio
     'full chunk and remainder' => [1001, [1000, 1]],
 ]);
 
-it('adds only missing views and keeps each product and store separate', function () {
+it('adds only missing views and keeps each product and store separate', function (): void {
     $rows = [
         ['sku' => 'one', 'store_code' => 'first', 'product_id' => 1, 'store_id' => 1, 'views' => '2', 'days' => '3'],
         ['sku' => 'two', 'store_code' => 'first', 'product_id' => 2, 'store_id' => 1, 'views' => '3', 'days' => '3'],
@@ -121,7 +121,7 @@ it('adds only missing views and keeps each product and store separate', function
     expect((int) $this->adapter->fetchOne('SELECT COUNT(*) FROM memory_product_view_event'))->toBe(1010);
 });
 
-it('holds at most one batch of events in memory at every insert', function () {
+it('holds at most one batch of events in memory at every insert', function (): void {
     $row = ['sku' => 'big', 'store_code' => 'owned-store', 'product_id' => 41, 'store_id' => 7, 'views' => '50000', 'days' => '3'];
     $start = memory_get_usage();
     $this->importer->writeRows($this->file, [$row]);

@@ -11,7 +11,7 @@ declare(strict_types=1);
 
 namespace Maho\Report\Definition;
 
-final class Dimension
+final readonly class Dimension
 {
     /** The code of the date dimension of a dated dataset. It reads the date field of the request. */
     public const string PERIOD = 'period';
@@ -24,12 +24,12 @@ final class Dimension
      *                      describes the customers, such as a cohort, does not explain why a number changed
      */
     public function __construct(
-        public readonly string $code,
-        public readonly string $label,
-        public readonly string $field,
-        public readonly ?string $labels = null,
-        public readonly bool $nonAdditive = false,
-        public readonly bool $explain = true,
+        public string $code,
+        public string $label,
+        public string $field,
+        public ?string $labels = null,
+        public bool $nonAdditive = false,
+        public bool $explain = true,
     ) {}
 
     public function isPeriod(): bool

@@ -27,7 +27,7 @@ class Parameter extends AbstractTokenizer
             if ($this->isWhiteSpace()) {
                 continue;
             }
-            if ($this->char() != '=') {
+            if ($this->char() !== '=') {
                 $parameterName .= $this->char();
             } else {
                 $parameters[$parameterName] = $this->getValue();
@@ -48,7 +48,7 @@ class Parameter extends AbstractTokenizer
         if ($isEmpty) {
             return $value;
         }
-        $quoteStart = $this->char() == "'" || $this->char() == '"';
+        $quoteStart = $this->char() === "'" || $this->char() === '"';
 
         if ($quoteStart) {
             $breakSymbol = $this->char();
@@ -60,9 +60,9 @@ class Parameter extends AbstractTokenizer
         while ($this->next()) {
             if (!$breakSymbol && $this->isWhiteSpace()) {
                 break;
-            } elseif ($breakSymbol && $this->char() == $breakSymbol) {
+            } elseif ($breakSymbol && $this->char() === $breakSymbol) {
                 break;
-            } elseif ($this->char() == '\\') {
+            } elseif ($this->char() === '\\') {
                 $this->next();
                 $value .= $this->char();
             } else {

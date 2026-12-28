@@ -215,7 +215,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     public function parseOptionValue(string $optionValue, array $productOptionValues): ?string
     {
         $timestamp = strtotime($optionValue);
-        if ($timestamp === false || $timestamp == -1) {
+        if ($timestamp === false || $timestamp === -1) {
             return null;
         }
 

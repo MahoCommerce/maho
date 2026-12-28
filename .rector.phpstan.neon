@@ -1,0 +1,3 @@
+parameters:
+    # PHP turns the array key '10' into an int. Rector must know this, or it removes a (string) cast that the key needs.
+    reportUnsafeArrayStringKeyCasting: detect

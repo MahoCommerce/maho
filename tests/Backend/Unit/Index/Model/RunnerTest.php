@@ -48,6 +48,9 @@ function fakeProcess(string $code, ?Throwable $failWith = null): RunnerFakeProce
     return $process;
 }
 
+/**
+ * @param string[] $codes
+ */
 function runnerProgress(array $codes): Mage_Index_Model_Progress
 {
     $steps = array_map(fn(string $code): array => ['code' => $code, 'name' => ucfirst($code)], $codes);
@@ -57,13 +60,13 @@ function runnerProgress(array $codes): Mage_Index_Model_Progress
     return $progress->init($steps);
 }
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (glob(Mage::getBaseDir('var') . DS . Mage_Index_Model_Progress::VAR_SUBDIR . DS . '*.json') ?: [] as $file) {
         @unlink($file);
     }
 });
 
-it('queues every visible index when no ids are given', function () {
+it('queues every visible index when no ids are given', function (): void {
     $queue = Mage::getModel('index/runner')->buildQueue();
 
     $visible = 0;
@@ -76,7 +79,7 @@ it('queues every visible index when no ids are given', function () {
     expect($queue)->toHaveCount($visible)->and($visible)->toBeGreaterThan(0);
 });
 
-it('puts dependencies before the index that needs them', function () {
+it('puts dependencies before the index that needs them', function (): void {
     $queue = Mage::getModel('index/runner')->buildQueue();
 
     $seen = [];
@@ -95,7 +98,7 @@ it('puts dependencies before the index that needs them', function () {
     expect($checked)->toBeGreaterThan(0);
 });
 
-it('de-duplicates repeated ids', function () {
+it('de-duplicates repeated ids', function (): void {
     $runner = Mage::getModel('index/runner');
     $first = $runner->buildQueue()[0];
 
@@ -103,11 +106,11 @@ it('de-duplicates repeated ids', function () {
         ->toHaveCount(count($runner->buildQueue([$first->getId()])));
 });
 
-it('ignores ids that match no index', function () {
+it('ignores ids that match no index', function (): void {
     expect(Mage::getModel('index/runner')->buildQueue([999999]))->toBe([]);
 });
 
-it('records a failing index and keeps going', function () {
+it('records a failing index and keeps going', function (): void {
     $alpha = fakeProcess('alpha');
     $beta = fakeProcess('beta', new RuntimeException('boom'));
     $gamma = fakeProcess('gamma');
@@ -124,7 +127,7 @@ it('records a failing index and keeps going', function () {
         ->and($gamma->ran)->toBeTrue();
 });
 
-it('shows a user-facing message but hides the detail of anything else', function () {
+it('shows a user-facing message but hides the detail of anything else', function (): void {
     $userFacing = fakeProcess('alpha', new Mage_Core_Exception('Rebuild the URL rewrites first'));
     $internal = fakeProcess('beta', new RuntimeException('SQLSTATE[42S02]: catalog_product_entity'));
 
@@ -137,7 +140,7 @@ it('shows a user-facing message but hides the detail of anything else', function
         ->and($steps[1]['message'])->not->toContain('SQLSTATE');
 });
 
-it('skips an index that is already running', function () {
+it('skips an index that is already running', function (): void {
     $locked = fakeProcess('alpha');
     $locked->locked = true;
 
@@ -150,7 +153,7 @@ it('skips an index that is already running', function () {
         ->and($locked->getData('runed_reindexall'))->toBeTrue();
 });
 
-it('queues the objects that resolve dependencies, so a dependency runs once', function () {
+it('queues the objects that resolve dependencies, so a dependency runs once', function (): void {
     $indexer = Mage::getSingleton('index/indexer');
 
     foreach (Mage::getModel('index/runner')->buildQueue() as $process) {
@@ -158,7 +161,7 @@ it('queues the objects that resolve dependencies, so a dependency runs once', fu
     }
 });
 
-it('reindexes the search index after the stock index', function () {
+it('reindexes the search index after the stock index', function (): void {
     $codes = array_map(
         fn(Mage_Index_Model_Process $process): string => $process->getIndexerCode(),
         Mage::getModel('index/runner')->buildQueue(),
@@ -168,7 +171,7 @@ it('reindexes the search index after the stock index', function () {
         ->toBeLessThan(array_search('catalogsearch_fulltext', $codes, true));
 });
 
-it('puts the processes that depend on each other in one lane, in queue order', function () {
+it('puts the processes that depend on each other in one lane, in queue order', function (): void {
     $stock = fakeProcess('stock')->setData('depends', []);
     $price = fakeProcess('price')->setData('depends', ['stock']);
     $url = fakeProcess('url')->setData('depends', []);
@@ -179,7 +182,7 @@ it('puts the processes that depend on each other in one lane, in queue order', f
     expect($lanes)->toBe([[$stock, $price, $search], [$url]]);
 });
 
-it('joins two lanes when a process depends on both', function () {
+it('joins two lanes when a process depends on both', function (): void {
     $a = fakeProcess('a')->setData('depends', []);
     $b = fakeProcess('b')->setData('depends', []);
     $c = fakeProcess('c')->setData('depends', ['a', 'b']);

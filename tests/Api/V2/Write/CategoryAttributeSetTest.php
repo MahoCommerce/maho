@@ -181,7 +181,7 @@ describe('Category attribute sets (REST)', function (): void {
                 'name' => 'Pest Set Required ' . uniqid(),
                 'attributeSetId' => (int) $set->getId(),
                 'customAttributes' => $customAttributes,
-            ], fn($value) => $value !== []), $token);
+            ], fn($value): bool => $value !== []), $token);
             if (in_array($response['status'], [200, 201], true)) {
                 trackCreated('category', (int) $response['json']['id']);
             }
@@ -259,7 +259,7 @@ describe('Category attributes (REST)', function (): void {
         $list = apiGet('/api/rest/v2/attributes?entityType=catalog_category', $token);
         expect($list['status'])->toBe(200);
         $items = $list['json']['member'] ?? $list['json']['hydra:member'] ?? $list['json'];
-        $attribute = array_values(array_filter($items, fn(array $item): bool => ($item['attributeCode'] ?? '') === CAT_SET_TEST_CODE))[0] ?? null;
+        $attribute = array_first(array_filter($items, fn(array $item): bool => ($item['attributeCode'] ?? '') === CAT_SET_TEST_CODE));
 
         expect($attribute)->not->toBeNull()
             ->and($attribute['entityType'])->toBe('catalog_category')
@@ -288,7 +288,7 @@ describe('Category attributes (REST)', function (): void {
                 && isset($schema['properties']['customAttributes']['properties'][CAT_SET_TEST_CODE]),
             ARRAY_FILTER_USE_BOTH,
         );
-        $property = array_values($typed)[0]['properties']['customAttributes'] ?? [];
+        $property = array_first($typed)['properties']['customAttributes'] ?? [];
 
         expect($typed)->not->toBeEmpty()
             ->and($property['additionalProperties'] ?? null)->toBeFalse()

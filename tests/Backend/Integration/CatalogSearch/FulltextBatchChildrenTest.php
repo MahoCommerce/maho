@@ -74,11 +74,11 @@ function fulltextBatchStatusText(): array
     return $text ? [(string) $text] : [];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->productIds = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->productIds) {
         $adapter = fulltextBatchAdapter();
         $adapter->delete('catalogsearch_fulltext', ['product_id IN (?)' => $this->productIds]);
@@ -86,7 +86,7 @@ afterEach(function () {
     }
 });
 
-it('returns the same children for a batch as for each product alone', function () {
+it('returns the same children for a batch as for each product alone', function (): void {
     $resource = Mage::getResourceModel('catalogsearch/fulltext');
     $products = fulltextBatchAdapter()->fetchAll(
         fulltextBatchAdapter()->select()
@@ -96,7 +96,7 @@ it('returns the same children for a batch as for each product alone', function (
     );
     expect($products)->not->toBeEmpty();
 
-    $websiteId = (int) Mage::app()->getDefaultStoreView()->getWebsiteId();
+    $websiteId = Mage::app()->getDefaultStoreView()->getWebsiteId();
     $batch = new ReflectionMethod($resource, '_getProductChildrenIdsBatch');
     $single = new ReflectionMethod($resource, '_getProductChildrenIds');
 
@@ -123,11 +123,11 @@ it('returns the same children for a batch as for each product alone', function (
     expect($sorted($batch->invoke($resource, $products, $websiteId)))->toBe($sorted($expected));
 });
 
-it('indexes the children of a configurable and a bundle product in one batch', function () {
+it('indexes the children of a configurable and a bundle product in one batch', function (): void {
     $adapter = fulltextBatchAdapter();
     $store = Mage::app()->getDefaultStoreView();
     $storeId = (int) $store->getId();
-    $websiteId = (int) $store->getWebsiteId();
+    $websiteId = $store->getWebsiteId();
     $suffix = uniqid();
 
     $childA = fulltextBatchInsertProduct('simple', "batch-child-a-{$suffix}", 'Batch child Alpha', $websiteId);
@@ -189,7 +189,7 @@ it('indexes the children of a configurable and a bundle product in one batch', f
         ->and($parts($dataIndex[$bundle] ?? null))->toBe($parts($text("batch-bundle-{$suffix}", 'Batch bundle', ['Batch option'])));
 });
 
-it('reads the batch size from the configuration', function () {
+it('reads the batch size from the configuration', function (): void {
     $resource = Mage::getResourceModel('catalogsearch/fulltext');
 
     expect($resource->getIndexBatchSize())->toBe(500);

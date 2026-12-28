@@ -95,6 +95,7 @@ trait Mage_Core_Model_Pdf_Trait
             Mage::logException($e);
             throw new Mage_Core_Exception(
                 Mage::helper('core')->__('Error generating PDF: %s', $e->getMessage()),
+                previous: $e,
             );
         }
     }

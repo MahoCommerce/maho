@@ -55,7 +55,7 @@ class Mage_Sales_Model_Order_Pdf_Creditmemo extends Mage_Sales_Model_Order_Pdf_A
             $creditmemos = $creditmemos->getItems();
         }
 
-        if (empty($creditmemos)) {
+        if ($creditmemos === []) {
             return '';
         }
 

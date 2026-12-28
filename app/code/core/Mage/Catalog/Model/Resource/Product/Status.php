@@ -123,7 +123,7 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
         $attributeTable = $attribute->getBackend()->getTable();
         $adapter        = $this->_getReadAdapter();
 
-        if ($storeId === null || $storeId == Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID) {
+        if ($storeId === null || $storeId === Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID) {
             $select = $adapter->select()
                 ->from($attributeTable, ['entity_id', 'value'])
                 ->where('entity_id IN (?)', $productIds)
@@ -142,7 +142,7 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
                 ->joinLeft(
                     ['t2' => $attributeTable],
                     't1.entity_id = t2.entity_id AND t1.attribute_id = t2.attribute_id AND t2.store_id = '
-                        . (int) $storeId,
+                        . $storeId,
                     [''],
                 )
                 ->where('t1.store_id = ?', Mage_Core_Model_App::ADMIN_STORE_ID)

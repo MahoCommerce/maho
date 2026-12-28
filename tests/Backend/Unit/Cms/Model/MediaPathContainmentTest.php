@@ -9,38 +9,38 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('admin media directive path', function () {
-    beforeEach(function () {
+describe('admin media directive path', function (): void {
+    beforeEach(function (): void {
         $this->filter = Mage::getModel('cms/adminhtml_template_filter');
     });
 
-    it('resolves a media url to a path on the media mount', function () {
+    it('resolves a media url to a path on the media mount', function (): void {
         $path = $this->filter->mediaDirective(['', 'media', ' url="wysiwyg/logo.png"']);
         expect($path)->toBe(Mage_Cms_Model_Adminhtml_Template_Filter::MEDIA_PREFIX . 'wysiwyg/logo.png');
     });
 
-    it('rejects a media url that traverses out of the media directory', function () {
+    it('rejects a media url that traverses out of the media directory', function (): void {
         expect(fn() => $this->filter->mediaDirective(['', 'media', ' url="../../app/etc/local.xml"']))
             ->toThrow(Mage_Core_Exception::class);
     });
 
-    it('keeps an absolute media url on the media mount', function () {
+    it('keeps an absolute media url on the media mount', function (): void {
         expect($this->filter->mediaDirective(['', 'media', ' url="/etc/passwd"']))
             ->toBe(Mage_Cms_Model_Adminhtml_Template_Filter::MEDIA_PREFIX . 'etc/passwd');
     });
 });
 
-describe('admin directive preview filter', function () {
-    beforeEach(function () {
+describe('admin directive preview filter', function (): void {
+    beforeEach(function (): void {
         $this->filter = Mage::getModel('cms/adminhtml_template_filter');
     });
 
-    it('resolves a single media directive', function () {
+    it('resolves a single media directive', function (): void {
         expect($this->filter->filter("\n {{media url=\"wysiwyg/logo.png\"}} "))
             ->toBe(Mage_Cms_Model_Adminhtml_Template_Filter::MEDIA_PREFIX . 'wysiwyg/logo.png');
     });
 
-    it('refuses anything that is not exactly one media directive', function (string $content) {
+    it('refuses anything that is not exactly one media directive', function (string $content): void {
         expect(fn() => $this->filter->filter($content))
             ->toThrow(Mage_Core_Exception::class, 'Invalid directive.');
     })->with([
@@ -52,14 +52,14 @@ describe('admin directive preview filter', function () {
         'plain text' => ['/etc/passwd'],
     ]);
 
-    it('lets a traversal inside a media directive reach the caller', function () {
+    it('lets a traversal inside a media directive reach the caller', function (): void {
         expect(fn() => $this->filter->filter('{{media url="../../app/etc/local.xml"}}'))
             ->toThrow(Mage_Core_Exception::class);
     });
 });
 
-describe('wysiwyg thumbnail resolver', function () {
-    beforeEach(function () {
+describe('wysiwyg thumbnail resolver', function (): void {
+    beforeEach(function (): void {
         $this->storage = Mage::getModel('cms/wysiwyg_images_storage');
         $this->mount = Mage::getStorage('media');
         $this->outside = 'thumb_escape_' . uniqid() . '.png';
@@ -68,21 +68,21 @@ describe('wysiwyg thumbnail resolver', function () {
         ));
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->mount->delete($this->outside);
     });
 
-    it('refuses to resize a file outside the current directory', function () {
+    it('refuses to resize a file outside the current directory', function (): void {
         expect($this->storage->resizeOnTheFly('../' . $this->outside))->toBeFalse();
         expect($this->mount->fileExists($this->storage->getThumbsPath('wysiwyg/' . $this->outside) . '/' . $this->outside))->toBeFalse();
     });
 
-    it('refuses a path with a directory part', function () {
+    it('refuses a path with a directory part', function (): void {
         expect($this->storage->resizeOnTheFly('/' . $this->outside))->toBeFalse();
         expect($this->storage->resizeFile($this->outside))->toBeFalse();
     });
 
-    it('keeps the thumbnail directory below the storage root', function () {
+    it('keeps the thumbnail directory below the storage root', function (): void {
         expect($this->storage->getThumbsPath('wysiwyg/a/b/c.png'))->toBe('wysiwyg/.thumbs/a/b');
         expect($this->storage->getThumbsPath('wysiwyg/c.png'))->toBe('wysiwyg/.thumbs');
         expect($this->storage->getThumbnailPath('wysiwyg/a/c.png'))->toBe('wysiwyg/.thumbs/a/c.png');
@@ -90,12 +90,12 @@ describe('wysiwyg thumbnail resolver', function () {
     });
 });
 
-describe('wysiwyg helper ids', function () {
-    beforeEach(function () {
+describe('wysiwyg helper ids', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('cms/wysiwyg_images');
     });
 
-    it('round-trips a directory below the root and refuses one outside it', function () {
+    it('round-trips a directory below the root and refuses one outside it', function (): void {
         $id = $this->helper->convertPathToId('wysiwyg/banners/2026');
         expect($this->helper->idDecode($id))->toBe('/banners/2026');
         expect($this->helper->convertIdToPath($id))->toBe('wysiwyg/banners/2026');
@@ -103,11 +103,11 @@ describe('wysiwyg helper ids', function () {
         expect($this->helper->convertIdToPath($this->helper->idEncode('/../catalog')))->toBeNull();
     });
 
-    it('refuses an id that is not a path, such as the id of the tree root', function (string $id) {
+    it('refuses an id that is not a path, such as the id of the tree root', function (string $id): void {
         expect($this->helper->convertIdToPath($id))->toBeNull();
     })->with(['tree root' => ['root'], 'control character, "/a\x01b"' => ['L2EBYg--']]);
 
-    it('shows the storage root for the tree root node', function () {
+    it('shows the storage root for the tree root node', function (): void {
         Mage::app()->getRequest()->setParam('node', 'root');
         $helper = new Mage_Cms_Helper_Wysiwyg_Images();
 
@@ -118,15 +118,15 @@ describe('wysiwyg helper ids', function () {
         }
     });
 
-    it('removes the root name from a folder only as a whole segment', function () {
+    it('removes the root name from a folder only as a whole segment', function (): void {
         expect($this->helper->resolveFolder('wysiwyg'))->toBe('wysiwyg')
             ->and($this->helper->resolveFolder('wysiwyg/banners'))->toBe('wysiwyg/banners')
             ->and($this->helper->resolveFolder('wysiwyg-2026'))->toBe('wysiwyg/wysiwyg-2026');
     });
 });
 
-describe('admin skin directive path', function () {
-    beforeEach(function () {
+describe('admin skin directive path', function (): void {
+    beforeEach(function (): void {
         $this->filter = Mage::getModel('cms/adminhtml_template_filter');
         $this->outsideDir = Mage::getBaseDir('var') . '/skin_escape_' . uniqid();
         mkdir($this->outsideDir, 0o755, true);
@@ -135,7 +135,7 @@ describe('admin skin directive path', function () {
         $this->skinPackageDir = Mage::getBaseDir('skin') . '/frontend/' . $this->skinPackage;
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         @unlink($this->skinPackageDir . '/default/link.svg');
         @rmdir($this->skinPackageDir . '/default');
         @rmdir($this->skinPackageDir);
@@ -143,13 +143,13 @@ describe('admin skin directive path', function () {
         @rmdir($this->outsideDir);
     });
 
-    it('resolves a skin file of the admin theme', function () {
+    it('resolves a skin file of the admin theme', function (): void {
         $path = $this->filter->filter('{{skin url="images/logo.svg" _area="adminhtml" _package="default" _theme="default"}}');
         expect($path)->toEndWith('/skin/adminhtml/default/default/images/logo.svg')
             ->and(is_file($path))->toBeTrue();
     });
 
-    it('refuses an area, a package or a theme that is not one directory name', function (string $directive) {
+    it('refuses an area, a package or a theme that is not one directory name', function (string $directive): void {
         expect(fn() => $this->filter->filter($directive))->toThrow(Mage_Core_Exception::class);
     })->with([
         'area traversal' => ['{{skin url="secret.svg" _area="../../var" _package="." _theme="."}}'],
@@ -159,18 +159,18 @@ describe('admin skin directive path', function () {
         'slash in theme' => ['{{skin url="images/logo.svg" _area="adminhtml" _package="default" _theme="default/images"}}'],
     ]);
 
-    it('refuses a file outside the skin directory that an area traversal names', function () {
+    it('refuses a file outside the skin directory that an area traversal names', function (): void {
         $directive = '{{skin url="secret.svg" _area="../../var" _package="' . basename($this->outsideDir) . '" _theme="."}}';
         expect(fn() => $this->filter->filter($directive))->toThrow(Mage_Core_Exception::class);
         expect(fn() => $this->filter->readDirectiveSvg($directive))->toThrow(Mage_Core_Exception::class);
     });
 
-    it('refuses a url with a parent directory and a missing file', function (string $url) {
+    it('refuses a url with a parent directory and a missing file', function (string $url): void {
         expect(fn() => $this->filter->filter('{{skin url="' . $url . '" _area="adminhtml" _package="default" _theme="default"}}'))
             ->toThrow(Mage_Core_Exception::class);
     })->with(['../../../../app/etc/config.xml', 'images/missing.svg']);
 
-    it('refuses a skin symlink that leads outside the skin directory', function () {
+    it('refuses a skin symlink that leads outside the skin directory', function (): void {
         mkdir($this->skinPackageDir . '/default', 0o755, true);
         if (!@symlink($this->outsideDir . '/secret.svg', $this->skinPackageDir . '/default/link.svg')) {
             $this->markTestSkipped('Symlinks are not supported here.');

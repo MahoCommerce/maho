@@ -37,7 +37,7 @@ final class ProductTierPriceProvider extends \Maho\ApiPlatform\Provider
         // full matrix is backend data and needs an actual products grant.
         $backend = $this->canReadBackendProducts();
         $callerGroupId = $this->getCustomerGroupId();
-        $websiteId = (int) StoreContext::getStore()->getWebsiteId();
+        $websiteId = StoreContext::getStore()->getWebsiteId();
 
         $result = [];
         $i = 0;

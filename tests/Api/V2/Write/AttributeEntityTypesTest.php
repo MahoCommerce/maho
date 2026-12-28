@@ -165,7 +165,7 @@ describe('Attributes of every entity type', function (): void {
 describe('Settings of customer attributes', function (): void {
 
     it('saves the forms, the website modes and the input rules, and changes one of them', function (): void {
-        $websiteId = (int) Mage::app()->getDefaultStoreView()->getWebsiteId();
+        $websiteId = Mage::app()->getDefaultStoreView()->getWebsiteId();
         $create = etypeCreate('customer', [
             'isVisible' => false,
             'usedInForms' => ['customer_account_create'],

@@ -131,7 +131,7 @@ class Collection implements IteratorAggregate, Countable
     {
         if (is_array($field)) {
             // empty array: get all filters
-            if (empty($field)) {
+            if ($field === []) {
                 return $this->_filters;
             }
             // non-empty array: collect all filters that match specified field names
@@ -189,7 +189,7 @@ class Collection implements IteratorAggregate, Countable
      */
     public function getLastPageNumber(): int
     {
-        $collectionSize = (int) $this->getSize();
+        $collectionSize = $this->getSize();
         if (0 === $collectionSize) {
             return 1;
         }
@@ -214,7 +214,7 @@ class Collection implements IteratorAggregate, Countable
     {
         $this->load();
         $this->_totalRecords ??= count($this->getItems());
-        return (int) $this->_totalRecords;
+        return $this->_totalRecords;
     }
 
     /**

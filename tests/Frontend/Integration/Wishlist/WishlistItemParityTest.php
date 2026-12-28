@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Mage\Wishlist\Api\WishlistItem;
 use Mage\Wishlist\Api\WishlistProcessor;
 use Maho\ApiPlatform\Security\ApiUser;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -109,7 +110,7 @@ function wishlistItemViaAdmin(int $customerId, int $itemId, array $fields): arra
 function wishlistItemMoveViaApi(int $customerId, int $itemId): array
 {
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/customers/me/wishlist/{$itemId}/move-to-cart");
-    return AdminApiParity::api($request, fn() => new WishlistProcessor(wishlistItemSecurity($customerId))
+    return AdminApiParity::api($request, fn(): ?WishlistItem => new WishlistProcessor(wishlistItemSecurity($customerId))
         ->process(null, new Post(name: 'moveToCart'), [], ['request' => $request, 'args' => ['input' => ['itemId' => $itemId, 'qty' => 1]]]));
 }
 
@@ -158,7 +159,7 @@ function wishlistItemProduct(bool $inStock = true): Mage_Catalog_Model_Product
     return $product;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -200,7 +201,7 @@ beforeEach(function () {
     )->getId();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('customer/session')->logout();
     Mage::unregister('wishlist');
     foreach (Mage::getModel('sales/quote')->getCollection()->addFieldToFilter('customer_id', $this->customerId) as $quote) {
@@ -214,7 +215,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('gives an item new options and a new qty on the page and in the admin', function () {
+it('gives an item new options and a new qty on the page and in the admin', function (): void {
     $itemId = ($this->addItem)('For Jane');
 
     expect(wishlistItemViaPage('updateItemOptions', ['product' => $this->product->getId(), 'id' => $itemId, 'qty' => 2, 'options' => [$this->optionId => 'For John']]))
@@ -226,7 +227,7 @@ it('gives an item new options and a new qty on the page and in the admin', funct
     expect(wishlistItemRows($this->wishlist, $this->optionId))->toBe([$itemId => ['qty' => 3.0, 'engraving' => 'For Ann']]);
 });
 
-it('removes an item with a qty of 0 on the page, in the options form and in the admin', function () {
+it('removes an item with a qty of 0 on the page, in the options form and in the admin', function (): void {
     $first = ($this->addItem)('One');
     $second = ($this->addItem)('Two');
     $third = ($this->addItem)('Three');
@@ -237,7 +238,7 @@ it('removes an item with a qty of 0 on the page, in the options form and in the 
         ->and(wishlistItemRows($this->wishlist, $this->optionId))->toBe([]);
 });
 
-it('keeps the comment of an empty field and saves a new comment and qty on the page', function () {
+it('keeps the comment of an empty field and saves a new comment and qty on the page', function (): void {
     $itemId = ($this->addItem)('One');
     $this->service->updateItems($this->wishlist, [$itemId => ['description' => 'Old comment']]);
 
@@ -250,7 +251,7 @@ it('keeps the comment of an empty field and saves a new comment and qty on the p
     expect([(string) $item->getDescription(), (float) $item->getQty()])->toBe(['New comment', 4.0]);
 });
 
-it('moves an item to the cart with its options on the page, the shared wishlist and the API', function () {
+it('moves an item to the cart with its options on the page, the shared wishlist and the API', function (): void {
     $page = ($this->addItem)('Page');
     $shared = ($this->addItem)('Shared');
     $api = ($this->addItem)('Api');
@@ -262,7 +263,7 @@ it('moves an item to the cart with its options on the page, the shared wishlist 
         ->and(array_keys(wishlistItemRows($this->wishlist, $this->optionId)))->toBe([$shared]);
 });
 
-it('refuses a product that the store no longer sells on the page, the shared wishlist and the API', function () {
+it('refuses a product that the store no longer sells on the page, the shared wishlist and the API', function (): void {
     $itemId = ($this->addItem)('One');
     Mage::getSingleton('catalog/product_action')->updateAttributes(
         [$this->product->getId()],
@@ -278,7 +279,7 @@ it('refuses a product that the store no longer sells on the page, the shared wis
         ->and(array_keys(wishlistItemRows($this->wishlist, $this->optionId)))->toBe([$itemId]);
 });
 
-it('refuses a product that is out of stock with the message of the cart on the page and the API', function () {
+it('refuses a product that is out of stock with the message of the cart on the page and the API', function (): void {
     ($this->useProduct)(false);
     $itemId = ($this->addItem)('One');
 
@@ -287,7 +288,7 @@ it('refuses a product that is out of stock with the message of the cart on the p
         ->and(array_keys(wishlistItemRows($this->wishlist, $this->optionId)))->toBe([$itemId]);
 });
 
-it('moves every item to the cart from the page, and reports each item that the cart refuses', function () {
+it('moves every item to the cart from the page, and reports each item that the cart refuses', function (): void {
     ($this->addItem)('One');
     ($this->addItem)('Two');
     $optionId = $this->optionId;

@@ -34,24 +34,24 @@ function configureLlms(array $values = []): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     configureLlms();
 });
 
-describe('generated file', function () {
-    test('the heading uses the configured store name', function () {
+describe('generated file', function (): void {
+    test('the heading uses the configured store name', function (): void {
         configureLlms([Mage_Core_Model_Store::XML_PATH_STORE_STORE_NAME => "Maho  Demo\nStore"]);
 
         expect(llmsModel()->generate())->toStartWith("# Maho Demo Store\n");
     });
 
-    test('the heading falls back to the store group name', function () {
+    test('the heading falls back to the store group name', function (): void {
         $expected = trim((string) preg_replace('/\s+/', ' ', (string) Mage::app()->getStore()->getGroup()->getName()));
 
         expect(llmsModel()->generate())->toStartWith("# {$expected}\n");
     });
 
-    test('announces the markdown versions and links to them when content negotiation is enabled', function () {
+    test('announces the markdown versions and links to them when content negotiation is enabled', function (): void {
         $store = Mage::app()->getStore();
         configureLlms([Maho_ContentNegotiation_Helper_Data::XML_PATH_ENABLED => '1']);
         $llms = llmsModel()->generate();
@@ -66,14 +66,14 @@ describe('generated file', function () {
         expect($llms)->not->toContain("\n- Markdown: ")->not->toContain('.md)');
     });
 
-    test('lists the other store views of the same website and none of another website', function () {
+    test('lists the other store views of the same website and none of another website', function (): void {
         $store = Mage::app()->getStore();
         $website = $store->getWebsite();
         Mage::app()->setCurrentStore(Mage_Core_Model_Store::ADMIN_CODE);
         $sibling = Mage::getModel('core/store')
             ->setCode('llms_sibling')
             ->setWebsiteId((int) $website->getId())
-            ->setGroupId((int) $store->getGroupId())
+            ->setGroupId($store->getGroupId())
             ->setName('Llms Sibling')
             ->setIsActive()
             ->save();
@@ -103,23 +103,23 @@ describe('generated file', function () {
         }
     });
 
-    test('the description renders as a blockquote', function () {
+    test('the description renders as a blockquote', function (): void {
         configureLlms([Mage_Sitemap_Model_Llms::XML_PATH_DESCRIPTION => "Fine goods.\nShipped fast."]);
 
         expect(llmsModel()->generate())->toContain("> Fine goods.\n> Shipped fast.");
     });
 
-    test('the description falls back to the default meta description', function () {
+    test('the description falls back to the default meta description', function (): void {
         configureLlms(['design/head/default_description' => 'Meta fallback.']);
 
         expect(llmsModel()->generate())->toContain('> Meta fallback.');
     });
 
-    test('no blockquote appears when no description exists', function () {
+    test('no blockquote appears when no description exists', function (): void {
         expect(llmsModel()->generate())->not->toContain('> ');
     });
 
-    test('locale and currency are listed', function () {
+    test('locale and currency are listed', function (): void {
         $store = Mage::app()->getStore();
         $locale = str_replace('_', '-', (string) Mage::getStoreConfig('general/locale/code', $store->getId()));
 
@@ -128,7 +128,7 @@ describe('generated file', function () {
             ->toContain('- Currency: ' . $store->getDefaultCurrencyCode());
     });
 
-    test('the structured data surface is announced only when enabled', function () {
+    test('the structured data surface is announced only when enabled', function (): void {
         if (!Mage::helper('core')->isModuleEnabled('Maho_StructuredData')) {
             $this->markTestSkipped('Maho_StructuredData module is not enabled.');
         }
@@ -141,7 +141,7 @@ describe('generated file', function () {
         expect(llmsModel()->generate())->not->toContain('- Structured data: ');
     });
 
-    test('sitemaps are listed with absolute store URLs', function () {
+    test('sitemaps are listed with absolute store URLs', function (): void {
         $store = Mage::app()->getStore();
 
         $sitemap = Mage::getModel('sitemap/sitemap');
@@ -160,11 +160,11 @@ describe('generated file', function () {
         }
     });
 
-    test('the sitemaps section is omitted when no sitemap exists for the store', function () {
+    test('the sitemaps section is omitted when no sitemap exists for the store', function (): void {
         expect(llmsModel()->generate())->not->toContain('## Sitemaps');
     });
 
-    test('extra content is appended verbatim', function () {
+    test('extra content is appended verbatim', function (): void {
         configureLlms([
             Mage_Sitemap_Model_Llms::XML_PATH_CUSTOM => "## Support\n\n- [Contact](https://example.com/contacts)",
         ]);
@@ -172,7 +172,7 @@ describe('generated file', function () {
         expect(llmsModel()->generate())->toEndWith("## Support\n\n- [Contact](https://example.com/contacts)\n");
     });
 
-    test('the sitemap gate on robots.txt does not hide sitemaps from llms.txt', function () {
+    test('the sitemap gate on robots.txt does not hide sitemaps from llms.txt', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Sitemap_Model_Robots::XML_PATH_INCLUDE_SITEMAPS, '0');
         $store = Mage::app()->getStore();
 
@@ -190,12 +190,12 @@ describe('generated file', function () {
     });
 });
 
-describe('API section', function () {
-    test('nothing is listed while every protocol is off', function () {
+describe('API section', function (): void {
+    test('nothing is listed while every protocol is off', function (): void {
         expect(llmsModel()->generate())->not->toContain('## API');
     });
 
-    test('the REST API is listed with its OpenAPI description and token endpoint', function () {
+    test('the REST API is listed with its OpenAPI description and token endpoint', function (): void {
         configureLlms(['apiplatform/protocols/rest_v2' => '1']);
         $root = rtrim(Mage::app()->getStore()->getBaseUrl(Mage_Core_Model_Store::URL_TYPE_WEB), '/') . '/';
         $output = llmsModel()->generate();
@@ -207,7 +207,7 @@ describe('API section', function () {
         expect($output)->not->toContain('[GraphQL API]');
     });
 
-    test('GraphQL is listed on its own', function () {
+    test('GraphQL is listed on its own', function (): void {
         configureLlms(['apiplatform/protocols/graphql' => '1']);
         $output = llmsModel()->generate();
 
@@ -215,7 +215,7 @@ describe('API section', function () {
         expect($output)->not->toContain('[REST API]');
     });
 
-    test('the MCP server is listed once both the toggle and the bundle are there', function () {
+    test('the MCP server is listed once both the toggle and the bundle are there', function (): void {
         /** @var Maho_ApiPlatform_Helper_Data $api */
         $api = Mage::helper('apiplatform');
         if (!$api->isMcpAvailable()) {
@@ -226,15 +226,15 @@ describe('API section', function () {
         expect(llmsModel()->generate())->toContain('[MCP server]');
     });
 
-    test('the API catalog closes the section', function () {
+    test('the API catalog closes the section', function (): void {
         configureLlms(['apiplatform/protocols/rest_v2' => '1']);
 
         expect(llmsModel()->generate())->toContain('[API catalog]');
     });
 });
 
-describe('controller', function () {
-    test('serves the file as markdown', function () {
+describe('controller', function (): void {
+    test('serves the file as markdown', function (): void {
         $response = new Mage_Core_Controller_Response_Http();
         (new Mage_Sitemap_LlmsController(Mage::app()->getRequest(), $response))->indexAction();
 
@@ -248,12 +248,12 @@ describe('controller', function () {
         }
         expect($headers['content-type'])->toBe('text/markdown; charset=UTF-8');
         // The header bag reorders the directives, so compare the set instead of the string.
-        $directives = array_map('trim', explode(',', $headers['cache-control']));
+        $directives = array_map(trim(...), explode(',', $headers['cache-control']));
         sort($directives);
         expect($directives)->toBe(['max-age=3600', 'public']);
     });
 
-    test('answers 404 when generation is turned off', function () {
+    test('answers 404 when generation is turned off', function (): void {
         configureLlms([Mage_Sitemap_Model_Llms::XML_PATH_ENABLED => '0']);
 
         $response = new Mage_Core_Controller_Response_Http();

@@ -113,7 +113,7 @@ class Mage_Catalog_Service_Product
      */
     public function getDefaultWebsiteIds(int $storeId, ?array $storeIds = null): array
     {
-        $websiteId = (int) Mage::app()->getStore($storeId)->getWebsiteId();
+        $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
         $defaults = [$websiteId ?: 1];
         $allowed = $this->getWebsiteIds($storeIds);
         if ($allowed === null) {
@@ -540,7 +540,7 @@ class Mage_Catalog_Service_Product
         try {
             $product->validate();
         } catch (Mage_Eav_Model_Entity_Attribute_Exception_Unique $e) {
-            throw new Mage_Core_Exception_Conflict($e->getMessage());
+            throw new Mage_Core_Exception_Conflict($e->getMessage(), previous: $e);
         } catch (Mage_Eav_Model_Entity_Attribute_Exception $e) {
             throw new Mage_Core_Exception_Input()->addError((string) $e->getAttributeCode(), $e->getMessage());
         }

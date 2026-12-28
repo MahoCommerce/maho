@@ -43,7 +43,7 @@ it('reads the stored visitor id and customer id of a report item as int', functi
 
 it('reads the customer id of a logged-in session as an int when the session holds a string', function (): void {
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getStore('default')->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore('default')->getWebsiteId())
         ->setEmail('string-id-' . uniqid() . '@example.com')
         ->setFirstname('String')
         ->setLastname('Id')

@@ -15,7 +15,7 @@ uses(Tests\MahoBackendTestCase::class);
  * customer. A customer who never subscribed has no subscriber ID. The filter once compared the
  * integer column with '', which PostgreSQL rejects, so the customer page did not open.
  */
-it('finds no queue for a customer who has no subscriber, without comparing the ID with an empty string', function () {
+it('finds no queue for a customer who has no subscriber, without comparing the ID with an empty string', function (): void {
     $collection = Mage::getResourceModel('newsletter/queue_collection')
         ->addTemplateInfo()
         ->addSubscriberFilter(null);

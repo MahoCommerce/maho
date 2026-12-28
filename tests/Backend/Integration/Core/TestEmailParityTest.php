@@ -139,8 +139,8 @@ it('reports a mail transport that does not send the email as a server fault, on 
 
     // The console application prints an exception that the command does not catch, and exits with 1
     expect($admin)->toBe(['success' => false, 'message' => Mage::helper('adminhtml')->__('An error occurred: %s', $message)])
-        ->and(fn() => testEmailViaCli('parity@example.test'))->toThrow(RuntimeException::class, $message)
-        ->and(fn() => testEmailViaQueueCli('parity@example.test'))
+        ->and(fn(): array => testEmailViaCli('parity@example.test'))->toThrow(RuntimeException::class, $message)
+        ->and(fn(): array => testEmailViaQueueCli('parity@example.test'))
         ->toThrow(RuntimeException::class, Mage::helper('core')->__('Could not add the test email to the queue. Please check the error logs.'));
 });
 

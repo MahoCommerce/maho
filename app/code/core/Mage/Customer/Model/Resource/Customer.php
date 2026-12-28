@@ -256,7 +256,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     public function checkCustomerId(int $customerId): bool
     {
         $adapter = $this->_getReadAdapter();
-        $bind    = ['entity_id' => (int) $customerId];
+        $bind    = ['entity_id' => $customerId];
         $select  = $adapter->select()
             ->from($this->getTable('customer/entity'), 'entity_id')
             ->where('entity_id = :entity_id')
@@ -275,7 +275,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     public function getWebsiteId(int $customerId): ?string
     {
         $adapter = $this->_getReadAdapter();
-        $bind    = ['entity_id' => (int) $customerId];
+        $bind    = ['entity_id' => $customerId];
         $select  = $adapter->select()
             ->from($this->getTable('customer/entity'), 'website_id')
             ->where('entity_id = :entity_id');

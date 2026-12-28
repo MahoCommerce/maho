@@ -24,7 +24,7 @@ class Mage_Tag_Block_All extends Mage_Core_Block_Template
      */
     protected function _loadTags(): static
     {
-        if (empty($this->_tags)) {
+        if ($this->_tags === []) {
             $this->_tags = [];
             $tags = Mage::getModel('tag/tag')->getPopularCollection()
                 ->joinFields(Mage::app()->getStore()->getId())
@@ -32,14 +32,14 @@ class Mage_Tag_Block_All extends Mage_Core_Block_Template
                 ->load()
                 ->getItems();
 
-            if (count($tags) == 0) {
+            if (count($tags) === 0) {
                 return $this;
             }
 
             $this->_maxPopularity = reset($tags)->getPopularity();
             $this->_minPopularity = end($tags)->getPopularity();
             $range = $this->_maxPopularity - $this->_minPopularity;
-            $range = ($range == 0) ? 1 : $range;
+            $range = ($range === 0) ? 1 : $range;
             /** @var Mage_Tag_Model_Tag $tag */
             foreach ($tags as $tag) {
                 $tag->setRatio(($tag->getPopularity() - $this->_minPopularity) / $range);

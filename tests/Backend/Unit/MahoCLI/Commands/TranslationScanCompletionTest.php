@@ -35,7 +35,7 @@ function translationScanCompletionRemoveDir(string $dir): void
     rmdir($dir);
 }
 
-it('refuses translation removal when a malformed source file makes the scan incomplete', function () {
+it('refuses translation removal when a malformed source file makes the scan incomplete', function (): void {
     $dir = translationScanCompletionTempDir();
     try {
         $malformed = $dir . '/01-malformed.xml';
@@ -82,7 +82,7 @@ it('refuses translation removal when a malformed source file makes the scan inco
     }
 });
 
-it('removes only unused CSV records after a complete scan and keeps retained bytes', function () {
+it('removes only unused CSV records after a complete scan and keeps retained bytes', function (): void {
     $dir = translationScanCompletionTempDir();
     try {
         $source = $dir . '/source.php';
@@ -136,7 +136,7 @@ it('removes only unused CSV records after a complete scan and keeps retained byt
     }
 });
 
-it('reports a failed or partial CSV write instead of a removed count', function () {
+it('reports a failed or partial CSV write instead of a removed count', function (): void {
     $dir = translationScanCompletionTempDir();
     try {
         $source = $dir . '/source.php';
@@ -193,7 +193,7 @@ it('reports a failed or partial CSV write instead of a removed count', function 
     }
 });
 
-it('continues the missing-translation report after malformed XML and exits incomplete', function () {
+it('continues the missing-translation report after malformed XML and exits incomplete', function (): void {
     $dir = translationScanCompletionTempDir();
     try {
         $malformed = $dir . '/01-malformed.xml';

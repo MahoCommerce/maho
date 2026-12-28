@@ -10,8 +10,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Shipping_Model_Tracking_Result::append()', function () {
-    test('adds the trackings of another tracking result', function () {
+describe('Mage_Shipping_Model_Tracking_Result::append()', function (): void {
+    test('adds the trackings of another tracking result', function (): void {
         $first = Mage::getModel('shipping/tracking_result_status')->setTracking('1Z0001');
         $second = Mage::getModel('shipping/tracking_result_status')->setTracking('1Z0002');
 

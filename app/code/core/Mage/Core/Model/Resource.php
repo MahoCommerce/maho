@@ -211,7 +211,7 @@ class Mage_Core_Model_Resource
     {
         // New config: use 'engine' and derive type as pdo_{engine}
         if (!empty($connConfig->engine)) {
-            return 'pdo_' . (string) $connConfig->engine;
+            return 'pdo_' . $connConfig->engine;
         }
 
         // Backward compatibility: use explicit 'type' if set
@@ -221,7 +221,7 @@ class Mage_Core_Model_Resource
 
         // Backward compatibility: derive from 'model' (legacy name for engine)
         if (!empty($connConfig->model)) {
-            return 'pdo_' . (string) $connConfig->model;
+            return 'pdo_' . $connConfig->model;
         }
 
         // Default to MySQL for safety

@@ -56,7 +56,7 @@ function getSharedTestData()
     return $testData;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     // Create export model only
     $this->exportModel = Mage::getModel('importexport/export_entity_category');
     $this->writer = Mage::getModel('importexport/export_adapter_csv');
@@ -65,9 +65,7 @@ beforeEach(function () {
     // Cache export result for tests that don't modify data
     static $cachedExport = null;
     $this->getCachedExport = function () use (&$cachedExport) {
-        if ($cachedExport === null) {
-            $cachedExport = $this->exportModel->exportFile();
-        }
+        $cachedExport ??= $this->exportModel->exportFile();
         return $cachedExport;
     };
 });
@@ -75,7 +73,7 @@ beforeEach(function () {
 // No afterAll cleanup needed - tests create minimal temporary data
 // that doesn't interfere with other tests
 
-it('exports categories with correct CSV structure', function () {
+it('exports categories with correct CSV structure', function (): void {
     $result = ($this->getCachedExport)();
 
     expect($result)->toBeArray()
@@ -92,14 +90,14 @@ it('exports categories with correct CSV structure', function () {
         ->and($lines[0])->toContain('name');
 });
 
-it('generates correct parent-child relationships', function () {
+it('generates correct parent-child relationships', function (): void {
     $result = ($this->getCachedExport)();
     $csvContent = $result['value'];
     $lines = explode("\n", trim($csvContent));
 
     // Parse CSV to check parent-child relationships
     $categories = [];
-    $header = str_getcsv($lines[0]);
+    $header = str_getcsv($lines[0], escape: '\\');
     $categoryIdIndex = array_search('category_id', $header);
     $parentIdIndex = array_search('parent_id', $header);
     $nameIndex = array_search('name', $header);
@@ -110,7 +108,7 @@ it('generates correct parent-child relationships', function () {
             continue;
         }
 
-        $row = str_getcsv($lines[$i]);
+        $row = str_getcsv($lines[$i], escape: '\\');
         if (count($row) > max($categoryIdIndex, $parentIdIndex, $nameIndex)) {
             $categories[$row[$categoryIdIndex]] = [
                 'parent_id' => $row[$parentIdIndex],
@@ -123,18 +121,12 @@ it('generates correct parent-child relationships', function () {
     expect(count($categories))->toBeGreaterThan(0);
 
     // Check that categories have proper parent references
-    $foundValidParentChild = false;
-    foreach ($categories as $categoryId => $data) {
-        if (!empty($data['parent_id']) && isset($categories[$data['parent_id']])) {
-            $foundValidParentChild = true;
-            break;
-        }
-    }
+    $foundValidParentChild = array_any($categories, fn($data) => !empty($data['parent_id']) && isset($categories[$data['parent_id']]));
 
     expect($foundValidParentChild)->toBeTrue();
 });
 
-it('exports multi-store data correctly', function () {
+it('exports multi-store data correctly', function (): void {
     // Create a temporary category with store-specific data for this test only
     $tempCategory = Mage::getModel('catalog/category');
     $tempCategory->setName('Temp Multi-Store Test')
@@ -159,13 +151,13 @@ it('exports multi-store data correctly', function () {
 
         foreach ($lines as $line) {
             // Look for lines that contain our test category
-            if (strpos($line, (string) $tempCategoryId) !== false) {
-                $columns = str_getcsv($line);
+            if (str_contains($line, (string) $tempCategoryId)) {
+                $columns = str_getcsv($line, escape: '\\');
                 if (count($columns) >= 3) {
                     $storeCode = $columns[2];
 
                     // Check for multi-store functionality
-                    if (strpos($line, 'Multi-Store') !== false || strpos($line, 'Elektronik') !== false) {
+                    if (str_contains($line, 'Multi-Store') || str_contains($line, 'Elektronik')) {
                         $foundMultiStoreData = true;
                         break;
                     }
@@ -180,7 +172,7 @@ it('exports multi-store data correctly', function () {
     }
 });
 
-it('excludes disabled attributes from export', function () {
+it('excludes disabled attributes from export', function (): void {
     $result = ($this->getCachedExport)();
     $csvContent = $result['value'];
     $lines = explode("\n", trim($csvContent));
@@ -196,14 +188,14 @@ it('excludes disabled attributes from export', function () {
         ->and($headerLine)->not->toContain('position');
 });
 
-it('maintains hierarchical order in export', function () {
+it('maintains hierarchical order in export', function (): void {
     $result = ($this->getCachedExport)();
     $csvContent = $result['value'];
     $lines = explode("\n", trim($csvContent));
 
     // Parse CSV to find parent-child relationships - limit processing for performance
     $categories = [];
-    $header = str_getcsv($lines[0]);
+    $header = str_getcsv($lines[0], escape: '\\');
     $categoryIdIndex = array_search('category_id', $header);
     $parentIdIndex = array_search('parent_id', $header);
 
@@ -213,7 +205,7 @@ it('maintains hierarchical order in export', function () {
             continue;
         }
 
-        $row = str_getcsv($lines[$i]);
+        $row = str_getcsv($lines[$i], escape: '\\');
         if (count($row) > max($categoryIdIndex, $parentIdIndex)) {
             $categoryId = (int) $row[$categoryIdIndex];
             $parentId = (int) $row[$parentIdIndex];
@@ -252,14 +244,14 @@ it('maintains hierarchical order in export', function () {
     }
 
     // Report any hierarchy violations
-    if (!empty($hierarchyViolations)) {
+    if ($hierarchyViolations !== []) {
         expect(false)->toBeTrue('Hierarchy violations found: ' . implode(', ', $hierarchyViolations));
     }
 
     expect($foundHierarchy)->toBeTrue('Should have at least one parent-child relationship in the export');
 });
 
-it('handles categories without url_key gracefully', function () {
+it('handles categories without url_key gracefully', function (): void {
     // Create category without url_key for this test only
     $testCategory = Mage::getModel('catalog/category');
     $testCategory->setName('Test Category With Spaces!')
@@ -279,7 +271,7 @@ it('handles categories without url_key gracefully', function () {
     }
 });
 
-it('exports all required permanent attributes', function () {
+it('exports all required permanent attributes', function (): void {
     $result = ($this->getCachedExport)();
     $csvContent = $result['value'];
     $lines = explode("\n", trim($csvContent));
@@ -292,7 +284,7 @@ it('exports all required permanent attributes', function () {
         ->and($headerLine)->toContain('_store');
 });
 
-it('exports sample data categories correctly', function () {
+it('exports sample data categories correctly', function (): void {
     // Sample data has existing categories, verify meaningful content
     $result = ($this->getCachedExport)();
 
@@ -307,7 +299,7 @@ it('exports sample data categories correctly', function () {
     $foundCategoryWithName = false;
 
     foreach ($lines as $line) {
-        if (strpos($line, ',' . Mage::app()->getStore(1)->getRootCategoryId() . ',') !== false) { // Root category of store 1
+        if (str_contains($line, ',' . Mage::app()->getStore(1)->getRootCategoryId() . ',')) { // Root category of store 1
             $foundDefaultCategory = true;
         }
         // Check if any line (after header) contains letters - indicating category names

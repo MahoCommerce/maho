@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
+use Mage\Eav\Api\AttributeSet;
 use Mage\Eav\Api\AttributeSetProcessor;
 use Mage\Eav\Api\AttributeSetProvider;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
@@ -111,7 +112,7 @@ function setParityApi(string $method, string $path, array $body, array $uriVaria
     }
     $request = AdminApiParity::jsonRequest($method, $path, $body);
     $operation = $method === 'DELETE' ? new Delete(name: $operationName) : new Post(name: $operationName);
-    return AdminApiParity::api($request, fn() => new AttributeSetProcessor(AdminApiParity::adminSecurity(), new AttributeSetProvider())
+    return AdminApiParity::api($request, fn(): ?AttributeSet => new AttributeSetProcessor(AdminApiParity::adminSecurity(), new AttributeSetProvider())
         ->process(null, $operation, $uriVariables, ['request' => $request]));
 }
 

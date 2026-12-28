@@ -64,8 +64,8 @@ function previewDraftSecondStore(): Mage_Core_Model_Store
     $default = Mage::app()->getDefaultStoreView();
     $store = Mage::getModel('core/store')
         ->setCode('preview_' . substr(uniqid(), -8))
-        ->setWebsiteId((int) $default->getWebsiteId())
-        ->setGroupId((int) $default->getGroupId())
+        ->setWebsiteId($default->getWebsiteId())
+        ->setGroupId($default->getGroupId())
         ->setName('Preview second store')
         ->setIsActive()
         ->setSortOrder(99)
@@ -74,15 +74,15 @@ function previewDraftSecondStore(): Mage_Core_Model_Store
     return Mage::app()->getStore((int) $store->getId());
 }
 
-describe('draft store', function () {
-    it('gives a draft back by its random id', function () {
+describe('draft store', function (): void {
+    it('gives a draft back by its random id', function (): void {
         $id = previewDraftModel()->saveDraft(previewDraftData());
 
         expect($id)->toMatch('/^[0-9a-f]{32}$/')
             ->and(previewDraftModel()->loadDraft($id))->toBe(previewDraftData());
     });
 
-    it('keeps the id when the same admin user saves again', function () {
+    it('keeps the id when the same admin user saves again', function (): void {
         $id = previewDraftModel()->saveDraft(previewDraftData());
         $again = previewDraftModel()->saveDraft(previewDraftData(data: ['content' => '<p>Second</p>']), $id);
 
@@ -90,7 +90,7 @@ describe('draft store', function () {
             ->and(previewDraftModel()->loadDraft($id)['data']['content'])->toBe('<p>Second</p>');
     });
 
-    it('never lets an admin user overwrite the draft of another user', function () {
+    it('never lets an admin user overwrite the draft of another user', function (): void {
         $id = previewDraftModel()->saveDraft(previewDraftData(1));
         $other = previewDraftModel()->saveDraft(previewDraftData(2, ['content' => '<p>Other</p>']), $id);
 
@@ -98,14 +98,14 @@ describe('draft store', function () {
             ->and(previewDraftModel()->loadDraft($id)['data']['content'])->toBe('<p>Draft</p>');
     });
 
-    it('refuses an id that it did not make', function (string $id) {
+    it('refuses an id that it did not make', function (string $id): void {
         expect(previewDraftModel()->loadDraft($id))->toBeNull();
     })->with(['too short' => ['abc'], 'not hex' => [str_repeat('z', 32)], 'unknown' => [str_repeat('a', 32)]]);
 
 });
 
-describe('providers', function () {
-    it('declares a provider and an ACL resource for each editor', function (string $entity, string $class, string $acl) {
+describe('providers', function (): void {
+    it('declares a provider and an ACL resource for each editor', function (string $entity, string $class, string $acl): void {
         expect(previewDraftModel()->getProvider($entity))->toBeInstanceOf($class)
             ->and(previewDraftModel()->getAclResource($entity))->toBe($acl);
     })->with([
@@ -114,13 +114,13 @@ describe('providers', function () {
         'blog post' => ['blog_post', Maho_Blog_Model_Preview_Provider::class, 'cms/blog/posts'],
     ]);
 
-    it('has no provider for unknown content', function () {
+    it('has no provider for unknown content', function (): void {
         expect(previewDraftModel()->getProvider('product'))->toBeNull()
             ->and(previewDraftModel()->getProvider('../page'))->toBeNull()
             ->and(previewDraftModel()->getAclResource('product'))->toBeNull();
     });
 
-    it('sanitizes the content as a save does and keeps its directives', function (string $entity) {
+    it('sanitizes the content as a save does and keeps its directives', function (string $entity): void {
         $prepared = previewDraftModel()->getProvider($entity)->prepare([
             'content' => '<p onclick="alert(1)">Hello</p><script>alert(2)</script><a href="{{store url="sale"}}">Sale</a>',
         ]);
@@ -131,7 +131,7 @@ describe('providers', function () {
             ->toContain('{{store url="sale"}}');
     })->with(['page', 'block', 'blog_post']);
 
-    it('keeps only the fields of the form that change the storefront', function () {
+    it('keeps only the fields of the form that change the storefront', function (): void {
         $prepared = previewDraftModel()->getProvider('page')->prepare([
             'title' => 'Draft title',
             'content' => '<p>Body</p>',
@@ -143,7 +143,7 @@ describe('providers', function () {
         expect(array_keys($prepared['data']))->toEqualCanonicalizing(['title', 'content']);
     });
 
-    it('leaves out a layout update that the save path refuses, and says why', function () {
+    it('leaves out a layout update that the save path refuses, and says why', function (): void {
         $prepared = previewDraftModel()->getProvider('page')->prepare([
             'content' => '<p>Body</p>',
             'layout_update_xml' => '<reference name="content"><action method="setText"><text helper="core/data/getConfig"/></action></reference>',
@@ -154,23 +154,23 @@ describe('providers', function () {
     });
 });
 
-describe('draft endpoint', function () {
-    beforeEach(function () {
+describe('draft endpoint', function (): void {
+    beforeEach(function (): void {
         $this->user = AdminRoleFixture::login(['admin/cms', 'admin/cms/page', 'admin/cms/page/save']);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         AdminRoleFixture::delete($this->user);
     });
 
-    it('refuses content that has no preview', function () {
+    it('refuses content that has no preview', function (): void {
         $result = previewDraftPost(['preview_entity' => 'product', 'preview_store' => (string) Mage::app()->getDefaultStoreView()->getId()]);
 
         expect($result['status'])->toBe(422)
             ->and($result['body']['error'])->toBeTrue();
     });
 
-    it('stores the draft of a saved page for the admin user, with a URL that sets no store cookie', function () {
+    it('stores the draft of a saved page for the admin user, with a URL that sets no store cookie', function (): void {
         $page = Mage::getModel('cms/page')
             ->setTitle('Draft endpoint')
             ->setIdentifier('preview-endpoint-' . uniqid())
@@ -198,8 +198,8 @@ describe('draft endpoint', function () {
     });
 });
 
-describe('access', function () {
-    it('takes the ACL resource of the draft endpoint from the content', function (string $entity, bool $allowed) {
+describe('access', function (): void {
+    it('takes the ACL resource of the draft endpoint from the content', function (string $entity, bool $allowed): void {
         $user = AdminRoleFixture::login(['admin/cms', 'admin/cms/block']);
         try {
             $controller = previewDraftController(['preview_entity' => $entity]);
@@ -210,7 +210,7 @@ describe('access', function () {
         }
     })->with(['page' => ['page', false], 'block' => ['block', true], 'unknown' => ['product', false]]);
 
-    it('turns the Preview pane off for content that the role cannot preview', function () {
+    it('turns the Preview pane off for content that the role cannot preview', function (): void {
         $user = AdminRoleFixture::login(['admin/cms', 'admin/cms/block']);
         $block = Mage::getModel('cms/block')
             ->setTitle('Preview access')
@@ -229,31 +229,31 @@ describe('access', function () {
     });
 });
 
-describe('store view of the editor', function () {
-    beforeEach(function () {
+describe('store view of the editor', function (): void {
+    beforeEach(function (): void {
         $this->second = previewDraftSecondStore();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::unregister('blog_post');
         Mage::unregister('cms_page');
         $this->second->delete();
         Mage::app()->reinitStores();
     });
 
-    it('uses the store view of a blog post', function () {
+    it('uses the store view of a blog post', function (): void {
         Mage::register('blog_post', Mage::getModel('blog/post')->setData('stores', [(int) $this->second->getId()]));
 
         expect(Mage::getSingleton('cms/wysiwyg_config')->getPreviewStoreId())->toBe((int) $this->second->getId());
     });
 
-    it('reads the store views of a blog post, not the store view that it loaded in', function () {
+    it('reads the store views of a blog post, not the store view that it loaded in', function (): void {
         $post = Mage::getModel('blog/post')->setData(['store_id' => 0, 'stores' => [(int) $this->second->getId()]]);
 
         expect(array_column(Mage::helper('cms/preview')->getStores($post), 'id'))->toBe([(int) $this->second->getId()]);
     });
 
-    it('uses the default store view when the content shows in it', function () {
+    it('uses the default store view when the content shows in it', function (): void {
         $defaultId = (int) Mage::app()->getDefaultStoreView()->getId();
         Mage::register('cms_page', Mage::getModel('cms/page')->setData('store_id', [(int) $this->second->getId(), $defaultId]));
 
@@ -261,8 +261,8 @@ describe('store view of the editor', function () {
     });
 });
 
-describe('editor settings', function () {
-    beforeEach(function () {
+describe('editor settings', function (): void {
+    beforeEach(function (): void {
         $this->block = Mage::getModel('cms/block')
             ->setTitle('Preview usage')
             ->setIdentifier('preview-usage-' . uniqid())
@@ -286,20 +286,20 @@ describe('editor settings', function () {
             ->save();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->byIdentifier->delete();
         $this->byId->delete();
         $this->block->delete();
     });
 
-    it('lists the pages that show a block, by id and by identifier', function () {
+    it('lists the pages that show a block, by id and by identifier', function (): void {
         $ids = array_column(Mage::helper('cms/preview')->getBlockUsages($this->block), 'id');
 
         expect($ids)->toContain((int) $this->byIdentifier->getId())
             ->toContain((int) $this->byId->getId());
     });
 
-    it('lists a page only for a {{block}} or a {{widget}} directive with the exact name', function () {
+    it('lists a page only for a {{block}} or a {{widget}} directive with the exact name', function (): void {
         $suffix = uniqid();
         $block = Mage::getModel('cms/block')
             ->setTitle('Preview exact')
@@ -332,7 +332,7 @@ describe('editor settings', function () {
         }
     });
 
-    it('lists a disabled page that shows the block, and marks it', function () {
+    it('lists a disabled page that shows the block, and marks it', function (): void {
         $this->byId->setIsActive(false)->save();
 
         $usage = array_column(Mage::helper('cms/preview')->getBlockUsages($this->block), null, 'id')[(int) $this->byId->getId()] ?? null;
@@ -340,7 +340,7 @@ describe('editor settings', function () {
         expect($usage['title'] ?? null)->toBe('By id (Disabled)');
     });
 
-    it('names the store views that show both the page and the block', function () {
+    it('names the store views that show both the page and the block', function (): void {
         $second = previewDraftSecondStore();
         $this->byId->setStores([(int) $second->getId()])->save();
         try {
@@ -355,7 +355,7 @@ describe('editor settings', function () {
         }
     });
 
-    it('lists the home page of each store view, also when it is disabled', function () {
+    it('lists the home page of each store view, also when it is disabled', function (): void {
         $second = previewDraftSecondStore();
         $home = Mage::getModel('cms/page')
             ->setTitle('Second home')
@@ -376,7 +376,7 @@ describe('editor settings', function () {
         }
     });
 
-    it('lists every active store view for content on all store views', function () {
+    it('lists every active store view for content on all store views', function (): void {
         $stores = Mage::helper('cms/preview')->getStores($this->block->load($this->block->getId()));
         $active = array_filter(Mage::app()->getStores(), static fn(Mage_Core_Model_Store $store): bool => (bool) $store->getIsActive());
 

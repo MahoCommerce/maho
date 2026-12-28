@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Put;
+use Mage\CatalogInventory\Api\StockUpdate;
 use Mage\CatalogInventory\Api\StockUpdateProcessor;
 use Tests\Helpers\AdminApiParity;
 
@@ -65,7 +66,7 @@ function stockViaAdmin(Mage_Catalog_Model_Product $product, array $stockData): a
 function stockViaApi(array $body, bool $bulk = false): array
 {
     $request = AdminApiParity::jsonRequest('PUT', '/api/rest/v2/inventory' . ($bulk ? '/bulk' : ''), $body);
-    return AdminApiParity::api($request, fn() => new StockUpdateProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): StockUpdate => new StockUpdateProcessor(AdminApiParity::adminSecurity())
         ->process(null, new Put(name: $bulk ? 'bulk' : 'single'), [], ['request' => $request]));
 }
 
@@ -78,17 +79,17 @@ function stockParityCleanup(): void
     Mage::unregister('isSecureArea');
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     stockParityCleanup();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     stockParityCleanup();
     Mage::unregister('product');
     Mage::unregister('current_product');
 });
 
-it('turns off the configuration of manage stock when a value comes without its flag, on both transports', function () {
+it('turns off the configuration of manage stock when a value comes without its flag, on both transports', function (): void {
     $forAdmin = stockParityProduct('PEST-STOCK-PARITY-MANAGE-ADMIN');
     $forApi = stockParityProduct('PEST-STOCK-PARITY-MANAGE-API');
 
@@ -103,7 +104,7 @@ it('turns off the configuration of manage stock when a value comes without its f
         ->and((int) stockParityItem($forApi)->getManageStock())->toBe(0);
 });
 
-it('saves a negative quantity on both transports, and a product without backorders goes out of stock', function () {
+it('saves a negative quantity on both transports, and a product without backorders goes out of stock', function (): void {
     $forAdmin = stockParityProduct('PEST-STOCK-PARITY-NEGATIVE-ADMIN');
     $forApi = stockParityProduct('PEST-STOCK-PARITY-NEGATIVE-API');
 
@@ -118,7 +119,7 @@ it('saves a negative quantity on both transports, and a product without backorde
         ->and((bool) stockParityItem($forApi)->getIsInStock())->toBeFalse();
 });
 
-it('saves a product whose stored quantity is negative after orders with backorders, on both transports', function () {
+it('saves a product whose stored quantity is negative after orders with backorders, on both transports', function (): void {
     $forAdmin = stockParityProduct('PEST-STOCK-PARITY-BACKORDER-ADMIN');
     $forApi = stockParityProduct('PEST-STOCK-PARITY-BACKORDER-API');
     // An order with backorders takes the stock below 0 without a save of the product
@@ -140,7 +141,7 @@ it('saves a product whose stored quantity is negative after orders with backorde
         ->and((float) stockParityItem($forApi)->getQty())->toBe(-3.0);
 });
 
-it('refuses a quantity that the column cannot hold on both transports', function () {
+it('refuses a quantity that the column cannot hold on both transports', function (): void {
     $forAdmin = stockParityProduct('PEST-STOCK-PARITY-MAX-ADMIN');
     stockParityProduct('PEST-STOCK-PARITY-MAX-API');
 
@@ -152,7 +153,7 @@ it('refuses a quantity that the column cannot hold on both transports', function
         ->and($admin['errors'])->toBe($api['errors']);
 });
 
-it('sets the low stock date when the quantity falls below the notify quantity, on both transports', function () {
+it('sets the low stock date when the quantity falls below the notify quantity, on both transports', function (): void {
     $forAdmin = stockParityProduct('PEST-STOCK-PARITY-LOW-ADMIN');
     $forApi = stockParityProduct('PEST-STOCK-PARITY-LOW-API');
 
@@ -166,7 +167,7 @@ it('sets the low stock date when the quantity falls below the notify quantity, o
         ->and((int) stockParityItem($forApi)->getData('use_config_notify_stock_qty'))->toBe(0);
 });
 
-it('puts a product out of stock at the minimum quantity on both transports', function () {
+it('puts a product out of stock at the minimum quantity on both transports', function (): void {
     $forAdmin = stockParityProduct('PEST-STOCK-PARITY-MIN-ADMIN');
     $forApi = stockParityProduct('PEST-STOCK-PARITY-MIN-API');
 
@@ -180,8 +181,8 @@ it('puts a product out of stock at the minimum quantity on both transports', fun
         ->and((bool) stockParityItem($forApi)->getData('is_in_stock'))->toBeFalse();
 });
 
-describe('the bulk stock API', function () {
-    it('saves nothing when one item is invalid', function () {
+describe('the bulk stock API', function (): void {
+    it('saves nothing when one item is invalid', function (): void {
         $first = stockParityProduct('PEST-STOCK-PARITY-BULK-1');
         stockParityProduct('PEST-STOCK-PARITY-BULK-2');
 

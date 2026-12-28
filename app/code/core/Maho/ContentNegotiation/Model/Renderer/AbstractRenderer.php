@@ -20,7 +20,7 @@ abstract class Maho_ContentNegotiation_Model_Renderer_AbstractRenderer implement
 
     protected function __(string $text, mixed ...$args): string
     {
-        return (string) Mage::helper('contentnegotiation')->__($text, ...$args);
+        return Mage::helper('contentnegotiation')->__($text, ...$args);
     }
 
     protected function heading(string $title, string $description = ''): string
@@ -90,7 +90,7 @@ abstract class Maho_ContentNegotiation_Model_Renderer_AbstractRenderer implement
 
     protected function formatPrice(float $price): string
     {
-        return $this->text((string) Mage::app()->getStore()->formatPrice($price, false));
+        return $this->text(Mage::app()->getStore()->formatPrice($price, false));
     }
 
     /**

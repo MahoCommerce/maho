@@ -58,7 +58,7 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
 
         $filters = $this->buildFilters($categoryId);
 
-        if (!empty($filters)) {
+        if ($filters !== []) {
             $cacheData = array_map($this->dtoToArray(...), $filters);
             \Mage::app()->getCache()->save(
                 \Mage::helper('core')->jsonEncode($cacheData),
@@ -138,7 +138,7 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
                 ];
             }
 
-            if (!empty($dto->options)) {
+            if ($dto->options !== []) {
                 $filters[] = $dto;
             }
         }

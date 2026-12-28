@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 
 uses(Tests\MahoFrontendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -22,7 +22,7 @@ beforeEach(function () {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 });
 
-it('refuses to cancel partial authorizations without a form key', function () {
+it('refuses to cancel partial authorizations without a form key', function (): void {
     $request = new Mage_Core_Controller_Request_Http(
         SymfonyRequest::create('/paygate/authorizenet_payment/cancel', 'POST', []),
     );

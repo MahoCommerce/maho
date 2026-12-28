@@ -57,7 +57,7 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
 
             // Default to the current website so programmatic creations never orphan the card
             if ($this->getData('website_ids') === null) {
-                $this->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()]);
+                $this->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()]);
             }
 
             // Explicit null means "never expires"; only default when the field is absent
@@ -210,7 +210,7 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
         }
 
         // Either direction: rate rows are written base to allowed, so the valuing row may go the other way
-        $rate = Mage::helper('directory')->getAnyRate((string) $this->getCurrencyCode(), $currencyCode);
+        $rate = Mage::helper('directory')->getAnyRate($this->getCurrencyCode(), $currencyCode);
 
         return $rate === null ? null : $balance * $rate;
     }
@@ -453,7 +453,7 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
             throw new Mage_Core_Exception('Amount must be greater than zero.');
         }
 
-        $balanceBefore = (float) $this->getBalance();
+        $balanceBefore = $this->getBalance();
         $balanceAfter = $balanceBefore + $baseAmount;
 
         // Update balance
@@ -491,7 +491,7 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
      */
     public function adjustBalance(float $newBalance, ?string $comment = null): static
     {
-        $balanceBefore = (float) $this->getBalance();
+        $balanceBefore = $this->getBalance();
         $amount = $newBalance - $balanceBefore;
 
         $this->setBalance($newBalance);
@@ -540,9 +540,9 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
         $history->setData([
             'giftcard_id' => $this->getId(),
             'action' => $action,
-            'base_amount' => (float) $baseAmount,
-            'balance_before' => (float) $baseBalanceBefore,
-            'balance_after' => (float) $baseBalanceAfter,
+            'base_amount' => $baseAmount,
+            'balance_before' => $baseBalanceBefore,
+            'balance_after' => $baseBalanceAfter,
             'order_id' => $orderId,
             'comment' => $comment,
             'admin_user_id' => $adminUserId,

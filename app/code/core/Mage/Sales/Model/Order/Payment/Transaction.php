@@ -315,7 +315,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     public function hasChildTransaction(?bool $whetherHasChild = null): bool|static
     {
         if ($whetherHasChild !== null) {
-            $this->_hasChild = (bool) $whetherHasChild;
+            $this->_hasChild = $whetherHasChild;
             return $this;
         }
         if ($this->_hasChild === null) {
@@ -524,7 +524,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
         if ($setFailsafe === null) {
             return $this->_isFailsafe;
         }
-        $this->_isFailsafe = (bool) $setFailsafe;
+        $this->_isFailsafe = $setFailsafe;
         return $this;
     }
 

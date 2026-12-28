@@ -54,11 +54,11 @@ function gridColumnCallbackStatic(string $method): array
     return [GridColumnCallbackProbe::class, $method];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     GridColumnCallbackProbe::$called = false;
 });
 
-it('does not call a frame callback that is not bound to an object', function (mixed $callback) {
+it('does not call a frame callback that is not bound to an object', function (mixed $callback): void {
     $column = gridColumnCallbackColumn(['frame_callback' => $callback]);
     $row = new Maho\DataObject(['name' => 'value']);
 
@@ -70,7 +70,7 @@ it('does not call a frame callback that is not bound to an object', function (mi
     '[Class, method] array' => [gridColumnCallbackStatic('frame')],
 ]);
 
-it('calls a frame callback that is bound to an object', function (callable $callback) {
+it('calls a frame callback that is bound to an object', function (callable $callback): void {
     $column = gridColumnCallbackColumn(['frame_callback' => $callback]);
 
     expect($column->getRowField(new Maho\DataObject(['name' => 'value'])))->toBe('framed');
@@ -80,14 +80,14 @@ it('calls a frame callback that is bound to an object', function (callable $call
     '[object, method] array' => [[new GridColumnCallbackProbe(), 'frameBound']],
 ]);
 
-it('does not call a getter that is not bound to an object', function () {
+it('does not call a getter that is not bound to an object', function (): void {
     $column = gridColumnCallbackColumn(['getter' => gridColumnCallbackStatic('get')]);
 
     expect($column->getRowField(new Maho\DataObject(['name' => 'value'])))->toBe('')
         ->and(GridColumnCallbackProbe::$called)->toBeFalse();
 });
 
-it('calls a getter that is a closure', function () {
+it('calls a getter that is a closure', function (): void {
     $column = gridColumnCallbackColumn(['getter' => fn(Maho\DataObject $row): string => 'got']);
 
     expect($column->getRowField(new Maho\DataObject(['name' => 'value'])))->toBe('got');

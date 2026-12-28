@@ -25,13 +25,13 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Design_Skin extends Mage_Adm
                 $palettes[$package][$theme] = array_values(Mage_Core_Model_Design_Tokens::paletteOf($package, $theme));
             }
         }
-        if (!$palettes) {
+        if ($palettes === []) {
             return $html;
         }
 
         $config = Mage::helper('core')->jsonEncode([
             'selectId' => $element->getHtmlId(),
-            'packageId' => str_replace('theme_skin', 'package_name', (string) $element->getHtmlId()),
+            'packageId' => str_replace('theme_skin', 'package_name', $element->getHtmlId()),
             'palettes' => $palettes,
         ]);
 

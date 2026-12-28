@@ -128,7 +128,7 @@ class Mage_Catalog_Model_Indexer_Url extends Mage_Index_Model_Indexer_Abstract
                 $result = false;
             }
         } else {
-            $result = (bool) parent::matchEvent($event);
+            $result = parent::matchEvent($event);
         }
 
         $event->addNewData(self::EVENT_MATCH_RESULT_KEY, $result);

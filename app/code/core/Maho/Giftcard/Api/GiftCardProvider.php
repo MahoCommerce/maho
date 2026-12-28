@@ -30,7 +30,7 @@ final class GiftCardProvider extends CrudProvider
         if ($name === 'checkBalance') {
             $giftcard = \Mage::getService('giftcard/giftcard')->checkBalance(
                 (string) ($context['args']['code'] ?? ''),
-                (int) StoreContext::getStore()->getWebsiteId(),
+                StoreContext::getStore()->getWebsiteId(),
                 $this->getAuthenticatedCustomerId(),
             );
             return $this->toBalanceDto($giftcard);
@@ -78,7 +78,7 @@ final class GiftCardProvider extends CrudProvider
         $dto = new GiftCard();
         $dto->id = 0;
         $dto->code = \Mage::helper('giftcard')->maskCode((string) $giftcard->getCode());
-        $dto->balance = (float) $giftcard->getBalance();
+        $dto->balance = $giftcard->getBalance();
         $dto->status = $giftcard->getStatus();
         $dto->currencyCode = $giftcard->getCurrencyCode();
         $dto->expiresAt = $giftcard->getExpiresAt();

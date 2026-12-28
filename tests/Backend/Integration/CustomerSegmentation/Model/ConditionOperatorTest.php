@@ -40,7 +40,7 @@ function segmentConditionAdapter(): Maho\Db\Adapter\AdapterInterface
     return Mage::getSingleton('core/resource')->getConnection('core_read');
 }
 
-it('refuses an operator that is not in the list, in every condition', function (string $operator) {
+it('refuses an operator that is not in the list, in every condition', function (string $operator): void {
     $conditions = segmentMenuConditions();
     expect(count($conditions))->toBeGreaterThan(50);
 
@@ -55,7 +55,7 @@ it('refuses an operator that is not in the list, in every condition', function (
     expect($accepted)->toBe([]);
 })->with(["= 'a' OR 1 = 1 OR 'a' =", 'IS', 'LIKE', '=']);
 
-it('runs every operator that the form offers, in every condition', function () {
+it('runs every operator that the form offers, in every condition', function (): void {
     $adapter = segmentConditionAdapter();
     $customers = Mage::getSingleton('core/resource')->getTableName('customer/entity');
 
@@ -75,7 +75,7 @@ it('runs every operator that the form offers, in every condition', function () {
     expect($failed)->toBe([]);
 });
 
-it('uses every item of a list, in every condition', function (string $operator) {
+it('uses every item of a list, in every condition', function (string $operator): void {
     $adapter = segmentConditionAdapter();
     $checked = 0;
     $cut = [];
@@ -98,25 +98,25 @@ it('uses every item of a list, in every condition', function (string $operator) 
         ->and($cut)->toBe([]);
 })->with(['()', '!()']);
 
-it('keeps a semicolon in an item of a text list', function () {
+it('keeps a semicolon in an item of a text list', function (): void {
     $condition = Mage::getModel('customersegmentation/segment_condition_customer_attributes')->setAttribute('email');
 
     expect($condition->prepareValueForSql('a;b, c', 'IN'))->toBe(['a;b', 'c']);
 });
 
-it('keeps the fraction of a number that has an exponent', function () {
+it('keeps the fraction of a number that has an exponent', function (): void {
     $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes')->setAttribute('grand_total');
 
     expect($condition->prepareValueForSql('7,15e-1', 'IN'))->toBe([7, 1.5]);
 });
 
-it('refuses a list without a number', function (string $value) {
+it('refuses a list without a number', function (string $value): void {
     $condition = Mage::getModel('customersegmentation/segment_condition_order_attributes')->setAttribute('grand_total');
 
     expect(fn() => $condition->prepareValueForSql($value, 'NOT IN'))->toThrow(Mage_Core_Exception::class);
 })->with(['', '50 days']);
 
-it('refuses an SQL operator that is not in the list', function (string $operator) {
+it('refuses an SQL operator that is not in the list', function (string $operator): void {
     $condition = Mage::getModel('customersegmentation/segment_condition_order_items');
     $build = new ReflectionMethod($condition, 'buildSqlCondition');
 
@@ -124,7 +124,7 @@ it('refuses an SQL operator that is not in the list', function (string $operator
         ->toThrow(UnexpectedValueException::class);
 })->with(['IS', 'IS NOT', "= 'a' OR 1 = 1 OR 'a' ="]);
 
-it('gives the adapter a key for each operator of the form, and no SQL', function (string $operator, string $key) {
+it('gives the adapter a key for each operator of the form, and no SQL', function (string $operator, string $key): void {
     $adapter = $this->createMock(Maho\Db\Adapter\AdapterInterface::class);
     $adapter->expects($this->never())->method('quoteInto');
     $adapter->expects($this->once())

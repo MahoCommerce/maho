@@ -22,7 +22,7 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
         }
 
         $action = strtolower((string) $this->getRequest()->getActionName());
-        if ($action == 'post' && $this->getRequest()->isPost()
+        if ($action === 'post' && $this->getRequest()->isPost()
             && !$this->reviewService()->isGuestAllowed((int) Mage::app()->getStore()->getId())
         ) {
             if (!Mage::getSingleton('customer/session')->isLoggedIn()) {
@@ -74,7 +74,7 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
     protected function _loadProduct(int $productId): false|\Mage_Catalog_Model_Product
     {
         try {
-            $product = $this->reviewService()->getProduct((int) $productId, (int) Mage::app()->getStore()->getId());
+            $product = $this->reviewService()->getProduct($productId, (int) Mage::app()->getStore()->getId());
         } catch (Mage_Core_Exception_NoSuchEntity) {
             return false;
         }

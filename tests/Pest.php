@@ -257,6 +257,8 @@ function cleanupTestData(): void
 /**
  * Helper to extract items from API Platform collection responses.
  * Handles both JSON-LD (hydra:member / member) and plain array formats.
+ *
+ * @param array{json: array{member?: list<array{id?: int|string|null, ...}>, ...}|list<array{id?: int|string|null, ...}>, ...} $response
  */
 function getItems(array $response): array
 {
@@ -267,7 +269,7 @@ function getItems(array $response): array
     if (isset($json['hydra:member'])) {
         return $json['hydra:member'];
     }
-    if (is_array($json) && (empty($json) || isset($json[0]))) {
+    if (is_array($json) && ($json === [] || isset($json[0]))) {
         return $json;
     }
     return [];
@@ -632,7 +634,7 @@ function taxedQuote(
 ): array {
     $store = setStoreDisplayCurrency('USD', 'USD');
     $storeId = (int) $store->getId();
-    $websiteId = (int) $store->getWebsiteId();
+    $websiteId = $store->getWebsiteId();
     Mage::app()->setCurrentStore($storeId);
     foreach ([
         Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED => '0',
@@ -766,7 +768,7 @@ function createPriceWebsite(string $code, int $sortOrder = 90): Mage_Core_Model_
     $group = Mage::getModel('core/store_group')
         ->setWebsiteId((int) $website->getId())
         ->setName($name . ' Group')
-        ->setRootCategoryId((int) Mage::app()->getStore(1)->getRootCategoryId())
+        ->setRootCategoryId(Mage::app()->getStore(1)->getRootCategoryId())
         ->save();
 
     $store = Mage::getModel('core/store')
@@ -892,7 +894,7 @@ function useNoRateDisplayCurrency(string $display = 'GBP', string $allowed = 'US
     requireUsdBaseStore($storeId);
     $store = setStoreDisplayCurrency($display, $allowed, $storeId);
 
-    if ((float) Mage::helper('directory')->getRate((string) $store->getBaseCurrencyCode(), $display) > 0) {
+    if ((float) Mage::helper('directory')->getRate($store->getBaseCurrencyCode(), $display) > 0) {
         test()->markTestSkipped('This install has a USD to ' . $display . ' rate, so there is no fallback to observe');
     }
 
@@ -906,8 +908,8 @@ function useEurDisplayCurrency(int $storeId = 1): float
 
     setStoreDisplayCurrency('EUR', 'USD,EUR', $storeId);
 
-    $rate = (float) Mage::helper('directory')->getRate((string) $store->getBaseCurrencyCode(), 'EUR');
-    if ($rate <= 0 || $rate == 1.0) {
+    $rate = (float) Mage::helper('directory')->getRate($store->getBaseCurrencyCode(), 'EUR');
+    if ($rate <= 0 || $rate === 1.0) {
         test()->markTestSkipped('USD→EUR rate not available or trivially 1');
     }
 

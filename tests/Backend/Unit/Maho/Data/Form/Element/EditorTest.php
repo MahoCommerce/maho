@@ -33,13 +33,13 @@ function editorElementHtml(bool $hidden): string
     return $element->getElementHtml();
 }
 
-it('renders no button that shows or hides the editor', function () {
+it('renders no button that shows or hides the editor', function (): void {
     expect(editorElementHtml(false))
         ->not->toContain('Show / Hide Editor')
         ->not->toContain('id="togglecontent"');
 });
 
-it('shows the insert buttons only when the editor opens in the source view', function () {
+it('shows the insert buttons only when the editor opens in the source view', function (): void {
     expect(editorElementHtml(true))->toMatch('/class="scalable add-widget plugin"/')
         ->and(editorElementHtml(false))->toMatch('/class="scalable add-widget plugin no-display"/');
 });

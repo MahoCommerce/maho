@@ -50,7 +50,6 @@ function multiSelectFilterStub(bool $multiple, array $appliedValues): Maho\DataO
 function invokeProtected(object $object, string $method): mixed
 {
     $ref = new ReflectionMethod($object, $method);
-    $ref->setAccessible(true);
     return $ref->invoke($object);
 }
 
@@ -87,62 +86,60 @@ function multiSelectAttributeStub(array $optionValues): Mage_Catalog_Model_Resou
     };
 }
 
-describe('request value parsing', function () {
-    beforeEach(function () {
+describe('request value parsing', function (): void {
+    beforeEach(function (): void {
         $this->filter = Mage::getModel('catalog/layer_filter_attribute');
         $this->parse = new ReflectionMethod($this->filter, '_parseRequestValues');
-        $this->parse->setAccessible(true);
     });
 
-    test('the comma-separated form is split into values', function () {
+    test('the comma-separated form is split into values', function (): void {
         expect($this->parse->invoke($this->filter, '12,15'))->toBe(['12', '15']);
     });
 
-    test('the repeated-parameter (array) form is accepted as-is', function () {
+    test('the repeated-parameter (array) form is accepted as-is', function (): void {
         expect($this->parse->invoke($this->filter, ['12', '15']))->toBe(['12', '15']);
     });
 
-    test('values are trimmed, empties dropped and duplicates removed', function () {
+    test('values are trimmed, empties dropped and duplicates removed', function (): void {
         expect($this->parse->invoke($this->filter, ' 12 , 15 ,,12'))->toBe(['12', '15']);
     });
 
-    test('empty and null request values yield no filter values', function () {
+    test('empty and null request values yield no filter values', function (): void {
         expect($this->parse->invoke($this->filter, ''))->toBe([]);
         expect($this->parse->invoke($this->filter, null))->toBe([]);
     });
 
-    test('nested array params are dropped instead of raising a TypeError', function () {
+    test('nested array params are dropped instead of raising a TypeError', function (): void {
         // ?code[][]=1 reaches the filter as [['1']] and used to reach trim().
         expect($this->parse->invoke($this->filter, [['1']]))->toBe([]);
         expect($this->parse->invoke($this->filter, ['12', ['1'], '15']))->toBe(['12', '15']);
     });
 });
 
-describe('applied value canonicalisation', function () {
-    beforeEach(function () {
+describe('applied value canonicalisation', function (): void {
+    beforeEach(function (): void {
         $this->filter = Mage::getModel('catalog/layer_filter_attribute')
             ->setAttributeModel(multiSelectAttributeStub([4, 7]));
         $this->canonicalise = new ReflectionMethod($this->filter, '_getCanonicalOptionValue');
-        $this->canonicalise->setAccessible(true);
     });
 
-    test('an exact option value resolves to itself', function () {
+    test('an exact option value resolves to itself', function (): void {
         expect($this->canonicalise->invoke($this->filter, '4'))->toBe('4');
     });
 
-    test('alternative spellings of an option id are rejected', function () {
+    test('alternative spellings of an option id are rejected', function (): void {
         foreach (['04', '4.0', '4e0', ' 4'] as $value) {
             expect($this->canonicalise->invoke($this->filter, $value))->toBeNull();
         }
     });
 
-    test('unknown values are rejected', function () {
+    test('unknown values are rejected', function (): void {
         expect($this->canonicalise->invoke($this->filter, '999'))->toBeNull();
     });
 });
 
-describe('multi-select item URL values', function () {
-    test('an option appends its value to the current selection', function () {
+describe('multi-select item URL values', function (): void {
+    test('an option appends its value to the current selection', function (): void {
         $item = Mage::getModel('catalog/layer_filter_item')
             ->setFilter(multiSelectFilterStub(true, ['12']))
             ->setValue('15');
@@ -150,7 +147,7 @@ describe('multi-select item URL values', function () {
         expect(invokeProtected($item, '_getAppliedValue'))->toBe('12,15');
     });
 
-    test('the first selected option produces a single value, no comma', function () {
+    test('the first selected option produces a single value, no comma', function (): void {
         $item = Mage::getModel('catalog/layer_filter_item')
             ->setFilter(multiSelectFilterStub(true, []))
             ->setValue('15');
@@ -158,7 +155,7 @@ describe('multi-select item URL values', function () {
         expect(invokeProtected($item, '_getAppliedValue'))->toBe('15');
     });
 
-    test('an already-selected value is not duplicated when re-applied', function () {
+    test('an already-selected value is not duplicated when re-applied', function (): void {
         $item = Mage::getModel('catalog/layer_filter_item')
             ->setFilter(multiSelectFilterStub(true, ['12', '15']))
             ->setValue('12');
@@ -166,7 +163,7 @@ describe('multi-select item URL values', function () {
         expect(invokeProtected($item, '_getAppliedValue'))->toBe('12,15');
     });
 
-    test('removing one value keeps the others selected', function () {
+    test('removing one value keeps the others selected', function (): void {
         $item = Mage::getModel('catalog/layer_filter_item')
             ->setFilter(multiSelectFilterStub(true, ['12', '15']))
             ->setValue('12');
@@ -174,7 +171,7 @@ describe('multi-select item URL values', function () {
         expect(invokeProtected($item, '_getRemovedValue'))->toBe('15');
     });
 
-    test('removing the last value resets the facet', function () {
+    test('removing the last value resets the facet', function (): void {
         $item = Mage::getModel('catalog/layer_filter_item')
             ->setFilter(multiSelectFilterStub(true, ['12']))
             ->setValue('12');
@@ -183,8 +180,8 @@ describe('multi-select item URL values', function () {
     });
 });
 
-describe('single-select behaviour is unchanged', function () {
-    test('an option keeps replacing rather than appending', function () {
+describe('single-select behaviour is unchanged', function (): void {
+    test('an option keeps replacing rather than appending', function (): void {
         $item = Mage::getModel('catalog/layer_filter_item')
             ->setFilter(multiSelectFilterStub(false, []))
             ->setValue('15');
@@ -192,7 +189,7 @@ describe('single-select behaviour is unchanged', function () {
         expect(invokeProtected($item, '_getAppliedValue'))->toBe('15');
     });
 
-    test('removing an item resets the facet', function () {
+    test('removing an item resets the facet', function (): void {
         $item = Mage::getModel('catalog/layer_filter_item')
             ->setFilter(multiSelectFilterStub(false, []))
             ->setValue('15');
@@ -201,8 +198,8 @@ describe('single-select behaviour is unchanged', function () {
     });
 });
 
-describe('filter defaults', function () {
-    test('attribute filters are single-select unless the attribute opts in', function () {
+describe('filter defaults', function (): void {
+    test('attribute filters are single-select unless the attribute opts in', function (): void {
         $filter = Mage::getModel('catalog/layer_filter_attribute');
         expect($filter->getAppliedValues())->toBe([]);
     });

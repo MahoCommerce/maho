@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 use Maho\Import\Importer\Orders;
+use Maho\Import\Result;
 use Maho\Import\RowException;
 use Tests\Helpers\ReportFixture;
 
@@ -79,7 +80,7 @@ function priceIndexRows(int $productId): int
     return (int) $read->fetchOne($read->select()
         ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_index_price'), [new Maho\Db\Expr('COUNT(*)')])
         ->where('entity_id = ?', $productId)
-        ->where('website_id = ?', (int) Mage::app()->getStore(1)->getWebsiteId()));
+        ->where('website_id = ?', Mage::app()->getStore(1)->getWebsiteId()));
 }
 
 function ordersCleanup(): void
@@ -176,7 +177,7 @@ it('puts back the price index of a product whose last unit an order takes, when 
     ], ['coupon_code']);
 
     try {
-        expect(fn() => new Orders()->import($path, [Orders::OPTION_SKIP_STATISTICS => true]))
+        expect(fn(): Result => new Orders()->import($path, [Orders::OPTION_SKIP_STATISTICS => true]))
             ->toThrow(RowException::class, "Coupon code 'NO-SUCH-COUPON' is not valid");
         expect(priceIndexRows($productId))->toBeGreaterThan(0);
     } finally {
@@ -267,7 +268,7 @@ it('reports a row with a coupon code that does not apply as failed, and places n
     $item = loadSimplePricedProduct()->getSku() . ':1';
     $path = ordersCsv([[...ordersRow('IMP-ORD-8', 'processing', 1, 'imp.guest@example.org', $item), 'NO-SUCH-COUPON']], ['coupon_code']);
 
-    expect(fn() => new Orders()->import($path, [Orders::OPTION_SKIP_STATISTICS => true]))
+    expect(fn(): Result => new Orders()->import($path, [Orders::OPTION_SKIP_STATISTICS => true]))
         ->toThrow(RowException::class, "Coupon code 'NO-SUCH-COUPON' is not valid");
     expect(Mage::getResourceModel('sales/order_collection')->addFieldToFilter('ext_order_id', 'IMP-ORD-8')->getSize())->toBe(0);
     unlink($path);
@@ -286,7 +287,7 @@ it('reports a row with a disabled product as failed, and places no order for it'
     $path = ordersCsv([ordersRow('IMP-ORD-9', 'processing', 1, 'imp.guest@example.org', $product->getSku() . ':1')]);
 
     try {
-        expect(fn() => new Orders()->import($path, [Orders::OPTION_SKIP_STATISTICS => true]))
+        expect(fn(): Result => new Orders()->import($path, [Orders::OPTION_SKIP_STATISTICS => true]))
             ->toThrow(RowException::class, "Product '{$product->getSku()}' is not available");
         expect(Mage::getResourceModel('sales/order_collection')->addFieldToFilter('ext_order_id', 'IMP-ORD-9')->getSize())->toBe(0);
     } finally {

@@ -41,14 +41,14 @@ function persistenceProcessor(): Processor
     };
 }
 
-it('gives a 404 for an ID that no model has', function () {
+it('gives a 404 for an ID that no model has', function (): void {
     $result = TransportParity::api(fn() => persistenceProcessor()->process(null, new Delete(), ['id' => 999999999]));
 
     expect($result['status'])->toBe(404)
         ->and($result['message'])->toBe('Tax class not found');
 });
 
-it('gives the status and the fields of a model that refuses the save', function () {
+it('gives the status and the fields of a model that refuses the save', function (): void {
     $result = TransportParity::api(fn() => persistenceProcessor()->process(['class_name' => ' '], new Post()));
 
     expect($result['status'])->toBe(422)
@@ -56,7 +56,7 @@ it('gives the status and the fields of a model that refuses the save', function 
         ->and($result['fields'])->toBe(['className']);
 });
 
-it('saves and deletes the model', function () {
+it('saves and deletes the model', function (): void {
     $id = persistenceProcessor()->process(['class_name' => 'Persistence test', 'class_type' => 'PRODUCT'], new Post());
     persistenceProcessor()->process(null, new Delete(), ['id' => $id]);
 

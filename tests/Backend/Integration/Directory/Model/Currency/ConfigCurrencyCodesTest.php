@@ -23,7 +23,7 @@ function configCodesNode(string $path): ?string
     return $node === false ? null : (string) $node;
 }
 
-it('lists configured codes in the spelling the rate table answers on', function () {
+it('lists configured codes in the spelling the rate table answers on', function (): void {
     $store = Mage::app()->getStore(1);
     $storeCode = (string) $store->getCode();
     $basePath = "stores/{$storeCode}/currency/options/base";
@@ -31,7 +31,7 @@ it('lists configured codes in the spelling the rate table answers on', function 
 
     $defaultAllowPath = 'default/currency/options/allow';
 
-    $originalBase = configCodesNode($basePath) ?? (string) $store->getBaseCurrencyCode();
+    $originalBase = configCodesNode($basePath) ?? $store->getBaseCurrencyCode();
     $originalAllow = configCodesNode($allowPath) ?? implode(',', $store->getAvailableCurrencyCodes());
     $originalDefaultAllow = configCodesNode($defaultAllowPath) ?? 'USD';
 
@@ -50,7 +50,7 @@ it('lists configured codes in the spelling the rate table answers on', function 
 
         // Two spellings of one code are two columns in the matrix, one of them empty.
         $spellings = array_map(fn(string $code): string => strtoupper(trim($code)), $allowed);
-        expect(count(array_unique($spellings)))->toBe(count(array_unique($allowed)));
+        expect(array_unique($spellings))->toHaveCount(count(array_unique($allowed)));
 
         // Every row the matrix renders looks its rates up under the code it printed.
         $rates = $currency->getCurrencyRates($defaults, $allowed);

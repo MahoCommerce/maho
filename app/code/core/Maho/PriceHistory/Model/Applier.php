@@ -43,7 +43,7 @@ class Maho_PriceHistory_Model_Applier
             return;
         }
 
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $byGroup = [];
         foreach ($products as $product) {
             if ($product->getId() && self::hasHistoryPrice($product->getTypeId())) {
@@ -95,7 +95,7 @@ class Maho_PriceHistory_Model_Applier
         $helper = Mage::helper('pricehistory');
         return !$store->isAdmin()
             && $helper->isOverrideEnabled($store)
-            && $helper->isCustomerGroupTracked((int) $store->getWebsiteId(), $customerGroupId);
+            && $helper->isCustomerGroupTracked($store->getWebsiteId(), $customerGroupId);
     }
 
     /**
@@ -103,7 +103,7 @@ class Maho_PriceHistory_Model_Applier
      */
     public function getReference(int $productId, Mage_Core_Model_Store $store, int $customerGroupId): ?Maho_PriceHistory_Model_Reference
     {
-        return $this->loadReferences((int) $store->getWebsiteId(), $customerGroupId, [$productId])[$productId] ?? null;
+        return $this->loadReferences($store->getWebsiteId(), $customerGroupId, [$productId])[$productId] ?? null;
     }
 
     /**
@@ -111,7 +111,7 @@ class Maho_PriceHistory_Model_Applier
      */
     public function joinReferencePrice(Mage_Catalog_Model_Resource_Product_Collection $collection, Mage_Core_Model_Store $store, int $customerGroupId): void
     {
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         if (!$this->isApplicable($store, $customerGroupId) || !$this->areReferencesCurrent($websiteId)) {
             return;
         }
@@ -140,7 +140,7 @@ class Maho_PriceHistory_Model_Applier
         if ($productIds === [] || !$this->isApplicable($store, $customerGroupId)) {
             return $productIds;
         }
-        $references = $this->loadReferences((int) $store->getWebsiteId(), $customerGroupId, $productIds);
+        $references = $this->loadReferences($store->getWebsiteId(), $customerGroupId, $productIds);
         $typeIds = Mage::getResourceSingleton('pricehistory/reference')->getProductTypeIds($productIds);
         return array_values(array_filter(
             $productIds,

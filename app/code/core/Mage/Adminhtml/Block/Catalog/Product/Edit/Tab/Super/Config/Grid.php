@@ -53,7 +53,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
         if ($column->getId() === 'in_products') {
             $productIds = $this->_getSelectedProducts();
 
-            if (empty($productIds)) {
+            if ($productIds === []) {
                 $productIds = 0;
             }
 
@@ -357,7 +357,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
         parent::_afterLoadCollection();
 
         $attributeCodes = $this->_getConfigAttributeCodes();
-        if (!$attributeCodes) {
+        if ($attributeCodes === []) {
             return $this;
         }
 

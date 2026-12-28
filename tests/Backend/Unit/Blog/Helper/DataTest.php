@@ -9,18 +9,18 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Blog Helper Data', function () {
-    beforeEach(function () {
+describe('Blog Helper Data', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('blog');
         // Enable database transactions to isolate test data changes
     });
 
-    test('isEnabled checks module status', function () {
+    test('isEnabled checks module status', function (): void {
         // This should return true in test environment
         expect($this->helper->isEnabled())->toBeTrue();
     });
 
-    test('getBlogUrl generates correct URL', function () {
+    test('getBlogUrl generates correct URL', function (): void {
         $url = $this->helper->getBlogUrl();
 
         expect($url)->toBeString();
@@ -29,7 +29,7 @@ describe('Blog Helper Data', function () {
         expect($url)->toContain($expectedPrefix);
     });
 
-    test('getCategoryUrl follows the trailing slash behavior of the store', function (string $mode, string $expectedEnd) {
+    test('getCategoryUrl follows the trailing slash behavior of the store', function (string $mode, string $expectedEnd): void {
         $store = Mage::app()->getStore();
         $previousMode = $store->getConfig('web/url/trailing_slash_behavior');
         $store->setConfig('web/url/trailing_slash_behavior', $mode);
@@ -45,7 +45,7 @@ describe('Blog Helper Data', function () {
         'remove' => [Mage_Adminhtml_Model_System_Config_Source_Catalog_Trailingslash::REMOVE_TRAILING_SLASH, '/news'],
     ]);
 
-    test('navigation respects store isolation - collection filtering works correctly', function () {
+    test('navigation respects store isolation - collection filtering works correctly', function (): void {
         $currentStore = Mage::app()->getStore();
         $currentStoreId = $currentStore->getId();
 
@@ -120,7 +120,7 @@ describe('Blog Helper Data', function () {
         $futurePost->delete();
     });
 
-    test('hasVisiblePosts is false when no post is active', function () {
+    test('hasVisiblePosts is false when no post is active', function (): void {
         $write = Mage::getSingleton('core/resource')->getConnection('core_write');
         $write->beginTransaction();
         try {

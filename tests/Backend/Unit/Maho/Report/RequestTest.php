@@ -13,7 +13,7 @@ use Maho\Report\Definition\Granularity;
 use Maho\Report\Operator;
 use Maho\Report\Request;
 
-it('reads the compact forms of the API query string', function () {
+it('reads the compact forms of the API query string', function (): void {
     $request = Request::fromArray([
         'dataset' => 'sales_orders',
         'metrics' => 'orders, net_sales',
@@ -40,7 +40,7 @@ it('reads the compact forms of the API query string', function () {
         ->and($request->limit)->toBe(50);
 });
 
-it('gives the same request back after a round trip through its array', function () {
+it('gives the same request back after a round trip through its array', function (): void {
     $request = Request::fromArray([
         'dataset' => 'sales_items',
         'metrics' => ['units'],
@@ -55,7 +55,7 @@ it('gives the same request back after a round trip through its array', function 
         ->and($request->toArray())->not->toHaveKey('limit');
 });
 
-it('collects every unreadable value as a field error instead of throwing', function () {
+it('collects every unreadable value as a field error instead of throwing', function (): void {
     $request = Request::fromArray([
         'metrics' => [1],
         'dimensions' => ['period:fortnight'],
@@ -69,7 +69,7 @@ it('collects every unreadable value as a field error instead of throwing', funct
     expect($fields)->toContain('dataset', 'metrics', 'dimensions', 'filters', 'from', 'compare', 'limit');
 });
 
-it('drops the value of a filter whose operator takes none', function () {
+it('drops the value of a filter whose operator takes none', function (): void {
     $request = Request::fromArray([
         'dataset' => 'carts',
         'filters' => [['field' => 'customer_email', 'operator' => 'not_empty', 'value' => 'x']],

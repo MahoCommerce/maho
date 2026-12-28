@@ -10,12 +10,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $resource = Mage::getSingleton('core/resource');
     $this->adapter = $resource->getConnection('core_write');
     $this->websiteTable = $resource->getTableName('catalog/product_website');
     $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
-    $this->websiteIds = [(int) Mage::app()->getDefaultStoreView()->getWebsiteId(), 0];
+    $this->websiteIds = [Mage::app()->getDefaultStoreView()->getWebsiteId(), 0];
 
     $this->productIds = array_map(intval(...), $this->adapter->fetchCol(
         $this->adapter->select()
@@ -47,7 +47,7 @@ beforeEach(function () {
     }
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->adapter->delete($this->websiteTable, ['product_id = ?' => $this->productIds[0], 'website_id = ?' => 0]);
     Mage::getModel('catalog/resource_eav_attribute')
         ->loadByCode(Mage_Catalog_Model_Product::ENTITY, $this->code)
@@ -55,7 +55,7 @@ afterEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('sorts a product list filtered on two websites by an attribute', function (bool $storeFilterFirst) {
+it('sorts a product list filtered on two websites by an attribute', function (bool $storeFilterFirst): void {
     $expected = array_map(intval(...), $this->adapter->fetchCol(
         $this->adapter->select()
             ->distinct(true)

@@ -287,7 +287,7 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
         $helper = Mage::helper('customer');
         $lines = [
             $helper->__('The customer group of a customer picks the set. Select the set of each group in Customers > Customer Groups. A form shows an attribute only to the customer groups whose set holds it.')
-            . ' ' . ($names
+            . ' ' . ($names !== []
                 ? $helper->__('Customer groups that use this set: %s.', implode(', ', $names))
                 : $helper->__('No customer group uses this set.')),
         ];
@@ -368,7 +368,7 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
         $rows[] = [
             'label' => $helper->__('Customer Groups'),
             'items' => self::sortShownFirst($groups),
-            'note' => $setIds
+            'note' => $setIds !== []
                 ? $helper->__('A customer group shows the attribute when its set holds the attribute.')
                 : $helper->__('The attribute is in no set, so no customer group sees it. Add it to a set in Attribute Sets.'),
         ];
@@ -389,7 +389,7 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
                 $websites[] = ['label' => $name . ' (' . $modes[$mode] . ')', 'shown' => $mode !== 'hidden'];
             }
         }
-        if ($websites) {
+        if ($websites !== []) {
             $rows[] = ['label' => $helper->__('Websites'), 'items' => self::sortShownFirst($websites), 'note' => null];
         }
 

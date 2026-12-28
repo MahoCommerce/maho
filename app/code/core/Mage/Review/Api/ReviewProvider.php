@@ -330,7 +330,7 @@ final class ReviewProvider extends CrudProvider
      */
     private function batchLoadProductNames(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
 

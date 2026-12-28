@@ -41,7 +41,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      */
     public function setCustomerId(int $customerId): static
     {
-        $this->_customerId = (int) $customerId;
+        $this->_customerId = $customerId;
         $this->_addJoinToSelect();
         return $this;
     }
@@ -51,7 +51,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      */
     public function setVisitorId(int $visitorId): static
     {
-        $this->_visitorId = (int) $visitorId;
+        $this->_visitorId = $visitorId;
         $this->_addJoinToSelect();
         return $this;
     }
@@ -130,7 +130,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
         }
 
         // prepare website filter
-        $websiteId    = (int) Mage::app()->getStore($this->getStoreId())->getWebsiteId();
+        $websiteId    = Mage::app()->getStore($this->getStoreId())->getWebsiteId();
         $websiteConds = [
             'website.product_id = entity.entity_id',
             $this->getConnection()->quoteInto('website.website_id = ?', $websiteId),
@@ -179,7 +179,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
         if (is_null($this->_comparableAttributes)) {
             $this->_comparableAttributes = [];
             $setIds = $this->_getAttributeSetIds();
-            if ($setIds) {
+            if ($setIds !== []) {
                 $eavConfig = Mage::getSingleton('eav/config');
                 $attributeIds = $eavConfig->getAttributeSetAttributeIds($setIds);
                 $this->_comparableAttributes = [];
@@ -250,7 +250,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
     public function clear(): static
     {
         Mage::getResourceSingleton('catalog/product_compare_item')
-            ->clearItems($this->getVisitorId() === null ? null : (int) $this->getVisitorId(), $this->getCustomerId() === null ? null : (int) $this->getCustomerId());
+            ->clearItems($this->getVisitorId(), $this->getCustomerId());
         Mage::dispatchEvent('catalog_product_compare_item_collection_clear');
 
         return $this;

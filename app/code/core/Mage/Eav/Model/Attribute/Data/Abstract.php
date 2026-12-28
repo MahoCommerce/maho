@@ -90,7 +90,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      */
     public function setRequestScopeOnly(bool $flag): static
     {
-        $this->_requestScopeOnly = (bool) $flag;
+        $this->_requestScopeOnly = $flag;
         return $this;
     }
 
@@ -320,7 +320,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      */
     public function setIsAjaxRequest(bool $flag = true): static
     {
-        $this->_isAjax = (bool) $flag;
+        $this->_isAjax = $flag;
         return $this;
     }
 

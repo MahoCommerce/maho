@@ -258,7 +258,7 @@ final class OrderList
             $orderIds[] = $order->getId();
         }
 
-        if (!empty($orderIds)) {
+        if ($orderIds !== []) {
             $itemCollection = \Mage::getModel('sales/order_item')->getCollection()
                 ->addFieldToFilter('order_id', ['in' => $orderIds])
                 ->addFieldToFilter('parent_item_id', ['null' => true])

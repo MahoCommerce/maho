@@ -29,7 +29,7 @@ function adminGraphQlPlaceOrder(Mage_Sales_Model_Quote $quote, array $variables 
     return $handler->handlePlaceOrder($variables + ['cartId' => (int) $quote->getId()])['placeOrder'];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->spy = new class extends Mage_Sales_Service_Order {
         /** @var list<string> */
         public array $newOrderEmails = [];
@@ -48,7 +48,7 @@ beforeEach(function () {
     $this->quote = createPlaceableQuote($this->product, 1);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::unregister('_service/sales/order');
     $order = Mage::getModel('sales/order')->load($this->quote->getId(), 'quote_id');
     if ($order->getId()) {
@@ -61,7 +61,7 @@ afterEach(function () {
     $stock->setQty($qty)->setIsInStock($isInStock)->save();
 });
 
-it('places the order with the new order email, unless the mutation asks for none', function () {
+it('places the order with the new order email, unless the mutation asks for none', function (): void {
     $placed = adminGraphQlPlaceOrder($this->quote, ['shippingMethod' => 'flatrate_flatrate', 'paymentMethod' => 'checkmo']);
     $second = createPlaceableQuote($this->product, 1);
     try {
@@ -78,7 +78,7 @@ it('places the order with the new order email, unless the mutation asks for none
         ->and($this->spy->newOrderEmails)->toBe([$placed['order']['incrementId']]);
 });
 
-it('refuses a shipping method without a rate with the message of the cart service', function () {
-    expect(fn() => adminGraphQlPlaceOrder($this->quote, ['shippingMethod' => 'pest_none']))
+it('refuses a shipping method without a rate with the message of the cart service', function (): void {
+    expect(fn(): array => adminGraphQlPlaceOrder($this->quote, ['shippingMethod' => 'pest_none']))
         ->toThrow(Mage_Core_Exception::class, 'Shipping method is not available for this address');
 });

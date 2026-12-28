@@ -346,7 +346,7 @@ class Mage_Customer_Service_Authentication
         #[\SensitiveParameter]
         string $token,
     ): Customer {
-        $this->assertPasswordAccepted((int) Mage::app()->getStore()->getWebsiteId());
+        $this->assertPasswordAccepted(Mage::app()->getStore()->getWebsiteId());
         return $this->checkToken(function () use ($customerId, $token): Customer {
             $customer = $this->getCustomerService()->findById($customerId);
             if ($customer === null || !$customer->validateResetPasswordLinkToken($token)) {
@@ -396,7 +396,7 @@ class Mage_Customer_Service_Authentication
         #[\SensitiveParameter]
         string $newPassword,
     ): bool {
-        $this->assertPasswordAccepted((int) Mage::app()->getStore()->getWebsiteId());
+        $this->assertPasswordAccepted(Mage::app()->getStore()->getWebsiteId());
         $customer = $this->checkToken(function () use ($email, $token): Customer {
             $customer = $this->getCustomerService()->getByEmail($email);
             if ($customer === null || !$customer->validateResetPasswordLinkToken($token)) {
@@ -531,7 +531,7 @@ class Mage_Customer_Service_Authentication
             if ($customer === null) {
                 throw new Mage_Core_Exception($helper->__('Wrong customer account specified.'));
             }
-            if ($customer->getConfirmation() && !hash_equals((string) $customer->getConfirmation(), $key)) {
+            if ($customer->getConfirmation() && !hash_equals($customer->getConfirmation(), $key)) {
                 throw new Mage_Core_Exception($helper->__('Wrong confirmation key.'));
             }
             return $customer;
@@ -741,7 +741,7 @@ class Mage_Customer_Service_Authentication
     public function isPasswordless(int $websiteId): bool
     {
         $store = Mage::app()->getStore();
-        if ((int) $store->getWebsiteId() !== $websiteId) {
+        if ($store->getWebsiteId() !== $websiteId) {
             $store = Mage::app()->getWebsite($websiteId)->getDefaultStore() ?? Mage::app()->getStore(Mage_Core_Model_App::ADMIN_STORE_ID);
         }
         return Mage::helper('customer')->isPasswordless((int) $store->getId());

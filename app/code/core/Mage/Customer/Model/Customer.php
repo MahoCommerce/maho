@@ -868,7 +868,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         }
 
         return hash_equals(
-            (string) $this->getRpToken(),
+            $this->getRpToken(),
             hash('sha256', $token),
         );
     }
@@ -978,7 +978,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         $ids = $this->_getData('shared_store_ids');
         if ($ids === null) {
             $ids = [];
-            if ((bool) $this->getSharingConfig()->isWebsiteScope()) {
+            if ($this->getSharingConfig()->isWebsiteScope()) {
                 $ids = Mage::app()->getWebsite($this->getWebsiteId())->getStoreIds();
             } else {
                 foreach (Mage::app()->getStores() as $store) {
@@ -999,7 +999,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         $ids = $this->_getData('shared_website_ids');
         if ($ids === null) {
             $ids = [];
-            if ((bool) $this->getSharingConfig()->isWebsiteScope()) {
+            if ($this->getSharingConfig()->isWebsiteScope()) {
                 $ids[] = $this->getWebsiteId();
             } else {
                 foreach (Mage::app()->getWebsites() as $website) {
@@ -1086,11 +1086,11 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
             // A field that its condition hides is not required, and a condition can make an optional field required
             $isRequired = fn(Mage_Customer_Model_Attribute $attribute): bool => Mage::helper('eav')->isRequired($this, $attribute);
             $attribute = Mage::getModel('customer/attribute')->loadByCode($entityType, 'dob');
-            if ($isRequired($attribute) && trim((string) $this->getDob()) == '') {
+            if ($isRequired($attribute) && trim((string) $this->getDob()) === '') {
                 $errors[] = Mage::helper('customer')->__('The Date of Birth is required.');
             }
             $attribute = Mage::getModel('customer/attribute')->loadByCode($entityType, 'taxvat');
-            if ($isRequired($attribute) && trim((string) $this->getTaxvat()) == '') {
+            if ($isRequired($attribute) && trim((string) $this->getTaxvat()) === '') {
                 $errors[] = Mage::helper('customer')->__('The TAX/VAT number is required.');
             }
             $attribute = Mage::getModel('customer/attribute')->loadByCode($entityType, 'gender');
@@ -1100,7 +1100,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         }
         $errors = [...$errors, ...array_values($fieldErrors)];
 
-        if (empty($errors)) {
+        if ($errors === []) {
             return true;
         }
         return $errors;
@@ -1187,7 +1187,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
             $errors[] = Mage::helper('customer')->__('Please make sure your passwords match.');
         }
 
-        if (empty($errors)) {
+        if ($errors === []) {
             return true;
         }
         return $errors;
@@ -1272,7 +1272,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         }
 
         $errors = $this->getErrors();
-        if ($errors) {
+        if ($errors !== []) {
             $this->unsetData();
             $this->printError(implode('<br>', $errors));
             return null;
@@ -1435,12 +1435,12 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         $usca   = ['US', 'CA'];
         $prefix = $type ? $type . '_' : '';
 
-        if ($data) {
+        if ($data !== []) {
             foreach ($fields as $field) {
                 if (!isset($data[$prefix . $field])) {
                     return false;
                 }
-                if ($field != 'country') {
+                if ($field !== 'country') {
                     continue;
                 }
                 $countryId = strtoupper((string) $data[$prefix . $field]);
@@ -1509,7 +1509,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      */
     public function setIsDeleteable(bool $value): static
     {
-        $this->_isDeleteable = (bool) $value;
+        $this->_isDeleteable = $value;
         return $this;
     }
 
@@ -1526,7 +1526,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      */
     public function setIsReadonly(bool $value): static
     {
-        $this->_isReadonly = (bool) $value;
+        $this->_isReadonly = $value;
         return $this;
     }
 

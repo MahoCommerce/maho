@@ -13,11 +13,11 @@ uses(Tests\MahoBackendTestCase::class);
  * The category product indexer reads the products of an anchor category and the
  * products of its child categories with two selects. Each product gets one row.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::getSingleton('index/indexer')->getProcessByCode('catalog_category_product')->reindexEverything();
 });
 
-it('writes one row for each category, product and store', function () {
+it('writes one row for each category, product and store', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     $table = Mage::getSingleton('core/resource')->getTableName('catalog/category_product_index');
 
@@ -33,13 +33,13 @@ it('writes one row for each category, product and store', function () {
         ->and($rows)->toBe($distinct);
 });
 
-it('puts the products of the child categories in an anchor category', function () {
+it('puts the products of the child categories in an anchor category', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     $resource = Mage::getSingleton('core/resource');
     $indexTable = $resource->getTableName('catalog/category_product_index');
     $store = Mage::app()->getDefaultStoreView();
     $storeId = (int) $store->getId();
-    $rootId = (int) $store->getRootCategoryId();
+    $rootId = $store->getRootCategoryId();
 
     $isAnchor = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Category::ENTITY, 'is_anchor');
     $anchors = $adapter->fetchPairs(

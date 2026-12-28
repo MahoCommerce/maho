@@ -12,7 +12,7 @@ use MahoCLI\Helper\StoredScriptScanner;
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('finds a script in HTML, whatever the case or the encoding', function (string $html, array $expected) {
+it('finds a script in HTML, whatever the case or the encoding', function (string $html, array $expected): void {
     expect(StoredScriptScanner::findInHtml($html))->toBe($expected);
 })->with([
     'script element' => ['<p>a</p><SCRIPT SRC=//evil.example></SCRIPT>', ['<script>']],
@@ -41,7 +41,7 @@ it('finds a script in HTML, whatever the case or the encoding', function (string
     'handler in templates nested too deep' => [str_repeat('<template>', 6000) . '<img src=x onerror=1>' . str_repeat('</template>', 6000), ['<template> nested more than 10 levels']],
 ]);
 
-it('finds nothing in content without a script', function (?string $html) {
+it('finds nothing in content without a script', function (?string $html): void {
     expect(StoredScriptScanner::findInHtml($html))->toBe([]);
 })->with([
     'null' => [null],
@@ -53,7 +53,7 @@ it('finds nothing in content without a script', function (?string $html) {
     'svg animation with plain values' => ['<svg><animateTransform attributeName="transform" values="0;90"/></svg>'],
 ]);
 
-it('finds a script in the text of a layout update', function () {
+it('finds a script in the text of a layout update', function (): void {
     $cdata = '<reference name="footer"><block type="core/text" name="x"><action method="setText">'
         . '<text><![CDATA[<script src="//evil.example"></script>]]></text></action></block></reference>';
     $escaped = '<reference name="footer"><action method="setText"><text>&lt;img src=x onerror=alert(1)&gt;</text></action></reference>';
@@ -94,13 +94,13 @@ it('finds a script in the text of a layout update', function () {
         ->and(StoredScriptScanner::findInLayoutXml('<reference name="head"><action method="addJs"><script>x.js</script></action></reference>'))->toBe([]);
 });
 
-it('finds a script in each string of a JSON value', function () {
+it('finds a script in each string of a JSON value', function (): void {
     expect(StoredScriptScanner::findInJson('{"block_id":"3","nested":{"text":"<img src=x onerror=alert(1)>"}}'))->toBe(['onerror on <img>'])
         ->and(StoredScriptScanner::findInJson('{"block_id":"3","title":"<b>Sale</b>"}'))->toBe([])
         ->and(StoredScriptScanner::findInJson('not json <script>x</script>'))->toBe(['<script>']);
 });
 
-it('reads the values of an attribute from its backend_table, or from the default value table of its entity', function () {
+it('reads the values of an attribute from its backend_table, or from the default value table of its entity', function (): void {
     $getValueTable = fn(string $backendTable): string => new ReflectionMethod(StoredScriptScanner::class, 'getValueTable')
         ->invoke(null, ['backend_table' => $backendTable, 'entity_table' => 'catalog/product', 'backend_type' => 'text']);
 

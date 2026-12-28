@@ -27,14 +27,14 @@ function cmsLayoutUpdatePage(string $layoutUpdateXml): Mage_Cms_Model_Page
         ->setLayoutUpdateXml($layoutUpdateXml);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->layout = Mage::getModel('core/layout');
     $this->action = $this->createMock(Mage_Core_Controller_Front_Action::class);
     $this->action->method('getLayout')->willReturn($this->layout);
     $this->action->method('generateLayoutXml')->willReturnSelf();
 });
 
-it('does not apply a stored layout update that the validator refuses', function (string $xml) {
+it('does not apply a stored layout update that the validator refuses', function (string $xml): void {
     $update = cmsLayoutUpdateRender($this->action, $this->layout, cmsLayoutUpdatePage($xml));
 
     expect($update->asString())->not->toContain($xml);
@@ -44,7 +44,7 @@ it('does not apply a stored layout update that the validator refuses', function 
     'invalid XML' => ['<reference name="content">'],
 ]);
 
-it('applies a stored layout update that the validator accepts', function () {
+it('applies a stored layout update that the validator accepts', function (): void {
     $xml = '<reference name="content"><block type="core/text" name="layout.update.text"/></reference>';
     $update = cmsLayoutUpdateRender($this->action, $this->layout, cmsLayoutUpdatePage($xml));
 

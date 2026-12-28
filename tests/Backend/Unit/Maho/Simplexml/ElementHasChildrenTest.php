@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('tells if a node has child elements', function (string $node, bool $expected) {
+it('tells if a node has child elements', function (string $node, bool $expected): void {
     $xml = new Maho\Simplexml\Element('<root><attributesOnly code="1"/><parent><child/></parent></root>');
 
     expect($xml->{$node}->hasChildren())->toBe($expected);

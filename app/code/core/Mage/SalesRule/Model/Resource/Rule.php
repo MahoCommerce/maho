@@ -76,8 +76,8 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     {
         // A missing rule has no ID, and PostgreSQL refuses to compare rule_id with ''
         if ($object->getId()) {
-            $object->setData('customer_group_ids', (array) $this->getCustomerGroupIds((int) $object->getId()));
-            $object->setData('website_ids', (array) $this->getWebsiteIds((int) $object->getId()));
+            $object->setData('customer_group_ids', $this->getCustomerGroupIds((int) $object->getId()));
+            $object->setData('website_ids', $this->getWebsiteIds((int) $object->getId()));
         }
 
         parent::_afterLoad($object);
@@ -182,7 +182,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
 
         $adapter->beginTransaction();
         try {
-            if (!empty($data)) {
+            if ($data !== []) {
                 $adapter->insertOnDuplicate(
                     $table,
                     $data,
@@ -190,7 +190,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
                 );
             }
 
-            if (!empty($deleteByStoreIds)) {
+            if ($deleteByStoreIds !== []) {
                 $adapter->delete($table, [
                     'rule_id=?'       => $ruleId,
                     'store_id IN (?)' => $deleteByStoreIds,
@@ -266,7 +266,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
             ->from(['a' => $this->getTable('eav/attribute')], ['a.attribute_id'])
             ->where('a.attribute_code IN (?)', $attributes);
         $attributesFound = $this->_getReadAdapter()->fetchAll($select);
-        if ($attributesFound) {
+        if ($attributesFound !== []) {
             foreach ($attributesFound as $attribute) {
                 $attributeIds[] = $attribute['attribute_id'];
             }

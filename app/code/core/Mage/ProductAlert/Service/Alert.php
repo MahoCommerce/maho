@@ -124,6 +124,6 @@ class Mage_ProductAlert_Service_Alert
 
     private function getWebsiteId(int $storeId): int
     {
-        return (int) Mage::app()->getStore($storeId)->getWebsiteId();
+        return Mage::app()->getStore($storeId)->getWebsiteId();
     }
 }

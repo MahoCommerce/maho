@@ -75,7 +75,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
         $attributeSetId     = $this->getCategory()->getAttributeSetId() ?: (int) $this->getCategory()->getDefaultAttributeSetId();
         /** @var Mage_Eav_Model_Resource_Entity_Attribute_Group_Collection $groupCollection */
         $groupCollection    = Mage::getResourceModel('eav/entity_attribute_group_collection')
-            ->setAttributeSetFilter((int) $attributeSetId)
+            ->setAttributeSetFilter($attributeSetId)
             ->setSortOrder()
             ->load();
         $defaultGroupId = 0;
@@ -91,13 +91,13 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
             $attributes = [];
             foreach ($categoryAttributes as $attribute) {
                 /** @var Mage_Eav_Model_Entity_Attribute $attribute */
-                if ($attribute->isInGroup((int) $attributeSetId, (int) $group->getId())) {
+                if ($attribute->isInGroup($attributeSetId, (int) $group->getId())) {
                     $attributes[] = $attribute;
                 }
             }
 
             // do not add grops without attributes
-            if (!$attributes) {
+            if ($attributes === []) {
                 continue;
             }
 

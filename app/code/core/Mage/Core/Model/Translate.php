@@ -306,7 +306,7 @@ class Mage_Core_Model_Translate
     {
         $text = array_shift($args);
 
-        if (is_string($text) && $text == ''
+        if (is_string($text) && $text === ''
             || is_null($text)
             || is_bool($text) && $text === false
             || is_object($text) && $text->getText() == ''
@@ -328,7 +328,7 @@ class Mage_Core_Model_Translate
         }
 
         try {
-            if (!empty($args)) {
+            if ($args !== []) {
                 // Convert any non-string values to strings for vsprintf
                 $stringArgs = array_map(function (mixed $arg): string {
                     if ($arg instanceof DateTimeInterface) {

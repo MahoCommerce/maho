@@ -73,6 +73,9 @@ function asetCreateAttribute(): array
     return $response['json'];
 }
 
+/**
+ * @param array{json: array{details?: array{errors?: list<array{field: string, message: string}>, ...}, ...}, ...} $response
+ */
 function asetFields(array $response): array
 {
     return array_column($response['json']['details']['errors'] ?? [], 'field');

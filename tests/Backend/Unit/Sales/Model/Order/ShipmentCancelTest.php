@@ -41,8 +41,8 @@ function makeShipment(Mage_Sales_Model_Order_Item $orderItem, float $qty): Mage_
     return $shipment;
 }
 
-describe('Mage_Sales_Model_Order_Shipment_Item::cancel', function () {
-    it('decrements qty_shipped on the parent order item', function () {
+describe('Mage_Sales_Model_Order_Shipment_Item::cancel', function (): void {
+    it('decrements qty_shipped on the parent order item', function (): void {
         $orderItem = makeOrderItem(qtyOrdered: 5, qtyShipped: 3);
 
         $shipmentItem = Mage::getModel('sales/order_shipment_item');
@@ -55,8 +55,8 @@ describe('Mage_Sales_Model_Order_Shipment_Item::cancel', function () {
     });
 });
 
-describe('Mage_Sales_Model_Order_Shipment::cancel', function () {
-    it('reverses qty_shipped on the order item and re-enables shipping', function () {
+describe('Mage_Sales_Model_Order_Shipment::cancel', function (): void {
+    it('reverses qty_shipped on the order item and re-enables shipping', function (): void {
         $orderItem = makeOrderItem(qtyOrdered: 5, qtyShipped: 3);
         $shipment = makeShipment($orderItem, qty: 3);
 
@@ -67,7 +67,7 @@ describe('Mage_Sales_Model_Order_Shipment::cancel', function () {
             ->and($orderItem->canShip())->toBeTrue();
     });
 
-    it('marks the shipment as canceled', function () {
+    it('marks the shipment as canceled', function (): void {
         $orderItem = makeOrderItem(qtyOrdered: 5, qtyShipped: 3);
         $shipment = makeShipment($orderItem, qty: 3);
 
@@ -77,7 +77,7 @@ describe('Mage_Sales_Model_Order_Shipment::cancel', function () {
             ->toBe(Mage_Sales_Model_Order_Shipment::STATUS_CANCELED);
     });
 
-    it('re-opens a completed order back to processing', function () {
+    it('re-opens a completed order back to processing', function (): void {
         $orderItem = makeOrderItem(qtyOrdered: 5, qtyShipped: 3);
         $shipment = makeShipment($orderItem, qty: 3);
 
@@ -88,8 +88,8 @@ describe('Mage_Sales_Model_Order_Shipment::cancel', function () {
     });
 });
 
-describe('Mage_Sales_Model_Order_Shipment::register', function () {
-    it('marks the shipment as new on registration', function () {
+describe('Mage_Sales_Model_Order_Shipment::register', function (): void {
+    it('marks the shipment as new on registration', function (): void {
         $orderItem = makeOrderItem(qtyOrdered: 5, qtyShipped: 0);
         $shipment = makeShipment($orderItem, qty: 3);
 
@@ -100,8 +100,8 @@ describe('Mage_Sales_Model_Order_Shipment::register', function () {
     });
 });
 
-describe('Mage_Sales_Model_Order_Shipment::getStatuses', function () {
-    it('maps the status ids to labels', function () {
+describe('Mage_Sales_Model_Order_Shipment::getStatuses', function (): void {
+    it('maps the status ids to labels', function (): void {
         $statuses = Mage_Sales_Model_Order_Shipment::getStatuses();
 
         expect($statuses)
@@ -110,8 +110,8 @@ describe('Mage_Sales_Model_Order_Shipment::getStatuses', function () {
     });
 });
 
-describe('Mage_Sales_Model_Order_Shipment::canCancel', function () {
-    it('is true for a fresh shipment and false once canceled', function () {
+describe('Mage_Sales_Model_Order_Shipment::canCancel', function (): void {
+    it('is true for a fresh shipment and false once canceled', function (): void {
         $orderItem = makeOrderItem(qtyOrdered: 5, qtyShipped: 3);
         $shipment = makeShipment($orderItem, qty: 3);
 
@@ -122,11 +122,11 @@ describe('Mage_Sales_Model_Order_Shipment::canCancel', function () {
         expect($shipment->canCancel())->toBeFalse();
     });
 
-    it('throws when canceling an already-canceled shipment', function () {
+    it('throws when canceling an already-canceled shipment', function (): void {
         $orderItem = makeOrderItem(qtyOrdered: 5, qtyShipped: 3);
         $shipment = makeShipment($orderItem, qty: 3);
         $shipment->cancel();
 
-        expect(fn() => $shipment->cancel())->toThrow(Mage_Core_Exception::class);
+        expect(fn(): Mage_Sales_Model_Order_Shipment => $shipment->cancel())->toThrow(Mage_Core_Exception::class);
     });
 });

@@ -29,7 +29,7 @@ function exportCustomer(#[\SensitiveParameter]
 {
     $store = Mage::app()->getStore(1);
     return Mage::getModel('customer/customer')
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setStoreId((int) $store->getId())
         ->setEmail($email)
         ->setFirstname($firstname)
@@ -93,7 +93,7 @@ it('exports customers to a file that the customer importer reads back', function
 
     exportCustomersCleanup();
     expect(new Customers()->import($this->csv)->created)->toBe(2);
-    $customer = Mage::getModel('customer/customer')->setWebsiteId((int) Mage::app()->getStore(1)->getWebsiteId())->loadByEmail('exp-one@example.com');
+    $customer = Mage::getModel('customer/customer')->setWebsiteId(Mage::app()->getStore(1)->getWebsiteId())->loadByEmail('exp-one@example.com');
     expect($customer->getFirstname())->toBe('Exporta');
 });
 

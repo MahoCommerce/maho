@@ -133,7 +133,7 @@ class Mage_Catalog_Model_Product_Type_Price
 
         $tierPrice  = $product->getTierPrice($qty);
         if (is_numeric($tierPrice)) {
-            $finalPrice = min($finalPrice, (float) $tierPrice);
+            $finalPrice = min($finalPrice, $tierPrice);
         }
         return $finalPrice;
     }
@@ -264,7 +264,7 @@ class Mage_Catalog_Model_Product_Type_Price
                 );
             }
         } else {
-            $price = (string) Mage::app()->getStore()->formatPrice($price);
+            $price = Mage::app()->getStore()->formatPrice($price);
         }
 
         return $price;
@@ -277,7 +277,7 @@ class Mage_Catalog_Model_Product_Type_Price
      */
     public function getFormatedPrice(Mage_Catalog_Model_Product $product): string
     {
-        return (string) Mage::app()->getStore()->formatPrice($product->getFinalPrice());
+        return Mage::app()->getStore()->formatPrice($product->getFinalPrice());
     }
 
     protected function _applyOptionsPrice(Mage_Catalog_Model_Product $product, ?float $qty, ?float $finalPrice): float

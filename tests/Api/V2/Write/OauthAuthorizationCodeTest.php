@@ -173,14 +173,14 @@ describe('OAuth authorization code flow', function (): void {
     it('refuses a code verifier that does not match the challenge', function (): void {
         $flow = oauthIssueCode();
 
-        expect(fn() => oauthExchange($flow['client_id'], $flow['code'], 'a-verifier-that-was-never-used-for-this-code'))
+        expect(fn(): array => oauthExchange($flow['client_id'], $flow['code'], 'a-verifier-that-was-never-used-for-this-code'))
             ->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
     });
 
     it('refuses a redirect_uri that differs from the authorization request', function (): void {
         $flow = oauthIssueCode();
 
-        expect(fn() => oauthExchange($flow['client_id'], $flow['code'], $flow['verifier'], 'http://127.0.0.1:41234/other'))
+        expect(fn(): array => oauthExchange($flow['client_id'], $flow['code'], $flow['verifier'], 'http://127.0.0.1:41234/other'))
             ->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
     });
 
@@ -190,10 +190,10 @@ describe('OAuth authorization code flow', function (): void {
 
         // A replayed code means it leaked. The legitimate holder already has its
         // tokens, so the grant is cut rather than guessing which caller was real.
-        expect(fn() => oauthExchange($flow['client_id'], $flow['code'], $flow['verifier']))
+        expect(fn(): array => oauthExchange($flow['client_id'], $flow['code'], $flow['verifier']))
             ->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
 
-        expect(fn() => oauthServer()->exchangeRefreshToken([
+        expect(fn(): array => oauthServer()->exchangeRefreshToken([
             'client_id' => $flow['client_id'],
             'refresh_token' => $tokens['refresh_token'],
         ]))->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
@@ -208,7 +208,7 @@ describe('OAuth authorization code flow', function (): void {
 
         // An admin revoking a connection must stop a code already handed out,
         // or the client still walks away with a full-lifetime access token.
-        expect(fn() => oauthExchange($flow['client_id'], $flow['code'], $flow['verifier']))
+        expect(fn(): array => oauthExchange($flow['client_id'], $flow['code'], $flow['verifier']))
             ->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
     });
 
@@ -220,7 +220,7 @@ describe('OAuth authorization code flow', function (): void {
 
         // Replaying a code revokes the grant, so the replay must be attributable
         // to the client that owns it before anything is cut.
-        expect(fn() => oauthExchange($stranger['client_id'], $flow['code'], $flow['verifier']))
+        expect(fn(): array => oauthExchange($stranger['client_id'], $flow['code'], $flow['verifier']))
             ->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
 
         expect(oauthConsentId($flow['client_id']))->not->toBeNull();
@@ -246,13 +246,13 @@ describe('OAuth authorization code flow', function (): void {
             'refresh_token' => $first['refresh_token'],
         ]);
 
-        expect(fn() => oauthServer()->exchangeRefreshToken([
+        expect(fn(): array => oauthServer()->exchangeRefreshToken([
             'client_id' => $flow['client_id'],
             'refresh_token' => $first['refresh_token'],
         ]))->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
 
         // The reuse cut the grant, so the token that was current also stops.
-        expect(fn() => oauthServer()->exchangeRefreshToken([
+        expect(fn(): array => oauthServer()->exchangeRefreshToken([
             'client_id' => $flow['client_id'],
             'refresh_token' => $second['refresh_token'],
         ]))->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
@@ -265,7 +265,7 @@ describe('OAuth authorization code flow', function (): void {
 
         expect(fn() => oauthWithParallelRequest(
             Maho_ApiPlatform_Model_Oauth_Token::TYPE_REFRESH,
-            fn() => oauthServer()->exchangeRefreshToken([
+            fn(): array => oauthServer()->exchangeRefreshToken([
                 'client_id' => $flow['client_id'],
                 'refresh_token' => $first['refresh_token'],
             ]),
@@ -280,7 +280,7 @@ describe('OAuth authorization code flow', function (): void {
 
         expect(fn() => oauthWithParallelRequest(
             Maho_ApiPlatform_Model_Oauth_Token::TYPE_CODE,
-            fn() => oauthExchange($flow['client_id'], $flow['code'], $flow['verifier']),
+            fn(): array => oauthExchange($flow['client_id'], $flow['code'], $flow['verifier']),
         ))->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class, 'Authorization code already used');
 
         expect(oauthConsentId($flow['client_id']))->toBeNull();
@@ -294,7 +294,7 @@ describe('OAuth authorization request validation', function (): void {
         $client = oauthRegisterClient();
         $pkce = oauthPkce();
 
-        expect(fn() => oauthServer()->validateAuthorizationRequest([
+        expect(fn(): array => oauthServer()->validateAuthorizationRequest([
             'client_id' => $client['client_id'],
             'redirect_uri' => 'https://attacker.example.com/callback',
             'response_type' => 'code',
@@ -307,7 +307,7 @@ describe('OAuth authorization request validation', function (): void {
         $client = oauthRegisterClient();
         $pkce = oauthPkce();
 
-        expect(fn() => oauthServer()->validateAuthorizationRequest([
+        expect(fn(): array => oauthServer()->validateAuthorizationRequest([
             'client_id' => $client['client_id'],
             'redirect_uri' => oauthRedirectUri(),
             'response_type' => 'code',
@@ -320,7 +320,7 @@ describe('OAuth authorization request validation', function (): void {
         $client = oauthRegisterClient();
         $pkce = oauthPkce();
 
-        expect(fn() => oauthServer()->validateAuthorizationRequest([
+        expect(fn(): array => oauthServer()->validateAuthorizationRequest([
             'client_id' => $client['client_id'],
             'redirect_uri' => oauthRedirectUri(),
             'response_type' => 'code',
@@ -383,21 +383,21 @@ describe('OAuth authorization request validation', function (): void {
 describe('OAuth client registration', function (): void {
 
     it('refuses a redirect URI that is neither HTTPS nor loopback', function (): void {
-        expect(fn() => oauthServer()->registerClient([
+        expect(fn(): array => oauthServer()->registerClient([
             'client_name' => 'Insecure',
             'redirect_uris' => ['http://example.com/callback'],
         ]))->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
     });
 
     it('refuses a redirect URI carrying a fragment', function (): void {
-        expect(fn() => oauthServer()->registerClient([
+        expect(fn(): array => oauthServer()->registerClient([
             'client_name' => 'Fragment',
             'redirect_uris' => ['https://example.com/callback#token'],
         ]))->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);
     });
 
     it('refuses a redirect URI whose host a browser reads differently', function (string $redirectUri): void {
-        expect(fn() => oauthServer()->registerClient([
+        expect(fn(): array => oauthServer()->registerClient([
             'client_name' => 'Hidden host',
             'redirect_uris' => [$redirectUri],
         ]))->toThrow(Maho_ApiPlatform_Model_Oauth_Exception::class);

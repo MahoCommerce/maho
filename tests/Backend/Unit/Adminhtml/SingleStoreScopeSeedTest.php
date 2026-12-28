@@ -63,12 +63,12 @@ function currentStoreId(): string
     return (string) Mage::app()->getStore(true)->getId();
 }
 
-describe('customer segment website scope in single-store mode', function () {
-    it('gives a new segment the current website', function () {
+describe('customer segment website scope in single-store mode', function (): void {
+    it('gives a new segment the current website', function (): void {
         $segment = Mage::getModel('customersegmentation/segment');
 
         // getStore(true) only answers with the current store while single-store mode is on
-        [$form, $websiteId] = withSingleStoreMode(fn() => [
+        [$form, $websiteId] = withSingleStoreMode(fn(): array => [
             prepareScopeForm(
                 Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_General::class,
                 'current_customer_segment',
@@ -81,12 +81,12 @@ describe('customer segment website scope in single-store mode', function () {
         expect((string) $form->getElement('website_ids')->getValue())->toBe($websiteId);
     });
 
-    it('keeps an existing segment on the website it was saved with', function () {
+    it('keeps an existing segment on the website it was saved with', function (): void {
         $segment = Mage::getModel('customersegmentation/segment');
         // _afterLoad() hands the form an array; 7 is deliberately not the current website
         $segment->setId(123)->setData('website_ids', ['7']);
 
-        $form = withSingleStoreMode(fn() => prepareScopeForm(
+        $form = withSingleStoreMode(fn(): \Maho\Data\Form => prepareScopeForm(
             Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_General::class,
             'current_customer_segment',
             $segment,
@@ -96,11 +96,11 @@ describe('customer segment website scope in single-store mode', function () {
     });
 });
 
-describe('blog store scope in single-store mode', function () {
-    it('gives a new post the current store view', function () {
+describe('blog store scope in single-store mode', function (): void {
+    it('gives a new post the current store view', function (): void {
         $post = Mage::getModel('blog/post');
 
-        [$form, $storeId] = withSingleStoreMode(fn() => [
+        [$form, $storeId] = withSingleStoreMode(fn(): array => [
             prepareScopeForm(
                 Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Content::class,
                 'blog_post',
@@ -112,11 +112,11 @@ describe('blog store scope in single-store mode', function () {
         expect((string) $form->getElement('stores_0')->getValue())->toBe($storeId);
     });
 
-    it('keeps an existing post on store 0 ("All Store Views")', function () {
+    it('keeps an existing post on store 0 ("All Store Views")', function (): void {
         $post = Mage::getModel('blog/post');
         $post->setId(456)->setData('stores', [0]);
 
-        $form = withSingleStoreMode(fn() => prepareScopeForm(
+        $form = withSingleStoreMode(fn(): \Maho\Data\Form => prepareScopeForm(
             Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Content::class,
             'blog_post',
             $post,
@@ -125,12 +125,12 @@ describe('blog store scope in single-store mode', function () {
         expect((string) $form->getElement('stores_0')->getValue())->toBe('0');
     });
 
-    it('keeps every store an existing post is assigned to', function () {
+    it('keeps every store an existing post is assigned to', function (): void {
         // Dropping any assigned store makes _saveStoreRelations() DELETE its row
         $post = Mage::getModel('blog/post');
         $post->setId(456)->setData('stores', [0, 1]);
 
-        $form = withSingleStoreMode(fn() => prepareScopeForm(
+        $form = withSingleStoreMode(fn(): \Maho\Data\Form => prepareScopeForm(
             Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Content::class,
             'blog_post',
             $post,
@@ -150,11 +150,11 @@ describe('blog store scope in single-store mode', function () {
         expect($post->getStores())->toBe([0, 1]);
     });
 
-    it('keeps an existing category on store 0 ("All Store Views")', function () {
+    it('keeps an existing category on store 0 ("All Store Views")', function (): void {
         $category = Mage::getModel('blog/category');
         $category->setId(789)->setData('stores', [0]);
 
-        $form = withSingleStoreMode(fn() => prepareScopeForm(
+        $form = withSingleStoreMode(fn(): \Maho\Data\Form => prepareScopeForm(
             Maho_Blog_Block_Adminhtml_Category_Edit_Tab_General::class,
             'blog_category',
             $category,

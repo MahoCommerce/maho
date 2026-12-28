@@ -47,7 +47,7 @@ function reviewIdentityDetail(int $reviewId): ?string
     return $value === false ? null : $value;
 }
 
-it('saves the review named by the url id, not a review_id injected in the body', function () {
+it('saves the review named by the url id, not a review_id injected in the body', function (): void {
     $productId = (int) Mage::getResourceModel('catalog/product_collection')
         ->setPageSize(1)
         ->getFirstItem()

@@ -74,7 +74,7 @@ function rateAccessFindings(string $pattern, array $allowed): array
         }
     }
 
-    usort($findings, fn(array $a, array $b) => [$a['file'], $a['line']] <=> [$b['file'], $b['line']]);
+    usort($findings, fn(array $a, array $b): int => [$a['file'], $a['line']] <=> [$b['file'], $b['line']]);
 
     return $findings;
 }
@@ -82,12 +82,12 @@ function rateAccessFindings(string $pattern, array $allowed): array
 function rateAccessMessage(array $findings, string $rule): string
 {
     return $rule . "\n" . implode("\n", array_map(
-        fn(array $f) => sprintf('  %s:%d  %s', $f['file'], $f['line'], $f['match']),
+        fn(array $f): string => sprintf('  %s:%d  %s', $f['file'], $f['line'], $f['match']),
         $findings,
     ));
 }
 
-it('leaves the rate table to its resource model', function () {
+it('leaves the rate table to its resource model', function (): void {
     $findings = rateAccessFindings('/directory[\/_]currency_rate(?!s)/', rateTableWriters());
 
     expect($findings)->toBe([], rateAccessMessage(
@@ -96,7 +96,7 @@ it('leaves the rate table to its resource model', function () {
     ));
 });
 
-it('leaves the rate resource model to the currency model', function () {
+it('leaves the rate resource model to the currency model', function (): void {
     $findings = rateAccessFindings(
         '/getResource(Model|Singleton)\(\s*[\'"]directory\/currency[\'"]/',
         rateResourceCallers(),

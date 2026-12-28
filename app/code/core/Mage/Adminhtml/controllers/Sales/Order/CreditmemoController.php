@@ -48,7 +48,7 @@ class Mage_Adminhtml_Sales_Order_CreditmemoController extends Mage_Adminhtml_Con
         $savedData = $this->_getItemData();
         $data = (array) $this->getRequest()->getParam('creditmemo');
         $data['qtys'] = [];
-        $backToStock = $savedData ? [] : null;
+        $backToStock = $savedData !== [] ? [] : null;
         foreach ($savedData as $orderItemId => $itemData) {
             if (isset($itemData['qty'])) {
                 $data['qtys'][$orderItemId] = $itemData['qty'];

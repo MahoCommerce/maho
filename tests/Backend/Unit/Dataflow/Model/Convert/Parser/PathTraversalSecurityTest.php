@@ -13,8 +13,8 @@ use Maho\Storage\MountRegistry;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Dataflow Parser Path Traversal Security', function () {
-    beforeEach(function () {
+describe('Dataflow Parser Path Traversal Security', function (): void {
+    beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_dataflow_parser_' . uniqid();
         mkdir($this->root . '/import', 0777, true);
         file_put_contents($this->root . '/outside.csv', "sku\nA\n");
@@ -32,7 +32,7 @@ describe('Dataflow Parser Path Traversal Security', function () {
         };
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::app()->getRequest()->setParam('files', null);
         MountRegistry::reset();
         if (is_file($this->batchFile)) {
@@ -48,7 +48,7 @@ describe('Dataflow Parser Path Traversal Security', function () {
         rmdir($this->root);
     });
 
-    it('refuses a file that is not on the imports mount', function (string $model, string $files) {
+    it('refuses a file that is not on the imports mount', function (string $model, string $files): void {
         expect(fn() => ($this->parse)($model, $files))
             ->toThrow(Mage_Core_Exception::class, 'Invalid file path.');
     })->with([
@@ -67,7 +67,7 @@ describe('Dataflow Parser Path Traversal Security', function () {
         'a missing file' => 'missing.csv',
     ]);
 
-    it('copies a file of the imports mount into the batch file', function () {
+    it('copies a file of the imports mount into the batch file', function (): void {
         $helper = Mage::helper('dataflow');
         $path = $helper->getUploadPath('valid.csv');
 
@@ -77,7 +77,7 @@ describe('Dataflow Parser Path Traversal Security', function () {
             ->and(file_get_contents($this->batchFile))->toBe("sku\nB\n");
     });
 
-    it('refuses a symlink that leaves the imports mount', function () {
+    it('refuses a symlink that leaves the imports mount', function (): void {
         if (!@symlink('/etc', $this->root . '/import/link')) {
             $this->markTestSkipped('Unable to create a symlink');
         }

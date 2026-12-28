@@ -167,7 +167,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
         if (is_array($compareTo)) {
             return in_array($type, $compareTo);
         }
-        return $type == $compareTo;
+        return $type === $compareTo;
     }
 
     /**
@@ -548,8 +548,8 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
         // If FPT == Including tax & Catalog Prices Excluding Tax or
         // FPT = Taxed (Meaning - go ahead and calculate tax on fpt and Catalog Prices Include tax)
-        return (($fptTaxConfig == Mage_Tax_Model_Config::FPT_LOADED_DISPLAY_WITH_TAX && !$priceIncludesTax)
-            || ($fptTaxConfig == Mage_Tax_Model_Config::FPT_TAXED && $priceIncludesTax));
+        return (($fptTaxConfig === Mage_Tax_Model_Config::FPT_LOADED_DISPLAY_WITH_TAX && !$priceIncludesTax)
+            || ($fptTaxConfig === Mage_Tax_Model_Config::FPT_TAXED && $priceIncludesTax));
     }
 
     /**
@@ -705,7 +705,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
             ));
         }
         $applied = $this->getApplied($item);
-        if (!$applied) {
+        if ($applied === []) {
             return 0.0;
         }
 

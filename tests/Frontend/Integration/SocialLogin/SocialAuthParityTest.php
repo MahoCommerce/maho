@@ -87,7 +87,7 @@ function socialViaApi(string $provider, string $token, ?string $nonce, ?string $
     $dto->nonce = $nonce;
     $dto->twofaCode = $twofaCode;
     $processor = new SocialAuthProcessor(TransportParity::adminSecurity(), new SocialParityJwtService());
-    $result = TransportParity::api(fn() => $processor->process($dto, new Post(name: 'social_auth')));
+    $result = TransportParity::api(fn(): SocialAuth => $processor->process($dto, new Post(name: 'social_auth')));
 
     $customerId = $result['result'] instanceof SocialAuth ? (int) $result['result']->customer['id'] : null;
     if ($customerId) {
@@ -122,7 +122,7 @@ function socialTwofaViaWeb(string $code): array
     return $errors;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -141,7 +141,7 @@ beforeEach(function () {
     $GLOBALS['socialParityCustomerIds'] = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('customer/session')->logout();
     Mage::register('isSecureArea', true, true);
     foreach (array_unique($GLOBALS['socialParityCustomerIds']) as $customerId) {
@@ -150,7 +150,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('signs in the customer of one identity on both transports', function () {
+it('signs in the customer of one identity on both transports', function (): void {
     $email = 'social-parity-' . uniqid() . '@example.com';
     $sub = 'parity-sub-' . uniqid();
     $webNonce = Mage::getModel('sociallogin/nonce')->issue();
@@ -164,7 +164,7 @@ it('signs in the customer of one identity on both transports', function () {
         ->and($api['customer_id'])->toBe($web['customer_id']);
 });
 
-it('refuses the same sign-in with the same message on both transports', function (string $provider, string $token, string $message) {
+it('refuses the same sign-in with the same message on both transports', function (string $provider, string $token, string $message): void {
     $nonce = Mage::getModel('sociallogin/nonce')->issue();
 
     $web = socialViaWeb($provider, $token, $nonce);
@@ -180,7 +180,7 @@ it('refuses the same sign-in with the same message on both transports', function
     'a token that the provider did not sign' => ['google', 'garbage-token', 'Invalid authentication token.'],
 ]);
 
-it('refuses a new account on both transports when social registration is disabled', function () {
+it('refuses a new account on both transports when social registration is disabled', function (): void {
     Mage::app()->getStore()->setConfig(Maho_SocialLogin_Helper_Data::XML_PATH_ALLOW_REGISTRATION, '0');
     $nonce = Mage::getModel('sociallogin/nonce')->issue();
 
@@ -194,7 +194,7 @@ it('refuses a new account on both transports when social registration is disable
         ->and($api['message'])->toBe($message);
 });
 
-it('counts every attempt of both transports against one limit', function () {
+it('counts every attempt of both transports against one limit', function (): void {
     Mage::app()->getStore()->setConfig(Maho_SocialLogin_Service_Identity::XML_PATH_RATE_LIMIT, '1');
 
     expect(socialViaWeb('google', 'garbage-token', null)['status'])->toBe(400);
@@ -207,9 +207,9 @@ it('counts every attempt of both transports against one limit', function () {
         ->and($web['message'])->toBe($api['message']);
 });
 
-describe('kept differences: the storefront issues the nonce, and a client of the API can sign in without one', function () {
+describe('kept differences: the storefront issues the nonce, and a client of the API can sign in without one', function (): void {
 
-    it('refuses a token without a nonce that the session issued on the web, and skips a missing nonce on the API', function () {
+    it('refuses a token without a nonce that the session issued on the web, and skips a missing nonce on the API', function (): void {
         $token = socialParityToken('no-nonce-' . uniqid() . '@example.com', 'sub-' . uniqid());
 
         $web = socialViaWeb('google', $token, null);
@@ -221,7 +221,7 @@ describe('kept differences: the storefront issues the nonce, and a client of the
     });
 });
 
-it('registers a new account through the customer service on both transports, with the rules of a social sign-up', function () {
+it('registers a new account through the customer service on both transports, with the rules of a social sign-up', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig('system/smtp/enabled', '');
     $spy = new class extends Mage_Customer_Service_Customer {
@@ -263,7 +263,7 @@ it('registers a new account through the customer service on both transports, wit
         ->and($spy->emails)->toBe([['registered', $webEmail], ['registered', $apiEmail]]);
 });
 
-it('counts each 2FA code of both transports against the login limit of the email', function () {
+it('counts each 2FA code of both transports against the login limit of the email', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig('customer/password/allow_2fa', '1');
     $store->setConfig(Mage_Customer_Service_Authentication::XML_PATH_LOGIN_RATE_LIMIT, '2');
@@ -271,7 +271,7 @@ it('counts each 2FA code of both transports against the login limit of the email
     $sub = 'twofa-sub-' . uniqid();
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setStoreId((int) $store->getId())
         ->setEmail($email)
         ->setFirstname('Social')
@@ -311,7 +311,7 @@ function socialParityTwofaCustomer(string $email): array
     $secret = Mage::helper('core/security')->generateTotpSecret();
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setStoreId((int) $store->getId())
         ->setEmail($email)
         ->setFirstname('Social')
@@ -325,7 +325,7 @@ function socialParityTwofaCustomer(string $email): array
     return [$customer, $secret];
 }
 
-it('logs in no customer who uses 2FA without the code, on the service and on both transports', function () {
+it('logs in no customer who uses 2FA without the code, on the service and on both transports', function (): void {
     $email = 'social-twofa-' . uniqid() . '@example.com';
     $sub = 'twofa-sub-' . uniqid();
     [$customer, $secret] = socialParityTwofaCustomer($email);
@@ -359,7 +359,7 @@ it('logs in no customer who uses 2FA without the code, on the service and on bot
         ->and($api['customer_id'])->toBe((int) $customer->getId());
 });
 
-it('logs in the customer of the storefront challenge with the right 2FA code', function () {
+it('logs in the customer of the storefront challenge with the right 2FA code', function (): void {
     $email = 'social-twofa-' . uniqid() . '@example.com';
     [$customer, $secret] = socialParityTwofaCustomer($email);
 

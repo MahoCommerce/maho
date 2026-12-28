@@ -87,7 +87,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
     protected function _applySearchFilters(): static
     {
         $foundIds = $this->getFoundIds();
-        if (!empty($foundIds)) {
+        if ($foundIds !== []) {
             $this->addIdFilter($foundIds);
         } else {
             $this->getSelect()->where('FALSE');
@@ -124,7 +124,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
                 $this->_foundData[$id] = $relevance . '_' . $id;
             }
             natsort($this->_foundData);
-            if ($this->_relevanceSortOrder == SORT_DESC) {
+            if ($this->_relevanceSortOrder === SORT_DESC) {
                 $this->_foundData = array_reverse($this->_foundData);
             }
             foreach ($this->_foundData as $dataString) {
@@ -143,7 +143,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
     public function setOrder(array|string|null $attribute, string $dir = 'desc'): static
     {
         if ($attribute == 'relevance') {
-            $this->_relevanceSortOrder = ($dir == 'asc') ? SORT_ASC : SORT_DESC;
+            $this->_relevanceSortOrder = ($dir === 'asc') ? SORT_ASC : SORT_DESC;
             $this->addOrder(self::RELEVANCE_ORDER_NAME);
         } else {
             parent::setOrder($attribute, $dir);
@@ -157,7 +157,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
     protected function _addRelevanceSorting(): static
     {
         $foundIds = $this->getFoundIds();
-        if (!$foundIds) {
+        if ($foundIds === []) {
             return $this;
         }
 

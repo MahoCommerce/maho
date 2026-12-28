@@ -46,14 +46,14 @@ function isMariaDbServer(Mysql $adapter): bool
 /**
  * Skip this test file if the live DB is not MySQL.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     $liveAdapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if (!($liveAdapter instanceof Mysql)) {
         $this->markTestSkipped('MySQL-only test: current DB adapter is not MySQL.');
     }
 });
 
-it('pins the strict baseline SQL_MODE on connection init', function () {
+it('pins the strict baseline SQL_MODE on connection init', function (): void {
     $adapter = createFreshMysqlAdapter();
     $sqlMode = fetchSqlMode($adapter);
     expect($sqlMode)->toContain('STRICT_TRANS_TABLES');
@@ -66,7 +66,7 @@ it('pins the strict baseline SQL_MODE on connection init', function () {
     expect($sqlMode)->toContain('NO_AUTO_VALUE_ON_ZERO');
 });
 
-it('includes ONLY_FULL_GROUP_BY in the baseline on genuine MySQL', function () {
+it('includes ONLY_FULL_GROUP_BY in the baseline on genuine MySQL', function (): void {
     $adapter = createFreshMysqlAdapter();
     if (isMariaDbServer($adapter)) {
         $this->markTestSkipped('Genuine-MySQL-only test: MariaDB is exempt from ONLY_FULL_GROUP_BY.');
@@ -74,7 +74,7 @@ it('includes ONLY_FULL_GROUP_BY in the baseline on genuine MySQL', function () {
     expect(fetchSqlMode($adapter))->toContain('ONLY_FULL_GROUP_BY');
 });
 
-it('exempts MariaDB from ONLY_FULL_GROUP_BY but keeps the rest of the strict baseline', function () {
+it('exempts MariaDB from ONLY_FULL_GROUP_BY but keeps the rest of the strict baseline', function (): void {
     $adapter = createFreshMysqlAdapter();
     if (!isMariaDbServer($adapter)) {
         $this->markTestSkipped('MariaDB-only test.');
@@ -84,7 +84,7 @@ it('exempts MariaDB from ONLY_FULL_GROUP_BY but keeps the rest of the strict bas
     expect($sqlMode)->toContain('STRICT_TRANS_TABLES');
 });
 
-it('honors the sql_mode escape hatch from the connection config', function () {
+it('honors the sql_mode escape hatch from the connection config', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $config = $resource->getConnection('core_write')->getConfig();
     $config['sql_mode'] = '';
@@ -96,7 +96,7 @@ it('honors the sql_mode escape hatch from the connection config', function () {
     expect(fetchSqlMode($adapter))->toBe('STRICT_TRANS_TABLES');
 });
 
-it('pins the same SQL_MODE baseline regardless of developer mode', function () {
+it('pins the same SQL_MODE baseline regardless of developer mode', function (): void {
     $modes = [];
     foreach ([true, false] as $devMode) {
         Mage::setIsDeveloperMode($devMode);
@@ -106,7 +106,7 @@ it('pins the same SQL_MODE baseline regardless of developer mode', function () {
     expect($modes[0])->toBe($modes[1]);
 });
 
-it('raises an SQL error on a GROUP BY query missing aggregates even with developer mode off', function () {
+it('raises an SQL error on a GROUP BY query missing aggregates even with developer mode off', function (): void {
     Mage::setIsDeveloperMode(false);
     $adapter = createFreshMysqlAdapter();
     if (isMariaDbServer($adapter)) {
@@ -114,12 +114,12 @@ it('raises an SQL error on a GROUP BY query missing aggregates even with develop
     }
     // core_config_data has scope and path columns; selecting path without grouping or
     // aggregating it violates ONLY_FULL_GROUP_BY
-    expect(fn() => $adapter->fetchAll(
+    expect(fn(): array => $adapter->fetchAll(
         'SELECT scope, path FROM core_config_data GROUP BY scope',
     ))->toThrow(\Exception::class);
 });
 
-it('rejects writes that would be silently truncated under the legacy relaxed mode', function () {
+it('rejects writes that would be silently truncated under the legacy relaxed mode', function (): void {
     $adapter = createFreshMysqlAdapter();
     $tempTable = 'test_strict_' . uniqid();
     $table = $adapter->newTable($tempTable)
@@ -131,19 +131,19 @@ it('rejects writes that would be silently truncated under the legacy relaxed mod
         ->addColumn('val', \Maho\Db\Ddl\Table::TYPE_VARCHAR, 5, [], 'Val');
     $adapter->createTable($table);
 
-    expect(fn() => $adapter->insert($tempTable, ['val' => 'longer than five']))
+    expect(fn(): int => $adapter->insert($tempTable, ['val' => 'longer than five']))
         ->toThrow(\Exception::class);
 
     $adapter->dropTable($tempTable);
 });
 
-it('keeps the SET time_zone statement working alongside the SQL_MODE baseline', function () {
+it('keeps the SET time_zone statement working alongside the SQL_MODE baseline', function (): void {
     $adapter = createFreshMysqlAdapter();
     $tz = $adapter->fetchOne('SELECT @@time_zone');
     expect($tz)->toBe('+00:00');
 });
 
-it('preserves the strict baseline across startSetup and endSetup', function () {
+it('preserves the strict baseline across startSetup and endSetup', function (): void {
     $adapter = createFreshMysqlAdapter();
     $modeBefore = fetchSqlMode($adapter);
     $adapter->startSetup();
@@ -151,7 +151,7 @@ it('preserves the strict baseline across startSetup and endSetup', function () {
     expect(fetchSqlMode($adapter))->toBe($modeBefore);
 });
 
-it('keeps the strict baseline active during setup apart from the zero-date flags', function () {
+it('keeps the strict baseline active during setup apart from the zero-date flags', function (): void {
     $adapter = createFreshMysqlAdapter();
     $adapter->startSetup();
     // Setup scripts must run under the same strict mode as production, so a bad
@@ -167,7 +167,7 @@ it('keeps the strict baseline active during setup apart from the zero-date flags
     expect($modeDuring)->not->toContain('NO_ZERO_IN_DATE');
 });
 
-it('stores an explicit 0 in an identity column via both insert and insertForce', function () {
+it('stores an explicit 0 in an identity column via both insert and insertForce', function (): void {
     $adapter = createFreshMysqlAdapter();
 
     $tempTable = 'test_zero_identity_' . uniqid();

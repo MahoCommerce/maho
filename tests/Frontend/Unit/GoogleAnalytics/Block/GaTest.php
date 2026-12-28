@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class);
 
-describe('GA4 purchase event', function () {
-    beforeEach(function () {
+describe('GA4 purchase event', function (): void {
+    beforeEach(function (): void {
         $this->block = new Mage_GoogleAnalytics_Block_Ga();
     });
 
-    it('sends the catalog product SKU and tax-inclusive prices', function () {
+    it('sends the catalog product SKU and tax-inclusive prices', function (): void {
         $product = Mage::getModel('catalog/product')
             ->setSku('basesku123')
             ->setCategoryIds([]);
@@ -47,7 +47,7 @@ describe('GA4 purchase event', function () {
         expect($orderData['items'][0]['price'])->toBe('122.00');
     });
 
-    it('sends the base SKU when the item product carries SKU-altering custom options', function () {
+    it('sends the base SKU when the item product carries SKU-altering custom options', function (): void {
         $product = Mage::getModel('catalog/product')
             ->setSku('basesku123')
             ->setCategoryIds([]);
@@ -69,7 +69,7 @@ describe('GA4 purchase event', function () {
         expect($this->block->getPurchaseEventData($order)['items'][0]['item_id'])->toBe('basesku123');
     });
 
-    it('sends the variant SKU for configurable items', function () {
+    it('sends the variant SKU for configurable items', function (): void {
         $item = Mage::getModel('sales/order_item')
             ->setSku('TSHIRT-M-mycustom option')
             ->setQtyOrdered(1)
@@ -82,7 +82,7 @@ describe('GA4 purchase event', function () {
         expect($this->block->getPurchaseEventData($order)['items'][0]['item_id'])->toBe('TSHIRT-M');
     });
 
-    it('falls back to the order item SKU when the product no longer exists', function () {
+    it('falls back to the order item SKU when the product no longer exists', function (): void {
         $item = Mage::getModel('sales/order_item')
             ->setSku('deleted-sku')
             ->setQtyOrdered(1)
@@ -94,7 +94,7 @@ describe('GA4 purchase event', function () {
         expect($this->block->getPurchaseEventData($order)['items'][0]['item_id'])->toBe('deleted-sku');
     });
 
-    it('falls back to the tax-exclusive price when the incl-tax column is null', function () {
+    it('falls back to the tax-exclusive price when the incl-tax column is null', function (): void {
         $item = Mage::getModel('sales/order_item')
             ->setSku('legacy-sku')
             ->setQtyOrdered(1)
@@ -106,7 +106,7 @@ describe('GA4 purchase event', function () {
         expect($this->block->getPurchaseEventData($order)['items'][0]['price'])->toBe('100.00');
     });
 
-    it('returns null for an order without items', function () {
+    it('returns null for an order without items', function (): void {
         expect($this->block->getPurchaseEventData(Mage::getModel('sales/order')))->toBeNull();
     });
 });

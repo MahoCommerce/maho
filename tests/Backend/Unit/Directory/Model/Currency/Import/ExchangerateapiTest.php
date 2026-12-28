@@ -26,12 +26,12 @@ function erapiRates(array $rates): string
     return json_encode(['result' => 'success', 'base_code' => 'EUR', 'rates' => $rates]);
 }
 
-describe('ExchangeRate-API currency import', function () {
-    beforeEach(function () {
+describe('ExchangeRate-API currency import', function (): void {
+    beforeEach(function (): void {
         $this->requests = [];
     });
 
-    it('asks the open EUR endpoint once, without credentials', function () {
+    it('asks the open EUR endpoint once, without credentials', function (): void {
         $importer = (new ExchangerateapiHarness())
             ->setCurrencies(['EUR', 'GBP', 'USD'], ['EUR', 'USD'])
             ->setHttpClient(erapiClient($this->requests, erapiRates(['EUR' => 1, 'GBP' => 0.85, 'USD' => 1.10])));
@@ -41,7 +41,7 @@ describe('ExchangeRate-API currency import', function () {
         expect($this->requests)->toBe(['https://open.er-api.com/v6/latest/EUR']);
     });
 
-    it('derives cross-rates for each base currency', function () {
+    it('derives cross-rates for each base currency', function (): void {
         $importer = (new ExchangerateapiHarness())
             ->setCurrencies(['EUR', 'GBP', 'USD'], ['EUR', 'USD'])
             ->setHttpClient(erapiClient($this->requests, erapiRates(['EUR' => 1, 'GBP' => 0.85, 'USD' => 1.10])));
@@ -54,7 +54,7 @@ describe('ExchangeRate-API currency import', function () {
         expect($rates['USD']['USD'])->toEqual(1);
     });
 
-    it('ignores the currencies the store does not use', function () {
+    it('ignores the currencies the store does not use', function (): void {
         $importer = (new ExchangerateapiHarness())
             ->setCurrencies(['EUR', 'USD'], ['USD'])
             ->setHttpClient(erapiClient($this->requests, erapiRates(['EUR' => 1, 'USD' => 1.10, 'JPY' => 170.0])));
@@ -65,7 +65,7 @@ describe('ExchangeRate-API currency import', function () {
         expect($importer->getMessages())->toBe([]);
     });
 
-    it('reports an error result instead of writing rates', function () {
+    it('reports an error result instead of writing rates', function (): void {
         $importer = (new ExchangerateapiHarness())
             ->setCurrencies(['EUR', 'USD'], ['USD'])
             ->setHttpClient(erapiClient(
@@ -79,7 +79,7 @@ describe('ExchangeRate-API currency import', function () {
         expect($rates)->toBe(['USD' => ['EUR' => null, 'USD' => null]]);
     });
 
-    it('flags only the currencies the service left out', function () {
+    it('flags only the currencies the service left out', function (): void {
         $importer = (new ExchangerateapiHarness())
             ->setCurrencies(['EUR', 'GBP', 'USD'], ['USD'])
             ->setHttpClient(erapiClient($this->requests, erapiRates(['EUR' => 1, 'USD' => 1.10])));

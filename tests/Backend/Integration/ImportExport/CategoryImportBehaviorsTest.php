@@ -11,15 +11,15 @@ use Tests\MahoBackendTestCase;
 
 uses(MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->importModel = Mage::getModel('importexport/import_entity_category');
 
     // Snapshot the categories that already exist (sample data + anything a prior
     // test left behind) so afterEach only removes what THIS test creates.
-    $this->preExistingCategoryIds = array_map('intval', Mage::getModel('catalog/category')->getCollection()->getAllIds());
+    $this->preExistingCategoryIds = array_map(intval(...), Mage::getModel('catalog/category')->getCollection()->getAllIds());
 });
 
-afterEach(function () {
+afterEach(function (): void {
     // Clean up ONLY the categories this test created. Deleting every category
     // with entity_id > 2 would also remove the sample-data categories and cascade
     // into catalog_category_product, corrupting the shared test database for the
@@ -35,14 +35,14 @@ afterEach(function () {
         }
         try {
             $category->delete();
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Ignore cleanup errors
         }
     }
 });
 
-describe('DELETE Behavior', function () {
-    it('deletes specified categories', function () {
+describe('DELETE Behavior', function (): void {
+    it('deletes specified categories', function (): void {
         // Create test categories first
         $setupData = [
             ['category_id', 'parent_id', '_store', 'name', 'url_key'],
@@ -78,7 +78,7 @@ describe('DELETE Behavior', function () {
             ->and(findCategoryByUrlKeyBehavior('to-keep'))->not->toBeNull();
     });
 
-    it('deletes category hierarchies correctly', function () {
+    it('deletes category hierarchies correctly', function (): void {
         // First create parent categories
         $parentsData = [
             ['category_id', 'parent_id', '_store', 'name', 'url_key'],
@@ -118,7 +118,7 @@ describe('DELETE Behavior', function () {
             ->and(findCategoryByUrlKeyBehavior('child-keep'))->not->toBeNull();
     });
 
-    it('handles delete errors gracefully for non-existent categories', function () {
+    it('handles delete errors gracefully for non-existent categories', function (): void {
         // Try to delete non-existent categories using fake category IDs
         $deleteData = [
             ['category_id', 'parent_id', '_store'],
@@ -132,7 +132,7 @@ describe('DELETE Behavior', function () {
         expect($GLOBALS['testImportModelBehavior']->getErrorsCount())->toBeGreaterThanOrEqual(0);
     });
 
-    it('preserves root and system categories during delete', function () {
+    it('preserves root and system categories during delete', function (): void {
         // Get root category before test
         $rootCategory = Mage::getModel('catalog/category')->load(Mage_Catalog_Model_Category::TREE_ROOT_ID);
         $defaultCategory = Mage::getModel('catalog/category')->load(2); // Default category
@@ -166,7 +166,7 @@ describe('DELETE Behavior', function () {
             ->and((int) $defaultCategoryAfter->getId())->toBe(2);
     });
 
-    it('handles multi-store data in delete operations', function () {
+    it('handles multi-store data in delete operations', function (): void {
         // First create the category
         $setupData = [
             ['category_id', 'parent_id', '_store', 'name', 'url_key'],
@@ -200,7 +200,7 @@ describe('DELETE Behavior', function () {
         expect(findCategoryByUrlKeyBehavior('multi-store-delete'))->toBeNull();
     });
 
-    it('deletes categories using category_id', function () {
+    it('deletes categories using category_id', function (): void {
         // Create test categories
         $setupData = [
             ['category_id', 'parent_id', '_store', 'name', 'url_key'],
@@ -235,7 +235,7 @@ describe('DELETE Behavior', function () {
             ->and(findCategoryByUrlKeyBehavior('id-keep'))->not->toBeNull();
     });
 
-    it('handles mixed category_id and category_path in delete operations', function () {
+    it('handles mixed category_id and category_path in delete operations', function (): void {
         // Create test categories using new format
         $setupData = [
             ['category_id', 'parent_id', '_store', 'name', 'url_key'],
@@ -266,7 +266,7 @@ describe('DELETE Behavior', function () {
             ->and(findCategoryByUrlKeyBehavior('mixed-keep'))->not->toBeNull();
     });
 
-    it('validates category_id format in delete operations', function () {
+    it('validates category_id format in delete operations', function (): void {
         // Try to delete with invalid category IDs
         $deleteData = [
             ['category_id', '_store'],
@@ -288,7 +288,7 @@ describe('DELETE Behavior', function () {
             ->and((int) $defaultCategory->getId())->toBe(2);
     });
 
-    it('requires either category_id or _root and _path for delete operations', function () {
+    it('requires either category_id or _root and _path for delete operations', function (): void {
         expect(fn() => createAndImportBehaviorCsv([['_store'], ['']], Mage_ImportExport_Model_Import::BEHAVIOR_DELETE))
             ->toThrow(Mage_Core_Exception::class, 'Can not find required columns');
 
@@ -299,8 +299,8 @@ describe('DELETE Behavior', function () {
     });
 });
 
-describe('REPLACE Behavior', function () {
-    it('works exactly like APPEND behavior', function () {
+describe('REPLACE Behavior', function (): void {
+    it('works exactly like APPEND behavior', function (): void {
         // Create initial categories with description
         $setupData = [
             ['category_id', 'parent_id', '_store', 'name', 'url_key', 'description'],
@@ -333,7 +333,7 @@ describe('REPLACE Behavior', function () {
             ->and(findCategoryByUrlKeyBehavior('new-1'))->not->toBeNull(); // New category created
     });
 
-    it('preserves system categories during replace', function () {
+    it('preserves system categories during replace', function (): void {
         // Get system categories before test
         $rootCategory = Mage::getModel('catalog/category')->load(Mage_Catalog_Model_Category::TREE_ROOT_ID);
         $defaultCategory = Mage::getModel('catalog/category')->load(2);
@@ -368,7 +368,7 @@ describe('REPLACE Behavior', function () {
             ->and(findCategoryByUrlKeyBehavior('replace-test-3'))->not->toBeNull(); // New category created
     });
 
-    it('handles hierarchical replace correctly', function () {
+    it('handles hierarchical replace correctly', function (): void {
         // Create hierarchical structure - first parents
         $parentsData = [
             ['category_id', 'parent_id', '_store', 'name', 'url_key'],
@@ -413,7 +413,7 @@ describe('REPLACE Behavior', function () {
             ->and(findCategoryByUrlKeyBehavior('new-child'))->not->toBeNull();
     });
 
-    it('handles multi-store data in replace operations', function () {
+    it('handles multi-store data in replace operations', function (): void {
         // Create initial categories
         $setupData = [
             ['category_id', 'parent_id', '_store', 'name', 'url_key'],
@@ -454,8 +454,8 @@ describe('REPLACE Behavior', function () {
     });
 });
 
-describe('Behavior Comparison', function () {
-    it('demonstrates different behavior outcomes with same data', function () {
+describe('Behavior Comparison', function (): void {
+    it('demonstrates different behavior outcomes with same data', function (): void {
         // Setup: Create initial categories
         $initialData = [
             ['category_id', 'parent_id', '_store', 'name', 'url_key'],
@@ -499,7 +499,7 @@ describe('Behavior Comparison', function () {
         foreach ($collection as $category) {
             try {
                 $category->delete();
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -523,7 +523,7 @@ describe('Behavior Comparison', function () {
         expect(findCategoryByUrlKeyBehavior('behavior-test-1')->getName())->toBe('Replaced 1');
     });
 
-    it('validates behavior parameter handling', function () {
+    it('validates behavior parameter handling', function (): void {
         // Test with invalid behavior (should default to APPEND)
         $testData = [
             ['category_id', 'parent_id', '_store', 'name', 'url_key'],
@@ -545,7 +545,7 @@ function createAndImportBehaviorCsv(array $data, string $behavior): void
     $handle = fopen($tmpFile, 'w');
 
     foreach ($data as $row) {
-        fputcsv($handle, $row);
+        fputcsv($handle, $row, escape: '\\');
     }
     fclose($handle);
 

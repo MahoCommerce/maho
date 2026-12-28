@@ -43,7 +43,7 @@ $render = (static fn(string $template, Mage_Catalog_Model_Product $product): str
     ->setProduct($product)
     ->toHtml());
 
-it('encodes the product name as a json string in the wishlist msrp script', function () use ($msrpProduct, $render, $productName) {
+it('encodes the product name as a json string in the wishlist msrp script', function () use ($msrpProduct, $render, $productName): void {
     $html = $render('wishlist/render/item/price_msrp_item.phtml', $msrpProduct($productName));
 
     expect($html)->toContain('Catalog.Map.addHelpLink')
@@ -51,7 +51,7 @@ it('encodes the product name as a json string in the wishlist msrp script', func
         ->and($html)->not->toContain('</script><script>alert(1)');
 });
 
-it('encodes the product name as a json string in the catalog msrp item script', function () use ($msrpProduct, $render, $productName) {
+it('encodes the product name as a json string in the catalog msrp item script', function () use ($msrpProduct, $render, $productName): void {
     $html = $render('catalog/product/price_msrp_item.phtml', $msrpProduct($productName));
 
     expect($html)->toContain('Catalog.Map.addHelpLink')
@@ -59,7 +59,7 @@ it('encodes the product name as a json string in the catalog msrp item script', 
         ->and($html)->not->toContain('</script><script>alert(1)');
 });
 
-it('encodes the product name as a json string in the catalog msrp noform script', function () use ($msrpProduct, $render, $productName) {
+it('encodes the product name as a json string in the catalog msrp noform script', function () use ($msrpProduct, $render, $productName): void {
     $html = $render('catalog/product/price_msrp_noform.phtml', $msrpProduct($productName));
 
     expect($html)->toContain('Catalog.Map.addHelpLink')

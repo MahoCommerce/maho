@@ -73,7 +73,7 @@ function recurringRemovalCleanUp(Mage_Catalog_Model_Resource_Setup $setup): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->setup = Mage::getResourceModel('catalog/setup', 'catalog_setup');
     $this->adapter = $this->setup->getConnection();
     recurringRemovalCleanUp($this->setup);
@@ -113,11 +113,11 @@ beforeEach(function () {
     ]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     recurringRemovalCleanUp($this->setup);
 });
 
-it('starts from the state of a store before the upgrade', function () {
+it('starts from the state of a store before the upgrade', function (): void {
     expect($this->adapter->isTableExists($this->setup->getTable('sales_recurring_profile')))->toBeTrue()
         ->and($this->adapter->isTableExists($this->setup->getTable('sales_recurring_profile_order')))->toBeTrue()
         ->and($this->adapter->tableColumnExists($this->setup->getTable('sales/order_item'), 'is_nominal'))->toBeTrue()
@@ -125,27 +125,27 @@ it('starts from the state of a store before the upgrade', function () {
         ->and(recurringRemovalGroupCount())->toBeGreaterThan(0);
 });
 
-it('drops the recurring profile tables', function () {
+it('drops the recurring profile tables', function (): void {
     recurringRemovalRunUpgrade();
 
     expect($this->adapter->isTableExists($this->setup->getTable('sales_recurring_profile')))->toBeFalse()
         ->and($this->adapter->isTableExists($this->setup->getTable('sales_recurring_profile_order')))->toBeFalse();
 });
 
-it('drops the is_nominal column of the order items', function () {
+it('drops the is_nominal column of the order items', function (): void {
     recurringRemovalRunUpgrade();
 
     expect($this->adapter->tableColumnExists($this->setup->getTable('sales/order_item'), 'is_nominal'))->toBeFalse();
 });
 
-it('removes the recurring profile attributes and their empty group', function () {
+it('removes the recurring profile attributes and their empty group', function (): void {
     recurringRemovalRunUpgrade();
 
     expect(recurringRemovalAttributeCodes())->toBe([])
         ->and(recurringRemovalGroupCount())->toBe(0);
 });
 
-it('keeps the group when it holds another attribute', function () {
+it('keeps the group when it holds another attribute', function (): void {
     $this->setup->addAttribute(Mage_Catalog_Model_Product::ENTITY, 'recurring_removal_kept', [
         'type' => 'varchar',
         'label' => 'Kept',
@@ -160,7 +160,7 @@ it('keeps the group when it holds another attribute', function () {
         ->and(recurringRemovalGroupCount())->toBeGreaterThan(0);
 });
 
-it('runs a second time without errors', function () {
+it('runs a second time without errors', function (): void {
     recurringRemovalRunUpgrade();
     recurringRemovalRunUpgrade();
 

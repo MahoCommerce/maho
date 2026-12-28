@@ -115,7 +115,7 @@ function sdInsertTableRates(array $rows): array
     $pks = [];
     foreach ($rows as [$country, $weight, $price]) {
         $adapter->insert($table, [
-            'website_id' => (int) Mage::app()->getStore()->getWebsiteId(),
+            'website_id' => Mage::app()->getStore()->getWebsiteId(),
             'dest_country_id' => $country,
             'dest_region_id' => 0,
             'dest_zip' => '*',
@@ -140,12 +140,12 @@ function sdDeleteTableRates(array $pks): void
     );
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->helper = Mage::helper('structureddata');
 });
 
-describe('config helper', function () {
-    test('availability maps to full schema.org URLs', function () {
+describe('config helper', function (): void {
+    test('availability maps to full schema.org URLs', function (): void {
         $schema = Maho_StructuredData_Helper_Data::SCHEMA;
 
         // Another test can change any product, so the test selects one that is enabled and in
@@ -171,20 +171,20 @@ describe('config helper', function () {
         expect($this->helper->getAvailabilityUrl($product))->toBe($schema . 'OutOfStock');
     });
 
-    test('price formatting always yields two decimals', function () {
+    test('price formatting always yields two decimals', function (): void {
         expect($this->helper->formatPrice(19.5))->toBe('19.50');
         expect($this->helper->formatPrice(190.0))->toBe('190.00');
     });
 
-    test('social profiles only include configured non-empty URLs', function () {
+    test('social profiles only include configured non-empty URLs', function (): void {
         Mage::app()->getStore()->setConfig('general/social_profiles/facebook_url', 'https://facebook.com/demo');
         Mage::app()->getStore()->setConfig('general/social_profiles/twitter_url', '');
         expect($this->helper->getSocialProfiles())->toBe(['https://facebook.com/demo']);
     });
 });
 
-describe('Organization block', function () {
-    test('renders an Organization graph with name and url', function () {
+describe('Organization block', function (): void {
+    test('renders an Organization graph with name and url', function (): void {
         $data = decodeJsonLd(
             Mage::app()->getLayout()->createBlock('structureddata/jsonld_organization')->toHtml(),
         );
@@ -196,15 +196,15 @@ describe('Organization block', function () {
         expect($data['url'])->toStartWith('http');
     });
 
-    test('outputs nothing when disabled', function () {
+    test('outputs nothing when disabled', function (): void {
         Mage::app()->getStore()->setConfig('catalog/structured_data/enabled', '0');
         $html = Mage::app()->getLayout()->createBlock('structureddata/jsonld_organization')->toHtml();
         expect(trim($html))->toBe('');
     });
 });
 
-describe('Website block', function () {
-    test('renders a WebSite graph with a SearchAction', function () {
+describe('Website block', function (): void {
+    test('renders a WebSite graph with a SearchAction', function (): void {
         $data = decodeJsonLd(
             Mage::app()->getLayout()->createBlock('structureddata/jsonld_website')->toHtml(),
         );
@@ -216,16 +216,16 @@ describe('Website block', function () {
     });
 });
 
-describe('Product block', function () {
-    beforeEach(function () {
+describe('Product block', function (): void {
+    beforeEach(function (): void {
         Mage::unregister('current_product');
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::unregister('current_product');
     });
 
-    test('renders a valid Product graph for a simple product', function () {
+    test('renders a valid Product graph for a simple product', function (): void {
         $product = Mage::getResourceModel('catalog/product_collection')
             ->addAttributeToSelect('*')
             ->addAttributeToFilter('type_id', 'simple')
@@ -252,7 +252,7 @@ describe('Product block', function () {
         expect($data['offers']['availability'])->toStartWith('https://schema.org/');
     });
 
-    test('uses AggregateOffer for grouped products', function () {
+    test('uses AggregateOffer for grouped products', function (): void {
         $product = Mage::getResourceModel('catalog/product_collection')
             ->addAttributeToSelect('*')
             ->addAttributeToFilter('type_id', 'grouped')
@@ -276,22 +276,22 @@ describe('Product block', function () {
         expect($data['offers']['offerCount'])->toBeGreaterThan(1);
     });
 
-    test('renders nothing without a current product', function () {
+    test('renders nothing without a current product', function (): void {
         $html = Mage::app()->getLayout()->createBlock('structureddata/jsonld_product')->toHtml();
         expect(trim($html))->toBe('');
     });
 });
 
-describe('Article (blog) block', function () {
-    beforeEach(function () {
+describe('Article (blog) block', function (): void {
+    beforeEach(function (): void {
         Mage::unregister('current_blog_post');
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::unregister('current_blog_post');
     });
 
-    test('renders a BlogPosting graph for a blog post', function () {
+    test('renders a BlogPosting graph for a blog post', function (): void {
         if (!Mage::helper('core')->isModuleEnabled('Maho_Blog')) {
             $this->markTestSkipped('Maho_Blog module is not enabled.');
         }
@@ -315,14 +315,14 @@ describe('Article (blog) block', function () {
         expect($data['inLanguage'])->toMatch('/^[a-z]{2,3}(-[A-Za-z0-9]+)*$/');
     });
 
-    test('renders nothing without a current blog post', function () {
+    test('renders nothing without a current blog post', function (): void {
         $html = Mage::app()->getLayout()->createBlock('structureddata/jsonld_article')->toHtml();
         expect(trim($html))->toBe('');
     });
 });
 
-describe('condition and gtin mapping', function () {
-    test('condition values map to schema.org URLs with NewCondition as fallback', function () {
+describe('condition and gtin mapping', function (): void {
+    test('condition values map to schema.org URLs with NewCondition as fallback', function (): void {
         $schema = Maho_StructuredData_Helper_Data::SCHEMA;
 
         expect($this->helper->mapConditionToSchemaUrl('new'))->toBe($schema . 'NewCondition');
@@ -334,7 +334,7 @@ describe('condition and gtin mapping', function () {
         expect($this->helper->mapConditionToSchemaUrl(''))->toBe($schema . 'NewCondition');
     });
 
-    test('gtin values resolve to the length-specific property', function () {
+    test('gtin values resolve to the length-specific property', function (): void {
         expect($this->helper->getGtinProperty('4006381333931'))->toBe(['gtin13', '4006381333931']);
         expect($this->helper->getGtinProperty('4006381333931 '))->toBe(['gtin13', '4006381333931']);
         expect($this->helper->getGtinProperty('4-006381-333931'))->toBe(['gtin13', '4006381333931']);
@@ -347,7 +347,7 @@ describe('condition and gtin mapping', function () {
         expect($this->helper->getGtinProperty('12345'))->toBe(['gtin', '12345']);
     });
 
-    test('a mapped condition attribute drives itemCondition', function () {
+    test('a mapped condition attribute drives itemCondition', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -365,19 +365,19 @@ describe('condition and gtin mapping', function () {
     });
 });
 
-describe('product weight', function () {
+describe('product weight', function (): void {
     // The store config object outlives the test, so restore the unset default a fresh install has.
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::app()->getStore()->setConfig(Maho_StructuredData_Helper_Data::XML_PATH_WEIGHT_UNIT, '');
     });
 
     // A store that never chose a unit must not be told it weighs in pounds: it would publish a
     // wrong unit to every consumer of the markup.
-    test('the shipped config declares no weight unit', function () {
+    test('the shipped config declares no weight unit', function (): void {
         expect(Mage::getConfig()->getNode('default/general/locale/weight_unit'))->toBeFalsy();
     });
 
-    test('the store weight unit maps to a UN/CEFACT code', function () {
+    test('the store weight unit maps to a UN/CEFACT code', function (): void {
         $store = Mage::app()->getStore();
 
         $store->setConfig(Maho_StructuredData_Helper_Data::XML_PATH_WEIGHT_UNIT, 'kgs');
@@ -390,7 +390,7 @@ describe('product weight', function () {
         expect($this->helper->getWeightUnitCode())->toBe('');
     });
 
-    test('a product with a weight renders a QuantitativeValue weight node', function () {
+    test('a product with a weight renders a QuantitativeValue weight node', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -402,7 +402,7 @@ describe('product weight', function () {
             ->toBe(['@type' => 'QuantitativeValue', 'value' => 2.5, 'unitCode' => 'KGM']);
     });
 
-    test('a weightless product carries no weight node', function () {
+    test('a weightless product carries no weight node', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -413,7 +413,7 @@ describe('product weight', function () {
         expect(sdRenderProductJsonLd($product))->not->toHaveKey('weight');
     });
 
-    test('an unset or unknown store weight unit suppresses the weight node', function () {
+    test('an unset or unknown store weight unit suppresses the weight node', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -424,7 +424,7 @@ describe('product weight', function () {
         expect(sdRenderProductJsonLd($product))->not->toHaveKey('weight');
     });
 
-    test('a virtual product carries no weight node', function () {
+    test('a virtual product carries no weight node', function (): void {
         Mage::app()->getStore()->setConfig(Maho_StructuredData_Helper_Data::XML_PATH_WEIGHT_UNIT, 'kgs');
 
         // A simple product turned virtual keeps its weight row; nothing ships, so it must not surface.
@@ -439,7 +439,7 @@ describe('product weight', function () {
         expect($this->helper->getWeightData($virtual))->toBe([]);
     });
 
-    test('the shipping details node repeats the weight', function () {
+    test('the shipping details node repeats the weight', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -456,7 +456,7 @@ describe('product weight', function () {
             ->toBe(['@type' => 'QuantitativeValue', 'value' => 2.5, 'unitCode' => 'KGM']);
     });
 
-    test('each variant carries its own weight', function () {
+    test('each variant carries its own weight', function (): void {
         $product = sdLoadProduct('configurable');
         if (!$product) {
             $this->markTestSkipped('No configurable product in catalog.');
@@ -480,8 +480,8 @@ describe('product weight', function () {
     });
 });
 
-describe('offer completeness', function () {
-    test('a simple product offer carries seller, condition, validity and shipping by default', function () {
+describe('offer completeness', function (): void {
+    test('a simple product offer carries seller, condition, validity and shipping by default', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -509,7 +509,7 @@ describe('offer completeness', function () {
         expect($data['@id'])->toBe($data['url'] . '#product');
     });
 
-    test('the carrier ship-to restriction drives the destination countries', function () {
+    test('the carrier ship-to restriction drives the destination countries', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -534,7 +534,7 @@ describe('offer completeness', function () {
         expect($details['deliveryTime']['transitTime']['maxValue'])->toBe(5);
     });
 
-    test('the rate override ignores the carrier restriction and uses the store shipping countries', function () {
+    test('the rate override ignores the carrier restriction and uses the store shipping countries', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -551,7 +551,7 @@ describe('offer completeness', function () {
         expect($details['shippingDestination']['addressCountry'])->toBe('US');
     });
 
-    test('the shipping country list falls back to the shipping origin', function () {
+    test('the shipping country list falls back to the shipping origin', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -565,7 +565,7 @@ describe('offer completeness', function () {
             ->toBe('IT');
     });
 
-    test('no shippingDetails is emitted when no destination is resolvable', function () {
+    test('no shippingDetails is emitted when no destination is resolvable', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -578,7 +578,7 @@ describe('offer completeness', function () {
         expect(sdRenderProductJsonLd($product)['offers'])->not->toHaveKey('shippingDetails');
     });
 
-    test('free shipping above the threshold yields a zero rate', function () {
+    test('free shipping above the threshold yields a zero rate', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -591,7 +591,7 @@ describe('offer completeness', function () {
         expect(sdRenderProductJsonLd($product)['offers']['shippingDetails']['shippingRate']['value'])->toBe('0.00');
     });
 
-    test('table rates give the rate for the product weight, with one node for each rate', function () {
+    test('table rates give the rate for the product weight, with one node for each rate', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -627,7 +627,7 @@ describe('offer completeness', function () {
         expect($details[1]['deliveryTime']['handlingTime']['maxValue'])->toBe(2);
     });
 
-    test('a country without a table rate gets no shipping node', function () {
+    test('a country without a table rate gets no shipping node', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -649,7 +649,7 @@ describe('offer completeness', function () {
         expect($details['shippingDestination']['addressCountry'])->toBe('DE');
     });
 
-    test('the selected carriers replace the automatic carrier list', function () {
+    test('the selected carriers replace the automatic carrier list', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -663,7 +663,7 @@ describe('offer completeness', function () {
         expect(sdRenderProductJsonLd($product)['offers']['shippingDetails']['shippingRate']['value'])->toBe('5.00');
     });
 
-    test('no shippingDetails is emitted when no rate is derivable', function () {
+    test('no shippingDetails is emitted when no rate is derivable', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -675,7 +675,7 @@ describe('offer completeness', function () {
         expect(sdRenderProductJsonLd($product)['offers'])->not->toHaveKey('shippingDetails');
     });
 
-    test('an active special price emits its end date verbatim as priceValidUntil', function () {
+    test('an active special price emits its end date verbatim as priceValidUntil', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -690,7 +690,7 @@ describe('offer completeness', function () {
         expect(sdRenderProductJsonLd($product)['offers']['priceValidUntil'])->toBe($future);
     });
 
-    test('a special end date without a special price is ignored', function () {
+    test('a special end date without a special price is ignored', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -706,7 +706,7 @@ describe('offer completeness', function () {
         expect(sdRenderProductJsonLd($product)['offers']['priceValidUntil'])->toBe($expected);
     });
 
-    test('a special price that starts in the future caps validity at the day before it begins', function () {
+    test('a special price that starts in the future caps validity at the day before it begins', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -721,7 +721,7 @@ describe('offer completeness', function () {
         expect(sdRenderProductJsonLd($product)['offers']['priceValidUntil'])->toBe($expected);
     });
 
-    test('a missing special_to_date falls back to today plus 30 days', function () {
+    test('a missing special_to_date falls back to today plus 30 days', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -734,7 +734,7 @@ describe('offer completeness', function () {
         expect(sdRenderProductJsonLd($product)['offers']['priceValidUntil'])->toBe($expected);
     });
 
-    test('an AggregateOffer carries the shared offer fields too', function () {
+    test('an AggregateOffer carries the shared offer fields too', function (): void {
         $product = sdLoadProduct('grouped');
         if (!$product) {
             $this->markTestSkipped('No grouped product in catalog.');
@@ -752,7 +752,7 @@ describe('offer completeness', function () {
         expect($offer['priceValidUntil'])->toMatch('/^\d{4}-\d{2}-\d{2}$/');
     });
 
-    test('required and recommended fields render for every product type in the catalog', function () {
+    test('required and recommended fields render for every product type in the catalog', function (): void {
         sdConfigureShipping();
         $covered = 0;
 
@@ -792,7 +792,7 @@ describe('offer completeness', function () {
         expect($covered)->toBeGreaterThan(0);
     });
 
-    test('a configurable product renders a ProductGroup with variant offers', function () {
+    test('a configurable product renders a ProductGroup with variant offers', function (): void {
         $product = sdLoadProduct('configurable');
         if (!$product) {
             $this->markTestSkipped('No configurable product in catalog.');
@@ -826,12 +826,12 @@ describe('offer completeness', function () {
     });
 });
 
-describe('minimum advertised price', function () {
-    beforeEach(function () {
+describe('minimum advertised price', function (): void {
+    beforeEach(function (): void {
         Mage::app()->getStore()->setConfig(Mage_Catalog_Helper_Data::XML_PATH_MSRP_ENABLED, '1');
     });
 
-    test('a product with a hidden price publishes no offer', function (string $typeId) {
+    test('a product with a hidden price publishes no offer', function (string $typeId): void {
         $product = sdLoadProduct($typeId);
         if (!$product) {
             $this->markTestSkipped("No {$typeId} product in catalog.");
@@ -844,10 +844,10 @@ describe('minimum advertised price', function () {
         $hidden = sdRenderProductJsonLd($product);
         expect(json_encode($hidden))->not->toContain('"offers"');
         expect($hidden['@type'])->toBe($graph['@type']);
-        expect(count($hidden['hasVariant'] ?? []))->toBe(count($graph['hasVariant'] ?? []));
+        expect($hidden['hasVariant'] ?? [])->toHaveCount(count($graph['hasVariant'] ?? []));
     })->with(['simple', 'configurable']);
 
-    test('a grouped product offers only the prices that are not hidden', function () {
+    test('a grouped product offers only the prices that are not hidden', function (): void {
         $product = sdLoadProduct('grouped');
         if (!$product) {
             $this->markTestSkipped('No grouped product in catalog.');
@@ -874,8 +874,8 @@ describe('minimum advertised price', function () {
     });
 });
 
-describe('return policy', function () {
-    test('auto mode emits nothing when the withdrawal channel is off', function () {
+describe('return policy', function (): void {
+    test('auto mode emits nothing when the withdrawal channel is off', function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig(Maho_StructuredData_Helper_Data::XML_PATH_RETURNS_POLICY, 'auto');
         $store->setConfig(Maho_Revocation_Helper_Data::XML_PATH_ENABLED, '0');
@@ -883,7 +883,7 @@ describe('return policy', function () {
         expect($this->helper->getReturnPolicyData())->toBe([]);
     });
 
-    test('a finite policy renders the full node', function () {
+    test('a finite policy renders the full node', function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig(Maho_StructuredData_Helper_Data::XML_PATH_RETURNS_POLICY, 'finite');
         $store->setConfig(Maho_StructuredData_Helper_Data::XML_PATH_RETURNS_DAYS, '30');
@@ -900,7 +900,7 @@ describe('return policy', function () {
         ]);
     });
 
-    test('not_permitted omits days, method and fees', function () {
+    test('not_permitted omits days, method and fees', function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig(Maho_StructuredData_Helper_Data::XML_PATH_RETURNS_POLICY, 'not_permitted');
         $store->setConfig(Maho_StructuredData_Helper_Data::XML_PATH_RETURNS_COUNTRIES, 'US');
@@ -913,7 +913,7 @@ describe('return policy', function () {
         expect($data)->not->toHaveKey('returnFees');
     });
 
-    test('auto mode follows the Right of Withdrawal settings', function () {
+    test('auto mode follows the Right of Withdrawal settings', function (): void {
         if (!Mage::helper('core')->isModuleEnabled('Maho_Revocation')) {
             $this->markTestSkipped('Maho_Revocation module is not enabled.');
         }
@@ -930,7 +930,7 @@ describe('return policy', function () {
         expect($data['returnFees'])->toBe('https://schema.org/ReturnFeesCustomerResponsibility');
     });
 
-    test('disabled emits nothing even with data configured', function () {
+    test('disabled emits nothing even with data configured', function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig(Maho_StructuredData_Helper_Data::XML_PATH_RETURNS_POLICY, 'disabled');
         $store->setConfig(Maho_StructuredData_Helper_Data::XML_PATH_RETURNS_DAYS, '30');
@@ -938,7 +938,7 @@ describe('return policy', function () {
         expect($this->helper->getReturnPolicyData())->toBe([]);
     });
 
-    test('a configured policy reaches the offer node', function () {
+    test('a configured policy reaches the offer node', function (): void {
         $product = sdLoadProduct('simple');
         if (!$product) {
             $this->markTestSkipped('No simple product in catalog.');
@@ -956,8 +956,8 @@ describe('return policy', function () {
     });
 });
 
-describe('graph identifiers', function () {
-    test('Organization and WebSite share the homepage anchor', function () {
+describe('graph identifiers', function (): void {
+    test('Organization and WebSite share the homepage anchor', function (): void {
         $organization = decodeJsonLd(
             Mage::app()->getLayout()->createBlock('structureddata/jsonld_organization')->toHtml(),
         );
@@ -971,8 +971,8 @@ describe('graph identifiers', function () {
     });
 });
 
-describe('Breadcrumbs block', function () {
-    test('describes the visible trail: the unlinked current page is not part of it', function () {
+describe('Breadcrumbs block', function (): void {
+    test('describes the visible trail: the unlinked current page is not part of it', function (): void {
         $layout = Mage::app()->getLayout();
         $crumbs = $layout->createBlock('page/html_breadcrumbs', 'breadcrumbs');
         $crumbs->addCrumb('home', ['label' => 'Home', 'link' => 'http://maho.test/']);
@@ -993,7 +993,7 @@ describe('Breadcrumbs block', function () {
         expect($data['itemListElement'][1])->toHaveKey('item');
     });
 
-    test('omits the item of a crumb without a link inside the trail', function () {
+    test('omits the item of a crumb without a link inside the trail', function (): void {
         $layout = Mage::app()->getLayout();
         $crumbs = $layout->createBlock('page/html_breadcrumbs', 'breadcrumbs');
         $crumbs->addCrumb('home', ['label' => 'Home', 'link' => 'http://maho.test/']);
@@ -1037,8 +1037,8 @@ function sdWithObservers(object $listener, array $methods, callable $callback): 
     }
 }
 
-describe('data events', function () {
-    test('a block graph fires structureddata_<object>_data, then the deprecated maho_structureddata_<object>_data', function () {
+describe('data events', function (): void {
+    test('a block graph fires structureddata_<object>_data, then the deprecated maho_structureddata_<object>_data', function (): void {
         $listener = new class {
             public ?string $nameSeenByOldEvent = null;
 

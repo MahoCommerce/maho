@@ -15,7 +15,7 @@ uses(Tests\MahoBackendTestCase::class);
  * collection once used that missing ID as an array key, and PHP 8.5 reports a null array offset
  * as deprecated, which stopped the report page in developer mode.
  */
-it('loads the new accounts report without a PHP error', function () {
+it('loads the new accounts report without a PHP error', function (): void {
     $errors = [];
     set_error_handler(function (int $level, string $message, string $file) use (&$errors): bool {
         // mageCoreErrorHandler() also ignores this warning of the cache (#269)

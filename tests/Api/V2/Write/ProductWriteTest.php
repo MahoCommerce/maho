@@ -389,7 +389,7 @@ describe('Product Update (REST)', function (): void {
         $suffix = substr(uniqid(), -8);
 
         Tests\Helpers\ApiV2Helper::ensureMahoBootstrapped();
-        $rootId = (int) Mage::app()->getStore(1)->getRootCategoryId();
+        $rootId = Mage::app()->getStore(1)->getRootCategoryId();
         $categoryId = (int) Mage::getModel('catalog/category')->getCollection()
             ->addFieldToFilter('path', ['like' => "1/{$rootId}/%"])
             ->setOrder('entity_id', 'ASC')
@@ -451,7 +451,7 @@ describe('Product Update (REST)', function (): void {
         $suffix = substr(uniqid(), -8);
 
         Tests\Helpers\ApiV2Helper::ensureMahoBootstrapped();
-        $rootId = (int) Mage::app()->getStore(1)->getRootCategoryId();
+        $rootId = Mage::app()->getStore(1)->getRootCategoryId();
         $categoryIds = array_map(intval(...), Mage::getModel('catalog/category')->getCollection()
             ->addFieldToFilter('path', ['like' => "1/{$rootId}/%"])
             ->setOrder('entity_id', 'ASC')
@@ -999,13 +999,7 @@ describe('Product Type Fields - Read Verification', function (): void {
         expect($response['status'])->toBe(200);
 
         $items = getItems($response);
-        $configurable = null;
-        foreach ($items as $item) {
-            if (($item['sku'] ?? '') === $sku && ($item['type'] ?? '') === 'configurable') {
-                $configurable = $item;
-                break;
-            }
-        }
+        $configurable = array_find($items, fn($item) => ($item['sku'] ?? '') === $sku && ($item['type'] ?? '') === 'configurable');
 
         if ($configurable === null) {
             test()->markTestSkipped("Configurable product {$sku} not found in search results");

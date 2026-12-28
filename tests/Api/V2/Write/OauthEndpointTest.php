@@ -119,7 +119,7 @@ function oauthAdminPath(): string
 describe('OAuth machine endpoints', function (): void {
 
     // The authorization endpoint counts each page request, and this file sends more than its limit.
-    beforeEach(fn() => Mage::app()->getCache()->clean([\Maho\Security\RateLimiter::CACHE_TAG]));
+    beforeEach(fn(): bool => Mage::app()->getCache()->clean([\Maho\Security\RateLimiter::CACHE_TAG]));
 
     beforeEach(fn() => enableOauthServer(true));
     afterEach(fn() => enableOauthServer(false));

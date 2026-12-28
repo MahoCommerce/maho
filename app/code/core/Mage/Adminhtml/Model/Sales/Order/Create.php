@@ -128,7 +128,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      */
     public function setIsValidate(bool $flag): static
     {
-        $this->_isValidate = (bool) $flag;
+        $this->_isValidate = $flag;
         return $this;
     }
 
@@ -293,7 +293,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         if ($orderShippingAddress) {
             $addressDiff = array_diff_assoc($orderShippingAddress->getData(), $order->getBillingAddress()->getData());
             unset($addressDiff['address_type'], $addressDiff['entity_id']);
-            $orderShippingAddress->setSameAsBilling(empty($addressDiff));
+            $orderShippingAddress->setSameAsBilling($addressDiff === []);
         }
 
         $this->_initBillingAddressFromOrder($order);
@@ -406,7 +406,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                 (float) $orderItem->getWeight(),
             );
             if (is_numeric($qty)) {
-                $item->setQty((float) $qty);
+                $item->setQty($qty);
             }
             Mage::dispatchEvent('sales_convert_order_item_to_quote_item', [
                 'order_item' => $orderItem,
@@ -688,7 +688,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                 $this->removeItem($itemId, $from);
             }
         }
-        if (isset($data['empty_customer_cart']) && (int) $data['empty_customer_cart'] == 1) {
+        if (isset($data['empty_customer_cart']) && (int) $data['empty_customer_cart'] === 1) {
             $this->getCustomerCart()->removeAllItems()->collectTotals()->save();
         }
         return $this;
@@ -749,7 +749,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
         $service = Mage::getService('checkout/cart');
         if (!($product instanceof Mage_Catalog_Model_Product)) {
-            $product = $service->getProductById((int) $product, (int) $this->getSession()->getStoreId())
+            $product = $service->getProductById($product, (int) $this->getSession()->getStoreId())
                 ->setStore($this->getSession()->getStore());
         }
 
@@ -910,7 +910,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                             Mage::getService('checkout/cart')->setCustomPrice(
                                 $this->getQuote(),
                                 (int) $item->getId(),
-                                $itemPrice === null ? null : (float) $itemPrice,
+                                $itemPrice,
                                 Mage_Checkout_Model_Actor::Staff,
                             );
                         }
@@ -1573,7 +1573,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
             Mage::throwException(Mage::helper('adminhtml')->__('Please select a store.'));
         }
 
-        if (!empty($this->_errors)) {
+        if ($this->_errors !== []) {
             foreach ($this->_errors as $error) {
                 $this->getSession()->addError($error);
             }

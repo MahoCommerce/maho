@@ -182,7 +182,7 @@ class Db extends Collection
             $sql = $this->getSelectCountSql();
             $this->_totalRecords = (int) $this->getConnection()->fetchOne($sql, $this->_bindParams);
         }
-        return (int) $this->_totalRecords;
+        return $this->_totalRecords;
     }
 
     /**
@@ -256,7 +256,7 @@ class Db extends Collection
     {
         $this->_isOrdersRendered = false;
         $field = (string) $this->_getMappedField($field);
-        $direction = (strtoupper($direction) == self::SORT_ORDER_ASC) ? self::SORT_ORDER_ASC : self::SORT_ORDER_DESC;
+        $direction = (strtoupper($direction) === self::SORT_ORDER_ASC) ? self::SORT_ORDER_ASC : self::SORT_ORDER_DESC;
 
         unset($this->_orders[$field]); // avoid ordering by the same field twice
         if ($unshift) {

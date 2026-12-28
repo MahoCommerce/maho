@@ -11,18 +11,18 @@ declare(strict_types=1);
 
 namespace Maho\Report\Definition;
 
-final class Preset
+final readonly class Preset
 {
     /**
      * @param string $group the label of the group that lists the preset on the page
      * @param array<string, mixed> $request the request, in the shape of {@see \Maho\Report\Request::fromArray()}
      */
     public function __construct(
-        public readonly string $code,
-        public readonly string $label,
-        public readonly string $group,
-        public readonly array $request,
-        public readonly ChartType $chart = ChartType::Line,
-        public readonly ?string $description = null,
+        public string $code,
+        public string $label,
+        public string $group,
+        public array $request,
+        public ChartType $chart = ChartType::Line,
+        public ?string $description = null,
     ) {}
 }

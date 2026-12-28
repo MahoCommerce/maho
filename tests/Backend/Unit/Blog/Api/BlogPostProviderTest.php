@@ -42,9 +42,9 @@ function blogPostIsPublished(Maho_Blog_Model_Post $post): bool
     return $post->isPublished((int) Mage::app()->getStore()->getId());
 }
 
-describe('blog post publish cutoff', function () {
+describe('blog post publish cutoff', function (): void {
     // UTC+14: its date runs ahead of UTC's for most of the day, which is what broke
-    it('treats a post published today in the store timezone as live', function () {
+    it('treats a post published today in the store timezone as live', function (): void {
         $published = withBlogStoreTimezone('Pacific/Kiritimati', function () {
             $post = Mage::getModel('blog/post')->setData('publish_date', blogStoreToday());
             return blogPostIsPublished($post);
@@ -53,7 +53,7 @@ describe('blog post publish cutoff', function () {
         expect($published)->toBeTrue();
     });
 
-    it('keeps a future-dated post out of reach', function () {
+    it('keeps a future-dated post out of reach', function (): void {
         $published = withBlogStoreTimezone('Pacific/Kiritimati', function () {
             $tomorrow = Mage::app()->getLocale()->utcToStore()
                 ->modify('+1 day')
@@ -65,7 +65,7 @@ describe('blog post publish cutoff', function () {
         expect($published)->toBeFalse();
     });
 
-    it('treats a post with no publish date as live', function () {
+    it('treats a post with no publish date as live', function (): void {
         expect(blogPostIsPublished(Mage::getModel('blog/post')))->toBeTrue();
     });
 });

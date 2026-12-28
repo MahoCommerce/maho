@@ -28,7 +28,7 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
 
     private const array INT_FILTERS = ['customerId', 'storeId'];
 
-    private \Mage_Sales_Service_Order $orderService;
+    private readonly \Mage_Sales_Service_Order $orderService;
 
     public function __construct(Security $security)
     {
@@ -196,8 +196,8 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
         $dto->customerSuffix = $order->getCustomerSuffix();
         $dto->customerTaxvat = $order->getCustomerTaxvat();
         $dto->customerDob = $order->getCustomerDob();
-        $dto->customerGender = $order->getCustomerGender() !== null ? (int) $order->getCustomerGender() : null;
-        $dto->customerGroupId = $order->getCustomerGroupId() !== null ? (int) $order->getCustomerGroupId() : null;
+        $dto->customerGender = $order->getCustomerGender();
+        $dto->customerGroupId = $order->getCustomerGroupId();
         $dto->customerIsGuest = (bool) $order->getCustomerIsGuest();
         $dto->customerCustomAttributes = \Mage\Customer\Api\CustomAttributes::readOrderCustomer($order);
         $dto->customerCustomAttributeLabels = $order->getCustomerAttributeLabels();
@@ -210,7 +210,7 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
         $dto->storeName = $order->getStoreName();
         $dto->quoteId = $order->getQuoteId() ? (int) $order->getQuoteId() : null;
         $dto->isVirtual = (bool) $order->getIsVirtual();
-        $dto->weight = $order->getWeight() !== null ? (float) $order->getWeight() : null;
+        $dto->weight = $order->getWeight();
         $dto->emailSent = (bool) $order->getEmailSent();
         $dto->extOrderId = $order->getExtOrderId();
         $dto->extCustomerId = $order->getExtCustomerId();
@@ -362,27 +362,27 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
         $dto->priceInclTax = (float) $item->getPriceInclTax();
         $dto->rowTotal = (float) $item->getRowTotal();
         $dto->rowTotalInclTax = (float) $item->getRowTotalInclTax();
-        $dto->discountAmount = $item->getDiscountAmount() ? (float) $item->getDiscountAmount() : null;
-        $dto->discountPercent = $item->getDiscountPercent() ? (float) $item->getDiscountPercent() : null;
-        $dto->taxAmount = $item->getTaxAmount() ? (float) $item->getTaxAmount() : null;
-        $dto->taxPercent = $item->getTaxPercent() ? (float) $item->getTaxPercent() : null;
+        $dto->discountAmount = $item->getDiscountAmount() ?: null;
+        $dto->discountPercent = $item->getDiscountPercent() ?: null;
+        $dto->taxAmount = $item->getTaxAmount() ?: null;
+        $dto->taxPercent = $item->getTaxPercent() ?: null;
         $dto->productId = $item->getProductId() ? (int) $item->getProductId() : null;
         $dto->productType = $item->getProductType();
         $dto->parentItemId = $item->getParentItemId() ? (int) $item->getParentItemId() : null;
         $dto->description = $item->getDescription();
         $dto->qtyInvoiced = (float) $item->getQtyInvoiced();
-        $dto->qtyBackordered = $item->getQtyBackordered() !== null ? (float) $item->getQtyBackordered() : null;
-        $dto->originalPrice = $item->getOriginalPrice() !== null ? (float) $item->getOriginalPrice() : null;
+        $dto->qtyBackordered = $item->getQtyBackordered();
+        $dto->originalPrice = $item->getOriginalPrice();
         $dto->basePrice = (float) $item->getBasePrice();
         $dto->baseRowTotal = (float) $item->getBaseRowTotal();
-        $dto->baseTaxAmount = $item->getBaseTaxAmount() !== null ? (float) $item->getBaseTaxAmount() : null;
-        $dto->baseDiscountAmount = $item->getBaseDiscountAmount() !== null ? (float) $item->getBaseDiscountAmount() : null;
-        $dto->baseCost = $item->getBaseCost() !== null ? (float) $item->getBaseCost() : null;
-        $dto->amountRefunded = $item->getAmountRefunded() !== null ? (float) $item->getAmountRefunded() : null;
-        $dto->taxRefunded = $item->getTaxRefunded() !== null ? (float) $item->getTaxRefunded() : null;
-        $dto->discountRefunded = $item->getDiscountRefunded() !== null ? (float) $item->getDiscountRefunded() : null;
-        $dto->weight = $item->getWeight() !== null ? (float) $item->getWeight() : null;
-        $dto->rowWeight = $item->getRowWeight() !== null ? (float) $item->getRowWeight() : null;
+        $dto->baseTaxAmount = $item->getBaseTaxAmount();
+        $dto->baseDiscountAmount = $item->getBaseDiscountAmount();
+        $dto->baseCost = $item->getBaseCost();
+        $dto->amountRefunded = $item->getAmountRefunded();
+        $dto->taxRefunded = $item->getTaxRefunded();
+        $dto->discountRefunded = $item->getDiscountRefunded();
+        $dto->weight = $item->getWeight();
+        $dto->rowWeight = $item->getRowWeight();
         $dto->isVirtual = (bool) $item->getIsVirtual();
         $dto->isQtyDecimal = (bool) $item->getIsQtyDecimal();
         $dto->freeShipping = (bool) $item->getFreeShipping();
@@ -411,47 +411,31 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
             'subtotal' => (float) $order->getSubtotal(),
             'subtotalInclTax' => (float) $order->getSubtotalInclTax(),
             'discountAmount' => $order->getDiscountAmount()
-                ? abs((float) $order->getDiscountAmount())
+                ? abs($order->getDiscountAmount())
                 : null,
-            'shippingAmount' => $order->getShippingAmount()
-                ? (float) $order->getShippingAmount()
-                : null,
-            'shippingAmountInclTax' => $order->getShippingInclTax()
-                ? (float) $order->getShippingInclTax()
-                : null,
+            'shippingAmount' => $order->getShippingAmount() ?: null,
+            'shippingAmountInclTax' => $order->getShippingInclTax() ?: null,
             'taxAmount' => (float) $order->getTaxAmount(),
-            'shippingTaxAmount' => $order->getShippingTaxAmount() !== null
-                ? (float) $order->getShippingTaxAmount()
-                : null,
-            'hiddenTaxAmount' => $order->getHiddenTaxAmount() !== null
-                ? (float) $order->getHiddenTaxAmount()
-                : null,
-            'shippingDiscountAmount' => $order->getShippingDiscountAmount() !== null
-                ? (float) $order->getShippingDiscountAmount()
-                : null,
+            'shippingTaxAmount' => $order->getShippingTaxAmount(),
+            'hiddenTaxAmount' => $order->getHiddenTaxAmount(),
+            'shippingDiscountAmount' => $order->getShippingDiscountAmount(),
             'grandTotal' => (float) $order->getGrandTotal(),
             'totalPaid' => (float) $order->getTotalPaid(),
             'totalRefunded' => (float) $order->getTotalRefunded(),
             'totalDue' => (float) $order->getTotalDue(),
-            'totalCanceled' => $order->getTotalCanceled() !== null ? (float) $order->getTotalCanceled() : null,
-            'totalInvoiced' => $order->getTotalInvoiced() !== null ? (float) $order->getTotalInvoiced() : null,
-            'subtotalCanceled' => $order->getSubtotalCanceled() !== null ? (float) $order->getSubtotalCanceled() : null,
-            'subtotalInvoiced' => $order->getSubtotalInvoiced() !== null ? (float) $order->getSubtotalInvoiced() : null,
-            'subtotalRefunded' => $order->getSubtotalRefunded() !== null ? (float) $order->getSubtotalRefunded() : null,
-            'adjustmentPositive' => $order->getAdjustmentPositive() !== null
-                ? (float) $order->getAdjustmentPositive()
-                : null,
-            'adjustmentNegative' => $order->getAdjustmentNegative() !== null
-                ? (float) $order->getAdjustmentNegative()
-                : null,
+            'totalCanceled' => $order->getTotalCanceled(),
+            'totalInvoiced' => $order->getTotalInvoiced(),
+            'subtotalCanceled' => $order->getSubtotalCanceled(),
+            'subtotalInvoiced' => $order->getSubtotalInvoiced(),
+            'subtotalRefunded' => $order->getSubtotalRefunded(),
+            'adjustmentPositive' => $order->getAdjustmentPositive(),
+            'adjustmentNegative' => $order->getAdjustmentNegative(),
             'baseGrandTotal' => (float) $order->getBaseGrandTotal(),
             'baseSubtotal' => (float) $order->getBaseSubtotal(),
             'baseTaxAmount' => (float) $order->getBaseTaxAmount(),
-            'baseShippingAmount' => $order->getBaseShippingAmount() !== null
-                ? (float) $order->getBaseShippingAmount()
-                : null,
+            'baseShippingAmount' => $order->getBaseShippingAmount(),
             'baseDiscountAmount' => $order->getBaseDiscountAmount()
-                ? abs((float) $order->getBaseDiscountAmount())
+                ? abs($order->getBaseDiscountAmount())
                 : null,
             'baseTotalPaid' => (float) $order->getBaseTotalPaid(),
             'baseTotalRefunded' => (float) $order->getBaseTotalRefunded(),

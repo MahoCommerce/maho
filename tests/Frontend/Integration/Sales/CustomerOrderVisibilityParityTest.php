@@ -11,12 +11,16 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Mutation;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\State\Pagination\TraversablePaginator;
+use Mage\Sales\Api\Invoice;
 use Mage\Sales\Api\InvoiceProvider;
+use Mage\Sales\Api\Order;
 use Mage\Sales\Api\OrderProcessor;
 use Mage\Sales\Api\OrderProvider;
 use Maho\ApiPlatform\Security\ApiUser;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
@@ -37,7 +41,7 @@ uses(Tests\MahoFrontendTestCase::class);
 function orderVisibilityCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setEmail('order-visibility-' . bin2hex(random_bytes(4)) . '@example.com')
         ->setFirstname('Visibility')
@@ -73,8 +77,8 @@ function orderVisibilityCustomerSecurity(int $customerId): Security
     $user = new ApiUser('customer', ['ROLE_CUSTOMER'], $customerId);
     $storage->setToken(new UsernamePasswordToken($user, 'api', $user->getRoles()));
 
-    return new Security(new class ($storage) implements \Psr\Container\ContainerInterface {
-        public function __construct(private readonly TokenStorage $storage) {}
+    return new Security(new readonly class ($storage) implements \Psr\Container\ContainerInterface {
+        public function __construct(private TokenStorage $storage) {}
 
         #[\Override]
         public function get(string $id): mixed
@@ -157,7 +161,7 @@ function orderVisibilityApiInvoices(Security $security, int $orderId, string $op
 {
     $request = AdminApiParity::jsonRequest('GET', "/api/rest/v2/customers/me/orders/{$orderId}/invoices");
 
-    return AdminApiParity::api($request, fn() => new InvoiceProvider($security)
+    return AdminApiParity::api($request, fn(): array|Invoice|TraversablePaginator|Response|null => new InvoiceProvider($security)
         ->provide(new GetCollection(name: $operationName), ['orderId' => $orderId], ['request' => $request]));
 }
 
@@ -174,7 +178,7 @@ function orderVisibilityApiCancel(Security $security, int $orderId, ?string $inc
         ? [new Post(name: 'order_cancel'), ['id' => $orderId], ['request' => $request]]
         : [new Mutation(name: 'cancel'), [], ['request' => $request, 'args' => ['input' => ['incrementId' => $incrementId]]]];
 
-    return AdminApiParity::api($request, fn() => new OrderProcessor($security)->process(null, $operation, $uriVariables, $context));
+    return AdminApiParity::api($request, fn(): Order => new OrderProcessor($security)->process(null, $operation, $uriVariables, $context));
 }
 
 beforeEach(function (): void {

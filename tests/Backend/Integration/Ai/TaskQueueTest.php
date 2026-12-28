@@ -170,7 +170,7 @@ it('finds the next run of a schedule in the time zone of the store, across a day
 });
 
 it('refuses a cron expression that is not five readable fields', function (string $expr): void {
-    expect(fn() => Maho_Ai_Model_Task_Schedule::validateCronExpr($expr))->toThrow(Mage_Core_Exception::class);
+    expect(fn(): string => Maho_Ai_Model_Task_Schedule::validateCronExpr($expr))->toThrow(Mage_Core_Exception::class);
 })->with(['0 8 * *', '61 * * * *', '0 8 * * * *', 'every day']);
 
 /** Make every chat call of the task runner throw $error. */
@@ -186,7 +186,7 @@ function aiTaskQueueFailWith(\Throwable $error): void
             $error = $this->error;
 
             return new Maho_Ai_Model_Platform_Symfony(
-                \Symfony\AI\Platform\Test\MockPlatformFactory::createPlatform(static fn() => throw $error),
+                \Symfony\AI\Platform\Test\MockPlatformFactory::createPlatform(static fn(): never => throw $error),
                 Maho_Ai_Model_Platform::OPENAI,
                 'gpt-test',
             );
@@ -210,10 +210,10 @@ it('retries a task after an error that can pass on the next attempt, and fails i
     expect((int) $task->getData('retries'))->toBe($retries);
     expect($task->getData('error_message'))->toContain($error->getMessage());
 })->with([
-    'a rate limit' => [fn() => new \Symfony\AI\Platform\Exception\RateLimitExceededException(), Maho_Ai_Model_Task::STATUS_PENDING, 1],
-    'a server error' => [fn() => new \Symfony\AI\Platform\Exception\ServerException(503, 'The provider is overloaded.'), Maho_Ai_Model_Task::STATUS_PENDING, 1],
-    'a lost connection' => [fn() => new \Symfony\Component\HttpClient\Exception\TransportException('Connection timed out.'), Maho_Ai_Model_Task::STATUS_PENDING, 1],
-    'a wrong API key' => [fn() => new \Symfony\AI\Platform\Exception\AuthenticationException('Invalid API key.'), Maho_Ai_Model_Task::STATUS_FAILED, 0],
-    'a blocked prompt' => [fn() => new \Symfony\AI\Platform\Exception\ContentFilterException('The prompt was blocked.'), Maho_Ai_Model_Task::STATUS_FAILED, 0],
-    'a missing setting' => [fn() => new Mage_Core_Exception('No chat model configured.'), Maho_Ai_Model_Task::STATUS_FAILED, 0],
+    'a rate limit' => [fn(): \Symfony\AI\Platform\Exception\RateLimitExceededException => new \Symfony\AI\Platform\Exception\RateLimitExceededException(), Maho_Ai_Model_Task::STATUS_PENDING, 1],
+    'a server error' => [fn(): \Symfony\AI\Platform\Exception\ServerException => new \Symfony\AI\Platform\Exception\ServerException(503, 'The provider is overloaded.'), Maho_Ai_Model_Task::STATUS_PENDING, 1],
+    'a lost connection' => [fn(): \Symfony\Component\HttpClient\Exception\TransportException => new \Symfony\Component\HttpClient\Exception\TransportException('Connection timed out.'), Maho_Ai_Model_Task::STATUS_PENDING, 1],
+    'a wrong API key' => [fn(): \Symfony\AI\Platform\Exception\AuthenticationException => new \Symfony\AI\Platform\Exception\AuthenticationException('Invalid API key.'), Maho_Ai_Model_Task::STATUS_FAILED, 0],
+    'a blocked prompt' => [fn(): \Symfony\AI\Platform\Exception\ContentFilterException => new \Symfony\AI\Platform\Exception\ContentFilterException('The prompt was blocked.'), Maho_Ai_Model_Task::STATUS_FAILED, 0],
+    'a missing setting' => [fn(): Mage_Core_Exception => new Mage_Core_Exception('No chat model configured.'), Maho_Ai_Model_Task::STATUS_FAILED, 0],
 ]);

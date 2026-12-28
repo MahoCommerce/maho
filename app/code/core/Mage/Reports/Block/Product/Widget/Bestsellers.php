@@ -49,7 +49,7 @@ class Mage_Reports_Block_Product_Widget_Bestsellers extends Mage_Catalog_Block_P
         $orderedIds = $this->_getBestsellerProductIds();
 
         $collection = $this->_prepareStorefrontCollection($orderedIds);
-        if (!empty($orderedIds)) {
+        if ($orderedIds !== []) {
             $collection->getSelect()->order($this->_getOrderByIdsExpr($orderedIds));
             $collection->setPageSize($this->getProductsCount())->setCurPage(1);
         }

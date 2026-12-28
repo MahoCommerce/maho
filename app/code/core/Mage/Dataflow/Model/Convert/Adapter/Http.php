@@ -15,7 +15,7 @@ class Mage_Dataflow_Model_Convert_Adapter_Http extends Mage_Dataflow_Model_Conve
     #[\Override]
     public function load(): static
     {
-        if (!$_FILES) {
+        if ($_FILES === []) {
             echo '<form method="POST" enctype="multipart/form-data">';
             echo 'File to upload: <input type="file" name="io_file"> <input type="submit" value="Upload">';
             echo '</form>';
@@ -41,7 +41,7 @@ class Mage_Dataflow_Model_Convert_Adapter_Http extends Mage_Dataflow_Model_Conve
 
     public function loadFile(): static
     {
-        if (!$_FILES) {
+        if ($_FILES === []) {
             echo '<form method="POST" enctype="multipart/form-data">';
             echo 'File to upload: <input type="file" name="io_file"> <input type="submit" value="Upload">';
             echo '</form>';

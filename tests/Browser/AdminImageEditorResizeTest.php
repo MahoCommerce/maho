@@ -57,7 +57,7 @@ const IMAGE_EDITOR_RESIZE_SAVE = <<<'JS'
     true
     JS;
 
-it('saves the size that the Resize tool shows when Apply was not clicked', function () {
+it('saves the size that the Resize tool shows when Apply was not clicked', function (): void {
     $page = waitForPageLoad(visit(MahoServer::baseUrl() . '/admin'), '#username');
     $page->script(IMAGE_EDITOR_RESIZE_SAVE);
 

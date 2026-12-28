@@ -139,7 +139,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
     private function filterToRootTree(\Mage_Catalog_Model_Resource_Category_Collection $collection, ?array $rootIds = null): void
     {
         if ($rootIds === null) {
-            $rootCategoryId = (int) StoreContext::getRootCategoryId();
+            $rootCategoryId = StoreContext::getRootCategoryId();
             if ($rootCategoryId <= 0) {
                 return;
             }
@@ -261,12 +261,12 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
     {
         $dto = new Category();
         $dto->id = (int) $category->getId();
-        $dto->parentId = $category->getParentId() ? (int) $category->getParentId() : null;
+        $dto->parentId = $category->getParentId() ?: null;
         $dto->name = $category->getName() ?? '';
         $dto->description = $category->getDescription();
         $dto->urlKey = $category->getUrlKey();
         $dto->urlPath = $category->getUrlPath();
-        $dto->level = (int) $category->getLevel();
+        $dto->level = $category->getLevel();
         $dto->position = (int) $category->getPosition();
         $dto->isActive = (bool) $category->getIsActive();
         $dto->includeInMenu = (bool) $category->getIncludeInMenu();
@@ -330,7 +330,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         $dto->childrenIds = $childrenIds;
 
         // Include children categories if requested
-        if ($includeChildren && !empty($dto->childrenIds)) {
+        if ($includeChildren && $dto->childrenIds !== []) {
             $childCollection = \Mage::getModel('catalog/category')
                 ->getCollection()
                 ->addAttributeToSelect(['name', 'url_key', 'url_path', 'image', 'is_active', 'is_anchor', 'include_in_menu', 'position', 'level', 'description', 'display_mode', 'landing_page', 'page_layout', 'available_sort_by', 'default_sort_by', 'meta_robots', 'filter_price_range', 'custom_design', 'custom_design_from', 'custom_design_to', 'custom_layout_update', 'custom_use_parent_settings', 'custom_apply_to_products'])

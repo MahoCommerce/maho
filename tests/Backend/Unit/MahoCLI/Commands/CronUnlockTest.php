@@ -45,7 +45,7 @@ function makeUnlockSchedule(string $jobCode, int $executedAgo): Mage_Cron_Model_
     return $schedule;
 }
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::app()->getStore()->setConfig(Mage_Cron_Model_Observer::XML_PATH_MAX_RUNNING_TIME, '60');
     foreach (['unit_test_unlock_a', 'unit_test_unlock_b'] as $jobCode) {
         Mage::getModel('cron/schedule')->getCollection()
@@ -54,7 +54,7 @@ afterEach(function () {
     }
 });
 
-it('unlocks only schedules older than max_running_time by default', function () {
+it('unlocks only schedules older than max_running_time by default', function (): void {
     $stale = makeUnlockSchedule('unit_test_unlock_a', 3 * 3600); // 3 hours ago
     $fresh = makeUnlockSchedule('unit_test_unlock_b', 60);       // 1 minute ago
 
@@ -66,7 +66,7 @@ it('unlocks only schedules older than max_running_time by default', function () 
         ->toBe(Mage_Cron_Model_Schedule::STATUS_RUNNING);
 });
 
-it('unlocks every running schedule with --all regardless of age', function () {
+it('unlocks every running schedule with --all regardless of age', function (): void {
     $fresh = makeUnlockSchedule('unit_test_unlock_a', 60);
 
     $this->assertCommandIsSuccessful(cronUnlockTester()->run(['--all' => true]));
@@ -76,7 +76,7 @@ it('unlocks every running schedule with --all regardless of age', function () {
     expect($reloaded->getFinishedAt())->not->toBeEmpty();
 });
 
-it('restricts unlocking to the given job_code', function () {
+it('restricts unlocking to the given job_code', function (): void {
     $target = makeUnlockSchedule('unit_test_unlock_a', 60);
     $other = makeUnlockSchedule('unit_test_unlock_b', 60);
 
@@ -88,7 +88,7 @@ it('restricts unlocking to the given job_code', function () {
         ->toBe(Mage_Cron_Model_Schedule::STATUS_RUNNING);
 });
 
-it('reports when no stale running schedules are found', function () {
+it('reports when no stale running schedules are found', function (): void {
     makeUnlockSchedule('unit_test_unlock_a', 60); // fresh, below the default threshold
 
     $result = cronUnlockTester()->run();

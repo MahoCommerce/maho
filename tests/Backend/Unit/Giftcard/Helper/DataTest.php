@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Giftcard Helper buildAdditionalOptions()', function () {
-    beforeEach(function () {
+describe('Giftcard Helper buildAdditionalOptions()', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
     });
 
-    test('returns empty array when no gift card data in buy request', function () {
+    test('returns empty array when no gift card data in buy request', function (): void {
         $buyRequest = new Maho\DataObject([
             'qty' => 1,
             'product' => 123,
@@ -25,7 +25,7 @@ describe('Giftcard Helper buildAdditionalOptions()', function () {
         expect($options)->toBeEmpty();
     });
 
-    test('builds options from buy request data', function () {
+    test('builds options from buy request data', function (): void {
         $buyRequest = new Maho\DataObject([
             'giftcard_recipient_name' => 'John Doe',
             'giftcard_recipient_email' => 'john@example.com',
@@ -44,7 +44,7 @@ describe('Giftcard Helper buildAdditionalOptions()', function () {
         expect($options[0]['value'])->toBe('John Doe');
     });
 
-    test('skips empty values', function () {
+    test('skips empty values', function (): void {
         $buyRequest = new Maho\DataObject([
             'giftcard_recipient_name' => 'John Doe',
             'giftcard_recipient_email' => '', // Empty
@@ -58,12 +58,12 @@ describe('Giftcard Helper buildAdditionalOptions()', function () {
     });
 });
 
-describe('Giftcard Helper Code Generation', function () {
-    beforeEach(function () {
+describe('Giftcard Helper Code Generation', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
     });
 
-    test('generateCode produces unique codes', function () {
+    test('generateCode produces unique codes', function (): void {
         $codes = [];
         for ($i = 0; $i < 10; $i++) {
             $codes[] = $this->helper->generateCode();
@@ -73,7 +73,7 @@ describe('Giftcard Helper Code Generation', function () {
         expect($uniqueCodes)->toHaveCount(10);
     });
 
-    test('generateCode uses only valid characters (no I, O for clarity)', function () {
+    test('generateCode uses only valid characters (no I, O for clarity)', function (): void {
         // Generate multiple codes and check characters
         for ($i = 0; $i < 5; $i++) {
             $code = $this->helper->generateCode();
@@ -84,18 +84,18 @@ describe('Giftcard Helper Code Generation', function () {
         }
     });
 
-    test('formatCode returns uppercase', function () {
+    test('formatCode returns uppercase', function (): void {
         $formatted = $this->helper->formatCode('abc-123-xyz');
         expect($formatted)->toBe('ABC-123-XYZ');
     });
 });
 
-describe('Giftcard Helper Configuration Methods', function () {
-    beforeEach(function () {
+describe('Giftcard Helper Configuration Methods', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
     });
 
-    test('getProductLifetime uses product attribute when set', function () {
+    test('getProductLifetime uses product attribute when set', function (): void {
         $product = Mage::getModel('catalog/product');
         $product->setData('giftcard_lifetime', 90);
 
@@ -103,7 +103,7 @@ describe('Giftcard Helper Configuration Methods', function () {
         expect($result)->toBe(90);
     });
 
-    test('getProductLifetime falls back to config when product attribute not set', function () {
+    test('getProductLifetime falls back to config when product attribute not set', function (): void {
         $product = Mage::getModel('catalog/product');
         // No giftcard_lifetime set
 
@@ -111,7 +111,7 @@ describe('Giftcard Helper Configuration Methods', function () {
         expect($result)->toBe($this->helper->getLifetime());
     });
 
-    test('getProductAllowMessage uses product attribute when set', function () {
+    test('getProductAllowMessage uses product attribute when set', function (): void {
         $product = Mage::getModel('catalog/product');
         $product->setData('giftcard_allow_message', 1);
 
@@ -124,12 +124,12 @@ describe('Giftcard Helper Configuration Methods', function () {
     });
 });
 
-describe('Giftcard Helper Expiration Calculation', function () {
-    beforeEach(function () {
+describe('Giftcard Helper Expiration Calculation', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
     });
 
-    test('calculateExpirationDate returns null when lifetime is 0', function () {
+    test('calculateExpirationDate returns null when lifetime is 0', function (): void {
         // This depends on config, but we test the null case
         $product = Mage::getModel('catalog/product');
         $product->setData('giftcard_lifetime', 0);
@@ -138,7 +138,7 @@ describe('Giftcard Helper Expiration Calculation', function () {
         expect($result)->toBeNull();
     });
 
-    test('calculateProductExpirationDate returns future date when lifetime is set', function () {
+    test('calculateProductExpirationDate returns future date when lifetime is set', function (): void {
         $product = Mage::getModel('catalog/product');
         $product->setData('giftcard_lifetime', 365);
 
@@ -154,12 +154,12 @@ describe('Giftcard Helper Expiration Calculation', function () {
     });
 });
 
-describe('Giftcard Helper Barcode/QR Methods', function () {
-    beforeEach(function () {
+describe('Giftcard Helper Barcode/QR Methods', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
     });
 
-    test('getQrCodeDataUrl returns an SVG data URL only when the QR code is enabled', function () {
+    test('getQrCodeDataUrl returns an SVG data URL only when the QR code is enabled', function (): void {
         Mage::app()->getStore()->setConfig('giftcard/general/show_qrcode', '1');
         expect($this->helper->getQrCodeDataUrl('TEST-CODE-123'))->toStartWith('data:image/svg+xml;base64,');
 
@@ -167,7 +167,7 @@ describe('Giftcard Helper Barcode/QR Methods', function () {
         expect($this->helper->getQrCodeDataUrl('TEST-CODE-123'))->toBe('');
     });
 
-    test('getBarcodeDataUrl returns an SVG data URL only when the barcode is enabled and the package is installed', function () {
+    test('getBarcodeDataUrl returns an SVG data URL only when the barcode is enabled and the package is installed', function (): void {
         Mage::app()->getStore()->setConfig('giftcard/general/show_barcode', '1');
         $result = $this->helper->getBarcodeDataUrl('TEST-CODE-123');
         if ($this->helper->isBarcodePackageInstalled()) {
@@ -181,18 +181,18 @@ describe('Giftcard Helper Barcode/QR Methods', function () {
     });
 });
 
-describe('Giftcard Helper Currency Formatting', function () {
-    beforeEach(function () {
+describe('Giftcard Helper Currency Formatting', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
     });
 
-    test('formatAmount returns formatted string', function () {
+    test('formatAmount returns formatted string', function (): void {
         $result = $this->helper->formatAmount(99.99);
         expect($result)->toBeString();
         expect($result)->toContain('99');
     });
 
-    test('formatAmount formats the amount in the currency that the caller gives', function () {
+    test('formatAmount formats the amount in the currency that the caller gives', function (): void {
         expect($this->helper->formatAmount(100.00, 'USD'))->toContain('$')->toContain('100.00');
         expect($this->helper->formatAmount(100.00, 'EUR'))->toContain('€')->toContain('100.00');
     });

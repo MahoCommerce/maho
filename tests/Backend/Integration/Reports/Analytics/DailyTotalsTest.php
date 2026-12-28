@@ -73,7 +73,7 @@ function analyticsDailyBoth(Request $request): array
 function analyticsExpectSameResult(array $both): void
 {
     expect($both['daily']['totals']['values'])->toEqualWithDelta($both['live']['totals']['values'], 0.0001)
-        ->and(count($both['daily']['rows']))->toBe(count($both['live']['rows']));
+        ->and($both['daily']['rows'])->toHaveCount(count($both['live']['rows']));
     $daily = [];
     foreach ($both['daily']['rows'] as $row) {
         $daily[json_encode($row['dimensions'])] = $row['values'];
@@ -83,7 +83,7 @@ function analyticsExpectSameResult(array $both): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getCacheInstance()->banUse(Mage_Reports_Model_Analytics_Runner::CACHE_TYPE);
     analyticsDailyOrders();
     // The totals are off by default
@@ -93,12 +93,12 @@ beforeEach(function () {
     $this->daily->saveState(['timezone' => Mage_Reports_Model_Analytics_Runner::timezone(), 'from' => ANALYTICS_DAILY_FROM, 'complete' => false]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     // Another test must not read a table that holds only these days
     Mage::getSingleton('reports/analytics_dailyTotals')->reset();
 });
 
-afterAll(function () {
+afterAll(function (): void {
     // tearDown() resets Mage after each test, so the cleanup starts it again and leaves it reset
     Mage::app();
     Mage::register('isSecureArea', true, true);
@@ -112,7 +112,7 @@ afterAll(function () {
     }
 });
 
-it('reads the daily totals for a long period, with the numbers of the orders', function (array $data) {
+it('reads the daily totals for a long period, with the numbers of the orders', function (array $data): void {
     $request = analyticsDailyRequest($data);
     $runner = new ReflectionMethod(Mage_Reports_Model_Analytics_Runner::class, 'prepare');
     [$plan] = $runner->invoke(Mage::getSingleton('reports/analytics_runner'), $request, Mage_Reports_Model_Analytics_Access::full(), 1000, true);
@@ -128,7 +128,7 @@ it('reads the daily totals for a long period, with the numbers of the orders', f
     'by weekday, with a filter' => [['dimensions' => ['period:day_of_week'], 'filters' => [['field' => 'customer_type', 'operator' => 'eq', 'value' => 'guest']]]],
 ]);
 
-it('calculates a day again after an order of that day changes', function () {
+it('calculates a day again after an order of that day changes', function (): void {
     $open = Mage::getModel('sales/order')->load(analyticsDailyOrders()['open']->getId());
     $open->cancel()->save();
 
@@ -137,7 +137,7 @@ it('calculates a day again after an order of that day changes', function () {
     analyticsExpectSameResult($both);
 });
 
-it('reads the orders when the request does not fit the daily totals', function (array $data) {
+it('reads the orders when the request does not fit the daily totals', function (array $data): void {
     $runner = new ReflectionMethod(Mage_Reports_Model_Analytics_Runner::class, 'prepare');
     [$plan] = $runner->invoke(Mage::getSingleton('reports/analytics_runner'), analyticsDailyRequest($data), Mage_Reports_Model_Analytics_Access::full(), 1000, true);
 
@@ -150,7 +150,7 @@ it('reads the orders when the request does not fit the daily totals', function (
     'a period before the built history' => [['from' => '2004-09-01']],
 ]);
 
-it('builds a range with more rows than one insert of the database takes', function () {
+it('builds a range with more rows than one insert of the database takes', function (): void {
     $daily = new class extends Mage_Reports_Model_Analytics_DailyTotals {
         public const int MAX_INSERT_VALUES = 1;
     };
@@ -163,7 +163,7 @@ it('builds a range with more rows than one insert of the database takes', functi
     analyticsExpectSameResult(analyticsDailyBoth(analyticsDailyRequest()));
 });
 
-it('calculates a day again after a script changes an order of that day without a save', function () {
+it('calculates a day again after a script changes an order of that day without a save', function (): void {
     $this->daily->markUpdatedOrders(new DateTimeImmutable('-1 minute', new DateTimeZone('UTC')));
     ReportFixture::adapter()->update(
         ReportFixture::table('sales/order'),
@@ -176,7 +176,7 @@ it('calculates a day again after a script changes an order of that day without a
     analyticsExpectSameResult($both);
 });
 
-it('deletes the totals when they are turned off, so that turning them on builds them anew', function () {
+it('deletes the totals when they are turned off, so that turning them on builds them anew', function (): void {
     Mage::app()->getStore(Mage_Core_Model_App::ADMIN_STORE_ID)->setConfig(Mage_Reports_Model_Analytics_DailyTotals::XML_PATH_MIN_DAYS, '0');
     $this->daily->update(new DateTimeImmutable('now', new DateTimeZone('UTC')));
 

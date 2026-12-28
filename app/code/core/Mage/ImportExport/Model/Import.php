@@ -121,7 +121,7 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
         $messages = [];
         if ($this->getProcessedRowsCount()) {
             if (!$validationResult) {
-                if ($this->getProcessedRowsCount() == $this->getInvalidRowsCount()) {
+                if ($this->getProcessedRowsCount() === $this->getInvalidRowsCount()) {
                     $messages[] = Mage::helper('importexport')->__('File is totally invalid. Please fix errors and re-upload file');
                 } elseif ($this->getErrorsCount() >= $this->getErrorsLimit()) {
                     $messages[] = Mage::helper('importexport')->__('Errors limit (%d) reached. Please fix errors and re-upload file', $this->getErrorsLimit());
@@ -339,7 +339,7 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
                     if (!empty($row[$colName])) {
                         preg_match($regExps[$regExpType], $row[$colName], $m);
 
-                        $row[$colName] = $m[1] . ((int) $m[2] + $size) . ($regExpType == 'middle' ? $m[3] : '');
+                        $row[$colName] = $m[1] . ((int) $m[2] + $size) . ($regExpType === 'middle' ? $m[3] : '');
                     }
                 }
                 $writer->writeRow($row);
@@ -374,7 +374,7 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
         $sourceFile .= '.' . $extension;
 
-        if (strtolower($uploadedFile) != strtolower($sourceFile)) {
+        if (strtolower($uploadedFile) !== strtolower($sourceFile)) {
             if (file_exists($sourceFile)) {
                 unlink($sourceFile);
             }

@@ -25,7 +25,7 @@ function sameAsShippingAddress(array $fields): array
     ]);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->quote = Mage::getModel('sales/quote')->setStoreId(1);
     $this->quote->save();
     $this->service = Mage::getService('checkout/cart');
@@ -35,11 +35,11 @@ beforeEach(function () {
     $this->service->setBillingAddress($this->quote, [], true);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->quote->delete();
 });
 
-it('drops the region of the old country when the shipping address moves to a country without regions', function () {
+it('drops the region of the old country when the shipping address moves to a country without regions', function (): void {
     expect($this->quote->getBillingAddress()->getRegionId())->not->toBeNull()
         ->and($this->quote->getBillingAddress()->getCompany())->toBe('Example Inc.');
 
@@ -53,7 +53,7 @@ it('drops the region of the old country when the shipping address moves to a cou
         ->toBe(['GB', null, null, 'London', null]);
 });
 
-it('keeps the email of the billing address when the shipping address has none', function () {
+it('keeps the email of the billing address when the shipping address has none', function (): void {
     $this->quote->getBillingAddress()->setEmail('jane.doe@example.com');
     $this->quote->getShippingAddress()->setEmail(null);
 

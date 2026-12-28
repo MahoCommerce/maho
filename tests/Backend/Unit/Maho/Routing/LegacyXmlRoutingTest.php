@@ -36,36 +36,36 @@ function registerLegacyXmlRoute(string $code, string $frontName, string $module)
     Mage::getConfig()->setNode("frontend/routers/{$code}/args/module", $module, true);
 }
 
-describe('RouteCollectionBuilder::getLegacyFrontNames()', function () {
+describe('RouteCollectionBuilder::getLegacyFrontNames()', function (): void {
     beforeEach(fn() => resetLegacyFrontNamesCache());
     afterEach(fn() => resetLegacyFrontNamesCache());
 
-    it('returns an empty map when no legacy XML routers are declared', function () {
+    it('returns an empty map when no legacy XML routers are declared', function (): void {
         expect(RouteCollectionBuilder::getLegacyFrontNames())->toBe([]);
     });
 
-    it('reads frontName and module from <frontend><routers> config', function () {
+    it('reads frontName and module from <frontend><routers> config', function (): void {
         registerLegacyXmlRoute('mymodule', 'mymodule', 'MyVendor_Mymodule');
 
         expect(RouteCollectionBuilder::getLegacyFrontNames())
             ->toBe(['mymodule' => 'MyVendor_Mymodule']);
     });
 
-    it('lowercases the frontName key for case-insensitive lookup', function () {
+    it('lowercases the frontName key for case-insensitive lookup', function (): void {
         registerLegacyXmlRoute('mymodule', 'MyModule', 'MyVendor_Mymodule');
 
         expect(RouteCollectionBuilder::getLegacyFrontNames())
             ->toBe(['mymodule' => 'MyVendor_Mymodule']);
     });
 
-    it('skips entries with missing frontName or module', function () {
+    it('skips entries with missing frontName or module', function (): void {
         Mage::getConfig()->setNode('frontend/routers/broken/args/frontName', 'broken', true);
         // Intentionally no <module> node.
 
         expect(RouteCollectionBuilder::getLegacyFrontNames())->toBe([]);
     });
 
-    it('keeps the first declaration when two codes claim the same frontName', function () {
+    it('keeps the first declaration when two codes claim the same frontName', function (): void {
         registerLegacyXmlRoute('first', 'shared', 'First_Module');
         registerLegacyXmlRoute('second', 'shared', 'Second_Module');
 
@@ -74,17 +74,17 @@ describe('RouteCollectionBuilder::getLegacyFrontNames()', function () {
     });
 });
 
-describe('RouteCollectionBuilder::lookupCompiledControllerClass() (compiled attribute routes)', function () {
+describe('RouteCollectionBuilder::lookupCompiledControllerClass() (compiled attribute routes)', function (): void {
     beforeEach(fn() => resetLegacyFrontNamesCache());
     afterEach(fn() => resetLegacyFrontNamesCache());
 
-    it('returns the full controller class FQCN for a compiled frontName', function () {
+    it('returns the full controller class FQCN for a compiled frontName', function (): void {
         // The compiled lookup stores classes directly — no convention-based reconstruction.
         expect(RouteCollectionBuilder::lookupCompiledControllerClass('catalog', 'product'))
             ->toBe('Mage_Catalog_ProductController');
     });
 
-    it('returns the FQCN with `_Adminhtml_` infix for Maho-style admin modules', function () {
+    it('returns the FQCN with `_Adminhtml_` infix for Maho-style admin modules', function (): void {
         // Maho_FeedManager has its admin controllers in `controllers/Adminhtml/Feedmanager/`,
         // so the class is `Maho_FeedManager_Adminhtml_Feedmanager_FeedController`. The lookup
         // captures this verbatim — it doesn't matter that the URL controllerName is the
@@ -93,12 +93,12 @@ describe('RouteCollectionBuilder::lookupCompiledControllerClass() (compiled attr
             ->toBe('Maho_FeedManager_Adminhtml_Feedmanager_FeedController');
     });
 
-    it('returns null for unknown frontName/controller pairs', function () {
+    it('returns null for unknown frontName/controller pairs', function (): void {
         expect(RouteCollectionBuilder::lookupCompiledControllerClass('definitely-not-a-frontname', 'index'))
             ->toBeNull();
     });
 
-    it('does NOT consult the legacy XML map (that path is owned by the dispatcher)', function () {
+    it('does NOT consult the legacy XML map (that path is owned by the dispatcher)', function (): void {
         // lookupCompiledControllerClass() only reads the compiled lookup. Legacy XML lives in
         // `getLegacyFrontNames()`, and ControllerDispatcher::resolveControllerClass()
         // composes them in the right precedence order.
@@ -109,7 +109,7 @@ describe('RouteCollectionBuilder::lookupCompiledControllerClass() (compiled attr
     });
 });
 
-describe('ControllerDispatcher::resolveControllerClass() — legacy XML precedence', function () {
+describe('ControllerDispatcher::resolveControllerClass() — legacy XML precedence', function (): void {
     beforeEach(fn() => resetLegacyFrontNamesCache());
     afterEach(fn() => resetLegacyFrontNamesCache());
 
@@ -126,7 +126,7 @@ describe('ControllerDispatcher::resolveControllerClass() — legacy XML preceden
         return $ref->invoke($dispatcher, $frontName, $controllerName);
     }
 
-    it('lets a legacy XML module shadow a compiled core frontName when the class exists', function () {
+    it('lets a legacy XML module shadow a compiled core frontName when the class exists', function (): void {
         // The compiled lookup resolves `catalog/index` to Mage_Catalog_IndexController.
         // A legacy XML declaration shadowing the `catalog` frontName onto Mage_Adminhtml
         // must win and resolve to Mage_Adminhtml_IndexController instead.
@@ -135,7 +135,7 @@ describe('ControllerDispatcher::resolveControllerClass() — legacy XML preceden
             ->toBe('Mage_Adminhtml_IndexController');
     });
 
-    it('falls through to the compiled lookup when the legacy module class is missing', function () {
+    it('falls through to the compiled lookup when the legacy module class is missing', function (): void {
         // Legacy XML declares a non-existent class — dispatcher must skip it (not return
         // a string for a class that fails class_exists) and fall through to the compiled
         // route, preserving graceful behavior on misconfiguration.
@@ -145,8 +145,8 @@ describe('ControllerDispatcher::resolveControllerClass() — legacy XML preceden
     });
 });
 
-describe('Router_Default legacy XML pre-check', function () {
-    beforeEach(function () {
+describe('Router_Default legacy XML pre-check', function (): void {
+    beforeEach(function (): void {
         resetLegacyFrontNamesCache();
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     });
@@ -167,7 +167,7 @@ describe('Router_Default legacy XML pre-check', function () {
         return $ref->invoke($router, $request, new \Maho\Routing\ControllerDispatcher());
     }
 
-    it('returns false when no legacy XML routers are declared (fast path)', function () {
+    it('returns false when no legacy XML routers are declared (fast path)', function (): void {
         $router = new Mage_Core_Controller_Varien_Router_Default();
         $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/'));
         $request->setPathInfo('/checkout/cart');
@@ -175,7 +175,7 @@ describe('Router_Default legacy XML pre-check', function () {
         expect(callMatchLegacyXmlRoute($router, $request))->toBeFalse();
     });
 
-    it('returns false when the path frontName is not in the legacy map', function () {
+    it('returns false when the path frontName is not in the legacy map', function (): void {
         registerLegacyXmlRoute('unrelated', 'other', 'Other_Module');
 
         $router = new Mage_Core_Controller_Varien_Router_Default();
@@ -185,7 +185,7 @@ describe('Router_Default legacy XML pre-check', function () {
         expect(callMatchLegacyXmlRoute($router, $request))->toBeFalse();
     });
 
-    it('returns false when the controller class cannot be resolved, allowing Symfony fallback', function () {
+    it('returns false when the controller class cannot be resolved, allowing Symfony fallback', function (): void {
         // frontName IS in the legacy map, but the declared module has no matching
         // controller class — dispatchLegacyPath returns false, so our pre-check
         // returns false and Router_Default falls through to the Symfony matcher.

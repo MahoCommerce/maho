@@ -38,7 +38,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     public function formatPrice(?float $price): string
     {
-        return (string) $this->getQuote()->getStore()->formatPrice($price);
+        return $this->getQuote()->getStore()->formatPrice($price);
     }
 
     public function convertPrice(float $price, bool $format = true): float|string
@@ -265,7 +265,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
         $store ??= $quote->getStoreId();
         $guestCheckout = Mage::getStoreConfigFlag(self::XML_PATH_GUEST_CHECKOUT, $store);
 
-        if ($guestCheckout == true) {
+        if ($guestCheckout === true) {
             $result = new \Maho\DataObject();
             $result->setIsAllowed($guestCheckout);
             Mage::dispatchEvent('checkout_allow_guest', [

@@ -204,7 +204,7 @@ class Mage_Core_Model_Resource_Setup
             if (!$resource->setup) {
                 continue;
             }
-            $resources[(string) $resName] = [
+            $resources[$resName] = [
                 'module' => (string) $resource->setup->module,
                 'class'  => isset($resource->setup->class) ? $resource->setup->getClassName() : self::class,
             ];
@@ -215,10 +215,10 @@ class Mage_Core_Model_Resource_Setup
                 continue;
             }
             foreach (['sql', 'data'] as $type) {
-                $dir = Mage::getModuleDir($type, (string) $modName);
+                $dir = Mage::getModuleDir($type, $modName);
                 foreach (Maho::listDirectories($dir) as $subDir) {
                     if (str_ends_with($subDir, '_setup') && !isset($resources[$subDir])) {
-                        $resources[$subDir] = ['module' => (string) $modName, 'class' => self::class];
+                        $resources[$subDir] = ['module' => $modName, 'class' => self::class];
                     }
                 }
             }
@@ -272,7 +272,7 @@ class Mage_Core_Model_Resource_Setup
         $configVer = (string) $this->_moduleConfig->version;
         if ($dataVer !== false) {
             $status = version_compare($configVer, $dataVer);
-            if ($status == self::VERSION_COMPARE_GREATER) {
+            if ($status === self::VERSION_COMPARE_GREATER) {
                 $this->_upgradeData($dataVer, $configVer);
             }
         } elseif ($configVer) {
@@ -535,7 +535,7 @@ class Mage_Core_Model_Resource_Setup
     protected function _getAvailableDbFiles(string $actionType, string $fromVersion, string $toVersion): array
     {
         $resModel   = $this->_getConnectionEngine();
-        $modName    = (string) $this->_moduleConfig[0]->getName();
+        $modName    = $this->_moduleConfig[0]->getName();
 
         // Backwards compatibility: also match mysql4- prefix when model is mysql
         $modelPattern = $resModel === 'mysql' ? 'mysql4?' : preg_quote($resModel, '#');
@@ -555,7 +555,7 @@ class Mage_Core_Model_Resource_Setup
             }
         }
 
-        if (empty($typeFiles) && empty($dbFiles)) {
+        if ($typeFiles === [] && $dbFiles === []) {
             return [];
         }
 
@@ -573,7 +573,7 @@ class Mage_Core_Model_Resource_Setup
      */
     protected function _getAvailableDataFiles(string $actionType, string $fromVersion, string $toVersion): array
     {
-        $modName    = (string) $this->_moduleConfig[0]->getName();
+        $modName    = $this->_moduleConfig[0]->getName();
         $resModel   = $this->_getConnectionEngine();
         $files      = [];
 
@@ -600,7 +600,7 @@ class Mage_Core_Model_Resource_Setup
             }
         }
 
-        if (empty($files)) {
+        if ($files === []) {
             return [];
         }
 
@@ -634,7 +634,7 @@ class Mage_Core_Model_Resource_Setup
             self::TYPE_DATA_INSTALL, self::TYPE_DATA_UPGRADE => $this->_getAvailableDataFiles($actionType, (string) $fromVersion, $toVersion),
             default => [],
         };
-        if (empty($files) || !$this->getConnection()) {
+        if ($files === [] || !$this->getConnection()) {
             return false;
         }
 
@@ -706,7 +706,7 @@ class Mage_Core_Model_Resource_Setup
                     $versionInfo = explode('-', $version);
 
                     // In array must be 2 elements: 0 => version from, 1 => version to
-                    if (count($versionInfo) != 2) {
+                    if (count($versionInfo) !== 2) {
                         continue;
                     }
                     $infoFrom = $versionInfo[0];

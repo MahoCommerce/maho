@@ -41,7 +41,7 @@ it('keeps the full order weight for a carrier after a carrier that quotes per pa
         ->setDestPostcode('20121')
         ->setDestStreet('1 Example Street')
         ->setLimitCarrier(['fedex', 'dhlint']);
-    $splitCarrier = new PackageCarrierStub(fn() => $declines ? false : new Mage_Shipping_Model_Rate_Result()->append(
+    $splitCarrier = new PackageCarrierStub(fn(): false|Mage_Shipping_Model_Rate_Result => $declines ? false : new Mage_Shipping_Model_Rate_Result()->append(
         new Mage_Shipping_Model_Rate_Result_Method(['method' => 'test', 'price' => 5.0]),
     ));
     $dhl = new class extends Mage_Usa_Model_Shipping_Carrier_Dhl_International {

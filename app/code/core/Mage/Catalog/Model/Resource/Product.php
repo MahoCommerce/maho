@@ -216,7 +216,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
         $insert = array_diff($websiteIds, $oldWebsiteIds);
         $delete = array_diff($oldWebsiteIds, $websiteIds);
 
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $data = [];
             foreach ($insert as $websiteId) {
                 $data[] = [
@@ -227,7 +227,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             $adapter->insertMultiple($this->_productWebsiteTable, $data);
         }
 
-        if (!empty($delete)) {
+        if ($delete !== []) {
             foreach ($delete as $websiteId) {
                 $condition = [
                     'product_id = ?' => (int) $product->getId(),
@@ -238,7 +238,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             }
         }
 
-        if (!empty($insert) || !empty($delete)) {
+        if ($insert !== [] || $delete !== []) {
             $product->setIsChangedWebsites();
         }
 
@@ -265,7 +265,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
         $delete = array_diff($oldCategoryIds, $categoryIds);
 
         $write = $this->_getWriteAdapter();
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $data = [];
             foreach ($insert as $categoryId) {
                 if (empty($categoryId)) {
@@ -277,12 +277,12 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
                     'position'    => 1,
                 ];
             }
-            if ($data) {
+            if ($data !== []) {
                 $write->insertMultiple($this->_productCategoryTable, $data);
             }
         }
 
-        if (!empty($delete)) {
+        if ($delete !== []) {
             foreach ($delete as $categoryId) {
                 $where = [
                     'product_id = ?'  => (int) $object->getId(),
@@ -293,7 +293,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             }
         }
 
-        if (!empty($insert) || !empty($delete)) {
+        if ($insert !== [] || $delete !== []) {
             $object->setAffectedCategoryIds(array_merge($insert, $delete));
             $object->setIsChangedCategories(true);
         }
@@ -342,7 +342,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
         $storeId    = $store->getId();
         $websiteId  = $store->getWebsiteId();
 
-        if ($productIds) {
+        if ($productIds !== []) {
             $condition[] = $adapter->quoteInto('product_id IN (?)', $productIds);
         }
 
@@ -407,7 +407,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             ->where('t_v_default.store_id = ?', 0)
             ->where(sprintf('%s = ?', $valueCondition), Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
 
-        if ($productIds) {
+        if ($productIds !== []) {
             $select->where('t_v_default.entity_id IN (?)', $productIds);
         }
 
@@ -460,7 +460,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/category_product_index'), 'product_id')
             ->where('product_id = ?', (int) $product->getId())
-            ->where('category_id = ?', (int) $categoryId);
+            ->where('category_id = ?', $categoryId);
 
         $productId = $this->_getReadAdapter()->fetchOne($select);
         return $productId === null ? null : (string) $productId;
@@ -476,7 +476,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     public function getPrimaryCategoryId(Mage_Catalog_Model_Product $product, int $storeId): ?int
     {
         $adapter = $this->_getReadAdapter();
-        $rootPath = Mage_Catalog_Model_Category::TREE_ROOT_ID . '/' . (int) Mage::app()->getStore($storeId)->getRootCategoryId();
+        $rootPath = Mage_Catalog_Model_Category::TREE_ROOT_ID . '/' . Mage::app()->getStore($storeId)->getRootCategoryId();
         $paths = $adapter->fetchPairs(
             $adapter->select()
                 ->from(['cp' => $this->_productCategoryTable], ['category_id'])

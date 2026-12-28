@@ -37,7 +37,11 @@ function withShippingConfig(array $values, callable $body): mixed
     }
 }
 
-/** The configuration that makes flat rate an error row for a US address. */
+/**
+ * The configuration that makes flat rate an error row for a US address.
+ *
+ * @return array<string, string>
+ */
 function flatrateErrorRowConfig(): array
 {
     return [
@@ -94,14 +98,14 @@ function loginWithSessionCart(Mage_Customer_Model_Customer $customer, Mage_Sales
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->product = loadSimplePricedProduct();
     $stock = Mage::getModel('cataloginventory/stock_item')->loadByProduct($this->product);
     $this->stock = [$stock, (float) $stock->getQty(), (bool) $stock->getIsInStock()];
     $this->quotes = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->quotes as $quote) {
         $order = Mage::getModel('sales/order')->load($quote->getId(), 'quote_id');
         if ($order->getId()) {
@@ -115,12 +119,12 @@ afterEach(function () {
     $stock->setQty($qty)->setIsInStock($isInStock)->save();
 });
 
-describe('a carrier error row', function () {
+describe('a carrier error row', function (): void {
 
-    it('does not stay the shipping method of an address when the rates are requested again', function () {
+    it('does not stay the shipping method of an address when the rates are requested again', function (): void {
         $quote = $this->quotes[] = createPlaceableQuote($this->product, 1);
 
-        withShippingConfig(flatrateErrorRowConfig(), function () use ($quote) {
+        withShippingConfig(flatrateErrorRowConfig(), function () use ($quote): void {
             $address = $quote->getShippingAddress();
             $address->setShippingMethod('flatrate_error')->setCollectShippingRates(true);
             $quote->setTotalsCollectedFlag(false)->collectTotals();
@@ -131,7 +135,7 @@ describe('a carrier error row', function () {
         });
     });
 
-    it('is not charged or described by the shipping total', function () {
+    it('is not charged or described by the shipping total', function (): void {
         $quote = $this->quotes[] = createPlaceableQuote($this->product, 1);
         $address = $quote->getShippingAddress();
         $address->removeAllShippingRates();
@@ -150,8 +154,8 @@ describe('a carrier error row', function () {
     });
 });
 
-describe('a cart that changes at login', function () {
-    it('requests the rates again when a guest cart merges into the customer cart', function () {
+describe('a cart that changes at login', function (): void {
+    it('requests the rates again when a guest cart merges into the customer cart', function (): void {
         $cart = Mage::getService('checkout/cart');
         $customer = shippingRateCustomer();
 
@@ -176,18 +180,18 @@ describe('a cart that changes at login', function () {
             ->and((float) $merged->getShippingAddress()->getBaseShippingAmount())->toBe(10.0);
     });
 
-    it('requests the rates again when a customer takes a guest cart', function () {
+    it('requests the rates again when a customer takes a guest cart', function (): void {
         $quote = $this->quotes[] = createPlaceableQuote($this->product, 1);
         $customer = shippingRateCustomer();
 
-        withShippingConfig(['carriers/flatrate/price' => '7.00'], function () use ($quote, $customer) {
+        withShippingConfig(['carriers/flatrate/price' => '7.00'], function () use ($quote, $customer): void {
             Mage::getService('checkout/cart')->assignCustomer($quote, $customer);
         });
 
         expect((float) $quote->getShippingAddress()->getBaseShippingAmount())->toBe(7.0);
     });
 
-    it('requests the rates again when the storefront login merges the session cart into the customer cart', function () {
+    it('requests the rates again when the storefront login merges the session cart into the customer cart', function (): void {
         $customer = shippingRateCustomer();
         $customerCart = $this->quotes[] = Mage::getService('checkout/cart')->create((int) $customer->getId(), 1);
         $customerCart->addProduct($this->product, 1);
@@ -206,7 +210,7 @@ describe('a cart that changes at login', function () {
         expect((float) $merged->getShippingAddress()->getBaseShippingAmount())->toBe(10.0);
     });
 
-    it('requests the rates again when the storefront login keeps the session cart', function () {
+    it('requests the rates again when the storefront login keeps the session cart', function (): void {
         $customer = shippingRateCustomer();
         $quote = $this->quotes[] = createPlaceableQuote($this->product, 1);
         expect((float) $quote->getShippingAddress()->getBaseShippingAmount())->toBe(5.0);

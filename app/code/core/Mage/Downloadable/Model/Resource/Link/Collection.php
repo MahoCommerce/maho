@@ -74,7 +74,7 @@ class Mage_Downloadable_Model_Resource_Link_Collection extends Mage_Core_Model_R
             )
             ->joinLeft(
                 ['stp' => $this->getTable('downloadable/link_price')],
-                'stp.link_id=main_table.link_id AND stp.website_id = ' . (int) $websiteId,
+                'stp.link_id=main_table.link_id AND stp.website_id = ' . $websiteId,
                 ['website_price' => 'price','price' => $ifNullDefaultPrice],
             );
 

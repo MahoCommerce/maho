@@ -191,7 +191,7 @@ class Mysql extends AbstractPdoAdapter
             // Use Pdo\Mysql class constants (PHP 8.4+) or fallback to PDO constants (PHP 8.3)
             $driverOptions[class_exists(\Pdo\Mysql::class) ? \Pdo\Mysql::ATTR_USE_BUFFERED_QUERY : \Pdo\Mysql::ATTR_USE_BUFFERED_QUERY] = true;
         }
-        if (!empty($driverOptions)) {
+        if ($driverOptions !== []) {
             $params['driverOptions'] = $driverOptions;
         }
 
@@ -243,7 +243,7 @@ class Mysql extends AbstractPdoAdapter
                     }
                 }
                 // Check to reconnect
-                if ($tries < 10 && $e->getMessage() == $lostConnectionMessage) {
+                if ($tries < 10 && $e->getMessage() === $lostConnectionMessage) {
                     $retry = true;
                     $tries++;
                 } else {
@@ -361,7 +361,7 @@ class Mysql extends AbstractPdoAdapter
 
         // Mixed bind is not supported - so remember whether it is named bind, to normalize later if required
         $isNamedBind = false;
-        if ($bind) {
+        if ($bind !== []) {
             foreach ($bind as $k => $v) {
                 if (!is_int($k)) {
                     $isNamedBind = true;
@@ -532,19 +532,10 @@ class Mysql extends AbstractPdoAdapter
      */
     public function multi_query(string $sql): array
     {
-        ##$result = $this->raw_query($sql);
-
-        #$this->beginTransaction();
-        try {
-            $stmts = $this->_splitMultiQuery($sql);
-            $result = [];
-            foreach ($stmts as $stmt) {
-                $result[] = $this->raw_query($stmt);
-            }
-            #$this->commit();
-        } catch (\Exception $e) {
-            #$this->rollback();
-            throw $e;
+        $stmts = $this->_splitMultiQuery($sql);
+        $result = [];
+        foreach ($stmts as $stmt) {
+            $result[] = $this->raw_query($stmt);
         }
 
         $this->resetDdlCache();
@@ -611,8 +602,8 @@ class Mysql extends AbstractPdoAdapter
         string $onDelete = \Maho\Db\Adapter\AdapterInterface::FK_ACTION_CASCADE,
     ): self {
         $onDelete = strtoupper($onDelete);
-        if ($onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_CASCADE
-            || $onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_RESTRICT
+        if ($onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_CASCADE
+            || $onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_RESTRICT
         ) {
             $sql = sprintf(
                 'DELETE p.* FROM %s AS p LEFT JOIN %s AS r ON p.%s = r.%s WHERE r.%s IS NULL',
@@ -623,7 +614,7 @@ class Mysql extends AbstractPdoAdapter
                 $this->quoteIdentifier($refColumnName),
             );
             $this->raw_query($sql);
-        } elseif ($onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_SET_NULL) {
+        } elseif ($onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_SET_NULL) {
             $sql = sprintf(
                 'UPDATE %s AS p LEFT JOIN %s AS r ON p.%s = r.%s SET p.%s = NULL WHERE r.%s IS NULL',
                 $this->quoteIdentifier($tableName),
@@ -1066,11 +1057,11 @@ class Mysql extends AbstractPdoAdapter
                 $fieldColumn    = 'Column_name';
                 $fieldIndexType = 'Index_type';
 
-                if (strtolower($row[$fieldKeyName]) == \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_PRIMARY) {
+                if (strtolower($row[$fieldKeyName]) === \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_PRIMARY) {
                     $indexType  = \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_PRIMARY;
                 } elseif ($row[$fieldNonUnique] == 0) {
                     $indexType  = \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_UNIQUE;
-                } elseif (strtolower($row[$fieldIndexType]) == \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_FULLTEXT) {
+                } elseif (strtolower($row[$fieldIndexType]) === \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_FULLTEXT) {
                     $indexType  = \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_FULLTEXT;
                 } else {
                     $indexType  = \Maho\Db\Adapter\AdapterInterface::INDEX_TYPE_INDEX;
@@ -1126,7 +1117,7 @@ class Mysql extends AbstractPdoAdapter
             case self::DEBUG_QUERY:
                 $code .= 'QUERY' . $nl;
                 $code .= 'SQL: ' . $sql . $nl;
-                if ($bind) {
+                if ($bind !== []) {
                     $code .= 'BIND: ' . var_export($bind, true) . $nl;
                 }
                 if ($result instanceof \Maho\Db\Statement\Pdo\Mysql) {
@@ -1499,7 +1490,7 @@ class Mysql extends AbstractPdoAdapter
             $options['unsigned'] = true;
         }
         if ($columnData['NULLABLE'] === false
-            && !($type == \Maho\Db\Ddl\Table::TYPE_TEXT && isset($columnData['DEFAULT']) && strlen($columnData['DEFAULT']) != 0)
+            && !($type === \Maho\Db\Ddl\Table::TYPE_TEXT && isset($columnData['DEFAULT']) && strlen($columnData['DEFAULT']) !== 0)
         ) {
             $options['nullable'] = false;
         }
@@ -1507,7 +1498,7 @@ class Mysql extends AbstractPdoAdapter
             $options['primary'] = true;
         }
         if (!is_null($columnData['DEFAULT'])
-            && $type != \Maho\Db\Ddl\Table::TYPE_TEXT
+            && $type !== \Maho\Db\Ddl\Table::TYPE_TEXT
         ) {
             $options['default'] = $this->quote($columnData['DEFAULT']);
         }
@@ -1749,7 +1740,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         $updateFields = [];
-        if (empty($fields)) {
+        if ($fields === []) {
             $fields = $cols;
         }
 
@@ -1779,7 +1770,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         $insertSql = $this->_getInsertSqlQuery($table, $cols, $values);
-        if ($updateFields) {
+        if ($updateFields !== []) {
             $insertSql .= ' ON DUPLICATE KEY UPDATE ' . implode(', ', $updateFields);
         }
         // execute the statement and return the number of affected rows
@@ -1833,7 +1824,7 @@ class Mysql extends AbstractPdoAdapter
         $bind         = [];
         $columnsCount = count($columns);
         foreach ($data as $row) {
-            if ($columnsCount != count($row)) {
+            if ($columnsCount !== count($row)) {
                 throw new \Maho\Db\Exception('Invalid data for insert');
             }
             $values[] = $this->_prepareInsertData($row, $bind);
@@ -2069,7 +2060,7 @@ class Mysql extends AbstractPdoAdapter
         $definition = [];
         $primary    = [];
         $columns    = $table->getColumns();
-        if (empty($columns)) {
+        if ($columns === []) {
             throw new \Maho\Db\Exception('Table columns are not defined');
         }
 
@@ -2087,7 +2078,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         // PRIMARY KEY
-        if (!empty($primary)) {
+        if ($primary !== []) {
             asort($primary, SORT_NUMERIC);
             $primary      = array_map($this->quoteIdentifier(...), array_keys($primary));
             $definition[] = sprintf('  PRIMARY KEY (%s)', implode(', ', $primary));
@@ -2105,7 +2096,7 @@ class Mysql extends AbstractPdoAdapter
     {
         $definition = [];
         $indexes    = $table->getIndexes();
-        if (!empty($indexes)) {
+        if ($indexes !== []) {
             foreach ($indexes as $indexData) {
                 if (!empty($indexData['TYPE'])) {
                     switch ($indexData['TYPE']) {
@@ -2152,7 +2143,7 @@ class Mysql extends AbstractPdoAdapter
         $definition = [];
         $relations  = $table->getForeignKeys();
 
-        if (!empty($relations)) {
+        if ($relations !== []) {
             foreach ($relations as $fkData) {
                 $onDelete = $this->_getDdlAction($fkData['ON_DELETE']);
                 $onUpdate = $this->_getDdlAction($fkData['ON_UPDATE']);
@@ -2295,8 +2286,8 @@ class Mysql extends AbstractPdoAdapter
                 } else {
                     $length = $this->_parseTextSize($options['LENGTH']);
                 }
-                $isText = $ddlType == \Maho\Db\Ddl\Table::TYPE_TEXT
-                    || $ddlType == \Maho\Db\Ddl\Table::TYPE_VARCHAR;
+                $isText = $ddlType === \Maho\Db\Ddl\Table::TYPE_TEXT
+                    || $ddlType === \Maho\Db\Ddl\Table::TYPE_VARCHAR;
                 if ($length <= 255) {
                     $cType = $isText ? 'varchar' : 'varbinary';
                     $cType = sprintf('%s(%d)', $cType, $length);
@@ -2329,7 +2320,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         // Branch covers both TYPE_DATETIME and TYPE_TIMESTAMP (value-equal aliases).
-        if ($ddlType == \Maho\Db\Ddl\Table::TYPE_DATETIME) {
+        if ($ddlType === \Maho\Db\Ddl\Table::TYPE_DATETIME) {
             if ($cDefault === null) {
                 $cDefault = new \Maho\Db\Expr('NULL');
             } elseif ($cDefault == \Maho\Db\Ddl\Table::TIMESTAMP_INIT) {
@@ -2473,7 +2464,7 @@ class Mysql extends AbstractPdoAdapter
     #[\Override]
     public function renameTablesBatch(array $tablePairs): bool
     {
-        if (count($tablePairs) == 0) {
+        if (count($tablePairs) === 0) {
             throw new \Maho\Db\Exception('Please provide tables for rename');
         }
 
@@ -2568,7 +2559,7 @@ class Mysql extends AbstractPdoAdapter
             return true;
         }
 
-        if ($keyName == 'PRIMARY') {
+        if ($keyName === 'PRIMARY') {
             $cond = 'DROP PRIMARY KEY';
         } else {
             $cond = 'DROP KEY ' . $this->quoteIdentifier($indexList[$keyName]['KEY_NAME']);
@@ -2760,7 +2751,7 @@ class Mysql extends AbstractPdoAdapter
                 }
             } elseif ($key !== null && array_key_exists($key, $conditionKeyMap)) {
                 $value = $condition[$key];
-                if (($key == 'seq') || ($key == 'sneq')) {
+                if (($key === 'seq') || ($key === 'sneq')) {
                     $key = $this->_transformStringSqlCondition($key, $value);
                 }
                 $query = $this->_prepareQuotedSqlCondition($conditionKeyMap[$key], $value, $fieldName);
@@ -2790,9 +2781,9 @@ class Mysql extends AbstractPdoAdapter
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
-            return ($conditionKey == 'seq') ? 'null' : 'notnull';
+            return ($conditionKey === 'seq') ? 'null' : 'notnull';
         }
-        return ($conditionKey == 'seq') ? 'eq' : 'neq';
+        return ($conditionKey === 'seq') ? 'eq' : 'neq';
     }
 
     /**
@@ -3267,7 +3258,7 @@ class Mysql extends AbstractPdoAdapter
             $query .= ' IGNORE';
         }
         $query = sprintf('%s INTO %s', $query, $this->quoteIdentifier($table));
-        if ($fields) {
+        if ($fields !== []) {
             $columns = array_map($this->quoteIdentifier(...), $fields);
             $query = sprintf('%s (%s)', $query, implode(', ', $columns));
         }
@@ -3275,7 +3266,7 @@ class Mysql extends AbstractPdoAdapter
         $query = sprintf('%s %s', $query, $select->assemble());
 
         if ($mode == self::INSERT_ON_DUPLICATE) {
-            if (!$fields) {
+            if ($fields === []) {
                 $describe = $this->describeTable($table);
                 foreach ($describe as $column) {
                     if ($column['PRIMARY'] === false) {
@@ -3305,7 +3296,7 @@ class Mysql extends AbstractPdoAdapter
                     $update[] = sprintf('%s = %s', $field, $value);
                 }
             }
-            if ($update) {
+            if ($update !== []) {
                 $query = sprintf('%s ON DUPLICATE KEY UPDATE %s', $query, implode(', ', $update));
             }
         }
@@ -3479,7 +3470,7 @@ class Mysql extends AbstractPdoAdapter
             $joinConds[] = $join;
         }
 
-        if ($joinConds) {
+        if ($joinConds !== []) {
             $query = sprintf("%s\n%s", $query, implode("\n", $joinConds));
         }
 
@@ -3509,7 +3500,7 @@ class Mysql extends AbstractPdoAdapter
             $columns[] = sprintf('%s = %s', $this->quoteIdentifier([$tableAlias, $alias]), $columnValue);
         }
 
-        if (!$columns) {
+        if ($columns === []) {
             throw new \Maho\Db\Exception('The columns for UPDATE statement are not defined');
         }
 
@@ -3546,7 +3537,7 @@ class Mysql extends AbstractPdoAdapter
                 $tmp = '';
 
                 // Add join type for all but the first table
-                if (!empty($from)) {
+                if ($from !== []) {
                     $tmp .= ' ' . strtoupper($tableInfo['joinType']) . ' ';
                 }
 
@@ -3554,7 +3545,7 @@ class Mysql extends AbstractPdoAdapter
                 $tmp .= $this->quoteTableAs($tableInfo['tableName'], $correlationName, true);
 
                 // Add join condition
-                if (!empty($tableInfo['joinCondition']) && !empty($from)) {
+                if (!empty($tableInfo['joinCondition']) && $from !== []) {
                     $tmp .= ' ON ' . $tableInfo['joinCondition'];
                 }
 
@@ -3692,8 +3683,6 @@ class Mysql extends AbstractPdoAdapter
      */
     protected function _convertFloat(float $value): float
     {
-        $value = (float) $value;
-
         if (is_infinite($value)) {
             $value = ($value > 0)
                 ? 99999999.9999

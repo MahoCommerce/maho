@@ -340,7 +340,7 @@ function scanShippableOrderId(): ?int
                 return (int) $order->getId();
             }
         }
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         // Fall through
     }
 
@@ -375,7 +375,7 @@ function shippableSku(): ?string
                 break;
             }
         }
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         $sku = null;
     }
 
@@ -430,7 +430,7 @@ function seedShippableOrder(int $qty = 1): ?int
 
         $order = Mage::getModel('sales/order')->load($orderId);
         return ($order->getId() && $order->canShip()) ? $orderId : null;
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         return null;
     }
 }
@@ -445,7 +445,7 @@ function findOrderWithShipments(): ?int
                 ->limit(1),
         );
         return $row ? (int) $row['order_id'] : null;
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         return null;
     }
 }
@@ -460,7 +460,7 @@ function findAnyShipmentId(): ?int
                 ->limit(1),
         );
         return $row ? (int) $row['entity_id'] : null;
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         return null;
     }
 }

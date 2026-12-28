@@ -9,18 +9,18 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('protected upload extensions', function () {
-    it('lists every PHP executable extension in the default configuration', function () {
+describe('protected upload extensions', function (): void {
+    it('lists every PHP executable extension in the default configuration', function (): void {
         $extensions = Mage::helper('core')->getProtectedFileExtensions();
         $extensions = is_array($extensions) ? $extensions : explode(',', (string) $extensions);
-        $extensions = array_map(fn($ext) => strtolower(trim((string) $ext)), $extensions);
+        $extensions = array_map(fn($ext): string => strtolower(trim((string) $ext)), $extensions);
 
         foreach (['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phar', 'phps', 'phtml', 'pht', 'htaccess'] as $ext) {
             expect($extensions)->toContain($ext);
         }
     });
 
-    it('rejects the executable extensions in any letter case', function () {
+    it('rejects the executable extensions in any letter case', function (): void {
         $validator = new Mage_Core_Model_File_Validator_NotProtectedExtension();
         foreach (['php8', 'PHP8', 'phar', 'Phar', 'phps', ' phps '] as $ext) {
             expect($validator->isValid($ext))->toBeFalse();
@@ -28,7 +28,7 @@ describe('protected upload extensions', function () {
         expect($validator->isValid('png'))->toBeTrue();
     });
 
-    it('keeps the minimum list when a saved value leaves extensions out', function (string $saved, string $extra) {
+    it('keeps the minimum list when a saved value leaves extensions out', function (string $saved, string $extra): void {
         Mage::app()->getStore()->setConfig(Mage_Core_Helper_Data::XML_PATH_PROTECTED_FILE_EXTENSIONS, $saved);
 
         $extensions = Mage::helper('core')->getProtectedFileExtensions();
@@ -49,8 +49,8 @@ describe('protected upload extensions', function () {
     ]);
 });
 
-describe('available path validator', function () {
-    it('refuses a protected inner extension in any letter case', function (string $path) {
+describe('available path validator', function (): void {
+    it('refuses a protected inner extension in any letter case', function (string $path): void {
         $validator = Mage::getModel('core/file_validator_availablePath');
         $validator->setPaths(['available' => ['xml' => '/sitemap/*.xml']]);
 
@@ -61,14 +61,14 @@ describe('available path validator', function () {
         'mixed case phar' => ['/sitemap/sitemap.Phar.xml'],
     ]);
 
-    it('accepts an available path', function () {
+    it('accepts an available path', function (): void {
         $validator = Mage::getModel('core/file_validator_availablePath');
         $validator->setPaths(['available' => ['xml' => '/sitemap/*.xml']]);
 
         expect($validator->isValid('/sitemap/sitemap.xml'))->toBeTrue();
     });
 
-    it('works when the protected extensions are saved as a string', function () {
+    it('works when the protected extensions are saved as a string', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Core_Helper_Data::XML_PATH_PROTECTED_FILE_EXTENSIONS, 'php,html');
         $validator = Mage::getModel('core/file_validator_availablePath');
         $validator->setPaths(['available' => ['xml' => '/sitemap/*.xml']]);

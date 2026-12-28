@@ -48,14 +48,14 @@ beforeEach(function (): void {
     $this->store->setConfig('web/url/use_store', '0');
     $this->store->setConfig('web/unsecure/base_url', 'https://example.com/shop/');
     $this->store->setConfig('web/unsecure/base_link_url', 'https://example.com/shop/');
-    (fn() => $this->_baseUrlCache = [])->call($this->store);
+    (fn(): array => $this->_baseUrlCache = [])->call($this->store);
 });
 
 afterEach(function (): void {
     foreach ($this->previousConfig as $path => $value) {
         $this->store->setConfig($path, $value);
     }
-    (fn() => $this->_baseUrlCache = [])->call($this->store);
+    (fn(): array => $this->_baseUrlCache = [])->call($this->store);
     $this->adminStore->setConfig('web/url/trailing_slash_behavior', $this->previousAdminMode);
     MountRegistry::reset();
     array_map(unlink(...), glob($this->root . '/*'));
@@ -65,7 +65,7 @@ afterEach(function (): void {
 it('writes each URL in the trailing slash style of the sitemap store, and keeps the base URL', function (string $storeMode, string $adminMode, array $expected): void {
     $this->store->setConfig('web/url/trailing_slash_behavior', $storeMode);
     $this->adminStore->setConfig('web/url/trailing_slash_behavior', $adminMode);
-    $items = array_map(fn(string $url) => new \Maho\DataObject(['url' => $url]), ['', 'gear/bags', 'gear/shoes/', 'about.html']);
+    $items = array_map(fn(string $url): \Maho\DataObject => new \Maho\DataObject(['url' => $url]), ['', 'gear/bags', 'gear/shoes/', 'about.html']);
 
     new SitemapTrailingSlashTestSitemap()
         ->setSitemapPath('/')

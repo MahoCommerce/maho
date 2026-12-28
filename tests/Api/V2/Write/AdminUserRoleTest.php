@@ -23,6 +23,9 @@ afterAll(function (): void {
     cleanupTestData();
 });
 
+/**
+ * @param array{json: array{member?: list<array{id: int, ...}>, ...}, ...} $response
+ */
 function ausrMembers(array $response): array
 {
     return $response['json']['member'] ?? $response['json']['hydra:member'] ?? [];

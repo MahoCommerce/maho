@@ -67,7 +67,7 @@ it('creates pages and blocks with bodies from files, sets the home page and reru
 
     $block = Mage::getModel('cms/block')->load('imp-block', 'identifier');
     expect($block->getContent())->toBe('<p>Block body</p>');
-    expect(array_map('intval', $block->getStores()))->toBe([0]);
+    expect(array_map(intval(...), $block->getStores()))->toBe([0]);
     $home = Mage::getModel('cms/page')->setStoreId(1)->load('imp-home', 'identifier');
     expect($home->getContent())->toBe('<h1>Home body</h1>');
     expect($home->getRootTemplate())->toBe('one_column');
@@ -83,7 +83,7 @@ it('creates pages and blocks with bodies from files, sets the home page and reru
 
     unlink($blocks);
     unlink($pages);
-    array_map('unlink', glob($contentDir . '/*'));
+    array_map(unlink(...), glob($contentDir . '/*'));
     rmdir($contentDir);
 });
 

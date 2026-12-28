@@ -30,7 +30,7 @@ final class AgreementAcceptanceProcessor extends \Maho\ApiPlatform\Processor
         $agreementId = RequestInput::of($body)->int('agreementId') ?? throw ValidationException::requiredField('agreementId');
 
         $customer = \Mage::getService('customer/customer')->getById($this->requireCustomerId());
-        $acceptances = \Mage::getService('checkout/agreement')->acceptForCustomer($customer, (int) StoreContext::getStoreId(), [$agreementId], \Mage::helper('checkout')->getAcceptanceClient());
+        $acceptances = \Mage::getService('checkout/agreement')->acceptForCustomer($customer, StoreContext::getStoreId(), [$agreementId], \Mage::helper('checkout')->getAcceptanceClient());
 
         $acceptance = \Mage::getService('checkout/agreement')->getAcceptances((int) $customer->getId())
             ->addFieldToFilter('main_table.acceptance_id', (int) $acceptances[0]->getId())

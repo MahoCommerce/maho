@@ -93,7 +93,7 @@ final class CustomerFormProvider extends \Maho\ApiPlatform\Provider
             'sortOrder' => (int) $attribute->getSortOrder(),
             'options' => \Maho\ApiPlatform\Service\CustomAttributes::options($attribute),
             'multilineCount' => $attribute->getFrontendInput() === 'multiline' ? (int) $attribute->getMultilineCount() : null,
-            'validateRules' => (object) array_filter((array) $attribute->getValidateRules(), fn(mixed $value): bool => $value !== '' && $value !== null),
+            'validateRules' => (object) array_filter($attribute->getValidateRules(), fn(mixed $value): bool => $value !== '' && $value !== null),
             'dependsOn' => $attribute->getDependsOn(),
             'requiredWhen' => $attribute->getIsRequired() ? null : $attribute->getRequiredWhen(),
         ];

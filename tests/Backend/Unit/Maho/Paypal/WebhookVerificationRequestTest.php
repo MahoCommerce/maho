@@ -17,7 +17,7 @@ const WEBHOOK_TEST_HEADERS = [
     'PAYPAL-TRANSMISSION-TIME' => '2026-07-18T14:02:47Z',
 ];
 
-it('splices the raw webhook body into the verify request verbatim', function () {
+it('splices the raw webhook body into the verify request verbatim', function (): void {
     $rawBody = '{"id":"WH-1","event_type":"CHECKOUT.ORDER.APPROVED","resource":{"amount":{"value":"13.64","breakdown":{}}}}';
 
     $request = Maho_Paypal_Model_Api_Client::buildVerificationRequest(WEBHOOK_TEST_HEADERS, 'WEBHOOK-ID-1', $rawBody);
@@ -25,7 +25,7 @@ it('splices the raw webhook body into the verify request verbatim', function () 
     expect($request)->toEndWith(',"webhook_event":' . $rawBody . '}');
 });
 
-it('preserves empty JSON objects that a decode/encode round-trip would fold into arrays', function () {
+it('preserves empty JSON objects that a decode/encode round-trip would fold into arrays', function (): void {
     $rawBody = '{"resource":{"breakdown":{},"supplementary_data":{}}}';
 
     // The failure mode this guards against: PHP's associative decode turns {} into [].
@@ -37,7 +37,7 @@ it('preserves empty JSON objects that a decode/encode round-trip would fold into
         ->and($request)->not->toContain('"breakdown":[]');
 });
 
-it('produces valid JSON carrying the metadata fields and the untouched event', function () {
+it('produces valid JSON carrying the metadata fields and the untouched event', function (): void {
     $rawBody = '{"id":"WH-1","links":[{"href":"https://api.sandbox.paypal.com/v1/notifications"}]}';
 
     $request = Maho_Paypal_Model_Api_Client::buildVerificationRequest(WEBHOOK_TEST_HEADERS, 'WEBHOOK-ID-1', $rawBody);
@@ -54,7 +54,7 @@ it('produces valid JSON carrying the metadata fields and the untouched event', f
         ->and($decoded['webhook_event'])->toBe(json_decode($rawBody, true));
 });
 
-it('escapes metadata values that contain JSON-significant characters', function () {
+it('escapes metadata values that contain JSON-significant characters', function (): void {
     $headers = ['PAYPAL-AUTH-ALGO' => 'algo"with\quotes'] + WEBHOOK_TEST_HEADERS;
 
     $request = Maho_Paypal_Model_Api_Client::buildVerificationRequest($headers, 'WEBHOOK-ID-1', '{}');
@@ -63,7 +63,7 @@ it('escapes metadata values that contain JSON-significant characters', function 
         ->and(json_decode($request, true)['auth_algo'])->toBe('algo"with\quotes');
 });
 
-it('treats missing transmission headers as empty strings', function () {
+it('treats missing transmission headers as empty strings', function (): void {
     $request = Maho_Paypal_Model_Api_Client::buildVerificationRequest([], 'WEBHOOK-ID-1', '{}');
 
     $decoded = json_decode($request, true);

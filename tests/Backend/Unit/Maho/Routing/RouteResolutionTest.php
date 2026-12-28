@@ -67,8 +67,8 @@ dataset('install_routes', [
     'wizard complete'   => ['/install/wizard/complete',    Mage_Install_WizardController::class,   'completeAction'],
 ]);
 
-describe('Compiled matcher resolves frontend routes', function () {
-    it('matches %s', function (string $path, string $expectedController, string $expectedAction) {
+describe('Compiled matcher resolves frontend routes', function (): void {
+    it('matches %s', function (string $path, string $expectedController, string $expectedAction): void {
         $params = matchPath($path);
         expect($params['_maho_controller'] ?? null)->toBe($expectedController);
         expect($params['_maho_action'] ?? null)->toBe($expectedAction);
@@ -76,8 +76,8 @@ describe('Compiled matcher resolves frontend routes', function () {
     })->with('frontend_routes');
 });
 
-describe('Compiled matcher resolves admin routes', function () {
-    it('matches %s', function (string $path, string $expectedController, string $expectedAction) {
+describe('Compiled matcher resolves admin routes', function (): void {
+    it('matches %s', function (string $path, string $expectedController, string $expectedAction): void {
         $params = matchPath($path);
         expect($params['_maho_controller'] ?? null)->toBe($expectedController);
         expect($params['_maho_action'] ?? null)->toBe($expectedAction);
@@ -86,8 +86,8 @@ describe('Compiled matcher resolves admin routes', function () {
     })->with('admin_routes');
 });
 
-describe('Compiled matcher resolves install routes', function () {
-    it('matches %s', function (string $path, string $expectedController, string $expectedAction) {
+describe('Compiled matcher resolves install routes', function (): void {
+    it('matches %s', function (string $path, string $expectedController, string $expectedAction): void {
         $params = matchPath($path);
         expect($params['_maho_controller'] ?? null)->toBe($expectedController);
         expect($params['_maho_action'] ?? null)->toBe($expectedAction);
@@ -95,15 +95,15 @@ describe('Compiled matcher resolves install routes', function () {
     })->with('install_routes');
 });
 
-describe('Compiled matcher route table integrity', function () {
-    it('loads a non-trivial number of compiled routes', function () {
+describe('Compiled matcher route table integrity', function (): void {
+    it('loads a non-trivial number of compiled routes', function (): void {
         $compiled = Maho::getCompiledAttributes();
         // The exact count drifts as routes are added/removed; bound it so the
         // test catches "compiled file was truncated" but not normal churn.
         expect(count($compiled['routes']))->toBeGreaterThan(500);
     });
 
-    it('has a populated reverse-lookup table for URL generation', function () {
+    it('has a populated reverse-lookup table for URL generation', function (): void {
         $compiled = Maho::getCompiledAttributes();
         // Mage::getUrl() resolves frontName/controller/action to a route name via
         // this table, so a missing or truncated reverseLookup silently breaks URL
@@ -112,7 +112,7 @@ describe('Compiled matcher route table integrity', function () {
         expect(count($compiled['reverseLookup']))->toBeGreaterThan(500);
     });
 
-    it('has a controllerLookup map for resolveControllerClass', function () {
+    it('has a controllerLookup map for resolveControllerClass', function (): void {
         $compiled = Maho::getCompiledAttributes();
         // Used by ControllerDispatcher::resolveControllerClass() + the legacy-path
         // fallback. The lookup stores full controller class FQCNs so the runtime
@@ -130,8 +130,8 @@ describe('Compiled matcher route table integrity', function () {
             ->toBe('Maho_FeedManager_Adminhtml_Feedmanager_FeedController');
     });
 
-    it('rejects paths outside the route table via ResourceNotFoundException', function () {
-        expect(fn() => matchPath('/definitely-not-a-real-path'))
+    it('rejects paths outside the route table via ResourceNotFoundException', function (): void {
+        expect(fn(): array => matchPath('/definitely-not-a-real-path'))
             ->toThrow(ResourceNotFoundException::class);
     });
 });

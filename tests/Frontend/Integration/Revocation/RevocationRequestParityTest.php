@@ -133,7 +133,7 @@ function revocationViaApi(Mage_Customer_Model_Customer $customer, Mage_Sales_Mod
     $dto->reason = 'Changed my mind';
     $processor = new RevocationRequestProcessor(revocationParitySecurity((int) $customer->getId()));
     $body = ['orderId' => (int) $order->getId(), 'reason' => 'Changed my mind', ...$extraFields];
-    $result = TransportParity::api(fn() => $processor->process($dto, new Post(name: 'submit_revocation'), [], [
+    $result = TransportParity::api(fn(): RevocationRequest => $processor->process($dto, new Post(name: 'submit_revocation'), [], [
         'request' => SymfonyRequest::create(
             '/api/rest/v2/customers/me/revocation-requests',
             'POST',
@@ -149,7 +149,7 @@ function revocationViaApi(Mage_Customer_Model_Customer $customer, Mage_Sales_Mod
     return ['status' => $result['status'], 'message' => $result['message'], 'request' => $model];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -171,7 +171,7 @@ beforeEach(function () {
     $GLOBALS['revocationParityCreated'] = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('customer/session')->logout();
     // A refused form keeps its values in the session for the next form, which is not the form of another test
     Mage::getSingleton('core/session')->getRevocationFormData(true);
@@ -182,7 +182,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('records a verified declaration of the own order on both transports', function () {
+it('records a verified declaration of the own order on both transports', function (): void {
     $customer = revocationParityCustomer();
     $order = revocationParityOrder($customer);
 
@@ -200,7 +200,7 @@ it('records a verified declaration of the own order on both transports', functio
     }
 });
 
-it('refuses both transports when revocation is disabled', function () {
+it('refuses both transports when revocation is disabled', function (): void {
     Mage::app()->getStore()->setConfig(Maho_Revocation_Helper_Data::XML_PATH_ENABLED, '0');
     $customer = revocationParityCustomer();
     $order = revocationParityOrder($customer);
@@ -214,7 +214,7 @@ it('refuses both transports when revocation is disabled', function () {
         ->and($api['request'])->toBeNull();
 });
 
-it('counts the submissions of one client on both transports together', function () {
+it('counts the submissions of one client on both transports together', function (): void {
     Mage::app()->getStore()->setConfig(Maho_Revocation_Helper_Data::XML_PATH_IP_RATE_LIMIT, '1');
     $customer = revocationParityCustomer();
     $order = revocationParityOrder($customer);
@@ -231,7 +231,7 @@ it('counts the submissions of one client on both transports together', function 
         ->and($web['errors'])->toBe([$api['message']]);
 });
 
-it('records nothing and reports no error on both transports for a client that fills the honeypot', function () {
+it('records nothing and reports no error on both transports for a client that fills the honeypot', function (): void {
     $customer = revocationParityCustomer();
     $order = revocationParityOrder($customer);
     $trap = [Mage::helper('core')->getHoneypotFieldName() => 'I am a bot'];
@@ -254,7 +254,7 @@ it('records nothing and reports no error on both transports for a client that fi
         ->and($count())->toBe(2);
 });
 
-it('refuses on both transports a declaration that the CAPTCHA module of the store refuses', function () {
+it('refuses on both transports a declaration that the CAPTCHA module of the store refuses', function (): void {
     $customer = revocationParityCustomer();
     $order = revocationParityOrder($customer);
     $captcha = CaptchaStub::install();
@@ -278,8 +278,8 @@ it('refuses on both transports a declaration that the CAPTCHA module of the stor
         ->and($captcha->checks)->toHaveCount(4);
 });
 
-describe('every declaration is recorded, because the law requires it', function () {
-    it('records an order of another customer as an unverified declaration that is not linked, on both transports', function () {
+describe('every declaration is recorded, because the law requires it', function (): void {
+    it('records an order of another customer as an unverified declaration that is not linked, on both transports', function (): void {
         $customer = revocationParityCustomer();
         $order = revocationParityOrder(revocationParityCustomer());
 
@@ -294,7 +294,7 @@ describe('every declaration is recorded, because the law requires it', function 
             ->and($api['request']->getOrderId())->toBeNull();
     });
 
-    it('records an own order after its revocation period as a verified declaration, on both transports', function () {
+    it('records an own order after its revocation period as a verified declaration, on both transports', function (): void {
         $customer = revocationParityCustomer();
         $order = revocationParityOrder($customer, '-30 days');
 

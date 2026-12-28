@@ -517,7 +517,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
                         $amount,
                     ),
                 );
-                if ($requestType == self::REQUEST_TYPE_AUTH_CAPTURE) {
+                if ($requestType === self::REQUEST_TYPE_AUTH_CAPTURE) {
                     $card->setCapturedAmount($card->getProcessedAmount());
                     $this->getCardsStorage($payment)->updateCard($card);
                 }
@@ -544,7 +544,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
                             $amount,
                         ),
                     );
-                    if ($requestType == self::REQUEST_TYPE_AUTH_CAPTURE) {
+                    if ($requestType === self::REQUEST_TYPE_AUTH_CAPTURE) {
                         $card->setCapturedAmount($card->getProcessedAmount());
                         $this->getCardsStorage()->updateCard($card);
                     }
@@ -633,7 +633,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
                     $card->getProcessedAmount(),
                 ),
             );
-            if ($requestType == self::REQUEST_TYPE_AUTH_CAPTURE) {
+            if ($requestType === self::REQUEST_TYPE_AUTH_CAPTURE) {
                 $card->setCapturedAmount($card->getProcessedAmount());
                 $this->getCardsStorage()->updateCard($card);
             }
@@ -1004,7 +1004,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
         $data = parent::fetchTransactionInfo($payment, $transactionId);
         $cardsStorage = $this->getCardsStorage($payment);
 
-        if ($cardsStorage->getCardsCount() != 1) {
+        if ($cardsStorage->getCardsCount() !== 1) {
             return $data;
         }
         $cards = $cardsStorage->getCards();
@@ -1259,7 +1259,7 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
         $r = explode(self::RESPONSE_DELIM_CHAR, $responseBody);
 
-        if ($r) {
+        if ($r !== []) {
             $result->setResponseCode((int) str_replace('"', '', $r[0]))
                 ->setResponseSubcode((int) str_replace('"', '', $r[1]))
                 ->setResponseReasonCode((int) str_replace('"', '', $r[2]))

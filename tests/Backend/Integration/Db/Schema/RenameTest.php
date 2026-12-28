@@ -113,7 +113,7 @@ function renameProbeSchemaWithChild(string $table, string $emailColumn, bool $wi
         ->create();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_setup');
     $this->connection = $this->adapter->getConnection();
 
@@ -134,13 +134,13 @@ beforeEach(function () {
     $this->adapter->insert(RENAME_OLD_TABLE, ['legacy_email' => 'shopper@example.com']);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ([RENAME_CHILD_TABLE, RENAME_OLD_TABLE, RENAME_NEW_TABLE] as $table) {
         $this->adapter->dropTable($table);
     }
 });
 
-it('renames the table and the column, and keeps the row', function () {
+it('renames the table and the column, and keeps the row', function (): void {
     $target = renameProbeSchema(RENAME_NEW_TABLE, 'customer_email', true);
 
     $sql = ($this->converge)($target);
@@ -154,7 +154,7 @@ it('renames the table and the column, and keeps the row', function () {
     expect((int) $row['entity_id'])->toBe(1);
 });
 
-it('converges, so a second run has nothing left to do', function () {
+it('converges, so a second run has nothing left to do', function (): void {
     $target = renameProbeSchema(RENAME_NEW_TABLE, 'customer_email', true);
     ($this->converge)($target);
 
@@ -165,7 +165,7 @@ it('converges, so a second run has nothing left to do', function () {
     expect($second)->toBe([]);
 });
 
-it('leaves a database that never carried the old names alone', function () {
+it('leaves a database that never carried the old names alone', function (): void {
     $this->adapter->dropTable(RENAME_OLD_TABLE);
 
     $sql = ($this->converge)(renameProbeSchema(RENAME_NEW_TABLE, 'customer_email', true));
@@ -174,7 +174,7 @@ it('leaves a database that never carried the old names alone', function () {
     expect($this->adapter->isTableExists(RENAME_NEW_TABLE))->toBeTrue();
 });
 
-it('keeps a foreign key onto a renamed table usable', function () {
+it('keeps a foreign key onto a renamed table usable', function (): void {
     ($this->converge)(renameProbeSchemaWithChild(RENAME_OLD_TABLE, 'legacy_email', false));
 
     ($this->converge)(renameProbeSchemaWithChild(RENAME_NEW_TABLE, 'customer_email', true));
@@ -188,12 +188,12 @@ it('keeps a foreign key onto a renamed table usable', function () {
     expect((int) $row['parent_id'])->toBe($parentId);
 });
 
-it('refuses to rename when both tables exist', function () {
+it('refuses to rename when both tables exist', function (): void {
     // Its own index name: SQLite and Postgres scope index names to the database,
     // not to the table, and this is the one test where both probes coexist.
     ($this->converge)(renameProbeSchema(RENAME_NEW_TABLE, 'customer_email', false, 'IDX_MAHO_PROBE_EMAIL_2'));
 
-    expect(fn() => Applier::plan(
+    expect(fn(): array => Applier::plan(
         $this->connection,
         renameProbeSchema(RENAME_NEW_TABLE, 'customer_email', true),
         '',

@@ -39,8 +39,8 @@ dataset('apiPlatformDeleteActions', [
     'user' => ['user', 'user_id', 'maho.apiplatform.adminhtml.apiplatform.user.delete'],
 ]);
 
-describe('API platform admin routes', function () {
-    it('matches the delete action over GET', function (string $controller, string $idParam, string $route) {
+describe('API platform admin routes', function (): void {
+    it('matches the delete action over GET', function (string $controller, string $idParam, string $route): void {
         $params = apiPlatformRouteMatcher('GET')
             ->match(apiPlatformAdminPath($controller, 'delete', '/' . $idParam . '/1'));
 
@@ -48,14 +48,14 @@ describe('API platform admin routes', function () {
         expect($params['_maho_action'])->toBe('deleteAction');
     })->with('apiPlatformDeleteActions');
 
-    it('still matches the delete action over POST', function (string $controller, string $idParam, string $route) {
+    it('still matches the delete action over POST', function (string $controller, string $idParam, string $route): void {
         $params = apiPlatformRouteMatcher('POST')
             ->match(apiPlatformAdminPath($controller, 'delete', '/' . $idParam . '/1'));
 
         expect($params['_route'])->toBe($route);
     })->with('apiPlatformDeleteActions');
 
-    it('keeps the save action restricted to POST', function (string $controller) {
+    it('keeps the save action restricted to POST', function (string $controller): void {
         // Control: relaxing delete must not relax the form submit endpoint too.
         expect(fn() => apiPlatformRouteMatcher('GET')->match(apiPlatformAdminPath($controller, 'save')))
             ->toThrow(MethodNotAllowedException::class);

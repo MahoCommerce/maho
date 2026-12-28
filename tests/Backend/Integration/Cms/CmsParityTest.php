@@ -441,7 +441,7 @@ describe('media upload', function (): void {
 
         $requestStack = new RequestStack();
         $requestStack->push(SymfonyRequest::create('/api/rest/v2/media', 'POST', ['folder' => $this->root]));
-        $api = AdminApiParity::api($requestStack->getCurrentRequest(), fn() => new MediaProcessor(AdminApiParity::adminSecurity(), $requestStack)
+        $api = AdminApiParity::api($requestStack->getCurrentRequest(), fn(): ?Media => new MediaProcessor(AdminApiParity::adminSecurity(), $requestStack)
             ->process(new Media(), new Post(class: Media::class)));
 
         expect($admin['error'])->toBeTrue()

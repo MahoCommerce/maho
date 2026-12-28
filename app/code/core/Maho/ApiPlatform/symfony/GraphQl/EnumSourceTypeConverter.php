@@ -36,13 +36,13 @@ use Symfony\Component\TypeInfo\TypeIdentifier;
  * An integer list, such as website ids, stays an integer: id members like _4 would be worse
  * than the number.
  */
-final class EnumSourceTypeConverter implements TypeConverterInterface
+final readonly class EnumSourceTypeConverter implements TypeConverterInterface
 {
     public function __construct(
-        private readonly TypeConverterInterface $decorated,
-        private readonly TypesContainerInterface $typesContainer,
-        private readonly PropertyMetadataFactoryInterface $propertyMetadataFactory,
-        private readonly ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory,
+        private TypeConverterInterface $decorated,
+        private TypesContainerInterface $typesContainer,
+        private PropertyMetadataFactoryInterface $propertyMetadataFactory,
+        private ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory,
     ) {}
 
     // @phpstan-ignore missingType.generics (API Platform declares the raw Type, and PHPStan refuses Type<mixed> in this override)

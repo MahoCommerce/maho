@@ -110,8 +110,8 @@ function templateRecordingObject(ArrayObject $calls): \Maho\DataObject
     };
 }
 
-describe('Methods that a template expression can call', function () {
-    beforeEach(function () {
+describe('Methods that a template expression can call', function (): void {
+    beforeEach(function (): void {
         $this->calls = new ArrayObject();
         $this->refused = new ArrayObject();
         $this->object = templateRecordingObject($this->calls);
@@ -119,7 +119,7 @@ describe('Methods that a template expression can call', function () {
         $this->filter->setVariables(['object' => $this->object]);
     });
 
-    it('calls an allowed method', function (string $directive, string $expected, array $expectedCalls) {
+    it('calls an allowed method', function (string $directive, string $expected, array $expectedCalls): void {
         expect($this->filter->filter($directive))->toBe($expected)
             ->and($this->calls->getArrayCopy())->toBe($expectedCalls)
             ->and($this->refused->getArrayCopy())->toBe([]);
@@ -133,7 +133,7 @@ describe('Methods that a template expression can call', function () {
         'declared method in another letter case' => ['{{var object.DECLAREDMETHOD("a")}}', 'declared:a', ['declaredMethod']],
     ]);
 
-    it('refuses a method that is not allowed, and logs it', function (string $directive, string $expected, string $method) {
+    it('refuses a method that is not allowed, and logs it', function (string $directive, string $expected, string $method): void {
         expect($this->filter->filter($directive))->toBe($expected)
             ->and($this->calls->getArrayCopy())->toBe([])
             ->and($this->refused->getArrayCopy())->toBe([$method]);
@@ -152,7 +152,7 @@ describe('Methods that a template expression can call', function () {
         'refused call in an if block' => ['{{if object.addBcc("attacker@example.com")}}sent{{else}}refused{{/if}}', 'refused', 'addBcc'],
     ]);
 
-    it('allows a declared method only on the declared class and its subclasses', function () {
+    it('allows a declared method only on the declared class and its subclasses', function (): void {
         $other = templateFilterWithAllowedMethods([[Mage_Core_Model_Store::class, 'declaredMethod']], $this->refused);
         $other->setVariables(['object' => $this->object]);
         expect($other->filter('{{var object.declaredMethod("a")}}'))->toBe('')
@@ -163,7 +163,7 @@ describe('Methods that a template expression can call', function () {
         expect($parent->filter('{{var object.declaredMethod("a")}}'))->toBe('declared:a');
     });
 
-    it('refuses changePassword() of a customer', function () {
+    it('refuses changePassword() of a customer', function (): void {
         $customer = new class extends Mage_Customer_Model_Customer {
             public bool $changed = false;
 
@@ -181,7 +181,7 @@ describe('Methods that a template expression can call', function () {
             ->and($customer->changed)->toBeFalse();
     });
 
-    it('refuses decrypt() of a payment', function () {
+    it('refuses decrypt() of a payment', function (): void {
         $payment = Mage::getModel('payment/info');
         $encrypted = Mage::helper('core')->encrypt('card-secret');
         $filter = new \Maho\Filter\Template();
@@ -190,7 +190,7 @@ describe('Methods that a template expression can call', function () {
         expect($filter->filter("{{var payment.decrypt('{$encrypted}')}}"))->toBe('');
     });
 
-    it('refuses the methods of the email template that change its recipients', function () {
+    it('refuses the methods of the email template that change its recipients', function (): void {
         $template = Mage::getModel('core/email_template');
         $template->setTemplateType(Mage_Core_Model_Email_Template::TYPE_HTML);
         $template->setTemplateText(
@@ -204,7 +204,7 @@ describe('Methods that a template expression can call', function () {
         expect((new ReflectionProperty($template, '_bccEmails'))->getValue($template))->toBe([]);
     });
 
-    it('reads the core entries from the config', function () {
+    it('reads the core entries from the config', function (): void {
         $declared = array_map(
             static fn(array $pair): string => $pair[0] . '::' . $pair[1],
             (new \Maho\Filter\Template())->getAllowedVariableMethods(),
@@ -219,8 +219,8 @@ describe('Methods that a template expression can call', function () {
     });
 });
 
-describe('isProcessingVariable()', function () {
-    it('is true while an expression runs, also in a nested one, and false after it, also after an exception', function () {
+describe('isProcessingVariable()', function (): void {
+    it('is true while an expression runs, also in a nested one, and false after it, also after an exception', function (): void {
         $object = new class extends \Maho\DataObject {
             /** @var list<bool> */
             public array $seen = [];
@@ -254,11 +254,11 @@ describe('isProcessingVariable()', function () {
             ->and($object->seen)->toBe([true, true, true])
             ->and(\Maho\Filter\Template::isProcessingVariable())->toBeFalse();
 
-        expect(fn() => $filter->filter('{{var object.getBroken()}}'))->toThrow(RuntimeException::class, 'broken')
+        expect(fn(): string => $filter->filter('{{var object.getBroken()}}'))->toThrow(RuntimeException::class, 'broken')
             ->and(\Maho\Filter\Template::isProcessingVariable())->toBeFalse();
     });
 
-    it('makes a model save throw in the plain filter', function () {
+    it('makes a model save throw in the plain filter', function (): void {
         $object = new class extends \Maho\DataObject {
             public function getSaved(): string
             {
@@ -269,10 +269,10 @@ describe('isProcessingVariable()', function () {
         $filter = new \Maho\Filter\Template();
         $filter->setVariables(['object' => $object]);
 
-        expect(fn() => $filter->filter('{{var object.getSaved()}}'))->toThrow(Mage_Core_Exception::class);
+        expect(fn(): string => $filter->filter('{{var object.getSaved()}}'))->toThrow(Mage_Core_Exception::class);
     });
 
-    it('keeps the email filter working when a getter renders another email template', function () {
+    it('keeps the email filter working when a getter renders another email template', function (): void {
         $object = new class extends \Maho\DataObject {
             public function getOuter(): string
             {

@@ -22,7 +22,7 @@ function quoteSaveSessionObserve(Mage_Sales_Model_Quote $quote): void
     Mage::getModel('checkout/observer')->salesQuoteSaveAfter($observer);
 }
 
-it('keeps the id of a saved checkout cart in the session', function () {
+it('keeps the id of a saved checkout cart in the session', function (): void {
     $session = Mage::getSingleton('checkout/session');
     $session->setQuoteId(null);
     $quote = Mage::getModel('sales/quote')->setStoreId(1)->setIsCheckoutCart();
@@ -38,7 +38,7 @@ it('keeps the id of a saved checkout cart in the session', function () {
     }
 });
 
-it('ignores a quote that is not the checkout cart', function () {
+it('ignores a quote that is not the checkout cart', function (): void {
     $session = Mage::getSingleton('checkout/session');
     $session->setQuoteId(null);
     $quote = Mage::getModel('sales/quote')->setStoreId(1);

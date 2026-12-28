@@ -12,7 +12,7 @@ use Maho\Db\Adapter\Pdo\Pgsql;
 use Maho\Db\Adapter\Pdo\Sqlite;
 use Maho\Db\Sql\StatementSplitter;
 
-it('splits inert SQL fixtures according to each supported engine grammar', function () {
+it('splits inert SQL fixtures according to each supported engine grammar', function (): void {
     $fixtures = [
         ['mysql', "SELECT 'a\\\\'; SELECT 2", ["SELECT 'a\\\\'", 'SELECT 2']],
         ['mysql', "SELECT 'a\\';b'", ["SELECT 'a\\';b'"]],
@@ -65,7 +65,7 @@ it('splits inert SQL fixtures according to each supported engine grammar', funct
     }
 });
 
-it('routes each PDO adapter multiQuery splitter through its engine grammar without connecting', function () {
+it('routes each PDO adapter multiQuery splitter through its engine grammar without connecting', function (): void {
     $adapters = [
         'mysql' => Mysql::class,
         'pgsql' => Pgsql::class,
@@ -86,7 +86,7 @@ it('routes each PDO adapter multiQuery splitter through its engine grammar witho
     }
 });
 
-it('recognizes PostgreSQL dollar tags with non-ASCII identifier characters', function () {
+it('recognizes PostgreSQL dollar tags with non-ASCII identifier characters', function (): void {
     expect(StatementSplitter::split('SELECT $é$a;b$é$; SELECT 2', 'pgsql'))
         ->toBe(['SELECT $é$a;b$é$', 'SELECT 2'])
         ->and(StatementSplitter::split('SELECT $étag_2$a;b$étag_2$', 'pgsql'))
@@ -95,7 +95,7 @@ it('recognizes PostgreSQL dollar tags with non-ASCII identifier characters', fun
         ->toBe(['SELECT café$tag$', 'SELECT 2']);
 });
 
-it('keeps PostgreSQL escape string prefixes separate from non-ASCII identifiers', function () {
+it('keeps PostgreSQL escape string prefixes separate from non-ASCII identifiers', function (): void {
     expect(StatementSplitter::split("SELECT éE'a\\'; SELECT 2", 'pgsql'))
         ->toBe(["SELECT éE'a\\'", 'SELECT 2'])
         ->and(StatementSplitter::split("SELECT ée'a\\'; SELECT 2", 'pgsql'))
@@ -104,17 +104,17 @@ it('keeps PostgreSQL escape string prefixes separate from non-ASCII identifiers'
         ->toBe(["SELECT E'a\\';b'", 'SELECT 2']);
 });
 
-it('does not read a backtick as a quote in PostgreSQL', function () {
+it('does not read a backtick as a quote in PostgreSQL', function (): void {
     expect(StatementSplitter::split('SELECT a ` b; SELECT 2', 'pgsql'))->toBe(['SELECT a ` b', 'SELECT 2'])
         ->and(StatementSplitter::split('SELECT `a;b`; SELECT 2', 'mysql'))->toBe(['SELECT `a;b`', 'SELECT 2']);
 });
 
-it('rejects an engine that it has no grammar for', function () {
-    expect(fn() => StatementSplitter::split('SELECT 1', 'postgres'))
+it('rejects an engine that it has no grammar for', function (): void {
+    expect(fn(): array => StatementSplitter::split('SELECT 1', 'postgres'))
         ->toThrow(InvalidArgumentException::class, 'Unsupported database engine: postgres');
 });
 
-it('reads MySQL quoted values by the session sql_mode', function () {
+it('reads MySQL quoted values by the session sql_mode', function (): void {
     expect(StatementSplitter::split("SELECT 'a\\'; SELECT 2", 'mysql', 'STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES'))
         ->toBe(["SELECT 'a\\'", 'SELECT 2'])
         ->and(StatementSplitter::split("SELECT 'a\\'; SELECT 2", 'mysql', 'STRICT_TRANS_TABLES'))
@@ -127,7 +127,7 @@ it('reads MySQL quoted values by the session sql_mode', function () {
         ->toBe(["SELECT 'a\\'", 'SELECT 2']);
 });
 
-it('changes the MySQL statement terminator at a DELIMITER line', function () {
+it('changes the MySQL statement terminator at a DELIMITER line', function (): void {
     $sql = "DROP TRIGGER IF EXISTS t1;\n"
         . "DELIMITER //\n"
         . "CREATE TRIGGER t1 BEFORE INSERT ON t FOR EACH ROW BEGIN SET NEW.a = 1; SET NEW.b = 2; END//\n"
@@ -149,7 +149,7 @@ it('changes the MySQL statement terminator at a DELIMITER line', function () {
         ->toBe(["DELIMITER //\nSELECT 1", 'SELECT 2']);
 });
 
-it('reads the MySQL adapter sql_mode from its config before it connects', function () {
+it('reads the MySQL adapter sql_mode from its config before it connects', function (): void {
     $adapter = new ReflectionClass(Mysql::class)->newInstanceWithoutConstructor();
     $split = new ReflectionMethod(Mysql::class, '_splitMultiQuery');
 
@@ -160,7 +160,7 @@ it('reads the MySQL adapter sql_mode from its config before it connects', functi
         ->and($split->invoke($adapter, "SELECT 'a\\'; SELECT 2"))->toHaveCount(2);
 });
 
-it('keeps the BEGIN ... END body of a SQLite trigger in one statement', function () {
+it('keeps the BEGIN ... END body of a SQLite trigger in one statement', function (): void {
     $trigger = "CREATE TEMP TRIGGER t_ai AFTER INSERT ON t BEGIN UPDATE t SET a = 1; UPDATE t SET b = 'end;'; END";
 
     expect(StatementSplitter::split("{$trigger}; SELECT 1", 'sqlite'))->toBe([$trigger, 'SELECT 1'])

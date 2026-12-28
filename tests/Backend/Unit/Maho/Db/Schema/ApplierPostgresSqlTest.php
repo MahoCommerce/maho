@@ -33,7 +33,7 @@ function pgTable(string $name): TableEditor
     return Table::editor()->setUnquotedName($name);
 }
 
-it('quotes a digit-leading legacy index name in ALTER INDEX ... RENAME', function () {
+it('quotes a digit-leading legacy index name in ALTER INDEX ... RENAME', function (): void {
     $platform = new PostgreSQLPlatform();
     $statements = ['ALTER INDEX 0abc123 RENAME TO "IDX_NEW"'];
 
@@ -44,7 +44,7 @@ it('quotes a digit-leading legacy index name in ALTER INDEX ... RENAME', functio
     expect($result[0])->toBe('ALTER INDEX "0abc123" RENAME TO "IDX_NEW"');
 });
 
-it('leaves a non-rename statement untouched', function () {
+it('leaves a non-rename statement untouched', function (): void {
     $platform = new PostgreSQLPlatform();
     $statements = ['CREATE INDEX foo ON bar (baz)'];
 
@@ -53,7 +53,7 @@ it('leaves a non-rename statement untouched', function () {
     expect($result[0])->toBe('CREATE INDEX foo ON bar (baz)');
 });
 
-it('appends USING NULL for a bytea type change', function () {
+it('appends USING NULL for a bytea type change', function (): void {
     $platform = new PostgreSQLPlatform();
 
     $live = pgTable('log_visitor_info')
@@ -81,7 +81,7 @@ it('appends USING NULL for a bytea type change', function () {
     expect($result)->toContain('ALTER TABLE "log_visitor_info" ALTER "remote_addr" TYPE BYTEA USING NULL');
 });
 
-it('casts through integer and re-sets the default for a boolean to smallint change', function () {
+it('casts through integer and re-sets the default for a boolean to smallint change', function (): void {
     $platform = new PostgreSQLPlatform();
 
     $live = pgTable('t')
@@ -114,7 +114,7 @@ it('casts through integer and re-sets the default for a boolean to smallint chan
     ]);
 });
 
-it('passes through a type change that has an implicit cast', function () {
+it('passes through a type change that has an implicit cast', function (): void {
     $platform = new PostgreSQLPlatform();
 
     $live = pgTable('t')
@@ -142,7 +142,7 @@ it('passes through a type change that has an implicit cast', function () {
     expect($result)->toBe(['ALTER TABLE "t" ALTER "amount" TYPE DOUBLE PRECISION']);
 });
 
-it('finds the type of a type change that also carries a COLLATE clause', function () {
+it('finds the type of a type change that also carries a COLLATE clause', function (): void {
     $platform = new PostgreSQLPlatform();
 
     $live = pgTable('log_visitor_info')
@@ -170,7 +170,7 @@ it('finds the type of a type change that also carries a COLLATE clause', functio
     expect($result)->toBe(['ALTER TABLE "log_visitor_info" ALTER "remote_addr" TYPE BYTEA COLLATE "C" USING NULL']);
 });
 
-it('unescapes a quote inside the old index name of a rename', function () {
+it('unescapes a quote inside the old index name of a rename', function (): void {
     $result = invokeApplier('quotePostgresRenameIndexNames', [new PostgreSQLPlatform(), ['ALTER INDEX "a""b" RENAME TO "IDX_NEW"']]);
 
     expect($result[0])->toBe('ALTER INDEX "a""b" RENAME TO "IDX_NEW"');

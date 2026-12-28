@@ -25,8 +25,6 @@ class Mage_Adminhtml_Block_Api_Tab_Roleinfo extends Mage_Adminhtml_Block_Widget_
 
     protected function _initForm(): void
     {
-        $roleId = $this->getRequest()->getParam('rid');
-
         $form = new \Maho\Data\Form();
 
         $fieldset = $form->addFieldset('base_fieldset', ['legend' => Mage::helper('adminhtml')->__('Role Information')]);

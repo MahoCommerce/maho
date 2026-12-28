@@ -581,11 +581,11 @@ class Mage_Core_Model_App
          * if website or store group was specified explicitly in Mage::run()
          */
         $curStoreObj = $this->_stores[$this->_currentStore];
-        if ($type == 'website' && $storeObj->getWebsiteId() == $curStoreObj->getWebsiteId()) {
+        if ($type === 'website' && $storeObj->getWebsiteId() == $curStoreObj->getWebsiteId()) {
             $this->_currentStore = $store;
-        } elseif ($type == 'group' && $storeObj->getGroupId() == $curStoreObj->getGroupId()) {
+        } elseif ($type === 'group' && $storeObj->getGroupId() == $curStoreObj->getGroupId()) {
             $this->_currentStore = $store;
-        } elseif ($type == 'store') {
+        } elseif ($type === 'store') {
             $this->_currentStore = $store;
         }
 
@@ -611,17 +611,17 @@ class Mage_Core_Model_App
             && $this->_stores[$store]->getId()
             && $this->_stores[$store]->getIsActive()
         ) {
-            if ($type == 'website'
+            if ($type === 'website'
                 && $this->_stores[$store]->getWebsiteId() == $this->_stores[$this->_currentStore]->getWebsiteId()
             ) {
                 $this->_currentStore = $store;
             }
-            if ($type == 'group'
+            if ($type === 'group'
                 && $this->_stores[$store]->getGroupId() == $this->_stores[$this->_currentStore]->getGroupId()
             ) {
                 $this->_currentStore = $store;
             }
-            if ($type == 'store') {
+            if ($type === 'store') {
                 $this->_currentStore = $store;
             }
         }
@@ -1444,7 +1444,7 @@ class Mage_Core_Model_App
      */
     public function setIsSingleStoreModeAllowed(bool $value): static
     {
-        $this->_isSingleStoreAllowed = (bool) $value;
+        $this->_isSingleStoreAllowed = $value;
         return $this;
     }
 

@@ -130,8 +130,8 @@ final class ProductCustomOptionProvider extends \Maho\ApiPlatform\Provider
             }
             $dto->values = $values;
         } else {
-            $dto->price = $option->getPrice() !== null ? (float) $option->getPrice() : null;
-            $dto->priceType = (string) ($option->getPriceType() ?: 'fixed');
+            $dto->price = $option->getPrice();
+            $dto->priceType = $option->getPriceType() ?: 'fixed';
             $dto->sku = $option->getSku();
             $dto->maxCharacters = $option->getMaxCharacters() ? (int) $option->getMaxCharacters() : null;
             $dto->fileExtensions = $option->getFileExtension() ?: null;

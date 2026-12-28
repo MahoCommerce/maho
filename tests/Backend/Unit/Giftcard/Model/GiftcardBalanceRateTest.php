@@ -39,31 +39,31 @@ function giftcardDropTestRate(): void
     Mage_Directory_Model_Resource_Currency::clearRateCache();
 }
 
-afterEach(function () {
+afterEach(function (): void {
     giftcardDropTestRate();
 });
 
-it('values a card through the rate row that points the other way', function () {
-    $baseCode = (string) Mage::app()->getBaseCurrencyCode();
+it('values a card through the rate row that points the other way', function (): void {
+    $baseCode = Mage::app()->getBaseCurrencyCode();
     Mage::getModel('directory/currency')->saveRates([$baseCode => [GIFTCARD_BALANCE_CURRENCY => 2.0]]);
 
     expect(giftcardInTestCurrency(100.0)->getBalance($baseCode))->toBe(50.0);
 });
 
-it('refuses a card it cannot value in either direction', function () {
+it('refuses a card it cannot value in either direction', function (): void {
     $card = giftcardInTestCurrency(100.0);
 
-    expect(fn() => $card->getBalance((string) Mage::app()->getBaseCurrencyCode()))
+    expect(fn(): float => $card->getBalance(Mage::app()->getBaseCurrencyCode()))
         ->toThrow(Mage_Core_Exception::class);
 });
 
-it('reports the balance as it stands when no other currency is asked for', function () {
+it('reports the balance as it stands when no other currency is asked for', function (): void {
     expect(giftcardInTestCurrency(100.0)->getBalance())->toBe(100.0);
     expect(giftcardInTestCurrency(100.0)->getBalance(GIFTCARD_BALANCE_CURRENCY))->toBe(100.0);
 });
 
 // An unstamped quote names no currency, and the totals collector asks anyway on every render
-it('reports the balance as it stands for a caller that names no currency', function () {
+it('reports the balance as it stands for a caller that names no currency', function (): void {
     expect(giftcardInTestCurrency(100.0)->getBalanceIn(null))->toBe(100.0);
     expect(giftcardInTestCurrency(100.0)->getBalanceIn(''))->toBe(100.0);
 });

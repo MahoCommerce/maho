@@ -543,7 +543,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
             $tags[] = self::CACHE_TAG;
         }
 
-        if (!empty($this->_cacheSections)) {
+        if ($this->_cacheSections !== []) {
             /** @var Mage_Core_Model_Config_Element $xml */
             $xml = clone $this->_xml;
             foreach ($this->_cacheSections as $sectionName => $level) {
@@ -775,7 +775,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
             $moduleFiles[basename($file)] = $file;
         }
 
-        if (empty($moduleFiles)) {
+        if ($moduleFiles === []) {
             return false;
         }
 
@@ -824,7 +824,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      */
     protected function _isAllowedModule(string $moduleName): bool
     {
-        if (empty($this->_allowedModules)) {
+        if ($this->_allowedModules === []) {
             return true;
         }
         return in_array($moduleName, $this->_allowedModules);
@@ -881,7 +881,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         $sortedConfig->loadString('<config><modules/></config>');
 
         foreach ($unsortedConfig->getNode()->children() as $nodeName => $node) {
-            if ($nodeName != 'modules') {
+            if ($nodeName !== 'modules') {
                 $sortedConfig->getNode()->appendChild($node);
             }
         }
@@ -956,7 +956,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         if ($this->_moduleNamespaces === null) {
             $this->_moduleNamespaces = [];
             foreach ($this->_xml->xpath('modules/*') as $m) {
-                if ((string) $m->active == 'true') {
+                if ((string) $m->active === 'true') {
                     $moduleName = $m->getName();
                     $module = strtolower($moduleName);
                     $this->_moduleNamespaces[substr($module, 0, strpos($module, '_'))][$module] = $moduleName;
@@ -1136,26 +1136,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         $codePool = (string) $this->getModuleConfig($moduleName)->codePool;
         $dir = $this->getOptions()->getCodeDir() . DS . $codePool . DS . uc_words($moduleName, DS);
 
-        switch ($type) {
-            case 'etc':
-                $dir .= DS . 'etc';
-                break;
-
-            case 'controllers':
-                $dir .= DS . 'controllers';
-                break;
-
-            case 'sql':
-                $dir .= DS . 'sql';
-                break;
-
-            case 'data':
-                $dir .= DS . 'data';
-                break;
-
-            case 'locale':
-                $dir .= DS . 'locale';
-                break;
+        if (in_array($type, ['etc', 'controllers', 'sql', 'data', 'locale'], true)) {
+            $dir .= DS . $type;
         }
 
         $dir = str_replace('/', DS, $dir);
@@ -1469,7 +1451,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
             $pathValue = (string) $store->descend($path);
 
-            if (empty($allowValues)) {
+            if ($allowValues === []) {
                 $storeValues[$key] = $pathValue;
             } elseif (in_array($pathValue, $allowValues)) {
                 $storeValues[$key] = $pathValue;
@@ -1613,7 +1595,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     protected function _getResourceModelFactoryClassName(string $modelClass): false|string
     {
         $classArray = explode('/', $modelClass);
-        if (count($classArray) != 2) {
+        if (count($classArray) !== 2) {
             return false;
         }
 
@@ -1690,6 +1672,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      */
     protected function _isNodeNameHasUpperCase(Mage_Core_Model_Config_Element $event): bool
     {
-        return (strtolower($event->getName()) !== (string) $event->getName());
+        return (strtolower($event->getName()) !== $event->getName());
     }
 }

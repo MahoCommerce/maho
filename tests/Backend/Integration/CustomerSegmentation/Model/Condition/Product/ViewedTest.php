@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Product Viewed Condition Integration Tests', function () {
-    beforeEach(function () {
+describe('Product Viewed Condition Integration Tests', function (): void {
+    beforeEach(function (): void {
         $this->condition = Mage::getModel('customersegmentation/segment_condition_product_viewed');
         $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
 
@@ -18,12 +18,12 @@ describe('Product Viewed Condition Integration Tests', function () {
         setupTestData();
     });
 
-    test('loads all required attributes correctly', function () {
+    test('loads all required attributes correctly', function (): void {
         $this->condition->loadAttributeOptions();
         $options = $this->condition->getAttributeOption();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(7);
+        expect($options)->toHaveCount(7);
 
         // Check all required attributes exist
         $expectedAttributes = [
@@ -41,7 +41,7 @@ describe('Product Viewed Condition Integration Tests', function () {
         expect($options['product_sku'])->toBeString();
     });
 
-    test('returns correct input types for attributes', function () {
+    test('returns correct input types for attributes', function (): void {
         $numericAttributes = ['product_id', 'category_id', 'view_count', 'days_since_last_view'];
         foreach ($numericAttributes as $attr) {
             $this->condition->setAttribute($attr);
@@ -58,7 +58,7 @@ describe('Product Viewed Condition Integration Tests', function () {
         expect($this->condition->getInputType())->toBe('string');
     });
 
-    test('returns correct value element types for attributes', function () {
+    test('returns correct value element types for attributes', function (): void {
         $this->condition->setAttribute('last_viewed_at');
         expect($this->condition->getValueElementType())->toBe('date');
 
@@ -69,7 +69,7 @@ describe('Product Viewed Condition Integration Tests', function () {
         expect($this->condition->getValueElementType())->toBe('text');
     });
 
-    test('category select options are populated correctly', function () {
+    test('category select options are populated correctly', function (): void {
         $this->condition->setAttribute('category_id');
         $options = $this->condition->getValueSelectOptions();
 
@@ -80,8 +80,8 @@ describe('Product Viewed Condition Integration Tests', function () {
         expect($options[0]['value'])->toBe('');
     });
 
-    describe('SQL generation tests', function () {
-        test('generates correct SQL for product_id condition', function () {
+    describe('SQL generation tests', function (): void {
+        test('generates correct SQL for product_id condition', function (): void {
             $this->condition->setAttribute('product_id');
             $this->condition->setOperator('==');
             $this->condition->setValue('123');
@@ -95,7 +95,7 @@ describe('Product Viewed Condition Integration Tests', function () {
             expect($sql)->toContain('customer_id IS NOT NULL');
         });
 
-        test('generates correct SQL for product_name condition with joins', function () {
+        test('generates correct SQL for product_name condition with joins', function (): void {
             $this->condition->setAttribute('product_name');
             $this->condition->setOperator('{}');
             $this->condition->setValue('Test Product');
@@ -115,7 +115,7 @@ describe('Product Viewed Condition Integration Tests', function () {
                 ->and($sql)->toContain('pv.attribute_id = ' . $nameAttributeId);
         });
 
-        test('generates correct SQL for product_sku condition with product table join', function () {
+        test('generates correct SQL for product_sku condition with product table join', function (): void {
             $this->condition->setAttribute('product_sku');
             $this->condition->setOperator('==');
             $this->condition->setValue('TEST-SKU');
@@ -129,7 +129,7 @@ describe('Product Viewed Condition Integration Tests', function () {
             expect($sql)->toContain('p.sku =');
         });
 
-        test('generates correct SQL for category_id condition with category table join', function () {
+        test('generates correct SQL for category_id condition with category table join', function (): void {
             $this->condition->setAttribute('category_id');
             $this->condition->setOperator('==');
             $this->condition->setValue('5');
@@ -143,7 +143,7 @@ describe('Product Viewed Condition Integration Tests', function () {
             expect($sql)->toContain('ccp.category_id');
         });
 
-        test('generates correct SQL for view_count aggregation condition', function () {
+        test('generates correct SQL for view_count aggregation condition', function (): void {
             $this->condition->setAttribute('view_count');
             $this->condition->setOperator('>=');
             $this->condition->setValue('5');
@@ -159,7 +159,7 @@ describe('Product Viewed Condition Integration Tests', function () {
             expect($sql)->toContain('COUNT(*)');
         });
 
-        test('generates correct SQL for last_viewed_at condition', function () {
+        test('generates correct SQL for last_viewed_at condition', function (): void {
             $this->condition->setAttribute('last_viewed_at');
             $this->condition->setOperator('>=');
             $this->condition->setValue('2025-01-01');
@@ -174,7 +174,7 @@ describe('Product Viewed Condition Integration Tests', function () {
             expect($sql)->toContain('HAVING');
         });
 
-        test('generates correct SQL for days_since_last_view condition with utcDate preserved', function () {
+        test('generates correct SQL for days_since_last_view condition with utcDate preserved', function (): void {
             $this->condition->setAttribute('days_since_last_view');
             $this->condition->setOperator('<=');
             $this->condition->setValue('30');
@@ -193,18 +193,18 @@ describe('Product Viewed Condition Integration Tests', function () {
         });
     });
 
-    describe('Edge cases and error handling', function () {
-        test('handles invalid attribute gracefully', function () {
+    describe('Edge cases and error handling', function (): void {
+        test('handles invalid attribute gracefully', function (): void {
             $this->condition->setAttribute('invalid_attribute');
             $this->condition->setOperator('==');
             $this->condition->setValue('test');
 
             $sql = $this->condition->getConditionsSql($this->adapter);
 
-            expect($sql)->toBe(false);
+            expect($sql)->toBeFalse();
         });
 
-        test('handles empty values correctly', function () {
+        test('handles empty values correctly', function (): void {
             $this->condition->setAttribute('product_id');
             $this->condition->setOperator('==');
             $this->condition->setValue('');
@@ -215,7 +215,7 @@ describe('Product Viewed Condition Integration Tests', function () {
             expect($sql)->toContain('rv.product_id =');
         });
 
-        test('handles array values for IN operator', function () {
+        test('handles array values for IN operator', function (): void {
             $this->condition->setAttribute('product_id');
             $this->condition->setOperator('()');
             $this->condition->setValue('1,2,3');
@@ -227,7 +227,7 @@ describe('Product Viewed Condition Integration Tests', function () {
         });
     });
 
-    test('attribute name and string representation work correctly', function () {
+    test('attribute name and string representation work correctly', function (): void {
         $this->condition->setAttribute('product_name');
 
         $attributeName = $this->condition->getAttributeName();

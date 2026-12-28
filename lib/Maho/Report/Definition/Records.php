@@ -11,7 +11,7 @@ declare(strict_types=1);
 
 namespace Maho\Report\Definition;
 
-final class Records
+final readonly class Records
 {
     /**
      * @param list<string> $fields the field codes of a row, in the order of the columns
@@ -26,14 +26,14 @@ final class Records
      * @param string|null $routeTitle the title of the link, when the link does not open the row, such as "Redirect"
      */
     public function __construct(
-        public readonly array $fields,
-        public readonly string $idField,
-        public readonly string $aclResource,
-        public readonly string $apiPermission,
-        public readonly ?string $route = null,
-        public readonly ?string $routeParam = null,
-        public readonly array $routeQuery = [],
-        public readonly ?string $routeAclResource = null,
-        public readonly ?string $routeTitle = null,
+        public array $fields,
+        public string $idField,
+        public string $aclResource,
+        public string $apiPermission,
+        public ?string $route = null,
+        public ?string $routeParam = null,
+        public array $routeQuery = [],
+        public ?string $routeAclResource = null,
+        public ?string $routeTitle = null,
     ) {}
 }

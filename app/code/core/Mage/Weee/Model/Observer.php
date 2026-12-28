@@ -77,7 +77,7 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
         $table = $observer->getEvent()->getTable();
 
         $adapter = $select->getAdapter();
-        $websiteId = (int) Mage::app()->getStore($storeId)->getWebsiteId();
+        $websiteId = Mage::app()->getStore($storeId)->getWebsiteId();
         $customerGroupId = Mage::helper('customer')->getCurrentGroupId();
 
         /** @var \Maho\DataObject $response */

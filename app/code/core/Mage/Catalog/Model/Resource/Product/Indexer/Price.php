@@ -145,7 +145,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
             } else {
                 $parentIds = $this->getProductParentsByChild($productId);
 
-                if ($parentIds) {
+                if ($parentIds !== []) {
                     $processIds = array_merge($processIds, array_keys($parentIds));
                     $this->_copyRelationIndexData(array_keys($parentIds), [$productId]);
                     $this->_prepareTierPriceIndex($processIds);
@@ -220,7 +220,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      */
     public function reindexProductIds(array $ids): static
     {
-        if (empty($ids)) {
+        if ($ids === []) {
             return $this;
         }
         self::runWithTmpTableLock(function () use ($ids): void {
@@ -248,7 +248,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
                 }
             }
 
-            if (!empty($notCompositeIds)) {
+            if ($notCompositeIds !== []) {
                 $select = $write->select()
                     ->from(
                         ['l' => $this->getTable('catalog/product_relation')],
@@ -272,7 +272,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
                 }
             }
 
-            if (!empty($compositeIds)) {
+            if ($compositeIds !== []) {
                 $this->_copyRelationIndexData($compositeIds, $notCompositeIds);
             }
 
@@ -542,7 +542,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
             $table = $this->_getWebsiteDateTable();
             $write->delete($table);
 
-            if ($data) {
+            if ($data !== []) {
                 $write->insertMultiple($table, $data);
             }
             $write->commit();

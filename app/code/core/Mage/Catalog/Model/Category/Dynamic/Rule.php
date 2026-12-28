@@ -65,7 +65,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
 
             if ($this->getConditionsSerialized()) {
                 $conditions = $this->_decodeRuleData($this->getConditionsSerialized(), 'conditions_serialized');
-                if (is_array($conditions) && !empty($conditions)) {
+                if (is_array($conditions) && $conditions !== []) {
                     $combine->setConditions([])->loadArray($conditions);
                 }
             }
@@ -166,7 +166,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
         // Initialize conditions from serialized data
         if ($this->getConditionsSerialized()) {
             $conditions = $this->_decodeRuleData($this->getConditionsSerialized(), 'conditions_serialized');
-            if (is_array($conditions) && !empty($conditions)) {
+            if (is_array($conditions) && $conditions !== []) {
                 // Reset and reload conditions
                 $this->_conditions = $this->getConditionsInstance();
                 $this->_conditions->setRule($this)->setId('1')->setPrefix('conditions');
@@ -250,7 +250,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
     public function resolveParents(array $productIds): array
     {
         $mode = $this->getParentResolution() ?: self::PARENT_RESOLUTION_NONE;
-        if ($mode === self::PARENT_RESOLUTION_NONE || empty($productIds)) {
+        if ($mode === self::PARENT_RESOLUTION_NONE || $productIds === []) {
             return $productIds;
         }
 
@@ -260,7 +260,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
 
         $orphans = array_values(array_diff($productIds, array_keys($parentsByChild)));
         $keepOrphans = $mode !== self::PARENT_RESOLUTION_DISCARD_ORPHANS;
-        $composites = $keepOrphans || empty($orphans) ? [] : $resource->getCompositeProductIds($orphans);
+        $composites = $keepOrphans || $orphans === [] ? [] : $resource->getCompositeProductIds($orphans);
 
         // Keys dedupe two matched children that share a parent
         $resolved = [];

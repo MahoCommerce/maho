@@ -25,17 +25,17 @@ function themeBuildRoot(string ...$files): string
 /** @param list<string> $installed */
 function themeBuildLocator(array $installed): callable
 {
-    return fn(string $name) => in_array($name, $installed, true) ? "/usr/bin/$name" : null;
+    return fn(string $name): ?string => in_array($name, $installed, true) ? "/usr/bin/$name" : null;
 }
 
-it('installs with the manager whose lock file the project carries', function () {
+it('installs with the manager whose lock file the project carries', function (): void {
     $root = themeBuildRoot('bun.lock');
 
     expect(TailwindToolchain::resolveInstallCommand($root, themeBuildLocator(['npm', 'bun'])))
         ->toBe(['/usr/bin/bun', 'add', '--dev', ...TailwindToolchain::NPM_PACKAGES]);
 });
 
-it('falls back to the first installed manager when no lock file names one', function () {
+it('falls back to the first installed manager when no lock file names one', function (): void {
     $root = themeBuildRoot();
 
     expect(TailwindToolchain::resolveInstallCommand($root, themeBuildLocator(['bun'])))
@@ -44,14 +44,14 @@ it('falls back to the first installed manager when no lock file names one', func
         ->toBe(['/usr/bin/npm', 'install', '--save-dev', ...TailwindToolchain::NPM_PACKAGES]);
 });
 
-it('ignores a lock file whose manager is not installed', function () {
+it('ignores a lock file whose manager is not installed', function (): void {
     $root = themeBuildRoot('pnpm-lock.yaml');
 
     expect(TailwindToolchain::resolveInstallCommand($root, themeBuildLocator(['npm'])))
         ->toBe(['/usr/bin/npm', 'install', '--save-dev', ...TailwindToolchain::NPM_PACKAGES]);
 });
 
-it('installs the pinned versions when package.json already declares the toolchain', function () {
+it('installs the pinned versions when package.json already declares the toolchain', function (): void {
     $root = themeBuildRoot('package-lock.json');
     file_put_contents("$root/package.json", '{"devDependencies":{"@tailwindcss/cli":"^4.3.3"}}');
 
@@ -59,11 +59,11 @@ it('installs the pinned versions when package.json already declares the toolchai
         ->toBe(['/usr/bin/npm', 'install']);
 });
 
-it('reports no manager when none is installed', function () {
+it('reports no manager when none is installed', function (): void {
     expect(TailwindToolchain::resolveInstallCommand(themeBuildRoot(), themeBuildLocator([])))->toBeNull();
 });
 
-it('installs the majors that the package.json of Maho uses', function () {
+it('installs the majors that the package.json of Maho uses', function (): void {
     $package = Mage::helper('core')->jsonDecode((string) file_get_contents(MAHO_ROOT_DIR . '/package.json'));
     $versions = [...($package['dependencies'] ?? []), ...($package['devDependencies'] ?? [])];
 

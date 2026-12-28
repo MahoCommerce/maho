@@ -106,7 +106,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      */
     public function setQueueStartAtByString(?string $startAt): static
     {
-        if (is_null($startAt) || $startAt == '') {
+        if (is_null($startAt) || $startAt === '') {
             $this->setQueueStartAt(null);
         } else {
             $locale = Mage::app()->getLocale();
@@ -304,7 +304,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     public function setSaveStoresFlag(bool $value = true): static
     {
-        $this->_saveStoresFlag = (bool) $value;
+        $this->_saveStoresFlag = $value;
         return $this;
     }
 

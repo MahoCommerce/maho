@@ -157,7 +157,7 @@ class Maho_CatalogLinkRule_Model_Processor
             $this->purgeOrphanRuleLinks($adapter, $linkTable, $linkTypeId, array_keys($productRuleMap));
         }
 
-        if (empty($productRuleMap)) {
+        if ($productRuleMap === []) {
             return; // No products to process
         }
 

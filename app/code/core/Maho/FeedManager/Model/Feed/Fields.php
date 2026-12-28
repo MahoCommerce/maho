@@ -53,15 +53,15 @@ class Maho_FeedManager_Model_Feed_Fields
         $format = (string) $feed->getFileFormat();
 
         if ($format === 'xml' && $feed->getXmlStructure()) {
-            return self::structureTags(self::decode((string) $feed->getXmlStructure()));
+            return self::structureTags(self::decode($feed->getXmlStructure()));
         }
 
         if ($format === 'xml' && $feed->getXmlItemTemplate()) {
-            return self::templateTags((string) $feed->getXmlItemTemplate());
+            return self::templateTags($feed->getXmlItemTemplate());
         }
 
         if (in_array($format, ['json', 'jsonl'], true) && $feed->getJsonStructure()) {
-            $structure = self::decode((string) $feed->getJsonStructure());
+            $structure = self::decode($feed->getJsonStructure());
             if ($structure !== []) {
                 return self::structureProperties($structure);
             }

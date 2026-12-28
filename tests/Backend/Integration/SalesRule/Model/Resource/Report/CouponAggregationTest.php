@@ -24,7 +24,7 @@ function couponAggregationCleanUp(): void
 beforeEach(fn() => couponAggregationCleanUp());
 afterEach(fn() => couponAggregationCleanUp());
 
-it('counts only the orders that carry a coupon code', function () {
+it('counts only the orders that carry a coupon code', function (): void {
     $resource = Mage::getSingleton('core/resource');
 
     // An order without a coupon holds '' or NULL: the quote uses both for "no coupon".

@@ -38,8 +38,8 @@ function browserRuntimeFixture(string $dir, ?string $version, array $packages = 
     }
 }
 
-describe('Browser runtime', function () {
-    beforeEach(function () {
+describe('Browser runtime', function (): void {
+    beforeEach(function (): void {
         $this->dir = sys_get_temp_dir() . '/maho_browser_runtime_' . uniqid();
         mkdir($this->dir, 0755, true);
         $this->runtime = new Runtime();
@@ -47,20 +47,20 @@ describe('Browser runtime', function () {
         putenv(Runtime::BROWSERS_PATH_ENV);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         putenv(Runtime::RUNTIME_DIR_ENV);
         putenv(Runtime::BROWSERS_PATH_ENV);
         Mage::app()->getStore()->setConfig('system/browser/runtime_dir', '');
         \Maho\Io\File::rmdirRecursive($this->dir);
     });
 
-    it('pins the Playwright version the test suite uses', function () {
+    it('pins the Playwright version the test suite uses', function (): void {
         $lock = json_decode((string) file_get_contents(dirname(__DIR__, 5) . '/package-lock.json'), true);
         expect(Runtime::getPlaywrightVersion())->toBe($lock['packages']['node_modules/playwright']['version']);
         expect(Runtime::getPlaywrightVersion())->toMatch('/^\d+\.\d+\.\d+$/');
     });
 
-    it('resolves the runtime dir from the environment, then the config, then var', function () {
+    it('resolves the runtime dir from the environment, then the config, then var', function (): void {
         expect($this->runtime->getRuntimeDir())->toBe($this->dir);
 
         putenv(Runtime::RUNTIME_DIR_ENV);
@@ -71,14 +71,14 @@ describe('Browser runtime', function () {
         expect($this->runtime->getRuntimeDir())->toBe(Mage::getBaseDir('var') . DS . 'browser-runtime');
     });
 
-    it('keeps browsers next to the runtime unless PLAYWRIGHT_BROWSERS_PATH is set', function () {
+    it('keeps browsers next to the runtime unless PLAYWRIGHT_BROWSERS_PATH is set', function (): void {
         expect($this->runtime->getBrowsersDir())->toBe($this->dir . DS . 'browsers');
 
         putenv(Runtime::BROWSERS_PATH_ENV . '=/opt/ms-playwright');
         expect($this->runtime->getBrowsersDir())->toBe('/opt/ms-playwright');
     });
 
-    it('maps browsers to their Playwright install names and directory prefixes', function () {
+    it('maps browsers to their Playwright install names and directory prefixes', function (): void {
         expect(Browser::HeadlessShell->value)->toBe('chromium-headless-shell');
         expect(Browser::HeadlessShell->directoryPrefix())->toBe('chromium_headless_shell');
         expect(Browser::Chromium->directoryPrefix())->toBe('chromium');
@@ -87,17 +87,17 @@ describe('Browser runtime', function () {
         expect(fn() => Browser::fromOption('firefox'))->toThrow(InvalidArgumentException::class);
     });
 
-    it('reports an empty directory as not installed', function () {
+    it('reports an empty directory as not installed', function (): void {
         expect($this->runtime->isInstalled(Browser::HeadlessShell))->toBeFalse();
         expect($this->runtime->getBrowserRevision(Browser::HeadlessShell))->toBeNull();
     });
 
-    it('rejects a Playwright package whose version differs from the pin', function () {
+    it('rejects a Playwright package whose version differs from the pin', function (): void {
         browserRuntimeFixture($this->dir, '1.40.0', [], [Browser::HeadlessShell]);
         expect($this->runtime->isInstalled(Browser::HeadlessShell))->toBeFalse();
     });
 
-    it('requires every scanner package', function () {
+    it('requires every scanner package', function (): void {
         browserRuntimeFixture($this->dir, Runtime::getPlaywrightVersion(), [], [Browser::HeadlessShell]);
         expect($this->runtime->isInstalled(Browser::HeadlessShell))->toBeTrue();
         expect($this->runtime->isInstalled(Browser::HeadlessShell, ['@axe-core/playwright' => '^4']))->toBeFalse();
@@ -106,7 +106,7 @@ describe('Browser runtime', function () {
         expect($this->runtime->isInstalled(Browser::HeadlessShell, ['@axe-core/playwright' => '^4']))->toBeTrue();
     });
 
-    it('checks the browser build the package expects, per browser', function () {
+    it('checks the browser build the package expects, per browser', function (): void {
         browserRuntimeFixture($this->dir, Runtime::getPlaywrightVersion(), [], [Browser::HeadlessShell], '1300');
         expect($this->runtime->getBrowserRevision(Browser::Chromium))->toBe('1300');
         expect($this->runtime->isInstalled(Browser::HeadlessShell))->toBeTrue();
@@ -116,7 +116,7 @@ describe('Browser runtime', function () {
         expect($this->runtime->isInstalled(Browser::Chromium))->toBeTrue();
     });
 
-    it('honours a prebuilt browser cache from the environment', function () {
+    it('honours a prebuilt browser cache from the environment', function (): void {
         browserRuntimeFixture($this->dir, Runtime::getPlaywrightVersion());
         mkdir($this->dir . '/prebuilt/chromium_headless_shell-1223', 0755, true);
         expect($this->runtime->isInstalled(Browser::HeadlessShell))->toBeFalse();
@@ -125,7 +125,7 @@ describe('Browser runtime', function () {
         expect($this->runtime->isInstalled(Browser::HeadlessShell))->toBeTrue();
     });
 
-    it('follows a linked external package to its own browsers.json', function () {
+    it('follows a linked external package to its own browsers.json', function (): void {
         browserRuntimeFixture($this->dir . '/external', Runtime::getPlaywrightVersion(), [], [], '1500');
         mkdir($this->dir . '/node_modules', 0755, true);
         symlink($this->dir . '/external/node_modules/playwright', $this->dir . '/node_modules/playwright');
@@ -133,19 +133,19 @@ describe('Browser runtime', function () {
         expect($this->runtime->getBrowserRevision(Browser::HeadlessShell))->toBe('1500');
     });
 
-    it('does not report its own runtime dir as an external package', function () {
+    it('does not report its own runtime dir as an external package', function (): void {
         browserRuntimeFixture($this->dir, Runtime::getPlaywrightVersion());
         $external = $this->runtime->findExternalPlaywright();
         expect($external === null || !str_starts_with($external, realpath($this->dir)))->toBeTrue();
     });
 
-    it('refuses a runtime directory whose package.json belongs to another project', function () {
+    it('refuses a runtime directory whose package.json belongs to another project', function (): void {
         file_put_contents($this->dir . '/package.json', json_encode(['name' => 'some-other-project']));
         expect(fn() => $this->runtime->install(Browser::HeadlessShell))
             ->toThrow(Mage_Core_Exception::class, 'belongs to another project');
     });
 
-    it('reports requirement issues when the configured binaries do not exist', function () {
+    it('reports requirement issues when the configured binaries do not exist', function (): void {
         Mage::app()->getStore()->setConfig('system/browser/node_path', '/path/to/nowhere/node');
         Mage::app()->getStore()->setConfig('system/browser/npm_path', '/path/to/nowhere/npm');
 
@@ -159,7 +159,7 @@ describe('Browser runtime', function () {
         Mage::app()->getStore()->setConfig('system/browser/npm_path', 'npm');
     });
 
-    it('registers the accessibility scanner', function () {
+    it('registers the accessibility scanner', function (): void {
         $scanners = Runtime::scanners();
         expect($scanners)->toHaveKey('accessibilityscan');
         expect($scanners['accessibilityscan']->browser())->toBe(Browser::HeadlessShell);

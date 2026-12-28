@@ -31,7 +31,7 @@ function wysiwygTestRemoveDir(string $dir): void
     rmdir($dir);
 }
 
-describe('media browser storage on a registered media mount', function () {
+describe('media browser storage on a registered media mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_wysiwyg_' . uniqid();
         mkdir($this->root, 0777, true);

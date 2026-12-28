@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Platform Factory', function () {
-    test('returns all available platforms', function () {
+describe('Platform Factory', function (): void {
+    test('returns all available platforms', function (): void {
         $platforms = Maho_FeedManager_Model_Platform::getAvailablePlatforms();
         expect($platforms)->toBeArray()
             ->and($platforms)->toContain('google')
@@ -25,23 +25,23 @@ describe('Platform Factory', function () {
             ->and($platforms)->toHaveCount(9);
     });
 
-    test('getAdapter returns null for nonexistent platform', function () {
+    test('getAdapter returns null for nonexistent platform', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('nonexistent');
         expect($adapter)->toBeNull();
     });
 
-    test('hasAdapter returns true for registered platforms', function () {
+    test('hasAdapter returns true for registered platforms', function (): void {
         expect(Maho_FeedManager_Model_Platform::hasAdapter('google'))->toBeTrue();
         expect(Maho_FeedManager_Model_Platform::hasAdapter('facebook'))->toBeTrue();
         expect(Maho_FeedManager_Model_Platform::hasAdapter('custom'))->toBeTrue();
     });
 
-    test('hasAdapter returns false for unregistered platforms', function () {
+    test('hasAdapter returns false for unregistered platforms', function (): void {
         expect(Maho_FeedManager_Model_Platform::hasAdapter('nonexistent'))->toBeFalse();
         expect(Maho_FeedManager_Model_Platform::hasAdapter(''))->toBeFalse();
     });
 
-    test('getPlatformOptions returns non-empty array with empty key', function () {
+    test('getPlatformOptions returns non-empty array with empty key', function (): void {
         $options = Maho_FeedManager_Model_Platform::getPlatformOptions();
         expect($options)->toBeArray()
             ->and($options)->not->toBeEmpty()
@@ -50,14 +50,14 @@ describe('Platform Factory', function () {
             ->and($options)->toHaveKey('custom');
     });
 
-    test('getPlatformFormats returns supported formats for google', function () {
+    test('getPlatformFormats returns supported formats for google', function (): void {
         $formats = Maho_FeedManager_Model_Platform::getPlatformFormats('google');
         expect($formats)->toBeArray()
             ->and($formats)->not->toBeEmpty()
             ->and($formats)->toContain('xml');
     });
 
-    test('getPlatformFormats returns default formats for nonexistent platform', function () {
+    test('getPlatformFormats returns default formats for nonexistent platform', function (): void {
         $formats = Maho_FeedManager_Model_Platform::getPlatformFormats('nonexistent');
         expect($formats)->toBeArray()
             ->and($formats)->toContain('xml')
@@ -66,24 +66,24 @@ describe('Platform Factory', function () {
     });
 });
 
-describe('AdapterInterface compliance', function () {
+describe('AdapterInterface compliance', function (): void {
     $platformCodes = [
         'google', 'google_local_inventory', 'facebook', 'bing',
         'pinterest', 'idealo', 'trovaprezzi', 'openai', 'custom',
     ];
 
     foreach ($platformCodes as $code) {
-        test("{$code} getCode returns correct code", function () use ($code) {
+        test("{$code} getCode returns correct code", function () use ($code): void {
             $adapter = Maho_FeedManager_Model_Platform::getAdapter($code);
             expect($adapter->getCode())->toBe($code);
         });
 
-        test("{$code} getName returns non-empty string", function () use ($code) {
+        test("{$code} getName returns non-empty string", function () use ($code): void {
             $adapter = Maho_FeedManager_Model_Platform::getAdapter($code);
             expect($adapter->getName())->toBeString()->not->toBeEmpty();
         });
 
-        test("{$code} getSupportedFormats returns non-empty array of strings", function () use ($code) {
+        test("{$code} getSupportedFormats returns non-empty array of strings", function () use ($code): void {
             $adapter = Maho_FeedManager_Model_Platform::getAdapter($code);
             $formats = $adapter->getSupportedFormats();
             expect($formats)->toBeArray()->not->toBeEmpty();
@@ -92,12 +92,12 @@ describe('AdapterInterface compliance', function () {
             }
         });
 
-        test("{$code} getDefaultFormat is in supported formats", function () use ($code) {
+        test("{$code} getDefaultFormat is in supported formats", function () use ($code): void {
             $adapter = Maho_FeedManager_Model_Platform::getAdapter($code);
             expect($adapter->getDefaultFormat())->toBeIn($adapter->getSupportedFormats());
         });
 
-        test("{$code} getAllAttributes includes all required attributes", function () use ($code) {
+        test("{$code} getAllAttributes includes all required attributes", function () use ($code): void {
             $adapter = Maho_FeedManager_Model_Platform::getAdapter($code);
             $all = $adapter->getAllAttributes();
             $required = $adapter->getRequiredAttributes();
@@ -107,7 +107,7 @@ describe('AdapterInterface compliance', function () {
             }
         });
 
-        test("{$code} getAllAttributes includes all optional attributes", function () use ($code) {
+        test("{$code} getAllAttributes includes all optional attributes", function () use ($code): void {
             $adapter = Maho_FeedManager_Model_Platform::getAdapter($code);
             $all = $adapter->getAllAttributes();
             $optional = $adapter->getOptionalAttributes();
@@ -118,18 +118,18 @@ describe('AdapterInterface compliance', function () {
         });
 
         // A dynamic rule belongs to the merchant, who can change it or delete it
-        test("{$code} default mappings use no dynamic rule", function () use ($code) {
+        test("{$code} default mappings use no dynamic rule", function () use ($code): void {
             $mappings = Maho_FeedManager_Model_Platform::getAdapter($code)->getDefaultMappings();
             expect(Maho_FeedManager_Model_Feed_Fields::collectRuleCodes($mappings))->toBe([]);
         });
 
-        test("{$code} transformProductData keeps a plain title", function () use ($code) {
+        test("{$code} transformProductData keeps a plain title", function () use ($code): void {
             $adapter = Maho_FeedManager_Model_Platform::getAdapter($code);
             $result = $adapter->transformProductData(['title' => 'Test Product']);
             expect($result['title'] ?? null)->toBe('Test Product');
         });
 
-        test("{$code} validateProductData names each missing required attribute", function () use ($code) {
+        test("{$code} validateProductData names each missing required attribute", function () use ($code): void {
             $adapter = Maho_FeedManager_Model_Platform::getAdapter($code);
             $required = array_keys(array_filter($adapter->getRequiredAttributes(), fn(array $config): bool => !empty($config['required'])));
             $missing = array_map(fn(string $attribute): string => "Missing required attribute: {$attribute}", $required);
@@ -139,8 +139,8 @@ describe('AdapterInterface compliance', function () {
     }
 });
 
-describe('Google Platform', function () {
-    test('required attributes include core shopping fields', function () {
+describe('Google Platform', function (): void {
+    test('required attributes include core shopping fields', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('google');
         $required = $adapter->getRequiredAttributes();
         expect($required)->toHaveKey('id')
@@ -154,20 +154,20 @@ describe('Google Platform', function () {
             ->and($required)->toHaveKey('google_product_category');
     });
 
-    test('has Atom and Google namespaces', function () {
+    test('has Atom and Google namespaces', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('google');
         $ns = $adapter->getNamespaces();
         expect($ns)->toHaveKey('xmlns')
             ->and($ns)->toHaveKey('xmlns:g');
     });
 
-    test('validates missing required attributes', function () {
+    test('validates missing required attributes', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('google');
         $errors = $adapter->validateProductData([]);
         expect($errors)->not->toBeEmpty();
     });
 
-    test('validates valid product data with no extra errors', function () {
+    test('validates valid product data with no extra errors', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('google');
         $errors = $adapter->validateProductData([
             'id' => 'SKU-001',
@@ -184,22 +184,22 @@ describe('Google Platform', function () {
     });
 });
 
-describe('Facebook Platform', function () {
-    test('required attributes include condition', function () {
+describe('Facebook Platform', function (): void {
+    test('required attributes include condition', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('facebook');
         $required = $adapter->getRequiredAttributes();
         expect($required)->toHaveKey('condition');
     });
 });
 
-describe('Idealo Platform', function () {
-    test('supports only csv format', function () {
+describe('Idealo Platform', function (): void {
+    test('supports only csv format', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('idealo');
         $formats = $adapter->getSupportedFormats();
         expect($formats)->toBe(['csv']);
     });
 
-    test('required attributes include sku, brand, eans', function () {
+    test('required attributes include sku, brand, eans', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('idealo');
         $required = $adapter->getRequiredAttributes();
         expect($required)->toHaveKey('sku')
@@ -209,14 +209,14 @@ describe('Idealo Platform', function () {
     });
 });
 
-describe('Trovaprezzi Platform', function () {
-    test('supports only xml format', function () {
+describe('Trovaprezzi Platform', function (): void {
+    test('supports only xml format', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('trovaprezzi');
         $formats = $adapter->getSupportedFormats();
         expect($formats)->toBe(['xml']);
     });
 
-    test('required attributes include EanCode and Stock', function () {
+    test('required attributes include EanCode and Stock', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('trovaprezzi');
         $required = $adapter->getRequiredAttributes();
         expect($required)->toHaveKey('EanCode')
@@ -224,13 +224,13 @@ describe('Trovaprezzi Platform', function () {
     });
 });
 
-describe('OpenAI Platform', function () {
-    test('default format is jsonl', function () {
+describe('OpenAI Platform', function (): void {
+    test('default format is jsonl', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('openai');
         expect($adapter->getDefaultFormat())->toBe('jsonl');
     });
 
-    test('required attributes include store_name and return_policy', function () {
+    test('required attributes include store_name and return_policy', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('openai');
         $required = $adapter->getRequiredAttributes();
         expect($required)->toHaveKey('store_name')
@@ -240,21 +240,21 @@ describe('OpenAI Platform', function () {
     });
 });
 
-describe('Custom Platform', function () {
-    test('has no required attributes', function () {
+describe('Custom Platform', function (): void {
+    test('has no required attributes', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('custom');
         expect($adapter->getRequiredAttributes())->toBeEmpty();
     });
 
-    test('validates product data with no errors', function () {
+    test('validates product data with no errors', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('custom');
         $errors = $adapter->validateProductData([]);
         expect($errors)->toBeEmpty();
     });
 });
 
-describe('Google Local Inventory Platform', function () {
-    test('required attributes include store_code and availability', function () {
+describe('Google Local Inventory Platform', function (): void {
+    test('required attributes include store_code and availability', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('google_local_inventory');
         $required = $adapter->getRequiredAttributes();
         expect($required)->toHaveKey('id')
@@ -262,7 +262,7 @@ describe('Google Local Inventory Platform', function () {
             ->and($required)->toHaveKey('availability');
     });
 
-    test('namespaces every attribute, id included', function () {
+    test('namespaces every attribute, id included', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('google_local_inventory');
         $namespaced = $adapter->getNamespacedAttributes();
         expect($namespaced)->toContain('id')
@@ -271,7 +271,7 @@ describe('Google Local Inventory Platform', function () {
             ->and($namespaced)->toBe(array_keys($adapter->getAllAttributes()));
     });
 
-    test('default XML structure prefixes every tag with g', function () {
+    test('default XML structure prefixes every tag with g', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('google_local_inventory');
         $tags = array_column($adapter->getDefaultXmlStructure(), 'tag');
         expect($tags)->toContain('g:id')
@@ -283,8 +283,8 @@ describe('Google Local Inventory Platform', function () {
     });
 });
 
-describe('Default XML structure', function () {
-    test('google keeps title and link unprefixed and prefixes id and price', function () {
+describe('Default XML structure', function (): void {
+    test('google keeps title and link unprefixed and prefixes id and price', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('google');
         $structure = $adapter->getDefaultXmlStructure();
         $tags = array_column($structure, 'tag');
@@ -295,7 +295,7 @@ describe('Default XML structure', function () {
             ->and($tags)->not->toContain('g:title');
     });
 
-    test('carries source mapping, cdata and optional flags', function () {
+    test('carries source mapping, cdata and optional flags', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('google');
         $structure = array_column($adapter->getDefaultXmlStructure(), null, 'tag');
 
@@ -307,7 +307,7 @@ describe('Default XML structure', function () {
             ->and($structure['g:gtin']['optional'])->toBeTrue();
     });
 
-    test('platforms without namespaces keep plain tags', function () {
+    test('platforms without namespaces keep plain tags', function (): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter('custom');
         $structure = $adapter->getDefaultXmlStructure();
         expect($structure)->not->toBeEmpty();
@@ -317,8 +317,8 @@ describe('Default XML structure', function () {
     });
 });
 
-describe('Platform properties', function () {
-    test('category mapping support', function (string $code, bool $expected) {
+describe('Platform properties', function (): void {
+    test('category mapping support', function (string $code, bool $expected): void {
         expect(Maho_FeedManager_Model_Platform::getAdapter($code)->supportsCategoryMapping())->toBe($expected);
     })->with([
         'google' => ['google', true],
@@ -332,7 +332,7 @@ describe('Platform properties', function () {
         'google_local_inventory' => ['google_local_inventory', false],
     ]);
 
-    test('supported formats', function (string $code, array $formats) {
+    test('supported formats', function (string $code, array $formats): void {
         expect(Maho_FeedManager_Model_Platform::getAdapter($code)->getSupportedFormats())->toContain(...$formats);
     })->with([
         'facebook' => ['facebook', ['xml', 'csv']],
@@ -342,7 +342,7 @@ describe('Platform properties', function () {
         'google_local_inventory' => ['google_local_inventory', ['xml', 'csv']],
     ]);
 
-    test('root and item elements', function (string $code, string $root, string $item) {
+    test('root and item elements', function (string $code, string $root, string $item): void {
         $adapter = Maho_FeedManager_Model_Platform::getAdapter($code);
         expect($adapter->getRootElement())->toBe($root)
             ->and($adapter->getItemElement())->toBe($item);
@@ -355,7 +355,7 @@ describe('Platform properties', function () {
         'custom' => ['custom', 'products', 'product'],
     ]);
 
-    test('no namespaces', function (string $code) {
+    test('no namespaces', function (string $code): void {
         expect(Maho_FeedManager_Model_Platform::getAdapter($code)->getNamespaces())->toBeEmpty();
     })->with(['openai', 'custom']);
 });

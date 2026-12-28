@@ -67,8 +67,8 @@ class Qaj_Test_AdminAreaProbe
     }
 }
 
-describe('runAndNotify()', function () {
-    test('the job runs the observers of the admin area', function () {
+describe('runAndNotify()', function (): void {
+    test('the job runs the observers of the admin area', function (): void {
         $title = 'qaj-area-' . uniqid();
         Qaj_Test_AdminAreaProbe::$calls = 0;
         Mage::getConfig()->setNode('adminhtml/events/qaj_area_event/observers/qaj/class', Qaj_Test_AdminAreaProbe::class);
@@ -89,7 +89,7 @@ describe('runAndNotify()', function () {
         expect(Qaj_Test_AdminAreaProbe::$calls)->toBe(1);
     });
 
-    test('a finished job sends its text as a notice to the administrator', function () {
+    test('a finished job sends its text as a notice to the administrator', function (): void {
         $title = 'qaj-done-' . uniqid();
         $adminUserId = qajAdminUserId();
 
@@ -110,7 +110,7 @@ describe('runAndNotify()', function () {
             ->and($notices[0]['acl_resource'])->toBeNull();
     });
 
-    test('a failed job sends a major message and throws again, so the queue retries', function () {
+    test('a failed job sends a major message and throws again, so the queue retries', function (): void {
         $title = 'qaj-failed-' . uniqid();
 
         $run = fn() => Mage::helper('adminnotification')->runAndNotify(
@@ -131,7 +131,7 @@ describe('runAndNotify()', function () {
             ->and($notices[0]['acl_resource'])->toBe('system/config');
     });
 
-    test('an error in the data sends one major message and stops, because a retry does not fix it', function () {
+    test('an error in the data sends one major message and stops, because a retry does not fix it', function (): void {
         $title = 'qaj-data-' . uniqid();
 
         Mage::helper('adminnotification')->runAndNotify(
@@ -149,7 +149,7 @@ describe('runAndNotify()', function () {
             ->and($notices[0]['description'])->not->toContain('tries again');
     });
 
-    test('the link of a message has no secret key', function () {
+    test('the link of a message has no secret key', function (): void {
         $title = 'qaj-link-' . uniqid();
 
         Mage::helper('adminnotification')->notifyAdmin(
@@ -179,8 +179,8 @@ class Qaj_Test_RuleSavedDuringRun extends Mage_CatalogRule_Model_Rule
     }
 }
 
-describe('Admin actions that run in the queue', function () {
-    test('Apply Rules of the catalog price rules queues one run', function () {
+describe('Admin actions that run in the queue', function (): void {
+    test('Apply Rules of the catalog price rules queues one run', function (): void {
         $dedupeKey = Mage_CatalogRule_Model_ApplyAllMessage::DEDUPE_KEY;
         qajTakeMessages($dedupeKey);
 
@@ -193,7 +193,7 @@ describe('Admin actions that run in the queue', function () {
             ->and($messages[0]['message_class'])->toBe(Mage_CatalogRule_Model_ApplyAllMessage::class);
     });
 
-    test('Apply Rules while the catalog price rules are applied queues one more run', function () {
+    test('Apply Rules while the catalog price rules are applied queues one more run', function (): void {
         $dedupeKey = Mage_CatalogRule_Model_ApplyAllMessage::DEDUPE_KEY;
         qajTakeMessages($dedupeKey);
         $resource = Mage::getSingleton('core/resource');
@@ -209,7 +209,7 @@ describe('Admin actions that run in the queue', function () {
         expect(qajTakeMessages($dedupeKey))->toHaveCount(2);
     });
 
-    test('the apply handler clears the "rules not applied" flag and sends a notice', function () {
+    test('the apply handler clears the "rules not applied" flag and sends a notice', function (): void {
         Mage::getModel('catalogrule/flag')->loadSelf()->setState(1)->save();
 
         (new Mage_CatalogRule_Model_ApplyAllMessageHandler())
@@ -223,7 +223,7 @@ describe('Admin actions that run in the queue', function () {
             ->and(Mage::getSingleton('core/lock')->isHeld(Mage_CatalogRule_Model_Rule::APPLY_LOCK))->toBeFalse();
     });
 
-    test('a rule saved during the run keeps the "rules not applied" flag, because its change is not in the prices', function () {
+    test('a rule saved during the run keeps the "rules not applied" flag, because its change is not in the prices', function (): void {
         $flag = Mage::getModel('catalogrule/flag')->loadSelf()->setState(1)->save();
         // An older time than the save in the run, which writes the current second
         $resource = Mage::getSingleton('core/resource');
@@ -244,7 +244,7 @@ describe('Admin actions that run in the queue', function () {
         expect($state)->toBe(1);
     });
 
-    test('Generate of a sitemap queues one run for each sitemap', function () {
+    test('Generate of a sitemap queues one run for each sitemap', function (): void {
         $sitemap = Mage::getModel('sitemap/sitemap');
         $sitemap->setId(990001);
         $dedupeKey = (new Mage_Sitemap_Model_GenerateMessage(990001))->getDedupeKey();
@@ -258,14 +258,14 @@ describe('Admin actions that run in the queue', function () {
             ->and($messages[0]['message_class'])->toBe(Mage_Sitemap_Model_GenerateMessage::class);
     });
 
-    test('a queued sitemap that an administrator deleted sends no message', function () {
+    test('a queued sitemap that an administrator deleted sends no message', function (): void {
         (new Mage_Sitemap_Model_GenerateMessageHandler())
             ->generate(new Mage_Sitemap_Model_GenerateMessage(990002, qajAdminUserId()));
 
         expect(qajTakeNotices('The sitemap'))->toBe([]);
     });
 
-    test('Refresh of a segment queues one run and marks the segment pending', function () {
+    test('Refresh of a segment queues one run and marks the segment pending', function (): void {
         $segment = Mage::getModel('customersegmentation/segment');
         $segment->setName('qaj-segment-' . uniqid());
         $segment->setIsActive();
@@ -295,7 +295,7 @@ describe('Admin actions that run in the queue', function () {
             ->and($status)->toBe(Maho_CustomerSegmentation_Model_Segment::STATUS_PENDING);
     });
 
-    test('Refresh while the segment is refreshed queues one more refresh', function () {
+    test('Refresh while the segment is refreshed queues one more refresh', function (): void {
         $segment = Mage::getModel('customersegmentation/segment')->setId(990004);
         $dedupeKey = (new Maho_CustomerSegmentation_Model_RefreshMessage(990004))->getDedupeKey();
         qajTakeMessages($dedupeKey);
@@ -313,21 +313,21 @@ describe('Admin actions that run in the queue', function () {
         expect(qajTakeMessages($dedupeKey))->toHaveCount(2);
     });
 
-    test('a queued refresh of a segment that an administrator deleted sends no message', function () {
+    test('a queued refresh of a segment that an administrator deleted sends no message', function (): void {
         (new Maho_CustomerSegmentation_Model_RefreshMessageHandler())
             ->refresh(new Maho_CustomerSegmentation_Model_RefreshMessage(990003, qajAdminUserId()));
 
         expect(qajTakeNotices('The segment'))->toBe([]);
     });
 
-    test('a lifetime refresh of an unknown report sends no message', function () {
+    test('a lifetime refresh of an unknown report sends no message', function (): void {
         (new Mage_Reports_Model_Queue_RefreshStatisticsHandler())
             ->__invoke(new Mage_Reports_Model_Queue_RefreshStatistics('qaj-unknown', qajAdminUserId()));
 
         expect(qajTakeNotices('The lifetime statistics'))->toBe([]);
     });
 
-    test('a lifetime refresh tells the administrator who clicked, and an API refresh tells nobody', function () {
+    test('a lifetime refresh tells the administrator who clicked, and an API refresh tells nobody', function (): void {
         $handler = new Mage_Reports_Model_Queue_RefreshStatisticsHandler();
         $adminUserId = qajAdminUserId();
 
@@ -343,7 +343,7 @@ describe('Admin actions that run in the queue', function () {
             ->and($byApi)->toBe([]);
     });
 
-    test('a queue worker has a handler for each admin message', function () {
+    test('a queue worker has a handler for each admin message', function (): void {
         expect(Maho\Queue\HandlerRegistry::allowedMessageClasses())->toContain(
             Mage_CatalogRule_Model_ApplyAllMessage::class,
             Mage_Sitemap_Model_GenerateMessage::class,

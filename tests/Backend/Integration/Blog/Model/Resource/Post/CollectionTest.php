@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Blog Post Collection', function () {
-    beforeEach(function () {
+describe('Blog Post Collection', function (): void {
+    beforeEach(function (): void {
         $this->collection = Mage::getResourceModel('blog/post_collection');
 
         // Create test posts
@@ -53,14 +53,14 @@ describe('Blog Post Collection', function () {
         $this->testPosts[] = $post4;
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         // Clean up test posts
         foreach ($this->testPosts as $post) {
             $post->delete();
         }
     });
 
-    test('can filter by active status using static attribute', function () {
+    test('can filter by active status using static attribute', function (): void {
         $activeCollection = Mage::getResourceModel('blog/post_collection')
             ->addFieldToFilter('is_active', 1);
 
@@ -71,7 +71,7 @@ describe('Blog Post Collection', function () {
         expect($activeCollection->getSize())->toBeGreaterThanOrEqual(3);
     });
 
-    test('can filter by title using static attribute', function () {
+    test('can filter by title using static attribute', function (): void {
         $titleCollection = Mage::getResourceModel('blog/post_collection')
             ->addFieldToFilter('title', 'Active Past Post'); // Exact match
 
@@ -81,7 +81,7 @@ describe('Blog Post Collection', function () {
         expect($post->getTitle())->toBe('Active Past Post');
     });
 
-    test('addPublishedFilter keeps active posts published today or earlier', function () {
+    test('addPublishedFilter keeps active posts published today or earlier', function (): void {
         $future = Mage::app()->getLocale()->utcToStore()->modify('+1 year')->format(Mage_Core_Model_Locale::DATE_FORMAT);
         $futurePost = Mage::getModel('blog/post');
         $futurePost->setTitle('Scheduled Post');
@@ -91,7 +91,7 @@ describe('Blog Post Collection', function () {
         $futurePost->save();
         $this->testPosts[] = $futurePost;
 
-        $ids = array_map('intval', Mage::getResourceModel('blog/post_collection')->addPublishedFilter()->getAllIds());
+        $ids = array_map(intval(...), Mage::getResourceModel('blog/post_collection')->addPublishedFilter()->getAllIds());
 
         expect($ids)->toContain((int) $this->testPosts[0]->getId())
             ->toContain((int) $this->testPosts[3]->getId())
@@ -99,7 +99,7 @@ describe('Blog Post Collection', function () {
             ->not->toContain((int) $futurePost->getId());
     });
 
-    test('smart attribute filtering works for static attributes', function () {
+    test('smart attribute filtering works for static attributes', function (): void {
         $collection = Mage::getResourceModel('blog/post_collection')
             ->addAttributeToFilter('title', 'Active Past Post');
 
@@ -110,7 +110,7 @@ describe('Blog Post Collection', function () {
         expect($post->getTitle())->toBe('Active Past Post');
     });
 
-    test('can order by static attributes', function () {
+    test('can order by static attributes', function (): void {
         // Test with our specific test data
         $collection = Mage::getResourceModel('blog/post_collection')
             ->addFieldToFilter('title', ['in' => ['Active Past Post', 'Active Future Post']])
@@ -129,7 +129,7 @@ describe('Blog Post Collection', function () {
         expect($titles[1])->toBe('Active Past Post');
     });
 
-    test('can select specific attributes', function () {
+    test('can select specific attributes', function (): void {
         $this->collection->addAttributeToSelect(['title', 'is_active']);
         $this->collection->load();
 
@@ -139,7 +139,7 @@ describe('Blog Post Collection', function () {
         }
     });
 
-    test('prevents infinite loop in attribute filtering', function () {
+    test('prevents infinite loop in attribute filtering', function (): void {
         // This should not cause infinite recursion
         $collection = Mage::getResourceModel('blog/post_collection')
             ->addAttributeToFilter('title', 'Test')

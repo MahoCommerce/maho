@@ -12,14 +12,14 @@ use Maho\Db\Adapter\Pdo\Mysql;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if (!($this->adapter instanceof Mysql)) {
         $this->markTestSkipped('MySQL-only test: the server error codes are MySQL and MariaDB codes.');
     }
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->adapter instanceof Mysql) {
         while ($this->adapter->getTransactionLevel() > 0) {
             $this->adapter->rollBack();
@@ -29,7 +29,7 @@ afterEach(function () {
     }
 });
 
-it('keeps transaction levels until the caller rolls back', function (int $errorCode, string $sqlState) {
+it('keeps transaction levels until the caller rolls back', function (int $errorCode, string $sqlState): void {
     // SIGNAL gives the same server error on each run, with no second connection that races.
     $this->adapter->query('DROP PROCEDURE IF EXISTS test_raise_error');
     $this->adapter->query(
@@ -51,7 +51,7 @@ it('keeps transaction levels until the caller rolls back', function (int $errorC
     'MariaDB snapshot isolation conflict' => [1020, 'HY000'],
 ]);
 
-it('keeps the transaction usable after a lock wait timeout', function () {
+it('keeps the transaction usable after a lock wait timeout', function (): void {
     // With innodb_rollback_on_timeout=OFF (the default), the server rolls back only the statement.
     if (!in_array($this->adapter->fetchOne('SELECT @@GLOBAL.innodb_rollback_on_timeout'), [0, '0', 'OFF'], true)) {
         $this->markTestSkipped('The server runs with innodb_rollback_on_timeout=ON.');
@@ -67,7 +67,7 @@ it('keeps the transaction usable after a lock wait timeout', function () {
     expect((int) $this->adapter->fetchOne('SELECT 1'))->toBe(1);
 });
 
-it('refuses the outer commit after a deadlock, then works again', function () {
+it('refuses the outer commit after a deadlock, then works again', function (): void {
     // SIGNAL does not roll back the server transaction. The adapter reacts to the error code only.
     $this->adapter->query('DROP PROCEDURE IF EXISTS test_raise_error');
     $this->adapter->query("CREATE PROCEDURE test_raise_error() SIGNAL SQLSTATE '40001' SET MYSQL_ERRNO = 1213");
@@ -88,7 +88,7 @@ it('refuses the outer commit after a deadlock, then works again', function () {
     expect((int) $this->adapter->fetchOne('SELECT 1'))->toBe(1);
 });
 
-it('releases a named lock after a deadlock', function () {
+it('releases a named lock after a deadlock', function (): void {
     $this->adapter->query('DROP PROCEDURE IF EXISTS test_raise_error');
     $this->adapter->query("CREATE PROCEDURE test_raise_error() SIGNAL SQLSTATE '40001' SET MYSQL_ERRNO = 1213");
 

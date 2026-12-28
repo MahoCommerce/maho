@@ -328,7 +328,7 @@ function layeringFound(string $rule): array
     };
 }
 
-it('creates an exception with a status code only at the API edge', function () {
+it('creates an exception with a status code only at the API edge', function (): void {
     $messages = layeringRatchet(
         layeringFound('http exception'),
         LAYERING_HTTP_EXCEPTION_ALLOWLIST,
@@ -339,7 +339,7 @@ it('creates an exception with a status code only at the API edge', function () {
     expect($messages)->toBe([], implode("\n", $messages));
 });
 
-it('keeps the request and the session out of every service', function () {
+it('keeps the request and the session out of every service', function (): void {
     $messages = layeringRatchet(
         layeringFound('service input'),
         LAYERING_SERVICE_INPUT_ALLOWLIST,
@@ -350,7 +350,7 @@ it('keeps the request and the session out of every service', function () {
     expect($messages)->toBe([], implode("\n", $messages));
 });
 
-it('keeps the classes and the helpers of the API module out of every service', function () {
+it('keeps the classes and the helpers of the API module out of every service', function (): void {
     $messages = layeringRatchet(
         layeringFound('service api'),
         LAYERING_SERVICE_API_ALLOWLIST,
@@ -361,7 +361,7 @@ it('keeps the classes and the helpers of the API module out of every service', f
     expect($messages)->toBe([], implode("\n", $messages));
 });
 
-it('keeps the area of the request out of every service', function () {
+it('keeps the area of the request out of every service', function (): void {
     $messages = layeringRatchet(
         layeringFound('service area'),
         LAYERING_SERVICE_AREA_ALLOWLIST,
@@ -372,7 +372,7 @@ it('keeps the area of the request out of every service', function () {
     expect($messages)->toBe([], implode("\n", $messages));
 });
 
-it('keeps the transport that called out of every service', function () {
+it('keeps the transport that called out of every service', function (): void {
     $messages = layeringRatchet(
         layeringFound('service channel'),
         LAYERING_SERVICE_CHANNEL_ALLOWLIST,
@@ -383,7 +383,7 @@ it('keeps the transport that called out of every service', function () {
     expect($messages)->toBe([], implode("\n", $messages));
 });
 
-it('leaves rate limits and honeypot checks to the services', function () {
+it('leaves rate limits and honeypot checks to the services', function (): void {
     $messages = layeringRatchet(
         layeringFound('transport gate'),
         LAYERING_TRANSPORT_GATE_ALLOWLIST,
@@ -394,7 +394,7 @@ it('leaves rate limits and honeypot checks to the services', function () {
     expect($messages)->toBe([], implode("\n", $messages));
 });
 
-it('leaves the save and the delete of a model to the services', function (string $rule, array $allowed, array $permanent) {
+it('leaves the save and the delete of a model to the services', function (string $rule, array $allowed, array $permanent): void {
     $messages = layeringRatchet(
         layeringFound($rule),
         $allowed,
@@ -409,7 +409,7 @@ it('leaves the save and the delete of a model to the services', function (string
     'a controller' => ['controller write', LAYERING_CONTROLLER_WRITE_ALLOWLIST, LAYERING_CONTROLLER_WRITE_PERMANENT],
 ]);
 
-it('adds a permanent entry only with a decision of a maintainer', function () {
+it('adds a permanent entry only with a decision of a maintainer', function (): void {
     $totals = [];
     foreach (array_keys(LAYERING_PERMANENT_TOTALS) as $name) {
         $list = constant($name);
@@ -426,7 +426,7 @@ it('adds a permanent entry only with a decision of a maintainer', function () {
         );
 });
 
-it('fails on a new match and on an entry that is higher than the count', function () {
+it('fails on a new match and on an entry that is higher than the count', function (): void {
     $permanent = ['b.php' => [2, 'a reason']];
 
     expect(layeringRatchet(['a.php' => 1, 'b.php' => 2], [], $permanent, 'Fix it.'))

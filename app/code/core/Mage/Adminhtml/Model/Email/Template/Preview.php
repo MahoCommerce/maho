@@ -116,7 +116,7 @@ class Mage_Adminhtml_Model_Email_Template_Preview extends Mage_Cms_Model_Preview
             'customer' => Mage::getModel('customer/customer')->setData([
                 ...self::SAMPLE_CUSTOMER,
                 'store_id' => (int) $store->getId(),
-                'website_id' => (int) $store->getWebsiteId(),
+                'website_id' => $store->getWebsiteId(),
             ]),
             'customer_name' => $name,
             'customer_email' => self::SAMPLE_CUSTOMER['email'],

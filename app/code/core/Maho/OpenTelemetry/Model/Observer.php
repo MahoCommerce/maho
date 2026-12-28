@@ -29,7 +29,7 @@ class Maho_OpenTelemetry_Model_Observer
                 return;
             }
             // getPayment() returns false, not null, when the order has no payment row
-            $paymentMethod = (string) (($order->getPayment() ?: null)?->getMethod() ?? '');
+            $paymentMethod = ($order->getPayment() ?: null)?->getMethod() ?? '';
             $tracer->getActiveSpan()?->addEvent('maho.order.placed', [
                 'maho.order.increment_id' => (string) $order->getIncrementId(),
                 'maho.order.grand_total' => (float) $order->getGrandTotal(),

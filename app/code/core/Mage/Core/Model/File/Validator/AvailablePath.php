@@ -118,7 +118,7 @@ class Mage_Core_Model_File_Validator_AvailablePath
 
     public function getMessage(): string
     {
-        return empty($this->messages) ? '' : $this->messages[0];
+        return $this->messages === [] ? '' : $this->messages[0];
     }
 
     public function setProtectedPaths(array $protectedPaths): self
@@ -133,6 +133,9 @@ class Mage_Core_Model_File_Validator_AvailablePath
         return $this;
     }
 
+    /**
+     * @param array{available?: string[], protected?: string[]} $paths
+     */
     public function setPaths(array $paths): self
     {
         if (isset($paths['available']) && is_array($paths['available'])) {
@@ -150,6 +153,9 @@ class Mage_Core_Model_File_Validator_AvailablePath
         return $this;
     }
 
+    /**
+     * @param array{dirname: string, basename: string, filename: string, extension?: string} $valuePathInfo
+     */
     protected function _isValidByPaths(array $valuePathInfo, array $paths, bool $protected): bool
     {
         static $pathsData = [];

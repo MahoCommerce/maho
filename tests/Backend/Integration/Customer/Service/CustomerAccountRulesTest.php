@@ -12,6 +12,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use ApiPlatform\State\Pagination\TraversablePaginator;
+use Mage\Customer\Api\Address;
 use Mage\Customer\Api\AddressProcessor;
 use Mage\Customer\Api\AddressProvider;
 use Mage\Customer\Api\Customer as CustomerDto;
@@ -136,7 +138,7 @@ function accountRulesOtherWebsiteStoreId(): ?int
     return null;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     $store = Mage::app()->getStore();
     $store->setConfig('system/smtp/enabled', '');
@@ -167,7 +169,7 @@ beforeEach(function () {
     $this->auth = Mage::getService('customer/authentication');
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::unregister('_service/customer/customer');
     CaptchaStub::uninstall();
     $resource = Mage::getSingleton('core/resource');
@@ -180,7 +182,7 @@ afterEach(function () {
     }
 });
 
-it('refuses the password login and the token refresh of a customer that is not active', function () {
+it('refuses the password login and the token refresh of a customer that is not active', function (): void {
     $customer = accountRulesCustomer(['is_active' => 0]);
     $active = accountRulesCustomer();
 
@@ -192,7 +194,7 @@ it('refuses the password login and the token refresh of a customer that is not a
         ->and((int) $this->spy->requireActiveById((int) $active->getId())->getId())->toBe((int) $active->getId());
 });
 
-it('refuses a wrong password of a customer that is not active with the error of a wrong password', function () {
+it('refuses a wrong password of a customer that is not active with the error of a wrong password', function (): void {
     $customer = accountRulesCustomer(['is_active' => 0]);
 
     try {
@@ -205,7 +207,7 @@ it('refuses a wrong password of a customer that is not active with the error of 
     expect($error)->toBe('invalid_credentials');
 });
 
-it('checks the CAPTCHA of a registration with the fields of the client', function () {
+it('checks the CAPTCHA of a registration with the fields of the client', function (): void {
     $captcha = CaptchaStub::install();
 
     expect(fn() => $this->spy->register(accountRulesNewCustomer(), 1, []))->toThrow(Mage_Core_Exception_Input::class)
@@ -219,11 +221,11 @@ it('checks the CAPTCHA of a registration with the fields of the client', functio
         ->and($captcha->checks)->toHaveCount(4);
 });
 
-it('asks no CAPTCHA of a registration in the checkout or through a sign-in provider', function () {
+it('asks no CAPTCHA of a registration in the checkout or through a sign-in provider', function (): void {
     $captcha = CaptchaStub::install();
 
     $checkout = accountRulesNewCustomer();
-    $this->spy->registerAtCheckout($checkout, 1, fn() => $checkout->save());
+    $this->spy->registerAtCheckout($checkout, 1, fn(): Mage_Customer_Model_Customer => $checkout->save());
     $provider = $this->spy->registerFromProvider(accountRulesNewCustomer(), 1);
 
     expect((int) $checkout->getId())->toBeGreaterThan(0)
@@ -231,7 +233,7 @@ it('asks no CAPTCHA of a registration in the checkout or through a sign-in provi
         ->and($captcha->checks)->toBe([]);
 });
 
-it('checks the CAPTCHA of a password reset email and a confirmation email with the fields of the client, and not for the staff', function () {
+it('checks the CAPTCHA of a password reset email and a confirmation email with the fields of the client, and not for the staff', function (): void {
     $captcha = CaptchaStub::install();
     $email = accountRulesEmail();
 
@@ -246,7 +248,7 @@ it('checks the CAPTCHA of a password reset email and a confirmation email with t
     expect($captcha->checks)->toHaveCount(4);
 });
 
-it('asks the CAPTCHA on POST /customers and on the forgot password operation, and not for an admin token', function () {
+it('asks the CAPTCHA on POST /customers and on the forgot password operation, and not for an admin token', function (): void {
     CaptchaStub::install();
     $register = function (?Security $security, ?string $captchaToken): int {
         $dto = new CustomerDto();
@@ -255,12 +257,12 @@ it('asks the CAPTCHA on POST /customers and on the forgot password operation, an
         $dto->lastname = 'Rules';
         $dto->password = ACCOUNT_RULES_PASSWORD;
         $dto->captchaToken = $captchaToken;
-        return AdminApiParity::api(AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers'), fn() => new CustomerProcessor($security)->process($dto, new Post()))['status'];
+        return AdminApiParity::api(AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers'), fn(): CustomerDto => new CustomerProcessor($security)->process($dto, new Post()))['status'];
     };
     $forgot = function (?Security $security, array $input): array {
         return AdminApiParity::api(
             AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers/forgot-password'),
-            fn() => new CustomerProcessor($security)->process(new CustomerDto(), new Post(name: 'forgot_password_rest'), [], ['args' => ['input' => $input]]),
+            fn(): CustomerDto => new CustomerProcessor($security)->process(new CustomerDto(), new Post(name: 'forgot_password_rest'), [], ['args' => ['input' => $input]]),
         );
     };
     $email = accountRulesEmail();
@@ -276,7 +278,7 @@ it('asks the CAPTCHA on POST /customers and on the forgot password operation, an
         ->and($forgot(AdminApiParity::adminSecurity(), ['email' => $email])['status'])->toBe(200);
 });
 
-it('validates the customer that staff saves', function () {
+it('validates the customer that staff saves', function (): void {
     $customer = accountRulesCustomer();
 
     $empty = fn() => $this->spy->save($customer->setFirstname(''));
@@ -286,14 +288,14 @@ it('validates the customer that staff saves', function () {
     $dto->firstname = '';
     $rest = AdminApiParity::api(
         AdminApiParity::jsonRequest('PUT', '/api/rest/v2/customers/' . $customer->getId()),
-        fn() => new CustomerProcessor(AdminApiParity::adminSecurity())->process($dto, new Put(), ['id' => (int) $customer->getId()]),
+        fn(): CustomerDto => new CustomerProcessor(AdminApiParity::adminSecurity())->process($dto, new Put(), ['id' => (int) $customer->getId()]),
     );
 
     expect($rest['status'])->toBe(422)
         ->and(Mage::getModel('customer/customer')->load($customer->getId())->getFirstname())->toBe('Account');
 });
 
-it('changes the group of a customer whose stored profile is not valid when the caller skips the profile check', function () {
+it('changes the group of a customer whose stored profile is not valid when the caller skips the profile check', function (): void {
     $customer = accountRulesCustomer();
     $customer->setData('firstname', '')->getResource()->saveAttribute($customer, 'firstname');
     $customer = Mage::getModel('customer/customer')->load($customer->getId());
@@ -304,7 +306,7 @@ it('changes the group of a customer whose stored profile is not valid when the c
     expect((int) Mage::getModel('customer/customer')->load($customer->getId())->getGroupId())->toBe(2);
 });
 
-it('sends the confirmation link to a new customer on a store that saved No for the removed setting', function () {
+it('sends the confirmation link to a new customer on a store that saved No for the removed setting', function (): void {
     // A store can keep the removed setting at No in the database, and the code must ignore it
     Mage::app()->getStore()->setConfig('customer/create_account/confirm', '0');
 
@@ -314,7 +316,7 @@ it('sends the confirmation link to a new customer on a store that saved No for t
         ->and($this->spy->emails)->toBe([['confirmation', (string) $customer->getEmail()]]);
 });
 
-it('registers a customer with no password on a store whose minimum password length is above 32', function () {
+it('registers a customer with no password on a store whose minimum password length is above 32', function (): void {
     $store = Mage::app()->getStore();
     $paths = [
         'customer/login/magic_link_enabled' => '1',
@@ -339,7 +341,7 @@ it('registers a customer with no password on a store whose minimum password leng
         ->and($customer->getPasswordHash())->not->toBeEmpty();
 });
 
-it('applies the switch of the customer accounts to a registration and a login, and not to staff', function () {
+it('applies the switch of the customer accounts to a registration and a login, and not to staff', function (): void {
     $customer = accountRulesCustomer();
     Mage::app()->getStore()->setConfig(Mage_Customer_Service_Customer::XML_PATH_ACCOUNTS_ENABLED, '0');
 
@@ -349,7 +351,7 @@ it('applies the switch of the customer accounts to a registration and a login, a
         ->and((int) $this->spy->create(accountRulesNewCustomer(), 1)->getId())->toBeGreaterThan(0);
 });
 
-it('sends the confirmed email when a key confirms the account, and one time only', function () {
+it('sends the confirmed email when a key confirms the account, and one time only', function (): void {
     $customer = accountRulesCustomer(['confirmation' => 'key-123']);
 
     expect(fn() => $this->auth->confirm((int) $customer->getId(), 'wrong'))->toThrow(Mage_Core_Exception::class);
@@ -362,7 +364,7 @@ it('sends the confirmed email when a key confirms the account, and one time only
         ->and(Mage::getModel('customer/customer')->load($customer->getId())->getConfirmation())->toBeEmpty();
 });
 
-it('returns the customer to log in for the key of a pending account only', function () {
+it('returns the customer to log in for the key of a pending account only', function (): void {
     $customer = accountRulesCustomer(['confirmation' => 'key-123']);
 
     $loggedIn = $this->auth->authenticateByConfirmation((int) $customer->getId(), 'key-123');
@@ -372,7 +374,7 @@ it('returns the customer to log in for the key of a pending account only', funct
         ->and($again)->toBeNull();
 });
 
-it('sends the confirmed email of a staff save only when the save confirms the account', function () {
+it('sends the confirmed email of a staff save only when the save confirms the account', function (): void {
     $pending = accountRulesCustomer(['confirmation' => 'key-123']);
     $confirmed = accountRulesCustomer();
 
@@ -384,7 +386,7 @@ it('sends the confirmed email of a staff save only when the save confirms the ac
     expect($this->spy->emails)->toBe([['confirmed', (string) $pending->getEmail()]]);
 });
 
-it('sends the confirmation link again with the same answer for each address, and with a limit', function () {
+it('sends the confirmation link again with the same answer for each address, and with a limit', function (): void {
     $pending = accountRulesCustomer(['confirmation' => 'key-123']);
     $confirmed = accountRulesCustomer();
     Mage::app()->getStore()->setConfig(Mage_Customer_Service_Authentication::XML_PATH_CONFIRMATION_LINK_RATE_LIMIT, '3');
@@ -398,11 +400,11 @@ it('sends the confirmation link again with the same answer for each address, and
         ->and(fn() => $this->auth->sendConfirmationLink('not-an-email', 1, []))->toThrow(Mage_Core_Exception_Input::class);
 });
 
-it('ships a default for the limit of the confirmation link', function () {
+it('ships a default for the limit of the confirmation link', function (): void {
     expect((int) Mage::getConfig()->getNode('default/system/rate_limit/confirmation_link'))->toBeGreaterThan(0);
 });
 
-it('turns 2FA on and off with the current password and the limit of the password change', function () {
+it('turns 2FA on and off with the current password and the limit of the password change', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig(Mage_Customer_Service_Authentication::XML_PATH_ALLOW_2FA, '1');
     $store->setConfig(Mage_Customer_Service_Authentication::XML_PATH_REQUIRE_2FA, '0');
@@ -440,7 +442,7 @@ it('turns 2FA on and off with the current password and the limit of the password
     expect(fn() => $this->auth->setSecondFactor($customer, ACCOUNT_RULES_PASSWORD, false))->toThrow(Mage_Core_Exception_NoSuchEntity::class);
 });
 
-it('emails the customer about a password of staff only with notify', function () {
+it('emails the customer about a password of staff only with notify', function (): void {
     $customer = accountRulesCustomer();
 
     $this->spy->setPassword($customer, 'NewPassword123!');
@@ -451,7 +453,7 @@ it('emails the customer about a password of staff only with notify', function ()
         ->and($this->spy->emails)->toBe([['password_changed', (string) $customer->getEmail()]]);
 });
 
-it('checks the current password of an account edit when the transport requires it', function () {
+it('checks the current password of an account edit when the transport requires it', function (): void {
     $customer = accountRulesCustomer();
 
     $this->spy->updateAccount($customer->setFirstname('Api'), null, requirePassword: false);
@@ -467,7 +469,7 @@ it('checks the current password of an account edit when the transport requires i
     expect(Mage::getModel('customer/customer')->load($customer->getId())->getFirstname())->toBe('Storefront');
 });
 
-it('gives a service token the addresses of a customer of its websites only', function () {
+it('gives a service token the addresses of a customer of its websites only', function (): void {
     $otherStoreId = accountRulesOtherWebsiteStoreId();
     if ($otherStoreId === null) {
         $this->markTestSkipped('The store has one website.');
@@ -491,15 +493,15 @@ it('gives a service token the addresses of a customer of its websites only', fun
     };
     $list = fn(Security $security): array => AdminApiParity::api(
         $request('GET', $uri),
-        fn() => new AddressProvider($security)->provide(new GetCollection(name: 'get_customer_addresses'), ['customerId' => (int) $customer->getId()]),
+        fn(): TraversablePaginator|Address|null => new AddressProvider($security)->provide(new GetCollection(name: 'get_customer_addresses'), ['customerId' => (int) $customer->getId()]),
     );
     $item = fn(Security $security): array => AdminApiParity::api(
         $request('GET', '/api/rest/v2/addresses/' . $address->getId()),
-        fn() => new AddressProvider($security)->provide(new Get(name: 'get_address'), ['id' => (int) $address->getId()]),
+        fn(): TraversablePaginator|Address|null => new AddressProvider($security)->provide(new Get(name: 'get_address'), ['id' => (int) $address->getId()]),
     );
     $delete = fn(Security $security): array => AdminApiParity::api(
         $request('DELETE', '/api/rest/v2/addresses/' . $address->getId()),
-        fn() => new AddressProcessor($security)->process(null, new \ApiPlatform\Metadata\Delete(name: 'delete_address'), ['id' => (int) $address->getId()]),
+        fn(): ?Address => new AddressProcessor($security)->process(null, new \ApiPlatform\Metadata\Delete(name: 'delete_address'), ['id' => (int) $address->getId()]),
     );
 
     expect($list($allowed)['status'])->toBe(200)
@@ -510,7 +512,7 @@ it('gives a service token the addresses of a customer of its websites only', fun
         ->and($delete($allowed)['status'])->toBe(200);
 });
 
-it('logs in with a magic link one time, and keeps the link when the 2FA code is missing', function () {
+it('logs in with a magic link one time, and keeps the link when the 2FA code is missing', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig('customer/login/magic_link_enabled', '1');
     $store->setConfig(Mage_Customer_Service_Authentication::XML_PATH_ALLOW_2FA, '1');
@@ -540,7 +542,7 @@ it('logs in with a magic link one time, and keeps the link when the 2FA code is 
         ->and(fn() => $this->auth->authenticateByMagicLink($token, TwofaCode::current($secret)))->toThrow(Mage_Core_Exception::class);
 });
 
-it('confirms a pending account that logs in with a magic link, and replaces the password that nobody proved', function (string $method) {
+it('confirms a pending account that logs in with a magic link, and replaces the password that nobody proved', function (string $method): void {
     Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '1');
     $customer = accountRulesCustomer(['confirmation' => 'key-123']);
     $token = Mage::helper('core')->getRandomString(32);
@@ -557,14 +559,14 @@ it('confirms a pending account that logs in with a magic link, and replaces the 
     'API token' => ['authenticateByMagicLink'],
 ]);
 
-it('confirms an account and turns 2FA on through the API operations', function () {
+it('confirms an account and turns 2FA on through the API operations', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Customer_Service_Authentication::XML_PATH_ALLOW_2FA, '1');
     $pending = accountRulesCustomer(['confirmation' => 'key-123']);
     $customer = accountRulesCustomer();
     $security = accountRulesSecurity(new ApiUser('customer', ['ROLE_CUSTOMER'], (int) $customer->getId()));
     $call = fn(?Security $security, string $operation, array $input): array => AdminApiParity::api(
         AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers/' . $operation),
-        fn() => new CustomerProcessor($security)->process(new CustomerDto(), new Post(name: $operation), [], ['args' => ['input' => $input]]),
+        fn(): CustomerDto => new CustomerProcessor($security)->process(new CustomerDto(), new Post(name: $operation), [], ['args' => ['input' => $input]]),
     );
 
     $wrongKey = $call(null, 'confirm_rest', ['customerId' => (int) $pending->getId(), 'key' => 'wrong']);
@@ -590,7 +592,7 @@ it('confirms an account and turns 2FA on through the API operations', function (
         ->and($call(null, 'two_factor_rest', ['currentPassword' => ACCOUNT_RULES_PASSWORD, 'twofaEnabled' => false])['status'])->toBe(401);
 });
 
-it('refuses each login without a password for a customer who uses 2FA and gives no code', function () {
+it('refuses each login without a password for a customer who uses 2FA and gives no code', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig('customer/login/magic_link_enabled', '1');
     $linked = accountRulesCustomer();
@@ -631,13 +633,13 @@ it('refuses each login without a password for a customer who uses 2FA and gives 
         ->and($secret)->not->toBe('');
 });
 
-it('refuses a login without a password for a customer that is not active', function () {
+it('refuses a login without a password for a customer that is not active', function (): void {
     $customer = accountRulesCustomer(['is_active' => 0]);
 
     expect(fn() => $this->auth->authenticateVerified($customer))->toThrow(Mage_Core_Exception_Forbidden::class);
 });
 
-it('does not count the login that stops at the request for the 2FA code', function () {
+it('does not count the login that stops at the request for the 2FA code', function (): void {
     $customer = accountRulesCustomer();
     $secret = accountRulesEnableTwofa($customer);
     $email = (string) $customer->getEmail();
@@ -653,7 +655,7 @@ it('does not count the login that stops at the request for the 2FA code', functi
         ->and(fn() => $this->auth->authenticate($email, ACCOUNT_RULES_PASSWORD, 1))->toThrow(Mage_Core_Exception_TooManyRequests::class);
 });
 
-it('keeps the count of the password reset emails after a cache flush', function () {
+it('keeps the count of the password reset emails after a cache flush', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_FLOW_SECURE, (string) Mage_Customer_Model_Config_Forgotpassword::FLOW_EMAIL);
     $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_EMAIL_TIMES, '2');
@@ -667,7 +669,7 @@ it('keeps the count of the password reset emails after a cache flush', function 
         ->and(fn() => $this->auth->sendPasswordResetLink(accountRulesEmail(), 1, []))->not->toThrow(Mage_Core_Exception::class);
 });
 
-it('limits the password reset emails of one IP address when the store counts by IP', function () {
+it('limits the password reset emails of one IP address when the store counts by IP', function (): void {
     $store = Mage::app()->getStore();
     $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_FLOW_SECURE, (string) Mage_Customer_Model_Config_Forgotpassword::FLOW_IP);
     $store->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_FORGOT_PASSWORD_IP_TIMES, '1');
@@ -693,13 +695,13 @@ it('limits the password reset emails of one IP address when the store counts by 
     }
 });
 
-it('ships the forgot password limit of 5 requests for each email in 24 hours and for each IP address in one hour', function () {
+it('ships the forgot password limit of 5 requests for each email in 24 hours and for each IP address in one hour', function (): void {
     expect((int) Mage::getConfig()->getNode('default/admin/security/forgot_password_flow_secure'))->toBe(Mage_Customer_Model_Config_Forgotpassword::FLOW_IP_EMAIL)
         ->and((int) Mage::getConfig()->getNode('default/admin/security/forgot_password_email_times'))->toBe(5)
         ->and((int) Mage::getConfig()->getNode('default/admin/security/forgot_password_ip_times'))->toBe(5);
 });
 
-it('counts a registration in the limit only when its input is valid', function () {
+it('counts a registration in the limit only when its input is valid', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Customer_Service_Customer::XML_PATH_REGISTER_RATE_LIMIT, '1');
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
 
@@ -712,7 +714,7 @@ it('counts a registration in the limit only when its input is valid', function (
         ->and(fn() => $this->spy->register(accountRulesNewCustomer(), 1, []))->toThrow(Mage_Core_Exception_TooManyRequests::class);
 });
 
-it('gives the event of a registration the customer and the data of the caller, one time', function () {
+it('gives the event of a registration the customer and the data of the caller, one time', function (): void {
     $app = Mage::app();
     $property = new ReflectionProperty($app, '_events');
     $before = $property->getValue($app);
@@ -741,7 +743,7 @@ it('gives the event of a registration the customer and the data of the caller, o
         ->and(AccountRulesEventRecorder::$events[0]['account_controller'])->toBe($caller);
 });
 
-it('refuses a customer group that does not exist, a gender that is not an option and a date of birth in the future', function () {
+it('refuses a customer group that does not exist, a gender that is not an option and a date of birth in the future', function (): void {
     $id = (int) accountRulesCustomer()->getId();
     // A clone of a customer has no ID, so it is a new customer that needs a password
     $stored = fn(): Mage_Customer_Model_Customer => Mage::getModel('customer/customer')->load($id);
@@ -764,7 +766,7 @@ it('refuses a customer group that does not exist, a gender that is not an option
         ->and($stored()->setDob($future)->validate())->toContain('The Date of Birth cannot be in the future.');
 });
 
-it('refuses a new website for a saved customer', function () {
+it('refuses a new website for a saved customer', function (): void {
     $customer = accountRulesCustomer();
 
     try {
@@ -777,7 +779,7 @@ it('refuses a new website for a saved customer', function () {
     expect($fields)->toBe(['website_id']);
 });
 
-it('makes a new customer active when the caller sets no state', function () {
+it('makes a new customer active when the caller sets no state', function (): void {
     $created = $this->spy->create(accountRulesNewCustomer(), 1);
     $inactive = $this->spy->create(accountRulesNewCustomer()->setData('is_active', 0), 1);
 
@@ -785,7 +787,7 @@ it('makes a new customer active when the caller sets no state', function () {
         ->and((int) Mage::getModel('customer/customer')->load($inactive->getId())->getIsActive())->toBe(0);
 });
 
-it('tells the admin form that another customer of the website has the email', function () {
+it('tells the admin form that another customer of the website has the email', function (): void {
     $customer = accountRulesCustomer();
     $probe = fn(?int $id): Mage_Customer_Model_Customer => Mage::getModel('customer/customer')->setId($id)->setWebsiteId(1)->setEmail((string) $customer->getEmail());
 
@@ -793,7 +795,7 @@ it('tells the admin form that another customer of the website has the email', fu
         ->and(fn() => $this->spy->assertEmailNotInUse($probe((int) $customer->getId())))->not->toThrow(Mage_Core_Exception::class);
 });
 
-it('copies a magic link limit of a store to its new setting, and keeps a new setting that the store has', function () {
+it('copies a magic link limit of a store to its new setting, and keeps a new setting that the store has', function (): void {
     $setup = new Mage_Customer_Model_Resource_Setup('customer_setup');
     $connection = $setup->getConnection();
     $table = $setup->getTable('core/config_data');

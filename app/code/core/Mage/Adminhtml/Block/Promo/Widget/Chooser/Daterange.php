@@ -100,7 +100,7 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
 
     public function setRangeDelimiter(string $value): static
     {
-        $this->_rangeDelimiter = (string) $value;
+        $this->_rangeDelimiter = $value;
         return $this;
     }
 }

@@ -80,7 +80,7 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
         $action->addActionLayoutHandles();
         if ($page->getRootTemplate()) {
             $handle = ($page->getCustomRootTemplate()
-                        && $page->getCustomRootTemplate() != 'empty'
+                        && $page->getCustomRootTemplate() !== 'empty'
                         && $inRange) ? $page->getCustomRootTemplate() : $page->getRootTemplate();
             $action->getLayout()->helper('page/layout')->applyHandle($handle);
         }

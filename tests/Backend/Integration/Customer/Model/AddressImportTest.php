@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('imports a customer address with an unset region into a quote address', function () {
+it('imports a customer address with an unset region into a quote address', function (): void {
     $customerAddress = Mage::getModel('customer/address');
     $customerAddress->setData('entity_id', '9');
     $customerAddress->setData('parent_id', '7');
@@ -29,7 +29,7 @@ it('imports a customer address with an unset region into a quote address', funct
         ->and($quoteAddress->getStreet(-1))->toBe("1 Main St\nSuite 2");
 });
 
-it('exports a quote address with an empty region to a customer address', function () {
+it('exports a quote address with an empty region to a customer address', function (): void {
     $quoteAddress = Mage::getModel('sales/quote_address');
     $quoteAddress->setData('region_id', '');
     $quoteAddress->setData('firstname', 'Jane');
@@ -43,5 +43,5 @@ it('exports a quote address with an empty region to a customer address', functio
     expect($customerAddress->getRegionId())->toBeNull()
         ->and($customerAddress->getFirstname())->toBe('Jane')
         ->and($customerAddress->getStreet(-1))->toBe("1 Main St\nSuite 2")
-        ->and($customerAddress->getVatIsValid())->toBe(false);
+        ->and($customerAddress->getVatIsValid())->toBeFalse();
 });

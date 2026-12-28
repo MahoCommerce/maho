@@ -42,7 +42,7 @@ function customerGroupCustomer(Mage_Customer_Model_Group $group): Mage_Customer_
 {
     $store = Mage::app()->getStore(1);
     return Mage::getModel('customer/customer')
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setStoreId((int) $store->getId())
         ->setEmail(CUSTOMER_GROUP_EMAIL)
         ->setFirstname('Cli')
@@ -61,7 +61,7 @@ function customerGroupRule(Mage_Customer_Model_Group $group): Mage_SalesRule_Mod
     return Mage::getModel('salesrule/rule')->addData([
         'name' => CUSTOMER_GROUP_CODE,
         'is_active' => 1,
-        'website_ids' => [(int) Mage::app()->getStore(1)->getWebsiteId()],
+        'website_ids' => [Mage::app()->getStore(1)->getWebsiteId()],
         'customer_group_ids' => [(int) $group->getId()],
         'coupon_type' => Mage_SalesRule_Model_Rule::COUPON_TYPE_NO_COUPON,
         'simple_action' => Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION,
@@ -109,7 +109,7 @@ it('saves a customer group with the code and the tax class of the arguments', fu
 });
 
 it('fails without asking when the tax class is missing', function (): void {
-    expect(fn() => customerGroupRun(new CustomerGroupCreate('customer:group:create'), ['code' => CUSTOMER_GROUP_CODE]))
+    expect(fn(): ExecutionResult => customerGroupRun(new CustomerGroupCreate('customer:group:create'), ['code' => CUSTOMER_GROUP_CODE]))
         ->toThrow(Symfony\Component\Console\Exception\RuntimeException::class, 'Not enough arguments (missing: "tax_class_id")');
 });
 

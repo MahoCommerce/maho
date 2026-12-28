@@ -29,7 +29,7 @@ final class MigratorTestFailingAdapter extends LocalFilesystemAdapter
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Maho\Storage\Migrator', function () {
+describe('Maho\Storage\Migrator', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_migrator_' . uniqid();
         mkdir($this->root . '/source', 0777, true);
@@ -125,7 +125,7 @@ describe('Maho\Storage\Migrator', function () {
 
     it('gives the local folder of a declared mount as the source', function (): void {
         expect(MountRegistry::getDeclaredLocalMount('media')?->localRoot())->toBe(Mage::getBaseDir('media'))
-            ->and(fn() => MountRegistry::getDeclaredLocalMount('nothing'))->toThrow(\Maho\Storage\UnknownMountException::class);
+            ->and(fn(): ?Mount => MountRegistry::getDeclaredLocalMount('nothing'))->toThrow(\Maho\Storage\UnknownMountException::class);
     });
 
     it('leaves the folders of the private mounts out of the media copy', function (): void {

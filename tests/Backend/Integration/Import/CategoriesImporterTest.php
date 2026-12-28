@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 use Maho\Import\Importer\Categories;
+use Maho\Import\Result;
 use Maho\Import\RowException;
 
 uses(Tests\MahoBackendTestCase::class);
@@ -75,7 +76,7 @@ it('creates a tree below the root, applies store overrides and reruns without du
 
     $parent = categoriesFind('imp-cat');
     expect($parent->getName())->toBe('Imp Cat');
-    expect((int) $parent->getLevel())->toBe(2);
+    expect($parent->getLevel())->toBe(2);
     expect((int) $parent->getPosition())->toBe(7);
     expect($parent->getDisplayMode())->toBe(Mage_Catalog_Model_Category::DM_MIXED);
     expect($parent->getImage())->toBe('imp-cat.png');
@@ -171,7 +172,7 @@ it('rejects a bad url key, an unknown root and a missing picture with the line n
     unlink($path);
 
     $path = categoriesCsv([['_root', '_path', 'name'], ['No Such Root', 'imp-cat', 'Imp Cat']]);
-    expect(fn() => $importer->import($path))->toThrow(RowException::class, 'Parent category for path "No Such Root/imp-cat" not found');
+    expect(fn(): Result => $importer->import($path))->toThrow(RowException::class, 'Parent category for path "No Such Root/imp-cat" not found');
     unlink($path);
 
     $path = categoriesCsv([['_root', '_path', 'name', 'image'], [$root, 'imp-cat', 'Imp Cat', 'nope.png']]);

@@ -12,6 +12,7 @@ use ApiPlatform\Metadata\Post;
 use Mage\SalesRule\Api\CartPriceRuleCouponProcessor;
 use Mage\SalesRule\Api\CartPriceRuleProcessor;
 use Mage\SalesRule\Api\CartPriceRuleProvider;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -41,7 +42,7 @@ function cartRuleParityAdmin(array $fields): array
         'simple_action' => Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION,
         'discount_amount' => '10',
         'rule' => ['conditions' => ['1' => ['type' => 'salesrule/rule_condition_combine', 'aggregator' => 'all', 'value' => '1']]],
-    ], fn($value) => $value !== null));
+    ], fn($value): bool => $value !== null));
 }
 
 /**
@@ -55,9 +56,9 @@ function cartRuleParityApi(array $body): array
         'websiteIds' => [1],
         'customerGroupIds' => [0, 1],
         'discountAmount' => 10,
-    ], fn($value) => $value !== null));
+    ], fn($value): bool => $value !== null));
     $security = AdminApiParity::adminSecurity();
-    return AdminApiParity::api($request, fn() => new CartPriceRuleProcessor($security, new CartPriceRuleProvider($security))
+    return AdminApiParity::api($request, fn(): ?\Mage\SalesRule\Api\CartPriceRule => new CartPriceRuleProcessor($security, new CartPriceRuleProvider($security))
         ->process(null, new Post(), [], ['request' => $request]));
 }
 
@@ -192,7 +193,7 @@ it('generates coupons with the same settings and refuses the same settings on bo
     $apiGenerate = function (array $body) use ($rule): array {
         $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/cart-price-rules/{$rule->getId()}/coupons/generate", $body);
         $security = AdminApiParity::adminSecurity();
-        return AdminApiParity::api($request, fn() => new CartPriceRuleCouponProcessor($security, new CartPriceRuleProvider($security))
+        return AdminApiParity::api($request, fn(): ?JsonResponse => new CartPriceRuleCouponProcessor($security, new CartPriceRuleProvider($security))
             ->process(null, new Post(name: 'cart_price_rule_coupons_generate'), ['ruleId' => $rule->getId()], ['request' => $request]));
     };
 
@@ -233,7 +234,7 @@ it('generates in the admin only with auto generation on, and with the configured
     };
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/cart-price-rules/{$rule->getId()}/coupons/generate", ['qty' => 1]);
     $security = AdminApiParity::adminSecurity();
-    $api = AdminApiParity::api($request, fn() => new CartPriceRuleCouponProcessor($security, new CartPriceRuleProvider($security))
+    $api = AdminApiParity::api($request, fn(): ?JsonResponse => new CartPriceRuleCouponProcessor($security, new CartPriceRuleProvider($security))
         ->process(null, new Post(name: 'cart_price_rule_coupons_generate'), ['ruleId' => $rule->getId()], ['request' => $request]));
     $store = Mage::app()->getStore();
     $paths = [
@@ -241,7 +242,7 @@ it('generates in the admin only with auto generation on, and with the configured
         Mage_SalesRule_Helper_Coupon::XML_PATH_SALES_RULE_COUPON_SUFFIX => '-END',
         Mage_SalesRule_Helper_Coupon::XML_PATH_SALES_RULE_COUPON_DASH_INTERVAL => '2',
     ];
-    $before = array_map(fn(string $path): mixed => $store->getConfig($path), array_combine(array_keys($paths), array_keys($paths)));
+    $before = array_map($store->getConfig(...), array_combine(array_keys($paths), array_keys($paths)));
 
     $message = 'Only a rule with generated coupons can generate coupons.';
     $refused = $adminGenerate(['qty' => '1', 'length' => '4', 'format' => 'num']);

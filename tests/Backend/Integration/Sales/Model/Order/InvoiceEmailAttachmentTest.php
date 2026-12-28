@@ -81,8 +81,8 @@ function createRenderableInvoice(): Mage_Sales_Model_Order_Invoice
     return $invoice;
 }
 
-describe('Invoice email PDF attachment', function () {
-    it('renders the PDF templates of the store from a storefront design, and restores the design and the store', function () {
+describe('Invoice email PDF attachment', function (): void {
+    it('renders the PDF templates of the store from a storefront design, and restores the design and the store', function (): void {
         $invoice = createRenderableInvoice();
 
         // An API request, an email sent from the storefront, or cron: the storefront design is active
@@ -101,7 +101,7 @@ describe('Invoice email PDF attachment', function () {
         expect((int) Mage::app()->getStore()->getId())->toBe(Mage_Core_Model_App::ADMIN_STORE_ID);
     });
 
-    it('puts one stylesheet in a PDF of several documents', function () {
+    it('puts one stylesheet in a PDF of several documents', function (): void {
         $pdf = Mage::getModel('sales/order_pdf_invoice');
         $html = (new ReflectionMethod($pdf, '_renderDocumentsHtml'))->invoke($pdf, [createRenderableInvoice(), createRenderableInvoice()]);
 
@@ -109,7 +109,7 @@ describe('Invoice email PDF attachment', function () {
             ->and(substr_count($html, '<html>'))->toBe(1);
     });
 
-    it('renders the PDF templates of the store from an admin request, and restores the admin design', function () {
+    it('renders the PDF templates of the store from an admin request, and restores the admin design', function (): void {
         $invoice = createRenderableInvoice();
 
         Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
@@ -127,7 +127,7 @@ describe('Invoice email PDF attachment', function () {
         expect((int) Mage::app()->getStore()->getId())->toBe(Mage_Core_Model_App::ADMIN_STORE_ID);
     });
 
-    it('renders and attaches the real invoice PDF via the queue-safe descriptor path', function () {
+    it('renders and attaches the real invoice PDF via the queue-safe descriptor path', function (): void {
         $invoice = createRenderableInvoice();
 
         // Reproduce what the sales flow builds when sales_email/invoice/attach_pdf is on
@@ -157,7 +157,7 @@ describe('Invoice email PDF attachment', function () {
         expect(substr($parts[0]->getBody(), 0, 5))->toBe('%PDF-');
     });
 
-    it('attaches the invoice PDF end-to-end through sendEmail when the flag is on', function () {
+    it('attaches the invoice PDF end-to-end through sendEmail when the flag is on', function (): void {
         $invoice = createRenderableInvoice();
         // Config must be set on the order's store (1), which is what sendEmail() reads
         Mage::app()->getStore(1)->setConfig(Mage_Sales_Model_Order_Invoice::XML_PATH_EMAIL_ENABLED, '1');
@@ -172,7 +172,7 @@ describe('Invoice email PDF attachment', function () {
         expect((bool) $invoice->getEmailSent())->toBeTrue();
     });
 
-    it('does not attach a PDF when the flag is off', function () {
+    it('does not attach a PDF when the flag is off', function (): void {
         $invoice = createRenderableInvoice();
         Mage::app()->getStore(1)->setConfig(Mage_Sales_Model_Order_Invoice::XML_PATH_EMAIL_ENABLED, '1');
         Mage::app()->getStore(1)->setConfig(Mage_Sales_Model_Order_Invoice::XML_PATH_EMAIL_ATTACH_PDF, '0');

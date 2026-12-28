@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Mage\Customer\Api\Customer;
 use Mage\Customer\Api\CustomerProcessor;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -55,7 +56,7 @@ function guestOrderAssignCustomer(string $email, int $groupId): Mage_Customer_Mo
 {
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setEmail($email)
         ->setFirstname('Guest')
@@ -96,7 +97,7 @@ function guestOrderAssignViaApi(Mage_Sales_Model_Order $order): array
 {
     $token = Mage::helper('sales/accountToken')->generate((int) $order->getId(), (string) $order->getCustomerEmail());
 
-    return TransportParity::api(fn() => new CustomerProcessor()->process(null, new Post(name: 'create_from_order'), [], [
+    return TransportParity::api(fn(): Customer => new CustomerProcessor()->process(null, new Post(name: 'create_from_order'), [], [
         'args' => ['input' => ['accountToken' => $token, 'password' => GUEST_ORDER_ASSIGN_PASSWORD]],
     ]));
 }
@@ -106,7 +107,7 @@ function guestOrderAssignReload(Mage_Sales_Model_Order $order): Mage_Sales_Model
     return Mage::getModel('sales/order')->load($order->getId());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -120,7 +121,7 @@ beforeEach(function () {
     $this->orders = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
     Mage::getSingleton('customer/session')->logout();
     Mage::register('isSecureArea', true, true);
@@ -134,7 +135,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('gives the guest order the customer and the customer group on the storefront and the API', function () {
+it('gives the guest order the customer and the customer group on the storefront and the API', function (): void {
     $wholesale = 2;
     $webCustomer = guestOrderAssignCustomer($webEmail = guestOrderAssignEmail(), $wholesale);
     $this->orders = [$webOrder = guestOrderAssignOrder($webEmail), $apiOrder = guestOrderAssignOrder(guestOrderAssignEmail())];
@@ -157,7 +158,7 @@ it('gives the guest order the customer and the customer group on the storefront 
         ->and($apiOrder->getCustomerGroupId())->not->toBe(Mage_Customer_Model_Group::NOT_LOGGED_IN_ID);
 });
 
-it('refuses an order that has a customer, and an order with another email', function () {
+it('refuses an order that has a customer, and an order with another email', function (): void {
     $customer = guestOrderAssignCustomer($email = guestOrderAssignEmail(), 1);
     $this->orders = [$owned = guestOrderAssignOrder($email), $other = guestOrderAssignOrder(guestOrderAssignEmail())];
     $owner = guestOrderAssignCustomer(guestOrderAssignEmail(), 1);
@@ -175,8 +176,8 @@ it('refuses an order that has a customer, and an order with another email', func
         ->and(guestOrderAssignReload($other)->getCustomerId())->toBeNull();
 });
 
-describe('a customer who has not confirmed the email', function () {
-    it('refuses an unconfirmed customer on the storefront, because the email is the only proof', function () {
+describe('a customer who has not confirmed the email', function (): void {
+    it('refuses an unconfirmed customer on the storefront, because the email is the only proof', function (): void {
         // A store can keep the removed setting at No in the database, and the code must ignore it
         Mage::app()->getStore()->setConfig('customer/create_account/confirm', '0');
         $customer = guestOrderAssignCustomer($email = guestOrderAssignEmail(), 1);
@@ -188,7 +189,7 @@ describe('a customer who has not confirmed the email', function () {
             ->and(guestOrderAssignReload($order)->getCustomerId())->toBeNull();
     });
 
-    it('gives the order of the account token to the new account on the API, because the token proves the order', function () {
+    it('gives the order of the account token to the new account on the API, because the token proves the order', function (): void {
         $this->orders = [$order = guestOrderAssignOrder(guestOrderAssignEmail())];
 
         $api = guestOrderAssignViaApi($order);

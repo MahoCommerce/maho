@@ -43,7 +43,7 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
 
         $bind   = [
             ':product_id'    => (int) $product->getId(),
-            ':link_type_id'  => (int) $typeId,
+            ':link_type_id'  => $typeId,
         ];
         $select = $adapter->select()
             ->from($this->getMainTable(), ['linked_product_id', 'link_id'])
@@ -58,7 +58,7 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
                 $deleteIds[] = (int) $linkId;
             }
         }
-        if (!empty($deleteIds)) {
+        if ($deleteIds !== []) {
             $adapter->delete($this->getMainTable(), [
                 'link_id IN (?)' => $deleteIds,
             ]);
@@ -110,9 +110,9 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
      */
     protected function _prepareAttributeValue(string $type, float|int|string $value): float|int|string
     {
-        if ($type == 'int') {
+        if ($type === 'int') {
             $value = (int) $value;
-        } elseif ($type == 'decimal') {
+        } elseif ($type === 'decimal') {
             $value = (float) sprintf('%F', $value);
         }
         return $value;
@@ -161,14 +161,14 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
         $adapter     = $this->_getReadAdapter();
         $childrenIds = [];
         $bind        = [
-            ':product_id'    => (int) $parentId,
-            ':link_type_id'  => (int) $typeId,
+            ':product_id'    => $parentId,
+            ':link_type_id'  => $typeId,
         ];
         $select = $adapter->select()
             ->from(['l' => $this->getMainTable()], ['linked_product_id'])
             ->where('product_id = :product_id')
             ->where('link_type_id = :link_type_id');
-        if ($typeId == Mage_Catalog_Model_Product_Link::LINK_TYPE_GROUPED) {
+        if ($typeId === Mage_Catalog_Model_Product_Link::LINK_TYPE_GROUPED) {
             $select->join(
                 ['e' => $this->getTable('catalog/product')],
                 'e.entity_id = l.linked_product_id AND e.required_options = 0',
@@ -220,7 +220,7 @@ class Mage_Catalog_Model_Resource_Product_Link extends Mage_Core_Model_Resource_
         // check for change relations
         $bind    = [
             'product_id'    => (int) $product->getId(),
-            'link_type_id'  => (int) $typeId,
+            'link_type_id'  => $typeId,
         ];
         $select = $adapter->select()
             ->from($this->getMainTable(), ['linked_product_id'])

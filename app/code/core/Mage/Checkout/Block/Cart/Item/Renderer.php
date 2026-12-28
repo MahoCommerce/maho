@@ -245,7 +245,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      */
     public function getQty(): string|int|float
     {
-        if (!$this->_strictQtyMode && (string) $this->getItem()->getQty() == '') {
+        if (!$this->_strictQtyMode && (string) $this->getItem()->getQty() === '') {
             return '';
         }
         return $this->getItem()->getQty() * 1;
@@ -273,7 +273,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
         // Add basic messages occurring during this page load
         $baseMessages = (array) $quoteItem->getMessage(false);
-        if ($baseMessages) {
+        if ($baseMessages !== []) {
             foreach ($baseMessages as $message) {
                 $messages[] = [
                     'text' => $message,

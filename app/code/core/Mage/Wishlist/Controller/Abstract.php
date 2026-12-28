@@ -90,7 +90,7 @@ abstract class Mage_Wishlist_Controller_Abstract extends Mage_Core_Controller_Fr
             $redirectUrl = $indexUrl;
         }
 
-        if ($messages) {
+        if ($messages !== []) {
             $wishlistSession = Mage::getSingleton('wishlist/session');
             foreach ($messages as $message) {
                 $wishlistSession->addError($message);
@@ -98,7 +98,7 @@ abstract class Mage_Wishlist_Controller_Abstract extends Mage_Core_Controller_Fr
             $redirectUrl = $indexUrl;
         }
 
-        if ($addedItems) {
+        if ($addedItems !== []) {
             $products = [];
             foreach ($addedItems as $product) {
                 $products[] = '"' . $product->getName() . '"';

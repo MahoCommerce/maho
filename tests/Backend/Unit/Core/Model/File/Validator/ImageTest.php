@@ -45,7 +45,7 @@ it('keeps the frames of an animated GIF', function (): void {
 it('refuses a file that has only the header of an image', function (): void {
     $bytes = (string) Maho::getImageManager()->createImage(4, 4)->encodeUsingFileExtension('png');
 
-    expect(fn() => validatorImageResult(substr($bytes, 0, 33)))->toThrow(Mage_Core_Exception::class, 'Invalid image.');
+    expect(fn(): string => validatorImageResult(substr($bytes, 0, 33)))->toThrow(Mage_Core_Exception::class, 'Invalid image.');
 });
 
 it('keeps the first frame of a GIF that the animation reader refuses', function (): void {

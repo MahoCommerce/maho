@@ -102,7 +102,7 @@ class Mage_Cms_Model_Wysiwyg_Render
             $processor->setStoreId($storeId);
             foreach ($directives as $directive) {
                 try {
-                    $html[$directive] = (string) $processor->filter($directive);
+                    $html[$directive] = $processor->filter($directive);
                 } catch (Exception $e) {
                     Mage::logException($e);
                     $html[$directive] = '';

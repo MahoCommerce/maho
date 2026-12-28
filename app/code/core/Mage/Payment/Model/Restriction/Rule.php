@@ -65,7 +65,7 @@ class Mage_Payment_Model_Restriction_Rule extends Mage_Rule_Model_Abstract
             // Decode conditions from database only when first creating conditions
             if ($this->getConditionsSerialized()) {
                 $conditions = $this->_decodeRuleData($this->getConditionsSerialized(), 'conditions_serialized');
-                if (is_array($conditions) && !empty($conditions)) {
+                if (is_array($conditions) && $conditions !== []) {
                     $this->_conditions->loadArray($conditions);
                 }
             }

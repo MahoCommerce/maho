@@ -56,7 +56,7 @@ class Orders extends AbstractImporter
             }
             $references[$row['reference']] = $line;
             $row['store_id'] = $this->at($file, $line, fn(): int => $this->resolver->storeId($row['store_code']));
-            $websiteId = (int) Mage::app()->getStore($row['store_id'])->getWebsiteId();
+            $websiteId = Mage::app()->getStore($row['store_id'])->getWebsiteId();
             if (!ctype_digit($row['hours_ago'])) {
                 $this->fail($file, $line, 'hours_ago must be a whole number');
             }
@@ -143,7 +143,7 @@ class Orders extends AbstractImporter
         $storeId = (int) $row['store_id'];
         $quote = Mage::getModel('sales/quote')->setStoreId($storeId)->setIsActive(true);
         $customer = Mage::getModel('customer/customer')
-            ->setWebsiteId((int) Mage::app()->getStore($storeId)->getWebsiteId())
+            ->setWebsiteId(Mage::app()->getStore($storeId)->getWebsiteId())
             ->loadByEmail($row['email']);
         if ($customer->getId()) {
             $quote->assignCustomer($customer);

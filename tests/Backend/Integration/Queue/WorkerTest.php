@@ -58,18 +58,18 @@ function runQueueWorker(callable $handler, int $maxRetries, int $retryDelayMs, a
     new Worker(['db' => $transport], $bus, $dispatcher)->run(['sleep' => 0]);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     QueueManager::reset();
     queueAdapter()->delete(QueueManager::tableName());
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Maho\Db\TransactionCleanup::rollBackOpenTransactions(Mage::getSingleton('core/resource'));
     queueAdapter()->delete(QueueManager::tableName());
     QueueManager::reset();
 });
 
-it('deletes the row when the handler succeeds', function () {
+it('deletes the row when the handler succeeds', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $handled = 0;
@@ -81,7 +81,7 @@ it('deletes the row when the handler succeeds', function () {
     expect(fetchQueueRows())->toHaveCount(0);
 });
 
-it('re-queues a failed message in place with a backoff delay', function () {
+it('re-queues a failed message in place with a backoff delay', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     runQueueWorker(function (): void {
@@ -143,7 +143,7 @@ it('preserves the handler failure when transaction cleanup fails', function (): 
     $stack = $this->createMock(StackInterface::class);
     $stack->method('next')->willReturn($handler);
     try {
-        expect(fn() => new TransactionCleanupMiddleware()->handle(new Envelope(makeEmailMessage()), $stack))
+        expect(fn(): Envelope => new TransactionCleanupMiddleware()->handle(new Envelope(makeEmailMessage()), $stack))
             ->toThrow(UnrecoverableMessageHandlingException::class, 'Permanent error');
     } finally {
         Mage::unregister('_singleton/core/resource');
@@ -151,7 +151,7 @@ it('preserves the handler failure when transaction cleanup fails', function (): 
     }
 });
 
-it('marks the row failed once retries are exhausted', function () {
+it('marks the row failed once retries are exhausted', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $attempts = 0;
@@ -170,7 +170,7 @@ it('marks the row failed once retries are exhausted', function () {
     expect($rows[0]['processed_at'])->not->toBeNull();
 });
 
-it('fails immediately on an unrecoverable exception', function () {
+it('fails immediately on an unrecoverable exception', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $attempts = 0;
@@ -186,7 +186,7 @@ it('fails immediately on an unrecoverable exception', function () {
     expect((int) $rows[0]['retries'])->toBe(0);
 });
 
-it('stops the worker when store configuration changes', function () {
+it('stops the worker when store configuration changes', function (): void {
     QueueManager::dispatch(makeEmailMessage('first'));
     QueueManager::dispatch(makeEmailMessage('second'));
 
@@ -204,7 +204,7 @@ it('stops the worker when store configuration changes', function () {
     }
 });
 
-it('keeps completed rows when a retention period is configured', function () {
+it('keeps completed rows when a retention period is configured', function (): void {
     Mage::app()->getStore()->setConfig('system/queue/completed_retention', '7');
     QueueManager::reset();
     QueueManager::dispatch(makeEmailMessage());

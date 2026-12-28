@@ -18,7 +18,7 @@ use Maho\Report\Explainer;
 use Maho\Report\Formula;
 use Maho\Report\Targets;
 
-it('ranks the values by the size of their change and gives each one its share of the total change', function () {
+it('ranks the values by the size of their change and gives each one its share of the total change', function (): void {
     $drivers = Explainer::drivers([
         'pending' => ['label' => 'Pending', 'current' => 0.0, 'earlier' => 3.0],
         'processing' => ['label' => 'Processing', 'current' => 1.0, 'earlier' => 2.0],
@@ -32,7 +32,7 @@ it('ranks the values by the size of their change and gives each one its share of
         ->and($drivers[2]['share'])->toBe(50.0);
 });
 
-it('gives no share when the values do not add up to the total, and keeps the top values only', function () {
+it('gives no share when the values do not add up to the total, and keeps the top values only', function (): void {
     $values = [];
     foreach (range(1, 8) as $i) {
         $values["v{$i}"] = ['label' => "V{$i}", 'current' => (float) $i, 'earlier' => 0.0];
@@ -43,7 +43,7 @@ it('gives no share when the values do not add up to the total, and keeps the top
         ->and(array_column($drivers, 'share'))->toBe([null, null, null]);
 });
 
-it('gives no share when the changes cancel out to a total change of zero', function () {
+it('gives no share when the changes cancel out to a total change of zero', function (): void {
     $drivers = Explainer::drivers([
         'a' => ['label' => 'A', 'current' => 3.0, 'earlier' => 1.0],
         'b' => ['label' => 'B', 'current' => 1.0, 'earlier' => 3.0],
@@ -53,7 +53,7 @@ it('gives no share when the changes cancel out to a total change of zero', funct
         ->and(array_column($drivers, 'share'))->toBe([null, null]);
 });
 
-it('gives no percent to a value whose earlier amount is under 5% of the earlier amounts of the dimension', function () {
+it('gives no percent to a value whose earlier amount is under 5% of the earlier amounts of the dimension', function (): void {
     $drivers = Explainer::drivers([
         'complete' => ['label' => 'Complete', 'current' => 15.0, 'earlier' => 32.0],
         'processing' => ['label' => 'Processing', 'current' => 9.0, 'earlier' => 1.0],
@@ -66,7 +66,7 @@ it('gives no percent to a value whose earlier amount is under 5% of the earlier 
         ->and(array_column($drivers, 'change'))->toBe([-17.0, 8.0, -1.0, 1.0]);
 });
 
-it('knows which formulas only add and subtract', function () {
+it('knows which formulas only add and subtract', function (): void {
     expect(Formula::parse('gross_sales - discount - returns')->isLinear())->toBeTrue()
         ->and(Formula::parse('-a + b')->isLinear())->toBeTrue()
         ->and(Formula::parse('sales / orders')->isLinear())->toBeFalse()
@@ -74,7 +74,7 @@ it('knows which formulas only add and subtract', function () {
         ->and(Formula::parse('a + 5')->isLinear())->toBeFalse();
 });
 
-it('knows which metrics add up over the groups', function () {
+it('knows which metrics add up over the groups', function (): void {
     $dataset = new Dataset('test', 'Test', 'test', 'report', 'table');
     $dataset->addField(new Field('amount', 'Amount', FieldType::Money, 'main.amount'));
     $dataset->addField(new Field('email', 'Email', FieldType::String, 'main.email'));
@@ -94,7 +94,7 @@ it('knows which metrics add up over the groups', function () {
         ->and($dataset->additiveParts('largest'))->toBeNull();
 });
 
-it('spreads a monthly target over the days and adds the days of each bucket', function () {
+it('spreads a monthly target over the days and adds the days of each bucket', function (): void {
     $zone = new DateTimeZone('UTC');
     $monthly = ['2026-11' => 3000.0, '2026-12' => 3100.0];
 
@@ -105,14 +105,14 @@ it('spreads a monthly target over the days and adds the days of each bucket', fu
     expect($days)->toBe(['buckets' => ['2026-11-29' => 100.0, '2026-11-30' => 100.0, '2026-12-01' => 100.0], 'total' => 300.0])
         ->and($months)->toBe(['buckets' => ['2026-11' => 1500.0, '2026-12' => 3100.0], 'total' => 4600.0])
         ->and($weeks['total'])->toBe(700.0)
-        ->and(count($weeks['buckets']))->toBe(1)
+        ->and($weeks['buckets'])->toHaveCount(1)
         ->and(Targets::spread([], Granularity::Day, new DateTimeImmutable('2026-11-01', $zone), new DateTimeImmutable('2026-11-02', $zone)))->toBeNull()
         ->and(Targets::spread($monthly, Granularity::HourOfDay, new DateTimeImmutable('2026-11-01', $zone), new DateTimeImmutable('2026-11-02', $zone)))->toBeNull();
 });
 
-it('gives every day of a week the key of the first day of that week', function () {
-    $key = static fn(string $day, int $firstDay) => Maho\Report\Buckets::keyOf(Granularity::Week, new DateTimeImmutable($day, new DateTimeZone('UTC')), $firstDay);
-    $label = static fn(string $day, int $firstDay) => Maho\Report\Buckets::label(Granularity::Week, $key($day, $firstDay), $firstDay);
+it('gives every day of a week the key of the first day of that week', function (): void {
+    $key = static fn(string $day, int $firstDay): string|int|null => Maho\Report\Buckets::keyOf(Granularity::Week, new DateTimeImmutable($day, new DateTimeZone('UTC')), $firstDay);
+    $label = static fn(string $day, int $firstDay): string => Maho\Report\Buckets::label(Granularity::Week, $key($day, $firstDay), $firstDay);
 
     expect(array_unique(array_map(static fn(string $d) => $key($d, 0), ['2026-11-15', '2026-11-18', '2026-11-21'])))->toHaveCount(1)
         ->and($label('2026-11-18', 0))->toBe('2026-11-15')

@@ -64,7 +64,7 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
      */
     public function loadAttributesForIds(array $entityIds, int $storeId): array
     {
-        if (empty($entityIds)) {
+        if ($entityIds === []) {
             return [];
         }
 
@@ -79,7 +79,7 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
         // Use CASE instead of MySQL's FIELD() for cross-database compatibility (SQLite)
         // Store-specific values ($storeId) should come first, then default (0)
         $storeOrder = new \Maho\Db\Expr(
-            'CASE WHEN store_id = ' . (int) $storeId . ' THEN 0 WHEN store_id = 0 THEN 1 ELSE 2 END',
+            'CASE WHEN store_id = ' . $storeId . ' THEN 0 WHEN store_id = 0 THEN 1 ELSE 2 END',
         );
         $select = $read->select()
             ->from(['attr' => $this->_attributeEntityType . '_entity_varchar'], ['entity_id', 'attribute_id', 'value', 'store_id'])

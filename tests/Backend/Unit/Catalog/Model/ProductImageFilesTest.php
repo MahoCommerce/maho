@@ -14,7 +14,7 @@ use Maho\Storage\Url\StoreBaseUrlGenerator;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('product image URLs and the creation of their files', function () {
+describe('product image URLs and the creation of their files', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_product_image_files_' . uniqid();
         mkdir($this->root, 0777, true);

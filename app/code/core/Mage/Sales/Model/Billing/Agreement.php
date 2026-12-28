@@ -57,7 +57,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
     #[\Override]
     protected function _afterSave(): static
     {
-        if (!empty($this->_relatedOrders)) {
+        if ($this->_relatedOrders !== []) {
             $this->_saveOrderRelations();
         }
         return parent::_afterSave();
@@ -178,7 +178,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
         if (!$this->getStatus()) {
             $this->_errors[] = Mage::helper('payment')->__('Billing Agreement status is not set.');
         }
-        return $result && empty($this->_errors);
+        return $result && $this->_errors === [];
     }
 
     /**
@@ -219,7 +219,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      */
     public function needToCreateForCustomer(int $customerId): bool
     {
-        return $customerId ? count($this->getAvailableCustomerBillingAgreements($customerId)) == 0 : false;
+        return $customerId ? count($this->getAvailableCustomerBillingAgreements($customerId)) === 0 : false;
     }
 
     /**

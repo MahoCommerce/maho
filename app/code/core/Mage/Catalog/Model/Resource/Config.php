@@ -74,7 +74,7 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
             )
             ->joinLeft(
                 ['al' => $this->getTable('eav/attribute_label')],
-                'al.attribute_id = main_table.attribute_id AND al.store_id = ' . (int) $this->getStoreId(),
+                'al.attribute_id = main_table.attribute_id AND al.store_id = ' . $this->getStoreId(),
                 ['store_label' => $storeLabelExpr],
             )
             ->where('main_table.entity_type_id = ?', (int) $this->getEntityTypeId())
@@ -101,7 +101,7 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
             )
             ->joinLeft(
                 ['al' => $this->getTable('eav/attribute_label')],
-                'al.attribute_id = main_table.attribute_id AND al.store_id = ' . (int) $this->getStoreId(),
+                'al.attribute_id = main_table.attribute_id AND al.store_id = ' . $this->getStoreId(),
                 ['store_label' => $storeLabelExpr],
             )
             ->where('main_table.entity_type_id = ?', (int) $this->getEntityTypeId())

@@ -189,7 +189,7 @@ class Maho_Blog_Model_Resource_Post_Collection extends Mage_Eav_Model_Entity_Col
             }
 
             // Only process EAV attributes through parent
-            if (!empty($eavAttrs)) {
+            if ($eavAttrs !== []) {
                 parent::addAttributeToSelect($eavAttrs, $joinType);
             }
 

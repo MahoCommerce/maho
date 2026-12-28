@@ -88,7 +88,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
     #[\Override]
     public function setIsComposite(bool $flag): static
     {
-        $this->_isComposite = (bool) $flag;
+        $this->_isComposite = $flag;
         return $this;
     }
 
@@ -221,7 +221,7 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
      */
     protected function _updateIndexTable(array $data): static
     {
-        if (empty($data)) {
+        if ($data === []) {
             return $this;
         }
 

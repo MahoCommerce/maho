@@ -74,7 +74,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
         );
         $this->getSelect()->joinLeft(
             ['price' => $this->getTable('bundle/selection_price')],
-            'selection.selection_id = price.selection_id AND price.website_id = ' . (int) $websiteId,
+            'selection.selection_id = price.selection_id AND price.website_id = ' . $websiteId,
             [
                 'selection_price_type' => $priceType,
                 'selection_price_value' => $priceValue,
@@ -91,7 +91,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
      */
     public function setOptionIdsFilter(array $optionIds): static
     {
-        if (!empty($optionIds)) {
+        if ($optionIds !== []) {
             $this->getSelect()->where('selection.option_id IN (?)', $optionIds);
         }
         return $this;
@@ -104,7 +104,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
      */
     public function setSelectionIdsFilter(array $selectionIds): static
     {
-        if (!empty($selectionIds)) {
+        if ($selectionIds !== []) {
             $this->getSelect()->where('selection.selection_id IN (?)', $selectionIds);
         }
         return $this;

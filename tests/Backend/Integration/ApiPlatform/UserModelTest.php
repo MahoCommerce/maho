@@ -41,7 +41,7 @@ function apiPlatformTestGroupRole(string $name): int
     return (int) $write->lastInsertId();
 }
 
-it('hashes the api key on save and keeps the hash on a later save', function () {
+it('hashes the api key on save and keeps the hash on a later save', function (): void {
     $suffix = substr(md5(uniqid()), 0, 8);
     $user = apiPlatformTestUser($suffix);
     $user->save();
@@ -64,7 +64,7 @@ it('hashes the api key on save and keeps the hash on a later save', function () 
     }
 });
 
-it('stores allowed store ids as json and reads them back as ints', function () {
+it('stores allowed store ids as json and reads them back as ints', function (): void {
     $suffix = substr(md5(uniqid()), 0, 8);
     $user = apiPlatformTestUser($suffix)->setAllowedStoreIds([1, '2', 0]);
     $user->save();
@@ -84,7 +84,7 @@ it('stores allowed store ids as json and reads them back as ints', function () {
     }
 });
 
-it('generates client credentials that verify and survive a save', function () {
+it('generates client credentials that verify and survive a save', function (): void {
     $suffix = substr(md5(uniqid()), 0, 8);
     $user = apiPlatformTestUser($suffix);
     $secret = $user->generateClientCredentials();
@@ -102,7 +102,7 @@ it('generates client credentials that verify and survive a save', function () {
     }
 });
 
-it('assigns one group role, reports it and drops the assignment on delete', function () {
+it('assigns one group role, reports it and drops the assignment on delete', function (): void {
     $suffix = substr(md5(uniqid()), 0, 8);
     $roleId = apiPlatformTestGroupRole('apiplatform-test-role-' . $suffix);
     $otherRoleId = apiPlatformTestGroupRole('apiplatform-test-role-other-' . $suffix);
@@ -142,7 +142,7 @@ it('assigns one group role, reports it and drops the assignment on delete', func
     }
 });
 
-it('rejects a username or email that another api user already holds', function () {
+it('rejects a username or email that another api user already holds', function (): void {
     $suffix = substr(md5(uniqid()), 0, 8);
     $first = apiPlatformTestUser($suffix);
     $first->save();
@@ -150,7 +150,7 @@ it('rejects a username or email that another api user already holds', function (
 
     try {
         $second = apiPlatformTestUser($suffix . 'b')->setUsername('apiplatform_' . $suffix);
-        expect(fn() => $second->save())->toThrow(Mage_Core_Exception::class);
+        expect(fn(): Maho_ApiPlatform_Model_User => $second->save())->toThrow(Mage_Core_Exception::class);
     } finally {
         Mage::getModel('apiplatform/user')->load($firstId)->delete();
     }

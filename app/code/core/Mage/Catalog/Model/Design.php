@@ -28,7 +28,7 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
     public function applyCustomDesign(?string $design): ?false
     {
         $designInfo = explode('/', (string) $design);
-        if (count($designInfo) != 2) {
+        if (count($designInfo) !== 2) {
             return false;
         }
         $package = $designInfo[0];
@@ -77,7 +77,7 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
         ) {
             $customLayout = $object->getCustomLayoutUpdate();
             if ($customLayout) {
-                $customLayout = Mage::getModel('core/layout_validator')->getValidLayoutUpdate((string) $customLayout);
+                $customLayout = Mage::getModel('core/layout_validator')->getValidLayoutUpdate($customLayout);
             }
             $settings->setCustomDesign($object->getCustomDesign())
                 ->setPageLayout($object->getPageLayout())

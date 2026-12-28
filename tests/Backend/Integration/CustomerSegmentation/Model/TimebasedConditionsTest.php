@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Time-based Customer Conditions', function () {
-    beforeEach(function () {
+describe('Time-based Customer Conditions', function (): void {
+    beforeEach(function (): void {
         createTimebasedTestData();
     });
 
-    describe('days_since_last_order condition', function () {
-        test('excludes canceled orders correctly', function () {
+    describe('days_since_last_order condition', function (): void {
+        test('excludes canceled orders correctly', function (): void {
             $segment = createTimebasedTestSegment('Recent Order Customers', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => 'days_since_last_order',
@@ -43,8 +43,8 @@ describe('Time-based Customer Conditions', function () {
         });
     });
 
-    describe('days_without_purchase condition', function () {
-        test('includes customers with no orders when using > operator', function () {
+    describe('days_without_purchase condition', function (): void {
+        test('includes customers with no orders when using > operator', function (): void {
             $segment = createTimebasedTestSegment('Days Without Purchase GT', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => 'days_without_purchase',
@@ -75,10 +75,10 @@ describe('Time-based Customer Conditions', function () {
             }
 
             // Should include at least one customer with no orders
-            expect($hasCustomerWithNoOrders)->toBe(true);
+            expect($hasCustomerWithNoOrders)->toBeTrue();
         });
 
-        test('excludes customers with no orders when using <= operator', function () {
+        test('excludes customers with no orders when using <= operator', function (): void {
             $segment = createTimebasedTestSegment('Days Without Purchase LTE', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => 'days_without_purchase',
@@ -104,8 +104,8 @@ describe('Time-based Customer Conditions', function () {
         });
     });
 
-    describe('edge cases and boundary conditions', function () {
-        test('handles customers with both canceled and non-canceled orders', function () {
+    describe('edge cases and boundary conditions', function (): void {
+        test('handles customers with both canceled and non-canceled orders', function (): void {
             $segment = createTimebasedTestSegment('Mixed Order States', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => 'days_since_last_order',

@@ -67,7 +67,7 @@ function categoryAttributeAdminCreateSet(string $name): Mage_Eav_Model_Entity_At
     return $set;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->user = AdminRoleFixture::login([
         'admin/system/attributes/catalog_category',
     ]);
@@ -76,7 +76,7 @@ beforeEach(function () {
     Mage::getSingleton('adminhtml/session')->getMessages(true);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $attribute = Mage::getModel('catalog/resource_eav_attribute')
         ->loadByCode(Mage_Catalog_Model_Category::ENTITY, $this->code);
     if ($attribute->getId()) {
@@ -89,7 +89,7 @@ afterEach(function () {
     AdminRoleFixture::delete($this->user);
 });
 
-it('creates a category dropdown attribute with its options', function () {
+it('creates a category dropdown attribute with its options', function (): void {
     categoryAttributeAdminRun(Mage_Adminhtml_Eav_AttributeController::class, 'eav_attribute', 'save', [
         'attribute_code' => $this->code,
         'frontend_input' => 'select',
@@ -117,7 +117,7 @@ it('creates a category dropdown attribute with its options', function () {
         ->and($labels)->toBe(['Red']);
 });
 
-it('adds a new category attribute to the first group of the default set', function () {
+it('adds a new category attribute to the first group of the default set', function (): void {
     categoryAttributeAdminRun(Mage_Adminhtml_Eav_AttributeController::class, 'eav_attribute', 'save', [
         'attribute_code' => $this->code,
         'frontend_input' => 'text',
@@ -143,7 +143,7 @@ it('adds a new category attribute to the first group of the default set', functi
     ]]);
 });
 
-it('rejects an input type that the category entity does not offer', function () {
+it('rejects an input type that the category entity does not offer', function (): void {
     categoryAttributeAdminRun(Mage_Adminhtml_Eav_AttributeController::class, 'eav_attribute', 'save', [
         'attribute_code' => $this->code,
         'frontend_input' => 'price',
@@ -157,7 +157,7 @@ it('rejects an input type that the category entity does not offer', function () 
         ->and($attribute->getId())->toBeNull();
 });
 
-it('offers the image input type for categories, not for products', function () {
+it('offers the image input type for categories, not for products', function (): void {
     $category = Mage::getModel('catalog/resource_eav_attribute')
         ->setEntityTypeId(categoryAttributeAdminTypeId());
     $product = Mage::getModel('catalog/resource_eav_attribute')
@@ -167,7 +167,7 @@ it('offers the image input type for categories, not for products', function () {
         ->and($product->getInputTypes())->not->toHaveKey('image');
 });
 
-it('ignores the entity type, the storage and the models in the posted data', function () {
+it('ignores the entity type, the storage and the models in the posted data', function (): void {
     $productTypeId = (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Product::ENTITY)->getId();
     $posted = [
         'entity_type_id' => $productTypeId,
@@ -197,7 +197,7 @@ it('ignores the entity type, the storage and the models in the posted data', fun
         ->and($reloaded->getData('frontend_model'))->toBeEmpty();
 });
 
-it('does not update a product attribute through the category page', function () {
+it('does not update a product attribute through the category page', function (): void {
     $name = Mage::getModel('catalog/resource_eav_attribute')
         ->loadByCode(Mage_Catalog_Model_Product::ENTITY, 'name');
 
@@ -211,7 +211,7 @@ it('does not update a product attribute through the category page', function () 
         ->and($reloaded->getFrontendLabel())->toBe($name->getFrontendLabel());
 });
 
-it('deletes a user-defined category attribute and refuses a system one', function () {
+it('deletes a user-defined category attribute and refuses a system one', function (): void {
     $system = Mage::getModel('catalog/resource_eav_attribute')
         ->loadByCode(Mage_Catalog_Model_Category::ENTITY, 'name');
     categoryAttributeAdminRun(Mage_Adminhtml_Eav_AttributeController::class, 'eav_attribute', 'delete', [
@@ -236,7 +236,7 @@ it('deletes a user-defined category attribute and refuses a system one', functio
         ->and(Mage::getModel('catalog/resource_eav_attribute')->load($attribute->getId())->getId())->toBeNull();
 });
 
-it('creates a category set with the groups of the set it is based on', function () {
+it('creates a category set with the groups of the set it is based on', function (): void {
     $name = 'Pest Set ' . uniqid();
     categoryAttributeAdminRun(Mage_Adminhtml_Eav_SetController::class, 'eav_set', 'save', [
         'gotoEdit' => '1',
@@ -258,7 +258,7 @@ it('creates a category set with the groups of the set it is based on', function 
         ->and($groupCount((int) $set->getId()))->toBe($groupCount(categoryAttributeAdminDefaultSetId()));
 });
 
-it('moves the categories of a deleted set to the default set', function () {
+it('moves the categories of a deleted set to the default set', function (): void {
     $set = categoryAttributeAdminCreateSet('Pest Delete ' . uniqid());
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $table = Mage::getSingleton('core/resource')->getTableName('catalog/category');
@@ -280,7 +280,7 @@ it('moves the categories of a deleted set to the default set', function () {
     }
 });
 
-it('refuses to delete the default category set or a product set', function () {
+it('refuses to delete the default category set or a product set', function (): void {
     $productSetId = (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Product::ENTITY)->getDefaultAttributeSetId();
 
     $cases = [
@@ -296,7 +296,7 @@ it('refuses to delete the default category set or a product set', function () {
     }
 });
 
-it('refuses to delete a group of a set that holds a system attribute', function () {
+it('refuses to delete a group of a set that holds a system attribute', function (): void {
     $set = categoryAttributeAdminCreateSet('Pest Group ' . uniqid());
     $this->setIds[] = (int) $set->getId();
     $groups = Mage::getResourceModel('eav/entity_attribute_group_collection')
@@ -329,7 +329,7 @@ it('refuses to delete a group of a set that holds a system attribute', function 
         ->and(Mage::getModel('eav/entity_attribute_group')->load($nameGroupId)->getId())->not->toBeNull();
 });
 
-it('gives a category the attributes of its own set', function () {
+it('gives a category the attributes of its own set', function (): void {
     $set = categoryAttributeAdminCreateSet('Pest Brand ' . uniqid());
     $this->setIds[] = (int) $set->getId();
     $groupId = (int) Mage::getResourceModel('eav/entity_attribute_group_collection')
@@ -358,7 +358,7 @@ it('gives a category the attributes of its own set', function () {
         ->and($inDefault->getAttributes())->not->toHaveKey($this->code);
 });
 
-it('keeps the system attributes of categories off System > Attributes, is_dynamic included', function () {
+it('keeps the system attributes of categories off System > Attributes, is_dynamic included', function (): void {
     $type = Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Category::ENTITY);
 
     $codes = Mage::helper('eav')->getManagedAttributeCollection($type)->getColumnValues('attribute_code');
@@ -418,7 +418,7 @@ function categoryAttributeAdminTabHtml(string $code, ?string $groupName = null):
     throw new RuntimeException("No group of the default category set holds {$code}.");
 }
 
-it('shows the dynamic rules on the tab that holds Is Dynamic Category, whatever the name of its group', function () {
+it('shows the dynamic rules on the tab that holds Is Dynamic Category, whatever the name of its group', function (): void {
     $rules = categoryAttributeAdminTabHtml('is_dynamic', 'Smart Category');
     $general = categoryAttributeAdminTabHtml('name');
 

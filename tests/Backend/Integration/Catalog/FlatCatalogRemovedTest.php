@@ -16,7 +16,7 @@ use Tests\MahoBackendTestCase;
 
 uses(MahoBackendTestCase::class);
 
-it('registers no flat catalog indexer', function () {
+it('registers no flat catalog indexer', function (): void {
     $indexers = Mage::getConfig()->getNode(Mage_Index_Model_Process::XML_PATH_INDEXER_DATA);
     $codes = array_keys($indexers->asArray());
 
@@ -28,21 +28,21 @@ it('registers no flat catalog indexer', function () {
         ->and($indexer->getProcessByCode('catalog_category_flat'))->toBeFalse();
 });
 
-it('exposes no flat catalog store config', function () {
+it('exposes no flat catalog store config', function (): void {
     expect(Mage::getConfig()->getNode('default/catalog/frontend/flat_catalog_category'))->toBeFalse()
         ->and(Mage::getConfig()->getNode('default/catalog/frontend/flat_catalog_product'))->toBeFalse()
         ->and(class_exists('Mage_Catalog_Helper_Product_Flat'))->toBeFalse()
         ->and(class_exists('Mage_Catalog_Helper_Category_Flat'))->toBeFalse();
 });
 
-it('leaves no flat catalog table behind', function () {
+it('leaves no flat catalog table behind', function (): void {
     $tables = Mage::getSingleton('core/resource')->getConnection('core_read')->listTables();
     $flat = preg_grep('/catalog_(?:category|product)_flat/', $tables);
 
     expect(array_values($flat))->toBe([]);
 });
 
-it('loads a product collection from the EAV entity table on the frontend', function () {
+it('loads a product collection from the EAV entity table on the frontend', function (): void {
     $collection = Mage::getResourceModel('catalog/product_collection')->setStoreId(1);
     $from = $collection->getSelect()->getPart(Maho\Db\Select::FROM);
 

@@ -18,7 +18,7 @@ uses(Tests\MahoBackendTestCase::class);
  * Each batch puts semicolons where the splitter must not split.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->tableName = 'test_multi_query_' . uniqid();
 
@@ -28,7 +28,7 @@ beforeEach(function () {
     $this->adapter->createTable($table);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->adapter->isTableExists($this->tableName)) {
         $this->adapter->dropTable($this->tableName);
     }
@@ -39,7 +39,7 @@ function multiQueryValues(object $test): array
     return $test->adapter->fetchPairs("SELECT id, val FROM {$test->tableName} ORDER BY id");
 }
 
-it('runs each statement of a batch with semicolons in values and comments', function () {
+it('runs each statement of a batch with semicolons in values and comments', function (): void {
     $common = <<<'SQL'
         INSERT INTO {t} (id, val) VALUES (1, 'a;b');
         -- note; with a semicolon
@@ -78,7 +78,7 @@ it('runs each statement of a batch with semicolons in values and comments', func
         ->and(multiQueryValues($this))->toEqual([1 => 'a;b', 2 => "it's; fine", 3 => '/* ; */'] + $engineValues);
 });
 
-it('reads a MySQL batch by the session sql_mode', function () {
+it('reads a MySQL batch by the session sql_mode', function (): void {
     if (!$this->adapter instanceof Mysql) {
         $this->markTestSkipped('sql_mode is a MySQL setting.');
     }

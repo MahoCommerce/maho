@@ -44,7 +44,7 @@ function designChangeViaApi(array $body, ?int $id = null, ?array $allowedStoreId
     foreach ($body as $property => $value) {
         $dto->{$property} = $value;
     }
-    return AdminApiParity::api($request, fn() => new DesignChangeProcessor(AdminApiParity::adminSecurity($allowedStoreIds))
+    return AdminApiParity::api($request, fn(): ?DesignChange => new DesignChangeProcessor(AdminApiParity::adminSecurity($allowedStoreIds))
         ->process($dto, $id ? new Put() : new Post(), $id ? ['id' => $id] : [], ['request' => $request]));
 }
 
@@ -59,20 +59,20 @@ function designChangeIds(int $storeId): array
         ->getAllIds());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     foreach (designChangeIds($this->storeId) as $id) {
         Mage::getModel('core/design')->load($id)->delete();
     }
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (designChangeIds($this->storeId) as $id) {
         Mage::getModel('core/design')->load($id)->delete();
     }
 });
 
-it('saves the same change on both transports', function () {
+it('saves the same change on both transports', function (): void {
     $admin = designChangeViaAdmin(['store_id' => $this->storeId, 'design' => 'base/default', 'date_from' => '2095-01-01', 'date_to' => '2095-01-31']);
     $api = designChangeViaApi(['storeId' => $this->storeId, 'design' => 'base/default', 'dateFrom' => '2095-03-01', 'dateTo' => '2095-03-31']);
 
@@ -83,7 +83,7 @@ it('saves the same change on both transports', function () {
         ->and(designChangeIds($this->storeId))->toHaveCount(2);
 });
 
-it('rejects an overlap with another change of the store view on both transports', function () {
+it('rejects an overlap with another change of the store view on both transports', function (): void {
     designChangeViaAdmin(['store_id' => $this->storeId, 'design' => 'base/default', 'date_from' => '2095-01-01', 'date_to' => '2095-01-31']);
 
     $message = 'Your design change for the specified store intersects with another one, please specify another date range.';
@@ -95,7 +95,7 @@ it('rejects an overlap with another change of the store view on both transports'
         ->and($api['errors'])->toBe([$message]);
 });
 
-it('gives the same field errors on both transports', function () {
+it('gives the same field errors on both transports', function (): void {
     $admin = designChangeViaAdmin(['store_id' => '', 'design' => 'base/no_such_theme', 'date_from' => '2095-02-01', 'date_to' => '2095-01-01']);
     $api = designChangeViaApi(['design' => 'base/no_such_theme', 'dateFrom' => '2095-02-01', 'dateTo' => '2095-01-01']);
 
@@ -104,7 +104,7 @@ it('gives the same field errors on both transports', function () {
         ->and($admin['errors'])->toBe($api['errors']);
 });
 
-it('rejects a date that is not a date on both transports', function () {
+it('rejects a date that is not a date on both transports', function (): void {
     $admin = designChangeViaAdmin(['store_id' => $this->storeId, 'design' => 'base/default', 'date_from' => 'not-a-date']);
     $api = designChangeViaApi(['storeId' => $this->storeId, 'design' => 'base/default', 'dateFrom' => 'not-a-date']);
 
@@ -113,7 +113,7 @@ it('rejects a date that is not a date on both transports', function () {
         ->and($admin['errors'])->toBe($api['errors']);
 });
 
-it('answers a missing change as not found on both transports', function () {
+it('answers a missing change as not found on both transports', function (): void {
     $admin = designChangeViaAdmin(['store_id' => $this->storeId, 'design' => 'base/default'], 999999999);
     $api = designChangeViaApi(['design' => 'base/default'], 999999999);
 
@@ -121,12 +121,12 @@ it('answers a missing change as not found on both transports', function () {
         ->and($api['status'])->toBe(404);
 });
 
-it('hides a change of another store view from a store-restricted token', function () {
+it('hides a change of another store view from a store-restricted token', function (): void {
     designChangeViaAdmin(['store_id' => $this->storeId, 'design' => 'base/default', 'date_from' => '2095-01-01', 'date_to' => '2095-01-31']);
     $id = designChangeIds($this->storeId)[0];
 
     $request = AdminApiParity::jsonRequest('DELETE', "/api/rest/v2/design-changes/{$id}");
-    $delete = AdminApiParity::api($request, fn() => new DesignChangeProcessor(AdminApiParity::adminSecurity([-1]))
+    $delete = AdminApiParity::api($request, fn(): ?DesignChange => new DesignChangeProcessor(AdminApiParity::adminSecurity([-1]))
         ->process(null, new Delete(), ['id' => $id], ['request' => $request]));
     $read = new DesignChangeProvider(AdminApiParity::adminSecurity([-1]))->provide(new Get(class: DesignChange::class, name: 'get_design_change'), ['id' => $id]);
 
@@ -135,7 +135,7 @@ it('hides a change of another store view from a store-restricted token', functio
         ->and(designChangeIds($this->storeId))->toBe([$id]);
 });
 
-it('checks a direct model save too, so an importer or an extension gets the same rules', function () {
+it('checks a direct model save too, so an importer or an extension gets the same rules', function (): void {
     designChangeViaAdmin(['store_id' => $this->storeId, 'design' => 'base/default', 'date_from' => '2095-01-01', 'date_to' => '2095-01-31']);
 
     $overlap = Mage::getModel('core/design')->setStoreId($this->storeId)->setDesign('base/default')
@@ -144,7 +144,7 @@ it('checks a direct model save too, so an importer or an extension gets the same
     expect(fn() => $overlap->save())->toThrow(Mage_Core_Exception_Conflict::class);
 });
 
-it('lets a script save a change with a theme that is not installed, as before the service', function () {
+it('lets a script save a change with a theme that is not installed, as before the service', function (): void {
     $change = Mage::getModel('core/design')->setStoreId($this->storeId)->setDesign('base/pest_parity_theme')
         ->setDateFrom('2095-06-01')->setDateTo('2095-06-30');
     $change->save();

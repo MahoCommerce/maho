@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -33,7 +35,7 @@ function couponParityRule(?string $toDate = null): Mage_SalesRule_Model_Rule
     $rule = Mage::getModel('salesrule/rule');
     $rule->setName('Coupon parity ' . uniqid())
         ->setIsActive()
-        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setCustomerGroupIds([0, 1])
         ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_SPECIFIC)
         ->setCouponCode('PARITY-' . strtoupper(uniqid()))
@@ -82,10 +84,10 @@ function couponViaApi(Mage_Sales_Model_Quote $quote, string $code, ?Security $se
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/guest-carts/{$maskedId}/coupon", ['code' => $code]);
     $processor = new CartProcessor($security ?? CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'apply_guest_coupon'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Post(name: 'apply_guest_coupon'), ['id' => $maskedId], ['request' => $request]));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -96,14 +98,14 @@ beforeEach(function () {
     $this->carts = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->carts as $cart) {
         $cart->delete();
     }
     $this->rule->delete();
 });
 
-it('applies a coupon on both transports', function () {
+it('applies a coupon on both transports', function (): void {
     $code = (string) $this->rule->getCouponCode();
     $this->carts = [$webCart = CartParity::cart(), $apiCart = CartParity::cart()];
 
@@ -116,7 +118,7 @@ it('applies a coupon on both transports', function () {
         ->and(couponParityStoredCode($apiCart))->toBe($code);
 });
 
-it('refuses an empty code with the same message', function () {
+it('refuses an empty code with the same message', function (): void {
     $this->carts = [$cart = CartParity::cart()];
 
     $web = couponViaWeb($cart, '  ');
@@ -128,7 +130,7 @@ it('refuses an empty code with the same message', function () {
         ->and($api['errors'])->toBe(['Coupon code is required']);
 });
 
-it('refuses a coupon for an empty cart with the same message', function () {
+it('refuses a coupon for an empty cart with the same message', function (): void {
     $code = (string) $this->rule->getCouponCode();
     $this->carts = [$cart = CartParity::cart(withItem: false)];
 
@@ -141,7 +143,7 @@ it('refuses a coupon for an empty cart with the same message', function () {
         ->and(couponParityStoredCode($cart))->toBe('');
 });
 
-it('keeps the coupon of the cart when a code does not apply', function () {
+it('keeps the coupon of the cart when a code does not apply', function (): void {
     $code = (string) $this->rule->getCouponCode();
     $expired = couponParityRule(toDate: '2001-01-01');
     $this->carts = [$cart = CartParity::cart()];
@@ -160,14 +162,14 @@ it('keeps the coupon of the cart when a code does not apply', function () {
         ->and(couponParityStoredCode($cart))->toBe($code);
 });
 
-it('keeps the coupon of the cart when the promo code box applies a gift card', function () {
+it('keeps the coupon of the cart when the promo code box applies a gift card', function (): void {
     $code = (string) $this->rule->getCouponCode();
     $this->carts = [$cart = CartParity::cart()];
     Mage::getService('checkout/cart')->applyCoupon($cart, $code, Mage_Checkout_Model_Actor::Staff);
     $giftcard = Mage::getModel('giftcard/giftcard')
         ->setCode(Mage::helper('giftcard')->generateCode())
         ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE)
-        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setBalance(5.00)
         ->setInitialBalance(5.00);
     $giftcard->save();
@@ -184,13 +186,13 @@ it('keeps the coupon of the cart when the promo code box applies a gift card', f
         ->and((string) $stored->getGiftcardCodes())->toContain((string) $giftcard->getCode());
 });
 
-it('applies the coupon of a code that is also a gift card, on the cart page and in the admin GraphQL API', function () {
+it('applies the coupon of a code that is also a gift card, on the cart page and in the admin GraphQL API', function (): void {
     $code = (string) $this->rule->getCouponCode();
     $this->carts = [$webCart = CartParity::cart(), $staffCart = CartParity::cart()];
     $giftcard = Mage::getModel('giftcard/giftcard')
         ->setCode($code)
         ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE)
-        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setBalance(5.00)
         ->setInitialBalance(5.00);
     $giftcard->save();
@@ -209,7 +211,7 @@ it('applies the coupon of a code that is also a gift card, on the cart page and 
         ->and($stored->getGiftcardCodes())->toBeNull();
 });
 
-it('removes the coupon of the cart on both transports', function () {
+it('removes the coupon of the cart on both transports', function (): void {
     $code = (string) $this->rule->getCouponCode();
     $this->carts = [$webCart = CartParity::cart(), $apiCart = CartParity::cart()];
     foreach ($this->carts as $cart) {
@@ -230,7 +232,7 @@ it('removes the coupon of the cart on both transports', function () {
 
     $maskedId = (string) $apiCart->getData('masked_quote_id');
     $apiRequest = AdminApiParity::jsonRequest('DELETE', "/api/rest/v2/guest-carts/{$maskedId}/coupon");
-    $api = AdminApiParity::api($apiRequest, fn() => new CartProcessor(CartParity::guestSecurity())
+    $api = AdminApiParity::api($apiRequest, fn(): Cart|Response => new CartProcessor(CartParity::guestSecurity())
         ->process(null, new Delete(name: 'remove_guest_coupon'), ['id' => $maskedId], ['request' => $apiRequest]));
 
     $webStored = Mage::getModel('sales/quote')->loadByIdWithoutStore($webCart->getId());
@@ -243,8 +245,8 @@ it('removes the coupon of the cart on both transports', function () {
         ->and((float) $apiStored->getGrandTotal())->toBe((float) $webStored->getGrandTotal());
 });
 
-describe('the limit of codes', function () {
-    it('counts the codes of the cart page and of the API together', function () {
+describe('the limit of codes', function (): void {
+    it('counts the codes of the cart page and of the API together', function (): void {
         Mage::app()->getStore()->setConfig(Mage_SalesRule_Service_Rule::XML_PATH_CHECK_RATE_LIMIT, '2');
         $this->carts = [$cart = CartParity::cart()];
 
@@ -260,7 +262,7 @@ describe('the limit of codes', function () {
             ->and($fourth['errors'])->toBe(['Too many requests. Please try again later.']);
     });
 
-    it('does not count the codes of a staff token', function () {
+    it('does not count the codes of a staff token', function (): void {
         Mage::app()->getStore()->setConfig(Mage_SalesRule_Service_Rule::XML_PATH_CHECK_RATE_LIMIT, '1');
         $this->carts = [$cart = CartParity::cart()];
 

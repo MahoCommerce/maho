@@ -76,7 +76,7 @@ final class Runtime
             foreach ($node->children() as $name => $alias) {
                 $model = Mage::getModel((string) $alias);
                 if ($model instanceof ScannerInterface) {
-                    $scanners[(string) $name] = $model;
+                    $scanners[$name] = $model;
                 }
             }
         }

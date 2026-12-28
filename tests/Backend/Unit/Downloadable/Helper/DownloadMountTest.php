@@ -28,7 +28,7 @@ final class DownloadMountTestSigningAdapter extends LocalFilesystemAdapter imple
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Downloadable_Helper_Download on the downloadable mount', function () {
+describe('Mage_Downloadable_Helper_Download on the downloadable mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_download_' . uniqid();
         mkdir($this->root, 0777, true);

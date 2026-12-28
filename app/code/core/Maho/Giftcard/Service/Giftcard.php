@@ -114,7 +114,7 @@ class Maho_Giftcard_Service_Giftcard
      */
     public function adjustBalance(Maho_Giftcard_Model_Giftcard $giftcard, float $newBalance, ?string $comment = null): Maho_Giftcard_Model_Giftcard
     {
-        if ($newBalance !== (float) $giftcard->getBalance()) {
+        if ($newBalance !== $giftcard->getBalance()) {
             $giftcard->adjustBalance($newBalance, $comment);
         }
         return $giftcard;
@@ -227,18 +227,18 @@ class Maho_Giftcard_Service_Giftcard
      */
     public function getDisplayBalance(Maho_Giftcard_Model_Giftcard $giftcard, Mage_Core_Model_Store $store): array
     {
-        $currencyCode = (string) $store->getCurrentCurrencyCode();
+        $currencyCode = $store->getCurrentCurrencyCode();
         if ($giftcard->getWebsiteIds() === []) {
             $balance = $giftcard->getBalance();
         } else {
             $balance = $giftcard->getBalanceIn($currencyCode);
             if ($balance === null) {
-                $currencyCode = (string) $giftcard->getCurrencyCode();
+                $currencyCode = $giftcard->getCurrencyCode();
                 $balance = $giftcard->getBalance();
             }
         }
 
-        return ['balance' => (float) $store->roundPrice($balance), 'currency' => $currencyCode];
+        return ['balance' => $store->roundPrice($balance), 'currency' => $currencyCode];
     }
 
     /**
@@ -273,7 +273,7 @@ class Maho_Giftcard_Service_Giftcard
         if ($amount !== null && $store->getCurrentCurrencyCode() !== $baseCurrency) {
             $amount /= $store->getCurrentCurrencyRate();
         }
-        $balance = (float) $giftcard->getBalance($baseCurrency);
+        $balance = $giftcard->getBalance($baseCurrency);
         $appliedCodes[$code] = $amount === null ? $balance : min($amount, $balance);
 
         $quote->setGiftcardCodes(Mage::helper('core')->jsonEncode($appliedCodes));
@@ -305,9 +305,9 @@ class Maho_Giftcard_Service_Giftcard
 
         // A card of another website gets the same message as an unknown code
         try {
-            $giftcard = $this->getByCode($code, (int) $quote->getStore()->getWebsiteId());
-        } catch (Mage_Core_Exception_NoSuchEntity) {
-            throw new Mage_Core_Exception($helper->__('Gift card "%s" is not valid.', $code));
+            $giftcard = $this->getByCode($code, $quote->getStore()->getWebsiteId());
+        } catch (Mage_Core_Exception_NoSuchEntity $e) {
+            throw new Mage_Core_Exception($helper->__('Gift card "%s" is not valid.', $code), previous: $e);
         }
         $code = (string) $giftcard->getCode();
 
@@ -343,7 +343,7 @@ class Maho_Giftcard_Service_Giftcard
         $helper = Mage::helper('giftcard');
         $changed = false;
         $baseCurrency = $quote->getStore()->getBaseCurrencyCode();
-        $websiteId = (int) $quote->getStore()->getWebsiteId();
+        $websiteId = $quote->getStore()->getWebsiteId();
         foreach ($applied as $code => $appliedAmount) {
             $giftcard = Mage::getModel('giftcard/giftcard')->loadByCode((string) $code);
             if (!$giftcard->getId() || !$giftcard->isValidForWebsite($websiteId)) {

@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('keeps the multiselect option 0 and drops the empty value of the form', function () {
+it('keeps the multiselect option 0 and drops the empty value of the form', function (): void {
     $attribute = Mage::getModel('eav/entity_attribute')->setAttributeCode('colors');
     $backend = Mage::getModel('eav/entity_attribute_backend_array')->setAttribute($attribute);
     $object = new \Maho\DataObject(['colors' => ['', '0', 3, null]]);

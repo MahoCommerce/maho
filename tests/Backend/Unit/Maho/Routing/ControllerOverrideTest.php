@@ -68,8 +68,8 @@ function runCollectOverrides(array $scannedClassesInOrder, ?Closure $log = null)
     return (new ReflectionProperty(AttributeCompiler::class, 'controllerOverrides'))->getValue();
 }
 
-describe('AttributeCompiler::collectControllerOverrides()', function () {
-    it('records a subclass that declares no route as an override of its base', function () {
+describe('AttributeCompiler::collectControllerOverrides()', function (): void {
+    it('records a subclass that declares no route as an override of its base', function (): void {
         seedRouteOwners([Test_Override_BaseController::class]);
 
         $overrides = runCollectOverrides([
@@ -82,7 +82,7 @@ describe('AttributeCompiler::collectControllerOverrides()', function () {
         ]);
     });
 
-    it('picks the most-derived class along a single inheritance chain', function () {
+    it('picks the most-derived class along a single inheritance chain', function (): void {
         seedRouteOwners([Test_Override_BaseController::class]);
 
         $overrides = runCollectOverrides([
@@ -95,7 +95,7 @@ describe('AttributeCompiler::collectControllerOverrides()', function () {
             ->toBe(Test_Override_GrandchildController::class);
     });
 
-    it('resolves the chain structurally, independent of scan order', function () {
+    it('resolves the chain structurally, independent of scan order', function (): void {
         seedRouteOwners([Test_Override_BaseController::class]);
 
         // Grandchild scanned before its parent — the winner is still the deepest class.
@@ -109,7 +109,7 @@ describe('AttributeCompiler::collectControllerOverrides()', function () {
             ->toBe(Test_Override_GrandchildController::class);
     });
 
-    it('skips abstract links but still attributes a concrete descendant to the base', function () {
+    it('skips abstract links but still attributes a concrete descendant to the base', function (): void {
         seedRouteOwners([Test_Override_BaseController::class]);
 
         $overrides = runCollectOverrides([
@@ -122,7 +122,7 @@ describe('AttributeCompiler::collectControllerOverrides()', function () {
             ->toBe(Test_Override_ConcreteController::class);
     });
 
-    it('records no override when the base has no route-less subclass', function () {
+    it('records no override when the base has no route-less subclass', function (): void {
         seedRouteOwners([Test_Override_BaseController::class]);
 
         $overrides = runCollectOverrides([
@@ -133,7 +133,7 @@ describe('AttributeCompiler::collectControllerOverrides()', function () {
         expect($overrides)->toBe([]);
     });
 
-    it('does not treat a subclass that owns its own routes as an override', function () {
+    it('does not treat a subclass that owns its own routes as an override', function (): void {
         // Both base and child declare routes → child is its own controller, not an override.
         seedRouteOwners([
             Test_Override_BaseController::class,
@@ -149,8 +149,8 @@ describe('AttributeCompiler::collectControllerOverrides()', function () {
     });
 });
 
-describe('AttributeCompiler::collectControllerOverrides() — sibling conflicts', function () {
-    it('reports a conflict and falls back to the last sibling in scan order', function () {
+describe('AttributeCompiler::collectControllerOverrides() — sibling conflicts', function (): void {
+    it('reports a conflict and falls back to the last sibling in scan order', function (): void {
         seedRouteOwners([Test_Override_BaseController::class]);
 
         $logged = [];
@@ -175,7 +175,7 @@ describe('AttributeCompiler::collectControllerOverrides() — sibling conflicts'
         expect($logged[0][1])->toContain(Test_Override_SiblingBController::class);
     });
 
-    it('reverses the fallback winner when scan order is reversed', function () {
+    it('reverses the fallback winner when scan order is reversed', function (): void {
         seedRouteOwners([Test_Override_BaseController::class]);
 
         $overrides = runCollectOverrides([
@@ -189,8 +189,8 @@ describe('AttributeCompiler::collectControllerOverrides() — sibling conflicts'
     });
 });
 
-describe('AttributeCompiler::buildReverseLookup() — override application', function () {
-    it('points controllerLookup at the override winner, not the base', function () {
+describe('AttributeCompiler::buildReverseLookup() — override application', function (): void {
+    it('points controllerLookup at the override winner, not the base', function (): void {
         seedRouteOwners([Test_Override_BaseController::class]);
 
         // Record an override, then build the lookup.
@@ -205,7 +205,7 @@ describe('AttributeCompiler::buildReverseLookup() — override application', fun
             ->toBe(Test_Override_ChildController::class);
     });
 
-    it('keeps controllerLookup on the base when no override is recorded', function () {
+    it('keeps controllerLookup on the base when no override is recorded', function (): void {
         seedRouteOwners([Test_Override_BaseController::class]);
 
         (new ReflectionMethod(AttributeCompiler::class, 'buildReverseLookup'))->invoke(null, null);

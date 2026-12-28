@@ -104,7 +104,7 @@ class Filesystem extends Collection
      */
     public function setDirsFilter(string $regex): static
     {
-        $this->_allowedDirsMask = (string) $regex;
+        $this->_allowedDirsMask = $regex;
         return $this;
     }
 
@@ -114,7 +114,7 @@ class Filesystem extends Collection
      */
     public function setFilesFilter(string $regex): static
     {
-        $this->_allowedFilesMask = (string) $regex;
+        $this->_allowedFilesMask = $regex;
         return $this;
     }
 
@@ -124,7 +124,7 @@ class Filesystem extends Collection
      */
     public function setDisallowedFilesFilter(string $regex): static
     {
-        $this->_disallowedFilesMask = (string) $regex;
+        $this->_disallowedFilesMask = $regex;
         return $this;
     }
 
@@ -133,7 +133,7 @@ class Filesystem extends Collection
      */
     public function setCollectDirs(bool $value): static
     {
-        $this->_collectDirs = (bool) $value;
+        $this->_collectDirs = $value;
         return $this;
     }
 
@@ -142,7 +142,7 @@ class Filesystem extends Collection
      */
     public function setCollectFiles(bool $value): static
     {
-        $this->_collectFiles = (bool) $value;
+        $this->_collectFiles = $value;
         return $this;
     }
 
@@ -151,7 +151,7 @@ class Filesystem extends Collection
      */
     public function setCollectRecursively(bool $value): static
     {
-        $this->_collectRecursively = (bool) $value;
+        $this->_collectRecursively = $value;
         return $this;
     }
 
@@ -160,7 +160,7 @@ class Filesystem extends Collection
      */
     public function setCollectSubdirCount(bool $value): static
     {
-        $this->_collectSubdirCount = (bool) $value;
+        $this->_collectSubdirCount = $value;
         return $this;
     }
 
@@ -169,7 +169,6 @@ class Filesystem extends Collection
      */
     public function addTargetDir(string $value): static
     {
-        $value = (string) $value;
         if (!is_dir($value)) {
             throw new \Exception('Unable to set target directory.');
         }
@@ -183,7 +182,7 @@ class Filesystem extends Collection
      */
     public function setDirsFirst(bool $value): static
     {
-        $this->_dirsFirst = (bool) $value;
+        $this->_dirsFirst = $value;
         return $this;
     }
 
@@ -205,7 +204,7 @@ class Filesystem extends Collection
                 }
             }
         }
-        if (empty($collectedResult)) {
+        if ($collectedResult === []) {
             return;
         }
 
@@ -239,7 +238,7 @@ class Filesystem extends Collection
         if ($this->isLoaded()) {
             return $this;
         }
-        if (empty($this->_targetDirs)) {
+        if ($this->_targetDirs === []) {
             throw new \Exception('Please specify at least one target directory.');
         }
 
@@ -293,7 +292,7 @@ class Filesystem extends Collection
         }
 
         // apply filters on generated data
-        if (!empty($this->_filters)) {
+        if ($this->_filters !== []) {
             foreach ($this->$attributeName as $key => $row) {
                 if (!$this->_filterRow($row)) {
                     unset($this->{$attributeName}[$key]);
@@ -302,7 +301,7 @@ class Filesystem extends Collection
         }
 
         // sort (keys are lost!)
-        if (!empty($this->_orders)) {
+        if ($this->_orders !== []) {
             usort($this->$attributeName, $this->_usort(...));
         }
     }

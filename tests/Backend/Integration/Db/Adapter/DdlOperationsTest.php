@@ -15,20 +15,20 @@ use Maho\Db\Schema;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->testTableName = 'test_ddl_' . uniqid();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     // Cleanup any test tables
     if ($this->adapter->isTableExists($this->testTableName)) {
         $this->adapter->dropTable($this->testTableName);
     }
 });
 
-describe('DDL Operations - Table Creation', function () {
-    it('creates table with basic column types', function () {
+describe('DDL Operations - Table Creation', function (): void {
+    it('creates table with basic column types', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, [
                 'identity' => true,
@@ -61,7 +61,7 @@ describe('DDL Operations - Table Creation', function () {
         expect($this->adapter->isTableExists($this->testTableName))->toBeTrue();
     });
 
-    it('creates table with all column types', function () {
+    it('creates table with all column types', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['identity' => true, 'nullable' => false, 'primary' => true])
             ->addColumn('col_smallint', Table::TYPE_SMALLINT, null, [])
@@ -87,7 +87,7 @@ describe('DDL Operations - Table Creation', function () {
         expect($describe)->toHaveKey('col_blob');
     });
 
-    it('creates table with indexes', function () {
+    it('creates table with indexes', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, [
                 'identity' => true,
@@ -114,7 +114,7 @@ describe('DDL Operations - Table Creation', function () {
         expect(count($indexes))->toBeGreaterThan(1); // PRIMARY + at least one custom index
     });
 
-    it('creates table with foreign key', function () {
+    it('creates table with foreign key', function (): void {
         // Create parent table first
         $parentTable = 'test_parent_' . uniqid();
         $table = $this->adapter->newTable($parentTable)
@@ -162,8 +162,8 @@ describe('DDL Operations - Table Creation', function () {
     });
 });
 
-describe('DDL Operations - Table Introspection', function () {
-    it('checks if table exists', function () {
+describe('DDL Operations - Table Introspection', function (): void {
+    it('checks if table exists', function (): void {
         expect($this->adapter->isTableExists($this->testTableName))->toBeFalse();
 
         $table = $this->adapter->newTable($this->testTableName)
@@ -174,7 +174,7 @@ describe('DDL Operations - Table Introspection', function () {
         expect($this->adapter->isTableExists($this->testTableName))->toBeTrue();
     });
 
-    it('describes table structure correctly', function () {
+    it('describes table structure correctly', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, [
                 'identity' => true,
@@ -204,7 +204,7 @@ describe('DDL Operations - Table Introspection', function () {
         expect($describe['age']['NULLABLE'])->toBeTrue();
     });
 
-    it('reports the plain type names of date and time columns', function () {
+    it('reports the plain type names of date and time columns', function (): void {
         // Built through DBAL like a schema.php table: on SQLite, newTable() stores dates as TEXT.
         $connection = $this->adapter->getConnection();
         $table = DbalTable::editor()
@@ -225,7 +225,7 @@ describe('DDL Operations - Table Introspection', function () {
         expect($describe['col_datetime']['DATA_TYPE'])->toBe('datetime');
     });
 
-    it('checks if column exists in table', function () {
+    it('checks if column exists in table', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('name', Table::TYPE_TEXT, 255, []);
@@ -237,7 +237,7 @@ describe('DDL Operations - Table Introspection', function () {
         expect($this->adapter->tableColumnExists($this->testTableName, 'nonexistent'))->toBeFalse();
     });
 
-    it('gets table creation SQL from existing table', function () {
+    it('gets table creation SQL from existing table', function (): void {
         // Use existing core_config_data table
         $configTable = $this->adapter->getTableName('core_config_data');
 
@@ -248,8 +248,8 @@ describe('DDL Operations - Table Introspection', function () {
     });
 });
 
-describe('DDL Operations - Column Management', function () {
-    it('adds column to existing table', function () {
+describe('DDL Operations - Column Management', function (): void {
+    it('adds column to existing table', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('name', Table::TYPE_TEXT, 255, []);
@@ -271,7 +271,7 @@ describe('DDL Operations - Column Management', function () {
         expect($describe['email']['NULLABLE'])->toBeTrue();
     });
 
-    it('modifies existing column', function () {
+    it('modifies existing column', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('name', Table::TYPE_TEXT, 100, ['nullable' => true]);
@@ -290,7 +290,7 @@ describe('DDL Operations - Column Management', function () {
         expect($describe['name']['NULLABLE'])->toBeFalse();
     });
 
-    it('changes column name and definition', function () {
+    it('changes column name and definition', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('old_name', Table::TYPE_TEXT, 255, []);
@@ -311,7 +311,7 @@ describe('DDL Operations - Column Management', function () {
         expect($this->adapter->describeTable($this->testTableName)['new_name']['NULLABLE'])->toBeFalse();
     });
 
-    it('drops column from table', function () {
+    it('drops column from table', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('name', Table::TYPE_TEXT, 255, [])
@@ -327,14 +327,14 @@ describe('DDL Operations - Column Management', function () {
     });
 });
 
-describe('DDL Operations - modifyColumn (surgical)', function () {
+describe('DDL Operations - modifyColumn (surgical)', function (): void {
     // A partial $definition passed to modifyColumn() must only touch the attributes the
     // caller specified; every other attribute (type, length, nullability, default,
     // comment) must round-trip unchanged. These tests build a column with all attributes
     // populated, snapshot describeTable() before, apply a partial modifyColumn, then
     // assert that only the targeted attribute changed.
 
-    $createBaseTable = function ($adapter, $tableName) {
+    $createBaseTable = function ($adapter, $tableName): void {
         $table = $adapter->newTable($tableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true], 'ID')
             ->addColumn('label', Table::TYPE_TEXT, 64, [
@@ -344,7 +344,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         $adapter->createTable($table);
     };
 
-    it('changes only DEFAULT and preserves type, length, nullable', function () use ($createBaseTable) {
+    it('changes only DEFAULT and preserves type, length, nullable', function () use ($createBaseTable): void {
         $createBaseTable($this->adapter, $this->testTableName);
         $before = $this->adapter->describeTable($this->testTableName)['label'];
 
@@ -357,7 +357,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect($after['NULLABLE'])->toBe($before['NULLABLE']);
     });
 
-    it('changes only NULLABLE and preserves type, length, default', function () use ($createBaseTable) {
+    it('changes only NULLABLE and preserves type, length, default', function () use ($createBaseTable): void {
         $createBaseTable($this->adapter, $this->testTableName);
         $before = $this->adapter->describeTable($this->testTableName)['label'];
 
@@ -370,7 +370,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect($after['DEFAULT'])->toBe($before['DEFAULT']);
     });
 
-    it('changes only COMMENT and preserves type, length, nullable, default', function () use ($createBaseTable) {
+    it('changes only COMMENT and preserves type, length, nullable, default', function () use ($createBaseTable): void {
         $createBaseTable($this->adapter, $this->testTableName);
         $before = $this->adapter->describeTable($this->testTableName)['label'];
 
@@ -393,7 +393,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         }
     });
 
-    it('widens column with combined NULLABLE+DEFAULT change', function () use ($createBaseTable) {
+    it('widens column with combined NULLABLE+DEFAULT change', function () use ($createBaseTable): void {
         $createBaseTable($this->adapter, $this->testTableName);
         $before = $this->adapter->describeTable($this->testTableName)['label'];
 
@@ -409,7 +409,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect($after['LENGTH'])->toBe($before['LENGTH']);
     });
 
-    it('preserves TIMESTAMP CURRENT_TIMESTAMP default through unrelated change', function () {
+    it('preserves TIMESTAMP CURRENT_TIMESTAMP default through unrelated change', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true], 'ID')
             ->addColumn('created_at', Table::TYPE_TIMESTAMP, null, [
@@ -432,7 +432,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect($after['DEFAULT'])->toBe($before['DEFAULT']);
     });
 
-    it('preserves DECIMAL precision and scale through comment-only change', function () {
+    it('preserves DECIMAL precision and scale through comment-only change', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true], 'ID')
             ->addColumn('amount', Table::TYPE_DECIMAL, '12,4', [
@@ -452,7 +452,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect((string) $after['DEFAULT'])->toBe((string) $before['DEFAULT']);
     });
 
-    it('preserves INT UNSIGNED through unrelated change on MySQL', function () {
+    it('preserves INT UNSIGNED through unrelated change on MySQL', function (): void {
         if (!($this->adapter instanceof \Maho\Db\Adapter\Pdo\Mysql)) {
             $this->markTestSkipped('UNSIGNED is MySQL-only');
         }
@@ -477,7 +477,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect((string) $after['DEFAULT'])->toBe((string) $before['DEFAULT']);
     });
 
-    it('drops legacy ON UPDATE CURRENT_TIMESTAMP and converts TIMESTAMP→DATETIME on surgical modify (MySQL)', function () {
+    it('drops legacy ON UPDATE CURRENT_TIMESTAMP and converts TIMESTAMP→DATETIME on surgical modify (MySQL)', function (): void {
         if (!($this->adapter instanceof \Maho\Db\Adapter\Pdo\Mysql)) {
             $this->markTestSkipped('TIMESTAMP/DATETIME and ON UPDATE are MySQL-specific concerns');
         }
@@ -504,7 +504,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect((string) $row['COLUMN_COMMENT'])->toBe('New comment');
     });
 
-    it('preserves auto_increment IDENTITY through unrelated change on MySQL', function () {
+    it('preserves auto_increment IDENTITY through unrelated change on MySQL', function (): void {
         if (!($this->adapter instanceof \Maho\Db\Adapter\Pdo\Mysql)) {
             $this->markTestSkipped('IDENTITY round-trip is MySQL-specific via this path');
         }
@@ -526,7 +526,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect($describe['id']['IDENTITY'])->toBeTrue();
     });
 
-    it('rejects modification of generated columns on MySQL', function () {
+    it('rejects modification of generated columns on MySQL', function (): void {
         if (!($this->adapter instanceof \Maho\Db\Adapter\Pdo\Mysql)) {
             $this->markTestSkipped('Generated columns vary across engines');
         }
@@ -541,7 +541,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
             ->toThrow(\Maho\Db\Exception::class, 'generated column');
     });
 
-    it('preserves DEFAULT NULL on a NULLABLE TEXT column through unrelated change', function () {
+    it('preserves DEFAULT NULL on a NULLABLE TEXT column through unrelated change', function (): void {
         // Verifies MariaDB INFORMATION_SCHEMA quirk: explicit DEFAULT NULL must round-trip
         // as NULL, not as the string literal 'NULL'. Also exercises MySQL/PgSQL/SQLite
         // for cross-engine parity.
@@ -567,7 +567,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect($after['LENGTH'])->toBe($before['LENGTH']);
     });
 
-    it('handles ENUM column comment-only modify on MySQL via DBAL', function () {
+    it('handles ENUM column comment-only modify on MySQL via DBAL', function (): void {
         if (!($this->adapter instanceof \Maho\Db\Adapter\Pdo\Mysql)) {
             $this->markTestSkipped('ENUM is MySQL-specific');
         }
@@ -590,7 +590,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect(stripos((string) $createSql, "COMMENT 'Status'"))->not->toBeFalse();
     });
 
-    it('migrates pre-existing TIMESTAMP columns to DATETIME on surgical modify (MySQL)', function () {
+    it('migrates pre-existing TIMESTAMP columns to DATETIME on surgical modify (MySQL)', function (): void {
         if (!($this->adapter instanceof \Maho\Db\Adapter\Pdo\Mysql)) {
             $this->markTestSkipped('TIMESTAMP/DATETIME distinction is MySQL-specific');
         }
@@ -614,7 +614,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         expect(strtolower((string) $dataType))->toBe('datetime');
     });
 
-    it('round-trips TIME column values across engines', function () {
+    it('round-trips TIME column values across engines', function (): void {
         // TYPE_TIME → MySQL TIME, PgSQL TIME WITHOUT TIME ZONE, SQLite TEXT.
         // Insert a wall-clock value and assert it comes back byte-identical.
         // Introspection-direction round-trip works on MySQL/PgSQL (real TIME types)
@@ -638,7 +638,7 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
         }
     });
 
-    it('round-trips TINYINT column values across engines', function () {
+    it('round-trips TINYINT column values across engines', function (): void {
         // TYPE_TINYINT → MySQL `tinyint` (1 byte), PgSQL `smallint` (no native — 2 bytes),
         // SQLite `INTEGER` (dynamic). Insert a value within the 1-byte range and assert
         // it round-trips. Introspection round-trip only works cleanly on MySQL — PgSQL
@@ -670,8 +670,8 @@ describe('DDL Operations - modifyColumn (surgical)', function () {
     });
 });
 
-describe('DDL Operations - Index Management', function () {
-    it('adds index to existing table', function () {
+describe('DDL Operations - Index Management', function (): void {
+    it('adds index to existing table', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('email', Table::TYPE_TEXT, 255, [])
@@ -696,7 +696,7 @@ describe('DDL Operations - Index Management', function () {
         expect($foundIndex)->toBeTrue();
     });
 
-    it('adds unique index', function () {
+    it('adds unique index', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('username', Table::TYPE_TEXT, 255, []);
@@ -730,7 +730,7 @@ describe('DDL Operations - Index Management', function () {
         expect($foundUniqueIndex)->toBeTrue();
     });
 
-    it('adds composite index', function () {
+    it('adds composite index', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('first_name', Table::TYPE_TEXT, 255, [])
@@ -760,7 +760,7 @@ describe('DDL Operations - Index Management', function () {
         expect($foundCompositeIndex)->toBeTrue();
     });
 
-    it('drops index from table', function () {
+    it('drops index from table', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('email', Table::TYPE_TEXT, 255, []);
@@ -781,8 +781,8 @@ describe('DDL Operations - Index Management', function () {
     });
 });
 
-describe('DDL Operations - Foreign Key Management', function () {
-    it('adds foreign key to existing table', function () {
+describe('DDL Operations - Foreign Key Management', function (): void {
+    it('adds foreign key to existing table', function (): void {
         $parentTable = 'test_parent_' . uniqid();
         $table = $this->adapter->newTable($parentTable)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['identity' => true, 'nullable' => false, 'primary' => true])
@@ -823,7 +823,7 @@ describe('DDL Operations - Foreign Key Management', function () {
         $this->adapter->dropTable($parentTable);
     });
 
-    it('drops foreign key from table', function () {
+    it('drops foreign key from table', function (): void {
         $parentTable = 'test_parent_' . uniqid();
         $table = $this->adapter->newTable($parentTable)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['identity' => true, 'nullable' => false, 'primary' => true]);
@@ -862,7 +862,7 @@ describe('DDL Operations - Foreign Key Management', function () {
         $this->adapter->dropTable($parentTable);
     });
 
-    it('keeps every index and foreign key through modifyColumn and addForeignKey', function () {
+    it('keeps every index and foreign key through modifyColumn and addForeignKey', function (): void {
         // SQLite applies both operations by rebuilding the table.
         $parentTable = 'test_parent_' . uniqid();
         $this->adapter->createTable($this->adapter->newTable($parentTable)
@@ -910,13 +910,13 @@ describe('DDL Operations - Foreign Key Management', function () {
             expect($indexesAfter[$keyName]['INDEX_TYPE'])->toBe($index['INDEX_TYPE']);
             expect($indexesAfter[$keyName]['COLUMNS_LIST'])->toBe($index['COLUMNS_LIST']);
         }
-        expect(count($this->adapter->getForeignKeys($this->testTableName)))->toBe(count($foreignKeysBefore) + 1);
+        expect($this->adapter->getForeignKeys($this->testTableName))->toHaveCount(count($foreignKeysBefore) + 1);
 
         $this->adapter->dropTable($this->testTableName);
         $this->adapter->dropTable($parentTable);
     });
 
-    it('drops one foreign key and keeps the other foreign keys, their names and the indexes', function () {
+    it('drops one foreign key and keeps the other foreign keys, their names and the indexes', function (): void {
         $parentTable = 'test_parent_' . uniqid();
         $this->adapter->createTable($this->adapter->newTable($parentTable)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['identity' => true, 'nullable' => false, 'primary' => true]));
@@ -947,7 +947,7 @@ describe('DDL Operations - Foreign Key Management', function () {
         $this->adapter->dropTable($parentTable);
     });
 
-    it('keeps the child rows when it rebuilds a table that other tables reference', function () {
+    it('keeps the child rows when it rebuilds a table that other tables reference', function (): void {
         // SQLite rebuilds the table, and a DROP TABLE with foreign keys on deletes the child rows.
         $parentTable = 'test_parent_' . uniqid();
         $this->adapter->createTable($this->adapter->newTable($parentTable)
@@ -976,7 +976,7 @@ describe('DDL Operations - Foreign Key Management', function () {
         $this->adapter->dropTable($parentTable);
     });
 
-    it('handles foreign key with different actions', function () {
+    it('handles foreign key with different actions', function (): void {
         $parentTable = 'test_parent_' . uniqid();
         $table = $this->adapter->newTable($parentTable)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['identity' => true, 'nullable' => false, 'primary' => true]);
@@ -1030,8 +1030,8 @@ describe('DDL Operations - Foreign Key Management', function () {
     });
 });
 
-describe('DDL Operations - Table Management', function () {
-    it('drops table successfully', function () {
+describe('DDL Operations - Table Management', function (): void {
+    it('drops table successfully', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true]);
 
@@ -1042,7 +1042,7 @@ describe('DDL Operations - Table Management', function () {
         expect($this->adapter->isTableExists($this->testTableName))->toBeFalse();
     });
 
-    it('truncates table successfully', function () {
+    it('truncates table successfully', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['identity' => true, 'nullable' => false, 'primary' => true])
             ->addColumn('name', Table::TYPE_TEXT, 255, []);
@@ -1066,7 +1066,7 @@ describe('DDL Operations - Table Management', function () {
         expect($this->adapter->isTableExists($this->testTableName))->toBeTrue();
     });
 
-    it('renames table successfully', function () {
+    it('renames table successfully', function (): void {
         $oldName = $this->testTableName;
         $newName = $this->testTableName . '_renamed';
 
@@ -1088,7 +1088,7 @@ describe('DDL Operations - Table Management', function () {
         $this->adapter->dropTable($newName);
     });
 
-    it('creates temporary table', function () {
+    it('creates temporary table', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('data', Table::TYPE_TEXT, 255, []);
@@ -1106,8 +1106,8 @@ describe('DDL Operations - Table Management', function () {
     });
 });
 
-describe('DDL Operations - Table Options', function () {
-    it('creates table with specific engine', function () {
+describe('DDL Operations - Table Options', function (): void {
+    it('creates table with specific engine', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('data', Table::TYPE_TEXT, 255, [])
@@ -1118,7 +1118,7 @@ describe('DDL Operations - Table Options', function () {
         expect($this->adapter->isTableExists($this->testTableName))->toBeTrue();
     });
 
-    it('creates table with specific charset and collation', function () {
+    it('creates table with specific charset and collation', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->addColumn('text', Table::TYPE_TEXT, 255, [])
@@ -1130,7 +1130,7 @@ describe('DDL Operations - Table Options', function () {
         expect($this->adapter->isTableExists($this->testTableName))->toBeTrue();
     });
 
-    it('creates table with comment', function () {
+    it('creates table with comment', function (): void {
         $table = $this->adapter->newTable($this->testTableName)
             ->addColumn('id', Table::TYPE_INTEGER, null, ['nullable' => false, 'primary' => true])
             ->setComment('This is a test table for DDL operations');

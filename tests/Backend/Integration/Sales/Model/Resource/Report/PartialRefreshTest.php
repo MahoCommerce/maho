@@ -15,8 +15,8 @@ uses(Tests\MahoBackendTestCase::class);
  *
  * @see https://github.com/MahoCommerce/maho/issues/1708
  */
-describe('Sales report partial refresh', function () {
-    beforeEach(function () {
+describe('Sales report partial refresh', function (): void {
+    beforeEach(function (): void {
         $this->resource = Mage::getSingleton('core/resource');
         $this->adapter = $this->resource->getConnection('core_write');
         $this->orderTable = $this->resource->getTableName('sales/order');
@@ -45,17 +45,17 @@ describe('Sales report partial refresh', function () {
         $this->orderId = (int) $this->adapter->lastInsertId($this->orderTable);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->adapter->delete($this->orderTable, ['entity_id = ?' => $this->orderId]);
         foreach (['sales/invoiced_aggregated_order', 'sales/refunded_aggregated_order', 'sales/shipping_aggregated_order'] as $alias) {
             $this->adapter->delete($this->resource->getTableName($alias), ['period = ?' => $this->period]);
         }
     });
 
-    it('keeps an old period when one of its orders is updated after the lifetime refresh', function (string $model, string $aggregatedAlias) {
+    it('keeps an old period when one of its orders is updated after the lifetime refresh', function (string $model, string $aggregatedAlias): void {
         $aggregatedTable = $this->resource->getTableName($aggregatedAlias);
         $report = Mage::getResourceModel($model);
-        $countOrders = fn() => (int) $this->adapter->fetchOne(
+        $countOrders = fn(): int => (int) $this->adapter->fetchOne(
             "SELECT SUM(orders_count) FROM {$aggregatedTable} WHERE store_id = 0 AND period = ?",
             [$this->period],
         );
@@ -81,8 +81,8 @@ describe('Sales report partial refresh', function () {
     ]);
 });
 
-describe('Partial refresh of a period that starts before $from', function () {
-    afterEach(function () {
+describe('Partial refresh of a period that starts before $from', function (): void {
+    afterEach(function (): void {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
         $resource = Mage::getSingleton('core/resource');
         foreach ($this->orderIds ?? [] as $orderId) {
@@ -96,7 +96,7 @@ describe('Partial refresh of a period that starts before $from', function () {
         $adapter->delete($resource->getTableName('reports/event'), ['logged_at >= ?' => '2001-03-14 00:00:00', 'logged_at < ?' => '2001-03-15 00:00:00']);
     });
 
-    it('counts the orders of the whole day in the orders report', function () {
+    it('counts the orders of the whole day in the orders report', function (): void {
         $resource = Mage::getSingleton('core/resource');
         $adapter = $resource->getConnection('core_write');
         $this->orderIds = [];
@@ -138,7 +138,7 @@ describe('Partial refresh of a period that starts before $from', function () {
         ))->toBe(2);
     });
 
-    it('counts the views of the whole day in the product views report', function () {
+    it('counts the views of the whole day in the product views report', function (): void {
         $resource = Mage::getSingleton('core/resource');
         $adapter = $resource->getConnection('core_write');
         $productId = (int) $adapter->fetchOne('SELECT MIN(entity_id) FROM ' . $resource->getTableName('catalog/product'));

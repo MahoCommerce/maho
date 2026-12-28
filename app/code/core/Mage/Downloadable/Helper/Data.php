@@ -27,7 +27,7 @@ class Mage_Downloadable_Helper_Data extends Mage_Core_Helper_Abstract
                 $shareable = (bool) $link->getIsShareable();
                 break;
             case Mage_Downloadable_Model_Link::LINK_SHAREABLE_CONFIG:
-                $shareable = (bool) Mage::getStoreConfigFlag(
+                $shareable = Mage::getStoreConfigFlag(
                     Mage_Downloadable_Model_Link::XML_PATH_CONFIG_IS_SHAREABLE,
                 );
         }
@@ -40,7 +40,7 @@ class Mage_Downloadable_Helper_Data extends Mage_Core_Helper_Abstract
     public function getIsPriceWebsiteScope(): bool
     {
         $scope =  (int) Mage::app()->getStore()->getConfig(Mage_Core_Model_Store::XML_PATH_PRICE_SCOPE);
-        if ($scope == Mage_Core_Model_Store::PRICE_SCOPE_WEBSITE) {
+        if ($scope === Mage_Core_Model_Store::PRICE_SCOPE_WEBSITE) {
             return true;
         }
         return false;

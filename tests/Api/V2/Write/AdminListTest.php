@@ -75,7 +75,7 @@ function adminListCatalog(): array
 
     ApiV2Helper::ensureMahoBootstrapped();
     $token = strtolower(substr(bin2hex(random_bytes(6)), 0, 10));
-    $rootId = (int) Mage::app()->getStore(1)->getRootCategoryId();
+    $rootId = Mage::app()->getStore(1)->getRootCategoryId();
     $root = Mage::getModel('catalog/category')->load($rootId);
 
     $category = Mage::getModel('catalog/category');
@@ -117,6 +117,9 @@ function adminListCatalog(): array
     return $catalog;
 }
 
+/**
+ * @param array{json: array{member?: list<array{id: int, ...}>, ...}, ...} $response
+ */
 function adminListIds(array $response): array
 {
     return array_map(intval(...), array_column($response['json']['member'] ?? [], 'id'));

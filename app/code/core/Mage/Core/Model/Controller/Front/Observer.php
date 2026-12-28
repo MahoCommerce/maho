@@ -158,7 +158,7 @@ class Mage_Core_Model_Controller_Front_Observer
         if (!$store->getStoreInUrl() || $request->isStoreCodeInPath()) {
             return;
         }
-        $path = rtrim((string) $request->getOriginalPathInfo(), '/');
+        $path = rtrim($request->getOriginalPathInfo(), '/');
         if ($path !== '') {
             return;
         }

@@ -108,7 +108,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      */
     protected function _binarySearch(float|int $value, ?array $limits = null): int
     {
-        if (empty($this->_prices)) {
+        if ($this->_prices === []) {
             return -1;
         }
 
@@ -291,7 +291,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
         $lastPrice = $prices[$intervalPricesCount - 1];
         $bestRoundPrice = [];
         if ($lastPrice == $prices[0]) {
-            if ($quantileNumber == 1 && $offset) {
+            if ($quantileNumber === 1 && $offset) {
                 $additionalPrices = $this->_pricesModel
                     ->loadPreviousPrices($lastPrice, $quantileInterval[0], $this->_lowerLimit);
                 if ($additionalPrices) {
@@ -304,7 +304,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
                     );
                 }
             }
-            if ($quantileNumber == $this->getIntervalsNumber() - 1) {
+            if ($quantileNumber === $this->getIntervalsNumber() - 1) {
                 $pricesCount = count($prices);
                 if ($prices[$pricesCount - 1] > $lastPrice) {
                     $additionalPrices = [$prices[$pricesCount - 1]];
@@ -419,7 +419,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
             }
         }
 
-        return empty($result) ? [1 => []] : $result;
+        return $result === [] ? [1 => []] : $result;
     }
 
     /**
@@ -434,9 +434,9 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
         $i = 0;
         $pricesCount = count($this->_prices);
-        while ($i < $pricesCount && !empty($separators)) {
+        while ($i < $pricesCount && $separators !== []) {
             $i = $this->_binarySearch($separators[0], [$i]);
-            if ($i == -1) {
+            if ($i === -1) {
                 break;
             }
 
@@ -477,7 +477,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
             $newLastSeparator = $lastSeparator;
 
             $pricesPerInterval = $this->_count / $this->_getCalculatedIntervalsNumber();
-            while (!empty($separator) && !array_key_exists($i, $result)) {
+            while ($separator !== [] && !array_key_exists($i, $result)) {
                 $separatorsPortion = array_shift($separator);
                 $bestSeparator = $this->_findBestSeparator($i, $separatorsPortion);
                 if ($bestSeparator && $bestSeparator[2] > 0) {
@@ -516,7 +516,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
                 $intervalFirstPrice = $newIntervalFirstPrice;
                 $priceIndex = $this->_binarySearch($lastSeparator);
                 $lastCount += $result[$i]['count'];
-                if ($priceIndex != -1 && $lastSeparator > $this->_lastPriceLimiter[1]) {
+                if ($priceIndex !== -1 && $lastSeparator > $this->_lastPriceLimiter[1]) {
                     $this->_lastPriceLimiter = [$priceIndex + $this->_quantileInterval[0], $lastSeparator];
                 }
             }

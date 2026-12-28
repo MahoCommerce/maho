@@ -84,7 +84,7 @@ class Maho_Test_Reentrancy_Resource_Helper extends Mage_Core_Model_Resource_Help
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Maho_Test_Reentrancy_Model::$reentered = false;
     Maho_Test_Reentrancy_Model::$inner = null;
     Maho_Test_Reentrancy_Resource_Model::$reentered = false;
@@ -108,8 +108,8 @@ beforeEach(function () {
     }
 });
 
-describe('a constructor that re-enters its own singleton', function () {
-    it('keeps the first instance for getSingleton()', function () {
+describe('a constructor that re-enters its own singleton', function (): void {
+    it('keeps the first instance for getSingleton()', function (): void {
         $singleton = Mage::getSingleton('mahotestreentrancy/model');
 
         expect(Maho_Test_Reentrancy_Model::$inner)->toBeInstanceOf(Maho_Test_Reentrancy_Model::class)
@@ -117,7 +117,7 @@ describe('a constructor that re-enters its own singleton', function () {
             ->and(Mage::getSingleton('mahotestreentrancy/model'))->toBe($singleton);
     });
 
-    it('keeps the first instance for getResourceSingleton()', function () {
+    it('keeps the first instance for getResourceSingleton()', function (): void {
         $singleton = Mage::getResourceSingleton('mahotestreentrancy/model');
 
         expect(Maho_Test_Reentrancy_Resource_Model::$inner)->toBeInstanceOf(Maho_Test_Reentrancy_Resource_Model::class)
@@ -125,7 +125,7 @@ describe('a constructor that re-enters its own singleton', function () {
             ->and(Mage::getResourceSingleton('mahotestreentrancy/model'))->toBe($singleton);
     });
 
-    it('keeps the first instance for helper()', function () {
+    it('keeps the first instance for helper()', function (): void {
         $helper = Mage::helper('mahotestreentrancy');
 
         expect(Maho_Test_Reentrancy_Helper_Data::$inner)->toBeInstanceOf(Maho_Test_Reentrancy_Helper_Data::class)
@@ -133,7 +133,7 @@ describe('a constructor that re-enters its own singleton', function () {
             ->and(Mage::helper('mahotestreentrancy'))->toBe($helper);
     });
 
-    it('keeps the first instance for getResourceHelper()', function () {
+    it('keeps the first instance for getResourceHelper()', function (): void {
         $helper = Mage::getResourceHelper('mahotestreentrancy');
 
         expect(Maho_Test_Reentrancy_Resource_Helper::$inner)->toBeInstanceOf(Maho_Test_Reentrancy_Resource_Helper::class)
@@ -141,13 +141,13 @@ describe('a constructor that re-enters its own singleton', function () {
             ->and(Mage::getResourceHelper('mahotestreentrancy'))->toBe($helper);
     });
 
-    it('still fails when the caller asked for constructor arguments', function () {
-        expect(fn() => Mage::getSingleton('mahotestreentrancy/model', ['foo' => 'bar']))
+    it('still fails when the caller asked for constructor arguments', function (): void {
+        expect(fn(): object|false => Mage::getSingleton('mahotestreentrancy/model', ['foo' => 'bar']))
             ->toThrow(Mage_Core_Exception::class, 'Mage registry key _singleton/mahotestreentrancy/model already exists');
     });
 
-    it('still fails when the resource caller asked for constructor arguments', function () {
-        expect(fn() => Mage::getResourceSingleton('mahotestreentrancy/model', ['foo' => 'bar']))
+    it('still fails when the resource caller asked for constructor arguments', function (): void {
+        expect(fn(): object|false => Mage::getResourceSingleton('mahotestreentrancy/model', ['foo' => 'bar']))
             ->toThrow(Mage_Core_Exception::class, 'Mage registry key _resource_singleton/mahotestreentrancy/model already exists');
     });
 });

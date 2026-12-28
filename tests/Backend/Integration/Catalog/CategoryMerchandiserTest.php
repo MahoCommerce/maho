@@ -26,7 +26,7 @@ beforeEach(function (): void {
     ];
     $store = Mage::app()->getDefaultStoreView();
     $this->storeId = (int) $store->getId();
-    $this->rootId = (int) $store->getRootCategoryId();
+    $this->rootId = $store->getRootCategoryId();
     $productType = Mage::getSingleton('eav/config')->getEntityType('catalog_product');
     $first = 1 + (int) $this->db->fetchOne($this->db->select()
         ->from($this->tables['product'], new Maho\Db\Expr('MAX(entity_id)')));
@@ -58,7 +58,7 @@ function merchandiserCategory(int $storeId, int $rootId, array $data = []): Mage
     return Mage::getModel('catalog/category')->setStoreId($storeId)->load($rootId)->addData($data);
 }
 
-it('lets the merchant set the order by hand only when the category sorts by position', function (?string $sort, bool $isManual) {
+it('lets the merchant set the order by hand only when the category sorts by position', function (?string $sort, bool $isManual): void {
     $category = merchandiserCategory($this->storeId, $this->rootId, ['default_sort_by' => $sort, 'available_sort_by' => null]);
 
     expect($this->merchandiser->isManual($category))->toBe($isManual);
@@ -69,7 +69,7 @@ it('lets the merchant set the order by hand only when the category sorts by posi
     'price' => ['price', false],
 ]);
 
-it('reads the sort of the store configuration when the category uses the config settings', function (string $configured, bool $isManual) {
+it('reads the sort of the store configuration when the category uses the config settings', function (string $configured, bool $isManual): void {
     Mage::app()->getStore($this->storeId)->setConfig(Mage_Catalog_Model_Config::XML_PATH_LIST_DEFAULT_SORT_BY, $configured);
     $category = merchandiserCategory($this->storeId, $this->rootId, ['default_sort_by' => null, 'available_sort_by' => null]);
 
@@ -79,7 +79,7 @@ it('reads the sort of the store configuration when the category uses the config 
     'bestsellers' => ['bestsellers', false],
 ]);
 
-it('reads the sort of the store view before the sort of the default scope', function () {
+it('reads the sort of the store view before the sort of the default scope', function (): void {
     $attribute = Mage::getSingleton('eav/config')->getAttribute('catalog_category', 'default_sort_by');
     foreach ([0 => 'position', $this->storeId => 'bestsellers'] as $storeId => $value) {
         $this->db->insertOnDuplicate($attribute->getBackend()->getTable(), [
@@ -95,7 +95,7 @@ it('reads the sort of the store view before the sort of the default scope', func
         ->and($this->merchandiser->isManual(merchandiserCategory($this->storeId, $this->rootId, ['available_sort_by' => null])))->toBeFalse();
 });
 
-it('lists the products in the order of the storefront, and the products that are out of stock last when the category says so', function () {
+it('lists the products in the order of the storefront, and the products that are out of stock last when the category says so', function (): void {
     [$a, $b, $c] = $this->ids;
     $this->db->insertMultiple($this->tables['sales'], [
         ['product_id' => $a, 'store_id' => $this->storeId, 'qty_ordered' => 9, 'revenue' => 90],
@@ -110,7 +110,7 @@ it('lists the products in the order of the storefront, and the products that are
     expect($ours($this->merchandiser->getStorefrontOrder($category)))->toBe([$b, $c, $a]);
 });
 
-it('puts the products that are out of stock last in the default scope, with the stock of the default store view', function () {
+it('puts the products that are out of stock last in the default scope, with the stock of the default store view', function (): void {
     [$a, $b, $c] = $this->ids;
     $this->db->insertMultiple($this->tables['sales'], [
         ['product_id' => $a, 'store_id' => 0, 'qty_ordered' => 9, 'revenue' => 90],
@@ -142,7 +142,7 @@ function merchandiserTilesAnswer(int $categoryId, int $storeId, array $post): ar
     return Mage::helper('core')->jsonDecode($response->getBody());
 }
 
-it('sends the order of the storefront once for a category that sorts by something else, and then pages the posted order', function () {
+it('sends the order of the storefront once for a category that sorts by something else, and then pages the posted order', function (): void {
     [$a, $b, $c] = $this->ids;
     $this->db->insertMultiple($this->tables['sales'], [
         ['product_id' => $a, 'store_id' => $this->storeId, 'qty_ordered' => 9, 'revenue' => 90],
@@ -165,7 +165,7 @@ it('sends the order of the storefront once for a category that sorts by somethin
         ->and($second['order'])->toBeNull();
 });
 
-it('gives each tile the stock status and the sales of the last days', function () {
+it('gives each tile the stock status and the sales of the last days', function (): void {
     [$a, $b] = $this->ids;
     $this->db->insert($this->tables['sales'], ['product_id' => $a, 'store_id' => $this->storeId, 'qty_ordered' => 9, 'revenue' => 90]);
     $category = merchandiserCategory($this->storeId, $this->rootId);
@@ -181,7 +181,7 @@ it('gives each tile the stock status and the sales of the last days', function (
         ->and($tiles[1]['sku'])->toBe('merchandiser-' . $a . '-0');
 });
 
-it('keeps the order of the posted IDs when it filters by SKU or by stock', function () {
+it('keeps the order of the posted IDs when it filters by SKU or by stock', function (): void {
     [$a, $b, $c] = $this->ids;
     $ids = [$c, $a, $b];
 
@@ -192,13 +192,13 @@ it('keeps the order of the posted IDs when it filters by SKU or by stock', funct
         ->and($this->merchandiser->filter($ids, $this->storeId, 'no-such-product'))->toBe([]);
 });
 
-it('finds the products that the category does not hold yet', function () {
+it('finds the products that the category does not hold yet', function (): void {
     [$a, $b, $c] = $this->ids;
 
     expect($this->merchandiser->search('merchandiser-' . $a, [$b], $this->storeId, 10))->toBe([$a, $c]);
 });
 
-it('reads the page size of the storefront in the mode that it opens', function (string $mode, int $perPage) {
+it('reads the page size of the storefront in the mode that it opens', function (string $mode, int $perPage): void {
     $store = Mage::app()->getStore($this->storeId);
     $store->setConfig('catalog/frontend/list_mode', $mode);
     $store->setConfig('catalog/frontend/grid_per_page', '12');
@@ -210,7 +210,7 @@ it('reads the page size of the storefront in the mode that it opens', function (
     'list first' => ['list-grid', 10],
 ]);
 
-it('uses the first allowed page size when the default page size is not allowed', function () {
+it('uses the first allowed page size when the default page size is not allowed', function (): void {
     $store = Mage::app()->getStore($this->storeId);
     $store->setConfig('catalog/frontend/list_mode', 'grid');
     $store->setConfig('catalog/frontend/grid_per_page', '24');

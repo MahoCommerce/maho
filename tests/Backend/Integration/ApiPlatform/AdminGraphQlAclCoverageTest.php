@@ -48,7 +48,7 @@ function adminGraphQlDispatchedMethods(): array
     $methods = [];
     foreach ($matches as [, $handlerProperty, $handlerMethod]) {
         $type = (new ReflectionProperty(AdminGraphQlController::class, $handlerProperty))->getType();
-        $methods[] = ((string) $type) . '::' . $handlerMethod;
+        $methods[] = $type . '::' . $handlerMethod;
     }
 
     return array_values(array_unique($methods));

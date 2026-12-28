@@ -28,7 +28,7 @@ uses(Tests\MahoBackendTestCase::class);
  * \Maho\Db\Driver\Mysql\Driver). On PostgreSQL strict GROUP BY is always enforced, so
  * the live adapter suffices. SQLite has no strict GROUP BY mode: skipped.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     $liveAdapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     if ($liveAdapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite has no strict GROUP BY mode; test is MySQL/PostgreSQL only.');
@@ -153,7 +153,7 @@ function salesRuleFixtureRows(array $rows): array
 {
     return array_values(array_filter(
         $rows,
-        fn(array $row) => in_array($row['coupon_code'] ?? null, ['MAHO-SGB-A', 'MAHO-SGB-B'], true),
+        fn(array $row): bool => in_array($row['coupon_code'] ?? null, ['MAHO-SGB-A', 'MAHO-SGB-B'], true),
     ));
 }
 
@@ -174,7 +174,7 @@ function salesRuleFindRow(array $rows, string $couponCode, string $periodPrefix)
 // Requirement 1: default (daily) branch of _getSelectedColumns()
 // ---------------------------------------------------------------------------
 
-it('loads the daily coupon report collection without strict GROUP BY errors and aggregates rule_name per coupon', function () {
+it('loads the daily coupon report collection without strict GROUP BY errors and aggregates rule_name per coupon', function (): void {
     salesRuleInsertAggregateFixture('salesrule/coupon_aggregated');
 
     try {
@@ -190,7 +190,7 @@ it('loads the daily coupon report collection without strict GROUP BY errors and 
         expect($rows)->toHaveCount(3);
         $fixtureItems = array_filter(
             $collection->getItems(),
-            fn($item) => in_array($item->getData('coupon_code'), ['MAHO-SGB-A', 'MAHO-SGB-B'], true),
+            fn($item): bool => in_array($item->getData('coupon_code'), ['MAHO-SGB-A', 'MAHO-SGB-B'], true),
         );
         expect($fixtureItems)->toHaveCount(3);
 
@@ -217,7 +217,7 @@ it('loads the daily coupon report collection without strict GROUP BY errors and 
 // _periodFormat variants) execute under strict GROUP BY
 // ---------------------------------------------------------------------------
 
-it('loads the monthly and yearly coupon report collections without strict GROUP BY errors', function () {
+it('loads the monthly and yearly coupon report collections without strict GROUP BY errors', function (): void {
     salesRuleInsertAggregateFixture('salesrule/coupon_aggregated');
 
     try {
@@ -254,7 +254,7 @@ it('loads the monthly and yearly coupon report collections without strict GROUP 
 // valid alongside the MAX(rule_name) SELECT. The filter is exercised at the
 // SQL level (same shape _applyRulesFilter emits).
 
-it('keeps the rule_name WHERE filter valid alongside the aggregated SELECT under strict GROUP BY', function () {
+it('keeps the rule_name WHERE filter valid alongside the aggregated SELECT under strict GROUP BY', function (): void {
     salesRuleInsertAggregateFixture('salesrule/coupon_aggregated');
 
     try {
@@ -280,7 +280,7 @@ it('keeps the rule_name WHERE filter valid alongside the aggregated SELECT under
 // Requirement 4: Updatedat collection inherits the fix unchanged
 // ---------------------------------------------------------------------------
 
-it('loads the updated-at coupon report collection without strict GROUP BY errors', function () {
+it('loads the updated-at coupon report collection without strict GROUP BY errors', function (): void {
     salesRuleInsertAggregateFixture('salesrule/coupon_aggregated_updated');
 
     try {
@@ -307,7 +307,7 @@ it('loads the updated-at coupon report collection without strict GROUP BY errors
 // subtotals branch (aggregated columns + period, GROUP BY period only) must
 // also keep executing under strict mode.
 
-it('loads the coupon report collection in subtotals mode without strict GROUP BY errors', function () {
+it('loads the coupon report collection in subtotals mode without strict GROUP BY errors', function (): void {
     salesRuleInsertAggregateFixture('salesrule/coupon_aggregated');
 
     try {

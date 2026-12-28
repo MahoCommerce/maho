@@ -63,18 +63,18 @@ function previewDispatch(string $draftId): array
     return $result;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::unregister('_singleton/cms/page');
     Mage::unregister(Mage_Cms_Model_Preview::REGISTRY_KEY);
     Mage::unregister('current_blog_post');
 });
 
-describe('page draft', function () {
-    it('renders a page that is not saved yet, with its title, heading and content', function () {
+describe('page draft', function (): void {
+    it('renders a page that is not saved yet, with its title, heading and content', function (): void {
         $result = previewDispatch(previewSaveDraft(['data' => [
             'title' => 'Draft page title',
             'content_heading' => 'Draft heading',
@@ -90,7 +90,7 @@ describe('page draft', function () {
             ->toContain('mage/cms/preview-frame.js');
     });
 
-    it('shows the draft in place of the saved content of a page', function () {
+    it('shows the draft in place of the saved content of a page', function (): void {
         $page = Mage::getModel('cms/page')
             ->setTitle('Saved title')
             ->setIdentifier('preview-saved-' . uniqid())
@@ -112,7 +112,7 @@ describe('page draft', function () {
         }
     });
 
-    it('takes the body class and the layout handle of the storefront page, for the home page too', function (bool $home) {
+    it('takes the body class and the layout handle of the storefront page, for the home page too', function (bool $home): void {
         $identifier = $home
             ? Mage::helper('cms/page')->getConfigPageIdentifier(Mage_Cms_Helper_Page::XML_PATH_HOME_PAGE)
             : 'preview-page-' . uniqid();
@@ -123,7 +123,7 @@ describe('page draft', function () {
             ->and($result['controller']->getLayout()->getUpdate()->getHandles())->toContain($action)->toContain('cms_preview_view');
     })->with(['page' => [false], 'home page' => [true]]);
 
-    it('lets only the admin frame the page, and keeps it out of caches and indexes', function () {
+    it('lets only the admin frame the page, and keeps it out of caches and indexes', function (): void {
         $headers = previewDispatch(previewSaveDraft(['data' => ['content' => '<p>x</p>', 'root_template' => 'one_column']]))
             ['response']->getSymfonyResponse()->headers;
 
@@ -133,7 +133,7 @@ describe('page draft', function () {
             ->and($headers->get('X-Robots-Tag'))->toBe('noindex, nofollow');
     });
 
-    it('does not count the preview as a visit', function () {
+    it('does not count the preview as a visit', function (): void {
         $layout = previewDispatch(previewSaveDraft(['data' => ['content' => '<p>x</p>', 'root_template' => 'one_column']]))
             ['controller']->getLayout();
 
@@ -142,14 +142,14 @@ describe('page draft', function () {
         }
     });
 
-    it('starts no session, so a frame of another site leaves no session behind', function () {
+    it('starts no session, so a frame of another site leaves no session behind', function (): void {
         $controller = previewController(previewSaveDraft(['data' => ['content' => '<p>x</p>']]))['controller'];
         $controller->preDispatch();
 
         expect($controller->getFlag('', Mage_Core_Controller_Varien_Action::FLAG_NO_START_SESSION))->toBeTrue();
     });
 
-    it('shows nothing for a draft that does not exist or that belongs to another store', function (bool $otherStore) {
+    it('shows nothing for a draft that does not exist or that belongs to another store', function (bool $otherStore): void {
         $draftId = str_repeat('a', 32);
         if ($otherStore) {
             $draftId = previewSaveDraft(['store_id' => 999999, 'data' => ['content' => '<p>x</p>']]);
@@ -161,8 +161,8 @@ describe('page draft', function () {
     })->with(['unknown draft' => [false], 'other store' => [true]]);
 });
 
-describe('block draft', function () {
-    beforeEach(function () {
+describe('block draft', function (): void {
+    beforeEach(function (): void {
         $this->block = Mage::getModel('cms/block')
             ->setTitle('Preview block')
             ->setIdentifier('preview-block-' . uniqid())
@@ -180,13 +180,13 @@ describe('block draft', function () {
             ->save();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->page->delete();
         $this->block->delete();
         Mage::app()->cleanCache([Mage_Cms_Model_Block::CACHE_TAG]);
     });
 
-    it('shows the draft alone in the store layout', function () {
+    it('shows the draft alone in the store layout', function (): void {
         $body = previewDispatch(previewSaveDraft([
             'entity' => 'block',
             'entity_id' => (int) $this->block->getId(),
@@ -196,7 +196,7 @@ describe('block draft', function () {
         expect($body)->toContain(Mage_Cms_Model_Preview::MARKER_START . '<p>Draft block</p>' . Mage_Cms_Model_Preview::MARKER_END);
     });
 
-    it('finds the block on a page by its saved identifier when the draft renames it', function () {
+    it('finds the block on a page by its saved identifier when the draft renames it', function (): void {
         $body = previewDispatch(previewSaveDraft([
             'entity' => 'block',
             'entity_id' => (int) $this->block->getId(),
@@ -208,7 +208,7 @@ describe('block draft', function () {
             ->not->toContain('<p>Saved block</p>');
     });
 
-    it('keeps the wrapper of a static block widget that names the block by id', function () {
+    it('keeps the wrapper of a static block widget that names the block by id', function (): void {
         $page = Mage::getModel('cms/page')
             ->setTitle('Shows the widget')
             ->setIdentifier('preview-widget-' . uniqid())
@@ -232,7 +232,7 @@ describe('block draft', function () {
         }
     });
 
-    it('puts the draft in place of the block on a page that shows it', function () {
+    it('puts the draft in place of the block on a page that shows it', function (): void {
         $body = previewDispatch(previewSaveDraft([
             'entity' => 'block',
             'entity_id' => (int) $this->block->getId(),
@@ -245,7 +245,7 @@ describe('block draft', function () {
             ->not->toContain('<p>Saved block</p>');
     });
 
-    it('shows a disabled block on a disabled page', function () {
+    it('shows a disabled block on a disabled page', function (): void {
         $this->block->setIsActive(false)->save();
         $this->page->setIsActive(false)->save();
 
@@ -260,12 +260,12 @@ describe('block draft', function () {
             ->toContain(Mage_Cms_Model_Preview::MARKER_START . '<p>Draft block</p>' . Mage_Cms_Model_Preview::MARKER_END);
     });
 
-    it('shows nothing for a page of another store view', function () {
+    it('shows nothing for a page of another store view', function (): void {
         $default = Mage::app()->getDefaultStoreView();
         $other = Mage::getModel('core/store')
             ->setCode('preview_' . substr(uniqid(), -8))
-            ->setWebsiteId((int) $default->getWebsiteId())
-            ->setGroupId((int) $default->getGroupId())
+            ->setWebsiteId($default->getWebsiteId())
+            ->setGroupId($default->getGroupId())
             ->setName('Preview other store')
             ->setIsActive()
             ->save();
@@ -292,8 +292,8 @@ describe('block draft', function () {
     });
 });
 
-describe('blog post draft', function () {
-    it('renders a post that is not saved yet, with its title, body and robots', function () {
+describe('blog post draft', function (): void {
+    it('renders a post that is not saved yet, with its title, body and robots', function (): void {
         $result = previewDispatch(previewSaveDraft([
             'entity' => 'blog_post',
             'data' => ['title' => 'Draft post title', 'content' => '<p>Draft post body</p>', 'meta_robots' => 'NOINDEX,NOFOLLOW'],

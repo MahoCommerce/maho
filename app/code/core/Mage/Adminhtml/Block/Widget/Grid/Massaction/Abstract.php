@@ -269,7 +269,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
      */
     public function setUseSelectAll(bool $flag): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
     {
-        $this->setData('use_select_all', (bool) $flag);
+        $this->setData('use_select_all', $flag);
         return $this;
     }
 

@@ -24,7 +24,7 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
  * type, instead of a 200 that ignores them. An operation that must keep an open body opts out with
  * `denormalizationContext: ['allow_extra_attributes' => true]`; a core one goes into OPEN_BODIES instead.
  */
-final class StrictBodyResourceMetadataCollectionFactory implements ResourceMetadataCollectionFactoryInterface
+final readonly class StrictBodyResourceMetadataCollectionFactory implements ResourceMetadataCollectionFactoryInterface
 {
     /**
      * Writes whose processor reads keys of the raw body that the resource does not accept: an action body, a JSON
@@ -104,7 +104,7 @@ final class StrictBodyResourceMetadataCollectionFactory implements ResourceMetad
     ];
 
     public function __construct(
-        private readonly ResourceMetadataCollectionFactoryInterface $decorated,
+        private ResourceMetadataCollectionFactoryInterface $decorated,
     ) {}
 
     #[\Override]
@@ -120,7 +120,7 @@ final class StrictBodyResourceMetadataCollectionFactory implements ResourceMetad
             $changes = [];
             foreach ($operations as $name => $operation) {
                 if ($this->isOpenWrite($operation)) {
-                    $changes[(string) $name] = $operation->withDenormalizationContext(($operation->getDenormalizationContext() ?? []) + [
+                    $changes[$name] = $operation->withDenormalizationContext(($operation->getDenormalizationContext() ?? []) + [
                         AbstractNormalizer::ALLOW_EXTRA_ATTRIBUTES => false,
                         DenormalizerInterface::COLLECT_DENORMALIZATION_ERRORS => true,
                         DenormalizerInterface::COLLECT_EXTRA_ATTRIBUTES_ERRORS => true,

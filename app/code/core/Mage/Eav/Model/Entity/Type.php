@@ -62,7 +62,7 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
             return $this->_attributesBySet[$setId];
         }
 
-        $collection = $this->newAttributeCollection($setId === null ? null : (int) $setId);
+        $collection = $this->newAttributeCollection($setId);
 
         if ($setId === null) {
             $this->_attributes = $collection;
@@ -139,7 +139,7 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
         // read view of that save, and MariaDB innodb_snapshot_isolation would abort
         // the save with ER_CHECKREAD (1020).
         return Mage::getSingleton('core/resource')->runOutsideTransaction(
-            fn(Maho\Db\Adapter\AdapterInterface $connection): string => $this->_allocateIncrementId($connection, (int) $storeId),
+            fn(Maho\Db\Adapter\AdapterInterface $connection): string => $this->_allocateIncrementId($connection, $storeId),
         );
     }
 
@@ -155,7 +155,6 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
     {
         $table = Mage::getSingleton('core/resource')->getTableName('eav/entity_store');
         $entityTypeId = (int) $this->getId();
-        $storeId = (int) $storeId;
         $where = [
             'entity_type_id = ?' => $entityTypeId,
             'store_id = ?' => $storeId,

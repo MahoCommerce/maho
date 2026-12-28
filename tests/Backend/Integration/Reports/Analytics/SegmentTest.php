@@ -63,12 +63,12 @@ function analyticsSegmentRun(string $dataset, string $metric, array $dimensions 
     ]), Mage_Reports_Model_Analytics_Access::full());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getCacheInstance()->banUse(Mage_Reports_Model_Analytics_Runner::CACHE_TYPE);
     $this->segment = analyticsSegmentFixtures()['segment'];
 });
 
-afterAll(function () {
+afterAll(function (): void {
     // tearDown() resets Mage after each test, so the cleanup starts it again and leaves it reset
     Mage::app();
     Mage::register('isSecureArea', true, true);
@@ -83,7 +83,7 @@ afterAll(function () {
     }
 });
 
-it('groups the orders by the segment of their customer, with the guests under none', function () {
+it('groups the orders by the segment of their customer, with the guests under none', function (): void {
     $result = analyticsSegmentRun('sales_orders', 'orders', ['customer_segment']);
     $orders = [];
     foreach ($result['rows'] as $row) {
@@ -95,7 +95,7 @@ it('groups the orders by the segment of their customer, with the guests under no
         ->and($result['warnings'])->not->toBe([]);
 });
 
-it('keeps or drops the orders of a segment with a filter', function () {
+it('keeps or drops the orders of a segment with a filter', function (): void {
     $segment = $this->segment;
     $filter = static fn(string $operator): array => [['field' => 'customer_segment', 'operator' => $operator, 'value' => $segment]];
 
@@ -103,7 +103,7 @@ it('keeps or drops the orders of a segment with a filter', function () {
         ->and(analyticsSegmentRun('sales_orders', 'orders', [], $filter('neq'))['totals']['values']['orders'])->toBe(1.0);
 });
 
-it('counts the customers of a segment', function () {
+it('counts the customers of a segment', function (): void {
     $result = analyticsSegmentRun('customers', 'registrations', [], [['field' => 'customer_segment', 'operator' => 'eq', 'value' => $this->segment]]);
 
     expect($result['totals']['values']['registrations'])->toBe(1.0);

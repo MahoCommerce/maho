@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Customer Segment Resource Model', function () {
-    beforeEach(function () {
+describe('Customer Segment Resource Model', function (): void {
+    beforeEach(function (): void {
         $this->resource = Mage::getResourceModel('customersegmentation/segment');
     });
 
-    test('matches an active customer of the website of a segment without conditions', function () {
+    test('matches an active customer of the website of a segment without conditions', function (): void {
         $customer = Mage::getModel('customer/customer')
             ->setEmail('match.' . uniqid('unit_', true) . '@test.com')
             ->setFirstname('Match')
@@ -34,7 +34,7 @@ describe('Customer Segment Resource Model', function () {
         expect($matchedCustomers)->toContain((int) $customer->getId());
     });
 
-    test('can manage customer segment relationships - core segmentation functionality', function () {
+    test('can manage customer segment relationships - core segmentation functionality', function (): void {
         // Create test customers first
         $customerIds = [];
         $uniqueId = uniqid('unit_', true);
@@ -64,15 +64,15 @@ describe('Customer Segment Resource Model', function () {
         // Verify relationships were saved
         foreach ($customerIds as $customerId) {
             $isInSegment = $this->resource->isCustomerInSegment((int) $segmentId, (int) $customerId);
-            expect($isInSegment)->toBe(true);
+            expect($isInSegment)->toBeTrue();
         }
 
         // Test removing relationships
         $this->resource->updateCustomerMembership($segment, []);
-        expect($this->resource->isCustomerInSegment((int) $segmentId, (int) $customerIds[0]))->toBe(false);
+        expect($this->resource->isCustomerInSegment((int) $segmentId, (int) $customerIds[0]))->toBeFalse();
     });
 
-    test('can get active segments by website - segmentation specific functionality', function () {
+    test('can get active segments by website - segmentation specific functionality', function (): void {
         // Create segments with different website assignments
         $segment1 = Mage::getModel('customersegmentation/segment');
         $segment1->setName('Website 1 Segment');

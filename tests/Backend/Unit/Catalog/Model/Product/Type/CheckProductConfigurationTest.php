@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Catalog_Model_Product_Type_Abstract::checkProductConfiguration()', function () {
+describe('Mage_Catalog_Model_Product_Type_Abstract::checkProductConfiguration()', function (): void {
     it('returns the message of an exception that the add to cart throws', function (): void {
         $subject = $this->getMockBuilder(Mage_Catalog_Model_Product_Type_Simple::class)
             ->onlyMethods(['prepareForCart'])

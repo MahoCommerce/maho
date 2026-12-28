@@ -116,7 +116,7 @@ function middlenameVisibility(): array
 {
     $resource = Mage::getSingleton('core/resource');
     $read = $resource->getConnection('core_read');
-    return array_map('intval', $read->fetchPairs(
+    return array_map(intval(...), $read->fetchPairs(
         $read->select()
             ->from(['cea' => $resource->getTableName('customer/eav_attribute')], [])
             ->join(['ea' => $resource->getTableName('eav/attribute')], 'ea.attribute_id = cea.attribute_id', [])
@@ -191,7 +191,7 @@ it('imports a path that no field declares, and refuses it with its line when the
 
     $result = (new Config())->import($path);
     expect($result->updated)->toBe(2)
-        ->and(Mage::getConfig()->getNode('default/catalog/frontend/imp_undeclared') !== false)->toBeTrue();
+        ->and(Mage::getConfig()->getNode('default/catalog/frontend/imp_undeclared'))->not->toBeFalse();
 
     Mage::getConfig()->deleteConfig('catalog/frontend/imp_undeclared');
     unlink($path);

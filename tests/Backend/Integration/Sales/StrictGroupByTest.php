@@ -36,7 +36,7 @@ uses(Tests\MahoBackendTestCase::class);
  * through a freshly opened strict-mode adapter (see salesGroupByStrictAdapter),
  * so the strict check does not depend on when the shared connection was opened.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::setIsDeveloperMode(true);
 
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
@@ -98,6 +98,8 @@ function salesGroupByFirstProduct(): array
 /**
  * Create an order with a gift message, a payment record and two tax rows.
  * Returns ['order_id' => ..., 'gift_message_id' => ...].
+ *
+ * @return array{order_id: int, gift_message_id: int}
  */
 function salesGroupByCreateApi2OrderFixture(): array
 {
@@ -164,6 +166,8 @@ function salesGroupByCreateApi2OrderFixture(): array
 
 /**
  * Remove the Api2 order fixture (payment and tax rows cascade with the order).
+ *
+ * @param array{order_id: int, gift_message_id: int} $fixture
  */
 function salesGroupByCleanApi2OrderFixture(array $fixture): void
 {
@@ -297,7 +301,7 @@ function salesGroupByCleanBestsellerDailyRows(int $productId, array $periods): v
 // Requirement 1: Api2 Order — tax/payment/gift message info without GROUP BY
 // ---------------------------------------------------------------------------
 
-it('builds the Api2 order select with payment, gift message, and tax info without GROUP BY and with deterministic tax data', function () {
+it('builds the Api2 order select with payment, gift message, and tax info without GROUP BY and with deterministic tax data', function (): void {
     $fixture = salesGroupByCreateApi2OrderFixture();
 
     try {
@@ -324,13 +328,13 @@ it('builds the Api2 order select with payment, gift message, and tax info withou
         // Both subqueries order by tax_id, so tax_name AND tax_rate must come
         // from the same, first tax row (the old grouped join was arbitrary).
         expect($row['tax_name'])->toBe('First Tax');
-        expect((float) $row['tax_rate'])->toEqual(10.0);
+        expect((float) $row['tax_rate'])->toBe(10.0);
     } finally {
         salesGroupByCleanApi2OrderFixture($fixture);
     }
 });
 
-it('loads and counts the Api2 order collection through the regular collection path', function () {
+it('loads and counts the Api2 order collection through the regular collection path', function (): void {
     $fixture = salesGroupByCreateApi2OrderFixture();
 
     try {
@@ -346,7 +350,7 @@ it('loads and counts the Api2 order collection through the regular collection pa
         expect((int) $order->getId())->toBe($fixture['order_id']);
         expect($order->getPaymentMethod())->toBe('checkmo');
         expect($order->getTaxName())->toBe('First Tax');
-        expect((float) $order->getTaxRate())->toEqual(10.0);
+        expect((float) $order->getTaxRate())->toBe(10.0);
     } finally {
         salesGroupByCleanApi2OrderFixture($fixture);
     }
@@ -356,7 +360,7 @@ it('loads and counts the Api2 order collection through the regular collection pa
 // Requirement 2: Bestsellers aggregation (aggregate + _aggregateDefault)
 // ---------------------------------------------------------------------------
 
-it('aggregates the bestsellers report without strict GROUP BY errors and preserves the product type', function () {
+it('aggregates the bestsellers report without strict GROUP BY errors and preserves the product type', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     $product = salesGroupByFirstProduct();
@@ -411,12 +415,12 @@ it('aggregates the bestsellers report without strict GROUP BY errors and preserv
 
         // Per-store row from aggregate()
         expect($byStore)->toHaveKey(1);
-        expect((float) $byStore[1]['qty_ordered'])->toEqual(3.0);
+        expect((float) $byStore[1]['qty_ordered'])->toBe(3.0);
         expect($byStore[1]['product_type_id'])->toBe($product['type_id']);
 
         // Default-store row from _aggregateDefault()
         expect($byStore)->toHaveKey(0);
-        expect((float) $byStore[0]['qty_ordered'])->toEqual(3.0);
+        expect((float) $byStore[0]['qty_ordered'])->toBe(3.0);
         expect($byStore[0]['product_type_id'])->toBe($product['type_id']);
     } finally {
         // Order items / payments / taxes cascade with the order.
@@ -441,7 +445,7 @@ it('aggregates the bestsellers report without strict GROUP BY errors and preserv
 // Requirement 3: Bestsellers collection boundary selects (month/year periods)
 // ---------------------------------------------------------------------------
 
-it('loads the monthly bestsellers collection with a mid-month boundary range without strict GROUP BY errors', function () {
+it('loads the monthly bestsellers collection with a mid-month boundary range without strict GROUP BY errors', function (): void {
     $product = salesGroupByFirstProduct();
     $periods = ['2026-03-10' => 2, '2026-03-15' => 3];
     salesGroupByInsertBestsellerDailyRows($product['id'], $periods);
@@ -464,26 +468,20 @@ it('loads the monthly bestsellers collection with a mid-month boundary range wit
         }
         expect($item)->not->toBeNull();
         expect((string) $item->getPeriod())->toBe('2026-03');
-        expect((float) $item->getQtyOrdered())->toEqual(5.0);
+        expect((float) $item->getQtyOrdered())->toBe(5.0);
 
         // Re-execute the assembled union under a guaranteed-strict adapter and
         // check the boundary rows keep the correct period label and summed qty.
-        $matched = null;
-        foreach (salesGroupByRunInStrictMode($collection->getSelect()) as $row) {
-            if ((int) $row['product_id'] === $product['id']) {
-                $matched = $row;
-                break;
-            }
-        }
+        $matched = array_find(salesGroupByRunInStrictMode($collection->getSelect()), fn($row) => (int) $row['product_id'] === $product['id']);
         expect($matched)->not->toBeNull();
         expect((string) $matched['period'])->toBe('2026-03');
-        expect((float) $matched['qty_ordered'])->toEqual(5.0);
+        expect((float) $matched['qty_ordered'])->toBe(5.0);
     } finally {
         salesGroupByCleanBestsellerDailyRows($product['id'], array_keys($periods));
     }
 });
 
-it('loads the yearly bestsellers collection with a mid-year boundary range without strict GROUP BY errors', function () {
+it('loads the yearly bestsellers collection with a mid-year boundary range without strict GROUP BY errors', function (): void {
     $product = salesGroupByFirstProduct();
     $periods = ['2026-03-10' => 2, '2026-03-15' => 3];
     salesGroupByInsertBestsellerDailyRows($product['id'], $periods);
@@ -505,24 +503,18 @@ it('loads the yearly bestsellers collection with a mid-year boundary range witho
         }
         expect($item)->not->toBeNull();
         expect((string) $item->getPeriod())->toBe('2026');
-        expect((float) $item->getQtyOrdered())->toEqual(5.0);
+        expect((float) $item->getQtyOrdered())->toBe(5.0);
 
-        $matched = null;
-        foreach (salesGroupByRunInStrictMode($collection->getSelect()) as $row) {
-            if ((int) $row['product_id'] === $product['id']) {
-                $matched = $row;
-                break;
-            }
-        }
+        $matched = array_find(salesGroupByRunInStrictMode($collection->getSelect()), fn($row) => (int) $row['product_id'] === $product['id']);
         expect($matched)->not->toBeNull();
         expect((string) $matched['period'])->toBe('2026');
-        expect((float) $matched['qty_ordered'])->toEqual(5.0);
+        expect((float) $matched['qty_ordered'])->toBe(5.0);
     } finally {
         salesGroupByCleanBestsellerDailyRows($product['id'], array_keys($periods));
     }
 });
 
-it('keeps the bestsellers totals mode working with a boundary range (totals column set is untouched by the fix)', function () {
+it('keeps the bestsellers totals mode working with a boundary range (totals column set is untouched by the fix)', function (): void {
     $product = salesGroupByFirstProduct();
     $periods = ['2026-03-10' => 2, '2026-03-15' => 3];
     salesGroupByInsertBestsellerDailyRows($product['id'], $periods);

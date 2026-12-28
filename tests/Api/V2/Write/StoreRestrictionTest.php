@@ -40,7 +40,11 @@ function trackRestrictGiftCard(string $code): void
     $GLOBALS['_restrict_gc_codes'][] = $code;
 }
 
-/** Collection items regardless of the hydra/plain response shape. */
+/**
+ * Collection items regardless of the hydra/plain response shape.
+ *
+ * @param array{json: array{member?: list<array{id?: int|string|null, ...}>, ...}|list<array{id?: int|string|null, ...}>, ...} $response
+ */
 function restrictMembers(array $response): array
 {
     $json = $response['json'];
@@ -60,7 +64,7 @@ beforeAll(function (): void {
         $group = Mage::getModel('core/store_group')
             ->setWebsiteId((int) $website->getId())
             ->setName('Pest Restriction Group')
-            ->setRootCategoryId((int) Mage::app()->getStore(1)->getRootCategoryId())
+            ->setRootCategoryId(Mage::app()->getStore(1)->getRootCategoryId())
             ->save();
 
         $store = Mage::getModel('core/store')
@@ -91,7 +95,7 @@ afterAll(function (): void {
         try {
             Mage::getSingleton('core/resource')->getConnection('core_write')
                 ->delete('giftcard', ['code = ?' => $code]);
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Ignore cleanup errors
         }
     }
@@ -108,7 +112,7 @@ afterAll(function (): void {
         if ($group->getId()) {
             $group->delete();
         }
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         // Ignore cleanup errors
     } finally {
         Mage::unregister('isSecureArea');

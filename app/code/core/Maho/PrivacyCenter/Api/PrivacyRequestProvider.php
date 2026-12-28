@@ -76,6 +76,6 @@ final class PrivacyRequestProvider extends \Maho\ApiPlatform\Provider
                 $items[] = $request;
             }
         }
-        return new TraversablePaginator(new \ArrayIterator($items), $page, $pageSize, (int) $collection->getSize());
+        return new TraversablePaginator(new \ArrayIterator($items), $page, $pageSize, $collection->getSize());
     }
 }

@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Order Items Condition Integration Tests', function () {
-    beforeEach(function () {
+describe('Order Items Condition Integration Tests', function (): void {
+    beforeEach(function (): void {
         $this->customers = createOrderItemsTestData();
     });
 
-    describe('Product Attribute Conditions', function () {
-        test('matches the customers by a field of one of their order items', function (string $attribute, string $operator, string $value, string $member, Closure $matches) {
+    describe('Product Attribute Conditions', function (): void {
+        test('matches the customers by a field of one of their order items', function (string $attribute, string $operator, string $value, string $member, Closure $matches): void {
             $segment = createOrderItemsTestSegment('Order item ' . $attribute, [
                 'type' => 'customersegmentation/segment_condition_order_items',
                 'attribute' => $attribute,
@@ -39,21 +39,21 @@ describe('Order Items Condition Integration Tests', function () {
                         }
                     }
                 }
-                expect($hasMatchingItem)->toBe(true, "Customer {$customerId} has no item with {$attribute} {$operator} {$value}");
+                expect($hasMatchingItem)->toBeTrue("Customer {$customerId} has no item with {$attribute} {$operator} {$value}");
             }
         })->with([
             // LIKE ignores case, so a "T-shirt" matches too
-            'product name' => ['product_name', '{}', 'T-Shirt', 'orderitemstest1', fn($i) => stripos((string) $i->getName(), 'T-Shirt') !== false],
-            'product SKU' => ['product_sku', '==', 'TEST-SKU-001', 'orderitemstest1', fn($i) => $i->getSku() === 'TEST-SKU-001'],
-            'product type' => ['product_type', '==', 'simple', 'orderitemstest1', fn($i) => $i->getProductType() === 'simple'],
-            'quantity ordered' => ['qty_ordered', '>=', '5', 'orderitemstest1', fn($i) => (float) $i->getQtyOrdered() >= 5],
-            'row total' => ['row_total', '>=', '100.00', 'orderitemstest2', fn($i) => (float) $i->getRowTotal() >= 100.00],
-            'discount amount' => ['discount_amount', '>', '0', 'orderitemstest3', fn($i) => (float) $i->getDiscountAmount() > 0],
+            'product name' => ['product_name', '{}', 'T-Shirt', 'orderitemstest1', fn($i): bool => stripos((string) $i->getName(), 'T-Shirt') !== false],
+            'product SKU' => ['product_sku', '==', 'TEST-SKU-001', 'orderitemstest1', fn($i): bool => $i->getSku() === 'TEST-SKU-001'],
+            'product type' => ['product_type', '==', 'simple', 'orderitemstest1', fn($i): bool => $i->getProductType() === 'simple'],
+            'quantity ordered' => ['qty_ordered', '>=', '5', 'orderitemstest1', fn($i): bool => (float) $i->getQtyOrdered() >= 5],
+            'row total' => ['row_total', '>=', '100.00', 'orderitemstest2', fn($i): bool => (float) $i->getRowTotal() >= 100.00],
+            'discount amount' => ['discount_amount', '>', '0', 'orderitemstest3', fn($i): bool => (float) $i->getDiscountAmount() > 0],
         ]);
     });
 
-    describe('Complex Combinations', function () {
-        test('combines product and quantity conditions', function () {
+    describe('Complex Combinations', function (): void {
+        test('combines product and quantity conditions', function (): void {
             $segment = createOrderItemsTestSegment('High Quantity T-Shirts', [
                 'type' => 'customersegmentation/segment_condition_combine',
                 'aggregator' => 'all',
@@ -93,13 +93,13 @@ describe('Order Items Condition Integration Tests', function () {
                         }
                     }
                 }
-                expect($hasHighQtyTShirt)->toBe(true);
+                expect($hasHighQtyTShirt)->toBeTrue();
             }
         });
     });
 
-    describe('Edge Cases and Error Handling', function () {
-        test('handles invalid product attribute gracefully', function () {
+    describe('Edge Cases and Error Handling', function (): void {
+        test('handles invalid product attribute gracefully', function (): void {
             $segment = createOrderItemsTestSegment('Invalid Product Attribute', [
                 'type' => 'customersegmentation/segment_condition_order_items',
                 'attribute' => 'product_nonexistent_attribute',
@@ -112,13 +112,13 @@ describe('Order Items Condition Integration Tests', function () {
 
             // Invalid product attribute should return empty results gracefully (no errors)
             // System should handle non-existent attributes by returning no matches
-            expect(count($matchedCustomers))->toBe(0);
+            expect($matchedCustomers)->toHaveCount(0);
 
             // Verify no exceptions were thrown - if we get here, error handling worked
-            expect(true)->toBe(true);
+            expect(true)->toBeTrue();
         });
 
-        test('excludes canceled orders', function () {
+        test('excludes canceled orders', function (): void {
             // Create a customer with both completed and canceled orders
             $customer = createOrderItemsTestCustomer('canceled_orders_customer');
 
@@ -297,7 +297,7 @@ function createOrderItemsTestOrder(int $customerId, array $items, string $state 
             }
 
         } catch (Exception $e) {
-            throw new Exception('Exception saving order item: ' . $itemData['name'] . ' - ' . $e->getMessage());
+            throw new Exception('Exception saving order item: ' . $itemData['name'] . ' - ' . $e->getMessage(), previous: $e);
         }
     }
 

@@ -60,6 +60,9 @@ function csegCreate(
     return $response;
 }
 
+/**
+ * @param array{json: array{member?: list<array{id?: int|string|null, ...}>, ...}|list<array{id?: int|string|null, ...}>, ...} $response
+ */
 function csegMembers(array $response): array
 {
     return $response['json']['member'] ?? $response['json']['hydra:member'] ?? (array_is_list($response['json']) ? $response['json'] : []);
@@ -288,7 +291,7 @@ describe('Customer segment fields', function (): void {
     it('lists the segments with their trees', function (): void {
         $id = (int) csegCreate(['conditions' => csegLifetimeSalesTree('1')])['json']['id'];
         $list = csegListAll(adminToken());
-        $row = array_values(array_filter($list, fn(array $item): bool => $item['id'] === $id))[0] ?? null;
+        $row = array_first(array_filter($list, fn(array $item): bool => $item['id'] === $id));
 
         expect($row)->not->toBeNull()
             ->and($row['conditions']['conditions'][0]['attribute'])->toBe('lifetime_sales');
@@ -419,7 +422,7 @@ describe('Customer segment refresh', function (): void {
 
         $customers = apiGet(CSEG_PATH . "/{$id}/customers?itemsPerPage=100", $token);
         expect($customers['status'])->toBe(200)
-            ->and(count(csegMembers($customers)))->toBe(min(100, $refresh['json']['matchedCustomersCount']));
+            ->and(csegMembers($customers))->toHaveCount(min(100, $refresh['json']['matchedCustomersCount']));
         foreach (csegMembers($customers) as $customer) {
             expect($customer['websiteId'])->toBe(1)
                 ->and($customer['email'])->toBeString();

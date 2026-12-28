@@ -14,7 +14,7 @@ use Maho\Storage\MountRegistry;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Dataflow product import images on a remote media mount', function () {
+describe('Dataflow product import images on a remote media mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_import_images_' . uniqid();
         mkdir($this->root, 0777, true);

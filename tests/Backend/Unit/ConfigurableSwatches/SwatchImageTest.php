@@ -14,7 +14,7 @@ use Maho\Storage\Url\StoreBaseUrlGenerator;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('the swatch image entity', function () {
+describe('the swatch image entity', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_swatch_image_' . uniqid();
         mkdir($this->root, 0777, true);
@@ -82,7 +82,7 @@ describe('the swatch image entity', function () {
 
     it('draws a color swatch as an SVG data URL, and only from a hex color', function (): void {
         $helper = new Mage_ConfigurableSwatches_Helper_Productimg();
-        (fn() => $this->swatchColors = ['blue' => '#0000ff', 'bad' => '"><script>'])->call($helper);
+        (fn(): array => $this->swatchColors = ['blue' => '#0000ff', 'bad' => '"><script>'])->call($helper);
 
         expect($helper->getGlobalSwatchUrl(null, 'Blue', 24, 24))
             ->toBe('data:image/svg+xml,' . rawurlencode("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><rect width='100%' height='100%' fill='#0000ff'/></svg>"))

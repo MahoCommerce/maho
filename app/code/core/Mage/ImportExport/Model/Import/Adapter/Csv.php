@@ -100,7 +100,7 @@ class Mage_ImportExport_Model_Import_Adapter_Csv extends Mage_ImportExport_Model
     public function seek(int $position): void
     {
         if ($position != $this->_currentKey) {
-            if ($position == 0) {
+            if ($position === 0) {
                 $this->rewind();
                 return;
             }
@@ -109,7 +109,7 @@ class Mage_ImportExport_Model_Import_Adapter_Csv extends Mage_ImportExport_Model
                     $this->rewind();
                 }
                 while ($this->_currentRow = fgetcsv($this->_fileHandler, 0, $this->_delimiter, $this->_enclosure, $this->_escape)) {
-                    if (++$this->_currentKey == $position) {
+                    if (++$this->_currentKey === $position) {
                         return;
                     }
                 }

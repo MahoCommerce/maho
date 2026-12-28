@@ -184,7 +184,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
                 Mage::helper('catalog')->__('A category cannot be moved under one of its own subcategories.'),
             );
         }
-        if ((int) $this->getLevel() <= 1 || in_array((int) $this->getId(), $this->getResource()->getRootIds(), true)) {
+        if ($this->getLevel() <= 1 || in_array((int) $this->getId(), $this->getResource()->getRootIds(), true)) {
             throw new Mage_Core_Exception_Conflict(Mage::helper('catalog')->__('A root category cannot be moved.'));
         }
 
@@ -210,13 +210,13 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             Mage::dispatchEvent('catalog_category_tree_move_before', $eventParams);
             Mage::dispatchEvent($this->_eventPrefix . '_move_before', $eventParams);
 
-            $this->getResource()->changeParent($this, $parent, $afterCategoryId === null ? null : (int) $afterCategoryId);
+            $this->getResource()->changeParent($this, $parent, $afterCategoryId);
 
             Mage::dispatchEvent($this->_eventPrefix . '_move_after', $eventParams);
             Mage::dispatchEvent('catalog_category_tree_move_after', $eventParams);
 
             // Set data for indexer
-            $this->setAffectedCategoryIds([(int) $this->getId(), $this->getParentId(), (int) $parentId]);
+            $this->setAffectedCategoryIds([(int) $this->getId(), $this->getParentId(), $parentId]);
 
             $this->_getResource()->commit();
         } catch (Exception $e) {
@@ -418,10 +418,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     {
         $helper = Mage::helper('core/image');
         if ($image = $this->getImage()) {
-            return $helper->init(Mage_Catalog_Model_Category_Image::ENTITY, (string) $image);
+            return $helper->init(Mage_Catalog_Model_Category_Image::ENTITY, $image);
         }
         if ($image = $this->getFallbackImage()) {
-            return $helper->init(Mage_Catalog_Model_Product_Image_Provider::ENTITY, (string) $image);
+            return $helper->init(Mage_Catalog_Model_Product_Image_Provider::ENTITY, $image);
         }
         return null;
     }
@@ -434,7 +434,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     {
         $mount = Mage::getStorage('media');
         if ($image = $this->getImage()) {
-            return \Maho\Io::getPathWithinMount($mount, Mage_Catalog_Model_Category_Attribute_Backend_Image::STORAGE_PATH, (string) $image);
+            return \Maho\Io::getPathWithinMount($mount, Mage_Catalog_Model_Category_Attribute_Backend_Image::STORAGE_PATH, $image);
         }
         if ($image = $this->getFallbackImage()) {
             return \Maho\Io::getPathWithinMount(
@@ -687,7 +687,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      */
     public function checkId(int $id): bool
     {
-        return (bool) $this->_getResource()->checkId((int) $id);
+        return (bool) $this->_getResource()->checkId($id);
     }
 
     /**
@@ -884,7 +884,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             }
         }
 
-        if (!$availableSortBy) {
+        if ($availableSortBy === []) {
             $availableSortBy = $defaultSortBy;
         }
 

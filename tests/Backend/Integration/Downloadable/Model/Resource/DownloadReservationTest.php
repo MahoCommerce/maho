@@ -53,8 +53,8 @@ function downloadReservationItem(int $downloadsBought): Mage_Downloadable_Model_
     return $item;
 }
 
-describe('downloadable download reservation', function () {
-    test('stops at the number of downloads bought and expires the link', function () {
+describe('downloadable download reservation', function (): void {
+    test('stops at the number of downloads bought and expires the link', function (): void {
         $item = downloadReservationItem(2);
         $resource = Mage::getResourceModel('downloadable/link_purchased_item');
         $itemId = (int) $item->getId();
@@ -68,7 +68,7 @@ describe('downloadable download reservation', function () {
         expect($item->getStatus())->toBe(Mage_Downloadable_Model_Link_Purchased_Item::LINK_STATUS_EXPIRED);
     });
 
-    test('is unlimited when no download count was bought', function () {
+    test('is unlimited when no download count was bought', function (): void {
         $item = downloadReservationItem(0);
         $resource = Mage::getResourceModel('downloadable/link_purchased_item');
         $itemId = (int) $item->getId();
@@ -82,7 +82,7 @@ describe('downloadable download reservation', function () {
         expect($item->getStatus())->toBe(Mage_Downloadable_Model_Link_Purchased_Item::LINK_STATUS_AVAILABLE);
     });
 
-    test('release gives the reserved download back', function () {
+    test('release gives the reserved download back', function (): void {
         $item = downloadReservationItem(1);
         $resource = Mage::getResourceModel('downloadable/link_purchased_item');
         $itemId = (int) $item->getId();

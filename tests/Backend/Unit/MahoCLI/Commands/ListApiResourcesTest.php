@@ -31,7 +31,7 @@ function listApiResourcesTester(): CommandTester
     return new CommandTester($command);
 }
 
-it('lists discovered resources as JSON with resolved routes and permission ids', function () {
+it('lists discovered resources as JSON with resolved routes and permission ids', function (): void {
     $tester = listApiResourcesTester();
     $tester->execute(['--module' => 'Maho_Blog', '--json' => true]);
 
@@ -57,7 +57,7 @@ it('lists discovered resources as JSON with resolved routes and permission ids',
         ->and($post['methods'])->toContain('DELETE');
 });
 
-it('only returns resources from the requested module', function () {
+it('only returns resources from the requested module', function (): void {
     $tester = listApiResourcesTester();
     $tester->execute(['--module' => 'Maho_Blog', '--json' => true]);
 
@@ -67,7 +67,7 @@ it('only returns resources from the requested module', function () {
     expect($modules)->toBe(['Maho_Blog']);
 });
 
-it('renders a table by default', function () {
+it('renders a table by default', function (): void {
     $tester = listApiResourcesTester();
     $tester->execute(['--module' => 'Maho_Blog']);
 

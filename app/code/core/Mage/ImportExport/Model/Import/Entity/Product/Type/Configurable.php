@@ -267,7 +267,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      */
     protected function _processSuperData(array $superData, array &$superAttributes): static
     {
-        if ($superData) {
+        if ($superData !== []) {
             $usedCombs = [];
             // is associated products applicable?
             foreach (array_keys($superData['assoc_ids']) as $assocId) {
@@ -324,7 +324,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
         $helper          = Mage::getResourceHelper('importexport');
         $nextAttrId      = $helper->getNextAutoincrement($mainTable);
 
-        if ($this->_entityModel->getBehavior() == Mage_ImportExport_Model_Import::BEHAVIOR_APPEND) {
+        if ($this->_entityModel->getBehavior() === Mage_ImportExport_Model_Import::BEHAVIOR_APPEND) {
             $this->_loadSkuSuperData();
         }
         $this->_loadSkuSuperAttributeValues();
@@ -343,7 +343,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                 }
                 // remember SCOPE_DEFAULT row data
                 $scope = $this->_entityModel->getRowScope($rowData);
-                if (Mage_ImportExport_Model_Import_Entity_Product::SCOPE_DEFAULT == $scope) {
+                if (Mage_ImportExport_Model_Import_Entity_Product::SCOPE_DEFAULT === $scope) {
                     $productData = $newSku[$rowData[Mage_ImportExport_Model_Import_Entity_Product::COL_SKU]];
 
                     if ($this->_type != $productData['type_id']) {
@@ -410,7 +410,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
             $this->_processSuperData($productSuperData, $superAttributes);
 
             // remove old data if needed
-            if ($this->_entityModel->getBehavior() != Mage_ImportExport_Model_Import::BEHAVIOR_APPEND
+            if ($this->_entityModel->getBehavior() !== Mage_ImportExport_Model_Import::BEHAVIOR_APPEND
                 && $superAttributes['attributes']
             ) {
                 $quoted = $connection->quoteInto('IN (?)', array_keys($superAttributes['attributes']));
@@ -427,7 +427,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                     $mainData[]          = $row;
                 }
             }
-            if ($mainData) {
+            if ($mainData !== []) {
                 $connection->insertOnDuplicate($mainTable, $mainData);
             }
             if ($superAttributes['labels']) {

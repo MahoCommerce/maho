@@ -91,7 +91,7 @@ it('refuses a set that does not exist and a set of another entity type', functio
     $before = (int) $product->getAttributeSetId();
     $setId = $setId === 'category' ? (int) Mage::getModel('catalog/category')->getDefaultAttributeSetId() : $setId;
 
-    expect(fn() => attributeSetChangeService()->changeAttributeSet([(int) $product->getId()], $setId))
+    expect(fn(): int => attributeSetChangeService()->changeAttributeSet([(int) $product->getId()], $setId))
         ->toThrow(Mage_Core_Exception_Input::class, "Attribute set {$setId} not found")
         ->and((int) Mage::getModel('catalog/product')->load($product->getId())->getAttributeSetId())->toBe($before);
 })->with([
@@ -119,7 +119,7 @@ it('refuses a set without the super attribute of a configurable product', functi
     $before = (int) $configurable->getAttributeSetId();
     $productId = (int) $configurable->getId();
 
-    expect(fn() => attributeSetChangeService()->changeAttributeSet([$productId], (int) $emptySet->getId()))
+    expect(fn(): int => attributeSetChangeService()->changeAttributeSet([$productId], (int) $emptySet->getId()))
         ->toThrow(Mage_Core_Exception_Conflict::class, "The attribute set does not have the attribute '{$code}' that the configurable product {$configurable->getSku()} uses.")
         ->and((int) Mage::getModel('catalog/product')->load($productId)->getAttributeSetId())->toBe($before)
         ->and(attributeSetChangeService()->changeAttributeSet([$productId], (int) $fullSet->getId()))->toBe(1);

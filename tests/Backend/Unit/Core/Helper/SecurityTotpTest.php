@@ -37,7 +37,7 @@ function captureTotpDeprecations(callable $callback): array
     return ['result' => $result, 'deprecations' => $deprecations];
 }
 
-it('generates a TOTP secret without triggering a clock deprecation', function () {
+it('generates a TOTP secret without triggering a clock deprecation', function (): void {
     $run = captureTotpDeprecations(
         static fn(): string => Mage::helper('core/security')->generateTotpSecret(),
     );
@@ -46,7 +46,7 @@ it('generates a TOTP secret without triggering a clock deprecation', function ()
         ->and($run['deprecations'])->toBe([]);
 });
 
-it('builds a TOTP QR code without triggering a clock deprecation', function () {
+it('builds a TOTP QR code without triggering a clock deprecation', function (): void {
     $secret = Mage::helper('core/security')->generateTotpSecret();
     $run = captureTotpDeprecations(
         static fn(): string => Mage::helper('core/security')->getTotpQrCode('user@example.com', $secret, 'Maho'),
@@ -56,7 +56,7 @@ it('builds a TOTP QR code without triggering a clock deprecation', function () {
         ->and($run['deprecations'])->toBe([]);
 });
 
-it('verifies a TOTP code without triggering a clock deprecation', function () {
+it('verifies a TOTP code without triggering a clock deprecation', function (): void {
     $secret = Mage::helper('core/security')->generateTotpSecret();
     $validCode = TwofaCode::current($secret);
     $invalidCode = $validCode === '000000' ? '111111' : '000000';

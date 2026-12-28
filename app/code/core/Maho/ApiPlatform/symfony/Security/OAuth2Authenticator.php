@@ -71,13 +71,13 @@ class OAuth2Authenticator extends AbstractAuthenticator
         } catch (\Lcobucci\JWT\Validation\RequiredConstraintsViolated $e) {
             $message = $e->getMessage();
             if (str_contains($message, 'expired') || str_contains($message, 'used before')) {
-                throw new CustomUserMessageAuthenticationException('Token has expired');
+                throw new CustomUserMessageAuthenticationException('Token has expired', previous: $e);
             }
-            throw new CustomUserMessageAuthenticationException('Invalid or expired token');
-        } catch (\Lcobucci\JWT\Token\InvalidTokenStructure|\Lcobucci\JWT\Encoding\CannotDecodeContent) {
-            throw new CustomUserMessageAuthenticationException('Malformed token');
-        } catch (\Exception) {
-            throw new CustomUserMessageAuthenticationException('Invalid or expired token');
+            throw new CustomUserMessageAuthenticationException('Invalid or expired token', previous: $e);
+        } catch (\Lcobucci\JWT\Token\InvalidTokenStructure|\Lcobucci\JWT\Encoding\CannotDecodeContent $e) {
+            throw new CustomUserMessageAuthenticationException('Malformed token', previous: $e);
+        } catch (\Exception $e) {
+            throw new CustomUserMessageAuthenticationException('Invalid or expired token', previous: $e);
         }
 
         // Validate required payload fields
@@ -200,8 +200,8 @@ class OAuth2Authenticator extends AbstractAuthenticator
             try {
                 /** @var ApiUser $base */
                 $base = $this->adminUserProvider->loadUserByIdentifier('admin_' . $adminId);
-            } catch (\Symfony\Component\Security\Core\Exception\UserNotFoundException) {
-                throw new CustomUserMessageAuthenticationException('Admin account is inactive or not found');
+            } catch (\Symfony\Component\Security\Core\Exception\UserNotFoundException $e) {
+                throw new CustomUserMessageAuthenticationException('Admin account is inactive or not found', previous: $e);
             }
 
             // Hydrate Mage's admin session with the authenticated admin user
@@ -255,8 +255,8 @@ class OAuth2Authenticator extends AbstractAuthenticator
         try {
             /** @var ApiUser $base */
             $base = $this->customerUserProvider->loadUserByIdentifier('customer_' . $customerId);
-        } catch (\Symfony\Component\Security\Core\Exception\UserNotFoundException) {
-            throw new CustomUserMessageAuthenticationException('Customer account is inactive or not found');
+        } catch (\Symfony\Component\Security\Core\Exception\UserNotFoundException $e) {
+            throw new CustomUserMessageAuthenticationException('Customer account is inactive or not found', previous: $e);
         }
 
         // The store views come from the account, not from the token: see CustomerUserProvider

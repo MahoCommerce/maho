@@ -19,10 +19,10 @@ function importAddressRow(string $country, ?string $region): array
         'billing_telephone' => '5551234567',
         'billing_street1' => '1 Main St',
         'billing_region' => $region,
-    ], fn($value) => $value !== null);
+    ], fn($value): bool => $value !== null);
 }
 
-it('accepts a US or CA address whose region matches by name or by code', function (string $country, string $region) {
+it('accepts a US or CA address whose region matches by name or by code', function (string $country, string $region): void {
     expect(Mage::getModel('customer/customer')->validateAddress(importAddressRow($country, $region)))->toBeTrue();
 })->with([
     ['US', 'California'],
@@ -32,13 +32,13 @@ it('accepts a US or CA address whose region matches by name or by code', functio
     ['CA', 'ON'],
 ]);
 
-it('rejects a US or CA address with no region or an unknown region', function (?string $region) {
+it('rejects a US or CA address with no region or an unknown region', function (?string $region): void {
     expect(Mage::getModel('customer/customer')->validateAddress(importAddressRow('US', $region)))->toBeFalse();
 })->with([
     [null],
     ['Atlantis'],
 ]);
 
-it('does not check the region outside US and CA', function () {
+it('does not check the region outside US and CA', function (): void {
     expect(Mage::getModel('customer/customer')->validateAddress(importAddressRow('IT', null)))->toBeTrue();
 });

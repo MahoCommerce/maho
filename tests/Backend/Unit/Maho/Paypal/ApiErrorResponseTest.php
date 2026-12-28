@@ -11,7 +11,7 @@ use PaypalServerSdkLib\Http\ApiResponse;
 
 uses(Tests\MahoBackendTestCase::class)->group('backend', 'paypal');
 
-it('throws the issue and the debug id of a declined capture instead of returning the error as an order', function () {
+it('throws the issue and the debug id of a declined capture instead of returning the error as an order', function (): void {
     $client = new class extends Maho_Paypal_Model_Api_Client {
         public function decode(ApiResponse $response): array
         {
@@ -25,7 +25,7 @@ it('throws the issue and the debug id of a declined capture instead of returning
     ]);
 
     expect(fn() => $client->decode(new ApiResponse(null, 422, null, [], json_decode($body), $body)))
-        ->toThrow(function (Maho_Paypal_Model_Api_Exception $e) {
+        ->toThrow(function (Maho_Paypal_Model_Api_Exception $e): void {
             expect($e->getHttpStatus())->toBe(422)
                 ->and($e->isInstrumentDeclined())->toBeTrue()
                 ->and($e->getDebugId())->toBe('f00dcafe1234');

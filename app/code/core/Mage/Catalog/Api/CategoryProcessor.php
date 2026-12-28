@@ -47,7 +47,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
             return $this->handleUpdate((int) $uriVariables['id'], $data, $user);
         }
 
-        $category = $service->newCategory($data->parentId ?? (int) StoreContext::getRootCategoryId(), $user->getAllowedStoreIds());
+        $category = $service->newCategory($data->parentId ?? StoreContext::getRootCategoryId(), $user->getAllowedStoreIds());
         $category->setName($data->name)
             ->setIsActive(($data->isActive ?? true) ? 1 : 0)
             ->setIncludeInMenu(($data->includeInMenu ?? true) ? 1 : 0)
@@ -85,7 +85,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         if ($data->urlKey !== null) {
             $category->setUrlKey($data->urlKey);
         }
-        if ($data->parentId !== null && $data->parentId !== (int) $category->getParentId()) {
+        if ($data->parentId !== null && $data->parentId !== $category->getParentId()) {
             $service->move($category, $data->parentId, storeIds: $user->getAllowedStoreIds());
         }
 

@@ -14,13 +14,13 @@ uses(MahoBrowserTestCase::class)->group('browser');
 const REINDEX_ADMIN_USER = 'reindex-dialog-admin';
 const REINDEX_ADMIN_PASSWORD = 'Password123!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(REINDEX_ADMIN_USER, REINDEX_ADMIN_PASSWORD);
 });
 
 // Per test rather than once at the end: afterAll runs after the base tearDown has called
 // Mage::reset(), so there is no app left to clean up through
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(REINDEX_ADMIN_USER);
 });
 
@@ -34,7 +34,7 @@ function loginToIndexManagement(): object
     );
 }
 
-it('reports a single index through the progress dialog', function () {
+it('reports a single index through the progress dialog', function (): void {
     // By selector, not by text: the mass-action select carries an option with the same caption,
     // and every grid row carries the same link, so the first one has to be named explicitly
     $page = loginToIndexManagement()->click('a[onclick^="indexReindexProcess"] >> nth=0');
@@ -46,10 +46,10 @@ it('reports a single index through the progress dialog', function () {
     expect(trim((string) $result->textContent()))->toBe('Reindex complete')
         ->and($page->url())->toContain('process/list');
 })->skip(
-    fn() => count(Mage::getModel('index/runner')->buildQueue()) === 0,
+    fn(): bool => count(Mage::getModel('index/runner')->buildQueue()) === 0,
     'no visible indexes to reindex',
 );
 
-it('offers a reindex all button', function () {
+it('offers a reindex all button', function (): void {
     loginToIndexManagement()->assertSee('Reindex All');
 });

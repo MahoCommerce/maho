@@ -18,12 +18,12 @@ uses(Tests\MahoBackendTestCase::class);
  * Uses Mage_Sales_Model_Resource_Order_Payment which declares
  * _serializableFields = ['additional_information' => [null, []]].
  */
-describe('Resource model _unserializeField via unserializeFields()', function () {
-    beforeEach(function () {
+describe('Resource model _unserializeField via unserializeFields()', function (): void {
+    beforeEach(function (): void {
         $this->resource = Mage::getResourceModel('sales/order_payment');
     });
 
-    it('decodes legacy serialized additional_information', function () {
+    it('decodes legacy serialized additional_information', function (): void {
         $original = ['method_title' => 'Check / Money order', 'transaction_id' => 'TX123'];
 
         $payment = Mage::getModel('sales/order_payment');
@@ -34,7 +34,7 @@ describe('Resource model _unserializeField via unserializeFields()', function ()
         expect($payment->getData('additional_information'))->toBe($original);
     });
 
-    it('decodes JSON additional_information', function () {
+    it('decodes JSON additional_information', function (): void {
         $original = ['method_title' => 'Check / Money order', 'transaction_id' => 'TX123'];
 
         $payment = Mage::getModel('sales/order_payment');
@@ -45,7 +45,7 @@ describe('Resource model _unserializeField via unserializeFields()', function ()
         expect($payment->getData('additional_information'))->toBe($original);
     });
 
-    it('sets default value when field is empty', function () {
+    it('sets default value when field is empty', function (): void {
         $payment = Mage::getModel('sales/order_payment');
         $payment->setData('additional_information', '');
 
@@ -55,7 +55,7 @@ describe('Resource model _unserializeField via unserializeFields()', function ()
         expect($payment->getData('additional_information'))->toBe([]);
     });
 
-    it('sets default value when field is null', function () {
+    it('sets default value when field is null', function (): void {
         $payment = Mage::getModel('sales/order_payment');
         $payment->setData('additional_information', null);
 
@@ -64,7 +64,7 @@ describe('Resource model _unserializeField via unserializeFields()', function ()
         expect($payment->getData('additional_information'))->toBe([]);
     });
 
-    it('produces identical results from legacy and JSON formats', function () {
+    it('produces identical results from legacy and JSON formats', function (): void {
         $original = [
             'method_title' => 'Credit Card',
             'cc_type' => 'VI',
@@ -84,7 +84,7 @@ describe('Resource model _unserializeField via unserializeFields()', function ()
             ->toBe($original);
     });
 
-    it('decodes legacy serialized data with nested arrays', function () {
+    it('decodes legacy serialized data with nested arrays', function (): void {
         $original = [
             'method_title' => 'PayPal',
             'fraud_filters' => [
@@ -111,12 +111,12 @@ describe('Resource model _unserializeField via unserializeFields()', function ()
  * If a serialized field contains any of these as a raw string value,
  * it hits the empty() branch and gets the default instead of being decoded.
  */
-describe('Resource model _unserializeField empty() edge cases', function () {
-    beforeEach(function () {
+describe('Resource model _unserializeField empty() edge cases', function (): void {
+    beforeEach(function (): void {
         $this->resource = Mage::getResourceModel('sales/order_payment');
     });
 
-    it('treats string "0" as empty and returns default', function () {
+    it('treats string "0" as empty and returns default', function (): void {
         // empty("0") === true in PHP, so "0" gets the default value
         // This matters if a field contains the literal string "0"
         $payment = Mage::getModel('sales/order_payment');
@@ -128,7 +128,7 @@ describe('Resource model _unserializeField empty() edge cases', function () {
         expect($payment->getData('additional_information'))->toBe([]);
     });
 
-    it('treats JSON "false" as empty and returns default', function () {
+    it('treats JSON "false" as empty and returns default', function (): void {
         // "false" is not empty in PHP (it's a non-empty string), BUT
         // if the field contains boolean false from a previous decode,
         // empty(false) === true
@@ -139,10 +139,10 @@ describe('Resource model _unserializeField empty() edge cases', function () {
 
         // "false" is a non-empty string, so it goes to json_validate path
         // json_validate("false") = true, jsonDecode("false") = false (bool)
-        expect($payment->getData('additional_information'))->toBe(false);
+        expect($payment->getData('additional_information'))->toBeFalse();
     });
 
-    it('decodes JSON-encoded empty array "[]"', function () {
+    it('decodes JSON-encoded empty array "[]"', function (): void {
         // "[]" is not empty in PHP (non-empty string), so it goes to decode path
         $payment = Mage::getModel('sales/order_payment');
         $payment->setData('additional_information', '[]');
@@ -152,7 +152,7 @@ describe('Resource model _unserializeField empty() edge cases', function () {
         expect($payment->getData('additional_information'))->toBe([]);
     });
 
-    it('decodes JSON-encoded empty object "{}"', function () {
+    it('decodes JSON-encoded empty object "{}"', function (): void {
         $payment = Mage::getModel('sales/order_payment');
         $payment->setData('additional_information', '{}');
 
@@ -166,12 +166,12 @@ describe('Resource model _unserializeField empty() edge cases', function () {
  * Test _serializeField and _unserializeField round-trip via the resource model.
  * Uses reflection to call the protected _serializeField directly.
  */
-describe('Resource model _serializeField writes JSON', function () {
-    beforeEach(function () {
+describe('Resource model _serializeField writes JSON', function (): void {
+    beforeEach(function (): void {
         $this->resource = Mage::getResourceModel('sales/order_payment');
     });
 
-    it('encodes array value as JSON string', function () {
+    it('encodes array value as JSON string', function (): void {
         $original = ['method_title' => 'Credit Card', 'cc_last4' => '1111'];
 
         $payment = Mage::getModel('sales/order_payment');
@@ -187,7 +187,7 @@ describe('Resource model _serializeField writes JSON', function () {
             ->and($raw)->toBe('{"method_title":"Credit Card","cc_last4":"1111"}');
     });
 
-    it('uses default value for empty array', function () {
+    it('uses default value for empty array', function (): void {
         $payment = Mage::getModel('sales/order_payment');
         $payment->setData('additional_information', []);
 
@@ -199,7 +199,7 @@ describe('Resource model _serializeField writes JSON', function () {
         expect($payment->getData('additional_information'))->toBeNull();
     });
 
-    it('round-trips array through serialize then unserialize', function () {
+    it('round-trips array through serialize then unserialize', function (): void {
         $original = ['method_title' => 'PayPal', 'payer_email' => 'user@example.com'];
 
         $payment = Mage::getModel('sales/order_payment');

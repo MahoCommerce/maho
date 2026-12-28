@@ -28,7 +28,7 @@ function storageDefinition(string $xml, string $name = 'media'): MountDefinition
     return MountDefinition::fromElement($name, new Mage_Core_Model_Config_Element($xml), storageBaseDir(...));
 }
 
-describe('Maho\Storage\MountDefinition::fromElement', function () {
+describe('Maho\Storage\MountDefinition::fromElement', function (): void {
     it('defaults to the local adapter with no url', function (): void {
         $definition = storageDefinition('<media><path>public/media</path></media>');
 
@@ -53,7 +53,7 @@ describe('Maho\Storage\MountDefinition::fromElement', function () {
     });
 
     it('rejects a dir that Maho does not know', function (): void {
-        expect(fn() => storageDefinition('<m><dir>nosuchdir</dir></m>', 'm'))
+        expect(fn(): MountDefinition => storageDefinition('<m><dir>nosuchdir</dir></m>', 'm'))
             ->toThrow(Mage_Core_Exception::class, 'Invalid dir type requested: nosuchdir');
     });
 
@@ -113,27 +113,27 @@ describe('Maho\Storage\MountDefinition::fromElement', function () {
     });
 
     it('rejects a mode that is not three octal digits, because 04777 would set the setuid bit', function (string $value): void {
-        expect(fn() => storageDefinition("<m><path>p</path><adapter><type>local</type><file_mode>$value</file_mode></adapter></m>", 'm')->modeOption('file_mode', 0644))
+        expect(fn(): int => storageDefinition("<m><path>p</path><adapter><type>local</type><file_mode>$value</file_mode></adapter></m>", 'm')->modeOption('file_mode', 0644))
             ->toThrow(StorageException::class, 'use an octal mode');
     })->with(['0888', 'rwx', '04777', '0', '0777777']);
 
     it('rejects a plain adapter value', function (): void {
-        expect(fn() => storageDefinition('<m><path>p</path><adapter>s3</adapter></m>', 'm'))
+        expect(fn(): MountDefinition => storageDefinition('<m><path>p</path><adapter>s3</adapter></m>', 'm'))
             ->toThrow(StorageException::class, 'must be a block');
     });
 
     it('rejects an adapter block without a type', function (): void {
-        expect(fn() => storageDefinition('<m><path>p</path><adapter><bucket>b</bucket></adapter></m>', 'm'))
+        expect(fn(): MountDefinition => storageDefinition('<m><path>p</path><adapter><bucket>b</bucket></adapter></m>', 'm'))
             ->toThrow(StorageException::class, 'no <type>');
     });
 
     it('rejects an invalid name', function (): void {
-        expect(fn() => storageDefinition('<x><path>p</path></x>', 'Bad-Name'))
+        expect(fn(): MountDefinition => storageDefinition('<x><path>p</path></x>', 'Bad-Name'))
             ->toThrow(StorageException::class, 'Invalid storage mount name');
     });
 
     it('requires a path for the local adapter', function (): void {
-        expect(fn() => storageDefinition('<m><url_type>media</url_type></m>', 'm'))
+        expect(fn(): MountDefinition => storageDefinition('<m><url_type>media</url_type></m>', 'm'))
             ->toThrow(StorageException::class, 'needs a <path>');
     });
 
@@ -142,9 +142,9 @@ describe('Maho\Storage\MountDefinition::fromElement', function () {
     });
 
     it('rejects an unknown url_type or visibility', function (): void {
-        expect(fn() => storageDefinition('<m><path>p</path><url_type>skin</url_type></m>', 'm'))
+        expect(fn(): MountDefinition => storageDefinition('<m><path>p</path><url_type>skin</url_type></m>', 'm'))
             ->toThrow(StorageException::class, 'invalid <url_type>')
-            ->and(fn() => storageDefinition('<m><path>p</path><visibility>hidden</visibility></m>', 'm'))
+            ->and(fn(): MountDefinition => storageDefinition('<m><path>p</path><visibility>hidden</visibility></m>', 'm'))
             ->toThrow(StorageException::class, 'invalid <visibility>');
     });
 });

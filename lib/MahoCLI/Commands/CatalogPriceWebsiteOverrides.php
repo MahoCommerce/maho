@@ -92,7 +92,7 @@ class CatalogPriceWebsiteOverrides extends BaseMahoCommand
             ];
         }
 
-        if (!$rows) {
+        if ($rows === []) {
             $output->writeln('No store-scope or website-scope price rows found.');
             return Command::SUCCESS;
         }

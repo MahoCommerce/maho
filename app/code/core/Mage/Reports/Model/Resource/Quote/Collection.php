@@ -65,7 +65,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
             ->addSubtotal($storeIds, $filter)
             ->addCustomerData($filter)
             ->setOrder('updated_at');
-        if (!empty($storeIds)) {
+        if ($storeIds !== []) {
             $this->addFieldToFilter('store_id', ['in' => $storeIds]);
         }
 
@@ -180,7 +180,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
                 ['cust_fname' => $attrFirstnameTableName],
                 implode(' AND ', [
                     'cust_fname.entity_id = main_table.customer_id',
-                    $adapter->quoteInto('cust_fname.attribute_id = ?', (int) $attrFirstnameId),
+                    $adapter->quoteInto('cust_fname.attribute_id = ?', $attrFirstnameId),
                 ]),
                 ['firstname' => 'cust_fname.value'],
             )
@@ -188,7 +188,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
                 ['cust_mname' => $attrMiddlenameTableName],
                 implode(' AND ', [
                     'cust_mname.entity_id = main_table.customer_id',
-                    $adapter->quoteInto('cust_mname.attribute_id = ?', (int) $attrMiddlenameId),
+                    $adapter->quoteInto('cust_mname.attribute_id = ?', $attrMiddlenameId),
                 ]),
                 ['middlename' => 'cust_mname.value'],
             )
@@ -196,7 +196,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
                 ['cust_lname' => $attrLastnameTableName],
                 implode(' AND ', [
                     'cust_lname.entity_id = main_table.customer_id',
-                    $adapter->quoteInto('cust_lname.attribute_id = ?', (int) $attrLastnameId),
+                    $adapter->quoteInto('cust_lname.attribute_id = ?', $attrLastnameId),
                 ]),
                 [
                     'lastname'      => 'cust_lname.value',
@@ -267,7 +267,7 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
         $countSelect->reset(Maho\Db\Select::GROUP);
         $countSelect->resetJoinLeft();
 
-        if ($this->_selectCountSqlType == self::SELECT_COUNT_SQL_TYPE_CART) {
+        if ($this->_selectCountSqlType === self::SELECT_COUNT_SQL_TYPE_CART) {
             $countSelect->columns('COUNT(DISTINCT e.entity_id)');
         } else {
             $countSelect->columns('COUNT(DISTINCT main_table.entity_id)');

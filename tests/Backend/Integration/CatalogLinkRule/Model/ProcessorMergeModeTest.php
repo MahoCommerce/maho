@@ -119,10 +119,10 @@ function clrSetMergeMode(string $mode): void
     Mage::app()->getStore()->setConfig(Maho_CatalogLinkRule_Model_Processor::CONFIG_MERGE_MODE, $mode);
 }
 
-describe('CatalogLinkRule processor merge modes', function () {
+describe('CatalogLinkRule processor merge modes', function (): void {
     $linkType = Mage_Catalog_Model_Product_Link::LINK_TYPE_RELATED;
 
-    test('replace mode (default) deletes existing links and inserts rule results', function () use ($linkType) {
+    test('replace mode (default) deletes existing links and inserts rule results', function () use ($linkType): void {
         $source = clrCreateProduct('clr-src-' . uniqid());
         $manual = clrCreateProduct('clr-man-' . uniqid());
         $ruleTarget = clrCreateProduct('clr-tgt-' . uniqid());
@@ -141,7 +141,7 @@ describe('CatalogLinkRule processor merge modes', function () {
         expect($links)->not->toHaveKey($manual);
     });
 
-    test('merge mode keeps manual links first and appends rule results without duplicates', function () use ($linkType) {
+    test('merge mode keeps manual links first and appends rule results without duplicates', function () use ($linkType): void {
         $source = clrCreateProduct('clr-src-' . uniqid());
         $manual = clrCreateProduct('clr-man-' . uniqid());
         $ruleTarget = clrCreateProduct('clr-tgt-' . uniqid());
@@ -161,14 +161,14 @@ describe('CatalogLinkRule processor merge modes', function () {
 
         // Both targets present, manual not duplicated.
         expect(array_keys($links))->toContain($manual, $ruleTarget);
-        expect(count($links))->toBe(2);
+        expect($links)->toHaveCount(2);
 
         // Manual position preserved, rule result appended after it.
         expect($links[$manual])->toBe(5);
         expect($links[$ruleTarget])->toBeGreaterThan(5);
     });
 
-    test('merge mode honours max_links across the combined set', function () use ($linkType) {
+    test('merge mode honours max_links across the combined set', function () use ($linkType): void {
         $source = clrCreateProduct('clr-src-' . uniqid());
         $manual = clrCreateProduct('clr-man-' . uniqid());
         $ruleTarget = clrCreateProduct('clr-tgt-' . uniqid());
@@ -185,12 +185,12 @@ describe('CatalogLinkRule processor merge modes', function () {
         (new Maho_CatalogLinkRule_Test_Processor())->runLinkType($linkType, [$rule]);
 
         $links = clrReadLinks($source, $linkType);
-        expect(count($links))->toBe(1);
+        expect($links)->toHaveCount(1);
         expect($links)->toHaveKey($manual);
         expect($links)->not->toHaveKey($ruleTarget);
     });
 
-    test('merge mode drops its own stale links on the next run but keeps manual links', function () use ($linkType) {
+    test('merge mode drops its own stale links on the next run but keeps manual links', function () use ($linkType): void {
         $source = clrCreateProduct('clr-src-' . uniqid());
         $manual = clrCreateProduct('clr-man-' . uniqid());
         $first = clrCreateProduct('clr-t1-' . uniqid());
@@ -224,7 +224,7 @@ describe('CatalogLinkRule processor merge modes', function () {
         expect($links)->not->toHaveKey($first);
     });
 
-    test('the target scan gets the websites of the source product', function () use ($linkType) {
+    test('the target scan gets the websites of the source product', function () use ($linkType): void {
         $source = clrCreateProduct('clr-src-' . uniqid());
 
         $rule = new Maho_CatalogLinkRule_Test_StubRule();
@@ -236,7 +236,7 @@ describe('CatalogLinkRule processor merge modes', function () {
             ->and(array_map(intval(...), $rule->websiteIdsBySource[0]))->toBe([1]);
     });
 
-    test('deleting a rule removes its generated links but keeps manual ones', function () use ($linkType) {
+    test('deleting a rule removes its generated links but keeps manual ones', function () use ($linkType): void {
         $source = clrCreateProduct('clr-src-' . uniqid());
         $manual = clrCreateProduct('clr-man-' . uniqid());
         $ruleTarget = clrCreateProduct('clr-tgt-' . uniqid());
@@ -263,7 +263,7 @@ describe('CatalogLinkRule processor merge modes', function () {
         expect($links)->not->toHaveKey($ruleTarget);
     });
 
-    test('deactivating a rule removes its generated links but keeps manual ones', function () use ($linkType) {
+    test('deactivating a rule removes its generated links but keeps manual ones', function () use ($linkType): void {
         $source = clrCreateProduct('clr-src-' . uniqid());
         $manual = clrCreateProduct('clr-man-' . uniqid());
         $ruleTarget = clrCreateProduct('clr-tgt-' . uniqid());
@@ -289,7 +289,7 @@ describe('CatalogLinkRule processor merge modes', function () {
         expect($links)->not->toHaveKey($ruleTarget);
     });
 
-    test('changing the link type of a rule removes its links of the former type only', function () use ($linkType) {
+    test('changing the link type of a rule removes its links of the former type only', function () use ($linkType): void {
         $upsell = Mage_Catalog_Model_Product_Link::LINK_TYPE_UPSELL;
         $source = clrCreateProduct('clr-src-' . uniqid());
         $manual = clrCreateProduct('clr-man-' . uniqid());
@@ -320,7 +320,7 @@ describe('CatalogLinkRule processor merge modes', function () {
             ->and($upsells)->toHaveKey($ruleTarget);
     });
 
-    test('a second save of the same rule removes the links of the link type it leaves', function () use ($linkType) {
+    test('a second save of the same rule removes the links of the link type it leaves', function () use ($linkType): void {
         $upsell = Mage_Catalog_Model_Product_Link::LINK_TYPE_UPSELL;
         $source = clrCreateProduct('clr-src-' . uniqid());
         $ruleTarget = clrCreateProduct('clr-tgt-' . uniqid());
@@ -344,7 +344,7 @@ describe('CatalogLinkRule processor merge modes', function () {
         expect($upsells)->not->toHaveKey($ruleTarget);
     });
 
-    test('merge mode removes rule links for products no longer matched, keeping manual links', function () use ($linkType) {
+    test('merge mode removes rule links for products no longer matched, keeping manual links', function () use ($linkType): void {
         $source = clrCreateProduct('clr-src-' . uniqid());
         $manual = clrCreateProduct('clr-man-' . uniqid());
         $target = clrCreateProduct('clr-tgt-' . uniqid());

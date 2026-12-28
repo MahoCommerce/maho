@@ -229,8 +229,8 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
             return $this;
         }
 
-        $requiredChildrenIds = $typeInstance->getChildrenIds((int) $productId, true);
-        if ($requiredChildrenIds) {
+        $requiredChildrenIds = $typeInstance->getChildrenIds($productId, true);
+        if ($requiredChildrenIds !== []) {
             $childrenIds = [];
             foreach ($requiredChildrenIds as $groupedChildrenIds) {
                 $childrenIds = array_merge($childrenIds, $groupedChildrenIds);
@@ -281,7 +281,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
             $parentIds = array_merge($parentIds, $typeInstance->getParentIdsByChild($productId));
         }
 
-        if (!$parentIds) {
+        if ($parentIds === []) {
             return $this;
         }
 
@@ -364,7 +364,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
         $stockId ??= Mage_CatalogInventory_Model_Stock::DEFAULT_STOCK_ID;
         if ($websiteId === null) {
             $websiteId = Mage::app()->getStore()->getWebsiteId();
-            if ((int) $websiteId == 0 && $productCollection->getStoreId()) {
+            if ($websiteId === 0 && $productCollection->getStoreId()) {
                 $websiteId = Mage::app()->getStore($productCollection->getStoreId())->getWebsiteId();
             }
         }
@@ -374,7 +374,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
             $productIds[] = $product->getId();
         }
 
-        if (!empty($productIds)) {
+        if ($productIds !== []) {
             $stockStatuses = $this->_getResource()->getProductStatus($productIds, $websiteId, $stockId);
             foreach ($stockStatuses as $productId => $status) {
                 if ($product = $productCollection->getItemById($productId)) {

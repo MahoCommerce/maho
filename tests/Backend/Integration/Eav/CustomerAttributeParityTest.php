@@ -65,7 +65,7 @@ function customerParityCleanup(): void
 beforeEach(function (): void {
     customerParityCleanup();
     $this->suffix = substr(uniqid(), -5);
-    $this->websiteId = (int) Mage::app()->getDefaultStoreView()->getWebsiteId();
+    $this->websiteId = Mage::app()->getDefaultStoreView()->getWebsiteId();
 });
 
 afterEach(function (): void {

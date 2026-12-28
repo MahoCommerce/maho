@@ -70,12 +70,12 @@ function attributeAdminNoteSetAndAttribute(string $entityTypeCode, string $attri
     return [$set, $attribute];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->suffix = substr(uniqid(), -6);
     $this->records = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (array_reverse($this->records) as $record) {
         if ($record->getId()) {
             $record->delete();
@@ -84,7 +84,7 @@ afterEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('names the attributes whose values a change of the set deletes', function () {
+it('names the attributes whose values a change of the set deletes', function (): void {
     [$set, $attribute] = attributeAdminNoteSetAndAttribute(Mage_Catalog_Model_Category::ENTITY, 'catalog/resource_eav_attribute', $this->suffix);
     $this->records[] = $set;
     $this->records[] = $attribute;
@@ -101,7 +101,7 @@ it('names the attributes whose values a change of the set deletes', function () 
         ->and(Mage::helper('eav')->getSetChangeQuestions(0, [['value' => (int) $set->getId(), 'label' => 'Pest']]))->toBe([]);
 });
 
-it('changes the set of a saved category from the admin save', function () {
+it('changes the set of a saved category from the admin save', function (): void {
     [$set, $attribute] = attributeAdminNoteSetAndAttribute(Mage_Catalog_Model_Category::ENTITY, 'catalog/resource_eav_attribute', $this->suffix);
     $this->records[] = $set;
     $this->records[] = $attribute;
@@ -122,7 +122,7 @@ it('changes the set of a saved category from the admin save', function () {
     expect(Mage::getModel('catalog/category')->load($category->getId())->getAttributeSetId())->toBe((int) $set->getId());
 });
 
-it('keeps the set of a saved category when the admin save posts no set', function () {
+it('keeps the set of a saved category when the admin save posts no set', function (): void {
     [$set, $attribute] = attributeAdminNoteSetAndAttribute(Mage_Catalog_Model_Category::ENTITY, 'catalog/resource_eav_attribute', $this->suffix);
     $this->records[] = $set;
     $this->records[] = $attribute;
@@ -146,7 +146,7 @@ it('keeps the set of a saved category when the admin save posts no set', functio
         ->and($saved->getAttributeSetId())->toBe((int) $set->getId());
 });
 
-it('saves a category when a required attribute is not in its set', function () {
+it('saves a category when a required attribute is not in its set', function (): void {
     [$set, $attribute] = attributeAdminNoteSetAndAttribute(Mage_Catalog_Model_Category::ENTITY, 'catalog/resource_eav_attribute', $this->suffix);
     $this->records[] = $set;
     $this->records[] = $attribute;
@@ -160,7 +160,7 @@ it('saves a category when a required attribute is not in its set', function () {
     $category->save();
     $this->records[] = $category;
     // The admin save loads the parent, which is in the default set, so the shared resource holds the attribute
-    Mage::getModel('catalog/category')->load((int) Mage::app()->getStore(1)->getRootCategoryId());
+    Mage::getModel('catalog/category')->load(Mage::app()->getStore(1)->getRootCategoryId());
 
     attributeAdminNoteRun(Mage_Adminhtml_Catalog_CategoryController::class, 'catalog_category', 'save', [
         'id' => $category->getId(),
@@ -176,7 +176,7 @@ it('saves a category when a required attribute is not in its set', function () {
         ->and(is_array($errors) ? $errors : [])->not->toHaveKey((string) $attribute->getAttributeCode());
 });
 
-it('changes the set of a saved blog post from the admin save', function () {
+it('changes the set of a saved blog post from the admin save', function (): void {
     [$set, $attribute] = attributeAdminNoteSetAndAttribute(Maho_Blog_Model_Post::ENTITY, 'blog/resource_eav_attribute', $this->suffix);
     $this->records[] = $set;
     $this->records[] = $attribute;
@@ -203,7 +203,7 @@ it('changes the set of a saved blog post from the admin save', function () {
     expect(Mage::getModel('blog/post')->load($post->getId())->getAttributeSetId())->toBe((int) $set->getId());
 });
 
-it('changes the set of a saved blog category from the admin save', function () {
+it('changes the set of a saved blog category from the admin save', function (): void {
     [$set, $attribute] = attributeAdminNoteSetAndAttribute(Maho_Blog_Model_Category::ENTITY, 'blog/resource_eav_attribute', $this->suffix);
     $this->records[] = $set;
     $this->records[] = $attribute;
@@ -230,7 +230,7 @@ it('changes the set of a saved blog category from the admin save', function () {
     expect(Mage::getModel('blog/category')->load($category->getId())->getAttributeSetId())->toBe((int) $set->getId());
 });
 
-it('shows the new set and keeps the typed values when the admin selects another set of a category', function () {
+it('shows the new set and keeps the typed values when the admin selects another set of a category', function (): void {
     [$set, $attribute] = attributeAdminNoteSetAndAttribute(Mage_Catalog_Model_Category::ENTITY, 'catalog/resource_eav_attribute', $this->suffix);
     $this->records[] = $set;
     $this->records[] = $attribute;
@@ -257,7 +257,7 @@ it('shows the new set and keeps the typed values when the admin selects another 
     }
 });
 
-it('shows the new set and keeps the typed values when the admin selects another set of a blog post', function () {
+it('shows the new set and keeps the typed values when the admin selects another set of a blog post', function (): void {
     [$set, $attribute] = attributeAdminNoteSetAndAttribute(Maho_Blog_Model_Post::ENTITY, 'blog/resource_eav_attribute', $this->suffix);
     $this->records[] = $set;
     $this->records[] = $attribute;
@@ -286,7 +286,7 @@ it('shows the new set and keeps the typed values when the admin selects another 
     }
 });
 
-it('names the forms, the customer groups and the websites of a customer attribute', function () {
+it('names the forms, the customer groups and the websites of a customer attribute', function (): void {
     $type = Mage::getSingleton('eav/config')->getEntityType('customer');
     $attribute = Mage::getModel('customer/attribute')->setData([
         'entity_type_id' => (int) $type->getId(),

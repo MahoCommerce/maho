@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('sorts country labels in French and keeps their identifiers', function () {
+it('sorts country labels in French and keeps their identifiers', function (): void {
     $locale = Mage::app()->getLocale();
     $previous = $locale->getLocaleCode();
     try {
@@ -22,7 +22,7 @@ it('sorts country labels in French and keeps their identifiers', function () {
     }
 });
 
-it('reorders localized keys while retaining references and the next numeric key', function () {
+it('reorders localized keys while retaining references and the next numeric key', function (): void {
     $locale = Mage::app()->getLocale();
     $previous = $locale->getLocaleCode();
     try {
@@ -41,7 +41,7 @@ it('reorders localized keys while retaining references and the next numeric key'
     }
 });
 
-it('sorts localized values in French and renumbers their keys', function () {
+it('sorts localized values in French and renumbers their keys', function (): void {
     $locale = Mage::app()->getLocale();
     $previous = $locale->getLocaleCode();
     try {
@@ -56,7 +56,7 @@ it('sorts localized values in French and renumbers their keys', function () {
     }
 });
 
-it('sorts the country options of the locale model in French', function () {
+it('sorts the country options of the locale model in French', function (): void {
     $locale = Mage::app()->getLocale();
     $previous = $locale->getLocaleCode();
     try {

@@ -29,11 +29,11 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * {@see \Maho\ApiPlatform\State\McpDispatchProvider}. Failures come back as data for the
  * model, never as an exception that would end the chat turn.
  */
-final class McpToolDispatcher
+final readonly class McpToolDispatcher
 {
     public function __construct(
         #[Autowire(service: 'api_platform.mcp.handler')]
-        private readonly Handler $handler,
+        private Handler $handler,
     ) {}
 
     /**

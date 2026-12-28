@@ -215,7 +215,7 @@ class Mage_Rule_Model_Condition_Metadata
     protected function readChildOptions(Mage_Rule_Model_Condition_Combine $combine): array
     {
         $children = [];
-        foreach ((array) $combine->getNewChildSelectOptions() as $option) {
+        foreach ($combine->getNewChildSelectOptions() as $option) {
             if (!is_array($option)) {
                 continue;
             }
@@ -406,7 +406,7 @@ class Mage_Rule_Model_Condition_Metadata
         }
 
         $attributeLabels = $condition->getAttributeOption() ?? [];
-        $inputType ??= (string) $condition->getInputType();
+        $inputType ??= $condition->getInputType();
         $operators = [];
         foreach ($condition->getOperatorSelectOptions() as $option) {
             $condition->setOperator((string) $option['value']);
@@ -421,7 +421,7 @@ class Mage_Rule_Model_Condition_Metadata
             'code' => $code,
             'label' => (string) ($attributeLabels[$code] ?? $label ?? $code),
             'inputType' => $inputType,
-            'valueElement' => (string) $condition->getValueElementType(),
+            'valueElement' => $condition->getValueElementType(),
             'operators' => $operators,
             'options' => $valueless || $condition instanceof Mage_Rule_Model_Condition_Combine
                 ? null

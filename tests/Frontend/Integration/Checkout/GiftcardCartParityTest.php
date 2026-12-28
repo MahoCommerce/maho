@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -29,7 +31,7 @@ function giftcardCartCard(float $balance = 5.00): Maho_Giftcard_Model_Giftcard
     $giftcard = Mage::getModel('giftcard/giftcard')
         ->setCode(Mage::helper('giftcard')->generateCode())
         ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE)
-        ->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setBalance($balance)
         ->setInitialBalance($balance);
     $giftcard->save();
@@ -72,7 +74,7 @@ function giftcardCartApplyViaApi(Mage_Sales_Model_Quote $quote, string $code): a
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/guest-carts/{$maskedId}/giftcards", ['giftcardCode' => $code]);
     $processor = new CartProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'apply_guest_giftcard'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Post(name: 'apply_guest_giftcard'), ['id' => $maskedId], ['request' => $request]));
 }
 
 /**
@@ -86,7 +88,7 @@ function giftcardCartRemoveViaApi(Mage_Sales_Model_Quote $quote, string $code): 
     $request = AdminApiParity::jsonRequest('DELETE', "/api/rest/v2/guest-carts/{$maskedId}/giftcards/{$code}");
     $processor = new CartProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Delete(name: 'remove_guest_giftcard'), ['id' => $maskedId, 'code' => $code], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Delete(name: 'remove_guest_giftcard'), ['id' => $maskedId, 'code' => $code], ['request' => $request]));
 }
 
 /**
@@ -99,7 +101,7 @@ function giftcardCartCodes(Mage_Sales_Model_Quote $quote): array
     return array_map(floatval(...), $codes ? Mage::helper('core')->jsonDecode($codes) : []);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -110,14 +112,14 @@ beforeEach(function () {
     $this->giftcard = giftcardCartCard();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->carts as $cart) {
         $cart->delete();
     }
     $this->giftcard->delete();
 });
 
-it('applies a gift card on both transports', function () {
+it('applies a gift card on both transports', function (): void {
     [$webCart, $apiCart] = $this->carts;
     $code = (string) $this->giftcard->getCode();
 
@@ -130,7 +132,7 @@ it('applies a gift card on both transports', function () {
         ->and(giftcardCartCodes($apiCart))->toBe([$code => 5.0]);
 });
 
-it('refuses an unknown code with the same message', function () {
+it('refuses an unknown code with the same message', function (): void {
     [$webCart, $apiCart] = $this->carts;
 
     $web = giftcardCartViaWeb($webCart, 'apply', ['giftcard_code' => 'PEST-NO-SUCH-CARD']);
@@ -143,7 +145,7 @@ it('refuses an unknown code with the same message', function () {
         ->and(giftcardCartCodes($apiCart))->toBe([]);
 });
 
-it('refuses a card that is already on the cart with the same message', function () {
+it('refuses a card that is already on the cart with the same message', function (): void {
     [$webCart, $apiCart] = $this->carts;
     $code = (string) $this->giftcard->getCode();
     foreach ($this->carts as $cart) {
@@ -158,7 +160,7 @@ it('refuses a card that is already on the cart with the same message', function 
         ->and($api['errors'])->toBe(["Gift card \"{$code}\" is already applied."]);
 });
 
-it('removes a gift card on both transports, and the case of the code does not matter', function () {
+it('removes a gift card on both transports, and the case of the code does not matter', function (): void {
     [$webCart, $apiCart] = $this->carts;
     $code = (string) $this->giftcard->getCode();
     foreach ($this->carts as $cart) {
@@ -177,8 +179,8 @@ it('removes a gift card on both transports, and the case of the code does not ma
     }
 });
 
-describe('kept difference: a card that is not on the cart', function () {
-    it('is a 404 on the API, and the cart page shows no message', function () {
+describe('kept difference: a card that is not on the cart', function (): void {
+    it('is a 404 on the API, and the cart page shows no message', function (): void {
         [$webCart, $apiCart] = $this->carts;
         $code = (string) $this->giftcard->getCode();
 
@@ -191,8 +193,8 @@ describe('kept difference: a card that is not on the cart', function () {
     });
 });
 
-describe('the limit of codes', function () {
-    it('counts the codes of the cart page and of the API together, and not the codes of staff', function () {
+describe('the limit of codes', function (): void {
+    it('counts the codes of the cart page and of the API together, and not the codes of staff', function (): void {
         [$webCart, $apiCart] = $this->carts;
         Mage::app()->getStore()->setConfig(Maho_Giftcard_Service_Giftcard::XML_PATH_BALANCE_RATE_LIMIT, '2');
 

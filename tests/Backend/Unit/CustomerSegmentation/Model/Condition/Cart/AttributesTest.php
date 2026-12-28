@@ -9,16 +9,16 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Cart Attributes Condition', function () {
-    beforeEach(function () {
+describe('Cart Attributes Condition', function (): void {
+    beforeEach(function (): void {
         $this->condition = Mage::getModel('customersegmentation/segment_condition_cart_attributes');
     });
 
-    test('can get cart attribute options', function () {
+    test('can get cart attribute options', function (): void {
         $options = $this->condition->getAttributeOption();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(10); // All expected cart attributes
+        expect($options)->toHaveCount(10); // All expected cart attributes
 
         // Verify all expected attributes are present
         $expectedAttributes = [
@@ -40,7 +40,7 @@ describe('Cart Attributes Condition', function () {
         }
     });
 
-    test('provides correct input types', function () {
+    test('provides correct input types', function (): void {
         // Numeric attributes
         $this->condition->setAttribute('items_count');
         expect($this->condition->getInputType())->toBe('numeric');
@@ -76,7 +76,7 @@ describe('Cart Attributes Condition', function () {
         expect($this->condition->getInputType())->toBe('string');
     });
 
-    test('provides correct value element types', function () {
+    test('provides correct value element types', function (): void {
         // Date attributes should use date element
         $this->condition->setAttribute('created_at');
         expect($this->condition->getValueElementType())->toBe('date');
@@ -99,12 +99,12 @@ describe('Cart Attributes Condition', function () {
         expect($this->condition->getValueElementType())->toBe('text');
     });
 
-    test('provides correct select options for is_active', function () {
+    test('provides correct select options for is_active', function (): void {
         $this->condition->setAttribute('is_active');
         $options = $this->condition->getValueSelectOptions();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(3);
+        expect($options)->toHaveCount(3);
 
         expect($options[0]['value'])->toBe('');
         expect($options[1]['value'])->toBe('1');
@@ -114,7 +114,7 @@ describe('Cart Attributes Condition', function () {
         expect($options[2]['label'])->toContain('Inactive');
     });
 
-    test('provides store select options for store_id', function () {
+    test('provides store select options for store_id', function (): void {
         $this->condition->setAttribute('store_id');
         $options = $this->condition->getValueSelectOptions();
 
@@ -125,15 +125,15 @@ describe('Cart Attributes Condition', function () {
         expect($options[0]['value'])->toBe('');
     });
 
-    test('returns empty options for non-select attributes', function () {
+    test('returns empty options for non-select attributes', function (): void {
         $this->condition->setAttribute('items_count');
         $options = $this->condition->getValueSelectOptions();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(0);
+        expect($options)->toHaveCount(0);
     });
 
-    test('generates SQL conditions for supported attributes', function () {
+    test('generates SQL conditions for supported attributes', function (): void {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
 
         // Test numeric condition
@@ -156,16 +156,16 @@ describe('Cart Attributes Condition', function () {
             ->and($sql)->toContain('%123%');
     });
 
-    test('returns false for unsupported attributes', function () {
+    test('returns false for unsupported attributes', function (): void {
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
 
         $this->condition->setAttribute('unsupported_attribute');
         $sql = $this->condition->getConditionsSql($adapter);
 
-        expect($sql)->toBe(false);
+        expect($sql)->toBeFalse();
     });
 
-    test('formats attribute name with Cart prefix', function () {
+    test('formats attribute name with Cart prefix', function (): void {
         $this->condition->setAttribute('items_count');
         $attributeName = $this->condition->getAttributeName();
 
@@ -173,7 +173,7 @@ describe('Cart Attributes Condition', function () {
         expect($attributeName)->toContain('Items Count');
     });
 
-    test('formats condition as string correctly', function () {
+    test('formats condition as string correctly', function (): void {
         $this->condition->setAttribute('items_count');
         $this->condition->setOperator('>=');
         $this->condition->setValue(2);

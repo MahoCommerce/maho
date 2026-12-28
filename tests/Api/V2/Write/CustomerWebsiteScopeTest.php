@@ -50,6 +50,9 @@ function customerScopeSetSharing(int $scope): void
     Mage::app()->reinitStores();
 }
 
+/**
+ * @param array{json: array{id?: int, ...}, ...} $response
+ */
 function customerScopeTrackCart(array $response): void
 {
     if (isset($response['json']['id'])) {
@@ -75,7 +78,7 @@ beforeAll(function (): void {
         $group = Mage::getModel('core/store_group')
             ->setWebsiteId((int) $website->getId())
             ->setName(CUSTOMER_SCOPE_WEBSITE_CODE)
-            ->setRootCategoryId((int) $defaultStore->getRootCategoryId())
+            ->setRootCategoryId($defaultStore->getRootCategoryId())
             ->save();
         $store = Mage::getModel('core/store')
             ->setCode(CUSTOMER_SCOPE_STORE_CODE)

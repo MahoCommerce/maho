@@ -24,7 +24,7 @@ function formContainerTestInstance(): Mage_Adminhtml_Block_Widget_Form_Container
     };
 }
 
-it('keeps an explicitly provided form child when preparing the layout', function () {
+it('keeps an explicitly provided form child when preparing the layout', function (): void {
     $container = formContainerTestInstance();
     $marker = new Mage_Core_Block_Text();
     $marker->setText('marker');
@@ -35,7 +35,7 @@ it('keeps an explicitly provided form child when preparing the layout', function
     expect($container->getChild('form'))->toBe($marker);
 });
 
-it('creates the default form child when none is provided', function () {
+it('creates the default form child when none is provided', function (): void {
     $container = formContainerTestInstance();
 
     $container->setLayout(Mage::app()->getLayout());

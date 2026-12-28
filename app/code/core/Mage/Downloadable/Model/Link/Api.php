@@ -29,11 +29,11 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
     protected function _uploadFile(array $fileInfo, string $type): string
     {
         $tmpPath = '';
-        if ($type == 'sample') {
+        if ($type === 'sample') {
             $tmpPath = Mage_Downloadable_Model_Sample::getBaseTmpStoragePath();
-        } elseif ($type == 'link') {
+        } elseif ($type === 'link') {
             $tmpPath = Mage_Downloadable_Model_Link::getBaseTmpStoragePath();
-        } elseif ($type == 'link_samples') {
+        } elseif ($type === 'link_samples') {
             $tmpPath = Mage_Downloadable_Model_Link::getBaseSampleTmpStoragePath();
         }
 
@@ -45,7 +45,7 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
             $uploader->setFilesDispersion(true);
             $result = $uploader->saveToStorage(Mage::getStorage('downloadable'), $tmpPath);
         } catch (Exception $e) {
-            if ($e->getMessage() != '') {
+            if ($e->getMessage() !== '') {
                 $this->_fault('upload_failed', $e->getMessage());
             } else {
                 $this->_fault($e->getCode());
@@ -72,9 +72,9 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
         }
 
         $resource['is_delete'] = 0;
-        if ($resourceType == 'link') {
+        if ($resourceType === 'link') {
             $resource['link_id'] = 0;
-        } elseif ($resourceType == 'sample') {
+        } elseif ($resourceType === 'sample') {
             $resource['sample_id'] = 0;
         }
 
@@ -87,12 +87,12 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
             unset($resource['file']);
         }
 
-        if ($resourceType == 'link' && $resource['sample']['type'] == 'file') {
+        if ($resourceType === 'link' && $resource['sample']['type'] == 'file') {
             if (isset($resource['sample']['file'])) {
                 $resource['sample']['file'] = $this->_uploadFile($resource['sample']['file'], 'link_samples');
             }
             unset($resource['sample']['url']);
-        } elseif ($resourceType == 'link' && $resource['sample']['type'] == 'url') {
+        } elseif ($resourceType === 'link' && $resource['sample']['type'] == 'url') {
             $resource['sample']['file'] = null;
         }
 

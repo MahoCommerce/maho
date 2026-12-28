@@ -66,7 +66,7 @@ describe('Downloadable Links, CRUD Lifecycle', function (): void {
         $read = apiGet("/api/rest/v2/products/{$productId}/downloadable-links", $token);
         expect($read['status'])->toBe(200);
         $links = getItems($read);
-        expect(count($links))->toBe(1);
+        expect($links)->toHaveCount(1);
         expect($links[0]['title'])->toBe('Test Download');
         expect($links[0]['linkUrl'])->toBe('https://example.com/test-file.zip');
 
@@ -86,7 +86,7 @@ describe('Downloadable Links, CRUD Lifecycle', function (): void {
         $empty = apiGet("/api/rest/v2/products/{$productId}/downloadable-links");
         expect($empty['status'])->toBe(200);
         $emptyLinks = getItems($empty);
-        expect(count($emptyLinks))->toBe(0);
+        expect($emptyLinks)->toHaveCount(0);
     });
 
     it('gives the URL of the paid download only to a caller with backend access', function (): void {

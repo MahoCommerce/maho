@@ -48,7 +48,7 @@ function storageRegistryCopyAndMoveModes(array $nodes): array
     }
 }
 
-describe(\Maho\Storage\MountRegistry::class, function () {
+describe(\Maho\Storage\MountRegistry::class, function (): void {
     it('declares the core mounts on their local directories', function (string $name, string $path): void {
         $mount = Mage::getStorage($name);
 
@@ -107,14 +107,14 @@ describe(\Maho\Storage\MountRegistry::class, function () {
     });
 
     it('rejects an unknown mount and lists the known ones', function (): void {
-        expect(fn() => Mage::getStorage('nope'))->toThrow(UnknownMountException::class, 'media');
+        expect(fn(): Mount => Mage::getStorage('nope'))->toThrow(UnknownMountException::class, 'media');
     });
 
     it('lets local.xml override a core mount by name', function (): void {
         Mage::getConfig()->setNode('global/storage/mounts/media/adapter/type', 'bogus', true);
         MountRegistry::reset();
 
-        expect(fn() => Mage::getStorage('media'))->toThrow(StorageException::class, 'unknown adapter type "bogus"');
+        expect(fn(): Mount => Mage::getStorage('media'))->toThrow(StorageException::class, 'unknown adapter type "bogus"');
     });
 
     it('lets local.xml add a public url prefix to a core mount', function (): void {

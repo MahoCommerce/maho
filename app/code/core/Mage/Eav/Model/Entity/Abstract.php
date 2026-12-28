@@ -392,7 +392,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     {
         $result = $this->_isPartialLoad;
         if ($flag !== null) {
-            $this->_isPartialLoad = (bool) $flag;
+            $this->_isPartialLoad = $flag;
         }
         return $result;
     }
@@ -404,7 +404,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     {
         $result = $this->_isPartialSave;
         if ($flag !== null) {
-            $this->_isPartialSave = (bool) $flag;
+            $this->_isPartialSave = $flag;
         }
         return $result;
     }
@@ -689,7 +689,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
                 $errors[$attributeCode] = $error;
             }
         }
-        if (!$errors) {
+        if ($errors === []) {
             return true;
         }
 
@@ -1279,7 +1279,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
             $valueIds[] = $itemData['value_id'];
         }
 
-        if (empty($valueIds)) {
+        if ($valueIds === []) {
             return $this;
         }
 
@@ -1390,17 +1390,13 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
         $this->_beforeDelete($object);
 
-        try {
-            $where = [
-                $this->getEntityIdField() . '=?' => $id,
-            ];
-            $this->_getWriteAdapter()->delete($this->getEntityTable(), $where);
-            $this->loadAllAttributes($object instanceof \Maho\DataObject ? $object : null);
-            foreach (array_keys($this->getAttributesByTable()) as $table) {
-                $this->_getWriteAdapter()->delete($table, $where);
-            }
-        } catch (Exception $e) {
-            throw $e;
+        $where = [
+            $this->getEntityIdField() . '=?' => $id,
+        ];
+        $this->_getWriteAdapter()->delete($this->getEntityTable(), $where);
+        $this->loadAllAttributes($object instanceof \Maho\DataObject ? $object : null);
+        foreach (array_keys($this->getAttributesByTable()) as $table) {
+            $this->_getWriteAdapter()->delete($table, $where);
         }
 
         $this->_afterDelete($object);

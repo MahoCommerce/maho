@@ -25,8 +25,8 @@ describe('Store currency switch', function (): void {
         requireUsdBaseStore();
         $store = setStoreDisplayCurrency('USD', 'USD,EUR');
 
-        $rate = (float) Mage::helper('directory')->getRate((string) $store->getBaseCurrencyCode(), 'EUR');
-        if ($rate <= 0 || $rate == 1.0) {
+        $rate = (float) Mage::helper('directory')->getRate($store->getBaseCurrencyCode(), 'EUR');
+        if ($rate <= 0 || $rate === 1.0) {
             test()->markTestSkipped('USD to EUR rate not available or trivially 1');
         }
 
@@ -45,8 +45,8 @@ describe('Store currency switch', function (): void {
         requireUsdBaseStore();
         $store = setStoreDisplayCurrency('USD', 'USD,EUR');
 
-        $rate = (float) Mage::helper('directory')->getRate((string) $store->getBaseCurrencyCode(), 'EUR');
-        if ($rate <= 0 || $rate == 1.0) {
+        $rate = (float) Mage::helper('directory')->getRate($store->getBaseCurrencyCode(), 'EUR');
+        if ($rate <= 0 || $rate === 1.0) {
             test()->markTestSkipped('USD to EUR rate not available or trivially 1');
         }
 

@@ -82,7 +82,7 @@ function segTimebasedMatchedIds(string $attribute, string $operator, string $val
     $sql = "SELECT e.entity_id FROM {$customerTable} AS e WHERE "
         . segTimebasedConditionSql($attribute, $operator, $value);
 
-    return array_map('intval', segTimebasedStrictAdapter()->fetchCol($sql));
+    return array_map(intval(...), segTimebasedStrictAdapter()->fetchCol($sql));
 }
 
 /**
@@ -187,7 +187,7 @@ function segTimebasedCleanFixture(array $fixture): void
 // Structural regression: HAVING must inline the aggregate, never the alias
 // ---------------------------------------------------------------------------
 
-it('never references the SELECT-list alias "days" in HAVING for any fixed attribute', function () {
+it('never references the SELECT-list alias "days" in HAVING for any fixed attribute', function (): void {
     if (Mage::getSingleton('core/resource')->getConnection('core_read') instanceof Sqlite) {
         $this->markTestSkipped('SQLite has no strict GROUP BY mode; test is MySQL/PostgreSQL only.');
     }
@@ -225,7 +225,7 @@ it('never references the SELECT-list alias "days" in HAVING for any fixed attrib
 // days_since_last_login
 // ---------------------------------------------------------------------------
 
-it('executes days_since_last_login under strict GROUP BY and matches by last login recency', function () {
+it('executes days_since_last_login under strict GROUP BY and matches by last login recency', function (): void {
     $fixture = segTimebasedCreateFixture();
 
     try {
@@ -249,7 +249,7 @@ it('executes days_since_last_login under strict GROUP BY and matches by last log
 // days_since_last_order and days_since_first_order
 // ---------------------------------------------------------------------------
 
-it('executes days_since_last_order and days_since_first_order under strict GROUP BY with correct MAX/MIN semantics', function () {
+it('executes days_since_last_order and days_since_first_order under strict GROUP BY with correct MAX/MIN semantics', function (): void {
     $fixture = segTimebasedCreateFixture();
 
     try {
@@ -280,7 +280,7 @@ it('executes days_since_last_order and days_since_first_order under strict GROUP
 // days_inactive
 // ---------------------------------------------------------------------------
 
-it('executes days_inactive under strict GROUP BY using the latest of login, order, and registration', function () {
+it('executes days_inactive under strict GROUP BY using the latest of login, order, and registration', function (): void {
     $fixture = segTimebasedCreateFixture();
 
     try {
@@ -301,7 +301,7 @@ it('executes days_inactive under strict GROUP BY using the latest of login, orde
 // order_frequency_days
 // ---------------------------------------------------------------------------
 
-it('executes order_frequency_days under strict GROUP BY and requires at least two orders', function () {
+it('executes order_frequency_days under strict GROUP BY and requires at least two orders', function (): void {
     $fixture = segTimebasedCreateFixture();
 
     try {

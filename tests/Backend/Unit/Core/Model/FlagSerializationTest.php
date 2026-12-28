@@ -14,19 +14,19 @@ uses(Tests\MahoBackendTestCase::class);
  * Tests that Mage_Core_Model_Flag correctly reads legacy PHP-serialized
  * flag_data from the core_flag table and writes new data as JSON.
  */
-describe('Flag model handles null and empty flag_data', function () {
-    it('returns null when flag_data is not set', function () {
+describe('Flag model handles null and empty flag_data', function (): void {
+    it('returns null when flag_data is not set', function (): void {
         $flag = Mage::getModel('core/flag');
         expect($flag->getFlagData())->toBeNull();
     });
 
-    it('returns null when flag_data is null', function () {
+    it('returns null when flag_data is null', function (): void {
         $flag = Mage::getModel('core/flag');
         $flag->setData('flag_data', null);
         expect($flag->getFlagData())->toBeNull();
     });
 
-    it('returns the empty string when flag_data is empty string', function () {
+    it('returns the empty string when flag_data is empty string', function (): void {
         // Empty string passes hasFlagData() and is not serialized data, so the
         // core/string helper passes it through unchanged (still falsy for callers).
         $flag = Mage::getModel('core/flag');
@@ -35,8 +35,8 @@ describe('Flag model handles null and empty flag_data', function () {
     });
 });
 
-describe('Flag model reads legacy serialized flag_data', function () {
-    it('reads indexer status flag', function () {
+describe('Flag model reads legacy serialized flag_data', function (): void {
+    it('reads indexer status flag', function (): void {
         $original = ['is_built' => true, 'store_id' => 1];
 
         $flag = Mage::getModel('core/flag');
@@ -45,7 +45,7 @@ describe('Flag model reads legacy serialized flag_data', function () {
         expect($flag->getFlagData())->toBe($original);
     });
 
-    it('reads catalog price rules flag with product_ids array', function () {
+    it('reads catalog price rules flag with product_ids array', function (): void {
         $original = ['product_ids' => [42, 99, 150]];
 
         $flag = Mage::getModel('core/flag');
@@ -54,7 +54,7 @@ describe('Flag model reads legacy serialized flag_data', function () {
         expect($flag->getFlagData()['product_ids'])->toBe([42, 99, 150]);
     });
 
-    it('reads deeply nested flag data', function () {
+    it('reads deeply nested flag data', function (): void {
         $original = [
             'stats' => ['products' => 500, 'categories' => 50],
             'state' => ['running' => false],
@@ -65,12 +65,12 @@ describe('Flag model reads legacy serialized flag_data', function () {
 
         $result = $flag->getFlagData();
         expect($result['stats']['products'])->toBe(500)
-            ->and($result['state']['running'])->toBe(false);
+            ->and($result['state']['running'])->toBeFalse();
     });
 });
 
-describe('Flag model migration round-trip', function () {
-    it('legacy serialized → getFlagData → setFlagData → JSON → getFlagData', function () {
+describe('Flag model migration round-trip', function (): void {
+    it('legacy serialized → getFlagData → setFlagData → JSON → getFlagData', function (): void {
         $original = ['is_built' => true, 'store_id' => 1];
 
         // Step 1: Read legacy serialized data
@@ -91,7 +91,7 @@ describe('Flag model migration round-trip', function () {
         expect($flag2->getFlagData())->toBe($original);
     });
 
-    it('preserves complex data with mixed types through conversion', function () {
+    it('preserves complex data with mixed types through conversion', function (): void {
         $original = [
             'string' => 'hello',
             'int' => 42,

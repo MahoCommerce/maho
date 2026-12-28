@@ -593,7 +593,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
                     $segments[] = $this->_quoteIdentifier($segment, $auto);
                 }
             }
-            if (empty($segments)) {
+            if ($segments === []) {
                 $quoted = '*';
             } else {
                 // Note: We intentionally do NOT strip the alias when it matches the column name.
@@ -634,7 +634,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
         }
 
         if (is_array($value)) {
-            if (empty($value)) {
+            if ($value === []) {
                 return 'NULL'; // Makes IN(NULL) which is always false
             }
             foreach ($value as &$val) {
@@ -901,7 +901,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
                 $term = [Select::SQL_AND => $term];
             }
             foreach ($term as $type => $cond) {
-                if ($where) {
+                if ($where !== []) {
                     $where[] = $type;
                 }
                 $where[] = $cond;
@@ -936,8 +936,8 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             $where[] = '(' . $selectWhere . ')';
         }
 
-        return ($fromTables ? ' FROM ' . implode(', ', $fromTables) : '')
-            . ($where ? ' WHERE ' . implode(' AND ', $where) : '');
+        return ($fromTables !== [] ? ' FROM ' . implode(', ', $fromTables) : '')
+            . ($where !== [] ? ' WHERE ' . implode(' AND ', $where) : '');
     }
 
     // =========================================================================
@@ -1316,7 +1316,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             $sql,
         );
 
-        if (!empty($bind)) {
+        if ($bind !== []) {
             $message .= 'Bind: ' . print_r($bind, true) . "\n";
         }
 
@@ -2128,7 +2128,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             $options['unsigned'] = true;
         }
         if ($columnData['NULLABLE'] === false
-            && !($type == \Maho\Db\Ddl\Table::TYPE_TEXT && isset($columnData['DEFAULT']) && strlen((string) $columnData['DEFAULT']) != 0)
+            && !($type == \Maho\Db\Ddl\Table::TYPE_TEXT && isset($columnData['DEFAULT']) && strlen((string) $columnData['DEFAULT']) !== 0)
         ) {
             $options['nullable'] = false;
         }

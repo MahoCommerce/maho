@@ -389,7 +389,7 @@ class Maho_OpenTelemetry_Model_Tracer
      */
     public function getActiveSpan(): ?Maho_OpenTelemetry_Model_Span
     {
-        if (empty($this->_spanStack)) {
+        if ($this->_spanStack === []) {
             return null;
         }
 
@@ -650,7 +650,7 @@ class Maho_OpenTelemetry_Model_Tracer
                     $store = Mage::app()->getStore();
                     $context = Baggage::getBuilder()
                         ->set('maho.store', (string) $store->getCode())
-                        ->set('maho.currency', (string) $store->getCurrentCurrencyCode())
+                        ->set('maho.currency', $store->getCurrentCurrencyCode())
                         ->build()
                         ->storeInContext($context);
                 } catch (\Throwable) {

@@ -13,7 +13,7 @@ uses(Tests\MahoBackendTestCase::class);
  * The wishlist tab of a customer sorts "Days in Wishlist" by the date the item was added. The days come from
  * added_at in PHP, so the database has no days_in_wishlist column.
  */
-it('sorts the days in the wishlist by the reverse of the date added', function (string $dir, string $expected) {
+it('sorts the days in the wishlist by the reverse of the date added', function (string $dir, string $expected): void {
     $grid = new Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist();
     $collection = Mage::getResourceModel('wishlist/item_collection')->addStoreData();
     $grid->setCollection($collection);
@@ -24,7 +24,7 @@ it('sorts the days in the wishlist by the reverse of the date added', function (
     new ReflectionMethod($collection, '_renderOrders')->invoke($collection);
     $select = $collection->getSelect();
 
-    expect(array_map('strval', $select->getPart(Maho\Db\Select::ORDER)))->toBe(['added_at ' . $expected])
+    expect(array_map(strval(...), $select->getPart(Maho\Db\Select::ORDER)))->toBe(['added_at ' . $expected])
         ->and(fn() => $collection->getConnection()->fetchAll($select->limit(1)))->not->toThrow(Throwable::class);
 })->with([
     'fewest days first' => ['asc', 'DESC'],

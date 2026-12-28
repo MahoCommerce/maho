@@ -12,7 +12,7 @@ uses(Tests\MahoBackendTestCase::class);
 /**
  * The "used as default for" lookup put the original template code into an XPath query, and the save stored any code.
  */
-describe('the original code of an email template', function () {
+describe('the original code of an email template', function (): void {
     it('finds the config fields that use a default template', function (string $code, array $expected): void {
         $template = Mage::getModel('adminhtml/email_template')->setOrigTemplateCode($code);
 

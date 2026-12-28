@@ -31,7 +31,7 @@ function sortedAttributesResource(array $positions): Mage_Catalog_Model_Resource
     return $resource;
 }
 
-it('sorts by the position of the group, then by the position in the group', function () {
+it('sorts by the position of the group, then by the position in the group', function (): void {
     $resource = sortedAttributesResource([
         'last' => ['group_sort' => '10', 'sort' => '1'],
         'second' => ['group_sort' => '2', 'sort' => '10'],

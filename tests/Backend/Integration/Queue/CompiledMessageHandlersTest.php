@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('compiles MessageHandler attributes into maho_attributes.php', function () {
+it('compiles MessageHandler attributes into maho_attributes.php', function (): void {
     $compiled = Maho::getCompiledAttributes();
 
     expect($compiled)->toHaveKey('messageHandlers');
@@ -23,7 +23,7 @@ it('compiles MessageHandler attributes into maho_attributes.php', function () {
     expect($handlers[0]['alias'])->toBe('core/email_sendMessageHandler');
 });
 
-it('exposes compiled handlers through the runtime registry', function () {
+it('exposes compiled handlers through the runtime registry', function (): void {
     expect(\Maho\Queue\HandlerRegistry::allowedMessageClasses())
         ->toContain(Mage_Core_Model_Email_SendMessage::class);
 });

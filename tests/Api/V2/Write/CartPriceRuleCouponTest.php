@@ -50,6 +50,9 @@ function cprcpGenerate(int $ruleId, array $body, ?string $token = null): array
     return apiPost(CPRCP_PATH . "/{$ruleId}/coupons/generate", $body, $token ?? adminToken());
 }
 
+/**
+ * @param array{json: array{member?: list<array{id: int, ...}>, ...}, ...} $response
+ */
 function cprcpMembers(array $response): array
 {
     return $response['json']['member'] ?? $response['json']['hydra:member'] ?? [];

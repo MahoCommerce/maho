@@ -12,7 +12,7 @@ use Tests\MahoBrowserTestCase;
 
 uses(MahoBrowserTestCase::class)->group('browser', 'paypal', 'sandbox');
 
-beforeEach(function () {
+beforeEach(function (): void {
     // Needs the store actually configured with PayPal credentials (the test harness or CI
     // injects them at install time); without them the real checkout can't run.
     if (!Mage::getModel('paypal/config')->hasCredentials()) {
@@ -236,7 +236,7 @@ function paypalRecord(Mage_Sales_Model_Order $order): array
     ];
 }
 
-it('renders inline PayPal card fields at checkout (Advanced Checkout, no popup)', function () {
+it('renders inline PayPal card fields at checkout (Advanced Checkout, no popup)', function (): void {
     configureStoreCurrency('EUR', 0.9);
 
     gotoCardFields()
@@ -247,7 +247,7 @@ it('renders inline PayPal card fields at checkout (Advanced Checkout, no popup)'
         ->screenshot(true, 'paypal-card-fields');
 });
 
-it('completes a full card order through to the success page with reconciled totals', function (string $display, float $rate) {
+it('completes a full card order through to the success page with reconciled totals', function (string $display, float $rate): void {
     configureStoreCurrency($display, $rate);
 
     // Concurrent CI runs hit the one shared PayPal sandbox account, so a card

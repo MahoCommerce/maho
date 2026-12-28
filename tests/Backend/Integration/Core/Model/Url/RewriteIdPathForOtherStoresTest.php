@@ -12,14 +12,14 @@ uses(Tests\MahoBackendTestCase::class);
 /**
  * The store switch and the hreflang links load the page of the current rewrite in another store view by this ID path.
  */
-describe('Mage_Core_Model_Url_Rewrite::getIdPathForOtherStores', function () {
-    it('gives the ID path of the category to a custom rewrite of a category', function () {
+describe('Mage_Core_Model_Url_Rewrite::getIdPathForOtherStores', function (): void {
+    it('gives the ID path of the category to a custom rewrite of a category', function (): void {
         $rewrite = Mage::getModel('core/url_rewrite')->setIsSystem(false)->setCategoryId(5)->setIdPath('17630_123456');
 
         expect($rewrite->getIdPathForOtherStores())->toBe('category/5');
     });
 
-    it('gives the ID path of the product and the category to a custom rewrite of a product in a category', function () {
+    it('gives the ID path of the product and the category to a custom rewrite of a product in a category', function (): void {
         $categoryId = (int) Mage::getModel('catalog/category')->getCollection()
             ->addFieldToFilter('level', ['gt' => 1])
             ->setPageSize(1)
@@ -30,8 +30,8 @@ describe('Mage_Core_Model_Url_Rewrite::getIdPathForOtherStores', function () {
         expect($rewrite->getIdPathForOtherStores())->toBe('product/7/' . $categoryId);
     });
 
-    it('gives the ID path of the product alone to a custom rewrite of a product in a root category or in no category', function () {
-        $rootId = (int) Mage::app()->getDefaultStoreView()->getRootCategoryId();
+    it('gives the ID path of the product alone to a custom rewrite of a product in a root category or in no category', function (): void {
+        $rootId = Mage::app()->getDefaultStoreView()->getRootCategoryId();
         $inRoot = Mage::getModel('core/url_rewrite')->setIsSystem(false)->setProductId(7)->setCategoryId($rootId)->setIdPath('17630_2');
         $withoutCategory = Mage::getModel('core/url_rewrite')->setIsSystem(false)->setProductId(7)->setIdPath('17630_3');
 
@@ -39,7 +39,7 @@ describe('Mage_Core_Model_Url_Rewrite::getIdPathForOtherStores', function () {
             ->and($withoutCategory->getIdPathForOtherStores())->toBe('product/7');
     });
 
-    it('keeps the ID path of a system rewrite and of a rewrite without a product or a category', function () {
+    it('keeps the ID path of a system rewrite and of a rewrite without a product or a category', function (): void {
         $system = Mage::getModel('core/url_rewrite')->setIsSystem(true)->setProductId(7)->setIdPath('product/7');
         $custom = Mage::getModel('core/url_rewrite')->setIsSystem(false)->setIdPath('pest-alias');
 
@@ -47,7 +47,7 @@ describe('Mage_Core_Model_Url_Rewrite::getIdPathForOtherStores', function () {
             ->and($custom->getIdPathForOtherStores())->toBe('pest-alias');
     });
 
-    it('finds the system rewrite of the category from a custom rewrite that the admin page saved', function () {
+    it('finds the system rewrite of the category from a custom rewrite that the admin page saved', function (): void {
         $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
         $system = Mage::getModel('core/url_rewrite')->getCollection()
             ->addFieldToFilter('store_id', $storeId)

@@ -247,7 +247,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
                 // get store ids
                 $stores = $row['store'] ?? $this->getVar('store');
                 $storeIds = $this->getStoreIds($stores === null ? null : (string) $stores);
-                if (!$storeIds) {
+                if ($storeIds === []) {
                     $this->addException(
                         Mage::helper('catalog')->__('Invalid store specified, skipping the record.'),
                         Mage_Dataflow_Model_Convert_Exception::ERROR,

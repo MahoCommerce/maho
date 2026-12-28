@@ -70,11 +70,11 @@ class Mage_Api2_Block_Adminhtml_Permissions_User_Edit_Tab_Roles extends Mage_Adm
     #[\Override]
     protected function _addColumnFilterToCollection(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
-        if ($column->getId() == 'assigned_user_role') {
+        if ($column->getId() === 'assigned_user_role') {
             $userRoles = $this->_getSelectedRoles();
             if ($column->getFilter()->getValue()) {
                 $this->getCollection()->addFieldToFilter('entity_id', ['in' => $userRoles]);
-            } elseif (!empty($userRoles)) {
+            } elseif ($userRoles !== []) {
                 $this->getCollection()->addFieldToFilter('entity_id', ['nin' => $userRoles]);
             } else {
                 $this->getCollection();

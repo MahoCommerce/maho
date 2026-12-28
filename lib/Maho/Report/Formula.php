@@ -11,10 +11,10 @@ declare(strict_types=1);
 
 namespace Maho\Report;
 
-final class Formula
+final readonly class Formula
 {
     /** @param array<int|string, mixed> $ast */
-    private function __construct(private readonly array $ast) {}
+    private function __construct(private array $ast) {}
 
     /** @throws \InvalidArgumentException when the formula has a syntax error */
     public static function parse(string $formula): self
@@ -103,7 +103,7 @@ final class Formula
                 '+' => $left + $right,
                 '-' => $left - $right,
                 '*' => $left * $right,
-                '/' => $right == 0.0 ? null : $left / $right,
+                '/' => $right === 0.0 ? null : $left / $right,
                 default => throw new \LogicException('Unknown operator in formula'),
             };
         };

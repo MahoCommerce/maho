@@ -32,20 +32,20 @@ function callResolveControllerClass(ControllerDispatcher $dispatcher, string $fr
     return $ref->invoke($dispatcher, $frontName, $controllerName);
 }
 
-describe('ControllerDispatcher::resolveControllerClass()', function () {
-    it('resolves Mage_Adminhtml controllers (flat layout, no Adminhtml infix)', function () {
+describe('ControllerDispatcher::resolveControllerClass()', function (): void {
+    it('resolves Mage_Adminhtml controllers (flat layout, no Adminhtml infix)', function (): void {
         // app/code/core/Mage/Adminhtml/controllers/DashboardController.php
         expect(callResolveControllerClass(new ControllerDispatcher(), 'admin', 'dashboard'))
             ->toBe('Mage_Adminhtml_DashboardController');
     });
 
-    it('resolves Mage_Adminhtml grouped controllers (e.g. Catalog/ProductController)', function () {
+    it('resolves Mage_Adminhtml grouped controllers (e.g. Catalog/ProductController)', function (): void {
         // app/code/core/Mage/Adminhtml/controllers/Catalog/ProductController.php
         expect(callResolveControllerClass(new ControllerDispatcher(), 'admin', 'catalog_product'))
             ->toBe('Mage_Adminhtml_Catalog_ProductController');
     });
 
-    it('resolves Maho-style admin modules with the _Adminhtml_ infix (regression)', function () {
+    it('resolves Maho-style admin modules with the _Adminhtml_ infix (regression)', function (): void {
         // app/code/core/Maho/FeedManager/controllers/Adminhtml/Feedmanager/FeedController.php
         // The module is `Maho_FeedManager` but the class has an `_Adminhtml_` segment
         // because the controllers live under controllers/Adminhtml/. Pre-fix, the
@@ -54,19 +54,19 @@ describe('ControllerDispatcher::resolveControllerClass()', function () {
             ->toBe('Maho_FeedManager_Adminhtml_Feedmanager_FeedController');
     });
 
-    it('resolves frontend controllers from the compiled lookup', function () {
+    it('resolves frontend controllers from the compiled lookup', function (): void {
         // app/code/core/Mage/Catalog/controllers/ProductController.php
         expect(callResolveControllerClass(new ControllerDispatcher(), 'catalog', 'product'))
             ->toBe('Mage_Catalog_ProductController');
     });
 
-    it('returns null when neither legacy XML nor the compiled lookup knows the pair', function () {
+    it('returns null when neither legacy XML nor the compiled lookup knows the pair', function (): void {
         expect(callResolveControllerClass(new ControllerDispatcher(), 'no-such-frontname', 'index'))
             ->toBeNull();
     });
 });
 
-describe('ControllerDispatcher resolution for the forward-dispatch target', function () {
+describe('ControllerDispatcher resolution for the forward-dispatch target', function (): void {
     /**
      * Exercises the inputs `dispatchForward()` feeds into resolveControllerClass — frontName
      * `admin`, controllerName `feedmanager_feed` — to prove the resolver picks the right class
@@ -76,7 +76,7 @@ describe('ControllerDispatcher resolution for the forward-dispatch target', func
      *
      * `editAction` is the real-world target of `newAction`'s `_forward('edit')` in FeedManager.
      */
-    it('resolves admin/feedmanager_feed to the FQCN with editAction defined', function () {
+    it('resolves admin/feedmanager_feed to the FQCN with editAction defined', function (): void {
         $dispatcher = new ControllerDispatcher();
         $resolved = callResolveControllerClass($dispatcher, 'admin', 'feedmanager_feed');
 

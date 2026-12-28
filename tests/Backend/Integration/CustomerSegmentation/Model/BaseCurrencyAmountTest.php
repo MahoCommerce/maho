@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Amount conditions of a customer segment', function () {
-    beforeEach(function () {
+describe('Amount conditions of a customer segment', function (): void {
+    beforeEach(function (): void {
         $customer = Mage::getModel('customer/customer')
             ->setFirstname('Two')
             ->setLastname('Currencies')
@@ -61,7 +61,7 @@ describe('Amount conditions of a customer segment', function () {
         return $segment;
     }
 
-    test('compares the base currency amounts of the orders', function (string $type, string $attribute, string $value) {
+    test('compares the base currency amounts of the orders', function (string $type, string $attribute, string $value): void {
         $segment = baseCurrencySegment($type, $attribute, $value);
 
         expect($segment->getMatchingCustomerIds(1))->toContain($this->customerId);
@@ -74,11 +74,11 @@ describe('Amount conditions of a customer segment', function () {
         'grand total' => ['customersegmentation/segment_condition_order_attributes', 'grand_total', '950'],
     ]);
 
-    test('counts the orders of another website that uses the same base currency', function () {
+    test('counts the orders of another website that uses the same base currency', function (): void {
         $otherStoreId = null;
         foreach (Mage::app()->getWebsites() as $website) {
             if ((int) $website->getId() !== 1 && $website->getBaseCurrencyCode() === $this->baseCurrency && $website->getStoreIds() !== []) {
-                $otherStoreId = (int) array_values($website->getStoreIds())[0];
+                $otherStoreId = array_first($website->getStoreIds());
                 break;
             }
         }
@@ -100,14 +100,14 @@ describe('Amount conditions of a customer segment', function () {
         expect($segment->getMatchingCustomerIds())->toContain($this->customerId);
     });
 
-    test('shows the base currency code after the amount in the label', function () {
+    test('shows the base currency code after the amount in the label', function (): void {
         $segment = baseCurrencySegment('customersegmentation/segment_condition_customer_clv', 'lifetime_sales', '1050');
         $leaf = $segment->getConditions()->getConditions()[0];
 
         expect($leaf->asString())->toEndWith('1050 ' . $this->baseCurrency);
     });
 
-    test('shows no currency code after a count', function () {
+    test('shows no currency code after a count', function (): void {
         $segment = baseCurrencySegment('customersegmentation/segment_condition_customer_clv', 'number_of_orders', '2');
         $leaf = $segment->getConditions()->getConditions()[0];
 

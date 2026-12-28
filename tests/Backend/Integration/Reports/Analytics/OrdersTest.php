@@ -28,7 +28,10 @@ function analyticsRun(array $request, ?Mage_Reports_Model_Analytics_Access $acce
     );
 }
 
-/** @return array<string, float> the metrics of the row of $day */
+/**
+ * @param array{rows: list<array{dimensions: array{period: string}, values: array<string, float>, ...}>, ...} $result
+ * @return array<string, float> the metrics of the row of $day
+ */
 function analyticsDay(array $result, string $day): array
 {
     foreach ($result['rows'] as $row) {
@@ -67,12 +70,12 @@ function analyticsOrders(): array
     return $fixtures = ['orders' => $orders, 'canceled' => Mage::getModel('sales/order')->load($canceled->getId())];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getCacheInstance()->banUse(Mage_Reports_Model_Analytics_Runner::CACHE_TYPE);
     analyticsOrders();
 });
 
-afterAll(function () {
+afterAll(function (): void {
     // tearDown() resets Mage after each test, so the cleanup starts it again and leaves it reset
     Mage::app();
     Mage::register('isSecureArea', true, true);
@@ -86,8 +89,8 @@ afterAll(function () {
     }
 });
 
-describe('the orders dataset', function () {
-    it('gives the hand-computed values of each day', function () {
+describe('the orders dataset', function (): void {
+    it('gives the hand-computed values of each day', function (): void {
         $result = analyticsRun([
             'dataset' => 'sales_orders',
             'scope' => 'not_canceled',
@@ -111,7 +114,7 @@ describe('the orders dataset', function () {
         expect($result['totals']['values']['orders'])->toBe(3.0);
     });
 
-    it('counts a canceled order as placed, with no amount and no unit', function () {
+    it('counts a canceled order as placed, with no amount and no unit', function (): void {
         $placed = analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders', 'units', 'sales_total']]);
         $notCanceled = analyticsRun(['dataset' => 'sales_orders', 'scope' => 'not_canceled', 'metrics' => ['orders', 'units', 'sales_total']]);
 
@@ -121,7 +124,7 @@ describe('the orders dataset', function () {
             ->and((float) analyticsOrders()['canceled']->getBaseTotalCanceled())->toBeGreaterThan(0.0);
     });
 
-    it('gives the same numbers as the classic Orders report for each day', function (string $dateField, string $table) {
+    it('gives the same numbers as the classic Orders report for each day', function (string $dateField, string $table): void {
         ReportFixture::aggregate(['sales'], ANALYTICS_DAY_ONE, ANALYTICS_DAY_TWO);
         $columns = [
             'orders' => 'orders_count', 'units' => 'total_qty_ordered', 'units_invoiced' => 'total_qty_invoiced',
@@ -154,7 +157,7 @@ describe('the orders dataset', function () {
         'order updated' => ['updated_at', 'sales/order_aggregated_updated'],
     ]);
 
-    it('compares with the earlier period at the same position', function () {
+    it('compares with the earlier period at the same position', function (): void {
         $result = Mage::getService('reports/analytics')->run(Request::fromArray([
             'dataset' => 'sales_orders',
             'scope' => 'not_canceled',
@@ -173,7 +176,7 @@ describe('the orders dataset', function () {
             ->and($result['totals']['compare']['orders'])->toBe(2.0);
     });
 
-    it('buckets the orders by weekday and by week on every engine', function () {
+    it('buckets the orders by weekday and by week on every engine', function (): void {
         $weekday = analyticsRun(['dataset' => 'sales_orders', 'scope' => 'not_canceled', 'metrics' => ['orders'], 'dimensions' => ['period:day_of_week']]);
         $byDay = [];
         foreach ($weekday['rows'] as $row) {
@@ -187,8 +190,8 @@ describe('the orders dataset', function () {
     });
 });
 
-describe('the access of the caller', function () {
-    it('hides the personal dimensions and refuses a request for them', function () {
+describe('the access of the caller', function (): void {
+    it('hides the personal dimensions and refuses a request for them', function (): void {
         $access = new Mage_Reports_Model_Analytics_Access(null, false);
         $orders = array_first(array_filter(
             Mage::getService('reports/analytics')->datasets($access),
@@ -197,7 +200,7 @@ describe('the access of the caller', function () {
 
         expect(array_column($orders['dimensions'], 'code'))->not->toContain('customer_email')
             ->and(array_column($orders['presets'], 'code'))->not->toContain('customer_value_by_email')
-            ->and(fn() => analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders'], 'dimensions' => ['customer_email']], $access))
+            ->and(fn(): array => analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders'], 'dimensions' => ['customer_email']], $access))
             ->toThrow(Mage_Core_Exception_Input::class);
 
         try {
@@ -212,14 +215,14 @@ describe('the access of the caller', function () {
         }
     });
 
-    it('gives a caller with a store limit its own stores when the request names none', function () {
+    it('gives a caller with a store limit its own stores when the request names none', function (): void {
         $access = new Mage_Reports_Model_Analytics_Access(null, true, [2]);
         $result = analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders'], 'storeIds' => null], $access);
 
         expect($result['request']['storeIds'])->toBe([2]);
     });
 
-    it('refuses a store that the caller may not read', function () {
+    it('refuses a store that the caller may not read', function (): void {
         $access = new Mage_Reports_Model_Analytics_Access(null, true, [2]);
         try {
             analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders']], $access);
@@ -229,7 +232,7 @@ describe('the access of the caller', function () {
         }
     });
 
-    it('names every unknown code in one error', function () {
+    it('names every unknown code in one error', function (): void {
         try {
             analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders', 'nothing'], 'dimensions' => ['nowhere'], 'sort' => 'elsewhere']);
             $this->fail('The request with unknown codes passed.');
@@ -238,7 +241,7 @@ describe('the access of the caller', function () {
         }
     });
 
-    it('refuses an unknown date field with a field error, also with a period grouping', function () {
+    it('refuses an unknown date field with a field error, also with a period grouping', function (): void {
         try {
             analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders'], 'dimensions' => ['period:day'], 'dateField' => 'nowhere']);
             $this->fail('The request with an unknown date field passed.');
@@ -247,7 +250,7 @@ describe('the access of the caller', function () {
         }
     });
 
-    it('refuses a period by month of more than 100 years', function () {
+    it('refuses a period by month of more than 100 years', function (): void {
         try {
             analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders'], 'dimensions' => ['period:month'], 'from' => '0001-01-01', 'to' => '9999-12-31']);
             $this->fail('The request of ten thousand years passed.');
@@ -256,17 +259,17 @@ describe('the access of the caller', function () {
         }
     });
 
-    it('refuses a dataset that the caller may not read', function () {
+    it('refuses a dataset that the caller may not read', function (): void {
         $access = new Mage_Reports_Model_Analytics_Access(['carts'], true);
-        expect(fn() => analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders']], $access))
+        expect(fn(): array => analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders']], $access))
             ->toThrow(Mage_Core_Exception_Input::class);
     });
 });
 
-describe('the order items, the taxes, the downloads and the stock', function () {
-    it('counts an order line once when its product is in two categories', function () {
+describe('the order items, the taxes, the downloads and the stock', function (): void {
+    it('counts an order line once when its product is in two categories', function (): void {
         $pid = (int) analyticsOrders()['orders'][1]->getAllItems()[0]->getProductId();
-        $categories = [Mage_Catalog_Model_Category::TREE_ROOT_ID, (int) Mage::app()->getStore(1)->getRootCategoryId()];
+        $categories = [Mage_Catalog_Model_Category::TREE_ROOT_ID, Mage::app()->getStore(1)->getRootCategoryId()];
         $table = ReportFixture::table('catalog/category_product');
         foreach ($categories as $id) {
             ReportFixture::adapter()->insert($table, ['category_id' => $id, 'product_id' => $pid, 'position' => 0]);
@@ -290,7 +293,7 @@ describe('the order items, the taxes, the downloads and the stock', function () 
         }
     });
 
-    it('counts the tax of a group of two rates once, in Analytics and in the classic report', function () {
+    it('counts the tax of a group of two rates once, in Analytics and in the classic report', function (): void {
         $order = analyticsOrders()['orders'][1];
         $adapter = ReportFixture::adapter();
         $codes = ['analytics_a' => 2.0, 'analytics_b' => 1.0];
@@ -314,7 +317,7 @@ describe('the order items, the taxes, the downloads and the stock', function () 
         }
     });
 
-    it('gives the gross sales of a partly canceled line on every database', function () {
+    it('gives the gross sales of a partly canceled line on every database', function (): void {
         $product = ReportFixture::createProduct('analytics-partial', 10.0);
         $order = ReportFixture::placeOrder($product, 3, '2004-03-12 12:00:00');
         ReportFixture::adapter()->update(ReportFixture::table('sales/order_item'), ['qty_canceled' => 1], ['order_id = ?' => $order->getId()]);
@@ -324,7 +327,7 @@ describe('the order items, the taxes, the downloads and the stock', function () 
         expect($result['totals']['values']['gross_sales'])->toEqualWithDelta(20.0 * (float) $order->getBaseToGlobalRate(), 0.0001);
     });
 
-    it('finds an underscore and a percent sign as plain text', function () {
+    it('finds an underscore and a percent sign as plain text', function (): void {
         $product = ReportFixture::createProduct('like_100%');
         ReportFixture::placeOrder($product, 1, '2004-03-13 12:00:00');
         $lines = static fn(string $text): float => (float) (analyticsRun(['dataset' => 'sales_items', 'scope' => 'all', 'metrics' => ['lines'],
@@ -335,7 +338,7 @@ describe('the order items, the taxes, the downloads and the stock', function () 
             ->and($lines('lik__100'))->toBe(0.0);
     });
 
-    it('limits the downloads to the store views of the caller', function () {
+    it('limits the downloads to the store views of the caller', function (): void {
         $order = analyticsOrders()['orders'][1];
         $item = $order->getAllItems()[0];
         $adapter = ReportFixture::adapter();
@@ -355,7 +358,7 @@ describe('the order items, the taxes, the downloads and the stock', function () 
         }
     });
 
-    it('counts the units sold in 30 days only in the store views of the caller', function () {
+    it('counts the units sold in 30 days only in the store views of the caller', function (): void {
         $product = ReportFixture::createProduct('analytics-stock');
         ReportFixture::placeOrder($product, 2);
         $run = static fn(array $stores): float => (float) (Mage::getService('reports/analytics')->run(Request::fromArray([
@@ -366,7 +369,7 @@ describe('the order items, the taxes, the downloads and the stock', function () 
         expect($run([2]))->toBe(0.0)->and($run([1]))->toBe(2.0);
     });
 
-    it('reads the sold flags of the stock only in the store views of the caller', function () {
+    it('reads the sold flags of the stock only in the store views of the caller', function (): void {
         $product = ReportFixture::createProduct('analytics-sold-flags');
         ReportFixture::placeOrder($product, 1);
         $count = static fn(array $stores, ?string $flag): float => (float) (Mage::getService('reports/analytics')->run(Request::fromArray([
@@ -384,7 +387,7 @@ describe('the order items, the taxes, the downloads and the stock', function () 
             ->and($count([1], 'sold_recently'))->toBe(1.0);
     });
 
-    it('lists the newest day first when the request has no sort', function () {
+    it('lists the newest day first when the request has no sort', function (): void {
         $days = static fn(array $extra): array => array_column(array_column(
             analyticsRun(['dataset' => 'sales_orders', 'metrics' => ['orders'], 'dimensions' => ['period:day']] + $extra)['rows'],
             'dimensions',
@@ -394,7 +397,7 @@ describe('the order items, the taxes, the downloads and the stock', function () 
             ->and($days(['sort' => 'period']))->toBe([ANALYTICS_DAY_ONE, ANALYTICS_DAY_TWO]);
     });
 
-    it('writes the earlier period in an export with a comparison', function () {
+    it('writes the earlier period in an export with a comparison', function (): void {
         $handle = fopen('php://memory', 'w+');
         Mage::getModel('reports/analytics_csv')->write($handle, Request::fromArray(['dataset' => 'sales_orders', 'scope' => 'not_canceled',
             'metrics' => ['orders'], 'dimensions' => ['period:day'], 'from' => ANALYTICS_DAY_TWO, 'to' => ANALYTICS_DAY_TWO,

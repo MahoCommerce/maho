@@ -72,7 +72,7 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
                 $conditions = $this->getConditionsSerialized();
                 if (!empty($conditions)) {
                     $decoded = Mage::helper('core')->jsonDecode($conditions);
-                    if (is_array($decoded) && !empty($decoded)) {
+                    if (is_array($decoded) && $decoded !== []) {
                         $this->_conditions->loadArray($decoded);
                     }
                 }
@@ -257,7 +257,7 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
             }
         }
 
-        return empty($errors) ? true : $errors;
+        return $errors === [] ? true : $errors;
     }
 
     #[\Override]

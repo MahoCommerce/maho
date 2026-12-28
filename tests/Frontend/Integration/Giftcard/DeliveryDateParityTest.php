@@ -8,8 +8,10 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -63,7 +65,7 @@ function giftcardDateViaApi(Mage_Sales_Model_Quote $quote, Mage_Catalog_Model_Pr
     ]);
     $processor = new CartProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'add_guest_item'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Post(name: 'add_guest_item'), ['id' => $maskedId], ['request' => $request]));
 }
 
 /**
@@ -78,7 +80,7 @@ function giftcardDateLines(Mage_Sales_Model_Quote $quote): array
     return $dates;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -98,7 +100,7 @@ beforeEach(function () {
     $this->product->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->carts as $cart) {
         $cart->delete();
     }
@@ -107,7 +109,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('refuses a delivery date that is not a date in the format YYYY-MM-DD with the same error on the field', function (string $date) {
+it('refuses a delivery date that is not a date in the format YYYY-MM-DD with the same error on the field', function (string $date): void {
     [$webCart, $apiCart] = $this->carts;
 
     $web = giftcardDateViaWeb($webCart, $this->product, $date);
@@ -126,7 +128,7 @@ it('refuses a delivery date that is not a date in the format YYYY-MM-DD with the
     'a day that does not exist' => ['2026-02-30'],
 ]);
 
-it('keeps a valid delivery date in the cart on both transports', function () {
+it('keeps a valid delivery date in the cart on both transports', function (): void {
     [$webCart, $apiCart] = $this->carts;
     $date = Mage::app()->getLocale()->utcToStore()->modify('+5 days')->format(Mage_Core_Model_Locale::DATE_FORMAT);
 

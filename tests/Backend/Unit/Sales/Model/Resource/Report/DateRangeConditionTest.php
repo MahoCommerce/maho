@@ -23,12 +23,12 @@ uses(Tests\MahoBackendTestCase::class);
  *
  * @see https://github.com/MahoCommerce/maho/issues/532
  */
-describe('Report Date Range Condition - MySQL 8.0+ Compatibility', function () {
-    beforeEach(function () {
+describe('Report Date Range Condition - MySQL 8.0+ Compatibility', function (): void {
+    beforeEach(function (): void {
         $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     });
 
-    it('applies date range conditions via WHERE clause, not HAVING', function () {
+    it('applies date range conditions via WHERE clause, not HAVING', function (): void {
         // Create a select similar to what report aggregation does
         $select = $this->adapter->select();
         $select->from(['t' => 'some_table'], ['period', 'store_id', 'total' => new Maho\Db\Expr('SUM(amount)')]);
@@ -54,7 +54,7 @@ describe('Report Date Range Condition - MySQL 8.0+ Compatibility', function () {
         expect($sql)->not->toContain('HAVING');
     });
 
-    it('allows aggregate conditions in HAVING clause', function () {
+    it('allows aggregate conditions in HAVING clause', function (): void {
         // Create a select with both date range (WHERE) and aggregate (HAVING) conditions
         $select = $this->adapter->select();
         $select->from(['t' => 'some_table'], [
@@ -94,7 +94,7 @@ describe('Report Date Range Condition - MySQL 8.0+ Compatibility', function () {
         expect($groupPos)->toBeLessThan($havingPos, 'GROUP BY should come before HAVING');
     });
 
-    it('generates valid SQL with WHERE clause for date filtering', function () {
+    it('generates valid SQL with WHERE clause for date filtering', function (): void {
         $select = $this->adapter->select();
         $select->from(['o' => 'sales_order'], [
             'period' => new Maho\Db\Expr('DATE(created_at)'),
@@ -123,8 +123,8 @@ describe('Report Date Range Condition - MySQL 8.0+ Compatibility', function () {
     });
 });
 
-describe('_makeConditionFromDateRangeSelect uses IN instead of LIKE', function () {
-    it('generates IN clause instead of multiple LIKE conditions', function () {
+describe('_makeConditionFromDateRangeSelect uses IN instead of LIKE', function (): void {
+    it('generates IN clause instead of multiple LIKE conditions', function (): void {
         $reflection = new ReflectionClass(Mage_Reports_Model_Resource_Report_Abstract::class);
         $sourceCode = file_get_contents($reflection->getFileName());
 

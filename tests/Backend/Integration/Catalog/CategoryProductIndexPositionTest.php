@@ -29,7 +29,7 @@ it('sorts the subcategory products of an anchor category as one list, the same i
         ->setPrice(10.0)
         ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->setWebsiteIds([(int) $store->getWebsiteId()])
+        ->setWebsiteIds([$store->getWebsiteId()])
         ->save()
         ->getId();
     $createCategory = fn(string $parentPath, array $positions): Mage_Catalog_Model_Category => Mage::getModel('catalog/category')

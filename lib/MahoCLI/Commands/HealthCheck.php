@@ -663,8 +663,6 @@ class HealthCheck extends BaseMahoCommand
             if ($moduleNode->is('active')) {
                 continue;
             }
-
-            $moduleName = (string) $moduleName;
             $file = \Maho::findFile(Mage::getConfig()->getModuleDir('etc', $moduleName) . '/config.xml');
             if ($file === false) {
                 continue;
@@ -953,7 +951,7 @@ class HealthCheck extends BaseMahoCommand
             \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR => '%d value(s) hold a script that a save removes. The sanitizer did not check them, for example after a migration, an import or a direct database write. Records: %s%s. Remove the script, or open and save each record.',
             \MahoCLI\Helper\StoredScriptScanner::SEVERITY_WARNING => '%d value(s) hold a script in a field that keeps it on save. Make sure that you added each one: %s%s.',
         ] as $severity => $format) {
-            $records = array_column(array_filter($findings, fn(array $f) => $f['severity'] === $severity), 'record');
+            $records = array_column(array_filter($findings, fn(array $f): bool => $f['severity'] === $severity), 'record');
             if ($records === []) {
                 continue;
             }
@@ -1250,15 +1248,15 @@ class HealthCheck extends BaseMahoCommand
         $legacyFiles = self::findExistingPaths(self::LEGACY_CORE_FILES);
         $checks[] = [
             'check' => 'Legacy Core Files',
-            'severity' => empty($legacyFiles) ? 'ok' : 'error',
-            'details' => empty($legacyFiles) ? '' : 'Found old Magento/OpenMage files: ' . implode(', ', $legacyFiles) . '. These should be removed.',
+            'severity' => $legacyFiles === [] ? 'ok' : 'error',
+            'details' => $legacyFiles === [] ? '' : 'Found old Magento/OpenMage files: ' . implode(', ', $legacyFiles) . '. These should be removed.',
         ];
 
         $deprecatedFolders = self::findExistingPaths(self::DEPRECATED_FOLDERS);
         $checks[] = [
             'check' => 'Deprecated Folders',
-            'severity' => empty($deprecatedFolders) ? 'ok' : 'error',
-            'details' => empty($deprecatedFolders) ? '' : 'Found deprecated folders: ' . implode(', ', $deprecatedFolders) . '. Remove them to avoid unpredictable behavior.',
+            'severity' => $deprecatedFolders === [] ? 'ok' : 'error',
+            'details' => $deprecatedFolders === [] ? '' : 'Found deprecated folders: ' . implode(', ', $deprecatedFolders) . '. Remove them to avoid unpredictable behavior.',
         ];
 
         foreach (['admin' => 'Admin', 'api' => 'API'] as $type => $label) {
@@ -1266,8 +1264,8 @@ class HealthCheck extends BaseMahoCommand
                 $orphanedIds = self::findOrphanedResourceIds($type);
                 $checks[] = [
                     'check' => "{$label} Orphaned Role Resources",
-                    'severity' => empty($orphanedIds) ? 'ok' : 'warning',
-                    'details' => empty($orphanedIds) ? '' : 'Found ' . count($orphanedIds) . ' orphaned resource(s): ' . implode(', ', $orphanedIds),
+                    'severity' => $orphanedIds === [] ? 'ok' : 'warning',
+                    'details' => $orphanedIds === [] ? '' : 'Found ' . count($orphanedIds) . ' orphaned resource(s): ' . implode(', ', $orphanedIds),
                 ];
             } catch (\Exception) {
                 $checks[] = [
@@ -1282,8 +1280,8 @@ class HealthCheck extends BaseMahoCommand
             $legacyEngines = self::findLegacyEngineTables();
             $checks[] = [
                 'check' => 'Table Storage Engines',
-                'severity' => empty($legacyEngines) ? 'ok' : 'warning',
-                'details' => empty($legacyEngines) ? '' : sprintf(
+                'severity' => $legacyEngines === [] ? 'ok' : 'warning',
+                'details' => $legacyEngines === [] ? '' : sprintf(
                     '%d table(s) are not InnoDB (%s). Writing them inside a transaction fails on MySQL 8.4+, '
                     . 'where enforce_gtid_consistency defaults to ON. Run "./maho migrate" to convert them.',
                     count($legacyEngines),
@@ -1302,8 +1300,8 @@ class HealthCheck extends BaseMahoCommand
             $legacyCharsets = self::findLegacyCharsetTables();
             $checks[] = [
                 'check' => 'Table Charset',
-                'severity' => empty($legacyCharsets) ? 'ok' : 'warning',
-                'details' => empty($legacyCharsets) ? '' : sprintf(
+                'severity' => $legacyCharsets === [] ? 'ok' : 'warning',
+                'details' => $legacyCharsets === [] ? '' : sprintf(
                     '%d table(s) are utf8mb3 (%s). Text with an emoji or another 4-byte character cannot be saved '
                     . 'in them. Run "./maho migrate" to convert them to utf8mb4.',
                     count($legacyCharsets),
@@ -1322,13 +1320,13 @@ class HealthCheck extends BaseMahoCommand
             $bloated = self::findBloatedTables();
             $checks[] = [
                 'check' => 'Table Optimization',
-                'severity' => empty($bloated) ? 'ok' : 'warning',
-                'details' => empty($bloated) ? '' : sprintf(
+                'severity' => $bloated === [] ? 'ok' : 'warning',
+                'details' => $bloated === [] ? '' : sprintf(
                     '%d table(s) hold ~%s of reclaimable free space (%s). Bloat this size usually means rows were '
                     . 'purged in bulk, or that a cleanup job (./maho log:clean) is not running. Run "./maho db:optimize" '
                     . 'during a maintenance window to return the space to the filesystem.',
                     count($bloated),
-                    Mage::helper('core')->formatFileSize((int) array_sum(array_column($bloated, 'reclaimable'))),
+                    Mage::helper('core')->formatFileSize(array_sum(array_column($bloated, 'reclaimable'))),
                     implode(', ', array_column($bloated, 'table')),
                 ),
             ];
@@ -1509,8 +1507,8 @@ class HealthCheck extends BaseMahoCommand
                 $undecryptable = self::findUndecryptableData();
                 $checks[] = [
                     'check' => 'Encrypted Data',
-                    'severity' => empty($undecryptable) ? 'ok' : 'error',
-                    'details' => empty($undecryptable) ? '' : self::formatUndecryptableSummary($undecryptable),
+                    'severity' => $undecryptable === [] ? 'ok' : 'error',
+                    'details' => $undecryptable === [] ? '' : self::formatUndecryptableSummary($undecryptable),
                 ];
             } catch (\Throwable) {
                 $checks[] = [
@@ -2009,7 +2007,7 @@ class HealthCheck extends BaseMahoCommand
         $output->write('Checking Magento/OpenMage core... ');
         $existingFolders = self::findExistingPaths(self::LEGACY_CORE_FILES);
 
-        if (empty($existingFolders)) {
+        if ($existingFolders === []) {
             $output->writeln('<info>OK</info>');
         } else {
             $hasErrors = true;
@@ -2043,7 +2041,7 @@ class HealthCheck extends BaseMahoCommand
         // Check for deprecated folders
         $output->write('Checking for deprecated folders... ');
         $existingFolders = self::findExistingPaths(self::DEPRECATED_FOLDERS);
-        if (empty($existingFolders)) {
+        if ($existingFolders === []) {
             $output->writeln('<info>OK</info>');
         } else {
             $hasErrors = true;
@@ -2087,7 +2085,7 @@ class HealthCheck extends BaseMahoCommand
         $output->write('Checking for deprecated Varien_ classes... ');
         $varienFindings = $this->checkVarienClassUsage();
 
-        if (empty($varienFindings)) {
+        if ($varienFindings === []) {
             $output->writeln('<info>OK</info>');
         } else {
             $output->writeln('');
@@ -2107,7 +2105,7 @@ class HealthCheck extends BaseMahoCommand
         $output->write('Checking for unconverted price reads... ');
         $priceFindings = $this->checkUnconvertedPriceReads();
 
-        if (empty($priceFindings)) {
+        if ($priceFindings === []) {
             $output->writeln('<info>OK</info>');
         } else {
             $output->writeln('');
@@ -2129,7 +2127,7 @@ class HealthCheck extends BaseMahoCommand
         $output->write('Checking for POST forms without a form key... ');
         $formKeyFindings = $this->checkFormsWithoutFormKey();
 
-        if (empty($formKeyFindings)) {
+        if ($formKeyFindings === []) {
             $output->writeln('<info>OK</info>');
         } else {
             $output->writeln('');
@@ -2292,7 +2290,7 @@ class HealthCheck extends BaseMahoCommand
             $output->writeln('');
             return false;
         }
-        if (empty($undecryptable)) {
+        if ($undecryptable === []) {
             $output->writeln('<info>OK</info>');
             return true;
         }
@@ -2335,8 +2333,8 @@ class HealthCheck extends BaseMahoCommand
             return true;
         }
 
-        $errors = array_filter($findings, fn(array $f) => $f['severity'] === \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR);
-        $warnings = array_filter($findings, fn(array $f) => $f['severity'] === \MahoCLI\Helper\StoredScriptScanner::SEVERITY_WARNING);
+        $errors = array_filter($findings, fn(array $f): bool => $f['severity'] === \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR);
+        $warnings = array_filter($findings, fn(array $f): bool => $f['severity'] === \MahoCLI\Helper\StoredScriptScanner::SEVERITY_WARNING);
 
         $output->writeln('');
         if ($errors !== []) {
@@ -2387,7 +2385,7 @@ class HealthCheck extends BaseMahoCommand
         $badDefaults = \MahoCLI\Helper\ZeroDateScanner::findZeroDateDefaults($adapter);
         $badValues = $scanValues ? \MahoCLI\Helper\ZeroDateScanner::findZeroDateValues($adapter) : [];
 
-        if (empty($badDefaults) && empty($badValues)) {
+        if ($badDefaults === [] && $badValues === []) {
             $output->writeln('<info>OK</info>');
             if (!$scanValues) {
                 $output->writeln('(DEFAULTs only; add --check-zero-dates to also scan stored values, slow on large stores)');
@@ -2397,13 +2395,13 @@ class HealthCheck extends BaseMahoCommand
 
         $output->writeln('');
         $output->writeln('<comment>Warning: Found legacy zero dates, which strict SQL_MODE (NO_ZERO_DATE) rejects:</comment>');
-        if (!empty($badDefaults)) {
+        if ($badDefaults !== []) {
             $output->writeln('Columns with a zero-date DEFAULT (INSERTs omitting the column will fail):');
             foreach ($badDefaults as $finding) {
                 $output->writeln('- ' . $finding['table'] . '.' . $finding['column']);
             }
         }
-        if (!empty($badValues)) {
+        if ($badValues !== []) {
             $output->writeln('Columns containing zero-date values (UPDATEs rewriting those rows will fail):');
             foreach ($badValues as $finding) {
                 $output->writeln(sprintf('- %s.%s (%d row(s))', $finding['table'], $finding['column'], $finding['rows']));

@@ -57,7 +57,7 @@ class Mage_Sales_Model_Resource_Order_Grid_Collection extends Mage_Sales_Model_R
      */
     public function setIsCustomerMode(bool $value): static
     {
-        $this->_customerModeFlag = (bool) $value;
+        $this->_customerModeFlag = $value;
         return $this;
     }
 

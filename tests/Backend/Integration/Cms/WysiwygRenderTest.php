@@ -40,7 +40,7 @@ function wysiwygRenderPost(array $directives, int $storeId): array
     return Mage::helper('core')->jsonDecode($response->getBody());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     $this->block = Mage::getModel('cms/block')
         ->setTitle('Render check')
@@ -51,12 +51,12 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->block->delete();
 });
 
-describe('directive check', function () {
-    it('accepts one widget, block or icon directive', function (string $directive, string $type) {
+describe('directive check', function (): void {
+    it('accepts one widget, block or icon directive', function (string $directive, string $type): void {
         expect(wysiwygRenderer()->getDirectiveType($directive))->toBe($type);
     })->with([
         'widget' => ['{{widget type="cms/widget_block" block_id="1"}}', 'widget'],
@@ -64,7 +64,7 @@ describe('directive check', function () {
         'icon' => ['{{icon name="truck" size="32"}}', 'icon'],
     ]);
 
-    it('refuses any other text', function (string $directive) {
+    it('refuses any other text', function (string $directive): void {
         expect(wysiwygRenderer()->getDirectiveType($directive))->toBeNull();
     })->with([
         'another type' => ['{{config path="web/secure/base_url"}}'],
@@ -76,8 +76,8 @@ describe('directive check', function () {
     ]);
 });
 
-describe('render', function () {
-    it('renders each directive in the store view, with the stylesheets of its theme and no script', function () {
+describe('render', function (): void {
+    it('renders each directive in the store view, with the stylesheets of its theme and no script', function (): void {
         $block = '{{block id="' . $this->block->getIdentifier() . '"}}';
         $widget = '{{widget type="cms/widget_block" template="cms/widget/static_block/default.phtml" block_id="' . $this->block->getId() . '"}}';
         $icon = '{{icon name="truck" size="32"}}';
@@ -91,15 +91,15 @@ describe('render', function () {
             ->not->toContain('<script');
     });
 
-    it('gives an empty string for a widget type that does not exist', function () {
+    it('gives an empty string for a widget type that does not exist', function (): void {
         $directive = '{{widget type="core/text" text="x"}}';
 
         expect(wysiwygRenderer()->render([$directive], $this->storeId)['html'][$directive])->toBe('');
     });
 
-    it('renders with the block cache off, so that no admin URL goes into a cached block', function () {
+    it('renders with the block cache off, so that no admin URL goes into a cached block', function (): void {
         $cache = Mage::app()->getCache();
-        $before = (bool) Mage::app()->useCache(Mage_Core_Block_Abstract::CACHE_GROUP);
+        $before = Mage::app()->useCache(Mage_Core_Block_Abstract::CACHE_GROUP);
         $cache->unbanUse(Mage_Core_Block_Abstract::CACHE_GROUP);
         $directive = '{{block id="' . $this->block->getIdentifier() . '"}}';
         try {
@@ -121,7 +121,7 @@ describe('render', function () {
         }
     });
 
-    it('keeps a cache type off after the render when it was off before', function () {
+    it('keeps a cache type off after the render when it was off before', function (): void {
         $cache = Mage::app()->getCache();
         $cache->banUse(Mage_Core_Block_Abstract::CACHE_GROUP);
         try {
@@ -133,7 +133,7 @@ describe('render', function () {
         }
     });
 
-    it('gives back the admin store and design after the render', function () {
+    it('gives back the admin store and design after the render', function (): void {
         $storeId = Mage::app()->getStore()->getId();
         $area = Mage::getDesign()->getArea();
         wysiwygRenderer()->render(['{{icon name="truck"}}'], $this->storeId);
@@ -143,8 +143,8 @@ describe('render', function () {
     });
 });
 
-describe('endpoint', function () {
-    it('renders only the directives that the role of the admin can see', function () {
+describe('endpoint', function (): void {
+    it('renders only the directives that the role of the admin can see', function (): void {
         $user = AdminRoleFixture::login(['admin/cms', 'admin/cms/block']);
         try {
             $block = '{{block id="' . $this->block->getIdentifier() . '"}}';
@@ -158,7 +158,7 @@ describe('endpoint', function () {
         }
     });
 
-    it('lets an admin with no CMS resource call it, for the editor of a product', function () {
+    it('lets an admin with no CMS resource call it, for the editor of a product', function (): void {
         $user = AdminRoleFixture::login(['admin/catalog', 'admin/catalog/products']);
         try {
             $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('http://localhost/admin/cms_wysiwyg/renderDirectives', 'POST'));
@@ -171,7 +171,7 @@ describe('endpoint', function () {
         }
     });
 
-    it('renders nothing for a store view that does not exist', function () {
+    it('renders nothing for a store view that does not exist', function (): void {
         $user = AdminRoleFixture::login(['admin/cms', 'admin/cms/block']);
         try {
             $result = wysiwygRenderPost(['{{icon name="truck"}}'], 999999);
@@ -184,8 +184,8 @@ describe('endpoint', function () {
     });
 });
 
-describe('class check', function () {
-    it('sends the stylesheets of the store view and the Tailwind source of its theme', function () {
+describe('class check', function (): void {
+    it('sends the stylesheets of the store view and the Tailwind source of its theme', function (): void {
         $result = wysiwygRenderer()->renderStyles($this->storeId);
 
         expect($result['styles'])->toContain('styles.css')
@@ -194,7 +194,7 @@ describe('class check', function () {
             ->and($result['css'])->toContain('@import "tailwindcss/utilities.css"');
     });
 
-    it('lets an admin with no CMS resource call it, for the editor of a product', function () {
+    it('lets an admin with no CMS resource call it, for the editor of a product', function (): void {
         $user = AdminRoleFixture::login(['admin/catalog', 'admin/catalog/products']);
         try {
             $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('http://localhost/admin/cms_wysiwyg/classCheck', 'POST'));
@@ -207,7 +207,7 @@ describe('class check', function () {
         }
     });
 
-    it('sends nothing for a store view that does not exist', function () {
+    it('sends nothing for a store view that does not exist', function (): void {
         $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create(
             'http://localhost/admin/cms_wysiwyg/classCheck',
             'POST',

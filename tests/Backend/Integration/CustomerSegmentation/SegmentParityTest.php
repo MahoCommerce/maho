@@ -50,7 +50,7 @@ function segmentParityAdmin(array $segmentPost): array
 function segmentParityApi(Maho_CustomerSegmentation_Model_Segment $segment, string $operationName = 'create_customer_segment'): array
 {
     $request = AdminApiParity::jsonRequest('POST', '/api/rest/v2/customer-segments');
-    return AdminApiParity::api($request, fn() => new CustomerSegmentProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): ?Maho_CustomerSegmentation_Model_Segment => new CustomerSegmentProcessor(AdminApiParity::adminSecurity())
         ->process($segment, new Post(name: $operationName), [], ['request' => $request]));
 }
 

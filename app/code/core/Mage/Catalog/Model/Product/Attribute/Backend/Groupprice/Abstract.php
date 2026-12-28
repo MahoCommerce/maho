@@ -288,7 +288,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
     public function afterSave(Maho\DataObject $object): static
     {
         $websiteId  = Mage::app()->getStore($object->getStoreId())->getWebsiteId();
-        $isGlobal   = $this->getAttribute()->isScopeGlobal() || $websiteId == 0;
+        $isGlobal   = $this->getAttribute()->isScopeGlobal() || $websiteId === 0;
 
         $priceRows = $object->getData($this->getAttribute()->getName());
         if (empty($priceRows)) {
@@ -327,7 +327,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
             if ($this->getAttribute()->isScopeGlobal() && $data['website_id'] > 0) {
                 continue;
             }
-            if (!$isGlobal && (int) $data['website_id'] == 0) {
+            if (!$isGlobal && (int) $data['website_id'] === 0) {
                 continue;
             }
 
@@ -355,14 +355,14 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
         $isChanged  = false;
         $productId  = $object->getId();
 
-        if (!empty($delete)) {
+        if ($delete !== []) {
             foreach ($delete as $data) {
                 $this->_getResource()->deletePriceData($productId, null, $data['price_id'] === null ? null : (int) $data['price_id']);
                 $isChanged = true;
             }
         }
 
-        if (!empty($insert)) {
+        if ($insert !== []) {
             foreach ($insert as $data) {
                 $price = new \Maho\DataObject($data);
                 $price->setEntityId($productId);
@@ -372,7 +372,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
             }
         }
 
-        if (!empty($update)) {
+        if ($update !== []) {
             foreach ($update as $k => $v) {
                 if ($old[$k]['price'] != $v['value'] || $old[$k]['is_percent'] != $v['is_percent']) {
                     $price = new \Maho\DataObject([

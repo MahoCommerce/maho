@@ -13,8 +13,8 @@ declare(strict_types=1);
 final class Maho_FeedManager_Model_Price_TaxAdjuster
 {
     private Mage_Core_Model_Store $_store;
-    private bool $_wantIncludingTax;
-    private bool $_storedIncludingTax;
+    private readonly bool $_wantIncludingTax;
+    private readonly bool $_storedIncludingTax;
 
     /** @var array<int, float> Resolved destination rate per tax class id */
     private array $_destinationRates = [];
@@ -47,7 +47,7 @@ final class Maho_FeedManager_Model_Price_TaxAdjuster
 
         $calculation = Mage::getSingleton('tax/calculation');
         // The cart adds or removes the tax on the price rounded to cents, as the price template does.
-        $price = (float) $this->_store->roundPrice($price);
+        $price = $this->_store->roundPrice($price);
 
         if ($this->_wantIncludingTax) {
             $rate = $this->_resolveDestinationRate($product, $taxClassId);
@@ -57,7 +57,7 @@ final class Maho_FeedManager_Model_Price_TaxAdjuster
             $adjusted = $price - $calculation->calcTaxAmount($price, $rate, true, false);
         }
 
-        return (float) $this->_store->roundPrice($adjusted);
+        return $this->_store->roundPrice($adjusted);
     }
 
     /**

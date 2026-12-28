@@ -60,7 +60,7 @@ class Maho_CustomerSegmentation_Model_Resource_Segment_Collection extends Mage_C
     {
         $this->getSelect()->joinInner(
             ['sc' => $this->getTable('customersegmentation/segment_customer')],
-            'main_table.segment_id = sc.segment_id AND sc.customer_id = ' . (int) $customerId,
+            'main_table.segment_id = sc.segment_id AND sc.customer_id = ' . $customerId,
             [],
         );
 

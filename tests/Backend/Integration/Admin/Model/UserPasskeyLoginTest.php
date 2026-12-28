@@ -36,7 +36,7 @@ function signedPasskeyAssertion(OpenSSLAsymmetricKey $key, int $flags = 0x01): s
     ]);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
     $this->user = AdminRoleFixture::login(['admin/system/myaccount']);
     $this->user->setPasskeyCredentialIdHash(base64_encode(random_bytes(32)))
@@ -47,12 +47,12 @@ beforeEach(function () {
     $this->user->getPasskeyGetArgs();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     AdminRoleFixture::delete($this->user);
 });
 
 // The login page calls prelogin first, then submits the form with the same assertion.
-it('signs in with the assertion that prelogin already checked', function () {
+it('signs in with the assertion that prelogin already checked', function (): void {
     $payload = signedPasskeyAssertion($this->key);
 
     $this->session->prelogin($this->user->getUsername(), $payload);
@@ -60,7 +60,7 @@ it('signs in with the assertion that prelogin already checked', function () {
     expect(Mage::getModel('admin/user')->authenticate($this->user->getUsername(), $payload))->toBeTrue();
 });
 
-it('accepts the assertion for one sign-in only', function () {
+it('accepts the assertion for one sign-in only', function (): void {
     $payload = signedPasskeyAssertion($this->key);
     $this->session->prelogin($this->user->getUsername(), $payload);
     Mage::getModel('admin/user')->authenticate($this->user->getUsername(), $payload);
@@ -70,7 +70,7 @@ it('accepts the assertion for one sign-in only', function () {
 });
 
 // The user can take any time to type the code, because the challenge stays in the session.
-it('asks for the 2FA code at prelogin and signs in with the code afterwards', function () {
+it('asks for the 2FA code at prelogin and signs in with the code afterwards', function (): void {
     $secret = Mage::helper('core/security')->generateTotpSecret();
     $this->user->setTwofaSecret($secret)->setTwofaEnabled(true)->save();
     $payload = signedPasskeyAssertion($this->key);
@@ -84,7 +84,7 @@ it('asks for the 2FA code at prelogin and signs in with the code afterwards', fu
 });
 
 // The flag 0x05 says that the authenticator verified the user, so the passkey replaces the 2FA code.
-it('signs in with no 2FA code when the authenticator verified the user', function () {
+it('signs in with no 2FA code when the authenticator verified the user', function (): void {
     $this->user->setTwofaSecret(Mage::helper('core/security')->generateTotpSecret())->setTwofaEnabled(true)->save();
     $payload = signedPasskeyAssertion($this->key, 0x05);
 
@@ -93,7 +93,7 @@ it('signs in with no 2FA code when the authenticator verified the user', functio
     expect(Mage::getModel('admin/user')->authenticate($this->user->getUsername(), $payload))->toBeTrue();
 });
 
-it('rejects a passkey payload without a challenge as a failed login', function () {
+it('rejects a passkey payload without a challenge as a failed login', function (): void {
     $payload = signedPasskeyAssertion($this->key);
     $this->session->unsPasskeyChallenge();
 

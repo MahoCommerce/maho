@@ -175,7 +175,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     public function getFilterableAttributes(): array
     {
         $setIds = $this->_getSetIds();
-        if (!$setIds) {
+        if ($setIds === []) {
             return [];
         }
 

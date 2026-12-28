@@ -35,7 +35,7 @@ uses(Tests\MahoBackendTestCase::class);
  * thrown, so the tests execute the fixed methods directly — a strict-mode
  * violation throws and fails the test automatically.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::setIsDeveloperMode(true);
 
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
@@ -139,7 +139,7 @@ function catalogStrictGroupByCleanup(): void
             foreach ($collection as $product) {
                 $product->delete();
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Best effort.
         }
     } finally {
@@ -151,7 +151,7 @@ function catalogStrictGroupByCleanup(): void
 // Mage_Catalog_Model_Resource_Attribute::isUsedBySuperProducts()
 // ---------------------------------------------------------------------------
 
-it('counts super-product usage in isUsedBySuperProducts and honors the attribute-set filter', function () {
+it('counts super-product usage in isUsedBySuperProducts and honors the attribute-set filter', function (): void {
     $fixture = catalogStrictGroupByFixture();
 
     $resource = Mage::getSingleton('core/resource');
@@ -195,7 +195,7 @@ it('counts super-product usage in isUsedBySuperProducts and honors the attribute
 // Mage_Catalog_Model_Resource_Product_Collection::getMaxAttributeValue()
 // ---------------------------------------------------------------------------
 
-it('computes MAX over the full filtered set in getMaxAttributeValue despite stacked order and limit', function () {
+it('computes MAX over the full filtered set in getMaxAttributeValue despite stacked order and limit', function (): void {
     catalogStrictGroupByFixture();
     $collection = catalogStrictGroupByCollection();
 
@@ -205,10 +205,10 @@ it('computes MAX over the full filtered set in getMaxAttributeValue despite stac
     expect((float) $max)->toBe(35.0);
 
     // The method works on a clone: the source collection stays intact.
-    expect((int) $collection->getSize())->toBe(3);
+    expect($collection->getSize())->toBe(3);
 });
 
-it('returns null from getMaxAttributeValue when the collection matches nothing', function () {
+it('returns null from getMaxAttributeValue when the collection matches nothing', function (): void {
     /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
     $collection = Mage::getResourceModel('catalog/product_collection');
     $collection->addAttributeToFilter('sku', CATALOG_SGB_SKU_PREFIX . 'missing');
@@ -220,7 +220,7 @@ it('returns null from getMaxAttributeValue when the collection matches nothing',
 // Mage_Catalog_Model_Resource_Product_Collection::getAttributeValueCount()
 // ---------------------------------------------------------------------------
 
-it('counts products per attribute value in getAttributeValueCount grouped by the underlying column', function () {
+it('counts products per attribute value in getAttributeValueCount grouped by the underlying column', function (): void {
     catalogStrictGroupByFixture();
     $collection = catalogStrictGroupByCollection();
 
@@ -240,14 +240,14 @@ it('counts products per attribute value in getAttributeValueCount grouped by the
 // Mage_Catalog_Model_Resource_Product_Collection::getAttributeValueCountByRange()
 // ---------------------------------------------------------------------------
 
-it('buckets products by the underlying range expression in getAttributeValueCountByRange', function () {
+it('buckets products by the underlying range expression in getAttributeValueCountByRange', function (): void {
     catalogStrictGroupByFixture();
 
     // Older SQLite builds ship without the optional math functions.
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     try {
         $adapter->fetchOne('SELECT CEIL(1.2)');
-    } catch (\Throwable $e) {
+    } catch (\Throwable) {
         $this->markTestSkipped('CEIL() is not available on this database build');
     }
 

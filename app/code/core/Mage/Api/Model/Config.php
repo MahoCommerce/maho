@@ -69,7 +69,7 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
         foreach ($this->getNode('adapters')->children() as $adapterName => $adapter) {
             /** @var \Maho\Simplexml\Element $adapter */
             if (isset($adapter->use)) {
-                $adapter = $this->getNode('adapters/' . (string) $adapter->use);
+                $adapter = $this->getNode('adapters/' . $adapter->use);
             }
             $adapters[$adapterName] = $adapter;
         }

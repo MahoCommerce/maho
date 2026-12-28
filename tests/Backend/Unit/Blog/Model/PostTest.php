@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Blog Post Model', function () {
-    beforeEach(function () {
+describe('Blog Post Model', function (): void {
+    beforeEach(function (): void {
         $this->post = Mage::getModel('blog/post');
     });
 
-    test('has correct static attributes defined', function () {
+    test('has correct static attributes defined', function (): void {
         $staticAttributes = $this->post->getStaticAttributes();
 
         expect($staticAttributes)->toContain('title');
@@ -28,7 +28,7 @@ describe('Blog Post Model', function () {
         expect($staticAttributes)->toContain('meta_robots');
     });
 
-    test('sets created and updated timestamps on save', function () {
+    test('sets created and updated timestamps on save', function (): void {
         $this->post->setTitle('Timestamp Test');
         $this->post->setContent('Testing timestamps');
         $this->post->save();

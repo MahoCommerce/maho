@@ -158,8 +158,8 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
         $adapter = $this->_getWriteAdapter();
 
         $conditions = implode(' AND ', [
-            $adapter->quoteInto('value_id = ?', (int) $valueId),
-            $adapter->quoteInto('store_id = ?', (int) $storeId),
+            $adapter->quoteInto('value_id = ?', $valueId),
+            $adapter->quoteInto('store_id = ?', $storeId),
         ]);
 
         $adapter->delete($this->getTable(self::GALLERY_VALUE_TABLE), $conditions);
@@ -195,7 +195,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
             $valueIdMap[$row['value_id']] = $this->insertGallery($data);
         }
 
-        if (count($valueIdMap) == 0) {
+        if (count($valueIdMap) === 0) {
             return $this;
         }
 
@@ -232,7 +232,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
             )
             ->joinLeft(
                 ['value' => $this->getTable(self::GALLERY_VALUE_TABLE)],
-                $adapter->quoteInto('main.value_id = value.value_id AND value.store_id = ?', (int) $storeId),
+                $adapter->quoteInto('main.value_id = value.value_id AND value.store_id = ?', $storeId),
                 ['label','position','disabled'],
             )
             ->joinLeft( // Joining default values

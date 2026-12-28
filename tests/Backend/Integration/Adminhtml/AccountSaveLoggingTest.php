@@ -25,16 +25,16 @@ function accountSaveExceptionLogSize(): int
     return $total;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->user = AdminRoleFixture::login(['admin/system/myaccount']);
     Mage::app()->getStore()->setConfig('dev/log/active', 1);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     AdminRoleFixture::delete($this->user);
 });
 
-it('logs an unexpected exception of the account save and shows the generic error', function () {
+it('logs an unexpected exception of the account save and shows the generic error', function (): void {
     // processCreate() throws a WebAuthnException, not a Mage_Core_Exception, for client data it cannot read
     Mage::getSingleton('admin/session')->setPasskeyChallenge(random_bytes(32));
     $params = [

@@ -94,7 +94,7 @@ function wishlistViaApi(int $customerId, ?int $productId = null, ?int $deleteIte
     $data->qty = 1;
     $operation = $deleteItemId === null ? new Post() : new Delete();
 
-    return AdminApiParity::api($request, fn() => new WishlistProcessor(wishlistParitySecurity($customerId))
+    return AdminApiParity::api($request, fn(): ?WishlistItem => new WishlistProcessor(wishlistParitySecurity($customerId))
         ->process($data, $operation, ['id' => $deleteItemId], ['request' => $request]));
 }
 
@@ -111,7 +111,7 @@ function wishlistParityCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setEmail('wishlist-parity-' . uniqid() . '@example.com')
         ->setFirstname('Jane')
         ->setLastname('Doe')
@@ -120,7 +120,7 @@ function wishlistParityCustomer(): Mage_Customer_Model_Customer
     return $customer;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -136,7 +136,7 @@ beforeEach(function () {
         ->addAttributeToFilter('type_id', 'simple')
         ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->addAttributeToFilter('visibility', Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->addWebsiteFilter((int) Mage::app()->getStore()->getWebsiteId())
+        ->addWebsiteFilter(Mage::app()->getStore()->getWebsiteId())
         ->setPageSize(1)
         ->getFirstItem();
     if (!$this->product->getId()) {
@@ -148,7 +148,7 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->setCustomer($this->customer);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('customer/session')->logout();
     Mage::unregister('wishlist');
     Mage::register('isSecureArea', true, true);
@@ -157,7 +157,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('adds the same product to one item from the page and from the API', function () {
+it('adds the same product to one item from the page and from the API', function (): void {
     $customerId = (int) $this->customer->getId();
     $productId = (int) $this->product->getId();
 
@@ -170,7 +170,7 @@ it('adds the same product to one item from the page and from the API', function 
         ->and((int) $items[0]->getStoreId())->toBe((int) Mage::app()->getStore()->getId());
 });
 
-it('refuses a product that the store does not show on both transports', function () {
+it('refuses a product that the store does not show on both transports', function (): void {
     $hidden = Mage::getResourceModel('catalog/product_collection')
         ->addAttributeToFilter('visibility', Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE)
         ->setPageSize(1)
@@ -188,7 +188,7 @@ it('refuses a product that the store does not show on both transports', function
         ->and(wishlistParityItems($customerId))->toBe([]);
 });
 
-it('answers 404 on the API when the store has no wishlist', function () {
+it('answers 404 on the API when the store has no wishlist', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_ENABLED, '0');
 
     $api = wishlistViaApi((int) $this->customer->getId(), (int) $this->product->getId());
@@ -198,7 +198,7 @@ it('answers 404 on the API when the store has no wishlist', function () {
         ->and(Mage::helper('wishlist')->isAllow())->toBeFalse();
 });
 
-it('removes an item only from the wishlist that holds it, on every transport', function () {
+it('removes an item only from the wishlist that holds it, on every transport', function (): void {
     $service = Mage::getService('wishlist/wishlist');
     $storeId = (int) Mage::app()->getStore()->getId();
     $this->other = wishlistParityCustomer();
@@ -228,7 +228,7 @@ it('removes an item only from the wishlist that holds it, on every transport', f
         ->and(wishlistParityItems((int) $this->other->getId()))->toHaveCount(1);
 });
 
-it('shows the API list without the item that the page removed', function () {
+it('shows the API list without the item that the page removed', function (): void {
     $customerId = (int) $this->customer->getId();
     $added = wishlistViaApi($customerId, (int) $this->product->getId());
     $list = fn(): array => iterator_to_array(new WishlistProvider(wishlistParitySecurity($customerId))

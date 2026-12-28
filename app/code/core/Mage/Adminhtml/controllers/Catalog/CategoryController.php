@@ -392,7 +392,7 @@ class Mage_Adminhtml_Catalog_CategoryController extends Mage_Adminhtml_Controlle
                 $this->getResponse()->setBodyJson([
                     'success' => true,
                     'category_id' => (int) $category->getId(),
-                    'parent_id' => (int) $category->getParentId(),
+                    'parent_id' => $category->getParentId(),
                 ]);
                 return;
             }

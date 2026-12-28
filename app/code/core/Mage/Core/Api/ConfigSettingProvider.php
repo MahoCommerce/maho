@@ -148,7 +148,7 @@ final class ConfigSettingProvider extends \Maho\ApiPlatform\Provider
             return null;
         }
 
-        return (string) $value;
+        return $value;
     }
 
     /**

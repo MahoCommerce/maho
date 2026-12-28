@@ -73,6 +73,8 @@ function adminActivityLogGridCollection(): Maho_AdminActivityLog_Model_Resource_
 /**
  * Insert one action group (3 activities sharing an action_group_id) plus two
  * standalone activities (action_group_id NULL). Returns the fixture layout.
+ *
+ * @return array{username: string, group_id: string, grouped_ids: list<int>, standalone_ids: list<int>}
  */
 function adminActivityLogInsertFixture(): array
 {
@@ -120,6 +122,9 @@ function adminActivityLogInsertFixture(): array
     ];
 }
 
+/**
+ * @param array{username: string, group_id: string, grouped_ids: list<int>, standalone_ids: list<int>} $fixture
+ */
 function adminActivityLogCleanFixture(array $fixture): void
 {
     $resource = Mage::getSingleton('core/resource');
@@ -134,7 +139,7 @@ function adminActivityLogCleanFixture(array $fixture): void
 // Requirement 1: the grid query executes under strict GROUP BY
 // ---------------------------------------------------------------------------
 
-it('executes the activity grid select and its pager count without strict GROUP BY errors', function () {
+it('executes the activity grid select and its pager count without strict GROUP BY errors', function (): void {
     $liveAdapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     if ($liveAdapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite has no strict GROUP BY mode; test is MySQL/PostgreSQL only.');
@@ -166,7 +171,7 @@ it('executes the activity grid select and its pager count without strict GROUP B
 // Requirement 2: dedup, representative row, and per-group counts
 // ---------------------------------------------------------------------------
 
-it('collapses each action group to its latest activity with the correct activity_count', function () {
+it('collapses each action group to its latest activity with the correct activity_count', function (): void {
     $fixture = adminActivityLogInsertFixture();
 
     try {
@@ -176,7 +181,7 @@ it('collapses each action group to its latest activity with the correct activity
         $collection->load();
 
         // 3 grouped rows collapse to 1 representative; 2 standalone rows stay.
-        expect(count($collection->getItems()))->toBe(3);
+        expect($collection->getItems())->toHaveCount(3);
 
         $groupedItem = null;
         foreach ($collection as $item) {
@@ -212,7 +217,7 @@ it('collapses each action group to its latest activity with the correct activity
 // Requirement 3: getSize() counts groups, not underlying activities
 // ---------------------------------------------------------------------------
 
-it('reports one pager row per action group via getSize()', function () {
+it('reports one pager row per action group via getSize()', function (): void {
     $fixture = adminActivityLogInsertFixture();
 
     try {
@@ -232,7 +237,7 @@ it('reports one pager row per action group via getSize()', function () {
 // row (the dedup is computed within the filtered set, not over the whole table)
 // ---------------------------------------------------------------------------
 
-it('returns a non-representative activity when the grid is filtered by its id', function () {
+it('returns a non-representative activity when the grid is filtered by its id', function (): void {
     $fixture = adminActivityLogInsertFixture();
 
     try {
@@ -245,9 +250,9 @@ it('returns a non-representative activity when the grid is filtered by its id', 
         $collection->load();
 
         $items = $collection->getItems();
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
 
-        $item = array_values($items)[0];
+        $item = array_first($items);
         expect((int) $item->getActivityId())->toBe($nonRepresentativeId);
         // Within the filtered set the group contains a single activity.
         expect((int) $item->getActivityCount())->toBe(1);

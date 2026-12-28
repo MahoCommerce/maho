@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Gmail actions', function () {
-    beforeEach(function () {
+describe('Gmail actions', function (): void {
+    beforeEach(function (): void {
         $order = Mage::getModel('sales/order')
             ->setId(4242)
             ->setStoreId((int) Mage::app()->getDefaultStoreView()->getId())
@@ -43,7 +43,7 @@ describe('Gmail actions', function () {
         };
     });
 
-    it('links the tracking page of the store when the carrier has no page', function () {
+    it('links the tracking page of the store when the carrier has no page', function (): void {
         $markup = $this->actions->getMarkup($this->variables);
 
         expect($markup)->toStartWith('<script type="application/ld+json">');
@@ -58,7 +58,7 @@ describe('Gmail actions', function () {
         expect($payload['description'])->toContain('1Z999AA10123456784');
     });
 
-    it('uses the structure that Gmail shows for GitHub notifications', function () {
+    it('uses the structure that Gmail shows for GitHub notifications', function (): void {
         $payload = ($this->payload)($this->actions->getMarkup($this->variables));
         $store = Mage::app()->getDefaultStoreView();
 
@@ -72,7 +72,7 @@ describe('Gmail actions', function () {
         ]);
     });
 
-    it('links the carrier page when the track exposes one', function () {
+    it('links the carrier page when the track exposes one', function (): void {
         $track = new class extends Mage_Sales_Model_Order_Shipment_Track {
             #[\Override]
             public function getTrackingUrl(): ?string
@@ -90,7 +90,7 @@ describe('Gmail actions', function () {
             ->toBe('https://www.ups.com/track?tracknum=1Z999AA10123456784');
     });
 
-    it('links the tracking page of the store when the carrier page is empty', function () {
+    it('links the tracking page of the store when the carrier page is empty', function (): void {
         $track = new class extends Mage_Sales_Model_Order_Shipment_Track {
             #[\Override]
             public function getTrackingUrl(): ?string
@@ -106,7 +106,7 @@ describe('Gmail actions', function () {
         expect($payload['potentialAction']['url'])->toContain('shipping/tracking/popup');
     });
 
-    it('puts the markup before the closing head tag, and only once', function () {
+    it('puts the markup before the closing head tag, and only once', function (): void {
         $html = '<html><head><title>Order</title></head><body>Body</body></html>';
         $injected = $this->actions->inject($this->variables, $html);
 
@@ -118,7 +118,7 @@ describe('Gmail actions', function () {
         expect($scriptAt)->toBeInt()->toBeLessThan($headAt);
     });
 
-    it('lists every number and links the first carrier page of several tracks', function () {
+    it('lists every number and links the first carrier page of several tracks', function (): void {
         $withPage = new class extends Mage_Sales_Model_Order_Shipment_Track {
             #[\Override]
             public function getTrackingUrl(): ?string
@@ -138,13 +138,13 @@ describe('Gmail actions', function () {
         expect($payload['description'])->toContain('111, 222');
     });
 
-    it('finds the head tag in upper case', function () {
+    it('finds the head tag in upper case', function (): void {
         $html = '<HTML><HEAD></HEAD><BODY>Body</BODY></HTML>';
 
         expect($this->actions->inject($this->variables, $html))->toContain('application/ld+json');
     });
 
-    it('keeps a backslash and a dollar sign of a tracking number', function () {
+    it('keeps a backslash and a dollar sign of a tracking number', function (): void {
         $this->variables['shipment']->fakeTracks = [
             Mage::getModel('sales/order_shipment_track')->setNumber('AB\\12$0'),
         ];
@@ -155,7 +155,7 @@ describe('Gmail actions', function () {
         expect($payload['description'])->toContain('AB\\12$0');
     });
 
-    it('keeps a tracking number with HTML inside the script tag', function () {
+    it('keeps a tracking number with HTML inside the script tag', function (): void {
         $this->variables['shipment']->fakeTracks = [
             Mage::getModel('sales/order_shipment_track')->setNumber('1Z</script><img src=x onerror=alert(1)>'),
         ];
@@ -166,7 +166,7 @@ describe('Gmail actions', function () {
         expect($markup)->not->toContain('<img');
     });
 
-    it('leaves the document alone when there is nothing to link', function () {
+    it('leaves the document alone when there is nothing to link', function (): void {
         $html = '<html><head><title>Order</title></head><body>Body</body></html>';
 
         $withoutShipment = $this->actions->inject(['order' => $this->variables['order']], $html);
@@ -179,17 +179,17 @@ describe('Gmail actions', function () {
         expect($this->actions->getMarkup($this->variables))->toBe('');
     });
 
-    it('skips a fragment with no head', function () {
+    it('skips a fragment with no head', function (): void {
         expect($this->actions->inject($this->variables, '<p>Body</p>'))->toBe('<p>Body</p>');
     });
 
-    it('keeps a markup the template already declares', function () {
+    it('keeps a markup the template already declares', function (): void {
         $html = '<html><head><script type="application/ld+json">{}</script></head><body>Body</body></html>';
 
         expect($this->actions->inject($this->variables, $html))->toBe($html);
     });
 
-    it('adds the markup to a rendered HTML email and keeps it after CSS inlining', function () {
+    it('adds the markup to a rendered HTML email and keeps it after CSS inlining', function (): void {
         $template = Mage::getModel('core/email_template')
             ->setTemplateType(Mage_Core_Model_Template::TYPE_HTML)
             ->setTemplateText('{{inlinecss file="email-inline.css"}}<html><head></head><body><p>Body</p></body></html>');
@@ -200,7 +200,7 @@ describe('Gmail actions', function () {
         expect(strpos($html, 'application/ld+json'))->toBeLessThan(stripos($html, '</head>'));
     });
 
-    it('adds no markup to a plain text email', function () {
+    it('adds no markup to a plain text email', function (): void {
         $template = Mage::getModel('core/email_template')
             ->setTemplateType(Mage_Core_Model_Template::TYPE_TEXT)
             ->setTemplateText('<html><head></head><body>Body</body></html>');

@@ -64,7 +64,7 @@ final class FedexFreeMethodQuoteProbe extends Mage_Usa_Model_Shipping_Carrier_Fe
     protected function _doRatesRequest(string $purpose): array
     {
         $this->calls[] = [
-            'purpose' => (string) $purpose,
+            'purpose' => $purpose,
             'weight' => (float) $this->_rawRequest->getWeight(),
         ];
 
@@ -143,7 +143,7 @@ function fedexFreeMethodAssertCalls(FedexFreeMethodQuoteProbe $probe, ?float $pa
     expect($probe->remainingResponses())->toBe(0);
 }
 
-it('keeps original rates and price when a partial-weight re-quote has two errors', function () {
+it('keeps original rates and price when a partial-weight re-quote has two errors', function (): void {
     $probe = new FedexFreeMethodQuoteProbe([
         fedexFreeMethodResponse('SMART_POST', fedexFreeMethodRate('SMART_POST', 10.0)),
         fedexFreeMethodResponse('general', fedexFreeMethodRate('FEDEX_GROUND', 20.0)),
@@ -159,7 +159,7 @@ it('keeps original rates and price when a partial-weight re-quote has two errors
     fedexFreeMethodAssertCalls($probe, 4.0);
 });
 
-it('returns an error result when the initial quote has two errors', function () {
+it('returns an error result when the initial quote has two errors', function (): void {
     $probe = new FedexFreeMethodQuoteProbe([
         fedexFreeMethodResponse('SMART_POST', fedexFreeMethodError()),
         fedexFreeMethodResponse('general', fedexFreeMethodError()),
@@ -174,7 +174,7 @@ it('returns an error result when the initial quote has two errors', function () 
     fedexFreeMethodAssertCalls($probe);
 });
 
-it('does not re-quote when free-method weight equals package weight', function () {
+it('does not re-quote when free-method weight equals package weight', function (): void {
     $probe = new FedexFreeMethodQuoteProbe([
         fedexFreeMethodResponse('SMART_POST', fedexFreeMethodRate('SMART_POST', 10.0)),
         fedexFreeMethodResponse('general', fedexFreeMethodRate('FEDEX_GROUND', 20.0)),
@@ -187,7 +187,7 @@ it('does not re-quote when free-method weight equals package weight', function (
     fedexFreeMethodAssertCalls($probe);
 });
 
-it('sets only the free-method price to zero for zero free-method weight', function () {
+it('sets only the free-method price to zero for zero free-method weight', function (): void {
     $probe = new FedexFreeMethodQuoteProbe([
         fedexFreeMethodResponse('SMART_POST', fedexFreeMethodRate('SMART_POST', 10.0)),
         fedexFreeMethodResponse('general', fedexFreeMethodRate('FEDEX_GROUND', 20.0)),
@@ -200,7 +200,7 @@ it('sets only the free-method price to zero for zero free-method weight', functi
     fedexFreeMethodAssertCalls($probe);
 });
 
-it('updates only the original free-method price after a successful re-quote', function () {
+it('updates only the original free-method price after a successful re-quote', function (): void {
     $probe = new FedexFreeMethodQuoteProbe([
         fedexFreeMethodResponse('SMART_POST', fedexFreeMethodRate('SMART_POST', 10.0)),
         fedexFreeMethodResponse('general', fedexFreeMethodRate('FEDEX_GROUND', 20.0)),
@@ -216,7 +216,7 @@ it('updates only the original free-method price after a successful re-quote', fu
     fedexFreeMethodAssertCalls($probe, 4.0);
 });
 
-it('retains the original free method when the re-quote returns another method', function () {
+it('retains the original free method when the re-quote returns another method', function (): void {
     $probe = new FedexFreeMethodQuoteProbe([
         fedexFreeMethodResponse('SMART_POST', fedexFreeMethodError()),
         fedexFreeMethodResponse('general', fedexFreeMethodRate('FEDEX_GROUND', 20.0)),

@@ -21,7 +21,7 @@ function deleteFromSelectTable(): string
 function deleteFromSelectStores(): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()
             ->from(deleteFromSelectTable(), ['store_id'])
             ->where('entity_id = ?', DELETE_FROM_SELECT_ENTITY)
@@ -29,7 +29,7 @@ function deleteFromSelectStores(): array
     ));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $adapter->delete(deleteFromSelectTable(), ['entity_id = ?' => DELETE_FROM_SELECT_ENTITY]);
     $adapter->insertMultiple(deleteFromSelectTable(), [
@@ -38,12 +38,12 @@ beforeEach(function () {
     ]);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('core/resource')->getConnection('core_write')
         ->delete(deleteFromSelectTable(), ['entity_id = ?' => DELETE_FROM_SELECT_ENTITY]);
 });
 
-it('deletes only the rows whose whole primary key matches', function () {
+it('deletes only the rows whose whole primary key matches', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $select = $adapter->select()
         ->from(['i' => deleteFromSelectTable()], [])

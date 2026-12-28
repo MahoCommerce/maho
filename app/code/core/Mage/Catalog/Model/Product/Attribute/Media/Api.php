@@ -144,7 +144,7 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
                 Mage::getModel('core/file_validator_image')->validate($filePath);
             } catch (Exception $e) {
                 $ioAdapter->rmdir($tmpDirectory, true);
-                throw new Mage_Core_Exception($e->getMessage());
+                throw new Mage_Core_Exception($e->getMessage(), previous: $e);
             }
 
             // Adding image to gallery

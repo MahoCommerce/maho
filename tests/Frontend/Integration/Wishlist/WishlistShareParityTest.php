@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Mage\Wishlist\Api\WishlistItem;
 use Mage\Wishlist\Api\WishlistProcessor;
 use Maho\ApiPlatform\Security\ApiUser;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -86,16 +87,16 @@ function wishlistShareViaPage(string $emails, string $message = '', ?string $cap
  */
 function wishlistShareViaApi(int $customerId, array $emails, string $message = '', bool $graphQl = false, ?string $captchaToken = null): array
 {
-    $body = array_filter(['emails' => $emails, 'message' => $message, 'captchaToken' => $captchaToken], fn($value) => $value !== null);
+    $body = array_filter(['emails' => $emails, 'message' => $message, 'captchaToken' => $captchaToken], fn($value): bool => $value !== null);
     $request = AdminApiParity::jsonRequest('POST', '/api/rest/v2/customers/me/wishlist/share', $body);
     $processor = new WishlistProcessor(wishlistShareSecurity($customerId));
 
-    return AdminApiParity::api($request, fn() => $graphQl
+    return AdminApiParity::api($request, fn(): ?WishlistItem => $graphQl
         ? $processor->process(null, new Post(name: 'share'), [], ['request' => $request, 'args' => ['input' => $body]])
         : $processor->process(new Mage\Wishlist\Api\WishlistItem(), new Post(name: 'share_wishlist'), [], ['request' => $request]));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -112,7 +113,7 @@ beforeEach(function () {
 
     $this->customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setEmail('wishlist-share-' . uniqid() . '@example.com')
         ->setFirstname('Jane')
         ->setLastname('Doe')
@@ -121,7 +122,7 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->setCustomer($this->customer);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     CaptchaStub::uninstall();
     Mage::getSingleton('customer/session')->logout();
     Mage::unregister('wishlist');
@@ -130,7 +131,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('refuses the same addresses with the same message on both transports', function (array $emails, string $message) {
+it('refuses the same addresses with the same message on both transports', function (array $emails, string $message): void {
     $customerId = (int) $this->customer->getId();
 
     $api = wishlistShareViaApi($customerId, $emails);
@@ -145,7 +146,7 @@ it('refuses the same addresses with the same message on both transports', functi
     'an address that is not valid' => [['a@example.com', 'not-an-email'], 'Please input a valid email address.'],
 ]);
 
-it('shares the wishlist on each transport', function (string $transport) {
+it('shares the wishlist on each transport', function (string $transport): void {
     $customerId = (int) $this->customer->getId();
 
     if ($transport === 'page') {
@@ -160,7 +161,7 @@ it('shares the wishlist on each transport', function (string $transport) {
     expect(Mage::getModel('wishlist/wishlist')->loadByCustomer($customerId)->getShared())->toBeTrue();
 })->with(['page', 'REST', 'GraphQL']);
 
-it('counts the shares of one customer on the page and on the API together', function () {
+it('counts the shares of one customer on the page and on the API together', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_SHARE_RATE_LIMIT, '1');
     $customerId = (int) $this->customer->getId();
 
@@ -173,7 +174,7 @@ it('counts the shares of one customer on the page and on the API together', func
         ->toBe(['accepted' => false, 'messages' => ['Too many requests. Please try again later.']]);
 });
 
-it('refuses on the page and on the API a share with a token that the CAPTCHA module refuses', function (?string $token) {
+it('refuses on the page and on the API a share with a token that the CAPTCHA module refuses', function (?string $token): void {
     $captcha = CaptchaStub::install();
     $customerId = (int) $this->customer->getId();
 
@@ -187,7 +188,7 @@ it('refuses on the page and on the API a share with a token that the CAPTCHA mod
         ->and(Mage::getModel('wishlist/wishlist')->loadByCustomer($customerId)->getShared())->not->toBeTrue();
 })->with(['no token' => [null], 'a wrong token' => ['wrong']]);
 
-it('shares the wishlist on each transport with a token that the CAPTCHA module accepts', function (string $transport) {
+it('shares the wishlist on each transport with a token that the CAPTCHA module accepts', function (string $transport): void {
     CaptchaStub::install();
     $customerId = (int) $this->customer->getId();
 
@@ -200,7 +201,7 @@ it('shares the wishlist on each transport with a token that the CAPTCHA module a
         ->and(Mage::getModel('wishlist/wishlist')->loadByCustomer($customerId)->getShared())->toBeTrue();
 })->with(['page', 'REST', 'GraphQL']);
 
-it('lists the items of the shared wishlist in the email when no customer session has it, as in an API request', function () {
+it('lists the items of the shared wishlist in the email when no customer session has it, as in an API request', function (): void {
     $sku = 'wishlist-share-' . uniqid();
     $product = Mage::getModel('catalog/product')->setStoreId(0)
         ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
@@ -208,7 +209,7 @@ it('lists the items of the shared wishlist in the email when no customer session
         ->setSku($sku)->setName('Shared wishlist product')->setUrlKey($sku)->setPrice(10.0)
         ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->setTaxClassId(0)->setWebsiteIds([(int) Mage::app()->getStore()->getWebsiteId()])
+        ->setTaxClassId(0)->setWebsiteIds([Mage::app()->getStore()->getWebsiteId()])
         ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 100]);
     $product->save();
 

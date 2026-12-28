@@ -27,11 +27,11 @@ const SKU_VALIDATION_SKU_PREFIX = 'pest-sku-validation-';
 const SKU_VALIDATION_ADMIN_USERNAME = 'pest_sku_validation';
 const SKU_VALIDATION_ADMIN_PASSWORD = 'PestSkuValidation2026!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     deleteSkuValidationFixtures();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteSkuValidationFixtures();
 });
 
@@ -112,7 +112,7 @@ function createSkuValidationAdminUser(): void
         ->saveRelations();
 }
 
-it('reports a duplicate sku on the product form instead of leaving for the dashboard', function () {
+it('reports a duplicate sku on the product form instead of leaving for the dashboard', function (): void {
     $taken = createSkuValidationProduct('taken', 'Pest Sku Taken');
     $edited = createSkuValidationProduct('edited', 'Pest Sku Edited');
 

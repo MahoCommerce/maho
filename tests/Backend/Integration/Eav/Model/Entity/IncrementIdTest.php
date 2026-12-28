@@ -39,7 +39,7 @@ function storedIncrementLastId(int $entityTypeId, int $storeId): ?string
     return $value === false ? null : (string) $value;
 }
 
-it('commits the allocation even when the caller rolls back', function () {
+it('commits the allocation even when the caller rolls back', function (): void {
     $write = incrementIdAdapter();
     $entityType = Mage::getModel('eav/entity_type')->loadByCode('order');
     $storeId = 1;
@@ -60,7 +60,7 @@ it('commits the allocation even when the caller rolls back', function () {
     expect(storedIncrementLastId((int) $entityType->getId(), $storeId))->toBe($incrementId);
 });
 
-it('never hands out the same number twice', function () {
+it('never hands out the same number twice', function (): void {
     $entityType = Mage::getModel('eav/entity_type')->loadByCode('order');
     $seen = [];
     for ($i = 0; $i < 5; $i++) {
@@ -70,7 +70,7 @@ it('never hands out the same number twice', function () {
     expect(array_unique($seen))->toHaveCount(5);
 });
 
-it('uses the shared connection when the caller is not in a transaction', function () {
+it('uses the shared connection when the caller is not in a transaction', function (): void {
     $write = incrementIdAdapter();
     expect($write->getTransactionLevel())->toBe(0);
 
@@ -78,7 +78,7 @@ it('uses the shared connection when the caller is not in a transaction', functio
     expect($used)->toBe($write);
 });
 
-it('takes a connection of its own when the caller is in a transaction', function () {
+it('takes a connection of its own when the caller is in a transaction', function (): void {
     $write = incrementIdAdapter();
 
     $write->beginTransaction();

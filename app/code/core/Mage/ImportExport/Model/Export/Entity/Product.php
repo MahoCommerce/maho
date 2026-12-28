@@ -198,7 +198,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _prepareTierPrices(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
         $resource = Mage::getSingleton('core/resource');
@@ -231,7 +231,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _prepareGroupPrices(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
         $resource = Mage::getSingleton('core/resource');
@@ -264,7 +264,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _prepareMediaGallery(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
         $resource = Mage::getSingleton('core/resource');
@@ -304,7 +304,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _prepareCatalogInventory(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
         $select = $this->_connection->select()
@@ -335,7 +335,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _prepareLinks(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
         $resource = Mage::getSingleton('core/resource');
@@ -511,7 +511,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
                 }
                 $collection->load();
 
-                if ($collection->count() == 0) {
+                if ($collection->count() === 0) {
                     break;
                 }
 
@@ -712,7 +712,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
                             $row['_custom_option_row_title'] = $firstValue['title'];
                         }
                     }
-                    if ($row) {
+                    if ($row !== []) {
                         if ($defaultStoreId != $storeId) {
                             $row['_custom_option_store'] = $this->_storeIdToCode[$storeId];
                         }
@@ -754,7 +754,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
             }
             unset($customOptionsDataPre);
 
-            if ($offsetProducts == 1) {
+            if ($offsetProducts === 1) {
                 // create export file
                 $headerCols = array_merge(
                     [
@@ -936,9 +936,9 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
 
         foreach (parent::filterAttributeCollection($collection) as $attribute) {
             $attrApplyTo = $attribute->getApplyTo();
-            $attrApplyTo = $attrApplyTo ? array_intersect($attrApplyTo, $validTypes) : $validTypes;
+            $attrApplyTo = $attrApplyTo !== [] ? array_intersect($attrApplyTo, $validTypes) : $validTypes;
 
-            if ($attrApplyTo) {
+            if ($attrApplyTo !== []) {
                 foreach ($attrApplyTo as $productType) { // override attributes by its product type model
                     if ($this->_productTypeModels[$productType]->overrideAttribute($attribute)) {
                         break;

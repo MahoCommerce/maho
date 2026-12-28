@@ -42,7 +42,7 @@ function coreFiles(string $pattern): array
     return $files;
 }
 
-it('keeps every class named Service in a Service folder', function () {
+it('keeps every class named Service in a Service folder', function (): void {
     $outside = array_filter(
         coreFiles('#Service\.php$#'),
         fn(string $path): bool => !str_contains($path, '/Service/') && !in_array($path, NOT_SERVICES, true),
@@ -51,7 +51,7 @@ it('keeps every class named Service in a Service folder', function () {
     expect(array_values($outside))->toBe([]);
 });
 
-it('declares the class group of every Service folder', function () {
+it('declares the class group of every Service folder', function (): void {
     $declared = [];
     foreach (Mage::getConfig()->getNode('global/services')?->children() ?? [] as $group) {
         $declared[] = (string) $group->class;
@@ -69,7 +69,7 @@ it('declares the class group of every Service folder', function () {
     expect(array_values(array_unique($missing)))->toBe([]);
 });
 
-it('never creates a service with new', function () {
+it('never creates a service with new', function (): void {
     $offenders = [];
     foreach (coreFiles('#\.php$#') as $path) {
         $code = (string) file_get_contents(Mage::getBaseDir() . '/app/code/core/' . $path);
@@ -81,7 +81,7 @@ it('never creates a service with new', function () {
     expect($offenders)->toBe([]);
 });
 
-it('gives a service no parent class, no constructor and no property', function () {
+it('gives a service no parent class, no constructor and no property', function (): void {
     $offenders = [];
     foreach (coreFiles('#^(Mage|Maho)/[A-Za-z]+/Service/.+\.php$#') as $path) {
         $class = new ReflectionClass(str_replace('/', '_', substr($path, 0, -4)));
@@ -98,7 +98,7 @@ it('gives a service no parent class, no constructor and no property', function (
     expect($offenders)->toBe([]);
 });
 
-it('resolves each moved service through its alias', function (string $alias, string $class) {
+it('resolves each moved service through its alias', function (string $alias, string $class): void {
     expect(Mage::getService($alias))->toBeInstanceOf($class);
 })->with(function (): Generator {
     // Mage is not booted while Pest builds the dataset, so the config.xml files are read directly.

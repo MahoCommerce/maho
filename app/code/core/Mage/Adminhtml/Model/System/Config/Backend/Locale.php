@@ -52,7 +52,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Locale extends Mage_Core_Model_
 
                 if (!in_array($data->getValue(), $values)) {
                     $currencyName = $data->getValue();
-                    if ($match[1] == 'base') {
+                    if ($match[1] === 'base') {
                         $fieldName = Mage::helper('adminhtml')->__('Base currency');
                     } else {
                         $fieldName = Mage::helper('adminhtml')->__('Display default currency');
@@ -78,7 +78,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Locale extends Mage_Core_Model_
                 }
             }
         }
-        if ($exceptions) {
+        if ($exceptions !== []) {
             Mage::throwException(implode("\n", $exceptions));
         }
 

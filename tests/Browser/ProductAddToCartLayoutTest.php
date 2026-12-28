@@ -54,7 +54,7 @@ function prepareBuyBox(object $page, int $count): object
     return $page;
 }
 
-it('shows the add to cart button at the full width below the qty and the links on a phone', function (int $count, bool $tierPrices) {
+it('shows the add to cart button at the full width below the qty and the links on a phone', function (int $count, bool $tierPrices): void {
     $page = prepareBuyBox(visit(buyBoxProductUrl('simple'))->on()->mobile(), $count);
 
     // A product with options renders its tier prices first in the buy box
@@ -72,7 +72,7 @@ it('shows the add to cart button at the full width below the qty and the links o
     'wishlist and tier prices' => [1, true],
 ]);
 
-it('shows the add to cart button of a grouped product at the full width above the links on a small phone', function () {
+it('shows the add to cart button of a grouped product at the full width above the links on a small phone', function (): void {
     $page = prepareBuyBox(visit(buyBoxProductUrl('grouped'))->on()->iPhoneSE(), 2);
 
     expect($page->script('Math.round(' . BUY_BOX_BUTTON . '.width) === Math.round(' . BUY_BOX . '.width)'))->toBeTrue()

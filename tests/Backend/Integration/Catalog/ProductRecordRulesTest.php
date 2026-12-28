@@ -94,8 +94,8 @@ describe('the rules of the product model', function (): void {
     it('refuses an unknown type and an attribute set of another entity type', function (): void {
         $categorySetId = (int) Mage::getModel('catalog/category')->getDefaultAttributeSetId();
 
-        expect(fn() => productRecordModel()->setTypeId('pest_unknown')->save())->toThrow(Mage_Core_Exception_Input::class, 'Unknown product type: pest_unknown')
-            ->and(fn() => productRecordModel()->setAttributeSetId($categorySetId)->save())->toThrow(Mage_Core_Exception_Input::class, "Attribute set {$categorySetId} not found");
+        expect(fn(): Mage_Catalog_Model_Product => productRecordModel()->setTypeId('pest_unknown')->save())->toThrow(Mage_Core_Exception_Input::class, 'Unknown product type: pest_unknown')
+            ->and(fn(): Mage_Catalog_Model_Product => productRecordModel()->setAttributeSetId($categorySetId)->save())->toThrow(Mage_Core_Exception_Input::class, "Attribute set {$categorySetId} not found");
     });
 
     it('saves a store view that has no name of its own', function (): void {
@@ -113,7 +113,7 @@ describe('the rules of the product model', function (): void {
         $this->productIds[] = (int) $product->getId();
 
         expect($product->getId())->not->toBeNull()
-            ->and(fn() => productRecordService()->save(Mage::getModel('catalog/product')->load($product->getId())))
+            ->and(fn(): Mage_Catalog_Model_Product => productRecordService()->save(Mage::getModel('catalog/product')->load($product->getId())))
             ->toThrow(Mage_Core_Exception_Input::class, 'SKU is required');
     });
 
@@ -130,7 +130,7 @@ describe('the rules of the product model', function (): void {
         $stored->setPrice(12)->save();
 
         expect((float) Mage::getModel('catalog/product')->load($product->getId())->getPrice())->toBe(12.0)
-            ->and(fn() => productRecordService()->save(Mage::getModel('catalog/product')->load($product->getId())))
+            ->and(fn(): Mage_Catalog_Model_Product => productRecordService()->save(Mage::getModel('catalog/product')->load($product->getId())))
             ->toThrow(Mage_Core_Exception_Input::class, 'Name is required');
     });
 
@@ -194,7 +194,7 @@ describe('the product service', function (): void {
         $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'name');
         $attribute->setDependsOn([['operator' => 'AND', 'condition' => ['status' => [(string) Mage_Catalog_Model_Product_Status::STATUS_DISABLED]]]]);
         try {
-            expect(fn() => productRecordService()->validateAttributes(['name' => '']))->toThrow(Mage_Core_Exception_Input::class)
+            expect(fn(): array => productRecordService()->validateAttributes(['name' => '']))->toThrow(Mage_Core_Exception_Input::class)
                 ->and(productRecordService()->validateAttributes(['name' => '', 'status' => Mage_Catalog_Model_Product_Status::STATUS_ENABLED]))
                 ->toBe(['name' => '', 'status' => Mage_Catalog_Model_Product_Status::STATUS_ENABLED]);
         } finally {
@@ -220,7 +220,7 @@ describe('the product service', function (): void {
     it('copies the values of a store view to another store view, in the service and on the admin page', function (): void {
         $product = productRecordCreate('PEST-RECORD-COPY');
         $productId = (int) $product->getId();
-        $target = (int) array_values(array_diff(array_keys(Mage::app()->getStores()), [1]))[0];
+        $target = (int) array_first(array_diff(array_keys(Mage::app()->getStores()), [1]));
         $storeName = fn(int $storeId): string => (string) Mage::getResourceSingleton('catalog/product')->getAttributeRawValue($productId, 'name', $storeId);
         $setNames = function () use ($productId, $target): void {
             Mage::getSingleton('catalog/product_action')->updateAttributes([$productId], ['name' => 'Pest source name'], 1);

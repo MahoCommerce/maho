@@ -326,7 +326,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
     {
         $result = $prefixParts = [];
         $scopeLabel = Mage::helper('adminhtml')->__('GLOBAL');
-        if ($paths) {
+        if ($paths !== []) {
             // create prefix path parts
             $prefixParts[] = [
                 'title' => Mage::getSingleton('admin/config')->getMenuItemLabel('system'),

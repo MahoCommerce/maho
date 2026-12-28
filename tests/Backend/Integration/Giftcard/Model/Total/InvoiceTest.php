@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Invoice Total Collection', function () {
-    beforeEach(function () {
+describe('Invoice Total Collection', function (): void {
+    beforeEach(function (): void {
         // Create a mock order with gift card amounts
         $this->order = Mage::getModel('sales/order');
         $this->order->setGiftcardAmount(50.00);
@@ -23,7 +23,7 @@ describe('Invoice Total Collection', function () {
         $this->invoice->setBaseGrandTotal(150.00);
     });
 
-    test('applies gift card amount to invoice', function () {
+    test('applies gift card amount to invoice', function (): void {
         $total = Mage::getModel('giftcard/total_invoice');
         $total->collect($this->invoice);
 
@@ -31,7 +31,7 @@ describe('Invoice Total Collection', function () {
         expect($this->invoice->getBaseGiftcardAmount())->toBe(50.00);
     });
 
-    test('reduces grand total by gift card amount', function () {
+    test('reduces grand total by gift card amount', function (): void {
         $total = Mage::getModel('giftcard/total_invoice');
         $total->collect($this->invoice);
 
@@ -40,7 +40,7 @@ describe('Invoice Total Collection', function () {
         expect($this->invoice->getBaseGrandTotal())->toBe(100.00);
     });
 
-    test('handles order without gift card', function () {
+    test('handles order without gift card', function (): void {
         $orderNoGiftcard = Mage::getModel('sales/order');
         $orderNoGiftcard->setGiftcardAmount(0);
         $orderNoGiftcard->setBaseGiftcardAmount(0);
@@ -58,7 +58,7 @@ describe('Invoice Total Collection', function () {
         expect($invoice->getBaseGrandTotal())->toBe(200.00);
     });
 
-    test('handles null gift card amount', function () {
+    test('handles null gift card amount', function (): void {
         $orderNull = Mage::getModel('sales/order');
         // No gift card amount set (null)
 
@@ -74,7 +74,7 @@ describe('Invoice Total Collection', function () {
         expect($invoice->getGrandTotal())->toBe(100.00);
     });
 
-    test('fully covers invoice when gift card equals grand total', function () {
+    test('fully covers invoice when gift card equals grand total', function (): void {
         $order = Mage::getModel('sales/order');
         $order->setGiftcardAmount(100.00);
         $order->setBaseGiftcardAmount(100.00);
@@ -92,8 +92,8 @@ describe('Invoice Total Collection', function () {
     });
 });
 
-describe('Invoice Total with Currency Conversion', function () {
-    test('handles different base and display currencies', function () {
+describe('Invoice Total with Currency Conversion', function (): void {
+    test('handles different base and display currencies', function (): void {
         $order = Mage::getModel('sales/order');
         $order->setGiftcardAmount(55.00); // Display currency
         $order->setBaseGiftcardAmount(50.00); // Base currency

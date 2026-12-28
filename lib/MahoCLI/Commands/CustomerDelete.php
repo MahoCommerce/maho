@@ -47,14 +47,14 @@ class CustomerDelete extends BaseMahoCommand
         }
 
         $customers = $this->findCustomersByEmail($email, $website);
-        if (!$customers) {
+        if ($customers === []) {
             $io->writeln('<error>Customer not found.</error>');
             return Command::FAILURE;
         }
 
         if (!$all) {
             $customers = $this->pickCustomers($input, $io, $customers, true);
-            if (!$customers) {
+            if ($customers === []) {
                 return Command::FAILURE;
             }
         }

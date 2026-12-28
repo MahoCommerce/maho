@@ -132,7 +132,7 @@ class Mage_Eav_Model_Config
             $storeId = $this->_storeId();
         } else {
             // ensure store id is consistent
-            $storeId = (int) $storeId;
+            $storeId = $storeId;
         }
         if (isset($this->_storeInitialized[$storeId]) && $this->_storeInitialized[$storeId]) {
             return;
@@ -399,7 +399,7 @@ class Mage_Eav_Model_Config
         }
 
         // lookup by code
-        if (empty($field) || $field == 'entity_type_code') {
+        if (empty($field) || $field === 'entity_type_code') {
             if (isset($this->_entityTypeByCode[$code])) {
                 return $this->_entityTypeByCode[$code];
             }

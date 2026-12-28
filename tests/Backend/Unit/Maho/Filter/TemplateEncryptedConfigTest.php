@@ -13,8 +13,8 @@ uses(Tests\MahoBackendTestCase::class);
 /**
  * A template expression reads no secret, through any method that it calls.
  */
-describe('Secrets in a template expression', function () {
-    beforeEach(function () {
+describe('Secrets in a template expression', function (): void {
+    beforeEach(function (): void {
         $this->secret = 'template-secret-' . bin2hex(random_bytes(4));
         $this->storeCode = Mage::app()->getStore()->getCode();
         $this->paths = [
@@ -75,7 +75,7 @@ describe('Secrets in a template expression', function () {
         };
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $config = Mage::getConfig();
         foreach ($this->originals as $fullPath => $value) {
             if ($value !== null) {
@@ -89,7 +89,7 @@ describe('Secrets in a template expression', function () {
         }
     });
 
-    it('does not return an encrypted value from store.getConfig() in any letter case of the method name', function (string $method) {
+    it('does not return an encrypted value from store.getConfig() in any letter case of the method name', function (string $method): void {
         $store = ($this->createStore)();
         $filter = ($this->createFilter)(['store' => $store]);
 
@@ -98,7 +98,7 @@ describe('Secrets in a template expression', function () {
             ->and($store->getConfig('paypal/credentials/client_secret'))->toBe($this->secret);
     })->with(['getConfig', 'getconfig', 'GETCONFIG', 'GetConfig']);
 
-    it('does not return an encrypted value through an attribute selector in the path', function (string $directive) {
+    it('does not return an encrypted value through an attribute selector in the path', function (string $directive): void {
         $filter = ($this->createFilter)(['store' => ($this->createStore)()]);
 
         expect($filter->filter($directive))->toBe('');
@@ -108,7 +108,7 @@ describe('Secrets in a template expression', function () {
         'in a condition' => ["{{depend store.getConfig('system/smtp/password@x=')}}set{{/depend}}"],
     ]);
 
-    it('hides an encrypted value that a getter reads, before and after the store caches it', function () {
+    it('hides an encrypted value that a getter reads, before and after the store caches it', function (): void {
         $store = ($this->createStore)();
         $filter = ($this->createFilter)(['reader' => ($this->createReader)($store)]);
 
@@ -119,7 +119,7 @@ describe('Secrets in a template expression', function () {
             ->and($store->getConfig('paypal/credentials/client_secret'))->toBe($this->secret);
     });
 
-    it('hides an encrypted value in the group that contains it, before and after the store caches it', function () {
+    it('hides an encrypted value in the group that contains it, before and after the store caches it', function (): void {
         $store = ($this->createStore)();
         $filter = ($this->createFilter)(['reader' => ($this->createReader)($store)]);
 
@@ -129,7 +129,7 @@ describe('Secrets in a template expression', function () {
             ->and($store->getConfig('paypal/credentials')['client_secret'])->toBe($this->secret);
     });
 
-    it('returns a value that is not encrypted', function () {
+    it('returns a value that is not encrypted', function (): void {
         $store = ($this->createStore)();
         $filter = ($this->createFilter)(['store' => $store]);
 
@@ -138,7 +138,7 @@ describe('Secrets in a template expression', function () {
             ->not->toBe('');
     });
 
-    it('makes decrypt() and tryDecrypt() return an empty string', function () {
+    it('makes decrypt() and tryDecrypt() return an empty string', function (): void {
         $payment = Mage::getModel('payment/info');
         $payment->setData('cc_number_enc', Mage::helper('core')->encrypt('4111111111111111'));
         $filter = ($this->createFilter)(['reader' => ($this->createReader)(($this->createStore)()), 'payment' => $payment]);
@@ -150,7 +150,7 @@ describe('Secrets in a template expression', function () {
             ->and(Mage::helper('core')->decrypt(Mage::helper('core')->encrypt('decrypted')))->toBe('decrypted');
     });
 
-    it('hides a card number that an earlier read decrypted into the payment data', function () {
+    it('hides a card number that an earlier read decrypted into the payment data', function (): void {
         $payment = Mage::getModel('payment/info');
         $payment->setData('cc_number_enc', Mage::helper('core')->encrypt('4111111111111111'));
         $payment->setData('cc_cid_enc', Mage::helper('core')->encrypt('123'));

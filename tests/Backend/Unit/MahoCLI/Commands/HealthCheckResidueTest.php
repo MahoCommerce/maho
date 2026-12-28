@@ -85,7 +85,7 @@ function residueWithModule(string $module, array $files, callable $assert, bool 
         }
         // Deepest first, and only the directories this fixture created.
         $directories = array_unique(array_map(dirname(...), $created));
-        usort($directories, fn(string $a, string $b) => strlen($b) <=> strlen($a));
+        usort($directories, fn(string $a, string $b): int => strlen($b) <=> strlen($a));
         foreach ([...$directories, $base, dirname($base)] as $directory) {
             @rmdir($directory);
         }
@@ -127,7 +127,7 @@ function residueWithResourceVersion(string $code, callable $assert): void
     }
 }
 
-it('reports no residue on a healthy install', function () {
+it('reports no residue on a healthy install', function (): void {
     expect(HealthCheck::findPhantomMethods())->toBe([])
         ->and(HealthCheck::findUnclaimedConfigSections())->toBe(['unclaimed' => [], 'disabled' => []])
         ->and(HealthCheck::findStaleResourceVersions())->toBe(['stale' => [], 'disabled' => []])
@@ -135,12 +135,12 @@ it('reports no residue on a healthy install', function () {
         ->and(HealthCheck::findStaleRegistrations())->toBe([]);
 });
 
-it('flags an active payment method whose model class is gone', function () {
+it('flags an active payment method whose model class is gone', function (): void {
     $code = 'residue_' . uniqid();
 
-    residueWithConfig(["payment/{$code}/active" => '1'], function () use ($code) {
+    residueWithConfig(["payment/{$code}/active" => '1'], function () use ($code): void {
         $findings = HealthCheck::findPhantomMethods();
-        $finding = current(array_filter($findings, fn(array $f) => $f['code'] === $code));
+        $finding = current(array_filter($findings, fn(array $f): bool => $f['code'] === $code));
 
         expect($finding)->not->toBeFalse()
             ->and($finding['section'])->toBe('payment')
@@ -150,28 +150,28 @@ it('flags an active payment method whose model class is gone', function () {
     });
 });
 
-it('flags a shipping carrier whose model class is gone', function () {
+it('flags a shipping carrier whose model class is gone', function (): void {
     $code = 'residue_' . uniqid();
 
-    residueWithConfig(["carriers/{$code}/active" => '1'], function () use ($code) {
+    residueWithConfig(["carriers/{$code}/active" => '1'], function () use ($code): void {
         $codes = array_column(HealthCheck::findPhantomMethods(), 'code');
 
         expect($codes)->toContain($code);
     });
 });
 
-it('leaves an installed payment method alone', function () {
+it('leaves an installed payment method alone', function (): void {
     $codes = array_column(HealthCheck::findPhantomMethods(), 'code');
 
     expect($codes)->not->toContain('checkmo')
         ->and($codes)->not->toContain('flatrate');
 });
 
-it('purges the configuration rows of a phantom method', function () {
+it('purges the configuration rows of a phantom method', function (): void {
     $code = 'residue_' . uniqid();
     $path = "payment/{$code}/active";
 
-    residueWithConfig([$path => '1'], function () use ($code, $path) {
+    residueWithConfig([$path => '1'], function () use ($code, $path): void {
         expect(array_column(HealthCheck::findPhantomMethods(), 'code'))->toContain($code);
 
         $deleted = PhantomMethodScanner::purge([$path]);
@@ -182,7 +182,7 @@ it('purges the configuration rows of a phantom method', function () {
     });
 });
 
-it('leaves the payment method of a disabled module alone', function () {
+it('leaves the payment method of a disabled module alone', function (): void {
     $module = 'Residue_Probe';
     $code = 'residueprobepay';
     $files = [
@@ -196,7 +196,7 @@ it('leaves the payment method of a disabled module alone', function () {
 
     residueWithModule($module, $files, fn() => residueWithConfig(
         ["payment/{$code}/active" => '1', "payment/{$code}/api_key" => 'secret'],
-        function () use ($code) {
+        function () use ($code): void {
             $codes = array_column(HealthCheck::findPhantomMethods(), 'code');
 
             expect($codes)->not->toContain($code)
@@ -205,7 +205,7 @@ it('leaves the payment method of a disabled module alone', function () {
     ));
 });
 
-it('leaves a carrier a module declares for one store view alone', function () {
+it('leaves a carrier a module declares for one store view alone', function (): void {
     // loadToXml() extends the default scope into every store node, so a group declared
     // under <stores><code> lives nowhere else. Reading the default scope alone missed it.
     $module = 'Residue_Scoped';
@@ -219,12 +219,12 @@ it('leaves a carrier a module declares for one store view alone', function () {
         ),
     ];
 
-    residueWithModule($module, $files, function () use ($code) {
+    residueWithModule($module, $files, function () use ($code): void {
         expect(array_column(HealthCheck::findPhantomMethods(), 'code'))->not->toContain($code);
     }, active: true);
 });
 
-it('flags a carrier of one store view whose model class is gone', function () {
+it('flags a carrier of one store view whose model class is gone', function (): void {
     $module = 'Residue_ScopedGone';
     $code = 'residuescopedgone';
     $files = [
@@ -236,16 +236,16 @@ it('flags a carrier of one store view whose model class is gone', function () {
         ),
     ];
 
-    residueWithModule($module, $files, function () use ($code) {
+    residueWithModule($module, $files, function () use ($code): void {
         $findings = HealthCheck::findPhantomMethods();
-        $finding = current(array_filter($findings, fn(array $f) => $f['code'] === $code));
+        $finding = current(array_filter($findings, fn(array $f): bool => $f['code'] === $code));
 
         expect($finding)->not->toBeFalse()
             ->and($finding['active'])->toBeTrue();
     }, active: true);
 });
 
-it('leaves a settings-only payment group that system.xml declares alone', function () {
+it('leaves a settings-only payment group that system.xml declares alone', function (): void {
     // A vendor can give its shared settings their own group and put the model on the
     // methods that use it. The group owns rows and names no model, but it is not residue.
     $module = 'Residue_Shared';
@@ -261,61 +261,61 @@ it('leaves a settings-only payment group that system.xml declares alone', functi
 
     residueWithModule($module, $files, fn() => residueWithConfig(
         ["payment/{$code}/token" => 'secret'],
-        function () use ($code) {
+        function () use ($code): void {
             expect(array_column(HealthCheck::findPhantomMethods(), 'code'))->not->toContain($code);
         },
     ), active: true);
 });
 
-it('flags a config section that no installed module declares', function () {
+it('flags a config section that no installed module declares', function (): void {
     $section = 'residue' . uniqid();
 
-    residueWithConfig(["{$section}/group/field" => '1'], function () use ($section) {
+    residueWithConfig(["{$section}/group/field" => '1'], function () use ($section): void {
         $findings = HealthCheck::findUnclaimedConfigSections();
-        $finding = current(array_filter($findings['unclaimed'], fn(array $f) => $f['section'] === $section));
+        $finding = current(array_filter($findings['unclaimed'], fn(array $f): bool => $f['section'] === $section));
 
         expect($finding)->not->toBeFalse()
             ->and($finding['rows'])->toBe(1);
     });
 });
 
-it('leaves a config section of an installed module alone', function () {
+it('leaves a config section of an installed module alone', function (): void {
     $sections = array_column(HealthCheck::findUnclaimedConfigSections()['unclaimed'], 'section');
 
     expect($sections)->not->toContain('web')
         ->and($sections)->not->toContain('catalog');
 });
 
-it('leaves a cron schedule row alone, because a legacy crontab node claims it', function () {
+it('leaves a cron schedule row alone, because a legacy crontab node claims it', function (): void {
     // A cron backend model writes this path. The declaration is a top-level
     // <crontab><jobs> node, which the scanner used to read as no declaration at all.
-    residueWithConfig(['crontab/jobs/residue_job/schedule/cron_expr' => '0 3 * * *'], function () {
+    residueWithConfig(['crontab/jobs/residue_job/schedule/cron_expr' => '0 3 * * *'], function (): void {
         $sections = array_column(HealthCheck::findUnclaimedConfigSections()['unclaimed'], 'section');
 
         expect($sections)->not->toContain('crontab');
     });
 });
 
-it('flags a version record of a setup resource no module ships', function () {
+it('flags a version record of a setup resource no module ships', function (): void {
     $code = 'residue' . uniqid() . '_setup';
 
-    residueWithResourceVersion($code, function () use ($code) {
+    residueWithResourceVersion($code, function () use ($code): void {
         $findings = HealthCheck::findStaleResourceVersions();
 
         expect(array_column($findings['stale'], 'code'))->toContain($code);
     });
 });
 
-it('never flags the version record of the declarative schema', function () {
+it('never flags the version record of the declarative schema', function (): void {
     $findings = HealthCheck::findStaleResourceVersions();
 
     expect(array_column($findings['stale'], 'code'))->not->toContain(\Maho\Db\Schema\Status::RESOURCE_CODE);
 });
 
-it('purges a stale version record', function () {
+it('purges a stale version record', function (): void {
     $code = 'residue' . uniqid() . '_setup';
 
-    residueWithResourceVersion($code, function () use ($code) {
+    residueWithResourceVersion($code, function () use ($code): void {
         expect(array_column(HealthCheck::findStaleResourceVersions()['stale'], 'code'))->toContain($code);
 
         $deleted = StaleModuleVersionScanner::purge([$code]);
@@ -325,22 +325,22 @@ it('purges a stale version record', function () {
     });
 });
 
-it('flags a table that no installed module declares', function () {
+it('flags a table that no installed module declares', function (): void {
     $table = 'residue' . uniqid();
 
-    residueWithTable($table, function () use ($table) {
+    residueWithTable($table, function () use ($table): void {
         expect(HealthCheck::findUnclaimedTables()['unclaimed'])->toContain($table);
     });
 });
 
-it('leaves a declared table alone', function () {
+it('leaves a declared table alone', function (): void {
     $unclaimed = HealthCheck::findUnclaimedTables()['unclaimed'];
 
     expect($unclaimed)->not->toContain(Mage::getSingleton('core/resource')->getTableName('core/config_data'))
         ->and($unclaimed)->not->toContain(Mage::getSingleton('core/resource')->getTableName('catalog/product'));
 });
 
-it('keeps the residue of a disabled module out of the purge lists', function () {
+it('keeps the residue of a disabled module out of the purge lists', function (): void {
     $module = 'Residue_Probe';
     $section = 'residueprobe';
     $files = [
@@ -354,7 +354,7 @@ it('keeps the residue of a disabled module out of the purge lists', function () 
         "sql/{$section}_setup/.gitkeep" => '',
     ];
 
-    $assert = function () use ($module, $section) {
+    $assert = function () use ($module, $section): void {
         $sections = HealthCheck::findUnclaimedConfigSections();
         $resources = HealthCheck::findStaleResourceVersions();
         $tables = HealthCheck::findUnclaimedTables();
@@ -377,7 +377,7 @@ it('keeps the residue of a disabled module out of the purge lists', function () 
     ));
 });
 
-it('leaves a table a disabled module declares as an entity alone', function () {
+it('leaves a table a disabled module declares as an entity alone', function (): void {
     $module = 'Residue_Probe';
     $section = 'residueprobe';
     $files = [
@@ -388,8 +388,8 @@ it('leaves a table a disabled module declares as an entity alone', function () {
         ),
     ];
 
-    residueWithModule($module, $files, function () use ($section) {
-        residueWithTable("{$section}_thing", function () use ($section) {
+    residueWithModule($module, $files, function () use ($section): void {
+        residueWithTable("{$section}_thing", function () use ($section): void {
             $tables = HealthCheck::findUnclaimedTables();
 
             expect($tables['unclaimed'])->not->toContain("{$section}_thing")
@@ -398,7 +398,7 @@ it('leaves a table a disabled module declares as an entity alone', function () {
     });
 });
 
-it('reports why a callback cannot be resolved', function () {
+it('reports why a callback cannot be resolved', function (): void {
     expect(CallbackResolver::findMissingCallback('core/nosuchmodel', 'run'))->toContain('does not exist')
         ->and(CallbackResolver::findMissingModel('core/nosuchmodel'))->toContain('does not exist')
         ->and(CallbackResolver::findMissingModel(''))->toContain('no model')

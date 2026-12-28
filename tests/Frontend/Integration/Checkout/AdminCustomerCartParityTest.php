@@ -101,7 +101,7 @@ function adminCartLine(Mage_Sales_Model_Quote $quote, int $optionId): array
     return ['qty' => (float) $item->getQty(), 'engraving' => $item->getOptionByCode('option_' . $optionId)?->getValue()];
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -139,7 +139,7 @@ beforeEach(function () {
     )->getId();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getModel('sales/quote')->loadByIdWithoutStore($this->quote->getId())->delete();
     Mage::register('isSecureArea', true, true);
     $this->customer->delete();
@@ -147,7 +147,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('removes a line of the cart and collects the totals again', function () {
+it('removes a line of the cart and collects the totals again', function (): void {
     adminCartRemove((int) $this->customer->getId(), $this->itemId);
 
     $quote = adminCartQuote($this->customer);
@@ -156,13 +156,13 @@ it('removes a line of the cart and collects the totals again', function () {
         ->and((float) $quote->getSubtotal())->toBe(0.0);
 });
 
-it('keeps the cart when the line to remove is not in it', function () {
+it('keeps the cart when the line to remove is not in it', function (): void {
     adminCartRemove((int) $this->customer->getId(), $this->itemId + 1000);
 
     expect(adminCartLine($this->quote, $this->optionId))->toBe(['qty' => 2.0, 'engraving' => 'For Jane']);
 });
 
-it('gives the line the options and the qty of the dialog on both transports', function () {
+it('gives the line the options and the qty of the dialog on both transports', function (): void {
     $fields = ['qty' => 3, 'options' => [$this->optionId => 'For John']];
 
     expect(adminCartConfigure((int) $this->customer->getId(), $this->itemId, $fields))->toBe(['ok' => true])
@@ -173,7 +173,7 @@ it('gives the line the options and the qty of the dialog on both transports', fu
         ->and(adminCartLine($this->quote, $this->optionId))->toBe(['qty' => 4.0, 'engraving' => 'For Ann']);
 });
 
-it('refuses the same qty on both transports', function () {
+it('refuses the same qty on both transports', function (): void {
     $fields = ['qty' => 20000, 'options' => [$this->optionId => 'For Jane']];
 
     expect(adminCartConfigure((int) $this->customer->getId(), $this->itemId, $fields))
@@ -182,7 +182,7 @@ it('refuses the same qty on both transports', function () {
         ->and(adminCartLine($this->quote, $this->optionId))->toBe(['qty' => 2.0, 'engraving' => 'For Jane']);
 });
 
-it('refuses a product that the website no longer sells on both transports', function () {
+it('refuses a product that the website no longer sells on both transports', function (): void {
     Mage::getSingleton('catalog/product_action')->updateAttributes(
         [$this->product->getId()],
         ['status' => Mage_Catalog_Model_Product_Status::STATUS_DISABLED],
@@ -194,8 +194,8 @@ it('refuses a product that the website no longer sells on both transports', func
         ->and(storefrontCartConfigure($this->quote, $this->itemId, ['qty' => 1]))->toBe($message);
 });
 
-describe('kept difference: staff configures a line of a product that the storefront does not show', function () {
-    it('accepts it in the admin and refuses it on the storefront', function () {
+describe('kept difference: staff configures a line of a product that the storefront does not show', function (): void {
+    it('accepts it in the admin and refuses it on the storefront', function (): void {
         Mage::getSingleton('catalog/product_action')->updateAttributes(
             [$this->product->getId()],
             ['visibility' => Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE],

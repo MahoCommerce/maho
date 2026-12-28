@@ -315,7 +315,7 @@ class Sqlite extends AbstractPdoAdapter
 
         // Convert named bind to positional
         $isNamedBind = false;
-        if ($bind) {
+        if ($bind !== []) {
             foreach ($bind as $k => $v) {
                 if (!is_int($k)) {
                     $isNamedBind = true;
@@ -842,16 +842,16 @@ class Sqlite extends AbstractPdoAdapter
         }
 
         $updateFields = [];
-        if (empty($fields)) {
+        if ($fields === []) {
             $fields = $cols;
         }
 
         // Get the conflict columns (unique constraint matching insert cols, or primary key)
         $conflictColumns = $this->_getConflictColumns($table, $cols, $fields);
-        if (empty($conflictColumns)) {
+        if ($conflictColumns === []) {
             $conflictColumns = $this->_getPrimaryKeyColumns($table, $cols);
         }
-        if (empty($conflictColumns)) {
+        if ($conflictColumns === []) {
             // Fall back to first column if no primary key
             $conflictColumns = [$cols[0]];
         }
@@ -880,7 +880,7 @@ class Sqlite extends AbstractPdoAdapter
 
         $insertSql = $this->_getInsertSqlQuery($table, $cols, $values);
 
-        if ($updateFields) {
+        if ($updateFields !== []) {
             $conflictCols = array_map($this->quoteIdentifier(...), $conflictColumns);
             $insertSql .= sprintf(
                 ' ON CONFLICT (%s) DO UPDATE SET %s',
@@ -925,18 +925,18 @@ class Sqlite extends AbstractPdoAdapter
 
             $indexCols = $index['COLUMNS_LIST'];
             // Check if all index columns are in the insert data
-            if (!empty($insertCols) && !array_diff($indexCols, $insertCols)) {
+            if ($insertCols !== [] && !array_diff($indexCols, $insertCols)) {
                 return $indexCols;
             }
         }
 
         // If no matching unique index was found and retry is allowed,
         // the DDL cache might be stale - reset it and try once more
-        if ($allowRetry && !empty($insertCols)) {
+        if ($allowRetry && $insertCols !== []) {
             $this->resetDdlCache($tableName);
             $result = $this->_getPrimaryKeyColumns($table, $insertCols, false);
             // If we found a unique index after cache reset, return it
-            if (!empty($result) && $result !== ($indexes['PRIMARY']['COLUMNS_LIST'] ?? [])) {
+            if ($result !== [] && $result !== ($indexes['PRIMARY']['COLUMNS_LIST'] ?? [])) {
                 return $result;
             }
         }
@@ -1000,7 +1000,7 @@ class Sqlite extends AbstractPdoAdapter
         $bind = [];
         $columnsCount = count($columns);
         foreach ($data as $row) {
-            if ($columnsCount != count($row)) {
+            if ($columnsCount !== count($row)) {
                 throw new \Maho\Db\Exception('Invalid data for insert');
             }
             $values[] = $this->_prepareInsertData($row, $bind);
@@ -1164,14 +1164,10 @@ class Sqlite extends AbstractPdoAdapter
     #[\Override]
     public function multiQuery(string $sql): array
     {
-        try {
-            $stmts = $this->_splitMultiQuery($sql);
-            $result = [];
-            foreach ($stmts as $stmt) {
-                $result[] = $this->raw_query($stmt);
-            }
-        } catch (\Exception $e) {
-            throw $e;
+        $stmts = $this->_splitMultiQuery($sql);
+        $result = [];
+        foreach ($stmts as $stmt) {
+            $result[] = $this->raw_query($stmt);
         }
 
         $this->resetDdlCache();
@@ -1650,7 +1646,7 @@ class Sqlite extends AbstractPdoAdapter
         };
 
         $query = sprintf('%s %s', $insertType, $this->quoteIdentifier($table));
-        if ($fields) {
+        if ($fields !== []) {
             $columns = array_map($this->quoteIdentifier(...), $fields);
             $query = sprintf('%s (%s)', $query, implode(', ', $columns));
         }
@@ -1712,7 +1708,7 @@ class Sqlite extends AbstractPdoAdapter
             }
         }
 
-        if ($setClauses) {
+        if ($setClauses !== []) {
             $query .= sprintf(' SET %s', implode(', ', $setClauses));
         }
 
@@ -1734,7 +1730,7 @@ class Sqlite extends AbstractPdoAdapter
         }
 
         $pkColumns = $this->_getPrimaryKeyColumns($actualTableName);
-        if (empty($pkColumns)) {
+        if ($pkColumns === []) {
             $tableColumns = array_keys($this->describeTable($actualTableName));
             if (in_array('entity_id', $tableColumns)) {
                 $pkColumns = ['entity_id'];
@@ -1956,7 +1952,7 @@ class Sqlite extends AbstractPdoAdapter
         }
 
         // Branch covers both TYPE_DATETIME and TYPE_TIMESTAMP (value-equal aliases).
-        if ($ddlType == \Maho\Db\Ddl\Table::TYPE_DATETIME) {
+        if ($ddlType === \Maho\Db\Ddl\Table::TYPE_DATETIME) {
             if ($cDefault === null) {
                 $cDefault = new \Maho\Db\Expr('NULL');
             } elseif ($cDefault == \Maho\Db\Ddl\Table::TIMESTAMP_INIT) {
@@ -2001,7 +1997,7 @@ class Sqlite extends AbstractPdoAdapter
         $columns = $table->getColumns();
         $hasIdentity = false;
 
-        if (empty($columns)) {
+        if ($columns === []) {
             throw new \Maho\Db\Exception('Table columns are not defined');
         }
 
@@ -2034,7 +2030,7 @@ class Sqlite extends AbstractPdoAdapter
         }
 
         // Add composite PRIMARY KEY if no identity column and multiple primary columns
-        if (!$hasIdentity && !empty($primary) && count($primary) > 0) {
+        if (!$hasIdentity && $primary !== [] && count($primary) > 0) {
             $hasInlinePrimary = array_any($definition, fn(string $def): bool => str_contains($def, 'PRIMARY KEY'));
             if (!$hasInlinePrimary) {
                 asort($primary, SORT_NUMERIC);
@@ -2070,7 +2066,7 @@ class Sqlite extends AbstractPdoAdapter
         $definition = [];
         $relations = $table->getForeignKeys();
 
-        if (!empty($relations)) {
+        if ($relations !== []) {
             foreach ($relations as $fkData) {
                 $onDelete = $this->_getDdlAction($fkData['ON_DELETE']);
                 $onUpdate = $this->_getDdlAction($fkData['ON_UPDATE']);
@@ -2346,7 +2342,7 @@ class Sqlite extends AbstractPdoAdapter
     #[\Override]
     public function renameTablesBatch(array $tablePairs): bool
     {
-        if (count($tablePairs) == 0) {
+        if (count($tablePairs) === 0) {
             throw new \Maho\Db\Exception('Please provide tables for rename');
         }
 
@@ -2499,7 +2495,7 @@ class Sqlite extends AbstractPdoAdapter
             return true;
         }
 
-        if ($keyName == 'PRIMARY') {
+        if ($keyName === 'PRIMARY') {
             // SQLite cannot drop primary key
             return true;
         }
@@ -2646,7 +2642,7 @@ class Sqlite extends AbstractPdoAdapter
                 }
             } elseif ($key !== null && array_key_exists($key, $conditionKeyMap)) {
                 $value = $condition[$key];
-                if (($key == 'seq') || ($key == 'sneq')) {
+                if (($key === 'seq') || ($key === 'sneq')) {
                     $key = $this->_transformStringSqlCondition($key, $value);
                 }
                 $query = $this->_prepareQuotedSqlCondition($conditionKeyMap[$key], $value, $fieldName);
@@ -2672,9 +2668,9 @@ class Sqlite extends AbstractPdoAdapter
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
-            return ($conditionKey == 'seq') ? 'null' : 'notnull';
+            return ($conditionKey === 'seq') ? 'null' : 'notnull';
         }
-        return ($conditionKey == 'seq') ? 'eq' : 'neq';
+        return ($conditionKey === 'seq') ? 'eq' : 'neq';
     }
 
     /**
@@ -2815,8 +2811,8 @@ class Sqlite extends AbstractPdoAdapter
     ): self {
         $onDelete = strtoupper($onDelete);
 
-        if ($onDelete == AdapterInterface::FK_ACTION_CASCADE
-            || $onDelete == AdapterInterface::FK_ACTION_RESTRICT
+        if ($onDelete === AdapterInterface::FK_ACTION_CASCADE
+            || $onDelete === AdapterInterface::FK_ACTION_RESTRICT
         ) {
             $sql = sprintf(
                 'DELETE FROM %s WHERE %s NOT IN (SELECT %s FROM %s WHERE %s IS NOT NULL)',
@@ -2827,7 +2823,7 @@ class Sqlite extends AbstractPdoAdapter
                 $this->quoteIdentifier($refColumnName),
             );
             $this->raw_query($sql);
-        } elseif ($onDelete == AdapterInterface::FK_ACTION_SET_NULL) {
+        } elseif ($onDelete === AdapterInterface::FK_ACTION_SET_NULL) {
             $sql = sprintf(
                 'UPDATE %s SET %s = NULL WHERE %s NOT IN (SELECT %s FROM %s WHERE %s IS NOT NULL)',
                 $this->quoteIdentifier($tableName),

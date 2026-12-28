@@ -50,7 +50,7 @@ function urlRewriteViaApi(array $body, ?int $id = null, bool $delete = false): a
         'PUT' => new Put(),
         default => new Post(),
     };
-    return AdminApiParity::api($request, fn() => new UrlRewriteProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): ?UrlRewrite => new UrlRewriteProcessor(AdminApiParity::adminSecurity())
         ->process($delete ? null : $dto, $operation, $id ? ['id' => $id] : [], ['request' => $request]));
 }
 
@@ -63,16 +63,16 @@ function urlRewriteParityCleanup(): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     urlRewriteParityCleanup();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     urlRewriteParityCleanup();
 });
 
-it('saves the same custom rewrite on both transports', function () {
+it('saves the same custom rewrite on both transports', function (): void {
     $admin = urlRewriteViaAdmin([
         'store_id' => $this->storeId,
         'request_path' => 'PEST-PARITY-ADMIN.html',
@@ -97,7 +97,7 @@ it('saves the same custom rewrite on both transports', function () {
         ->and($api['result']->isSystem)->toBeFalse();
 });
 
-it('rejects a request path that another rewrite of the store view has on both transports', function () {
+it('rejects a request path that another rewrite of the store view has on both transports', function (): void {
     urlRewriteViaApi(['storeId' => $this->storeId, 'requestPath' => 'pest-parity-taken.html', 'idPath' => 'pest/parity/one', 'targetPath' => 'contacts']);
 
     $admin = urlRewriteViaAdmin(['store_id' => $this->storeId, 'request_path' => 'pest-parity-taken.html', 'id_path' => 'pest/parity/two', 'target_path' => 'contacts']);
@@ -109,7 +109,7 @@ it('rejects a request path that another rewrite of the store view has on both tr
         ->and($api['errors'])->toBe([$message]);
 });
 
-it('gives the same field errors on both transports', function () {
+it('gives the same field errors on both transports', function (): void {
     $admin = urlRewriteViaAdmin(['store_id' => $this->storeId, 'request_path' => 'pest-parity//bad.html', 'options' => 'X', 'id_path' => '', 'target_path' => '']);
     $api = urlRewriteViaApi(['storeId' => $this->storeId, 'requestPath' => 'pest-parity//bad.html', 'options' => 'X']);
 
@@ -118,7 +118,7 @@ it('gives the same field errors on both transports', function () {
         ->and($admin['errors'])->toBe($api['errors']);
 });
 
-it('answers a missing rewrite as not found on both transports', function () {
+it('answers a missing rewrite as not found on both transports', function (): void {
     $admin = urlRewriteViaAdmin(['id' => 999999999, 'store_id' => $this->storeId, 'request_path' => 'pest-parity-missing.html']);
     $api = urlRewriteViaApi(['description' => 'x'], 999999999);
 
@@ -126,8 +126,8 @@ it('answers a missing rewrite as not found on both transports', function () {
         ->and($api['status'])->toBe(404);
 });
 
-describe('a system rewrite', function () {
-    beforeEach(function () {
+describe('a system rewrite', function (): void {
+    beforeEach(function (): void {
         $this->system = Mage::getModel('core/url_rewrite')
             ->setStoreId($this->storeId)
             ->setIdPath('pest/parity/system')
@@ -137,7 +137,7 @@ describe('a system rewrite', function () {
         $this->system->save();
     });
 
-    it('lets the admin page change its description', function () {
+    it('lets the admin page change its description', function (): void {
         $admin = urlRewriteViaAdmin([
             'id' => (int) $this->system->getId(),
             'request_path' => 'pest-parity-system.html',
@@ -150,7 +150,7 @@ describe('a system rewrite', function () {
             ->and(Mage::getModel('core/url_rewrite')->load($this->system->getId())->getDescription())->toBe('Changed in the admin');
     });
 
-    it('lets the API change its description and delete it, as the admin page does', function () {
+    it('lets the API change its description and delete it, as the admin page does', function (): void {
         $update = urlRewriteViaApi(['description' => 'Changed in the API'], (int) $this->system->getId());
         $saved = Mage::getModel('core/url_rewrite')->load($this->system->getId());
         expect($update['status'])->toBe(200)
@@ -162,7 +162,7 @@ describe('a system rewrite', function () {
             ->and(Mage::getModel('core/url_rewrite')->load($this->system->getId())->getId())->toBeNull();
     });
 
-    it('keeps its store view on the API, as the admin form does', function () {
+    it('keeps its store view on the API, as the admin form does', function (): void {
         $otherStoreId = (int) array_key_last(array_diff_key(Mage::app()->getStores(), [$this->storeId => true]));
 
         $update = urlRewriteViaApi(['storeId' => $otherStoreId], (int) $this->system->getId());
@@ -173,14 +173,14 @@ describe('a system rewrite', function () {
     });
 });
 
-it('refuses a redirect type that the form does not have in the service', function () {
+it('refuses a redirect type that the form does not have in the service', function (): void {
     $rewrite = Mage::getModel('core/url_rewrite')->setStoreId($this->storeId)->setIdPath('pest/parity/direct')
         ->setRequestPath('pest-parity-direct.html')->setTargetPath('contacts')->setOptions('X');
 
     expect(fn() => Mage::getService('core/url_rewrite')->save($rewrite))->toThrow(Mage_Core_Exception_Input::class, 'The redirect must be');
 });
 
-it('lets a script save a rewrite of the admin store without a target path, as before the service', function () {
+it('lets a script save a rewrite of the admin store without a target path, as before the service', function (): void {
     $rewrite = Mage::getModel('core/url_rewrite')->setStoreId(Mage_Core_Model_App::ADMIN_STORE_ID)
         ->setIdPath('pest/parity/script')->setRequestPath('pest-parity-script.html');
     $rewrite->save();
@@ -191,8 +191,8 @@ it('lets a script save a rewrite of the admin store without a target path, as be
         ->and($saved->getTargetPath())->toBeNull();
 });
 
-describe('custom rewrites of a category', function () {
-    beforeEach(function () {
+describe('custom rewrites of a category', function (): void {
+    beforeEach(function (): void {
         $this->category = Mage::getModel('core/url_rewrite')->getCollection()
             ->addFieldToFilter('store_id', $this->storeId)
             ->addFieldToFilter('is_system', 1)
@@ -202,7 +202,7 @@ describe('custom rewrites of a category', function () {
         $this->categoryId = (int) $this->category->getCategoryId();
     });
 
-    it('saves several custom rewrites for the same category on both transports', function () {
+    it('saves several custom rewrites for the same category on both transports', function (): void {
         $first = urlRewriteViaAdmin(['category' => $this->categoryId, 'store_id' => $this->storeId, 'request_path' => 'pest-parity-old-1.html', 'options' => 'RP']);
         $second = urlRewriteViaAdmin(['category' => $this->categoryId, 'store_id' => $this->storeId, 'request_path' => 'pest-parity-old-2.html', 'options' => 'RP']);
         $third = urlRewriteViaApi(['storeId' => $this->storeId, 'categoryId' => $this->categoryId, 'requestPath' => 'pest-parity-old-3.html', 'options' => 'RP']);
@@ -220,7 +220,7 @@ describe('custom rewrites of a category', function () {
         }
     });
 
-    it('keeps the ID path of a custom rewrite when the admin page saves it again', function () {
+    it('keeps the ID path of a custom rewrite when the admin page saves it again', function (): void {
         urlRewriteViaAdmin(['category' => $this->categoryId, 'store_id' => $this->storeId, 'request_path' => 'pest-parity-old-1.html']);
         $saved = Mage::getModel('core/url_rewrite')->setStoreId($this->storeId)->loadByRequestPath('pest-parity-old-1.html');
 
@@ -232,7 +232,7 @@ describe('custom rewrites of a category', function () {
             ->and($reloaded->getIdPath())->toBe($saved->getIdPath());
     });
 
-    it('redirects to the system rewrite when an older custom rewrite has the same ID path', function () {
+    it('redirects to the system rewrite when an older custom rewrite has the same ID path', function (): void {
         Mage::getModel('core/url_rewrite')
             ->setStoreId($this->storeId)
             ->setCategoryId($this->categoryId)
@@ -249,8 +249,8 @@ describe('custom rewrites of a category', function () {
             ->and($api['result']->targetPath)->toBe($this->category->getRequestPath());
     });
 
-    it('saves an old custom redirect two times when its category has no system rewrite', function () {
-        $rootId = (int) Mage::app()->getStore($this->storeId)->getRootCategoryId();
+    it('saves an old custom redirect two times when its category has no system rewrite', function (): void {
+        $rootId = Mage::app()->getStore($this->storeId)->getRootCategoryId();
         $legacy = Mage::getModel('core/url_rewrite')
             ->setStoreId($this->storeId)
             ->setCategoryId($rootId)

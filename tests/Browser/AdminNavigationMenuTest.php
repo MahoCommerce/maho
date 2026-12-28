@@ -14,15 +14,15 @@ uses(MahoBrowserTestCase::class)->group('browser');
 const NAV_MENU_ADMIN_USER = 'nav-menu-admin';
 const NAV_MENU_ADMIN_PASSWORD = 'Password123!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(NAV_MENU_ADMIN_USER, NAV_MENU_ADMIN_PASSWORD);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(NAV_MENU_ADMIN_USER);
 });
 
-it('hides a closed submenu, and opens it on hover and on keyboard focus but not after a click', function () {
+it('hides a closed submenu, and opens it on hover and on keyboard focus but not after a click', function (): void {
     $pw = adminLoginAndVisit(NAV_MENU_ADMIN_USER, NAV_MENU_ADMIN_PASSWORD, '/admin/dashboard', '.nav-bar:visible')->page();
     $catalog = $pw->locator('#nav-admin-catalog');
     $products = $pw->locator('#nav-admin-catalog + ul.d-menu > li > a')->first();

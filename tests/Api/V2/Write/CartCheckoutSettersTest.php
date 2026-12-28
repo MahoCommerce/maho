@@ -23,6 +23,8 @@ afterAll(function (): void {
 
 /**
  * A complete US checkout address in the API camelCase shape.
+ *
+ * @return array<string, string[]|string>
  */
 function checkoutSetterAddress(): array
 {
@@ -117,8 +119,8 @@ describe('guest cart step-wise checkout setters', function (): void {
         expect($withAddress['status'])->toBe(200);
 
         $available = $withAddress['json']['availableShippingMethods'] ?? [];
-        $free = array_values(array_filter($available, fn($m) => $m['carrierCode'] === 'freeshipping'));
-        if (empty($free)) {
+        $free = array_values(array_filter($available, fn($m): bool => $m['carrierCode'] === 'freeshipping'));
+        if ($free === []) {
             $this->markTestSkipped('freeshipping is not available in this store');
         }
 

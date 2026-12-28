@@ -12,7 +12,7 @@ use Maho\Db\Adapter\Pdo\Mysql;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if ($this->adapter instanceof Mysql) {
         $this->markTestSkipped('MySQL checks a foreign key at once, so its COMMIT cannot fail on one.');
@@ -26,7 +26,7 @@ beforeEach(function () {
     );
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if (!($this->adapter instanceof Mysql)) {
         while ($this->adapter->getTransactionLevel() > 0) {
             $this->adapter->rollBack();
@@ -36,7 +36,7 @@ afterEach(function () {
     }
 });
 
-it('ends the transaction when the COMMIT fails', function () {
+it('ends the transaction when the COMMIT fails', function (): void {
     $this->adapter->beginTransaction();
     $this->adapter->query('INSERT INTO test_commit_child (id, parent_id) VALUES (1, 999)');
 

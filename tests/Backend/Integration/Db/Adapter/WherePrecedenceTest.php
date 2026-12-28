@@ -11,7 +11,7 @@ use Maho\Db\Expr;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->table = 'test_where_precedence_' . uniqid();
     $this->adapter->query(sprintf(
@@ -27,11 +27,11 @@ beforeEach(function () {
     $this->adapter->insertMultiple($this->table, $this->rows);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->adapter->dropTable($this->table);
 });
 
-it('keeps OR terms within the selected option when writing rows', function (string $form, int $storeId, string $operation) {
+it('keeps OR terms within the selected option when writing rows', function (string $form, int $storeId, string $operation): void {
     $storeCondition = "store_id = $storeId OR store_id = 0";
     $where = match ($form) {
         'bound' => ['option_id = ?' => 1, 'store_id = ? OR store_id = 0' => $storeId],
@@ -65,7 +65,7 @@ it('keeps OR terms within the selected option when writing rows', function (stri
     ->with([0, 2])
     ->with(['delete', 'update']);
 
-it('preserves string and empty WHERE behavior', function (string $where, string $operation) {
+it('preserves string and empty WHERE behavior', function (string $where, string $operation): void {
     $expected = [];
     $affectedCount = 0;
     foreach ($this->rows as $row) {

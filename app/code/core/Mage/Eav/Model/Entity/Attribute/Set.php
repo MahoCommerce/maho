@@ -191,9 +191,9 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
             $attributeIds[] = $attribute->getAttributeId();
         }
 
-        if ($attributeIds) {
+        if ($attributeIds !== []) {
             $setInfo = $this->_getResource()
-                ->getSetInfo($attributeIds, $setId === null ? null : (int) $setId);
+                ->getSetInfo($attributeIds, $setId);
 
             foreach ($attributes as $attribute) {
                 $attribute = $config->getAttribute($entityType, $attribute);

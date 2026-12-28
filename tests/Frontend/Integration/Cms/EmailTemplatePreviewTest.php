@@ -48,15 +48,15 @@ function emailPreviewRender(string $text, string $subject = 'Hello'): string
     return (string) $response->getBody();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::unregister(Mage_Cms_Model_Preview::REGISTRY_KEY);
 });
 
-it('renders the draft as a whole email, with the subject, the content markers and the frame script', function () {
+it('renders the draft as a whole email, with the subject, the content markers and the frame script', function (): void {
     $html = emailPreviewRender('<h1>Draft heading</h1><p>Draft text for {{var customer.name}}</p>', 'Hi {{var customer.name}}');
 
     expect($html)->toContain('<!DOCTYPE html>')
@@ -69,7 +69,7 @@ it('renders the draft as a whole email, with the subject, the content markers an
         ->and(strpos($html, Mage_Cms_Model_Preview::MARKER_END))->toBeGreaterThan(strpos($html, 'Draft text for'));
 });
 
-it('removes a script from the content of the draft', function () {
+it('removes a script from the content of the draft', function (): void {
     $html = emailPreviewRender('<p>Safe</p><script>alert("draft")</script><p><img src="x" onerror="alert(1)"></p>');
 
     expect($html)->toContain('Safe')
@@ -77,7 +77,7 @@ it('removes a script from the content of the draft', function () {
         ->not->toContain('onerror');
 });
 
-it('shows a sample order with its items, addresses and documents, and reads no order of the store', function () {
+it('shows a sample order with its items, addresses and documents, and reads no order of the store', function (): void {
     $latest = Mage::getResourceModel('sales/order_collection')->setOrder('entity_id', 'DESC')->setPageSize(1)->getFirstItem();
     $realNumber = (string) $latest->getIncrementId();
 

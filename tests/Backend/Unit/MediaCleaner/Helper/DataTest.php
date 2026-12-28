@@ -14,7 +14,7 @@ use Maho\Storage\MountRegistry;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Maho_MediaCleaner_Helper_Data', function () {
+describe('Maho_MediaCleaner_Helper_Data', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_mediacleaner_' . uniqid();
         mkdir($this->root, 0777, true);

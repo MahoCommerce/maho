@@ -185,7 +185,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
             }
         }
 
-        return empty($containersFiltered) ? $containersAll : $containersFiltered;
+        return $containersFiltered === [] ? $containersAll : $containersFiltered;
     }
 
     /**
@@ -403,7 +403,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
             $handlingAction = self::HANDLING_ACTION_PERORDER;
         }
 
-        return $handlingAction == self::HANDLING_ACTION_PERPACKAGE
+        return $handlingAction === self::HANDLING_ACTION_PERPACKAGE
             ? $this->_getPerpackagePrice($cost, $handlingType, $handlingFee)
             : $this->_getPerorderPrice($cost, $handlingType, $handlingFee);
     }
@@ -413,7 +413,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      */
     protected function _getPerpackagePrice(float $cost, string $handlingType, float $handlingFee): float
     {
-        if ($handlingType == self::HANDLING_TYPE_PERCENT) {
+        if ($handlingType === self::HANDLING_TYPE_PERCENT) {
             return ($cost + ($cost * $handlingFee / 100)) * $this->_numBoxes;
         }
 
@@ -425,7 +425,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      */
     protected function _getPerorderPrice(float $cost, string $handlingType, float $handlingFee): float
     {
-        if ($handlingType == self::HANDLING_TYPE_PERCENT) {
+        if ($handlingType === self::HANDLING_TYPE_PERCENT) {
             return ($cost * $this->_numBoxes) + ($cost * $this->_numBoxes * $handlingFee / 100);
         }
 

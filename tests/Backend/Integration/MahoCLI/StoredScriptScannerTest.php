@@ -32,7 +32,7 @@ function storedScriptCliCheck(): array
     return [new ReflectionMethod($command, 'checkStoredScripts')->invoke($command, $output, false), $output->fetch()];
 }
 
-it('reports a sanitized field as an error and a field that keeps scripts as a warning', function () {
+it('reports a sanitized field as an error and a field that keeps scripts as a warning', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $write = $resource->getConnection('core_write');
     $blockTable = $resource->getTableName('cms_block');
@@ -90,7 +90,7 @@ it('reports a sanitized field as an error and a field that keeps scripts as a wa
     }
 });
 
-it('scans the WYSIWYG catalog attributes only when asked', function () {
+it('scans the WYSIWYG catalog attributes only when asked', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $write = $resource->getConnection('core_write');
     $valueTable = $resource->getTableName('catalog_product_entity_text');
@@ -118,7 +118,7 @@ it('scans the WYSIWYG catalog attributes only when asked', function () {
     }
 });
 
-it('reports a script in a layout update and in a custom variable as a warning', function () {
+it('reports a script in a layout update and in a custom variable as a warning', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $write = $resource->getConnection('core_write');
     $layoutTable = $resource->getTableName('core_layout_update');
@@ -157,7 +157,7 @@ it('reports a script in a layout update and in a custom variable as a warning', 
     }
 });
 
-it('reports a script in a product custom layout update as a warning', function () {
+it('reports a script in a product custom layout update as a warning', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $write = $resource->getConnection('core_write');
     $valueTable = $resource->getTableName('catalog_product_entity_text');
@@ -198,7 +198,7 @@ it('reports a script in a product custom layout update as a warning', function (
     }
 });
 
-it('scans a user-defined blog attribute that allows HTML and skips one that does not', function () {
+it('scans a user-defined blog attribute that allows HTML and skips one that does not', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $write = $resource->getConnection('core_write');
     $valueTable = $resource->getTableName('blog_post_entity_varchar');
@@ -267,7 +267,7 @@ it('scans a user-defined blog attribute that allows HTML and skips one that does
     }
 });
 
-it('fails the CLI check for a script in a sanitized field and not for a script that is only a warning', function () {
+it('fails the CLI check for a script in a sanitized field and not for a script that is only a warning', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $write = $resource->getConnection('core_write');
     $blockTable = $resource->getTableName('cms_block');
@@ -276,7 +276,7 @@ it('fails the CLI check for a script in a sanitized field and not for a script t
 
     $errors = array_filter(
         StoredScriptScanner::scan(),
-        fn(array $finding) => $finding['severity'] === StoredScriptScanner::SEVERITY_ERROR,
+        fn(array $finding): bool => $finding['severity'] === StoredScriptScanner::SEVERITY_ERROR,
     );
     if ($errors !== []) {
         $this->markTestSkipped('The test database already holds a script that a save removes.');
@@ -318,7 +318,7 @@ it('fails the CLI check for a script in a sanitized field and not for a script t
     }
 });
 
-it('reports a script in a sanitized field as an error on the admin page', function () {
+it('reports a script in a sanitized field as an error on the admin page', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $write = $resource->getConnection('core_write');
     $blockTable = $resource->getTableName('cms_block');
@@ -334,7 +334,7 @@ it('reports a script in a sanitized field as an error on the admin page', functi
     try {
         $rows = array_values(array_filter(
             HealthCheck::getCheckResults(),
-            fn(array $row) => $row['check'] === 'Scripts in Stored Content',
+            fn(array $row): bool => $row['check'] === 'Scripts in Stored Content',
         ));
 
         expect($rows)->toHaveCount(1)

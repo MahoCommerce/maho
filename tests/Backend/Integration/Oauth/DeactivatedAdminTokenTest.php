@@ -64,7 +64,7 @@ function deactivatedAdminTokenIsRevoked(Mage_Oauth_Model_Token $token): bool
     return (bool) Mage::getModel('oauth/token')->load($token->getId())->getRevoked();
 }
 
-it('revokes the tokens of an admin user that is deactivated', function () {
+it('revokes the tokens of an admin user that is deactivated', function (): void {
     $user = deactivatedAdminTokenCreateAdmin();
     $other = deactivatedAdminTokenCreateAdmin();
 
@@ -82,7 +82,7 @@ it('revokes the tokens of an admin user that is deactivated', function () {
     }
 });
 
-it('keeps the tokens of an admin user that a save leaves active', function () {
+it('keeps the tokens of an admin user that a save leaves active', function (): void {
     $user = deactivatedAdminTokenCreateAdmin();
 
     try {

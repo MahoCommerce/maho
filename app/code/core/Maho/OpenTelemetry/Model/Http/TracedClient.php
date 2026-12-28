@@ -84,7 +84,7 @@ class Maho_OpenTelemetry_Model_Http_TracedClient implements HttpClientInterface
         try {
             // Inject W3C Trace Context headers for distributed tracing
             $propagationHeaders = $this->_tracer->getTracePropagationHeaders($urlParts['host'] ?? '', $span);
-            if (!empty($propagationHeaders)) {
+            if ($propagationHeaders !== []) {
                 // A named entry at the end replaces every earlier value of the header, in any case or format.
                 // A raw line does not: Symfony adds it to the earlier raw lines of the same header.
                 foreach ($propagationHeaders as $name => $value) {

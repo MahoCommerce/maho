@@ -42,13 +42,13 @@ function fixerioQuery(string $url): array
     return $query;
 }
 
-describe('Fixer.io currency import', function () {
-    beforeEach(function () {
+describe('Fixer.io currency import', function (): void {
+    beforeEach(function (): void {
         FixerioHarness::storeApiKey('test-access-key');
         $this->requests = [];
     });
 
-    it('asks the service for every allowed currency in a single request', function () {
+    it('asks the service for every allowed currency in a single request', function (): void {
         $importer = (new FixerioHarness())
             ->setCurrencies(['GBP', 'USD'], ['EUR', 'USD'])
             ->setHttpClient(fixerioClient($this->requests, fixerioRates(['GBP' => 0.85, 'USD' => 1.10])));
@@ -65,7 +65,7 @@ describe('Fixer.io currency import', function () {
         expect(explode(',', $query['symbols']))->toEqualCanonicalizing(['EUR', 'GBP', 'USD']);
     });
 
-    it('derives cross-rates for each base currency from the EUR-based response', function () {
+    it('derives cross-rates for each base currency from the EUR-based response', function (): void {
         $importer = (new FixerioHarness())
             ->setCurrencies(['EUR', 'GBP', 'USD'], ['EUR', 'USD'])
             ->setHttpClient(fixerioClient($this->requests, fixerioRates(['GBP' => 0.85, 'USD' => 1.10])));
@@ -84,7 +84,7 @@ describe('Fixer.io currency import', function () {
         expect($rates['USD']['GBP'])->toEqualWithDelta(0.85 / 1.10, 0.000001);
     });
 
-    it('reports an invalid API key instead of writing rates', function () {
+    it('reports an invalid API key instead of writing rates', function (): void {
         $importer = (new FixerioHarness())
             ->setCurrencies(['EUR', 'USD'], ['USD'])
             ->setHttpClient(fixerioClient($this->requests, fixerioError(101, 'invalid_access_key')));
@@ -96,7 +96,7 @@ describe('Fixer.io currency import', function () {
         expect($rates)->toBe(['USD' => ['EUR' => null, 'USD' => null]]);
     });
 
-    it('maps the other documented service error codes', function () {
+    it('maps the other documented service error codes', function (): void {
         $cases = [
             [102, 'The account this API request is coming from is inactive.'],
             [104, 'The maximum allowed API amount of monthly API requests has been reached.'],
@@ -117,7 +117,7 @@ describe('Fixer.io currency import', function () {
         }
     });
 
-    it('falls back to a generic message for an unrecognized response', function () {
+    it('falls back to a generic message for an unrecognized response', function (): void {
         $importer = (new FixerioHarness())
             ->setCurrencies(['EUR', 'USD'], ['USD'])
             ->setHttpClient(fixerioClient($this->requests, '<html>gateway error</html>'));
@@ -128,7 +128,7 @@ describe('Fixer.io currency import', function () {
         expect($rates['USD'])->toBe(['EUR' => null, 'USD' => null]);
     });
 
-    it('does not call the service when no API key is configured', function () {
+    it('does not call the service when no API key is configured', function (): void {
         FixerioHarness::storeApiKey('');
 
         $importer = (new FixerioHarness())
@@ -143,7 +143,7 @@ describe('Fixer.io currency import', function () {
         expect($rates['USD'])->toBe(['EUR' => null, 'USD' => null]);
     });
 
-    it('keeps the rates it got and flags only the currencies the service omitted', function () {
+    it('keeps the rates it got and flags only the currencies the service omitted', function (): void {
         $importer = (new FixerioHarness())
             ->setCurrencies(['EUR', 'GBP', 'USD'], ['USD'])
             ->setHttpClient(fixerioClient($this->requests, fixerioRates(['USD' => 1.10])));
@@ -155,7 +155,7 @@ describe('Fixer.io currency import', function () {
         expect($importer->getMessages())->toBe(['Unable to calculate rate for USD to GBP.']);
     });
 
-    it('retries once when the request fails at transport level', function () {
+    it('retries once when the request fails at transport level', function (): void {
         $attempts = 0;
         $client = new MockHttpClient(function () use (&$attempts): MockResponse {
             $attempts++;
@@ -175,7 +175,7 @@ describe('Fixer.io currency import', function () {
         expect($rates['USD']['EUR'])->toEqualWithDelta(1 / 1.10, 0.000001);
     });
 
-    it('sends the stored key decrypted, exactly as it was entered in the admin', function () {
+    it('sends the stored key decrypted, exactly as it was entered in the admin', function (): void {
         $key = 'aB3-key_with.punctuation';
         FixerioHarness::storeApiKey($key);
 

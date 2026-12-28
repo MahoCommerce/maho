@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class);
 
-it('generates valid RSS 2.0 XML', function () {
+it('generates valid RSS 2.0 XML', function (): void {
     $rss = Mage::getModel('rss/rss');
 
     $rss->_addHeader([
@@ -80,7 +80,7 @@ it('generates valid RSS 2.0 XML', function () {
     expect($item2->getElementsByTagName('description')->item(0)->textContent)->toBe('Description for item 2');
 });
 
-it('handles HTML content in descriptions', function () {
+it('handles HTML content in descriptions', function (): void {
     $rss = Mage::getModel('rss/rss');
 
     $rss->_addHeader([
@@ -105,7 +105,7 @@ it('handles HTML content in descriptions', function () {
     expect($xml)->toContain('Product description');
 });
 
-it('handles empty feed gracefully', function () {
+it('handles empty feed gracefully', function (): void {
     $rss = Mage::getModel('rss/rss');
 
     $rss->_addHeader([
@@ -124,7 +124,7 @@ it('handles empty feed gracefully', function () {
     expect($items->length)->toBe(0);
 });
 
-it('supports optional item fields', function () {
+it('supports optional item fields', function (): void {
     $rss = Mage::getModel('rss/rss');
 
     $rss->_addHeader([
@@ -153,7 +153,7 @@ it('supports optional item fields', function () {
     expect($item->getElementsByTagName('pubDate')->item(0)->textContent)->toBe('Mon, 01 Jan 2025 00:00:00 GMT');
 });
 
-it('converts locale codes to ISO-639 language codes', function () {
+it('converts locale codes to ISO-639 language codes', function (): void {
     $rss = Mage::getModel('rss/rss');
 
     $rss->_addHeader([
@@ -172,7 +172,7 @@ it('converts locale codes to ISO-639 language codes', function () {
     expect($language->textContent)->toBe('en'); // Should be converted to ISO-639 code
 });
 
-it('automatically generates guid from link if not provided', function () {
+it('automatically generates guid from link if not provided', function (): void {
     $rss = Mage::getModel('rss/rss');
 
     $rss->_addHeader([
@@ -200,7 +200,7 @@ it('automatically generates guid from link if not provided', function () {
     expect($guid->textContent)->toBe('https://example.com/item1');
 });
 
-it('writes the channel description as text, so a feed reader does not render it as HTML', function () {
+it('writes the channel description as text, so a feed reader does not render it as HTML', function (): void {
     $rss = Mage::getModel('rss/rss');
     $rss->_addHeader([
         'title' => 'Products tagged with <img src=x onerror=alert(1)>',

@@ -18,7 +18,7 @@ final class PestEmailBuilderBlock implements Maho\Email\BlockRenderer
     }
 }
 
-describe('A builder email template', function () {
+describe('A builder email template', function (): void {
     $render = function (string $text, array $variables = []): string {
         $template = Mage::getModel('core/email_template');
         $template->setDesignConfig(['area' => 'frontend', 'store' => (int) Mage::app()->getDefaultStoreView()->getId()]);
@@ -28,7 +28,7 @@ describe('A builder email template', function () {
         return $template->getProcessedTemplate($variables);
     };
 
-    test('renders a whole email in the frame, and resolves the directives after the render', function () use ($render) {
+    test('renders a whole email in the frame, and resolves the directives after the render', function () use ($render): void {
         $html = $render('<p>Hello {{var name}}</p><p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/"}}">Account</a></p>', ['name' => 'Ada']);
 
         expect($html)->toStartWith('<!DOCTYPE html>')
@@ -39,7 +39,7 @@ describe('A builder email template', function () {
             ->and($html)->toContain('class="card"');
     });
 
-    test('styles the HTML that a directive prints with the colors of the theme', function () use ($render) {
+    test('styles the HTML that a directive prints with the colors of the theme', function () use ($render): void {
         $html = $render(
             '<p>{{var items_html}}</p>',
             ['items_html' => '<table class="items"><tbody><tr><td class="align-right">9.99</td></tr></tbody></table>'],
@@ -49,20 +49,20 @@ describe('A builder email template', function () {
         expect($html)->toMatch('/<td class="align-right" style="[^"]*border-bottom: ?1px solid ' . preg_quote($border, '/') . '[^"]*text-align: ?right/');
     });
 
-    test('keeps the inline styles of the renderer over the CSS of the parts that directives print', function () use ($render) {
+    test('keeps the inline styles of the renderer over the CSS of the parts that directives print', function () use ($render): void {
         $html = $render('<p>Body</p>');
 
         expect($html)->toMatch('/<p style="margin: ?0 0 16px;/');
     });
 
-    test('renders a layout directive whose variable the template does not have, as the admin preview does', function () use ($render) {
+    test('renders a layout directive whose variable the template does not have, as the admin preview does', function () use ($render): void {
         $html = $render('<p>Before</p><p>{{layout handle="sales_email_order_items" order=$order}}</p><p>After</p>');
 
         expect($html)->toContain('Before</p>')
             ->and($html)->toContain('After</p>');
     });
 
-    test('puts the default header above the content and the default footer below it', function () use ($render) {
+    test('puts the default header above the content and the default footer below it', function () use ($render): void {
         $store = Mage::app()->getDefaultStoreView();
         $html = $render('<p>Body</p>');
 
@@ -73,10 +73,10 @@ describe('A builder email template', function () {
             ->and($html)->not->toContain('{{');
     });
 
-    test('takes the width and the height of the logo from the config', function () use ($render) {
+    test('takes the width and the height of the logo from the config', function () use ($render): void {
         $store = Mage::app()->getDefaultStoreView();
         $paths = [Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_LOGO_WIDTH, Mage_Core_Model_Email_Template_Abstract::XML_PATH_DESIGN_EMAIL_LOGO_HEIGHT];
-        $defaults = array_map(fn(string $path) => Mage::getStoreConfig($path, $store), $paths);
+        $defaults = array_map(fn(string $path): array|false|string|null => Mage::getStoreConfig($path, $store), $paths);
 
         try {
             $store->setConfig($paths[0], '200');
@@ -110,8 +110,8 @@ describe('A builder email template', function () {
         }
     };
 
-    test('uses the email template that the config selects for the header, and the default when the template is gone', function () use ($render, $withHeaderTemplate) {
-        $withHeaderTemplate('<h2>Template Header</h2>', function (Mage_Core_Model_Email_Template $template) use ($render) {
+    test('uses the email template that the config selects for the header, and the default when the template is gone', function () use ($render, $withHeaderTemplate): void {
+        $withHeaderTemplate('<h2>Template Header</h2>', function (Mage_Core_Model_Email_Template $template) use ($render): void {
             $selected = $render('<p>Body</p>');
             $template->delete();
             $deleted = $render('<p>Body</p>');
@@ -123,8 +123,8 @@ describe('A builder email template', function () {
         });
     });
 
-    test('leaves the header row out when the email template of the header is empty', function () use ($render, $withHeaderTemplate) {
-        $withHeaderTemplate('<p></p>', function () use ($render) {
+    test('leaves the header row out when the email template of the header is empty', function () use ($render, $withHeaderTemplate): void {
+        $withHeaderTemplate('<p></p>', function () use ($render): void {
             $html = $render('<p>Body</p>');
 
             expect($html)->not->toContain('<img src=')
@@ -132,7 +132,7 @@ describe('A builder email template', function () {
         });
     });
 
-    test('shows a template of a frame part in its place, around a sample content', function (string $part, string $before, string $after) {
+    test('shows a template of a frame part in its place, around a sample content', function (string $part, string $before, string $after): void {
         $template = Mage::getModel('core/email_template')
             ->setDesignConfig(['area' => 'frontend', 'store' => (int) Mage::app()->getDefaultStoreView()->getId()])
             ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
@@ -148,7 +148,7 @@ describe('A builder email template', function () {
         'newsletter footer' => [Mage_Core_Model_Email_Template_Abstract::BUILDER_NEWSLETTER_FOOTER, 'The content of the email shows here.', 'Draft Part'],
     ]);
 
-    test('refuses to send a template of a frame part as an email', function (?string $origCode, bool $expected) {
+    test('refuses to send a template of a frame part as an email', function (?string $origCode, bool $expected): void {
         $template = Mage::getModel('core/email_template')
             ->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER)
             ->setTemplateSubject('Subject')
@@ -165,7 +165,7 @@ describe('A builder email template', function () {
         'new template' => [null, true],
     ]);
 
-    test('lists a template of a frame part only in the config field of that part', function () {
+    test('lists a template of a frame part only in the config field of that part', function (): void {
         $template = Mage::getModel('core/email_template')
             ->setTemplateCode('Pest email footer')
             ->setTemplateSubject('Footer')
@@ -189,14 +189,14 @@ describe('A builder email template', function () {
         }
     });
 
-    test('takes the type of a default template from the type header of its file', function () {
+    test('takes the type of a default template from the type header of its file', function (): void {
         $template = Mage::getModel('core/email_template')->loadDefault('sales_email_order_template', 'en_US');
 
         expect($template->isBuilder())->toBeTrue()
             ->and($template->getTemplateText())->not->toContain('<!--@type');
     });
 
-    test('takes the builder type of a default template from the config', function () {
+    test('takes the builder type of a default template from the config', function (): void {
         $config = Mage::getConfig();
         $config->setNode('global/template/email/pest_builder_default/label', 'Pest builder', true);
         $config->setNode('global/template/email/pest_builder_default/file', 'account_new.html', true);
@@ -213,7 +213,7 @@ describe('A builder email template', function () {
         }
     });
 
-    test('renders a builder template that another template includes without the frame', function () use ($render) {
+    test('renders a builder template that another template includes without the frame', function () use ($render): void {
         $config = Mage::getConfig();
         $config->setNode('global/template/email/pest_builder_part/label', 'Pest part', true);
         $config->setNode('global/template/email/pest_builder_part/file', 'account_new.html', true);
@@ -236,8 +236,8 @@ describe('A builder email template', function () {
     });
 });
 
-describe('The blocks of the email builder', function () {
-    test('give the editor only the column layouts that the renderer can lay out', function () {
+describe('The blocks of the email builder', function (): void {
+    test('give the editor only the column layouts that the renderer can lay out', function (): void {
         $presets = Mage::getSingleton('core/email_builder')->getEditorConfig()['sections']['columns'];
 
         expect($presets)->not->toBeEmpty();
@@ -246,7 +246,7 @@ describe('The blocks of the email builder', function () {
         }
     });
 
-    test('render a block that a module adds to the config', function () {
+    test('render a block that a module adds to the config', function (): void {
         $config = Mage::getConfig();
         $config->setNode('global/email_builder/blocks/pest/data_type', 'pest-block', true);
         $config->setNode('global/email_builder/blocks/pest/renderer', PestEmailBuilderBlock::class, true);

@@ -125,7 +125,7 @@ function parentPreloadPageProduct(int $id, bool $include): Mage_Catalog_Model_Pr
     return $product;
 }
 
-it('preloads the actual page before filtering and preserves loaded item order', function () {
+it('preloads the actual page before filtering and preserves loaded item order', function (): void {
     $parentless = parentPreloadPageProduct(5, true);
     $filtered = parentPreloadPageProduct(2, false);
     $addedOnLoad = parentPreloadPageProduct(7, true);
@@ -153,7 +153,7 @@ it('preloads the actual page before filtering and preserves loaded item order', 
         ->and($collection->remainingItemCount())->toBe(0);
 });
 
-it('does not preload broader catalog IDs for an empty actual page', function () {
+it('does not preload broader catalog IDs for an empty actual page', function (): void {
     // The count says three rows, but page two is empty because a product was deleted.
     $collection = new ParentPreloadPageCollection([], [1, 2, 3], 3);
     $mapper = new ParentPreloadPageMapper();

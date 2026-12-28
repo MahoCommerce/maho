@@ -104,13 +104,13 @@ function createTestProductWithOptions(): array
             if (!empty($spec['imageSizeY'])) {
                 $updates[] = 'image_size_y = ' . (int) $spec['imageSizeY'];
             }
-            if (!empty($updates)) {
+            if ($updates !== []) {
                 $write->query('UPDATE catalog_product_option SET ' . implode(', ', $updates) . " WHERE option_id = {$optId}");
             }
         }
         // Also set has_options = 1 on the product
         $write->query("UPDATE catalog_product_entity SET has_options = 1, required_options = 1 WHERE entity_id = {$productId}");
-    } catch (\Exception $e) {
+    } catch (\Exception) {
         // Non-fatal, some tests may still pass without these
     }
 
@@ -221,7 +221,7 @@ function addItemWithOptions(array $options, array $optionsFiles = []): array
         'options' => $options,
     ];
 
-    if (!empty($optionsFiles)) {
+    if ($optionsFiles !== []) {
         $payload['options_files'] = $optionsFiles;
     }
 
@@ -456,6 +456,6 @@ describe('Cart Custom Options, Combined', function (): void {
 
         expect($response['status'])->toBe(200);
         expect($response['json']['items'])->not->toBeEmpty();
-        expect(count($response['json']['items']))->toBe(1);
+        expect($response['json']['items'])->toHaveCount(1);
     });
 });

@@ -40,11 +40,11 @@ it('forgets a database lock after its server connection closes', function (): vo
         ->and($manager->release('core_lock_closed_session'))->toBeTrue();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getConfig()->setNode(Mage_Core_Model_Lock::XML_PATH_BACKEND, 'file');
 });
 
-it('defaults to the file backend and contends at kernel level', function () {
+it('defaults to the file backend and contends at kernel level', function (): void {
     /** @var Mage_Core_Model_Lock $manager */
     $manager = Mage::getModel('core/lock');
     expect($manager->acquire('core_lock_test'))->toBeTrue();
@@ -61,7 +61,7 @@ it('defaults to the file backend and contends at kernel level', function () {
     fclose($contender);
 });
 
-it('rejects re-acquiring a lock the process already holds', function () {
+it('rejects re-acquiring a lock the process already holds', function (): void {
     /** @var Mage_Core_Model_Lock $manager */
     $manager = Mage::getModel('core/lock');
     expect($manager->acquire('core_lock_test'))->toBeTrue();
@@ -74,7 +74,7 @@ it('rejects re-acquiring a lock the process already holds', function () {
     expect($manager->isHeld('core_lock_test'))->toBeFalse();
 });
 
-it('waits for a lock that another process holds, and gives up after the limit', function () {
+it('waits for a lock that another process holds, and gives up after the limit', function (): void {
     $path = Mage::getConfig()->getVarDir('locks') . DS . 'core_lock_within.lock';
     $child = proc_open(
         [PHP_BINARY, '-r', '$h = fopen($argv[1], "c"); flock($h, LOCK_EX); echo "locked\n"; sleep(3);', $path],
@@ -101,7 +101,7 @@ it('waits for a lock that another process holds, and gives up after the limit', 
         ->and($waited)->toBeGreaterThan(1.0);
 });
 
-it('sanitizes lock names containing external input', function () {
+it('sanitizes lock names containing external input', function (): void {
     /** @var Mage_Core_Model_Lock $manager */
     $manager = Mage::getModel('core/lock');
     expect($manager->acquire('paypal_order_../../evil'))->toBeTrue();
@@ -113,7 +113,7 @@ it('sanitizes lock names containing external input', function () {
     $manager->release('paypal_order_../../evil');
 });
 
-it('uses db advisory locks when configured in local.xml', function () {
+it('uses db advisory locks when configured in local.xml', function (): void {
     Mage::getConfig()->setNode(Mage_Core_Model_Lock::XML_PATH_BACKEND, 'db');
 
     /** @var Mage_Core_Model_Lock $manager */
@@ -127,7 +127,7 @@ it('uses db advisory locks when configured in local.xml', function () {
     expect(file_exists(Mage::getConfig()->getVarDir('locks') . DS . 'core_lock_db_test.lock'))->toBeFalse();
 });
 
-it('rejects re-acquiring a held lock on the db backend too', function () {
+it('rejects re-acquiring a held lock on the db backend too', function (): void {
     Mage::getConfig()->setNode(Mage_Core_Model_Lock::XML_PATH_BACKEND, 'db');
 
     /** @var Mage_Core_Model_Lock $manager */
@@ -139,7 +139,7 @@ it('rejects re-acquiring a held lock on the db backend too', function () {
     expect($manager->isHeld('core_lock_db_reentrant'))->toBeFalse();
 });
 
-it('handles db lock names exceeding the MySQL 64-character limit', function () {
+it('handles db lock names exceeding the MySQL 64-character limit', function (): void {
     Mage::getConfig()->setNode(Mage_Core_Model_Lock::XML_PATH_BACKEND, 'db');
 
     /** @var Mage_Core_Model_Lock $manager */
@@ -151,7 +151,7 @@ it('handles db lock names exceeding the MySQL 64-character limit', function () {
     expect($manager->isHeld($name))->toBeFalse();
 });
 
-it('cleans up only stale, unheld lock files', function () {
+it('cleans up only stale, unheld lock files', function (): void {
     /** @var Mage_Core_Model_Lock $manager */
     $manager = Mage::getModel('core/lock');
     $lockDir = Mage::getConfig()->getVarDir('locks');
@@ -177,7 +177,7 @@ it('cleans up only stale, unheld lock files', function () {
 });
 
 // The holder runs in its own process so it can exit while its child lives
-it('does not leak a held lock into a process spawned while holding it', function () {
+it('does not leak a held lock into a process spawned while holding it', function (): void {
     $lockFile = Mage::getConfig()->getVarDir('locks') . DS . 'core_lock_cloexec.lock';
     $probe = __DIR__ . DS . 'fixtures' . DS . 'cloexec-probe.php';
 

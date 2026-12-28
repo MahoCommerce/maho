@@ -68,7 +68,7 @@ function reorderRedirectLocation(Mage_Core_Controller_Response_Http $response): 
     return null;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -80,7 +80,7 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->setCustomer($this->customer);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     $this->order?->delete();
     $this->customer->delete();
@@ -88,7 +88,7 @@ afterEach(function () {
     Mage::getSingleton('customer/session')->logout();
 });
 
-it('refuses a reorder without a form key', function () {
+it('refuses a reorder without a form key', function (): void {
     $controller = reorderController([]);
 
     $controller->dispatch('reorder');
@@ -97,7 +97,7 @@ it('refuses a reorder without a form key', function () {
     expect($controller->getRequest()->getActionName())->toBe('reorder');
 });
 
-it('refuses a reorder when reorders are disabled for the store', function () {
+it('refuses a reorder when reorders are disabled for the store', function (): void {
     $this->order = reorderCreateOrder((int) $this->customer->getId());
     Mage::app()->getStore()->setConfig(Mage_Sales_Helper_Reorder::XML_PATH_SALES_REORDER_ALLOW, '0');
 

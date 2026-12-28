@@ -234,7 +234,7 @@ class Mage_Catalog_Model_Url
     protected function _refreshCategoryRewrites(\Maho\DataObject $category, ?string $parentPath = null, bool $refreshProducts = true): static
     {
         $idCategory = (int) $category->getId();
-        if ($idCategory != $this->getStores((int) $category->getStoreId())->getRootCategoryId()) {
+        if ($idCategory !== $this->getStores((int) $category->getStoreId())->getRootCategoryId()) {
             $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $category->getStoreId());
             if ($category->getUrlKey() == '' || in_array($idCategory, self::$_mustCreateCategoryUrlkey)) {
                 if (!self::$_categoryResourceSingleton) {
@@ -387,7 +387,7 @@ class Mage_Catalog_Model_Url
         $productIds = $this->getResource()->getProductIdsByCategory($category);
         foreach (array_chunk($productIds, 250) as $chunkIds) {
             $products = $this->getResource()->getProductsByIds($chunkIds, (int) $category->getStoreId());
-            if (!$products) {
+            if ($products === []) {
                 continue;
             }
 
@@ -455,7 +455,7 @@ class Mage_Catalog_Model_Url
      */
     public function refreshProductRewrite(int $productId, ?int $storeId = null): static
     {
-        $this->refreshProductsRewrites([(int) $productId], $storeId === null ? null : (int) $storeId);
+        $this->refreshProductsRewrites([$productId], $storeId);
         return $this;
     }
 
@@ -486,7 +486,7 @@ class Mage_Catalog_Model_Url
             return $this;
         }
 
-        $storeRootCategoryId = (int) $store->getRootCategoryId();
+        $storeRootCategoryId = $store->getRootCategoryId();
         $rootCategory = null;
         foreach (array_chunk($productIds, 250) as $chunkIds) {
             $products = $this->getResource()->getProductsByIds($chunkIds, $storeId);
@@ -501,7 +501,7 @@ class Mage_Catalog_Model_Url
             if ($products && !isset($chunkCategories[$storeRootCategoryId])) {
                 $rootCategory ??= $this->getResource()->getCategory($storeRootCategoryId, $storeId);
             }
-            $this->_rewrites = $products ? $this->getResource()->prepareRewrites($storeId, [], array_keys($products)) : [];
+            $this->_rewrites = $products !== [] ? $this->getResource()->prepareRewrites($storeId, [], array_keys($products)) : [];
 
             foreach ($chunkIds as $productId) {
                 $product = $products[$productId] ?? null;
@@ -547,7 +547,7 @@ class Mage_Catalog_Model_Url
 
         while (true) {
             $products = $this->getResource()->getProductsByStore($storeId, $lastEntityId);
-            if (!$products) {
+            if ($products === []) {
                 break;
             }
 
@@ -620,7 +620,7 @@ class Mage_Catalog_Model_Url
         }
         if (empty($requestPath)) {
             $requestPath = '-';
-        } elseif ($requestPath == $suffix) {
+        } elseif ($requestPath === $suffix) {
             $requestPath = '-' . $suffix;
         }
 
@@ -713,7 +713,7 @@ class Mage_Catalog_Model_Url
 
         $categoryUrlSuffix = $this->getCategoryUrlSuffix($storeId);
         $parentPath ??= $this->getResource()->getCategoryParentPath($category);
-        if ($parentPath == '/') {
+        if ($parentPath === '/') {
             $parentPath = '';
         }
         $parentPath = Mage::helper('catalog/category')->getCategoryUrlPath($parentPath, true, $storeId);
@@ -738,7 +738,7 @@ class Mage_Catalog_Model_Url
     protected function _deleteOldTargetPath(string $requestPath, string $idPath, ?int $storeId): bool
     {
         $finalOldTargetPath = $this->getResource()->findFinalTargetPath($requestPath, $storeId);
-        if ($finalOldTargetPath && $finalOldTargetPath == $idPath) {
+        if ($finalOldTargetPath && $finalOldTargetPath === $idPath) {
             $this->getResource()->deleteRewriteRecord($requestPath, $storeId, true);
             return true;
         }
@@ -879,7 +879,7 @@ class Mage_Catalog_Model_Url
                 $categoryUrlSuffix = $this->getCategoryUrlSuffix($storeId);
                 if ($parentPath === null) {
                     $parentPath = $this->getResource()->getCategoryParentPath($category);
-                } elseif ($parentPath == '/') {
+                } elseif ($parentPath === '/') {
                     $parentPath = '';
                 }
                 $parentPath = Mage::helper('catalog/category')->getCategoryUrlPath(

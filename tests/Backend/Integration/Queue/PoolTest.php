@@ -66,17 +66,17 @@ class RecordingWorker extends Worker
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     QueueManager::reset();
     clearQueueTable();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     clearQueueTable();
     QueueManager::reset();
 });
 
-it('ships a resident fast tier and an on-demand slow catch-all', function () {
+it('ships a resident fast tier and an on-demand slow catch-all', function (): void {
     expect(array_keys(PoolRegistry::all()))->toBe(['fast', 'slow']);
     expect(queuePool('fast')->queues)->toBe([Mage_Core_Model_Email_Queue::QUEUE_NAME]);
     expect(queuePool('fast')->isOnDemand())->toBeFalse();
@@ -84,56 +84,56 @@ it('ships a resident fast tier and an on-demand slow catch-all', function () {
     expect(queuePool('slow')->isOnDemand())->toBeTrue();
 });
 
-it('keeps the catch-all off the queues another pool claims', function () {
+it('keeps the catch-all off the queues another pool claims', function (): void {
     expect(queuePool('slow')->excludedQueues)->toBe([Mage_Core_Model_Email_Queue::QUEUE_NAME]);
     expect(queuePool('slow')->consumes(Mage_Core_Model_Email_Queue::QUEUE_NAME))->toBeFalse();
     expect(queuePool('slow')->consumes('newsletter'))->toBeTrue();
 });
 
-it('routes an unclassified queue to the slow tier rather than leaving it unconsumed', function () {
+it('routes an unclassified queue to the slow tier rather than leaving it unconsumed', function (): void {
     expect(PoolRegistry::poolFor('some_third_party_queue')?->name)->toBe('slow');
     expect(PoolRegistry::poolFor(DbTransport::DEFAULT_QUEUE)?->name)->toBe('slow');
 });
 
-it('lets another module route its own queue without clobbering the existing map', function () {
-    withQueueConfig('<queue><routing><zz_scratch>fast</zz_scratch></routing></queue>', function () {
+it('lets another module route its own queue without clobbering the existing map', function (): void {
+    withQueueConfig('<queue><routing><zz_scratch>fast</zz_scratch></routing></queue>', function (): void {
         expect(queuePool('fast')->queues)->toBe([Mage_Core_Model_Email_Queue::QUEUE_NAME, 'zz_scratch']);
         expect(queuePool('slow')->excludedQueues)->toContain('zz_scratch');
     });
 });
 
-it('hands a queue routed to an unknown pool back to the catch-all', function () {
-    withQueueConfig('<queue><routing><zz_scratch>nowhere</zz_scratch></routing></queue>', function () {
+it('hands a queue routed to an unknown pool back to the catch-all', function (): void {
+    withQueueConfig('<queue><routing><zz_scratch>nowhere</zz_scratch></routing></queue>', function (): void {
         expect(PoolRegistry::poolFor('zz_scratch')?->name)->toBe('slow');
     });
 });
 
-it('skips a pool with nothing routed to it instead of letting it rival the catch-all', function () {
-    withQueueConfig('<queue><pools><zz_spare><sort_order>5</sort_order></zz_spare></pools></queue>', function () {
+it('skips a pool with nothing routed to it instead of letting it rival the catch-all', function (): void {
+    withQueueConfig('<queue><pools><zz_spare><sort_order>5</sort_order></zz_spare></pools></queue>', function (): void {
         expect(array_keys(PoolRegistry::all()))->toBe(['fast', 'slow']);
     });
 });
 
-it('reads pool flags with core config semantics, so "true" means on', function () {
-    withQueueConfig('<queue><routing><zz_q>zz_flag</zz_q></routing><pools><zz_flag><active>true</active><sort_order>5</sort_order></zz_flag></pools></queue>', function () {
+it('reads pool flags with core config semantics, so "true" means on', function (): void {
+    withQueueConfig('<queue><routing><zz_q>zz_flag</zz_q></routing><pools><zz_flag><active>true</active><sort_order>5</sort_order></zz_flag></pools></queue>', function (): void {
         expect(PoolRegistry::get('zz_flag'))->not->toBeNull();
     });
 });
 
-it('drops a pool declared inactive with "false"', function () {
-    withQueueConfig('<queue><routing><zz_q>zz_flag</zz_q></routing><pools><zz_flag><active>false</active><sort_order>5</sort_order></zz_flag></pools></queue>', function () {
+it('drops a pool declared inactive with "false"', function (): void {
+    withQueueConfig('<queue><routing><zz_q>zz_flag</zz_q></routing><pools><zz_flag><active>false</active><sort_order>5</sort_order></zz_flag></pools></queue>', function (): void {
         expect(PoolRegistry::get('zz_flag'))->toBeNull();
         expect(PoolRegistry::poolFor('zz_q')?->name)->toBe('slow');
     });
 });
 
-it('keeps memory_limit 0 as unbounded instead of falling back to the default', function () {
-    withQueueConfig('<queue><routing><zz_q>zz_pool</zz_q></routing><pools><zz_pool><sort_order>5</sort_order><memory_limit>0</memory_limit></zz_pool></pools></queue>', function () {
+it('keeps memory_limit 0 as unbounded instead of falling back to the default', function (): void {
+    withQueueConfig('<queue><routing><zz_q>zz_pool</zz_q></routing><pools><zz_pool><sort_order>5</sort_order><memory_limit>0</memory_limit></zz_pool></pools></queue>', function (): void {
         expect(queuePool('zz_pool')->memoryLimit)->toBe('0');
     });
 });
 
-it('does not hand the catch-all worker a message belonging to another pool', function () {
+it('does not hand the catch-all worker a message belonging to another pool', function (): void {
     QueueManager::dispatch(makeEmailMessage(), queue: Mage_Core_Model_Email_Queue::QUEUE_NAME);
     QueueManager::dispatch(makeEmailMessage('newsletter batch'), queue: 'newsletter');
 
@@ -141,13 +141,13 @@ it('does not hand the catch-all worker a message belonging to another pool', fun
 
     $processing = array_values(array_filter(
         fetchQueueRows(),
-        fn($row) => $row['status'] === DbTransport::STATUS_PROCESSING,
+        fn($row): bool => $row['status'] === DbTransport::STATUS_PROCESSING,
     ));
     expect($processing)->toHaveCount(1);
     expect($processing[0]['queue'])->toBe('newsletter');
 });
 
-it('counts only work that is due, not a campaign scheduled for later', function () {
+it('counts only work that is due, not a campaign scheduled for later', function (): void {
     // The regression this guards: a campaign queued as a long-delayed message
     // would make a watchdog probing raw pending counts respawn the on-demand
     // worker every cron tick until its send date.
@@ -161,7 +161,7 @@ it('counts only work that is due, not a campaign scheduled for later', function 
     expect(poolTransport('slow')->countDue())->toBe(0);
 });
 
-it('never counts a claim as due, however old, so no worker is respawned for it', function () {
+it('never counts a claim as due, however old, so no worker is respawned for it', function (): void {
     insertQueueRow('newsletter', DbTransport::STATUS_PROCESSING, agoUtc(4 * 3600));
 
     // An abandoned claim waits for an operator, so the watchdog must not treat
@@ -171,14 +171,14 @@ it('never counts a claim as due, however old, so no worker is respawned for it',
     expect(fetchQueueRows()[0]['status'])->toBe(DbTransport::STATUS_PROCESSING);
 });
 
-it('stops an idle worker immediately when no grace period is set', function () {
+it('stops an idle worker immediately when no grace period is set', function (): void {
     $worker = new RecordingWorker();
     (new StopWorkerWhenIdleListener(0))->onWorkerRunning(new WorkerRunningEvent($worker, true));
 
     expect($worker->stopped)->toBe(1);
 });
 
-it('holds an idle worker open for the grace period', function () {
+it('holds an idle worker open for the grace period', function (): void {
     $worker = new RecordingWorker();
     $listener = new StopWorkerWhenIdleListener(3600);
 
@@ -188,7 +188,7 @@ it('holds an idle worker open for the grace period', function () {
     expect($worker->stopped)->toBe(0);
 });
 
-it('restarts the grace period when work arrives', function () {
+it('restarts the grace period when work arrives', function (): void {
     $worker = new RecordingWorker();
     $listener = new StopWorkerWhenIdleListener(1);
 

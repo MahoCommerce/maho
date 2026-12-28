@@ -138,7 +138,7 @@ class Maho_Blog_Block_Adminhtml_Category_Edit_Tab_Posts extends Mage_Adminhtml_B
     private function filterByCategoryMembership(Maho_Blog_Model_Resource_Post_Collection $collection, Mage_Adminhtml_Block_Widget_Grid_Column $column): void
     {
         $postIds = $this->_getSelectedPostIds();
-        if (empty($postIds)) {
+        if ($postIds === []) {
             $postIds = [0];
         }
         if ($column->getFilter()->getValue()) {

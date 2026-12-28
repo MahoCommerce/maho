@@ -29,12 +29,12 @@ use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInter
  * {@see \Maho\ApiPlatform\State\McpDispatchProvider}, which uses the serializer
  * rather than the object mapper so groups match REST.
  */
-final class SourceOperationResolver
+final readonly class SourceOperationResolver
 {
     public const string SOURCE_OPERATION = 'maho_mcp_source_operation';
 
     public function __construct(
-        private readonly ResourceMetadataCollectionFactoryInterface $resourceMetadataFactory,
+        private ResourceMetadataCollectionFactoryInterface $resourceMetadataFactory,
     ) {}
 
     /**

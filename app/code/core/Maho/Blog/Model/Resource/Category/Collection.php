@@ -142,7 +142,7 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
                 }
             }
 
-            if (!empty($eavAttrs)) {
+            if ($eavAttrs !== []) {
                 parent::addAttributeToSelect($eavAttrs, $joinType);
             }
 

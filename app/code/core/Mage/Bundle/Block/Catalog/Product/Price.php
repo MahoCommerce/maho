@@ -53,7 +53,7 @@ class Mage_Bundle_Block_Catalog_Product_Price extends Mage_Catalog_Block_Product
         }
         // A dynamic bundle has no tax class, so the tax comes from the price that the page shows
         $price = $product->getStore()->roundPrice($crossedOutPrice * $minimalPrice / $catalogMinimalPrice);
-        return $price > $minimalPrice ? (float) $price : null;
+        return $price > $minimalPrice ? $price : null;
     }
 
     /**

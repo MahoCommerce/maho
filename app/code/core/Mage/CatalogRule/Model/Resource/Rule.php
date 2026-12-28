@@ -73,8 +73,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
-        $object->setData('customer_group_ids', (array) $this->getCustomerGroupIds((int) $object->getId()));
-        $object->setData('website_ids', (array) $this->getWebsiteIds((int) $object->getId()));
+        $object->setData('customer_group_ids', $this->getCustomerGroupIds((int) $object->getId()));
+        $object->setData('website_ids', $this->getWebsiteIds((int) $object->getId()));
 
         return parent::_afterLoad($object);
     }
@@ -155,7 +155,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $subActionAmount = (float) $rule->getSubDiscountAmount();
         $actionStop = (int) $rule->getStopRulesProcessing();
 
-        if (count($productIds) == 0) {
+        if (count($productIds) === 0) {
             \Maho\Profiler::start('__MATCH_PRODUCTS__');
             $productIds = $rule->getMatchingProductIds();
             \Maho\Profiler::stop('__MATCH_PRODUCTS__');
@@ -187,7 +187,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
                         'sub_discount_amount' => $subActionAmount,
                     ];
 
-                    if (count($rows) == 1000) {
+                    if (count($rows) === 1000) {
                         $write->insertMultiple($this->getTable('catalogrule/rule_product'), $rows);
                         $rows = [];
                     }
@@ -195,7 +195,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
             }
         }
 
-        if (!empty($rows)) {
+        if ($rows !== []) {
             $write->insertMultiple($this->getTable('catalogrule/rule_product'), $rows);
         }
     }
@@ -212,7 +212,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $write->beginTransaction();
         try {
             if ($rule->getProductsFilter()) {
-                $this->cleanProductData($ruleId, (array) $rule->getProductsFilter());
+                $this->cleanProductData($ruleId, $rule->getProductsFilter());
             } else {
                 $this->cleanProductData($ruleId);
             }
@@ -223,7 +223,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
             }
 
             $websiteIds = array_map(intval(...), $rule->getWebsiteIds());
-            if (empty($websiteIds)) {
+            if ($websiteIds === []) {
                 $write->commit();
                 return $this;
             }
@@ -572,7 +572,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
         $write->beginTransaction();
         try {
             $this->cleanProductData((int) $rule->getId(), [(int) $product->getId()]);
-            if ($websiteIds) {
+            if ($websiteIds !== []) {
                 $rule->setProductsFilter([(int) $product->getId()]);
                 $rule->resetMatchingProductIds();
                 $this->insertRuleData($rule, $websiteIds);

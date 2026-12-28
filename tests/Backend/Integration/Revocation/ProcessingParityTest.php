@@ -68,7 +68,7 @@ function revocationProcessingViaApi(Maho_Revocation_Model_Request $request, ?str
     $dto->processedStatus = $status;
     $dto->adminNote = $note;
     $processor = new RevocationRequestProcessor(TransportParity::adminSecurity());
-    return TransportParity::api(fn() => $processor->process($dto, new Put(), ['id' => (int) $request->getId()]));
+    return TransportParity::api(fn(): RevocationRequest => $processor->process($dto, new Put(), ['id' => (int) $request->getId()]));
 }
 
 /**
@@ -83,17 +83,17 @@ function revocationProcessingOrderComments(Maho_Revocation_Model_Request $reques
     return array_values(array_filter($comments));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $GLOBALS['revocationProcessingCreated'] = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (array_reverse($GLOBALS['revocationProcessingCreated']) as $model) {
         $model->delete();
     }
 });
 
-it('sets the status, stamps processed_at and notes the matched order on every transport', function (string $decision, string $status) {
+it('sets the status, stamps processed_at and notes the matched order on every transport', function (string $decision, string $status): void {
     $viaAdmin = revocationProcessingFixture(withOrder: true);
     $viaMass = revocationProcessingFixture(withOrder: true);
     $viaApi = revocationProcessingFixture(withOrder: true);
@@ -119,7 +119,7 @@ it('sets the status, stamps processed_at and notes the matched order on every tr
     'reject' => ['reject', 'rejected'],
 ]);
 
-it('notes the order once when a later save repeats the status', function () {
+it('notes the order once when a later save repeats the status', function (): void {
     $request = revocationProcessingFixture(withOrder: true);
 
     revocationProcessingViaAdmin((int) $request->getId(), 'accept');
@@ -129,7 +129,7 @@ it('notes the order once when a later save repeats the status', function () {
         ->and(Mage::getModel('revocation/request')->load($request->getId())->getAdminNote())->toBe('Refund sent');
 });
 
-it('keeps processed_at when a later save does not change the status', function () {
+it('keeps processed_at when a later save does not change the status', function (): void {
     $request = revocationProcessingFixture();
     revocationProcessingViaAdmin((int) $request->getId(), 'accept');
     $resource = Mage::getSingleton('core/resource');
@@ -144,9 +144,9 @@ it('keeps processed_at when a later save does not change the status', function (
     expect(Mage::getModel('revocation/request')->load($request->getId())->getProcessedAt())->toBe('2026-01-01 00:00:00');
 });
 
-it('reports a missing request on both transports', function () {
+it('reports a missing request on both transports', function (): void {
     $admin = revocationProcessingViaAdmin(999999999, 'accept');
-    $api = TransportParity::api(fn() => new RevocationRequestProcessor(TransportParity::adminSecurity())
+    $api = TransportParity::api(fn(): RevocationRequest => new RevocationRequestProcessor(TransportParity::adminSecurity())
         ->process(new RevocationRequest(), new Put(), ['id' => 999999999]));
 
     expect($admin['errors'])->toBe(['This revocation request no longer exists.'])
@@ -154,8 +154,8 @@ it('reports a missing request on both transports', function () {
         ->and($api['message'])->toBe('Revocation request not found');
 });
 
-describe('kept difference: the admin view offers only accept and reject', function () {
-    it('refuses an unknown status in the API, and the admin save action changes only the note', function () {
+describe('kept difference: the admin view offers only accept and reject', function (): void {
+    it('refuses an unknown status in the API, and the admin save action changes only the note', function (): void {
         $viaAdmin = revocationProcessingFixture(withOrder: true);
         $viaApi = revocationProcessingFixture(withOrder: true);
 

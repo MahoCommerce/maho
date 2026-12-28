@@ -31,37 +31,37 @@ function currentTotpCode(Mage_Admin_Model_User $user): string
     return TwofaCode::current($user->getTwofaSecret());
 }
 
-it('refuses to turn 2FA on without a verification code', function () {
+it('refuses to turn 2FA on without a verification code', function (): void {
     $user = makeTwofaAdminUser();
 
-    expect(fn() => $user->applyTwofaChange(true, ''))
+    expect(fn(): Mage_Admin_Model_User => $user->applyTwofaChange(true, ''))
         ->toThrow(Mage_Core_Exception::class);
     expect((bool) $user->getTwofaEnabled())->toBeFalse();
 });
 
-it('refuses to turn 2FA on with a wrong verification code', function () {
+it('refuses to turn 2FA on with a wrong verification code', function (): void {
     $user = makeTwofaAdminUser();
 
-    expect(fn() => $user->applyTwofaChange(true, '000000'))
+    expect(fn(): Mage_Admin_Model_User => $user->applyTwofaChange(true, '000000'))
         ->toThrow(Mage_Core_Exception::class);
     expect((bool) $user->getTwofaEnabled())->toBeFalse();
 });
 
-it('turns 2FA on with a valid verification code', function () {
+it('turns 2FA on with a valid verification code', function (): void {
     $user = makeTwofaAdminUser();
 
     $user->applyTwofaChange(true, currentTotpCode($user));
     expect((bool) $user->getTwofaEnabled())->toBeTrue();
 });
 
-it('does not ask for a code when 2FA is already on', function () {
+it('does not ask for a code when 2FA is already on', function (): void {
     $user = makeTwofaAdminUser(true);
 
     $user->applyTwofaChange(true, '');
     expect((bool) $user->getTwofaEnabled())->toBeTrue();
 });
 
-it('turns 2FA off without a code', function () {
+it('turns 2FA off without a code', function (): void {
     $user = makeTwofaAdminUser(true);
 
     $user->applyTwofaChange(false, '');

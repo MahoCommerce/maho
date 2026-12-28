@@ -103,7 +103,7 @@ describe('GET /api/rest/v2/guest-carts/{id} (Get Cart)', function (): void {
             'Items array should contain the added item, but was empty',
         );
 
-        expect(count($cart['items']))->toBe(
+        expect($cart['items'])->toHaveCount(
             (int) $cart['itemsCount'],
             'Items array length should match itemsCount',
         );
@@ -266,8 +266,8 @@ describe('PUT /api/rest/v2/guest-carts/{id}/items/{itemId} (Update Item)', funct
         expect($response['status'])->toBe(200);
 
         $items = $response['json']['items'];
-        $updatedItem = array_filter($items, fn($i) => $i['id'] == $itemId);
-        $updatedItem = array_values($updatedItem)[0] ?? null;
+        $updatedItem = array_filter($items, fn($i): bool => $i['id'] == $itemId);
+        $updatedItem = array_first($updatedItem);
 
         expect($updatedItem)->not->toBeNull();
         expect((float) $updatedItem['qty'])->toBe(3.0);

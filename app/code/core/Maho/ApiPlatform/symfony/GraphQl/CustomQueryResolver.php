@@ -32,11 +32,11 @@ use Psr\Container\ContainerInterface;
  * GraphQL field names follow the pattern: lcfirst(operationName + resourceShortName)
  * e.g., operation `me` on resource `Customer` → field `meCustomer`
  */
-final class CustomQueryResolver implements QueryItemResolverInterface
+final readonly class CustomQueryResolver implements QueryItemResolverInterface
 {
     public function __construct(
-        private readonly ContainerInterface $providerLocator,
-        private readonly ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory,
+        private ContainerInterface $providerLocator,
+        private ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory,
     ) {}
 
     #[\Override]

@@ -16,7 +16,7 @@ use Maho\Storage\Url\StoreBaseUrlGenerator;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('code that reads uploaded files from the media mount', function () {
+describe('code that reads uploaded files from the media mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_media_readers_' . uniqid();
         mkdir($this->root, 0777, true);

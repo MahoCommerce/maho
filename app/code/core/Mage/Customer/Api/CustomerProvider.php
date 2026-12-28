@@ -153,7 +153,7 @@ final class CustomerProvider extends \Maho\ApiPlatform\Provider
 
         // Load all default billing addresses in one query
         $addressMap = [];
-        if (!empty($defaultBillingIds)) {
+        if ($defaultBillingIds !== []) {
             $addressCollection = \Mage::getResourceModel('customer/address_collection')
                 ->addAttributeToSelect(['firstname', 'lastname', 'street', 'city', 'postcode', 'region', 'region_id', 'country_id', 'telephone', 'company'])
                 ->addFieldToFilter('entity_id', ['in' => array_values($defaultBillingIds)]);

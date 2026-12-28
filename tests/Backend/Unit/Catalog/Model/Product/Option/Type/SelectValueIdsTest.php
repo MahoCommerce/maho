@@ -46,7 +46,7 @@ beforeEach(function (): void {
 /**
  * The lookup reads '5x' or '5,5' as 5, as MySQL does. The cart must store the same IDs, so that the price uses them.
  */
-describe('Mage_Catalog_Model_Product_Option_Type_Select::validateUserValue()', function () {
+describe('Mage_Catalog_Model_Product_Option_Type_Select::validateUserValue()', function (): void {
     it('stores the IDs that the lookup checked', function (string $type, mixed $submitted, string $expected): void {
         $subject = ($this->subject)($type);
         $subject->validateUserValue([7 => $submitted]);
@@ -54,7 +54,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_Select::validateUserValue()', f
         expect($subject->getIsValid())->toBeTrue()
             ->and((string) $subject->prepareForCart())->toBe($expected)
             ->and($subject->getOptionPrice((string) $subject->prepareForCart(), 100.0))
-            ->toBe((float) array_sum(array_map(fn($id) => [5 => -10.0, 6 => 2.5][(int) $id] ?? 0.0, array_filter(explode(',', $expected)))));
+            ->toBe((float) array_sum(array_map(fn($id): float => [5 => -10.0, 6 => 2.5][(int) $id] ?? 0.0, array_filter(explode(',', $expected)))));
     })->with([
         'checkbox, two IDs' => ['checkbox', ['5', '6'], '5,6'],
         'checkbox, comma-separated form' => ['checkbox', '5,6', '5,6'],

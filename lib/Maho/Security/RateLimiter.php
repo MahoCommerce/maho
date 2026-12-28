@@ -15,14 +15,14 @@ declare(strict_types=1);
 
 namespace Maho\Security;
 
-final class RateLimiter
+final readonly class RateLimiter
 {
     public const string CACHE_TAG = 'rate_limit';
 
     public function __construct(
-        private readonly string $key,
-        private readonly int $maxAttempts,
-        private readonly int $windowSeconds,
+        private string $key,
+        private int $maxAttempts,
+        private int $windowSeconds,
     ) {}
 
     /**

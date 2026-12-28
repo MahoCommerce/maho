@@ -34,7 +34,7 @@ function storeRestrictionUser(?array $allowedStoreIds): ApiUser
     return new ApiUser('service', ['ROLE_API_USER'], apiUserId: 1, allowedStoreIds: $allowedStoreIds);
 }
 
-it('refuses a store that the token cannot use, with one message', function () {
+it('refuses a store that the token cannot use, with one message', function (): void {
     $gate = storeRestrictionGate();
     $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     $otherStoreId = $storeId + 1000;
@@ -47,10 +47,10 @@ it('refuses a store that the token cannot use, with one message', function () {
         ->toThrow(Mage_Core_Exception_Forbidden::class, "Token is not authorized for store: {$otherStoreId}");
 });
 
-it('refuses a website that has no store of the token', function () {
+it('refuses a website that has no store of the token', function (): void {
     $gate = storeRestrictionGate();
     $store = Mage::app()->getDefaultStoreView();
-    $websiteId = (int) $store->getWebsiteId();
+    $websiteId = $store->getWebsiteId();
     $otherWebsiteId = $websiteId + 1000;
     $restricted = storeRestrictionUser([(int) $store->getId()]);
 
@@ -62,7 +62,7 @@ it('refuses a website that has no store of the token', function () {
         ->toThrow(Mage_Core_Exception_Forbidden::class, "Token is not authorized for website: {$otherWebsiteId}");
 });
 
-it('refuses an action on all stores for a token with a store restriction', function () {
+it('refuses an action on all stores for a token with a store restriction', function (): void {
     $gate = storeRestrictionGate();
 
     $gate->assertUnrestricted(storeRestrictionUser(null));

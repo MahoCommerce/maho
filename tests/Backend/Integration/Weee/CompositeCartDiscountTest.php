@@ -28,7 +28,7 @@ it('charges and refunds fixed product tax once on the priced lines', function (
         Mage::getModel('directory/currency')->saveRates(['USD' => ['EUR' => 0.8]]);
         $store = setStoreDisplayCurrency('EUR', 'USD,EUR');
         $storeId = (int) $store->getId();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         Mage::app()->setCurrentStore($storeId);
         foreach ([
             Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED => '1',
@@ -183,7 +183,7 @@ it('charges and refunds fixed product tax once on the priced lines', function (
 
             expect($quote->getBaseGrandTotal())->toEqualWithDelta($baseTotal, 0.0001, $collection)
                 ->and($quote->getGrandTotal())->toEqualWithDelta($total, 0.0001, $collection)
-                ->and(array_map(static fn(Mage_Sales_Model_Quote_Item $item): float => (float) $item->getTotalQty(), $items))->toBe($expectedQuantities)
+                ->and(array_map(static fn(Mage_Sales_Model_Quote_Item $item): float => $item->getTotalQty(), $items))->toBe($expectedQuantities)
                 ->and($actualFees)->toBe($baseFees)
                 ->and($actualBaseFeeDiscounts)->toBe($baseFeeDiscounts)
                 ->and($actualFeeDiscounts)->toBe($feeDiscounts)

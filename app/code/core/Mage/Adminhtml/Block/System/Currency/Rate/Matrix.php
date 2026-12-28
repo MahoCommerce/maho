@@ -69,11 +69,13 @@ class Mage_Adminhtml_Block_System_Currency_Rate_Matrix extends Mage_Adminhtml_Bl
             return $array;
         }
 
+        $formatted = [];
         foreach ($array as $key => $rate) {
+            $formatted[$key] = [];
             foreach ($rate as $code => $value) {
                 // is_finite: "1e400" is numeric and casts to INF, which prints without a point.
                 if (!is_numeric($value) || !is_finite((float) $value)) {
-                    $array[$key][$code] = null;
+                    $formatted[$key][$code] = null;
                     continue;
                 }
 
@@ -81,9 +83,9 @@ class Mage_Adminhtml_Block_System_Currency_Rate_Matrix extends Mage_Adminhtml_Bl
                 $scale = Mage_Directory_Model_Resource_Currency::RATE_SCALE;
                 [$whole, $fraction] = explode('.', sprintf("%.{$scale}F", $value));
 
-                $array[$key][$code] = $whole . '.' . str_pad(rtrim($fraction, '0'), 4, '0', STR_PAD_RIGHT);
+                $formatted[$key][$code] = $whole . '.' . str_pad(rtrim($fraction, '0'), 4, '0', STR_PAD_RIGHT);
             }
         }
-        return $array;
+        return $formatted;
     }
 }

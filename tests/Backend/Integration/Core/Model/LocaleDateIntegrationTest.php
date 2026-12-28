@@ -28,9 +28,9 @@ function withStoreTimezone(string $timezone, callable $fn): mixed
 // ===========================================================================
 // utcToStore — exact timezone shifts
 // ===========================================================================
-describe('utcToStore() timezone conversion', function () {
-    it('shifts a UTC date to the timezone of the store', function (string $timezone, string $utc, string $expected) {
-        withStoreTimezone($timezone, function () use ($timezone, $utc, $expected) {
+describe('utcToStore() timezone conversion', function (): void {
+    it('shifts a UTC date to the timezone of the store', function (string $timezone, string $utc, string $expected): void {
+        withStoreTimezone($timezone, function () use ($timezone, $utc, $expected): void {
             $result = Mage::app()->getLocale()->utcToStore(null, $utc);
 
             expect($result->format(Mage_Core_Model_Locale::DATETIME_FORMAT))->toBe($expected)
@@ -50,9 +50,9 @@ describe('utcToStore() timezone conversion', function () {
 // ===========================================================================
 // storeToUtc — inverse conversion
 // ===========================================================================
-describe('storeToUtc() timezone conversion', function () {
-    it('shifts a date of the store timezone to UTC', function (string $timezone, string $local, string $expected) {
-        withStoreTimezone($timezone, function () use ($local, $expected) {
+describe('storeToUtc() timezone conversion', function (): void {
+    it('shifts a date of the store timezone to UTC', function (string $timezone, string $local, string $expected): void {
+        withStoreTimezone($timezone, function () use ($local, $expected): void {
             $result = Mage::app()->getLocale()->storeToUtc(null, $local);
 
             expect($result->format(Mage_Core_Model_Locale::DATETIME_FORMAT))->toBe($expected)
@@ -68,7 +68,7 @@ describe('storeToUtc() timezone conversion', function () {
 // ===========================================================================
 // Round-trip: utcToStore ↔ storeToUtc
 // ===========================================================================
-describe('utcToStore ↔ storeToUtc round-trip', function () {
+describe('utcToStore ↔ storeToUtc round-trip', function (): void {
     $timezones = [
         'America/New_York',
         'Europe/Rome',
@@ -80,8 +80,8 @@ describe('utcToStore ↔ storeToUtc round-trip', function () {
     ];
 
     foreach ($timezones as $tz) {
-        it("round-trips correctly through {$tz}", function () use ($tz) {
-            withStoreTimezone($tz, function () {
+        it("round-trips correctly through {$tz}", function () use ($tz): void {
+            withStoreTimezone($tz, function (): void {
                 $locale = Mage::app()->getLocale();
                 $original = '2025-08-15 14:30:45';
 
@@ -98,8 +98,8 @@ describe('utcToStore ↔ storeToUtc round-trip', function () {
 // ===========================================================================
 // nowUtc() / todayUtc() — always UTC regardless of PHP default timezone
 // ===========================================================================
-describe('nowUtc() and todayUtc() are always UTC', function () {
-    it('nowUtc() matches gmdate output', function () {
+describe('nowUtc() and todayUtc() are always UTC', function (): void {
+    it('nowUtc() matches gmdate output', function (): void {
         $before = gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT);
         $result = Mage::app()->getLocale()->nowUtc();
         $after = gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT);
@@ -108,12 +108,12 @@ describe('nowUtc() and todayUtc() are always UTC', function () {
         expect($result >= $before && $result <= $after)->toBeTrue();
     });
 
-    it('todayUtc() matches gmdate output', function () {
+    it('todayUtc() matches gmdate output', function (): void {
         $expected = gmdate(Mage_Core_Model_Locale::DATE_FORMAT);
         expect(Mage::app()->getLocale()->todayUtc())->toBe($expected);
     });
 
-    it('nowUtc() is unaffected by date_default_timezone_set', function () {
+    it('nowUtc() is unaffected by date_default_timezone_set', function (): void {
         $originalTz = date_default_timezone_get();
         try {
             date_default_timezone_set('Pacific/Auckland'); // UTC+12/+13
@@ -130,34 +130,34 @@ describe('nowUtc() and todayUtc() are always UTC', function () {
 // ===========================================================================
 // formatDateForDb — all input types
 // ===========================================================================
-describe('formatDateForDb() input handling', function () {
-    beforeEach(function () {
+describe('formatDateForDb() input handling', function (): void {
+    beforeEach(function (): void {
         $this->locale = Mage::app()->getLocale();
     });
 
-    it('returns null for null', function () {
+    it('returns null for null', function (): void {
         expect($this->locale->formatDateForDb(null))->toBeNull();
     });
 
-    it('returns null for empty string', function () {
+    it('returns null for empty string', function (): void {
         expect($this->locale->formatDateForDb(''))->toBeNull();
     });
 
-    it('handles integer 0 (epoch) — does not return null', function () {
+    it('handles integer 0 (epoch) — does not return null', function (): void {
         $result = $this->locale->formatDateForDb(0);
 
         expect($result)->not->toBeNull();
         expect($result)->toBe('1970-01-01 00:00:00');
     });
 
-    it('handles string "0" (epoch) — does not return null', function () {
+    it('handles string "0" (epoch) — does not return null', function (): void {
         $result = $this->locale->formatDateForDb('0');
 
         expect($result)->not->toBeNull();
         expect($result)->toBe('1970-01-01 00:00:00');
     });
 
-    it('formats DateTime preserving its timezone', function () {
+    it('formats DateTime preserving its timezone', function (): void {
         $dt = new DateTime('2025-06-15 14:30:00', new DateTimeZone('America/New_York'));
         $result = $this->locale->formatDateForDb($dt);
 
@@ -165,28 +165,28 @@ describe('formatDateForDb() input handling', function () {
         expect($result)->toBe('2025-06-15 14:30:00');
     });
 
-    it('formats DateTimeImmutable', function () {
+    it('formats DateTimeImmutable', function (): void {
         $dt = new DateTimeImmutable('2025-06-15 14:30:00', new DateTimeZone('UTC'));
         expect($this->locale->formatDateForDb($dt))->toBe('2025-06-15 14:30:00');
     });
 
-    it('formats string date as UTC', function () {
+    it('formats string date as UTC', function (): void {
         $result = $this->locale->formatDateForDb('2025-06-15 14:30:00');
         expect($result)->toBe('2025-06-15 14:30:00');
     });
 
-    it('formats numeric timestamp', function () {
+    it('formats numeric timestamp', function (): void {
         // 1750000000 = 2025-06-15 14:06:40 UTC
         $result = $this->locale->formatDateForDb(1750000000);
         expect($result)->toBe(gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT, 1750000000));
     });
 
-    it('formats numeric string timestamp', function () {
+    it('formats numeric string timestamp', function (): void {
         $result = $this->locale->formatDateForDb('1750000000');
         expect($result)->toBe(gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT, 1750000000));
     });
 
-    it('strips time when withTime is false', function () {
+    it('strips time when withTime is false', function (): void {
         $dt = new DateTime('2025-06-15 14:30:00');
         expect($this->locale->formatDateForDb($dt, withTime: false))->toBe('2025-06-15');
     });
@@ -195,13 +195,13 @@ describe('formatDateForDb() input handling', function () {
 // ===========================================================================
 // parseDate (tested indirectly via utcToStore/storeToUtc)
 // ===========================================================================
-describe('parseDate input handling via utcToStore', function () {
-    beforeEach(function () {
+describe('parseDate input handling via utcToStore', function (): void {
+    beforeEach(function (): void {
         $this->locale = Mage::app()->getLocale();
     });
 
-    it('handles null (defaults to now)', function () {
-        withStoreTimezone('UTC', function () {
+    it('handles null (defaults to now)', function (): void {
+        withStoreTimezone('UTC', function (): void {
             $before = time();
             $result = $this->locale->utcToStore(null, null);
             $after = time();
@@ -211,8 +211,8 @@ describe('parseDate input handling via utcToStore', function () {
         });
     });
 
-    it('handles "now" string', function () {
-        withStoreTimezone('UTC', function () {
+    it('handles "now" string', function (): void {
+        withStoreTimezone('UTC', function (): void {
             $before = time();
             $result = $this->locale->utcToStore(null, 'now');
             $after = time();
@@ -222,8 +222,8 @@ describe('parseDate input handling via utcToStore', function () {
         });
     });
 
-    it('handles integer timestamp', function () {
-        withStoreTimezone('UTC', function () {
+    it('handles integer timestamp', function (): void {
+        withStoreTimezone('UTC', function (): void {
             $ts = 1750000000;
             $result = $this->locale->utcToStore(null, $ts);
 
@@ -231,16 +231,16 @@ describe('parseDate input handling via utcToStore', function () {
         });
     });
 
-    it('handles numeric string timestamp', function () {
-        withStoreTimezone('UTC', function () {
+    it('handles numeric string timestamp', function (): void {
+        withStoreTimezone('UTC', function (): void {
             $result = $this->locale->utcToStore(null, '1750000000');
 
             expect($result->getTimestamp())->toBe(1750000000);
         });
     });
 
-    it('handles DateTime input (clones, does not mutate)', function () {
-        withStoreTimezone('America/New_York', function () {
+    it('handles DateTime input (clones, does not mutate)', function (): void {
+        withStoreTimezone('America/New_York', function (): void {
             $input = new DateTime('2025-06-15 12:00:00', new DateTimeZone('UTC'));
             $originalTs = $input->getTimestamp();
 
@@ -255,8 +255,8 @@ describe('parseDate input handling via utcToStore', function () {
         });
     });
 
-    it('handles DateTimeImmutable input', function () {
-        withStoreTimezone('UTC', function () {
+    it('handles DateTimeImmutable input', function (): void {
+        withStoreTimezone('UTC', function (): void {
             $input = new DateTimeImmutable('2025-06-15 12:00:00', new DateTimeZone('UTC'));
             $result = $this->locale->utcToStore(null, $input);
 
@@ -269,9 +269,9 @@ describe('parseDate input handling via utcToStore', function () {
 // ===========================================================================
 // DST edge cases
 // ===========================================================================
-describe('DST boundary handling', function () {
-    it('handles fall-back overlap (1:30 AM exists twice in New York on 2025-11-02)', function () {
-        withStoreTimezone('America/New_York', function () {
+describe('DST boundary handling', function (): void {
+    it('handles fall-back overlap (1:30 AM exists twice in New York on 2025-11-02)', function (): void {
+        withStoreTimezone('America/New_York', function (): void {
             $locale = Mage::app()->getLocale();
 
             // 2025-11-02 05:30 UTC = 2025-11-02 01:30 EDT (before fall-back)
@@ -292,8 +292,8 @@ describe('DST boundary handling', function () {
 // ===========================================================================
 // DB round-trip: CMS page custom_theme_from/to
 // ===========================================================================
-describe('DB round-trip: CMS page date fields', function () {
-    it('stores custom_theme_from as UTC-formatted string in DB', function () {
+describe('DB round-trip: CMS page date fields', function (): void {
+    it('stores custom_theme_from as UTC-formatted string in DB', function (): void {
         $identifier = 'date_test_page_' . uniqid();
 
         $page = Mage::getModel('cms/page');
@@ -326,7 +326,7 @@ describe('DB round-trip: CMS page date fields', function () {
         }
     });
 
-    it('stores null for empty date in DB', function () {
+    it('stores null for empty date in DB', function (): void {
         $identifier = 'date_null_test_' . uniqid();
 
         $page = Mage::getModel('cms/page');
@@ -358,8 +358,8 @@ describe('DB round-trip: CMS page date fields', function () {
 // ===========================================================================
 // DB round-trip: Dataflow profile created_at / updated_at
 // ===========================================================================
-describe('DB round-trip: Dataflow profile timestamps', function () {
-    it('sets created_at and updated_at as UTC-formatted timestamps on new profile', function () {
+describe('DB round-trip: Dataflow profile timestamps', function (): void {
+    it('sets created_at and updated_at as UTC-formatted timestamps on new profile', function (): void {
         $before = gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT);
 
         $profile = Mage::getModel('dataflow/profile');
@@ -390,8 +390,8 @@ describe('DB round-trip: Dataflow profile timestamps', function () {
 // ===========================================================================
 // DB round-trip: Flag model with formatDateForDb
 // ===========================================================================
-describe('DB round-trip: Flag last_update via formatDateForDb', function () {
-    it('stores a formatted timestamp in the flag table', function () {
+describe('DB round-trip: Flag last_update via formatDateForDb', function (): void {
+    it('stores a formatted timestamp in the flag table', function (): void {
         $flagCode = 'date_format_test_' . uniqid();
 
         $flag = Mage::getModel('core/flag', ['flag_code' => $flagCode]);
@@ -418,9 +418,9 @@ describe('DB round-trip: Flag last_update via formatDateForDb', function () {
 // ===========================================================================
 // End-to-end: admin saves a store-TZ value → DB stores UTC → load converts back
 // ===========================================================================
-describe('End-to-end: store timezone → UTC → store timezone', function () {
-    it('converts store-local input to UTC for DB, and back on display', function () {
-        withStoreTimezone('America/New_York', function () {
+describe('End-to-end: store timezone → UTC → store timezone', function (): void {
+    it('converts store-local input to UTC for DB, and back on display', function (): void {
+        withStoreTimezone('America/New_York', function (): void {
             $locale = Mage::app()->getLocale();
 
             // Simulate admin entering a date in store time (New York, winter = UTC-5)
@@ -440,8 +440,8 @@ describe('End-to-end: store timezone → UTC → store timezone', function () {
         });
     });
 
-    it('works correctly with Asia/Kolkata (UTC+5:30, half-hour offset)', function () {
-        withStoreTimezone('Asia/Kolkata', function () {
+    it('works correctly with Asia/Kolkata (UTC+5:30, half-hour offset)', function (): void {
+        withStoreTimezone('Asia/Kolkata', function (): void {
             $locale = Mage::app()->getLocale();
 
             $storeInput = '2025-06-15 09:30:00'; // 9:30 AM IST
@@ -460,8 +460,8 @@ describe('End-to-end: store timezone → UTC → store timezone', function () {
         });
     });
 
-    it('handles cross-day conversion (store date is different from UTC date)', function () {
-        withStoreTimezone('Pacific/Auckland', function () {
+    it('handles cross-day conversion (store date is different from UTC date)', function (): void {
+        withStoreTimezone('Pacific/Auckland', function (): void {
             $locale = Mage::app()->getLocale();
 
             // January in NZ = NZDT = UTC+13, so midnight on Jan 16 in NZ is Jan 15 11:00 UTC
@@ -484,8 +484,8 @@ describe('End-to-end: store timezone → UTC → store timezone', function () {
 // ===========================================================================
 // Deprecated methods delegate correctly
 // ===========================================================================
-describe('Deprecated methods delegate to new API', function () {
-    it('Resource_Abstract::formatDate() delegates to formatDateForDb()', function () {
+describe('Deprecated methods delegate to new API', function (): void {
+    it('Resource_Abstract::formatDate() delegates to formatDateForDb()', function (): void {
         $resource = Mage::getResourceModel('cms/page');
 
         // true → current datetime
@@ -500,8 +500,8 @@ describe('Deprecated methods delegate to new API', function () {
         expect($resource->formatDate(null))->toBeNull();
     });
 
-    it('storeTimeStamp() matches utcToStore()->getTimestamp()', function () {
-        withStoreTimezone('America/New_York', function () {
+    it('storeTimeStamp() matches utcToStore()->getTimestamp()', function (): void {
+        withStoreTimezone('America/New_York', function (): void {
             $locale = Mage::app()->getLocale();
 
             $deprecated = $locale->storeTimeStamp(null);
@@ -516,9 +516,9 @@ describe('Deprecated methods delegate to new API', function () {
 // ===========================================================================
 // Helper formatDate (locale-aware display) uses new API correctly
 // ===========================================================================
-describe('Core helper formatDate() with timezone', function () {
-    it('formats a UTC date into store-local display string', function () {
-        withStoreTimezone('America/New_York', function () {
+describe('Core helper formatDate() with timezone', function (): void {
+    it('formats a UTC date into store-local display string', function (): void {
+        withStoreTimezone('America/New_York', function (): void {
             $helper = Mage::helper('core');
 
             // 2025-01-15 20:00 UTC = 2025-01-15 15:00 EST
@@ -534,8 +534,8 @@ describe('Core helper formatDate() with timezone', function () {
         });
     });
 
-    it('formatDate with useTimezone=false shows UTC time', function () {
-        withStoreTimezone('America/New_York', function () {
+    it('formatDate with useTimezone=false shows UTC time', function (): void {
+        withStoreTimezone('America/New_York', function (): void {
             $helper = Mage::helper('core');
 
             $withTz = $helper->formatTimezoneDate(
@@ -561,10 +561,10 @@ describe('Core helper formatDate() with timezone', function () {
 // ===========================================================================
 // isStoreDateInInterval with timezone
 // ===========================================================================
-describe('isStoreDateInInterval() with store timezone', function () {
-    it('respects store timezone when checking date ranges', function () {
+describe('isStoreDateInInterval() with store timezone', function (): void {
+    it('respects store timezone when checking date ranges', function (): void {
         // Use a store far ahead of UTC to test the boundary
-        withStoreTimezone('Pacific/Auckland', function () {
+        withStoreTimezone('Pacific/Auckland', function (): void {
             $locale = Mage::app()->getLocale();
 
             // Get the current date in NZ — it may be a different day than UTC
@@ -583,13 +583,13 @@ describe('isStoreDateInInterval() with store timezone', function () {
 // ===========================================================================
 // Catalog rule price lookup uses store-local date, not UTC
 // ===========================================================================
-describe('Catalog rule getRulePrice() uses store-local date', function () {
-    it('finds a same-day rule just after local midnight in a UTC+13 store', function () {
+describe('Catalog rule getRulePrice() uses store-local date', function (): void {
+    it('finds a same-day rule just after local midnight in a UTC+13 store', function (): void {
         // Scenario: it's 2025-01-16 00:30 NZDT (UTC+13), which is 2025-01-15 11:30 UTC.
         // A catalog rule keyed to rule_date = '2025-01-16' must be found because the
         // store's local date is Jan 16, even though UTC is still Jan 15.
         $store = Mage::app()->getStore();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $customerGroupId = Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
 
         // Create a minimal product so FK constraints are satisfied
@@ -628,7 +628,7 @@ describe('Catalog rule getRulePrice() uses store-local date', function () {
                 $customerGroupId,
                 $productId,
                 $rulePrice,
-            ) {
+            ): void {
                 // Simulate "just after midnight" in Auckland on 2025-01-16:
                 // 2025-01-16 00:30 NZDT = 2025-01-15 11:30 UTC
                 $utcTime = '2025-01-15 11:30:00';
@@ -657,11 +657,11 @@ describe('Catalog rule getRulePrice() uses store-local date', function () {
         }
     });
 
-    it('does NOT find a rule when UTC date differs and timestamp were used', function () {
+    it('does NOT find a rule when UTC date differs and timestamp were used', function (): void {
         // Proves the inverse: looking up by UTC date (Jan 15) should NOT find a
         // rule keyed to the store-local date (Jan 16)
         $store = Mage::app()->getStore();
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $customerGroupId = Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
 
         // Create a minimal product so FK constraints are satisfied

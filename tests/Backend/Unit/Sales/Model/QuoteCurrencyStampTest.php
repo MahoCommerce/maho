@@ -31,7 +31,7 @@ function quoteToStamp(): Mage_Sales_Model_Quote
     return $quote->setStoreId(1);
 }
 
-it('stamps no rate rather than a rate of zero on a quote whose currency has none', function () {
+it('stamps no rate rather than a rate of zero on a quote whose currency has none', function (): void {
     // Through the data key: the setter refuses this currency, the stamp still has to cope
     $quote = quoteToStamp()->setData('forced_currency', quoteStampCurrency());
 
@@ -42,15 +42,15 @@ it('stamps no rate rather than a rate of zero on a quote whose currency has none
     expect($quote->getStoreToQuoteRate())->toBeNull();
 });
 
-it('refuses a forced currency the quote cannot be priced in', function () {
+it('refuses a forced currency the quote cannot be priced in', function (): void {
     $quote = quoteToStamp();
 
-    expect(fn() => $quote->setForcedCurrency(quoteStampCurrency()))
+    expect(fn(): Mage_Sales_Model_Quote => $quote->setForcedCurrency(quoteStampCurrency()))
         ->toThrow(Mage_Core_Exception::class);
     expect($quote->hasForcedCurrency())->toBeFalse();
 });
 
-it('stamps the rate of a currency the store can price in', function () {
+it('stamps the rate of a currency the store can price in', function (): void {
     $store = requireUsdBaseStore();
     $quote = quoteToStamp()->setForcedCurrency($store->getBaseCurrency());
 

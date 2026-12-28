@@ -20,7 +20,7 @@ function skipOnSqlite(Maho\Db\Adapter\AdapterInterface $adapter): void
     }
 }
 
-it('closes every open connection', function () {
+it('closes every open connection', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     skipOnSqlite($adapter);
@@ -35,7 +35,7 @@ it('closes every open connection', function () {
     expect($dbal->isConnected())->toBeFalse();
 });
 
-it('reconnects on demand after a close', function () {
+it('reconnects on demand after a close', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $adapter->fetchOne('SELECT 1');
     $adapter->closeConnection();
@@ -43,7 +43,7 @@ it('reconnects on demand after a close', function () {
     expect((int) $adapter->fetchOne('SELECT 1'))->toBe(1);
 });
 
-it('abandons open setup state when the connection is closed', function () {
+it('abandons open setup state when the connection is closed', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if (!$adapter instanceof Maho\Db\Adapter\Pdo\Mysql) {
         $this->markTestSkipped('Setup session state is MySQL-specific');
@@ -61,7 +61,7 @@ it('abandons open setup state when the connection is closed', function () {
     $adapter->endSetup();
 });
 
-it('discards an open transaction when the connection is closed', function () {
+it('discards an open transaction when the connection is closed', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     skipOnSqlite($adapter);
     $adapter->beginTransaction();
@@ -77,7 +77,7 @@ it('discards an open transaction when the connection is closed', function () {
     expect((int) $adapter->fetchOne('SELECT 1'))->toBe(1);
 });
 
-it('leaves no connection open behind Mage::reset()', function () {
+it('leaves no connection open behind Mage::reset()', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     skipOnSqlite($adapter);
     $adapter->fetchOne('SELECT 1');
@@ -88,7 +88,7 @@ it('leaves no connection open behind Mage::reset()', function () {
     expect($dbal->isConnected())->toBeFalse();
 });
 
-it('applies the session settings again when DBAL reopens a lost connection', function () {
+it('applies the session settings again when DBAL reopens a lost connection', function (): void {
     $core = Mage::getSingleton('core/resource')->getConnection('core_write');
     [$session, $pid, $kill] = match (true) {
         $core instanceof Maho\Db\Adapter\Pdo\Mysql => [

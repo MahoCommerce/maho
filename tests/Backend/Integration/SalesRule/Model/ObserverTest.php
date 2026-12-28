@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('SalesRule Observer Integration', function () {
+describe('SalesRule Observer Integration', function (): void {
 
-    test('tracks free shipping-only coupon usage', function () {
+    test('tracks free shipping-only coupon usage', function (): void {
         // Create a customer
         $customer = Mage::getModel('customer/customer');
         $customer->setWebsiteId(1)
@@ -78,7 +78,7 @@ describe('SalesRule Observer Integration', function () {
         expect($ruleCustomer->getTimesUsed())->toBe(1, 'Customer-specific rule usage should be tracked');
     });
 
-    test('tracks discount-only coupon usage (regression test)', function () {
+    test('tracks discount-only coupon usage (regression test)', function (): void {
         // This ensures our fix doesn't break existing discount tracking
         $customer = Mage::getModel('customer/customer');
         $customer->setWebsiteId(1)
@@ -128,7 +128,7 @@ describe('SalesRule Observer Integration', function () {
         expect($coupon->getTimesUsed())->toBe(1);
     });
 
-    test('tracks combined discount and free shipping coupon usage', function () {
+    test('tracks combined discount and free shipping coupon usage', function (): void {
         $customer = Mage::getModel('customer/customer');
         $customer->setWebsiteId(1)
             ->setEmail('test-combo@example.com')
@@ -177,7 +177,7 @@ describe('SalesRule Observer Integration', function () {
         expect($coupon->getTimesUsed())->toBe(1);
     });
 
-    test('tracks free shipping coupon usage for guest checkout', function () {
+    test('tracks free shipping coupon usage for guest checkout', function (): void {
         // Create a free shipping-only sales rule (no customer restrictions)
         $rule = Mage::getModel('salesrule/rule');
         $rule->setName('Guest Free Shipping Test')
@@ -226,7 +226,7 @@ describe('SalesRule Observer Integration', function () {
         expect($coupon->getTimesUsed())->toBe(1, 'Coupon times_used should be incremented for guest orders');
     });
 
-    test('does not track usage when no rules or coupons applied', function () {
+    test('does not track usage when no rules or coupons applied', function (): void {
         $order = Mage::getModel('sales/order');
         $order->setStoreId(1)
             ->setState(Mage_Sales_Model_Order::STATE_NEW)
@@ -242,6 +242,6 @@ describe('SalesRule Observer Integration', function () {
         Mage::dispatchEvent('sales_order_place_before', ['order' => $order]);
 
         // Nothing to verify except no errors occurred
-        expect(true)->toBe(true);
+        expect(true)->toBeTrue();
     });
 });

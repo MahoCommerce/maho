@@ -81,7 +81,7 @@ beforeEach(function (): void {
     Mage::getDesign()->setArea('adminhtml')->setPackageName('default')->setTheme('default');
 });
 
-it('escapes the status label in the order comment form and in its script', function () {
+it('escapes the status label in the order comment form and in its script', function (): void {
     $html = Mage::app()->getLayout()->createBlock(OrderTemplateEscapingHistoryStub::class)
         ->setTemplate('sales/order/view/history.phtml')
         ->toHtml();
@@ -91,7 +91,7 @@ it('escapes the status label in the order comment form and in its script', funct
         ->and($html)->toContain("textContent = '<\\/script><img src=x onerror=alert(1)>'");
 });
 
-it('escapes the currency symbol in the order currency switcher and in its script', function () {
+it('escapes the currency symbol in the order currency switcher and in its script', function (): void {
     $html = Mage::app()->getLayout()->createBlock(OrderTemplateEscapingCreateDataStub::class)
         ->setTemplate('sales/order/create/data.phtml')
         ->toHtml();

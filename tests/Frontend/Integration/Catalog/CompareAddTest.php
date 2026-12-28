@@ -45,7 +45,7 @@ function firstEnabledProduct(): Mage_Catalog_Model_Product
         ->getFirstItem();
 }
 
-it('populates the shared log/visitor singleton on controller_action_predispatch', function () {
+it('populates the shared log/visitor singleton on controller_action_predispatch', function (): void {
     startGuestSession();
 
     $request = Mage::app()->getRequest();
@@ -59,7 +59,7 @@ it('populates the shared log/visitor singleton on controller_action_predispatch'
     expect(Mage::getSingleton('log/visitor')->getId())->not->toBeNull();
 });
 
-it('adds a product to a guest comparison list end to end', function () {
+it('adds a product to a guest comparison list end to end', function (): void {
     startGuestSession();
 
     $product = firstEnabledProduct();

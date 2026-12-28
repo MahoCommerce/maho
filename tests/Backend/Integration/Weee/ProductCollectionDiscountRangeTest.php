@@ -62,7 +62,7 @@ function widcExpectedBucket(int $productId, float $weeeAmount, int $range, bool 
     );
     expect($index)->not->toBeEmpty();
     $store = Mage::app()->getStore(1);
-    $currencyRate = (float) $store->getCurrentCurrencyRate();
+    $currencyRate = $store->getCurrentCurrencyRate();
     $price = round(((float) $index['min_price'] + ($displayWeee ? $weeeAmount : 0.0)) * $currencyRate, 2);
     return (int) floor($price / $range) + 1;
 }

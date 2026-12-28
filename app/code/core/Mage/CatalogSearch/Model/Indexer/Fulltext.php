@@ -157,7 +157,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
                 $result = false;
             }
         } else {
-            $result = (bool) parent::matchEvent($event);
+            $result = parent::matchEvent($event);
         }
 
         $event->addNewData(self::EVENT_MATCH_RESULT_KEY, $result);
@@ -343,7 +343,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
 
             if (!$this->_isProductComposite($productId, $this->_getEventProductTypeId($event))) {
                 $parentIds = $this->_getResource()->getRelationsByChild([$productId]);
-                if (!empty($parentIds)) {
+                if ($parentIds !== []) {
                     $this->_getIndexer()->rebuildIndex(null, $parentIds);
                 }
             }
@@ -356,7 +356,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
 
             if (!$this->_isProductComposite($productId, $this->_getEventProductTypeId($event))) {
                 $parentIds = $this->_getResource()->getRelationsByChild([$productId]);
-                if (!empty($parentIds)) {
+                if ($parentIds !== []) {
                     $productIds = array_merge($productIds, $parentIds);
                 }
             }
@@ -367,7 +367,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
             // mass action
             $productIds = array_values(array_map(intval(...), (array) $data['catalogsearch_product_ids']));
             $parentIds = $this->_getResource()->getRelationsByChild($productIds);
-            if (!empty($parentIds)) {
+            if ($parentIds !== []) {
                 $productIds = array_merge($productIds, $parentIds);
             }
 

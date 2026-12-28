@@ -61,7 +61,7 @@ beforeEach(function (): void {
     };
 });
 
-describe('Mage_Catalog_Model_Product_Type_Configurable::prepareForCartAdvanced()', function () {
+describe('Mage_Catalog_Model_Product_Type_Configurable::prepareForCartAdvanced()', function (): void {
     it('stores the ID that selected the child, so the surcharge applies', function (mixed $value): void {
         [$subject, $product, $child] = ($this->configurable)();
         $result = $subject->prepareForCartAdvanced(
@@ -72,7 +72,7 @@ describe('Mage_Catalog_Model_Product_Type_Configurable::prepareForCartAdvanced()
 
         expect($result)->toBeArray()->toHaveCount(2)
             ->and(Mage::helper('core')->jsonDecode((string) $product->getCustomOption('attributes')?->getValue()))->toBe([134 => '4'])
-            ->and((float) new Mage_Catalog_Model_Product_Type_Configurable_Price()->getTotalConfigurableItemsPrice($product, 20.0))
+            ->and(new Mage_Catalog_Model_Product_Type_Configurable_Price()->getTotalConfigurableItemsPrice($product, 20.0))
             ->toBe(5.0);
     })->with([
         'plain ID' => ['4'],

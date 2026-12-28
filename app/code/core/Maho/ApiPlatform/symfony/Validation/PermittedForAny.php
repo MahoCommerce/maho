@@ -23,10 +23,10 @@ use Lcobucci\JWT\Validation\ConstraintViolation;
  * it covers the path being requested is decided further up, by
  * OAuth2Authenticator.
  */
-final class PermittedForAny implements Constraint
+final readonly class PermittedForAny implements Constraint
 {
     /** @param non-empty-list<non-empty-string> $audiences */
-    public function __construct(private readonly array $audiences) {}
+    public function __construct(private array $audiences) {}
 
     #[\Override]
     public function assert(#[\SensitiveParameter]

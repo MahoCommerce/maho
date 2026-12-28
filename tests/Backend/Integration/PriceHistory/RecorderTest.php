@@ -76,14 +76,14 @@ function priceHistorySetPrices(Mage_Catalog_Model_Product $product, array $data)
     Mage::getModel('catalog/product')->setStoreId(0)->load($product->getId())->addData($data)->save();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     priceHistoryEnable(true);
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_CUSTOMER_GROUPS, '0,1');
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'hide');
     $this->product = createPriceWebsiteProduct('price-history', 100.0);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if ($this->product?->getId()) {
         Mage::app()->setCurrentStore(Mage_Core_Model_Store::ADMIN_CODE);
         Mage::getModel('catalog/product')->load($this->product->getId())->delete();
@@ -93,7 +93,7 @@ afterEach(function () {
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, null);
 });
 
-it('records the indexed price of a new product for each tracked customer group', function () {
+it('records the indexed price of a new product for each tracked customer group', function (): void {
     $id = (int) $this->product->getId();
 
     expect(priceHistoryRows($id, 0))->toHaveCount(1)
@@ -102,7 +102,7 @@ it('records the indexed price of a new product for each tracked customer group',
         ->and(priceHistoryReference($id)->getReferencePrice())->toBeNull();
 });
 
-it('adds a row only when a price changes', function () {
+it('adds a row only when a price changes', function (): void {
     $id = (int) $this->product->getId();
     priceHistorySetPrices($this->product, ['name' => 'Renamed Price History Product']);
     expect(priceHistoryRows($id))->toHaveCount(1);
@@ -114,7 +114,7 @@ it('adds a row only when a price changes', function () {
         ->and((float) $rows[1]['price'])->toBe(100.0);
 });
 
-it('hides the reduction until the history covers the period, then crosses out the lowest price', function () {
+it('hides the reduction until the history covers the period, then crosses out the lowest price', function (): void {
     $id = (int) $this->product->getId();
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
 
@@ -134,7 +134,7 @@ it('hides the reduction until the history covers the period, then crosses out th
         ->and($reference->getIsNoncompliant())->toBeTrue();
 });
 
-it('uses the recorded part of the period when the store allows it', function () {
+it('uses the recorded part of the period when the store allows it', function (): void {
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
 
@@ -143,7 +143,7 @@ it('uses the recorded part of the period when the store allows it', function () 
         ->and($reference->getDiscountPercent())->toBe(20);
 });
 
-it('records a special price when its start date arrives and the index runs again', function () {
+it('records a special price when its start date arrives and the index runs again', function (): void {
     $id = (int) $this->product->getId();
     $tomorrow = Mage::app()->getLocale()->utcToStore()->modify('+1 day')->format('Y-m-d');
     priceHistorySetPrices($this->product, ['special_price' => 80.0, 'special_from_date' => $tomorrow]);
@@ -163,7 +163,7 @@ it('records a special price when its start date arrives and the index runs again
         ->and((float) $rows[1]['final_price'])->toBe(80.0);
 });
 
-it('records a mass update of the price', function () {
+it('records a mass update of the price', function (): void {
     $id = (int) $this->product->getId();
     Mage::getSingleton('catalog/product_action')->updateAttributes([$id], ['price' => 120.0], 0);
 
@@ -172,7 +172,7 @@ it('records a mass update of the price', function () {
         ->and((float) $rows[1]['price'])->toBe(120.0);
 });
 
-it('records nothing while the history is off', function () {
+it('records nothing while the history is off', function (): void {
     priceHistoryEnable(false);
     $product = createPriceWebsiteProduct('price-history-off', 50.0);
     try {
@@ -182,7 +182,7 @@ it('records nothing while the history is off', function () {
     }
 });
 
-it('rebuilds the reference rows from the history after a change of the period', function () {
+it('rebuilds the reference rows from the history after a change of the period', function (): void {
     $id = (int) $this->product->getId();
     priceHistoryAge($id, 10);
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
@@ -198,7 +198,7 @@ it('rebuilds the reference rows from the history after a change of the period', 
     }
 });
 
-it('deletes old rows but keeps the row in effect at the start of the kept history', function () {
+it('deletes old rows but keeps the row in effect at the start of the kept history', function (): void {
     $id = (int) $this->product->getId();
     priceHistorySetPrices($this->product, ['special_price' => 90.0]);
     priceHistoryAge($id, 1000);
@@ -226,7 +226,7 @@ function priceHistoryStorefrontProduct(int $productId, ?int $customerGroupId = n
     return $product;
 }
 
-it('gives a product that a store view loads the crossed-out price of the history', function () {
+it('gives a product that a store view loads the crossed-out price of the history', function (): void {
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
 
@@ -241,13 +241,13 @@ it('gives a product that a store view loads the crossed-out price of the history
     expect($collection->getFirstItem()->getCrossedOutPrice())->toBe(100.0);
 });
 
-it('gives no crossed-out price while the history does not cover the period', function () {
+it('gives no crossed-out price while the history does not cover the period', function (): void {
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
 
     expect(priceHistoryStorefrontProduct((int) $this->product->getId(), 0)->getCrossedOutPrice())->toBeNull();
 });
 
-it('keeps the native crossed-out price for a group that is not tracked, in report mode and in the admin', function () {
+it('keeps the native crossed-out price for a group that is not tracked, in report mode and in the admin', function (): void {
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
     $id = (int) $this->product->getId();
 
@@ -262,7 +262,7 @@ it('keeps the native crossed-out price for a group that is not tracked, in repor
     }
 });
 
-it('fills the price fields of the product API from the history', function () {
+it('fills the price fields of the product API from the history', function (): void {
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
     $product = priceHistoryStorefrontProduct((int) $this->product->getId(), 0);
@@ -290,7 +290,7 @@ it('fills the price fields of the product API from the history', function () {
         ->and($dto->lowestPrice)->toBeNull();
 });
 
-it('lists a reduction in the admin report with its product, status and difference', function () {
+it('lists a reduction in the admin report with its product, status and difference', function (): void {
     $id = (int) $this->product->getId();
     priceHistorySetPrices($this->product, ['special_price' => 90.0]);
     priceHistoryAge($id, 40);
@@ -318,7 +318,7 @@ it('lists a reduction in the admin report with its product, status and differenc
         ->and($history->getFirstItem()->getData('sku'))->toBe($this->product->getSku());
 });
 
-it('asks for a rebuild only when a setting of the reference prices changed', function () {
+it('asks for a rebuild only when a setting of the reference prices changed', function (): void {
     $process = static fn(): Mage_Index_Model_Process => Mage::getModel('index/process')->load('price_history', 'indexer_code');
     $recorder = Mage::getSingleton('pricehistory/recorder');
 
@@ -334,7 +334,7 @@ it('asks for a rebuild only when a setting of the reference prices changed', fun
     $process()->changeStatus(Mage_Index_Model_Process::STATUS_PENDING);
 });
 
-it('leaves a hidden reduction out of the lists of reduced products', function () {
+it('leaves a hidden reduction out of the lists of reduced products', function (): void {
     $id = (int) $this->product->getId();
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
     $filter = static function (int $customerGroupId) use ($id): array {
@@ -353,7 +353,7 @@ it('leaves a hidden reduction out of the lists of reduced products', function ()
     expect($filter(0))->toBe([$id]);
 });
 
-it('deletes the history of a customer group that the store stops recording when its price changes', function () {
+it('deletes the history of a customer group that the store stops recording when its price changes', function (): void {
     $id = (int) $this->product->getId();
     expect(priceHistoryRows($id, 1))->toHaveCount(1);
 
@@ -364,7 +364,7 @@ it('deletes the history of a customer group that the store stops recording when 
         ->and(priceHistoryRows($id, 0))->toHaveCount(2);
 });
 
-it('shows no reduction while the settings changed after the last computation of the reference rows', function () {
+it('shows no reduction while the settings changed after the last computation of the reference rows', function (): void {
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
     $id = (int) $this->product->getId();
@@ -374,7 +374,7 @@ it('shows no reduction while the settings changed after the last computation of 
     expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBeNull();
 });
 
-it('stores the settings of a website that the recorded settings do not know yet', function () {
+it('stores the settings of a website that the recorded settings do not know yet', function (): void {
     $recorder = Mage::getSingleton('pricehistory/recorder');
     $recorder->saveComputedFingerprints([]);
 
@@ -383,7 +383,7 @@ it('stores the settings of a website that the recorded settings do not know yet'
     expect($recorder->getComputedFingerprints())->toBe(Mage::helper('pricehistory')->getSettingsFingerprints());
 });
 
-it('clears the reference price of the product API when the store hides the reduction', function () {
+it('clears the reference price of the product API when the store hides the reduction', function (): void {
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
     $product = priceHistoryStorefrontProduct((int) $this->product->getId(), 0);
 
@@ -401,7 +401,7 @@ it('clears the reference price of the product API when the store hides the reduc
         ->and($dto->lowestPrice)->toBe(100.0);
 });
 
-it('leaves a hidden reduction out of the RSS feed of special prices, and gives the others their crossed-out price', function () {
+it('leaves a hidden reduction out of the RSS feed of special prices, and gives the others their crossed-out price', function (): void {
     $id = (int) $this->product->getId();
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
     $observe = static function (int $customerGroupId, string $typeId = Mage_Catalog_Model_Product_Type::TYPE_SIMPLE) use ($id): \Maho\DataObject {
@@ -429,7 +429,7 @@ it('leaves a hidden reduction out of the RSS feed of special prices, and gives t
         ->and($product->getData('crossed_out_price'))->toBe(100.0);
 });
 
-it('keeps the rows older than the retention while the period of the current reduction starts before it', function () {
+it('keeps the rows older than the retention while the period of the current reduction starts before it', function (): void {
     $id = (int) $this->product->getId();
     priceHistoryAge($id, 700);
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
@@ -457,7 +457,7 @@ function priceHistorySetLiveSpecialPrice(int $productId, float $price): void
     );
 }
 
-it('crosses out no price while the reference belongs to the previous final price', function () {
+it('crosses out no price while the reference belongs to the previous final price', function (): void {
     $id = (int) $this->product->getId();
     priceHistoryAge($id, 40);
     priceHistorySetPrices($this->product, ['special_price' => 90.0]);
@@ -470,7 +470,7 @@ it('crosses out no price while the reference belongs to the previous final price
     expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBe(90.0);
 });
 
-it('records the prices of a full reindex, as the nightly job runs it', function () {
+it('records the prices of a full reindex, as the nightly job runs it', function (): void {
     $id = (int) $this->product->getId();
     priceHistorySetPrices($this->product, ['special_price' => 90.0]);
     priceHistorySetLiveSpecialPrice($id, 80.0);
@@ -482,7 +482,7 @@ it('records the prices of a full reindex, as the nightly job runs it', function 
         ->and((float) $rows[2]['final_price'])->toBe(80.0);
 });
 
-it('trusts no reference after a price change under a setting that the admin takes back', function () {
+it('trusts no reference after a price change under a setting that the admin takes back', function (): void {
     $id = (int) $this->product->getId();
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known', rebuilt: false);
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
@@ -492,7 +492,7 @@ it('trusts no reference after a price change under a setting that the admin take
     expect(priceHistoryStorefrontProduct($id, 0)->getCrossedOutPrice())->toBeNull();
 });
 
-it('deletes the history of a product whose price changes while the store records nothing', function () {
+it('deletes the history of a product whose price changes while the store records nothing', function (): void {
     $id = (int) $this->product->getId();
     priceHistoryEnable(false);
     priceHistorySetPrices($this->product, ['special_price' => 50.0]);
@@ -500,7 +500,7 @@ it('deletes the history of a product whose price changes while the store records
     expect(priceHistoryRows($id))->toBe([]);
 });
 
-it('says that a product was already reduced when its history started', function () {
+it('says that a product was already reduced when its history started', function (): void {
     $product = createPriceWebsiteProduct('price-history-reduced', 100.0);
     $id = (int) $product->getId();
     try {
@@ -523,7 +523,7 @@ it('says that a product was already reduced when its history started', function 
     }
 });
 
-it('asks for a rebuild when the store records a customer group that has no price yet', function () {
+it('asks for a rebuild when the store records a customer group that has no price yet', function (): void {
     $process = static fn(): Mage_Index_Model_Process => Mage::getModel('index/process')->load('price_history', 'indexer_code');
     $recorder = Mage::getSingleton('pricehistory/recorder');
     $process()->changeStatus(Mage_Index_Model_Process::STATUS_PENDING);
@@ -540,7 +540,7 @@ it('asks for a rebuild when the store records a customer group that has no price
     $process()->changeStatus(Mage_Index_Model_Process::STATUS_PENDING);
 });
 
-it('clears the product cache after a recorded price change and after a rebuild', function () {
+it('clears the product cache after a recorded price change and after a rebuild', function (): void {
     $id = (int) $this->product->getId();
     $cache = Mage::app()->getCache();
     $isKept = static fn(string $key): bool => $cache->load($key) !== false;
@@ -557,7 +557,7 @@ it('clears the product cache after a recorded price change and after a rebuild',
     expect($isKept('price_history_test_widget'))->toBeFalse();
 });
 
-it('reads the reference price of the RSS feed in the query of the collection', function () {
+it('reads the reference price of the RSS feed in the query of the collection', function (): void {
     priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_INCOMPLETE_HISTORY, 'known');
     priceHistorySetPrices($this->product, ['special_price' => 80.0]);
     $id = (int) $this->product->getId();
@@ -617,7 +617,7 @@ function priceHistoryConfigurable(float $optionPrice): array
     return ['parent' => $parent, 'children' => $children, 'super_attribute_id' => $superAttributeId, 'value' => (int) $values[0], 'code' => $attribute->getAttributeCode()];
 }
 
-it('finds the crossed-out price of each variant from the history of its option price', function () {
+it('finds the crossed-out price of each variant from the history of its option price', function (): void {
     $setup = priceHistoryConfigurable(10.0);
     $id = (int) $setup['parent']->getId();
     [$first, $second] = array_map(static fn($child): int => (int) $child->getId(), $setup['children']);
@@ -659,7 +659,7 @@ it('finds the crossed-out price of each variant from the history of its option p
     }
 });
 
-it('records an option price only when it changes, and deletes the rows that the cleanup no longer needs', function () {
+it('records an option price only when it changes, and deletes the rows that the cleanup no longer needs', function (): void {
     $setup = priceHistoryConfigurable(10.0);
     $id = (int) $setup['parent']->getId();
     $rows = static fn(): array => Mage::getResourceSingleton('pricehistory/option')->getRows(1, [$id], 0);
@@ -690,7 +690,7 @@ it('records an option price only when it changes, and deletes the rows that the 
     }
 });
 
-it('crosses out the lowest configuration price of a bundle while its special price runs', function (int $priceType) {
+it('crosses out the lowest configuration price of a bundle while its special price runs', function (int $priceType): void {
     $child = createPriceWebsiteProduct('price-history-selection', 50.0, data: ['stock_data' => ['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1]]);
     $isFixed = $priceType === Mage_Bundle_Model_Product_Price::PRICE_TYPE_FIXED;
     $bundle = Mage::getModel('catalog/product')->addData([
@@ -747,7 +747,7 @@ it('crosses out the lowest configuration price of a bundle while its special pri
     }
 })->with(['dynamic price' => [0], 'fixed price' => [1]]);
 
-it('warns about a special price that gives no reduction', function () {
+it('warns about a special price that gives no reduction', function (): void {
     $id = (int) $this->product->getId();
     priceHistoryAge($id, 40);
     priceHistorySetPrices($this->product, ['special_price' => 90.0]);
@@ -769,7 +769,7 @@ it('warns about a special price that gives no reduction', function () {
     }
 });
 
-it('reports the reductions in Analytics and counts a product one time', function () {
+it('reports the reductions in Analytics and counts a product one time', function (): void {
     $id = (int) $this->product->getId();
     $run = static fn(array $data, ?array $storeIds = null): array => Mage::getService('reports/analytics')->run(Maho\Report\Request::fromArray($data + [
         'dataset' => 'price_reductions', 'metrics' => ['products', 'allowed_products', 'not_allowed_products', 'average_discount'],
@@ -796,7 +796,7 @@ it('reports the reductions in Analytics and counts a product one time', function
         ->and($values([999])['products'])->toBe(0.0);
 });
 
-it('runs each ready-made report of the price reductions', function () {
+it('runs each ready-made report of the price reductions', function (): void {
     $dataset = Mage::getSingleton('reports/analytics_registry')->getDataset('price_reductions');
     expect($dataset->getPresets())->toHaveCount(2);
     foreach ($dataset->getPresets() as $preset) {
@@ -808,7 +808,7 @@ it('runs each ready-made report of the price reductions', function () {
     }
 });
 
-it('guards the price history pages with the resources of the Reports menu', function (string $resource, bool $seesReductions) {
+it('guards the price history pages with the resources of the Reports menu', function (string $resource, bool $seesReductions): void {
     $user = Tests\Helpers\AdminRoleFixture::login([$resource]);
     try {
         $access = Mage_Reports_Model_Analytics_Access::forAdmin(Mage::getSingleton('admin/session'));

@@ -212,7 +212,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      */
     public function setActionFlag(string $action, bool $flag): static
     {
-        $this->_actionFlag[$action] = (bool) $flag;
+        $this->_actionFlag[$action] = $flag;
         return $this;
     }
 
@@ -229,7 +229,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      */
     public function setCanSendNewEmailFlag(bool $flag): static
     {
-        $this->_canSendNewEmailFlag = (bool) $flag;
+        $this->_canSendNewEmailFlag = $flag;
         return $this;
     }
 
@@ -519,7 +519,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
             }
         }
 
-        if (!empty($products)) {
+        if ($products !== []) {
             foreach ($products as $productId) {
                 $product = Mage::getModel('catalog/product')
                     ->setStoreId($this->getStoreId())
@@ -699,7 +699,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         if (empty($state)) {
             return false;
         }
-        return self::STATE_COMPLETE == $state || self::STATE_CLOSED == $state;
+        return self::STATE_COMPLETE === $state || self::STATE_CLOSED === $state;
     }
 
     /**
@@ -820,7 +820,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         if ($this->canCancel() || $this->isPaymentReview()) {
             $cancelState = self::STATE_CANCELED;
             foreach ($this->getAllItems() as $item) {
-                if ($cancelState != self::STATE_PROCESSING && $item->getQtyToRefund()) {
+                if ($cancelState !== self::STATE_PROCESSING && $item->getQtyToRefund()) {
                     if ($item->getQtyToShip() > $item->getQtyToCancel()) {
                         $cancelState = self::STATE_PROCESSING;
                     } else {
@@ -1149,7 +1149,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
                 ->setOrderFilter($this)
                 ->addOrder('item_id', Mage_Sales_Model_Resource_Order_Item_Collection::SORT_ORDER_ASC);
 
-            if ($filterByTypes) {
+            if ($filterByTypes !== []) {
                 $this->_items->filterByTypes($filterByTypes);
             }
             if ($nonChildrenOnly) {
@@ -1826,7 +1826,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
                 $attributesForSave[] = 'shipping_address_id';
             }
 
-            if (!empty($attributesForSave)) {
+            if ($attributesForSave !== []) {
                 $this->_getResource()->saveAttribute($this, $attributesForSave);
             }
         }
@@ -2575,7 +2575,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      */
     public function setCustomerAttributeLabels(array $value): static
     {
-        return $this->setData('customer_attribute_labels', $value ? Mage::helper('core')->jsonEncode($value) : null);
+        return $this->setData('customer_attribute_labels', $value !== [] ? Mage::helper('core')->jsonEncode($value) : null);
     }
 
     public function getCustomerDob(): ?string

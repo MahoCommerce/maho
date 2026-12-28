@@ -360,7 +360,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
             return [];
         }
         $memos = $this->getPriorCreditmemos($creditmemo, $order);
-        if (!$memos) {
+        if ($memos === []) {
             return [];
         }
         $lines = Mage::getResourceModel('sales/order_creditmemo_item_collection')
@@ -448,7 +448,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
         foreach ($missing as $id => $amounts) {
             $item = $order->getItemById($id);
             foreach ($amounts as $type => $amount) {
-                if (isset($unknown[$id][$type]) || round($quantities[$id] - $item->getQtyRefunded(), 4) != 0.0) {
+                if (isset($unknown[$id][$type]) || round($quantities[$id] - $item->getQtyRefunded(), 4) !== 0.0) {
                     continue;
                 }
                 $previous = $type === 'base' ? $item->getBaseTaxRefunded() : $item->getTaxRefunded();
@@ -459,7 +459,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                 }
             }
         }
-        if ($confirmed) {
+        if ($confirmed !== []) {
             // A rate inferred from the order is usable only if every invoice actually charged it.
             $quantities = $billed = [];
             foreach ($invoices as $invoice) {
@@ -485,10 +485,10 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                     }
                 }
                 $unexplained = [
-                    'regular' => $invoice->getTaxAmount() === null || (round($tax, 4) != 0.0
-                        && ($fees['regular'] === null || round($subtotal, 4) != 0.0 || round($tax - $fees['regular'], 4) != 0.0)),
-                    'base' => $invoice->getBaseTaxAmount() === null || (round($baseTax, 4) != 0.0
-                        && ($fees['base'] === null || round($baseSubtotal, 4) != 0.0 || round($baseTax - $fees['base'], 4) != 0.0)),
+                    'regular' => $invoice->getTaxAmount() === null || (round($tax, 4) !== 0.0
+                        && ($fees['regular'] === null || round($subtotal, 4) !== 0.0 || round($tax - $fees['regular'], 4) !== 0.0)),
+                    'base' => $invoice->getBaseTaxAmount() === null || (round($baseTax, 4) !== 0.0
+                        && ($fees['base'] === null || round($baseSubtotal, 4) !== 0.0 || round($baseTax - $fees['base'], 4) !== 0.0)),
                 ];
                 foreach ($items as $line) {
                     $id = $line->getOrderItemId();
@@ -509,14 +509,14 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                 }
             }
             foreach ($confirmed as $id => $amounts) {
-                if (round(($quantities[$id] ?? 0.0) - $order->getItemById($id)->getQtyInvoiced(), 4) != 0.0) {
+                if (round(($quantities[$id] ?? 0.0) - $order->getItemById($id)->getQtyInvoiced(), 4) !== 0.0) {
                     unset($confirmed[$id]);
                     continue;
                 }
                 foreach ($amounts as $type => $amount) {
                     $item = $order->getItemById($id);
                     $ledger = $type === 'base' ? $item->getBaseTaxInvoiced() : $item->getTaxInvoiced();
-                    if ($ledger === null || round(($billed[$id][$type] ?? 0.0) - $ledger, 4) != 0.0) {
+                    if ($ledger === null || round(($billed[$id][$type] ?? 0.0) - $ledger, 4) !== 0.0) {
                         unset($confirmed[$id][$type]);
                     }
                 }
@@ -532,7 +532,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
         $unit = (float) ($base ? $line->getBaseWeeeTaxAppliedAmount() : $line->getWeeeTaxAppliedAmount());
         $details = Mage::helper('core/string')->unserialize($line->getWeeeTaxApplied());
         if (!$details) {
-            return $gross == 0.0 && $unit == 0.0 ? 0.0 : null;
+            return $gross === 0.0 && $unit === 0.0 ? 0.0 : null;
         }
         if (!is_array($details)) {
             return null;
@@ -545,7 +545,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                 return null;
             }
             $lineDiscount = $fee[$discountKey] ?? null;
-            if (!array_key_exists($discountKey, $fee) && $gross == 0.0 && $unit == 0.0 && $fee[$rowKey] == 0.0
+            if (!array_key_exists($discountKey, $fee) && $gross === 0.0 && $unit === 0.0 && $fee[$rowKey] == 0.0
                 && ($fee[$base ? 'base_amount' : 'amount'] ?? 0.0) == 0.0
                 && ($fee[$base ? 'total_base_weee_discount' : 'total_weee_discount'] ?? 0.0) == 0.0) {
                 $lineDiscount = 0.0;
@@ -554,13 +554,13 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                 return null;
             }
             if (($fee['weee_document_gross_allocated'] ?? false) !== true
-                && ($fee[$rowKey] != 0.0 || $lineDiscount != 0.0 || $unit != 0.0)) {
+                && ($fee[$rowKey] != 0.0 || $lineDiscount != 0.0 || $unit !== 0.0)) {
                 return null;
             }
             $total += $fee[$rowKey];
             $discount += $lineDiscount;
         }
-        return round($total - $gross, 4) == 0.0 ? round($gross - $discount, 4) : null;
+        return round($total - $gross, 4) === 0.0 ? round($gross - $discount, 4) : null;
     }
 
     private function getSingleRowHeaderTax(
@@ -637,8 +637,8 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
             $item = $order->getItemById($id);
             $billed = [$item->getTaxInvoiced(), $item->getBaseTaxInvoiced()];
             $credited = [$item->getTaxRefunded(), $item->getBaseTaxRefunded()];
-            $allBilled = round($rows['invoices_qty'] - $item->getQtyInvoiced(), 4) == 0.0;
-            $allCredited = round($rows['credits_qty'] - $item->getQtyRefunded(), 4) == 0.0;
+            $allBilled = round($rows['invoices_qty'] - $item->getQtyInvoiced(), 4) === 0.0;
+            $allCredited = round($rows['credits_qty'] - $item->getQtyRefunded(), 4) === 0.0;
             $remaining = $unpaid = [];
             foreach ($taxes as $currency => $tax) {
                 [$charged] = $this->getTaxWithSign(array_column($rows['invoices'], $currency), $tax, $allBilled ? $billed[$currency] : null);
@@ -663,7 +663,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
     private function getTaxWithSign(array $amounts, ?float $source, ?float $total, array $paid = []): array
     {
         $missing = array_keys($amounts, null, true);
-        if ($missing) {
+        if ($missing !== []) {
             if ($total === null) {
                 return [null, 0.0];
             }
@@ -671,7 +671,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
             if (count($missing) === 1) {
                 // Keep the recovered amount with the payment on that same credit.
                 $amounts[$missing[0]] = $difference;
-            } elseif ($difference != 0.0 || !array_all($missing, static fn(int $index): bool => ($paid[$index] ?? null) === 0.0)) {
+            } elseif ($difference !== 0.0 || !array_all($missing, static fn(int $index): bool => ($paid[$index] ?? null) === 0.0)) {
                 return [null, 0.0];
             }
         }
@@ -711,7 +711,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
         }
         // A single-line historic credit can confirm its share even when it saved tax only on the header.
         if ($amount === null) {
-            if ($singleItemTax === null || $store->roundPrice(($invoiced - $refunded) * $share) != round($singleItemTax, 4)) {
+            if ($singleItemTax === null || $store->roundPrice(($invoiced - $refunded) * $share) !== round($singleItemTax, 4)) {
                 return null;
             }
             $amount = $singleItemTax;
@@ -723,7 +723,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
     private function getInvoiceLineBalance(array $line, float $orderTax): ?float
     {
         [$invoiced, $refunded] = $line;
-        if ($refunded === null || ($invoiced === null && $orderTax != 0.0)) {
+        if ($refunded === null || ($invoiced === null && $orderTax !== 0.0)) {
             return null;
         }
         return $invoiced < 0 ? min(0.0, $invoiced - $refunded) : max(0.0, $invoiced - $refunded);
@@ -773,7 +773,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
         }
 
         $quantities = $this->getItemQuantities($memo);
-        if (!$quantities) {
+        if ($quantities === []) {
             return null;
         }
         $source = null;

@@ -67,14 +67,14 @@ function couponExpirationStored(int $couponId): ?string
     return $value === null ? null : substr((string) $value, 0, 19);
 }
 
-describe('the coupon expiration of a rule with a To date', function () {
-    test('the coupon of a rule that ends today applies for the whole day', function () {
+describe('the coupon expiration of a rule with a To date', function (): void {
+    test('the coupon of a rule that ends today applies for the whole day', function (): void {
         $rule = couponExpirationRule(couponExpirationStoreDate());
 
         expect(couponExpirationApplies($rule, $rule->getCouponCode()))->toBeTrue();
     });
 
-    test('the cart reads the coupon expiration as a UTC time', function (string $timezone, string $expiresIn, bool $applies) {
+    test('the cart reads the coupon expiration as a UTC time', function (string $timezone, string $expiresIn, bool $applies): void {
         $store = Mage::app()->getStore();
         $originalTimezone = $store->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE);
         $store->setConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE, $timezone);
@@ -91,15 +91,15 @@ describe('the coupon expiration of a rule with a To date', function () {
         'expired one hour ago in a store behind UTC' => ['Etc/GMT+12', '-1 hour', false],
     ]);
 
-    test('a coupon does not copy the To date of its rule', function (Closure $createCoupon) {
+    test('a coupon does not copy the To date of its rule', function (Closure $createCoupon): void {
         expect(couponExpirationStored($createCoupon(couponExpirationStoreDate())))->toBeNull();
     })->with([
-        'primary coupon' => [fn(string $toDate) => (int) couponExpirationRule($toDate)->getPrimaryCoupon()->getId()],
-        'acquireCoupon' => [fn(string $toDate) => (int) couponExpirationRule($toDate, Mage_SalesRule_Model_Rule::COUPON_TYPE_AUTO)->acquireCoupon()->getId()],
-        'generated coupon' => [fn(string $toDate) => couponExpirationGenerate(couponExpirationRule($toDate, useAutoGeneration: true))],
+        'primary coupon' => [fn(string $toDate): int => (int) couponExpirationRule($toDate)->getPrimaryCoupon()->getId()],
+        'acquireCoupon' => [fn(string $toDate): int => (int) couponExpirationRule($toDate, Mage_SalesRule_Model_Rule::COUPON_TYPE_AUTO)->acquireCoupon()->getId()],
+        'generated coupon' => [fn(string $toDate): int => couponExpirationGenerate(couponExpirationRule($toDate, useAutoGeneration: true))],
     ]);
 
-    test('a change of the To date keeps the expiration set on a coupon', function () {
+    test('a change of the To date keeps the expiration set on a coupon', function (): void {
         $rule = couponExpirationRule(couponExpirationStoreDate(), useAutoGeneration: true);
         $couponId = couponExpirationGenerate($rule);
         Mage::getModel('salesrule/coupon')->load($couponId)->setExpirationDate('2031-05-05 12:00:00')->save();
@@ -109,7 +109,7 @@ describe('the coupon expiration of a rule with a To date', function () {
         expect(couponExpirationStored($couponId))->toBe('2031-05-05 12:00:00');
     });
 
-    test('the upgrade removes a copied To date and keeps an expiration set on the coupon', function () {
+    test('the upgrade removes a copied To date and keeps an expiration set on the coupon', function (): void {
         $today = couponExpirationStoreDate();
         $rule = couponExpirationRule($today);
         $explicitRule = couponExpirationRule($today);
@@ -130,7 +130,7 @@ describe('the coupon expiration of a rule with a To date', function () {
     });
 });
 
-test('a coupon that customer segmentation generates stores its expiration as a UTC time string', function () {
+test('a coupon that customer segmentation generates stores its expiration as a UTC time string', function (): void {
     $rule = couponExpirationRule(null, useAutoGeneration: true);
 
     $customerId = (int) Mage::getResourceModel('customer/customer_collection')->getFirstItem()->getId();

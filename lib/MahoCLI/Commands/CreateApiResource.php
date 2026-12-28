@@ -116,7 +116,7 @@ class CreateApiResource extends BaseMahoCommand
         // compiler registers (route base == id, as in the core resources).
         $mahoId = ApiPermissionCompiler::deriveIdFromShortName($resourceName);
         $route = $route ?: '/' . $mahoId;
-        $route = '/' . ltrim((string) $route, '/');
+        $route = '/' . ltrim($route, '/');
         // Like the model alias above, route and section are emitted verbatim into
         // single-quoted strings in the generated files, so they must be quote-safe.
         if (!preg_match('#^/[a-z0-9_-]+(?:/[a-z0-9_-]+)*$#', $route)) {
@@ -124,7 +124,7 @@ class CreateApiResource extends BaseMahoCommand
             return Command::INVALID;
         }
         $section = $section ?: substr($module, (int) strpos($module, '_') + 1);
-        if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9 _-]*$/', (string) $section)) {
+        if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9 _-]*$/', $section)) {
             $io->error('Section must be alphanumeric (spaces, dashes and underscores allowed), e.g., Catalog');
             return Command::INVALID;
         }

@@ -22,17 +22,28 @@ return RectorConfig::configure()
         __DIR__ . '/app',
         __DIR__ . '/lib',
         __DIR__ . '/public',
+        __DIR__ . '/tests',
     ])
     ->withPhpSets()
+    ->withPHPStanConfigs([__DIR__ . '/.rector.phpstan.neon'])
     ->withSkip([
-        // ReadOnlyClass / ReadOnlyProperty change the contract, not the code:
-        // a readonly class cannot be extended by a normal child, and a readonly
-        // property cannot be written from one. Maho classes exist to be extended.
+        // A readonly property cannot be written from a child class, and Maho classes
+        // exist to be extended. The rule cannot be limited to final classes.
         Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
-        Rector\Php82\Rector\Class_\ReadOnlyClassRector::class,
         // Judges "extra" from the core signature alone, but a third-party
         // subclass may well declare the parameter the caller is passing.
         Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector::class,
+        // A denied record must give the same 404 as a missing one, so the denial
+        // is not attached to the exception.
+        CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class => [
+            __DIR__ . '/app/code/core/Maho/ApiPlatform/symfony/State/McpDispatchProvider.php',
+        ],
+        // The tokens and emails of a test are fake, and a stack trace must show them.
+        AddSensitiveParameterAttributeRector::class => [__DIR__ . '/tests'],
+        // A test restores real objects, such as a queue message, to check them.
+        SecureUnserializeRector::class => [__DIR__ . '/tests'],
+        // A class name in a string is test input: ::class drops its leading backslash.
+        Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [__DIR__ . '/tests'],
     ])
     ->withRules([
         RemoveDuplicateParentMethodRector::class,
@@ -40,19 +51,26 @@ return RectorConfig::configure()
         SecureUnserializeRector::class,
         SplitBetweenBindRector::class,
         CodeQuality\BooleanNot\ReplaceMultipleBooleanNotRector::class,
+        CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class,
+        CodeQuality\Empty_\SimplifyEmptyCheckOnEmptyArrayRector::class,
+        CodeQuality\Equal\UseIdenticalOverEqualWithSameTypeRector::class,
         CodeQuality\FuncCall\ChangeArrayPushToArrayAssignRector::class,
         CodeQuality\FuncCall\CompactToVariablesRector::class,
         CodeQuality\Identical\SimplifyArraySearchRector::class,
         CodeQuality\Identical\SimplifyConditionsRector::class,
         CodeQuality\Identical\StrlenZeroToIdenticalEmptyStringRector::class,
+        CodeQuality\If_\ArrayExplicitBoolCompareRector::class,
         CodeQuality\LogicalAnd\LogicalToBooleanRector::class,
         CodeQuality\NotEqual\CommonNotEqualRector::class,
         CodeQuality\Ternary\SimplifyTautologyTernaryRector::class,
         CodingStyle\ClassMethod\MakeInheritedMethodVisibilitySameAsParentRector::class,
+        DeadCode\Cast\RecastingRemovalRector::class,
         DeadCode\ClassMethod\RemoveUselessParamTagRector::class,
         DeadCode\ClassMethod\RemoveUselessReturnTagRector::class,
+        DeadCode\Concat\RemoveConcatAutocastRector::class,
         DeadCode\MethodCall\RemoveNullArgOnNullDefaultParamRector::class,
         DeadCode\Property\RemoveUselessVarTagRector::class,
+        DeadCode\TryCatch\RemoveDeadTryCatchRector::class,
         EarlyReturn\If_\RemoveAlwaysElseRector::class,
         TypeDeclaration\StmtsAwareInterface\SafeDeclareStrictTypesRector::class,
         // Must run with (after) SafeDeclareStrictTypesRector: it repairs the

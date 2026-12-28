@@ -32,8 +32,8 @@ function setQuoteAddressItems(Mage_Sales_Model_Quote_Address $address, array $it
     $address->setData('cached_items_all', $items);
 }
 
-describe('Multistore Gift Card Isolation', function () {
-    beforeEach(function () {
+describe('Multistore Gift Card Isolation', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
 
         // Create a second website for testing
@@ -61,14 +61,14 @@ describe('Multistore Gift Card Isolation', function () {
         $this->cardWebsite2->save();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         // Clean up test website
         if ($this->testWebsite && $this->testWebsite->getId()) {
             $this->testWebsite->delete();
         }
     });
 
-    test('gift card validation respects website boundaries during quote totals', function () {
+    test('gift card validation respects website boundaries during quote totals', function (): void {
         // Create quote for store 1 (website 1)
         $quote = Mage::getModel('sales/quote');
         $quote->setStoreId(1);
@@ -98,7 +98,7 @@ describe('Multistore Gift Card Isolation', function () {
         expect((float) $address->getBaseGiftcardAmount())->toBe(50.00);
     });
 
-    test('gift card from different website is filtered out during quote total collection', function () {
+    test('gift card from different website is filtered out during quote total collection', function (): void {
         // Create quote for store 1 (website 1)
         $quote = Mage::getModel('sales/quote');
         $quote->setStoreId(1);
@@ -132,7 +132,7 @@ describe('Multistore Gift Card Isolation', function () {
         expect($addressCodes)->not->toHaveKey($this->cardWebsite2->getCode());
     });
 
-    test('multiple cards from different websites only valid card applies', function () {
+    test('multiple cards from different websites only valid card applies', function (): void {
         // Create quote for store 1 (website 1)
         $quote = Mage::getModel('sales/quote');
         $quote->setStoreId(1);
@@ -171,8 +171,8 @@ describe('Multistore Gift Card Isolation', function () {
     });
 });
 
-describe('Multicurrency Gift Card Conversion', function () {
-    beforeEach(function () {
+describe('Multicurrency Gift Card Conversion', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
 
         // Create gift card with balance in base currency (assume USD for website 1)
@@ -185,7 +185,7 @@ describe('Multicurrency Gift Card Conversion', function () {
         $this->giftcard->save();
     });
 
-    test('gift card balance converts to another currency at the rate of the store', function () {
+    test('gift card balance converts to another currency at the rate of the store', function (): void {
         $rate = useEurDisplayCurrency();
 
         try {
@@ -195,7 +195,7 @@ describe('Multicurrency Gift Card Conversion', function () {
         }
     });
 
-    test('gift card getCurrencyCode returns website base currency', function () {
+    test('gift card getCurrencyCode returns website base currency', function (): void {
         $website = $this->giftcard->getWebsite();
         $expectedCurrency = $website->getBaseCurrencyCode();
 
@@ -203,8 +203,8 @@ describe('Multicurrency Gift Card Conversion', function () {
     });
 });
 
-describe('Multicurrency Quote Total Collection', function () {
-    beforeEach(function () {
+describe('Multicurrency Quote Total Collection', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('giftcard');
 
         // Create gift card (stored in base currency of website 1)
@@ -217,7 +217,7 @@ describe('Multicurrency Quote Total Collection', function () {
         $this->giftcard->save();
     });
 
-    test('gift card balance is properly tracked per currency', function () {
+    test('gift card balance is properly tracked per currency', function (): void {
         // Create order with different currency conversion
         $quote = Mage::getModel('sales/quote');
         $quote->setStoreId(1);

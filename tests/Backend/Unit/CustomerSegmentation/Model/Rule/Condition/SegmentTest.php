@@ -38,17 +38,17 @@ function ruleSegmentConditionFixture(bool $member, bool $active = true): array
     return ['customer_id' => (int) $customer->getId(), 'segment_id' => (int) $segment->getId()];
 }
 
-describe('Rule Condition Segment', function () {
-    beforeEach(function () {
+describe('Rule Condition Segment', function (): void {
+    beforeEach(function (): void {
         $this->segmentCondition = Mage::getModel('customersegmentation/rule_condition_segment');
     });
 
-    test('can create new segment condition instance', function () {
+    test('can create new segment condition instance', function (): void {
         expect($this->segmentCondition)->toBeInstanceOf(Maho_CustomerSegmentation_Model_Rule_Condition_Segment::class);
         expect($this->segmentCondition->getType())->toBe('customersegmentation/rule_condition_segment');
     });
 
-    test('has correct attribute options', function () {
+    test('has correct attribute options', function (): void {
         $this->segmentCondition->loadAttributeOptions();
         $options = $this->segmentCondition->getAttributeOption();
 
@@ -57,15 +57,15 @@ describe('Rule Condition Segment', function () {
         expect($options['customer_segment'])->toBe('Customer Segment');
     });
 
-    test('has correct input type', function () {
+    test('has correct input type', function (): void {
         expect($this->segmentCondition->getInputType())->toBe('select');
     });
 
-    test('has correct value element type', function () {
+    test('has correct value element type', function (): void {
         expect($this->segmentCondition->getValueElementType())->toBe('select');
     });
 
-    test('offers the active segments and not the inactive segments', function () {
+    test('offers the active segments and not the inactive segments', function (): void {
         $active = ruleSegmentConditionFixture(false);
         $inactive = ruleSegmentConditionFixture(false, false);
 
@@ -75,7 +75,7 @@ describe('Rule Condition Segment', function () {
             ->and($values)->not->toContain($inactive['segment_id']);
     });
 
-    test('validates the segment membership of a customer', function (bool $member, ?int $websiteId, bool $expected) {
+    test('validates the segment membership of a customer', function (bool $member, ?int $websiteId, bool $expected): void {
         $fixture = ruleSegmentConditionFixture($member);
         $this->segmentCondition->setAttribute('customer_segment');
         $this->segmentCondition->setOperator('==');
@@ -94,7 +94,7 @@ describe('Rule Condition Segment', function () {
         'a member in another website' => [true, 2, false],
     ]);
 
-    test('handles guest customers correctly', function () {
+    test('handles guest customers correctly', function (): void {
         $this->segmentCondition->setAttribute('customer_segment');
         $this->segmentCondition->setOperator('==');
         $this->segmentCondition->setValue('1');
@@ -106,15 +106,15 @@ describe('Rule Condition Segment', function () {
         ]);
 
         $result = $this->segmentCondition->validate($testObject);
-        expect($result)->toBe(false);
+        expect($result)->toBeFalse();
 
         // Test with customer ID 0 (also guest)
         $testObject->setCustomerId(0);
         $result = $this->segmentCondition->validate($testObject);
-        expect($result)->toBe(false);
+        expect($result)->toBeFalse();
     });
 
-    test('applies each operator to a member of the segment', function (string $operator, bool $expected) {
+    test('applies each operator to a member of the segment', function (string $operator, bool $expected): void {
         $fixture = ruleSegmentConditionFixture(true);
         $this->segmentCondition->setAttribute('customer_segment');
         $this->segmentCondition->setOperator($operator);
@@ -130,7 +130,7 @@ describe('Rule Condition Segment', function () {
         'is not one of' => ['!()', false],
     ]);
 
-    test('caches value select options', function () {
+    test('caches value select options', function (): void {
         $options = $this->segmentCondition->getValueSelectOptions();
         $later = ruleSegmentConditionFixture(false);
 

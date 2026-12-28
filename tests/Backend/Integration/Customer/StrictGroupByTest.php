@@ -124,7 +124,7 @@ function customerGroupByEmailCollection(array $emails): Mage_Customer_Model_Reso
 // under strict GROUP BY
 // ---------------------------------------------------------------------------
 
-it('executes groupByEmail main and count selects without strict GROUP BY errors', function () {
+it('executes groupByEmail main and count selects without strict GROUP BY errors', function (): void {
     $liveAdapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     if ($liveAdapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite has no strict GROUP BY mode; test is MySQL/PostgreSQL only.');
@@ -156,7 +156,7 @@ it('executes groupByEmail main and count selects without strict GROUP BY errors'
 // representative, correct email_count
 // ---------------------------------------------------------------------------
 
-it('returns one deterministic representative row per email with the correct email_count', function () {
+it('returns one deterministic representative row per email with the correct email_count', function (): void {
     [$duplicateEmail, $uniqueEmail, $ids] = customerGroupByEmailFixture();
 
     try {
@@ -191,7 +191,7 @@ it('returns one deterministic representative row per email with the correct emai
 // item count
 // ---------------------------------------------------------------------------
 
-it('counts distinct emails via getSize() consistently with the loaded rows', function () {
+it('counts distinct emails via getSize() consistently with the loaded rows', function (): void {
     [$duplicateEmail, $uniqueEmail, $ids] = customerGroupByEmailFixture();
 
     try {
@@ -202,7 +202,7 @@ it('counts distinct emails via getSize() consistently with the loaded rows', fun
         // Loaded item count must agree: 3 customer rows, 2 distinct emails
         $loadCollection = customerGroupByEmailCollection([$duplicateEmail, $uniqueEmail]);
         $loadCollection->load();
-        expect(count($loadCollection->getItems()))->toBe(2);
+        expect($loadCollection->getItems())->toHaveCount(2);
     } finally {
         customerGroupByEmailCleanFixture($ids);
     }
@@ -213,7 +213,7 @@ it('counts distinct emails via getSize() consistently with the loaded rows', fun
 // addNameToSelect() (main select stays ungrouped, so extra columns are legal)
 // ---------------------------------------------------------------------------
 
-it('scopes the email dedup to the filtered set, not the whole customer table', function () {
+it('scopes the email dedup to the filtered set, not the whole customer table', function (): void {
     [$duplicateEmail, $uniqueEmail, $ids] = customerGroupByEmailFixture();
 
     try {
@@ -228,7 +228,7 @@ it('scopes the email dedup to the filtered set, not the whole customer table', f
         $collection->load();
 
         $items = array_values($collection->getItems());
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
         expect((int) $items[0]->getId())->toBe($survivorId);
         // email_count counts only rows matching the collection filters.
         expect((int) $items[0]->getEmailCount())->toBe(1);
@@ -237,7 +237,7 @@ it('scopes the email dedup to the filtered set, not the whole customer table', f
     }
 });
 
-it('composes groupByEmail with addNameToSelect and EAV attribute loading', function () {
+it('composes groupByEmail with addNameToSelect and EAV attribute loading', function (): void {
     [$duplicateEmail, $uniqueEmail, $ids] = customerGroupByEmailFixture();
 
     try {
@@ -246,7 +246,7 @@ it('composes groupByEmail with addNameToSelect and EAV attribute loading', funct
         $collection->addAttributeToSelect(['firstname', 'lastname']);
         $collection->load();
 
-        expect(count($collection->getItems()))->toBe(2);
+        expect($collection->getItems())->toHaveCount(2);
         foreach ($collection as $item) {
             expect((int) $item->getEmailCount())->toBeGreaterThanOrEqual(1);
         }

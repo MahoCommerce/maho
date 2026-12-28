@@ -34,10 +34,10 @@ function sanitizeUpload(string $svg): ?string
     }
 }
 
-describe('Mage_Core_Model_File_Validator_Svg', function () {
+describe('Mage_Core_Model_File_Validator_Svg', function (): void {
     // The validator used a blocklist, which let through every name it did not list. Each test
     // below fails against that version.
-    it('refuses a file that declares an entity, which read a local file into the saved SVG', function () {
+    it('refuses a file that declares an entity, which read a local file into the saved SVG', function (): void {
         $canary = tempnam(sys_get_temp_dir(), 'canary');
         file_put_contents($canary, 'SECRET-CANARY-VALUE');
 
@@ -51,7 +51,7 @@ describe('Mage_Core_Model_File_Validator_Svg', function () {
         @unlink($canary);
     });
 
-    it('removes an animation that targets a link or an event handler', function (string $svg) {
+    it('removes an animation that targets a link or an event handler', function (string $svg): void {
         expect(sanitizeUpload($svg))->not->toMatch('/attributeName="(href|xlink:href|on[a-z]+)"/i');
     })->with([
         '<svg xmlns="http://www.w3.org/2000/svg"><a><animate attributeName="href" values="javascript:alert(1)"/></a></svg>',
@@ -61,7 +61,7 @@ describe('Mage_Core_Model_File_Validator_Svg', function () {
     // The old check compared the text "xlink:href". A file chooses its own prefixes, so it could
     // bind the same namespace to any other name. The element below is on the allowlist, so the
     // test reaches the attribute loop instead of the element loop.
-    it('removes a namespaced attribute whatever prefix the file gives it', function () {
+    it('removes a namespaced attribute whatever prefix the file gives it', function (): void {
         expect(sanitizeUpload(
             '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xl="http://www.w3.org/1999/xlink">'
             . '<linearGradient id="a" xl:href="https://evil.example/g.svg#g"/></svg>',
@@ -70,7 +70,7 @@ describe('Mage_Core_Model_File_Validator_Svg', function () {
 
     // The attribute iterator keys a node by its local name. A file that carries both names made
     // one node disappear from the list, and the sanitizer then never read it.
-    it('removes a namespaced attribute that shares a local name with a plain one', function () {
+    it('removes a namespaced attribute that shares a local name with a plain one', function (): void {
         expect(sanitizeUpload(
             '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
             . '<linearGradient id="a" xlink:href="https://evil.example/g.svg#g" href="#b"/></svg>',
@@ -79,20 +79,20 @@ describe('Mage_Core_Model_File_Validator_Svg', function () {
 
     // A browser that cannot resolve the reference paints the color that follows it. The value is
     // local, so the whole attribute must survive.
-    it('keeps a paint value that names a local reference and a fallback color', function () {
+    it('keeps a paint value that names a local reference and a fallback color', function (): void {
         expect(sanitizeUpload(
             '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0" fill="url(#a) red"/></svg>',
         ))->toContain('fill="url(#a) red"');
     });
 
-    it('removes an element that reads another document', function (string $svg) {
+    it('removes an element that reads another document', function (string $svg): void {
         expect(sanitizeUpload($svg))->not->toContain('evil.example');
     })->with([
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="https://evil.example/x.svg#a"/></svg>',
         '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://evil.example/x"/></svg>',
     ]);
 
-    it('removes an element that runs code', function (string $svg) {
+    it('removes an element that runs code', function (string $svg): void {
         expect(sanitizeUpload($svg))->not->toMatch('/<(script|style|foreignObject)\b/i');
     })->with([
         '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><path d="M0 0"/></svg>',
@@ -100,13 +100,13 @@ describe('Mage_Core_Model_File_Validator_Svg', function () {
         '<svg xmlns="http://www.w3.org/2000/svg"><foreignObject><b>h</b></foreignObject></svg>',
     ]);
 
-    it('removes a processing instruction, which can load a stylesheet', function () {
+    it('removes a processing instruction, which can load a stylesheet', function (): void {
         expect(sanitizeUpload(
             '<svg xmlns="http://www.w3.org/2000/svg"><?xml-stylesheet href="//evil.example/x.css"?><path d="M0 0"/></svg>',
         ))->not->toContain('xml-stylesheet');
     });
 
-    it('keeps a real icon whole', function () {
+    it('keeps a real icon whole', function (): void {
         $result = sanitizeUpload(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">'
             . '<title>Star</title><desc>A star</desc><path d="M12 2l3 7h7"/></svg>',
@@ -122,7 +122,7 @@ describe('Mage_Core_Model_File_Validator_Svg', function () {
 
     // Only an internal subset can declare an entity. An export tool writes a plain public
     // identifier into every file, and libxml never reads the document it names.
-    it('keeps a file whose document type declares no entity', function () {
+    it('keeps a file whose document type declares no entity', function (): void {
         expect(sanitizeUpload(
             '<?xml version="1.0"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" '
             . '"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">'
@@ -132,7 +132,7 @@ describe('Mage_Core_Model_File_Validator_Svg', function () {
 
     // The element allowlist ignores letter case, so the value rule must ignore it too. Otherwise
     // an unusual spelling reaches the element and no rule ever reads its value.
-    it('removes a paint value whatever letter case the file gives the attribute', function (string $svg) {
+    it('removes a paint value whatever letter case the file gives the attribute', function (string $svg): void {
         expect(sanitizeUpload($svg))->not->toContain('evil.example');
     })->with([
         '<svg xmlns="http://www.w3.org/2000/svg"><circle r="5" FILL="url(http://evil.example/x#g)"/></svg>',
@@ -141,20 +141,20 @@ describe('Mage_Core_Model_File_Validator_Svg', function () {
 
     // No document type reaches the tree, so nothing declares the name. The saved file would hold
     // `&xxe;`, and a browser refuses to read it.
-    it('refuses a file that uses an entity it does not declare', function () {
+    it('refuses a file that uses an entity it does not declare', function (): void {
         expect(sanitizeUpload(
             '<!DOCTYPE svg SYSTEM "http://127.0.0.1:1/x.dtd">'
             . '<svg xmlns="http://www.w3.org/2000/svg"><text>&xxe;</text></svg>',
         ))->toBeNull();
     });
 
-    it('keeps the fill mode of an animation', function () {
+    it('keeps the fill mode of an animation', function (): void {
         expect(sanitizeUpload(
             '<svg xmlns="http://www.w3.org/2000/svg"><animate attributeName="opacity" dur="1s" fill="freeze"/></svg>',
         ))->toContain('fill="freeze"');
     });
 
-    it('keeps an animation that only moves the graphic', function () {
+    it('keeps an animation that only moves the graphic', function (): void {
         $result = sanitizeUpload((string) file_get_contents(
             Mage::getBaseDir() . '/public/skin/frontend/base/default/images/loading.svg',
         ));
@@ -165,10 +165,10 @@ describe('Mage_Core_Model_File_Validator_Svg', function () {
     });
 });
 
-describe('Maho\Security\SvgDocumentSanitizer', function () {
+describe('Maho\Security\SvgDocumentSanitizer', function (): void {
     // The XML half of the policy answers the interface that the HTML half answers, so a reader
     // sees two instances of one idea, and a test reaches it without a file on disk.
-    it('removes the same markup that the content sanitizer removes', function () {
+    it('removes the same markup that the content sanitizer removes', function (): void {
         $svg = '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script>'
             . '<path d="M0 0" fill="url(https://evil.test/x)" onclick="alert(1)"/></svg>';
 
@@ -179,8 +179,8 @@ describe('Maho\Security\SvgDocumentSanitizer', function () {
             ->toContain('d="M0 0"');
     });
 
-    it('refuses a document that it cannot make safe', function (string $svg) {
-        expect(fn() => (new SvgDocumentSanitizer())->sanitize($svg))->toThrow(RuntimeException::class);
+    it('refuses a document that it cannot make safe', function (string $svg): void {
+        expect(fn(): string => (new SvgDocumentSanitizer())->sanitize($svg))->toThrow(RuntimeException::class);
     })->with([
         '<!DOCTYPE svg [<!ENTITY x SYSTEM "file:///etc/passwd">]><svg xmlns="http://www.w3.org/2000/svg"/>',
         '<!DOCTYPE svg SYSTEM "http://127.0.0.1:1/x.dtd"><svg xmlns="http://www.w3.org/2000/svg"><text>&xxe;</text></svg>',
@@ -193,13 +193,13 @@ describe('Maho\Security\SvgDocumentSanitizer', function () {
 
     // Only Symfony's own UrlAttributeSanitizer removes this one, and the config is the only place
     // that holds it. A path that read the Maho filters alone would keep the link.
-    it('runs the value filters that only the config carries', function () {
+    it('runs the value filters that only the config carries', function (): void {
         expect(sanitizeUpload(
             '<svg xmlns="http://www.w3.org/2000/svg"><a href="https:/evil.test"><rect width="1" height="1"/></a></svg>',
         ))->not->toContain('evil.test');
     });
 
-    it('drops the indentation of a pretty printed file', function () {
+    it('drops the indentation of a pretty printed file', function (): void {
         expect(sanitizeUpload(
             "<svg xmlns=\"http://www.w3.org/2000/svg\">\n  <g>\n    <rect width=\"1\" height=\"1\"/>\n  </g>\n</svg>",
         ))->toBe('<svg xmlns="http://www.w3.org/2000/svg"><g><rect width="1" height="1"/></g></svg>');
@@ -207,7 +207,7 @@ describe('Maho\Security\SvgDocumentSanitizer', function () {
 
     // That filter rewrites a value, which no Maho filter does. The legacy DOMAttr::$value setter
     // read an entity reference, so a rewritten query string came back empty through it.
-    it('keeps a rewritten link whole', function () {
+    it('keeps a rewritten link whole', function (): void {
         expect(sanitizeUpload(
             '<svg xmlns="http://www.w3.org/2000/svg"><a href="https://shop.example/x?q=red shoes&amp;cat=3">'
             . '<rect width="1" height="1"/></a></svg>',
@@ -215,8 +215,8 @@ describe('Maho\Security\SvgDocumentSanitizer', function () {
     });
 });
 
-describe('Maho\Security\SvgAllowlist', function () {
-    it('never allows an element that runs code or reads another document', function () {
+describe('Maho\Security\SvgAllowlist', function (): void {
+    it('never allows an element that runs code or reads another document', function (): void {
         foreach (SvgAllowlist::NEVER_ALLOWED as $element) {
             expect(SvgAllowlist::canonicalElement($element))->toBeNull();
         }
@@ -224,14 +224,14 @@ describe('Maho\Security\SvgAllowlist', function () {
 
     // An animation may change only an attribute that the author may already write. Without this,
     // an allowed animation element could point at a link or an event handler.
-    it('never lets an animation target a link, a handler or a reference', function (string $attribute) {
+    it('never lets an animation target a link, a handler or a reference', function (string $attribute): void {
         expect(SvgAllowlist::animatableAttributes())->not->toContain($attribute);
     })->with(['href', 'xlink:href', 'onload', 'onclick', 'class', 'style', 'id', 'xmlns']);
 
     // The purifier stores every name in lower case. A browser gives SVG its standard spelling
     // again when it reads the page, but only for the names in the HTML5 tables. A name outside
     // those tables would reach the browser in lower case and draw nothing.
-    it('uses only names that a browser restores from lower case', function () {
+    it('uses only names that a browser restores from lower case', function (): void {
         foreach (SvgAllowlist::ELEMENTS as $element => $ignored) {
             $attributes = SvgAllowlist::attributesFor($element) ?? [];
             $lowerAttributes = implode(' ', array_map(
@@ -264,7 +264,7 @@ describe('Maho\Security\SvgAllowlist', function () {
         }
     });
 
-    it('gives the editor every element that a save keeps, and nothing a save drops', function () {
+    it('gives the editor every element that a save keeps, and nothing a save drops', function (): void {
         $editor = array_keys(SvgAllowlist::forEditor());
 
         expect($editor)->toBe(array_map(strtolower(...), [
@@ -279,7 +279,7 @@ describe('Maho\Security\SvgAllowlist', function () {
 
     // The editor builds the live graphic with the SVG DOM, which reads a name letter by letter.
     // A lower case name there draws nothing, so each entry carries the standard spelling.
-    it('gives the editor the standard spelling of every name', function () {
+    it('gives the editor the standard spelling of every name', function (): void {
         $editor = SvgAllowlist::forEditor();
 
         expect($editor['lineargradient']['name'])->toBe('linearGradient')
@@ -290,7 +290,7 @@ describe('Maho\Security\SvgAllowlist', function () {
     // The W3C baseline owns the attributes of an HTML element, and a save gives <a> none of the
     // SVG paint attributes. The editor and the file must not grant them either, or one graphic
     // draws two ways depending on how it reached the store.
-    it('gives a link no attribute that a save removes from it', function () {
+    it('gives a link no attribute that a save removes from it', function (): void {
         expect(SvgAllowlist::attributesFor('a'))
             ->not->toContain('fill')
             ->not->toContain('stroke')
@@ -299,7 +299,7 @@ describe('Maho\Security\SvgAllowlist', function () {
             ->toContain('class');
     });
 
-    it('gives the editor the attributes that every path allows', function () {
+    it('gives the editor the attributes that every path allows', function (): void {
         $svg = SvgAllowlist::forEditor()['svg']['attributes'];
 
         foreach (SvgAllowlist::GLOBAL_ATTRIBUTES as $attribute) {
@@ -308,7 +308,7 @@ describe('Maho\Security\SvgAllowlist', function () {
     });
 
     // The point of one policy: a graphic keeps the same markup whichever way it reaches the store.
-    it('keeps the same markup in an upload that a content field keeps', function (string $svg) {
+    it('keeps the same markup in an upload that a content field keeps', function (string $svg): void {
         $upload = (string) sanitizeUpload($svg);
         $content = (string) Mage::helper('core/purifier')->purify($svg);
 
@@ -324,7 +324,7 @@ describe('Maho\Security\SvgAllowlist', function () {
     // The link rule lives in Mage_Core_Model_Input_Filter_SvgLink, which both paths run from one
     // list. A file needs it most: it has no W3C baseline behind it, and media/ serves it from the
     // origin of the store.
-    it('keeps a link in an uploaded file but only to a page', function (string $href, bool $kept) {
+    it('keeps a link in an uploaded file but only to a page', function (string $href, bool $kept): void {
         $result = (string) sanitizeUpload(
             '<svg xmlns="http://www.w3.org/2000/svg"><a href="' . $href . '"><rect width="1" height="1"/></a></svg>',
         );
@@ -356,8 +356,8 @@ describe('Maho\Security\SvgAllowlist', function () {
 
 // The upload path runs Symfony's own link filter after this one, so a row above cannot tell which
 // filter dropped a value. These rows call the Maho filter alone.
-describe('Mage_Core_Model_Input_Filter_SvgLink', function () {
-    it('keeps only a scheme that opens a page, a mail client or a dialer', function (string $href, bool $kept) {
+describe('Mage_Core_Model_Input_Filter_SvgLink', function (): void {
+    it('keeps only a scheme that opens a page, a mail client or a dialer', function (string $href, bool $kept): void {
         $filter = new Mage_Core_Model_Input_Filter_SvgLink();
         $config = Mage_Core_Helper_Purifier::buildConfig();
 

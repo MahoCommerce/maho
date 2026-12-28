@@ -22,11 +22,11 @@ uses(MahoBrowserTestCase::class)->group('browser');
 const REPORT_STATUS_ADMIN_USER = 'report-status-admin';
 const REPORT_STATUS_ADMIN_PASSWORD = 'Password123!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(REPORT_STATUS_ADMIN_USER, REPORT_STATUS_ADMIN_PASSWORD);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(REPORT_STATUS_ADMIN_USER);
 });
 
@@ -34,7 +34,7 @@ afterEach(function () {
 function decodeReportFilter(string $url): array
 {
     preg_match('#/filter/([^/]+)#', (string) parse_url($url, PHP_URL_PATH), $matches);
-    parse_str((string) base64_decode(rawurldecode($matches[1] ?? '')), $filter);
+    parse_str(base64_decode(rawurldecode($matches[1] ?? '')), $filter);
 
     return $filter;
 }
@@ -49,7 +49,7 @@ function selectedOptionValues(object $page, string $selector): array
     return $values === '' ? [] : explode(',', (string) $values);
 }
 
-it('runs a sales report with every selected order status', function () {
+it('runs a sales report with every selected order status', function (): void {
     $page = adminLoginAndVisit(
         REPORT_STATUS_ADMIN_USER,
         REPORT_STATUS_ADMIN_PASSWORD,

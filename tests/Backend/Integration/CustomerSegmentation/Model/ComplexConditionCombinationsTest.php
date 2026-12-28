@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Complex Condition Combinations', function () {
-    beforeEach(function () {
+describe('Complex Condition Combinations', function (): void {
+    beforeEach(function (): void {
         $this->customers = createComplexTestCustomers();
         createComplexTestOrders($this->customers);
     });
 
-    test('can handle deeply nested conditions', function () {
+    test('can handle deeply nested conditions', function (): void {
         $segment = createComplexTestSegment('Deeply Nested Test', [
             'type' => 'customersegmentation/segment_condition_combine',
             'aggregator' => 'any',
@@ -73,7 +73,7 @@ describe('Complex Condition Combinations', function () {
 
             // Check first nested condition
             $firstNameMatch = in_array($customer->getFirstname(), ['John', 'Jane']);
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
             $firstCondition = $firstNameMatch && $emailMatch;
 
             // Check second condition
@@ -87,11 +87,11 @@ describe('Complex Condition Combinations', function () {
                 }
             }
 
-            expect($firstCondition || $secondCondition)->toBe(true);
+            expect($firstCondition || $secondCondition)->toBeTrue();
         }
     });
 
-    test('can combine customer, order, and cart conditions', function () {
+    test('can combine customer, order, and cart conditions', function (): void {
         $segment = createComplexTestSegment('Multi-Entity Conditions', [
             'type' => 'customersegmentation/segment_condition_combine',
             'aggregator' => 'all',
@@ -143,7 +143,7 @@ describe('Complex Condition Combinations', function () {
         }
     });
 
-    test('can handle mixed aggregators correctly', function () {
+    test('can handle mixed aggregators correctly', function (): void {
         $segment = createComplexTestSegment('Mixed Aggregators', [
             'type' => 'customersegmentation/segment_condition_combine',
             'aggregator' => 'all', // Main: ALL conditions must match
@@ -199,15 +199,15 @@ describe('Complex Condition Combinations', function () {
 
             // Must match: (John OR Jane) AND (@test.com AND group_id=1)
             $firstNameMatch = in_array($customer->getFirstname(), ['John', 'Jane']);
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
             $groupMatch = (int) $customer->getGroupId() === 1;
 
-            expect($firstNameMatch)->toBe(true);
-            expect($emailMatch && $groupMatch)->toBe(true);
+            expect($firstNameMatch)->toBeTrue();
+            expect($emailMatch && $groupMatch)->toBeTrue();
         }
     });
 
-    test('can handle time-based conditions with other criteria', function () {
+    test('can handle time-based conditions with other criteria', function (): void {
         $segment = createComplexTestSegment('Time-Based Complex', [
             'type' => 'customersegmentation/segment_condition_combine',
             'aggregator' => 'all',
@@ -248,7 +248,7 @@ describe('Complex Condition Combinations', function () {
             ->and($matchedCustomers)->not->toContain((int) $john->getId());
     });
 
-    test('can handle customer lifetime value conditions', function () {
+    test('can handle customer lifetime value conditions', function (): void {
         $segment = createComplexTestSegment('CLV Complex', [
             'type' => 'customersegmentation/segment_condition_combine',
             'aggregator' => 'all',
@@ -306,17 +306,17 @@ describe('Complex Condition Combinations', function () {
             expect($lifetimeSales)->toBeGreaterThanOrEqual(500.0);
 
             // Second condition: email contains @test.com OR newsletter subscriber
-            $emailMatch = strpos($customer->getEmail(), '@test.com') !== false;
+            $emailMatch = str_contains($customer->getEmail(), '@test.com');
 
             $subscriber = Mage::getModel('newsletter/subscriber')->loadByEmail($customer->getEmail());
             $newsletterMatch = $subscriber->isSubscribed();
 
             $secondCondition = $emailMatch || $newsletterMatch;
-            expect($secondCondition)->toBe(true);
+            expect($secondCondition)->toBeTrue();
         }
     });
 
-    test('can handle product-based conditions with customer criteria', function () {
+    test('can handle product-based conditions with customer criteria', function (): void {
         $resource = Mage::getSingleton('core/resource');
         $adapter = $resource->getConnection('core_write');
         $categoryProduct = $adapter->fetchRow(
@@ -381,7 +381,7 @@ describe('Complex Condition Combinations', function () {
             ->and($matchedCustomers)->not->toContain((int) $bob->getId());
     });
 
-    test('handles invalid nested structures gracefully', function () {
+    test('handles invalid nested structures gracefully', function (): void {
         $segment = createComplexTestSegment('Invalid Structure Test', [
             'type' => 'customersegmentation/segment_condition_combine',
             'aggregator' => 'all',
@@ -418,7 +418,7 @@ describe('Complex Condition Combinations', function () {
             ->and($matched)->toBe($expected);
     });
 
-    test('can export and import complex nested conditions', function () {
+    test('can export and import complex nested conditions', function (): void {
         $complexConditions = [
             'type' => 'customersegmentation/segment_condition_combine',
             'aggregator' => 'any',
@@ -461,7 +461,7 @@ describe('Complex Condition Combinations', function () {
         expect($exportedArray)->toBeArray();
         expect($exportedArray['type'])->toBe('customersegmentation/segment_condition_combine');
         expect($exportedArray['aggregator'])->toBe('any');
-        expect(count($exportedArray['conditions']))->toBe(2);
+        expect($exportedArray['conditions'])->toHaveCount(2);
 
         // Import conditions to new segment
         $newSegment = Mage::getModel('customersegmentation/segment');
@@ -475,7 +475,7 @@ describe('Complex Condition Combinations', function () {
 
         expect($reimportedArray['type'])->toBe($exportedArray['type']);
         expect($reimportedArray['aggregator'])->toBe($exportedArray['aggregator']);
-        expect(count($reimportedArray['conditions']))->toBe(count($exportedArray['conditions']));
+        expect($reimportedArray['conditions'])->toHaveCount(count($exportedArray['conditions']));
     });
 
     // Helper methods

@@ -141,7 +141,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
         $adapter = $this->_getWriteAdapter();
         $table = $this->getTable('eav/attribute_group_label');
         $adapter->delete($table, ['attribute_group_id = ?' => $groupId]);
-        if ($rows) {
+        if ($rows !== []) {
             $adapter->insertMultiple($table, $rows);
         }
         return $this;

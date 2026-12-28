@@ -77,10 +77,10 @@ it('refuses to commit an invalidated transaction and leaves the adapter ready fo
     $adapter->beginTransaction();
     $adapter->markRolledBack();
 
-    expect(fn() => $adapter->beginTransaction())->toThrow(RuntimeException::class)
-        ->and(fn() => $adapter->query('SELECT 1'))->toThrow(RuntimeException::class)
-        ->and(fn() => $adapter->getConnection())->toThrow(RuntimeException::class)
-        ->and(fn() => $adapter->commit())->toThrow(RuntimeException::class, 'The database rolled back the transaction before commit')
+    expect(fn(): TransactionStateAdapter => $adapter->beginTransaction())->toThrow(RuntimeException::class)
+        ->and(fn(): \Maho\Db\Statement\Pdo\Mysql => $adapter->query('SELECT 1'))->toThrow(RuntimeException::class)
+        ->and(fn(): Connection => $adapter->getConnection())->toThrow(RuntimeException::class)
+        ->and(fn(): TransactionStateAdapter => $adapter->commit())->toThrow(RuntimeException::class, 'The database rolled back the transaction before commit')
         ->and($adapter->getTransactionLevel())->toBe(0);
 
     $adapter->beginTransaction()->commit();
@@ -210,9 +210,9 @@ it('marks the transaction as rolled back after a lock wait timeout only when the
     $adapter = new TransactionStateAdapter($connection);
 
     $adapter->beginTransaction();
-    expect(fn() => $adapter->query('UPDATE t SET a = 1'))->toThrow(LockWaitTimeoutException::class);
+    expect(fn(): \Maho\Db\Statement\Pdo\Mysql => $adapter->query('UPDATE t SET a = 1'))->toThrow(LockWaitTimeoutException::class);
     if ($rolledBack) {
-        expect(fn() => $adapter->commit())->toThrow(RuntimeException::class, 'The database rolled back the transaction before commit');
+        expect(fn(): TransactionStateAdapter => $adapter->commit())->toThrow(RuntimeException::class, 'The database rolled back the transaction before commit');
     } else {
         $adapter->commit();
     }
@@ -234,8 +234,8 @@ it('never runs the commit callbacks of a transaction that a deadlock rolled back
     $resource->addCommitCallback(function () use (&$callbacks): void {
         $callbacks[] = 'lost';
     });
-    expect(fn() => $adapter->query('UPDATE t SET a = 1'))->toThrow(DeadlockException::class)
-        ->and(fn() => $resource->commit())->toThrow(RuntimeException::class);
+    expect(fn(): \Maho\Db\Statement\Pdo\Mysql => $adapter->query('UPDATE t SET a = 1'))->toThrow(DeadlockException::class)
+        ->and(fn(): Mage_Core_Model_Resource_Abstract => $resource->commit())->toThrow(RuntimeException::class);
 
     $resource->beginTransaction()->addCommitCallback(function () use (&$callbacks): void {
         $callbacks[] = 'next';
@@ -262,7 +262,7 @@ it('ends the transaction when the COMMIT fails', function (): void {
     $resource->beginTransaction()->addCommitCallback(function () use (&$callbacks): void {
         $callbacks[] = 'lost';
     });
-    expect(fn() => $resource->commit())->toThrow(DeadlockException::class)
+    expect(fn(): Mage_Core_Model_Resource_Abstract => $resource->commit())->toThrow(DeadlockException::class)
         ->and($adapter->getTransactionLevel())->toBe(0);
 
     $adapter->beginTransaction();
@@ -348,10 +348,10 @@ it('starts the setup again on the connection that replaces a lost one', function
     $adapter->startSetup();
     $adapter->beginTransaction();
     if ($lostAt === 'query') {
-        expect(fn() => $adapter->query('SELECT 1'))->toThrow(ConnectionLost::class);
+        expect(fn(): \Maho\Db\Statement\Pdo\Mysql => $adapter->query('SELECT 1'))->toThrow(ConnectionLost::class);
     }
     if ($lostAt === 'commit') {
-        expect(fn() => $adapter->commit())->toThrow(ConnectionLost::class);
+        expect(fn(): TransactionStateAdapter => $adapter->commit())->toThrow(ConnectionLost::class);
     } else {
         $adapter->rollBack();
     }
@@ -376,6 +376,6 @@ it('reports a rollback that finds no transaction and leaves the adapter ready fo
     $adapter = new TransactionStateAdapter($connection);
 
     $adapter->beginTransaction();
-    expect(fn() => $adapter->rollBack())->toThrow(PDOException::class)
+    expect(fn(): TransactionStateAdapter => $adapter->rollBack())->toThrow(PDOException::class)
         ->and($adapter->getTransactionLevel())->toBe(0);
 });

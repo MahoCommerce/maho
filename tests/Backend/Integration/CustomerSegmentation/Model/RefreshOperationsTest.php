@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Segment Refresh Operations', function () {
-    beforeEach(function () {
+describe('Segment Refresh Operations', function (): void {
+    beforeEach(function (): void {
         $this->customers = createRefreshTestCustomers();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::register('isSecureArea', true, true);
         foreach ($this->customers as $customer) {
             $customer->delete();
@@ -22,7 +22,7 @@ describe('Segment Refresh Operations', function () {
         Mage::unregister('isSecureArea');
     });
 
-    test('can refresh segment manually', function () {
+    test('can refresh segment manually', function (): void {
         $segment = createRefreshTestSegment('Manual Refresh Test', [
             'type' => 'customersegmentation/segment_condition_customer_attributes',
             'attribute' => 'email',
@@ -47,7 +47,7 @@ describe('Segment Refresh Operations', function () {
         expect((int) $segment->getMatchedCustomersCount())->toBeGreaterThan(0);
     });
 
-    test('refresh updates customer count correctly', function () {
+    test('refresh updates customer count correctly', function (): void {
         $segment = createRefreshTestSegment('Count Update Test', [
             'type' => 'customersegmentation/segment_condition_customer_attributes',
             'attribute' => 'email',
@@ -69,7 +69,7 @@ describe('Segment Refresh Operations', function () {
         expect((int) $segment->getMatchedCustomersCount())->toBe($expectedCount);
     });
 
-    test('completes the refresh of a segment whose condition has an unknown attribute', function () {
+    test('completes the refresh of a segment whose condition has an unknown attribute', function (): void {
         $segment = createRefreshTestSegment('Invalid Conditions Test', [
             'type' => 'customersegmentation/segment_condition_customer_attributes',
             'attribute' => 'nonexistent_attribute',
@@ -83,7 +83,7 @@ describe('Segment Refresh Operations', function () {
         expect($reloaded->getRefreshStatus())->toBe('completed');
     });
 
-    test('refresh preserves customer-segment relationships', function () {
+    test('refresh preserves customer-segment relationships', function (): void {
         $segment = createRefreshTestSegment('Relationship Test', [
             'type' => 'customersegmentation/segment_condition_customer_attributes',
             'attribute' => 'email',
@@ -100,7 +100,7 @@ describe('Segment Refresh Operations', function () {
         // Get current relationships
         $resource = $segment->getResource();
         $relationships = $resource->getCustomerSegmentRelations($segment->getId());
-        expect(count($relationships))->toBe($firstRefreshCount);
+        expect($relationships)->toHaveCount($firstRefreshCount);
 
         // Second refresh should maintain same relationships if conditions unchanged
         $segment->refreshCustomers();
@@ -109,10 +109,10 @@ describe('Segment Refresh Operations', function () {
         expect($secondRefreshCount)->toBe($firstRefreshCount);
 
         $newRelationships = $resource->getCustomerSegmentRelations($segment->getId());
-        expect(count($newRelationships))->toBe(count($relationships));
+        expect($newRelationships)->toHaveCount(count($relationships));
     });
 
-    test('refresh updates last refresh timestamp', function () {
+    test('refresh updates last refresh timestamp', function (): void {
         $segment = createRefreshTestSegment('Timestamp Test', [
             'type' => 'customersegmentation/segment_condition_customer_attributes',
             'attribute' => 'firstname',
@@ -130,7 +130,7 @@ describe('Segment Refresh Operations', function () {
         expect(strtotime($newTimestamp))->toBeGreaterThan(strtotime($originalTimestamp ?: '1970-01-01'));
     });
 
-    test('refresh handles empty result set gracefully', function () {
+    test('refresh handles empty result set gracefully', function (): void {
         $segment = createRefreshTestSegment('Empty Result Test', [
             'type' => 'customersegmentation/segment_condition_customer_attributes',
             'attribute' => 'email',
@@ -146,7 +146,7 @@ describe('Segment Refresh Operations', function () {
         expect($segment->getLastRefreshAt())->not()->toBeEmpty();
     });
 
-    test('refresh respects segment active status', function () {
+    test('refresh respects segment active status', function (): void {
         $segment = createRefreshTestSegment('Inactive Segment Test', [
             'type' => 'customersegmentation/segment_condition_customer_attributes',
             'attribute' => 'firstname',

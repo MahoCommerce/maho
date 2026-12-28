@@ -171,7 +171,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
         if ($productInfo instanceof Mage_Catalog_Model_Product) {
             return $productInfo;
         }
-        return $this->_getService()->getProductById((int) $productInfo, (int) Mage::app()->getStore()->getId());
+        return $this->_getService()->getProductById($productInfo, (int) Mage::app()->getStore()->getId());
     }
 
     /**
@@ -253,7 +253,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
         $allAvailable = true;
         $allAdded     = true;
 
-        if (!empty($productIds)) {
+        if ($productIds !== []) {
             foreach ($productIds as $productId) {
                 $productId = (int) $productId;
                 if (!$productId) {
@@ -362,7 +362,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
                 }
             }
         }
-        if ($qtyByItemId) {
+        if ($qtyByItemId !== []) {
             $this->_getService()->updateItems($this->getQuote(), $qtyByItemId);
         }
 
@@ -382,7 +382,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     public function removeItem(int $itemId): static
     {
         try {
-            $this->_getService()->removeItem($this->getQuote(), (int) $itemId);
+            $this->_getService()->removeItem($this->getQuote(), $itemId);
         } catch (Mage_Core_Exception_NoSuchEntity|Mage_Core_Exception_Input) {
             // The cart has no such line, so the outcome is the same
         }

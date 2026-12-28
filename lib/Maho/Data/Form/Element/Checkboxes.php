@@ -79,7 +79,7 @@ class Checkboxes extends AbstractElement
     {
         $values = $this->_prepareValues();
 
-        if (!$values) {
+        if ($values === []) {
             return '';
         }
 
@@ -107,7 +107,7 @@ class Checkboxes extends AbstractElement
                 $checked[$k] = (string) $v;
             }
         }
-        if (in_array((string) $value, $checked)) {
+        if (in_array($value, $checked)) {
             return 'checked';
         }
         return null;
@@ -123,7 +123,7 @@ class Checkboxes extends AbstractElement
                     $disabled[$k] = (string) $v;
                 }
             }
-            if (in_array((string) $value, $disabled)) {
+            if (in_array($value, $disabled)) {
                 return 'disabled';
             }
         }
@@ -133,7 +133,7 @@ class Checkboxes extends AbstractElement
     public function getOnclick(string $value): ?string
     {
         if ($onclick = $this->getData('onclick')) {
-            return str_replace('$value', (string) $value, $onclick);
+            return str_replace('$value', $value, $onclick);
         }
         return null;
     }
@@ -141,7 +141,7 @@ class Checkboxes extends AbstractElement
     public function getOnchange(string $value): ?string
     {
         if ($onchange = $this->getData('onchange')) {
-            return str_replace('$value', (string) $value, $onchange);
+            return str_replace('$value', $value, $onchange);
         }
         return null;
     }

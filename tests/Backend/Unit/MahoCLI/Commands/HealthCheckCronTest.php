@@ -82,24 +82,24 @@ function healthCheckCronCodes(array $findings): array
     return array_column($findings, 'job_code');
 }
 
-it('reports no orphaned or stale cron jobs on a healthy install', function () {
+it('reports no orphaned or stale cron jobs on a healthy install', function (): void {
     $findings = HealthCheck::findOrphanedCronJobs();
 
     expect($findings['orphans'])->toBe([])
         ->and($findings['stale'])->toBe([]);
 });
 
-it('flags a database-declared job with no code behind it', function () {
+it('flags a database-declared job with no code behind it', function (): void {
     $jobCode = 'healthcheck_orphan_' . uniqid();
 
     healthCheckWithCronConfig(
         ["crontab/jobs/{$jobCode}/schedule/cron_expr" => '*/5 * * * *'],
-        function () use ($jobCode) {
+        function () use ($jobCode): void {
             $findings = HealthCheck::findOrphanedCronJobs();
 
             expect(healthCheckCronCodes($findings['orphans']))->toContain($jobCode);
 
-            $orphan = current(array_filter($findings['orphans'], fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($findings['orphans'], fn(array $o): bool => $o['job_code'] === $jobCode));
             expect($orphan['reason'])->toContain('no run/model')
                 ->and($orphan['paths'])->toBe(["crontab/jobs/{$jobCode}/schedule/cron_expr"])
                 ->and($orphan['xml_declared'])->toBeFalse();
@@ -107,7 +107,7 @@ it('flags a database-declared job with no code behind it', function () {
     );
 });
 
-it('flags a job whose run/model points at a class that no longer exists', function () {
+it('flags a job whose run/model points at a class that no longer exists', function (): void {
     $jobCode = 'healthcheck_orphan_' . uniqid();
 
     healthCheckWithCronConfig(
@@ -115,9 +115,9 @@ it('flags a job whose run/model points at a class that no longer exists', functi
             "crontab/jobs/{$jobCode}/schedule/cron_expr" => '*/5 * * * *',
             "crontab/jobs/{$jobCode}/run/model" => 'nosuchmodule/observer::run',
         ],
-        function () use ($jobCode) {
+        function () use ($jobCode): void {
             $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-            $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
             expect($orphan)->not->toBeFalse()
                 ->and($orphan['reason'])->toContain('does not exist')
@@ -126,15 +126,15 @@ it('flags a job whose run/model points at a class that no longer exists', functi
     );
 });
 
-it('flags a run/model the scheduler rejects even when the class exists', function () {
+it('flags a run/model the scheduler rejects even when the class exists', function (): void {
     $jobCode = 'healthcheck_orphan_' . uniqid();
 
     healthCheckWithCronConfig(
         // A bare class name resolves via class_exists but fails REGEX_RUN_MODEL at dispatch.
         ["crontab/jobs/{$jobCode}/run/model" => 'Mage_Log_Model_Log::clean'],
-        function () use ($jobCode) {
+        function () use ($jobCode): void {
             $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-            $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
             expect($orphan)->not->toBeFalse()
                 ->and($orphan['reason'])->toContain('model/class::method');
@@ -142,12 +142,12 @@ it('flags a run/model the scheduler rejects even when the class exists', functio
     );
 });
 
-it('lets a valid XML run/model win over a stale database override, as dispatch() does', function () {
+it('lets a valid XML run/model win over a stale database override, as dispatch() does', function (): void {
     $jobCode = 'healthcheck_precedence_' . uniqid();
 
     healthCheckWithCronConfig(
         ["crontab/jobs/{$jobCode}/run/model" => 'nosuchmodule/observer::run'],
-        function () use ($jobCode) {
+        function () use ($jobCode): void {
             Mage::getConfig()->setNode("crontab/jobs/{$jobCode}/run/model", 'core/observer::cleanCache');
 
             expect(healthCheckCronCodes(HealthCheck::findOrphanedCronJobs()['orphans']))->not->toContain($jobCode);
@@ -155,18 +155,18 @@ it('lets a valid XML run/model win over a stale database override, as dispatch()
     );
 });
 
-it('flags a job whose XML run node is empty even when a database run/model exists', function () {
+it('flags a job whose XML run node is empty even when a database run/model exists', function (): void {
     $jobCode = 'healthcheck_emptyrun_' . uniqid();
 
     healthCheckWithCronConfig(
         ["crontab/jobs/{$jobCode}/run/model" => 'core/observer::cleanCache'],
-        function () use ($jobCode) {
+        function () use ($jobCode): void {
             // An existing <run/> is truthy as a SimpleXML element, so dispatch() never
             // falls back to default/ and errors every schedule with "No callbacks found".
             Mage::getConfig()->setNode("crontab/jobs/{$jobCode}/run", '');
 
             $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-            $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
             expect($orphan)->not->toBeFalse()
                 ->and($orphan['reason'])->toContain('no run/model')
@@ -175,7 +175,7 @@ it('flags a job whose XML run node is empty even when a database run/model exist
     );
 });
 
-it('reports an orphan even when its own config_path points back at itself', function () {
+it('reports an orphan even when its own config_path points back at itself', function (): void {
     $jobCode = 'healthcheck_selfclaim_' . uniqid();
 
     healthCheckWithCronConfig(
@@ -183,20 +183,20 @@ it('reports an orphan even when its own config_path points back at itself', func
             "crontab/jobs/{$jobCode}/run/model" => 'nosuchmodule/observer::run',
             "crontab/jobs/{$jobCode}/schedule/config_path" => "crontab/jobs/{$jobCode}/schedule/cron_expr",
         ],
-        function () use ($jobCode) {
+        function () use ($jobCode): void {
             expect(healthCheckCronCodes(HealthCheck::findOrphanedCronJobs()['orphans']))->toContain($jobCode);
         },
     );
 });
 
-it('flags a run/model resolving to a class that cannot be instantiated', function () {
+it('flags a run/model resolving to a class that cannot be instantiated', function (): void {
     $jobCode = 'healthcheck_abstract_' . uniqid();
 
     healthCheckWithCronConfig(
         ["crontab/jobs/{$jobCode}/run/model" => 'core/abstract::save'],
-        function () use ($jobCode) {
+        function () use ($jobCode): void {
             $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-            $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
             expect($orphan)->not->toBeFalse()
                 ->and($orphan['reason'])->toContain('cannot be instantiated');
@@ -204,7 +204,7 @@ it('flags a run/model resolving to a class that cannot be instantiated', functio
     );
 });
 
-it('ignores store-scoped config rows the scheduler never reads', function () {
+it('ignores store-scoped config rows the scheduler never reads', function (): void {
     $jobCode = 'healthcheck_storescope_' . uniqid();
     $path = "crontab/jobs/{$jobCode}/schedule/cron_expr";
 
@@ -223,7 +223,7 @@ it('ignores store-scoped config rows the scheduler never reads', function () {
     }
 });
 
-it('does not flag a nested run/model left by junk config rows', function () {
+it('does not flag a nested run/model left by junk config rows', function (): void {
     $jobCode = 'healthcheck_nested_' . uniqid();
 
     healthCheckWithCronConfig(
@@ -231,9 +231,9 @@ it('does not flag a nested run/model left by junk config rows', function () {
             "crontab/jobs/{$jobCode}/schedule/cron_expr" => '*/5 * * * *',
             "crontab/jobs/{$jobCode}/run/model/junk" => 'whatever',
         ],
-        function () use ($jobCode) {
+        function () use ($jobCode): void {
             $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-            $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+            $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
             expect($orphan)->not->toBeFalse()
                 ->and($orphan['reason'])->toContain('no run/model');
@@ -241,10 +241,10 @@ it('does not flag a nested run/model left by junk config rows', function () {
     );
 });
 
-it('leaves a database schedule override of an attribute-registered job alone', function () {
+it('leaves a database schedule override of an attribute-registered job alone', function (): void {
     healthCheckWithCronConfig(
         ['crontab/jobs/sitemap_generate/schedule/cron_expr' => '0 3 * * *'],
-        function () {
+        function (): void {
             $findings = HealthCheck::findOrphanedCronJobs();
 
             expect(healthCheckCronCodes($findings['orphans']))->not->toContain('sitemap_generate')
@@ -253,16 +253,16 @@ it('leaves a database schedule override of an attribute-registered job alone', f
     );
 });
 
-it('counts the schedule rows an orphaned job keeps generating', function () {
+it('counts the schedule rows an orphaned job keeps generating', function (): void {
     $jobCode = 'healthcheck_orphan_' . uniqid();
     $schedule = healthCheckCronSchedule($jobCode);
 
     try {
         healthCheckWithCronConfig(
             ["crontab/jobs/{$jobCode}/schedule/cron_expr" => '*/5 * * * *'],
-            function () use ($jobCode) {
+            function () use ($jobCode): void {
                 $orphans = HealthCheck::findOrphanedCronJobs()['orphans'];
-                $orphan = current(array_filter($orphans, fn(array $o) => $o['job_code'] === $jobCode));
+                $orphan = current(array_filter($orphans, fn(array $o): bool => $o['job_code'] === $jobCode));
 
                 expect($orphan['schedules'])->toBe(1);
             },
@@ -272,7 +272,7 @@ it('counts the schedule rows an orphaned job keeps generating', function () {
     }
 });
 
-it('flags schedule rows for a job code nothing declares', function () {
+it('flags schedule rows for a job code nothing declares', function (): void {
     $jobCode = 'healthcheck_dead_' . uniqid();
     $schedule = healthCheckCronSchedule($jobCode);
 
@@ -286,7 +286,7 @@ it('flags schedule rows for a job code nothing declares', function () {
     }
 });
 
-it('lists the config rows of a dead job so the purge can delete them', function () {
+it('lists the config rows of a dead job so the purge can delete them', function (): void {
     $jobCode = 'healthcheck_dead_' . uniqid();
     $path = "crontab/jobs/{$jobCode}/schedule/cron_expr";
     $schedule = healthCheckCronSchedule($jobCode);
@@ -300,7 +300,7 @@ it('lists the config rows of a dead job so the purge can delete them', function 
 
     try {
         $dead = HealthCheck::findOrphanedCronJobs()['dead'];
-        $entry = current(array_filter($dead, fn(array $d) => $d['job_code'] === $jobCode));
+        $entry = current(array_filter($dead, fn(array $d): bool => $d['job_code'] === $jobCode));
 
         expect($entry)->not->toBeFalse()
             ->and($entry['paths'])->toBe([$path]);
@@ -310,7 +310,7 @@ it('lists the config rows of a dead job so the purge can delete them', function 
     }
 });
 
-it('purges the config and schedule rows of an orphaned job', function () {
+it('purges the config and schedule rows of an orphaned job', function (): void {
     $jobCode = 'healthcheck_orphan_' . uniqid();
     $path = "crontab/jobs/{$jobCode}/schedule/cron_expr";
     $schedule = healthCheckCronSchedule($jobCode);
@@ -318,7 +318,7 @@ it('purges the config and schedule rows of an orphaned job', function () {
     try {
         healthCheckWithCronConfig(
             [$path => '*/5 * * * *'],
-            function () use ($jobCode, $path) {
+            function () use ($jobCode, $path): void {
                 expect(healthCheckCronCodes(HealthCheck::findOrphanedCronJobs()['orphans']))->toContain($jobCode);
 
                 [$configRows, $scheduleRows] = HealthCheck::purgeOrphanedCronJobs([$jobCode], [$path]);
@@ -335,7 +335,7 @@ it('purges the config and schedule rows of an orphaned job', function () {
     }
 });
 
-it('purges only the paths it is given, never a neighbouring job code', function () {
+it('purges only the paths it is given, never a neighbouring job code', function (): void {
     $suffix = uniqid();
     $target = "healthcheck_orphan_{$suffix}";
     // Differs from $target only at the underscores a LIKE purge treats as wildcards.
@@ -347,7 +347,7 @@ it('purges only the paths it is given, never a neighbouring job code', function 
 
     healthCheckWithCronConfig(
         array_fill_keys(array_values($paths), '*/5 * * * *'),
-        function () use ($target, $neighbour, $paths) {
+        function () use ($target, $neighbour, $paths): void {
             HealthCheck::purgeOrphanedCronJobs([$target], [$paths[$target]]);
 
             $resource = Mage::getSingleton('core/resource');

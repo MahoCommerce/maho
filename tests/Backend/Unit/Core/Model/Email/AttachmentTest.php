@@ -31,15 +31,15 @@ function makeStubbedAttachment(string $content = 'PDFBYTES'): Mage_Core_Model_Em
     };
 }
 
-describe('Mage_Core_Model_Email_Attachment', function () {
-    it('exposes filename and defaults mime type to application/pdf', function () {
+describe('Mage_Core_Model_Email_Attachment', function (): void {
+    it('exposes filename and defaults mime type to application/pdf', function (): void {
         $attachment = new Mage_Core_Model_Email_Attachment('sales/order_pdf_invoice', 'sales/order_invoice', 42, 'invoice-100000042.pdf');
 
         expect($attachment->getFilename())->toBe('invoice-100000042.pdf');
         expect($attachment->getMimeType())->toBe('application/pdf');
     });
 
-    it('round-trips through toArray/fromArray without carrying content bytes', function () {
+    it('round-trips through toArray/fromArray without carrying content bytes', function (): void {
         $attachment = new Mage_Core_Model_Email_Attachment('sales/order_pdf_invoice', 'sales/order_invoice', 42, 'invoice-100000042.pdf');
 
         $data = $attachment->toArray();
@@ -56,9 +56,9 @@ describe('Mage_Core_Model_Email_Attachment', function () {
         expect($restored->toArray())->toBe($data);
     });
 
-    it('serializes to a size that fits the queue TEXT column', function () {
+    it('serializes to a size that fits the queue TEXT column', function (): void {
         $descriptors = array_map(
-            fn($i) => (new Mage_Core_Model_Email_Attachment('sales/order_pdf_invoice', 'sales/order_invoice', $i, "invoice-{$i}.pdf"))->toArray(),
+            fn($i): array => (new Mage_Core_Model_Email_Attachment('sales/order_pdf_invoice', 'sales/order_invoice', $i, "invoice-{$i}.pdf"))->toArray(),
             range(1, 10),
         );
 
@@ -67,7 +67,7 @@ describe('Mage_Core_Model_Email_Attachment', function () {
         expect(strlen($encoded))->toBeLessThan(65535);
     });
 
-    it('applies itself to a Symfony Email as an attachment', function () {
+    it('applies itself to a Symfony Email as an attachment', function (): void {
         $email = new Email();
         $attachment = makeStubbedAttachment('PDFBYTES');
 

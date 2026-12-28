@@ -12,13 +12,13 @@ use Maho\Db\Expr;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->configTable = $this->adapter->getTableName('core_config_data');
 });
 
-describe('Select Query Builder - Basic Operations', function () {
-    it('builds simple SELECT query', function () {
+describe('Select Query Builder - Basic Operations', function (): void {
+    it('builds simple SELECT query', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['scope', 'path'])
             ->limit(5);
@@ -30,7 +30,7 @@ describe('Select Query Builder - Basic Operations', function () {
         expect($sql)->toContain('LIMIT');
     });
 
-    it('executes simple SELECT and returns results', function () {
+    it('executes simple SELECT and returns results', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['scope'])
             ->where('scope = ?', 'default')
@@ -42,7 +42,7 @@ describe('Select Query Builder - Basic Operations', function () {
         expect(count($results))->toBeLessThanOrEqual(5);
     });
 
-    it('handles WHERE conditions with parameter binding', function () {
+    it('handles WHERE conditions with parameter binding', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['scope', 'scope_id', 'path'])
             ->where('scope = ?', 'default')
@@ -57,7 +57,7 @@ describe('Select Query Builder - Basic Operations', function () {
         }
     });
 
-    it('handles OR WHERE conditions', function () {
+    it('handles OR WHERE conditions', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['scope'])
             ->where('scope = ?', 'default')
@@ -73,8 +73,8 @@ describe('Select Query Builder - Basic Operations', function () {
     });
 });
 
-describe('Select Query Builder - JOINs', function () {
-    it('builds INNER JOIN query', function () {
+describe('Select Query Builder - JOINs', function (): void {
+    it('builds INNER JOIN query', function (): void {
         $storeTable = $this->adapter->getTableName('core_store');
 
         $select = $this->adapter->select()
@@ -93,7 +93,7 @@ describe('Select Query Builder - JOINs', function () {
         expect($sql)->toContain($storeTable);
     });
 
-    it('builds LEFT JOIN query', function () {
+    it('builds LEFT JOIN query', function (): void {
         $storeTable = $this->adapter->getTableName('core_store');
 
         $select = $this->adapter->select()
@@ -110,7 +110,7 @@ describe('Select Query Builder - JOINs', function () {
         expect($sql)->toContain('LEFT JOIN');
     });
 
-    it('executes a JOIN query', function () {
+    it('executes a JOIN query', function (): void {
         $storeTable = $this->adapter->getTableName('core_store');
 
         $select = $this->adapter->select()
@@ -131,8 +131,8 @@ describe('Select Query Builder - JOINs', function () {
     });
 });
 
-describe('Select Query Builder - Aggregates and Grouping', function () {
-    it('handles GROUP BY', function () {
+describe('Select Query Builder - Aggregates and Grouping', function (): void {
+    it('handles GROUP BY', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['scope', new Expr('COUNT(*) as config_count')])
             ->group('scope');
@@ -145,7 +145,7 @@ describe('Select Query Builder - Aggregates and Grouping', function () {
         expect($results[0])->toHaveKey('config_count');
     });
 
-    it('handles HAVING clause', function () {
+    it('handles HAVING clause', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['scope', new Expr('COUNT(*) as config_count')])
             ->group('scope')
@@ -159,7 +159,7 @@ describe('Select Query Builder - Aggregates and Grouping', function () {
         }
     });
 
-    it('handles ORDER BY', function () {
+    it('handles ORDER BY', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['path', 'value'])
             ->where('scope = ?', 'default')
@@ -174,7 +174,7 @@ describe('Select Query Builder - Aggregates and Grouping', function () {
         }
     });
 
-    it('handles multiple ORDER BY columns', function () {
+    it('handles multiple ORDER BY columns', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['scope', 'scope_id', 'path'])
             ->order(['scope ASC', 'scope_id ASC'])
@@ -190,8 +190,8 @@ describe('Select Query Builder - Aggregates and Grouping', function () {
     });
 });
 
-describe('Select Query Builder - DISTINCT and LIMIT', function () {
-    it('handles DISTINCT', function () {
+describe('Select Query Builder - DISTINCT and LIMIT', function (): void {
+    it('handles DISTINCT', function (): void {
         $select = $this->adapter->select()
             ->distinct()
             ->from($this->configTable, ['scope']);
@@ -202,10 +202,10 @@ describe('Select Query Builder - DISTINCT and LIMIT', function () {
 
         // Verify no duplicates
         $scopes = array_column($results, 'scope');
-        expect(count($scopes))->toBe(count(array_unique($scopes)));
+        expect($scopes)->toHaveCount(count(array_unique($scopes)));
     });
 
-    it('handles LIMIT with OFFSET', function () {
+    it('handles LIMIT with OFFSET', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['path'])
             ->limit(5, 10); // 5 rows, offset 10
@@ -216,7 +216,7 @@ describe('Select Query Builder - DISTINCT and LIMIT', function () {
         expect(count($results))->toBeLessThanOrEqual(5);
     });
 
-    it('handles limitPage for pagination', function () {
+    it('handles limitPage for pagination', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['path'])
             ->limitPage(2, 10); // Page 2, 10 per page
@@ -228,8 +228,8 @@ describe('Select Query Builder - DISTINCT and LIMIT', function () {
     });
 });
 
-describe('Select Query Builder - Complex Queries', function () {
-    it('handles raw SQL expressions in WHERE', function () {
+describe('Select Query Builder - Complex Queries', function (): void {
+    it('handles raw SQL expressions in WHERE', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['path', 'value'])
             ->where('LENGTH(path) > ?', 10)
@@ -241,7 +241,7 @@ describe('Select Query Builder - Complex Queries', function () {
         expect($sql)->toContain('LENGTH(path)');
     });
 
-    it('handles UNION with Db\\Expr targets', function () {
+    it('handles UNION with Db\\Expr targets', function (): void {
         $select1 = $this->adapter->select()
             ->from($this->configTable, ['path'])
             ->where('scope = ?', 'default')
@@ -263,7 +263,7 @@ describe('Select Query Builder - Complex Queries', function () {
         expect($results)->toBeArray();
     });
 
-    it('handles UNION queries', function () {
+    it('handles UNION queries', function (): void {
         $select1 = $this->adapter->select()
             ->from($this->configTable, ['path'])
             ->where('scope = ?', 'default')
@@ -282,7 +282,7 @@ describe('Select Query Builder - Complex Queries', function () {
         expect($sql)->toContain('UNION');
     });
 
-    it('joins the WHERE conditions in the order that they were added', function () {
+    it('joins the WHERE conditions in the order that they were added', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['scope', 'path'])
             ->where('scope = ?', 'default')
@@ -298,7 +298,7 @@ describe('Select Query Builder - Complex Queries', function () {
         }
     });
 
-    it('resets unused LEFT JOINs', function () {
+    it('resets unused LEFT JOINs', function (): void {
         $storeTable = $this->adapter->getTableName('core_store');
 
         $select = $this->adapter->select()
@@ -324,8 +324,8 @@ describe('Select Query Builder - Complex Queries', function () {
     });
 });
 
-describe('Select Query Builder - FOR UPDATE', function () {
-    it('adds FOR UPDATE clause', function () {
+describe('Select Query Builder - FOR UPDATE', function (): void {
+    it('adds FOR UPDATE clause', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['path', 'value'])
             ->where('scope = ?', 'default')
@@ -343,7 +343,7 @@ describe('Select Query Builder - FOR UPDATE', function () {
         }
     });
 
-    it('removes FOR UPDATE when set to false', function () {
+    it('removes FOR UPDATE when set to false', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['path'])
             ->forUpdate(true)
@@ -356,8 +356,8 @@ describe('Select Query Builder - FOR UPDATE', function () {
     });
 });
 
-describe('Select Query Builder - Part Management', function () {
-    it('gets query parts', function () {
+describe('Select Query Builder - Part Management', function (): void {
+    it('gets query parts', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['scope'])
             ->where('scope = ?', 'default')
@@ -372,7 +372,7 @@ describe('Select Query Builder - Part Management', function () {
         expect($limitPart)->toBe(5);
     });
 
-    it('sets query parts', function () {
+    it('sets query parts', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable);
 
@@ -382,7 +382,7 @@ describe('Select Query Builder - Part Management', function () {
         expect($limitPart)->toBe(10);
     });
 
-    it('resets specific query part', function () {
+    it('resets specific query part', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable)
             ->where('scope = ?', 'default')
@@ -395,7 +395,7 @@ describe('Select Query Builder - Part Management', function () {
         expect($wherePart)->toBeEmpty();
     });
 
-    it('resets entire query', function () {
+    it('resets entire query', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable)
             ->where('scope = ?', 'default')
@@ -408,8 +408,8 @@ describe('Select Query Builder - Part Management', function () {
     });
 });
 
-describe('Select Query Builder - toString Conversion', function () {
-    it('converts to string automatically', function () {
+describe('Select Query Builder - toString Conversion', function (): void {
+    it('converts to string automatically', function (): void {
         $select = $this->adapter->select()
             ->from($this->configTable, ['scope'])
             ->limit(1);

@@ -10,6 +10,9 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
+/**
+ * @param array{attribute_code: string, ...<string, int|string|array<string, array<string, int|string[]>>>} $data
+ */
 function pageAttributeTestAttribute(array $data): Mage_Cms_Model_Attribute
 {
     $type = Mage::getSingleton('eav/config')->getEntityType(Mage_Cms_Model_Page::ENTITY);
@@ -37,7 +40,7 @@ function pageAttributeTestPage(array $data): Mage_Cms_Model_Page
     return $page;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $suffix = substr(uniqid(), -6);
     $this->codes = ['text' => 'pest_campaign_' . $suffix, 'multi' => 'pest_tags_' . $suffix, 'date' => 'pest_review_' . $suffix];
     $this->attributes = [];
@@ -47,7 +50,7 @@ beforeEach(function () {
     $this->table = $resource->getTableName('cms/page');
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->pages as $page) {
         if ($page->getId()) {
             $page->delete();
@@ -67,7 +70,7 @@ afterEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('gives CMS pages an entity type for their fields', function () {
+it('gives CMS pages an entity type for their fields', function (): void {
     $type = Mage::getSingleton('eav/config')->getEntityType(Mage_Cms_Model_Page::ENTITY);
 
     expect((int) $type->getId())->toBeGreaterThan(0)
@@ -75,12 +78,12 @@ it('gives CMS pages an entity type for their fields', function () {
         ->and((int) $type->getDefaultAttributeSetId())->toBeGreaterThan(0);
 });
 
-it('refuses a field whose code is a column of cms_page or a data key of a page', function (string $code) {
-    expect(fn() => pageAttributeTestAttribute(['attribute_code' => $code, 'frontend_input' => 'text']))
+it('refuses a field whose code is a column of cms_page or a data key of a page', function (string $code): void {
+    expect(fn(): Mage_Cms_Model_Attribute => pageAttributeTestAttribute(['attribute_code' => $code, 'frontend_input' => 'text']))
         ->toThrow(Mage_Core_Exception::class);
 })->with(['title', 'identifier', 'stores', 'store_id']);
 
-it('adds the column of a new field and drops it after a delete', function () {
+it('adds the column of a new field and drops it after a delete', function (): void {
     $code = $this->codes['text'];
     $attribute = pageAttributeTestAttribute(['attribute_code' => $code, 'frontend_input' => 'text']);
 
@@ -96,7 +99,7 @@ it('adds the column of a new field and drops it after a delete', function () {
         ->and(Mage::getResourceSingleton('cms/page')->getCustomAttributes())->not->toHaveKey($code);
 });
 
-it('saves a text, a multiselect and a date value of a page', function () {
+it('saves a text, a multiselect and a date value of a page', function (): void {
     $this->attributes[] = pageAttributeTestAttribute(['attribute_code' => $this->codes['text'], 'frontend_input' => 'text']);
     $multi = $this->attributes[] = pageAttributeTestAttribute([
         'attribute_code' => $this->codes['multi'],
@@ -119,7 +122,7 @@ it('saves a text, a multiselect and a date value of a page', function () {
         ->and(substr((string) $loaded->getData($this->codes['date']), 0, 10))->toBe('2026-03-21');
 });
 
-it('keeps the stored value when a save does not send the field', function () {
+it('keeps the stored value when a save does not send the field', function (): void {
     $this->attributes[] = pageAttributeTestAttribute(['attribute_code' => $this->codes['text'], 'frontend_input' => 'text']);
     $page = $this->pages[] = pageAttributeTestPage([$this->codes['text'] => 'KEEP']);
     $page->save();
@@ -130,14 +133,14 @@ it('keeps the stored value when a save does not send the field', function () {
     expect(Mage::getModel('cms/page')->load($page->getId())->getData($this->codes['text']))->toBe('KEEP');
 });
 
-it('refuses a new page without a required field, and uses the default value', function () {
+it('refuses a new page without a required field, and uses the default value', function (): void {
     $attribute = $this->attributes[] = pageAttributeTestAttribute([
         'attribute_code' => $this->codes['text'],
         'frontend_input' => 'text',
         'is_required' => 1,
     ]);
 
-    expect(fn() => pageAttributeTestPage([])->save())->toThrow(Mage_Core_Exception_Input::class);
+    expect(fn(): Mage_Cms_Model_Page => pageAttributeTestPage([])->save())->toThrow(Mage_Core_Exception_Input::class);
 
     $attribute->setDefaultValue('DEFAULT')->save();
     Mage::getSingleton('eav/config')->clear();
@@ -147,7 +150,7 @@ it('refuses a new page without a required field, and uses the default value', fu
     expect(Mage::getModel('cms/page')->load($page->getId())->getData($this->codes['text']))->toBe('DEFAULT');
 });
 
-it('refuses the value of a unique field that another page uses', function () {
+it('refuses the value of a unique field that another page uses', function (): void {
     $this->attributes[] = pageAttributeTestAttribute([
         'attribute_code' => $this->codes['text'],
         'frontend_input' => 'text',
@@ -157,11 +160,11 @@ it('refuses the value of a unique field that another page uses', function () {
     $first->save();
     $first->setTitle('Pest Page Attribute Again')->save();
 
-    expect(fn() => pageAttributeTestPage([$this->codes['text'] => 'ONLY-ONE'])->save())
+    expect(fn(): Mage_Cms_Model_Page => pageAttributeTestPage([$this->codes['text'] => 'ONLY-ONE'])->save())
         ->toThrow(Mage_Core_Exception_Input::class);
 });
 
-it('shows the first group on the Page Information tab and each later group as a tab of its own', function () {
+it('shows the first group on the Page Information tab and each later group as a tab of its own', function (): void {
     $setId = (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Cms_Model_Page::ENTITY)->getDefaultAttributeSetId();
     $group = Mage::getModel('eav/entity_attribute_group')
         ->setAttributeSetId($setId)
@@ -199,7 +202,7 @@ it('shows the first group on the Page Information tab and each later group as a 
     }
 });
 
-it('gives a page only the attributes of the set, in the order of the set', function () {
+it('gives a page only the attributes of the set, in the order of the set', function (): void {
     $first = $this->attributes[] = pageAttributeTestAttribute(['attribute_code' => $this->codes['text'], 'frontend_input' => 'text']);
     $second = $this->attributes[] = pageAttributeTestAttribute(['attribute_code' => $this->codes['date'], 'frontend_input' => 'date']);
     $resource = Mage::getSingleton('core/resource');
@@ -218,7 +221,7 @@ it('gives a page only the attributes of the set, in the order of the set', funct
         ->toBe((int) Mage::getSingleton('eav/config')->getEntityType(Mage_Cms_Model_Page::ENTITY)->getDefaultAttributeSetId());
 });
 
-it('stores the frontend properties of a field', function () {
+it('stores the frontend properties of a field', function (): void {
     $attribute = $this->attributes[] = pageAttributeTestAttribute([
         'attribute_code' => $this->codes['text'],
         'frontend_input' => 'text',
@@ -233,7 +236,7 @@ it('stores the frontend properties of a field', function () {
         ->and($attribute->getAttributeSummary())->toBeNull();
 });
 
-it('shows the visible fields of a page below its content', function () {
+it('shows the visible fields of a page below its content', function (): void {
     $this->attributes[] = pageAttributeTestAttribute([
         'attribute_code' => $this->codes['text'],
         'frontend_label' => 'Pest Campaign',
@@ -272,7 +275,7 @@ it('shows the visible fields of a page below its content', function () {
         ->and($html)->not->toContain('SECRET');
 });
 
-it('shows the visible attributes of the page that the request shows', function () {
+it('shows the visible attributes of the page that the request shows', function (): void {
     $this->codes['text'] = 'pest_single_' . substr(uniqid(), -6);
     $this->attributes[] = pageAttributeTestAttribute([
         'attribute_code' => $this->codes['text'],
@@ -294,7 +297,7 @@ it('shows the visible attributes of the page that the request shows', function (
     }
 });
 
-it('places the fields block in the content of every CMS page', function () {
+it('places the fields block in the content of every CMS page', function (): void {
     $layout = file_get_contents(Mage::getBaseDir('design') . '/frontend/base/default/layout/cms.xml');
 
     expect($layout)->toContain('<block type="cms/page_attributes" name="cms.page.attributes" after="cms_page"/>');

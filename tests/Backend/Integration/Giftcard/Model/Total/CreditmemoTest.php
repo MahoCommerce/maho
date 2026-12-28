@@ -45,8 +45,8 @@ function giftcardCreditmemoRefunded(int $id, float $amount): Mage_Sales_Model_Or
         ->setBaseGiftcardAmount(-$amount)->setGiftcardAmount(-$amount);
 }
 
-describe('Creditmemo Total - Order Fully Paid by Gift Card', function () {
-    beforeEach(function () {
+describe('Creditmemo Total - Order Fully Paid by Gift Card', function (): void {
+    beforeEach(function (): void {
         // Order was fully paid by gift card (grand_total = 0)
         $this->order = Mage::getModel('sales/order');
         $this->order->setGiftcardAmount(100.00);
@@ -57,7 +57,7 @@ describe('Creditmemo Total - Order Fully Paid by Gift Card', function () {
         $this->order->setBaseTaxAmount(10.00);
     });
 
-    test('refunds entire creditmemo amount to gift card', function () {
+    test('refunds entire creditmemo amount to gift card', function (): void {
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
         $creditmemo->setGrandTotal(50.00);
@@ -74,7 +74,7 @@ describe('Creditmemo Total - Order Fully Paid by Gift Card', function () {
         expect((float) $creditmemo->getGiftcardAmount())->toBe(-50.00);
     });
 
-    test('reduces grand total to zero for fully gift card paid orders', function () {
+    test('reduces grand total to zero for fully gift card paid orders', function (): void {
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
         $creditmemo->setGrandTotal(75.00);
@@ -90,7 +90,7 @@ describe('Creditmemo Total - Order Fully Paid by Gift Card', function () {
         expect((float) $creditmemo->getBaseGrandTotal())->toBe(0.0);
     });
 
-    test('sets allow zero grand total flag', function () {
+    test('sets allow zero grand total flag', function (): void {
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
         $creditmemo->setGrandTotal(100.00);
@@ -106,8 +106,8 @@ describe('Creditmemo Total - Order Fully Paid by Gift Card', function () {
     });
 });
 
-describe('Creditmemo Total - Partial Gift Card Payment', function () {
-    beforeEach(function () {
+describe('Creditmemo Total - Partial Gift Card Payment', function (): void {
+    beforeEach(function (): void {
         // Order partially paid by gift card
         $this->order = Mage::getModel('sales/order');
         $this->order->setGiftcardAmount(50.00);
@@ -119,7 +119,7 @@ describe('Creditmemo Total - Partial Gift Card Payment', function () {
         $this->order->setBaseTaxAmount(10.00);
     });
 
-    test('calculates proportional gift card refund', function () {
+    test('calculates proportional gift card refund', function (): void {
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
         $creditmemo->setGrandTotal(50.00); // Half the order
@@ -136,7 +136,7 @@ describe('Creditmemo Total - Partial Gift Card Payment', function () {
         expect((float) $creditmemo->getGiftcardAmount())->toBe(-25.00);
     });
 
-    test('reduces creditmemo grand total by gift card refund', function () {
+    test('reduces creditmemo grand total by gift card refund', function (): void {
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($this->order);
         $creditmemo->setGrandTotal(100.00);
@@ -157,8 +157,8 @@ describe('Creditmemo Total - Partial Gift Card Payment', function () {
     });
 });
 
-describe('Creditmemo Total - No Gift Card on Order', function () {
-    test('returns early when no gift card on order', function () {
+describe('Creditmemo Total - No Gift Card on Order', function (): void {
+    test('returns early when no gift card on order', function (): void {
         $order = Mage::getModel('sales/order');
         $order->setGiftcardAmount(0);
         $order->setBaseGiftcardAmount(0);
@@ -178,8 +178,8 @@ describe('Creditmemo Total - No Gift Card on Order', function () {
     });
 });
 
-describe('Creditmemo Total - Multiple Credit Memos', function () {
-    test('refunds only the gift card amount that previous credit memos did not refund', function () {
+describe('Creditmemo Total - Multiple Credit Memos', function (): void {
+    test('refunds only the gift card amount that previous credit memos did not refund', function (): void {
         $order = giftcardCreditmemoOrderWith([giftcardCreditmemoRefunded(1, 50.00)]);
 
         $creditmemo = Mage::getModel('sales/order_creditmemo');
@@ -194,7 +194,7 @@ describe('Creditmemo Total - Multiple Credit Memos', function () {
             ->and((float) $creditmemo->getBaseGrandTotal())->toBe(30.00);
     });
 
-    test('refunds nothing to the gift card when previous credit memos refunded all of it', function () {
+    test('refunds nothing to the gift card when previous credit memos refunded all of it', function (): void {
         $order = giftcardCreditmemoOrderWith([giftcardCreditmemoRefunded(1, 100.00)]);
 
         $creditmemo = Mage::getModel('sales/order_creditmemo');
@@ -210,8 +210,8 @@ describe('Creditmemo Total - Multiple Credit Memos', function () {
     });
 });
 
-describe('Creditmemo Total - Grand Total Boundaries', function () {
-    test('prevents negative grand total', function () {
+describe('Creditmemo Total - Grand Total Boundaries', function (): void {
+    test('prevents negative grand total', function (): void {
         $order = Mage::getModel('sales/order');
         $order->setGiftcardAmount(200.00);
         $order->setBaseGiftcardAmount(200.00);
@@ -235,7 +235,7 @@ describe('Creditmemo Total - Grand Total Boundaries', function () {
         expect((float) $creditmemo->getBaseGrandTotal())->toBeGreaterThanOrEqual(0);
     });
 
-    test('caps gift card refund at original amount used when creditmemo total exceeds it', function () {
+    test('caps gift card refund at original amount used when creditmemo total exceeds it', function (): void {
         // Scenario: Order had $192.60 total, paid partially with $100 gift card
         // but grand_total was 0 (bug in original order - perhaps discount was applied)
         // Creditmemo for full order ($192.60) should NOT refund more than $100 to gift card
@@ -268,7 +268,7 @@ describe('Creditmemo Total - Grand Total Boundaries', function () {
         expect($giftcardRefund)->toBe(100.00);
     });
 
-    test('caps gift card refund when order fully paid by gift card with remaining balance', function () {
+    test('caps gift card refund when order fully paid by gift card with remaining balance', function (): void {
         // Gift card with $150 balance, $100 used on order, $50 remaining
         // Creditmemo should refund max $100, not the full creditmemo amount
         $order = Mage::getModel('sales/order');

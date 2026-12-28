@@ -95,7 +95,7 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
      */
     public function setIsFirst(bool $value): static
     {
-        $this->_isFirst = (bool) $value;
+        $this->_isFirst = $value;
         return $this;
     }
 
@@ -114,7 +114,7 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
      */
     public function setIsLast(bool $value): static
     {
-        $this->_isLast = (bool) $value;
+        $this->_isLast = $value;
         return $this;
     }
 

@@ -67,7 +67,7 @@ class Mage_Dataflow_Model_Convert_Mapper_Column extends Mage_Dataflow_Model_Conv
             $attributesToSelect = [];
         }
 
-        if (!$attributesToSelect) {
+        if ($attributesToSelect === []) {
             $this->getBatchExportModel()
                 ->setBatchId($this->getBatchModel()->getId() === null ? null : (int) $this->getBatchModel()->getId())
                 ->deleteCollection();

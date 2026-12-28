@@ -46,7 +46,7 @@ class Mage_Core_Block_Template_Facade extends Mage_Core_Block_Template
     public function ifEquals(string ...$conditionKeys): bool
     {
         // evaluate conditions (equality)
-        if (!empty($conditionKeys)) {
+        if ($conditionKeys !== []) {
             $lastValue = null;
             foreach ($conditionKeys as $key) {
                 if (!isset($this->_data[$key])) {

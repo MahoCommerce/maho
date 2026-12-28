@@ -316,7 +316,7 @@ it('does not list for a guest a category of another root category', function ():
 it('lists for a guest the root category of the store view', function (): void {
     $store = Mage::app()->getDefaultStoreView();
     $productId = requestedStoreShownProductId();
-    $rootId = (int) $store->getRootCategoryId();
+    $rootId = $store->getRootCategoryId();
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
     $table = $resource->getTableName('catalog/category_product');

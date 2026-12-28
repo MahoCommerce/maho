@@ -34,7 +34,7 @@ function sluCreateIdentity(int $customerId, string $sub): Maho_SocialLogin_Model
 {
     return Mage::getModel('sociallogin/identity')
         ->setCustomerId($customerId)
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setProvider('google')
         ->setProviderId($sub)
         ->setProviderEmail('unlink@example.com')
@@ -57,7 +57,7 @@ function sluDispatchUnlink(array $post): Mage_Core_Controller_Response_Http
     return $response;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -66,7 +66,7 @@ beforeEach(function () {
     $this->createdCustomers = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     foreach ($this->createdCustomers as $customer) {
         if ($customer->getId()) {
@@ -77,7 +77,7 @@ afterEach(function () {
     Mage::getSingleton('customer/session')->logout();
 });
 
-it('unlinks an identity owned by the logged-in customer', function () {
+it('unlinks an identity owned by the logged-in customer', function (): void {
     $customer = sluCreateCustomer('unlink-own');
     $this->createdCustomers[] = $customer;
     $identity = sluCreateIdentity((int) $customer->getId(), 'unlink-sub-' . uniqid());
@@ -92,7 +92,7 @@ it('unlinks an identity owned by the logged-in customer', function () {
     expect($reloaded->getId())->toBeNull();
 });
 
-it('does not unlink without a valid form key', function () {
+it('does not unlink without a valid form key', function (): void {
     $customer = sluCreateCustomer('unlink-formkey');
     $this->createdCustomers[] = $customer;
     $identity = sluCreateIdentity((int) $customer->getId(), 'unlink-sub-' . uniqid());
@@ -106,7 +106,7 @@ it('does not unlink without a valid form key', function () {
     expect($reloaded->getId())->not->toBeNull();
 });
 
-it('does not unlink another customer\'s identity', function () {
+it('does not unlink another customer\'s identity', function (): void {
     $owner = sluCreateCustomer('unlink-owner');
     $attacker = sluCreateCustomer('unlink-attacker');
     $this->createdCustomers[] = $owner;

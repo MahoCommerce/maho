@@ -74,7 +74,7 @@ it('allows each VAT validation action only to the roles of the pages that call i
         new Mage_Core_Controller_Response_Http(),
     );
 
-    expect((fn() => $this->_isAllowed())->call($controller))->toBe($expected);
+    expect((fn(): bool => $this->_isAllowed())->call($controller))->toBe($expected);
 })->with(function (): Generator {
     $orderResources = ['sales/order/actions/create', 'sales/order/actions/reorder', 'sales/order/actions/edit'];
 

@@ -10,6 +10,9 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
+/**
+ * @return array<string, array<string, string>|string>
+ */
 function apiSecretPaymentData(): array
 {
     return [
@@ -35,6 +38,9 @@ function apiSecretPaymentData(): array
     ];
 }
 
+/**
+ * @param array<string, array<string, string>|string> $result
+ */
 function expectNoApiPaymentSecrets(array $result): void
 {
     foreach (['cc_number', 'cc_number_enc', 'cc_cid', 'cc_cid_enc', 'cc_debug_request_body', 'cc_debug_response_body', 'cc_debug_response_serialized', 'password_hash'] as $field) {

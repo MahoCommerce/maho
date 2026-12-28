@@ -63,7 +63,7 @@ function showRegionImportDialog() {
                     // Build array with display names and codes for sorting
                     $localeOptions = [];
                     foreach ($availableLocales as $localeCode) {
-                        if (strpos($localeCode, '_') === false) {
+                        if (!str_contains($localeCode, '_')) {
                         continue;
                         } // Skip language-only codes
 

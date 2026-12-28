@@ -21,7 +21,7 @@ function makeTwofaCustomer(): Mage_Customer_Model_Customer
     return $customer;
 }
 
-it('persists the twofa_enabled flag through a normal save', function () {
+it('persists the twofa_enabled flag through a normal save', function (): void {
     $customer = makeTwofaCustomer();
     $customer->setTwofaEnabled()->save();
 
@@ -29,7 +29,7 @@ it('persists the twofa_enabled flag through a normal save', function () {
     expect((bool) $reloaded->getTwofaEnabled())->toBeTrue();
 });
 
-it('stores the TOTP secret encrypted at rest and decrypts it on read', function () {
+it('stores the TOTP secret encrypted at rest and decrypts it on read', function (): void {
     $secret = Mage::helper('core/security')->generateTotpSecret();
 
     $customer = makeTwofaCustomer();
@@ -45,7 +45,7 @@ it('stores the TOTP secret encrypted at rest and decrypts it on read', function 
     expect(Mage::helper('core')->decrypt($raw))->toBe($secret);
 });
 
-it('tolerates a legacy plaintext secret stored before encryption was added', function () {
+it('tolerates a legacy plaintext secret stored before encryption was added', function (): void {
     $secret = Mage::helper('core/security')->generateTotpSecret();
 
     $customer = makeTwofaCustomer();
@@ -64,7 +64,7 @@ it('tolerates a legacy plaintext secret stored before encryption was added', fun
     expect($again->getTwofaSecret())->toBe($secret);
 });
 
-it('clears the stored secret when set to null', function () {
+it('clears the stored secret when set to null', function (): void {
     $customer = makeTwofaCustomer();
     $customer->setTwofaSecret(Mage::helper('core/security')->generateTotpSecret())->save();
 

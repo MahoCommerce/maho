@@ -42,7 +42,7 @@ class Mage_Directory_Model_Resource_Region extends Mage_Core_Model_Resource_Db_A
             [],
         );
 
-        if ($locale != $systemLocale) {
+        if ($locale !== $systemLocale) {
             $nameExpr  = $adapter->getCheckSql('lrn.region_id is null', 'srn.name', 'lrn.name');
             $condition = $adapter->quoteInto('srn.locale = ?', $systemLocale);
             $select->joinLeft(
@@ -90,7 +90,7 @@ class Mage_Directory_Model_Resource_Region extends Mage_Core_Model_Resource_Db_A
      */
     public function loadByCode(Mage_Directory_Model_Region $region, string $regionCode, ?string $countryId): static
     {
-        return $this->_loadByCountry($region, $countryId, (string) $regionCode, 'code');
+        return $this->_loadByCountry($region, $countryId, $regionCode, 'code');
     }
 
     /**
@@ -98,7 +98,7 @@ class Mage_Directory_Model_Resource_Region extends Mage_Core_Model_Resource_Db_A
      */
     public function loadByName(Mage_Directory_Model_Region $region, string $regionName, string $countryId): static
     {
-        return $this->_loadByCountry($region, $countryId, (string) $regionName, 'default_name');
+        return $this->_loadByCountry($region, $countryId, $regionName, 'default_name');
     }
 
     /**

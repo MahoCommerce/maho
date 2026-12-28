@@ -136,7 +136,7 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
 
     protected function _canUseCache(): bool
     {
-        return (bool) Mage::app()->useCache('config');
+        return Mage::app()->useCache('config');
     }
 
     /**

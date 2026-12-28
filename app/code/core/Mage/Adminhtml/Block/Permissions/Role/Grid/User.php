@@ -139,7 +139,7 @@ class Mage_Adminhtml_Block_Permissions_Role_Grid_User extends Mage_Adminhtml_Blo
     private function filterByRoleMembership(Mage_Admin_Model_Resource_Roles_User_Collection $collection, Mage_Adminhtml_Block_Widget_Grid_Column $column): void
     {
         $inRoleIds = $this->_getUsers();
-        if (empty($inRoleIds)) {
+        if ($inRoleIds === []) {
             $inRoleIds = 0;
         }
         if ($column->getFilter()->getValue()) {

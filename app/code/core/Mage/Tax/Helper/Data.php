@@ -82,7 +82,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getPostCodeSubStringLength(): int
     {
-        $len = (int) $this->_postCodeSubStringLength;
+        $len = $this->_postCodeSubStringLength;
         if ($len <= 0) {
             $len = 10;
         }
@@ -488,7 +488,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayPriceIncludingTax(): bool
     {
-        return $this->getPriceDisplayType() == Mage_Tax_Model_Config::DISPLAY_TYPE_INCLUDING_TAX;
+        return $this->getPriceDisplayType() === Mage_Tax_Model_Config::DISPLAY_TYPE_INCLUDING_TAX;
     }
 
     /**
@@ -496,7 +496,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayPriceExcludingTax(): bool
     {
-        return $this->getPriceDisplayType() == Mage_Tax_Model_Config::DISPLAY_TYPE_EXCLUDING_TAX;
+        return $this->getPriceDisplayType() === Mage_Tax_Model_Config::DISPLAY_TYPE_EXCLUDING_TAX;
     }
 
     /**
@@ -504,7 +504,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayBothPrices(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
-        return $this->getPriceDisplayType($store) == Mage_Tax_Model_Config::DISPLAY_TYPE_BOTH;
+        return $this->getPriceDisplayType($store) === Mage_Tax_Model_Config::DISPLAY_TYPE_BOTH;
     }
 
     /**
@@ -567,7 +567,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayShippingPriceIncludingTax(): bool
     {
-        return $this->getShippingPriceDisplayType() == Mage_Tax_Model_Config::DISPLAY_TYPE_INCLUDING_TAX;
+        return $this->getShippingPriceDisplayType() === Mage_Tax_Model_Config::DISPLAY_TYPE_INCLUDING_TAX;
     }
 
     /**
@@ -575,7 +575,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayShippingPriceExcludingTax(): bool
     {
-        return $this->getShippingPriceDisplayType() == Mage_Tax_Model_Config::DISPLAY_TYPE_EXCLUDING_TAX;
+        return $this->getShippingPriceDisplayType() === Mage_Tax_Model_Config::DISPLAY_TYPE_EXCLUDING_TAX;
     }
 
     /**
@@ -583,7 +583,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function displayShippingBothPrices(): bool
     {
-        return $this->getShippingPriceDisplayType() == Mage_Tax_Model_Config::DISPLAY_TYPE_BOTH;
+        return $this->getShippingPriceDisplayType() === Mage_Tax_Model_Config::DISPLAY_TYPE_BOTH;
     }
 
     /**
@@ -681,7 +681,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         $joinConditionC = implode(' AND ', [
             "tax_class_c.entity_id = {$priceTable}.entity_id",
             $select->getAdapter()->quoteInto('tax_class_c.attribute_id = ?', (int) $taxClassAttribute->getId()),
-            $select->getAdapter()->quoteInto('tax_class_c.store_id = ?', (int) $storeId),
+            $select->getAdapter()->quoteInto('tax_class_c.store_id = ?', $storeId),
         ]);
         $select
             ->joinLeft(
@@ -722,7 +722,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function applyTaxOnCustomPrice(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
-        return Mage::getStoreConfigAsInt(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, $store) == 0;
+        return Mage::getStoreConfigAsInt(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, $store) === 0;
     }
 
     /**
@@ -730,7 +730,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function applyTaxOnOriginalPrice(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
-        return Mage::getStoreConfigAsInt(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, $store) == 1;
+        return Mage::getStoreConfigAsInt(Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_ON, $store) === 1;
     }
 
     /**
@@ -1001,7 +1001,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function isCrossBorderTradeEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
-        return (bool) $this->_config->crossBorderTradeEnabled($store);
+        return $this->_config->crossBorderTradeEnabled($store);
     }
 
     /**

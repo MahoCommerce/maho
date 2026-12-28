@@ -239,7 +239,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Combine extends Mage_Rul
             }
         }
 
-        if (empty($conditions)) {
+        if ($conditions === []) {
             return false;
         }
 

@@ -15,8 +15,8 @@ uses(Tests\MahoBackendTestCase::class);
  * write elsewhere on disk (an error report, a custom option upload) becomes executable
  * through any admin-owned template that renders attacker-influenced directives.
  */
-describe('Email template block directive stays inside the design directory', function () {
-    beforeEach(function () {
+describe('Email template block directive stays inside the design directory', function (): void {
+    beforeEach(function (): void {
         $this->markerDir = Mage::getBaseDir('var') . DS . 'tmp';
         if (!is_dir($this->markerDir)) {
             mkdir($this->markerDir, 0750, true);
@@ -26,7 +26,7 @@ describe('Email template block directive stays inside the design directory', fun
         file_put_contents($this->markerFile, '<?php echo "' . $this->marker . '"; ?>');
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         @unlink($this->markerFile);
     });
 
@@ -38,32 +38,32 @@ describe('Email template block directive stays inside the design directory', fun
         return $template->getProcessedTemplate(['reason' => 'x']);
     };
 
-    test('a template inside the design directory renders', function () use ($render) {
+    test('a template inside the design directory renders', function () use ($render): void {
         $html = $render('{{block type="core/template" template="core/formkey.phtml"}}');
 
         expect($html)->toContain('name="form_key"');
     });
 
-    test('a parent traversal from the template directory does not include the file', function () use ($render) {
+    test('a parent traversal from the template directory does not include the file', function () use ($render): void {
         $path = '../../../../../../var/tmp/block_include_marker.phtml';
         $html = $render('{{block type="core/template" template="' . $path . '"}}');
 
         expect($html)->not->toContain($this->marker);
     });
 
-    test('an absolute path does not include the file', function () use ($render) {
+    test('an absolute path does not include the file', function () use ($render): void {
         $html = $render('{{block type="core/template" template="' . $this->markerFile . '"}}');
 
         expect($html)->not->toContain($this->marker);
     });
 
-    test('a path relative to the project root does not include the file', function () use ($render) {
+    test('a path relative to the project root does not include the file', function () use ($render): void {
         $html = $render('{{block type="core/template" template="var/tmp/block_include_marker.phtml"}}');
 
         expect($html)->not->toContain($this->marker);
     });
 
-    test('a script_path parameter does not move the view directory', function () use ($render) {
+    test('a script_path parameter does not move the view directory', function () use ($render): void {
         $html = $render('{{block type="core/template" script_path="' . $this->markerDir . '" template="block_include_marker.phtml"}}');
 
         expect($html)->not->toContain($this->marker);

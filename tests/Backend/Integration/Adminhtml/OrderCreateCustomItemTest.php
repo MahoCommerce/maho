@@ -47,7 +47,7 @@ function customItemsOf(Mage_Sales_Model_Quote $quote): array
 {
     return array_values(array_filter(
         $quote->getAllItems(),
-        fn(Mage_Sales_Model_Quote_Item $item) => $item->isCustomItem(),
+        fn(Mage_Sales_Model_Quote_Item $item): bool => $item->isCustomItem(),
     ));
 }
 
@@ -78,7 +78,7 @@ function customItemPlace(Mage_Sales_Model_Quote $quote): Mage_Sales_Model_Order
 function customItemFailOnPhpError(callable $body): void
 {
     set_error_handler(
-        fn(int $errno, string $errstr, string $errfile, int $errline) => throw new ErrorException($errstr, 0, $errno, $errfile, $errline),
+        fn(int $errno, string $errstr, string $errfile, int $errline): never => throw new ErrorException($errstr, 0, $errno, $errfile, $errline),
         E_WARNING | E_DEPRECATED,
     );
     try {
@@ -88,21 +88,21 @@ function customItemFailOnPhpError(callable $body): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->product = loadSimplePricedProduct();
     $this->stock = Mage::getModel('cataloginventory/stock_item')->loadByProduct($this->product);
     $this->stockQty = (float) $this->stock->getQty();
     $this->stockIsIn = (bool) $this->stock->getIsInStock();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->stock->setQty($this->stockQty)->setIsInStock($this->stockIsIn)->save();
 });
 
-it('adds a line with the entered name, price and tax class', function () {
+it('adds a line with the entered name, price and tax class', function (): void {
     $quote = customItemEmptyQuote();
     customItemOrderCreate($quote)->addCustomItem('Installation', 40.0, CUSTOM_ITEM_TAX_CLASS, false, 0.0);
-    customItemFailOnPhpError(fn() => $quote->collectTotals()->save());
+    customItemFailOnPhpError(fn(): Mage_Sales_Model_Quote => $quote->collectTotals()->save());
 
     $items = customItemsOf($quote);
     expect($items)->toHaveCount(1);
@@ -126,7 +126,7 @@ it('adds a line with the entered name, price and tax class', function () {
     expect((float) $items[0]->getTaxAmount())->toBeGreaterThan(0.0);
 });
 
-it('keeps the line when the quote loads again', function () {
+it('keeps the line when the quote loads again', function (): void {
     $quote = customItemEmptyQuote();
     customItemOrderCreate($quote)->addCustomItem('Assembly', 25.5, CUSTOM_ITEM_TAX_CLASS, true, 3.0);
     $quote->collectTotals()->save();
@@ -143,7 +143,7 @@ it('keeps the line when the quote loads again', function () {
     expect((float) $items[0]->getRowTotal())->toEqualWithDelta(25.5, 0.0001);
 });
 
-it('keeps two lines with the same values apart', function () {
+it('keeps two lines with the same values apart', function (): void {
     $quote = customItemEmptyQuote();
     $create = customItemOrderCreate($quote);
     $create->addCustomItem('Surcharge', 5.0, CUSTOM_ITEM_TAX_CLASS, false, 0.0);
@@ -153,7 +153,7 @@ it('keeps two lines with the same values apart', function () {
     expect(customItemsOf(customItemReload($quote)))->toHaveCount(2);
 });
 
-it('makes a quote with only a line that needs no shipping virtual', function () {
+it('makes a quote with only a line that needs no shipping virtual', function (): void {
     $quote = customItemEmptyQuote();
     customItemOrderCreate($quote)->addCustomItem('Consulting hour', 90.0, 0, false, 0.0);
     $quote->collectTotals()->save();
@@ -161,19 +161,19 @@ it('makes a quote with only a line that needs no shipping virtual', function () 
     expect(customItemReload($quote)->isVirtual())->toBeTrue();
 });
 
-it('refuses a line that needs shipping and has no weight', function () {
+it('refuses a line that needs shipping and has no weight', function (): void {
     customItemOrderCreate(customItemEmptyQuote())->addCustomItem('Table', 300.0, CUSTOM_ITEM_TAX_CLASS, true, 0.0);
 })->throws(Mage_Core_Exception::class);
 
-it('refuses a line with no name', function () {
+it('refuses a line with no name', function (): void {
     customItemOrderCreate(customItemEmptyQuote())->addCustomItem('  ', 10.0, CUSTOM_ITEM_TAX_CLASS, false, 0.0);
 })->throws(Mage_Core_Exception::class);
 
-it('refuses a line with a negative price', function () {
+it('refuses a line with a negative price', function (): void {
     customItemOrderCreate(customItemEmptyQuote())->addCustomItem('Credit', -10.0, CUSTOM_ITEM_TAX_CLASS, false, 0.0);
 })->throws(Mage_Core_Exception::class);
 
-it('refuses a tax class that is not a product tax class', function () {
+it('refuses a tax class that is not a product tax class', function (): void {
     $customerClassId = (int) Mage::getModel('tax/class')->getCollection()
         ->setClassTypeFilter(Mage_Tax_Model_Class::TAX_CLASS_TYPE_CUSTOMER)
         ->getFirstItem()
@@ -182,13 +182,13 @@ it('refuses a tax class that is not a product tax class', function () {
     customItemOrderCreate(customItemEmptyQuote())->addCustomItem('Fee', 10.0, $customerClassId, false, 0.0);
 })->throws(Mage_Core_Exception::class);
 
-it('places an order with the line, then invoices and refunds it with return to stock', function () {
+it('places an order with the line, then invoices and refunds it with return to stock', function (): void {
     $quote = customItemEmptyQuote();
     $quote->addProduct($this->product, 1);
     customItemOrderCreate($quote)->addCustomItem('Installation', 40.0, CUSTOM_ITEM_TAX_CLASS, true, 2.0);
 
     $order = null;
-    customItemFailOnPhpError(function () use ($quote, &$order) {
+    customItemFailOnPhpError(function () use ($quote, &$order): void {
         $order = customItemPlace($quote);
     });
     $orderItem = null;
@@ -215,14 +215,14 @@ it('places an order with the line, then invoices and refunds it with return to s
     }
     $creditmemo->setOfflineRequested(true);
     $creditmemo->register();
-    customItemFailOnPhpError(function () use ($creditmemo, $order) {
+    customItemFailOnPhpError(function () use ($creditmemo, $order): void {
         Mage::getModel('core/resource_transaction')->addObject($creditmemo)->addObject($order)->save();
     });
 
     expect((float) $creditmemo->getGrandTotal())->toEqualWithDelta((float) $order->getGrandTotal(), 0.0001);
 });
 
-it('keeps the line when an order loads into a new quote', function () {
+it('keeps the line when an order loads into a new quote', function (): void {
     $quote = customItemEmptyQuote();
     customItemOrderCreate($quote)->addCustomItem('Deposit', 100.0, CUSTOM_ITEM_TAX_CLASS, false, 0.0);
     $order = customItemPlace($quote);
@@ -239,7 +239,7 @@ it('keeps the line when an order loads into a new quote', function () {
     expect((float) $items[0]->getRowTotal())->toEqualWithDelta(100.0, 0.0001);
 });
 
-it('lets the admin reorder a real product next to a line', function () {
+it('lets the admin reorder a real product next to a line', function (): void {
     $quote = customItemEmptyQuote();
     $quote->addProduct($this->product, 1);
     customItemOrderCreate($quote)->addCustomItem('Installation', 40.0, CUSTOM_ITEM_TAX_CLASS, false, 0.0);
@@ -247,13 +247,13 @@ it('lets the admin reorder a real product next to a line', function () {
     expect(customItemPlace($quote)->canReorderIgnoreSalable())->toBeTrue();
 });
 
-it('finds no catalog rule price for an item with no product', function () {
-    customItemFailOnPhpError(function () {
+it('finds no catalog rule price for an item with no product', function (): void {
+    customItemFailOnPhpError(function (): void {
         expect(Mage::getResourceModel('catalogrule/rule')->getRulePrice(time(), 1, 0, null))->toBeFalse();
     });
 });
 
-it('applies no catalog rule price to a custom line in the admin', function () {
+it('applies no catalog rule price to a custom line in the admin', function (): void {
     $product = Mage::getModel('catalog/product')
         ->setStoreId(1)
         ->setCustomerGroupId(0)
@@ -265,7 +265,7 @@ it('applies no catalog rule price to a custom line in the admin', function () {
     expect($product->getData('final_price'))->toBe(5.0);
 });
 
-it('keeps the price of the line when the grid posts no custom price', function () {
+it('keeps the price of the line when the grid posts no custom price', function (): void {
     $quote = customItemEmptyQuote();
     $create = customItemOrderCreate($quote);
     $item = $create->addCustomItem('Fee', 12.0, CUSTOM_ITEM_TAX_CLASS, false, 0.0);
@@ -280,7 +280,7 @@ it('keeps the price of the line when the grid posts no custom price', function (
     expect((float) $items[0]->getRowTotal())->toEqualWithDelta(24.0, 0.0001);
 });
 
-it('changes the price of the line when the grid posts a custom price', function () {
+it('changes the price of the line when the grid posts a custom price', function (): void {
     $quote = customItemEmptyQuote();
     $create = customItemOrderCreate($quote);
     $item = $create->addCustomItem('Fee', 12.0, CUSTOM_ITEM_TAX_CLASS, false, 0.0);

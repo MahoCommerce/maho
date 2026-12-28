@@ -51,20 +51,20 @@ class ApiV2Helper
     {
         try {
             $write = \Mage::getSingleton('core/resource')->getConnection('core_write');
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return; // DB not available
         }
 
         // Delete quotes (carts) and related records
         if (!empty(self::$createdEntities['quote'])) {
             $ids = self::$createdEntities['quote'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM sales_flat_quote_item WHERE quote_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_quote_address WHERE quote_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_quote_payment WHERE quote_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_quote WHERE entity_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -72,13 +72,13 @@ class ApiV2Helper
         // Delete reviews
         if (!empty(self::$createdEntities['review'])) {
             $ids = self::$createdEntities['review'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM review_detail WHERE review_id IN ({$idList})");
                 $write->query("DELETE FROM review_entity_summary WHERE entity_pk_value IN (SELECT entity_pk_value FROM review WHERE review_id IN ({$idList}))");
                 $write->query("DELETE FROM review_store WHERE review_id IN ({$idList})");
                 $write->query("DELETE FROM review WHERE review_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -86,10 +86,10 @@ class ApiV2Helper
         // Delete wishlist items
         if (!empty(self::$createdEntities['wishlist_item'])) {
             $ids = self::$createdEntities['wishlist_item'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM wishlist_item WHERE wishlist_item_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -97,11 +97,11 @@ class ApiV2Helper
         // Delete CMS pages
         if (!empty(self::$createdEntities['cms_page'])) {
             $ids = self::$createdEntities['cms_page'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM cms_page_store WHERE page_id IN ({$idList})");
                 $write->query("DELETE FROM cms_page WHERE page_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -109,11 +109,11 @@ class ApiV2Helper
         // Delete CMS blocks
         if (!empty(self::$createdEntities['cms_block'])) {
             $ids = self::$createdEntities['cms_block'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM cms_block_store WHERE block_id IN ({$idList})");
                 $write->query("DELETE FROM cms_block WHERE block_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -121,12 +121,12 @@ class ApiV2Helper
         // Delete blog posts
         if (!empty(self::$createdEntities['blog_post'])) {
             $ids = self::$createdEntities['blog_post'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM blog_post_store WHERE post_id IN ({$idList})");
                 $write->query("DELETE FROM blog_post_category WHERE post_id IN ({$idList})");
                 $write->query("DELETE FROM blog_post_entity WHERE entity_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -134,10 +134,10 @@ class ApiV2Helper
         // Delete categories
         if (!empty(self::$createdEntities['category'])) {
             $ids = self::$createdEntities['category'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM catalog_category_entity WHERE entity_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -145,10 +145,10 @@ class ApiV2Helper
         // Delete revocation requests
         if (!empty(self::$createdEntities['revocation_request'])) {
             $ids = self::$createdEntities['revocation_request'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM revocation_request WHERE request_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -156,7 +156,7 @@ class ApiV2Helper
         // Delete orders and related records
         if (!empty(self::$createdEntities['order'])) {
             $ids = self::$createdEntities['order'];
-            $idList = implode(',', array_map('intval', $ids));
+            $idList = implode(',', array_map(intval(...), $ids));
             try {
                 $write->query("DELETE FROM sales_flat_order_item WHERE order_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_order_address WHERE parent_id IN ({$idList})");
@@ -164,7 +164,7 @@ class ApiV2Helper
                 $write->query("DELETE FROM sales_flat_order_status_history WHERE parent_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_order_grid WHERE entity_id IN ({$idList})");
                 $write->query("DELETE FROM sales_flat_order WHERE entity_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -180,34 +180,34 @@ class ApiV2Helper
                             if ($product->getId()) {
                                 $product->delete();
                             }
-                        } catch (\Exception $e) {
+                        } catch (\Exception) {
                             $write->query('DELETE FROM catalog_product_entity WHERE entity_id = ' . (int) $id);
                         }
                     }
                 }, \Mage_Core_Model_App_Area::AREA_ADMINHTML);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
 
         // Delete admin users (and their role-assignment rows in admin_role)
         if (!empty(self::$createdEntities['admin_user'])) {
-            $idList = implode(',', array_map('intval', self::$createdEntities['admin_user']));
+            $idList = implode(',', array_map(intval(...), self::$createdEntities['admin_user']));
             try {
                 $write->query("DELETE FROM admin_role WHERE user_id IN ({$idList})");
                 $write->query("DELETE FROM admin_user WHERE user_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
 
         // Delete admin roles (group rows) and any ACL rules attached to them
         if (!empty(self::$createdEntities['admin_role'])) {
-            $idList = implode(',', array_map('intval', self::$createdEntities['admin_role']));
+            $idList = implode(',', array_map(intval(...), self::$createdEntities['admin_role']));
             try {
                 $write->query("DELETE FROM admin_rule WHERE role_id IN ({$idList})");
                 $write->query("DELETE FROM admin_role WHERE role_id IN ({$idList})");
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Ignore cleanup errors
             }
         }
@@ -223,10 +223,10 @@ class ApiV2Helper
         ];
         foreach ($simpleTables as $type => [$table, $pk]) {
             if (!empty(self::$createdEntities[$type])) {
-                $idList = implode(',', array_map('intval', self::$createdEntities[$type]));
+                $idList = implode(',', array_map(intval(...), self::$createdEntities[$type]));
                 try {
                     $write->query("DELETE FROM {$table} WHERE {$pk} IN ({$idList})");
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     // Ignore cleanup errors
                 }
             }
@@ -241,7 +241,7 @@ class ApiV2Helper
      */
     public static function getTrackedCounts(): array
     {
-        return array_map('count', self::$createdEntities);
+        return array_map(count(...), self::$createdEntities);
     }
 
     /**
@@ -504,7 +504,7 @@ class ApiV2Helper
     public static function graphql(string $query, array $variables = [], ?string $token = null): array
     {
         $data = ['query' => $query];
-        if (!empty($variables)) {
+        if ($variables !== []) {
             $data['variables'] = $variables;
         }
         return self::request('POST', '/api/graphql', $data, $token);
@@ -514,17 +514,17 @@ class ApiV2Helper
 
     private static function getJwtConfig(): Configuration
     {
-        if (self::$jwtConfig === null) {
-            self::$jwtConfig = Configuration::forSymmetricSigner(
-                new Sha256(),
-                InMemory::plainText(self::getJwtSecret()),
-            );
-        }
+        self::$jwtConfig ??= Configuration::forSymmetricSigner(
+            new Sha256(),
+            InMemory::plainText(self::getJwtSecret()),
+        );
         return self::$jwtConfig;
     }
 
     /**
      * Build a JWT token from a claims array using lcobucci/jwt.
+     *
+     * @param array<string, int|string|int[]|string[]|null> $claims
      */
     private static function buildToken(array $claims, ?string $secret = null): string
     {
@@ -637,7 +637,7 @@ class ApiV2Helper
     public static function generateToken(array $payload): string
     {
         // Remove null values
-        $payload = array_filter($payload, fn($v) => $v !== null);
+        $payload = array_filter($payload, fn($v): bool => $v !== null);
 
         // Check if a custom secret is needed
         $secret = null;
@@ -816,7 +816,7 @@ class ApiV2Helper
 
         $status = 500;
         $responseHeaders = http_get_last_response_headers() ?? [];
-        if (!empty($responseHeaders)) {
+        if ($responseHeaders !== []) {
             if (preg_match('/HTTP\/\d+\.?\d*\s+(\d+)/', $responseHeaders[0], $matches)) {
                 $status = (int) $matches[1];
             }
@@ -849,7 +849,7 @@ class ApiV2Helper
             try {
                 \Mage::app();
                 $bootstrapped = true;
-            } catch (\Throwable $e) {
+            } catch (\Throwable) {
                 // Unable to bootstrap, DB lookups will use fallbacks
             }
         }
@@ -946,7 +946,7 @@ class ApiV2Helper
             if ($sku) {
                 self::post("/api/rest/v2/guest-carts/{$maskedId}/items", ['sku' => $sku, 'qty' => 1]);
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             $maskedId = null;
         }
 
@@ -970,7 +970,7 @@ class ApiV2Helper
         ];
 
         if ($token !== null) {
-            $headers = array_filter($headers, fn($h) => !str_starts_with($h, 'Authorization:'));
+            $headers = array_filter($headers, fn($h): bool => !str_starts_with($h, 'Authorization:'));
             $headers[] = 'Authorization: Bearer ' . $token;
         }
 
@@ -978,7 +978,7 @@ class ApiV2Helper
             // If a caller explicitly overrides one of the defaults (Accept,
             // Content-Type, Authorization), drop the default rather than
             // sending two of the same header.
-            $headers = array_filter($headers, fn($h) => stripos($h, $name . ':') !== 0);
+            $headers = array_filter($headers, fn($h): bool => stripos($h, $name . ':') !== 0);
             $headers[] = $name . ': ' . $value;
         }
 
@@ -1012,7 +1012,7 @@ class ApiV2Helper
 
         $status = 500;
         $responseHeaders = http_get_last_response_headers() ?? [];
-        if (!empty($responseHeaders)) {
+        if ($responseHeaders !== []) {
             if (preg_match('/HTTP\/\d+\.?\d*\s+(\d+)/', $responseHeaders[0], $matches)) {
                 $status = (int) $matches[1];
             }
@@ -1106,7 +1106,7 @@ class ApiV2Helper
                 self::$baseUrl = rtrim($baseUrl, '/');
                 return self::$baseUrl;
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Fall through to default
         }
 
@@ -1141,7 +1141,7 @@ class ApiV2Helper
         try {
             self::$jwtSecret = self::jwtService()->getSecret();
         } catch (\Throwable $e) {
-            throw new \RuntimeException('Cannot get JWT secret: ' . $e->getMessage());
+            throw new \RuntimeException('Cannot get JWT secret: ' . $e->getMessage(), previous: $e);
         }
 
         return self::$jwtSecret;
@@ -1172,7 +1172,7 @@ class ApiV2Helper
     private static function loadOrCreateTestCustomer(string $email, string $firstname, string $lastname): ?int
     {
         try {
-            $websiteId = (int) \Mage::app()->getStore(1)->getWebsiteId() ?: 1;
+            $websiteId = \Mage::app()->getStore(1)->getWebsiteId() ?: 1;
 
             $customer = \Mage::getModel('customer/customer')
                 ->setWebsiteId($websiteId)
@@ -1193,7 +1193,7 @@ class ApiV2Helper
                 ->save();
 
             return (int) $customer->getId();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1218,7 +1218,7 @@ class ApiV2Helper
             if ($product->getId()) {
                 return ['id' => (int) $product->getId(), 'sku' => $product->getSku()];
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
         }
         return ['id' => null, 'sku' => null];
     }
@@ -1233,7 +1233,7 @@ class ApiV2Helper
                 ->setPageSize(1)
                 ->getFirstItem();
             return $product->getId() ? $product->getSku() : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1241,7 +1241,7 @@ class ApiV2Helper
     private static function lookupCategoryId(): ?int
     {
         try {
-            $rootId = (int) \Mage::app()->getStore(1)->getRootCategoryId();
+            $rootId = \Mage::app()->getStore(1)->getRootCategoryId();
             $category = \Mage::getModel('catalog/category')->getCollection()
                 ->addFieldToFilter('path', ['like' => "1/{$rootId}/%"])
                 ->addFieldToFilter('level', ['gt' => 1])
@@ -1250,7 +1250,7 @@ class ApiV2Helper
                 ->setPageSize(1)
                 ->getFirstItem();
             return $category->getId() ? (int) $category->getId() : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1263,7 +1263,7 @@ class ApiV2Helper
                 ->setPageSize(1)
                 ->getFirstItem();
             return $order->getId() ? (int) $order->getId() : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1274,7 +1274,7 @@ class ApiV2Helper
             $read = \Mage::getSingleton('core/resource')->getConnection('core_read');
             $id = $read->fetchOne('SELECT entity_id FROM sales_flat_invoice ORDER BY entity_id ASC LIMIT 1');
             return $id ? (int) $id : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1321,7 +1321,7 @@ class ApiV2Helper
             if ($row) {
                 return ['orderId' => (int) $row['order_id'], 'invoiceId' => (int) $row['invoice_id']];
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Fall through to null.
         }
         return null;
@@ -1381,7 +1381,7 @@ class ApiV2Helper
             if ($guest) {
                 self::invoiceSeedOrder($guest);
             }
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // Best effort - dependent tests skip if an order couldn't be seeded.
         }
 
@@ -1413,7 +1413,7 @@ class ApiV2Helper
                 ->setVerified(0)
                 ->setReceivedAt((string) \Mage::app()->getLocale()->formatDateForDb(time()))
                 ->save();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // best effort
         }
     }
@@ -1473,7 +1473,7 @@ class ApiV2Helper
             $order = $service->getOrder();
 
             return $order && $order->getId() ? $order : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1494,7 +1494,7 @@ class ApiV2Helper
                 ->addObject($invoice)
                 ->addObject($order)
                 ->save();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // best effort
         }
     }
@@ -1514,7 +1514,7 @@ class ApiV2Helper
                 ->addObject($shipment)
                 ->addObject($order)
                 ->save();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // best effort
         }
     }
@@ -1537,7 +1537,7 @@ class ApiV2Helper
                 ->setInitialBalance(100.00);
             $giftcard->save();
             return ['code' => $code, 'id' => (int) $giftcard->getId()];
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return ['code' => null, 'id' => null];
         }
     }
@@ -1562,7 +1562,7 @@ class ApiV2Helper
                 ->save();
             $review->aggregate();
             return $productId;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }
@@ -1572,7 +1572,7 @@ class ApiV2Helper
         try {
             $customer = \Mage::getModel('customer/customer')->load($customerId);
             return $customer->getEmail() ?: 'test@example.com';
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return 'test@example.com';
         }
     }

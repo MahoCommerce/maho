@@ -256,7 +256,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      */
     public function setIsAnonymous(bool $flag): static
     {
-        $this->_isAnonymous = (bool) $flag;
+        $this->_isAnonymous = $flag;
         return $this;
     }
 
@@ -544,7 +544,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         if ($block->getIsAnonymous()) {
             $this->setChild('', $block);
             $name = $block->getNameInLayout();
-        } elseif ($alias != '') {
+        } elseif ($alias !== '') {
             $this->setChild($alias, $block);
             $name = $block->getNameInLayout();
         } else {
@@ -578,7 +578,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
                 }
             }
 
-            $this->_sortInstructions[$name] = [$siblingName, (bool) $after, $key !== false];
+            $this->_sortInstructions[$name] = [$siblingName, $after, $key !== false];
         }
 
         return $this;
@@ -944,7 +944,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     {
         $svg = $this->getIconSvg($name, $variant);
 
-        if ($attributes) {
+        if ($attributes !== []) {
             $attributesSearch = $attributesReplace = [];
             foreach ($attributes as $key => $value) {
                 $attributesSearch[] = "/$key=\".*?\"/";
@@ -1170,7 +1170,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         if ($tagsCache) {
             $tags = json_decode($tagsCache);
         }
-        if (!isset($tags) || !is_array($tags) || empty($tags)) {
+        if (!isset($tags) || !is_array($tags) || $tags === []) {
             $tags = $this->hasData(self::CACHE_TAGS_DATA_KEY) ? $this->getData(self::CACHE_TAGS_DATA_KEY) : [];
             if (!in_array(self::CACHE_GROUP, $tags)) {
                 $tags[] = self::CACHE_GROUP;

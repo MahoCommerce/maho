@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoFrontendTestCase::class);
 
-describe('Revocation button widget', function () {
-    it('renders the revocation link when enabled', function () {
+describe('Revocation button widget', function (): void {
+    it('renders the revocation link when enabled', function (): void {
         Mage::app()->getStore()->setConfig('revocation/general/enabled', '1');
 
         $html = Mage::app()->getLayout()
@@ -21,7 +21,7 @@ describe('Revocation button widget', function () {
         expect($html)->toContain('Revoke contract');
     });
 
-    it('uses the configured button label by default', function () {
+    it('uses the configured button label by default', function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig('revocation/general/enabled', '1');
         $store->setConfig('revocation/general/button_label', 'Vertrag widerrufen');
@@ -33,7 +33,7 @@ describe('Revocation button widget', function () {
         expect($html)->toContain('Vertrag widerrufen');
     });
 
-    it('honors a custom label set on the widget instance', function () {
+    it('honors a custom label set on the widget instance', function (): void {
         Mage::app()->getStore()->setConfig('revocation/general/enabled', '1');
 
         $html = Mage::app()->getLayout()
@@ -44,7 +44,7 @@ describe('Revocation button widget', function () {
         expect($html)->toContain('Withdraw from contract');
     });
 
-    it('renders nothing when the feature is disabled for the current store', function () {
+    it('renders nothing when the feature is disabled for the current store', function (): void {
         Mage::app()->getStore()->setConfig('revocation/general/enabled', '0');
 
         $html = Mage::app()->getLayout()
@@ -55,8 +55,8 @@ describe('Revocation button widget', function () {
     });
 });
 
-describe('Revocation success page', function () {
-    it('shows the request reference and the formatted receipt timestamp prominently', function () {
+describe('Revocation success page', function (): void {
+    it('shows the request reference and the formatted receipt timestamp prominently', function (): void {
         Mage::register('revocation_success', [
             'request_id' => 12345,
             'received_at' => '2026-06-09 10:30:45',
@@ -78,8 +78,8 @@ describe('Revocation success page', function () {
     });
 });
 
-describe('Revocation form prefill', function () {
-    it('pre-fills the form from the my-account entry point order', function () {
+describe('Revocation form prefill', function (): void {
+    it('pre-fills the form from the my-account entry point order', function (): void {
         // Values that an earlier test posted with an error stay in the session and come first
         Mage::getSingleton('core/session')->unsRevocationFormData();
         $order = Mage::getModel('sales/order');
@@ -103,8 +103,8 @@ describe('Revocation form prefill', function () {
     });
 });
 
-describe('Revocation my-account order link', function () {
-    it('renders the link for a recent order within the cooling-off window', function () {
+describe('Revocation my-account order link', function (): void {
+    it('renders the link for a recent order within the cooling-off window', function (): void {
         Mage::app()->getStore()->setConfig('revocation/general/enabled', '1');
 
         $order = Mage::getModel('sales/order');
@@ -122,7 +122,7 @@ describe('Revocation my-account order link', function () {
         Mage::unregister('current_order');
     });
 
-    it('hides the link when the cooling-off window has passed', function () {
+    it('hides the link when the cooling-off window has passed', function (): void {
         Mage::app()->getStore()->setConfig('revocation/general/enabled', '1');
 
         $order = Mage::getModel('sales/order');
@@ -140,7 +140,7 @@ describe('Revocation my-account order link', function () {
         Mage::unregister('current_order');
     });
 
-    it('hides the link when the feature is disabled', function () {
+    it('hides the link when the feature is disabled', function (): void {
         Mage::app()->getStore()->setConfig('revocation/general/enabled', '0');
 
         $order = Mage::getModel('sales/order');

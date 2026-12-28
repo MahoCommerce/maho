@@ -131,7 +131,7 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
             return '';
         }
         if ($menuNode->getAttribute('module')) {
-            $moduleName = (string) $menuNode->getAttribute('module');
+            $moduleName = $menuNode->getAttribute('module');
         }
         return Mage::helper($moduleName)->__((string) $menuNode->title);
     }

@@ -41,7 +41,7 @@ afterEach(function (): void {
         foreach ($collection as $category) {
             try {
                 $category->delete();
-            } catch (Exception $e) {
+            } catch (Exception) {
                 // Ignore deletion errors in cleanup
             }
         }
@@ -154,7 +154,7 @@ it('validates required parent_id field for new categories', function (): void {
     $errors = $GLOBALS['testImportModel']->getErrorMessages();
     $hasPathEmptyError = false;
     foreach ($errors as $message => $rows) {
-        if (strpos($message, 'Category path is empty') !== false) {
+        if (str_contains($message, 'Category path is empty')) {
             $hasPathEmptyError = true;
             break;
         }
@@ -189,7 +189,7 @@ it('validates parent category exists', function (): void {
     $errors = $GLOBALS['testImportModel']->getErrorMessages();
     $hasParentError = false;
     foreach ($errors as $message => $rows) {
-        if (strpos($message, 'not found') !== false) {
+        if (str_contains($message, 'not found')) {
             $hasParentError = true;
             break;
         }
@@ -255,9 +255,9 @@ it('maintains category tree integrity', function (): void {
         ->and($level3->getParentId())->toBe((int) $level2->getId());
 
     // Check levels are correct
-    expect((int) $level1->getLevel())->toBe(2) // Root is level 1, so first level is 2
-        ->and((int) $level2->getLevel())->toBe(3)
-        ->and((int) $level3->getLevel())->toBe(4);
+    expect($level1->getLevel())->toBe(2) // Root is level 1, so first level is 2
+        ->and($level2->getLevel())->toBe(3)
+        ->and($level3->getLevel())->toBe(4);
 
     // Check paths are correct
     expect($level1->getPath())->toContain('1/2/' . $level1->getId()) // Under default category
@@ -322,7 +322,7 @@ function createAndImportCsv(array $data, string $behavior = Mage_ImportExport_Mo
     $handle = fopen($tmpFile, 'w');
 
     foreach ($data as $row) {
-        fputcsv($handle, $row);
+        fputcsv($handle, $row, escape: '\\');
     }
     fclose($handle);
 

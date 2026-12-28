@@ -20,7 +20,7 @@ declare(strict_types=1);
 /** Id of a category by its url key path below the root of store 1, for example "women/tops-blouses". */
 function apiCategoryId(string $path): int
 {
-    $parentId = (int) Mage::app()->getStore(1)->getRootCategoryId();
+    $parentId = Mage::app()->getStore(1)->getRootCategoryId();
     foreach (explode('/', $path) as $urlKey) {
         $parentId = (int) Mage::getResourceModel('catalog/category_collection')
             ->addAttributeToFilter('url_key', $urlKey)
@@ -56,13 +56,7 @@ describe('GET /api/rest/v2/products - Basic', function (): void {
 
         expect($response['status'])->toBe(200);
 
-        $productWithImage = null;
-        foreach (getItems($response) as $p) {
-            if (!empty($p['imageUrl'])) {
-                $productWithImage = $p;
-                break;
-            }
-        }
+        $productWithImage = array_find(getItems($response), fn($p) => !empty($p['imageUrl']));
 
         expect($productWithImage)->not->toBeNull();
         expect($productWithImage['imageUrl'])->toContain('media/catalog/product');
@@ -98,13 +92,7 @@ describe('GET /api/rest/v2/products - Sorting by Name', function (): void {
         ];
         for ($i = 1, $n = count($names); $i < $n; $i++) {
             [$a, $b] = $descending ? [$names[$i], $names[$i - 1]] : [$names[$i - 1], $names[$i]];
-            $inOrder = false;
-            foreach ($comparators as $cmp) {
-                if ($cmp($a, $b) <= 0) {
-                    $inOrder = true;
-                    break;
-                }
-            }
+            $inOrder = array_any($comparators, fn($cmp) => $cmp($a, $b) <= 0);
             if (!$inOrder) {
                 return false;
             }
@@ -147,8 +135,8 @@ describe('GET /api/rest/v2/products - Sorting by Price', function (): void {
         expect($items)->not->toBeEmpty();
 
         $prices = array_filter(
-            array_map(fn($p) => (float) ($p['finalPrice'] ?? $p['price'] ?? 0), $items),
-            fn($p) => $p > 0,
+            array_map(fn($p): float => (float) ($p['finalPrice'] ?? $p['price'] ?? 0), $items),
+            fn($p): bool => $p > 0,
         );
         $prices = array_values($prices);
 
@@ -165,7 +153,7 @@ describe('GET /api/rest/v2/products - Sorting by Price', function (): void {
         $items = getItems($response);
         expect($items)->not->toBeEmpty();
 
-        $prices = array_map(fn($p) => (float) ($p['price'] ?? 0), $items);
+        $prices = array_map(fn($p): float => (float) ($p['price'] ?? 0), $items);
 
         $sorted = $prices;
         rsort($sorted);
@@ -220,7 +208,7 @@ describe('GET /api/rest/v2/products - Category Filtering', function (): void {
         $items = getItems($response);
         expect($items)->not->toBeEmpty();
 
-        $womenSubcategoryIds = array_map('intval', Mage::getModel('catalog/category')->load($women)->getAllChildren(true));
+        $womenSubcategoryIds = array_map(intval(...), Mage::getModel('catalog/category')->load($women)->getAllChildren(true));
         foreach ($items as $product) {
             $hasValidCategory = !empty(array_intersect($product['categoryIds'], $womenSubcategoryIds));
             expect($hasValidCategory)->toBeTrue(

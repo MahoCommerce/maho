@@ -93,7 +93,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
     #[\Override]
     public function isFirstPage(): bool
     {
-        return $this->getCurrentPage() == 1;
+        return $this->getCurrentPage() === 1;
     }
 
     #[\Override]

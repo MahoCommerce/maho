@@ -113,7 +113,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     public function removeLinkBlock(string $blockName): static
     {
         foreach ($this->_links as $key => $link) {
-            if ($link instanceof Mage_Core_Block_Abstract && $link->getNameInLayout() == $blockName) {
+            if ($link instanceof Mage_Core_Block_Abstract && $link->getNameInLayout() === $blockName) {
                 unset($this->_links[$key]);
             }
         }
@@ -142,7 +142,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     {
         if (is_null($this->_cacheKeyInfo)) {
             $links = [];
-            if (!empty($this->_links)) {
+            if ($this->_links !== []) {
                 foreach ($this->_links as $position => $link) {
                     if ($link instanceof \Maho\DataObject) {
                         $links[$position] = $link->getData();
@@ -184,7 +184,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     #[\Override]
     protected function _beforeToHtml(): static
     {
-        if (!empty($this->_links)) {
+        if ($this->_links !== []) {
             array_first($this->_links)->setIsFirst(true);
             array_last($this->_links)->setIsLast(true);
         }

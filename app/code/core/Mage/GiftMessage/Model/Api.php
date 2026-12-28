@@ -62,7 +62,7 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
         $quote = $this->_getQuote($quoteId, $store);
 
         $giftMessage = $this->_prepareData($giftMessage);
-        if (empty($giftMessage)) {
+        if ($giftMessage === []) {
             $this->_fault('giftmessage_invalid_data');
         }
 
@@ -86,11 +86,11 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
         $quote = $this->_getQuote($quoteId, $store);
 
         $productsAndMessages = $this->_prepareData($productsAndMessages);
-        if (empty($productsAndMessages)) {
+        if ($productsAndMessages === []) {
             $this->_fault('invalid_data');
         }
 
-        if (count($productsAndMessages) == 2
+        if (count($productsAndMessages) === 2
                 && isset($productsAndMessages['product'])
                 && isset($productsAndMessages['message'])
         ) {
@@ -101,11 +101,11 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
         foreach ($productsAndMessages as $productAndMessage) {
             if (isset($productAndMessage['product']) && isset($productAndMessage['message'])) {
                 $product = $this->_prepareData($productAndMessage['product']);
-                if (empty($product)) {
+                if ($product === []) {
                     $this->_fault('product_invalid_data');
                 }
                 $message = $this->_prepareData($productAndMessage['message']);
-                if (empty($message)) {
+                if ($message === []) {
                     $this->_fault('giftmessage_invalid_data');
                 }
 

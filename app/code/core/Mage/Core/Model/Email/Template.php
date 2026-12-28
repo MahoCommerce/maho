@@ -580,7 +580,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     {
         $optionArray = [];
         $variables = $this->_parseVariablesString($this->getData('orig_template_variables'));
-        if ($variables) {
+        if ($variables !== []) {
             foreach ($variables as $value => $label) {
                 if (!is_scalar($label)) {
                     continue;

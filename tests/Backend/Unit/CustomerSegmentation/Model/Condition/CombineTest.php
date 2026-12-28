@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Segment Condition Combine', function () {
-    beforeEach(function () {
+describe('Segment Condition Combine', function (): void {
+    beforeEach(function (): void {
         $this->combine = Mage::getModel('customersegmentation/segment_condition_combine');
     });
 
-    test('has correct new child select options', function () {
+    test('has correct new child select options', function (): void {
         $options = $this->combine->getNewChildSelectOptions();
 
         expect($options)->toBeArray();
@@ -24,15 +24,15 @@ describe('Segment Condition Combine', function () {
         $hasConditionsGroup = false;
         foreach ($options as $option) {
             if (isset($option['label']) && is_string($option['label'])
-                && strpos($option['label'], 'Condition') !== false) {
+                && str_contains($option['label'], 'Condition')) {
                 $hasConditionsGroup = true;
                 break;
             }
         }
-        expect($hasConditionsGroup)->toBe(true);
+        expect($hasConditionsGroup)->toBeTrue();
     });
 
-    test('can generate SQL conditions for database queries', function () {
+    test('can generate SQL conditions for database queries', function (): void {
         $this->combine->setAggregator('all');
         $this->combine->setValue(1);
 
@@ -41,10 +41,10 @@ describe('Segment Condition Combine', function () {
         $sql = $this->combine->getConditionsSql($adapter, 1);
 
         // Empty conditions should return false
-        expect($sql)->toBe(false);
+        expect($sql)->toBeFalse();
     });
 
-    test('handles negation in SQL generation', function () {
+    test('handles negation in SQL generation', function (): void {
         $this->combine->setAggregator('any');
         $this->combine->setValue(0); // Test negation
 
@@ -52,14 +52,14 @@ describe('Segment Condition Combine', function () {
         $sql = $this->combine->getConditionsSql($adapter, 1);
 
         // Empty conditions with negation should still return false
-        expect($sql)->toBe(false);
+        expect($sql)->toBeFalse();
 
         // Test that aggregator can be set
         expect($this->combine->getAggregator())->toBe('any');
         expect($this->combine->getValue())->toBe(0);
     });
 
-    test('validates a nested ALL combine inside an ANY combine', function () {
+    test('validates a nested ALL combine inside an ANY combine', function (): void {
         $this->combine->setPrefix('conditions')->setAggregator('any')->setValue(1);
 
         $nestedCombine = Mage::getModel('customersegmentation/segment_condition_combine');
@@ -82,7 +82,7 @@ describe('Segment Condition Combine', function () {
             ->and($this->combine->validate($matchesHalfOfNested))->toBeFalse();
     });
 
-    test('dynamically loads all available condition types from registry', function () {
+    test('dynamically loads all available condition types from registry', function (): void {
         $options = $this->combine->getNewChildSelectOptions();
 
         // Should have main categories
@@ -105,7 +105,7 @@ describe('Segment Condition Combine', function () {
         expect($categories)->toContain('Newsletter Subscription');
     });
 
-    test('dynamically loads product attributes for cart items conditions', function () {
+    test('dynamically loads product attributes for cart items conditions', function (): void {
         $options = $this->combine->getNewChildSelectOptions();
 
         // Find cart items category
@@ -132,7 +132,7 @@ describe('Segment Condition Combine', function () {
                 break;
             }
         }
-        expect($hasCartAttributes)->toBe(true);
+        expect($hasCartAttributes)->toBeTrue();
 
         // Should have cart-specific attributes
         $hasQtyCondition = false;
@@ -142,10 +142,10 @@ describe('Segment Condition Combine', function () {
                 break;
             }
         }
-        expect($hasQtyCondition)->toBe(true);
+        expect($hasQtyCondition)->toBeTrue();
     });
 
-    test('handles complex SQL generation with nested conditions', function () {
+    test('handles complex SQL generation with nested conditions', function (): void {
         $this->combine->setAggregator('all')->setValue(1);
 
         // Create mock conditions that return SQL
@@ -185,7 +185,7 @@ describe('Segment Condition Combine', function () {
         expect($sql)->toContain(' AND '); // ALL aggregator
     });
 
-    test('handles SQL generation with OR aggregator', function () {
+    test('handles SQL generation with OR aggregator', function (): void {
         $this->combine->setAggregator('any')->setValue(1);
 
         // Create mock conditions
@@ -218,7 +218,7 @@ describe('Segment Condition Combine', function () {
         expect($sql)->toContain(' OR '); // ANY aggregator
     });
 
-    test('handles SQL generation with negation', function () {
+    test('handles SQL generation with negation', function (): void {
         $this->combine->setAggregator('all')->setValue(0); // Negation (FALSE)
 
         // Create mock conditions
@@ -246,7 +246,7 @@ describe('Segment Condition Combine', function () {
         expect($sql)->toContain(')');
     });
 
-    test('handles conditions that return false SQL', function () {
+    test('handles conditions that return false SQL', function (): void {
         $this->combine->setAggregator('all')->setValue(1);
 
         // Create mock conditions - some return false (no SQL)
@@ -285,7 +285,7 @@ describe('Segment Condition Combine', function () {
         expect($sql)->not->toContain('empty');
     });
 
-    test('correctly sorts conditions alphabetically', function () {
+    test('correctly sorts conditions alphabetically', function (): void {
         $options = $this->combine->getNewChildSelectOptions();
 
         // Find cart items conditions

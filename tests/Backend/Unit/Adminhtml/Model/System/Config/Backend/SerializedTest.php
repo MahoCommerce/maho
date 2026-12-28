@@ -18,8 +18,8 @@ uses(Tests\MahoBackendTestCase::class);
  * We test serialization output by directly verifying jsonEncode behavior
  * and round-tripping through afterLoad().
  */
-describe('Serialized config backend reads legacy data on afterLoad', function () {
-    it('reads legacy serialized shipping rates config', function () {
+describe('Serialized config backend reads legacy data on afterLoad', function (): void {
+    it('reads legacy serialized shipping rates config', function (): void {
         $original = ['US_CA_*' => '5.00', 'US_NY_*' => '7.50', 'US_TX_*' => '6.00'];
 
         $backend = Mage::getModel('adminhtml/system_config_backend_serialized');
@@ -29,7 +29,7 @@ describe('Serialized config backend reads legacy data on afterLoad', function ()
         expect($backend->getValue())->toBe($original);
     });
 
-    it('reads legacy serialized currency symbols', function () {
+    it('reads legacy serialized currency symbols', function (): void {
         $original = ['USD' => '$', 'EUR' => '€'];
 
         $backend = Mage::getModel('adminhtml/system_config_backend_serialized');
@@ -39,7 +39,7 @@ describe('Serialized config backend reads legacy data on afterLoad', function ()
         expect($backend->getValue())->toBe($original);
     });
 
-    it('reads already-converted JSON values', function () {
+    it('reads already-converted JSON values', function (): void {
         $original = ['US_CA_*' => '5.00', 'US_NY_*' => '7.50'];
 
         $backend = Mage::getModel('adminhtml/system_config_backend_serialized');
@@ -49,7 +49,7 @@ describe('Serialized config backend reads legacy data on afterLoad', function ()
         expect($backend->getValue())->toBe($original);
     });
 
-    it('handles invalid data gracefully without crashing', function () {
+    it('handles invalid data gracefully without crashing', function (): void {
         $backend = Mage::getModel('adminhtml/system_config_backend_serialized');
         $backend->setValue('corrupted-data-from-bad-migration');
         $backend->afterLoad();
@@ -59,8 +59,8 @@ describe('Serialized config backend reads legacy data on afterLoad', function ()
     });
 });
 
-describe('Serialized config backend full migration round-trip', function () {
-    it('legacy serialized → afterLoad → jsonEncode → afterLoad', function () {
+describe('Serialized config backend full migration round-trip', function (): void {
+    it('legacy serialized → afterLoad → jsonEncode → afterLoad', function (): void {
         $original = ['US_CA_*' => '5.00', 'US_NY_*' => '7.50'];
 
         // Step 1: Read legacy
@@ -80,7 +80,7 @@ describe('Serialized config backend full migration round-trip', function () {
         expect($backend2->getValue())->toBe($original);
     });
 
-    it('preserves nested config arrays through conversion', function () {
+    it('preserves nested config arrays through conversion', function (): void {
         $original = [
             'rates' => [
                 ['country' => 'US', 'rate' => '5.00'],
@@ -102,8 +102,8 @@ describe('Serialized config backend full migration round-trip', function () {
     });
 });
 
-describe('Serialized_Array config backend migration', function () {
-    it('reads legacy serialized min sale qty table', function () {
+describe('Serialized_Array config backend migration', function (): void {
+    it('reads legacy serialized min sale qty table', function (): void {
         $original = [
             '_12345' => ['customer_group_id' => '0', 'min_sale_qty' => '1'],
             '_12346' => ['customer_group_id' => '1', 'min_sale_qty' => '5'],
@@ -120,7 +120,7 @@ describe('Serialized_Array config backend migration', function () {
             ->and($value['_12347']['min_sale_qty'])->toBe('10');
     });
 
-    it('round-trips min sale qty table through JSON conversion', function () {
+    it('round-trips min sale qty table through JSON conversion', function (): void {
         $original = [
             '_12345' => ['customer_group_id' => '0', 'min_sale_qty' => '1'],
             '_12346' => ['customer_group_id' => '1', 'min_sale_qty' => '5'],

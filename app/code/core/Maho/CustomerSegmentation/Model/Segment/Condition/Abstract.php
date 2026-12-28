@@ -95,7 +95,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
             $items = is_array($value) ? $value : preg_split('/[,;]/', (string) $value);
             $numbers = array_map($toNumber, array_values(array_filter($items, is_numeric(...))));
             // An empty list matches nothing, so a "FALSE" group around it would match every customer
-            if (!$numbers) {
+            if ($numbers === []) {
                 Mage::throwException(Mage::helper('customersegmentation')->__('A segment condition has a list without a number.'));
             }
             return $numbers;
@@ -310,7 +310,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
                         $group[] = ['value' => $child['value'], 'label' => $child['label']];
                     }
                 }
-                if ($group) {
+                if ($group !== []) {
                     $options[] = ['value' => $group, 'label' => $option['label']];
                 }
             } elseif ($option['value'] !== '') {
@@ -407,7 +407,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
         if ($rule instanceof Maho_CustomerSegmentation_Model_Segment && $rule->getWebsiteIds() !== []) {
             $websites = array_intersect_key($websites, array_flip($rule->getWebsiteIds()));
         }
-        $codes = array_unique(array_map(fn(Mage_Core_Model_Website $website): string => (string) $website->getBaseCurrencyCode(), $websites));
+        $codes = array_unique(array_map(fn(Mage_Core_Model_Website $website): string => $website->getBaseCurrencyCode(), $websites));
         return count($codes) === 1 ? $valueName . ' ' . reset($codes) : $valueName;
     }
 

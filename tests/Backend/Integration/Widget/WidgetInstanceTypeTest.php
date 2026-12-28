@@ -95,12 +95,12 @@ function widgetTestLayoutUpdateExists(int $layoutUpdateId): bool
     );
 }
 
-describe('widget type lookup', function () {
-    it('finds a type that a widget.xml declares', function () {
+describe('widget type lookup', function (): void {
+    it('finds a type that a widget.xml declares', function (): void {
         expect(Mage::getSingleton('widget/widget')->getXmlElementByType(WIDGET_TEST_DECLARED_TYPE))->not->toBeNull();
     });
 
-    it('does not put the type into an XPath expression', function (string $type) {
+    it('does not put the type into an XPath expression', function (string $type): void {
         expect(Mage::getSingleton('widget/widget')->getXmlElementByType($type))->toBeNull();
     })->with([
         'or clause' => ['x" or @type!="'],
@@ -108,8 +108,8 @@ describe('widget type lookup', function () {
     ]);
 });
 
-describe('widget instance with a type that no widget.xml declares', function () {
-    it('cannot be saved', function (string $type) {
+describe('widget instance with a type that no widget.xml declares', function (): void {
+    it('cannot be saved', function (string $type): void {
         $instance = widgetTestInstance($type);
         try {
             expect(fn() => $instance->save())->toThrow(Mage_Core_Exception::class, 'Wrong widget type specified.');
@@ -123,18 +123,18 @@ describe('widget instance with a type that no widget.xml declares', function () 
         'type with markup' => [WIDGET_TEST_DECLARED_TYPE . '"><action method="setText"><text>x</text></action><block type="core/text'],
     ]);
 
-    it('does not pass validation', function () {
+    it('does not pass validation', function (): void {
         expect(widgetTestInstance('core/text')->validate())->toBe('Wrong widget type specified.');
     });
 
-    it('gets no layout update', function () {
+    it('gets no layout update', function (): void {
         $type = WIDGET_TEST_DECLARED_TYPE . '" template="page/html/head.phtml';
         expect(widgetTestInstance($type)->generateLayoutUpdateXml('content'))->toBe('');
     });
 });
 
-describe('generateLayoutUpdateXml()', function () {
-    it('escapes the names and the values of the widget parameters', function () {
+describe('generateLayoutUpdateXml()', function (): void {
+    it('escapes the names and the values of the widget parameters', function (): void {
         $name = 'a</name></action><action method="setTemplate"><name>b';
         $value = '<script>alert(1)</script>';
         $instance = widgetTestInstance(WIDGET_TEST_DECLARED_TYPE)
@@ -152,20 +152,20 @@ describe('generateLayoutUpdateXml()', function () {
             ->and($document->getElementsByTagName('block')->item(0)->getAttribute('type'))->toBe(WIDGET_TEST_DECLARED_TYPE);
     });
 
-    it('refuses a block reference with markup characters', function () {
-        expect(fn() => widgetTestInstance(WIDGET_TEST_DECLARED_TYPE)->generateLayoutUpdateXml('content"><x a="'))
+    it('refuses a block reference with markup characters', function (): void {
+        expect(fn(): string => widgetTestInstance(WIDGET_TEST_DECLARED_TYPE)->generateLayoutUpdateXml('content"><x a="'))
             ->toThrow(Mage_Core_Exception::class);
     });
 });
 
-describe('page group validation', function () {
-    it('returns the data of a valid page group', function () {
+describe('page group validation', function (): void {
+    it('returns the data of a valid page group', function (): void {
         $data = ['page_id' => 0, 'for' => 'all', 'block' => 'content', 'template' => ''];
         expect(widgetTestInstance(WIDGET_TEST_DECLARED_TYPE)->validatePageGroup(['page_group' => 'all_pages', 'all_pages' => $data]))
             ->toBe($data);
     });
 
-    it('returns null for an entry without data', function (mixed $pageGroup) {
+    it('returns null for an entry without data', function (mixed $pageGroup): void {
         expect(widgetTestInstance(WIDGET_TEST_DECLARED_TYPE)->validatePageGroup($pageGroup))->toBeNull();
     })->with([
         'not an array' => ['all_pages'],
@@ -173,7 +173,7 @@ describe('page group validation', function () {
         'no data for the code' => [['page_group' => 'all_pages']],
     ]);
 
-    it('refuses a page group that is not valid', function (array $pageGroup, string $message) {
+    it('refuses a page group that is not valid', function (array $pageGroup, string $message): void {
         expect(fn() => widgetTestInstance(WIDGET_TEST_DECLARED_TYPE)->validatePageGroup($pageGroup))
             ->toThrow(Mage_Core_Exception::class, $message);
     })->with([
@@ -186,7 +186,7 @@ describe('page group validation', function () {
         'template with markup' => [['page_group' => 'all_pages', 'all_pages' => ['for' => 'all', 'block' => 'content', 'template' => 'a"><x a="']], 'Templatepath or block reference contain special characters.'],
     ]);
 
-    it('refuses an unknown page group on save', function () {
+    it('refuses an unknown page group on save', function (): void {
         $instance = widgetTestInstance(WIDGET_TEST_DECLARED_TYPE)
             ->setPageGroups([['page_group' => 'bogus', 'bogus' => ['page_id' => 0, 'for' => 'all', 'block' => 'content', 'template' => '']]]);
         try {
@@ -199,8 +199,8 @@ describe('page group validation', function () {
     });
 });
 
-describe('deleteUnexpectedLayoutUpdates()', function () {
-    it('deletes the layout updates of an undeclared type and of an unexpected shape, and keeps the generated ones', function () {
+describe('deleteUnexpectedLayoutUpdates()', function (): void {
+    it('deletes the layout updates of an undeclared type and of an unexpected shape, and keeps the generated ones', function (): void {
         $generated = widgetTestInstance(WIDGET_TEST_DECLARED_TYPE)->generateLayoutUpdateXml('content');
         $undeclared = widgetTestInsertStoredInstance(
             'core/text',

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Mage\Wishlist\Api\WishlistItem;
 use Mage\Wishlist\Api\WishlistProcessor;
 use Maho\ApiPlatform\Security\ApiUser;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -67,7 +68,7 @@ function wishlistMoveOptionValues(Mage_Sales_Model_Quote $quote, int $optionId):
     return $values;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -101,7 +102,7 @@ beforeEach(function () {
     $this->quotes = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('customer/session')->logout();
     Mage::unregister('_singleton/checkout/cart');
     Mage::unregister('wishlist');
@@ -114,7 +115,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('moves an item to the cart with its options on both transports', function () {
+it('moves an item to the cart with its options on both transports', function (): void {
     $customerId = (int) $this->customer->getId();
     $productId = (int) $this->product->getId();
     $service = Mage::getService('wishlist/wishlist');
@@ -146,7 +147,7 @@ it('moves an item to the cart with its options on both transports', function () 
     $wishlist = $service->getForCustomer($customerId, 1);
     $apiItemId = (int) $service->addProduct($wishlist, $productId, $buyRequest(), 1)->getId();
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/customers/me/wishlist/{$apiItemId}/move-to-cart");
-    $api = AdminApiParity::api($request, fn() => new WishlistProcessor(wishlistMoveSecurity($customerId))
+    $api = AdminApiParity::api($request, fn(): ?WishlistItem => new WishlistProcessor(wishlistMoveSecurity($customerId))
         ->process(null, new Post(name: 'moveToCart'), [], ['request' => $request, 'args' => ['input' => ['itemId' => $apiItemId, 'qty' => 1]]]));
 
     expect($api['errors'])->toBe([])
@@ -156,7 +157,7 @@ it('moves an item to the cart with its options on both transports', function () 
         ->and(Mage::getModel('wishlist/item')->load($apiItemId)->getId())->toBeNull();
 });
 
-it('moves the qty of the item when the API client sends no qty, as the wishlist page does', function (string $transport) {
+it('moves the qty of the item when the API client sends no qty, as the wishlist page does', function (string $transport): void {
     $itemId = (int) Mage::getService('wishlist/wishlist')
         ->addProduct($this->wishlist, (int) $this->product->getId(), new Maho\DataObject(['qty' => 3]), 1)
         ->getId();
@@ -168,7 +169,7 @@ it('moves the qty of the item when the API client sends no qty, as the wishlist 
     );
     $processor = new WishlistProcessor(wishlistMoveSecurity((int) $this->customer->getId()));
 
-    $api = AdminApiParity::api($request, fn() => $transport === 'REST'
+    $api = AdminApiParity::api($request, fn(): ?WishlistItem => $transport === 'REST'
         ? $processor->process(new Mage\Wishlist\Api\WishlistItem(), new Post(name: 'move_to_cart'), ['id' => $itemId], ['request' => $request])
         : $processor->process(null, new Post(name: 'moveToCart'), [], ['request' => $request, 'args' => ['input' => ['itemId' => $itemId]]]));
     $quote = Mage::getService('checkout/cart')->getForCustomer((int) $this->customer->getId(), 1);

@@ -42,7 +42,7 @@ function bafkController(array $post): Mage_Sales_Billing_AgreementController
     return new Mage_Sales_Billing_AgreementController($request, new Mage_Core_Controller_Response_Http());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -53,14 +53,14 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->getMessages(true);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     $this->customer->delete();
     Mage::unregister('isSecureArea');
     Mage::getSingleton('customer/session')->logout();
 });
 
-it('refuses a cancellation without a form key', function () {
+it('refuses a cancellation without a form key', function (): void {
     $controller = bafkController(['agreement' => 999999]);
 
     $controller->dispatch('cancel');
@@ -69,7 +69,7 @@ it('refuses a cancellation without a form key', function () {
     expect(Mage::getSingleton('customer/session')->getMessages()->count())->toBe(0);
 });
 
-it('reports a missing agreement when the form key is valid', function () {
+it('reports a missing agreement when the form key is valid', function (): void {
     $controller = bafkController([
         'agreement' => 999999,
         'form_key' => Mage::getSingleton('core/session')->getFormKey(),

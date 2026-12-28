@@ -13,7 +13,7 @@ use Maho\Storage\Mount;
 use Maho\Storage\MountDefinition;
 use Tests\TestEnv;
 
-describe('Maho\Storage\Mount on Azure Blob Storage', function () {
+describe('Maho\Storage\Mount on Azure Blob Storage', function (): void {
     beforeEach(function (): void {
         if (!class_exists(\AzureOss\Storage\BlobFlysystem\AzureBlobStorageAdapter::class)) {
             $this->markTestSkipped('azure-oss/storage-blob-flysystem is not installed');

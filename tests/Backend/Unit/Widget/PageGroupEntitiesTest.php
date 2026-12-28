@@ -22,8 +22,8 @@ function pageGroupEntitiesPost(mixed $entities): array
     ];
 }
 
-describe('entity IDs of a widget page group', function () {
-    it('normalizes a list of IDs', function (mixed $entities, string $expected) {
+describe('entity IDs of a widget page group', function (): void {
+    it('normalizes a list of IDs', function (mixed $entities, string $expected): void {
         $instance = Mage::getModel('widget/widget_instance');
 
         expect($instance->normalizeEntityIds($entities))->toBe($expected)
@@ -35,7 +35,7 @@ describe('entity IDs of a widget page group', function () {
         'empty' => ['', ''],
     ]);
 
-    it('refuses a value that is not a list of IDs', function (mixed $entities) {
+    it('refuses a value that is not a list of IDs', function (mixed $entities): void {
         $instance = Mage::getModel('widget/widget_instance');
 
         expect($instance->normalizeEntityIds($entities))->toBeNull()
@@ -48,7 +48,7 @@ describe('entity IDs of a widget page group', function () {
         'negative' => [-1],
     ]);
 
-    it('escapes stored entity IDs and casts the page ID in the editor', function () {
+    it('escapes stored entity IDs and casts the page ID in the editor', function (): void {
         $instance = Mage::getModel('widget/widget_instance');
         $instance->setPageGroups([[
             'page_id' => '3"><img src=x onerror=alert(1)>',

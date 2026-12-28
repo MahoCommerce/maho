@@ -16,7 +16,7 @@ uses(Tests\MahoBackendTestCase::class);
  * accepting the config element the totals collector actually hands them.
  */
 
-it('clears session data when the getter is called with the clear flag', function () {
+it('clears session data when the getter is called with the clear flag', function (): void {
     /** @var Mage_Review_Model_Session $session */
     $session = Mage::getSingleton('review/session');
     $session->setFormData(['nickname' => 'tester']);
@@ -26,7 +26,7 @@ it('clears session data when the getter is called with the clear flag', function
         ->and($session->getFormData())->toBeNull();
 });
 
-it('accepts a config element as the total config node', function () {
+it('accepts a config element as the total config node', function (): void {
     $node = Mage::getConfig()->getNode('global/sales/order_invoice/totals/subtotal');
 
     /** @var Mage_Sales_Model_Order_Total_Abstract $model */
@@ -36,6 +36,6 @@ it('accepts a config element as the total config node', function () {
     expect($model->getData('total_config_node'))->toBe($node);
 });
 
-it('collects invoice totals without a type error', function () {
+it('collects invoice totals without a type error', function (): void {
     expect(Mage::getSingleton('sales/order_invoice_config')->getTotalModels())->not->toBeEmpty();
 });

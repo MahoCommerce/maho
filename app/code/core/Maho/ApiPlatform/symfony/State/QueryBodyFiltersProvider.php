@@ -26,12 +26,12 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @implements ProviderInterface<object>
  */
-final class QueryBodyFiltersProvider implements ProviderInterface
+final readonly class QueryBodyFiltersProvider implements ProviderInterface
 {
     /**
      * @param ProviderInterface<object> $decorated
      */
-    public function __construct(private readonly ProviderInterface $decorated) {}
+    public function __construct(private ProviderInterface $decorated) {}
 
     #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): object|array|null
@@ -40,7 +40,7 @@ final class QueryBodyFiltersProvider implements ProviderInterface
         if (
             $request instanceof Request
             && $operation instanceof HttpOperation
-            && strtoupper((string) $operation->getMethod()) === HttpOperation::METHOD_QUERY
+            && strtoupper($operation->getMethod()) === HttpOperation::METHOD_QUERY
             && !$request->attributes->has('_api_filters')
         ) {
             $body = $request->attributes->get('_api_query_parameters');

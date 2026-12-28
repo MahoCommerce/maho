@@ -27,11 +27,11 @@ const CRUD_KNOWN_ENDS = [
     'sales_order_status/new' => ['delete', 'no delete url on the edit page'],
 ];
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(CRUD_ADMIN_USER, CRUD_ADMIN_PASSWORD);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(CRUD_ADMIN_USER);
     deleteCrudSalesFixtures();
 });
@@ -41,7 +41,7 @@ function deleteCrudSalesFixtures(): void
     $store = Mage::app()->getDefaultStoreView();
     Mage::register('isSecureArea', true, true);
     try {
-        $customer = Mage::getModel('customer/customer')->setWebsiteId((int) $store->getWebsiteId())->loadByEmail(CRUD_CUSTOMER_EMAIL);
+        $customer = Mage::getModel('customer/customer')->setWebsiteId($store->getWebsiteId())->loadByEmail(CRUD_CUSTOMER_EMAIL);
         if ($customer->getId()) {
             $customer->delete();
         }
@@ -69,7 +69,7 @@ function createCrudSalesFixtures(): array
     $store = Mage::app()->getDefaultStoreView();
 
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) $store->getWebsiteId())
+        ->setWebsiteId($store->getWebsiteId())
         ->setStore($store)
         ->setGroupId(1)
         ->setFirstname('Admin')
@@ -101,7 +101,7 @@ function createCrudSalesFixtures(): array
         ->setTaxClassId(0)
         ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->setWebsiteIds([(int) $store->getWebsiteId()])
+        ->setWebsiteIds([$store->getWebsiteId()])
         ->setStockData(['use_config_manage_stock' => 1, 'qty' => 100, 'is_in_stock' => 1])
         ->save();
 
@@ -138,11 +138,11 @@ function crudAdminPage(string $path = '/admin/dashboard', string $readySelector 
     return $page;
 }
 
-it('loads every admin menu page and every config section', function () {
+it('loads every admin menu page and every config section', function (): void {
     expect(crudCall(crudAdminPage(), '() => window.__crud.crawl()'))->toBe([]);
 });
 
-it('creates, reads, updates and deletes through every admin create form', function () {
+it('creates, reads, updates and deletes through every admin create form', function (): void {
     $page = crudAdminPage();
     $forms = crudCall($page, '() => window.__crud.createForms()');
 
@@ -169,7 +169,7 @@ it('creates, reads, updates and deletes through every admin create form', functi
     expect($failures)->toBe([]);
 });
 
-it('saves every config section with no change', function () {
+it('saves every config section with no change', function (): void {
     $page = crudAdminPage();
     $sections = crudCall($page, '() => window.__crud.configSections()');
 
@@ -184,7 +184,7 @@ it('saves every config section with no change', function () {
     expect($failures)->toBe([]);
 });
 
-it('runs the admin sales flow from a new order to a credit memo', function () {
+it('runs the admin sales flow from a new order to a credit memo', function (): void {
     [$customerId, $storeId, $productId] = createCrudSalesFixtures();
     $page = crudAdminPage('/admin/sales_order_create/start', '#order-customer-selector');
 
@@ -201,7 +201,7 @@ it('runs the admin sales flow from a new order to a credit memo', function () {
     ]);
 });
 
-it('finds a product, a customer and an order through the global search', function () {
+it('finds a product, a customer and an order through the global search', function (): void {
     [, $storeId, $productId] = createCrudSalesFixtures();
     $productName = Mage::getModel('catalog/product')->load($productId)->getName();
     Mage::getModel('sales/order')

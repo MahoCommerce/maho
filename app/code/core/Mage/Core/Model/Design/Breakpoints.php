@@ -109,7 +109,7 @@ class Mage_Core_Model_Design_Breakpoints
         if ($design->getArea() === Mage_Core_Model_Design_Package::DEFAULT_AREA
             && (int) Mage::app()->getStore($design->getStore())->getId() === $storeId
         ) {
-            return [(string) $design->getPackageName(), (string) $design->getTheme('skin')];
+            return [$design->getPackageName(), (string) $design->getTheme('skin')];
         }
         return Mage::getSingleton('core/design_config')->getStoreSkinTheme($storeId);
     }

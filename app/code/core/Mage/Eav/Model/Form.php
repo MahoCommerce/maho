@@ -322,7 +322,7 @@ abstract class Mage_Eav_Model_Form
             }
         }
 
-        if (count($errors) == 0) {
+        if (count($errors) === 0) {
             return true;
         }
 
@@ -407,7 +407,7 @@ abstract class Mage_Eav_Model_Form
      */
     public function setIsAjaxRequest(bool $flag = true): static
     {
-        $this->_isAjax = (bool) $flag;
+        $this->_isAjax = $flag;
         return $this;
     }
 
@@ -440,7 +440,7 @@ abstract class Mage_Eav_Model_Form
     public function ignoreInvisible(?bool $setValue = null): bool|static
     {
         if ($setValue !== null) {
-            $this->_ignoreInvisible = (bool) $setValue;
+            $this->_ignoreInvisible = $setValue;
             return $this;
         }
         return $this->_ignoreInvisible;

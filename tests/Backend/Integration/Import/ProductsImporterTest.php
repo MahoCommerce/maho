@@ -104,7 +104,7 @@ it('imports a simple product with a picture from the media folder and reruns wit
     expect((float) $product->getPrice())->toBe(12.5);
     expect($product->getImage())->toBe('/i/m/imp-pic.png');
     expect(is_file(Mage::getBaseDir('media') . '/catalog/product/i/m/imp-pic.png'))->toBeTrue();
-    expect(array_map('intval', $product->getWebsiteIds()))->toContain((int) Mage::app()->getStore(1)->getWebsiteId());
+    expect(array_map(intval(...), $product->getWebsiteIds()))->toContain(Mage::app()->getStore(1)->getWebsiteId());
 
     (new Products())->import($path, $options);
     $gallery = Mage::getModel('catalog/product')->load($product->getId())->getMediaGalleryImages();

@@ -346,7 +346,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
     {
         $filename = Mage::helper('configurableswatches')->getHyphenatedString($value) . self::getSwatchFileExt();
         $mount = Mage::getStorage('media');
-        $destPath = $this->getSwatchCachePath($mount, 'media', $filename, (int) $width, (int) $height);
+        $destPath = $this->getSwatchCachePath($mount, 'media', $filename, $width, $height);
         if ($destPath === null) {
             return false;
         }
@@ -375,7 +375,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
     protected function _resizeSwatchImage(string $filename, string $tag, int $width, int $height): false|string
     {
         $mount = Mage::getStorage('media');
-        $destPath = $this->getSwatchCachePath($mount, $tag, (string) $filename, (int) $width, (int) $height);
+        $destPath = $this->getSwatchCachePath($mount, $tag, $filename, $width, $height);
         if ($destPath === null) {
             return false;
         }
@@ -383,9 +383,9 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
             return $destPath;
         }
 
-        $sourcePath = $tag == 'product'
-            ? \Maho\Io::getPathWithinMount($mount, Mage::getSingleton('catalog/product_media_config')->getBaseMediaStoragePath(), (string) $filename)
-            : \Maho\Io::getPathWithinMount($mount, self::SWATCH_FALLBACK_MEDIA_DIR, (string) $filename);
+        $sourcePath = $tag === 'product'
+            ? \Maho\Io::getPathWithinMount($mount, Mage::getSingleton('catalog/product_media_config')->getBaseMediaStoragePath(), $filename)
+            : \Maho\Io::getPathWithinMount($mount, self::SWATCH_FALLBACK_MEDIA_DIR, $filename);
         if ($sourcePath === null || !$this->fileExists($mount, $sourcePath)) {
             return false;
         }

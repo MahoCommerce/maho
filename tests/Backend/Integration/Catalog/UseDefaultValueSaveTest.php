@@ -16,7 +16,7 @@ uses(Tests\MahoBackendTestCase::class);
 
 const USE_DEFAULT_SKU = 'pest-use-default-value';
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     foreach (Mage::getResourceModel('catalog/product_collection')->addAttributeToFilter('sku', USE_DEFAULT_SKU) as $product) {
         Mage::getModel('catalog/product')->load($product->getId())->delete();
@@ -69,7 +69,7 @@ function useDefaultStoreNameRows(int $id): int
     );
 }
 
-it('saves a product in a store view with the name on the default value', function () {
+it('saves a product in a store view with the name on the default value', function (): void {
     $id = useDefaultProduct();
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -88,7 +88,7 @@ it('saves a product in a store view with the name on the default value', functio
         ->and($service->getById($id, 1)->getName())->toBe('Pest Default Name');
 });
 
-it('writes no store view value for a name that already uses the default value', function () {
+it('writes no store view value for a name that already uses the default value', function (): void {
     $id = useDefaultProduct(storeName: false);
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -101,7 +101,7 @@ it('writes no store view value for a name that already uses the default value', 
         ->and($product->getName())->toBe('Pest Default Name');
 });
 
-it('saves a new store view value after a save on the default value', function () {
+it('saves a new store view value after a save on the default value', function (): void {
     $id = useDefaultProduct();
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -121,7 +121,7 @@ it('saves a new store view value after a save on the default value', function ()
     expect($product->getName())->toBe('Pest Default Name');
 });
 
-it('puts the default value back into a value that the caller changed before useDefaultValue()', function () {
+it('puts the default value back into a value that the caller changed before useDefaultValue()', function (): void {
     $id = useDefaultProduct(storeName: false);
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -132,7 +132,7 @@ it('puts the default value back into a value that the caller changed before useD
     expect($product->getName())->toBe('Pest Default Name');
 });
 
-it('puts the default value into a value that the caller changed after a save deleted the store view value', function () {
+it('puts the default value into a value that the caller changed after a save deleted the store view value', function (): void {
     $id = useDefaultProduct();
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -145,7 +145,7 @@ it('puts the default value into a value that the caller changed after a save del
     expect($product->getName())->toBe('Pest Default Name');
 });
 
-it('puts the default value into a store view value that the same model saved', function () {
+it('puts the default value into a store view value that the same model saved', function (): void {
     $id = useDefaultProduct(storeName: false);
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -157,7 +157,7 @@ it('puts the default value into a store view value that the same model saved', f
     expect($product->getName())->toBe('Pest Default Name');
 });
 
-it('puts null into a value with no default value after a save of the same model deleted it', function () {
+it('puts null into a value with no default value after a save of the same model deleted it', function (): void {
     $id = useDefaultProduct(storeName: false);
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -172,7 +172,7 @@ it('puts null into a value with no default value after a save of the same model 
     expect($product->getMetaTitle())->toBeNull();
 });
 
-it('puts the default value into a product that a store view save created', function () {
+it('puts the default value into a product that a store view save created', function (): void {
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
     $product = $service->newProduct();
@@ -190,7 +190,7 @@ it('puts the default value into a product that a store view save created', funct
     expect($product->getName())->toBe('Pest Default Name');
 });
 
-it('puts the default value into a product of a store view collection', function () {
+it('puts the default value into a product of a store view collection', function (): void {
     $id = useDefaultProduct();
 
     $product = Mage::getResourceModel('catalog/product_collection')
@@ -203,7 +203,7 @@ it('puts the default value into a product of a store view collection', function 
     expect($product->getName())->toBe('Pest Default Name');
 });
 
-it('keeps a value that a form field lists in use_default without the check', function () {
+it('keeps a value that a form field lists in use_default without the check', function (): void {
     $id = useDefaultProduct();
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -217,7 +217,7 @@ it('keeps a value that a form field lists in use_default without the check', fun
         ->and(useDefaultStoreNameRows($id))->toBe(1);
 });
 
-it('deletes a store view value that is equal to the default value', function () {
+it('deletes a store view value that is equal to the default value', function (): void {
     $id = useDefaultProduct(storeName: false);
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -232,7 +232,7 @@ it('deletes a store view value that is equal to the default value', function () 
     expect(useDefaultStoreNameRows($id))->toBe(0);
 });
 
-it('still deletes the store view value of an attribute set to false', function () {
+it('still deletes the store view value of an attribute set to false', function (): void {
     $id = useDefaultProduct();
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -243,7 +243,7 @@ it('still deletes the store view value of an attribute set to false', function (
         ->and($service->getById($id, 1)->getName())->toBe('Pest Default Name');
 });
 
-it('does not use the default value for a locked attribute', function () {
+it('does not use the default value for a locked attribute', function (): void {
     $id = useDefaultProduct();
     /** @var Mage_Catalog_Service_Product $service */
     $service = Mage::getService('catalog/product');
@@ -255,10 +255,10 @@ it('does not use the default value for a locked attribute', function () {
         ->and($product->getName())->toBe('Pest Store Name');
 });
 
-it('saves a category in a store view with the name on the default value', function () {
+it('saves a category in a store view with the name on the default value', function (): void {
     /** @var Mage_Catalog_Service_Category $service */
     $service = Mage::getService('catalog/category');
-    $category = $service->newCategory((int) Mage::app()->getStore(1)->getRootCategoryId());
+    $category = $service->newCategory(Mage::app()->getStore(1)->getRootCategoryId());
     $category->setName('Pest Default Name')
         ->setUrlKey('pest-use-default-' . uniqid())
         ->setIsActive(1)
@@ -276,10 +276,10 @@ it('saves a category in a store view with the name on the default value', functi
         ->and($service->getById($id, 1)->getName())->toBe('Pest Default Name');
 });
 
-it('keeps a category value that a form field lists in use_default without the check', function () {
+it('keeps a category value that a form field lists in use_default without the check', function (): void {
     /** @var Mage_Catalog_Service_Category $service */
     $service = Mage::getService('catalog/category');
-    $category = $service->newCategory((int) Mage::app()->getStore(1)->getRootCategoryId());
+    $category = $service->newCategory(Mage::app()->getStore(1)->getRootCategoryId());
     $category->setName('Pest Default Name')
         ->setUrlKey('pest-use-default-' . uniqid())
         ->setIsActive(1)
@@ -297,7 +297,7 @@ it('keeps a category value that a form field lists in use_default without the ch
     expect($service->getById($id, 1)->getName())->toBe('Pest Store Name');
 });
 
-it('updates the stock data of a product in a store view with the legacy API, with the name on the default value', function () {
+it('updates the stock data of a product in a store view with the legacy API, with the name on the default value', function (): void {
     $id = useDefaultProduct(storeName: false);
 
     $result = Mage::getModel('catalog/product_api')->update($id, ['stock_data' => ['qty' => 3, 'is_in_stock' => 1]], 1);

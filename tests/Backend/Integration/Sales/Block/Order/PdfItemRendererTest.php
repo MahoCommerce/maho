@@ -14,7 +14,7 @@ function pdfItemRenderer(Mage_Sales_Block_Order_Pdf_Abstract $block, string $typ
     return (new ReflectionMethod($block, '_getItemRenderer'))->invoke($block, $type);
 }
 
-it('uses the item renderer that global/pdf declares for the product type', function (string $block, string $type, string $class) {
+it('uses the item renderer that global/pdf declares for the product type', function (string $block, string $type, string $class): void {
     expect(pdfItemRenderer(new $block(), $type))->toBeInstanceOf($class);
 })->with([
     [Mage_Sales_Block_Order_Pdf_Invoice::class, 'default', Mage_Sales_Model_Order_Pdf_Items_Invoice_Default::class],
@@ -29,7 +29,7 @@ it('uses the item renderer that global/pdf declares for the product type', funct
     [Mage_Sales_Block_Order_Pdf_Shipment::class, 'bundle', Mage_Bundle_Model_Sales_Order_Pdf_Items_Shipment::class],
 ]);
 
-it('returns no item renderer for a product type that global/pdf does not declare', function (string $block) {
+it('returns no item renderer for a product type that global/pdf does not declare', function (string $block): void {
     expect(pdfItemRenderer(new $block(), 'simple'))->toBeNull();
 })->with([
     Mage_Sales_Block_Order_Pdf_Invoice::class,
@@ -37,7 +37,7 @@ it('returns no item renderer for a product type that global/pdf does not declare
     Mage_Sales_Block_Order_Pdf_Shipment::class,
 ]);
 
-it('prints the item cells in the column order of the document header, with the item SKU', function (string $block, string $type, array $columns) {
+it('prints the item cells in the column order of the document header, with the item SKU', function (string $block, string $type, array $columns): void {
     $section = strtolower(substr($block, strrpos($block, '_') + 1));
     $order = Mage::getModel('sales/order')->setOrderCurrencyCode('USD')->setBaseCurrencyCode('USD');
     $orderItem = Mage::getModel('sales/order_item')->setProductType($type)->setProductOptions([]);

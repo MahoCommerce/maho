@@ -14,7 +14,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('labels the creation time column created_at', function () {
+it('labels the creation time column created_at', function (): void {
     $command = new CronHistory('cron:history');
     $application = new Application();
     $application->addCommand($command);

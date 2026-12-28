@@ -150,11 +150,10 @@ function sfkRedirectUrl(Mage_Core_Controller_Response_Http $response): ?string
 function sfkIsFormKeyRequired(Mage_Core_Controller_Front_Action $controller): bool
 {
     $method = new ReflectionMethod($controller, '_isFormKeyRequired');
-    $method->setAccessible(true);
     return (bool) $method->invoke($controller);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -164,15 +163,15 @@ beforeEach(function () {
     unset($_SERVER['HTTP_REFERER']);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     unset($_SERVER['HTTP_REFERER']);
 });
 
-it('finds the storefront routes that accept a body', function () {
+it('finds the storefront routes that accept a body', function (): void {
     expect(count(sfkPostRoutes()))->toBeGreaterThan(50);
 });
 
-it('asks every storefront route that accepts a body for the form key', function () {
+it('asks every storefront route that accepts a body for the form key', function (): void {
     $missing = [];
     foreach (sfkPostRoutes() as $key => [$class, $controllerName, $action]) {
         $controller = sfkController($class, $controllerName, $action, []);
@@ -186,7 +185,7 @@ it('asks every storefront route that accepts a body for the form key', function 
     expect($missing)->toBe([]);
 });
 
-it('lists no stale public action', function () {
+it('lists no stale public action', function (): void {
     $known = array_keys(sfkPostRoutes());
     foreach (STOREFRONT_PUBLIC_ACTIONS as $key) {
         expect($known)->toContain($key);
@@ -202,20 +201,20 @@ function sfkGetController(string $action, string $method = 'GET'): Mage_Checkout
     return new Mage_Checkout_CartController($request, new Mage_Core_Controller_Response_Http());
 }
 
-it('asks no form key of a GET to an action whose route accepts GET', function () {
+it('asks no form key of a GET to an action whose route accepts GET', function (): void {
     expect(sfkIsFormKeyRequired(sfkGetController('index')))->toBeFalse();
 });
 
-it('asks the form key of a GET that reaches a POST-only action through extra path parts', function () {
+it('asks the form key of a GET that reaches a POST-only action through extra path parts', function (): void {
     expect(sfkIsFormKeyRequired(sfkGetController('delete')))->toBeTrue();
 });
 
-it('treats HEAD and OPTIONS like GET', function (string $method) {
+it('treats HEAD and OPTIONS like GET', function (string $method): void {
     expect(sfkIsFormKeyRequired(sfkGetController('index', $method)))->toBeFalse()
         ->and(sfkIsFormKeyRequired(sfkGetController('delete', $method)))->toBeTrue();
 })->with(['HEAD', 'OPTIONS']);
 
-it('runs a GET to a POST-only action when the path carries a valid form key', function () {
+it('runs a GET to a POST-only action when the path carries a valid form key', function (): void {
     $controller = sfkGetController('delete');
     $controller->getRequest()->setParam('form_key', Mage::getSingleton('core/session')->getFormKey());
 
@@ -224,7 +223,7 @@ it('runs a GET to a POST-only action when the path carries a valid form key', fu
     expect($controller->getFlag('', Mage_Core_Controller_Varien_Action::FLAG_NO_DISPATCH))->toBeFalsy();
 });
 
-it('refuses a GET to a POST-only action when the path carries no form key', function () {
+it('refuses a GET to a POST-only action when the path carries no form key', function (): void {
     $controller = sfkGetController('delete');
 
     $controller->preDispatch();
@@ -232,7 +231,7 @@ it('refuses a GET to a POST-only action when the path carries no form key', func
     expect($controller->getFlag('', Mage_Core_Controller_Varien_Action::FLAG_NO_DISPATCH))->toBeTrue();
 });
 
-it('asks no form key of a GET to a controller that is not the class of the route', function () {
+it('asks no form key of a GET to a controller that is not the class of the route', function (): void {
     $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/checkout/cart/delete/id/5', 'GET'));
     $request->setModuleName('checkout')->setControllerName('cart')->setActionName('delete')->setDispatched(true);
     Mage::app()->setRequest($request);
@@ -272,8 +271,8 @@ function sfkLogOutput(callable $work): string
     return $output;
 }
 
-it('logs a refused request with the reason', function (array $post, string $reason) {
-    $output = sfkLogOutput(function () use ($post) {
+it('logs a refused request with the reason', function (array $post, string $reason): void {
+    $output = sfkLogOutput(function () use ($post): void {
         sfkController('Mage_Checkout_CartController', 'cart', 'add', $post)->dispatch('add');
     });
 
@@ -283,11 +282,11 @@ it('logs a refused request with the reason', function (array $post, string $reas
     'wrong key' => [['product' => 1, 'form_key' => 'wrong'], 'a wrong form key'],
 ]);
 
-it('knows every storefront action without a compiled route', function () {
+it('knows every storefront action without a compiled route', function (): void {
     expect(sfkActionsWithoutRoute())->toBe(STOREFRONT_ACTIONS_WITHOUT_ROUTE);
 });
 
-it('sends a plain request back to the referer with an error', function () {
+it('sends a plain request back to the referer with an error', function (): void {
     $controller = sfkController('Mage_Checkout_CartController', 'cart', 'add', ['product' => 1]);
     $_SERVER['HTTP_REFERER'] = Mage::getBaseUrl() . 'checkout/cart';
 
@@ -299,7 +298,7 @@ it('sends a plain request back to the referer with an error', function () {
         ->toBe('Invalid form key. Please refresh the page.');
 });
 
-it('ignores a referer that points outside the store', function () {
+it('ignores a referer that points outside the store', function (): void {
     $controller = sfkController('Mage_Checkout_CartController', 'cart', 'add', ['product' => 1]);
     $_SERVER['HTTP_REFERER'] = 'https://evil.example.com/';
 
@@ -308,7 +307,7 @@ it('ignores a referer that points outside the store', function () {
     expect(sfkRedirectUrl($controller->getResponse()))->toBe(Mage::getBaseUrl());
 });
 
-it('answers an AJAX request with a 403 and a JSON body', function () {
+it('answers an AJAX request with a 403 and a JSON body', function (): void {
     $controller = sfkController('Mage_Checkout_CartController', 'cart', 'add', ['product' => 1, 'isAjax' => 1]);
 
     $controller->dispatch('add');
@@ -320,7 +319,7 @@ it('answers an AJAX request with a 403 and a JSON body', function () {
     ]);
 });
 
-it('runs a public action without a form key', function () {
+it('runs a public action without a form key', function (): void {
     $controller = sfkController('Maho_Paypal_WebhookController', 'webhook', 'index', []);
 
     $controller->dispatch('index');

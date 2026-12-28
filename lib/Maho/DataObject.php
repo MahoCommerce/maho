@@ -91,7 +91,7 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     protected function _addFullNames(): void
     {
-        if (empty($this->_syncFieldsMap)) {
+        if ($this->_syncFieldsMap === []) {
             return;
         }
 
@@ -298,7 +298,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      */
     public function getDataByPath(string $path): mixed
     {
-        $keys = explode('/', (string) $path);
+        $keys = explode('/', $path);
 
         $data = $this->_data;
         foreach ($keys as $key) {
@@ -385,7 +385,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      */
     public function __toArray(array $arrAttributes = []): array
     {
-        if (empty($arrAttributes)) {
+        if ($arrAttributes === []) {
             return $this->_data;
         }
 
@@ -654,7 +654,7 @@ class DataObject implements ArrayAccess, JsonSerializable
     public function serialize(array $attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"'): string
     {
         $data = [];
-        if (empty($attributes)) {
+        if ($attributes === []) {
             $attributes = array_keys($this->_data);
         }
 
@@ -672,7 +672,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      */
     public function setDataChanges(bool $value): static
     {
-        $this->_hasDataChanges = (bool) $value;
+        $this->_hasDataChanges = $value;
         return $this;
     }
 

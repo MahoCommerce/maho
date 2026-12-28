@@ -341,7 +341,7 @@ class Pgsql extends AbstractPdoAdapter
 
         // Convert named bind to positional
         $isNamedBind = false;
-        if ($bind) {
+        if ($bind !== []) {
             foreach ($bind as $k => $v) {
                 if (!is_int($k)) {
                     $isNamedBind = true;
@@ -1020,7 +1020,7 @@ class Pgsql extends AbstractPdoAdapter
         // Get the primary key column for RETURNING clause
         $tableName = is_array($table) ? array_first($table) : (string) $table;
         $primaryKey = $this->_getPrimaryKeyColumns($tableName);
-        $returningColumn = empty($primaryKey) ? null : $primaryKey[0];
+        $returningColumn = $primaryKey === [] ? null : $primaryKey[0];
 
         // Build the statement
         $sql = sprintf(
@@ -1137,18 +1137,18 @@ class Pgsql extends AbstractPdoAdapter
         $cols = array_keys($rows[0]);
 
         $updateFields = [];
-        if (empty($fields)) {
+        if ($fields === []) {
             $fields = $cols;
         }
 
         // Get the columns to use for ON CONFLICT clause
         // First, try to find a unique constraint that matches the non-update columns
         $conflictColumns = $this->_getConflictColumns($table, $cols, $fields);
-        if (empty($conflictColumns)) {
+        if ($conflictColumns === []) {
             // Fall back to primary key
             $conflictColumns = $this->_getPrimaryKeyColumns($table);
         }
-        if (empty($conflictColumns)) {
+        if ($conflictColumns === []) {
             // Fall back to first column if no primary key
             $conflictColumns = [$cols[0]];
         }
@@ -1181,10 +1181,10 @@ class Pgsql extends AbstractPdoAdapter
         // Get the primary key column for RETURNING clause
         $tableName = is_array($table) ? array_first($table) : (string) $table;
         $primaryKey = $this->_getPrimaryKeyColumns($tableName);
-        $returningColumn = empty($primaryKey) ? null : $primaryKey[0];
+        $returningColumn = $primaryKey === [] ? null : $primaryKey[0];
 
         $conflictSql = '';
-        if ($updateFields) {
+        if ($updateFields !== []) {
             $conflictCols = array_map($this->quoteIdentifier(...), $conflictColumns);
             $conflictSql = sprintf(
                 ' ON CONFLICT (%s) DO UPDATE SET %s',
@@ -1194,7 +1194,7 @@ class Pgsql extends AbstractPdoAdapter
         }
         $returningSql = $returningColumn === null ? '' : sprintf(' RETURNING %s', $this->quoteIdentifier($returningColumn));
 
-        $runs = $updateFields ? $this->_splitRowsByConflictKey($rows, $conflictColumns) : [$rows];
+        $runs = $updateFields !== [] ? $this->_splitRowsByConflictKey($rows, $conflictColumns) : [$rows];
         $useTransaction = count($runs) > 1;
         if ($useTransaction) {
             $this->beginTransaction();
@@ -1353,7 +1353,7 @@ class Pgsql extends AbstractPdoAdapter
         $columnNames = array_values($columns);
         $columnsCount = count($columns);
         foreach ($data as $row) {
-            if ($columnsCount != count($row)) {
+            if ($columnsCount !== count($row)) {
                 throw new \Maho\Db\Exception('Invalid data for insert');
             }
             $values[] = $this->_prepareInsertData($row, $bind);
@@ -1414,7 +1414,7 @@ class Pgsql extends AbstractPdoAdapter
         // Get the primary key column for RETURNING clause
         $tableName = is_array($table) ? array_first($table) : (string) $table;
         $primaryKey = $this->_getPrimaryKeyColumns($tableName);
-        $returningColumn = empty($primaryKey) ? null : $primaryKey[0];
+        $returningColumn = $primaryKey === [] ? null : $primaryKey[0];
 
         $sql = 'INSERT INTO '
             . $this->quoteIdentifier($table, true)
@@ -1552,14 +1552,10 @@ class Pgsql extends AbstractPdoAdapter
     #[\Override]
     public function multiQuery(string $sql): array
     {
-        try {
-            $stmts = $this->_splitMultiQuery($sql);
-            $result = [];
-            foreach ($stmts as $stmt) {
-                $result[] = $this->raw_query($stmt);
-            }
-        } catch (\Exception $e) {
-            throw $e;
+        $stmts = $this->_splitMultiQuery($sql);
+        $result = [];
+        foreach ($stmts as $stmt) {
+            $result[] = $this->raw_query($stmt);
         }
 
         $this->resetDdlCache();
@@ -2005,7 +2001,7 @@ class Pgsql extends AbstractPdoAdapter
     public function insertFromSelect(\Maho\Db\Select $select, string $table, array $fields = [], bool|int $mode = false): string
     {
         $query = sprintf('INSERT INTO %s', $this->quoteIdentifier($table));
-        if ($fields) {
+        if ($fields !== []) {
             $columns = array_map($this->quoteIdentifier(...), $fields);
             $query = sprintf('%s (%s)', $query, implode(', ', $columns));
         }
@@ -2015,7 +2011,7 @@ class Pgsql extends AbstractPdoAdapter
         if ($mode == self::INSERT_IGNORE) {
             $query .= ' ON CONFLICT DO NOTHING';
         } elseif ($mode == self::INSERT_ON_DUPLICATE) {
-            if ($fields) {
+            if ($fields !== []) {
                 $insertCols = array_values(array_filter($fields, is_string(...)));
             } else {
                 $describe = $this->describeTable($table);
@@ -2032,7 +2028,7 @@ class Pgsql extends AbstractPdoAdapter
             if ($primaryKeys === [] || array_diff($primaryKeys, $insertCols)) {
                 $primaryKeys = $this->_getConflictColumns($table, $insertCols, []) ?: $primaryKeys;
             }
-            if (!empty($primaryKeys)) {
+            if ($primaryKeys !== []) {
                 $update = [];
                 foreach ($fields as $k => $v) {
                     $field = $value = null;
@@ -2053,7 +2049,7 @@ class Pgsql extends AbstractPdoAdapter
                     }
                 }
 
-                if ($update) {
+                if ($update !== []) {
                     $conflictCols = array_map($this->quoteIdentifier(...), $primaryKeys);
                     $query .= sprintf(
                         ' ON CONFLICT (%s) DO UPDATE SET %s',
@@ -2133,7 +2129,7 @@ class Pgsql extends AbstractPdoAdapter
             }
         }
 
-        if ($setClauses) {
+        if ($setClauses !== []) {
             $query .= sprintf(' SET %s', implode(', ', $setClauses));
         }
 
@@ -2157,7 +2153,7 @@ class Pgsql extends AbstractPdoAdapter
         }
 
         $pkColumns = $this->_getPrimaryKeyColumns($actualTableName);
-        if (empty($pkColumns)) {
+        if ($pkColumns === []) {
             $tableColumns = array_keys($this->describeTable($actualTableName));
             if (in_array('entity_id', $tableColumns)) {
                 $pkColumns = ['entity_id'];
@@ -2382,7 +2378,7 @@ class Pgsql extends AbstractPdoAdapter
         }
 
         // Branch covers both TYPE_DATETIME and TYPE_TIMESTAMP (value-equal aliases).
-        if ($ddlType == \Maho\Db\Ddl\Table::TYPE_DATETIME) {
+        if ($ddlType === \Maho\Db\Ddl\Table::TYPE_DATETIME) {
             if ($cDefault === null) {
                 $cDefault = new \Maho\Db\Expr('NULL');
             } elseif ($cDefault == \Maho\Db\Ddl\Table::TIMESTAMP_INIT) {
@@ -2402,9 +2398,9 @@ class Pgsql extends AbstractPdoAdapter
 
         // For identity columns in PostgreSQL, use SERIAL/BIGSERIAL
         if ($cIdentity) {
-            if ($ddlType == \Maho\Db\Ddl\Table::TYPE_BIGINT) {
+            if ($ddlType === \Maho\Db\Ddl\Table::TYPE_BIGINT) {
                 $cType = 'BIGSERIAL';
-            } elseif ($ddlType == \Maho\Db\Ddl\Table::TYPE_SMALLINT) {
+            } elseif ($ddlType === \Maho\Db\Ddl\Table::TYPE_SMALLINT) {
                 $cType = 'SMALLSERIAL';
             } else {
                 $cType = 'SERIAL';
@@ -2433,7 +2429,7 @@ class Pgsql extends AbstractPdoAdapter
         $primary = [];
         $columns = $table->getColumns();
 
-        if (empty($columns)) {
+        if ($columns === []) {
             throw new \Maho\Db\Exception('Table columns are not defined');
         }
 
@@ -2451,7 +2447,7 @@ class Pgsql extends AbstractPdoAdapter
         }
 
         // PRIMARY KEY
-        if (!empty($primary)) {
+        if ($primary !== []) {
             asort($primary, SORT_NUMERIC);
             $primary = array_map($this->quoteIdentifier(...), array_keys($primary));
             $definition[] = sprintf('  PRIMARY KEY (%s)', implode(', ', $primary));
@@ -2470,7 +2466,7 @@ class Pgsql extends AbstractPdoAdapter
         $definition = [];
         $indexes = $table->getIndexes();
 
-        if (!empty($indexes)) {
+        if ($indexes !== []) {
             foreach ($indexes as $indexData) {
                 if (empty($indexData['TYPE']) || $indexData['TYPE'] === 'primary') {
                     continue; // Primary key is handled in columns definition
@@ -2505,7 +2501,7 @@ class Pgsql extends AbstractPdoAdapter
         $definition = [];
         $relations = $table->getForeignKeys();
 
-        if (!empty($relations)) {
+        if ($relations !== []) {
             foreach ($relations as $fkData) {
                 $onDelete = $this->_getDdlAction($fkData['ON_DELETE']);
                 $onUpdate = $this->_getDdlAction($fkData['ON_UPDATE']);
@@ -2782,7 +2778,7 @@ class Pgsql extends AbstractPdoAdapter
     public function renameTablesBatch(array $tablePairs): bool
     {
         $this->_assertTransactionUsable();
-        if (count($tablePairs) == 0) {
+        if (count($tablePairs) === 0) {
             throw new \Maho\Db\Exception('Please provide tables for rename');
         }
 
@@ -2903,7 +2899,7 @@ class Pgsql extends AbstractPdoAdapter
             return true;
         }
 
-        if ($keyName == 'PRIMARY') {
+        if ($keyName === 'PRIMARY') {
             $sql = sprintf(
                 'ALTER TABLE %s DROP CONSTRAINT %s_pkey',
                 $this->quoteIdentifier($this->_getTableName($tableName, $schemaName)),
@@ -3031,7 +3027,7 @@ class Pgsql extends AbstractPdoAdapter
                 }
             } elseif ($key !== null && array_key_exists($key, $conditionKeyMap)) {
                 $value = $condition[$key];
-                if (($key == 'seq') || ($key == 'sneq')) {
+                if (($key === 'seq') || ($key === 'sneq')) {
                     $key = $this->_transformStringSqlCondition($key, $value);
                 }
                 $query = $this->_prepareQuotedSqlCondition($conditionKeyMap[$key], $value, $fieldName);
@@ -3055,9 +3051,9 @@ class Pgsql extends AbstractPdoAdapter
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
-            return ($conditionKey == 'seq') ? 'null' : 'notnull';
+            return ($conditionKey === 'seq') ? 'null' : 'notnull';
         }
-        return ($conditionKey == 'seq') ? 'eq' : 'neq';
+        return ($conditionKey === 'seq') ? 'eq' : 'neq';
     }
 
     /**
@@ -3190,8 +3186,8 @@ class Pgsql extends AbstractPdoAdapter
     ): self {
         $onDelete = strtoupper($onDelete);
 
-        if ($onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_CASCADE
-            || $onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_RESTRICT
+        if ($onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_CASCADE
+            || $onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_RESTRICT
         ) {
             // PostgreSQL DELETE syntax with subquery instead of JOIN
             $sql = sprintf(
@@ -3203,7 +3199,7 @@ class Pgsql extends AbstractPdoAdapter
                 $this->quoteIdentifier($refColumnName),
             );
             $this->raw_query($sql);
-        } elseif ($onDelete == \Maho\Db\Adapter\AdapterInterface::FK_ACTION_SET_NULL) {
+        } elseif ($onDelete === \Maho\Db\Adapter\AdapterInterface::FK_ACTION_SET_NULL) {
             // Set NULL for orphan records
             $sql = sprintf(
                 'UPDATE %s SET %s = NULL WHERE %s NOT IN (SELECT %s FROM %s WHERE %s IS NOT NULL)',

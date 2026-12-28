@@ -344,7 +344,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      */
     public static function getSingleStoreWebsiteIds(): ?array
     {
-        return Mage::app()->isSingleStoreMode() ? [(int) Mage::app()->getStore(true)->getWebsiteId()] : null;
+        return Mage::app()->isSingleStoreMode() ? [Mage::app()->getStore(true)->getWebsiteId()] : null;
     }
 
     /**
@@ -775,7 +775,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     public function canAffectOptions(?bool $value = null): bool
     {
         if ($value !== null) {
-            $this->_canAffectOptions = (bool) $value;
+            $this->_canAffectOptions = $value;
         }
         return $this->_canAffectOptions;
     }
@@ -1420,7 +1420,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      */
     public function setIsDuplicable(bool $value): static
     {
-        $this->_isDuplicable = (bool) $value;
+        $this->_isDuplicable = $value;
         return $this;
     }
 
@@ -1658,7 +1658,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     public function canConfigure(): bool
     {
         $options = $this->getOptions();
-        return !empty($options) || $this->getTypeInstance(true)->canConfigure($this);
+        return $options !== [] || $this->getTypeInstance(true)->canConfigure($this);
     }
 
     /**
@@ -1672,7 +1672,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     public function getWeight(): ?float
     {
         $value = $this->getTypeInstance(true)->getWeight($this);
-        return $value === null ? null : (float) $value;
+        return $value;
     }
 
     public function getOptionInstance(): \Mage_Catalog_Model_Product_Option
@@ -2034,7 +2034,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         /**
          * unload product options
          */
-        if (!empty($this->_options)) {
+        if ($this->_options !== []) {
             foreach ($this->_options as $option) {
                 $option->setProduct();
                 $option->clearInstance();

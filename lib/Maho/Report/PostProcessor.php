@@ -247,7 +247,7 @@ final class PostProcessor
             }
             $change[$metric->code] = [
                 'absolute' => round($now - $before, 4),
-                'percent' => $before == 0.0 ? null : round(($now - $before) / abs($before) * 100, 2),
+                'percent' => $before === 0.0 ? null : round(($now - $before) / abs($before) * 100, 2),
             ];
         }
         return $change;

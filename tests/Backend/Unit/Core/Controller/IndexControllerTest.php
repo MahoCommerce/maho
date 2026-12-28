@@ -11,14 +11,14 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('the signed resize URL of earlier releases', function () {
+describe('the signed resize URL of earlier releases', function (): void {
     beforeEach(function (): void {
         $this->previousStore = Mage::app()->getStore()->getId();
         $this->previousAction = Mage::app()->getFrontController()->getAction();
         Mage::app()->setCurrentStore((int) Mage::app()->getDefaultStoreView()->getId());
 
         $this->resize = function (array $params): Mage_Core_Controller_Response_Http {
-            parse_str(withoutDeprecations(fn() => Maho::signImageResizeRequest($params, Mage::getEncryptionKeyAsHex())), $query);
+            parse_str(withoutDeprecations(fn(): string => Maho::signImageResizeRequest($params, Mage::getEncryptionKeyAsHex())), $query);
             $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create('/core/index/resize', 'GET', $query));
             $response = new Mage_Core_Controller_Response_Http();
             new Mage_Core_IndexController($request, $response)->resizeAction();

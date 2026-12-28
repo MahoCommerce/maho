@@ -29,7 +29,7 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      */
     public function prepareColumn(string $column, array|string|null $groupAliasName = null, ?string $orderBy = null): \Maho\Db\Expr
     {
-        return new Maho\Db\Expr((string) $column);
+        return new Maho\Db\Expr($column);
     }
 
     /**

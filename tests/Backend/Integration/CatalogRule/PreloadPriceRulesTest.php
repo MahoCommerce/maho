@@ -51,7 +51,7 @@ it('keeps catalog prices when a cart changes date, website or customer group', f
         $view->setConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_DEFAULT, 'USD');
     }
 
-    $product = createPreloadRuleProduct([(int) $store->getWebsiteId(), (int) $otherWebsite->getId()]);
+    $product = createPreloadRuleProduct([$store->getWebsiteId(), (int) $otherWebsite->getId()]);
     $productId = (int) $product->getId();
     $resource = Mage::getSingleton('core/resource');
     $write = $resource->getConnection('core_write');
@@ -67,7 +67,7 @@ it('keeps catalog prices when a cart changes date, website or customer group', f
         foreach ($cases as [$view, $groupId, $timestamp, $day, $price]) {
             $write->insert($priceTable, [
                 'product_id' => $productId,
-                'website_id' => (int) $view->getWebsiteId(),
+                'website_id' => $view->getWebsiteId(),
                 'customer_group_id' => $groupId,
                 'rule_date' => $day,
                 'rule_price' => $price,
@@ -148,10 +148,10 @@ it('refreshes missing and cached cart prices when catalog rules are applied', fu
     $clockProperty->setValue($app, $clock);
     $app->loadAreaPart(Mage_Core_Model_App_Area::AREA_FRONTEND, Mage_Core_Model_App_Area::PART_EVENTS);
     $app->loadAreaPart($area, Mage_Core_Model_App_Area::PART_EVENTS);
-    $product = createPreloadRuleProduct([(int) $store->getWebsiteId()]);
+    $product = createPreloadRuleProduct([$store->getWebsiteId()]);
     $productId = (int) $product->getId();
     $rule = Mage::getModel('catalogrule/rule')->setName('Catalog rule refresh test')
-        ->setWebsiteIds([(int) $store->getWebsiteId()])->setCustomerGroupIds([0])
+        ->setWebsiteIds([$store->getWebsiteId()])->setCustomerGroupIds([0])
         ->setIsActive(true)->setSimpleAction('by_percent');
     $rule->loadPost(['conditions' => [
         '1' => ['type' => 'catalogrule/rule_condition_combine', 'aggregator' => 'all', 'value' => '1', 'new_child' => ''],

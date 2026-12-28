@@ -35,7 +35,7 @@ afterAll(function (): void {
  */
 function reportsAccessForeignWebsiteId(): ?int
 {
-    $ownWebsite = (int) Mage::app()->getStore(1)->getWebsiteId();
+    $ownWebsite = Mage::app()->getStore(1)->getWebsiteId();
     foreach (Mage::app()->getWebsites() as $website) {
         if ((int) $website->getId() !== $ownWebsite && $website->getStoreIds() !== []) {
             return (int) $website->getId();

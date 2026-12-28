@@ -31,7 +31,7 @@ function customerCopyTestObserver(): Mage_Sales_Model_Observer_CustomerAttribute
     return Mage::getSingleton('sales/observer_customerAttributes');
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $suffix = substr(uniqid(), -6);
     $this->selectCode = 'pest_btype_' . $suffix;
     $this->textCode = 'pest_internal_' . $suffix;
@@ -61,7 +61,7 @@ beforeEach(function () {
     customerCopyTestObserver();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->attributes as $attribute) {
         if ($attribute->getId()) {
             $attribute->delete();
@@ -79,8 +79,8 @@ afterEach(function () {
     Mage::unregister('_singleton/sales/observer_customerAttributes');
 });
 
-it('refuses a customer attribute whose column is a column of the orders', function () {
-    expect(fn() => customerCopyTestAttribute([
+it('refuses a customer attribute whose column is a column of the orders', function (): void {
+    expect(fn(): Mage_Customer_Model_Attribute => customerCopyTestAttribute([
         'attribute_code' => 'note',
         'backend_type' => 'varchar',
         'frontend_input' => 'text',
@@ -88,7 +88,7 @@ it('refuses a customer attribute whose column is a column of the orders', functi
     ]))->toThrow(Mage_Core_Exception::class);
 });
 
-it('adds the quote and order columns of a new customer attribute', function () {
+it('adds the quote and order columns of a new customer attribute', function (): void {
     foreach ($this->tables as $table) {
         $this->connection->resetDdlCache($table);
         expect($this->connection->tableColumnExists($table, 'customer_' . $this->selectCode))->toBeTrue()
@@ -96,7 +96,7 @@ it('adds the quote and order columns of a new customer attribute', function () {
     }
 });
 
-it('copies the values to the quote, to a customer who registers at checkout, to the order with a label snapshot, and back on reorder', function () {
+it('copies the values to the quote, to a customer who registers at checkout, to the order with a label snapshot, and back on reorder', function (): void {
     $customer = Mage::getModel('customer/customer')
         ->setData($this->selectCode, $this->wholesaler)
         ->setData($this->textCode, 'X-42');
@@ -121,7 +121,7 @@ it('copies the values to the quote, to a customer who registers at checkout, to 
     expect($reorder->getData('customer_' . $this->selectCode))->toBe($this->wholesaler);
 });
 
-it('shows every attribute in the admin and only the storefront ones in the documents', function () {
+it('shows every attribute in the admin and only the storefront ones in the documents', function (): void {
     $order = Mage::getModel('sales/order')
         ->setStoreId((int) Mage::app()->getDefaultStoreView()->getId())
         ->setData('customer_' . $this->selectCode, $this->wholesaler)
@@ -136,7 +136,7 @@ it('shows every attribute in the admin and only the storefront ones in the docum
         ->and($documents)->toBe(['Business Type' => 'Wholesale (old label)']);
 });
 
-it('reads the customer values of an order in the shape of the API', function () {
+it('reads the customer values of an order in the shape of the API', function (): void {
     $order = Mage::getModel('sales/order')
         ->setData('customer_' . $this->selectCode, $this->wholesaler)
         ->setData('customer_' . $this->textCode, 'X-42');

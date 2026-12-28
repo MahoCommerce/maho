@@ -46,7 +46,7 @@ use Symfony\AI\Platform\TokenUsage\TokenUsageInterface;
  * `tool_result`, `confirm` (write calls that wait for the administrator), `replace`
  * (the sanitized final text when it differs from the streamed one), `error`, `done`.
  */
-final class Assistant
+final readonly class Assistant
 {
     public const string USAGE_CONSUMER = Maho_Ai_Model_Conversation::USAGE_CONSUMER;
 
@@ -56,8 +56,8 @@ final class Assistant
         . 'Say what you could not check, and suggest how the administrator can make the request narrower.';
 
     public function __construct(
-        private readonly AgentFactory $agentFactory,
-        private readonly McpToolbox $toolbox,
+        private AgentFactory $agentFactory,
+        private McpToolbox $toolbox,
     ) {}
 
     /**
@@ -306,10 +306,10 @@ final class Assistant
                 }
                 try {
                     $execution = $this->stream($agent, $bag, $sse, $roundText);
-                } catch (Maho_Ai_Model_Chat_ToolsetChanged) {
+                } catch (Maho_Ai_Model_Chat_ToolsetChanged $e) {
                     $restart = ++$restarts < 4;
                     if (!$restart) {
-                        throw new \Mage_Core_Exception(\Mage::helper('ai')->__('The assistant loaded tools too many times in one turn.'));
+                        throw new \Mage_Core_Exception(\Mage::helper('ai')->__('The assistant loaded tools too many times in one turn.'), previous: $e);
                     }
                 } catch (MaxIterationsExceededException $e) {
                     if ($wrapUp) {
@@ -723,7 +723,7 @@ final class Assistant
     {
         foreach ($metadata as $value) {
             if ($value instanceof TokenUsageInterface) {
-                return [Maho_Ai_Model_Platform_Symfony::inputTokens($value, $platformCode), (int) ($value->getCompletionTokens() ?? 0)];
+                return [Maho_Ai_Model_Platform_Symfony::inputTokens($value, $platformCode), $value->getCompletionTokens() ?? 0];
             }
         }
 

@@ -33,7 +33,7 @@ class Mage_Downloadable_Block_Sales_Order_Email_Items_Order_Downloadable extends
     public function getLinksTitle(): string
     {
         if ($this->_purchased->getLinkSectionTitle()) {
-            return (string) $this->_purchased->getLinkSectionTitle();
+            return $this->_purchased->getLinkSectionTitle();
         }
         return (string) Mage::getStoreConfig(Mage_Downloadable_Model_Link::XML_PATH_LINKS_TITLE);
     }

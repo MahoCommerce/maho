@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->code = 'pest_checkout_' . substr(uniqid(), -6);
     $type = Mage::getSingleton('eav/config')->getEntityType('customer');
     $this->attribute = Mage::getModel('customer/attribute')->setData([
@@ -29,7 +29,7 @@ beforeEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->attribute->delete();
     $resource = Mage::getSingleton('core/resource');
     $connection = $resource->getConnection('core_write');
@@ -53,7 +53,7 @@ function onepageCustomerDataCheck(Mage_Sales_Model_Quote $quote, array $data): t
     return (fn(array $posted) => $this->_validateCustomerData($posted))->call($onepage, $data);
 }
 
-it('checks the required custom field of a guest and copies its value to the quote', function () {
+it('checks the required custom field of a guest and copies its value to the quote', function (): void {
     $quote = Mage::getModel('sales/quote')->setStoreId((int) Mage::app()->getDefaultStoreView()->getId());
     $guest = ['firstname' => 'Pest', 'lastname' => 'Guest', 'email' => 'pest-guest@example.test'];
 
@@ -62,7 +62,7 @@ it('checks the required custom field of a guest and copies its value to the quot
         ->and($quote->getData('customer_' . $this->code))->toBe('X-1');
 });
 
-it('does not check the custom fields of a logged-in customer, whom the billing form shows none', function () {
+it('does not check the custom fields of a logged-in customer, whom the billing form shows none', function (): void {
     $customer = Mage::getModel('customer/customer')->setId(999999)->setFirstname('Pest')->setLastname('Customer');
     $quote = Mage::getModel('sales/quote')->setStoreId((int) Mage::app()->getDefaultStoreView()->getId());
     $quote->setData('customer_id', 999999);

@@ -74,7 +74,6 @@ class Mage_Adminhtml_Api_RoleController extends Mage_Adminhtml_Controller_Action
         $this->_addLeft(
             $this->getLayout()->createBlock('adminhtml/api_editroles'),
         );
-        $resources = Mage::getModel('api/roles')->getResourcesList();
         $this->_addContent(
             $this->getLayout()->createBlock('adminhtml/api_buttons')
                 ->setRoleId($roleId)
@@ -190,14 +189,10 @@ class Mage_Adminhtml_Api_RoleController extends Mage_Adminhtml_Controller_Action
 
     protected function _deleteUserFromRole(int $userId, int $roleId): bool
     {
-        try {
-            Mage::getModel('api/user')
-                ->setRoleId($roleId)
-                ->setUserId($userId)
-                ->deleteFromRole();
-        } catch (Exception $e) {
-            throw $e;
-        }
+        Mage::getModel('api/user')
+            ->setRoleId($roleId)
+            ->setUserId($userId)
+            ->deleteFromRole();
         return true;
     }
 

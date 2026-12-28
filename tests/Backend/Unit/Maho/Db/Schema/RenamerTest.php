@@ -75,14 +75,14 @@ function renamerLive(array $names): array
 
 // --- the declaration ------------------------------------------------------
 
-it('records nothing until asked', function () {
+it('records nothing until asked', function (): void {
     $table = renamerTable('t');
 
     expect(Renamer::previousTableNames($table))->toBe([]);
     expect(Renamer::previousColumnNames($table))->toBe([]);
 });
 
-it('records a former table name and a former column name in one option', function () {
+it('records a former table name and a former column name in one option', function (): void {
     $options = MahoSchema::renamed(from: 'sales_order', columns: ['customer_email' => 'customer_mail']);
 
     expect($options)->toBe([Renamer::OPTION => [
@@ -95,7 +95,7 @@ it('records a former table name and a former column name in one option', functio
     expect(Renamer::previousColumnNames($table))->toBe(['customer_email' => ['customer_mail']]);
 });
 
-it('keeps a rename chain newest-first and ignores a repeated name', function () {
+it('keeps a rename chain newest-first and ignores a repeated name', function (): void {
     $table = renamerTable('c', MahoSchema::renamed(
         from: ['b', 'a', 'b'],
         columns: ['customer_email' => ['second', 'first', 'second']],
@@ -105,7 +105,7 @@ it('keeps a rename chain newest-first and ignores a repeated name', function () 
     expect(Renamer::previousColumnNames($table))->toBe(['customer_email' => ['second', 'first']]);
 });
 
-it('prefixes recorded table names but never column names', function () {
+it('prefixes recorded table names but never column names', function (): void {
     $options = MahoSchema::renamed(from: 'sales_order', columns: ['customer_email' => 'customer_mail']);
 
     $table = renamerTable('sales_flat_order', Renamer::applyPrefix($options, 'pfx_'));
@@ -114,17 +114,17 @@ it('prefixes recorded table names but never column names', function () {
     expect(Renamer::previousColumnNames($table))->toBe(['customer_email' => ['customer_mail']]);
 });
 
-it('leaves the history alone when no prefix is configured', function () {
+it('leaves the history alone when no prefix is configured', function (): void {
     $options = MahoSchema::renamed(from: 'old');
 
     expect(Renamer::applyPrefix($options, ''))->toBe($options);
 });
 
-it('leaves options without a history alone', function () {
+it('leaves options without a history alone', function (): void {
     expect(Renamer::applyPrefix(['engine' => 'InnoDB'], 'pfx_'))->toBe(['engine' => 'InnoDB']);
 });
 
-it('survives the rebuild Collector uses to apply the table prefix', function () {
+it('survives the rebuild Collector uses to apply the table prefix', function (): void {
     $table = renamerTable(
         'sales_flat_order',
         MahoSchema::renamed(from: 'sales_order', columns: ['customer_email' => 'customer_mail']),
@@ -137,14 +137,14 @@ it('survives the rebuild Collector uses to apply the table prefix', function () 
     expect(Renamer::previousColumnNames($rebuilt))->toBe(['customer_email' => ['customer_mail']]);
 });
 
-it('refuses a hand-written history that is not the shape renamed() writes', function () {
+it('refuses a hand-written history that is not the shape renamed() writes', function (): void {
     $table = renamerTable('t', [Renamer::OPTION => ['table' => 'old']]);
 
-    expect(fn() => Renamer::previousTableNames($table))
+    expect(fn(): array => Renamer::previousTableNames($table))
         ->toThrow(UnsupportedMigrationException::class, 'Maho\Db\Schema::renamed()');
 });
 
-it('never reaches the DDL of any supported platform', function () {
+it('never reaches the DDL of any supported platform', function (): void {
     $table = renamerTable(
         'sales_flat_order',
         MahoSchema::renamed(from: 'sales_order', columns: ['customer_email' => 'customer_mail']),
@@ -161,7 +161,7 @@ it('never reaches the DDL of any supported platform', function () {
 
 // --- validate() ----------------------------------------------------------
 
-it('accepts a history that names nothing declared', function () {
+it('accepts a history that names nothing declared', function (): void {
     $schema = renamerSchema(renamerTable(
         'sales_flat_order',
         MahoSchema::renamed(from: 'sales_order', columns: ['customer_email' => 'customer_mail']),
@@ -172,7 +172,7 @@ it('accepts a history that names nothing declared', function () {
     expect(Renamer::previousTableNames($schema->getTable('sales_flat_order')))->toBe(['sales_order']);
 });
 
-it('refuses a table alias that names another declared table', function () {
+it('refuses a table alias that names another declared table', function (): void {
     $schema = renamerSchema(
         renamerTable('sales_order'),
         renamerTable('sales_flat_order', MahoSchema::renamed(from: 'sales_order')),
@@ -182,7 +182,7 @@ it('refuses a table alias that names another declared table', function () {
         ->toThrow(UnsupportedMigrationException::class, 'is itself a declared table');
 });
 
-it('refuses two tables that claim the same alias', function () {
+it('refuses two tables that claim the same alias', function (): void {
     $schema = renamerSchema(
         renamerTable('a', MahoSchema::renamed(from: 'shared_old')),
         renamerTable('b', MahoSchema::renamed(from: 'shared_old')),
@@ -192,21 +192,21 @@ it('refuses two tables that claim the same alias', function () {
         ->toThrow(UnsupportedMigrationException::class, 'Only one table can inherit it');
 });
 
-it('refuses a column history that names an undeclared column', function () {
+it('refuses a column history that names an undeclared column', function (): void {
     $schema = renamerSchema(renamerTable('t', MahoSchema::renamed(columns: ['no_such_column' => 'old'])));
 
     expect(fn() => Renamer::validate($schema))
         ->toThrow(UnsupportedMigrationException::class, 'the table declares no such column');
 });
 
-it('refuses a column alias that names another declared column', function () {
+it('refuses a column alias that names another declared column', function (): void {
     $schema = renamerSchema(renamerTable('t', MahoSchema::renamed(columns: ['customer_email' => 'entity_id'])));
 
     expect(fn() => Renamer::validate($schema))
         ->toThrow(UnsupportedMigrationException::class, 'is itself a declared column');
 });
 
-it('refuses two columns of one table that claim the same alias', function () {
+it('refuses two columns of one table that claim the same alias', function (): void {
     $schema = renamerSchema(renamerTable(
         't',
         MahoSchema::renamed(columns: ['customer_email' => 'shared_old', 'other' => 'shared_old']),
@@ -219,7 +219,7 @@ it('refuses two columns of one table that claim the same alias', function () {
 
 // --- planTableRenames() --------------------------------------------------
 
-it('renames a table when only the former name exists', function () {
+it('renames a table when only the former name exists', function (): void {
     $schema = renamerSchema(renamerTable('sales_flat_order', MahoSchema::renamed(from: 'sales_order')));
 
     $result = Renamer::planTableRenames(new MySQLPlatform(), $schema, renamerLive(['sales_order']));
@@ -228,7 +228,7 @@ it('renames a table when only the former name exists', function () {
     expect($result['sources'])->toBe(['sales_flat_order' => 'sales_order']);
 });
 
-it('emits the same rename form on every supported platform', function () {
+it('emits the same rename form on every supported platform', function (): void {
     $schema = renamerSchema(renamerTable('new_name', MahoSchema::renamed(from: 'old_name')));
 
     foreach ([new MySQLPlatform(), new PostgreSQLPlatform(), new SQLitePlatform()] as $platform) {
@@ -240,7 +240,7 @@ it('emits the same rename form on every supported platform', function () {
     }
 });
 
-it('skips a table rename that already ran', function () {
+it('skips a table rename that already ran', function (): void {
     $schema = renamerSchema(renamerTable('sales_flat_order', MahoSchema::renamed(from: 'sales_order')));
 
     $result = Renamer::planTableRenames(new MySQLPlatform(), $schema, renamerLive(['sales_flat_order']));
@@ -249,30 +249,30 @@ it('skips a table rename that already ran', function () {
     expect($result['sources'])->toBe([]);
 });
 
-it('skips a table rename when neither name exists', function () {
+it('skips a table rename when neither name exists', function (): void {
     $schema = renamerSchema(renamerTable('sales_flat_order', MahoSchema::renamed(from: 'sales_order')));
 
     expect(Renamer::planTableRenames(new MySQLPlatform(), $schema, renamerLive([]))['sql'])->toBe([]);
 });
 
-it('refuses a table rename when both names exist', function () {
+it('refuses a table rename when both names exist', function (): void {
     $schema = renamerSchema(renamerTable('sales_flat_order', MahoSchema::renamed(from: 'sales_order')));
 
-    expect(fn() => Renamer::planTableRenames(
+    expect(fn(): array => Renamer::planTableRenames(
         new MySQLPlatform(),
         $schema,
         renamerLive(['sales_order', 'sales_flat_order']),
     ))->toThrow(UnsupportedMigrationException::class, 'both tables exist');
 });
 
-it('refuses a table rename when two former names exist', function () {
+it('refuses a table rename when two former names exist', function (): void {
     $schema = renamerSchema(renamerTable('c', MahoSchema::renamed(from: ['b', 'a'])));
 
-    expect(fn() => Renamer::planTableRenames(new MySQLPlatform(), $schema, renamerLive(['a', 'b'])))
+    expect(fn(): array => Renamer::planTableRenames(new MySQLPlatform(), $schema, renamerLive(['a', 'b'])))
         ->toThrow(UnsupportedMigrationException::class, 'all exist');
 });
 
-it('matches a former table name case-insensitively but renames the live spelling', function () {
+it('matches a former table name case-insensitively but renames the live spelling', function (): void {
     $schema = renamerSchema(renamerTable('sales_flat_order', MahoSchema::renamed(from: 'sales_order')));
 
     $result = Renamer::planTableRenames(new MySQLPlatform(), $schema, renamerLive(['Sales_Order']));
@@ -281,17 +281,17 @@ it('matches a former table name case-insensitively but renames the live spelling
     expect($result['sources'])->toBe(['sales_flat_order' => 'Sales_Order']);
 });
 
-it('refuses a table rename when the live destination differs only in case', function () {
+it('refuses a table rename when the live destination differs only in case', function (): void {
     $schema = renamerSchema(renamerTable('sales_flat_order', MahoSchema::renamed(from: 'sales_order')));
 
-    expect(fn() => Renamer::planTableRenames(
+    expect(fn(): array => Renamer::planTableRenames(
         new MySQLPlatform(),
         $schema,
         renamerLive(['sales_order', 'Sales_Flat_Order']),
     ))->toThrow(UnsupportedMigrationException::class, 'both tables exist');
 });
 
-it('follows a rename chain to whichever former name survived', function () {
+it('follows a rename chain to whichever former name survived', function (): void {
     $schema = renamerSchema(renamerTable('c', MahoSchema::renamed(from: ['b', 'a'])));
 
     $result = Renamer::planTableRenames(new MySQLPlatform(), $schema, renamerLive(['a']));
@@ -323,7 +323,7 @@ function renamerForeignKeyTable(string $table, string $column, string $reference
         ->create();
 }
 
-it('repoints a live foreign key that references a renamed table', function () {
+it('repoints a live foreign key that references a renamed table', function (): void {
     $live = renamerForeignKeyTable('sales_order_item', 'order_id', 'sales_order', 'entity_id', 'FK_ORDER');
 
     $repointed = Renamer::repointForeignKeys($live, ['sales_flat_order' => 'sales_order']);
@@ -332,7 +332,7 @@ it('repoints a live foreign key that references a renamed table', function () {
     expect($foreignKey->getReferencedTableName()->getUnqualifiedName()->getValue())->toBe('sales_flat_order');
 });
 
-it('leaves a table without foreign keys onto renamed tables untouched', function () {
+it('leaves a table without foreign keys onto renamed tables untouched', function (): void {
     $live = renamerForeignKeyTable('t', 'store_id', 'core_store', 'store_id', 'FK_STORE');
 
     $repointed = Renamer::repointForeignKeys($live, ['sales_flat_order' => 'sales_order']);
@@ -366,7 +366,7 @@ function renamerLiveTable(string $oldColumnName): Table
         ->create();
 }
 
-it('renames a live column and moves the primary key and index with it', function () {
+it('renames a live column and moves the primary key and index with it', function (): void {
     $target = renamerTable('sales_flat_order', MahoSchema::renamed(columns: ['customer_email' => 'customer_mail']));
 
     $result = Renamer::renameLiveColumns(new MySQLPlatform(), renamerLiveTable('customer_mail'), $target);
@@ -387,7 +387,7 @@ it('renames a live column and moves the primary key and index with it', function
     ))->toBe(['customer_email']);
 });
 
-it('moves a foreign key with the renamed column', function () {
+it('moves a foreign key with the renamed column', function (): void {
     $live = renamerForeignKeyTable('t', 'old_store_id', 'core_store', 'store_id', 'FK_STORE');
 
     $target = Table::editor()
@@ -408,7 +408,7 @@ it('moves a foreign key with the renamed column', function () {
     expect(array_map(fn($n): string => $n->toString(), $foreignKey->getReferencingColumnNames()))->toBe(['store_id']);
 });
 
-it('emits the same column rename form on every supported platform', function () {
+it('emits the same column rename form on every supported platform', function (): void {
     $target = renamerTable('sales_flat_order', MahoSchema::renamed(columns: ['customer_email' => 'customer_mail']));
 
     foreach ([new MySQLPlatform(), new PostgreSQLPlatform(), new SQLitePlatform()] as $platform) {
@@ -420,7 +420,7 @@ it('emits the same column rename form on every supported platform', function () 
     }
 });
 
-it('skips a column rename that already ran', function () {
+it('skips a column rename that already ran', function (): void {
     $target = renamerTable('sales_flat_order', MahoSchema::renamed(columns: ['customer_email' => 'customer_mail']));
 
     $result = Renamer::renameLiveColumns(new MySQLPlatform(), renamerLiveTable('customer_email'), $target);
@@ -429,7 +429,7 @@ it('skips a column rename that already ran', function () {
     expect($result['live']->hasColumn('customer_email'))->toBeTrue();
 });
 
-it('skips a column rename when neither name exists', function () {
+it('skips a column rename when neither name exists', function (): void {
     $target = renamerTable('sales_flat_order', MahoSchema::renamed(columns: ['customer_email' => 'customer_mail']));
 
     $live = Table::editor()
@@ -446,7 +446,7 @@ it('skips a column rename when neither name exists', function () {
     expect(Renamer::renameLiveColumns(new MySQLPlatform(), $live, $target)['sql'])->toBe([]);
 });
 
-it('refuses a column rename when both columns exist', function () {
+it('refuses a column rename when both columns exist', function (): void {
     $target = renamerTable('sales_flat_order', MahoSchema::renamed(columns: ['customer_email' => 'customer_mail']));
 
     $live = renamerLiveTable('customer_mail')->edit()
@@ -460,6 +460,6 @@ it('refuses a column rename when both columns exist', function () {
         )
         ->create();
 
-    expect(fn() => Renamer::renameLiveColumns(new MySQLPlatform(), $live, $target))
+    expect(fn(): array => Renamer::renameLiveColumns(new MySQLPlatform(), $live, $target))
         ->toThrow(UnsupportedMigrationException::class, 'both columns exist');
 });

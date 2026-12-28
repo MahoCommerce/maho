@@ -149,7 +149,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
         $regionIdAttr   = Mage::getSingleton('eav/config')->getAttribute($this->getEntityTypeCode(), 'region_id');
         $regionIdTable  = $regionIdAttr->getBackend()->getTable();
         $regionIdAttrId = $regionIdAttr->getId();
-        $isAppendMode   = Mage_ImportExport_Model_Import::BEHAVIOR_APPEND == $this->_customer->getBehavior();
+        $isAppendMode   = Mage_ImportExport_Model_Import::BEHAVIOR_APPEND === $this->_customer->getBehavior();
         $multiSelect    = [];
 
         while (($bunch = $this->_dataSourceModel->getNextBunch()) !== null && $bunch !== []) {
@@ -159,13 +159,13 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
             foreach ($bunch as $rowData) {
                 $rowScope = $this->_getRowScope($rowData);
-                if ($rowScope == Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_DEFAULT) {
+                if ($rowScope === Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_DEFAULT) {
                     $customerId = $this->_customer->getCustomerId(
                         $rowData[Mage_ImportExport_Model_Import_Entity_Customer::COL_EMAIL],
                         $rowData[Mage_ImportExport_Model_Import_Entity_Customer::COL_WEBSITE],
                     );
                 }
-                if ($rowScope != Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_OPTIONS) {
+                if ($rowScope !== Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_OPTIONS) {
                     $multiSelect = [];
                 }
                 if (!$customerId || !$this->_isRowWithAddress($rowData)) {
@@ -202,8 +202,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
                 $entityId = $nextEntityId++;
 
-                if ($rowScope == Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_DEFAULT
-                    || $rowScope == Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_ADDRESS
+                if ($rowScope === Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_DEFAULT
+                    || $rowScope === Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_ADDRESS
                 ) {
                     // entity table data
                     $now = Mage::app()->getLocale()->formatDateForDb('now');
@@ -346,8 +346,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      */
     protected function _saveAddressEntity(array $entityRows): static
     {
-        if ($entityRows) {
-            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND != $this->_customer->getBehavior()) {
+        if ($entityRows !== []) {
+            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND !== $this->_customer->getBehavior()) {
                 $customersToClean = [];
 
                 foreach ($entityRows as $entityData) {

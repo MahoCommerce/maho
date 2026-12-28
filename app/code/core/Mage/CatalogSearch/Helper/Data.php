@@ -147,7 +147,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
         }
         /** @var Mage_Core_Helper_String $stringHelper */
         $stringHelper = Mage::helper('core/string');
-        $text = (string) $stringHelper->cleanString(trim((string) $text));
+        $text = (string) $stringHelper->cleanString(trim($text));
 
         // No search needs 4-byte characters such as emoji. Before ./maho migrate, the
         // utf8mb3 query column also refuses them, and the failed insert shows an error page.

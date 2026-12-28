@@ -108,7 +108,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      */
     public function addExcludeProductFilter(array $products): static
     {
-        if (!empty($products)) {
+        if ($products !== []) {
             $this->_hasLinkFilter = true;
             $this->getSelect()->where('links.linked_product_id NOT IN (?)', $products);
         }

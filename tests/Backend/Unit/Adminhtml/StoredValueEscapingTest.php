@@ -13,8 +13,8 @@ uses(Tests\MahoBackendTestCase::class);
 
 const STORED_VALUE_PAYLOAD = '"><img src=x onerror=alert(1)>';
 
-describe('admin blocks escape stored values', function () {
-    it('escapes the value of the hidden input of a required product image', function () {
+describe('admin blocks escape stored values', function (): void {
+    it('escapes the value of the hidden input of a required product image', function (): void {
         $element = new Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Image(['html_id' => 'image']);
         $element->setForm(new Maho\Data\Form());
         $element->setEntityAttribute(new Maho\DataObject(['is_required' => true]));
@@ -26,7 +26,7 @@ describe('admin blocks escape stored values', function () {
             ->toContain('value="&quot;&gt;&lt;img src=x onerror=alert(1)&gt;" id="image_hidden"');
     });
 
-    it('escapes the store name of an order from a deleted store', function () {
+    it('escapes the store name of an order from a deleted store', function (): void {
         $order = Mage::getModel('sales/order');
         $order->setStoreId(null)->setStoreName("Main Website\n" . STORED_VALUE_PAYLOAD);
         $block = new Mage_Adminhtml_Block_Sales_Order_View_Info();
@@ -38,7 +38,7 @@ describe('admin blocks escape stored values', function () {
             ->toStartWith("Main Website<br />\n&quot;&gt;&lt;img src=x onerror=alert(1)&gt;");
     });
 
-    it('escapes the label of a customer attribute in the account data of an order', function () {
+    it('escapes the label of a customer attribute in the account data of an order', function (): void {
         // The block lists the visible attributes that are neither system nor user-defined, so the test makes firstname one
         $attribute = Mage::getSingleton('eav/config')->getAttribute('customer', 'firstname');
         $label = $attribute->getFrontendLabel();
@@ -58,7 +58,7 @@ describe('admin blocks escape stored values', function () {
             ->toContain('&quot;&gt;&lt;img src=x onerror=alert(1)&gt;');
     });
 
-    it('escapes the label of a deleted store in the store grid column', function () {
+    it('escapes the label of a deleted store in the store grid column', function (): void {
         $column = new Mage_Adminhtml_Block_Widget_Grid_Column();
         $column->setData('index', 'store_id');
         $renderer = new Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Store();
@@ -70,7 +70,7 @@ describe('admin blocks escape stored values', function () {
             ->toContain('&nbsp;&nbsp;&nbsp;&quot;&gt;&lt;img src=x onerror=alert(1)&gt;');
     });
 
-    it('escapes the tab title and does not encode an escaped title again', function () {
+    it('escapes the tab title and does not encode an escaped title again', function (): void {
         $tabs = new Mage_Adminhtml_Block_Widget_Tabs();
 
         expect($tabs->getTabTitle(new Maho\DataObject(['title' => STORED_VALUE_PAYLOAD])))
@@ -80,8 +80,8 @@ describe('admin blocks escape stored values', function () {
     });
 });
 
-describe('rows of an array config field', function () {
-    it('gives each stored row a safe id and skips a row that is not an array', function () {
+describe('rows of an array config field', function (): void {
+    it('gives each stored row a safe id and skips a row that is not an array', function (): void {
         $unsafeKey = "x');alert(1);//";
         $block = new class extends Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract {};
         $block->setElement(new Maho\Data\Form\Element\Text(['value' => [
@@ -96,7 +96,7 @@ describe('rows of an array config field', function () {
             ->and($rows['_' . md5($unsafeKey)]->getData('_id'))->toBe('_' . md5($unsafeKey));
     });
 
-    it('stores each row under a safe key', function () {
+    it('stores each row under a safe key', function (): void {
         $unsafeKey = "x');alert(1);//";
         $backend = Mage::getModel('adminhtml/system_config_backend_serialized_array');
         $backend->setValue([
@@ -111,7 +111,7 @@ describe('rows of an array config field', function () {
             ->toBe(['_' . md5($unsafeKey), '_1700000000_123']);
     });
 
-    it('keeps two rows whose keys give the same safe key', function () {
+    it('keeps two rows whose keys give the same safe key', function (): void {
         $unsafeKey = "x');alert(1);//";
         $backend = Mage::getModel('adminhtml/system_config_backend_serialized_array');
         $backend->setValue([
@@ -127,13 +127,13 @@ describe('rows of an array config field', function () {
     });
 });
 
-describe('the config form checks numeric and Yes/No values on the server', function () {
+describe('the config form checks numeric and Yes/No values on the server', function (): void {
     $validate = function (string $fieldXml, mixed $value): void {
         $model = Mage::getModel('adminhtml/config_data');
         (new ReflectionMethod($model, 'validateFieldValue'))->invoke($model, new Mage_Core_Model_Config_Element($fieldXml), $value);
     };
 
-    it('accepts a valid value', function (string $fieldXml, mixed $value) use ($validate) {
+    it('accepts a valid value', function (string $fieldXml, mixed $value) use ($validate): void {
         $validate($fieldXml, $value);
         expect(true)->toBeTrue();
     })->with([
@@ -147,7 +147,7 @@ describe('the config form checks numeric and Yes/No values on the server', funct
         'text without a class' => ['<note><frontend_type>text</frontend_type></note>', STORED_VALUE_PAYLOAD],
     ]);
 
-    it('refuses a value that the browser check refuses', function (string $fieldXml, mixed $value) use ($validate) {
+    it('refuses a value that the browser check refuses', function (string $fieldXml, mixed $value) use ($validate): void {
         expect(fn() => $validate($fieldXml, $value))->toThrow(Mage_Core_Exception::class);
     })->with([
         'digits' => ['<qty><label>Qty</label><validate>validate-digits</validate></qty>', '1' . STORED_VALUE_PAYLOAD],

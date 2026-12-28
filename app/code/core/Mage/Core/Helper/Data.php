@@ -563,7 +563,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
             $value = $source->getDataUsingMethod($code);
 
             $targetCode = (string) $node->$aspect;
-            $targetCode = $targetCode == '*' ? $code : $targetCode;
+            $targetCode = $targetCode === '*' ? $code : $targetCode;
 
             $target->setDataUsingMethod($targetCode, $value);
 
@@ -930,7 +930,7 @@ XML;
 
         $configured = [];
         foreach ($node ? $node->children() : [] as $name => $mimeType) {
-            $configured[strtolower(substr((string) $name, 1))] = (string) $mimeType;
+            $configured[strtolower(substr($name, 1))] = (string) $mimeType;
         }
 
         return $configured;
@@ -1452,7 +1452,7 @@ XML;
             $output?->writeln("<comment>WARNING: $message</comment>");
         }
         $columns = array_values(array_intersect($columns, $tableColumns));
-        if (empty($columns)) {
+        if ($columns === []) {
             return false;
         }
 
@@ -1487,7 +1487,7 @@ XML;
                         }
                     }
                 }
-                if (!empty($updateData)) {
+                if ($updateData !== []) {
                     $writeConnection->update(
                         $table,
                         $updateData,
@@ -1523,7 +1523,7 @@ XML;
 
         $tableColumns = array_keys($readConnection->describeTable($table));
         $columns = array_values(array_intersect($columns, $tableColumns));
-        if (empty($columns)) {
+        if ($columns === []) {
             return [];
         }
 

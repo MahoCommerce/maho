@@ -72,7 +72,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     public function addIdFilter(string|array $categoryIds): static
     {
         if (is_array($categoryIds)) {
-            if (empty($categoryIds)) {
+            if ($categoryIds === []) {
                 // No IDs - use impossible condition to return no results
                 $this->getSelect()->where('1 = 0');
                 return $this;
@@ -87,7 +87,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
                 return $this;
             }
             $ids = array_filter(explode(',', $categoryIds), fn(string $id): bool => $id !== '');
-            if (empty($ids)) {
+            if ($ids === []) {
                 // No IDs - use impossible condition to return no results
                 $this->getSelect()->where('1 = 0');
                 return $this;
@@ -202,7 +202,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
         if ($countRegular) {
             // Retrieve regular categories product counts
             $regularIds = array_keys($regular);
-            if (!empty($regularIds)) {
+            if ($regularIds !== []) {
                 $select = $this->_conn->select();
                 $select->from(
                     ['main_table' => $this->_productTable],
@@ -358,7 +358,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
         foreach ($paths as $path) {
             $cond[] = $this->getResource()->getReadConnection()->quoteInto('e.path LIKE ?', "$path%");
         }
-        if ($cond) {
+        if ($cond !== []) {
             $this->getSelect()->where(implode(' OR ', $cond));
         }
         return $this;

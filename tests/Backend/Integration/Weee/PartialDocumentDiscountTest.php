@@ -47,7 +47,7 @@ it('keeps fixed tax discounts and the paid amounts across partial documents', fu
         $connection->update(Mage::getSingleton('core/resource')->getTableName('salesrule/rule'), ['is_active' => 0]);
         $groupId = Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
         $rule = Mage::getModel('salesrule/rule')->setName('Partial FPT discount')->setIsActive(true)
-            ->setWebsiteIds([(int) $store->getWebsiteId()])->setCustomerGroupIds([$groupId])
+            ->setWebsiteIds([$store->getWebsiteId()])->setCustomerGroupIds([$groupId])
             ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_NO_COUPON)
             ->setSimpleAction(Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION)
             ->setDiscountAmount(match (true) {
@@ -562,7 +562,7 @@ it('preserves payment and refunds when fixed taxes round across invoice lines', 
             $skus[] = $product->getSku();
             if ($percent > 0.0) {
                 Mage::getModel('salesrule/rule')->setName('Fixed product tax discount ' . uniqid())
-                    ->setIsActive(true)->setWebsiteIds([(int) $store->getWebsiteId()])->setCustomerGroupIds([$groupId])
+                    ->setIsActive(true)->setWebsiteIds([$store->getWebsiteId()])->setCustomerGroupIds([$groupId])
                     ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_NO_COUPON)
                     ->setSimpleAction(Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION)->setDiscountAmount($percent)
                     ->setSortOrder($priority)->loadPost(['actions' => [
@@ -915,10 +915,10 @@ function partialFptProduct(
         ->setSku('partial-fpt-' . uniqid())->setName('Partial FPT item')->setPrice(1.0)
         ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->setTaxClassId($taxClassId)->setWebsiteIds([(int) $store->getWebsiteId()])
+        ->setTaxClassId($taxClassId)->setWebsiteIds([$store->getWebsiteId()])
         ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 20, 'is_qty_decimal' => $fractionalQty]);
     foreach ($fees as $attribute => $price) {
-        $product->setData($attribute, [['website_id' => (int) $store->getWebsiteId(), 'country' => 'US', 'state' => '*', 'price' => $price]]);
+        $product->setData($attribute, [['website_id' => $store->getWebsiteId(), 'country' => 'US', 'state' => '*', 'price' => $price]]);
     }
     $product->save();
     return Mage::getModel('catalog/product')->setStoreId($store->getId())->load($product->getId());
@@ -979,7 +979,7 @@ it('invoices and refunds fixed product tax and a shipping discount over two invo
         $connection->update(Mage::getSingleton('core/resource')->getTableName('salesrule/rule'), ['is_active' => 0]);
         $groupId = Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
         Mage::getModel('salesrule/rule')->setName('Items and shipping')->setIsActive(true)
-            ->setWebsiteIds([(int) $store->getWebsiteId()])->setCustomerGroupIds([$groupId])
+            ->setWebsiteIds([$store->getWebsiteId()])->setCustomerGroupIds([$groupId])
             ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_NO_COUPON)
             ->setSimpleAction(Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION)->setDiscountAmount(10.0)
             ->setApplyToShipping()->save();
@@ -998,7 +998,7 @@ it('invoices and refunds fixed product tax and a shipping discount over two invo
         $quote->getShippingAddress()->addData($address)->setCollectShippingRates(true);
         $skus = [];
         for ($line = 0; $line < 3; $line++) {
-            $fixture = WeeeDiscountFixture::createProduct('shipping-fee-' . uniqid(), $attribute, [(int) $store->getWebsiteId()], 1.0, feeAmount: 0.12);
+            $fixture = WeeeDiscountFixture::createProduct('shipping-fee-' . uniqid(), $attribute, [$store->getWebsiteId()], 1.0, feeAmount: 0.12);
             $product = Mage::getModel('catalog/product')->setStoreId((int) $store->getId())->load($fixture['product']->getId());
             $cart->addProduct($quote, $product, new Maho\DataObject(['qty' => 1]), save: false);
             $skus[] = $product->getSku();

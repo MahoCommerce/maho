@@ -100,7 +100,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     public function setAttributeSetFilter(array|int|string|null $setId): static
     {
         if (is_array($setId)) {
-            if (!empty($setId)) {
+            if ($setId !== []) {
                 // Use a subquery instead of JOIN+GROUP BY to avoid ONLY_FULL_GROUP_BY violations
                 $adapter = $this->getConnection();
                 $subquery = $adapter->select()
@@ -265,7 +265,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      */
     public function addSetInfo(bool $flag = true): static
     {
-        $this->_addSetInfoFlag = (bool) $flag;
+        $this->_addSetInfoFlag = $flag;
         return $this;
     }
 

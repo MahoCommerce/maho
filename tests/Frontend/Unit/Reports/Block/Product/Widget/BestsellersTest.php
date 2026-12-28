@@ -41,18 +41,18 @@ function bestsellerOrder(int $productId, int $storeId, int $qty): Mage_Sales_Mod
     return $order;
 }
 
-describe('Bestsellers widget block', function () {
-    beforeEach(function () {
+describe('Bestsellers widget block', function (): void {
+    beforeEach(function (): void {
         $this->block = new Mage_Reports_Block_Product_Widget_Bestsellers();
     });
 
-    it('exposes sensible defaults', function () {
+    it('exposes sensible defaults', function (): void {
         expect($this->block->getPeriod())->toBe('all_time');
         expect($this->block->getProductsCount())->toBe(5);
         expect($this->block->onlyInStock())->toBeTrue();
     });
 
-    it('includes the period in the cache key so different periods cache separately', function () {
+    it('includes the period in the cache key so different periods cache separately', function (): void {
         $this->block->setPeriod('last_7_days');
         expect($this->block->getCacheKeyInfo())->toContain('last_7_days');
 
@@ -60,14 +60,13 @@ describe('Bestsellers widget block', function () {
         expect($this->block->getCacheKeyInfo())->toContain('year');
     });
 
-    it('keys the cache by store date so rolling periods refresh daily', function () {
+    it('keys the cache by store date so rolling periods refresh daily', function (): void {
         $today = Mage::app()->getLocale()->utcToStore()->format(Mage_Core_Model_Locale::DATE_FORMAT);
         expect($this->block->getCacheKeyInfo())->toContain($today);
     });
 
-    it('puts the most sold product first, and ignores canceled orders and other stores', function () {
+    it('puts the most sold product first, and ignores canceled orders and other stores', function (): void {
         $prepare = new ReflectionMethod($this->block, '_prepareStorefrontCollection');
-        $prepare->setAccessible(true);
 
         // Products the storefront collection accepts, so the orders below are the only variable
         $candidateIds = Mage::getResourceModel('catalog/product_collection')
@@ -96,13 +95,12 @@ describe('Bestsellers widget block', function () {
         // Other suites leave orders behind, so out-sell every one of them rather than assume none
         $orders = [bestsellerOrder($bestseller, $storeId, 1000000)];
         $orders[] = bestsellerOrder($decoy, $storeId, 3000000)->setState(Mage_Sales_Model_Order::STATE_CANCELED, true)->save();
-        if ($otherStoreIds) {
-            $orders[] = bestsellerOrder($decoy, (int) reset($otherStoreIds), 2000000);
+        if ($otherStoreIds !== []) {
+            $orders[] = bestsellerOrder($decoy, reset($otherStoreIds), 2000000);
         }
 
         try {
             $method = new ReflectionMethod($this->block, '_getProductCollection');
-            $method->setAccessible(true);
             $collection = $method->invoke($this->block);
 
             expect($collection)->toBeInstanceOf(Mage_Catalog_Model_Resource_Product_Collection::class)
@@ -116,13 +114,13 @@ describe('Bestsellers widget block', function () {
         }
     });
 
-    it('orders products by an explicit id list using portable SQL', function () {
+    it('orders products by an explicit id list using portable SQL', function (): void {
         $ids = Mage::getResourceModel('catalog/product_collection')
             ->setVisibility(Mage_Catalog_Model_Product_Visibility::getVisibleInCatalogIds())
             ->addStoreFilter()
             ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
             ->getAllIds();
-        $ids = array_values(array_map('intval', $ids));
+        $ids = array_values(array_map(intval(...), $ids));
 
         if (count($ids) < 2) {
             $this->markTestSkipped('Not enough enabled products to assert ordering.');
@@ -132,13 +130,12 @@ describe('Bestsellers widget block', function () {
         $ids = array_slice(array_reverse($ids), 0, 5);
 
         $method = new ReflectionMethod($this->block, '_getOrderByIdsExpr');
-        $method->setAccessible(true);
         $expr = $method->invoke($this->block, $ids);
 
         $collection = Mage::getResourceModel('catalog/product_collection')->addIdFilter($ids);
         $collection->getSelect()->order($expr);
 
-        $loaded = array_values(array_map(fn($p) => (int) $p->getId(), $collection->getItems()));
+        $loaded = array_values(array_map(fn($p): int => (int) $p->getId(), $collection->getItems()));
         expect($loaded)->toBe($ids);
     });
 });

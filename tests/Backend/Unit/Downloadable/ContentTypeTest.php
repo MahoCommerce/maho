@@ -26,14 +26,14 @@ function mahoDownloadOf(string $name, string $content): Mage_Downloadable_Helper
         ->setResource($name, Mage_Downloadable_Helper_Download::LINK_TYPE_FILE);
 }
 
-afterEach(function () {
+afterEach(function (): void {
     if (isset($this->mahoDownloadFile)) {
         Mage::getStorage('downloadable')->delete($this->mahoDownloadFile);
         unset($this->mahoDownloadFile);
     }
 });
 
-it('serves the declared type rather than the type it reads from the file', function () {
+it('serves the declared type rather than the type it reads from the file', function (): void {
     Mage::getConfig()->setNode('global/mime/types/xmahopack', 'application/vnd.maho-pack');
 
     // The content is plain text, so sniffing alone answers text/plain.
@@ -42,7 +42,7 @@ it('serves the declared type rather than the type it reads from the file', funct
     expect($download->getContentType())->toBe('application/vnd.maho-pack');
 });
 
-it('reads the type from the file when the node declares none', function () {
+it('reads the type from the file when the node declares none', function (): void {
     $download = mahoDownloadOf('mahotest-download.txt', 'plain text content');
 
     expect($download->getContentType())->toStartWith('text/plain');

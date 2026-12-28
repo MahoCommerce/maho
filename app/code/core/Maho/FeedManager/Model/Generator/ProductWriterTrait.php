@@ -86,7 +86,7 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
         // The JSON builder also defines the fields of a JSONL feed
         if (in_array($format, ['json', 'jsonl'], true) && $this->_feed->getJsonStructure()) {
             $decoded = Mage::helper('core')->jsonDecode($this->_feed->getJsonStructure());
-            if (is_array($decoded) && !empty($decoded)) {
+            if (is_array($decoded) && $decoded !== []) {
                 $this->_jsonStructureParsed = $decoded;
             }
         }
@@ -458,7 +458,7 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
             foreach ($matches as $match) {
                 [$fullMatch, $offset] = $match[0];
                 $config = Maho_FeedManager_Model_Feed_Fields::parseField($match[1][0]);
-                if (empty($config)) {
+                if ($config === []) {
                     continue;
                 }
 
@@ -685,7 +685,7 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
     protected function _formatPrice(float|string|null $price, Maho_FeedManager_Model_Feed $feed): string
     {
         $price = (float) ($price ?? 0);
-        $decimals = (int) ($feed->getPriceDecimals() ?? 2);
+        $decimals = $feed->getPriceDecimals() ?? 2;
         $decimalPoint = $feed->getPriceDecimalPoint() ?: '.';
         $thousandsSep = $feed->getPriceThousandsSep() ?? '';
         $currency = $feed->getPriceCurrency() ?: Mage::app()->getStore($feed->getStoreId())->getBaseCurrencyCode();

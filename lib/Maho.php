@@ -88,7 +88,7 @@ final class Maho
                 \Maho\ComposerPlugin\ApiPermissionCompiler::compileRuntime($outputDir, $log);
             }
         } catch (\Throwable $e) {
-            return [false, $e->getMessage() . (empty($messages) ? '' : "\n" . implode("\n", $messages))];
+            return [false, $e->getMessage() . ($messages === [] ? '' : "\n" . implode("\n", $messages))];
         }
 
         // Drop the cached attributes singleton so the next call re-reads the new file.
@@ -290,7 +290,7 @@ final class Maho
     public static function errorReport(array $reportData = [], int $httpResponseCode = 503): void
     {
         $reportIdMessage = '';
-        if ($reportData) {
+        if ($reportData !== []) {
             $reportId   = abs((int) (microtime(true) * random_int(100, 1000)));
             $reportDir = Mage::getBaseDir('var') . '/report';
             if (!file_exists($reportDir)) {

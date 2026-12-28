@@ -16,16 +16,16 @@ function api2ImageFileName(array $data): string
     return $class->getMethod('_getFileName')->invoke($resource, $data);
 }
 
-describe('legacy REST product image file name', function () {
-    it('keeps a plain file name and appends the extension of the mime type', function () {
+describe('legacy REST product image file name', function (): void {
+    it('keeps a plain file name and appends the extension of the mime type', function (): void {
         expect(api2ImageFileName(['file_name' => 'front', 'file_mime_type' => 'image/png']))->toBe('front.png');
     });
 
-    it('defaults to image when no file name is given', function () {
+    it('defaults to image when no file name is given', function (): void {
         expect(api2ImageFileName(['file_mime_type' => 'image/jpeg']))->toBe('image.jpg');
     });
 
-    it('strips directory separators and traversal from the file name', function () {
+    it('strips directory separators and traversal from the file name', function (): void {
         $name = api2ImageFileName(['file_name' => '../../../public/shell', 'file_mime_type' => 'image/png']);
         expect($name)->not->toContain('/')->not->toContain('\\');
         expect(basename($name))->toBe($name);
@@ -35,7 +35,7 @@ describe('legacy REST product image file name', function () {
         expect($name)->not->toContain('/')->not->toContain('\\');
     });
 
-    it('never yields a bare dot name', function () {
+    it('never yields a bare dot name', function (): void {
         expect(api2ImageFileName(['file_name' => '..', 'file_mime_type' => 'image/png']))->toBe('image.png');
         $name = api2ImageFileName(['file_name' => '///', 'file_mime_type' => 'image/png']);
         expect(pathinfo($name, PATHINFO_FILENAME))->toMatch('/^[a-z0-9_]+$/i');

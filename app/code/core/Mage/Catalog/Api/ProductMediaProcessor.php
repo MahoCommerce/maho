@@ -108,7 +108,7 @@ final class ProductMediaProcessor extends \Maho\ApiPlatform\Processor
         }
         $file = (string) ($newest['file'] ?? '');
         $dto->file = $file;
-        $dto->url = $file !== '' ? (string) $product->getMediaConfig()->getMediaUrl($file) : null;
+        $dto->url = $file !== '' ? $product->getMediaConfig()->getMediaUrl($file) : null;
         $dto->label = ($newest['label'] ?? null) ?: null;
         $dto->position = (int) ($newest['position'] ?? 0);
         $dto->disabled = (bool) ($newest['disabled'] ?? false);

@@ -10,13 +10,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('SOAP list of agreements', function () {
-    beforeEach(function () {
+describe('SOAP list of agreements', function (): void {
+    beforeEach(function (): void {
         $default = Mage::app()->getDefaultStoreView();
         $this->second = Mage::getModel('core/store')
             ->setCode('agreement_' . substr(uniqid(), -8))
-            ->setWebsiteId((int) $default->getWebsiteId())
-            ->setGroupId((int) $default->getGroupId())
+            ->setWebsiteId($default->getWebsiteId())
+            ->setGroupId($default->getGroupId())
             ->setName('Agreement second store')
             ->setIsActive()
             ->setSortOrder(99)
@@ -32,12 +32,12 @@ describe('SOAP list of agreements', function () {
         Mage::app()->reinitStores();
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->second->delete();
         Mage::app()->reinitStores();
     });
 
-    it('resolves the directives for the store view of the quote', function () {
+    it('resolves the directives for the store view of the quote', function (): void {
         $agreement = Mage::getModel('checkout/agreement')
             ->setName('Directive probe SOAP')
             ->setIsActive(true)

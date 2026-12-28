@@ -73,7 +73,7 @@ function categoryViaApi(array $body, ?int $id = null, bool $delete = false): arr
         'PUT' => new Put(),
         default => new Post(),
     };
-    return AdminApiParity::api($request, fn() => new CategoryProcessor(AdminApiParity::adminSecurity())
+    return AdminApiParity::api($request, fn(): ?Category => new CategoryProcessor(AdminApiParity::adminSecurity())
         ->process($delete ? null : $dto, $operation, $id ? ['id' => $id] : [], ['request' => $request]));
 }
 
@@ -101,17 +101,17 @@ function categoryParityCleanup(): void
     Mage::unregister('isSecureArea');
 }
 
-beforeEach(function () {
-    $this->rootId = (int) Mage::app()->getDefaultStoreView()->getRootCategoryId();
+beforeEach(function (): void {
+    $this->rootId = Mage::app()->getDefaultStoreView()->getRootCategoryId();
     categoryParityCleanup();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     categoryParityCleanup();
     categoryParityUnregister();
 });
 
-it('creates a category under the same parent on both transports', function () {
+it('creates a category under the same parent on both transports', function (): void {
     $admin = categoryViaAdmin('save', ['parent' => $this->rootId, 'general' => ['name' => 'Pest Parity Admin', 'is_active' => 1, 'include_in_menu' => 1]]);
     $api = categoryViaApi(['name' => 'Pest Parity Api', 'parentId' => $this->rootId]);
 
@@ -124,7 +124,7 @@ it('creates a category under the same parent on both transports', function () {
         ->and($api['result']->urlKey)->toBe('pest-parity-api');
 });
 
-it('refuses a parent that does not exist on both transports', function () {
+it('refuses a parent that does not exist on both transports', function (): void {
     $admin = categoryViaAdmin('save', ['parent' => 999999999, 'general' => ['name' => 'Pest Parity Orphan', 'is_active' => 1, 'include_in_menu' => 1]]);
     $api = categoryViaApi(['name' => 'Pest Parity Orphan', 'parentId' => 999999999]);
 
@@ -133,7 +133,7 @@ it('refuses a parent that does not exist on both transports', function () {
         ->and($api['errors'])->toBe(['Parent category not found']);
 });
 
-it('refuses a category without a name on both transports', function () {
+it('refuses a category without a name on both transports', function (): void {
     $admin = categoryViaAdmin('save', ['parent' => $this->rootId, 'general' => ['name' => ' ', 'is_active' => 1, 'include_in_menu' => 1]]);
     $api = categoryViaApi(['name' => ' ', 'parentId' => $this->rootId]);
 
@@ -143,7 +143,7 @@ it('refuses a category without a name on both transports', function () {
         ->and($api['errors'])->toBe(['Attribute "Name" is required.']);
 });
 
-it('refuses a layout update that names a template path on both transports', function () {
+it('refuses a layout update that names a template path on both transports', function (): void {
     $xml = '<reference name="content"><block type="core/template" template="../../../../app/etc/local.xml"/></reference>';
     $admin = categoryViaAdmin('save', ['parent' => $this->rootId, 'general' => ['name' => 'Pest Parity Layout', 'is_active' => 1, 'include_in_menu' => 1, 'custom_layout_update' => $xml]]);
     $api = categoryViaApi(['name' => 'Pest Parity Layout', 'parentId' => $this->rootId, 'customLayoutUpdate' => $xml]);
@@ -153,7 +153,7 @@ it('refuses a layout update that names a template path on both transports', func
         ->and($admin['errors'])->toBe(['Category save error: ' . $api['errors'][0]]);
 });
 
-it('refuses a sort order that the catalog does not have on both transports', function () {
+it('refuses a sort order that the catalog does not have on both transports', function (): void {
     $admin = categoryViaAdmin('save', ['parent' => $this->rootId, 'general' => ['name' => 'Pest Parity Sort', 'is_active' => 1, 'include_in_menu' => 1, 'available_sort_by' => ['not_a_sort_code']]]);
     $api = categoryViaApi(['name' => 'Pest Parity Sort', 'parentId' => $this->rootId, 'availableSortBy' => ['not_a_sort_code']]);
 
@@ -162,7 +162,7 @@ it('refuses a sort order that the catalog does not have on both transports', fun
         ->and($admin['errors'])->toBe(['Category save error: ' . $api['errors'][0]]);
 });
 
-it('refuses to delete the root category of a store on both transports', function () {
+it('refuses to delete the root category of a store on both transports', function (): void {
     $admin = categoryViaAdmin('delete', ['id' => $this->rootId]);
     $api = categoryViaApi([], $this->rootId, delete: true);
 
@@ -172,7 +172,7 @@ it('refuses to delete the root category of a store on both transports', function
         ->and(Mage::getModel('catalog/category')->load($this->rootId)->getId())->not->toBeNull();
 });
 
-it('deletes a category on both transports', function () {
+it('deletes a category on both transports', function (): void {
     $forAdmin = categoryParityCreate('Pest Parity Delete Admin', $this->rootId);
     $forApi = categoryParityCreate('Pest Parity Delete Api', $this->rootId);
 
@@ -185,7 +185,7 @@ it('deletes a category on both transports', function () {
         ->and(Mage::getModel('catalog/category')->load($forApi->getId())->getId())->toBeNull();
 });
 
-it('refuses to move a root category on both transports', function () {
+it('refuses to move a root category on both transports', function (): void {
     $target = categoryParityCreate('Pest Parity Root Target', Mage_Catalog_Model_Category::TREE_ROOT_ID);
     $root = categoryParityCreate('Pest Parity Root', Mage_Catalog_Model_Category::TREE_ROOT_ID);
 
@@ -197,7 +197,7 @@ it('refuses to move a root category on both transports', function () {
         ->and($api['errors'])->toBe(['A root category cannot be moved.']);
 });
 
-it('refuses to move a category under its own subcategory on both transports', function () {
+it('refuses to move a category under its own subcategory on both transports', function (): void {
     $parent = categoryParityCreate('Pest Parity Parent', $this->rootId);
     $child = categoryParityCreate('Pest Parity Child', (int) $parent->getId());
 
@@ -211,7 +211,7 @@ it('refuses to move a category under its own subcategory on both transports', fu
         ->and((int) Mage::getModel('catalog/category')->load($parent->getId())->getParentId())->toBe($this->rootId);
 });
 
-it('moves a category on both transports', function () {
+it('moves a category on both transports', function (): void {
     $target = categoryParityCreate('Pest Parity Target', $this->rootId);
     $forAdmin = categoryParityCreate('Pest Parity Move Admin', $this->rootId);
     $forApi = categoryParityCreate('Pest Parity Move Api', $this->rootId);
@@ -225,7 +225,7 @@ it('moves a category on both transports', function () {
         ->and($api['result']->parentId)->toBe((int) $target->getId());
 });
 
-it('reverts a store view value with use default, which the API refuses without a store view', function () {
+it('reverts a store view value with use default, which the API refuses without a store view', function (): void {
     $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     $category = categoryParityCreate('Pest Parity Default', $this->rootId);
     Mage::getModel('catalog/category')->setStoreId($storeId)->load($category->getId())->setData('meta_title', 'Store title')->save();

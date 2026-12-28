@@ -19,8 +19,8 @@ function createActiveCard(): Maho_Giftcard_Model_Giftcard
     return $card;
 }
 
-describe('Giftcard Website Associations (junction)', function () {
-    test('setWebsiteIds persists to the junction and survives reload', function () {
+describe('Giftcard Website Associations (junction)', function (): void {
+    test('setWebsiteIds persists to the junction and survives reload', function (): void {
         $card = createActiveCard();
         $card->setWebsiteIds([1]);
         $card->save();
@@ -31,24 +31,24 @@ describe('Giftcard Website Associations (junction)', function () {
         $card->delete();
     });
 
-    test('a new card saved without explicit associations defaults to the current website', function () {
+    test('a new card saved without explicit associations defaults to the current website', function (): void {
         $card = createActiveCard();
         $card->save();
 
         $reloaded = Mage::getModel('giftcard/giftcard')->load($card->getId());
-        expect($reloaded->getWebsiteIds())->toBe([(int) Mage::app()->getStore()->getWebsiteId()]);
+        expect($reloaded->getWebsiteIds())->toBe([Mage::app()->getStore()->getWebsiteId()]);
 
         $card->delete();
     });
 
-    test('setWebsiteIds canonicalizes to a sorted, unique, positive set', function () {
+    test('setWebsiteIds canonicalizes to a sorted, unique, positive set', function (): void {
         $card = createActiveCard();
         $card->setWebsiteIds([5, 1, 5, 0, -3]);
 
         expect($card->getWebsiteIds())->toBe([1, 5]);
     });
 
-    test('loadByCode hydrates the associations without a junction query per read', function () {
+    test('loadByCode hydrates the associations without a junction query per read', function (): void {
         $card = createActiveCard();
         $card->setWebsiteIds([1]);
         $card->save();
@@ -63,7 +63,7 @@ describe('Giftcard Website Associations (junction)', function () {
         }
     });
 
-    test('membership validation follows the junction', function () {
+    test('membership validation follows the junction', function (): void {
         $card = createActiveCard();
         $card->setWebsiteIds([1]);
         $card->save();
@@ -75,17 +75,17 @@ describe('Giftcard Website Associations (junction)', function () {
         $card->delete();
     });
 
-    test('an explicit empty website set is rejected', function () {
+    test('an explicit empty website set is rejected', function (): void {
         $card = createActiveCard();
         $card->setData('website_ids', []);
 
-        expect(fn() => $card->save())->toThrow(
+        expect(fn(): Maho_Giftcard_Model_Giftcard => $card->save())->toThrow(
             Mage_Core_Exception::class,
             'A gift card must be associated with at least one website.',
         );
     });
 
-    test('a save that did not touch associations leaves the junction alone', function () {
+    test('a save that did not touch associations leaves the junction alone', function (): void {
         $card = createActiveCard();
         $card->setWebsiteIds([1]);
         $card->save();
@@ -103,7 +103,7 @@ describe('Giftcard Website Associations (junction)', function () {
         $card->delete();
     });
 
-    test('getWebsite() fails loudly for a card with no associations instead of adopting the current website', function () {
+    test('getWebsite() fails loudly for a card with no associations instead of adopting the current website', function (): void {
         $card = createActiveCard();
         $card->setWebsiteIds([1]);
         $card->save();
@@ -130,7 +130,7 @@ describe('Giftcard Website Associations (junction)', function () {
         }
     });
 
-    test('websites with different base currencies cannot be associated to one card', function () {
+    test('websites with different base currencies cannot be associated to one card', function (): void {
         $website = Mage::getModel('core/website');
         $website->setCode('gc_currency_test_' . uniqid());
         $website->setName('Giftcard Currency Test Website');
@@ -150,7 +150,7 @@ describe('Giftcard Website Associations (junction)', function () {
             $card = createActiveCard();
             $card->setWebsiteIds([1, (int) $website->getId()]);
 
-            expect(fn() => $card->save())->toThrow(
+            expect(fn(): Maho_Giftcard_Model_Giftcard => $card->save())->toThrow(
                 Mage_Core_Exception::class,
                 'A gift card can only be assigned to websites that share the same base currency.',
             );
@@ -159,7 +159,7 @@ describe('Giftcard Website Associations (junction)', function () {
         }
     });
 
-    test('an existing card cannot be re-scoped to websites with a different base currency', function () {
+    test('an existing card cannot be re-scoped to websites with a different base currency', function (): void {
         $website = Mage::getModel('core/website');
         $website->setCode('gc_rescope_test_' . uniqid());
         $website->setName('Giftcard Re-scope Test Website');
@@ -197,8 +197,8 @@ describe('Giftcard Website Associations (junction)', function () {
     });
 });
 
-describe('Giftcard 1.0.0 -> 1.1.0 website migration', function () {
-    afterEach(function () {
+describe('Giftcard 1.0.0 -> 1.1.0 website migration', function (): void {
+    afterEach(function (): void {
         // A mid-test failure must not leak the legacy column into the shared test database
         $setup = new Mage_Core_Model_Resource_Setup('giftcard_setup');
         $connection = $setup->getConnection();
@@ -208,7 +208,7 @@ describe('Giftcard 1.0.0 -> 1.1.0 website migration', function () {
         }
     });
 
-    test('backfills the junction from the legacy column and drops it', function () {
+    test('backfills the junction from the legacy column and drops it', function (): void {
         $setup = new Mage_Core_Model_Resource_Setup('giftcard_setup');
         $connection = $setup->getConnection();
         $giftcardTable = $setup->getTable('giftcard/giftcard');
@@ -246,11 +246,11 @@ describe('Giftcard 1.0.0 -> 1.1.0 website migration', function () {
             $select = $connection->select()
                 ->from($junctionTable, ['website_id'])
                 ->where('giftcard_id = ?', $giftcardId);
-            expect(array_map('intval', $connection->fetchCol($select)))->toBe([1]);
+            expect(array_map(intval(...), $connection->fetchCol($select)))->toBe([1]);
 
             expect($connection->tableColumnExists($giftcardTable, 'website_id'))->toBeFalse();
             $runScript();
-            expect(array_map('intval', $connection->fetchCol($select)))->toBe([1]);
+            expect(array_map(intval(...), $connection->fetchCol($select)))->toBe([1]);
         } finally {
             $connection->delete($giftcardTable, ['giftcard_id = ?' => $giftcardId]);
         }

@@ -849,7 +849,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
         if (!is_array($productIds)) {
             $this->_getSession()->addError($this->__('Please select product(s).'));
         } else {
-            if (!empty($productIds)) {
+            if ($productIds !== []) {
                 try {
                     foreach ($productIds as $productId) {
                         $this->_getService()->delete($this->_getService()->getById((int) $productId));
@@ -901,7 +901,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     #[\Deprecated('Mage_Catalog_Service_Product::updateStatus() makes this check')]
     public function _validateMassStatus(array $productIds, int $status): void
     {
-        if ($status == Mage_Catalog_Model_Product_Status::STATUS_ENABLED) {
+        if ($status === Mage_Catalog_Model_Product_Status::STATUS_ENABLED) {
             $this->_getService()->assertHaveSku($productIds);
         }
     }

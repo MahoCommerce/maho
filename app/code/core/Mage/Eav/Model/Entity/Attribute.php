@@ -176,7 +176,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
         }
 
         $defaultValue   = $this->getDefaultValue();
-        $hasDefaultValue = ((string) $defaultValue != '');
+        $hasDefaultValue = ((string) $defaultValue !== '');
 
         if ($this->getBackendType() == 'decimal' && $hasDefaultValue) {
             // Use NumberFormatter to validate and normalize the number
@@ -449,7 +449,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
         $isShowCondition = $column === 'depends_on';
         $dependents = $isShowCondition && $this->getId() ? $this->getDependentAttributeCodes() : [];
-        if ($dependents) {
+        if ($dependents !== []) {
             $errors->addError($column, $helper->__('This attribute cannot have a condition, because the condition of %s reads it.', implode(', ', $dependents)));
         }
         if (!\Maho\Data\Form\Condition::isValid($condition)) {
@@ -472,7 +472,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
                 $errors->addError($column, $helper->__('The condition cannot read %s, because %s has a condition of its own.', $field, $field));
             }
             $unknown = array_diff($values, [...array_column($sources[$field]['options'], 'value'), \Maho\Data\Form\Condition::ANY_VALUE]);
-            if ($unknown) {
+            if ($unknown !== []) {
                 $errors->addError($column, $helper->__('The field %s has no option with the value %s.', $field, implode(', ', $unknown)));
             }
         }
@@ -662,7 +662,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      */
     public function getSetRemoveQuestion(Mage_Eav_Model_Entity_Attribute_Set $set, array $attributes): ?string
     {
-        if (!$attributes) {
+        if ($attributes === []) {
             return null;
         }
         $helper = Mage::helper('eav');

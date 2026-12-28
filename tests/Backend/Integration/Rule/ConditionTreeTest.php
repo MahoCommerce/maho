@@ -32,6 +32,9 @@ function treeRoot(array $children, string $type = 'salesrule/rule_condition_comb
     return ['type' => $type, 'aggregator' => 'all', 'value' => true, 'conditions' => $children];
 }
 
+/**
+ * @param array{errors: list<array{field: string, message: string}>, ...} $result
+ */
 function treeErrorFields(array $result): array
 {
     return array_column($result['errors'], 'field');
@@ -60,6 +63,9 @@ function treeCategoryId(): int
     );
 }
 
+/**
+ * @param array{type: string, label?: string, conditions?: list<array>, ...} $tree
+ */
 function treeWithoutLabels(array $tree): array
 {
     unset($tree['label']);
@@ -113,7 +119,7 @@ describe('condition metadata', function (): void {
         $subselect = $types['salesrule/rule_condition_product_subselect'];
         expect(array_column($subselect['attributes'], 'code'))->toBe(['qty', 'base_row_total'])
             ->and($subselect['attributes'][0]['inputType'])->toBe('numeric')
-            ->and(count($subselect['attributes'][0]['operators']))->toBe(8)
+            ->and($subselect['attributes'][0]['operators'])->toHaveCount(8)
             ->and($subselect['value']['options'])->toBe([]);
 
         $address = array_column($types['salesrule/rule_condition_address']['attributes'], null, 'code');
@@ -154,7 +160,7 @@ describe('condition metadata', function (): void {
         Mage_Rule_Model_Condition_Abstract::setTranslateLabels(false);
         $inside = Mage_Rule_Model_Condition_Metadata::runInLocale(
             'en_US',
-            fn() => [Mage_Rule_Model_Condition_Abstract::getTranslateLabels(), (int) Mage::app()->getStore()->getId()],
+            fn(): array => [Mage_Rule_Model_Condition_Abstract::getTranslateLabels(), (int) Mage::app()->getStore()->getId()],
         );
         expect($inside)->toBe([true, 0])
             ->and(Mage_Rule_Model_Condition_Abstract::getTranslateLabels())->toBeFalse();
@@ -323,7 +329,7 @@ describe('condition tree writer', function (): void {
         ])));
         $writer->replaceTree($rule, 'conditions', $clean);
 
-        $wire = Mage_Rule_Model_Condition_Metadata::runInLocale('en_US', fn() => $writer->readTree($rule, 'conditions'));
+        $wire = Mage_Rule_Model_Condition_Metadata::runInLocale('en_US', fn(): array => $writer->readTree($rule, 'conditions'));
         expect(treeWithoutLabels($wire))->toBe([
             'type' => 'salesrule/rule_condition_combine',
             'aggregator' => 'all',

@@ -99,7 +99,7 @@ function salesOperationAclProvide(string $operationName): bool
 it('checks the ACL path of each GraphQL operation before the read', function (string $operationName, string $aclPath): void {
     $user = AdminRoleFixture::login(['admin/sales', 'admin/sales/order']);
     try {
-        expect(fn() => salesOperationAclProvide($operationName))
+        expect(fn(): bool => salesOperationAclProvide($operationName))
             ->toThrow(AccessDeniedHttpException::class, $aclPath);
     } finally {
         AdminRoleFixture::delete($user);

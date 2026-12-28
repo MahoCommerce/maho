@@ -40,7 +40,7 @@ final class DataflowAdapterProbe
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     DataflowAdapterProbe::$constructed = false;
     DataflowAdapterProbe::$finished = false;
 });
@@ -54,8 +54,8 @@ function dataflowSystemProfileAdapters(): array
     return array_values(array_unique($matches[1]));
 }
 
-describe('Dataflow batch adapter', function () {
-    it('accepts the adapters of the system profiles and of the profile wizard', function () {
+describe('Dataflow batch adapter', function (): void {
+    it('accepts the adapters of the system profiles and of the profile wizard', function (): void {
         $adapters = [
             ...dataflowSystemProfileAdapters(),
             ...array_values(Mage_Dataflow_Model_Profile::GUI_ADAPTERS),
@@ -69,14 +69,14 @@ describe('Dataflow batch adapter', function () {
         }
     });
 
-    it('creates an adapter that is allowed', function () {
+    it('creates an adapter that is allowed', function (): void {
         expect(Mage_Dataflow_Model_Batch::createAdapter('dataflow/convert_adapter_io'))
             ->toBeInstanceOf(Mage_Dataflow_Model_Convert_Adapter_Io::class);
     });
 
-    it('refuses a class that is not a Dataflow adapter before it creates the class', function (mixed $adapter) {
+    it('refuses a class that is not a Dataflow adapter before it creates the class', function (mixed $adapter): void {
         expect(Mage_Dataflow_Model_Batch::isAdapterAllowed($adapter))->toBeFalse();
-        expect(fn() => Mage_Dataflow_Model_Batch::createAdapter($adapter))
+        expect(fn(): Mage_Dataflow_Model_Convert_Adapter_Interface => Mage_Dataflow_Model_Batch::createAdapter($adapter))
             ->toThrow(Mage_Core_Exception::class, 'The declared adapter was not found or is not a Dataflow adapter.');
         expect(DataflowAdapterProbe::$constructed)->toBeFalse();
     })->with([
@@ -93,7 +93,7 @@ describe('Dataflow batch adapter', function () {
         'null' => [null],
     ]);
 
-    it('does not create or finish a stored class that is not a Dataflow adapter', function () {
+    it('does not create or finish a stored class that is not a Dataflow adapter', function (): void {
         $batch = Mage::getModel('dataflow/batch')->setAdapter(DataflowAdapterProbe::class);
 
         expect(fn() => $batch->beforeFinish())
@@ -103,8 +103,8 @@ describe('Dataflow batch adapter', function () {
     });
 });
 
-describe('Dataflow parsers', function () {
-    it('refuses an adapter that is not a Dataflow adapter before it creates the class', function (string $parserClass) {
+describe('Dataflow parsers', function (): void {
+    it('refuses an adapter that is not a Dataflow adapter before it creates the class', function (string $parserClass): void {
         $locale = setlocale(LC_ALL, '0');
         $profile = new Mage_Dataflow_Model_Convert_Profile();
         $parser = new $parserClass();
@@ -130,8 +130,8 @@ describe('Dataflow parsers', function () {
     ]);
 });
 
-describe('Dataflow session iterator', function () {
-    it('does not create a mapper or an adapter of a class that the profile chooses', function (string $method, string $interface) {
+describe('Dataflow session iterator', function (): void {
+    it('does not create a mapper or an adapter of a class that the profile chooses', function (string $method, string $interface): void {
         require_once dirname(__DIR__, 5) . '/app/code/core/Mage/Dataflow/Model/Convert/Iterator.php';
         $iterator = new Mage_Dataflow_Model_Session_Adapter_Iterator();
 
@@ -144,7 +144,7 @@ describe('Dataflow session iterator', function () {
         'adapter' => ['saveRow', Mage_Dataflow_Model_Convert_Adapter_Interface::class],
     ]);
 
-    it('creates an adapter that is a Dataflow adapter', function () {
+    it('creates an adapter that is a Dataflow adapter', function (): void {
         require_once dirname(__DIR__, 5) . '/app/code/core/Mage/Dataflow/Model/Convert/Iterator.php';
         $iterator = new Mage_Dataflow_Model_Session_Adapter_Iterator();
 

@@ -26,9 +26,9 @@ class Mage_SalesRule_Model_Resource_Coupon_Usage extends Mage_Core_Model_Resourc
     public function updateCustomerCouponTimesUsed(int $customerId, int $couponId, bool $decrement = false): void
     {
         if ($decrement) {
-            $this->decrementCustomerTimesUsed((int) $customerId, (int) $couponId);
+            $this->decrementCustomerTimesUsed($customerId, $couponId);
         } else {
-            $this->incrementCustomerTimesUsed((int) $customerId, (int) $couponId);
+            $this->incrementCustomerTimesUsed($customerId, $couponId);
         }
     }
 

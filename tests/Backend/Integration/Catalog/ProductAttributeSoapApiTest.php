@@ -132,7 +132,7 @@ it('refuses an attribute code that is not valid', function (mixed $code): void {
     $input = soapAttributeInput('pest_soap_unused');
     $input['attribute_code'] = $code;
 
-    expect(fn() => soapAttributeApi()->create($input))->toThrow(Mage_Api_Exception::class, 'invalid_code')
+    expect(fn(): int => soapAttributeApi()->create($input))->toThrow(Mage_Api_Exception::class, 'invalid_code')
         ->and(soapAttributeLoad('pest_soap_code')->getId())->toBeNull();
 })->with([
     'trailing newline' => ["pest_soap_code\n"],
@@ -145,7 +145,7 @@ it('refuses an input validation class that the admin form does not offer', funct
     $input = soapAttributeInput('pest_soap_class');
     $input['additional_fields']['frontend_class'] = $class;
 
-    expect(fn() => soapAttributeApi()->create($input))->toThrow(Mage_Api_Exception::class)
+    expect(fn(): int => soapAttributeApi()->create($input))->toThrow(Mage_Api_Exception::class)
         ->and(soapAttributeLoad('pest_soap_class')->getId())->toBeNull();
 })->with([
     'attribute break-out' => ['validate-number" onfocus="alert(1)" autofocus="'],
@@ -164,7 +164,7 @@ it('keeps an input validation class that the admin form offers', function (): vo
 it('refuses a change of the input validation class to a class that the admin form does not offer', function (): void {
     $id = soapAttributeApi()->create(soapAttributeInput('pest_soap_class'));
 
-    expect(fn() => soapAttributeApi()->update($id, ['scope' => 'global', 'additional_fields' => ['frontend_class' => '"><script>alert(1)</script>']]))
+    expect(fn(): bool => soapAttributeApi()->update($id, ['scope' => 'global', 'additional_fields' => ['frontend_class' => '"><script>alert(1)</script>']]))
         ->toThrow(Mage_Api_Exception::class)
         ->and(Mage::getModel('catalog/resource_eav_attribute')->load($id)->getFrontendClass())->toBeNull();
 });

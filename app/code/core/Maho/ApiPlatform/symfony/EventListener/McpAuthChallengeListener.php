@@ -45,12 +45,12 @@ use Symfony\Component\HttpKernel\KernelEvents;
  */
 #[AsEventListener(event: KernelEvents::REQUEST, method: 'onRequest', priority: 6)]
 #[AsEventListener(event: KernelEvents::RESPONSE, method: 'onResponse')]
-final class McpAuthChallengeListener
+final readonly class McpAuthChallengeListener
 {
     /** Set by McpDispatchProvider when a tool is refused for want of a token. */
     public const string ATTRIBUTE_AUTH_REQUIRED = '_maho_mcp_auth_required';
 
-    public function __construct(private readonly OperationAccessChecker $accessChecker) {}
+    public function __construct(private OperationAccessChecker $accessChecker) {}
 
     /**
      * Runs after the firewall, so an authenticated caller is already known.

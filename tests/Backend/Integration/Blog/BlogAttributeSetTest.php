@@ -37,12 +37,12 @@ function blogSetTestAttribute(string $entityTypeCode, string $code, array $extra
     return $attribute;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->suffix = substr(uniqid(), -6);
     $this->records = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (array_reverse($this->records) as $record) {
         if ($record->getId()) {
             $record->delete();
@@ -51,7 +51,7 @@ afterEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('gives each blog entity type a default set', function () {
+it('gives each blog entity type a default set', function (): void {
     foreach ([Maho_Blog_Model_Post::ENTITY, Maho_Blog_Model_Category::ENTITY] as $code) {
         $type = Mage::getSingleton('eav/config')->getEntityType($code);
         expect((int) $type->getDefaultAttributeSetId())->toBeGreaterThan(0)
@@ -60,7 +60,7 @@ it('gives each blog entity type a default set', function () {
     }
 });
 
-it('saves the frontend flags of a blog attribute in the additional table', function () {
+it('saves the frontend flags of a blog attribute in the additional table', function (): void {
     $attribute = $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Category::ENTITY, 'pest_flag_' . $this->suffix, [
         'is_visible_on_front' => 1,
         'is_html_allowed_on_front' => 1,
@@ -71,7 +71,7 @@ it('saves the frontend flags of a blog attribute in the additional table', funct
         ->and((int) $loaded->getData('is_html_allowed_on_front'))->toBe(1);
 });
 
-it('stores a user-defined value of a post and of a category, in the default set', function () {
+it('stores a user-defined value of a post and of a category, in the default set', function (): void {
     $postCode = 'pest_time_' . $this->suffix;
     $categoryCode = 'pest_tag_' . $this->suffix;
     $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $postCode);
@@ -106,7 +106,7 @@ it('stores a user-defined value of a post and of a category, in the default set'
         ->and(array_keys($post->getAttributes()))->toContain($postCode);
 });
 
-it('refuses a set of another entity type', function () {
+it('refuses a set of another entity type', function (): void {
     $productSetId = (int) Mage::getSingleton('eav/config')->getEntityType('catalog_product')->getDefaultAttributeSetId();
     $category = Mage::getModel('blog/category')->setData([
         'name' => 'Pest Wrong Set ' . $this->suffix,
@@ -119,7 +119,7 @@ it('refuses a set of another entity type', function () {
     $this->records[] = $category;
 });
 
-it('lists a value that is visible on the storefront', function () {
+it('lists a value that is visible on the storefront', function (): void {
     $code = 'pest_front_' . $this->suffix;
     $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $code, [
         'is_visible_on_front' => 1,
@@ -144,7 +144,7 @@ it('lists a value that is visible on the storefront', function () {
         ->and($block->getValueHtml($rows[array_search($code, array_column($rows, 'code'), true)]))->toBe('&lt;b&gt;5&lt;/b&gt; minutes');
 });
 
-it('lists the visible values in the order of the attribute set', function () {
+it('lists the visible values in the order of the attribute set', function (): void {
     $later = 'pest_later_' . $this->suffix;
     $sooner = 'pest_sooner_' . $this->suffix;
     $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $later, ['is_visible_on_front' => 1, 'sort_order' => 900]);
@@ -156,7 +156,7 @@ it('lists the visible values in the order of the attribute set', function () {
     expect(array_values(array_intersect($codes, [$later, $sooner])))->toBe([$sooner, $later]);
 });
 
-it('lists a Yes/No value of 0 as No and leaves out an empty one', function () {
+it('lists a Yes/No value of 0 as No and leaves out an empty one', function (): void {
     $code = 'pest_flag_' . $this->suffix;
     $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $code, [
         'backend_type' => 'int',
@@ -175,7 +175,7 @@ it('lists a Yes/No value of 0 as No and leaves out an empty one', function () {
         ->and($codes(null))->not->toHaveKey($code);
 });
 
-it('leaves out a value that the condition of its attribute hides', function () {
+it('leaves out a value that the condition of its attribute hides', function (): void {
     $code = 'pest_dep_front_' . $this->suffix;
     $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $code, [
         'is_visible_on_front' => 1,
@@ -191,7 +191,7 @@ it('leaves out a value that the condition of its attribute hides', function () {
         ->and($codes(0))->not->toHaveKey($code);
 });
 
-it('shows the first group on the main tab of the post edit page and adds a tab for each other group', function () {
+it('shows the first group on the main tab of the post edit page and adds a tab for each other group', function (): void {
     $setId = (int) Mage::getSingleton('eav/config')->getEntityType(Maho_Blog_Model_Post::ENTITY)->getDefaultAttributeSetId();
     $group = Mage::getModel('eav/entity_attribute_group')
         ->setAttributeSetId($setId)
@@ -224,7 +224,7 @@ it('shows the first group on the main tab of the post edit page and adds a tab f
         ->and($mainCodes)->not->toContain($other->getAttributeCode());
 });
 
-it('lists only the attributes that an admin added on the blog attribute pages', function () {
+it('lists only the attributes that an admin added on the blog attribute pages', function (): void {
     $attribute = $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, 'pest_list_' . $this->suffix);
     $type = Mage::getSingleton('eav/config')->getEntityType(Maho_Blog_Model_Post::ENTITY);
 
@@ -235,7 +235,7 @@ it('lists only the attributes that an admin added on the blog attribute pages', 
         ->and($codes)->not->toContain('store_id');
 });
 
-it('saves every blog attribute with the global scope', function () {
+it('saves every blog attribute with the global scope', function (): void {
     $attribute = $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, 'pest_scope_' . $this->suffix, [
         'is_global' => Maho_Blog_Model_Resource_Eav_Attribute::SCOPE_STORE,
     ]);
@@ -244,7 +244,7 @@ it('saves every blog attribute with the global scope', function () {
     expect((int) $loaded->getData('is_global'))->toBe(Maho_Blog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL);
 });
 
-it('sanitizes an HTML attribute value of a blog category on save', function () {
+it('sanitizes an HTML attribute value of a blog category on save', function (): void {
     $code = 'pest_cat_html_' . $this->suffix;
     $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Category::ENTITY, $code, [
         'backend_type' => 'text',
@@ -269,9 +269,9 @@ it('sanitizes an HTML attribute value of a blog category on save', function () {
         ->and($saved)->not->toContain('onclick');
 });
 
-it('sanitizes a stored value on the storefront when an admin allows HTML for its attribute later', function () {
+it('sanitizes a stored value on the storefront when an admin allows HTML for its attribute later', function (): void {
     $codes = ['html' => 'pest_late_html_' . $this->suffix, 'wysiwyg' => 'pest_late_wys_' . $this->suffix];
-    $attributes = array_map(fn(string $code) => $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $code, [
+    $attributes = array_map(fn(string $code): Maho_Blog_Model_Resource_Eav_Attribute => $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $code, [
         'backend_type' => 'text',
         'frontend_input' => 'textarea',
         'is_visible_on_front' => 1,
@@ -301,7 +301,7 @@ it('sanitizes a stored value on the storefront when an admin allows HTML for its
         ->and($html['wysiwyg'])->not->toContain('<script');
 });
 
-it('keeps the output of a CMS block in a WYSIWYG value, because the value is sanitized before its directives resolve', function () {
+it('keeps the output of a CMS block in a WYSIWYG value, because the value is sanitized before its directives resolve', function (): void {
     $code = 'pest_embed_attr_' . $this->suffix;
     $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $code, [
         'backend_type' => 'text',
@@ -345,7 +345,7 @@ it('keeps the output of a CMS block in a WYSIWYG value, because the value is san
         ->and($html)->toContain('<iframe src="https://www.youtube.com/embed/x"');
 });
 
-it('saves a multiselect attribute that allows HTML as a list of option IDs', function () {
+it('saves a multiselect attribute that allows HTML as a list of option IDs', function (): void {
     $code = 'pest_multi_' . $this->suffix;
     $attribute = $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $code, [
         'frontend_input' => 'multiselect',
@@ -374,7 +374,7 @@ it('saves a multiselect attribute that allows HTML as a list of option IDs', fun
     expect((string) Mage::getModel('blog/post')->load($post->getId())->getData($code))->toBe(implode(',', $ids));
 });
 
-it('sanitizes an HTML attribute value on save and resolves its directives on the storefront', function () {
+it('sanitizes an HTML attribute value on save and resolves its directives on the storefront', function (): void {
     $code = 'pest_html_' . $this->suffix;
     $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $code, [
         'backend_type' => 'text',
@@ -407,7 +407,7 @@ it('sanitizes an HTML attribute value on save and resolves its directives on the
         ->and($html)->not->toContain('{{');
 });
 
-it('shows a Text Area value as a text under the table, with its line breaks', function () {
+it('shows a Text Area value as a text under the table, with its line breaks', function (): void {
     $story = 'pest_story_' . $this->suffix;
     $short = 'pest_short_' . $this->suffix;
     $this->records[] = blogSetTestAttribute(Maho_Blog_Model_Post::ENTITY, $story, [

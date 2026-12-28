@@ -38,17 +38,17 @@ function withInjectedCompiledCron(array $extraJobs, callable $fn): void
     }
 }
 
-describe('Provider_Cron attribute-based jobs', function () {
-    it('returns compiled attribute cron jobs', function () {
+describe('Provider_Cron attribute-based jobs', function (): void {
+    it('returns compiled attribute cron jobs', function (): void {
         $jobs = Mage::getModel('intelligence/provider_cron')->getAllJobs();
 
         expect($jobs)->not->toBeEmpty();
 
-        $attributeJobs = array_filter($jobs, fn($j) => ($j['source'] ?? null) === 'attribute');
+        $attributeJobs = array_filter($jobs, fn($j): bool => ($j['source'] ?? null) === 'attribute');
         expect($attributeJobs)->not->toBeEmpty();
     });
 
-    it('builds model as "{alias}::{method}" for attribute jobs', function () {
+    it('builds model as "{alias}::{method}" for attribute jobs', function (): void {
         $jobs = Mage::getModel('intelligence/provider_cron')->getAllJobs();
         $attributeJob = null;
         foreach ($jobs as $job) {
@@ -62,7 +62,7 @@ describe('Provider_Cron attribute-based jobs', function () {
         expect($attributeJob['model'])->toMatch('/^[a-z0-9_]+\/[a-z0-9_]+::[a-zA-Z0-9_]+$/');
     });
 
-    it('exposes required shape for attribute jobs', function () {
+    it('exposes required shape for attribute jobs', function (): void {
         $jobs = Mage::getModel('intelligence/provider_cron')->getAllJobs();
         $attributeJob = null;
         foreach ($jobs as $job) {
@@ -77,8 +77,8 @@ describe('Provider_Cron attribute-based jobs', function () {
     });
 });
 
-describe('Provider_Cron XML-defined jobs', function () {
-    it('returns an injected XML cron job with source=xml', function () {
+describe('Provider_Cron XML-defined jobs', function (): void {
+    it('returns an injected XML cron job with source=xml', function (): void {
         injectCronConfig('
             <crontab>
                 <jobs>
@@ -101,7 +101,7 @@ describe('Provider_Cron XML-defined jobs', function () {
         expect($job['config_path'])->toBeNull();
     });
 
-    it('reads cron jobs from default/crontab/jobs', function () {
+    it('reads cron jobs from default/crontab/jobs', function (): void {
         injectCronConfig('
             <default>
                 <crontab>
@@ -122,7 +122,7 @@ describe('Provider_Cron XML-defined jobs', function () {
         expect($jobs['test_default_cron']['source'])->toBe('xml');
     });
 
-    it('captures config_path when schedule uses a configurable path', function () {
+    it('captures config_path when schedule uses a configurable path', function (): void {
         injectCronConfig('
             <default>
                 <crontab>
@@ -143,7 +143,7 @@ describe('Provider_Cron XML-defined jobs', function () {
         expect($jobs['configurable_cron']['model'])->toBe('x/y::z');
     });
 
-    it('lets attribute jobs win when the same name exists in XML', function () {
+    it('lets attribute jobs win when the same name exists in XML', function (): void {
         // api_session_cleanup is a real attribute cron job (Mage_Api).
         injectCronConfig('
             <crontab>
@@ -163,7 +163,7 @@ describe('Provider_Cron XML-defined jobs', function () {
         expect($jobs['api_session_cleanup']['model'])->not->toBe('fake/xml::override');
     });
 
-    it('captures config_path on attribute jobs that schedule via store config', function () {
+    it('captures config_path on attribute jobs that schedule via store config', function (): void {
         withInjectedCompiledCron([
             'attr_configurable_cron' => [
                 'module' => 'Test_Module',
@@ -172,7 +172,7 @@ describe('Provider_Cron XML-defined jobs', function () {
                 'schedule' => null,
                 'config_path' => 'cron_test/attr_schedule',
             ],
-        ], function () {
+        ], function (): void {
             $jobs = Mage::getModel('intelligence/provider_cron')->getAllJobs();
 
             expect($jobs)->toHaveKey('attr_configurable_cron');
@@ -184,7 +184,7 @@ describe('Provider_Cron XML-defined jobs', function () {
         });
     });
 
-    it('returns jobs sorted naturally and case-insensitively', function () {
+    it('returns jobs sorted naturally and case-insensitively', function (): void {
         injectCronConfig('
             <crontab>
                 <jobs>

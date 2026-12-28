@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Customer Attributes Integration Tests', function () {
-    beforeEach(function () {
+describe('Customer Attributes Integration Tests', function (): void {
+    beforeEach(function (): void {
         $this->customers = createCustomerAttributesTestData();
     });
 
-    describe('Birthday Calculations (days_until_birthday)', function () {
-        test('matches the customers whose birthday is in the given number of days', function (string $days, string $member) {
+    describe('Birthday Calculations (days_until_birthday)', function (): void {
+        test('matches the customers whose birthday is in the given number of days', function (string $days, string $member): void {
             $segment = createCustomerAttributesTestSegment('Birthday in ' . $days . ' days', [
                 'type' => 'customersegmentation/segment_condition_customer_attributes',
                 'attribute' => 'days_until_birthday',
@@ -54,7 +54,7 @@ describe('Customer Attributes Integration Tests', function () {
             'tomorrow' => ['1', 'Birthday Tomorrow'],
         ]);
 
-        test('excludes customers with no birthday (null dob)', function () {
+        test('excludes customers with no birthday (null dob)', function (): void {
             $segment = createCustomerAttributesTestSegment('Has Birthday', [
                 'type' => 'customersegmentation/segment_condition_customer_attributes',
                 'attribute' => 'days_until_birthday',
@@ -75,7 +75,7 @@ describe('Customer Attributes Integration Tests', function () {
             }
         });
 
-        test('handles birthday calculation SQL correctly', function () {
+        test('handles birthday calculation SQL correctly', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_attributes');
             $condition->setAttribute('days_until_birthday');
             $condition->setOperator('<=');
@@ -93,8 +93,8 @@ describe('Customer Attributes Integration Tests', function () {
         });
     });
 
-    describe('Days Since Registration (days_since_registration)', function () {
-        test('matches the customers by the days since their registration', function (string $operator, string $value, string $member) {
+    describe('Days Since Registration (days_since_registration)', function (): void {
+        test('matches the customers by the days since their registration', function (string $operator, string $value, string $member): void {
             $segment = createCustomerAttributesTestSegment('Registered ' . $operator . ' ' . $value, [
                 'type' => 'customersegmentation/segment_condition_customer_attributes',
                 'attribute' => 'days_since_registration',
@@ -124,10 +124,10 @@ describe('Customer Attributes Integration Tests', function () {
         ]);
     });
 
-    describe('Customer Demographics and EAV Attributes', function () {
+    describe('Customer Demographics and EAV Attributes', function (): void {
         $registeredSince = date('Y-m-d', strtotime('-1 year'));
 
-        test('matches the customers by an attribute', function (string $attribute, string $operator, string $value, ?string $member, Closure $passes) {
+        test('matches the customers by an attribute', function (string $attribute, string $operator, string $value, ?string $member, Closure $passes): void {
             $segment = createCustomerAttributesTestSegment('Attribute ' . $attribute, [
                 'type' => 'customersegmentation/segment_condition_customer_attributes',
                 'attribute' => $attribute,
@@ -145,18 +145,18 @@ describe('Customer Attributes Integration Tests', function () {
                 expect($passes($customer))->toBeTrue("Customer {$customerId} does not pass {$attribute} {$operator} {$value}");
             }
         })->with([
-            'gender' => ['gender', '==', '1', 'Birthday Today', fn($c) => (int) $c->getGender() === 1],
-            'first name' => ['firstname', '==', 'John', 'John BigSpender', fn($c) => $c->getFirstname() === 'John'],
-            'customer group' => ['group_id', '==', '2', 'Birthday Yesterday', fn($c) => (int) $c->getGroupId() === 2],
-            'date of birth' => ['dob', '==', '1990-06-15', 'Single Purchase', fn($c) => !empty($c->getDob()) && date('Y-m-d', strtotime($c->getDob())) === '1990-06-15'],
-            'registered in the last year' => ['created_at', '>=', $registeredSince, 'New Customer', fn($c) => date('Y-m-d', strtotime($c->getCreatedAt())) >= $registeredSince],
-            'registered since 2020' => ['created_at', '>=', '2020-01-01', 'New Customer', fn($c) => date('Y-m-d', strtotime($c->getCreatedAt())) >= '2020-01-01'],
-            'store view' => ['store_id', '==', '1', null, fn($c) => (int) $c->getStoreId() === 1],
+            'gender' => ['gender', '==', '1', 'Birthday Today', fn($c): bool => (int) $c->getGender() === 1],
+            'first name' => ['firstname', '==', 'John', 'John BigSpender', fn($c): bool => $c->getFirstname() === 'John'],
+            'customer group' => ['group_id', '==', '2', 'Birthday Yesterday', fn($c): bool => (int) $c->getGroupId() === 2],
+            'date of birth' => ['dob', '==', '1990-06-15', 'Single Purchase', fn($c): bool => !empty($c->getDob()) && date('Y-m-d', strtotime($c->getDob())) === '1990-06-15'],
+            'registered in the last year' => ['created_at', '>=', $registeredSince, 'New Customer', fn($c): bool => date('Y-m-d', strtotime($c->getCreatedAt())) >= $registeredSince],
+            'registered since 2020' => ['created_at', '>=', '2020-01-01', 'New Customer', fn($c): bool => date('Y-m-d', strtotime($c->getCreatedAt())) >= '2020-01-01'],
+            'store view' => ['store_id', '==', '1', null, fn($c): bool => (int) $c->getStoreId() === 1],
         ]);
     });
 
-    describe('Edge Cases and Error Handling', function () {
-        test('leaves the customers without a gender out of a gender that is not male', function () {
+    describe('Edge Cases and Error Handling', function (): void {
+        test('leaves the customers without a gender out of a gender that is not male', function (): void {
             $segment = createCustomerAttributesTestSegment('Unspecified Gender', [
                 'type' => 'customersegmentation/segment_condition_customer_attributes',
                 'attribute' => 'gender',
@@ -172,8 +172,8 @@ describe('Customer Attributes Integration Tests', function () {
         });
     });
 
-    describe('SQL Generation Verification', function () {
-        test('generates correct SQL for simple attributes', function () {
+    describe('SQL Generation Verification', function (): void {
+        test('generates correct SQL for simple attributes', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_attributes');
             $condition->setAttribute('email');
             $condition->setOperator('{}');
@@ -187,7 +187,7 @@ describe('Customer Attributes Integration Tests', function () {
             expect($sql)->toContain('LIKE');
         });
 
-        test('generates correct SQL for EAV attributes', function () {
+        test('generates correct SQL for EAV attributes', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_attributes');
             $condition->setAttribute('firstname');
             $condition->setOperator('==');
@@ -201,7 +201,7 @@ describe('Customer Attributes Integration Tests', function () {
             expect($sql)->toContain('attribute_id');
         });
 
-        test('generates correct SQL for complex calculated fields', function () {
+        test('generates correct SQL for complex calculated fields', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_clv');
             $condition->setAttribute('lifetime_sales');
             $condition->setOperator('>=');
@@ -217,7 +217,7 @@ describe('Customer Attributes Integration Tests', function () {
             expect($sql)->toContain('total >=');
         });
 
-        test('handles all supported operators correctly', function () {
+        test('handles all supported operators correctly', function (): void {
             $operators = ['==', '!=', '>=', '<=', '>', '<', '{}', '!{}'];
 
             foreach ($operators as $operator) {
@@ -230,11 +230,11 @@ describe('Customer Attributes Integration Tests', function () {
                 $sql = $condition->getConditionsSql($adapter);
 
                 expect($sql)->toBeString();
-                expect($sql)->not()->toBe(false);
+                expect($sql)->not()->toBeFalse();
             }
         });
 
-        test('handles input type validation correctly', function () {
+        test('handles input type validation correctly', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_attributes');
 
             // Test different attribute input types
@@ -258,7 +258,7 @@ describe('Customer Attributes Integration Tests', function () {
             }
         });
 
-        test('handles value element type validation correctly', function () {
+        test('handles value element type validation correctly', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_attributes');
 
             // Test different attribute value element types
@@ -282,7 +282,7 @@ describe('Customer Attributes Integration Tests', function () {
             }
         });
 
-        test('provides correct operator options for selection fields', function () {
+        test('provides correct operator options for selection fields', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_attributes');
 
             $selectionAttributes = ['gender', 'group_id', 'store_id'];

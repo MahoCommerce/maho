@@ -85,7 +85,7 @@ function makeInvoiceStub(?int $id, int $state = Mage_Sales_Model_Order_Invoice::
     return $invoice;
 }
 
-it('captures the full authorization with an empty body on a full single invoice', function () {
+it('captures the full authorization with an empty body on a full single invoice', function (): void {
     [$method, $payment, $client] = makeCaptureFixture(100.0, false);
 
     $method->capture($payment, 100.0);
@@ -95,7 +95,7 @@ it('captures the full authorization with an empty body on a full single invoice'
     expect($client->capturedBody)->toBe([]);
 });
 
-it('keeps the authorization open on the first of several partial invoices', function () {
+it('keeps the authorization open on the first of several partial invoices', function (): void {
     // 40 of 100 invoiced now, items still left -> canInvoice() stays true
     [$method, $payment, $client] = makeCaptureFixture(100.0, true);
 
@@ -109,7 +109,7 @@ it('keeps the authorization open on the first of several partial invoices', func
 // The two cases below capture the SAME amount (60) and differ only in whether items remain.
 // This proves final_capture keys on the remaining-to-invoice state, not on the amount: the
 // buggy implementation set final_capture=true for both and would fail the first of the pair.
-it('keeps the authorization open on a mid-sequence partial invoice', function () {
+it('keeps the authorization open on a mid-sequence partial invoice', function (): void {
     [$method, $payment, $client] = makeCaptureFixture(100.0, true);
 
     $method->capture($payment, 60.0);
@@ -117,7 +117,7 @@ it('keeps the authorization open on a mid-sequence partial invoice', function ()
     expect($client->capturedBody['final_capture'])->toBeFalse();
 });
 
-it('closes the authorization on the last partial invoice', function () {
+it('closes the authorization on the last partial invoice', function (): void {
     [$method, $payment, $client] = makeCaptureFixture(100.0, false);
 
     $method->capture($payment, 60.0);
@@ -126,7 +126,7 @@ it('closes the authorization on the last partial invoice', function () {
     expect($client->capturedBody['final_capture'])->toBeTrue();
 });
 
-it('releases the remainder on a reduced final invoice (discount)', function () {
+it('releases the remainder on a reduced final invoice (discount)', function (): void {
     // full items invoiced but at a reduced amount -> final capture that releases the rest
     [$method, $payment, $client] = makeCaptureFixture(100.0, false);
 
@@ -139,7 +139,7 @@ it('releases the remainder on a reduced final invoice (discount)', function () {
 // Invoices created with "Not Capture" register their items immediately but are captured later,
 // so canInvoice() alone cannot tell "last capture" from "last invoice". The cases below cover
 // captures that run while such pending invoices exist.
-it('keeps the authorization open when another pending invoice awaits capture', function () {
+it('keeps the authorization open when another pending invoice awaits capture', function (): void {
     // two "Not Capture" invoices cover all items (canInvoice() false); capturing the first
     // must NOT finalize, or the second capture fails against a closed authorization
     [$method, $payment, $client] = makeCaptureFixture(100.0, false);
@@ -152,7 +152,7 @@ it('keeps the authorization open when another pending invoice awaits capture', f
     expect($client->capturedBody['final_capture'])->toBeFalse();
 });
 
-it('closes the authorization when capturing the last pending invoice', function () {
+it('closes the authorization when capturing the last pending invoice', function (): void {
     // the other invoice is already paid -> this capture is the last one, finalize
     [$method, $payment, $client] = makeCaptureFixture(100.0, false);
     $current = makeInvoiceStub(10);
@@ -167,7 +167,7 @@ it('closes the authorization when capturing the last pending invoice', function 
     expect($client->capturedBody['final_capture'])->toBeTrue();
 });
 
-it('keeps the authorization open on a fresh final invoice while another invoice is pending capture', function () {
+it('keeps the authorization open on a fresh final invoice while another invoice is pending capture', function (): void {
     // the invoice being captured is new (unsaved, no id) and covers the remaining items,
     // but a previously created "Not Capture" invoice still awaits its own capture
     [$method, $payment, $client] = makeCaptureFixture(100.0, false);
@@ -179,7 +179,7 @@ it('keeps the authorization open on a fresh final invoice while another invoice 
     expect($client->capturedBody['final_capture'])->toBeFalse();
 });
 
-it('derives finality from the invoice being captured when driven through the payment capture flow', function () {
+it('derives finality from the invoice being captured when driven through the payment capture flow', function (): void {
     // through the real Mage_Sales_Model_Order_Payment::capture(): the payment must learn which
     // invoice is being captured, so the pending sibling invoice keeps final_capture false even
     // though canInvoice() is already false
@@ -288,7 +288,7 @@ function captureInvoiceOnline(int $orderId, int $invoiceId): array
     return $client->capturedBody;
 }
 
-it('keeps the authorization open across two pre-registered pending invoices on a real order', function () {
+it('keeps the authorization open across two pre-registered pending invoices on a real order', function (): void {
     $order = makePersistedPaypalOrder();
 
     // both "Not Capture" invoices exist before any capture: every item is registered,
@@ -312,7 +312,7 @@ it('keeps the authorization open across two pre-registered pending invoices on a
     expect($secondBody['final_capture'])->toBeTrue();
 });
 
-it('marks the local parent authorization transaction for closing on a reduced final capture', function () {
+it('marks the local parent authorization transaction for closing on a reduced final capture', function (): void {
     // PayPal releases the remainder (final_capture true) while _isCaptureFinal() sees
     // 90 != 100 and would leave the local authorization transaction open -> the method
     // must close it explicitly to keep local state in step with the gateway
@@ -324,7 +324,7 @@ it('marks the local parent authorization transaction for closing on a reduced fi
     expect($payment->getShouldCloseParentTransaction())->toBeTrue();
 });
 
-it('leaves the parent authorization transaction open on a non-final partial capture', function () {
+it('leaves the parent authorization transaction open on a non-final partial capture', function (): void {
     [$method, $payment, $client] = makeCaptureFixture(100.0, true);
 
     $method->capture($payment, 40.0);

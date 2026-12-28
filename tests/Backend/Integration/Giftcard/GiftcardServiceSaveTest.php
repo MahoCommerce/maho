@@ -18,16 +18,16 @@ function giftcardServiceSaveCard(float $balance = 25.0): Maho_Giftcard_Model_Gif
     $giftcard = Mage::getModel('giftcard/giftcard')
         ->setCode('PEST-SAVE-' . strtoupper(uniqid()))
         ->setBalance($balance);
-    $giftcard->setWebsiteIds([(int) Mage::app()->getDefaultStoreView()->getWebsiteId()]);
+    $giftcard->setWebsiteIds([Mage::app()->getDefaultStoreView()->getWebsiteId()]);
 
     return Mage::getService('giftcard/giftcard')->save($giftcard);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->cards = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->cards as $card) {
         if ($card->getId()) {
             $card->delete();
@@ -35,9 +35,9 @@ afterEach(function () {
     }
 });
 
-it('refuses a new card without a balance in the model, so that each writer has the rule', function () {
+it('refuses a new card without a balance in the model, so that each writer has the rule', function (): void {
     $giftcard = Mage::getModel('giftcard/giftcard')->setCode('PEST-SAVE-' . strtoupper(uniqid()))->setBalance(0.0);
-    $giftcard->setWebsiteIds([(int) Mage::app()->getDefaultStoreView()->getWebsiteId()]);
+    $giftcard->setWebsiteIds([Mage::app()->getDefaultStoreView()->getWebsiteId()]);
     $this->cards[] = $giftcard;
 
     $errors = [];
@@ -51,10 +51,10 @@ it('refuses a new card without a balance in the model, so that each writer has t
         ->and($giftcard->getId())->toBeNull();
 });
 
-it('creates a used card with a balance of zero and an initial balance', function () {
+it('creates a used card with a balance of zero and an initial balance', function (): void {
     $giftcard = Mage::getModel('giftcard/giftcard')->setCode('PEST-SAVE-' . strtoupper(uniqid()))
         ->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_USED)->setBalance(0.0)->setInitialBalance(50.0);
-    $giftcard->setWebsiteIds([(int) Mage::app()->getDefaultStoreView()->getWebsiteId()]);
+    $giftcard->setWebsiteIds([Mage::app()->getDefaultStoreView()->getWebsiteId()]);
     $this->cards[] = $giftcard;
 
     $giftcard->save();
@@ -62,7 +62,7 @@ it('creates a used card with a balance of zero and an initial balance', function
     expect($giftcard->getId())->not->toBeNull();
 });
 
-it('saves a changed balance of an existing card as an adjustment with a history entry', function () {
+it('saves a changed balance of an existing card as an adjustment with a history entry', function (): void {
     $this->cards[] = $created = giftcardServiceSaveCard(25.0);
     /** @var Maho_Giftcard_Service_Giftcard $service */
     $service = Mage::getService('giftcard/giftcard');
@@ -80,7 +80,7 @@ it('saves a changed balance of an existing card as an adjustment with a history 
         ->and($entry->getData('comment'))->toBe('Raised by a test');
 });
 
-it('writes no adjustment when the balance of an existing card does not change', function () {
+it('writes no adjustment when the balance of an existing card does not change', function (): void {
     $this->cards[] = $created = giftcardServiceSaveCard(25.0);
     /** @var Maho_Giftcard_Service_Giftcard $service */
     $service = Mage::getService('giftcard/giftcard');
@@ -94,7 +94,7 @@ it('writes no adjustment when the balance of an existing card does not change', 
         ->and($stored->getHistoryCollection()->getSize())->toBe($entries);
 });
 
-it('gives the balance to show in the current currency of the store', function () {
+it('gives the balance to show in the current currency of the store', function (): void {
     $this->cards[] = $giftcard = giftcardServiceSaveCard(25.0);
     $store = Mage::app()->getDefaultStoreView();
 

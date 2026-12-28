@@ -69,7 +69,7 @@ function postUnsubscribe(int $id, string $code): Mage_Core_Controller_Response_H
     return $response;
 }
 
-it('unsubscribes the subscriber and returns 200 on a one-click POST with a valid code', function () {
+it('unsubscribes the subscriber and returns 200 on a one-click POST with a valid code', function (): void {
     $subscriber = createOneClickSubscriber(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 
     $response = postUnsubscribe((int) $subscriber->getId(), (string) $subscriber->getCode());
@@ -81,7 +81,7 @@ it('unsubscribes the subscriber and returns 200 on a one-click POST with a valid
         ->toBe(Mage_Newsletter_Model_Subscriber::STATUS_UNSUBSCRIBED);
 });
 
-it('returns 200 but leaves the subscriber subscribed on a POST with a wrong code', function () {
+it('returns 200 but leaves the subscriber subscribed on a POST with a wrong code', function (): void {
     $subscriber = createOneClickSubscriber(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 
     $response = postUnsubscribe((int) $subscriber->getId(), 'definitely-not-the-real-code');

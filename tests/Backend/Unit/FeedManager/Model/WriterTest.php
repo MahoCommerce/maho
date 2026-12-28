@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Writer metadata', function () {
-    test('reports the format, the file extension and the mime type', function (string $class, string $format, string $extension, string $mimeType) {
+describe('Writer metadata', function (): void {
+    test('reports the format, the file extension and the mime type', function (string $class, string $format, string $extension, string $mimeType): void {
         $writer = new $class();
         expect($writer->getFormat())->toBe($format)
             ->and($writer->getFileExtension())->toBe($extension)
@@ -23,8 +23,8 @@ describe('Writer metadata', function () {
     ]);
 });
 
-describe('CSV Writer', function () {
-    test('writes valid CSV with header and data rows', function () {
+describe('CSV Writer', function (): void {
+    test('writes valid CSV with header and data rows', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.csv';
         $writer = new Maho_FeedManager_Model_Writer_Csv();
 
@@ -37,22 +37,22 @@ describe('CSV Writer', function () {
             expect(file_exists($tempFile))->toBeTrue();
 
             $lines = file($tempFile, FILE_IGNORE_NEW_LINES);
-            expect(count($lines))->toBe(3); // header + 2 data rows
+            expect($lines)->toHaveCount(3); // header + 2 data rows
 
-            $header = str_getcsv($lines[0]);
+            $header = str_getcsv($lines[0], escape: '\\');
             expect($header)->toBe(['id', 'title', 'price']);
 
-            $row1 = str_getcsv($lines[1]);
+            $row1 = str_getcsv($lines[1], escape: '\\');
             expect($row1)->toBe(['1', 'Test Product', '19.99']);
 
-            $row2 = str_getcsv($lines[2]);
+            $row2 = str_getcsv($lines[2], escape: '\\');
             expect($row2)->toBe(['2', 'Another Product', '29.99']);
         } finally {
             @unlink($tempFile);
         }
     });
 
-    test('can write CSV without header row', function () {
+    test('can write CSV without header row', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.csv';
         $writer = new Maho_FeedManager_Model_Writer_Csv();
         $writer->setIncludeHeader(false);
@@ -63,14 +63,14 @@ describe('CSV Writer', function () {
             $writer->close();
 
             $lines = file($tempFile, FILE_IGNORE_NEW_LINES);
-            expect(count($lines))->toBe(1); // no header, just data
-            expect(str_getcsv($lines[0]))->toBe(['1', 'Product']);
+            expect($lines)->toHaveCount(1); // no header, just data
+            expect(str_getcsv($lines[0], escape: '\\'))->toBe(['1', 'Product']);
         } finally {
             @unlink($tempFile);
         }
     });
 
-    test('can use custom delimiter', function () {
+    test('can use custom delimiter', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.csv';
         $writer = new Maho_FeedManager_Model_Writer_Csv();
         $writer->setDelimiter("\t");
@@ -86,7 +86,7 @@ describe('CSV Writer', function () {
         }
     });
 
-    test('handles array values by joining with comma', function () {
+    test('handles array values by joining with comma', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.csv';
         $writer = new Maho_FeedManager_Model_Writer_Csv();
 
@@ -96,7 +96,7 @@ describe('CSV Writer', function () {
             $writer->close();
 
             $lines = file($tempFile, FILE_IGNORE_NEW_LINES);
-            $row = str_getcsv($lines[1]);
+            $row = str_getcsv($lines[1], escape: '\\');
             expect($row[1])->toBe('red,blue,green');
         } finally {
             @unlink($tempFile);
@@ -104,8 +104,8 @@ describe('CSV Writer', function () {
     });
 });
 
-describe('XML Writer', function () {
-    test('writes valid XML with product items', function () {
+describe('XML Writer', function (): void {
+    test('writes valid XML with product items', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.xml';
         $writer = new Maho_FeedManager_Model_Writer_Xml();
 
@@ -122,7 +122,7 @@ describe('XML Writer', function () {
 
             expect($xml)->not()->toBeFalse();
             expect($xml->getName())->toBe('feed');
-            expect(count($xml->item))->toBe(2);
+            expect($xml->item)->toHaveCount(2);
             expect((string) $xml->item[0]->id)->toBe('1');
             expect((string) $xml->item[0]->title)->toBe('Test Product');
             expect((string) $xml->item[1]->id)->toBe('2');
@@ -131,7 +131,7 @@ describe('XML Writer', function () {
         }
     });
 
-    test('escapes XML special characters', function () {
+    test('escapes XML special characters', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.xml';
         $writer = new Maho_FeedManager_Model_Writer_Xml();
 
@@ -150,7 +150,7 @@ describe('XML Writer', function () {
         }
     });
 
-    test('skips empty values', function () {
+    test('skips empty values', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.xml';
         $writer = new Maho_FeedManager_Model_Writer_Xml();
 
@@ -168,7 +168,7 @@ describe('XML Writer', function () {
         }
     });
 
-    test('prefixes Google Local Inventory elements with the g namespace', function () {
+    test('prefixes Google Local Inventory elements with the g namespace', function (): void {
         $tempFile = sys_get_temp_dir() . '/test_feed_' . uniqid() . '.xml';
         $writer = new Maho_FeedManager_Model_Writer_Xml();
         $platform = Maho_FeedManager_Model_Platform::getAdapter('google_local_inventory');

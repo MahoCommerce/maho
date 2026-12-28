@@ -23,7 +23,7 @@ function segmentCustomAttribute(string $entityTypeCode, string $code, string $in
         'is_system' => 0,
         'used_in_forms' => [$entityTypeCode === 'customer' ? 'adminhtml_customer' : 'adminhtml_customer_address'],
     ];
-    if ($options) {
+    if ($options !== []) {
         $data['source_model'] = 'eav/entity_attribute_source_table';
         $data['option'] = ['value' => [], 'order' => []];
         foreach ($options as $i => $label) {
@@ -61,7 +61,7 @@ function segmentCustomMatches(string $class, string $attribute, string $operator
     return in_array($customerId, array_map(intval(...), $ids), true);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->suffix = substr(uniqid(), -6);
     $this->type = 'pest_type_' . $this->suffix;
     $this->interests = 'pest_int_' . $this->suffix;
@@ -92,7 +92,7 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->customer->delete();
     foreach ($this->attributes as $attribute) {
         $attribute->delete();
@@ -100,7 +100,7 @@ afterEach(function () {
     Mage::getSingleton('eav/config')->clear();
 });
 
-it('offers the user-defined customer attributes with the control of their input type', function () {
+it('offers the user-defined customer attributes with the control of their input type', function (): void {
     $condition = Mage::getModel('customersegmentation/segment_condition_customer_attributes');
     $condition->loadAttributeOptions();
     $condition->setAttribute($this->type);
@@ -112,7 +112,7 @@ it('offers the user-defined customer attributes with the control of their input 
         ->and(array_column($condition->getValueSelectOptions(), 'label'))->toBe(['Retailer', 'Wholesaler']);
 });
 
-it('matches a dropdown customer attribute', function () {
+it('matches a dropdown customer attribute', function (): void {
     $class = 'customersegmentation/segment_condition_customer_attributes';
     $id = (int) $this->customer->getId();
 
@@ -121,7 +121,7 @@ it('matches a dropdown customer attribute', function () {
         ->and(segmentCustomMatches($class, $this->type, '!=', segmentCustomOptionId($this->type, 'Retailer'), $id))->toBeTrue();
 });
 
-it('matches a multiple select customer attribute that contains an option', function () {
+it('matches a multiple select customer attribute that contains an option', function (): void {
     $class = 'customersegmentation/segment_condition_customer_attributes';
     $id = (int) $this->customer->getId();
 
@@ -131,7 +131,7 @@ it('matches a multiple select customer attribute that contains an option', funct
         ->and(segmentCustomMatches($class, $this->interests, '!{}', segmentCustomOptionId($this->interests, 'Rings'), $id))->toBeFalse();
 });
 
-it('matches a Yes/No address attribute', function () {
+it('matches a Yes/No address attribute', function (): void {
     $class = 'customersegmentation/segment_condition_customer_address';
     $id = (int) $this->customer->getId();
 

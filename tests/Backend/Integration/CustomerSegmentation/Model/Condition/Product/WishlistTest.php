@@ -9,20 +9,20 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Product Wishlist Condition Integration Tests', function () {
-    beforeEach(function () {
+describe('Product Wishlist Condition Integration Tests', function (): void {
+    beforeEach(function (): void {
         $this->condition = Mage::getModel('customersegmentation/segment_condition_product_wishlist');
         $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
 
         $this->fixture = setupWishlistTestData();
     });
 
-    test('loads all required attributes correctly', function () {
+    test('loads all required attributes correctly', function (): void {
         $this->condition->loadAttributeOptions();
         $options = $this->condition->getAttributeOption();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(8);
+        expect($options)->toHaveCount(8);
 
         // Check all required attributes exist
         $expectedAttributes = [
@@ -39,7 +39,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
         expect($options['wishlist_shared'])->toBeString();
     });
 
-    test('returns correct input types for attributes', function () {
+    test('returns correct input types for attributes', function (): void {
         $numericAttributes = ['product_id', 'category_id', 'wishlist_items_count', 'days_since_added'];
         foreach ($numericAttributes as $attr) {
             $this->condition->setAttribute($attr);
@@ -59,7 +59,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
         expect($this->condition->getInputType())->toBe('string');
     });
 
-    test('returns correct value element types for attributes', function () {
+    test('returns correct value element types for attributes', function (): void {
         $this->condition->setAttribute('added_at');
         expect($this->condition->getValueElementType())->toBe('date');
 
@@ -73,19 +73,19 @@ describe('Product Wishlist Condition Integration Tests', function () {
         expect($this->condition->getValueElementType())->toBe('text');
     });
 
-    test('wishlist_shared select options are populated correctly', function () {
+    test('wishlist_shared select options are populated correctly', function (): void {
         $this->condition->setAttribute('wishlist_shared');
         $options = $this->condition->getValueSelectOptions();
 
         expect($options)->toBeArray();
-        expect(count($options))->toBe(3); // Please select, Yes, No
+        expect($options)->toHaveCount(3); // Please select, Yes, No
 
         expect($options[0]['value'])->toBe('');
         expect($options[1]['value'])->toBe('1');
         expect($options[2]['value'])->toBe('0');
     });
 
-    test('category select options are populated correctly', function () {
+    test('category select options are populated correctly', function (): void {
         $this->condition->setAttribute('category_id');
         $options = $this->condition->getValueSelectOptions();
 
@@ -96,8 +96,8 @@ describe('Product Wishlist Condition Integration Tests', function () {
         expect($options[0]['value'])->toBe('');
     });
 
-    describe('SQL generation tests', function () {
-        test('generates correct SQL for product_id condition', function () {
+    describe('SQL generation tests', function (): void {
+        test('generates correct SQL for product_id condition', function (): void {
             $this->condition->setAttribute('product_id');
             $this->condition->setOperator('==');
             $this->condition->setValue('123');
@@ -112,7 +112,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             expect($sql)->toContain('w.customer_id IS NOT NULL');
         });
 
-        test('generates correct SQL for product_name condition with joins', function () {
+        test('generates correct SQL for product_name condition with joins', function (): void {
             $this->condition->setAttribute('product_name');
             $this->condition->setOperator('{}');
             $this->condition->setValue('Test Product');
@@ -133,7 +133,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
                 ->and($sql)->toContain('pv.attribute_id = ' . $nameAttributeId);
         });
 
-        test('generates correct SQL for product_sku condition with product table join', function () {
+        test('generates correct SQL for product_sku condition with product table join', function (): void {
             $this->condition->setAttribute('product_sku');
             $this->condition->setOperator('==');
             $this->condition->setValue('TEST-SKU');
@@ -148,7 +148,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             expect($sql)->toContain('p.sku =');
         });
 
-        test('generates correct SQL for category_id condition with category table join', function () {
+        test('generates correct SQL for category_id condition with category table join', function (): void {
             $this->condition->setAttribute('category_id');
             $this->condition->setOperator('==');
             $this->condition->setValue('5');
@@ -163,7 +163,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             expect($sql)->toContain('ccp.category_id');
         });
 
-        test('generates correct SQL for added_at condition', function () {
+        test('generates correct SQL for added_at condition', function (): void {
             $this->condition->setAttribute('added_at');
             $this->condition->setOperator('>=');
             $this->condition->setValue('2025-01-01');
@@ -178,18 +178,18 @@ describe('Product Wishlist Condition Integration Tests', function () {
         });
     });
 
-    describe('Edge cases and error handling', function () {
-        test('handles invalid attribute gracefully', function () {
+    describe('Edge cases and error handling', function (): void {
+        test('handles invalid attribute gracefully', function (): void {
             $this->condition->setAttribute('invalid_attribute');
             $this->condition->setOperator('==');
             $this->condition->setValue('test');
 
             $sql = $this->condition->getConditionsSql($this->adapter);
 
-            expect($sql)->toBe(false);
+            expect($sql)->toBeFalse();
         });
 
-        test('handles empty values correctly', function () {
+        test('handles empty values correctly', function (): void {
             $this->condition->setAttribute('product_id');
             $this->condition->setOperator('==');
             $this->condition->setValue('');
@@ -200,7 +200,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             expect($sql)->toContain('wi.product_id =');
         });
 
-        test('handles array values for IN operator', function () {
+        test('handles array values for IN operator', function (): void {
             $this->condition->setAttribute('product_id');
             $this->condition->setOperator('()');
             $this->condition->setValue('1,2,3');
@@ -211,7 +211,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             expect($sql)->toContain('wi.product_id IN');
         });
 
-        test('handles customers with no wishlist items', function () {
+        test('handles customers with no wishlist items', function (): void {
             // Test that SQL correctly filters for customers who have wishlists
             $this->condition->setAttribute('wishlist_items_count');
             $this->condition->setOperator('>');
@@ -223,7 +223,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             expect($sql)->toContain('w.customer_id IS NOT NULL');
         });
 
-        test('handles shared wishlist edge cases', function () {
+        test('handles shared wishlist edge cases', function (): void {
             $this->condition->setAttribute('wishlist_shared');
             $this->condition->setOperator('!=');
             $this->condition->setValue('1');
@@ -235,7 +235,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
         });
     });
 
-    test('attribute name and string representation work correctly', function () {
+    test('attribute name and string representation work correctly', function (): void {
         $this->condition->setAttribute('product_name');
 
         $attributeName = $this->condition->getAttributeName();
@@ -249,8 +249,8 @@ describe('Product Wishlist Condition Integration Tests', function () {
         expect($stringRepresentation)->toContain('Product Name');
     });
 
-    describe('Wishlist-specific functionality', function () {
-        test('builds the SQL of the wishlist_shared condition', function (string $value) {
+    describe('Wishlist-specific functionality', function (): void {
+        test('builds the SQL of the wishlist_shared condition', function (string $value): void {
             $this->condition->setAttribute('wishlist_shared');
             $this->condition->setOperator('==');
             $this->condition->setValue($value);
@@ -267,7 +267,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             'not shared' => ['0'],
         ]);
 
-        test('builds the SQL of the wishlist_items_count aggregation', function (string $value) {
+        test('builds the SQL of the wishlist_items_count aggregation', function (string $value): void {
             $this->condition->setAttribute('wishlist_items_count');
             $this->condition->setOperator('>=');
             $this->condition->setValue($value);
@@ -285,7 +285,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             '10 items' => ['10'],
         ]);
 
-        test('builds the SQL of the days_since_added condition', function (string $operator, string $value) {
+        test('builds the SQL of the days_since_added condition', function (string $operator, string $value): void {
             $this->condition->setAttribute('days_since_added');
             $this->condition->setOperator($operator);
             $this->condition->setValue($value);
@@ -308,8 +308,8 @@ describe('Product Wishlist Condition Integration Tests', function () {
         ]);
     });
 
-    describe('Business Logic Validation - Wishlist Item Counts', function () {
-        test('matches the customers by the number of items in their wishlists', function (string $operator, string $value, string $member) {
+    describe('Business Logic Validation - Wishlist Item Counts', function (): void {
+        test('matches the customers by the number of items in their wishlists', function (string $operator, string $value, string $member): void {
             $segment = createWishlistTestSegment('Wishlist count ' . $operator . ' ' . $value, [
                 'type' => 'customersegmentation/segment_condition_product_wishlist',
                 'attribute' => 'wishlist_items_count',
@@ -348,8 +348,8 @@ describe('Product Wishlist Condition Integration Tests', function () {
         ]);
     });
 
-    describe('Business Logic Validation - Wishlist Sharing', function () {
-        test('matches the customers by the sharing of their wishlist', function (string $operator, string $value, string $member) {
+    describe('Business Logic Validation - Wishlist Sharing', function (): void {
+        test('matches the customers by the sharing of their wishlist', function (string $operator, string $value, string $member): void {
             $segment = createWishlistTestSegment('Wishlist shared ' . $operator . ' ' . $value, [
                 'type' => 'customersegmentation/segment_condition_product_wishlist',
                 'attribute' => 'wishlist_shared',
@@ -380,8 +380,8 @@ describe('Product Wishlist Condition Integration Tests', function () {
         ]);
     });
 
-    describe('Business Logic Validation - Date and Time Calculations', function () {
-        test('matches the customers by the days since their last wishlist addition', function (string $operator, string $value, string $member) {
+    describe('Business Logic Validation - Date and Time Calculations', function (): void {
+        test('matches the customers by the days since their last wishlist addition', function (string $operator, string $value, string $member): void {
             $segment = createWishlistTestSegment('Wishlist added ' . $operator . ' ' . $value, [
                 'type' => 'customersegmentation/segment_condition_product_wishlist',
                 'attribute' => 'days_since_added',
@@ -413,7 +413,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             '30 days or more' => ['>=', '30', 'Old Wisher'],
         ]);
 
-        test('finds customers who added products to wishlist on specific date', function () {
+        test('finds customers who added products to wishlist on specific date', function (): void {
             $testDate = date('Y-m-d', strtotime('-5 days'));
             $segment = createWishlistTestSegment('Specific Date Additions', [
                 'type' => 'customersegmentation/segment_condition_product_wishlist',
@@ -439,8 +439,8 @@ describe('Product Wishlist Condition Integration Tests', function () {
         });
     });
 
-    describe('Business Logic Validation - Product Specific Filtering', function () {
-        test('finds customers who added specific product by SKU to wishlist', function () {
+    describe('Business Logic Validation - Product Specific Filtering', function (): void {
+        test('finds customers who added specific product by SKU to wishlist', function (): void {
             // Get a test product SKU from our test data
             $testSku = 'wishlist-laptop-' . substr(uniqid('wishlist_'), 0, 10); // Use a predictable SKU pattern
 
@@ -468,7 +468,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             }
         });
 
-        test('finds customers who added products with name pattern to wishlist', function () {
+        test('finds customers who added products with name pattern to wishlist', function (): void {
             $segment = createWishlistTestSegment('Product Name Pattern Wishlisters', [
                 'type' => 'customersegmentation/segment_condition_product_wishlist',
                 'attribute' => 'product_name',
@@ -495,7 +495,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             }
         });
 
-        test('finds customers who added specific product ID to wishlist', function () {
+        test('finds customers who added specific product ID to wishlist', function (): void {
             $productId = $this->fixture['laptop'];
             $segment = createWishlistTestSegment('Product ID Wishlisters', [
                 'type' => 'customersegmentation/segment_condition_product_wishlist',
@@ -523,8 +523,8 @@ describe('Product Wishlist Condition Integration Tests', function () {
         });
     });
 
-    describe('Business Logic Validation - Category Filtering', function () {
-        test('finds customers who added products from specific category to wishlist', function () {
+    describe('Business Logic Validation - Category Filtering', function (): void {
+        test('finds customers who added products from specific category to wishlist', function (): void {
             $categoryId = $this->fixture['electronics'];
             $segment = createWishlistTestSegment('Category Specific Wishlisters', [
                 'type' => 'customersegmentation/segment_condition_product_wishlist',
@@ -552,7 +552,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             }
         });
 
-        test('filters customers by multiple category criteria', function () {
+        test('filters customers by multiple category criteria', function (): void {
             $segment = createWishlistTestSegment('Multi Category Wishlisters', [
                 'type' => 'customersegmentation/segment_condition_combine',
                 'aggregator' => 'any',
@@ -593,8 +593,8 @@ describe('Product Wishlist Condition Integration Tests', function () {
         });
     });
 
-    describe('Business Logic Validation - Complex Multi-Condition Scenarios', function () {
-        test('finds customers with many shared wishlist items added recently', function () {
+    describe('Business Logic Validation - Complex Multi-Condition Scenarios', function (): void {
+        test('finds customers with many shared wishlist items added recently', function (): void {
             $segment = createWishlistTestSegment('Complex Wishlist Users', [
                 'type' => 'customersegmentation/segment_condition_combine',
                 'aggregator' => 'all',
@@ -663,7 +663,7 @@ describe('Product Wishlist Condition Integration Tests', function () {
             }
         });
 
-        test('excludes customers with only private empty wishlists', function () {
+        test('excludes customers with only private empty wishlists', function (): void {
             $segment = createWishlistTestSegment('Active Wishlist Users', [
                 'type' => 'customersegmentation/segment_condition_combine',
                 'aggregator' => 'any',
@@ -705,13 +705,13 @@ describe('Product Wishlist Condition Integration Tests', function () {
                     ->fetchColumn();
 
                 $hasItemsOrShared = ((int) $itemCount > 0) || ((int) $sharedWishlistCount > 0);
-                expect($hasItemsOrShared)->toBe(true, "Customer {$customerId} should have either wishlist items or shared wishlist");
+                expect($hasItemsOrShared)->toBeTrue("Customer {$customerId} should have either wishlist items or shared wishlist");
             }
         });
     });
 
-    describe('Edge Cases and Data Integrity', function () {
-        test('matches no fixture customer for a date without wishlist additions', function () {
+    describe('Edge Cases and Data Integrity', function (): void {
+        test('matches no fixture customer for a date without wishlist additions', function (): void {
             $segment = createWishlistTestSegment('Exact Date Wishlist Additions', [
                 'type' => 'customersegmentation/segment_condition_product_wishlist',
                 'attribute' => 'added_at',

@@ -53,7 +53,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
      */
     public function getCount(int $customerId, int $visitorId): int
     {
-        $bind = ['visitore_id' => (int) $visitorId];
+        $bind = ['visitore_id' => $visitorId];
         $select = $this->_getReadAdapter()->select()->from($this->getMainTable(), 'COUNT(*)')
             ->where('visitor_id = :visitore_id');
         if ($customerId) {
@@ -81,7 +81,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
                 ->limit(100);
             $itemIds = $this->_getReadAdapter()->fetchCol($select);
 
-            if (!$itemIds) {
+            if ($itemIds === []) {
                 break;
             }
 
@@ -162,13 +162,13 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
             }
         }
 
-        if ($delete) {
+        if ($delete !== []) {
             $this->_getWriteAdapter()->delete(
                 $this->getMainTable(),
                 $this->_getWriteAdapter()->quoteInto($this->getIdFieldName() . ' IN(?)', $delete),
             );
         }
-        if ($update) {
+        if ($update !== []) {
             foreach ($update as $itemId => $productId) {
                 $bind = $products[$productId];
                 $this->_getWriteAdapter()->update(
@@ -196,7 +196,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
             $visitorId = (int) $visitorId;
             $where[] = $this->_getWriteAdapter()->quoteInto('visitor_id = ?', $visitorId);
         }
-        if (!$where) {
+        if ($where === []) {
             return $this;
         }
         $this->_getWriteAdapter()->delete($this->getMainTable(), $where);

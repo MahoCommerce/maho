@@ -155,7 +155,7 @@ abstract class Mage_Core_Helper_Abstract
         } else {
             // process single item
             if (is_string($data) && strlen($data)) {
-                if (is_array($allowedTags) && !empty($allowedTags)) {
+                if (is_array($allowedTags) && $allowedTags !== []) {
                     $allowed = implode('|', $allowedTags);
                     $result = preg_replace('/<([\/\s\r\n]*)(' . $allowed . ')([\/\s\r\n]*)>/si', '##$1$2$3##', $data);
                     $result = htmlspecialchars((string) $result, ENT_QUOTES, 'UTF-8', false);
@@ -212,7 +212,7 @@ abstract class Mage_Core_Helper_Abstract
     public function escapeUrl(string $data): string
     {
         return htmlspecialchars(
-            $this->escapeScriptIdentifiers((string) $data),
+            $this->escapeScriptIdentifiers($data),
             ENT_QUOTES | ENT_HTML5,
             'UTF-8',
         );

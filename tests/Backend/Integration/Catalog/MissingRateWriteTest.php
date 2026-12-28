@@ -58,13 +58,13 @@ function missingRateOptionPriceRow(int $optionId, int $storeId): ?array
     return $row ? ['price' => (float) $row['price'], 'price_type' => (string) $row['price_type']] : null;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->currentStore = Mage::app()->getStore()->getId();
     missingRateWebsite();
     missingRateConfigure();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::app()->setCurrentStore($this->currentStore);
     missingRateRestore();
     // Here rather than per test: a seeded rate leaks to the next test when setup throws
@@ -72,7 +72,7 @@ afterEach(function () {
     missingRateDeleteWebsite();
 });
 
-it('leaves a website with no rate out of the group price rates', function () {
+it('leaves a website with no rate out of the group price rates', function (): void {
     $attribute = Mage::getSingleton('eav/config')->getAttribute('catalog_product', 'group_price');
     $websiteId = (int) missingRateWebsite()->getId();
 
@@ -90,9 +90,9 @@ it('leaves a website with no rate out of the group price rates', function () {
  * by all of them at once. A website with no rate sells nothing (#1269), and this is the one place
  * that says so, rather than a clause each indexer has to remember.
  */
-it('leaves a website with no rate out of the website table every price indexer joins', function () {
+it('leaves a website with no rate out of the website table every price indexer joins', function (): void {
     $websiteId = (int) missingRateWebsite()->getId();
-    $baseWebsiteId = (int) Mage::app()->getStore(1)->getWebsiteId();
+    $baseWebsiteId = Mage::app()->getStore(1)->getWebsiteId();
 
     $resource = Mage::getResourceSingleton('catalog/product_indexer_price');
     (new ReflectionMethod($resource, '_prepareWebsiteDateTable'))->invoke($resource);
@@ -105,7 +105,7 @@ it('leaves a website with no rate out of the website table every price indexer j
     expect((float) $rates[$baseWebsiteId])->toBe(1.0);
 });
 
-it('converts the group price for a website that has a rate', function () {
+it('converts the group price for a website that has a rate', function (): void {
     $attribute = Mage::getSingleton('eav/config')->getAttribute('catalog_product', 'group_price');
     $websiteId = (int) missingRateWebsite()->getId();
 
@@ -126,7 +126,7 @@ it('converts the group price for a website that has a rate', function () {
  * The backend is held by the eav/config singleton for the life of the process, so its rate
  * answers must change when the table does.
  */
-it('converts a group price against a rate imported since it last answered', function () {
+it('converts a group price against a rate imported since it last answered', function (): void {
     $attribute = Mage::getSingleton('eav/config')->getAttribute('catalog_product', 'group_price');
     $websiteId = (int) missingRateWebsite()->getId();
     $priceData = [['website_id' => 0, 'cust_group' => 0, 'price' => 100.0]];
@@ -173,7 +173,7 @@ function missingRateOption(float $price, string $priceType): Mage_Catalog_Model_
     return $option;
 }
 
-it('stores a store row exactly as the merchant typed it', function () {
+it('stores a store row exactly as the merchant typed it', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
     $option = missingRateOption(15.0, 'percent');
 
@@ -188,7 +188,7 @@ it('stores a store row exactly as the merchant typed it', function () {
     }
 });
 
-it('stores a store row as typed even when a rate exists', function () {
+it('stores a store row as typed even when a rate exists', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
 
     Mage::getModel('directory/currency')->saveRates([
@@ -237,7 +237,7 @@ function missingRateOptionValuePriceRow(int $valueId, int $storeId): ?array
     return $row ? ['price' => (float) $row['price'], 'price_type' => (string) $row['price_type']] : null;
 }
 
-it('stores an option value store row exactly as the merchant typed it', function () {
+it('stores an option value store row exactly as the merchant typed it', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
 
     Mage::getModel('directory/currency')->saveRates([
@@ -288,7 +288,7 @@ function missingRateOptionFromCollection(int $optionId, int $storeId): Mage_Cata
  * it was loaded for has to travel with it, or the rate gets resolved from whatever store happens
  * to be current, which in a CLI, cron or admin process is not the product's.
  */
-it('derives an option price for the store it was loaded for, not the current one', function () {
+it('derives an option price for the store it was loaded for, not the current one', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
 
     Mage::getModel('directory/currency')->saveRates([
@@ -310,7 +310,7 @@ it('derives an option price for the store it was loaded for, not the current one
     }
 });
 
-it('prices the options of a collection-loaded product for the store the product was loaded for', function () {
+it('prices the options of a collection-loaded product for the store the product was loaded for', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
 
     Mage::getModel('directory/currency')->saveRates([
@@ -336,7 +336,7 @@ it('prices the options of a collection-loaded product for the store the product 
  * The derived price must never be written back: an option loaded for a store and saved again has
  * to store the amount in its data, not the amount it would charge.
  */
-it('does not write a derived option price back when a loaded option is saved for its store', function () {
+it('does not write a derived option price back when a loaded option is saved for its store', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
 
     Mage::getModel('directory/currency')->saveRates([
@@ -358,7 +358,7 @@ it('does not write a derived option price back when a loaded option is saved for
     }
 });
 
-it('does not write a derived option value price back either', function () {
+it('does not write a derived option value price back either', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
 
     Mage::getModel('directory/currency')->saveRates([
@@ -386,7 +386,7 @@ it('does not write a derived option value price back either', function () {
     }
 });
 
-it('derives a custom option price for a store with no row of its own', function () {
+it('derives a custom option price for a store with no row of its own', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
     Mage::getModel('directory/currency')->saveRates([
         Mage::app()->getBaseCurrencyCode() => [MISSING_RATE_CURRENCY => 2.0],
@@ -401,7 +401,7 @@ it('derives a custom option price for a store with no row of its own', function 
     }
 });
 
-it('leaves a custom option price the merchant set for the store alone', function () {
+it('leaves a custom option price the merchant set for the store alone', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
     Mage::getModel('directory/currency')->saveRates([
         Mage::app()->getBaseCurrencyCode() => [MISSING_RATE_CURRENCY => 2.0],
@@ -418,7 +418,7 @@ it('leaves a custom option price the merchant set for the store alone', function
     }
 });
 
-it('does not convert a percent option price', function () {
+it('does not convert a percent option price', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
     Mage::getModel('directory/currency')->saveRates([
         Mage::app()->getBaseCurrencyCode() => [MISSING_RATE_CURRENCY => 2.0],
@@ -433,7 +433,7 @@ it('does not convert a percent option price', function () {
     }
 });
 
-it('offers no custom option price when the store has no rate', function () {
+it('offers no custom option price when the store has no rate', function (): void {
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
     $option = missingRateOption(100.0, 'fixed');
 
@@ -501,7 +501,7 @@ function missingRateLinkPrices(int $linkId): array
     return array_map(static fn($price): float => (float) $price, $rows);
 }
 
-it('writes no website row for a downloadable link price', function () {
+it('writes no website row for a downloadable link price', function (): void {
     $websiteId = (int) missingRateWebsite()->getId();
     $link = missingRateDownloadableLink();
 
@@ -514,7 +514,7 @@ it('writes no website row for a downloadable link price', function () {
     }
 });
 
-it('writes no website row for a downloadable link price even with a rate', function () {
+it('writes no website row for a downloadable link price even with a rate', function (): void {
     $websiteId = (int) missingRateWebsite()->getId();
 
     Mage::getModel('directory/currency')->saveRates([
@@ -545,7 +545,7 @@ function missingRateLinkFromCollection(int $linkId, int $websiteId, int $storeId
     return $link;
 }
 
-it('derives a downloadable link price for a website with no row of its own', function () {
+it('derives a downloadable link price for a website with no row of its own', function (): void {
     $websiteId = (int) missingRateWebsite()->getId();
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
 
@@ -564,7 +564,7 @@ it('derives a downloadable link price for a website with no row of its own', fun
     }
 });
 
-it('offers no downloadable link price when the website has no rate', function () {
+it('offers no downloadable link price when the website has no rate', function (): void {
     $websiteId = (int) missingRateWebsite()->getId();
     $storeId = (int) Mage::app()->getStore(MISSING_RATE_CODE)->getId();
     $link = missingRateDownloadableLink();

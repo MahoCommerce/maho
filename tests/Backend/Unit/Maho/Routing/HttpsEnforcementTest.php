@@ -29,12 +29,10 @@ uses(Tests\MahoBackendTestCase::class);
 function httpsOriginalBaseUrls(): array
 {
     static $orig = null;
-    if ($orig === null) {
-        $orig = [
-            'unsecure' => (string) Mage::getStoreConfig('web/unsecure/base_url'),
-            'secure' => (string) Mage::getStoreConfig('web/secure/base_url'),
-        ];
-    }
+    $orig ??= [
+        'unsecure' => (string) Mage::getStoreConfig('web/unsecure/base_url'),
+        'secure' => (string) Mage::getStoreConfig('web/secure/base_url'),
+    ];
     return $orig;
 }
 
@@ -106,15 +104,15 @@ function locationHeader(Mage_Core_Controller_Response_Http $response): ?string
     return null;
 }
 
-describe('Front observer HTTPS enforcement — skip conditions', function () {
-    beforeEach(function () {
+describe('Front observer HTTPS enforcement — skip conditions', function (): void {
+    beforeEach(function (): void {
         httpsConfig('http://localhost/', 'https://localhost/', '1', '1');
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     });
 
     afterEach(fn() => httpsResetConfig());
 
-    it('does not redirect on a POST submission even when HTTPS is required', function () {
+    it('does not redirect on a POST submission even when HTTPS is required', function (): void {
         // The skip check is `$request->getPost()` — body data, not method —
         // specifically to preserve form posts that would otherwise lose data
         // on a 302 redirect. getPost() reads the Symfony request bag, so pass
@@ -124,20 +122,20 @@ describe('Front observer HTTPS enforcement — skip conditions', function () {
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('does not redirect when the request is already HTTPS', function () {
+    it('does not redirect when the request is already HTTPS', function (): void {
         $response = dispatchBefore('/customer/account/login', 'GET', 'https');
 
         expect($response->isRedirect())->toBeFalse();
     });
 });
 
-describe('Front observer HTTPS enforcement — admin branch', function () {
-    afterEach(function () {
+describe('Front observer HTTPS enforcement — admin branch', function (): void {
+    afterEach(function (): void {
         httpsResetConfig();
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     });
 
-    it('does not redirect when neither base URL is HTTPS', function () {
+    it('does not redirect when neither base URL is HTTPS', function (): void {
         httpsConfig('http://localhost/', 'http://localhost/', '0', '0');
         Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
 
@@ -146,7 +144,7 @@ describe('Front observer HTTPS enforcement — admin branch', function () {
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('redirects to HTTPS when unsecure base URL is already HTTPS (scheme consistency)', function () {
+    it('redirects to HTTPS when unsecure base URL is already HTTPS (scheme consistency)', function (): void {
         // Belt-and-braces config: operator has set unsecure_base_url to
         // https://... — the request must still be redirected rather than
         // served over HTTP.
@@ -159,7 +157,7 @@ describe('Front observer HTTPS enforcement — admin branch', function () {
         expect(locationHeader($response))->toStartWith('https://');
     });
 
-    it('redirects to HTTPS when SECURE_IN_ADMINHTML is on and secure URL is HTTPS', function () {
+    it('redirects to HTTPS when SECURE_IN_ADMINHTML is on and secure URL is HTTPS', function (): void {
         // Canonical "admin over HTTPS" config. Without this branch, operators
         // enabling HTTPS only for admin would silently still serve admin over
         // HTTP.
@@ -172,7 +170,7 @@ describe('Front observer HTTPS enforcement — admin branch', function () {
         expect(locationHeader($response))->toStartWith('https://');
     });
 
-    it('does not redirect when SECURE_IN_ADMINHTML is off even if secure URL is HTTPS', function () {
+    it('does not redirect when SECURE_IN_ADMINHTML is off even if secure URL is HTTPS', function (): void {
         // Regression guard for the `&&` precedence in shouldBeSecure():
         // the secure base URL being HTTPS alone must not be enough when the
         // operator has explicitly disabled HTTPS-in-admin.
@@ -185,10 +183,10 @@ describe('Front observer HTTPS enforcement — admin branch', function () {
     });
 });
 
-describe('Front observer HTTPS enforcement — frontend branch', function () {
+describe('Front observer HTTPS enforcement — frontend branch', function (): void {
     afterEach(fn() => httpsResetConfig());
 
-    it('does not redirect when SECURE_IN_FRONTEND is off', function () {
+    it('does not redirect when SECURE_IN_FRONTEND is off', function (): void {
         httpsConfig('http://localhost/', 'https://localhost/', '0', '0');
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 
@@ -197,7 +195,7 @@ describe('Front observer HTTPS enforcement — frontend branch', function () {
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('redirects when unsecure base URL is already HTTPS (scheme consistency)', function () {
+    it('redirects when unsecure base URL is already HTTPS (scheme consistency)', function (): void {
         // Mirror of the admin belt-and-braces case, but driven through
         // shouldUrlBeSecure()'s frontend short-circuit on unsecure_base_url.
         httpsConfig('https://localhost/', 'https://localhost/', '0', '1');

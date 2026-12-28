@@ -30,7 +30,7 @@ class Mage_Core_Controller_Varien_Router_Default extends Mage_Core_Controller_Va
 
         if ($this->_isAdmin()) {
             $adminFrontName = (string) Mage::getConfig()->getNode(Mage_Adminhtml_Helper_Data::XML_PATH_ADMINHTML_ROUTER_FRONTNAME);
-            if ($adminFrontName != $moduleName) {
+            if ($adminFrontName !== $moduleName) {
                 $moduleName     = 'core';
                 $controllerName = 'index';
                 $actionName     = 'noRoute';
@@ -104,11 +104,11 @@ class Mage_Core_Controller_Varien_Router_Default extends Mage_Core_Controller_Va
         \Maho\Routing\ControllerDispatcher $dispatcher,
     ): bool {
         $legacyMap = \Maho\Routing\RouteCollectionBuilder::getLegacyFrontNames();
-        if (!$legacyMap) {
+        if ($legacyMap === []) {
             return false;
         }
 
-        $pathInfo = trim((string) $request->getPathInfo(), '/');
+        $pathInfo = trim($request->getPathInfo(), '/');
         if ($pathInfo === '') {
             return false;
         }

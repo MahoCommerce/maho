@@ -20,7 +20,7 @@ uses(Tests\MahoBackendTestCase::class);
 function pendingWorkers(): array
 {
     return array_map(
-        fn(array $worker) => $worker[0]->name . ':' . $worker[1],
+        fn(array $worker): string => $worker[0]->name . ':' . $worker[1],
         Mage::getModel('queue/cron')->workersToSpawn(),
     );
 }
@@ -48,20 +48,20 @@ function withAllPoolLocks(callable $body): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     QueueManager::reset();
     clearQueueTable();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     clearQueueTable();
     QueueManager::reset();
 });
 
-it('does not spawn a second worker while the pool lock is held', function () {
+it('does not spawn a second worker while the pool lock is held', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
-    withAllPoolLocks(function () {
+    withAllPoolLocks(function (): void {
         expect(pendingWorkers())->toBe([]);
 
         Mage::getModel('queue/cron')->process();
@@ -71,11 +71,11 @@ it('does not spawn a second worker while the pool lock is held', function () {
     });
 });
 
-it('keeps the resident tier running even with nothing queued', function () {
+it('keeps the resident tier running even with nothing queued', function (): void {
     expect(pendingWorkers())->toBe(['fast:0']);
 });
 
-it('starts the on-demand tier only once its queues have work due', function () {
+it('starts the on-demand tier only once its queues have work due', function (): void {
     QueueManager::dispatch(
         makeEmailMessage(),
         delaySeconds: 7 * 86400,
@@ -87,7 +87,7 @@ it('starts the on-demand tier only once its queues have work due', function () {
     expect(pendingWorkers())->toBe(['fast:0', 'slow:0']);
 });
 
-it('stands aside for a hand-run exclusive worker', function () {
+it('stands aside for a hand-run exclusive worker', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $lock = Mage::getSingleton('core/lock');
@@ -99,8 +99,8 @@ it('stands aside for a hand-run exclusive worker', function () {
     }
 });
 
-it('counts the on-demand workers already alive against the due budget', function () {
-    withQueueConfig('<queue><pools><slow><count>3</count></slow></pools></queue>', function () {
+it('counts the on-demand workers already alive against the due budget', function (): void {
+    withQueueConfig('<queue><pools><slow><count>3</count></slow></pools></queue>', function (): void {
         $lock = Mage::getSingleton('core/lock');
         $slow = PoolRegistry::get('slow');
         expect($slow?->count)->toBe(3);
@@ -119,8 +119,8 @@ it('counts the on-demand workers already alive against the due budget', function
     });
 });
 
-it('does not count a worker inside a long handler as free to take the next message', function () {
-    withQueueConfig('<queue><pools><slow><count>3</count></slow></pools></queue>', function () {
+it('does not count a worker inside a long handler as free to take the next message', function (): void {
+    withQueueConfig('<queue><pools><slow><count>3</count></slow></pools></queue>', function (): void {
         $lock = Mage::getSingleton('core/lock');
         $slow = PoolRegistry::get('slow');
         expect($slow?->count)->toBe(3);
@@ -141,7 +141,7 @@ it('does not count a worker inside a long handler as free to take the next messa
     });
 });
 
-it('removes old failed messages during cleanup', function () {
+it('removes old failed messages during cleanup', function (): void {
     $now = Mage_Core_Model_Locale::nowUtc();
     queueAdapter()->insert(QueueManager::tableName(), [
         'queue' => 'default',
@@ -171,7 +171,7 @@ it('removes old failed messages during cleanup', function () {
     expect($rows[0]['processed_at'])->toBe($now);
 });
 
-it('starts the worker when the log directory does not exist yet', function () {
+it('starts the worker when the log directory does not exist yet', function (): void {
     $options = Mage::getConfig()->getOptions();
     $varDir = $options->getData('var_dir');
     $logDir = $options->getData('log_dir');

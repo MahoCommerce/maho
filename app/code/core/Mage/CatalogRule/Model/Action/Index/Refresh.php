@@ -370,7 +370,7 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
             foreach ($group as $entry) {
                 $pending[] = $entry;
             }
-            if ($pending) {
+            if ($pending !== []) {
                 $this->_connection->insertMultiple($table, $pending);
             }
 
@@ -508,10 +508,10 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
                 $this->_resource->getTable('catalogrule/rule_product'),
                 ['rule_id', 'customer_group_id', 'website_id'],
             )
-            ->where(((int) $timestamp) . ' >= from_time')
+            ->where($timestamp . ' >= from_time')
             // A CASE returning either 1 or a comparison mixes integer and boolean, which PostgreSQL
             // rejects outright; the open-ended window is a plain disjunction anyway.
-            ->where('to_time = 0 OR ' . ((int) $timestamp) . ' <= to_time');
+            ->where('to_time = 0 OR ' . $timestamp . ' <= to_time');
         $query = $select->insertFromSelect($this->_resource->getTable('catalogrule/rule_group_website'));
         $this->_connection->query($query);
     }

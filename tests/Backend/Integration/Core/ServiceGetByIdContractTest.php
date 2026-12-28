@@ -17,14 +17,14 @@ uses(Tests\MahoBackendTestCase::class);
 
 const SERVICE_CONTRACT_MISSING_ID = 2000000000;
 
-it('throws from getById() and returns null from findById() for a record that does not exist', function (string $alias) {
+it('throws from getById() and returns null from findById() for a record that does not exist', function (string $alias): void {
     $service = Mage::getService($alias);
 
     expect(fn() => $service->getById(SERVICE_CONTRACT_MISSING_ID))->toThrow(Mage_Core_Exception_NoSuchEntity::class)
         ->and($service->findById(SERVICE_CONTRACT_MISSING_ID))->toBeNull();
 })->with(['customer/customer', 'sales/order', 'checkout/cart']);
 
-it('throws from getByIncrementId() and returns null from findByIncrementId() for an order that does not exist', function (string $incrementId) {
+it('throws from getByIncrementId() and returns null from findByIncrementId() for an order that does not exist', function (string $incrementId): void {
     $service = Mage::getService('sales/order');
 
     expect(fn() => $service->getByIncrementId($incrementId))->toThrow(Mage_Core_Exception_NoSuchEntity::class)

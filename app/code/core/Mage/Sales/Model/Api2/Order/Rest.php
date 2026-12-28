@@ -43,13 +43,13 @@ abstract class Mage_Sales_Model_Api2_Order_Rest extends Mage_Sales_Model_Api2_Or
         $items     = $this->_getItems([$orderId]);
         $comments  = $this->_getComments([$orderId]);
 
-        if ($addresses) {
+        if ($addresses !== []) {
             $orderData['addresses'] = $addresses[$orderId];
         }
-        if ($items) {
+        if ($items !== []) {
             $orderData['order_items'] = $items[$orderId];
         }
-        if ($comments) {
+        if ($comments !== []) {
             $orderData['order_comments'] = $comments[$orderId];
         }
         return $orderData;

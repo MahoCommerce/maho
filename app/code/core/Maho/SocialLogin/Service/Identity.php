@@ -86,11 +86,12 @@ class Maho_SocialLogin_Service_Identity
             Mage::log("Social auth provider error ({$provider}): {$e->getMessage()}", Mage::LOG_ERROR, self::LOG_FILE);
             throw new Maho_SocialLogin_Model_ProviderUnavailableException(
                 $helper->__('Sign-in verification is temporarily unavailable. Please try again later.'),
+                previous: $e,
             );
         }
 
         $store = Mage::app()->getStore($storeId);
-        $websiteId = (int) $store->getWebsiteId();
+        $websiteId = $store->getWebsiteId();
         $isWebsiteScope = Mage::getSingleton('customer/config_share')->isWebsiteScope();
 
         $identity = Mage::getModel('sociallogin/identity')->loadByProviderIdentity(

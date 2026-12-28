@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Maho_MediaCleaner_Adminhtml_MediacleanerController::flushvarimportexportAction()', function () {
+describe('Maho_MediaCleaner_Adminhtml_MediacleanerController::flushvarimportexportAction()', function (): void {
     beforeEach(function (): void {
         $this->workingDir = Mage_ImportExport_Model_Import::getWorkingDir();
         if (!is_dir($this->workingDir)) {

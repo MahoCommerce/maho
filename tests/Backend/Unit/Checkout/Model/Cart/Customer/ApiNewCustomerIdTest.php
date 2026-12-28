@@ -20,7 +20,7 @@ function cartCustomerApiFault(callable $call): Mage_Api_Exception
     throw new RuntimeException('Expected a Mage_Api_Exception');
 }
 
-describe('Mage_Checkout_Model_Cart_Customer_Api::set()', function () {
+describe('Mage_Checkout_Model_Cart_Customer_Api::set()', function (): void {
     beforeEach(function (): void {
         $this->subject = function (string $class) {
             $quote = $this->createMock(Mage_Sales_Model_Quote::class);
@@ -72,7 +72,7 @@ describe('Mage_Checkout_Model_Cart_Customer_Api::set()', function () {
     ]);
 });
 
-describe('Mage_Checkout_Model_Api_Resource_Customer::prepareCustomerForQuote()', function () {
+describe('Mage_Checkout_Model_Api_Resource_Customer::prepareCustomerForQuote()', function (): void {
     it('refuses to register a customer that already exists', function (): void {
         $customer = $this->createPartialMock(Mage_Customer_Model_Customer::class, ['getId', 'addAddress']);
         $customer->method('getId')->willReturn(5);
@@ -88,7 +88,7 @@ describe('Mage_Checkout_Model_Api_Resource_Customer::prepareCustomerForQuote()',
         $quote->method('getCheckoutMethod')->willReturn(Mage_Checkout_Model_Api_Resource_Customer::MODE_REGISTER);
         $quote->setCustomerEmail('eve@example.com');
 
-        $e = cartCustomerApiFault(fn() => (new Mage_Checkout_Model_Api_Resource_Customer())->prepareCustomerForQuote($quote));
+        $e = cartCustomerApiFault(fn(): bool => (new Mage_Checkout_Model_Api_Resource_Customer())->prepareCustomerForQuote($quote));
 
         expect($e->getMessage())->toBe('create_order_fault')
             ->and($e->getCustomMessage())->toBe(Mage::helper('checkout')->__('The quote is set to register a new customer but is assigned to an existing customer.'))

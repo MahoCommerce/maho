@@ -66,7 +66,7 @@ class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract
             'url_rewrite.category_id=main_table.entity_id AND url_rewrite.is_system=1 AND '
                 . $this->_connection->quoteInto(
                     'url_rewrite.store_id = ? AND ',
-                    (int) $storeId,
+                    $storeId,
                 )
                 . 'url_rewrite.category_id IS NOT NULL AND '
                 . "url_rewrite.id_path = {$idPathExpr}",

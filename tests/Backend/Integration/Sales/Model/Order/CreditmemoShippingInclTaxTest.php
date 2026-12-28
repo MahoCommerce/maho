@@ -81,16 +81,16 @@ function creditmemoShippingInclTaxInvoice(Mage_Sales_Model_Order $order): Mage_S
     return $invoice;
 }
 
-describe('Credit memo shipping displayed incl. tax', function () {
-    beforeEach(function () {
+describe('Credit memo shipping displayed incl. tax', function (): void {
+    beforeEach(function (): void {
         Mage::app()->getStore(1)->setConfig('tax/sales_display/shipping', Mage_Tax_Model_Config::DISPLAY_TYPE_INCLUDING_TAX);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         Mage::app()->getStore(1)->setConfig('tax/sales_display/shipping', null);
     });
 
-    test('offers the shipping of the order incl. tax', function () {
+    test('offers the shipping of the order incl. tax', function (): void {
         $creditmemo = creditmemoShippingInclTaxMemo(creditmemoShippingInclTaxOrder());
 
         expect((float) $creditmemo->getBaseShippingInclTax())->toBe(12.2)
@@ -99,7 +99,7 @@ describe('Credit memo shipping displayed incl. tax', function () {
             ->and((float) $creditmemo->getBaseGrandTotal())->toBe(10.98);
     });
 
-    test('refunds the whole shipping for the offered amount', function () {
+    test('refunds the whole shipping for the offered amount', function (): void {
         $order = creditmemoShippingInclTaxOrder();
         $offered = creditmemoShippingInclTaxMemo($order)->getBaseShippingInclTax();
 
@@ -110,14 +110,14 @@ describe('Credit memo shipping displayed incl. tax', function () {
             ->and((float) $creditmemo->getBaseGrandTotal())->toBe(10.98);
     });
 
-    test('deducts the share of the shipping discount for half of the shipping', function () {
+    test('deducts the share of the shipping discount for half of the shipping', function (): void {
         $creditmemo = creditmemoShippingInclTaxMemo(creditmemoShippingInclTaxOrder(), ['shipping_amount' => 6.1]);
 
         expect((float) $creditmemo->getBaseShippingAmount())->toBe(5.0)
             ->and((float) $creditmemo->getBaseDiscountAmount())->toBe(-0.61);
     });
 
-    test('offers what is left after an earlier credit memo rounded up the shipping tax', function () {
+    test('offers what is left after an earlier credit memo rounded up the shipping tax', function (): void {
         // Shipping of 1.00 plus 0.01 tax; refunding half of it rounded its 0.005 of tax up to the whole 0.01.
         $order = creditmemoShippingInclTaxOrder();
         $order->setShippingAmount(1.0)->setBaseShippingAmount(1.0);
@@ -136,7 +136,7 @@ describe('Credit memo shipping displayed incl. tax', function () {
             ->and((float) $creditmemo->getBaseShippingAmount())->toBe(0.5);
     });
 
-    test('offers the share of the shipping hidden tax that is left after a partial refund', function () {
+    test('offers the share of the shipping hidden tax that is left after a partial refund', function (): void {
         $order = creditmemoShippingInclTaxOrder();
         $order->setShippingRefunded(5.0)->setBaseShippingRefunded(5.0);
         $order->setShippingTaxRefunded(0.99)->setBaseShippingTaxRefunded(0.99);
@@ -149,7 +149,7 @@ describe('Credit memo shipping displayed incl. tax', function () {
             ->and(round((float) $creditmemo->getBaseShippingAmount(), 4))->toBe(5.0);
     });
 
-    test('refunds the shipping left for the offered amount after a partial refund', function () {
+    test('refunds the shipping left for the offered amount after a partial refund', function (): void {
         // A refund of 0.65 incl. tax takes 0.53 of shipping and leaves 9.47, offered as 11.56 incl. tax, which
         // converts to 9.48 at the rate of the order.
         $order = creditmemoShippingInclTaxOrder();
@@ -163,15 +163,15 @@ describe('Credit memo shipping displayed incl. tax', function () {
             ->and(round((float) $first->getBaseGrandTotal() + (float) $second->getBaseGrandTotal(), 4))->toBe(10.98);
     });
 
-    test('still rejects more than the offered amount', function () {
+    test('still rejects more than the offered amount', function (): void {
         $order = creditmemoShippingInclTaxPlainOrder();
         creditmemoShippingInclTaxRefund($order, ['shipping_amount' => 5.25]);
 
-        expect(fn() => creditmemoShippingInclTaxMemo($order, ['shipping_amount' => 5.3]))
+        expect(fn(): Mage_Sales_Model_Order_Creditmemo => creditmemoShippingInclTaxMemo($order, ['shipping_amount' => 5.3]))
             ->toThrow(Mage_Core_Exception::class, 'Maximum shipping amount allowed to refund is');
     });
 
-    test('refunds what the customer paid for the shipping over two credit memos', function () {
+    test('refunds what the customer paid for the shipping over two credit memos', function (): void {
         $order = creditmemoShippingInclTaxOrder();
         $first = creditmemoShippingInclTaxRefund($order, ['shipping_amount' => 6.1]);
         $offered = creditmemoShippingInclTaxMemo($order)->getBaseShippingInclTax();
@@ -182,7 +182,7 @@ describe('Credit memo shipping displayed incl. tax', function () {
             ->and(round((float) $first->getBaseGrandTotal() + (float) $second->getBaseGrandTotal(), 4))->toBe(10.98);
     });
 
-    test('offers the shipping left on a credit memo of the invoice after a partial refund', function () {
+    test('offers the shipping left on a credit memo of the invoice after a partial refund', function (): void {
         // The shipping incl. tax of the order less the shipping and tax refunded would offer 6.21, which also
         // counts the 0.11 of hidden tax already refunded, and converts to more shipping than is left.
         $order = creditmemoShippingInclTaxOrder();
@@ -198,7 +198,7 @@ describe('Credit memo shipping displayed incl. tax', function () {
             ->and(round((float) $first->getBaseGrandTotal() + (float) $second->getBaseGrandTotal(), 4))->toBe(10.98);
     });
 
-    test('refunds no shipping on a credit memo of an invoice that charged none', function () {
+    test('refunds no shipping on a credit memo of an invoice that charged none', function (): void {
         $order = creditmemoShippingInclTaxOrder();
         $invoice = creditmemoShippingInclTaxInvoice($order);
         $invoice->setShippingAmount(0.0)->setBaseShippingAmount(0.0);

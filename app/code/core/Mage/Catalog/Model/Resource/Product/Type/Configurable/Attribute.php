@@ -147,7 +147,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
             $needDelete = false;
 
             $isGlobal   = true;
-            if (!$this->getCatalogHelper()->isPriceGlobal() && $websiteId != 0) {
+            if (!$this->getCatalogHelper()->isPriceGlobal() && $websiteId !== 0) {
                 $isGlobal = false;
             }
 
@@ -192,17 +192,17 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
             }
         }
 
-        if (!empty($delete)) {
+        if ($delete !== []) {
             $where = $write->quoteInto('value_id IN(?)', $delete);
             $write->delete($this->_priceTable, $where);
         }
-        if (!empty($update)) {
+        if ($update !== []) {
             foreach ($update as $valueId => $bind) {
                 $where = $write->quoteInto('value_id=?', $valueId);
                 $write->update($this->_priceTable, $bind, $where);
             }
         }
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $write->insertMultiple($this->_priceTable, $insert);
         }
 

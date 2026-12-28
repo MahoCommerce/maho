@@ -194,7 +194,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     public function isFirstPage(): bool
     {
-        return $this->getCollection()->getCurPage() == 1;
+        return $this->getCollection()->getCurPage() === 1;
     }
 
     public function getLastPageNum(): int
@@ -214,7 +214,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     public function isPageCurrent(int $page): bool
     {
-        return $page == $this->getCurrentPage();
+        return $page === $this->getCurrentPage();
     }
 
     /**
@@ -495,7 +495,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
      */
     protected function _setFrameInitialized(bool $flag): static
     {
-        $this->_frameInitialized = (bool) $flag;
+        $this->_frameInitialized = $flag;
         return $this;
     }
 
@@ -528,7 +528,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
      */
     public function setIsOutputRequired(bool $isRequired): static
     {
-        $this->_outputRequired = (bool) $isRequired;
+        $this->_outputRequired = $isRequired;
         return $this;
     }
 

@@ -35,7 +35,7 @@ function productsListWidgetSkus(int $limit): array
 function productsListWidgetRootPath(): string
 {
     return (string) Mage::getModel('catalog/category')
-        ->load((int) Mage::app()->getStore()->getRootCategoryId())
+        ->load(Mage::app()->getStore()->getRootCategoryId())
         ->getPath();
 }
 
@@ -100,12 +100,12 @@ function productsListWidgetCollection(Mage_Catalog_Block_Product_Widget_List $bl
     return $method->invoke($block);
 }
 
-describe('Products List widget block', function () {
-    beforeEach(function () {
+describe('Products List widget block', function (): void {
+    beforeEach(function (): void {
         $this->block = new Mage_Catalog_Block_Product_Widget_List();
     });
 
-    it('exposes sensible defaults', function () {
+    it('exposes sensible defaults', function (): void {
         expect($this->block->getSortMode())->toBe('position');
         expect($this->block->getProductsCount())->toBe(5);
         expect($this->block->onlyInStock())->toBeTrue();
@@ -114,7 +114,7 @@ describe('Products List widget block', function () {
         expect($this->block->getTitle())->toBe('');
     });
 
-    it('accepts the chooser value and a bare category id', function () {
+    it('accepts the chooser value and a bare category id', function (): void {
         $this->block->setCategoryId('category/12');
         expect($this->block->getCategoryId())->toBe(12);
 
@@ -128,12 +128,12 @@ describe('Products List widget block', function () {
         expect($this->block->getCategoryId())->toBeNull();
     });
 
-    it('splits the SKU list on commas and whitespace and drops duplicates', function () {
+    it('splits the SKU list on commas and whitespace and drops duplicates', function (): void {
         $this->block->setSkus(" a-1, b-2\nb-2 ,, c-3 ");
         expect($this->block->getSkus())->toBe(['a-1', 'b-2', 'c-3']);
     });
 
-    it('includes the selection and the sort in the cache key', function () {
+    it('includes the selection and the sort in the cache key', function (): void {
         $this->block->setCategoryId('category/3')->setSkus('x,y')->setSort('random')->setTitle('Picks');
         $info = $this->block->getCacheKeyInfo();
         expect($info)->toContain(3);
@@ -142,7 +142,7 @@ describe('Products List widget block', function () {
         expect($info)->toContain('Picks');
     });
 
-    it('renders a grid unless the carousel layout is chosen', function () {
+    it('renders a grid unless the carousel layout is chosen', function (): void {
         expect($this->block->getLayoutMode())->toBe('grid');
         expect($this->block->isCarousel())->toBeFalse();
         expect($this->block->getProductsGridClass())->toBe('products-grid');
@@ -156,19 +156,19 @@ describe('Products List widget block', function () {
         expect($this->block->getLayoutMode())->toBe('grid');
     });
 
-    it('renders an empty, error-free collection when nothing is selected', function () {
+    it('renders an empty, error-free collection when nothing is selected', function (): void {
         $collection = productsListWidgetCollection($this->block);
 
         expect($collection)->toBeInstanceOf(Mage_Catalog_Model_Resource_Product_Collection::class);
         expect($collection->getSize())->toBe(0);
     });
 
-    it('renders an empty collection for a category that does not exist', function () {
+    it('renders an empty collection for a category that does not exist', function (): void {
         $this->block->setCategoryId('category/999999999');
         expect(productsListWidgetCollection($this->block)->getSize())->toBe(0);
     });
 
-    it('keeps the SKU list order when sorting by position', function () {
+    it('keeps the SKU list order when sorting by position', function (): void {
         $skus = productsListWidgetSkus(3);
         if (count($skus) < 3) {
             $this->markTestSkipped('Not enough enabled products to assert ordering.');
@@ -177,21 +177,21 @@ describe('Products List widget block', function () {
         $expectedIds = array_reverse(array_keys($skus));
         $this->block->setSkus(implode(', ', array_reverse($skus)))->setOnlyInStock(false);
 
-        $loaded = array_values(array_map(fn($p) => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems()));
+        $loaded = array_values(array_map(fn($p): int => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems()));
         expect($loaded)->toBe($expectedIds);
     });
 
-    it('caps the SKU list at the configured count', function () {
+    it('caps the SKU list at the configured count', function (): void {
         $skus = productsListWidgetSkus(3);
         if (count($skus) < 3) {
             $this->markTestSkipped('Not enough enabled products to assert the limit.');
         }
 
         $this->block->setSkus(implode(',', $skus))->setProductsCount(2)->setOnlyInStock(false);
-        expect(count(productsListWidgetCollection($this->block)->getItems()))->toBe(2);
+        expect(productsListWidgetCollection($this->block)->getItems())->toHaveCount(2);
     });
 
-    it('renders an empty collection for a category of another store', function () {
+    it('renders an empty collection for a category of another store', function (): void {
         $categoryId = productsListWidgetForeignCategoryId();
         if ($categoryId === null) {
             $this->markTestSkipped('Every active category belongs to this store root.');
@@ -201,7 +201,7 @@ describe('Products List widget block', function () {
         expect(productsListWidgetCollection($this->block)->getSize())->toBe(0);
     });
 
-    it('lists the products of a category', function () {
+    it('lists the products of a category', function (): void {
         $skus = productsListWidgetSkus(1);
         if ($skus === []) {
             $this->markTestSkipped('No enabled product to pick a category from.');
@@ -214,14 +214,14 @@ describe('Products List widget block', function () {
         }
 
         $this->block->setCategoryId('category/' . $categoryId)->setOnlyInStock(false)->setProductsCount(50);
-        $ids = array_map(fn($p) => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems());
+        $ids = array_map(fn($p): int => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems());
         expect($ids)->toContain((int) $product->getId());
 
         $category = Mage::getModel('catalog/category')->setStoreId(Mage::app()->getStore()->getId())->load($categoryId);
         expect(array_diff($ids, productsListWidgetBranchProductIds($category)))->toBe([]);
     });
 
-    it('intersects a category with a SKU list', function () {
+    it('intersects a category with a SKU list', function (): void {
         $skus = productsListWidgetSkus(1);
         if ($skus === []) {
             $this->markTestSkipped('No enabled product to pick a category from.');
@@ -236,7 +236,7 @@ describe('Products List widget block', function () {
         $this->block->setCategoryId('category/' . $categoryId)
             ->setSkus($product->getSku() . ', sku-that-does-not-exist')
             ->setOnlyInStock(false);
-        $ids = array_values(array_map(fn($p) => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems()));
+        $ids = array_values(array_map(fn($p): int => (int) $p->getId(), productsListWidgetCollection($this->block)->getItems()));
         expect($ids)->toBe([(int) $product->getId()]);
     });
 });

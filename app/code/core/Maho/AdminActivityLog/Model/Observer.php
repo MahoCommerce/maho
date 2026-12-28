@@ -421,7 +421,7 @@ class Maho_AdminActivityLog_Model_Observer
             }
         }
 
-        if (empty($selectedIds)) {
+        if ($selectedIds === []) {
             return;
         }
 

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
 use Mage\Checkout\Api\CartRequest;
+use Mage\Sales\Api\Order;
 use Mage\Sales\Api\OrderProcessor;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -51,10 +52,10 @@ function applyCheckoutStateViaApi(Mage_Sales_Model_Quote $quote, array $body): a
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/guest-carts/{$maskedId}/place-order", $body);
     $processor = new OrderProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'place_guest_order'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Order => $processor->process(null, new Post(name: 'place_guest_order'), ['id' => $maskedId], ['request' => $request]));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -63,7 +64,7 @@ beforeEach(function () {
     $this->cart = CartParity::cart();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $order = Mage::getModel('sales/order')->load($this->cart->getId(), 'quote_id');
     if ($order->getId()) {
         Mage::register('isSecureArea', true, true);
@@ -73,7 +74,7 @@ afterEach(function () {
     $this->cart->delete();
 });
 
-it('applies the addresses, the shipping method and the payment method, and saves the cart', function () {
+it('applies the addresses, the shipping method and the payment method, and saves the cart', function (): void {
     /** @var Mage_Checkout_Service_Cart $service */
     $service = Mage::getService('checkout/cart');
     $address = CartRequest::mapAddress(applyCheckoutStateAddress());
@@ -89,7 +90,7 @@ it('applies the addresses, the shipping method and the payment method, and saves
         ->and($saved->getPayment()->getMethod())->toBe('checkmo');
 });
 
-it('keeps what the cart has for a value that is null', function () {
+it('keeps what the cart has for a value that is null', function (): void {
     /** @var Mage_Checkout_Service_Cart $service */
     $service = Mage::getService('checkout/cart');
     $address = CartRequest::mapAddress(applyCheckoutStateAddress());
@@ -103,7 +104,7 @@ it('keeps what the cart has for a value that is null', function () {
         ->and($saved->getPayment()->getMethod())->toBe('checkmo');
 });
 
-it('saves nothing when the shipping method has no rate', function () {
+it('saves nothing when the shipping method has no rate', function (): void {
     /** @var Mage_Checkout_Service_Cart $service */
     $service = Mage::getService('checkout/cart');
     $address = CartRequest::mapAddress(applyCheckoutStateAddress());
@@ -117,7 +118,7 @@ it('saves nothing when the shipping method has no rate', function () {
         ->and($saved->getPayment()->getMethod())->toBeNull();
 });
 
-it('saves nothing when the payment method is not available', function () {
+it('saves nothing when the payment method is not available', function (): void {
     /** @var Mage_Checkout_Service_Cart $service */
     $service = Mage::getService('checkout/cart');
     $address = CartRequest::mapAddress(applyCheckoutStateAddress());
@@ -130,7 +131,7 @@ it('saves nothing when the payment method is not available', function () {
         ->and((string) $saved->getShippingAddress()->getShippingMethod())->toBe('');
 });
 
-it('names the address of each address error', function () {
+it('names the address of each address error', function (): void {
     /** @var Mage_Checkout_Service_Cart $service */
     $service = Mage::getService('checkout/cart');
     $address = CartRequest::mapAddress(applyCheckoutStateAddress());
@@ -144,8 +145,8 @@ it('names the address of each address error', function () {
     expect($fields)->toBe(['billing_address.city']);
 });
 
-describe('the place order endpoint of a guest cart', function () {
-    it('places the order with the checkout data of the body', function () {
+describe('the place order endpoint of a guest cart', function (): void {
+    it('places the order with the checkout data of the body', function (): void {
         $api = applyCheckoutStateViaApi($this->cart, [
             'email' => 'one.pass@example.com',
             'shippingAddress' => applyCheckoutStateAddress(),
@@ -161,7 +162,7 @@ describe('the place order endpoint of a guest cart', function () {
             ->and($order->getShippingAddress()->getCity())->toBe('Los Angeles');
     });
 
-    it('names the fields of an address error as the client sends them, and saves nothing', function () {
+    it('names the fields of an address error as the client sends them, and saves nothing', function (): void {
         $api = applyCheckoutStateViaApi($this->cart, [
             'email' => 'one.pass@example.com',
             'shippingAddress' => applyCheckoutStateAddress(),

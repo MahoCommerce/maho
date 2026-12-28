@@ -79,7 +79,7 @@ it('lists blog image URLs with the unsecure media URL of the sitemap store', fun
     $https = $_SERVER['HTTPS'] ?? null;
     $_SERVER['HTTPS'] = 'on';
     try {
-        $files = Mage::app()->withStore(Mage_Core_Model_App::ADMIN_STORE_ID, fn() => sitemapBlogGateFiles($storeId));
+        $files = Mage::app()->withStore(Mage_Core_Model_App::ADMIN_STORE_ID, fn(): array => sitemapBlogGateFiles($storeId));
     } finally {
         if ($https === null) {
             unset($_SERVER['HTTPS']);

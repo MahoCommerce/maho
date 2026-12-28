@@ -10,9 +10,11 @@ declare(strict_types=1);
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Tests\Helpers\AdminApiParity;
@@ -122,7 +124,7 @@ function cartAddViaApi(Mage_Sales_Model_Quote $quote, Mage_Catalog_Model_Product
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/guest-carts/{$maskedId}/items", ['sku' => $product->getSku()] + $body);
     $processor = new CartProcessor($security ?? CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'add_guest_item'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Post(name: 'add_guest_item'), ['id' => $maskedId], ['request' => $request]));
 }
 
 /**
@@ -159,7 +161,7 @@ function cartAddParityWithRequiredOption(Mage_Catalog_Model_Product $product, ca
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -169,7 +171,7 @@ beforeEach(function () {
     $this->products = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach ($this->carts as $cart) {
         $cart->delete();
     }
@@ -180,7 +182,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('adds a product that the storefront shows on both transports', function () {
+it('adds a product that the storefront shows on both transports', function (): void {
     $this->products[] = $product = cartAddParityProduct();
     [$webCart, $apiCart] = $this->carts;
 
@@ -194,7 +196,7 @@ it('adds a product that the storefront shows on both transports', function () {
         ->and(cartAddParityLines($apiCart))->toBe($line);
 });
 
-it('refuses a product that is not available with the same message', function (array $data) {
+it('refuses a product that is not available with the same message', function (array $data): void {
     $this->products[] = $product = cartAddParityProduct($data);
     [$webCart, $apiCart] = $this->carts;
 
@@ -213,7 +215,7 @@ it('refuses a product that is not available with the same message', function (ar
     'in another website only' => [['website_ids' => [2]]],
 ]);
 
-it('adds a variant as its configurable parent on both transports', function () {
+it('adds a variant as its configurable parent on both transports', function (): void {
     $variant = cartAddParityVariant();
     if ($variant === null) {
         $this->markTestSkipped('The store has no configurable product with a variant that the storefront does not show');
@@ -232,13 +234,13 @@ it('adds a variant as its configurable parent on both transports', function () {
         ->and(cartAddParityLines($apiCart))->toBe($lines);
 });
 
-it('opens the page of the parent when the parent of a variant misses a required option', function () {
+it('opens the page of the parent when the parent of a variant misses a required option', function (): void {
     $variant = cartAddParityVariant();
     if ($variant === null) {
         $this->markTestSkipped('The store has no configurable product with a variant that the storefront does not show');
     }
     [$child, $parent] = $variant;
-    $web = cartAddParityWithRequiredOption($parent, fn() => cartAddViaWeb($this->carts[0], $child));
+    $web = cartAddParityWithRequiredOption($parent, fn(): array => cartAddViaWeb($this->carts[0], $child));
 
     // The configurable product gives its own message for any missing option
     expect($web['errors'])->toBe(["Please specify the product's option(s)."])
@@ -246,7 +248,7 @@ it('opens the page of the parent when the parent of a variant misses a required 
         ->and(cartAddParityLines($this->carts[0]))->toBe([]);
 });
 
-it('raises a new line below the minimum sale qty to the minimum on both transports', function () {
+it('raises a new line below the minimum sale qty to the minimum on both transports', function (): void {
     $this->products[] = $product = cartAddParityProduct(stock: ['use_config_min_sale_qty' => 0, 'min_sale_qty' => 3]);
     [$webCart, $apiCart] = $this->carts;
 
@@ -259,7 +261,7 @@ it('raises a new line below the minimum sale qty to the minimum on both transpor
         ->and(cartAddParityLines($apiCart))->toBe($line);
 });
 
-it('refuses a product that misses a required option with the message of the product', function () {
+it('refuses a product that misses a required option with the message of the product', function (): void {
     $this->products[] = $product = cartAddParityProduct(options: [[
         'title' => 'Engraving', 'type' => 'field', 'is_require' => 1, 'price' => 0, 'price_type' => 'fixed', 'sort_order' => 0,
     ]]);
@@ -277,7 +279,7 @@ it('refuses a product that misses a required option with the message of the prod
         ->and(cartAddParityLines($apiCart))->toBe([]);
 });
 
-it('refuses an uploaded file for an option that is not a file option', function () {
+it('refuses an uploaded file for an option that is not a file option', function (): void {
     $this->products[] = $product = cartAddParityProduct(options: [[
         'title' => 'Engraving', 'type' => 'field', 'is_require' => 0, 'price' => 0, 'price_type' => 'fixed', 'sort_order' => 0,
     ]]);
@@ -297,7 +299,7 @@ it('refuses an uploaded file for an option that is not a file option', function 
         ->and(cartAddParityLines($apiCart))->toBe([]);
 });
 
-it('refuses a qty above the maximum sale qty of the product with the same message', function () {
+it('refuses a qty above the maximum sale qty of the product with the same message', function (): void {
     $this->products[] = $product = cartAddParityProduct(stock: ['manage_stock' => 0, 'use_config_max_sale_qty' => 0, 'max_sale_qty' => 5]);
     [$webCart, $apiCart] = $this->carts;
 
@@ -311,7 +313,7 @@ it('refuses a qty above the maximum sale qty of the product with the same messag
         ->and(cartAddParityLines($apiCart))->toBe([]);
 });
 
-it('accepts a qty above 10,000 for a product whose maximum sale qty allows it', function () {
+it('accepts a qty above 10,000 for a product whose maximum sale qty allows it', function (): void {
     $this->products[] = $product = cartAddParityProduct(stock: ['manage_stock' => 0, 'use_config_max_sale_qty' => 0, 'max_sale_qty' => 20000]);
     [$webCart, $apiCart] = $this->carts;
 
@@ -324,8 +326,8 @@ it('accepts a qty above 10,000 for a product whose maximum sale qty allows it', 
         ->and(cartAddParityLines($apiCart))->toBe($line);
 });
 
-describe('PHP code that adds a product through the cart model', function () {
-    it('adds a product that the storefront does not show, which a client cannot add', function () {
+describe('PHP code that adds a product through the cart model', function (): void {
+    it('adds a product that the storefront does not show, which a client cannot add', function (): void {
         $this->products[] = $product = cartAddParityProduct(['visibility' => Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE]);
         [$modelCart, $webCart] = $this->carts;
 
@@ -340,7 +342,7 @@ describe('PHP code that adds a product through the cart model', function () {
             ->and(cartAddParityLines($webCart))->toBe([]);
     });
 
-    it('adds one unit for a qty of 0, as the cart line does', function () {
+    it('adds one unit for a qty of 0, as the cart line does', function (): void {
         $this->products[] = $product = cartAddParityProduct();
         [$modelCart] = $this->carts;
 
@@ -353,7 +355,7 @@ describe('PHP code that adds a product through the cart model', function () {
     });
 });
 
-it('fires the add events for an add of the API, as for the storefront', function () {
+it('fires the add events for an add of the API, as for the storefront', function (): void {
     $this->products[] = $product = cartAddParityProduct();
     $spy = new class {
         /** @var list<string> */
@@ -390,8 +392,8 @@ it('fires the add events for an add of the API, as for the storefront', function
         ->and($spy->events)->toBe([...$events, ...$events]);
 });
 
-describe('a custom price', function () {
-    it('is not a field of the storefront, and the API refuses it from a guest', function () {
+describe('a custom price', function (): void {
+    it('is not a field of the storefront, and the API refuses it from a guest', function (): void {
         $this->products[] = $product = cartAddParityProduct();
         [$webCart, $apiCart] = $this->carts;
 
@@ -404,8 +406,8 @@ describe('a custom price', function () {
     });
 });
 
-describe('staff (D2)', function () {
-    it('can add a product that the storefront does not show, and a guest cannot', function () {
+describe('staff (D2)', function (): void {
+    it('can add a product that the storefront does not show, and a guest cannot', function (): void {
         $this->products[] = $product = cartAddParityProduct(['visibility' => Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE]);
         [$guestCart, $staffCart] = $this->carts;
 
@@ -418,8 +420,8 @@ describe('staff (D2)', function () {
     });
 });
 
-describe('a qty of 0 on an update (D4)', function () {
-    it('removes the line on the cart page, and the API refuses it', function () {
+describe('a qty of 0 on an update (D4)', function (): void {
+    it('removes the line on the cart page, and the API refuses it', function (): void {
         $this->products[] = $product = cartAddParityProduct();
         [$webCart, $apiCart] = $this->carts;
         cartAddViaWeb($webCart, $product);
@@ -439,7 +441,7 @@ describe('a qty of 0 on an update (D4)', function () {
 
         $maskedId = (string) $apiCart->getData('masked_quote_id');
         $apiRequest = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/guest-carts/{$maskedId}/items/{$apiItemId}", ['qty' => 0]);
-        $api = AdminApiParity::api($apiRequest, fn() => new CartProcessor(CartParity::guestSecurity())
+        $api = AdminApiParity::api($apiRequest, fn(): Cart|Response => new CartProcessor(CartParity::guestSecurity())
             ->process(null, new Put(name: 'update_guest_item'), ['id' => $maskedId, 'itemId' => $apiItemId], ['request' => $apiRequest]));
 
         expect(cartAddParityLines($webCart))->toBe([])
@@ -449,7 +451,7 @@ describe('a qty of 0 on an update (D4)', function () {
     });
 });
 
-describe('the removal of a line', function () {
+describe('the removal of a line', function (): void {
     /**
      * Post the removal of the line $itemId to the cart page, with $quote as the cart of the session.
      *
@@ -486,10 +488,10 @@ describe('the removal of a line', function () {
         $request = AdminApiParity::jsonRequest('DELETE', "/api/rest/v2/guest-carts/{$maskedId}/items/{$itemId}");
         $processor = new CartProcessor(CartParity::guestSecurity());
 
-        return AdminApiParity::api($request, fn() => $processor->process(null, new Delete(name: 'remove_guest_item'), ['id' => $maskedId, 'itemId' => $itemId], ['request' => $request]));
+        return AdminApiParity::api($request, fn(): Cart|Response => $processor->process(null, new Delete(name: 'remove_guest_item'), ['id' => $maskedId, 'itemId' => $itemId], ['request' => $request]));
     }
 
-    beforeEach(function () {
+    beforeEach(function (): void {
         $this->products[] = $product = cartAddParityProduct();
         /** @var Mage_Checkout_Service_Cart $service */
         $service = Mage::getService('checkout/cart');
@@ -499,7 +501,7 @@ describe('the removal of a line', function () {
         }
     });
 
-    it('removes the line on both transports', function () {
+    it('removes the line on both transports', function (): void {
         [$webCart, $apiCart] = $this->carts;
 
         $web = cartRemoveViaWeb($webCart, $this->itemIds[0]);
@@ -513,7 +515,7 @@ describe('the removal of a line', function () {
             ->and((float) Mage::getModel('sales/quote')->loadByIdWithoutStore($apiCart->getId())->getGrandTotal())->toBe(0.0);
     });
 
-    it('keeps the cart for a line of another cart: the cart page shows no error, and the API gives a 404', function () {
+    it('keeps the cart for a line of another cart: the cart page shows no error, and the API gives a 404', function (): void {
         [$webCart, $apiCart] = $this->carts;
 
         $web = cartRemoveViaWeb($webCart, $this->itemIds[1]);

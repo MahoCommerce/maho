@@ -21,7 +21,7 @@ function adminLoadByUsernameStoredColumn(int $userId, string $column): string
     );
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $suffix = substr(md5(uniqid()), 0, 8);
     $this->password = 'Lbu-P4ssword-1';
 
@@ -40,11 +40,11 @@ beforeEach(function () {
     $this->username = (string) $user->getUsername();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->user->delete();
 });
 
-it('decodes extra the way load() does', function () {
+it('decodes extra the way load() does', function (): void {
     $this->user->saveExtra(['configState' => ['catalog_frontend' => 1]]);
 
     $extra = Mage::getModel('admin/user')->loadByUsername($this->username)->getExtra();
@@ -54,7 +54,7 @@ it('decodes extra the way load() does', function () {
 });
 
 // admin:user:enable, admin:user:disable and admin:user:twofa-reset all save a user loaded this way.
-it('keeps the stored password when a user loaded by username is saved', function () {
+it('keeps the stored password when a user loaded by username is saved', function (): void {
     $storedHash = adminLoadByUsernameStoredColumn($this->userId, 'password');
 
     Mage::getModel('admin/user')->loadByUsername($this->username)->setIsActive(false)->save();
@@ -65,7 +65,7 @@ it('keeps the stored password when a user loaded by username is saved', function
         ->and(adminLoadByUsernameStoredColumn($this->userId, 'is_active'))->toBe('0');
 });
 
-it('does not add a json layer to extra when a user loaded by username is saved', function () {
+it('does not add a json layer to extra when a user loaded by username is saved', function (): void {
     $this->user->saveExtra(['configState' => ['catalog_frontend' => 1]]);
     $storedExtra = adminLoadByUsernameStoredColumn($this->userId, 'extra');
 
@@ -75,7 +75,7 @@ it('does not add a json layer to extra when a user loaded by username is saved',
 });
 
 // A collection hydrates the model without the resource _afterLoad(), so extra stays a JSON string.
-it('does not add a json layer to extra when a collection-loaded user is saved', function () {
+it('does not add a json layer to extra when a collection-loaded user is saved', function (): void {
     $this->user->saveExtra(['configState' => ['catalog_frontend' => 1]]);
     $storedExtra = adminLoadByUsernameStoredColumn($this->userId, 'extra');
 
@@ -87,7 +87,7 @@ it('does not add a json layer to extra when a collection-loaded user is saved', 
     expect(adminLoadByUsernameStoredColumn($this->userId, 'extra'))->toBe($storedExtra);
 });
 
-it('repairs extra that an earlier save encoded twice', function () {
+it('repairs extra that an earlier save encoded twice', function (): void {
     $twiceEncoded = Mage::helper('core')->jsonEncode(
         Mage::helper('core')->jsonEncode(['configState' => ['catalog_frontend' => 1]]),
     );
@@ -105,7 +105,7 @@ it('repairs extra that an earlier save encoded twice', function () {
 });
 
 // MySQL drops NUL bytes from a varchar value, so "name\0" would otherwise resolve to "name".
-it('does not load a user when the username carries a NUL byte', function () {
+it('does not load a user when the username carries a NUL byte', function (): void {
     $user = Mage::getModel('admin/user')->loadByUsername($this->username . "\0");
 
     expect($user->getId())->toBeNull();

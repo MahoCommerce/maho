@@ -32,7 +32,7 @@ function createApiResourceTester(): CommandTester
     return new CommandTester($command);
 }
 
-it('scaffolds a CRUD resource from a flat-table model with introspected properties', function () {
+it('scaffolds a CRUD resource from a flat-table model with introspected properties', function (): void {
     $result = createApiResourceTester()->run([
         '--module' => 'Mage_Cms',
         '--resource' => 'Sample',
@@ -59,7 +59,7 @@ it('scaffolds a CRUD resource from a flat-table model with introspected properti
         ->and($out)->toContain('final class SampleProvider extends CrudProvider');
 });
 
-it('derives the permission id via the compiler inflector for irregular names', function () {
+it('derives the permission id via the compiler inflector for irregular names', function (): void {
     $result = createApiResourceTester()->run([
         '--module' => 'Mage_Cms',
         '--resource' => 'Person',
@@ -75,7 +75,7 @@ it('derives the permission id via the compiler inflector for irregular names', f
         ->and($out)->not->toContain('persons');
 });
 
-it('generates a processor stub and wires the operations to it with --with-processor', function () {
+it('generates a processor stub and wires the operations to it with --with-processor', function (): void {
     $result = createApiResourceTester()->run([
         '--module' => 'Mage_Cms',
         '--resource' => 'Sample',
@@ -92,7 +92,7 @@ it('generates a processor stub and wires the operations to it with --with-proces
         ->and($out)->not->toContain('processor: CrudProcessor::class,');
 });
 
-it('falls back to a property stub for EAV entities', function () {
+it('falls back to a property stub for EAV entities', function (): void {
     $result = createApiResourceTester()->run([
         '--module' => 'Maho_Blog',
         '--resource' => 'Sample',
@@ -106,7 +106,7 @@ it('falls back to a property stub for EAV entities', function () {
         ->and($out)->toContain('TODO: declare typed public properties');
 });
 
-it('honours --route and --section overrides', function () {
+it('honours --route and --section overrides', function (): void {
     $result = createApiResourceTester()->run([
         '--module' => 'Mage_Cms',
         '--resource' => 'Sample',
@@ -125,7 +125,7 @@ it('honours --route and --section overrides', function () {
         ->and($out)->toContain("is_granted('samples/read')");
 });
 
-it('rejects options that are not quote-safe for the generated code', function (array $options) {
+it('rejects options that are not quote-safe for the generated code', function (array $options): void {
     $result = createApiResourceTester()->run($options + [
         '--module' => 'Mage_Cms',
         '--resource' => 'Sample',
@@ -143,7 +143,7 @@ it('rejects options that are not quote-safe for the generated code', function (a
     'malformed model alias' => [['--model' => "cms/page'"]],
 ]);
 
-it('skips columns whose names are not valid PHP identifiers instead of emitting them', function () {
+it('skips columns whose names are not valid PHP identifiers instead of emitting them', function (): void {
     // SQL allows nearly any character in quoted column names; such names must
     // never be interpolated into the generated PHP source.
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
@@ -170,8 +170,8 @@ it('skips columns whose names are not valid PHP identifiers instead of emitting 
                 return 'entity_id';
             }
         };
-        $modelStub = new class ($resourceStub) {
-            public function __construct(private readonly object $resource) {}
+        $modelStub = new readonly class ($resourceStub) {
+            public function __construct(private object $resource) {}
             public function getResource(): object
             {
                 return $this->resource;
@@ -190,7 +190,7 @@ it('skips columns whose names are not valid PHP identifiers instead of emitting 
     }
 });
 
-it('maps the DATA_TYPE names describeTable() actually emits to PHP types', function () {
+it('maps the DATA_TYPE names describeTable() actually emits to PHP types', function (): void {
     $command = new CreateApiResource();
     $mapType = new ReflectionMethod($command, 'mapType');
 

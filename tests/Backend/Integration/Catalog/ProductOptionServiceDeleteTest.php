@@ -36,7 +36,7 @@ function optionDeleteSampleProductId(string $typeId): int
 function optionDeleteStoredIds(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_option'), ['option_id'])
             ->where('product_id = ?', $productId),
@@ -58,7 +58,7 @@ function optionDeleteNewOption(): Mage_Catalog_Model_Product_Option
 function optionDeleteFlags(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchRow(
+    return array_map(intval(...), $adapter->fetchRow(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product'), ['has_options', 'required_options'])
             ->where('entity_id = ?', $productId),
@@ -88,7 +88,7 @@ dataset('option delete product types', [
     'configurable' => [Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE],
 ]);
 
-it('deletes a custom option through the service', function (string $typeId) {
+it('deletes a custom option through the service', function (string $typeId): void {
     $productId = optionDeleteSampleProductId($typeId);
     $before = optionDeleteStoredIds($productId);
     $flags = optionDeleteFlags($productId);
@@ -107,7 +107,7 @@ it('deletes a custom option through the service', function (string $typeId) {
     }
 })->with('option delete product types');
 
-it('does not copy an option into the next product save', function () {
+it('does not copy an option into the next product save', function (): void {
     $productId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE);
     $otherId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
     $before = optionDeleteStoredIds($productId);
@@ -120,14 +120,14 @@ it('does not copy an option into the next product save', function () {
         Mage::getModel('catalog/product')->setStoreId(0)->load($otherId)->setDataChanges(true)->save();
 
         expect(optionDeleteStoredIds($otherId))->toBe($otherBefore)
-            ->and(count(optionDeleteStoredIds($productId)))->toBe(count($before) + 1);
+            ->and(optionDeleteStoredIds($productId))->toHaveCount(count($before) + 1);
     } finally {
         optionDeleteRestore($productId, $before, $flags);
         optionDeleteRestore($otherId, $otherBefore, $otherFlags);
     }
 });
 
-it('does not save a refused option with the next option', function () {
+it('does not save a refused option with the next option', function (): void {
     $productId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE);
     $before = optionDeleteStoredIds($productId);
     $flags = optionDeleteFlags($productId);
@@ -141,13 +141,13 @@ it('does not save a refused option with the next option', function () {
         expect(fn() => $service->save($product, $refused))->toThrow(Mage_Core_Exception_Input::class);
         $service->save($product, optionDeleteNewOption());
 
-        expect(count(optionDeleteStoredIds($productId)))->toBe(count($before) + 1);
+        expect(optionDeleteStoredIds($productId))->toHaveCount(count($before) + 1);
     } finally {
         optionDeleteRestore($productId, $before, $flags);
     }
 });
 
-it('refuses a negative price of an option that has no values', function () {
+it('refuses a negative price of an option that has no values', function (): void {
     $productId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE);
     $before = optionDeleteStoredIds($productId);
     $flags = optionDeleteFlags($productId);
@@ -169,7 +169,7 @@ it('refuses a negative price of an option that has no values', function () {
     }
 });
 
-it('clears the required options flag when the last required option is deleted', function () {
+it('clears the required options flag when the last required option is deleted', function (): void {
     $productId = optionDeleteSampleProductId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE);
     $before = optionDeleteStoredIds($productId);
     $flags = optionDeleteFlags($productId);

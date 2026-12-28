@@ -141,7 +141,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                     $customer = $this->getAuthentication()->authenticate(
                         $username,
                         $password,
-                        (int) Mage::app()->getStore()->getWebsiteId(),
+                        Mage::app()->getStore()->getWebsiteId(),
                         $this->getLoginPostValue('twofa_verification_code'),
                     );
                     $session->setRememberMe((bool) $this->getRequest()->getPost('remember_me'))
@@ -196,7 +196,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             && $username !== '' && $password !== ''
         ) {
             try {
-                $this->getAuthentication()->authenticate($username, $password, (int) Mage::app()->getStore()->getWebsiteId());
+                $this->getAuthentication()->authenticate($username, $password, Mage::app()->getStore()->getWebsiteId());
             } catch (Mage_Customer_Exception_SecondFactorRequired) {
                 $result['require_twofa'] = true;
             } catch (Exception) {
@@ -332,7 +332,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         try {
             $errors = $this->_getCustomerErrors($customer);
 
-            if (empty($errors)) {
+            if ($errors === []) {
                 $this->getService()->register(
                     $customer,
                     (int) Mage::app()->getStore()->getId(),
@@ -579,7 +579,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         $email = (string) $this->getRequest()->getPost('email');
         if ($email !== '') {
             try {
-                $this->getAuthentication()->sendConfirmationLink($email, (int) Mage::app()->getStore()->getWebsiteId(), $this->getRequest()->getPost());
+                $this->getAuthentication()->sendConfirmationLink($email, Mage::app()->getStore()->getWebsiteId(), $this->getRequest()->getPost());
                 // The same answer for each address, so that it does not show which addresses have an account
                 $this->_getSession()->addSuccess($this->__(
                     'If an account with %s waits for a confirmation, you will receive an email with the confirmation link.',
@@ -636,7 +636,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         $email = (string) $this->getRequest()->getPost('email');
         $session = $this->_getSession();
         try {
-            $this->getAuthentication()->sendPasswordResetLink($email, (int) Mage::app()->getStore()->getWebsiteId(), $this->getRequest()->getPost());
+            $this->getAuthentication()->sendPasswordResetLink($email, Mage::app()->getStore()->getWebsiteId(), $this->getRequest()->getPost());
             $session->addSuccess($this->__(
                 'If there is an account associated with %s you will receive an email with a link to reset your password.',
                 $email,
@@ -739,7 +739,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         }
 
         try {
-            $this->getAuthentication()->sendMagicLink($email, (int) Mage::app()->getStore()->getWebsiteId());
+            $this->getAuthentication()->sendMagicLink($email, Mage::app()->getStore()->getWebsiteId());
         } catch (Mage_Core_Exception_NoSuchEntity) {
             $this->norouteAction();
             return;
@@ -840,7 +840,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      */
     protected function _validateResetPasswordLinkToken(int $customerId, string $resetPasswordLinkToken): void
     {
-        $this->getAuthentication()->getByResetToken((int) $customerId, (string) $resetPasswordLinkToken);
+        $this->getAuthentication()->getByResetToken($customerId, $resetPasswordLinkToken);
     }
 
     /**

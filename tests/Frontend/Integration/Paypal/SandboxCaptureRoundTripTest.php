@@ -11,7 +11,7 @@ use Tests\PaypalSandbox;
 
 uses(Tests\MahoFrontendTestCase::class)->group('frontend', 'paypal', 'sandbox');
 
-beforeEach(function () {
+beforeEach(function (): void {
     if (!PaypalSandbox::isConfigured()) {
         test()->markTestSkipped('PayPal sandbox credentials not set (PAYPAL_SANDBOX_CLIENT_ID/SECRET)');
     }
@@ -26,7 +26,7 @@ beforeEach(function () {
  * possible via the card (ACDC) flow. If the sandbox account cannot produce a card authorization
  * (ACDC disabled, 3DS required, card declined), the test skips instead of failing.
  */
-it('keeps the authorization open for a second capture when final_capture is false', function () {
+it('keeps the authorization open for a second capture when final_capture is false', function (): void {
     $client = Mage::getModel('paypal/api_client')
         ->setExplicitCredentials(PaypalSandbox::clientId(), PaypalSandbox::clientSecret(), true);
 

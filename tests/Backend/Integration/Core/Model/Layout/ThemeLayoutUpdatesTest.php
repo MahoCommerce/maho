@@ -65,8 +65,8 @@ function withLayoutThemes(string $package, array $themes, callable $callback, st
 function themeLayoutHandles(string $package, string $theme, string $area = 'frontend'): string
 {
     $layout = Mage::getModel('core/layout_update')->getFileLayoutUpdatesXml($area, $package, $theme);
-    $names = array_map(fn(SimpleXMLElement $handle) => $handle->getName(), iterator_to_array($layout->children(), false));
-    return implode(',', array_filter($names, fn(string $name) => str_ends_with($name, '_handle')));
+    $names = array_map(fn(SimpleXMLElement $handle): string => $handle->getName(), iterator_to_array($layout->children(), false));
+    return implode(',', array_filter($names, fn(string $name): bool => str_ends_with($name, '_handle')));
 }
 
 function themeLayoutUpdate(string $name, string $file): string
@@ -74,8 +74,8 @@ function themeLayoutUpdate(string $name, string $file): string
     return "<{$name}><file>{$file}</file></{$name}>";
 }
 
-describe('the layout updates that a theme declares in theme.xml', function () {
-    it('add the ones of the parent theme to the ones of the child theme, the parent first', function () {
+describe('the layout updates that a theme declares in theme.xml', function (): void {
+    it('add the ones of the parent theme to the ones of the child theme, the parent first', function (): void {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
             'parent' => [
@@ -86,13 +86,13 @@ describe('the layout updates that a theme declares in theme.xml', function () {
                 'theme' => '<parent>' . $package . '/parent</parent><layout><updates>' . themeLayoutUpdate('own', 'own.xml') . '</updates></layout>',
                 'files' => ['own.xml' => '<child_handle/>'],
             ],
-        ], function () use ($package) {
+        ], function () use ($package): void {
             expect(themeLayoutHandles($package, 'child'))->toBe('parent_handle,child_handle')
                 ->and(themeLayoutHandles($package, 'parent'))->toBe('parent_handle');
         });
     });
 
-    it('reach a child theme that declares none, through a chain of parents', function () {
+    it('reach a child theme that declares none, through a chain of parents', function (): void {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
             'base' => [
@@ -101,12 +101,12 @@ describe('the layout updates that a theme declares in theme.xml', function () {
             ],
             'middle' => ['theme' => '<parent>' . $package . '/base</parent>'],
             'leaf' => ['theme' => '<parent>' . $package . '/middle</parent>'],
-        ], function () use ($package) {
+        ], function () use ($package): void {
             expect(themeLayoutHandles($package, 'leaf'))->toBe('base_handle');
         });
     });
 
-    it('load a file once when the child theme declares it again', function () {
+    it('load a file once when the child theme declares it again', function (): void {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
             'parent' => [
@@ -117,12 +117,12 @@ describe('the layout updates that a theme declares in theme.xml', function () {
                 'theme' => '<parent>' . $package . '/parent</parent><layout><updates>' . themeLayoutUpdate('again', 'shared.xml') . themeLayoutUpdate('last', 'last.xml') . '</updates></layout>',
                 'files' => ['shared.xml' => '<child_shared_handle/>', 'last.xml' => '<last_handle/>'],
             ],
-        ], function () use ($package) {
+        ], function () use ($package): void {
             expect(themeLayoutHandles($package, 'child'))->toBe('first_handle,child_shared_handle,last_handle');
         });
     });
 
-    it('keep the order of a child theme that declares the files of its parent again', function () {
+    it('keep the order of a child theme that declares the files of its parent again', function (): void {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
             'parent' => [
@@ -133,12 +133,12 @@ describe('the layout updates that a theme declares in theme.xml', function () {
                 'theme' => '<parent>' . $package . '/parent</parent><layout><updates>' . themeLayoutUpdate('a', 'a.xml') . themeLayoutUpdate('x', 'x.xml') . themeLayoutUpdate('b', 'b.xml') . '</updates></layout>',
                 'files' => ['x.xml' => '<x_handle/>'],
             ],
-        ], function () use ($package) {
+        ], function () use ($package): void {
             expect(themeLayoutHandles($package, 'child'))->toBe('a_handle,x_handle,b_handle');
         });
     });
 
-    it('load local.xml once and last when a parent theme declares it', function () {
+    it('load local.xml once and last when a parent theme declares it', function (): void {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
             'parent' => [
@@ -149,12 +149,12 @@ describe('the layout updates that a theme declares in theme.xml', function () {
                 'theme' => '<parent>' . $package . '/parent</parent>',
                 'files' => ['local.xml' => '<local_handle/>'],
             ],
-        ], function () use ($package) {
+        ], function () use ($package): void {
             expect(themeLayoutHandles($package, 'child'))->toBe('extra_handle,local_handle');
         });
     });
 
-    it('reach a theme that declares no parent, from the default theme of its package', function () {
+    it('reach a theme that declares no parent, from the default theme of its package', function (): void {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
             'default' => [
@@ -162,12 +162,12 @@ describe('the layout updates that a theme declares in theme.xml', function () {
                 'files' => ['extra.xml' => '<default_handle/>'],
             ],
             'plain' => ['theme' => ''],
-        ], function () use ($package) {
+        ], function () use ($package): void {
             expect(themeLayoutHandles($package, 'plain'))->toBe('default_handle');
         });
     });
 
-    it('come from the themes of the area of the layout', function () {
+    it('come from the themes of the area of the layout', function (): void {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
             'parent' => [
@@ -175,12 +175,12 @@ describe('the layout updates that a theme declares in theme.xml', function () {
                 'files' => ['extra.xml' => '<admin_parent_handle/>'],
             ],
             'child' => ['theme' => '<parent>' . $package . '/parent</parent>'],
-        ], function () use ($package) {
+        ], function () use ($package): void {
             expect(themeLayoutHandles($package, 'child', 'adminhtml'))->toBe('admin_parent_handle');
         }, 'adminhtml');
     });
 
-    it('show in the layout files of dev:frontend:layout:debug', function () {
+    it('show in the layout files of dev:frontend:layout:debug', function (): void {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
             'parent' => [
@@ -188,7 +188,7 @@ describe('the layout updates that a theme declares in theme.xml', function () {
                 'files' => ['extra.xml' => '<parent_handle/>'],
             ],
             'child' => ['theme' => '<parent>' . $package . '/parent</parent>'],
-        ], function () use ($package) {
+        ], function () use ($package): void {
             Mage::getSingleton('core/design_package')->setArea('frontend')->setPackageName($package)->setTheme('child');
             $files = new ReflectionMethod(MahoCLI\Commands\FrontendLayoutDebug::class, 'collectLayoutXmlFiles')
                 ->invoke(new MahoCLI\Commands\FrontendLayoutDebug());
@@ -197,7 +197,7 @@ describe('the layout updates that a theme declares in theme.xml', function () {
         });
     });
 
-    it('stay out of a theme that does not inherit from the theme that declares them', function () {
+    it('stay out of a theme that does not inherit from the theme that declares them', function (): void {
         $package = 'layout_test_' . bin2hex(random_bytes(4));
         withLayoutThemes($package, [
             'parent' => [
@@ -205,7 +205,7 @@ describe('the layout updates that a theme declares in theme.xml', function () {
                 'files' => ['extra.xml' => '<parent_handle/>'],
             ],
             'other' => ['theme' => '<parent/>'],
-        ], function () use ($package) {
+        ], function () use ($package): void {
             expect(themeLayoutHandles($package, 'other'))->toBe('');
         });
     });

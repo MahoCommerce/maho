@@ -199,7 +199,7 @@ final class AttributeProvider extends \Maho\ApiPlatform\Provider
      */
     private function getSetsOf(array $attributeIds): array
     {
-        if (!$attributeIds) {
+        if ($attributeIds === []) {
             return [];
         }
         $resource = \Mage::getSingleton('core/resource');
@@ -232,7 +232,7 @@ final class AttributeProvider extends \Maho\ApiPlatform\Provider
      */
     private function getStoreLabelsOf(array $attributeIds): array
     {
-        if (!$attributeIds) {
+        if ($attributeIds === []) {
             return [];
         }
         $resource = \Mage::getSingleton('core/resource');

@@ -79,7 +79,7 @@ abstract class CrudResource extends Resource
         if (!$model) {
             // Fallback: read from ApiResource extraProperties
             $attrs = $ref->getAttributes(ApiResource::class);
-            if (!empty($attrs)) {
+            if ($attrs !== []) {
                 $extra = $attrs[0]->getArguments()['extraProperties'] ?? [];
                 $model = $extra['model'] ?? null;
                 $primaryKey ??= $extra['primaryKey'] ?? null;
@@ -213,7 +213,7 @@ abstract class CrudResource extends Resource
         // products). The API context has no session, so rendering them would
         // throw. If callers need widget output they should use server-side
         // rendering at the storefront layer.
-        $content = preg_replace('/\{\{widget\b[^}]*\}\}/', '', (string) $content);
+        $content = preg_replace('/\{\{widget\b[^}]*\}\}/', '', $content);
 
         // Resolve {{block type="cms/block" block_id="..."}} and {{block id="..."}} inline
         // by loading the referenced CMS block directly, NOT via Maho's block
@@ -226,7 +226,7 @@ abstract class CrudResource extends Resource
         // Any remaining non-cms-block {{block}} directives need layout context
         // (e.g. type="core/template", type="catalog/product_list_new"). Strip
         // them, they'd throw the same session error if rendered.
-        $content = preg_replace('/\{\{block\b[^}]*\}\}/', '', (string) $content);
+        $content = preg_replace('/\{\{block\b[^}]*\}\}/', '', $content);
 
         // If no directives remain, return early.
         if (!str_contains($content, '{{')) {
@@ -372,30 +372,30 @@ abstract class CrudResource extends Resource
 /**
  * Cached metadata for a CrudResource class.
  */
-final class CrudMetadata
+final readonly class CrudMetadata
 {
     /**
      * @param list<FieldMapping> $fields
      */
     public function __construct(
-        public readonly string $model,
-        public readonly string $primaryKey,
-        public readonly array $fields,
+        public string $model,
+        public string $primaryKey,
+        public array $fields,
     ) {}
 }
 
 /**
  * Describes how a single DTO property maps to a model field.
  */
-final class FieldMapping
+final readonly class FieldMapping
 {
     public function __construct(
-        public readonly string $property,
-        public readonly string $modelField,
-        public readonly string $type,
-        public readonly bool $nullable,
-        public readonly bool $writable,
-        public readonly bool $isIdentifier,
-        public readonly bool $computed = false,
+        public string $property,
+        public string $modelField,
+        public string $type,
+        public bool $nullable,
+        public bool $writable,
+        public bool $isIdentifier,
+        public bool $computed = false,
     ) {}
 }

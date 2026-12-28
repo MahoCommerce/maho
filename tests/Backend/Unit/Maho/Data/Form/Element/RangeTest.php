@@ -12,7 +12,7 @@ use Maho\Data\Form\Element\Range;
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('writes a range input with its limits and its value', function () {
+it('writes a range input with its limits and its value', function (): void {
     $element = new Range(['html_id' => 'size', 'name' => 'size', 'min' => 90, 'max' => 120, 'step' => 10, 'value' => 110]);
     $element->setForm(new Maho\Data\Form());
 

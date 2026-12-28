@@ -46,7 +46,7 @@ function lnlColorOptionIds(): array
 function lnlParentCategory(): Mage_Catalog_Model_Category
 {
     $storeId = (int) Mage::app()->getStore()->getId();
-    $rootId = (int) Mage::app()->getStore()->getRootCategoryId();
+    $rootId = Mage::app()->getStore()->getRootCategoryId();
     $category = Mage::getModel('catalog/category')->getCollection()
         ->setStoreId($storeId)
         ->addAttributeToFilter('is_active', 1)
@@ -76,40 +76,40 @@ function lnlLayer(Mage_Catalog_Model_Category $category): Mage_Catalog_Model_Lay
     };
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 });
 
-describe('attribute filter values', function () {
-    beforeEach(function () {
+describe('attribute filter values', function (): void {
+    beforeEach(function (): void {
         $this->filter = Mage::getModel('catalog/layer_filter_attribute')->setAttributeModel(lnlAttribute('color'));
         $this->colorIds = lnlColorOptionIds();
     });
 
-    test('a request without the parameter applies no value', function () {
+    test('a request without the parameter applies no value', function (): void {
         expect($this->filter->countRequestValues(lnlRequest('p=2')))->toBe(0);
     });
 
-    test('an existing option is one value', function () {
+    test('an existing option is one value', function (): void {
         expect($this->filter->countRequestValues(lnlRequest('color=' . $this->colorIds[0])))->toBe(1);
     });
 
-    test('an option that does not exist is refused', function () {
+    test('an option that does not exist is refused', function (): void {
         expect($this->filter->countRequestValues(lnlRequest('color=99999999')))->toBeNull();
         expect($this->filter->countRequestValues(lnlRequest('color=abc')))->toBeNull();
     });
 
-    test('another spelling of an option ID is refused', function () {
+    test('another spelling of an option ID is refused', function (): void {
         expect($this->filter->countRequestValues(lnlRequest('color=0' . $this->colorIds[0])))->toBeNull();
     });
 
-    test('a single-select filter refuses a list of values', function () {
+    test('a single-select filter refuses a list of values', function (): void {
         $query = 'color=' . $this->colorIds[0] . ',' . $this->colorIds[1];
         expect($this->filter->countRequestValues(lnlRequest($query)))->toBeNull();
         expect($this->filter->countRequestValues(lnlRequest('color[]=' . $this->colorIds[0])))->toBeNull();
     });
 
-    test('a multi-select filter counts each value', function () {
+    test('a multi-select filter counts each value', function (): void {
         $attribute = lnlAttribute('color')->setIsFilterableMultiple(1);
         $filter = Mage::getModel('catalog/layer_filter_attribute')->setAttributeModel($attribute);
 
@@ -117,7 +117,7 @@ describe('attribute filter values', function () {
         expect($filter->countRequestValues(lnlRequest($query)))->toBe(2);
     });
 
-    test('a multi-select filter refuses repeated, padded and unknown values', function () {
+    test('a multi-select filter refuses repeated, padded and unknown values', function (): void {
         $attribute = lnlAttribute('color')->setIsFilterableMultiple(1);
         $filter = Mage::getModel('catalog/layer_filter_attribute')->setAttributeModel($attribute);
         $first = $this->colorIds[0];
@@ -129,18 +129,18 @@ describe('attribute filter values', function () {
     });
 });
 
-describe('category filter values', function () {
-    beforeEach(function () {
+describe('category filter values', function (): void {
+    beforeEach(function (): void {
         $this->parent = lnlParentCategory();
         $this->filter = Mage::getModel('catalog/layer_filter_category')->setLayer(lnlLayer($this->parent));
     });
 
-    test('a category below the current category is one value', function () {
+    test('a category below the current category is one value', function (): void {
         $childId = (int) explode(',', (string) $this->parent->getChildren())[0];
         expect($this->filter->countRequestValues(lnlRequest('cat=' . $childId)))->toBe(1);
     });
 
-    test('the current category, another branch and a bad number are refused', function () {
+    test('the current category, another branch and a bad number are refused', function (): void {
         $otherBranch = Mage::getModel('catalog/category')->getCollection()
             ->addAttributeToFilter('level', 2)
             ->addAttributeToFilter('entity_id', ['neq' => $this->parent->getId()])
@@ -155,8 +155,8 @@ describe('category filter values', function () {
     });
 });
 
-describe('price and decimal filter values', function () {
-    test('a price range of numbers is one value', function () {
+describe('price and decimal filter values', function (): void {
+    test('a price range of numbers is one value', function (): void {
         $filter = Mage::getModel('catalog/layer_filter_price')->setAttributeModel(lnlAttribute('price'));
 
         expect($filter->countRequestValues(lnlRequest('price=10-20')))->toBe(1);
@@ -164,7 +164,7 @@ describe('price and decimal filter values', function () {
         expect($filter->countRequestValues(lnlRequest('price=-20')))->toBe(1);
     });
 
-    test('a price range that is not two numbers is refused', function () {
+    test('a price range that is not two numbers is refused', function (): void {
         $filter = Mage::getModel('catalog/layer_filter_price')->setAttributeModel(lnlAttribute('price'));
 
         expect($filter->countRequestValues(lnlRequest('price=10')))->toBeNull();
@@ -173,7 +173,7 @@ describe('price and decimal filter values', function () {
         expect($filter->countRequestValues(lnlRequest('price[]=10-20')))->toBeNull();
     });
 
-    test('a decimal filter takes an index and a range', function () {
+    test('a decimal filter takes an index and a range', function (): void {
         $filter = Mage::getModel('catalog/layer_filter_decimal')->setRequestVar('weight');
 
         expect($filter->countRequestValues(lnlRequest('weight=2,10')))->toBe(1);
@@ -183,45 +183,45 @@ describe('price and decimal filter values', function () {
     });
 });
 
-describe('the limit of the layer', function () {
-    beforeEach(function () {
+describe('the limit of the layer', function (): void {
+    beforeEach(function (): void {
         $this->layer = lnlLayer(lnlParentCategory());
         $this->colorIds = lnlColorOptionIds();
     });
 
-    test('the default limit is 7 selected filters', function () {
+    test('the default limit is 7 selected filters', function (): void {
         expect($this->layer->getMaxSelectedFilters())->toBe(7);
     });
 
-    test('a request with values up to the limit is valid', function () {
+    test('a request with values up to the limit is valid', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Catalog_Model_Layer::XML_PATH_MAX_SELECTED_FILTERS, '2');
 
         expect($this->layer->isValidRequest(lnlRequest('color=' . $this->colorIds[0] . '&price=10-20')))->toBeTrue();
     });
 
-    test('a request with more values than the limit is refused', function () {
+    test('a request with more values than the limit is refused', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Catalog_Model_Layer::XML_PATH_MAX_SELECTED_FILTERS, '1');
 
         expect($this->layer->isValidRequest(lnlRequest('color=' . $this->colorIds[0] . '&price=10-20')))->toBeFalse();
     });
 
-    test('a limit of 0 accepts any number of valid values', function () {
+    test('a limit of 0 accepts any number of valid values', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Catalog_Model_Layer::XML_PATH_MAX_SELECTED_FILTERS, '0');
 
         expect($this->layer->isValidRequest(lnlRequest('color=' . $this->colorIds[0] . '&price=10-20')))->toBeTrue();
     });
 
-    test('one unknown value makes the request invalid', function () {
+    test('one unknown value makes the request invalid', function (): void {
         expect($this->layer->isValidRequest(lnlRequest('color=99999999')))->toBeFalse();
     });
 
-    test('a filter value in the URL path is checked like a query value', function () {
+    test('a filter value in the URL path is checked like a query value', function (): void {
         $request = lnlRequest('')->setParam('color', '99999999');
 
         expect($this->layer->isValidRequest($request))->toBeFalse();
     });
 
-    test('a decimal attribute is checked with the decimal filter', function () {
+    test('a decimal attribute is checked with the decimal filter', function (): void {
         $layer = new class (lnlParentCategory()) extends Mage_Catalog_Model_Layer {
             public function __construct(Mage_Catalog_Model_Category $category)
             {
@@ -239,13 +239,13 @@ describe('the limit of the layer', function () {
         expect($layer->isValidRequest(lnlRequest('weight=2,10')))->toBeTrue();
     });
 
-    test('parameters that are not filters do not count', function () {
+    test('parameters that are not filters do not count', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Catalog_Model_Layer::XML_PATH_MAX_SELECTED_FILTERS, '1');
 
         expect($this->layer->isValidRequest(lnlRequest('p=2&dir=asc&utm_source=x&color=' . $this->colorIds[0])))->toBeTrue();
     });
 
-    test('the limit is reached when the state holds as many values as the limit', function () {
+    test('the limit is reached when the state holds as many values as the limit', function (): void {
         Mage::app()->getStore()->setConfig(Mage_Catalog_Model_Layer::XML_PATH_MAX_SELECTED_FILTERS, '2');
         $filter = Mage::getModel('catalog/layer_filter_attribute')->setAttributeModel(lnlAttribute('color'));
         $item = fn(string $value) => Mage::getModel('catalog/layer_filter_item')->setFilter($filter)->setValue($value);
@@ -258,8 +258,8 @@ describe('the limit of the layer', function () {
     });
 });
 
-describe('layered navigation block', function () {
-    test('the options are hidden when the limit is reached', function () {
+describe('layered navigation block', function (): void {
+    test('the options are hidden when the limit is reached', function (): void {
         $block = new class extends Mage_Catalog_Block_Layer_View {
             public Mage_Catalog_Model_Layer $testLayer;
 
@@ -269,6 +269,9 @@ describe('layered navigation block', function () {
                 return $this->testLayer;
             }
 
+            /**
+             * @return \Maho\DataObject[]
+             */
             #[\Override]
             public function getFilters(): array
             {
@@ -291,8 +294,8 @@ describe('layered navigation block', function () {
     });
 });
 
-describe('category page', function () {
-    test('an unknown filter value forwards to the 404 page before the layout loads', function () {
+describe('category page', function (): void {
+    test('an unknown filter value forwards to the 404 page before the layout loads', function (): void {
         $category = lnlParentCategory();
         expect(Mage::helper('catalog/category')->canShow($category))->toBeTrue();
         $request = new Mage_Core_Controller_Request_Http(
@@ -315,8 +318,8 @@ describe('category page', function () {
     });
 });
 
-describe('search result page', function () {
-    test('an unknown filter value forwards to the 404 page before the layout loads', function () {
+describe('search result page', function (): void {
+    test('an unknown filter value forwards to the 404 page before the layout loads', function (): void {
         $request = new Mage_Core_Controller_Request_Http(
             SymfonyRequest::create('/catalogsearch/result/?q=shirt&cat=99999999'),
         );

@@ -15,14 +15,14 @@ function tmpTableLockIsHeld(): bool
     return Mage::getSingleton('core/lock')->isHeld(Mage_Index_Model_Resource_Abstract::TMP_TABLE_LOCK);
 }
 
-it('releases the lock when the callback throws', function () {
+it('releases the lock when the callback throws', function (): void {
     expect(fn() => Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(
-        fn() => throw new RuntimeException('reindex failed'),
+        fn(): never => throw new RuntimeException('reindex failed'),
     ))->toThrow(RuntimeException::class, 'reindex failed');
     expect(tmpTableLockIsHeld())->toBeFalse();
 });
 
-it('holds the lock during the callback and releases it after', function () {
+it('holds the lock during the callback and releases it after', function (): void {
     $heldInside = null;
     Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(function () use (&$heldInside): void {
         $heldInside = tmpTableLockIsHeld();
@@ -31,17 +31,17 @@ it('holds the lock during the callback and releases it after', function () {
     expect(tmpTableLockIsHeld())->toBeFalse();
 });
 
-it('keeps the lock of the outer call after a nested call returns', function () {
+it('keeps the lock of the outer call after a nested call returns', function (): void {
     $heldAfterNestedCall = null;
     Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(function () use (&$heldAfterNestedCall): void {
-        Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(fn() => null);
+        Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(fn(): null => null);
         $heldAfterNestedCall = tmpTableLockIsHeld();
     });
     expect($heldAfterNestedCall)->toBeTrue();
     expect(tmpTableLockIsHeld())->toBeFalse();
 });
 
-it('does not take the lock when it is not needed', function () {
+it('does not take the lock when it is not needed', function (): void {
     $heldInside = null;
     Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(function () use (&$heldInside): void {
         $heldInside = tmpTableLockIsHeld();
@@ -49,14 +49,14 @@ it('does not take the lock when it is not needed', function () {
     expect($heldInside)->toBeFalse();
 });
 
-it('marks only the price and EAV indexers as users of the _tmp tables', function () {
+it('marks only the price and EAV indexers as users of the _tmp tables', function (): void {
     expect(Mage::getModel('catalog/product_indexer_price')->usesTmpTables())->toBeTrue();
     expect(Mage::getModel('catalog/product_indexer_eav')->usesTmpTables())->toBeTrue();
     expect(Mage::getModel('catalog/indexer_url')->usesTmpTables())->toBeFalse();
     expect(Mage::getModel('catalogsearch/indexer_fulltext')->usesTmpTables())->toBeFalse();
 });
 
-it('needs the lock only when a matched process uses the _tmp tables', function () {
+it('needs the lock only when a matched process uses the _tmp tables', function (): void {
     $indexer = new class extends Mage_Index_Model_Indexer {
         public function needsLock(Closure $filter): bool
         {

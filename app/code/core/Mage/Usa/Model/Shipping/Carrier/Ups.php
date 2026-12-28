@@ -196,14 +196,14 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
         }
 
         //for UPS, puero rico state for US will assume as puerto rico country
-        if ($destCountry == self::USA_COUNTRY_ID
+        if ($destCountry === self::USA_COUNTRY_ID
             && ($request->getDestPostcode() == '00912' || $request->getDestRegionCode() == self::PUERTORICO_COUNTRY_ID)
         ) {
             $destCountry = self::PUERTORICO_COUNTRY_ID;
         }
 
         // For UPS, Guam state of the USA will be represented by Guam country
-        if ($destCountry == self::USA_COUNTRY_ID && $request->getDestRegionCode() == self::GUAM_REGION_CODE) {
+        if ($destCountry === self::USA_COUNTRY_ID && $request->getDestRegionCode() == self::GUAM_REGION_CODE) {
             $destCountry = self::GUAM_COUNTRY_ID;
         }
 
@@ -713,7 +713,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
                             $resultArr['status'] = (string) $activityTag['status']['description'];
                             $resultArr['deliverydate'] = implode('-', $dateArr); //YYYY-MM-DD
                             $resultArr['deliverytime'] = implode(':', $timeArr); //HH:MM:SS
-                            if ($addressArr) {
+                            if ($addressArr !== []) {
                                 $resultArr['deliveryto'] = implode(', ', $addressArr);
                             }
                         } else {
@@ -721,7 +721,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
                             $tempArr['activity'] = (string) $activityTag['status']['description'];
                             $tempArr['deliverydate'] = implode('-', $dateArr); //YYYY-MM-DD
                             $tempArr['deliverytime'] = implode(':', $timeArr); //HH:MM:SS
-                            if ($addressArr) {
+                            if ($addressArr !== []) {
                                 $tempArr['deliverylocation'] = implode(', ', $addressArr);
                             }
                             $packageProgress[] = $tempArr;
@@ -749,7 +749,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
             $this->_trackingResult = Mage::getModel('shipping/tracking_result');
         }
 
-        if ($resultArr) {
+        if ($resultArr !== []) {
             /** @var Mage_Shipping_Model_Tracking_Result_Status $tracking */
             $tracking = Mage::getModel('shipping/tracking_result_status');
             $tracking->setCarrier('ups');
@@ -1293,7 +1293,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
             return null;
         }
 
-        if ($countyDest == Mage_Usa_Model_Shipping_Carrier_Abstract::USA_COUNTRY_ID) {
+        if ($countyDest === Mage_Usa_Model_Shipping_Carrier_Abstract::USA_COUNTRY_ID) {
             return self::DELIVERY_CONFIRMATION_PACKAGE;
         }
 
@@ -1506,7 +1506,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     ): Mage_Shipping_Model_Rate_Result {
         $result = Mage::getModel('shipping/rate_result');
 
-        if (empty($priceArr)) {
+        if ($priceArr === []) {
             $error = Mage::getModel('shipping/rate_result_error');
             $error->setCarrier('ups');
             $error->setCarrierTitle($this->getConfigData('title'));

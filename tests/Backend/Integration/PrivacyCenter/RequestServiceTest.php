@@ -149,7 +149,7 @@ final class PestFailingEraser extends Maho_PrivacyCenter_Model_Eraser_AbstractEr
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->config = [
         Maho_PrivacyCenter_Helper_Data::XML_PATH_ENABLED => '1',
         Maho_PrivacyCenter_Helper_Data::XML_PATH_ALLOW_GUESTS => '1',
@@ -170,7 +170,7 @@ beforeEach(function () {
     $this->guestEmails = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     foreach ($this->orders as $order) {
         $order->delete();
@@ -189,8 +189,8 @@ afterEach(function () {
     Mage::app()->getStore(1)->setConfig(Maho_PrivacyCenter_Helper_Data::XML_PATH_ENABLED, '0');
 });
 
-describe('a request of a guest', function () {
-    it('waits for the link of the confirmation email, and saves only the hash of its token', function () {
+describe('a request of a guest', function (): void {
+    it('waits for the link of the confirmation email, and saves only the hash of its token', function (): void {
         $email = 'guest-' . uniqid() . '@example.com';
         $request = $this->service->submit(new \Maho\DataObject(['email' => $email, 'type' => Request::TYPE_EXPORT, 'store_id' => 1]));
         $this->customers[] = Mage::getModel('customer/customer')->setEmail($email);
@@ -201,7 +201,7 @@ describe('a request of a guest', function () {
             ->and($request->getTokenExpiresAt())->not->toBeNull();
     });
 
-    it('becomes a request of the customer whose account has the email', function () {
+    it('becomes a request of the customer whose account has the email', function (): void {
         $this->customers[] = $customer = privacyCustomer();
 
         $request = $this->service->submit(new \Maho\DataObject(['email' => $customer->getEmail(), 'type' => Request::TYPE_EXPORT, 'store_id' => 1]));
@@ -209,7 +209,7 @@ describe('a request of a guest', function () {
         expect($request->getCustomerId())->toBe((int) $customer->getId());
     });
 
-    it('records nothing when the client fills the honeypot', function () {
+    it('records nothing when the client fills the honeypot', function (): void {
         $request = $this->service->submit(new \Maho\DataObject([
             'email' => 'bot@example.com',
             'type' => Request::TYPE_EXPORT,
@@ -220,7 +220,7 @@ describe('a request of a guest', function () {
         expect($request)->toBeNull();
     });
 
-    it('refuses a second request from the same client when the limit is 1', function () {
+    it('refuses a second request from the same client when the limit is 1', function (): void {
         Mage::app()->getStore(1)->setConfig(Maho_PrivacyCenter_Helper_Data::XML_PATH_IP_RATE_LIMIT, '1');
         Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
         try {
@@ -235,21 +235,21 @@ describe('a request of a guest', function () {
         }
     });
 
-    it('refuses a guest when the store takes requests of customers only', function () {
+    it('refuses a guest when the store takes requests of customers only', function (): void {
         Mage::app()->getStore(1)->setConfig(Maho_PrivacyCenter_Helper_Data::XML_PATH_ALLOW_GUESTS, '0');
 
         expect(fn() => $this->service->submit(new \Maho\DataObject(['email' => 'guest@example.com', 'type' => Request::TYPE_EXPORT, 'store_id' => 1])))
             ->toThrow(Mage_Core_Exception_Forbidden::class);
     });
 
-    it('is not available when the store turns the Privacy Center off', function () {
+    it('is not available when the store turns the Privacy Center off', function (): void {
         Mage::app()->getStore(1)->setConfig(Maho_PrivacyCenter_Helper_Data::XML_PATH_ENABLED, '0');
 
         expect(fn() => $this->service->submit(new \Maho\DataObject(['email' => 'guest@example.com', 'type' => Request::TYPE_EXPORT, 'store_id' => 1])))
             ->toThrow(Mage_Core_Exception_NoSuchEntity::class);
     });
 
-    it('refuses an unknown type and an invalid email', function () {
+    it('refuses an unknown type and an invalid email', function (): void {
         try {
             $this->service->submit(new \Maho\DataObject(['email' => 'not-an-email', 'type' => 'delete-everything', 'store_id' => 1]));
             $fields = [];
@@ -261,8 +261,8 @@ describe('a request of a guest', function () {
     });
 });
 
-describe('the confirmation link', function () {
-    it('confirms the request once', function () {
+describe('the confirmation link', function (): void {
+    it('confirms the request once', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $request = $this->service->submitForCustomer($customer, Request::TYPE_ERASURE, new \Maho\DataObject(['store_id' => 1]));
         $token = privacyToken($request);
@@ -275,7 +275,7 @@ describe('the confirmation link', function () {
             ->and(fn() => $this->service->confirm($token))->toThrow(Mage_Core_Exception::class, 'This link is not valid or has expired.');
     });
 
-    it('lets only one confirmation use the token, also when two run at the same time', function () {
+    it('lets only one confirmation use the token, also when two run at the same time', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $request = $this->service->submitForCustomer($customer, Request::TYPE_ERASURE, new \Maho\DataObject(['store_id' => 1]));
         $hash = Mage::helper('privacycenter')->hashToken(privacyToken($request));
@@ -285,7 +285,7 @@ describe('the confirmation link', function () {
             ->and($resource->consumeToken((int) $request->getId(), $hash))->toBeFalse();
     });
 
-    it('does not work after it expires, and the cron expires the request', function () {
+    it('does not work after it expires, and the cron expires the request', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $request = $this->service->submitForCustomer($customer, Request::TYPE_ERASURE, new \Maho\DataObject(['store_id' => 1]));
         $token = privacyToken($request);
@@ -297,8 +297,8 @@ describe('the confirmation link', function () {
     });
 });
 
-describe('an export', function () {
-    it('waits for the link of the email of a logged-in customer, and one export at a time', function () {
+describe('an export', function (): void {
+    it('waits for the link of the email of a logged-in customer, and one export at a time', function (): void {
         $this->customers[] = $customer = privacyCustomer();
 
         $request = $this->service->submitForCustomer($customer, Request::TYPE_EXPORT, new \Maho\DataObject(['store_id' => 1]));
@@ -309,7 +309,7 @@ describe('an export', function () {
             ->and($this->service->confirm(privacyToken($request))->getStatus())->toBe(Request::STATUS_PROCESSING);
     });
 
-    it('writes a ZIP with the data of the customer and without its secrets', function () {
+    it('writes a ZIP with the data of the customer and without its secrets', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $request = privacyConfirmedExport($customer);
 
@@ -332,7 +332,7 @@ describe('an export', function () {
             ->and($html)->toContain(htmlspecialchars((string) $customer->getEmail()));
     });
 
-    it('writes the export of a staff request when the queue runs its message', function () {
+    it('writes the export of a staff request when the queue runs its message', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $request = $this->service->submitByStaff($customer, Request::TYPE_EXPORT, null);
 
@@ -343,7 +343,7 @@ describe('an export', function () {
             ->and($done->getExportFile())->not->toBeNull();
     });
 
-    it('sends a new download link that replaces the old one', function () {
+    it('sends a new download link that replaces the old one', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $request = privacyConfirmedExport($customer);
         $this->service->export($request);
@@ -355,7 +355,7 @@ describe('an export', function () {
             ->and($this->service->getById((int) $request->getId())->isExportAvailable())->toBeTrue();
     });
 
-    it('holds the terms that the email of the account accepted in a guest checkout', function () {
+    it('holds the terms that the email of the account accepted in a guest checkout', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $agreement = Mage::getModel('checkout/agreement')->setData([
             'name' => 'Pest privacy terms ' . uniqid(), 'content' => 'Text', 'checkbox_text' => 'I agree',
@@ -376,7 +376,7 @@ describe('an export', function () {
         expect(array_column($data, 'name'))->toBe([$agreement->getName()]);
     });
 
-    it('opens the file with the download link, and never lets that link confirm the request', function () {
+    it('opens the file with the download link, and never lets that link confirm the request', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $request = privacyConfirmedExport($customer);
         $this->service->export($request);
@@ -393,7 +393,7 @@ describe('an export', function () {
         expect(fn() => $this->service->openExportByToken($token))->toThrow(Mage_Core_Exception::class, 'This link is not valid or has expired.');
     });
 
-    it('finds the earlier requests of a guest email in any letter case', function () {
+    it('finds the earlier requests of a guest email in any letter case', function (): void {
         $this->guestEmails[] = $email = 'privacy-guest-' . uniqid() . '@example.com';
         $this->guestEmails[] = strtoupper($email);
         $earlier = Mage::getModel('privacycenter/request')->setStoreId(1)->setEmail(strtoupper($email))
@@ -404,7 +404,7 @@ describe('an export', function () {
         expect(array_map(fn(Request $request): int => (int) $request->getId(), $found))->toContain((int) $earlier->getId());
     });
 
-    it('holds the guest orders of the email in any letter case', function () {
+    it('holds the guest orders of the email in any letter case', function (): void {
         $email = 'privacy-guest-' . uniqid() . '@example.com';
         $this->orders[] = $order = privacyGuestOrder(strtoupper($email), Mage_Sales_Model_Order::STATE_COMPLETE);
 
@@ -413,7 +413,7 @@ describe('an export', function () {
         expect(array_column($data, 'increment_id'))->toBe([$order->getIncrementId()]);
     });
 
-    it('holds the guest orders of the email of the account, which the confirmation link proves', function () {
+    it('holds the guest orders of the email of the account, which the confirmation link proves', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $this->orders[] = $order = privacyGuestOrder((string) $customer->getEmail(), Mage_Sales_Model_Order::STATE_COMPLETE);
 
@@ -422,7 +422,7 @@ describe('an export', function () {
         expect(array_column($data, 'increment_id'))->toBe([$order->getIncrementId()]);
     });
 
-    it('holds the guest subscription of the email of the account, and not the one of another customer', function () {
+    it('holds the guest subscription of the email of the account, and not the one of another customer', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $this->customers[] = $other = privacyCustomer();
         $guestRow = privacySubscriberRow(0, (string) $customer->getEmail());
@@ -435,7 +435,7 @@ describe('an export', function () {
         expect($data)->toHaveCount(1);
     });
 
-    it('holds the revocation requests of the email and of the orders of the customer, and no other', function () {
+    it('holds the revocation requests of the email and of the orders of the customer, and no other', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $this->orders[] = $order = privacyOrder($customer, Mage_Sales_Model_Order::STATE_COMPLETE);
         $revocation = fn(?int $orderId, string $reference, string $email) => Mage::getModel('revocation/request')->setData([
@@ -458,7 +458,7 @@ describe('an export', function () {
         expect($references)->toBe(['of-the-email', 'of-the-order']);
     });
 
-    it('holds the gift cards that the customer sent and received, with the balance of a received card only, and never a code', function () {
+    it('holds the gift cards that the customer sent and received, with the balance of a received card only, and never a code', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $email = (string) $customer->getEmail();
         $sent = privacyGiftcard(['sender_email' => strtoupper($email), 'recipient_email' => 'friend@example.com']);
@@ -476,7 +476,7 @@ describe('an export', function () {
             ->and(json_encode($data))->not->toContain((string) $received->getCode());
     });
 
-    it('holds the invoices, the shipments with their tracking numbers, the credit memos and the gift messages of an order, and only the comments that the customer saw', function () {
+    it('holds the invoices, the shipments with their tracking numbers, the credit memos and the gift messages of an order, and only the comments that the customer saw', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $this->orders[] = $order = privacyOrder($customer, Mage_Sales_Model_Order::STATE_COMPLETE);
         $orderId = (int) $order->getId();
@@ -526,7 +526,7 @@ describe('an export', function () {
             ->and(array_column($row['credit_memos'][0]['items'], 'name'))->toBe(['Privacy Product']);
     });
 
-    it('holds the open cart, the sign-ins, the password resets and the emails of the customer, without the text of the emails', function () {
+    it('holds the open cart, the sign-ins, the password resets and the emails of the customer, without the text of the emails', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $customerId = (int) $customer->getId();
         $email = (string) $customer->getEmail();
@@ -559,7 +559,7 @@ describe('an export', function () {
             ->and($emails[0])->not->toHaveKey('email_body');
     });
 
-    it('writes the orders page by page, in the order of their dates, as valid JSON and HTML', function () {
+    it('writes the orders page by page, in the order of their dates, as valid JSON and HTML', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         foreach (range(1, 3) as $i) {
             $this->orders[] = privacyOrder($customer, Mage_Sales_Model_Order::STATE_COMPLETE);
@@ -590,7 +590,7 @@ describe('an export', function () {
             ->and($html)->toContain('No data.');
     });
 
-    it('deletes the file when the download link expires', function () {
+    it('deletes the file when the download link expires', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $request = privacyConfirmedExport($customer);
         $this->service->export($request);
@@ -604,8 +604,8 @@ describe('an export', function () {
     });
 });
 
-describe('an erasure', function () {
-    it('waits for the approval of the staff when the store asks for it', function () {
+describe('an erasure', function (): void {
+    it('waits for the approval of the staff when the store asks for it', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $request = $this->service->submitForCustomer($customer, Request::TYPE_ERASURE, new \Maho\DataObject(['store_id' => 1]));
         $this->service->confirm(privacyToken($request));
@@ -617,7 +617,7 @@ describe('an erasure', function () {
         expect($this->service->processDueErasures())->toBe(1);
     });
 
-    it('waits for the end of its cooling-off period', function () {
+    it('waits for the end of its cooling-off period', function (): void {
         Mage::app()->getStore(1)->setConfig(Maho_PrivacyCenter_Helper_Data::XML_PATH_COOLING_OFF_DAYS, '14');
         $this->customers[] = $customer = privacyCustomer();
         $request = $this->service->submitForCustomer($customer, Request::TYPE_ERASURE, new \Maho\DataObject(['store_id' => 1]));
@@ -626,7 +626,7 @@ describe('an erasure', function () {
         expect(fn() => $this->service->erase($request))->toThrow(Mage_Core_Exception_Conflict::class);
     });
 
-    it('waits while the customer has an open order, unless the staff forces it', function () {
+    it('waits while the customer has an open order, unless the staff forces it', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $this->orders[] = privacyOrder($customer, Mage_Sales_Model_Order::STATE_PROCESSING);
         $request = $this->service->submitForCustomer($customer, Request::TYPE_ERASURE, new \Maho\DataObject(['store_id' => 1]));
@@ -639,7 +639,7 @@ describe('an erasure', function () {
         expect($request->getStatus())->toBe(Request::STATUS_COMPLETED);
     });
 
-    it('adds a note to the request when an eraser fails', function () {
+    it('adds a note to the request when an eraser fails', function (): void {
         Mage::getConfig()->setNode('global/privacycenter/erasers/pest_failing', PestFailingEraser::class);
         $this->customers[] = $customer = privacyCustomer();
         $request = $this->service->submitForCustomer($customer, Request::TYPE_ERASURE, new \Maho\DataObject(['store_id' => 1]));
@@ -655,7 +655,7 @@ describe('an erasure', function () {
             ->toContain('The erasure failed: Pest eraser failure');
     });
 
-    it('adds no failure note to a completed erasure when an observer of privacy_after_erase throws', function () {
+    it('adds no failure note to a completed erasure when an observer of privacy_after_erase throws', function (): void {
         Mage::register('_singleton/pest_privacy/observer', new class {
             public function fail(): never
             {
@@ -682,7 +682,7 @@ describe('an erasure', function () {
             ->and((string) $saved->getAdminNote())->not->toContain('The erasure failed');
     });
 
-    it('waits while the email of the customer has an open guest order', function () {
+    it('waits while the email of the customer has an open guest order', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $this->orders[] = privacyGuestOrder(strtoupper((string) $customer->getEmail()), Mage_Sales_Model_Order::STATE_PROCESSING);
         $request = $this->service->submitForCustomer($customer, Request::TYPE_ERASURE, new \Maho\DataObject(['store_id' => 1]));
@@ -691,7 +691,7 @@ describe('an erasure', function () {
         expect(fn() => $this->service->erase($request))->toThrow(Mage_Core_Exception_Conflict::class);
     });
 
-    it('deletes the export files of the earlier requests of the customer and of the guest requests of its email', function () {
+    it('deletes the export files of the earlier requests of the customer and of the guest requests of its email', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $export = privacyConfirmedExport($customer);
         $this->service->export($export);
@@ -710,7 +710,7 @@ describe('an erasure', function () {
             ->and($this->service->getById((int) $guestExport->getId())->getTokenHash())->toBeNull();
     });
 
-    it('deletes the account, keeps the orders, and removes the name from the reviews', function () {
+    it('deletes the account, keeps the orders, and removes the name from the reviews', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $this->orders[] = $order = privacyOrder($customer, Mage_Sales_Model_Order::STATE_COMPLETE);
         $review = privacyReview($customer);
@@ -733,7 +733,7 @@ describe('an erasure', function () {
         $keptReview->delete();
     });
 
-    it('waits while a guest has an open order in any letter case, and runs when the order is complete', function () {
+    it('waits while a guest has an open order in any letter case, and runs when the order is complete', function (): void {
         $this->guestEmails[] = $email = 'privacy-guest-' . uniqid() . '@example.com';
         $this->orders[] = $order = privacyGuestOrder(strtoupper($email), Mage_Sales_Model_Order::STATE_PROCESSING);
         $request = $this->service->submit(new \Maho\DataObject(['email' => $email, 'type' => Request::TYPE_ERASURE, 'store_id' => 1]));
@@ -747,7 +747,7 @@ describe('an erasure', function () {
         expect($request->getStatus())->toBe(Request::STATUS_COMPLETED);
     });
 
-    it('deletes the reviews also outside the admin area, as the API does', function () {
+    it('deletes the reviews also outside the admin area, as the API does', function (): void {
         Mage::app()->getStore(1)->setConfig(Maho_PrivacyCenter_Helper_Data::XML_PATH_REVIEW_ACTION, Maho_PrivacyCenter_Helper_Data::REVIEW_ACTION_DELETE);
         $this->customers[] = $customer = privacyCustomer();
         $review = privacyReview($customer);
@@ -770,7 +770,7 @@ describe('an erasure', function () {
             ->and(Mage::getModel('review/review')->load($review->getId())->getId())->toBeNull();
     });
 
-    it('keeps the cart of another account that has the same email', function () {
+    it('keeps the cart of another account that has the same email', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $this->customers[] = $other = privacyCustomer();
         $quote = Mage::getModel('sales/quote')->setStoreId(1)
@@ -785,7 +785,7 @@ describe('an erasure', function () {
         expect($keptQuoteId)->not->toBeNull();
     });
 
-    it('deletes a guest cart of the email in any letter case, also when its customer_id is 0', function () {
+    it('deletes a guest cart of the email in any letter case, also when its customer_id is 0', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $quote = Mage::getModel('sales/quote')->setStoreId(1)
             ->setData('customer_email', strtoupper((string) $customer->getEmail()))
@@ -800,7 +800,7 @@ describe('an erasure', function () {
         expect($keptQuoteId)->toBeNull();
     });
 
-    it('keeps the subscription of another customer that has the same email', function () {
+    it('keeps the subscription of another customer that has the same email', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $this->customers[] = $other = privacyCustomer();
         $row = privacySubscriberRow((int) $other->getId(), (string) $customer->getEmail());
@@ -814,7 +814,7 @@ describe('an erasure', function () {
         expect($kept)->toBeTrue();
     });
 
-    it('deletes the logged emails that name the customer, and keeps the others', function () {
+    it('deletes the logged emails that name the customer, and keeps the others', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $email = (string) $customer->getEmail();
         $resource = Mage::getSingleton('core/resource');
@@ -832,7 +832,7 @@ describe('an erasure', function () {
         expect(array_map(intval(...), $remaining))->toBe([$otherLogId]);
     });
 
-    it('clears the IP address, the birth date and the gender of the orders, and keeps the invoice data', function () {
+    it('clears the IP address, the birth date and the gender of the orders, and keeps the invoice data', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $this->customers[] = $other = privacyCustomer();
         $this->orders[] = $order = privacyOrder($customer, Mage_Sales_Model_Order::STATE_COMPLETE)
@@ -870,7 +870,7 @@ describe('an erasure', function () {
             ->and($keptAddress->getFirstname())->toBe('Pri');
     });
 
-    it('deletes the gift messages of the carts, and keeps the gift message that an order shares with its cart', function () {
+    it('deletes the gift messages of the carts, and keeps the gift message that an order shares with its cart', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $cartOnly = Mage::getModel('giftmessage/message')->setSender('Pri')->setRecipient('Friend')->setMessage('Happy birthday')->save();
         $shared = Mage::getModel('giftmessage/message')->setSender('Pri')->setRecipient('Friend')->setMessage('Merry Christmas')->save();
@@ -894,7 +894,7 @@ describe('an erasure', function () {
             ->and($sharedKept)->not->toBeNull();
     });
 
-    it('removes the name, the email and the message of the customer from the delivered gift cards, and keeps their value', function () {
+    it('removes the name, the email and the message of the customer from the delivered gift cards, and keeps their value', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $email = (string) $customer->getEmail();
         $sent = privacyGiftcard(['sender_name' => 'Pri', 'sender_email' => strtoupper($email), 'recipient_name' => 'Friend', 'recipient_email' => 'friend@example.com', 'email_sent_at' => '2026-11-01 10:00:00']);
@@ -922,7 +922,7 @@ describe('an erasure', function () {
             ->and($keptPending->getSenderEmail())->toBe($email);
     });
 
-    it('clears the PayPal notifications that name the email, and keeps the ones that wait for processing', function () {
+    it('clears the PayPal notifications that name the email, and keeps the ones that wait for processing', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $email = (string) $customer->getEmail();
         $resource = Mage::getSingleton('core/resource');
@@ -950,7 +950,7 @@ describe('an erasure', function () {
             ->and($payloads[$longer])->not->toBeNull();
     });
 
-    it('can be canceled by its customer before it runs', function () {
+    it('can be canceled by its customer before it runs', function (): void {
         $this->customers[] = $customer = privacyCustomer();
         $request = $this->service->submitForCustomer($customer, Request::TYPE_ERASURE, new \Maho\DataObject(['store_id' => 1]));
 
@@ -960,7 +960,7 @@ describe('an erasure', function () {
             ->and(fn() => $this->service->confirm(privacyToken($canceled)))->toThrow(Mage_Core_Exception::class, 'This link is not valid or has expired.');
     });
 
-    it('cannot be canceled by another customer', function () {
+    it('cannot be canceled by another customer', function (): void {
         $this->customers[] = $owner = privacyCustomer();
         $this->customers[] = $other = privacyCustomer();
         $request = $this->service->submitForCustomer($owner, Request::TYPE_ERASURE, new \Maho\DataObject(['store_id' => 1]));

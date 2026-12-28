@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
+use League\Flysystem\FilesystemAdapter;
 use League\Flysystem\Local\LocalFilesystemAdapter;
 use Maho\Storage\AdapterFactory;
 use Maho\Storage\AdapterNotInstalledException;
@@ -21,7 +22,7 @@ function storageFactoryDefinition(string $type, array $options = [], ?string $pa
     return new MountDefinition(name: 'media', path: $path, adapterType: $type, adapterOptions: $options);
 }
 
-describe(\Maho\Storage\AdapterFactory::class, function () {
+describe(\Maho\Storage\AdapterFactory::class, function (): void {
     it('builds the local adapter', function (): void {
         $adapter = new AdapterFactory()->create(storageFactoryDefinition('local', path: sys_get_temp_dir()));
 
@@ -106,7 +107,7 @@ describe(\Maho\Storage\AdapterFactory::class, function () {
     })->with(['public', 'private']);
 
     it('rejects a mode that is not octal', function (): void {
-        expect(fn() => new AdapterFactory()->create(storageFactoryDefinition('local', ['file_mode' => 'rwx'], sys_get_temp_dir())))
+        expect(fn(): FilesystemAdapter => new AdapterFactory()->create(storageFactoryDefinition('local', ['file_mode' => 'rwx'], sys_get_temp_dir())))
             ->toThrow(StorageException::class, 'use an octal mode');
     });
 
@@ -114,7 +115,7 @@ describe(\Maho\Storage\AdapterFactory::class, function () {
         $adapter = new AdapterFactory()->create(storageFactoryDefinition('s3', ['bucket' => 'b', 'region' => 'eu-west-1']));
 
         expect($adapter)->toBeInstanceOf(AwsS3V3Adapter::class);
-    })->skip(fn() => !class_exists(AwsS3V3Adapter::class), 'league/flysystem-aws-s3-v3 is not installed');
+    })->skip(fn(): bool => !class_exists(AwsS3V3Adapter::class), 'league/flysystem-aws-s3-v3 is not installed');
 
     // Each row checks its own package: installing one must not silence the others.
     it('names the composer package of every adapter Maho does not install', function (string $type, array $options, string $package, string $class): void {
@@ -122,7 +123,7 @@ describe(\Maho\Storage\AdapterFactory::class, function () {
             $this->markTestSkipped($package . ' is installed');
         }
 
-        expect(fn() => new AdapterFactory()->create(storageFactoryDefinition($type, $options)))
+        expect(fn(): FilesystemAdapter => new AdapterFactory()->create(storageFactoryDefinition($type, $options)))
             ->toThrow(AdapterNotInstalledException::class, 'composer require ' . $package);
     })->with([
         ['s3', ['bucket' => 'b'], 'league/flysystem-aws-s3-v3', 'League\Flysystem\AwsS3V3\AwsS3V3Adapter'],
@@ -131,29 +132,29 @@ describe(\Maho\Storage\AdapterFactory::class, function () {
     ]);
 
     it('requires a bucket for gcs', function (): void {
-        expect(fn() => new AdapterFactory()->create(storageFactoryDefinition('gcs')))
+        expect(fn(): FilesystemAdapter => new AdapterFactory()->create(storageFactoryDefinition('gcs')))
             ->toThrow(StorageException::class, 'needs a <bucket>');
     });
 
     it('requires a container and a connection string for azure', function (): void {
-        expect(fn() => new AdapterFactory()->create(storageFactoryDefinition('azure')))
+        expect(fn(): FilesystemAdapter => new AdapterFactory()->create(storageFactoryDefinition('azure')))
             ->toThrow(StorageException::class, 'needs a <container>');
-        expect(fn() => new AdapterFactory()->create(storageFactoryDefinition('azure', ['container' => 'c'])))
+        expect(fn(): FilesystemAdapter => new AdapterFactory()->create(storageFactoryDefinition('azure', ['container' => 'c'])))
             ->toThrow(StorageException::class, 'needs a <connection_string>');
     });
 
     it('requires a bucket for s3', function (): void {
-        expect(fn() => new AdapterFactory()->create(storageFactoryDefinition('s3')))
+        expect(fn(): FilesystemAdapter => new AdapterFactory()->create(storageFactoryDefinition('s3')))
             ->toThrow(StorageException::class, 'needs a <bucket>');
     });
 
     it('requires key and secret together for s3', function (): void {
-        expect(fn() => new AdapterFactory()->create(storageFactoryDefinition('s3', ['bucket' => 'b', 'key' => 'k'])))
+        expect(fn(): FilesystemAdapter => new AdapterFactory()->create(storageFactoryDefinition('s3', ['bucket' => 'b', 'key' => 'k'])))
             ->toThrow(StorageException::class, 'both <key> and <secret>');
     });
 
     it('rejects an unknown type', function (): void {
-        expect(fn() => new AdapterFactory()->create(storageFactoryDefinition('floppy')))
+        expect(fn(): FilesystemAdapter => new AdapterFactory()->create(storageFactoryDefinition('floppy')))
             ->toThrow(StorageException::class, 'unknown adapter type "floppy"');
     });
 });

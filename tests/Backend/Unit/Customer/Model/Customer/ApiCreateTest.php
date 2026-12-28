@@ -25,7 +25,7 @@ function customerCreateApiPrepare(object $subject, mixed ...$args): mixed
     return (new ReflectionMethod($subject, '_prepareDataForCreate'))->invoke($subject, ...$args);
 }
 
-describe('Mage_Customer_Model_Customer_Api::create()', function () {
+describe('Mage_Customer_Model_Customer_Api::create()', function (): void {
     $customerIds = [
         'customer_id as int' => [['customer_id' => 5, 'email' => 'victim@example.com', 'password' => 'attacker-chosen']],
         'customer_id as string' => [['customer_id' => '5', 'email' => 'victim@example.com', 'password' => 'attacker-chosen']],

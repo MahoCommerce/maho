@@ -392,7 +392,7 @@ class Mage_Checkout_Service_Cart
                 // override would apply to units already in the cart at another price
                 // (compared at the column's DECIMAL(12,4) scale, so a re-add of the same value passes)
                 $existingOverride = $item->getOriginalCustomPrice();
-                if ($item->getId() && ($existingOverride === null || round((float) $existingOverride, 4) !== round($customPrice, 4))) {
+                if ($item->getId() && ($existingOverride === null || round($existingOverride, 4) !== round($customPrice, 4))) {
                     throw new \Mage_Core_Exception_Conflict(\Mage::helper('checkout')->__('customPrice would reprice units already in the cart; update the existing item instead'));
                 }
                 $item->setCustomPrice($customPrice);
@@ -672,9 +672,9 @@ class Mage_Checkout_Service_Cart
      */
     private function assertSellable(\Mage_Catalog_Model_Product $product, int $storeId, string $sku): void
     {
-        $websiteId = (int) \Mage::app()->getStore($storeId)->getWebsiteId();
+        $websiteId = \Mage::app()->getStore($storeId)->getWebsiteId();
         if ((int) $product->getStatus() !== \Mage_Catalog_Model_Product_Status::STATUS_ENABLED
-            || !in_array($websiteId, array_map(intval(...), (array) $product->getWebsiteIds()), true)
+            || !in_array($websiteId, array_map(intval(...), $product->getWebsiteIds()), true)
         ) {
             throw new \Mage_Core_Exception(\Mage::helper('checkout')->__("Product '%s' is not available", $sku));
         }
@@ -847,7 +847,7 @@ class Mage_Checkout_Service_Cart
             throw new \Mage_Core_Exception($helper->__("Coupon code '%s' is not valid", $couponCode));
         }
 
-        $previousCode = (string) $quote->getCouponCode();
+        $previousCode = $quote->getCouponCode();
 
         return $this->inQuoteStoreScope($quote, function () use ($quote, $couponCode, $coupon, $previousCode, $helper): \Mage_Sales_Model_Quote {
             // A coupon can give free shipping, so the rates must follow it
@@ -929,9 +929,9 @@ class Mage_Checkout_Service_Cart
 
         if (\Mage::helper('core')->isModuleEnabled('Maho_Giftcard')) {
             try {
-                \Mage::getService('giftcard/giftcard')->getByCode($code, (int) $quote->getStore()->getWebsiteId());
-            } catch (\Mage_Core_Exception_NoSuchEntity) {
-                throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Promo code "%s" is not valid.', $code));
+                \Mage::getService('giftcard/giftcard')->getByCode($code, $quote->getStore()->getWebsiteId());
+            } catch (\Mage_Core_Exception_NoSuchEntity $e) {
+                throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Promo code "%s" is not valid.', $code), previous: $e);
             }
             \Mage::getService('giftcard/giftcard')->applyToCart($quote, $code, null, $actor);
             return 'giftcard';
@@ -1488,7 +1488,7 @@ class Mage_Checkout_Service_Cart
         try {
             $this->importPayment($quote, $paymentData);
         } catch (\Mage_Core_Exception $e) {
-            throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Payment method is not available: %s', $e->getMessage()));
+            throw new \Mage_Core_Exception(\Mage::helper('checkout')->__('Payment method is not available: %s', $e->getMessage()), previous: $e);
         }
         $this->backupPaymentAdditionalData($quote->getPayment(), $paymentData);
     }
@@ -1535,7 +1535,7 @@ class Mage_Checkout_Service_Cart
     public function backupPaymentAdditionalData(\Mage_Sales_Model_Quote_Payment $payment, array $paymentImportData): void
     {
         $backup = array_diff_key($paymentImportData, array_flip(['method', 'checks']));
-        if ($backup) {
+        if ($backup !== []) {
             $payment->setAdditionalInformation(self::PAYMENT_ADDITIONAL_DATA_KEY, $backup);
         } else {
             // Clear a previous selection's backup so a method switch cannot carry it onto the order

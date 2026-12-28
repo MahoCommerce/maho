@@ -83,12 +83,12 @@ function usageLimitPlace(Mage_Sales_Model_Order $order): void
 {
     Mage::getModel('core/resource_transaction')
         ->addObject($order)
-        ->addCommitCallback(static fn() => Mage::dispatchEvent('sales_order_place_before', ['order' => $order]))
+        ->addCommitCallback(static fn(): Mage_Core_Model_App => Mage::dispatchEvent('sales_order_place_before', ['order' => $order]))
         ->save();
 }
 
-describe('coupon usage counters', function () {
-    test('coupon increment stops at the usage limit', function () {
+describe('coupon usage counters', function (): void {
+    test('coupon increment stops at the usage limit', function (): void {
         $coupon = usageLimitCoupon(usageLimitRule(), 2);
         $resource = Mage::getResourceModel('salesrule/coupon');
 
@@ -99,7 +99,7 @@ describe('coupon usage counters', function () {
         expect((int) $coupon->load($coupon->getId())->getTimesUsed())->toBe(2);
     });
 
-    test('coupon increment is unlimited without a usage limit', function () {
+    test('coupon increment is unlimited without a usage limit', function (): void {
         $coupon = usageLimitCoupon(usageLimitRule(), null);
         $resource = Mage::getResourceModel('salesrule/coupon');
 
@@ -110,7 +110,7 @@ describe('coupon usage counters', function () {
         expect((int) $coupon->load($coupon->getId())->getTimesUsed())->toBe(3);
     });
 
-    test('coupon decrement never goes below zero', function () {
+    test('coupon decrement never goes below zero', function (): void {
         $coupon = usageLimitCoupon(usageLimitRule(), 1);
         $resource = Mage::getResourceModel('salesrule/coupon');
 
@@ -121,7 +121,7 @@ describe('coupon usage counters', function () {
         expect((int) $coupon->load($coupon->getId())->getTimesUsed())->toBe(0);
     });
 
-    test('per-customer coupon counter never exceeds the per-customer limit', function () {
+    test('per-customer coupon counter never exceeds the per-customer limit', function (): void {
         $customer = usageLimitCustomer('coupon-per-customer@example.com');
         $coupon = usageLimitCoupon(usageLimitRule(), null, 1);
         $customerId = (int) $customer->getId();
@@ -136,7 +136,7 @@ describe('coupon usage counters', function () {
         expect((int) $usage->getTimesUsed())->toBe(1);
     });
 
-    test('per-customer coupon counter is unlimited without a per-customer limit', function () {
+    test('per-customer coupon counter is unlimited without a per-customer limit', function (): void {
         $customer = usageLimitCustomer('coupon-per-customer-unlimited@example.com');
         $coupon = usageLimitCoupon(usageLimitRule(), null);
         $customerId = (int) $customer->getId();
@@ -154,7 +154,7 @@ describe('coupon usage counters', function () {
         expect((int) $usage->getTimesUsed())->toBe(0);
     });
 
-    test('per-customer rule counter never exceeds uses per customer', function () {
+    test('per-customer rule counter never exceeds uses per customer', function (): void {
         $customer = usageLimitCustomer('rule-per-customer@example.com');
         $rule = usageLimitRule(2);
         $customerId = (int) $customer->getId();
@@ -175,7 +175,7 @@ describe('coupon usage counters', function () {
         expect((int) $ruleCustomer->getTimesUsed())->toBe(0);
     });
 
-    test('an order past the coupon usage limit is refused and rolled back', function () {
+    test('an order past the coupon usage limit is refused and rolled back', function (): void {
         $customer = usageLimitCustomer('order-beyond-limit@example.com');
         $rule = usageLimitRule();
         $coupon = usageLimitCoupon($rule, 1);
@@ -197,7 +197,7 @@ describe('coupon usage counters', function () {
         expect((int) $ruleCustomer->getTimesUsed())->toBe(1);
     });
 
-    test('an order past the per-customer coupon limit is refused', function () {
+    test('an order past the per-customer coupon limit is refused', function (): void {
         $customer = usageLimitCustomer('order-beyond-coupon-per-customer@example.com');
         $rule = usageLimitRule();
         $coupon = usageLimitCoupon($rule, null, 1);
@@ -215,7 +215,7 @@ describe('coupon usage counters', function () {
         expect((int) $coupon->load($coupon->getId())->getTimesUsed())->toBe(2);
     });
 
-    test('an order past the uses per customer of a rule is refused', function () {
+    test('an order past the uses per customer of a rule is refused', function (): void {
         $customer = usageLimitCustomer('order-beyond-rule-per-customer@example.com');
         $rule = usageLimitRule(1);
         $coupon = usageLimitCoupon($rule, null);
@@ -229,7 +229,7 @@ describe('coupon usage counters', function () {
         expect((int) $coupon->load($coupon->getId())->getTimesUsed())->toBe(1);
     });
 
-    test('guest orders are refused only by the coupon usage limit', function () {
+    test('guest orders are refused only by the coupon usage limit', function (): void {
         $rule = usageLimitRule(1);
         $coupon = usageLimitCoupon($rule, 2, 1);
 
@@ -241,7 +241,7 @@ describe('coupon usage counters', function () {
         expect((int) $coupon->load($coupon->getId())->getTimesUsed())->toBe(2);
     });
 
-    test('an order with no usage limit counts its uses after the payment', function () {
+    test('an order with no usage limit counts its uses after the payment', function (): void {
         $customer = usageLimitCustomer('order-no-limit-' . uniqid() . '@example.com');
         $rule = usageLimitRule();
         $coupon = usageLimitCoupon($rule, null);
@@ -256,7 +256,7 @@ describe('coupon usage counters', function () {
             ->and((int) $coupon->load($coupon->getId())->getTimesUsed())->toBe(1);
     });
 
-    test('a limit added during the payment does not refuse an order with no limit', function () {
+    test('a limit added during the payment does not refuse an order with no limit', function (): void {
         $customer = usageLimitCustomer('order-limit-added-' . uniqid() . '@example.com');
         $rule = usageLimitRule();
         $coupon = usageLimitCoupon($rule, null);
@@ -272,7 +272,7 @@ describe('coupon usage counters', function () {
         expect((int) $rule->load($rule->getId())->getTimesUsed())->toBe(1);
     });
 
-    test('an order with a usage limit is not counted again after the payment', function () {
+    test('an order with a usage limit is not counted again after the payment', function (): void {
         $customer = usageLimitCustomer('order-limit-once-' . uniqid() . '@example.com');
         $rule = usageLimitRule();
         $coupon = usageLimitCoupon($rule, 5);
@@ -286,7 +286,7 @@ describe('coupon usage counters', function () {
             ->and((int) $coupon->load($coupon->getId())->getTimesUsed())->toBe(1);
     });
 
-    test('payment cancel releases every counter', function () {
+    test('payment cancel releases every counter', function (): void {
         $customer = usageLimitCustomer('order-cancel-release@example.com');
         $rule = usageLimitRule(1);
         $coupon = usageLimitCoupon($rule, 1, 1);

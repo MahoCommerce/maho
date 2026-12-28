@@ -103,7 +103,7 @@ function segmentAudienceForeignStore(): Mage_Core_Model_Store
     $group = Mage::getModel('core/store_group')
         ->setWebsiteId((int) $website->getId())
         ->setName(SEGMENT_AUDIENCE_FOREIGN_CODE)
-        ->setRootCategoryId((int) Mage::app()->getStore(1)->getRootCategoryId())
+        ->setRootCategoryId(Mage::app()->getStore(1)->getRootCategoryId())
         ->save();
 
     $store = Mage::getModel('core/store')
@@ -146,12 +146,12 @@ function segmentAudienceLinkedIds(int $queueId): array
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
     $table = Mage::getSingleton('core/resource')->getTableName('newsletter/queue_link');
 
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()->from($table, 'subscriber_id')->where('queue_id = ?', $queueId),
     ));
 }
 
-afterEach(function () {
+afterEach(function (): void {
     // Campaigns, links and store links all cascade from the template
     $templates = Mage::getResourceModel('newsletter/template_collection')
         ->addFieldToFilter('template_code', ['like' => SEGMENT_AUDIENCE_PREFIX . '%']);
@@ -180,7 +180,7 @@ afterEach(function () {
     segmentAudienceDeleteForeignStore();
 });
 
-it('links only the subscribers belonging to the campaign segments', function () {
+it('links only the subscribers belonging to the campaign segments', function (): void {
     $member = segmentAudienceCustomer();
     $outsider = segmentAudienceCustomer();
 
@@ -199,7 +199,7 @@ it('links only the subscribers belonging to the campaign segments', function () 
     expect($linked)->not->toContain((int) $guestSubscriber->getId());
 });
 
-it('links every store subscriber when the campaign names no segment', function () {
+it('links every store subscriber when the campaign names no segment', function (): void {
     $member = segmentAudienceCustomer();
     $memberSubscriber = segmentAudienceSubscriber((int) $member->getId());
     $guestSubscriber = segmentAudienceSubscriber();
@@ -214,7 +214,7 @@ it('links every store subscriber when the campaign names no segment', function (
     expect($linked)->toContain((int) $guestSubscriber->getId());
 });
 
-it('links nobody when the campaign names segments that resolve to none', function () {
+it('links nobody when the campaign names segments that resolve to none', function (): void {
     $member = segmentAudienceCustomer();
     segmentAudienceSubscriber((int) $member->getId());
     segmentAudienceSubscriber();
@@ -235,7 +235,7 @@ it('links nobody when the campaign names segments that resolve to none', functio
     expect($displayed)->toBe(0);
 });
 
-it('counts the segmented audience in the grid, column and filter alike', function () {
+it('counts the segmented audience in the grid, column and filter alike', function (): void {
     $member = segmentAudienceCustomer();
     segmentAudienceSubscriber((int) $member->getId());
     segmentAudienceSubscriber();
@@ -253,10 +253,10 @@ it('counts the segmented audience in the grid, column and filter alike', functio
 
     $filtered = Mage::getResourceModel('newsletter/queue_collection')
         ->addFieldToFilter('subscribers_total', ['eq' => 1]);
-    expect(array_map('intval', array_keys($filtered->getItems())))->toContain((int) $queue->getId());
+    expect(array_map(intval(...), array_keys($filtered->getItems())))->toContain((int) $queue->getId());
 });
 
-it('names the segments that cover none of the selected stores', function () {
+it('names the segments that cover none of the selected stores', function (): void {
     $covering = segmentAudienceSegment([], '1');
     $foreign = segmentAudienceSegment([], '9999');
 
@@ -266,7 +266,7 @@ it('names the segments that cover none of the selected stores', function () {
     expect($outside)->toBe([$foreign->getName()]);
 });
 
-it('links a segment member only through a subscription in the segment website', function () {
+it('links a segment member only through a subscription in the segment website', function (): void {
     $foreignStore = segmentAudienceForeignStore();
 
     $home = segmentAudienceCustomer();
@@ -285,7 +285,7 @@ it('links a segment member only through a subscription in the segment website', 
     expect($linked)->not->toContain((int) $awaySubscriber->getId());
 });
 
-it('names the segment ids that no longer exist', function () {
+it('names the segment ids that no longer exist', function (): void {
     $segment = segmentAudienceSegment([]);
     $segmentId = (int) $segment->getId();
     $segment->delete();
@@ -295,7 +295,7 @@ it('names the segment ids that no longer exist', function () {
     expect($unknown)->toBe([$segmentId]);
 });
 
-it('reports the unknown and the outside segments from one lookup', function () {
+it('reports the unknown and the outside segments from one lookup', function (): void {
     $covering = segmentAudienceSegment([], '1');
     $foreign = segmentAudienceSegment([], '9999');
 

@@ -57,7 +57,7 @@ function orderEditStockQty(Mage_Catalog_Model_Product $product): float
     return (float) Mage::getModel('cataloginventory/stock_item')->loadByProduct((int) $product->getId())->getQty();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->product = Mage::getModel('catalog/product')->setStoreId(0)
         ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
         ->setAttributeSetId(Mage::getModel('catalog/product')->getDefaultAttributeSetId())
@@ -70,7 +70,7 @@ beforeEach(function () {
     $this->quotes = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('adminhtml/session_quote')->clear();
     Mage::register('isSecureArea', true, true);
     foreach ($this->quotes as $quote) {
@@ -84,7 +84,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('returns the stock of the old order and takes the stock of the new order', function () {
+it('returns the stock of the old order and takes the stock of the new order', function (): void {
     $this->quotes[] = $first = orderEditStockQuote($this->product, 1);
     $old = orderEditStockCreate($first, null);
     expect(orderEditStockQty($this->product))->toBe(1.0);
@@ -98,7 +98,7 @@ it('returns the stock of the old order and takes the stock of the new order', fu
         ->and(orderEditStockQty($this->product))->toBe(1.0);
 });
 
-it('places no new order when the cancel of the old order fails', function () {
+it('places no new order when the cancel of the old order fails', function (): void {
     $this->quotes[] = $first = orderEditStockQuote($this->product, 1);
     $old = orderEditStockCreate($first, null);
     $this->quotes[] = $second = orderEditStockQuote($this->product, 1);
@@ -112,7 +112,7 @@ it('places no new order when the cancel of the old order fails', function () {
     });
 
     try {
-        expect(fn() => orderEditStockCreate($second, $old))->toThrow(Mage_Core_Exception_Conflict::class);
+        expect(fn(): Mage_Sales_Model_Order => orderEditStockCreate($second, $old))->toThrow(Mage_Core_Exception_Conflict::class);
     } finally {
         Mage::unregister('_service/sales/order');
     }
@@ -122,7 +122,7 @@ it('places no new order when the cancel of the old order fails', function () {
         ->and(orderEditStockQty($this->product))->toBe(1.0);
 });
 
-it('keeps the old order and its stock when the new order cannot be placed', function () {
+it('keeps the old order and its stock when the new order cannot be placed', function (): void {
     $this->quotes[] = $first = orderEditStockQuote($this->product, 1);
     $old = orderEditStockCreate($first, null);
     $this->quotes[] = $second = orderEditStockQuote($this->product, 1);
@@ -143,7 +143,7 @@ it('keeps the old order and its stock when the new order cannot be placed', func
     });
 
     try {
-        expect(fn() => orderEditStockCreate($second, $old))->toThrow(Mage_Core_Exception::class, 'The payment of the new order failed');
+        expect(fn(): Mage_Sales_Model_Order => orderEditStockCreate($second, $old))->toThrow(Mage_Core_Exception::class, 'The payment of the new order failed');
     } finally {
         Mage::unregister('_service/sales/order');
     }

@@ -43,15 +43,15 @@ function findAllowHeader(Mage_Core_Controller_Response_Http $response): ?string
     return null;
 }
 
-describe('Default router 405 handling for method-restricted routes', function () {
-    beforeEach(function () {
+describe('Default router 405 handling for method-restricted routes', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
         // Replace the shared response so header/code assertions aren't polluted
         // by bootstrap or prior-test state.
         Mage::app()->setResponse(new Mage_Core_Controller_Response_Http());
     });
 
-    it('returns 405 (not 404) when a POST-only route is hit with GET', function () {
+    it('returns 405 (not 404) when a POST-only route is hit with GET', function (): void {
         $router  = new Mage_Core_Controller_Varien_Router_Default();
         $request = methodNotAllowedRequest('/wishlist/index/add', 'GET');
 
@@ -62,7 +62,7 @@ describe('Default router 405 handling for method-restricted routes', function ()
         expect($response->getHttpResponseCode())->toBe(405);
     });
 
-    it('sets an Allow header containing the compiled route\'s permitted methods', function () {
+    it('sets an Allow header containing the compiled route\'s permitted methods', function (): void {
         $router  = new Mage_Core_Controller_Varien_Router_Default();
         $request = methodNotAllowedRequest('/wishlist/index/add', 'GET');
 
@@ -77,7 +77,7 @@ describe('Default router 405 handling for method-restricted routes', function ()
         expect($allow)->toContain('POST');
     });
 
-    it('marks the request dispatched so the front controller does not re-enter', function () {
+    it('marks the request dispatched so the front controller does not re-enter', function (): void {
         $router  = new Mage_Core_Controller_Varien_Router_Default();
         $request = methodNotAllowedRequest('/wishlist/index/add', 'GET');
 
@@ -90,7 +90,7 @@ describe('Default router 405 handling for method-restricted routes', function ()
         expect($request->isDispatched())->toBeTrue();
     });
 
-    it('does not raise MethodNotAllowedException when the HTTP method is allowed', function () {
+    it('does not raise MethodNotAllowedException when the HTTP method is allowed', function (): void {
         // Sanity/control: the 405 branch must only fire on a method mismatch.
         // Asserted at the matcher level (not through full dispatch) because
         // dispatching a real controller would start a session here and conflict

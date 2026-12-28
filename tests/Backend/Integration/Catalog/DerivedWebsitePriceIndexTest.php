@@ -81,13 +81,13 @@ function derivedIndexPrices(int $productId): array
     return $prices;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     derivedIndexWebsite();
     derivedIndexConfigure();
     $this->product = derivedIndexProduct();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     if (isset($this->product) && $this->product->getId()) {
         $this->product->delete();
     }
@@ -136,7 +136,7 @@ function derivedIndexDownloadableProduct(): Mage_Catalog_Model_Product
     return $product;
 }
 
-it('derives a downloadable link price in the index', function () {
+it('derives a downloadable link price in the index', function (): void {
     Mage::getModel('directory/currency')->saveRates([
         Mage::app()->getBaseCurrencyCode() => [DERIVED_INDEX_CURRENCY => DERIVED_INDEX_RATE],
     ]);
@@ -177,7 +177,7 @@ function derivedIndexMaxPrices(int $productId): array
             ->where('customer_group_id = ?', 0),
     );
 
-    return array_map('floatval', $prices);
+    return array_map(floatval(...), $prices);
 }
 
 /*
@@ -185,7 +185,7 @@ function derivedIndexMaxPrices(int $productId): array
  * amount is stored in the default currency like the product price, so the index converts it the
  * same way, or the listing would show a price the product page never charges.
  */
-it('derives a required custom option price in the index', function () {
+it('derives a required custom option price in the index', function (): void {
     Mage::getModel('directory/currency')->saveRates([
         Mage::app()->getBaseCurrencyCode() => [DERIVED_INDEX_CURRENCY => DERIVED_INDEX_RATE],
     ]);
@@ -214,7 +214,7 @@ it('derives a required custom option price in the index', function () {
     }
 });
 
-it('indexes a website base price converted at the rate', function () {
+it('indexes a website base price converted at the rate', function (): void {
     Mage::getModel('directory/currency')->saveRates([
         Mage::app()->getBaseCurrencyCode() => [DERIVED_INDEX_CURRENCY => DERIVED_INDEX_RATE],
     ]);
@@ -248,7 +248,7 @@ function derivedIndexWriteStorePrice(int $productId, int $storeId, float $value)
  * An explicit website price is a real price, but the website still has no rate for anything it
  * derives, and the model refuses to sell there at all. The index has to say the same.
  */
-it('leaves a website with no rate out of the price index even with an explicit price', function () {
+it('leaves a website with no rate out of the price index even with an explicit price', function (): void {
     derivedIndexWriteStorePrice(
         (int) $this->product->getId(),
         (int) Mage::app()->getStore(DERIVED_INDEX_CODE)->getId(),
@@ -266,7 +266,7 @@ it('leaves a website with no rate out of the price index even with an explicit p
     expect($prices[1])->toBe(DERIVED_INDEX_PRICE);
 });
 
-it('leaves a website with no rate out of the price index', function () {
+it('leaves a website with no rate out of the price index', function (): void {
     derivedIndexPrepareRates();
 
     Mage::getResourceSingleton('catalog/product_indexer_price')

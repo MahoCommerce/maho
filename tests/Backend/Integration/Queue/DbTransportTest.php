@@ -18,17 +18,17 @@ use Symfony\Component\Messenger\Stamp\TransportMessageIdStamp;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     QueueManager::reset();
     clearQueueTable();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     clearQueueTable();
     QueueManager::reset();
 });
 
-it('roundtrips send, get, and ack', function () {
+it('roundtrips send, get, and ack', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $rows = fetchQueueRows();
@@ -51,7 +51,7 @@ it('roundtrips send, get, and ack', function () {
     expect(fetchQueueRows())->toHaveCount(0);
 });
 
-it('queues a message that holds 4-byte characters (#1487)', function () {
+it('queues a message that holds 4-byte characters (#1487)', function (): void {
     QueueManager::dispatch(makeEmailMessage("\u{1F60A} Hi, question about my order"));
 
     $envelopes = [...QueueManager::dbTransport()->get()];
@@ -59,7 +59,7 @@ it('queues a message that holds 4-byte characters (#1487)', function () {
     expect($envelopes[0]->getMessage()->subject)->toBe("\u{1F60A} Hi, question about my order");
 });
 
-it('dispatches within the current transaction after resetting Mage', function () {
+it('dispatches within the current transaction after resetting Mage', function (): void {
     QueueManager::bus();
 
     $root = Mage::getRoot();
@@ -81,7 +81,7 @@ it('dispatches within the current transaction after resetting Mage', function ()
     expect(fetchQueueRows())->toBe([]);
 });
 
-it('claims a message atomically so a second consumer gets nothing', function () {
+it('claims a message atomically so a second consumer gets nothing', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $transport = QueueManager::dbTransport();
@@ -113,7 +113,7 @@ it('keeps worker claims outside business transactions', function (): void {
     $adapter = queueAdapter();
     $adapter->beginTransaction();
     try {
-        expect(fn() => [...$transport->get()])->toThrow(\Symfony\Component\Messenger\Exception\TransportException::class);
+        expect(fn(): array => [...$transport->get()])->toThrow(\Symfony\Component\Messenger\Exception\TransportException::class);
     } finally {
         $adapter->rollBack();
     }
@@ -135,7 +135,7 @@ it('keeps worker rejections outside business transactions', function (): void {
     expect(fetchQueueRows()[0]['status'])->toBe(DbTransport::STATUS_PROCESSING);
 });
 
-it('honors the dispatch delay via available_at', function () {
+it('honors the dispatch delay via available_at', function (): void {
     QueueManager::dispatch(makeEmailMessage(), delaySeconds: 3600);
 
     $rows = fetchQueueRows();
@@ -143,7 +143,7 @@ it('honors the dispatch delay via available_at', function () {
     expect([...QueueManager::dbTransport()->get()])->toHaveCount(0);
 });
 
-it('routes messages to named queues and consumes them in isolation', function () {
+it('routes messages to named queues and consumes them in isolation', function (): void {
     QueueManager::dispatch(makeEmailMessage('email one'), queue: 'email');
     QueueManager::dispatch(makeEmailMessage('other one'), queue: 'other');
 
@@ -155,7 +155,7 @@ it('routes messages to named queues and consumes them in isolation', function ()
     expect([...$transport->getFromQueues(['other'])])->toHaveCount(1);
 });
 
-it('skips dispatch while a pending or processing message with the same dedupe key exists', function () {
+it('skips dispatch while a pending or processing message with the same dedupe key exists', function (): void {
     QueueManager::dispatch(makeEmailMessage(), dedupeKey: 'abc');
     QueueManager::dispatch(makeEmailMessage(), dedupeKey: 'abc');
     expect(fetchQueueRows())->toHaveCount(1);
@@ -174,7 +174,7 @@ it('skips dispatch while a pending or processing message with the same dedupe ke
     expect(fetchQueueRows())->toHaveCount(2);
 });
 
-it('carries the dedupe key without enforcing it when a handler continues its own chain', function () {
+it('carries the dedupe key without enforcing it when a handler continues its own chain', function (): void {
     QueueManager::dispatch(makeEmailMessage(), dedupeKey: 'abc');
     $envelopes = [...QueueManager::dbTransport()->getFromQueues(['default'])];
     expect($envelopes)->toHaveCount(1);
@@ -194,7 +194,7 @@ it('carries the dedupe key without enforcing it when a handler continues its own
     expect(fetchQueueRows())->toHaveCount(1);
 });
 
-it('lets a dedupe key be dispatched again once its claim is abandoned', function () {
+it('lets a dedupe key be dispatched again once its claim is abandoned', function (): void {
     QueueManager::dispatch(makeEmailMessage(), dedupeKey: 'abc');
     $transport = QueueManager::dbTransport();
     expect([...$transport->getFromQueues(['default'])])->toHaveCount(1);
@@ -211,7 +211,7 @@ it('lets a dedupe key be dispatched again once its claim is abandoned', function
     expect(fetchQueueRows())->toHaveCount(2);
 });
 
-it('never dedupes a failure-transport send against a live chain of the same key', function () {
+it('never dedupes a failure-transport send against a live chain of the same key', function (): void {
     QueueManager::dispatch(makeEmailMessage(), dedupeKey: 'abc');
 
     $envelope = new Envelope(makeEmailMessage())->with(
@@ -228,7 +228,7 @@ it('never dedupes a failure-transport send against a live chain of the same key'
     expect($rows[1]['status'])->toBe(DbTransport::STATUS_FAILED);
 });
 
-it('inserts a failure-transport send as a failed row instead of updating by the foreign message id', function () {
+it('inserts a failure-transport send as a failed row instead of updating by the foreign message id', function (): void {
     $envelope = new Envelope(makeEmailMessage())->with(
         new TransportMessageIdStamp('1712345678901-0'),
         new RedeliveryStamp(0),
@@ -244,7 +244,7 @@ it('inserts a failure-transport send as a failed row instead of updating by the 
     expect($rows[0]['error_message'])->toContain('handler blew up');
 });
 
-it('retries a failed row and an abandoned claim, but not a pending or freshly claimed one', function () {
+it('retries a failed row and an abandoned claim, but not a pending or freshly claimed one', function (): void {
     QueueManager::dispatch(makeEmailMessage());
     $transport = QueueManager::dbTransport();
     $id = (int) fetchQueueRows()[0]['message_id'];
@@ -272,7 +272,7 @@ it('retries a failed row and an abandoned claim, but not a pending or freshly cl
     expect(fetchQueueRows()[0]['status'])->toBe(DbTransport::STATUS_PENDING);
 });
 
-it('never hands out a claim again on its own, however old it is', function () {
+it('never hands out a claim again on its own, however old it is', function (): void {
     QueueManager::dispatch(makeEmailMessage());
     $transport = QueueManager::dbTransport();
     expect([...$transport->get()])->toHaveCount(1);
@@ -291,7 +291,7 @@ it('never hands out a claim again on its own, however old it is', function () {
     expect($transport->countAbandoned(4 * 3600))->toBe(0);
 });
 
-it('fails a claimed row whose message class has no registered handler', function () {
+it('fails a claimed row whose message class has no registered handler', function (): void {
     $now = Mage_Core_Model_Locale::nowUtc();
     queueAdapter()->insert(QueueManager::tableName(), [
         'queue' => 'default',
@@ -310,7 +310,7 @@ it('fails a claimed row whose message class has no registered handler', function
     expect($rows[0]['error_message'])->toContain('Nonexistent_Evil_Class');
 });
 
-it('keeps a live claim out of the abandoned set', function () {
+it('keeps a live claim out of the abandoned set', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $transport = QueueManager::dbTransport();
@@ -328,7 +328,7 @@ it('keeps a live claim out of the abandoned set', function () {
     expect($transport->countClaimed())->toBe(1);
 });
 
-it('does not revive a claim that is no longer processing', function () {
+it('does not revive a claim that is no longer processing', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $transport = QueueManager::dbTransport();
@@ -345,7 +345,7 @@ it('does not revive a claim that is no longer processing', function () {
     expect($row['claimed_at'])->toBeNull();
 });
 
-it('does not let a late ack swallow a row an operator already retried', function () {
+it('does not let a late ack swallow a row an operator already retried', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $transport = QueueManager::dbTransport();
@@ -367,7 +367,7 @@ it('does not let a late ack swallow a row an operator already retried', function
     expect($rows[0]['status'])->toBe(DbTransport::STATUS_PENDING);
 });
 
-it('does not let a stale worker touch a row another worker has since claimed', function () {
+it('does not let a stale worker touch a row another worker has since claimed', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $transport = QueueManager::dbTransport();
@@ -398,7 +398,7 @@ it('does not let a stale worker touch a row another worker has since claimed', f
     expect(fetchQueueRows())->toHaveCount(0);
 });
 
-it('refuses to retry a parked claim while a newer copy of its dedupe key is in flight', function () {
+it('refuses to retry a parked claim while a newer copy of its dedupe key is in flight', function (): void {
     QueueManager::dispatch(makeEmailMessage(), dedupeKey: 'abc');
     $transport = QueueManager::dbTransport();
     expect([...$transport->get()])->toHaveCount(1);
@@ -420,7 +420,7 @@ it('refuses to retry a parked claim while a newer copy of its dedupe key is in f
     expect(fetchQueueRows()[0]['status'])->toBe(DbTransport::STATUS_PENDING);
 });
 
-it('does not let a late retry re-send overwrite a row an operator already retried', function () {
+it('does not let a late retry re-send overwrite a row an operator already retried', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $transport = QueueManager::dbTransport();
@@ -446,7 +446,7 @@ it('does not let a late retry re-send overwrite a row an operator already retrie
     expect((int) $rows[0]['retries'])->toBe(0);
 });
 
-it('skips the keepalive refresh while the shared connection is inside a transaction', function () {
+it('skips the keepalive refresh while the shared connection is inside a transaction', function (): void {
     QueueManager::dispatch(makeEmailMessage());
 
     $transport = QueueManager::dbTransport();
@@ -468,7 +468,7 @@ it('skips the keepalive refresh while the shared connection is inside a transact
     expect(fetchQueueRows()[0]['claimed_at'])->not->toBe($stale);
 });
 
-it('counts pending messages and finds stored ones', function () {
+it('counts pending messages and finds stored ones', function (): void {
     QueueManager::dispatch(makeEmailMessage());
     QueueManager::dispatch(makeEmailMessage('second'));
 
@@ -484,7 +484,7 @@ it('counts pending messages and finds stored ones', function () {
     expect([...$transport->all()])->toHaveCount(2);
 });
 
-it('discards a processing row only when its claim is abandoned', function () {
+it('discards a processing row only when its claim is abandoned', function (): void {
     QueueManager::dispatch(makeEmailMessage());
     expect([...QueueManager::dbTransport()->get()])->toHaveCount(1);
     $id = (int) fetchQueueRows()[0]['message_id'];

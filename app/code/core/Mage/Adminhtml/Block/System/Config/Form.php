@@ -336,7 +336,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
                 if ($backendClass) {
                     $model = Mage::getModel($backendClass);
                     if (!$model instanceof Mage_Core_Model_Config_Data) {
-                        Mage::throwException('Invalid config field backend model: ' . (string) $element->backend_model);
+                        Mage::throwException('Invalid config field backend model: ' . $element->backend_model);
                     }
                     $model->setPath($path)
                         ->setValue($data)
@@ -448,7 +448,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
                     $optionArray = [];
                     if ($method) {
                         $methodResult = $sourceModel->$method();
-                        if ($fieldType == 'multiselect') {
+                        if ($fieldType === 'multiselect') {
                             $optionArray = $methodResult ?? [];
                         } else {
                             foreach ($methodResult ?? [] as $value => $label) {
@@ -457,7 +457,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
                         }
                     } else {
                         if (method_exists($sourceModel, 'toOptionArray')) {
-                            $optionArray = $sourceModel->toOptionArray($fieldType == 'multiselect');
+                            $optionArray = $sourceModel->toOptionArray($fieldType === 'multiselect');
                         } else {
                             Mage::throwException("Missing method 'toOptionArray()' in source model '{$factoryName}'");
                         }

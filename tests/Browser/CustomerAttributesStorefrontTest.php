@@ -25,7 +25,7 @@ const CUSTOMER_ATTRIBUTES_EMAIL = 'custom-fields@example.test';
 const CUSTOMER_ATTRIBUTES_PASSWORD = 'Password123!';
 const CUSTOMER_ATTRIBUTES_GROUP = 'Company Information';
 
-beforeEach(function () {
+beforeEach(function (): void {
     $suffix = substr(uniqid(), -6);
     $this->businessCode = 'pest_business_' . $suffix;
     $this->numberCode = 'pest_regnum_' . $suffix;
@@ -82,7 +82,7 @@ beforeEach(function () {
     Mage::app()->cleanCache();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteCustomerAttributesCustomer();
     foreach (Mage::getResourceModel('sales/order_collection')->addFieldToFilter('customer_email', CUSTOMER_ATTRIBUTES_EMAIL) as $order) {
         Mage::register('isSecureArea', true);
@@ -141,7 +141,7 @@ function customerAttributesStorefrontAttribute(string $entityTypeCode, array $da
 function deleteCustomerAttributesCustomer(): void
 {
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getDefaultStoreView()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getDefaultStoreView()->getWebsiteId())
         ->loadByEmail(CUSTOMER_ATTRIBUTES_EMAIL);
     if (!$customer->getId()) {
         return;
@@ -195,12 +195,12 @@ function waitForCustomerAttributesRecord(callable $read, int $timeoutSeconds = 2
 function customerAttributesCustomer(): ?Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
-        ->setWebsiteId((int) Mage::app()->getDefaultStoreView()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getDefaultStoreView()->getWebsiteId())
         ->loadByEmail(CUSTOMER_ATTRIBUTES_EMAIL);
     return $customer->getId() ? $customer : null;
 }
 
-it('keeps the custom customer and address fields of a guest checkout on the order', function (bool $oneStep) {
+it('keeps the custom customer and address fields of a guest checkout on the order', function (bool $oneStep): void {
     if (!$oneStep) {
         Mage::getModel('core/config')->saveConfig('checkout/options/onestep_checkout_enabled', '0');
         Mage::app()->getStore()->resetConfig();
@@ -256,7 +256,7 @@ it('keeps the custom customer and address fields of a guest checkout on the orde
         ->and($order->getShippingAddress()->getData($this->hoursCode))->toBe('9:00-17:00');
 })->with(['one-step checkout' => [true], 'accordion checkout' => [false]]);
 
-it('saves the custom fields of the registration, the account page and the address book', function () {
+it('saves the custom fields of the registration, the account page and the address book', function (): void {
     $page = visit(MahoServer::baseUrl() . '/customer/account/create');
     waitForPageLoad($page, '#email_address_register');
 

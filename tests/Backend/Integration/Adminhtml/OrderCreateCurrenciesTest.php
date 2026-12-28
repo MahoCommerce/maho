@@ -20,12 +20,12 @@ function orderCreateDataBlock(Mage_Core_Model_Store $store): Mage_Adminhtml_Bloc
     return Mage::app()->getLayout()->createBlock('adminhtml/sales_order_create_data');
 }
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('adminhtml/session_quote')->setStoreId(null);
     resetCurrencyState();
 });
 
-it('offers exactly the currencies the order store can serve', function () {
+it('offers exactly the currencies the order store can serve', function (): void {
     $store = requireUsdBaseStore();
     setStoreDisplayCurrency('USD', 'USD,EUR');
 
@@ -37,7 +37,7 @@ it('offers exactly the currencies the order store can serve', function () {
  * A base currency left out of the allow list can still record an order; the storefront side is
  * unchanged and StoreServeableCurrenciesTest pins it.
  */
-it('offers the order store its own base currency, allowed or not', function () {
+it('offers the order store its own base currency, allowed or not', function (): void {
     $store = requireUsdBaseStore();
     setStoreDisplayCurrency('EUR', 'EUR');
     if (!isset($store->getServeableCurrencyRates()['EUR'])) {
@@ -45,14 +45,14 @@ it('offers the order store its own base currency, allowed or not', function () {
     }
 
     expect(orderCreateDataBlock($store)->getAvailableCurrencies())
-        ->toBe(['EUR', (string) $store->getBaseCurrencyCode()]);
+        ->toBe(['EUR', $store->getBaseCurrencyCode()]);
 });
 
 // With base excluded and nothing else convertible, the select would otherwise render empty.
-it('offers the base currency when the store can serve nothing else', function () {
+it('offers the base currency when the store can serve nothing else', function (): void {
     $store = useNoRateDisplayCurrency('GBP', 'GBP');
 
     expect($store->getServeableCurrencyRates())->toBe([]);
     expect(orderCreateDataBlock($store)->getAvailableCurrencies())
-        ->toBe([(string) $store->getBaseCurrencyCode()]);
+        ->toBe([$store->getBaseCurrencyCode()]);
 });

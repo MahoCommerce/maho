@@ -23,7 +23,7 @@ uses(Tests\MahoBackendTestCase::class);
  * which writes the data without a setter, so the getters must cast that input.
  */
 
-it('returns typed values from the config array of a field', function () {
+it('returns typed values from the config array of a field', function (): void {
     $form = new Form();
     $text = $form->addField('name', 'text', ['label' => 'Name', 'required' => 1, 'no_span' => 1, 'class' => 'wide']);
     $lines = $form->addField('street', 'multiline', [])->setData('line_count', '3');
@@ -44,7 +44,7 @@ it('returns typed values from the config array of a field', function () {
         ->and($date->getFormat())->toBe('Y-m-d');
 });
 
-it('returns null for a key the element does not hold', function () {
+it('returns null for a key the element does not hold', function (): void {
     $text = new Form()->addField('name', 'text', []);
 
     expect($text->getLabel())->toBeNull()
@@ -53,11 +53,11 @@ it('returns null for a key the element does not hold', function () {
         ->and($text->getValues())->toBeNull();
 });
 
-it('keeps the default line count of a multiline element', function () {
+it('keeps the default line count of a multiline element', function (): void {
     expect(new Multiline()->getLineCount())->toBe(2);
 });
 
-it('keeps the options of a select and the option list of a checkbox list as given', function () {
+it('keeps the options of a select and the option list of a checkbox list as given', function (): void {
     $form = new Form();
     $select = $form->addField('color', 'select', ['options' => ['1' => 'Red', '2' => 'Blue']]);
     $list = $form->addField('flags', 'checkboxes', ['values' => [['value' => 'one', 'label' => 'One']]]);
@@ -68,7 +68,7 @@ it('keeps the options of a select and the option list of a checkbox list as give
         ->and($list->getValues())->toBe([['value' => 'one', 'label' => 'One']]);
 });
 
-it('builds the html id and the name from the typed form settings', function () {
+it('builds the html id and the name from the typed form settings', function (): void {
     $form = new Form();
     $form->setHtmlIdPrefix('rule_')->setFieldNameSuffix('rule');
     $text = $form->addField('title', 'text', ['name' => 'title']);
@@ -79,7 +79,7 @@ it('builds the html id and the name from the typed form settings', function () {
         ->and($text->getName())->toBe('rule[title]');
 });
 
-it('renders a disabled element after a flag setter call', function () {
+it('renders a disabled element after a flag setter call', function (): void {
     $text = new Form()->addField('code', 'text', ['name' => 'code']);
     $text->setDisabled()->setRequired(false);
 
@@ -87,7 +87,7 @@ it('renders a disabled element after a flag setter call', function () {
         ->and($text->getRequired())->toBeFalse();
 });
 
-it('holds the data object of a form', function () {
+it('holds the data object of a form', function (): void {
     $product = Mage::getModel('catalog/product');
     $form = new Form()->setDataObject($product)->setUseContainer();
 
@@ -95,7 +95,7 @@ it('holds the data object of a form', function () {
         ->and($form->getUseContainer())->toBeTrue();
 });
 
-it('accepts an int element id and an int timestamp in the strict form classes', function () {
+it('accepts an int element id and an int timestamp in the strict form classes', function (): void {
     $form = new Form();
     $form->addField('5', 'text', ['name' => 'five']);
     $form->addValues([5 => 'x']);
@@ -106,12 +106,12 @@ it('accepts an int element id and an int timestamp in the strict form classes', 
         ->and($date->getValue())->toBe('1970-01-02');
 });
 
-it('gives the gallery element the product of its form, and throws without one', function () {
+it('gives the gallery element the product of its form, and throws without one', function (): void {
     $form = new Form();
     $gallery = new Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery();
     $gallery->setForm($form);
 
-    expect(fn() => $gallery->getDataObject())->toThrow(LogicException::class);
+    expect(fn(): Mage_Catalog_Model_Product|Mage_Catalog_Model_Category => $gallery->getDataObject())->toThrow(LogicException::class);
 
     $product = Mage::getModel('catalog/product');
     $form->setDataObject($product);

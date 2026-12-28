@@ -492,7 +492,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
         $content = '';
 
         // If order is specified, use it
-        if (!empty($this->_bodyOrder)) {
+        if ($this->_bodyOrder !== []) {
             foreach ($this->_bodyOrder as $key) {
                 if (isset($this->_body[$key])) {
                     $content .= $this->_body[$key];
@@ -542,7 +542,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function hasExceptions(): bool
     {
-        return !empty($this->_exceptions);
+        return $this->_exceptions !== [];
     }
 
     /**
@@ -550,7 +550,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function isException(): bool
     {
-        return !empty($this->_exceptions);
+        return $this->_exceptions !== [];
     }
 
     /**
@@ -566,7 +566,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function hasExceptionOfMessage(string $message): bool
     {
-        return array_any($this->_exceptions, fn(\Throwable $e): bool => $message == $e->getMessage());
+        return array_any($this->_exceptions, fn(\Throwable $e): bool => $message === $e->getMessage());
     }
 
     /**
@@ -574,7 +574,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function hasExceptionOfCode(int $code): bool
     {
-        $code = (int) $code;
         return array_any($this->_exceptions, fn(\Throwable $e): bool => $code == $e->getCode());
     }
 
@@ -611,7 +610,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function getExceptionByCode(int $code): false|Throwable
     {
-        $code = (int) $code;
         foreach ($this->_exceptions as $e) {
             if ($code == $e->getCode()) {
                 return $e;
@@ -656,7 +654,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     protected function _normalizeHeader(string $name): string
     {
-        $filtered = str_replace(['-', '_'], ' ', (string) $name);
+        $filtered = str_replace(['-', '_'], ' ', $name);
         $filtered = ucwords(strtolower($filtered));
         $filtered = str_replace(' ', '-', $filtered);
         return $filtered;
@@ -791,7 +789,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
     protected function shouldDeferJavaScript(string $body): bool
     {
         // Check if feature is enabled
-        if ($this->getJavaScriptDeferMode() == Mage_Core_Model_Source_Js_Defer::MODE_DISABLED) {
+        if ($this->getJavaScriptDeferMode() === Mage_Core_Model_Source_Js_Defer::MODE_DISABLED) {
             return false;
         }
 
@@ -839,7 +837,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
             '#<script(\s[^>]*)?>([^<]*+(?:<(?!/script>)[^<]*+)*+)</script>#i',
             function (array $matches) use (&$scriptIndex, $mode, &$scripts): string {
                 // For load on intent mode, transform scripts
-                if ($mode == Mage_Core_Model_Source_Js_Defer::MODE_LOAD_ON_INTENT) {
+                if ($mode === Mage_Core_Model_Source_Js_Defer::MODE_LOAD_ON_INTENT) {
                     // Skip if contains our loader, is not JavaScript (JSON-LD, speculation rules, templates...), or has data-maho-nodefer
                     $shouldSkip = str_contains($matches[0], 'mahoLazyJs')
                                   || !$this->isJavaScriptTag($matches[0])
@@ -877,11 +875,11 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
         // Prepare scripts for bottom insertion
         $scriptsHtml = '';
-        if (!empty($scripts)) {
+        if ($scripts !== []) {
             $scriptsHtml = implode("\n", $scripts);
 
             // Add loader for load on intent mode
-            if ($mode == Mage_Core_Model_Source_Js_Defer::MODE_LOAD_ON_INTENT) {
+            if ($mode === Mage_Core_Model_Source_Js_Defer::MODE_LOAD_ON_INTENT) {
                 $scriptsHtml .= "\n" . $this->getJavaScriptLoader();
             }
         }

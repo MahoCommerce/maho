@@ -42,7 +42,7 @@ class Maho_Intelligence_Model_Provider_Acl
 
             if ($child->children()->count() > 0) {
                 $childEntries = $this->buildTree($child);
-                if (!empty($childEntries)) {
+                if ($childEntries !== []) {
                     $entry['children'] = $childEntries;
                 }
             }

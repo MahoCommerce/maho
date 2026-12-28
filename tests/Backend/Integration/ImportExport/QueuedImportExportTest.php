@@ -65,8 +65,8 @@ class Qie_Test_ImportThatProbes extends Mage_ImportExport_Model_Import
     }
 }
 
-describe('Import/Export in the queue', function () {
-    test('an export queues one message with the entity, the format and the filters only', function () {
+describe('Import/Export in the queue', function (): void {
+    test('an export queues one message with the entity, the format and the filters only', function (): void {
         qieTakeMessages(Mage_ImportExport_Model_ExportMessage::class);
 
         Mage::getModel('importexport/export')
@@ -85,7 +85,7 @@ describe('Import/Export in the queue', function () {
             ->and(array_keys($message->parameters))->toBe(['entity', 'file_format', Mage_ImportExport_Model_Export::FILTER_ELEMENT_GROUP]);
     });
 
-    test('an export of an unknown entity is refused before it reaches the queue', function () {
+    test('an export of an unknown entity is refused before it reaches the queue', function (): void {
         $queue = fn() => Mage::getModel('importexport/export')
             ->setData(['entity' => 'unknown', 'file_format' => 'csv', Mage_ImportExport_Model_Export::FILTER_ELEMENT_GROUP => []])
             ->queueExport();
@@ -94,7 +94,7 @@ describe('Import/Export in the queue', function () {
         expect(qieTakeMessages(Mage_ImportExport_Model_ExportMessage::class))->toBe([]);
     });
 
-    test('a second import waits for the first one, and the guard reports it', function () {
+    test('a second import waits for the first one, and the guard reports it', function (): void {
         qieTakeMessages(Mage_ImportExport_Model_ImportMessage::class);
         expect(Mage_ImportExport_Model_Import::isImportInProgress())->toBeFalse();
 
@@ -109,7 +109,7 @@ describe('Import/Export in the queue', function () {
             ->and(Mage_ImportExport_Model_Import::isImportInProgress())->toBeFalse();
     });
 
-    test('a validation is refused while a queued import waits, so it cannot replace the rows of that import', function () {
+    test('a validation is refused while a queued import waits, so it cannot replace the rows of that import', function (): void {
         qieTakeMessages(Mage_ImportExport_Model_ImportMessage::class);
         Mage::getModel('importexport/import')->queueImportSource();
 
@@ -121,16 +121,16 @@ describe('Import/Export in the queue', function () {
         }
     });
 
-    test('a validation holds the import lock, so no import starts while it replaces the rows', function () {
+    test('a validation holds the import lock, so no import starts while it replaces the rows', function (): void {
         qieTakeMessages(Mage_ImportExport_Model_ImportMessage::class);
         $import = new Qie_Test_ImportThatProbes();
 
-        expect(fn() => $import->validateSource([]))->toThrow(Mage_Core_Exception::class, 'qie-stop');
+        expect(fn(): bool => $import->validateSource([]))->toThrow(Mage_Core_Exception::class, 'qie-stop');
         expect($import->inProgressDuringValidation)->toBeTrue()
             ->and(Mage_ImportExport_Model_Import::isImportInProgress())->toBeFalse();
     });
 
-    test('an import that runs counts as in progress, so a second import does not start', function () {
+    test('an import that runs counts as in progress, so a second import does not start', function (): void {
         qieTakeMessages(Mage_ImportExport_Model_ImportMessage::class);
         $lock = Mage::getSingleton('core/lock');
 
@@ -147,7 +147,7 @@ describe('Import/Export in the queue', function () {
             ->and(Mage_ImportExport_Model_Import::isImportInProgress())->toBeFalse();
     });
 
-    test('the validate action refuses a new file while a queued import waits', function () {
+    test('the validate action refuses a new file while a queued import waits', function (): void {
         qieTakeMessages(Mage_ImportExport_Model_ImportMessage::class);
         Mage::getModel('importexport/import')->queueImportSource();
 
@@ -182,7 +182,7 @@ describe('Import/Export in the queue', function () {
         }
     });
 
-    test('an import with no checked rows sends one major notice and stops, because a retry does not fix it', function () {
+    test('an import with no checked rows sends one major notice and stops, because a retry does not fix it', function (): void {
         $resource = Mage::getSingleton('core/resource');
         $resource->getConnection('core_write')->delete($resource->getTableName('importexport/importdata'));
         $adminUserId = qieAdminUserId();
@@ -198,7 +198,7 @@ describe('Import/Export in the queue', function () {
             ->and(Mage_ImportExport_Model_Import::isImportInProgress())->toBeFalse();
     });
 
-    test('a customer export copies the temporary file to the mount and deletes the temporary file', function () {
+    test('a customer export copies the temporary file to the mount and deletes the temporary file', function (): void {
         $customer = Mage::getModel('customer/customer');
         $customer->setWebsiteId(1)
             ->setEmail('qie-' . uniqid() . '@example.com')
@@ -225,7 +225,7 @@ describe('Import/Export in the queue', function () {
             ->and(file_exists($tempFile))->toBeFalse();
     });
 
-    test('a finished export writes the file to the mount and sends a link to it', function () {
+    test('a finished export writes the file to the mount and sends a link to it', function (): void {
         $adminUserId = qieAdminUserId();
         qieTakeNotices($adminUserId);
 
@@ -249,7 +249,7 @@ describe('Import/Export in the queue', function () {
         $export->getStorage()->delete($path);
     });
 
-    test('an export of an unknown entity sends one major notice and stops, because a retry does not fix it', function () {
+    test('an export of an unknown entity sends one major notice and stops, because a retry does not fix it', function (): void {
         $adminUserId = qieAdminUserId();
         qieTakeNotices($adminUserId);
 
@@ -266,7 +266,7 @@ describe('Import/Export in the queue', function () {
             ->and($notices[0]['description'])->not->toContain('tries again');
     });
 
-    test('the download accepts only the plain name of an export file', function () {
+    test('the download accepts only the plain name of an export file', function (): void {
         $export = Mage::getModel('importexport/export');
 
         expect($export->getStoragePath('catalog_category_20260101_000000_0123456789abcdef.csv'))
@@ -276,12 +276,12 @@ describe('Import/Export in the queue', function () {
         }
     });
 
-    test('the daily cleanup is registered as a cron job', function () {
+    test('the daily cleanup is registered as a cron job', function (): void {
         expect(Maho::getCompiledAttributes()['crontab']['importexport_delete_expired_exports'] ?? null)
             ->toMatchArray(['alias' => 'importexport/export', 'method' => 'deleteExpiredFiles']);
     });
 
-    test('the daily cleanup deletes the export files that are older than the lifetime', function () {
+    test('the daily cleanup deletes the export files that are older than the lifetime', function (): void {
         $export = Mage::getModel('importexport/export');
         $mount = $export->getStorage();
         $old = 'qie_old_' . uniqid() . '.csv';

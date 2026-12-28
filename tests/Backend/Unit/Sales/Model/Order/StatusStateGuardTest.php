@@ -56,7 +56,7 @@ describe('order status against state on save', function (): void {
             'base_total_refunded' => 100,
         ]);
 
-        expect(fn() => $order->addStatusHistoryComment('Refund synced by integration', 'processing'))->toThrow(
+        expect(fn(): Mage_Sales_Model_Order_Status_History => $order->addStatusHistoryComment('Refund synced by integration', 'processing'))->toThrow(
             Mage_Core_Exception::class,
             'The order status "processing" is not assigned to the order state "closed".',
         );
@@ -75,7 +75,7 @@ describe('order status against state on save', function (): void {
     it('rejects a status that is not assigned to the state given to setState', function (): void {
         $order = statusGuardOrder(Mage_Sales_Model_Order::STATE_NEW, 'pending');
 
-        expect(fn() => $order->setState(Mage_Sales_Model_Order::STATE_PROCESSING, 'pending'))
+        expect(fn(): Mage_Sales_Model_Order => $order->setState(Mage_Sales_Model_Order::STATE_PROCESSING, 'pending'))
             ->toThrow(Mage_Core_Exception::class);
         expect($order->getState())->toBe(Mage_Sales_Model_Order::STATE_NEW);
     });
@@ -85,7 +85,7 @@ describe('order status against state on save', function (): void {
 
         $order->setStatus('processing');
 
-        expect(fn() => $order->save())->toThrow(Mage_Core_Exception::class);
+        expect(fn(): Mage_Sales_Model_Order => $order->save())->toThrow(Mage_Core_Exception::class);
     });
 
     it('rejects an unknown status on a new order', function (): void {

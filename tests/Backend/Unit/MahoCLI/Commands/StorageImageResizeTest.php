@@ -43,7 +43,7 @@ final class StorageImageResizeTestCacheFailingAdapter extends LocalFilesystemAda
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('storage:image:resize', function () {
+describe('storage:image:resize', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_storage_image_resize_' . uniqid();
         mkdir($this->root, 0777, true);

@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 
 uses(Tests\MahoFrontendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -25,7 +25,7 @@ beforeEach(function () {
     Mage::app()->getStore()->setConfig('web/cookie/remember_enabled', '1');
 });
 
-it('clears Remember Me when the credentials are rejected', function () {
+it('clears Remember Me when the credentials are rejected', function (): void {
     // Regression: the flag is set from the POST before the credentials are checked, so a failed
     // attempt left it on an unauthenticated session and stretched its lifetime
     $request = new Mage_Core_Controller_Request_Http(

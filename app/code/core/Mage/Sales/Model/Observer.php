@@ -41,7 +41,7 @@ class Mage_Sales_Model_Observer
             $quotes = Mage::getResourceModel('sales/quote_collection');
             $quotes->addFieldToFilter('store_id', $storeId);
             $quotes->addFieldToFilter('updated_at', ['to' => date(Mage_Core_Model_Locale::DATE_FORMAT, time() - $lifetime)]);
-            if ($day == 0) {
+            if ($day === 0) {
                 $quotes->addFieldToFilter('is_active', 0);
             }
 

@@ -16,12 +16,12 @@ uses(Tests\MahoBackendTestCase::class);
  * the expected PHP values, and that the result can then be re-encoded
  * as JSON without data loss.
  */
-describe('Legacy serialized data conversion via core/string helper', function () {
-    beforeEach(function () {
+describe('Legacy serialized data conversion via core/string helper', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('core/string');
     });
 
-    it('converts a legacy serialized array with string keys, and reads it back from JSON', function (array $original) {
+    it('converts a legacy serialized array with string keys, and reads it back from JSON', function (array $original): void {
         $result = $this->helper->unserialize(serialize($original));
         expect($result)->toBe($original);
 
@@ -63,7 +63,7 @@ describe('Legacy serialized data conversion via core/string helper', function ()
         ]],
     ]);
 
-    it('converts serialized configurable super_attribute with integer keys', function () {
+    it('converts serialized configurable super_attribute with integer keys', function (): void {
         // super_attribute maps attribute_id (int) => option_value_id (string)
         $original = [143 => '25', 92 => '17'];
         $legacy = serialize($original);
@@ -79,7 +79,7 @@ describe('Legacy serialized data conversion via core/string helper', function ()
             ->and($fromJson)->toHaveKey(92);
     });
 
-    it('converts serialized bundle_selection_attributes', function () {
+    it('converts serialized bundle_selection_attributes', function (): void {
         $original = ['qty' => 1.0, 'price' => 10.0, 'default_qty' => 1.0, 'selection_id' => '123'];
         $legacy = serialize($original);
 
@@ -99,7 +99,7 @@ describe('Legacy serialized data conversion via core/string helper', function ()
             ->and($fromJson['selection_id'])->toBe('123');
     });
 
-    it('converts serialized bundle_option_ids with integer values', function () {
+    it('converts serialized bundle_option_ids with integer values', function (): void {
         $original = [15, 23, 42];
         $legacy = serialize($original);
 
@@ -111,7 +111,7 @@ describe('Legacy serialized data conversion via core/string helper', function ()
         expect($this->helper->unserialize($json))->toBe($original);
     });
 
-    it('converts serialized weee_tax_applied', function () {
+    it('converts serialized weee_tax_applied', function (): void {
         $original = [[
             'title' => 'ECO TAX',
             'base_amount' => '5.00',
@@ -129,7 +129,7 @@ describe('Legacy serialized data conversion via core/string helper', function ()
         expect($this->helper->unserialize($json))->toBe($original);
     });
 
-    it('converts serialized applied_taxes from quote address', function () {
+    it('converts serialized applied_taxes from quote address', function (): void {
         $original = [
             'US-TAX' => [
                 'amount' => 8.5,
@@ -149,7 +149,7 @@ describe('Legacy serialized data conversion via core/string helper', function ()
         expect($this->helper->unserialize($json))->toBe($original);
     });
 
-    it('converts serialized min_sale_qty config with integer keys', function () {
+    it('converts serialized min_sale_qty config with integer keys', function (): void {
         // CatalogInventory min_sale_qty: customer_group_id => min_qty
         $original = [0 => '1', 1 => '5', 2 => '10'];
         $legacy = serialize($original);
@@ -163,7 +163,7 @@ describe('Legacy serialized data conversion via core/string helper', function ()
         expect($this->helper->unserialize($json))->toBe(['1', '5', '10']);
     });
 
-    it('converts serialized min_sale_qty with non-sequential integer keys', function () {
+    it('converts serialized min_sale_qty with non-sequential integer keys', function (): void {
         // customer_group_id => min_qty, but groups 0 and 3 only (non-sequential)
         $original = [0 => '1', 3 => '10'];
         $legacy = serialize($original);
@@ -180,7 +180,7 @@ describe('Legacy serialized data conversion via core/string helper', function ()
             ->and($fromJson['3'])->toBe('10');
     });
 
-    it('converts serialized shipment packages with non-sequential integer keys', function () {
+    it('converts serialized shipment packages with non-sequential integer keys', function (): void {
         $original = [1 => ['weight' => 2.5, 'length' => 10.0, 'width' => 8.0, 'height' => 6.0]];
         $legacy = serialize($original);
 
@@ -194,20 +194,20 @@ describe('Legacy serialized data conversion via core/string helper', function ()
     });
 });
 
-describe('unserialize tolerates non-serialized input (issue #980)', function () {
-    beforeEach(function () {
+describe('unserialize tolerates non-serialized input (issue #980)', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('core/string');
     });
 
-    it('returns null for null', function () {
+    it('returns null for null', function (): void {
         expect($this->helper->unserialize(null))->toBeNull();
     });
 
-    it('passes a plain non-serialized string through unchanged', function () {
+    it('passes a plain non-serialized string through unchanged', function (): void {
         expect($this->helper->unserialize('just a string'))->toBe('just a string');
     });
 
-    it('does not emit a reportable warning for a plain non-serialized string', function () {
+    it('does not emit a reportable warning for a plain non-serialized string', function (): void {
         // Mirror Maho's error handler (Mage/Core/functions.php): a warning is only
         // logged/displayed when it survives the active error_reporting() mask. The @ in
         // the helper zeroes that mask, so a suppressed warning must not count here.
@@ -226,73 +226,73 @@ describe('unserialize tolerates non-serialized input (issue #980)', function () 
         expect($warned)->toBeFalse();
     });
 
-    it('passes an empty string through unchanged', function () {
+    it('passes an empty string through unchanged', function (): void {
         expect($this->helper->unserialize(''))->toBe('');
     });
 
-    it('decodes a legacy serialized scalar', function () {
+    it('decodes a legacy serialized scalar', function (): void {
         expect($this->helper->unserialize('i:5;'))->toBe(5);
         expect($this->helper->unserialize(serialize('hello')))->toBe('hello');
     });
 
-    it('returns false for legacy serialized false', function () {
+    it('returns false for legacy serialized false', function (): void {
         expect($this->helper->unserialize(serialize(false)))->toBeFalse();
     });
 });
 
-describe('isSerializedArrayOrObject detects both JSON and legacy formats', function () {
-    beforeEach(function () {
+describe('isSerializedArrayOrObject detects both JSON and legacy formats', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('core/string');
     });
 
-    it('detects JSON array', function () {
+    it('detects JSON array', function (): void {
         expect($this->helper->isSerializedArrayOrObject('[1,2,3]'))->toBeTrue();
     });
 
-    it('detects JSON object', function () {
+    it('detects JSON object', function (): void {
         expect($this->helper->isSerializedArrayOrObject('{"key":"val"}'))->toBeTrue();
     });
 
-    it('rejects JSON scalar string', function () {
+    it('rejects JSON scalar string', function (): void {
         expect($this->helper->isSerializedArrayOrObject('"hello"'))->toBeFalse();
     });
 
-    it('rejects JSON scalar number', function () {
+    it('rejects JSON scalar number', function (): void {
         expect($this->helper->isSerializedArrayOrObject('42'))->toBeFalse();
     });
 
-    it('detects legacy serialized array', function () {
+    it('detects legacy serialized array', function (): void {
         expect($this->helper->isSerializedArrayOrObject(serialize(['key' => 'val'])))->toBeTrue();
     });
 
-    it('rejects plain string', function () {
+    it('rejects plain string', function (): void {
         expect($this->helper->isSerializedArrayOrObject('just a string'))->toBeFalse();
     });
 
-    it('rejects null and empty', function () {
+    it('rejects null and empty', function (): void {
         expect($this->helper->isSerializedArrayOrObject(null))->toBeFalse();
         expect($this->helper->isSerializedArrayOrObject(''))->toBeFalse();
     });
 });
 
-describe('validateSerializedObject does not call unserialize on JSON', function () {
-    beforeEach(function () {
+describe('validateSerializedObject does not call unserialize on JSON', function (): void {
+    beforeEach(function (): void {
         $this->helper = Mage::helper('core/string');
     });
 
-    it('passes JSON object without error', function () {
+    it('passes JSON object without error', function (): void {
         expect($this->helper->validateSerializedObject('{"394953":"468","394954":"273"}'))->toBeTrue();
     });
 
-    it('passes JSON array without error', function () {
+    it('passes JSON array without error', function (): void {
         expect($this->helper->validateSerializedObject('[1,2,3]'))->toBeTrue();
     });
 
-    it('passes valid PHP-serialized array', function () {
+    it('passes valid PHP-serialized array', function (): void {
         expect($this->helper->validateSerializedObject(serialize(['key' => 'val'])))->toBeTrue();
     });
 
-    it('passes plain string', function () {
+    it('passes plain string', function (): void {
         expect($this->helper->validateSerializedObject('just a string'))->toBeTrue();
     });
 });

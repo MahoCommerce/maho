@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('creates the On Sale widget block from the widget type that CMS content stores', function () {
+it('creates the On Sale widget block from the widget type that CMS content stores', function (): void {
     $type = 'catalogrule/product_widget_onsale';
 
     expect(Mage::getSingleton('widget/widget')->getXmlElementByType($type))->toBeInstanceOf(Maho\Simplexml\Element::class);

@@ -170,7 +170,7 @@ class Maho_CustomerSegmentation_Model_EmailSequence extends Mage_Core_Model_Abst
             $errors[] = Mage::helper('customersegmentation')->__('Invalid newsletter template selected.');
         }
 
-        if (!empty($errors)) {
+        if ($errors !== []) {
             Mage::throwException(implode("\n", $errors));
         }
 

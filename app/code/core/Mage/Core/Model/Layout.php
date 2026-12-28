@@ -320,7 +320,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
         if ($arg->hasChildren()) {
             $value = [];
             foreach ($arg->children() as $name => $child) {
-                $value[(string) $name] = $child->asArray();
+                $value[$name] = $child->asArray();
             }
             return $value;
         }
@@ -488,7 +488,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     public function getOutput(): string
     {
         $out = '';
-        if (!empty($this->_output)) {
+        if ($this->_output !== []) {
             foreach ($this->_output as $callback) {
                 $out .= $this->getBlock($callback[0])->{$callback[1]}();
             }
@@ -553,7 +553,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     {
         $result = $node->getAttribute('module');
         if ($result) {
-            return (string) $result;
+            return $result;
         }
         /** @var \Maho\Simplexml\Element $element */
         foreach (array_reverse($node->xpath('ancestor::*[@module]')) as $element) {

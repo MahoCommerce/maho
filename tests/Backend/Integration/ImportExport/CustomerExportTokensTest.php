@@ -15,7 +15,7 @@ uses(Tests\MahoBackendTestCase::class);
  */
 const CUSTOMER_EXPORT_TOKEN_CODES = ['rp_token', 'rp_token_created_at', 'rp_customer_id', 'confirmation', 'twofa_secret'];
 
-it('writes the columns that the customer import accepts, with the password hash', function () {
+it('writes the columns that the customer import accepts, with the password hash', function (): void {
     $export = Mage::getModel('importexport/export_entity_customer');
 
     $codes = new ReflectionMethod($export, '_getExportAttrCodes')->invoke($export);

@@ -24,7 +24,7 @@ function customAttributeValuesTestAttribute(string $input, string $backendType):
     ]);
 }
 
-it('reads a stored value in the shape that a write takes', function () {
+it('reads a stored value in the shape that a write takes', function (): void {
     $read = fn(string $input, string $backend, mixed $value): mixed
         => CustomAttributes::toApiValue(customAttributeValuesTestAttribute($input, $backend), $value);
 
@@ -39,7 +39,7 @@ it('reads a stored value in the shape that a write takes', function () {
         ->and($read('text', 'varchar', 'Made in Italy'))->toBe('Made in Italy');
 });
 
-it('reads back the values that it wrote', function () {
+it('reads back the values that it wrote', function (): void {
     $attributes = [
         'pest_multiselect' => customAttributeValuesTestAttribute('multiselect', 'text'),
         'pest_boolean' => customAttributeValuesTestAttribute('boolean', 'int'),
@@ -52,7 +52,7 @@ it('reads back the values that it wrote', function () {
     expect(CustomAttributes::read($model, $attributes))->toBe(['pest_boolean' => false, 'pest_text' => 'A']);
 });
 
-it('describes each value type in the schema', function () {
+it('describes each value type in the schema', function (): void {
     $schema = fn(string $input, string $backend): array
         => CustomAttributeSchema::valueSchema(customAttributeValuesTestAttribute($input, $backend));
 

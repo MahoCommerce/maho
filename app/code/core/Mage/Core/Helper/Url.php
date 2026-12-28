@@ -407,7 +407,7 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      */
     public function isRequestPathGone(Mage_Core_Controller_Request_Http $request): bool
     {
-        $pathInfo = (string) $request->getOriginalPathInfo();
+        $pathInfo = $request->getOriginalPathInfo();
         if (trim($pathInfo, '/') === '') {
             return false;
         }

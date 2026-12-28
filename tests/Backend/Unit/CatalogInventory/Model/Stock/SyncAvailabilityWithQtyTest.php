@@ -36,12 +36,11 @@ function makeStockItemForSyncTest(array $overrides = []): Mage_CatalogInventory_
 function invokeStockItemBeforeSave(Mage_CatalogInventory_Model_Stock_Item $item): void
 {
     $method = new ReflectionMethod($item, '_beforeSave');
-    $method->setAccessible(true);
     $method->invoke($item);
 }
 
-describe('Stock Item _beforeSave: existing qty → out-of-stock behavior is unchanged', function () {
-    it('flips to out of stock when qty drops to 0 (flag irrelevant)', function () {
+describe('Stock Item _beforeSave: existing qty → out-of-stock behavior is unchanged', function (): void {
+    it('flips to out of stock when qty drops to 0 (flag irrelevant)', function (): void {
         Mage::app()->getStore()->setConfig(SYNC_AVAIL_PATH, 0);
 
         $item = makeStockItemForSyncTest(['qty' => 0, 'is_in_stock' => 1]);
@@ -51,14 +50,14 @@ describe('Stock Item _beforeSave: existing qty → out-of-stock behavior is unch
             ->and((int) $item->getStockStatusChangedAutomatically())->toBe(1);
     });
 
-    it('flips to out of stock when qty drops at or below min_qty', function () {
+    it('flips to out of stock when qty drops at or below min_qty', function (): void {
         $item = makeStockItemForSyncTest(['qty' => 2, 'min_qty' => 5, 'is_in_stock' => 1]);
         invokeStockItemBeforeSave($item);
 
         expect((int) $item->getData('is_in_stock'))->toBe(0);
     });
 
-    it('does not flip to out of stock when backorders are enabled even with qty 0', function () {
+    it('does not flip to out of stock when backorders are enabled even with qty 0', function (): void {
         $item = makeStockItemForSyncTest([
             'qty'        => 0,
             'is_in_stock' => 1,
@@ -70,8 +69,8 @@ describe('Stock Item _beforeSave: existing qty → out-of-stock behavior is unch
     });
 });
 
-describe('Stock Item _beforeSave: qty → in-stock sync (gated by config)', function () {
-    it('flips back to in stock when flag is on and qty rises above min_qty', function () {
+describe('Stock Item _beforeSave: qty → in-stock sync (gated by config)', function (): void {
+    it('flips back to in stock when flag is on and qty rises above min_qty', function (): void {
         Mage::app()->getStore()->setConfig(SYNC_AVAIL_PATH, 1);
 
         $item = makeStockItemForSyncTest([
@@ -85,7 +84,7 @@ describe('Stock Item _beforeSave: qty → in-stock sync (gated by config)', func
             ->and((int) $item->getStockStatusChangedAutomatically())->toBe(0);
     });
 
-    it('does NOT flip back when flag is off even if qty is positive', function () {
+    it('does NOT flip back when flag is off even if qty is positive', function (): void {
         Mage::app()->getStore()->setConfig(SYNC_AVAIL_PATH, 0);
 
         $item = makeStockItemForSyncTest(['qty' => 10, 'is_in_stock' => 0]);
@@ -94,7 +93,7 @@ describe('Stock Item _beforeSave: qty → in-stock sync (gated by config)', func
         expect((int) $item->getData('is_in_stock'))->toBe(0);
     });
 
-    it('does not flip back when qty is still at or below min_qty', function () {
+    it('does not flip back when qty is still at or below min_qty', function (): void {
         Mage::app()->getStore()->setConfig(SYNC_AVAIL_PATH, 1);
 
         $item = makeStockItemForSyncTest(['qty' => 3, 'min_qty' => 5, 'is_in_stock' => 0]);
@@ -103,7 +102,7 @@ describe('Stock Item _beforeSave: qty → in-stock sync (gated by config)', func
         expect((int) $item->getData('is_in_stock'))->toBe(0);
     });
 
-    it('leaves already-in-stock items alone with flag on', function () {
+    it('leaves already-in-stock items alone with flag on', function (): void {
         Mage::app()->getStore()->setConfig(SYNC_AVAIL_PATH, 1);
 
         $item = makeStockItemForSyncTest(['qty' => 10, 'is_in_stock' => 1]);
@@ -112,7 +111,7 @@ describe('Stock Item _beforeSave: qty → in-stock sync (gated by config)', func
         expect((int) $item->getData('is_in_stock'))->toBe(1);
     });
 
-    it('with flag on, qty goes 5 → 0 → 10 round-trips is_in_stock', function () {
+    it('with flag on, qty goes 5 → 0 → 10 round-trips is_in_stock', function (): void {
         Mage::app()->getStore()->setConfig(SYNC_AVAIL_PATH, 1);
 
         // Step 1: qty drops to 0, auto-flip out
@@ -131,8 +130,8 @@ describe('Stock Item _beforeSave: qty → in-stock sync (gated by config)', func
     });
 });
 
-describe('Stock Item _beforeSave: non-qty product types are untouched', function () {
-    it('does not auto-flip for grouped products even when flag is on', function () {
+describe('Stock Item _beforeSave: non-qty product types are untouched', function (): void {
+    it('does not auto-flip for grouped products even when flag is on', function (): void {
         Mage::app()->getStore()->setConfig(SYNC_AVAIL_PATH, 1);
 
         $item = makeStockItemForSyncTest([

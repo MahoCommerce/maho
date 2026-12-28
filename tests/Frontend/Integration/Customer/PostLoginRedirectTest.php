@@ -18,7 +18,7 @@ uses(Tests\MahoFrontendTestCase::class);
  * target. For a POST-only action the redirect back answered 405 Method Not Allowed.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     // The session models would otherwise try to name a PHP session another suite already
     // started in this process. Mage::reset() in tearDown drops this again per test.
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
@@ -37,11 +37,11 @@ beforeEach(function () {
     $_SERVER['HTTP_REFERER'] = Mage::getUrl('customer/address');
 });
 
-afterEach(function () {
+afterEach(function (): void {
     unset($_SERVER['HTTP_REFERER']);
 });
 
-it('keeps the current URL as the post-login target when the request was a GET', function () {
+it('keeps the current URL as the post-login target when the request was a GET', function (): void {
     $request = new Mage_Core_Controller_Request_Http(
         SymfonyRequest::create('/customer/address/edit', 'GET'),
     );
@@ -59,7 +59,7 @@ it('keeps the current URL as the post-login target when the request was a GET', 
         ->toBe(Mage::getUrl('*/*/*', ['_current' => true]));
 });
 
-it('sends the customer back to the page holding the form when the request was a POST', function () {
+it('sends the customer back to the page holding the form when the request was a POST', function (): void {
     $request = new Mage_Core_Controller_Request_Http(
         SymfonyRequest::create('/customer/address/formPost', 'POST'),
     );
@@ -78,7 +78,7 @@ it('sends the customer back to the page holding the form when the request was a 
         ->toBe($_SERVER['HTTP_REFERER']);
 });
 
-it('falls back to the account page when the referer is not usable', function () {
+it('falls back to the account page when the referer is not usable', function (): void {
     $_SERVER['HTTP_REFERER'] = 'https://example.com/whatever';
 
     $request = new Mage_Core_Controller_Request_Http(
@@ -98,7 +98,7 @@ it('falls back to the account page when the referer is not usable', function () 
         ->toBe(Mage::helper('customer')->getAccountUrl());
 });
 
-it('sends the customer back to the page holding the form even when the store redirects to the dashboard after login', function () {
+it('sends the customer back to the page holding the form even when the store redirects to the dashboard after login', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_LOGIN_REDIRECT_TO_DASHBOARD, '1');
 
     $request = new Mage_Core_Controller_Request_Http(
@@ -119,7 +119,7 @@ it('sends the customer back to the page holding the form even when the store red
         ->toBe($_SERVER['HTTP_REFERER']);
 });
 
-it('does not stamp a POST-only URL into the login referer param', function () {
+it('does not stamp a POST-only URL into the login referer param', function (): void {
     $request = new Mage_Core_Controller_Request_Http(
         SymfonyRequest::create('/customer/address/formPost', 'POST'),
     );
@@ -140,7 +140,7 @@ it('does not stamp a POST-only URL into the login referer param', function () {
         ->toBe($_SERVER['HTTP_REFERER']);
 });
 
-it('sends a guest bounced off a wishlist POST to the wishlist page after login', function () {
+it('sends a guest bounced off a wishlist POST to the wishlist page after login', function (): void {
     Mage::app()->getStore()->setConfig('wishlist/general/active', '1');
 
     $request = new Mage_Core_Controller_Request_Http(
@@ -157,7 +157,7 @@ it('sends a guest bounced off a wishlist POST to the wishlist page after login',
     expect(Mage::getSingleton('customer/session')->getBeforeAuthUrl())->toBe(Mage::getUrl('wishlist'));
 });
 
-it('sends a guest bounced off a review POST back to the product page', function () {
+it('sends a guest bounced off a review POST back to the product page', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Review_Helper_Data::XML_REVIEW_GUETS_ALLOW, '0');
     $_SERVER['HTTP_REFERER'] = Mage::getUrl('catalog/product/view', ['id' => 1]);
 
@@ -177,7 +177,7 @@ it('sends a guest bounced off a review POST back to the product page', function 
         ->toBe($_SERVER['HTTP_REFERER']);
 });
 
-it('does not let the login block capture a POST-only endpoint as the post-login target', function () {
+it('does not let the login block capture a POST-only endpoint as the post-login target', function (): void {
     $request = new Mage_Core_Controller_Request_Http(
         SymfonyRequest::create('/customer/account/prelogin/?isAjax=true', 'POST'),
     );
@@ -196,7 +196,7 @@ it('does not let the login block capture a POST-only endpoint as the post-login 
         ->toBe($_SERVER['HTTP_REFERER']);
 });
 
-it('stores no post-login target when the guest only opens the login page', function () {
+it('stores no post-login target when the guest only opens the login page', function (): void {
     // A crawler that follows the login link would otherwise leave a session record behind
     $request = new Mage_Core_Controller_Request_Http(
         SymfonyRequest::create('/customer/account/login/', 'GET'),

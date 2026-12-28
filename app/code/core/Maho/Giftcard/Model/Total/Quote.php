@@ -76,7 +76,7 @@ class Maho_Giftcard_Model_Total_Quote extends Mage_Sales_Model_Quote_Address_Tot
 
         // Apply each gift card
         $validCodes = [];
-        $websiteId = (int) $quote->getStore()->getWebsiteId();
+        $websiteId = $quote->getStore()->getWebsiteId();
         $quoteBaseCurrency = $quote->getBaseCurrencyCode();
 
         foreach (array_keys($codes) as $code) {

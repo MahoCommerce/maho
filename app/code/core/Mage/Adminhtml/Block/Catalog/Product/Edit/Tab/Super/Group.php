@@ -55,7 +55,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
         // Set custom filter for in product flag
         if ($column->getId() === 'in_products') {
             $productIds = $this->_getSelectedProducts();
-            if (empty($productIds)) {
+            if ($productIds === []) {
                 $productIds = 0;
             }
             if ($column->getFilter()->getValue()) {

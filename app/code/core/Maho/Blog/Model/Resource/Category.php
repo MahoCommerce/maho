@@ -298,7 +298,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         $table = $this->getEntityTable();
         $data = array_intersect_key($this->_prepareDataForTable($object, $table), array_flip($this->getStaticAttributeCodes()));
 
-        if (!empty($data) && $object->getId()) {
+        if ($data !== [] && $object->getId()) {
             $this->_getWriteAdapter()->update($table, $data, ['entity_id = ?' => $object->getId()]);
         }
 
@@ -325,7 +325,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         $adapter = $this->_getWriteAdapter();
 
         $delete = array_diff($oldStores, $newStores);
-        if (!empty($delete)) {
+        if ($delete !== []) {
             $adapter->delete($table, [
                 'category_id = ?' => (int) $category->getId(),
                 'store_id IN (?)' => $delete,
@@ -333,7 +333,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         }
 
         $insert = array_diff($newStores, $oldStores);
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $data = [];
             foreach ($insert as $storeId) {
                 $data[] = [
@@ -354,7 +354,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         $adapter = $this->_getWriteAdapter();
 
         $delete = array_diff($oldPostIds, $newPostIds);
-        if (!empty($delete)) {
+        if ($delete !== []) {
             $adapter->delete($table, [
                 'category_id = ?' => (int) $category->getId(),
                 'post_id IN (?)' => $delete,
@@ -362,7 +362,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         }
 
         $insert = array_diff($newPostIds, $oldPostIds);
-        if (!empty($insert)) {
+        if ($insert !== []) {
             $data = [];
             foreach ($insert as $postId) {
                 $data[] = [
@@ -402,7 +402,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
     {
         $descendantIds = $this->getDescendantIds($categoryId);
 
-        if (!empty($descendantIds)) {
+        if ($descendantIds !== []) {
             $this->_getWriteAdapter()->delete($this->getEntityTable(), ['entity_id IN (?)' => $descendantIds]);
         }
     }
@@ -415,7 +415,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
             ->from($this->_storeTable, 'store_id')
-            ->where('category_id = ?', (int) $categoryId);
+            ->where('category_id = ?', $categoryId);
 
         return $adapter->fetchCol($select);
     }
@@ -428,7 +428,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
             ->from($this->_postCategoryTable, 'post_id')
-            ->where('category_id = ?', (int) $categoryId);
+            ->where('category_id = ?', $categoryId);
 
         return $adapter->fetchCol($select);
     }
@@ -502,7 +502,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
      */
     public function getUrlKeysByIds(array $ids): array
     {
-        if (empty($ids)) {
+        if ($ids === []) {
             return [];
         }
 

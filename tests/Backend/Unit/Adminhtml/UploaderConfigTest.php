@@ -27,7 +27,7 @@ dataset('uploader config keys', [
     'uploader single file' => ['adminhtml/uploader_config_uploader', 'setSingleFile', true, 'single_file'],
 ]);
 
-it('writes the key name that the browser reads', function (string $model, string $setter, mixed $value, string $key) {
+it('writes the key name that the browser reads', function (string $model, string $setter, mixed $value, string $key): void {
     $config = Mage::getModel($model);
     $config->$setter($value);
 
@@ -35,13 +35,13 @@ it('writes the key name that the browser reads', function (string $model, string
         ->and($config->getData()[$key])->toBe($value);
 })->with('uploader config keys');
 
-it('gives a setter that no method declares the same key name', function () {
+it('gives a setter that no method declares the same key name', function (): void {
     $config = Mage::getModel('adminhtml/uploader_config_browsebutton')->setSomeOwnFlag(true);
 
     expect($config->getData())->toHaveKey('some_own_flag');
 });
 
-it('builds an accept attribute that names every allowed image type', function () {
+it('builds an accept attribute that names every allowed image type', function (): void {
     $accept = Mage::getModel('adminhtml/uploader_config_browsebutton')
         ->getMimeTypesByExtensions(\Maho\Io\File::ALLOWED_IMAGES_EXTENSIONS);
 
@@ -51,35 +51,35 @@ it('builds an accept attribute that names every allowed image type', function ()
         ->and($accept)->not->toContain('application/octet-stream');
 });
 
-it('reads the upload size limit of the server', function () {
+it('reads the upload size limit of the server', function (): void {
     $helper = Mage::helper('adminhtml/uploader');
 
     expect($helper->getDataMaxSizeInBytes())->toBeInt()->toBeGreaterThan(0)
         ->and($helper->getDataMaxSize())->toBeString()->not->toBeEmpty();
 });
 
-it('gives the misc config the size limit of the server', function () {
+it('gives the misc config the size limit of the server', function (): void {
     $config = Mage::getModel('adminhtml/uploader_config_misc');
 
     expect($config->getData()['max_size_in_bytes'])
         ->toBe(Mage::helper('adminhtml/uploader')->getDataMaxSizeInBytes());
 });
 
-it('builds the three config groups that the browser reads', function () {
+it('builds the three config groups that the browser reads', function (): void {
     $block = Mage::app()->getLayout()->createBlock('adminhtml/uploader_multiple');
     $config = json_decode($block->getJsonConfig(), true, flags: JSON_THROW_ON_ERROR);
 
     expect($config)->toHaveKeys(['uploaderConfig', 'elementIds', 'browseConfig', 'miscConfig']);
 });
 
-it('marks the single file uploader as single in both config groups', function () {
+it('marks the single file uploader as single in both config groups', function (): void {
     $block = Mage::app()->getLayout()->createBlock('adminhtml/uploader_single');
 
     expect($block->getUploaderConfig()->getData()['single_file'])->toBeTrue()
         ->and($block->getButtonConfig()->getData()['single_file'])->toBeTrue();
 });
 
-it('no longer ships the Mage_Uploader module', function () {
+it('no longer ships the Mage_Uploader module', function (): void {
     expect(Mage::getConfig()->getModuleConfig('Mage_Uploader')->asArray())->toBeEmpty()
         ->and(is_dir(Mage::getBaseDir('code') . '/core/Mage/Uploader'))->toBeFalse();
 });

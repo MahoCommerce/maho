@@ -10,12 +10,12 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('ImportExport Array Adapter', function () {
-    beforeEach(function () {
+describe('ImportExport Array Adapter', function (): void {
+    beforeEach(function (): void {
         $this->adapter = null;
     });
 
-    it('can create array adapter instance', function () {
+    it('can create array adapter instance', function (): void {
         $data = [
             ['name', 'email', 'age'],
             ['John Doe', 'john@example.com', '30'],
@@ -29,7 +29,7 @@ describe('ImportExport Array Adapter', function () {
         expect($adapter->getRowCount())->toBe(2);
     });
 
-    it('handles associative arrays correctly', function () {
+    it('handles associative arrays correctly', function (): void {
         $data = [
             ['name' => 'John Doe', 'email' => 'john@example.com', 'age' => '30'],
             ['name' => 'Jane Smith', 'email' => 'jane@example.com', 'age' => '25'],
@@ -41,7 +41,7 @@ describe('ImportExport Array Adapter', function () {
         expect($adapter->getRowCount())->toBe(2);
     });
 
-    it('iterates through data correctly', function () {
+    it('iterates through data correctly', function (): void {
         $data = [
             ['name', 'email'],
             ['John', 'john@example.com'],
@@ -55,12 +55,12 @@ describe('ImportExport Array Adapter', function () {
             $rows[] = $row;
         }
 
-        expect(count($rows))->toBe(2);
+        expect($rows)->toHaveCount(2);
         expect($rows[0])->toBe(['name' => 'John', 'email' => 'john@example.com']);
         expect($rows[1])->toBe(['name' => 'Jane', 'email' => 'jane@example.com']);
     });
 
-    it('supports seeking to specific positions', function () {
+    it('supports seeking to specific positions', function (): void {
         $data = [
             ['name', 'email'],
             ['First', 'first@example.com'],
@@ -77,7 +77,7 @@ describe('ImportExport Array Adapter', function () {
         expect($adapter->current())->toBe(['name' => 'First', 'email' => 'first@example.com']);
     });
 
-    it('throws exception for invalid seek position', function () {
+    it('throws exception for invalid seek position', function (): void {
         $data = [
             ['name', 'email'],
             ['John', 'john@example.com'],
@@ -89,22 +89,22 @@ describe('ImportExport Array Adapter', function () {
         expect(fn() => $adapter->seek(-1))->toThrow(OutOfBoundsException::class);
     });
 
-    it('throws exception for empty data', function () {
-        expect(fn() => Mage_ImportExport_Model_Import_Adapter::createArrayAdapter([]))
+    it('throws exception for empty data', function (): void {
+        expect(fn(): Mage_ImportExport_Model_Import_Adapter_Abstract => Mage_ImportExport_Model_Import_Adapter::createArrayAdapter([]))
             ->toThrow(Mage_Core_Exception::class, 'Source data array cannot be empty');
     });
 
-    it('validates column name duplicates', function () {
+    it('validates column name duplicates', function (): void {
         $data = [
             ['name', 'name', 'email'], // Duplicate column names
             ['John', 'Doe', 'john@example.com'],
         ];
 
-        expect(fn() => Mage_ImportExport_Model_Import_Adapter::createArrayAdapter($data))
+        expect(fn(): Mage_ImportExport_Model_Import_Adapter_Abstract => Mage_ImportExport_Model_Import_Adapter::createArrayAdapter($data))
             ->toThrow(Mage_Core_Exception::class, 'Column names have duplicates');
     });
 
-    it('integrates with import pipeline', function () {
+    it('integrates with import pipeline', function (): void {
         $data = [
             ['sku' => 'TEST-SKU', 'name' => 'Test Product'],
         ];

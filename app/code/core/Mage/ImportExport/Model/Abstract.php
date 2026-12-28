@@ -97,7 +97,7 @@ abstract class Mage_ImportExport_Model_Abstract extends \Maho\DataObject
 
     public function setDebugMode(bool $mode = true): Mage_ImportExport_Model_Abstract
     {
-        $this->_debugMode = (bool) $mode;
+        $this->_debugMode = $mode;
         return $this;
     }
 

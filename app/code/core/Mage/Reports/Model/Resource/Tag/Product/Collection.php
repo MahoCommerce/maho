@@ -85,8 +85,8 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
     public function addProductFilter(int $customerId): static
     {
         $this->getSelect()
-             ->where('relation.product_id = ?', (int) $customerId);
-        $this->_customerFilterId = (int) $customerId;
+             ->where('relation.product_id = ?', $customerId);
+        $this->_customerFilterId = $customerId;
         return $this;
     }
 

@@ -42,20 +42,20 @@ function makeFrontendRequest(string $pathInfo): Mage_Core_Controller_Request_Htt
     return $request;
 }
 
-describe('URL rewrite DB integration', function () {
-    beforeEach(function () {
+describe('URL rewrite DB integration', function (): void {
+    beforeEach(function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
         $this->storeId = (int) Mage::app()->getStore()->getId();
         $this->insertedIds = [];
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         foreach ($this->insertedIds ?? [] as $id) {
             deleteUrlRewrite($id);
         }
     });
 
-    it('rewrites request pathInfo when a core_url_rewrite row matches', function () {
+    it('rewrites request pathInfo when a core_url_rewrite row matches', function (): void {
         $write = Mage::getSingleton('core/resource')->getConnection('core_write');
         $table = Mage::getSingleton('core/resource')->getTableName('core/url_rewrite');
         $write->insert($table, [
@@ -76,7 +76,7 @@ describe('URL rewrite DB integration', function () {
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('issues an HTTP redirect when the rewrite has option RP (permanent)', function () {
+    it('issues an HTTP redirect when the rewrite has option RP (permanent)', function (): void {
         $write = Mage::getSingleton('core/resource')->getConnection('core_write');
         $table = Mage::getSingleton('core/resource')->getTableName('core/url_rewrite');
         $write->insert($table, [
@@ -98,7 +98,7 @@ describe('URL rewrite DB integration', function () {
         expect($response->getHttpResponseCode())->toBe(301);
     });
 
-    it('issues a redirect to an external URL when target_path is absolute http(s)', function () {
+    it('issues a redirect to an external URL when target_path is absolute http(s)', function (): void {
         $write = Mage::getSingleton('core/resource')->getConnection('core_write');
         $table = Mage::getSingleton('core/resource')->getTableName('core/url_rewrite');
         $write->insert($table, [
@@ -119,7 +119,7 @@ describe('URL rewrite DB integration', function () {
         expect($response->isRedirect())->toBeTrue();
     });
 
-    it('leaves pathInfo untouched when no matching rewrite exists', function () {
+    it('leaves pathInfo untouched when no matching rewrite exists', function (): void {
         $request = makeFrontendRequest('/no-such-rewrite-' . uniqid() . '.html');
         $original = $request->getPathInfo();
         $response = new Mage_Core_Controller_Response_Http();
@@ -130,7 +130,7 @@ describe('URL rewrite DB integration', function () {
         expect($response->isRedirect())->toBeFalse();
     });
 
-    it('skips rewrite processing entirely when request isStraight() is true', function () {
+    it('skips rewrite processing entirely when request isStraight() is true', function (): void {
         $write = Mage::getSingleton('core/resource')->getConnection('core_write');
         $table = Mage::getSingleton('core/resource')->getTableName('core/url_rewrite');
         $write->insert($table, [
@@ -151,7 +151,7 @@ describe('URL rewrite DB integration', function () {
         expect($request->getPathInfo())->toBe('/should-not-rewrite.html');
     });
 
-    it('preserves query string params across the rewrite', function () {
+    it('preserves query string params across the rewrite', function (): void {
         // After a DB rewrite fires, the target_path becomes the new pathInfo
         // but the original query string must remain accessible via getParam().
         // Without this, code like getParam('utm_source') on a rewritten URL
@@ -179,7 +179,7 @@ describe('URL rewrite DB integration', function () {
         expect($request->getParam('ref'))->toBe('42');
     });
 
-    it('loads the rewrite via loadByRequestPath exactly as the observer does', function () {
+    it('loads the rewrite via loadByRequestPath exactly as the observer does', function (): void {
         // This asserts the Mage_Core_Model_Url_Rewrite lookup primitive used
         // by the observer is still functional post-migration.
         $write = Mage::getSingleton('core/resource')->getConnection('core_write');
@@ -201,7 +201,7 @@ describe('URL rewrite DB integration', function () {
         expect($rewrite->getTargetPath())->toBe('catalog/product/view/id/1');
     });
 
-    it('sends the store switch from a custom category rewrite to the system rewrite of the category', function () {
+    it('sends the store switch from a custom category rewrite to the system rewrite of the category', function (): void {
         $current = Mage::app()->getStore();
         $system = Mage::getModel('core/url_rewrite')->getCollection()
             ->addFieldToFilter('store_id', $this->storeId)
@@ -211,8 +211,8 @@ describe('URL rewrite DB integration', function () {
             ->getFirstItem();
         $other = Mage::getModel('core/store')
             ->setCode('switch_' . substr(uniqid(), -8))
-            ->setWebsiteId((int) $current->getWebsiteId())
-            ->setGroupId((int) $current->getGroupId())
+            ->setWebsiteId($current->getWebsiteId())
+            ->setGroupId($current->getGroupId())
             ->setName('Switch second store')
             ->setIsActive()
             ->save();

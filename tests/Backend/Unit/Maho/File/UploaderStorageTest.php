@@ -42,7 +42,7 @@ function uploaderStorageTestRemoveDir(string $dir): void
     rmdir($dir);
 }
 
-describe('Maho\File\Uploader::saveToStorage', function () {
+describe('Maho\File\Uploader::saveToStorage', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_uploader_' . uniqid();
         mkdir($this->root, 0777, true);
@@ -120,11 +120,11 @@ describe('Maho\File\Uploader::saveToStorage', function () {
         $uploader = new UploaderStorageTestUploader('image');
         $uploader->setAllowedExtensions(['jpg']);
 
-        expect(fn() => $uploader->saveToStorage($this->mount, 'blog'))->toThrow(Exception::class, 'Disallowed file type.');
+        expect(fn(): array|false => $uploader->saveToStorage($this->mount, 'blog'))->toThrow(Exception::class, 'Disallowed file type.');
     });
 });
 
-describe('Maho\File\Uploader name helpers', function () {
+describe('Maho\File\Uploader name helpers', function (): void {
     it('joins mount path segments with single slashes', function (): void {
         expect(Uploader::joinPath('/catalog/', '', 'product\\a', 'b.png'))->toBe('catalog/product/a/b.png')
             ->and(Uploader::joinPath('', '/'))->toBe('');
@@ -142,7 +142,7 @@ describe('Maho\File\Uploader name helpers', function () {
     });
 });
 
-describe('Maho\Io::getPathWithinMount()', function () {
+describe('Maho\Io::getPathWithinMount()', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_pathwithin_' . uniqid();
         mkdir($this->root . '/wysiwyg', 0777, true);

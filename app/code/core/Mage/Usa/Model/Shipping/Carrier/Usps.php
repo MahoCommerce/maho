@@ -590,7 +590,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
             }
         }
 
-        if (empty($allRates)) {
+        if ($allRates === []) {
             if ($this->getConfigData('showmethod')) {
                 $error = Mage::getModel('shipping/rate_result_error');
                 $error->setCarrier('usps');
@@ -1609,7 +1609,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
         // Add extra services (like delivery confirmation)
         $extraServices = $this->getExtraServices($request);
-        if (!empty($extraServices)) {
+        if ($extraServices !== []) {
             $labelData['packageDescription']['extraServices'] = $extraServices;
         }
 
@@ -1882,9 +1882,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         }
         $zipCount = count($zip);
         for ($i = 0; $i < $zipCount; ++$i) {
-            if (strlen($zip[$i]) == 5) {
+            if (strlen($zip[$i]) === 5) {
                 $zip5 = $zip[$i];
-            } elseif (strlen($zip[$i]) == 4) {
+            } elseif (strlen($zip[$i]) === 4) {
                 $zip4 = $zip[$i];
             }
         }

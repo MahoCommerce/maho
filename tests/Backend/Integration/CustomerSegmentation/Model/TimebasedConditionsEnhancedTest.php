@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Enhanced Time-based Customer Conditions', function () {
-    beforeEach(function () {
+describe('Enhanced Time-based Customer Conditions', function (): void {
+    beforeEach(function (): void {
         $this->customers = createEnhancedTimebasedTestData();
     });
 
-    describe('complex fallback logic tests', function () {
-        test('days_inactive fallback prioritizes most recent activity correctly', function () {
+    describe('complex fallback logic tests', function (): void {
+        test('days_inactive fallback prioritizes most recent activity correctly', function (): void {
             // Test that days_inactive correctly uses the most recent activity between login, order, and registration
             $segment = createTimebasedTestSegment('Inactive Test', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
@@ -68,7 +68,7 @@ describe('Enhanced Time-based Customer Conditions', function () {
             }
         });
 
-        test('days_without_purchase logic handles edge cases correctly', function () {
+        test('days_without_purchase logic handles edge cases correctly', function (): void {
             // Test the special logic for >= and > operators including customers with no orders
             $segmentGte = createTimebasedTestSegment('No Purchase GTE 30', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
@@ -127,8 +127,8 @@ describe('Enhanced Time-based Customer Conditions', function () {
         });
     });
 
-    describe('boundary condition testing', function () {
-        test('exact zero days calculations', function () {
+    describe('boundary condition testing', function (): void {
+        test('exact zero days calculations', function (): void {
             // Create customer with order today
             $todayCustomer = Mage::getModel('customer/customer');
             $todayCustomer->setFirstname('Today');
@@ -162,7 +162,7 @@ describe('Enhanced Time-based Customer Conditions', function () {
             expect($matchedCustomers)->toContain((int) $todayCustomer->getId());
         });
 
-        test('matches a customer whose last order is exactly 7 days old', function () {
+        test('matches a customer whose last order is exactly 7 days old', function (): void {
             $segment = createTimebasedTestSegment('Precise Date Test', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => 'days_since_last_order',
@@ -177,8 +177,8 @@ describe('Enhanced Time-based Customer Conditions', function () {
         });
     });
 
-    describe('lists of days', function () {
-        test('uses every number of the list', function (string $attribute) {
+    describe('lists of days', function (): void {
+        test('uses every number of the list', function (string $attribute): void {
             $match = fn(string $operator): array => createTimebasedTestSegment("List {$attribute} {$operator}", [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => $attribute,
@@ -193,7 +193,7 @@ describe('Enhanced Time-based Customer Conditions', function () {
                 ->not->toContain($this->customers['Precise Week']);
         })->with(['days_without_purchase', 'days_since_last_order']);
 
-        test('keeps a very large number of days positive', function (string $operator, string $value) {
+        test('keeps a very large number of days positive', function (string $operator, string $value): void {
             $matched = createTimebasedTestSegment("Large number of days {$operator}", [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => 'days_since_last_order',
@@ -208,8 +208,8 @@ describe('Enhanced Time-based Customer Conditions', function () {
         ]);
     });
 
-    describe('negative and null value handling', function () {
-        test('handles negative values gracefully', function () {
+    describe('negative and null value handling', function (): void {
+        test('handles negative values gracefully', function (): void {
             $segment = createTimebasedTestSegment('Negative Value Test', [
                 'type' => 'customersegmentation/segment_condition_customer_timebased',
                 'attribute' => 'days_since_last_order',
@@ -221,8 +221,8 @@ describe('Enhanced Time-based Customer Conditions', function () {
         });
     });
 
-    describe('sql injection and security tests', function () {
-        test('handles malicious input safely', function () {
+    describe('sql injection and security tests', function (): void {
+        test('handles malicious input safely', function (): void {
             $maliciousValues = [
                 "'; DROP TABLE customer_segment; --",
                 '1 OR 1=1',

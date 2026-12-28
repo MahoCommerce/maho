@@ -16,7 +16,7 @@ uses(Tests\MahoBackendTestCase::class);
  * Skip the entire suite on SQLite — SQLite does not enforce GROUP BY strictness.
  * All four requirements are meaningful only on MySQL (ONLY_FULL_GROUP_BY) and PostgreSQL.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     if ($adapter instanceof Sqlite) {
         $this->markTestSkipped('SQLite does not enforce strict GROUP BY; test is MySQL/PostgreSQL only.');
@@ -28,7 +28,7 @@ beforeEach(function () {
 // ---------------------------------------------------------------------------
 // Requirement 1: CMS Page collection loads with store filter, no GROUP BY error
 // ---------------------------------------------------------------------------
-it('loads the CMS Page collection with a store filter applied without strict GROUP BY errors', function () {
+it('loads the CMS Page collection with a store filter applied without strict GROUP BY errors', function (): void {
     /** @var Mage_Cms_Model_Resource_Page_Collection $collection */
     $collection = Mage::getModel('cms/page')->getCollection();
     $collection->addStoreFilter(0); // store 0 = admin store, always exists
@@ -41,7 +41,7 @@ it('loads the CMS Page collection with a store filter applied without strict GRO
 // ---------------------------------------------------------------------------
 // Requirement 2: CMS Block collection loads with store filter, no GROUP BY error
 // ---------------------------------------------------------------------------
-it('loads the CMS Block collection with a store filter applied without strict GROUP BY errors', function () {
+it('loads the CMS Block collection with a store filter applied without strict GROUP BY errors', function (): void {
     /** @var Mage_Cms_Model_Resource_Block_Collection $collection */
     $collection = Mage::getModel('cms/block')->getCollection();
     $collection->addStoreFilter(0); // store 0 = admin store, always exists
@@ -53,7 +53,7 @@ it('loads the CMS Block collection with a store filter applied without strict GR
 // ---------------------------------------------------------------------------
 // Requirement 3: One row per page when the same page is assigned to multiple stores
 // ---------------------------------------------------------------------------
-it('returns one row per page when the same page is assigned to multiple stores', function () {
+it('returns one row per page when the same page is assigned to multiple stores', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $resource = Mage::getSingleton('core/resource');
     $pageTable = $resource->getTableName('cms/page');
@@ -85,7 +85,7 @@ it('returns one row per page when the same page is assigned to multiple stores',
         $collection->load();
 
         $items = $collection->getItems();
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
     } finally {
         // Clean up test data
         $adapter->delete($pageStoreTable, ['page_id = ?' => $pageId]);
@@ -96,7 +96,7 @@ it('returns one row per page when the same page is assigned to multiple stores',
 // ---------------------------------------------------------------------------
 // Requirement 4: One row per block when the same block is assigned to multiple stores
 // ---------------------------------------------------------------------------
-it('returns one row per block when the same block is assigned to multiple stores', function () {
+it('returns one row per block when the same block is assigned to multiple stores', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $resource = Mage::getSingleton('core/resource');
     $blockTable = $resource->getTableName('cms/block');
@@ -125,7 +125,7 @@ it('returns one row per block when the same block is assigned to multiple stores
         $collection->load();
 
         $items = $collection->getItems();
-        expect(count($items))->toBe(1);
+        expect($items)->toHaveCount(1);
     } finally {
         // Clean up test data
         $adapter->delete($blockStoreTable, ['block_id = ?' => $blockId]);

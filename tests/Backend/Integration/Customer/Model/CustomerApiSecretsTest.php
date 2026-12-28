@@ -32,6 +32,9 @@ afterEach(function (): void {
     }
 });
 
+/**
+ * @param array{confirmation: bool, ...} $data
+ */
 function expectNoCustomerApiSecrets(array $data): void
 {
     foreach (['password_hash', 'rp_token', 'rp_token_created_at', 'rp_customer_id'] as $code) {

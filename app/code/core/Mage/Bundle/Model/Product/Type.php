@@ -173,7 +173,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                     $virtualCount++;
                 }
             }
-            if ($virtualCount == count($selections)) {
+            if ($virtualCount === count($selections)) {
                 return true;
             }
         }
@@ -187,7 +187,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     public function allowsCustomOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
         $priceType = $this->getProduct($product)->getPriceType();
-        return $priceType === null || (int) $priceType !== Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC;
+        return $priceType === null || $priceType !== Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC;
     }
 
     /**
@@ -263,9 +263,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                 $options = $product->getBundleOptionsData();
                 if ($options) {
                     foreach ($options as $option) {
-                        if (empty($option['delete']) || (int) $option['delete'] != 1) {
+                        if (empty($option['delete']) || (int) $option['delete'] !== 1) {
                             $product->setTypeHasOptions();
-                            if ((int) $option['required'] == 1) {
+                            if ((int) $option['required'] === 1) {
                                 $product->setTypeHasRequiredOptions();
                                 break;
                             }
@@ -575,7 +575,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             }
         }
 
-        return (array_sum($requiredOptionIds) == count($requiredOptionIds) && $salableSelectionCount);
+        return (array_sum($requiredOptionIds) === count($requiredOptionIds) && $salableSelectionCount);
     }
 
     /**
@@ -612,7 +612,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             }
             $optionIds = array_keys($options);
 
-            if (empty($optionIds) && $isStrictProcessMode) {
+            if ($optionIds === [] && $isStrictProcessMode) {
                 return Mage::helper('bundle')->__('Please select options for product.');
             }
 
@@ -634,7 +634,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                 }
             }
             // If product has not been configured yet then $selections array should be empty
-            if (!empty($selectionIds)) {
+            if ($selectionIds !== []) {
                 $selections = $this->getSelectionsByIds($selectionIds, $product);
 
                 if ($this->hasManySelectionsInSingleChoiceOption(
@@ -700,7 +700,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
             foreach ($options as $option) {
                 $optionSelections = $option->getSelections() ?? [];
-                if ($option->getRequired() && count($optionSelections) == 1) {
+                if ($option->getRequired() && count($optionSelections) === 1) {
                     $selections = array_merge($selections, $optionSelections);
                 } else {
                     $selections = [];
@@ -1010,7 +1010,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         );
         $bundleOption       = $buyRequest->getBundleOption();
 
-        if (empty($bundleOption) && empty($selectionIds)) {
+        if (empty($bundleOption) && $selectionIds === []) {
             Mage::throwException($this->getSpecifyOptionMessage());
         }
 

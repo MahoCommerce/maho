@@ -20,7 +20,7 @@ uses(MahoBrowserTestCase::class)->group('browser');
 const PAGE_BUILDER_ADMIN_USER = 'page-builder-admin';
 const PAGE_BUILDER_ADMIN_PASSWORD = 'Password123!';
 
-beforeEach(function () {
+beforeEach(function (): void {
     createBrowserAdmin(PAGE_BUILDER_ADMIN_USER, PAGE_BUILDER_ADMIN_PASSWORD);
 
     $this->block = Mage::getModel('cms/block')
@@ -32,7 +32,7 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     deleteBrowserAdmin(PAGE_BUILDER_ADMIN_USER);
     $this->block->delete();
 });
@@ -67,7 +67,7 @@ function openPageBuilder(object $page): void
     pageBuilderWaitFor($page, 'document.querySelector(".tiptap-blocks-pane") ? 1 : 0', 'blocks pane');
 }
 
-it('inserts a layout from the Blocks pane of the fullscreen editor', function () {
+it('inserts a layout from the Blocks pane of the fullscreen editor', function (): void {
     $page = visitPageBuilderBlock($this->block);
     openPageBuilder($page);
 
@@ -82,7 +82,7 @@ it('inserts a layout from the Blocks pane of the fullscreen editor', function ()
         ->toBe('Hero + 4 Cards');
 });
 
-it('shows the draft in the Preview pane before a save', function () {
+it('shows the draft in the Preview pane before a save', function (): void {
     $page = visitPageBuilderBlock($this->block);
     openPageBuilder($page);
     pageBuilderWaitFor($page, 'document.querySelector(".tiptap-preview-frame.is-current[src]") ? 1 : 0', 'first preview', 30);
@@ -98,7 +98,7 @@ it('shows the draft in the Preview pane before a save', function () {
     expect(Mage::getModel('cms/block')->load($this->block->getId())->getContent())->not->toContain('PAGEBUILDERPROBE');
 });
 
-it('marks the content as changed after an edit only, not after Fullscreen opens and closes', function () {
+it('marks the content as changed after an edit only, not after Fullscreen opens and closes', function (): void {
     $page = visitPageBuilderBlock($this->block);
     $page->script('window.pageBuilderChanges = 0; document.querySelector("#block_content").addEventListener("change", () => window.pageBuilderChanges++)');
 
@@ -117,7 +117,7 @@ it('marks the content as changed after an edit only, not after Fullscreen opens 
     expect($page->script('window.pageBuilderChanges'))->toBe(1);
 });
 
-it('moves a block with the keyboard command, also out of a column', function () {
+it('moves a block with the keyboard command, also out of a column', function (): void {
     $page = visitPageBuilderBlock($this->block);
     $html = $page->script('(() => {
         const editor = window.tiptapEditors.get("block_content").editor;
@@ -132,7 +132,7 @@ it('moves a block with the keyboard command, also out of a column', function () 
     expect($html)->toStartWith('<p>outside</p><p>INNER</p><div data-preset="2-equal"');
 });
 
-it('writes a theme button and reads it back for editing', function () {
+it('writes a theme button and reads it back for editing', function (): void {
     $page = visitPageBuilderBlock($this->block);
     $page->script('(() => { const e = window.tiptapEditors.get("block_content").editor; e.commands.focus("end"); e.commands.openButtonDialog(); })()');
     pageBuilderWaitFor($page, 'document.querySelector("#tiptap-button-dialog[open]") ? 1 : 0', 'button dialog');

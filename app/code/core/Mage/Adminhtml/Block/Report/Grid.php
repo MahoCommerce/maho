@@ -171,7 +171,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         // And then array_intersect with post data for prevent unauthorized stores reports
         $storeIds = array_intersect($allowedStoreIds, $storeIds);
         // If selected all websites or unauthorized stores use only allowed
-        if (empty($storeIds)) {
+        if ($storeIds === []) {
             $storeIds = $allowedStoreIds;
         }
         // reset array keys
@@ -426,7 +426,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
                 foreach ($this->_columns as $column) {
                     $j++;
                     if (!$column->getIsSystem()) {
-                        $data[] = ($j == 1)
+                        $data[] = ($j === 1)
                                 ? '"' . $this->__('Subtotal') . '"'
                                 : '"' . str_replace('"', '""', $column->getRowField($this->getTotals())) . '"';
                     }
@@ -489,7 +489,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
                 foreach ($this->_columns as $column) {
                     $j++;
                     if (!$column->getIsSystem()) {
-                        $row[] = ($j == 1) ? $this->__('Subtotal') : $column->getRowField($this->getTotals());
+                        $row[] = ($j === 1) ? $this->__('Subtotal') : $column->getRowField($this->getTotals());
                     }
                 }
                 $data[] = $row;
@@ -585,7 +585,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     {
         return Mage::helper('directory')->getRate(
             Mage::app()->getStore()->getBaseCurrencyCode(),
-            $toCurrency instanceof Mage_Directory_Model_Currency ? (string) $toCurrency->getCode() : (string) $toCurrency,
+            $toCurrency instanceof Mage_Directory_Model_Currency ? (string) $toCurrency->getCode() : $toCurrency,
         );
     }
 }

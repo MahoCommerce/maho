@@ -13,7 +13,7 @@ uses(Tests\MahoBackendTestCase::class);
  * renameTablesBatch() backs swapping a table for a rebuilt copy, so it has to be
  * all-or-nothing on every backend.
  */
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->prefix = 'test_rename_' . uniqid() . '_';
 
@@ -24,7 +24,7 @@ beforeEach(function () {
     }
 });
 
-afterEach(function () {
+afterEach(function (): void {
     foreach (['a', 'b', 'tmp'] as $suffix) {
         if ($this->adapter->isTableExists($this->prefix . $suffix)) {
             $this->adapter->dropTable($this->prefix . $suffix);
@@ -32,7 +32,7 @@ afterEach(function () {
     }
 });
 
-it('swaps two tables in one batch', function () {
+it('swaps two tables in one batch', function (): void {
     $a = $this->prefix . 'a';
     $b = $this->prefix . 'b';
     $tmp = $this->prefix . 'tmp';
@@ -48,7 +48,7 @@ it('swaps two tables in one batch', function () {
     expect($this->adapter->isTableExists($tmp))->toBeFalse();
 });
 
-it('leaves every name unchanged when one rename in the batch fails', function () {
+it('leaves every name unchanged when one rename in the batch fails', function (): void {
     $a = $this->prefix . 'a';
     $b = $this->prefix . 'b';
     $tmp = $this->prefix . 'tmp';

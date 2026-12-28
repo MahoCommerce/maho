@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 
 uses(Tests\MahoFrontendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -26,19 +26,9 @@ beforeEach(function () {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 });
 
-it('rejects a billing postcode that does not match the format of the country', function () {
-    $product = Mage::getResourceModel('catalog/product_collection')
-        ->addAttributeToFilter('type_id', 'simple')
-        ->addAttributeToFilter('status', 1)
-        ->addAttributeToSelect(['price', 'name'])
-        ->setPageSize(1)
-        ->getFirstItem();
-    if (!$product->getId()) {
-        $this->markTestSkipped('No simple product available for testing');
-    }
-
+it('rejects a billing postcode that does not match the format of the country', function (): void {
     $quote = Mage::getModel('sales/quote')->setStoreId((int) Mage::app()->getStore()->getId());
-    $quote->addProduct($product, 1);
+    $quote->addProduct(loadSimplePricedProduct(), 1);
     $quote->collectTotals()->save();
     Mage::getSingleton('checkout/session')->setQuoteId($quote->getId());
 
@@ -72,7 +62,7 @@ it('rejects a billing postcode that does not match the format of the country', f
     $quote->delete();
 });
 
-it('keeps the email of a guest in the billing estimate, so that an order with no billing step has it', function () {
+it('keeps the email of a guest in the billing estimate, so that an order with no billing step has it', function (): void {
     $quote = Mage::getModel('sales/quote')->setStoreId((int) Mage::app()->getStore()->getId());
     $quote->addProduct(loadSimplePricedProduct(), 1);
     $quote->collectTotals()->save();

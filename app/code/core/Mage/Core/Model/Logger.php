@@ -357,7 +357,7 @@ class Mage_Core_Model_Logger
         }
 
         // Single value - convert to array
-        return [(string) $value];
+        return [$value];
     }
 
     /**

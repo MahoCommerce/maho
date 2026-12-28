@@ -19,8 +19,8 @@ uses(Tests\MahoBackendTestCase::class);
  * - getNewData() checks is_string() before calling unserialize
  * - addNewData() calls getNewData() then setNewData() with an array
  */
-describe('Index Event getNewData reads both formats', function () {
-    it('reads legacy serialized new_data', function () {
+describe('Index Event getNewData reads both formats', function (): void {
+    it('reads legacy serialized new_data', function (): void {
         $original = [
             'Mage_Catalog_Model_Indexer_Url' => [
                 'reindex_all' => true,
@@ -33,7 +33,7 @@ describe('Index Event getNewData reads both formats', function () {
         expect($event->getNewData(false))->toBe($original);
     });
 
-    it('reads JSON new_data', function () {
+    it('reads JSON new_data', function (): void {
         $original = [
             'Mage_Catalog_Model_Indexer_Url' => [
                 'reindex_all' => true,
@@ -46,20 +46,20 @@ describe('Index Event getNewData reads both formats', function () {
         expect($event->getNewData(false))->toBe($original);
     });
 
-    it('returns empty array when new_data is null', function () {
+    it('returns empty array when new_data is null', function (): void {
         $event = Mage::getModel('index/event');
         expect($event->getNewData(false))->toBe([]);
     });
 
-    it('returns empty array when new_data is empty string', function () {
+    it('returns empty array when new_data is empty string', function (): void {
         $event = Mage::getModel('index/event');
         $event->setData('new_data', '');
         expect($event->getNewData(false))->toBe([]);
     });
 });
 
-describe('Index Event addNewData round-trip', function () {
-    it('accumulates data across multiple addNewData calls', function () {
+describe('Index Event addNewData round-trip', function (): void {
+    it('accumulates data across multiple addNewData calls', function (): void {
         $event = Mage::getModel('index/event');
 
         $event->addNewData('product_ids', [42, 99]);
@@ -67,10 +67,10 @@ describe('Index Event addNewData round-trip', function () {
 
         $data = $event->getNewData(false);
         expect($data['product_ids'])->toBe([42, 99])
-            ->and($data['reindex_all'])->toBe(true);
+            ->and($data['reindex_all'])->toBeTrue();
     });
 
-    it('accumulates data with namespace', function () {
+    it('accumulates data with namespace', function (): void {
         $event = Mage::getModel('index/event');
         $event->setDataNamespace('Mage_Catalog_Model_Indexer_Url');
 
@@ -80,14 +80,14 @@ describe('Index Event addNewData round-trip', function () {
         // With namespace
         $namespaced = $event->getNewData(true);
         expect($namespaced['product_ids'])->toBe([42])
-            ->and($namespaced['reindex_all'])->toBe(true);
+            ->and($namespaced['reindex_all'])->toBeTrue();
 
         // Without namespace
         $full = $event->getNewData(false);
         expect($full)->toHaveKey('Mage_Catalog_Model_Indexer_Url');
     });
 
-    it('reads data set as array by addNewData without encoding issues', function () {
+    it('reads data set as array by addNewData without encoding issues', function (): void {
         // addNewData calls setNewData with an array (not JSON string).
         // Then getNewData checks is_string() — if setNewData stores an array,
         // getNewData should return it directly.
@@ -101,8 +101,8 @@ describe('Index Event addNewData round-trip', function () {
     });
 });
 
-describe('Index Event mergePreviousData handles both formats', function () {
-    it('merges legacy serialized previous data with current data', function () {
+describe('Index Event mergePreviousData handles both formats', function (): void {
+    it('merges legacy serialized previous data with current data', function (): void {
         $previousData = [
             'Mage_Catalog_Model_Indexer_Url' => [
                 'product_ids' => [42],
@@ -123,7 +123,7 @@ describe('Index Event mergePreviousData handles both formats', function () {
             ->and($productIds)->toContain(99);
     });
 
-    it('merges JSON previous data with current data', function () {
+    it('merges JSON previous data with current data', function (): void {
         $previousData = [
             'Mage_Catalog_Model_Indexer_Url' => [
                 'product_ids' => [42],
@@ -145,8 +145,8 @@ describe('Index Event mergePreviousData handles both formats', function () {
     });
 });
 
-describe('Index Event resetData', function () {
-    it('clears all data when no namespace is set', function () {
+describe('Index Event resetData', function (): void {
+    it('clears all data when no namespace is set', function (): void {
         $event = Mage::getModel('index/event');
         $event->addNewData('product_ids', [42]);
         $event->resetData();
@@ -154,7 +154,7 @@ describe('Index Event resetData', function () {
         expect($event->getNewData(false))->toBe([]);
     });
 
-    it('clears only namespace data when namespace is set', function () {
+    it('clears only namespace data when namespace is set', function (): void {
         $event = Mage::getModel('index/event');
 
         // Add data under a namespace

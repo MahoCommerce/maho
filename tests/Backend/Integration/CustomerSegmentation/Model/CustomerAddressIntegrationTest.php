@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Customer Address Integration Tests', function () {
-    beforeEach(function () {
+describe('Customer Address Integration Tests', function (): void {
+    beforeEach(function (): void {
         $this->customers = createCustomerAddressTestData();
     });
 
-    describe('Basic Address Attribute Filtering', function () {
-        test('matches the customers by a field of one of their addresses', function (string $attribute, string $operator, string $value, string $member, Closure $matches) {
+    describe('Basic Address Attribute Filtering', function (): void {
+        test('matches the customers by a field of one of their addresses', function (string $attribute, string $operator, string $value, string $member, Closure $matches): void {
             $segment = createCustomerAddressTestSegment('Address ' . $attribute, [
                 'type' => 'customersegmentation/segment_condition_customer_address',
                 'attribute' => $attribute,
@@ -27,32 +27,26 @@ describe('Customer Address Integration Tests', function () {
             expect($matchedCustomers)->toContain($this->customers[$member]);
 
             foreach ($matchedCustomers as $customerId) {
-                $hasMatchingAddress = false;
-                foreach (getCustomerAddresses((int) $customerId) as $address) {
-                    if ($matches($address)) {
-                        $hasMatchingAddress = true;
-                        break;
-                    }
-                }
-                expect($hasMatchingAddress)->toBe(true, "Customer {$customerId} has no address with {$attribute} {$operator} {$value}");
+                $hasMatchingAddress = array_any(getCustomerAddresses((int) $customerId), fn($address) => $matches($address));
+                expect($hasMatchingAddress)->toBeTrue("Customer {$customerId} has no address with {$attribute} {$operator} {$value}");
             }
         })->with([
-            'first name' => ['firstname', '==', 'John', 'Single', fn($a) => $a->getFirstname() === 'John'],
-            'last name' => ['lastname', '==', 'Smith', 'Single', fn($a) => $a->getLastname() === 'Smith'],
-            'company' => ['company', '{}', 'Acme', 'Single', fn($a) => str_contains($a->getCompany() ?? '', 'Acme')],
-            'street' => ['street', '{}', 'Main St', 'Single', fn($a) => str_contains($a->getStreetFull() ?? '', 'Main St')],
-            'city' => ['city', '==', 'New York', 'Single', fn($a) => $a->getCity() === 'New York'],
-            'postcode' => ['postcode', '{}', '10001', 'Single', fn($a) => str_contains($a->getPostcode() ?? '', '10001')],
-            'telephone' => ['telephone', '{}', '555-0123', 'Single', fn($a) => str_contains($a->getTelephone() ?? '', '555-0123')],
-            'US country' => ['country_id', '==', 'US', 'Single', fn($a) => $a->getCountryId() === 'US'],
-            'Canadian country' => ['country_id', '==', 'CA', 'Canadian', fn($a) => $a->getCountryId() === 'CA'],
-            'region text' => ['region', '==', 'Free Region Name', 'Single', fn($a) => $a->getRegion() === 'Free Region Name'],
-            'UK region text' => ['region', '==', 'London', 'British', fn($a) => $a->getRegion() === 'London'],
+            'first name' => ['firstname', '==', 'John', 'Single', fn($a): bool => $a->getFirstname() === 'John'],
+            'last name' => ['lastname', '==', 'Smith', 'Single', fn($a): bool => $a->getLastname() === 'Smith'],
+            'company' => ['company', '{}', 'Acme', 'Single', fn($a): bool => str_contains($a->getCompany() ?? '', 'Acme')],
+            'street' => ['street', '{}', 'Main St', 'Single', fn($a): bool => str_contains($a->getStreetFull() ?? '', 'Main St')],
+            'city' => ['city', '==', 'New York', 'Single', fn($a): bool => $a->getCity() === 'New York'],
+            'postcode' => ['postcode', '{}', '10001', 'Single', fn($a): bool => str_contains($a->getPostcode() ?? '', '10001')],
+            'telephone' => ['telephone', '{}', '555-0123', 'Single', fn($a): bool => str_contains($a->getTelephone() ?? '', '555-0123')],
+            'US country' => ['country_id', '==', 'US', 'Single', fn($a): bool => $a->getCountryId() === 'US'],
+            'Canadian country' => ['country_id', '==', 'CA', 'Canadian', fn($a): bool => $a->getCountryId() === 'CA'],
+            'region text' => ['region', '==', 'Free Region Name', 'Single', fn($a): bool => $a->getRegion() === 'Free Region Name'],
+            'UK region text' => ['region', '==', 'London', 'British', fn($a): bool => $a->getRegion() === 'London'],
         ]);
     });
 
-    describe('Complex Region Logic Testing', function () {
-        test('matches customers by directory region name lookup', function () {
+    describe('Complex Region Logic Testing', function (): void {
+        test('matches customers by directory region name lookup', function (): void {
             // First get a valid region ID and name from the directory
             $regionCollection = Mage::getResourceModel('directory/region_collection')
                 ->addCountryFilter('US')
@@ -94,11 +88,11 @@ describe('Customer Address Integration Tests', function () {
                         break;
                     }
                 }
-                expect($hasMatchingAddress)->toBe(true);
+                expect($hasMatchingAddress)->toBeTrue();
             }
         });
 
-        test('region condition uses OR logic for both text and directory lookup', function () {
+        test('region condition uses OR logic for both text and directory lookup', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_address');
             $condition->setAttribute('region');
             $condition->setOperator('==');
@@ -115,8 +109,8 @@ describe('Customer Address Integration Tests', function () {
         });
     });
 
-    describe('Multiple Addresses per Customer', function () {
-        test('matches customers with multiple addresses when one matches', function () {
+    describe('Multiple Addresses per Customer', function (): void {
+        test('matches customers with multiple addresses when one matches', function (): void {
             $segment = createCustomerAddressTestSegment('Multi Address Match', [
                 'type' => 'customersegmentation/segment_condition_customer_address',
                 'attribute' => 'city',
@@ -130,7 +124,7 @@ describe('Customer Address Integration Tests', function () {
                 ->and($matchedCustomers)->not->toContain($this->customers['Single']);
         });
 
-        test('does not match customers when none of their addresses match', function () {
+        test('does not match customers when none of their addresses match', function (): void {
             $segment = createCustomerAddressTestSegment('No Address Match', [
                 'type' => 'customersegmentation/segment_condition_customer_address',
                 'attribute' => 'city',
@@ -140,12 +134,12 @@ describe('Customer Address Integration Tests', function () {
 
             $matchedCustomers = $segment->getMatchingCustomerIds();
             expect($matchedCustomers)->toBeArray();
-            expect(count($matchedCustomers))->toBe(0);
+            expect($matchedCustomers)->toHaveCount(0);
         });
     });
 
-    describe('Edge Cases and Error Handling', function () {
-        test('excludes customers with no addresses', function () {
+    describe('Edge Cases and Error Handling', function (): void {
+        test('excludes customers with no addresses', function (): void {
             $segment = createCustomerAddressTestSegment('Has Addresses', [
                 'type' => 'customersegmentation/segment_condition_customer_address',
                 'attribute' => 'city',
@@ -161,7 +155,7 @@ describe('Customer Address Integration Tests', function () {
             }
         });
 
-        test('handles empty field values gracefully', function () {
+        test('handles empty field values gracefully', function (): void {
             $segment = createCustomerAddressTestSegment('Non-Empty Company', [
                 'type' => 'customersegmentation/segment_condition_customer_address',
                 'attribute' => 'company',
@@ -173,18 +167,12 @@ describe('Customer Address Integration Tests', function () {
 
             foreach ($matchedCustomers as $customerId) {
                 $addresses = getCustomerAddresses((int) $customerId);
-                $hasNonEmptyCompany = false;
-                foreach ($addresses as $address) {
-                    if (!empty($address->getCompany())) {
-                        $hasNonEmptyCompany = true;
-                        break;
-                    }
-                }
-                expect($hasNonEmptyCompany)->toBe(true);
+                $hasNonEmptyCompany = array_any($addresses, fn($address) => !empty($address->getCompany()));
+                expect($hasNonEmptyCompany)->toBeTrue();
             }
         });
 
-        test('matches nobody when a field must not contain an empty value', function () {
+        test('matches nobody when a field must not contain an empty value', function (): void {
             $segment = createCustomerAddressTestSegment('Has Telephone', [
                 'type' => 'customersegmentation/segment_condition_customer_address',
                 'attribute' => 'telephone',
@@ -195,7 +183,7 @@ describe('Customer Address Integration Tests', function () {
             expect($segment->getMatchingCustomerIds())->toBe([]);
         });
 
-        test('handles pattern matching with special characters', function () {
+        test('handles pattern matching with special characters', function (): void {
             $segment = createCustomerAddressTestSegment('Special Chars', [
                 'type' => 'customersegmentation/segment_condition_customer_address',
                 'attribute' => 'street',
@@ -210,8 +198,8 @@ describe('Customer Address Integration Tests', function () {
         });
     });
 
-    describe('SQL Generation Verification', function () {
-        test('generates correct SQL for basic address attributes', function () {
+    describe('SQL Generation Verification', function (): void {
+        test('generates correct SQL for basic address attributes', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_address');
             $condition->setAttribute('city');
             $condition->setOperator('==');
@@ -226,7 +214,7 @@ describe('Customer Address Integration Tests', function () {
             expect($sql)->toContain('customer_address_entity');
         });
 
-        test('generates correct SQL for region with JOIN', function () {
+        test('generates correct SQL for region with JOIN', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_address');
             $condition->setAttribute('region');
             $condition->setOperator('{}');
@@ -241,7 +229,7 @@ describe('Customer Address Integration Tests', function () {
             expect($sql)->toContain('rid_attr.value = dr.region_id');
         });
 
-        test('handles multiple operators correctly', function () {
+        test('handles multiple operators correctly', function (): void {
             $operators = ['==', '!=', '{}', '!{}', '()', '!()'];
 
             foreach ($operators as $operator) {
@@ -259,8 +247,8 @@ describe('Customer Address Integration Tests', function () {
         });
     });
 
-    describe('Address Attribute Display Configuration', function () {
-        test('provides correct attribute options', function () {
+    describe('Address Attribute Display Configuration', function (): void {
+        test('provides correct attribute options', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_address');
             $condition->loadAttributeOptions();
 
@@ -272,13 +260,13 @@ describe('Customer Address Integration Tests', function () {
             ];
 
             foreach ($expectedAttributes as $attr) {
-                expect(isset($options[$attr]))->toBe(true);
+                expect(isset($options[$attr]))->toBeTrue();
                 expect($options[$attr])->toBeString();
                 expect(strlen($options[$attr]))->toBeGreaterThan(0);
             }
         });
 
-        test('provides correct input types for address attributes', function () {
+        test('provides correct input types for address attributes', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_address');
 
             // Select input types
@@ -296,7 +284,7 @@ describe('Customer Address Integration Tests', function () {
             }
         });
 
-        test('provides select options for country and region', function () {
+        test('provides select options for country and region', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_address');
 
             $condition->setAttribute('country_id');
@@ -311,8 +299,8 @@ describe('Customer Address Integration Tests', function () {
         });
     });
 
-    describe('String Representation', function () {
-        test('generates readable string representation', function () {
+    describe('String Representation', function (): void {
+        test('generates readable string representation', function (): void {
             $condition = Mage::getModel('customersegmentation/segment_condition_customer_address');
             $condition->setAttribute('city');
             $condition->setOperator('==');

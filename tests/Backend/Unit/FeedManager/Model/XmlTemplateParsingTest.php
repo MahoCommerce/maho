@@ -48,7 +48,7 @@ class XmlTemplateParsingGenerator extends Maho_FeedManager_Model_Generator
     }
 }
 
-it('resolves each product again when the item template repeats', function () {
+it('resolves each product again when the item template repeats', function (): void {
     $generator = new XmlTemplateParsingGenerator();
     $template = '<item><sku>{type="attribute" value="sku"}</sku><name>{type="attribute" value="name" format="uppercase" length="5"}</name></item>';
 
@@ -58,7 +58,7 @@ it('resolves each product again when the item template repeats', function () {
         ->toBe('<item><sku>two</sku><name>SECON</name></item>');
 });
 
-it('reads changed templates on the same generator', function () {
+it('reads changed templates on the same generator', function (): void {
     $generator = new XmlTemplateParsingGenerator();
     $data = ['sku' => 'one', 'name' => 'First'];
 
@@ -68,7 +68,7 @@ it('reads changed templates on the same generator', function () {
     expect($generator->render('<empty/>', $data))->toBe('<empty/>');
 });
 
-it('keeps the enclosing tag for each occurrence of the same field', function () {
+it('keeps the enclosing tag for each occurrence of the same field', function (): void {
     $generator = new XmlTemplateParsingGenerator();
     $field = '{type="attribute" value="sku"}';
     $template = '<sku>' . $field . '</sku><g:id>' . $field . '</g:id><mixed>prefix ' . $field . '</mixed>';
@@ -81,7 +81,7 @@ it('keeps the enclosing tag for each occurrence of the same field', function () 
         ->toBe(['sku', 'g:id', '', 'sku', 'g:id', '', 'new']);
 });
 
-it('keeps the second placeholder pass dependent on the resolved product value', function () {
+it('keeps the second placeholder pass dependent on the resolved product value', function (): void {
     $generator = new XmlTemplateParsingGenerator();
     $template = '<name>{type="attribute" value="name"}</name><sku>{{sku}}</sku>';
 
@@ -91,7 +91,7 @@ it('keeps the second placeholder pass dependent on the resolved product value', 
         ->toBe('<name>Second</name><sku>two</sku>');
 });
 
-it('applies changed feed formatting to a repeated template', function () {
+it('applies changed feed formatting to a repeated template', function (): void {
     $generator = new XmlTemplateParsingGenerator();
     $template = '<amount>{type="attribute" value="amount" format="price"}</amount>';
     $data = ['amount' => '1234.5'];
@@ -102,7 +102,7 @@ it('applies changed feed formatting to a repeated template', function () {
         ->toBe('<amount>1234,5 EUR</amount>');
 });
 
-it('runs transformer chains for each product without changing the cached parameters', function () {
+it('runs transformer chains for each product without changing the cached parameters', function (): void {
     $generator = new XmlTemplateParsingGenerator();
     $template = '<name>{type="attribute" value="name" transformers="uppercase" length="1"}</name>';
 
@@ -110,7 +110,7 @@ it('runs transformer chains for each product without changing the cached paramet
     expect($generator->render($template, ['name' => 'second']))->toBe('<name>SECOND</name>');
 });
 
-it('uses the parent fallback from the current product row', function () {
+it('uses the parent fallback from the current product row', function (): void {
     $generator = new XmlTemplateParsingGenerator();
     $template = '<sku>{type="attribute" value="sku" parent="yes"}</sku>';
 

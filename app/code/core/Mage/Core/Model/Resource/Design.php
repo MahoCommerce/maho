@@ -124,14 +124,14 @@ class Mage_Core_Model_Resource_Design extends Mage_Core_Model_Resource_Db_Abstra
             $dateConditions = [];
         }
 
-        if (!empty($dateConditions)) {
+        if ($dateConditions !== []) {
             $condition = '(' . implode(') OR (', $dateConditions) . ')';
             $select->where($condition);
         }
 
         $bind = [
-            'store_id'   => (int) $storeId,
-            'current_id' => (int) $currentId,
+            'store_id'   => $storeId,
+            'current_id' => $currentId,
         ];
 
         if (!empty($dateTo)) {

@@ -76,7 +76,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
             ->where('rating_id=:rating_id');
 
         $result  = $adapter->fetchPairs($select, $bind);
-        if ($result) {
+        if ($result !== []) {
             $object->setRatingCodes($result);
         }
 
@@ -122,7 +122,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
                 $insert = array_diff_assoc($new, $old);
                 $delete = array_diff_assoc($old, $new);
-                if (!empty($delete)) {
+                if ($delete !== []) {
                     $where = [
                         'rating_id = ?' => $ratingId,
                         'store_id IN(?)' => array_keys($delete),
@@ -130,7 +130,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
                     $adapter->delete($ratingTitleTable, $where);
                 }
 
-                if ($insert) {
+                if ($insert !== []) {
                     $data = [];
                     foreach ($insert as $storeId => $title) {
                         $data[] = [
@@ -161,7 +161,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
                 $insert = array_diff($new, $old);
                 $delete = array_diff($old, $new);
 
-                if ($delete) {
+                if ($delete !== []) {
                     $where = [
                         'rating_id = ?' => $ratingId,
                         'store_id IN(?)' => $delete,
@@ -169,7 +169,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
                     $adapter->delete($ratingStoreTable, $where);
                 }
 
-                if ($insert) {
+                if ($insert !== []) {
                     $data = [];
                     foreach ($insert as $storeId) {
                         $data[] = [
@@ -413,9 +413,9 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
             ->where('entity_id = :entity_id');
         $ratingIds = $adapter->fetchCol($select, [':entity_id' => $entityId]);
 
-        if ($ratingIds) {
+        if ($ratingIds !== []) {
             $where = [
-                'entity_pk_value = ?' => (int) $productId,
+                'entity_pk_value = ?' => $productId,
                 'rating_id IN(?)'     => $ratingIds,
             ];
             $adapter->delete($this->getTable('rating/rating_vote_aggregated'), $where);

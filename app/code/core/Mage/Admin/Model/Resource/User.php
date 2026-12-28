@@ -155,7 +155,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     public function _saveRelations(Mage_Core_Model_Abstract $user): \Mage_Core_Model_Abstract|static
     {
         $rolesIds = $user->getRoleIds();
-        if (!is_array($rolesIds) || count($rolesIds) == 0) {
+        if (!is_array($rolesIds) || count($rolesIds) === 0) {
             return $user;
         }
 
@@ -230,7 +230,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
         $roles = $adapter->fetchCol($select, $binds);
 
-        if ($roles) {
+        if ($roles !== []) {
             return array_map(intval(...), $roles);
         }
 

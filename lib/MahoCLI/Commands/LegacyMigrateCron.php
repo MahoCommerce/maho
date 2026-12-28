@@ -207,7 +207,7 @@ class LegacyMigrateCron extends BaseMahoCommand
     private function resolveClass(string $aliasOrClass): ?string
     {
         if (str_contains($aliasOrClass, '/')) {
-            $resolved = (string) Mage::getConfig()->getModelClassName($aliasOrClass);
+            $resolved = Mage::getConfig()->getModelClassName($aliasOrClass);
             if ($resolved === $aliasOrClass || $resolved === '') {
                 return null;
             }

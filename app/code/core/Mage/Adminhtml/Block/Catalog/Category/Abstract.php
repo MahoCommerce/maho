@@ -174,7 +174,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
             $root = $tree->getNodeById($rootId);
 
             if ($root) {
-                if ($rootId == Mage_Catalog_Model_Category::TREE_ROOT_ID) {
+                if ($rootId === Mage_Catalog_Model_Category::TREE_ROOT_ID) {
                     $root->setName(Mage::helper('catalog')->__('Root'));
                 } else {
                     $root->setIsVisible(true);
@@ -224,7 +224,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
             $root = $tree->getNodeById($rootId);
 
             if ($root) {
-                if ($rootId == Mage_Catalog_Model_Category::TREE_ROOT_ID) {
+                if ($rootId === Mage_Catalog_Model_Category::TREE_ROOT_ID) {
                     $root->setName(Mage::helper('catalog')->__('Root'));
                 } else {
                     $root->setIsVisible(true);

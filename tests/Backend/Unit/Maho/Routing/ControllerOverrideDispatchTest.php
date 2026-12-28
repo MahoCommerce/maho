@@ -29,15 +29,15 @@ function callResolveAttributeControllerClass(
     return $ref->invoke($dispatcher, $controllerName, $area, $frontName);
 }
 
-describe('ControllerDispatcher::resolveAttributeControllerClass()', function () {
-    it('resolves a frontend route to its compiled controller when no XML override exists', function () {
+describe('ControllerDispatcher::resolveAttributeControllerClass()', function (): void {
+    it('resolves a frontend route to its compiled controller when no XML override exists', function (): void {
         // Previously returned null (no XML chain) and the caller fell back to the route
         // default; now it consults the compiled lookup directly.
         expect(callResolveAttributeControllerClass(new ControllerDispatcher(), 'cart', 'frontend', 'checkout'))
             ->toBe(Mage_Checkout_CartController::class);
     });
 
-    it('resolves an admin route to its compiled controller via the admin sentinel frontName', function () {
+    it('resolves an admin route to its compiled controller via the admin sentinel frontName', function (): void {
         expect(callResolveAttributeControllerClass(
             new ControllerDispatcher(),
             'dashboard',
@@ -46,12 +46,12 @@ describe('ControllerDispatcher::resolveAttributeControllerClass()', function () 
         ))->toBe(Mage_Adminhtml_DashboardController::class);
     });
 
-    it('returns null for an unknown frontend controller', function () {
+    it('returns null for an unknown frontend controller', function (): void {
         expect(callResolveAttributeControllerClass(new ControllerDispatcher(), 'nosuchcontroller', 'frontend', 'checkout'))
             ->toBeNull();
     });
 
-    it('lets a legacy XML <args><modules> override win over the compiled lookup', function () {
+    it('lets a legacy XML <args><modules> override win over the compiled lookup', function (): void {
         // Register Fixture_Xml as a checkout override the M1 way.
         Mage::getConfig()->setNode('frontend/routers/checkout/args/modules', '', false);
         $modulesNode = Mage::getConfig()->getNode('frontend/routers/checkout/args/modules');

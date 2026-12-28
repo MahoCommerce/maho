@@ -140,7 +140,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      */
     public function isLoggedIn(): bool
     {
-        return (bool) $this->getId() && (bool) $this->checkCustomerId((int) $this->getId());
+        return (bool) $this->getId() && $this->checkCustomerId((int) $this->getId());
     }
 
     /**
@@ -149,8 +149,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     public function checkCustomerId(int $customerId): bool
     {
         // Keyed by id: the session can point at another customer later in the request
-        if ($this->_isCustomerIdChecked === null || $this->_checkedCustomerId !== (int) $customerId) {
-            $this->_checkedCustomerId = (int) $customerId;
+        if ($this->_isCustomerIdChecked === null || $this->_checkedCustomerId !== $customerId) {
+            $this->_checkedCustomerId = $customerId;
             $this->_isCustomerIdChecked = Mage::getResourceSingleton('customer/customer')->checkCustomerId($customerId);
         }
         return $this->_isCustomerIdChecked;
@@ -165,7 +165,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
             return;
         }
         try {
-            $this->getAuthentication()->authenticate($username, $password, (int) Mage::app()->getStore()->getWebsiteId());
+            $this->getAuthentication()->authenticate($username, $password, Mage::app()->getStore()->getWebsiteId());
         } catch (Mage_Customer_Exception_SecondFactorRequired) {
             $this->setRequireTwofa();
         } catch (Exception) {
@@ -181,7 +181,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         $this->setCustomerAsLoggedIn($this->getAuthentication()->authenticate(
             $username,
             $password,
-            (int) Mage::app()->getStore()->getWebsiteId(),
+            Mage::app()->getStore()->getWebsiteId(),
             $twofaVerificationCode,
         ));
         return true;

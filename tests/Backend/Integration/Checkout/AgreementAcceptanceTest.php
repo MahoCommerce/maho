@@ -52,7 +52,7 @@ function pendingAgreementIds(Mage_Customer_Model_Customer $customer): array
     );
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getStore(0)->setConfig('checkout/options/enable_agreements', '1');
     Mage::app()->getStore(1)->setConfig('checkout/options/enable_agreements', '1');
     Mage::app()->getStore(1)->setConfig('system/smtp/enabled', '');
@@ -60,7 +60,7 @@ beforeEach(function () {
     $this->customers = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     foreach ($this->customers as $customer) {
         $customer->delete();
@@ -73,8 +73,8 @@ afterEach(function () {
     Mage::app()->getStore(1)->setConfig('checkout/options/enable_agreements', '0');
 });
 
-describe('agreement versions', function () {
-    it('saves the text of a new agreement as version 1', function () {
+describe('agreement versions', function (): void {
+    it('saves the text of a new agreement as version 1', function (): void {
         $this->agreements[] = $agreement = acceptanceAgreement();
 
         $versions = Mage::getResourceModel('checkout/agreement_version_collection')
@@ -85,7 +85,7 @@ describe('agreement versions', function () {
             ->and($versions->getFirstItem()->getContent())->toBe('First text');
     });
 
-    it('adds a version when the text changes, and none when it stays the same', function () {
+    it('adds a version when the text changes, and none when it stays the same', function (): void {
         $this->agreements[] = $agreement = acceptanceAgreement();
         // The admin form saves the posted fields without a load
         $form = ['agreement_id' => $agreement->getId(), 'name' => $agreement->getName(), 'checkbox_text' => 'I agree', 'is_active' => 1, 'stores' => [0]];
@@ -99,7 +99,7 @@ describe('agreement versions', function () {
             ->and($changed->getVersion())->toBe(2);
     });
 
-    it('keeps the versions after the agreement is deleted', function () {
+    it('keeps the versions after the agreement is deleted', function (): void {
         $agreement = acceptanceAgreement();
         $agreementId = (int) $agreement->getId();
         $versionId = Mage::getResourceSingleton('checkout/agreement')->getCurrentVersionIds([$agreementId])[$agreementId];
@@ -112,7 +112,7 @@ describe('agreement versions', function () {
             ->and($version->getContent())->toBe('First text');
     });
 
-    it('refuses to change a saved acceptance', function () {
+    it('refuses to change a saved acceptance', function (): void {
         $this->agreements[] = $agreement = acceptanceAgreement();
         $acceptances = Mage::getService('checkout/agreement')->recordAcceptances(
             [(int) $agreement->getId()],
@@ -124,14 +124,14 @@ describe('agreement versions', function () {
     });
 });
 
-describe('agreement locations', function () {
-    it('lists an agreement only at the locations where it shows', function () {
+describe('agreement locations', function (): void {
+    it('lists an agreement only at the locations where it shows', function (): void {
         $this->agreements[] = $checkoutOnly = acceptanceAgreement(['show_on_registration' => 0]);
         $this->agreements[] = $registrationOnly = acceptanceAgreement(['show_on_checkout' => 0]);
         $service = Mage::getService('checkout/agreement');
 
-        $checkoutIds = array_map(fn($agreement) => (int) $agreement->getId(), $service->getActive(1, Mage_Checkout_Model_Agreement::LOCATION_CHECKOUT));
-        $registrationIds = array_map(fn($agreement) => (int) $agreement->getId(), $service->getActive(1, Mage_Checkout_Model_Agreement::LOCATION_REGISTRATION));
+        $checkoutIds = array_map(fn($agreement): int => (int) $agreement->getId(), $service->getActive(1, Mage_Checkout_Model_Agreement::LOCATION_CHECKOUT));
+        $registrationIds = array_map(fn($agreement): int => (int) $agreement->getId(), $service->getActive(1, Mage_Checkout_Model_Agreement::LOCATION_REGISTRATION));
 
         expect($checkoutIds)->toContain((int) $checkoutOnly->getId())
             ->and($checkoutIds)->not->toContain((int) $registrationOnly->getId())
@@ -139,7 +139,7 @@ describe('agreement locations', function () {
             ->and($registrationIds)->not->toContain((int) $checkoutOnly->getId());
     });
 
-    it('lists no agreement when the store does not ask for terms', function () {
+    it('lists no agreement when the store does not ask for terms', function (): void {
         $this->agreements[] = acceptanceAgreement();
         Mage::app()->getStore(1)->setConfig('checkout/options/enable_agreements', '0');
 
@@ -147,15 +147,15 @@ describe('agreement locations', function () {
     });
 });
 
-describe('the acceptance of a customer', function () {
-    it('asks a customer who did not accept a registration agreement', function () {
+describe('the acceptance of a customer', function (): void {
+    it('asks a customer who did not accept a registration agreement', function (): void {
         $this->agreements[] = $agreement = acceptanceAgreement();
         $this->customers[] = $customer = acceptanceCustomer();
 
         expect(pendingAgreementIds($customer))->toContain((int) $agreement->getId());
     });
 
-    it('stops asking after the acceptance, and asks again after a change when the agreement says so', function () {
+    it('stops asking after the acceptance, and asks again after a change when the agreement says so', function (): void {
         $this->agreements[] = $agreement = acceptanceAgreement(['requires_reconsent' => 1]);
         $this->customers[] = $customer = acceptanceCustomer();
         $service = Mage::getService('checkout/agreement');
@@ -168,7 +168,7 @@ describe('the acceptance of a customer', function () {
             ->and(pendingAgreementIds($customer))->toContain((int) $agreement->getId());
     });
 
-    it('does not ask again after a change when the agreement does not say so', function () {
+    it('does not ask again after a change when the agreement does not say so', function (): void {
         $this->agreements[] = $agreement = acceptanceAgreement(['requires_reconsent' => 0]);
         $this->customers[] = $customer = acceptanceCustomer();
 
@@ -178,7 +178,7 @@ describe('the acceptance of a customer', function () {
         expect(pendingAgreementIds($customer))->not->toContain((int) $agreement->getId());
     });
 
-    it('refuses an agreement that does not wait for the customer', function () {
+    it('refuses an agreement that does not wait for the customer', function (): void {
         $this->agreements[] = $agreement = acceptanceAgreement(['show_on_registration' => 0]);
         $this->customers[] = $customer = acceptanceCustomer();
 
@@ -190,7 +190,7 @@ describe('the acceptance of a customer', function () {
         ))->toThrow(Mage_Core_Exception_Input::class);
     });
 
-    it('keeps the acceptance when the customer is deleted, and finds it by the email in any letter case', function () {
+    it('keeps the acceptance when the customer is deleted, and finds it by the email in any letter case', function (): void {
         $this->agreements[] = $agreement = acceptanceAgreement();
         $customer = acceptanceCustomer();
         Mage::getService('checkout/agreement')->acceptForCustomer($customer, 1, [(int) $agreement->getId()], Mage::getModel('checkout/agreement_acceptance'));
@@ -210,8 +210,8 @@ describe('the acceptance of a customer', function () {
     });
 });
 
-describe('the registration', function () {
-    it('refuses a registration that does not accept a registration agreement', function () {
+describe('the registration', function (): void {
+    it('refuses a registration that does not accept a registration agreement', function (): void {
         $this->agreements[] = acceptanceAgreement();
         $customer = Mage::getModel('customer/customer')->setWebsiteId(1)->setEmail('register-' . uniqid() . '@example.com')
             ->setFirstname('New')->setLastname('Customer')->setPassword('Password123!')->setPasswordConfirmation('Password123!');
@@ -221,7 +221,7 @@ describe('the registration', function () {
         expect($customer->getId())->toBeNull();
     });
 
-    it('keeps the proof of the registration agreements of a new customer', function () {
+    it('keeps the proof of the registration agreements of a new customer', function (): void {
         $this->agreements[] = $agreement = acceptanceAgreement();
         $customer = Mage::getModel('customer/customer')->setWebsiteId(1)->setEmail('register-' . uniqid() . '@example.com')
             ->setFirstname('New')->setLastname('Customer')->setPassword('Password123!')->setPasswordConfirmation('Password123!');
@@ -241,7 +241,7 @@ describe('the registration', function () {
             ->and($acceptance->getAgreementVersion())->toBe(1);
     });
 
-    it('keeps no proof of an agreement that the registration form does not show', function () {
+    it('keeps no proof of an agreement that the registration form does not show', function (): void {
         $this->agreements[] = $registration = acceptanceAgreement();
         $this->agreements[] = $checkoutOnly = acceptanceAgreement(['show_on_registration' => 0]);
         $this->agreements[] = $inactive = acceptanceAgreement(['is_active' => 0]);

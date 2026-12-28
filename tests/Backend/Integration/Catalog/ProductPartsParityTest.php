@@ -138,11 +138,11 @@ function productPartsOptionIds(int $productId): array
     return array_map(intval(...), Mage::getResourceModel('catalog/product_option_collection')->addProductToFilter($productId)->getAllIds());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->products = [];
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     foreach (array_reverse($this->products) as $product) {
         Mage::getModel('catalog/product')->load($product->getId())->delete();
@@ -152,8 +152,8 @@ afterEach(function () {
     Mage::unregister('current_product');
 });
 
-describe('tier prices', function () {
-    it('refuses a negative price on both transports', function () {
+describe('tier prices', function (): void {
+    it('refuses a negative price on both transports', function (): void {
         $this->products[] = $product = productPartsProduct('parts-tier-negative');
         $row = ['website_id' => 0, 'cust_group' => Mage_Customer_Model_Group::CUST_GROUP_ALL, 'price_qty' => 2, 'price' => -1];
 
@@ -165,7 +165,7 @@ describe('tier prices', function () {
             ->and($api['errors'])->toBe($admin);
     });
 
-    it('refuses two rows for the same website, group and quantity on both transports', function () {
+    it('refuses two rows for the same website, group and quantity on both transports', function (): void {
         $this->products[] = $product = productPartsProduct('parts-tier-duplicate');
         $row = ['website_id' => 0, 'cust_group' => Mage_Customer_Model_Group::CUST_GROUP_ALL, 'price_qty' => 2, 'price' => 8];
 
@@ -178,8 +178,8 @@ describe('tier prices', function () {
     });
 });
 
-describe('custom options', function () {
-    it('refuses a select option without values on both transports', function () {
+describe('custom options', function (): void {
+    it('refuses a select option without values on both transports', function (): void {
         $this->products[] = $product = productPartsProduct('parts-option-select');
 
         $admin = productPartsViaAdminAction(
@@ -194,7 +194,7 @@ describe('custom options', function () {
             ->and($api['errors'])->toBe($admin);
     });
 
-    it('sets has_options and required_options the same way on both transports', function () {
+    it('sets has_options and required_options the same way on both transports', function (): void {
         $this->products[] = $adminProduct = productPartsProduct('parts-option-admin');
         $this->products[] = $apiProduct = productPartsProduct('parts-option-api');
 
@@ -216,12 +216,12 @@ describe('custom options', function () {
     });
 });
 
-describe('grouped and configurable children', function () {
-    it('refuses a grouped child of a type that the grouped product cannot contain in the model save and in the API', function () {
+describe('grouped and configurable children', function (): void {
+    it('refuses a grouped child of a type that the grouped product cannot contain in the model save and in the API', function (): void {
         $this->products[] = $grouped = productPartsProduct('parts-grouped', Mage_Catalog_Model_Product_Type::TYPE_GROUPED);
         $this->products[] = $child = productPartsProduct('parts-grouped-child', Mage_Catalog_Model_Product_Type::TYPE_GROUPED);
 
-        $admin = productPartsViaModelSave($grouped, fn(Mage_Catalog_Model_Product $p) => $p->setGroupedLinkData([(int) $child->getId() => ['qty' => 1, 'position' => 0]]));
+        $admin = productPartsViaModelSave($grouped, fn(Mage_Catalog_Model_Product $p): Mage_Catalog_Model_Product => $p->setGroupedLinkData([(int) $child->getId() => ['qty' => 1, 'position' => 0]]));
         $api = productPartsViaApi(GroupedProductLinkProcessor::class, GroupedProductLinkProvider::class, 'POST', "/api/rest/v2/products/{$grouped->getId()}/grouped", ['childProductId' => (int) $child->getId()], ['productId' => (int) $grouped->getId()]);
 
         expect($admin)->toHaveCount(1)
@@ -230,7 +230,7 @@ describe('grouped and configurable children', function () {
             ->and($api['errors'])->toBe($admin);
     });
 
-    it('refuses a super attribute that a configurable product cannot use', function () {
+    it('refuses a super attribute that a configurable product cannot use', function (): void {
         $this->products[] = $configurable = productPartsProduct('parts-configurable', Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
         $nameId = (int) Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'name')->getId();
 
@@ -247,8 +247,8 @@ describe('grouped and configurable children', function () {
     });
 });
 
-describe('related links', function () {
-    it('answers 404 to the delete of a link that does not exist', function () {
+describe('related links', function (): void {
+    it('answers 404 to the delete of a link that does not exist', function (): void {
         $this->products[] = $product = productPartsProduct('parts-link');
 
         $api = productPartsViaApi(ProductLinkProcessor::class, ProductLinkProvider::class, 'DELETE', "/api/rest/v2/products/{$product->getId()}/links/related/999999999", [], ['productId' => (int) $product->getId()]);
@@ -258,8 +258,8 @@ describe('related links', function () {
     });
 });
 
-describe('group prices', function () {
-    it('refuses a negative price on both transports', function () {
+describe('group prices', function (): void {
+    it('refuses a negative price on both transports', function (): void {
         $this->products[] = $product = productPartsProduct('parts-group-negative');
         $row = ['website_id' => 0, 'cust_group' => 1, 'price' => -1];
 
@@ -272,8 +272,8 @@ describe('group prices', function () {
     });
 });
 
-describe('bundle options', function () {
-    it('refuses an option without a title in the model save and in the API', function () {
+describe('bundle options', function (): void {
+    it('refuses an option without a title in the model save and in the API', function (): void {
         $this->products[] = $bundle = productPartsProduct('parts-bundle-title', Mage_Catalog_Model_Product_Type::TYPE_BUNDLE);
 
         $admin = productPartsViaModelSave($bundle, function (Mage_Catalog_Model_Product $p): void {
@@ -288,7 +288,7 @@ describe('bundle options', function () {
             ->and($api['errors'])->toBe($admin);
     });
 
-    it('refuses a selection with a required custom option in the model save and in the API', function () {
+    it('refuses a selection with a required custom option in the model save and in the API', function (): void {
         $this->products[] = $bundle = productPartsProduct('parts-bundle-required', Mage_Catalog_Model_Product_Type::TYPE_BUNDLE);
         $this->products[] = $child = productPartsProductWithRequiredOption('parts-bundle-required-child');
         $childId = (int) $child->getId();
@@ -308,7 +308,7 @@ describe('bundle options', function () {
             ->and($api['errors'])->toBe($admin);
     });
 
-    it('deletes the custom options of a bundle that gets a dynamic price, and refuses a new one', function () {
+    it('deletes the custom options of a bundle that gets a dynamic price, and refuses a new one', function (): void {
         $this->products[] = $bundle = productPartsProduct('parts-bundle-dynamic', Mage_Catalog_Model_Product_Type::TYPE_BUNDLE);
         $bundleId = (int) $bundle->getId();
         productPartsViaModelSave($bundle, function (Mage_Catalog_Model_Product $p): void {
@@ -319,7 +319,7 @@ describe('bundle options', function () {
         expect(productPartsOptionIds($bundleId))->toHaveCount(1);
 
         // A save that does not come from the admin product page, so the observer of that page does not run
-        $admin = productPartsViaModelSave($bundle, fn(Mage_Catalog_Model_Product $p) => $p->setData('price_type', Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC));
+        $admin = productPartsViaModelSave($bundle, fn(Mage_Catalog_Model_Product $p): Mage_Catalog_Model_Product => $p->setData('price_type', Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC));
         expect($admin)->toBe([])
             ->and(productPartsOptionIds($bundleId))->toBe([]);
 
@@ -330,13 +330,13 @@ describe('bundle options', function () {
     });
 });
 
-describe('children with a required custom option or another attribute set', function () {
-    it('refuses a grouped child with a required custom option in the model save and in the API', function () {
+describe('children with a required custom option or another attribute set', function (): void {
+    it('refuses a grouped child with a required custom option in the model save and in the API', function (): void {
         $this->products[] = $grouped = productPartsProduct('parts-grouped-required', Mage_Catalog_Model_Product_Type::TYPE_GROUPED);
         $this->products[] = $child = productPartsProductWithRequiredOption('parts-grouped-required-child');
         $childId = (int) $child->getId();
 
-        $admin = productPartsViaModelSave($grouped, fn(Mage_Catalog_Model_Product $p) => $p->setGroupedLinkData([$childId => ['qty' => 1, 'position' => 0]]));
+        $admin = productPartsViaModelSave($grouped, fn(Mage_Catalog_Model_Product $p): Mage_Catalog_Model_Product => $p->setGroupedLinkData([$childId => ['qty' => 1, 'position' => 0]]));
         $api = productPartsViaApi(GroupedProductLinkProcessor::class, GroupedProductLinkProvider::class, 'POST', "/api/rest/v2/products/{$grouped->getId()}/grouped", ['childProductId' => $childId], ['productId' => (int) $grouped->getId()]);
 
         expect($admin)->toBe(["Product {$childId} has a required custom option."])
@@ -344,7 +344,7 @@ describe('children with a required custom option or another attribute set', func
             ->and($api['errors'])->toBe($admin);
     });
 
-    it('refuses a configurable child with a required custom option in the model save and in the API', function () {
+    it('refuses a configurable child with a required custom option in the model save and in the API', function (): void {
         $this->products[] = $configurable = productPartsProduct('parts-configurable-required', Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE);
         $this->products[] = $child = productPartsProductWithRequiredOption('parts-configurable-required-child');
         $childId = (int) $child->getId();
@@ -357,7 +357,7 @@ describe('children with a required custom option or another attribute set', func
             ->and($api['errors'])->toBe($admin);
     });
 
-    it('refuses a configurable child of another attribute set in the model save and in the API', function () {
+    it('refuses a configurable child of another attribute set in the model save and in the API', function (): void {
         /** @var Mage_Eav_Model_Entity_Attribute_Set $set */
         $set = Mage::getModel('eav/entity_attribute_set');
         $set->setEntityTypeId((int) Mage::getResourceSingleton('catalog/product')->getTypeId())
@@ -389,11 +389,11 @@ describe('children with a required custom option or another attribute set', func
     });
 });
 
-describe('downloadable links', function () {
-    it('refuses a URL link without a title and without a URL in the model save and in the API', function () {
+describe('downloadable links', function (): void {
+    it('refuses a URL link without a title and without a URL in the model save and in the API', function (): void {
         $this->products[] = $product = productPartsProduct('parts-downloadable', Mage_Downloadable_Model_Product_Type::TYPE_DOWNLOADABLE);
 
-        $admin = productPartsViaModelSave($product, fn(Mage_Catalog_Model_Product $p) => $p->setDownloadableData(['link' => [[
+        $admin = productPartsViaModelSave($product, fn(Mage_Catalog_Model_Product $p): Mage_Catalog_Model_Product => $p->setDownloadableData(['link' => [[
             'link_id' => '', 'is_delete' => '', 'title' => '', 'type' => 'url', 'link_url' => '', 'price' => 0,
             'number_of_downloads' => 0, 'is_shareable' => Mage_Downloadable_Model_Link::LINK_SHAREABLE_CONFIG, 'sort_order' => 0,
         ]]]));
@@ -406,8 +406,8 @@ describe('downloadable links', function () {
     });
 });
 
-describe('gallery images', function () {
-    it('refuses a file that is not an image in the admin upload and in the API', function () {
+describe('gallery images', function (): void {
+    it('refuses a file that is not an image in the admin upload and in the API', function (): void {
         $this->products[] = $product = productPartsProduct('parts-media');
         $content = 'This is not an image';
         $path = tempnam(sys_get_temp_dir(), 'pest_media_') . '.jpg';

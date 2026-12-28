@@ -145,7 +145,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         }
 
         StoreContext::ensureStore();
-        $websiteId = (int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId();
+        $websiteId = \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId();
         $twofaCode = $input->string('twofaCode');
 
         return Customer::fromModel($this->getAuthentication()->authenticate(
@@ -373,7 +373,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
 
     private function getWebsiteId(): int
     {
-        return (int) \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId();
+        return \Mage::app()->getStore(StoreContext::getStoreId())->getWebsiteId();
     }
 
     private function resetPassword(RequestInput $input): Customer

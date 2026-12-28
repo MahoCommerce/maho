@@ -14,7 +14,7 @@ use Maho\Storage\Url\StoreBaseUrlGenerator;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Catalog_Model_Product_Attribute_Media_Api::update() on the media mount', function () {
+describe('Mage_Catalog_Model_Product_Attribute_Media_Api::update() on the media mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_media_api_' . uniqid();
         mkdir($this->root, 0777, true);
@@ -29,7 +29,7 @@ describe('Mage_Catalog_Model_Product_Attribute_Media_Api::update() on the media 
             $resource = Mage::getSingleton('core/resource');
             $productId = (int) $this->connection->fetchOne($this->connection->select()
                 ->from($resource->getTableName('catalog/product_website'), 'product_id')
-                ->where('website_id = ?', (int) Mage::app()->getStore()->getWebsiteId())
+                ->where('website_id = ?', Mage::app()->getStore()->getWebsiteId())
                 ->limit(1));
             $this->connection->insert($resource->getTableName(Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media::GALLERY_TABLE), [
                 'attribute_id' => (int) Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, 'media_gallery')->getId(),

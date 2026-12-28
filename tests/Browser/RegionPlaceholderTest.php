@@ -20,7 +20,7 @@ uses(MahoBrowserTestCase::class)->group('browser');
 const REGION_PLACEHOLDER_SOURCE = 'Please select region, state or province';
 const REGION_PLACEHOLDER_TRANSLATION = 'Chọn tỉnh hoặc bang';
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::getSingleton('core/resource')->getConnection('core_write')->insertOnDuplicate(
         Mage::getSingleton('core/resource')->getTableName('core/translate'),
         ['string' => REGION_PLACEHOLDER_SOURCE, 'store_id' => 0, 'locale' => 'en_US', 'translate' => REGION_PLACEHOLDER_TRANSLATION],
@@ -28,7 +28,7 @@ beforeEach(function () {
     Mage::app()->cleanCache();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $adapter->delete(
         Mage::getSingleton('core/resource')->getTableName('core/translate'),
@@ -53,7 +53,7 @@ function regionDropdownFor(object $page, string $country): array
     }', $country);
 }
 
-it('keeps the translated first option of the region dropdown when the country changes', function () {
+it('keeps the translated first option of the region dropdown when the country changes', function (): void {
     $page = visit(MahoServer::baseUrl() . salableProductUrl())
         ->click('Add to Cart')
         ->waitForText('Cart Subtotal')

@@ -39,15 +39,15 @@ use Symfony\Component\ObjectMapper\ObjectMapperInterface;
  *
  * @implements ProcessorInterface<mixed, mixed>
  */
-final class McpWriteProcessor implements ProcessorInterface
+final readonly class McpWriteProcessor implements ProcessorInterface
 {
     /**
      * @param ProcessorInterface<mixed, mixed> $decorated
      */
     public function __construct(
-        private readonly ProcessorInterface $decorated,
-        private readonly SourceOperationResolver $operationResolver,
-        private readonly ?ObjectMapperInterface $objectMapper = null,
+        private ProcessorInterface $decorated,
+        private SourceOperationResolver $operationResolver,
+        private ?ObjectMapperInterface $objectMapper = null,
     ) {}
 
     #[\Override]

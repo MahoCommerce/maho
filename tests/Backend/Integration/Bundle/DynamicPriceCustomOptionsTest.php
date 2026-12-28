@@ -32,7 +32,7 @@ function dynamicBundleProductId(): int
 function dynamicBundleStoredOptionIds(int $productId): array
 {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_read');
-    return array_map('intval', $adapter->fetchCol(
+    return array_map(intval(...), $adapter->fetchCol(
         $adapter->select()
             ->from(Mage::getSingleton('core/resource')->getTableName('catalog/product_option'), ['option_id'])
             ->where('product_id = ?', $productId)
@@ -55,7 +55,7 @@ function dynamicBundleInsertOption(int $productId): int
         'is_require' => 0,
         'sort_order' => 0,
     ]);
-    $optionId = (int) max(array_diff(dynamicBundleStoredOptionIds($productId), $before));
+    $optionId = max(array_diff(dynamicBundleStoredOptionIds($productId), $before));
     $adapter->insert($resource->getTableName('catalog/product_option_title'), [
         'option_id' => $optionId,
         'store_id' => 0,
@@ -77,7 +77,7 @@ function dynamicBundleRestore(int $productId, array $keep): void
     }
 }
 
-it('keeps the stored custom options in a save that submits no option', function () {
+it('keeps the stored custom options in a save that submits no option', function (): void {
     $productId = dynamicBundleProductId();
     $before = dynamicBundleStoredOptionIds($productId);
 
@@ -92,7 +92,7 @@ it('keeps the stored custom options in a save that submits no option', function 
     }
 });
 
-it('ignores a submitted custom option and keeps the stored ones', function () {
+it('ignores a submitted custom option and keeps the stored ones', function (): void {
     $productId = dynamicBundleProductId();
     $before = dynamicBundleStoredOptionIds($productId);
     $submitted = [
@@ -122,7 +122,7 @@ it('ignores a submitted custom option and keeps the stored ones', function () {
     }
 });
 
-it('deletes a custom option that a save asks to delete', function () {
+it('deletes a custom option that a save asks to delete', function (): void {
     $productId = dynamicBundleProductId();
     $before = dynamicBundleStoredOptionIds($productId);
 

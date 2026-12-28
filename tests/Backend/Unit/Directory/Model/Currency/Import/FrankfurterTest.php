@@ -31,12 +31,12 @@ function frankfurterRates(array $rates): string
     return json_encode($quotes);
 }
 
-describe('Frankfurter currency import', function () {
-    beforeEach(function () {
+describe('Frankfurter currency import', function (): void {
+    beforeEach(function (): void {
         $this->requests = [];
     });
 
-    it('quotes every allowed currency against EUR in a single request', function () {
+    it('quotes every allowed currency against EUR in a single request', function (): void {
         $importer = (new FrankfurterHarness())
             ->setCurrencies(['EUR', 'GBP', 'USD'], ['EUR', 'USD'])
             ->setHttpClient(frankfurterClient($this->requests, frankfurterRates(['GBP' => 0.85, 'USD' => 1.10])));
@@ -54,7 +54,7 @@ describe('Frankfurter currency import', function () {
         expect(explode(',', $query['quotes']))->toEqualCanonicalizing(['EUR', 'GBP', 'USD']);
     });
 
-    it('derives cross-rates from the flat quote list', function () {
+    it('derives cross-rates from the flat quote list', function (): void {
         $importer = (new FrankfurterHarness())
             ->setCurrencies(['EUR', 'GBP', 'USD'], ['EUR', 'USD'])
             ->setHttpClient(frankfurterClient(
@@ -73,7 +73,7 @@ describe('Frankfurter currency import', function () {
 
     // Unknown quote codes are dropped silently by v2 (covered below); a 422 error object comes
     // from a rejected request as a whole, e.g. an unsupported base.
-    it('passes a rejected request through as a service error', function () {
+    it('passes a rejected request through as a service error', function (): void {
         $importer = (new FrankfurterHarness())
             ->setCurrencies(['EUR', 'USD'], ['USD'])
             ->setHttpClient(frankfurterClient(
@@ -87,7 +87,7 @@ describe('Frankfurter currency import', function () {
         expect($rates)->toBe(['USD' => ['EUR' => null, 'USD' => null]]);
     });
 
-    it('flags only the currencies the service left out', function () {
+    it('flags only the currencies the service left out', function (): void {
         $importer = (new FrankfurterHarness())
             ->setCurrencies(['EUR', 'GBP', 'USD'], ['USD'])
             ->setHttpClient(frankfurterClient($this->requests, frankfurterRates(['USD' => 1.10])));
@@ -99,7 +99,7 @@ describe('Frankfurter currency import', function () {
         expect($importer->getMessages())->toBe(['Unable to calculate rate for USD to GBP.']);
     });
 
-    it('does not call the service for a EUR-only store', function () {
+    it('does not call the service for a EUR-only store', function (): void {
         $importer = (new FrankfurterHarness())
             ->setCurrencies(['EUR'], ['EUR'])
             ->setHttpClient(frankfurterClient($this->requests, frankfurterRates([])));

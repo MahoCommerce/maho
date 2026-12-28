@@ -29,8 +29,8 @@ function authTraitHarness(?ApiUser $user): object
         $storage->setToken(new UsernamePasswordToken($user, 'api', $user->getRoles()));
     }
 
-    $container = new class ($storage) implements \Psr\Container\ContainerInterface {
-        public function __construct(private readonly TokenStorage $storage) {}
+    $container = new readonly class ($storage) implements \Psr\Container\ContainerInterface {
+        public function __construct(private TokenStorage $storage) {}
 
         #[\Override]
         public function get(string $id): mixed
@@ -65,40 +65,40 @@ function authTraitHarness(?ApiUser $user): object
     };
 }
 
-describe('requireUser()', function () {
-    it('throws 401 when no principal is present', function () {
+describe('requireUser()', function (): void {
+    it('throws 401 when no principal is present', function (): void {
         expect(fn() => authTraitHarness(null)->callRequireUser())
             ->toThrow(UnauthorizedHttpException::class);
     });
 
-    it('returns the authenticated principal', function () {
+    it('returns the authenticated principal', function (): void {
         $user = new ApiUser('customer', ['ROLE_CUSTOMER'], 7);
 
         expect(authTraitHarness($user)->callRequireUser())->toBe($user);
     });
 });
 
-describe('requireCustomerId()', function () {
-    it('throws 401 for an anonymous caller', function () {
+describe('requireCustomerId()', function (): void {
+    it('throws 401 for an anonymous caller', function (): void {
         expect(fn() => authTraitHarness(null)->callRequireCustomerId())
             ->toThrow(UnauthorizedHttpException::class);
     });
 
-    it('throws 403 for an authenticated admin principal', function () {
+    it('throws 403 for an authenticated admin principal', function (): void {
         $admin = new ApiUser('admin', ['ROLE_ADMIN'], null, 1);
 
         expect(fn() => authTraitHarness($admin)->callRequireCustomerId())
             ->toThrow(AccessDeniedHttpException::class);
     });
 
-    it('throws 403 for an authenticated service-token principal', function () {
+    it('throws 403 for an authenticated service-token principal', function (): void {
         $service = new ApiUser('service', [], null, null, 1, ['wishlists/read']);
 
         expect(fn() => authTraitHarness($service)->callRequireCustomerId())
             ->toThrow(AccessDeniedHttpException::class);
     });
 
-    it('returns the customer id for a customer principal', function () {
+    it('returns the customer id for a customer principal', function (): void {
         $customer = new ApiUser('customer', ['ROLE_CUSTOMER'], 42);
 
         expect(authTraitHarness($customer)->callRequireCustomerId())->toBe(42);

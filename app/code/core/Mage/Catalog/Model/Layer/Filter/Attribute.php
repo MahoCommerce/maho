@@ -140,7 +140,7 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
             }
         }
 
-        if (empty($applied)) {
+        if ($applied === []) {
             return $this;
         }
 

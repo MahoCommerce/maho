@@ -12,12 +12,12 @@ use Maho\Db\Expr;
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
 });
 
-describe('SQL Helper Methods - String Functions', function () {
-    it('generates CONCAT SQL correctly', function () {
+describe('SQL Helper Methods - String Functions', function (): void {
+    it('generates CONCAT SQL correctly', function (): void {
         $expr = $this->adapter->getConcatSql(['firstname', 'lastname'], ' ');
 
         $result = $this->adapter->fetchOne(
@@ -27,7 +27,7 @@ describe('SQL Helper Methods - String Functions', function () {
         expect($result)->toBe('John Doe');
     });
 
-    it('concatenates without separator', function () {
+    it('concatenates without separator', function (): void {
         $expr = $this->adapter->getConcatSql(['firstname', 'lastname']);
 
         $result = $this->adapter->fetchOne(
@@ -37,7 +37,7 @@ describe('SQL Helper Methods - String Functions', function () {
         expect($result)->toBe('JohnDoe');
     });
 
-    it('gets string length correctly', function () {
+    it('gets string length correctly', function (): void {
         $expr = $this->adapter->getLengthSql('email');
 
         $result = $this->adapter->fetchOne(
@@ -47,7 +47,7 @@ describe('SQL Helper Methods - String Functions', function () {
         expect((int) $result)->toBe(16);
     });
 
-    it('extracts substring correctly', function () {
+    it('extracts substring correctly', function (): void {
         $expr = $this->adapter->getSubstringSql('email', 1, 4);
 
         $result = $this->adapter->fetchOne(
@@ -57,7 +57,7 @@ describe('SQL Helper Methods - String Functions', function () {
         expect($result)->toBe('test');
     });
 
-    it('extracts substring from position to end', function () {
+    it('extracts substring from position to end', function (): void {
         $expr = $this->adapter->getSubstringSql('email', 6);
 
         $result = $this->adapter->fetchOne(
@@ -68,8 +68,8 @@ describe('SQL Helper Methods - String Functions', function () {
     });
 });
 
-describe('SQL Helper Methods - Conditional Logic', function () {
-    it('picks the value of getCheckSql() by the condition', function (string $condition, string $true, string $false, string $from, string $expected) {
+describe('SQL Helper Methods - Conditional Logic', function (): void {
+    it('picks the value of getCheckSql() by the condition', function (string $condition, string $true, string $false, string $from, string $expected): void {
         $expr = $this->adapter->getCheckSql($condition, $true, $false);
 
         $result = $this->adapter->fetchOne("SELECT {$expr} AS checked FROM ({$from}) AS t");
@@ -81,7 +81,7 @@ describe('SQL Helper Methods - Conditional Logic', function () {
         'numeric values' => ['qty > 0', '1', '0', 'SELECT 5 AS qty', '1'],
     ]);
 
-    it('generates CASE SQL for multiple conditions', function () {
+    it('generates CASE SQL for multiple conditions', function (): void {
         $valueName = 'status';
         $casesResults = [
             1 => $this->adapter->quote('Pending'),
@@ -111,7 +111,7 @@ describe('SQL Helper Methods - Conditional Logic', function () {
         expect($result)->toBe('Unknown');
     });
 
-    it('handles IFNULL correctly', function () {
+    it('handles IFNULL correctly', function (): void {
         $expr = $this->adapter->getIfNullSql('middle_name', $this->adapter->quote('N/A'));
 
         $result = $this->adapter->fetchOne(
@@ -121,7 +121,7 @@ describe('SQL Helper Methods - Conditional Logic', function () {
         expect($result)->toBe('N/A');
     });
 
-    it('returns value when not null in IFNULL', function () {
+    it('returns value when not null in IFNULL', function (): void {
         $expr = $this->adapter->getIfNullSql('middle_name', $this->adapter->quote('N/A'));
 
         $result = $this->adapter->fetchOne(
@@ -132,8 +132,8 @@ describe('SQL Helper Methods - Conditional Logic', function () {
     });
 });
 
-describe('SQL Helper Methods - Date Functions', function () {
-    it('adds days to date', function () {
+describe('SQL Helper Methods - Date Functions', function (): void {
+    it('adds days to date', function (): void {
         $expr = $this->adapter->getDateAddSql(
             $this->adapter->quote('2025-01-01'),
             7,
@@ -145,7 +145,7 @@ describe('SQL Helper Methods - Date Functions', function () {
         expect($result)->toBe('2025-01-08');
     });
 
-    it('adds months to date', function () {
+    it('adds months to date', function (): void {
         $expr = $this->adapter->getDateAddSql(
             $this->adapter->quote('2025-01-15'),
             2,
@@ -157,7 +157,7 @@ describe('SQL Helper Methods - Date Functions', function () {
         expect($result)->toContain('2025-03');
     });
 
-    it('adds seconds to a date and time and keeps the time', function () {
+    it('adds seconds to a date and time and keeps the time', function (): void {
         $expr = $this->adapter->getDateTimeAddSql(
             $this->adapter->quote('2025-01-01 22:30:00'),
             7200,
@@ -169,7 +169,7 @@ describe('SQL Helper Methods - Date Functions', function () {
         expect(substr((string) $result, 0, 19))->toBe('2025-01-02 00:30:00');
     });
 
-    it('subtracts a negative interval from a date and time and keeps the time', function () {
+    it('subtracts a negative interval from a date and time and keeps the time', function (): void {
         // A time zone west of UTC gives a negative offset
         $expr = $this->adapter->getDateTimeAddSql(
             $this->adapter->quote('2025-01-02 00:30:00'),
@@ -182,7 +182,7 @@ describe('SQL Helper Methods - Date Functions', function () {
         expect(substr((string) $result, 0, 19))->toBe('2025-01-01 22:30:00');
     });
 
-    it('formats the hour of a date with literal minutes', function () {
+    it('formats the hour of a date with literal minutes', function (): void {
         $expr = $this->adapter->getDateFormatSql(
             $this->adapter->quote('2025-01-15 14:30:45'),
             '%Y-%m-%d %H:00',
@@ -193,7 +193,7 @@ describe('SQL Helper Methods - Date Functions', function () {
         expect($result)->toBe('2025-01-15 14:00');
     });
 
-    it('subtracts days from date', function () {
+    it('subtracts days from date', function (): void {
         $expr = $this->adapter->getDateSubSql(
             $this->adapter->quote('2025-01-10'),
             5,
@@ -205,7 +205,7 @@ describe('SQL Helper Methods - Date Functions', function () {
         expect($result)->toBe('2025-01-05');
     });
 
-    it('formats date correctly', function () {
+    it('formats date correctly', function (): void {
         $expr = $this->adapter->getDateFormatSql(
             $this->adapter->quote('2025-01-15 14:30:45'),
             '%Y-%m-%d',
@@ -216,7 +216,7 @@ describe('SQL Helper Methods - Date Functions', function () {
         expect($result)->toBe('2025-01-15');
     });
 
-    it('extracts date part from datetime', function () {
+    it('extracts date part from datetime', function (): void {
         $expr = $this->adapter->getDatePartSql(
             $this->adapter->quote('2025-01-15 14:30:45'),
         );
@@ -226,7 +226,7 @@ describe('SQL Helper Methods - Date Functions', function () {
         expect($result)->toBe('2025-01-15');
     });
 
-    it('extracts a part of a date', function (string $date, string $unit, int $expected) {
+    it('extracts a part of a date', function (string $date, string $unit, int $expected): void {
         $expr = $this->adapter->getDateExtractSql($this->adapter->quote($date), $unit);
 
         expect((int) $this->adapter->fetchOne("SELECT {$expr} AS part"))->toBe($expected);
@@ -235,7 +235,7 @@ describe('SQL Helper Methods - Date Functions', function () {
         'month' => ['2025-03-15', AdapterInterface::INTERVAL_MONTH, 3],
     ]);
 
-    it('converts to unix timestamp', function () {
+    it('converts to unix timestamp', function (): void {
         $expr = $this->adapter->getUnixTimestamp(
             $this->adapter->quote('2025-01-01 00:00:00'),
         );
@@ -245,7 +245,7 @@ describe('SQL Helper Methods - Date Functions', function () {
         expect((int) $result)->toBe(1735689600);
     });
 
-    it('converts from unix timestamp', function () {
+    it('converts from unix timestamp', function (): void {
         $expr = $this->adapter->fromUnixtime(1735689600);
 
         $result = $this->adapter->fetchOne("SELECT {$expr} as datetime");
@@ -254,8 +254,8 @@ describe('SQL Helper Methods - Date Functions', function () {
     });
 });
 
-describe('SQL Helper Methods - Aggregate Functions', function () {
-    it('calculates LEAST of multiple values', function () {
+describe('SQL Helper Methods - Aggregate Functions', function (): void {
+    it('calculates LEAST of multiple values', function (): void {
         $expr = $this->adapter->getLeastSql(['10', '5', '20', '3']);
 
         $result = $this->adapter->fetchOne("SELECT {$expr} as min_value");
@@ -263,7 +263,7 @@ describe('SQL Helper Methods - Aggregate Functions', function () {
         expect((int) $result)->toBe(3);
     });
 
-    it('calculates GREATEST of multiple values', function () {
+    it('calculates GREATEST of multiple values', function (): void {
         $expr = $this->adapter->getGreatestSql(['10', '5', '20', '3']);
 
         $result = $this->adapter->fetchOne("SELECT {$expr} as max_value");
@@ -271,7 +271,7 @@ describe('SQL Helper Methods - Aggregate Functions', function () {
         expect((int) $result)->toBe(20);
     });
 
-    it('calculates standard deviation', function () {
+    it('calculates standard deviation', function (): void {
         $expr = $this->adapter->getStandardDeviationSql('value');
 
         $result = $this->adapter->fetchOne(
@@ -296,22 +296,22 @@ describe('SQL Helper Methods - Aggregate Functions', function () {
     });
 });
 
-describe('SQL Helper Methods - Expr Objects', function () {
-    it('does not quote Expr objects', function () {
+describe('SQL Helper Methods - Expr Objects', function (): void {
+    it('does not quote Expr objects', function (): void {
         $expr = new Expr('COUNT(*)');
         $quoted = $this->adapter->quote($expr);
 
         expect($quoted)->toBe('COUNT(*)');
     });
 
-    it('handles Expr in quoteInto', function () {
+    it('handles Expr in quoteInto', function (): void {
         $expr = new Expr('NOW()');
         $sql = $this->adapter->quoteInto('created_at < ?', $expr);
 
         expect($sql)->toBe('created_at < NOW()');
     });
 
-    it('uses Expr in complex queries', function () {
+    it('uses Expr in complex queries', function (): void {
         // Use database-agnostic helper method for Unix timestamp
         $expr = $this->adapter->getUnixTimestampExpr();
 
@@ -321,8 +321,8 @@ describe('SQL Helper Methods - Expr Objects', function () {
     });
 });
 
-describe('SQL Helper Methods - JSON Functions', function () {
-    beforeEach(function () {
+describe('SQL Helper Methods - JSON Functions', function (): void {
+    beforeEach(function (): void {
         $table = $this->adapter->newTable('test_json_helpers');
         $table->addColumn('id', \Maho\Db\Ddl\Table::TYPE_INTEGER, null, [
             'identity' => true,
@@ -352,13 +352,13 @@ describe('SQL Helper Methods - JSON Functions', function () {
         ]);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         $this->adapter->dropTemporaryTable('test_json_helpers');
     });
 
     // --- getJsonExtractExpr ---
 
-    it('extracts a top-level string value from JSON', function () {
+    it('extracts a top-level string value from JSON', function (): void {
         $expr = $this->adapter->getJsonExtractExpr('data', '$.name');
 
         $result = $this->adapter->fetchOne(
@@ -368,7 +368,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect($result)->toBe('Alice');
     });
 
-    it('extracts a numeric value from JSON', function () {
+    it('extracts a numeric value from JSON', function (): void {
         $expr = $this->adapter->getJsonExtractExpr('data', '$.age');
 
         $result = $this->adapter->fetchOne(
@@ -378,7 +378,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect((int) $result)->toBe(30);
     });
 
-    it('extracts a nested value from JSON', function () {
+    it('extracts a nested value from JSON', function (): void {
         $expr = $this->adapter->getJsonExtractExpr('data', '$.address.city');
 
         $result = $this->adapter->fetchOne(
@@ -388,7 +388,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect($result)->toBe('Paris');
     });
 
-    it('returns null for missing JSON path', function () {
+    it('returns null for missing JSON path', function (): void {
         $expr = $this->adapter->getJsonExtractExpr('data', '$.missing');
 
         $result = $this->adapter->fetchOne(
@@ -398,7 +398,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect($result)->toBeNull();
     });
 
-    it('extracts a value by array index from JSON', function () {
+    it('extracts a value by array index from JSON', function (): void {
         $expr = $this->adapter->getJsonExtractExpr('data', '$.tags[1]');
 
         $result = $this->adapter->fetchOne(
@@ -410,7 +410,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
 
     // --- getJsonSearchExpr ---
 
-    it('finds a value at an exact JSON path', function () {
+    it('finds a value at an exact JSON path', function (): void {
         $expr = $this->adapter->getJsonSearchExpr('data', 'sku', '$.attribute');
 
         $result = $this->adapter->fetchOne(
@@ -420,7 +420,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect((int) $result)->toBe(4);
     });
 
-    it('does not find a non-matching value at exact path', function () {
+    it('does not find a non-matching value at exact path', function (): void {
         $expr = $this->adapter->getJsonSearchExpr('data', 'color', '$.attribute');
 
         $result = $this->adapter->fetchOne(
@@ -430,7 +430,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect($result)->toBeFalsy();
     });
 
-    it('finds a value with recursive wildcard search', function () {
+    it('finds a value with recursive wildcard search', function (): void {
         $expr = $this->adapter->getJsonSearchExpr('data', 'sku', '$**.attribute');
 
         $result = $this->adapter->fetchOne(
@@ -440,7 +440,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect((int) $result)->toBe(5);
     });
 
-    it('does not find a missing value with recursive wildcard', function () {
+    it('does not find a missing value with recursive wildcard', function (): void {
         $expr = $this->adapter->getJsonSearchExpr('data', 'color', '$**.attribute');
 
         $result = $this->adapter->fetchOne(
@@ -450,7 +450,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect($result)->toBeFalsy();
     });
 
-    it('finds a deeply nested value with recursive wildcard', function () {
+    it('finds a deeply nested value with recursive wildcard', function (): void {
         $expr = $this->adapter->getJsonSearchExpr('data', 'weight', '$**.attribute');
 
         $result = $this->adapter->fetchOne(
@@ -460,17 +460,17 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect((int) $result)->toBe(6);
     });
 
-    it('filters rows using recursive wildcard in WHERE clause', function () {
+    it('filters rows using recursive wildcard in WHERE clause', function (): void {
         $expr = $this->adapter->getJsonSearchExpr('data', 'sku', '$**.attribute');
 
         $results = $this->adapter->fetchCol(
             "SELECT id FROM test_json_helpers WHERE {$expr} ORDER BY id",
         );
 
-        expect(array_map('intval', $results))->toBe([4, 5]);
+        expect(array_map(intval(...), $results))->toBe([4, 5]);
     });
 
-    it('finds a value containing double quotes with recursive wildcard', function () {
+    it('finds a value containing double quotes with recursive wildcard', function (): void {
         $expr = $this->adapter->getJsonSearchExpr('data', '8" bolt', '$**.attribute');
 
         $result = $this->adapter->fetchOne(
@@ -480,7 +480,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect((int) $result)->toBe(10);
     });
 
-    it('finds a value containing backslashes with recursive wildcard', function () {
+    it('finds a value containing backslashes with recursive wildcard', function (): void {
         $expr = $this->adapter->getJsonSearchExpr('data', 'back\\slash', '$**.attribute');
 
         $result = $this->adapter->fetchOne(
@@ -492,7 +492,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
 
     // --- getJsonContainsExpr ---
 
-    it('checks if JSON contains a string at a path', function () {
+    it('checks if JSON contains a string at a path', function (): void {
         $expr = $this->adapter->getJsonContainsExpr('data', '"active"', '$.status');
 
         $result = $this->adapter->fetchOne(
@@ -502,7 +502,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect((int) $result)->toBe(7);
     });
 
-    it('checks if JSON array contains a value', function () {
+    it('checks if JSON array contains a value', function (): void {
         $expr = $this->adapter->getJsonContainsExpr('data', '"js"', '$.tags');
 
         $result = $this->adapter->fetchOne(
@@ -512,7 +512,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect((int) $result)->toBe(3);
     });
 
-    it('does not find a missing value in JSON array', function () {
+    it('does not find a missing value in JSON array', function (): void {
         $expr = $this->adapter->getJsonContainsExpr('data', '"ruby"', '$.tags');
 
         $result = $this->adapter->fetchOne(
@@ -522,7 +522,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect($result)->toBeFalsy();
     });
 
-    it('checks if top-level JSON array contains a value', function () {
+    it('checks if top-level JSON array contains a value', function (): void {
         $expr = $this->adapter->getJsonContainsExpr('data', '"banana"');
 
         $result = $this->adapter->fetchOne(
@@ -532,7 +532,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect((int) $result)->toBe(9);
     });
 
-    it('checks if JSON contains a numeric value', function () {
+    it('checks if JSON contains a numeric value', function (): void {
         $expr = $this->adapter->getJsonContainsExpr('data', '20', '$.scores');
 
         $result = $this->adapter->fetchOne(
@@ -542,7 +542,7 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect((int) $result)->toBe(8);
     });
 
-    it('does not false-positive on substring attribute matches with recursive wildcard', function () {
+    it('does not false-positive on substring attribute matches with recursive wildcard', function (): void {
         // "price" should NOT match row 12 which has "special_price"
         // This was a bug with the old LIKE '%"attribute":"price"%' approach
         $expr = $this->adapter->getJsonSearchExpr('data', 'price', '$**.attribute');
@@ -554,12 +554,12 @@ describe('SQL Helper Methods - JSON Functions', function () {
         expect($result)->toBeFalsy();
     });
 
-    it('throws on wildcard path in getJsonContainsExpr', function () {
+    it('throws on wildcard path in getJsonContainsExpr', function (): void {
         expect(fn() => $this->adapter->getJsonContainsExpr('data', '"test"', '$**.key'))
             ->toThrow(\InvalidArgumentException::class);
     });
 
-    it('throws on wildcard path in getJsonExtractExpr on PostgreSQL', function () {
+    it('throws on wildcard path in getJsonExtractExpr on PostgreSQL', function (): void {
         if (!$this->adapter instanceof \Maho\Db\Adapter\Pdo\Pgsql) {
             $this->markTestSkipped('PostgreSQL-specific test');
         }

@@ -39,7 +39,7 @@ function customerResetTokenCreatedAt(?int $ageHours): ?string
     return $ageHours === null ? null : gmdate('Y-m-d H:i:s', time() - $ageHours * 3600);
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->customer = Mage::getModel('customer/customer')
         ->setWebsiteId(1)
         ->setStoreId(1)
@@ -51,13 +51,13 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     $this->customer->delete();
     Mage::unregister('isSecureArea');
 });
 
-it('stores the hash of a new reset token and accepts only the token', function () {
+it('stores the hash of a new reset token and accepts only the token', function (): void {
     $this->customer->changeResetPasswordLinkToken(CUSTOMER_RESET_TOKEN);
     $reloaded = Mage::getModel('customer/customer')->load($this->customer->getId());
 
@@ -66,7 +66,7 @@ it('stores the hash of a new reset token and accepts only the token', function (
         ->and($reloaded->validateResetPasswordLinkToken((string) $reloaded->getRpToken()))->toBeFalse();
 });
 
-it('validates a reset token', function (?string $stored, ?int $ageHours, string $presented, bool $expected) {
+it('validates a reset token', function (?string $stored, ?int $ageHours, string $presented, bool $expected): void {
     $customer = Mage::getModel('customer/customer');
     $customer->setRpToken($stored);
     $customer->setRpTokenCreatedAt(customerResetTokenCreatedAt($ageHours));
@@ -84,7 +84,7 @@ it('validates a reset token', function (?string $stored, ?int $ageHours, string 
     'empty token' => [hash('sha256', ''), 0, '', false],
 ]);
 
-it('puts the token, not the stored hash, in each email link', function (string $send, string $templateId) {
+it('puts the token, not the stored hash, in each email link', function (string $send, string $templateId): void {
     $spy = customerResetTokenSpy((int) $this->customer->getId());
     $spy->{$send}();
 
@@ -107,7 +107,7 @@ it('puts the token, not the stored hash, in each email link', function (string $
     'magic link' => ['sendMagicLinkEmail', 'customer_login_magic_link_email_template'],
 ]);
 
-it('logs in with the token of a magic link email and refuses the stored hash', function () {
+it('logs in with the token of a magic link email and refuses the stored hash', function (): void {
     Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '1');
     $spy = customerResetTokenSpy((int) $this->customer->getId());
     $spy->sendMagicLinkEmail();

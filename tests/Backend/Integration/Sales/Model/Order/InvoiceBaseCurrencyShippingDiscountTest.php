@@ -49,7 +49,7 @@ it('invoices shipping and its discount once in each currency', function (
         $shippingCoupon = $replacementItemPrice === null ? 0.01 : 0.05;
         $coupon = 'SHIPPING-ONLY-' . uniqid();
         $rule = Mage::getModel('salesrule/rule')->setName('Fixed shipping discount')->setIsActive(true)
-            ->setWebsiteIds([(int) $store->getWebsiteId()])->setCustomerGroupIds([$groupId])
+            ->setWebsiteIds([$store->getWebsiteId()])->setCustomerGroupIds([$groupId])
             ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_SPECIFIC)->setCouponCode($coupon)
             ->setSimpleAction(Mage_SalesRule_Model_Rule::BY_FIXED_ACTION)->setDiscountAmount($shippingCoupon)->setApplyToShipping(true);
         $rule->loadPost(['actions' => [
@@ -58,7 +58,7 @@ it('invoices shipping and its discount once in each currency', function (
         ]])->save();
         if ($discountItems) {
             Mage::getModel('salesrule/rule')->setName('Half off the items')->setIsActive(true)
-                ->setWebsiteIds([(int) $store->getWebsiteId()])->setCustomerGroupIds([$groupId])
+                ->setWebsiteIds([$store->getWebsiteId()])->setCustomerGroupIds([$groupId])
                 ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_NO_COUPON)
                 ->setSimpleAction(Mage_SalesRule_Model_Rule::BY_PERCENT_ACTION)->setDiscountAmount(50)->save();
         }
@@ -94,7 +94,7 @@ it('invoices shipping and its discount once in each currency', function (
                 ->setSku('shipping-only-discount-' . uniqid())->setName('Shipping discount product')->setWeight(1.0)->setPrice($index === 0 ? ($replacementItemPrice ?? 10.0) : 10.0)
                 ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
                 ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-                ->setTaxClassId(0)->setWebsiteIds([(int) $store->getWebsiteId()])
+                ->setTaxClassId(0)->setWebsiteIds([$store->getWebsiteId()])
                 ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 20])
                 ->save();
             $loaded = Mage::getModel('catalog/product')->setStoreId($store->getId())->load($product->getId());

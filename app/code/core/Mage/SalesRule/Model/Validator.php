@@ -325,7 +325,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
             if (!$this->_canProcessRule($rule, $address) || !$rule->getActions()->validate($item)) {
                 continue;
             }
-            $qty = (float) $this->_getItemQty($item, $rule);
+            $qty = $this->_getItemQty($item, $rule);
             if ($this->projectedDiscounts === null && $rule::class === Mage_SalesRule_Model_Rule::class
                 && $rule->getSimpleAction() === Mage_SalesRule_Model_Rule::CART_FIXED_ACTION
             ) {
@@ -385,7 +385,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
             if ($percent <= 0) {
                 continue;
             }
-            $qty = (float) self::_getItemQty($item, $rule);
+            $qty = self::_getItemQty($item, $rule);
             $step = $rule->getDiscountStep();
             if ($step) {
                 $qty = floor($qty / $step) * $step;
@@ -443,7 +443,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
         $quote = $item->getQuote();
         $rulePercent = min(100, $rule->getDiscountAmount());
         $itemKey = spl_object_id($item);
-        $totalQty = (float) $item->getTotalQty();
+        $totalQty = $item->getTotalQty();
 
         $discountAmount = 0;
         $baseDiscountAmount = 0;
@@ -813,7 +813,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      */
     protected function _roundWithDeltas(string $key, float $amount, Mage_Core_Model_Store $store): float
     {
-        return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_roundingDeltas);
+        return $this->roundDiscountWithDelta($amount, $key, $store, $this->_roundingDeltas);
     }
 
     /**
@@ -821,7 +821,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      */
     protected function _roundWithDeltasForBase(string $key, float $amount, Mage_Core_Model_Store $store): float
     {
-        return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_baseRoundingDeltas);
+        return $this->roundDiscountWithDelta($amount, $key, $store, $this->_baseRoundingDeltas);
     }
 
     /**
@@ -1223,7 +1223,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
         $this->reservedForLaterItems = [];
         $this->fixedItemAmount = null;
 
-        if (!$items) {
+        if ($items === []) {
             return $this;
         }
 
@@ -1241,7 +1241,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
                         continue;
                     }
                     if ($this->projectedDiscounts === null && $item::class === Mage_Sales_Model_Quote_Item::class) {
-                        $totalQty = (float) $item->getTotalQty();
+                        $totalQty = $item->getTotalQty();
                         $qty = $this->getRuleQty($totalQty, $rule);
                     } else {
                         $this->projectedDiscounts = [];
@@ -1344,7 +1344,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      */
     protected function _getItemQty(Mage_Sales_Model_Quote_Item_Abstract $item, Mage_SalesRule_Model_Rule $rule): float
     {
-        return $this->getRuleQty((float) $item->getTotalQty(), $rule);
+        return $this->getRuleQty($item->getTotalQty(), $rule);
     }
 
     private function getRuleQty(float $qty, Mage_SalesRule_Model_Rule $rule): float
@@ -1409,7 +1409,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
                 }
             }
         }
-        if (!empty($itemsSorted)) {
+        if ($itemsSorted !== []) {
             $items = array_merge($itemsSorted, $items);
         }
         return $items;

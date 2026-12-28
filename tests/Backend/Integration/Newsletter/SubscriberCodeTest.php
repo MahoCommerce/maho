@@ -33,13 +33,13 @@ function codeTestStatus(Mage_Newsletter_Model_Subscriber $subscriber): ?int
     return Mage::getModel('newsletter/subscriber')->load($subscriber->getId())->getStatus();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->getStore()->setConfig(Mage_Newsletter_Model_Subscriber::XML_PATH_SUCCESS_EMAIL_TEMPLATE, '');
     Mage::app()->getStore()->setConfig(Mage_Newsletter_Model_Subscriber::XML_PATH_UNSUBSCRIBE_EMAIL_TEMPLATE, '');
 });
 
-describe('matchesCode()', function () {
-    it('matches the stored code only', function () {
+describe('matchesCode()', function (): void {
+    it('matches the stored code only', function (): void {
         $subscriber = codeTestSubscriber('abc123');
 
         expect($subscriber->matchesCode('abc123'))->toBeTrue()
@@ -48,7 +48,7 @@ describe('matchesCode()', function () {
             ->and($subscriber->matchesCode(''))->toBeFalse();
     });
 
-    it('does not match a numeric string with the same value', function () {
+    it('does not match a numeric string with the same value', function (): void {
         $subscriber = codeTestSubscriber('1000');
 
         expect($subscriber->matchesCode('1e3'))->toBeFalse()
@@ -56,51 +56,51 @@ describe('matchesCode()', function () {
             ->and($subscriber->matchesCode(' 1000'))->toBeFalse();
     });
 
-    it('matches no code when the subscriber has no code', function () {
+    it('matches no code when the subscriber has no code', function (): void {
         expect(codeTestSubscriber(null)->matchesCode(''))->toBeFalse()
             ->and(codeTestSubscriber('')->matchesCode(''))->toBeFalse();
     });
 });
 
-describe('the model', function () {
-    it('confirms with the stored code', function () {
+describe('the model', function (): void {
+    it('confirms with the stored code', function (): void {
         $subscriber = codeTestSubscriber('nlcodetest0000000000000000000001');
 
         expect($subscriber->confirm('nlcodetest0000000000000000000001'))->toBeTrue()
             ->and(codeTestStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
     });
 
-    it('does not confirm with a numeric string that is only loosely equal', function () {
+    it('does not confirm with a numeric string that is only loosely equal', function (): void {
         $subscriber = codeTestSubscriber('1000');
 
         expect($subscriber->confirm('1e3'))->toBeFalse()
             ->and(codeTestStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_NOT_ACTIVE);
     });
 
-    it('does not confirm an empty code when the subscriber has no code', function () {
+    it('does not confirm an empty code when the subscriber has no code', function (): void {
         $subscriber = codeTestSubscriber(null);
 
         expect($subscriber->confirm(''))->toBeFalse()
             ->and(codeTestStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_NOT_ACTIVE);
     });
 
-    it('does not unsubscribe with a check code that is only loosely equal', function () {
+    it('does not unsubscribe with a check code that is only loosely equal', function (): void {
         $subscriber = codeTestSubscriber('1000', Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 
-        expect(fn() => $subscriber->setCheckCode('1e3')->unsubscribe())
+        expect(fn(): Mage_Newsletter_Model_Subscriber => $subscriber->setCheckCode('1e3')->unsubscribe())
             ->toThrow(Mage_Core_Exception::class, 'Invalid subscription confirmation code.')
             ->and(codeTestStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
     });
 
-    it('does not unsubscribe with an empty check code when the subscriber has no code', function () {
+    it('does not unsubscribe with an empty check code when the subscriber has no code', function (): void {
         $subscriber = codeTestSubscriber(null, Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 
-        expect(fn() => $subscriber->setCheckCode('')->unsubscribe())
+        expect(fn(): Mage_Newsletter_Model_Subscriber => $subscriber->setCheckCode('')->unsubscribe())
             ->toThrow(Mage_Core_Exception::class, 'Invalid subscription confirmation code.')
             ->and(codeTestStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
     });
 
-    it('unsubscribes with the stored check code', function () {
+    it('unsubscribes with the stored check code', function (): void {
         $subscriber = codeTestSubscriber('nlcodetest0000000000000000000002', Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
         $subscriber->setCheckCode('nlcodetest0000000000000000000002')->unsubscribe();
 
@@ -108,8 +108,8 @@ describe('the model', function () {
     });
 });
 
-describe('the service', function () {
-    it('does not confirm with a numeric string that is only loosely equal', function () {
+describe('the service', function (): void {
+    it('does not confirm with a numeric string that is only loosely equal', function (): void {
         $subscriber = codeTestSubscriber('1000');
 
         expect(fn() => Mage::getService('newsletter/subscriber')->confirm((int) $subscriber->getId(), '1e3'))
@@ -117,7 +117,7 @@ describe('the service', function () {
             ->and(codeTestStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_NOT_ACTIVE);
     });
 
-    it('does not show that a subscriber is confirmed to a wrong code', function () {
+    it('does not show that a subscriber is confirmed to a wrong code', function (): void {
         $subscriber = codeTestSubscriber('abc123', Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
         $service = Mage::getService('newsletter/subscriber');
 
@@ -126,7 +126,7 @@ describe('the service', function () {
             ->and($service->confirm((int) $subscriber->getId(), 'abc123')->getIsStatusChanged())->toBeFalsy();
     });
 
-    it('does not unsubscribe with a numeric string that is only loosely equal', function () {
+    it('does not unsubscribe with a numeric string that is only loosely equal', function (): void {
         $subscriber = codeTestSubscriber('1000', Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 
         expect(fn() => Mage::getService('newsletter/subscriber')->unsubscribe((int) $subscriber->getId(), '1e3'))
@@ -134,7 +134,7 @@ describe('the service', function () {
             ->and(codeTestStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
     });
 
-    it('does not unsubscribe with an empty code when the subscriber has no code', function () {
+    it('does not unsubscribe with an empty code when the subscriber has no code', function (): void {
         $subscriber = codeTestSubscriber(null, Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
 
         expect(fn() => Mage::getService('newsletter/subscriber')->unsubscribe((int) $subscriber->getId(), ''))
@@ -142,7 +142,7 @@ describe('the service', function () {
             ->and(codeTestStatus($subscriber))->toBe(Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
     });
 
-    it('unsubscribes with the stored code', function () {
+    it('unsubscribes with the stored code', function (): void {
         $subscriber = codeTestSubscriber('nlcodetest0000000000000000000003', Mage_Newsletter_Model_Subscriber::STATUS_SUBSCRIBED);
         Mage::getService('newsletter/subscriber')->unsubscribe((int) $subscriber->getId(), 'nlcodetest0000000000000000000003');
 

@@ -52,7 +52,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
                 }
             }
         }
-        if ($data) {
+        if ($data !== []) {
             $this->saveIndices($data, $object->getStoreId(), $forceId ?: (int) $object->getId());
         }
 

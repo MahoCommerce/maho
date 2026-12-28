@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('Mage_Catalog_Model_Product_Option_Type_File::resolveStoredPath()', function () {
-    beforeEach(function () {
+describe('Mage_Catalog_Model_Product_Option_Type_File::resolveStoredPath()', function (): void {
+    beforeEach(function (): void {
         $this->model = Mage::getModel('catalog/product_option_type_file');
         $this->quoteRel = $this->model->getQuoteTargetDir(true);
         $this->orderRel = $this->model->getOrderTargetDir(true);
@@ -18,67 +18,67 @@ describe('Mage_Catalog_Model_Product_Option_Type_File::resolveStoredPath()', fun
         $this->errorLevel = error_reporting(error_reporting() & ~E_USER_DEPRECATED);
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         error_reporting($this->errorLevel);
     });
 
-    it('resolves a quote path inside the quote directory', function () {
+    it('resolves a quote path inside the quote directory', function (): void {
         $value = ['quote_path' => $this->quoteRel . '/a/b/abc123.txt'];
         expect($this->model->resolveStoredPath($value, 'quote_path'))
             ->toBe($this->model->getQuoteTargetDir() . '/a/b/abc123.txt');
     });
 
-    it('resolves an order path inside the order directory', function () {
+    it('resolves an order path inside the order directory', function (): void {
         $value = ['order_path' => $this->orderRel . '/a/b/abc123.txt'];
         expect($this->model->resolveStoredPath($value, 'order_path'))
             ->toBe($this->model->getOrderTargetDir() . '/a/b/abc123.txt');
     });
 
-    it('rejects a quote path that traverses out of the quote directory', function () {
+    it('rejects a quote path that traverses out of the quote directory', function (): void {
         $value = ['quote_path' => $this->quoteRel . '/../../../../app/etc/local.xml'];
         expect($this->model->resolveStoredPath($value, 'quote_path'))->toBeNull();
     });
 
-    it('rejects an order path that traverses with backslashes', function () {
+    it('rejects an order path that traverses with backslashes', function (): void {
         $value = ['order_path' => $this->orderRel . '\\..\\..\\..\\..\\app\\etc\\local.xml'];
         expect($this->model->resolveStoredPath($value, 'order_path'))->toBeNull();
     });
 
-    it('rejects a path that points at a different directory of the install', function () {
+    it('rejects a path that points at a different directory of the install', function (): void {
         $value = ['quote_path' => '/app/etc/local.xml'];
         expect($this->model->resolveStoredPath($value, 'quote_path'))->toBeNull();
     });
 
-    it('rejects an order path stored under the quote directory', function () {
+    it('rejects an order path stored under the quote directory', function (): void {
         $value = ['order_path' => $this->quoteRel . '/a/b/abc123.txt'];
         expect($this->model->resolveStoredPath($value, 'order_path'))->toBeNull();
     });
 
-    it('rejects a missing, empty or non-string value', function () {
+    it('rejects a missing, empty or non-string value', function (): void {
         expect($this->model->resolveStoredPath([], 'quote_path'))->toBeNull();
         expect($this->model->resolveStoredPath(['quote_path' => ''], 'quote_path'))->toBeNull();
         expect($this->model->resolveStoredPath(['quote_path' => ['x']], 'quote_path'))->toBeNull();
     });
 });
 
-describe('Mage_Catalog_Model_Product_Option_Type_File::resolveStoragePath()', function () {
-    beforeEach(function () {
+describe('Mage_Catalog_Model_Product_Option_Type_File::resolveStoragePath()', function (): void {
+    beforeEach(function (): void {
         $this->model = Mage::getModel('catalog/product_option_type_file');
         $this->quoteRel = $this->model->getQuoteTargetDir(true);
         $this->orderRel = $this->model->getOrderTargetDir(true);
     });
 
-    it('maps a stored quote path to the quote directory of the custom_options mount', function () {
+    it('maps a stored quote path to the quote directory of the custom_options mount', function (): void {
         $value = ['quote_path' => $this->quoteRel . '/a/b/abc123.txt'];
         expect($this->model->resolveStoragePath($value, 'quote_path'))->toBe('quote/a/b/abc123.txt');
     });
 
-    it('maps a stored order path to the order directory of the custom_options mount', function () {
+    it('maps a stored order path to the order directory of the custom_options mount', function (): void {
         $value = ['order_path' => $this->orderRel . '/a/b/abc123.txt'];
         expect($this->model->resolveStoragePath($value, 'order_path'))->toBe('order/a/b/abc123.txt');
     });
 
-    it('rejects a traversal, a foreign directory and a mismatched key', function () {
+    it('rejects a traversal, a foreign directory and a mismatched key', function (): void {
         expect($this->model->resolveStoragePath(['quote_path' => $this->quoteRel . '/../../etc/x'], 'quote_path'))->toBeNull();
         expect($this->model->resolveStoragePath(['quote_path' => '/app/etc/local.xml'], 'quote_path'))->toBeNull();
         expect($this->model->resolveStoragePath(['order_path' => $this->quoteRel . '/a/b/c.txt'], 'order_path'))->toBeNull();
@@ -87,7 +87,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_File::resolveStoragePath()', fu
     });
 });
 
-describe('Mage_Catalog_Model_Product_Option_Type_File on the custom_options mount', function () {
+describe('Mage_Catalog_Model_Product_Option_Type_File on the custom_options mount', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_custom_options_' . uniqid();
         mkdir($this->root, 0777, true);

@@ -14,8 +14,8 @@ uses(Tests\MahoBackendTestCase::class)->group('backend', 'db', 'timestamp');
 // The fix moves the bump into PHP _beforeSave(); these tests prove it works regardless
 // of engine, since the test suite runs against whichever DB is configured.
 
-describe('timestamp auto-bump', function () {
-    test('payment/restriction stamps created_at and bumps updated_at on save', function () {
+describe('timestamp auto-bump', function (): void {
+    test('payment/restriction stamps created_at and bumps updated_at on save', function (): void {
         $resource = Mage::getSingleton('core/resource');
         $conn = $resource->getConnection('core_write');
         $table = $resource->getTableName('payment/restriction');
@@ -50,7 +50,7 @@ describe('timestamp auto-bump', function () {
         $final->delete();
     });
 
-    test('core/flag stamps last_update on save and bumps it on re-save', function () {
+    test('core/flag stamps last_update on save and bumps it on re-save', function (): void {
         $resource = Mage::getSingleton('core/resource');
         $conn = $resource->getConnection('core_write');
         $table = $resource->getTableName('core/flag');

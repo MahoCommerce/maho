@@ -80,11 +80,11 @@ function cifSetFallback(string $value): void
     }
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     cifSetFallback('1');
 });
 
-it('borrows the image of the first product by position, lowest entity id breaking ties', function () {
+it('borrows the image of the first product by position, lowest entity id breaking ties', function (): void {
     $first = cifCreateProduct('cif-a-' . uniqid(), '/c/i/cif-a.jpg');
     $second = cifCreateProduct('cif-b-' . uniqid(), '/c/i/cif-b.jpg');
     $third = cifCreateProduct('cif-c-' . uniqid(), '/c/i/cif-c.jpg');
@@ -96,25 +96,25 @@ it('borrows the image of the first product by position, lowest entity id breakin
     expect($category->getFallbackImage())->toBe('/c/i/cif-b.jpg');
 });
 
-it('exposes the borrowed image through getImageUrl() and getImagePath()', function () {
+it('exposes the borrowed image through getImageUrl() and getImagePath()', function (): void {
     $product = cifCreateProduct('cif-url-' . uniqid(), '/c/i/cif-url.jpg');
     $category = cifCreateCategory('CIF Url', [$product => 0]);
 
     $mediaConfig = Mage::getSingleton('catalog/product_media_config');
 
     expect($category->getImageUrl())->toBe((string) $mediaConfig->getMediaUrl('/c/i/cif-url.jpg'))
-        ->and(withoutDeprecations(fn() => $category->getImagePath()))->toBe((string) $mediaConfig->getMediaPath('/c/i/cif-url.jpg'));
+        ->and(withoutDeprecations(fn(): string => $category->getImagePath()))->toBe((string) $mediaConfig->getMediaPath('/c/i/cif-url.jpg'));
 });
 
-it('keeps a manually uploaded category image ahead of the product one', function () {
+it('keeps a manually uploaded category image ahead of the product one', function (): void {
     $product = cifCreateProduct('cif-manual-' . uniqid(), '/c/i/cif-product.jpg');
     $category = cifCreateCategory('CIF Manual', [$product => 0], 'cif-category.jpg');
 
     expect($category->getImageUrl())->toBe(Mage::getBaseUrl('media') . 'catalog/category/cif-category.jpg')
-        ->and(withoutDeprecations(fn() => $category->getImagePath()))->toBe(Mage::getBaseDir('media') . '/catalog/category/cif-category.jpg');
+        ->and(withoutDeprecations(fn(): string => $category->getImagePath()))->toBe(Mage::getBaseDir('media') . '/catalog/category/cif-category.jpg');
 });
 
-it('skips products that are disabled, not visible in catalog, or have no image', function () {
+it('skips products that are disabled, not visible in catalog, or have no image', function (): void {
     $noImage = cifCreateProduct('cif-noimg-' . uniqid(), null);
 
     $placeholder = cifCreateProduct('cif-placeholder-' . uniqid(), 'no_selection');
@@ -140,7 +140,7 @@ it('skips products that are disabled, not visible in catalog, or have no image',
     expect($category->getFallbackImage())->toBe('/c/i/cif-good.jpg');
 });
 
-it('reaches into child categories for an anchor category holding no products of its own', function () {
+it('reaches into child categories for an anchor category holding no products of its own', function (): void {
     $childProduct = cifCreateProduct('cif-anchor-child-' . uniqid(), '/c/i/cif-anchor-child.jpg');
 
     $anchor = cifCreateCategory('CIF Anchor', [], null, null, true);
@@ -152,7 +152,7 @@ it('reaches into child categories for an anchor category holding no products of 
     expect($anchor->getFallbackImage())->toBe('/c/i/cif-anchor-child.jpg');
 });
 
-it('prefers a product assigned directly to an anchor category over one inherited from a child', function () {
+it('prefers a product assigned directly to an anchor category over one inherited from a child', function (): void {
     $childProduct = cifCreateProduct('cif-anchor-inh-' . uniqid(), '/c/i/cif-anchor-inherited.jpg');
     $directProduct = cifCreateProduct('cif-anchor-dir-' . uniqid(), '/c/i/cif-anchor-direct.jpg');
 
@@ -165,7 +165,7 @@ it('prefers a product assigned directly to an anchor category over one inherited
     expect($anchor->getFallbackImage())->toBe('/c/i/cif-anchor-direct.jpg');
 });
 
-it('resolves an anchor category in the scope it was loaded in', function () {
+it('resolves an anchor category in the scope it was loaded in', function (): void {
     $childProduct = cifCreateProduct('cif-anchor-scope-' . uniqid(), '/c/i/cif-anchor-scope.jpg');
 
     $anchor = cifCreateCategory('CIF Anchor Scope', [], null, null, true);
@@ -194,7 +194,7 @@ dataset('lean category attribute lists', [
     'GraphQL provider' => [['name', 'is_active', 'is_anchor', 'position', 'level', 'children_count', 'image']],
 ]);
 
-it('reaches into child categories for an anchor loaded through an API attribute list', function (array $attributes) {
+it('reaches into child categories for an anchor loaded through an API attribute list', function (array $attributes): void {
     $childProduct = cifCreateProduct('cif-anchor-lean-' . uniqid(), '/c/i/cif-anchor-lean.jpg');
 
     $anchor = cifCreateCategory('CIF Anchor Lean', [], null, null, true);
@@ -209,7 +209,7 @@ it('reaches into child categories for an anchor loaded through an API attribute 
         ->and($lean->getFallbackImage())->toBe('/c/i/cif-anchor-lean.jpg');
 })->with('lean category attribute lists');
 
-it('ignores child category products when the category is not an anchor', function () {
+it('ignores child category products when the category is not an anchor', function (): void {
     $childProduct = cifCreateProduct('cif-noanchor-' . uniqid(), '/c/i/cif-noanchor.jpg');
 
     $parent = cifCreateCategory('CIF No Anchor', [], null, null, false);
@@ -220,15 +220,15 @@ it('ignores child category products when the category is not an anchor', functio
     expect($parent->getFallbackImage())->toBeNull();
 });
 
-it('returns nothing when the category holds no usable product', function () {
+it('returns nothing when the category holds no usable product', function (): void {
     $category = cifCreateCategory('CIF Empty', []);
 
     expect($category->getFallbackImage())->toBeNull()
         ->and($category->getImageUrl())->toBe('')
-        ->and(withoutDeprecations(fn() => $category->getImagePath()))->toBe('');
+        ->and(withoutDeprecations(fn(): string => $category->getImagePath()))->toBe('');
 });
 
-it('ships switched off so an upgrade does not change how existing categories render', function () {
+it('ships switched off so an upgrade does not change how existing categories render', function (): void {
     // beforeEach() turns the flag on for the other cases, so assert against the shipped default
     // node rather than the runtime store config
     $default = Mage::getConfig()->getNode('default/' . Mage_Catalog_Model_Category::XML_PATH_IMAGE_FALLBACK);
@@ -236,7 +236,7 @@ it('ships switched off so an upgrade does not change how existing categories ren
     expect((string) $default)->toBe('0');
 });
 
-it('does nothing when the fallback is switched off', function () {
+it('does nothing when the fallback is switched off', function (): void {
     $product = cifCreateProduct('cif-off-' . uniqid(), '/c/i/cif-off.jpg');
     $category = cifCreateCategory('CIF Off', [$product => 0]);
 
@@ -246,7 +246,7 @@ it('does nothing when the fallback is switched off', function () {
         ->and($category->getImageUrl())->toBe('');
 });
 
-it('follows the catalog instead of caching a stale image across model loads', function () {
+it('follows the catalog instead of caching a stale image across model loads', function (): void {
     $first = cifCreateProduct('cif-stale-a-' . uniqid(), '/c/i/cif-stale-a.jpg');
     $category = cifCreateCategory('CIF Stale', [$first => 1]);
 

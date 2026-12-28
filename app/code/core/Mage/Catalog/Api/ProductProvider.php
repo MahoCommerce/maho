@@ -123,7 +123,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 $store = StoreContext::getStore();
                 $currencyCode = $store->getCurrentCurrencyCode();
                 if ($currencyCode !== $store->getBaseCurrencyCode()) {
-                    $rate = (float) \Mage::helper('directory')->getRate($store->getBaseCurrencyCode(), (string) $currencyCode);
+                    $rate = (float) \Mage::helper('directory')->getRate($store->getBaseCurrencyCode(), $currencyCode);
                     if ($rate > 0) {
                         $this->displayRate = $rate;
                     }
@@ -153,15 +153,15 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         if ($rate === null) {
             $dto->currency = $store->getBaseCurrencyCode();
             foreach ($dto->variants as &$variant) {
-                $variant['price'] = (float) $store->roundPrice($variant['price']);
-                $variant['finalPrice'] = (float) $store->roundPrice($variant['finalPrice']);
-                $variant['referencePrice'] = $variant['referencePrice'] === null ? null : (float) $store->roundPrice($variant['referencePrice']);
+                $variant['price'] = $store->roundPrice($variant['price']);
+                $variant['finalPrice'] = $store->roundPrice($variant['finalPrice']);
+                $variant['referencePrice'] = $variant['referencePrice'] === null ? null : $store->roundPrice($variant['referencePrice']);
             }
             unset($variant);
             return;
         }
 
-        $convertAmount = fn(float $value): float => (float) $store->roundPrice($value * $rate);
+        $convertAmount = fn(float $value): float => $store->roundPrice($value * $rate);
         $convert = fn(?float $value): ?float => $value === null ? null : $convertAmount($value);
 
         $dto->price = $convert($dto->price);
@@ -490,7 +490,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             $collection->addAttributeToSelect('*');
             $this->applyBackendFilters($collection, $requestFilters, $search);
         } elseif (!empty($search)) {
-            $searchQuery = self::searchService()->prepare(StoreContext::getStoreId(), (string) $search);
+            $searchQuery = self::searchService()->prepare(StoreContext::getStoreId(), $search);
             $layer = \Mage::getModel('catalogsearch/layer');
         } elseif (!empty($requestFilters['categoryId'])) {
             $layer = \Mage::getModel('catalog/layer');
@@ -560,8 +560,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         } elseif (is_string($rawAttributeFilters) && $rawAttributeFilters !== '') {
             try {
                 $decoded = \Mage::helper('core')->jsonDecode($rawAttributeFilters);
-            } catch (\JsonException) {
-                throw new BadRequestHttpException('attributeFilters must be a valid JSON object');
+            } catch (\JsonException $e) {
+                throw new BadRequestHttpException('attributeFilters must be a valid JSON object', previous: $e);
             }
             if (is_array($decoded)) {
                 $attributeFilters = $decoded;
@@ -706,7 +706,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         }
 
         // Cache the results for non-search queries
-        if ($cacheKey !== null && !empty($products)) {
+        if ($cacheKey !== null && $products !== []) {
             $cacheData = [
                 'products' => array_map(fn(Product $dto): array => $dto->toArray(), $products),
                 'page' => $page,
@@ -1177,7 +1177,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
 
         // Tier prices
         $rawTiers = $product->getTierPrice();
-        if (is_array($rawTiers) && !empty($rawTiers)) {
+        if (is_array($rawTiers) && $rawTiers !== []) {
             $basePrice = (float) $product->getPrice();
             $dto->tierPrices = [];
             foreach ($rawTiers as $tp) {
@@ -1231,7 +1231,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      */
     private function batchLoadStockItems(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
 
@@ -1251,7 +1251,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      */
     private function batchLoadReviewSummaries(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
 
@@ -1277,7 +1277,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      */
     private function batchLoadCategoryIds(array $productIds): array
     {
-        if (empty($productIds)) {
+        if ($productIds === []) {
             return [];
         }
 
@@ -1411,7 +1411,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         $stockByProduct = $this->batchLoadStockItems($uniqueProductIds);
 
         $childProducts = [];
-        if ($isDynamic && !empty($uniqueProductIds)) {
+        if ($isDynamic && $uniqueProductIds !== []) {
             $collection = \Mage::getResourceModel('catalog/product_collection')
                 ->addIdFilter($uniqueProductIds)
                 ->addAttributeToSelect(['price', 'special_price', 'special_from_date', 'special_to_date'])

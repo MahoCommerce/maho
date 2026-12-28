@@ -14,7 +14,7 @@ uses(Tests\MahoBackendTestCase::class);
  * parameter takes another class, such as Maho\Event\Observer, stops with a TypeError each time it runs.
  */
 
-it('gives each configured cron job a method that accepts the schedule', function () {
+it('gives each configured cron job a method that accepts the schedule', function (): void {
     $offenders = [];
 
     foreach (Mage::helper('cron')->getConfiguredJobs() as $jobCode => $job) {

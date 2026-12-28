@@ -513,7 +513,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         $roundWeights = $this->roundWeights;
         $this->roundWeights = false;
         try {
-            return (float) $this->_getWeight($weight, $maxWeight);
+            return $this->_getWeight($weight, $maxWeight);
         } finally {
             $this->roundWeights = $roundWeights;
         }
@@ -583,7 +583,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 $qty = 1;
             }
 
-            if (!empty($decimalItems)) {
+            if ($decimalItems !== []) {
                 foreach ($decimalItems as $decimalItem) {
                     $fullItems = array_merge(
                         $fullItems,
@@ -717,7 +717,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
                 $bodyXml = new SimpleXMLElement($responseBody);
                 $code = $bodyXml->xpath('//GetQuoteResponse/Note/Condition/ConditionCode');
-                if (isset($code[0]) && (int) $code[0] == self::CONDITION_CODE_SERVICE_DATE_UNAVAILABLE) {
+                if (isset($code[0]) && (int) $code[0] === self::CONDITION_CODE_SERVICE_DATE_UNAVAILABLE) {
                     $debugPoint['info'] = sprintf(
                         Mage::helper('usa')->__('DHL service is not available at %s date'),
                         $date,
@@ -854,7 +854,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
                         $code = isset($nodeCondition->ConditionCode) ? (string) $nodeCondition->ConditionCode : 0;
                         $data = isset($nodeCondition->ConditionData) ? (string) $nodeCondition->ConditionData : '';
-                        $this->_errors[$code] = Mage::helper('usa')->__('Error #%s : %s', trim((string) $code), trim((string) $data));
+                        $this->_errors[$code] = Mage::helper('usa')->__('Error #%s : %s', trim((string) $code), trim($data));
                     } else {
                         if (isset($xml->GetQuoteResponse->BkgDetails->QtdShp)) {
                             foreach ($xml->GetQuoteResponse->BkgDetails->QtdShp as $quotedShipment) {
@@ -898,7 +898,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 $rate->setPrice($data['price_total']);
                 $result->append($rate);
             }
-        } elseif (!empty($this->_errors)) {
+        } elseif ($this->_errors !== []) {
             if ($this->_isShippingLabelFlag) {
                 Mage::throwException($responseError);
             }
@@ -925,7 +925,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             $baseCurrencyCode       = Mage::app()->getWebsite($this->_request->getWebsiteId())->getBaseCurrencyCode();
             $dhlProductDescription  = $this->getDhlProductTitle($dhlProduct);
 
-            if ($currencyCode != $baseCurrencyCode) {
+            if ($currencyCode !== $baseCurrencyCode) {
                 $rate = Mage::helper('directory')->getAnyRate($currencyCode, $baseCurrencyCode);
                 if ($rate === null) {
                     $this->_errors[] = Mage::helper('usa')->__('Exchange rate %s (Base Currency) -> %s not found. DHL method %s skipped', $currencyCode, $baseCurrencyCode, $dhlProductDescription);
@@ -1036,7 +1036,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             $this->_errors[] = Mage::helper('usa')->__('Please, specify origin country');
         }
 
-        if (!empty($this->_errors)) {
+        if ($this->_errors !== []) {
             return $this->_showError();
         }
 
@@ -1141,7 +1141,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             Mage::throwException(Mage::helper('usa')->__('Wrong Region.'));
         }
 
-        if ($originRegion == 'AM') {
+        if ($originRegion === 'AM') {
             $originRegion = '';
         }
 
@@ -1539,18 +1539,18 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                         $awbinfoData['service'] = (string) $shipmentInfo->ShipmentDesc;
                     }
 
-                    $awbinfoData['weight'] = (string) $shipmentInfo->Weight . ' ' . (string) $shipmentInfo->WeightUnit;
+                    $awbinfoData['weight'] = $shipmentInfo->Weight . ' ' . $shipmentInfo->WeightUnit;
 
                     $packageProgress = [];
                     if (isset($shipmentInfo->ShipmentEvent)) {
                         foreach ($shipmentInfo->ShipmentEvent as $shipmentEvent) {
                             $shipmentEventArray = [];
-                            $shipmentEventArray['activity'] = (string) $shipmentEvent->ServiceEvent->EventCode
-                                . ' ' . (string) $shipmentEvent->ServiceEvent->Description;
+                            $shipmentEventArray['activity'] = $shipmentEvent->ServiceEvent->EventCode
+                                . ' ' . $shipmentEvent->ServiceEvent->Description;
                             $shipmentEventArray['deliverydate'] = (string) $shipmentEvent->Date;
                             $shipmentEventArray['deliverytime'] = (string) $shipmentEvent->Time;
-                            $shipmentEventArray['deliverylocation'] = (string) $shipmentEvent->ServiceArea->Description
-                                . ' [' . (string) $shipmentEvent->ServiceArea->ServiceAreaCode . ']';
+                            $shipmentEventArray['deliverylocation'] = $shipmentEvent->ServiceArea->Description
+                                . ' [' . $shipmentEvent->ServiceArea->ServiceAreaCode . ']';
                             $packageProgress[] = $shipmentEventArray;
                         }
                         $awbinfoData['progressdetail'] = $packageProgress;
@@ -1562,7 +1562,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
         $result = Mage::getModel('shipping/tracking_result');
 
-        if (!empty($resultArr)) {
+        if ($resultArr !== []) {
             foreach ($resultArr as $trackNum => $data) {
                 $tracking = Mage::getModel('shipping/tracking_result_status');
                 $tracking->setCarrier($this->_code);
@@ -1573,14 +1573,14 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             }
         }
 
-        if (!empty($this->_errors) || empty($resultArr)) {
-            $resultArr = empty($this->_errors) ? $trackings : $this->_errors;
+        if ($this->_errors !== [] || $resultArr === []) {
+            $resultArr = $this->_errors === [] ? $trackings : $this->_errors;
             foreach ($resultArr as $trackNum => $err) {
                 $error = Mage::getModel('shipping/tracking_result_error');
                 $error->setCarrier($this->_code);
                 $error->setCarrierTitle($this->getConfigData('title'));
-                $error->setTracking(empty($this->_errors) ? $err : $trackNum);
-                $error->setErrorMessage(empty($this->_errors) ? $errorTitle : $err);
+                $error->setTracking($this->_errors === [] ? $err : $trackNum);
+                $error->setErrorMessage($this->_errors === [] ? $errorTitle : $err);
                 $result->append($error);
             }
         }
@@ -1594,7 +1594,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     #[\Override]
     protected function _getPerpackagePrice(float $cost, string $handlingType, float $handlingFee): float
     {
-        if ($handlingType == Mage_Shipping_Model_Carrier_Abstract::HANDLING_TYPE_PERCENT) {
+        if ($handlingType === Mage_Shipping_Model_Carrier_Abstract::HANDLING_TYPE_PERCENT) {
             return $cost + ($cost * $this->_numBoxes * $handlingFee / 100);
         }
 
@@ -1636,7 +1636,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         $destCountry = (string) $this->getCountryParams($destCountryCode)->getName();
         $isDomestic = (string) $this->getCountryParams($destCountryCode)->getDomestic();
 
-        if ($origCountry == $destCountry && $isDomestic) {
+        if ($origCountry === $destCountry && $isDomestic) {
             $this->_isDomestic = true;
         }
 

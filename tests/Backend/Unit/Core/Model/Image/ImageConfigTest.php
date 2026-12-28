@@ -14,7 +14,7 @@ use Maho\Storage\Url\StoreBaseUrlGenerator;
 
 uses(Tests\MahoBackendTestCase::class);
 
-describe('the watermark of the live image settings', function () {
+describe('the watermark of the live image settings', function (): void {
     beforeEach(function (): void {
         $this->root = sys_get_temp_dir() . '/maho_image_config_' . uniqid();
         mkdir($this->root, 0777, true);
@@ -78,7 +78,7 @@ it('gives the resized images a quality of 100 at most', function (): void {
     }
 });
 
-describe('the image settings of a theme and its parents', function () {
+describe('the image settings of a theme and its parents', function (): void {
     it('takes a value of the child theme first, a missing value from the parent, and the slot list of an entity from the child only', function (): void {
         $child = new \Maho\Simplexml\Element(
             '<images><slots><listing>100</listing></slots>'

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Put;
+use Mage\Core\Api\ConfigSetting;
 use Mage\Core\Api\ConfigSettingProcessor;
 use Mage\Core\Api\ConfigSettingProvider;
 use MahoCLI\Commands\ConfigDelete;
@@ -46,7 +47,7 @@ function configParityApi(string $method, string $path, array $body = [], array $
     $security = AdminApiParity::adminSecurity();
     $operation = $method === 'DELETE' ? new Delete() : new Put();
 
-    return AdminApiParity::api($request, fn() => new ConfigSettingProcessor($security, new ConfigSettingProvider($security))
+    return AdminApiParity::api($request, fn(): ?ConfigSetting => new ConfigSettingProcessor($security, new ConfigSettingProvider($security))
         ->process(null, $operation, ['path' => $path], ['request' => $request]));
 }
 
@@ -128,9 +129,9 @@ it('reloads the configuration after a save on every transport', function (): voi
 
 it('encrypts a secret on every transport', function (): void {
     $saves = [
-        'admin' => fn() => configParityAdmin('system', 'smtp', 'password', 'admin-secret'),
-        'api' => fn() => configParityApi('PUT', CONFIG_PARITY_SECRET, ['value' => 'api-secret']),
-        'cli' => fn() => configParityCli(new ConfigSet(), ['path' => CONFIG_PARITY_SECRET, 'value' => 'cli-secret', '--scope' => 'default', '--scope-id' => 0]),
+        'admin' => fn(): array => configParityAdmin('system', 'smtp', 'password', 'admin-secret'),
+        'api' => fn(): array => configParityApi('PUT', CONFIG_PARITY_SECRET, ['value' => 'api-secret']),
+        'cli' => fn(): array => configParityCli(new ConfigSet(), ['path' => CONFIG_PARITY_SECRET, 'value' => 'cli-secret', '--scope' => 'default', '--scope-id' => 0]),
     ];
     foreach ($saves as $transport => $save) {
         $save();

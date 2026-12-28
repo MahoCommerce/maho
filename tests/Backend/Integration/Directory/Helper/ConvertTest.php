@@ -34,31 +34,31 @@ function convertClear(): void
     Mage_Directory_Model_Resource_Currency::clearRateCache();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     convertClear();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     convertClear();
 });
 
-it('answers the rate between two named currencies', function () {
+it('answers the rate between two named currencies', function (): void {
     convertSaveRates(['XTJ' => ['XTK' => 1.25]]);
 
     expect(convertHelper()->getRate('XTJ', 'XTK'))->toBe(1.25);
 });
 
-it('answers null when the pair has no rate', function () {
+it('answers null when the pair has no rate', function (): void {
     expect(convertHelper()->getRate('XTJ', 'XTK'))->toBeNull();
 });
 
-it('answers one for a currency against itself, whatever the case', function () {
+it('answers one for a currency against itself, whatever the case', function (): void {
     expect(convertHelper()->getRate('XTJ', 'XTJ'))->toBe(1.0);
     expect(convertHelper()->getRate('xtj', 'XTJ'))->toBe(1.0);
 });
 
 // A shipping quote comes back in the carrier's currency, and only the opposite row may exist.
-it('answers a rate in either direction', function () {
+it('answers a rate in either direction', function (): void {
     convertSaveRates(['XTK' => ['XTJ' => 1.25]]);
 
     expect(convertHelper()->getAnyRate('XTJ', 'XTK'))->toBe(0.8);
@@ -66,18 +66,18 @@ it('answers a rate in either direction', function () {
     expect(convertHelper()->getAnyRate('XTJ', 'XTJ'))->toBe(1.0);
 });
 
-it('answers null in either direction when the pair has no rate', function () {
+it('answers null in either direction when the pair has no rate', function (): void {
     expect(convertHelper()->getAnyRate('XTJ', 'XTK'))->toBeNull();
 });
 
-it('converts an amount between two named currencies', function () {
+it('converts an amount between two named currencies', function (): void {
     convertSaveRates(['XTJ' => ['XTK' => 1.25]]);
 
     expect(convertHelper()->convert(10.0, 'XTJ', 'XTK'))->toBe(12.5);
     expect(convertHelper()->convert(10.0, 'XTJ', 'XTJ'))->toBe(10.0);
 });
 
-it('answers null rather than throwing when it cannot convert', function () {
+it('answers null rather than throwing when it cannot convert', function (): void {
     expect(convertHelper()->convert(10.0, 'XTJ', 'XTK'))->toBeNull();
 });
 
@@ -96,14 +96,14 @@ function convertDeprecated(callable $call): mixed
     }
 }
 
-it('still converts into the store display currency for a caller that names no target', function () {
+it('still converts into the store display currency for a caller that names no target', function (): void {
     $displayCode = Mage::app()->getStore()->getCurrentCurrencyCode();
     convertSaveRates(['XTJ' => [$displayCode => 2.0]]);
 
-    expect((float) convertDeprecated(fn() => convertHelper()->currencyConvert(10.0, 'XTJ')))->toBe(20.0);
+    expect((float) convertDeprecated(fn(): float => convertHelper()->currencyConvert(10.0, 'XTJ')))->toBe(20.0);
 });
 
-it('still reports a missing rate as an exception for a caller of the old method', function () {
-    expect(fn() => convertDeprecated(fn() => convertHelper()->currencyConvert(10.0, 'XTJ', 'XTK')))
+it('still reports a missing rate as an exception for a caller of the old method', function (): void {
+    expect(fn() => convertDeprecated(fn(): float => convertHelper()->currencyConvert(10.0, 'XTJ', 'XTK')))
         ->toThrow(Mage_Core_Exception::class, 'Undefined rate from "XTJ-XTK"');
 });

@@ -59,7 +59,7 @@ class Mage_Downloadable_Service_Link
         }
         $before = $this->getLinkIds($product);
         $this->write($product, $link, false);
-        $linkId = (int) $link->getId() ?: (int) max(array_diff($this->getLinkIds($product), $before) ?: [0]);
+        $linkId = (int) $link->getId() ?: max(array_diff($this->getLinkIds($product), $before) ?: [0]);
         return $this->getById($product, $linkId);
     }
 

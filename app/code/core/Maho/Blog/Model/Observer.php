@@ -127,7 +127,7 @@ class Maho_Blog_Model_Observer
 
         // Get blog posts collection for sitemap
         $posts = $this->getBlogPostsForSitemap($storeId);
-        if (empty($posts)) {
+        if ($posts === []) {
             return;
         }
 

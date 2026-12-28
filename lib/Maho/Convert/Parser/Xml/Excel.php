@@ -63,7 +63,7 @@ class Excel extends AbstractParser
                     $index++;
                 }
                 $firstRow = false;
-                if (!empty($rowData)) {
+                if ($rowData !== []) {
                     $wsData[] = $rowData;
                 }
             }

@@ -266,7 +266,7 @@ class Maho_Ai_Adminhtml_AiController extends Mage_Adminhtml_Controller_Action
         ];
 
         $flush = function () use (&$batch, &$count, $conn, $taskTable): void {
-            if ($batch) {
+            if ($batch !== []) {
                 $conn->insertMultiple($taskTable, $batch);
                 $count += count($batch);
                 $batch = [];

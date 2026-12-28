@@ -333,7 +333,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
         $this->_resetErrors();
 
-        if (empty($errors) || $this->getShouldIgnoreValidation()) {
+        if ($errors === [] || $this->getShouldIgnoreValidation()) {
             return true;
         }
         return $errors;

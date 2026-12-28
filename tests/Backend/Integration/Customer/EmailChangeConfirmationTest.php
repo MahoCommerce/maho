@@ -26,7 +26,7 @@ function emailChangeCustomer(?string $email = null): Mage_Customer_Model_Custome
 {
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setGroupId(1)
         ->setEmail($email ?? emailChangeAddress())
@@ -43,7 +43,7 @@ function emailChangeReload(Mage_Customer_Model_Customer $customer): Mage_Custome
     return Mage::getModel('customer/customer')->load($customer->getId());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     $store = Mage::app()->getStore();
     $store->setConfig('system/smtp/enabled', '');
@@ -62,7 +62,7 @@ beforeEach(function () {
     };
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '0');
     Mage::app()->getStore()->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD);
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
@@ -74,7 +74,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('keeps the old email until the link confirms the new one, and takes the link once', function () {
+it('keeps the old email until the link confirms the new one, and takes the link once', function (): void {
     $customer = emailChangeCustomer();
     $oldEmail = (string) $customer->getEmail();
     $newEmail = emailChangeAddress();
@@ -97,7 +97,7 @@ it('keeps the old email until the link confirms the new one, and takes the link 
         ->and(fn() => $this->service->confirmEmailChange($token))->toThrow(Mage_Core_Exception::class, 'This link is not valid or has expired.');
 });
 
-it('keeps the old email on a store that saved No for the removed setting', function () {
+it('keeps the old email on a store that saved No for the removed setting', function (): void {
     // A store can keep the removed setting at No in the database, and the code must ignore it
     Mage::app()->getStore()->setConfig('customer/create_account/confirm', '0');
     $customer = emailChangeCustomer();
@@ -111,7 +111,7 @@ it('keeps the old email on a store that saved No for the removed setting', funct
         ->and($this->service->links[0][0])->toBe($newEmail);
 });
 
-it('refuses an expired link', function () {
+it('refuses an expired link', function (): void {
     $customer = emailChangeCustomer();
     $oldEmail = (string) $customer->getEmail();
     $this->service->updateAccount($customer->setEmail(emailChangeAddress()), EMAIL_CHANGE_PASSWORD, requirePassword: true);
@@ -128,7 +128,7 @@ it('refuses an expired link', function () {
         ->and(emailChangeReload($customer)->getEmail())->toBe($oldEmail);
 });
 
-it('refuses the link when another customer of the website took the email before the confirmation', function () {
+it('refuses the link when another customer of the website took the email before the confirmation', function (): void {
     $customer = emailChangeCustomer();
     $oldEmail = (string) $customer->getEmail();
     $newEmail = emailChangeAddress();
@@ -140,14 +140,14 @@ it('refuses the link when another customer of the website took the email before 
         ->and(emailChangeReload($customer)->getEmail())->toBe($oldEmail);
 });
 
-describe('a store without passwords', function () {
-    beforeEach(function () {
+describe('a store without passwords', function (): void {
+    beforeEach(function (): void {
         $store = Mage::app()->getStore();
         $store->setConfig('customer/login/magic_link_enabled', '1');
         $store->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD);
     });
 
-    it('refuses a new password, which the customer could use in place of the link', function () {
+    it('refuses a new password, which the customer could use in place of the link', function (): void {
         $customer = emailChangeCustomer();
         $customer->setPassword('NewPassword123!')->setPasswordConfirmation('NewPassword123!');
 
@@ -157,7 +157,7 @@ describe('a store without passwords', function () {
     });
 });
 
-it('ends the link when the email of the account changes in another way, as in the admin', function () {
+it('ends the link when the email of the account changes in another way, as in the admin', function (): void {
     $customer = emailChangeCustomer();
     $this->service->updateAccount($customer->setEmail(emailChangeAddress()), EMAIL_CHANGE_PASSWORD, requirePassword: true);
     $staffEmail = emailChangeAddress();
@@ -168,7 +168,7 @@ it('ends the link when the email of the account changes in another way, as in th
         ->and(emailChangeReload($customer)->getEmail())->toBe($staffEmail);
 });
 
-it('replaces the first link when the customer asks for a second change', function () {
+it('replaces the first link when the customer asks for a second change', function (): void {
     $customer = emailChangeCustomer();
     $first = emailChangeAddress();
     $second = emailChangeAddress();
@@ -184,7 +184,7 @@ it('replaces the first link when the customer asks for a second change', functio
         ->and($this->service->confirmEmailChange($secondToken)->getEmail())->toBe($second);
 });
 
-it('ends the password reset link when the link confirms the new email', function () {
+it('ends the password reset link when the link confirms the new email', function (): void {
     $customer = emailChangeCustomer();
     $customer->setRpToken('email-change-reset')->setRpTokenCreatedAt(Mage_Core_Model_Locale::nowUtc())->save();
     $this->service->updateAccount(emailChangeReload($customer)->setEmail(emailChangeAddress()), EMAIL_CHANGE_PASSWORD, requirePassword: true);

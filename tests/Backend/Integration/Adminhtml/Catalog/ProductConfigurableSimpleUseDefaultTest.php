@@ -15,7 +15,7 @@ uses(Tests\MahoBackendTestCase::class);
  * configurable product rejects them. It must not disable its fields either.
  */
 
-beforeEach(function () {
+beforeEach(function (): void {
     $this->configurable = Mage::getModel('catalog/product');
     $this->configurable->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)
         ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE)
@@ -29,13 +29,13 @@ beforeEach(function () {
         ->save();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     Mage::getModel('catalog/product')->load($this->configurable->getId())->delete();
     Mage::unregister('isSecureArea');
 });
 
-it('shows no use default box and no disabled field in the quick simple product form of a store view', function () {
+it('shows no use default box and no disabled field in the quick simple product form of a store view', function (): void {
     $storeId = (int) Mage::app()->getDefaultStoreView()->getId();
     $product = Mage::getModel('catalog/product')->setStoreId($storeId)->load($this->configurable->getId());
     expect((int) $product->getId())->toBeGreaterThan(0);

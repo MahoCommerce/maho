@@ -52,6 +52,8 @@ function makeOrderCartWithItem(?int $customerId = null): ?int
 
 /**
  * A complete US checkout address, shaped as the place-order body expects.
+ *
+ * @return array<string, string[]|string>
  */
 function orderPlacementAddress(): array
 {

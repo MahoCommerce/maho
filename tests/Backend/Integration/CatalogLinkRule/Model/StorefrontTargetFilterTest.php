@@ -38,6 +38,9 @@ function clsfProduct(string $sku, array $data = [], bool $inStock = true): int
     return (int) $product->getId();
 }
 
+/**
+ * @return array<string, string>
+ */
 function clsfSkuCondition(string $type, string $operator, string $value): array
 {
     return ['type' => $type, 'attribute' => 'sku', 'operator' => $operator, 'value' => $value];
@@ -92,15 +95,15 @@ function clsfLinkedIds(int $sourceId, int $linkTypeId): array
     ));
 }
 
-describe('CatalogLinkRule targets that the storefront can show', function () {
-    beforeEach(function () {
+describe('CatalogLinkRule targets that the storefront can show', function (): void {
+    beforeEach(function (): void {
         Mage::app()->getStore()->setConfig(
             Maho_CatalogLinkRule_Model_Processor::CONFIG_MERGE_MODE,
             Maho_CatalogLinkRule_Model_Processor::MODE_REPLACE,
         );
     });
 
-    test('the maximum links count only targets that the product page shows', function () {
+    test('the maximum links count only targets that the product page shows', function (): void {
         $token = 'clsf-' . uniqid();
         $linkType = Mage_Catalog_Model_Product_Link::LINK_TYPE_UPSELL;
 
@@ -122,7 +125,7 @@ describe('CatalogLinkRule targets that the storefront can show', function () {
             ->and($linked)->not->toContain($notVisible, $noWebsite);
     });
 
-    test('a source product in no website gets no links', function () {
+    test('a source product in no website gets no links', function (): void {
         $token = 'clsf-' . uniqid();
         $linkType = Mage_Catalog_Model_Product_Link::LINK_TYPE_RELATED;
 
@@ -139,7 +142,7 @@ describe('CatalogLinkRule targets that the storefront can show', function () {
         expect($linked)->toBe([]);
     });
 
-    test('out of stock targets stay a choice of the merchant, for every link type', function () {
+    test('out of stock targets stay a choice of the merchant, for every link type', function (): void {
         $token = 'clsf-' . uniqid();
         $inStock = clsfProduct("$token-a");
         $outOfStock = clsfProduct("$token-b", [], false);
@@ -153,7 +156,7 @@ describe('CatalogLinkRule targets that the storefront can show', function () {
             ->and($crosssell->getMatchingTargetProductIds(null, [1]))->toBe([$inStock, $outOfStock]);
     });
 
-    test('the Stock Status condition keeps out of stock targets out of the links', function () {
+    test('the Stock Status condition keeps out of stock targets out of the links', function (): void {
         $token = 'clsf-' . uniqid();
         $inStock = clsfProduct("$token-a");
         clsfProduct("$token-b", [], false);
@@ -165,7 +168,7 @@ describe('CatalogLinkRule targets that the storefront can show', function () {
         expect($rule->getMatchingTargetProductIds(null, [1]))->toBe([$inStock]);
     });
 
-    test('the Stock Status condition selects the source products', function () {
+    test('the Stock Status condition selects the source products', function (): void {
         $token = 'clsf-' . uniqid();
         clsfProduct("$token-src-a");
         $outOfStock = clsfProduct("$token-src-b", [], false);
@@ -176,7 +179,7 @@ describe('CatalogLinkRule targets that the storefront can show', function () {
         expect($rule->getMatchingSourceProductIds())->toBe([$outOfStock]);
     });
 
-    test('the Stock Status condition offers In Stock and Out of Stock', function () {
+    test('the Stock Status condition offers In Stock and Out of Stock', function (): void {
         $condition = Mage::getModel('cataloglinkrule/rule_target_product')->setAttribute('stock_status');
 
         expect($condition->loadAttributeOptions()->getAttributeOption())->toHaveKey('stock_status')
@@ -188,7 +191,7 @@ describe('CatalogLinkRule targets that the storefront can show', function () {
             ]);
     });
 
-    test('an empty website list matches no target', function () {
+    test('an empty website list matches no target', function (): void {
         $token = 'clsf-' . uniqid();
         clsfProduct("$token-a");
 

@@ -43,7 +43,7 @@ beforeEach(function (): void {
     $this->cart = Mage::getModel('checkout/cart')->setQuote($this->quote);
 });
 
-describe('Mage_Checkout_Model_Cart', function () {
+describe('Mage_Checkout_Model_Cart', function (): void {
 
     it('ignores the qty of a child item in the cart form', function (): void {
         $this->cart->updateItems($this->cart->suggestItemsQty([2 => ['qty' => 50.0]]));
@@ -65,20 +65,20 @@ describe('Mage_Checkout_Model_Cart', function () {
     });
 });
 
-describe('Mage_Checkout_Service_Cart', function () {
+describe('Mage_Checkout_Service_Cart', function (): void {
     it('refuses a child item', function (Closure $call): void {
         expect(fn() => $call(Mage::getService('checkout/cart'), $this->quote))->toThrow(Mage_Core_Exception_NoSuchEntity::class);
         expect($this->child->getQty())->toBe(1.0);
     })->with([
-        'updateItem' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote) => $service->updateItem($quote, 2, 50.0)],
-        'updateItems' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote) => $service->updateItems($quote, [2 => 50.0])],
-        'removeItem' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote) => $service->removeItem($quote, 2)],
-        'setCustomPrice' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote) => $service->setCustomPrice($quote, 2, 1.0, Mage_Checkout_Model_Actor::Staff)],
-        'reconfigureItem' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote) => $service->reconfigureItem($quote, 2, new \Maho\DataObject(['qty' => 1]))],
+        'updateItem' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote): Mage_Sales_Model_Quote => $service->updateItem($quote, 2, 50.0)],
+        'updateItems' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote): Mage_Sales_Model_Quote => $service->updateItems($quote, [2 => 50.0])],
+        'removeItem' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote): Mage_Sales_Model_Quote => $service->removeItem($quote, 2)],
+        'setCustomPrice' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote): Mage_Sales_Model_Quote => $service->setCustomPrice($quote, 2, 1.0, Mage_Checkout_Model_Actor::Staff)],
+        'reconfigureItem' => [fn(Mage_Checkout_Service_Cart $service, Mage_Sales_Model_Quote $quote): Mage_Sales_Model_Quote_Item => $service->reconfigureItem($quote, 2, new \Maho\DataObject(['qty' => 1]))],
     ]);
 });
 
-describe('Move to wishlist', function () {
+describe('Move to wishlist', function (): void {
     it('does not move a child item from the cart form', function (): void {
         $this->quote->expects($this->never())->method('removeItem');
         $wishlist = $this->getMockBuilder(Mage_Wishlist_Model_Wishlist::class)

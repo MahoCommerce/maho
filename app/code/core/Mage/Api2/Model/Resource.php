@@ -147,14 +147,14 @@ abstract class Mage_Api2_Model_Resource
                 }
                 // If one of the methods(multi or single) is implemented, request body must not be empty
                 $requestData = $this->getRequest()->getBodyParams();
-                if (empty($requestData)) {
+                if ($requestData === []) {
                     $this->_critical(self::RESOURCE_REQUEST_DATA_INVALID);
                 }
                 // The create action has the dynamic type which depends on data in the request body
                 if ($this->getRequest()->isAssocArrayInRequestBody()) {
                     $this->_errorIfMethodNotExist('_create');
                     $filteredData = $this->getFilter()->in($requestData);
-                    if (empty($filteredData)) {
+                    if ($filteredData === []) {
                         $this->_critical(self::RESOURCE_REQUEST_DATA_INVALID);
                     }
                     $newItemLocation = $this->_create($filteredData);
@@ -184,11 +184,11 @@ abstract class Mage_Api2_Model_Resource
             case self::ACTION_TYPE_ENTITY . self::OPERATION_UPDATE:
                 $this->_errorIfMethodNotExist('_update');
                 $requestData = $this->getRequest()->getBodyParams();
-                if (empty($requestData)) {
+                if ($requestData === []) {
                     $this->_critical(self::RESOURCE_REQUEST_DATA_INVALID);
                 }
                 $filteredData = $this->getFilter()->in($requestData);
-                if (empty($filteredData)) {
+                if ($filteredData === []) {
                     $this->_critical(self::RESOURCE_REQUEST_DATA_INVALID);
                 }
                 $this->_update($filteredData);
@@ -196,7 +196,7 @@ abstract class Mage_Api2_Model_Resource
             case self::ACTION_TYPE_COLLECTION . self::OPERATION_UPDATE:
                 $this->_errorIfMethodNotExist('_multiUpdate');
                 $requestData = $this->getRequest()->getBodyParams();
-                if (empty($requestData)) {
+                if ($requestData === []) {
                     $this->_critical(self::RESOURCE_REQUEST_DATA_INVALID);
                 }
                 $filteredData = $this->getFilter()->collectionIn($requestData);
@@ -212,7 +212,7 @@ abstract class Mage_Api2_Model_Resource
             case self::ACTION_TYPE_COLLECTION . self::OPERATION_DELETE:
                 $this->_errorIfMethodNotExist('_multiDelete');
                 $requestData = $this->getRequest()->getBodyParams();
-                if (empty($requestData)) {
+                if ($requestData === []) {
                     $this->_critical(self::RESOURCE_REQUEST_DATA_INVALID);
                 }
                 $this->_multiDelete($requestData);
@@ -682,8 +682,8 @@ abstract class Mage_Api2_Model_Resource
 
         try {
             return $globalAcl->isAllowed($this->getApiUser(), $resourceId, $this->getOperation());
-        } catch (Mage_Api2_Exception) {
-            throw new Exception('Invalid arguments for isAllowed() call');
+        } catch (Mage_Api2_Exception $e) {
+            throw new Exception('Invalid arguments for isAllowed() call', previous: $e);
         }
     }
 

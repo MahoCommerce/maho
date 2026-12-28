@@ -30,7 +30,7 @@ abstract class Io implements IoInterface
      */
     public function setAllowCreateFolders(bool $flag): static
     {
-        $this->_allowCreateFolders = (bool) $flag;
+        $this->_allowCreateFolders = $flag;
         return $this;
     }
 
@@ -57,7 +57,7 @@ abstract class Io implements IoInterface
             return './';
         }
 
-        $path = trim(preg_replace('/\\\\/', '/', (string) $path));
+        $path = trim(preg_replace('/\\\\/', '/', $path));
 
         if (!preg_match("/(\.\w{1,4})$/", $path) && !preg_match("/\?[^\\/]+$/", $path) && !preg_match('/\\/$/', $path)) {
             $path .= '/';

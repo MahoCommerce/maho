@@ -44,8 +44,8 @@ class Mage_Customer_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
      */
     public function installCustomerForms(): void
     {
-        $customer           = (int) $this->getEntityTypeId('customer');
-        $customerAddress    = (int) $this->getEntityTypeId('customer_address');
+        $customer           = $this->getEntityTypeId('customer');
+        $customerAddress    = $this->getEntityTypeId('customer_address');
 
         $attributeIds       = [];
         $select = $this->getConnection()->select()
@@ -108,7 +108,7 @@ class Mage_Customer_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
             }
         }
 
-        if ($data) {
+        if ($data !== []) {
             $this->getConnection()->insertMultiple($this->getTable('customer/form_attribute'), $data);
         }
     }

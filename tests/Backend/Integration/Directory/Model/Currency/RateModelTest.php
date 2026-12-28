@@ -35,19 +35,19 @@ function rateModelClear(): void
     Mage_Directory_Model_Resource_Currency::clearRateCache();
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     rateModelClear();
     // The subject is the deprecated API itself, so its deprecation is swallowed here: from
     // PHP 8.4, #[\Deprecated] raises E_USER_DEPRECATED, an exception in developer mode
     set_error_handler(fn(): bool => true, E_USER_DEPRECATED);
 });
 
-afterEach(function () {
+afterEach(function (): void {
     restore_error_handler();
     rateModelClear();
 });
 
-it('still says the rate methods are deprecated', function () {
+it('still says the rate methods are deprecated', function (): void {
     $deprecations = [];
     set_error_handler(function (int $errno, string $errstr) use (&$deprecations): bool {
         $deprecations[] = $errstr;
@@ -63,18 +63,18 @@ it('still says the rate methods are deprecated', function () {
     expect($deprecations)->toHaveCount(1);
 });
 
-it('hands the rate up as a float', function () {
+it('hands the rate up as a float', function (): void {
     rateModelSave(['XTG' => ['XTH' => 1.25]]);
 
     expect(rateModelCurrency('XTG')->getRate('XTH'))->toBe(1.25);
 });
 
-it('hands up the missing rate as null, not as a rate of one', function () {
+it('hands up the missing rate as null, not as a rate of one', function (): void {
     expect(rateModelCurrency('XTG')->getRate('XTI'))->toBeNull();
 });
 
 // Nothing cleared the model's own memo, so an import used to leave it on the old rate
-it('serves the imported rate to a currency it had already answered for', function () {
+it('serves the imported rate to a currency it had already answered for', function (): void {
     rateModelSave(['XTG' => ['XTH' => 1.25]]);
     $currency = rateModelCurrency('XTG');
     expect($currency->getRate('XTH'))->toBe(1.25);
@@ -84,7 +84,7 @@ it('serves the imported rate to a currency it had already answered for', functio
     expect($currency->getRate('XTH'))->toBe(2.5);
 });
 
-it('lets a caller override the rates it answers with', function () {
+it('lets a caller override the rates it answers with', function (): void {
     rateModelSave(['XTG' => ['XTH' => 1.25]]);
 
     $currency = rateModelCurrency('XTG')->setRates(['XTH' => 3.0]);
@@ -95,7 +95,7 @@ it('lets a caller override the rates it answers with', function () {
 
 // A caller saying "I have no rate for this" is an answer. Reading the table instead would
 // convert at a rate they have just told us not to use.
-it('does not fall back to the table when the caller set no usable rate', function () {
+it('does not fall back to the table when the caller set no usable rate', function (): void {
     rateModelSave(['XTG' => ['XTH' => 1.25]]);
 
     expect(rateModelCurrency('XTG')->setRates(['XTH' => 0])->getRate('XTH'))->toBeNull();
@@ -103,37 +103,37 @@ it('does not fall back to the table when the caller set no usable rate', functio
     expect(rateModelCurrency('XTG')->setRates(['XTH' => ['rate' => 1.25]])->getRate('XTH'))->toBeNull();
 });
 
-it('drops the rates a caller set when it is loaded as another currency', function () {
+it('drops the rates a caller set when it is loaded as another currency', function (): void {
     $currency = rateModelCurrency('XTG')->setRates(['XTH' => 3.0]);
 
     expect($currency->load('XTI')->getRate('XTH'))->toBeNull();
 });
 
-it('takes a currency object as the target as well as a code', function () {
+it('takes a currency object as the target as well as a code', function (): void {
     rateModelSave(['XTG' => ['XTH' => 1.25]]);
 
     expect(rateModelCurrency('XTG')->getRate(rateModelCurrency('XTH')))->toBe(1.25);
 });
 
-it('inverts a reverse rate through the model too', function () {
+it('inverts a reverse rate through the model too', function (): void {
     rateModelSave(['XTH' => ['XTG' => 1.25]]);
 
     expect(rateModelCurrency('XTG')->getAnyRate('XTH'))->toBe(0.8);
     expect(rateModelCurrency('XTG')->getAnyRate('XTI'))->toBeNull();
 });
 
-it('rejects a target that is neither a code nor a currency', function () {
+it('rejects a target that is neither a code nor a currency', function (): void {
     expect(fn() => rateModelCurrency('XTG')->getRate(42))->toThrow(TypeError::class);
 });
 
 // A bare \Exception reaches no Mage_Core_Exception handler, so a missing rate white-screened
 // instead of telling the shopper or the operator anything.
-it('reports a missing rate as an exception the app handles', function () {
-    expect(fn() => rateModelCurrency('XTG')->convert(10.0, 'XTI'))
+it('reports a missing rate as an exception the app handles', function (): void {
+    expect(fn(): float => rateModelCurrency('XTG')->convert(10.0, 'XTI'))
         ->toThrow(Mage_Core_Exception::class, 'Undefined rate from "XTG-XTI"');
 });
 
-it('converts to a float', function () {
+it('converts to a float', function (): void {
     rateModelSave(['XTG' => ['XTH' => 1.25]]);
 
     expect(rateModelCurrency('XTG')->convert(10.0, 'XTH'))->toBe(12.5);

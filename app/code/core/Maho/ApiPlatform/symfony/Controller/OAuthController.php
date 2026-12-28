@@ -83,7 +83,7 @@ class OAuthController
 
         if ($request->isMethod(Request::METHOD_POST)) {
             if (!$this->isFormKeyValid($request)) {
-                $message = (string) Mage::helper('adminhtml')->__('Invalid Form Key. Please refresh the page.');
+                $message = Mage::helper('adminhtml')->__('Invalid Form Key. Please refresh the page.');
                 return $loggedIn
                     ? $this->consentPage($request, $validated, $message)
                     : $this->loginPage($request, $validated, $message);
@@ -252,7 +252,7 @@ class OAuthController
 
         // login() refuses the login over the limit too, but it gives no message without a Maho request.
         if ($session->getLoginRateLimiter()->tooManyAttempts()) {
-            return $this->loginPage($request, $validated, (string) Mage::helper('core')->__('Too many requests. Please try again later.'), 429);
+            return $this->loginPage($request, $validated, Mage::helper('core')->__('Too many requests. Please try again later.'), 429);
         }
 
         $login = $this->postedLogin($request);
@@ -267,7 +267,7 @@ class OAuthController
             return $this->loginPage(
                 $request,
                 $validated,
-                (string) Mage::helper('adminhtml')->__('You did not sign in correctly or your account is temporarily disabled.'),
+                Mage::helper('adminhtml')->__('You did not sign in correctly or your account is temporarily disabled.'),
                 401,
             );
         }
@@ -293,7 +293,7 @@ class OAuthController
             Mage::logException($e);
             return $this->redirectToClient($validated, [
                 'error' => OauthException::ERROR_SERVER_ERROR,
-                'error_description' => (string) $this->helper()->__('The authorization could not be completed.'),
+                'error_description' => $this->helper()->__('The authorization could not be completed.'),
             ]);
         }
 
@@ -364,9 +364,9 @@ class OAuthController
         $adminHelper = Mage::helper('admin');
 
         if (!$session->isAllowed(OauthServer::CONNECT_RESOURCE)) {
-            $message = (string) $this->helper()->__('Your admin role may not approve API connections.');
+            $message = $this->helper()->__('Your admin role may not approve API connections.');
         } elseif ($adminHelper->getTwofaEnforcementState($session->getUser()) === \Mage_Admin_Helper_Data::TWOFA_STATE_BLOCK) {
-            $message = (string) $this->helper()->__('Set up 2FA for your admin account before you approve API connections.');
+            $message = $this->helper()->__('Set up 2FA for your admin account before you approve API connections.');
         } else {
             return null;
         }
@@ -383,7 +383,7 @@ class OAuthController
     {
         return [
             'error' => OauthException::ERROR_ACCESS_DENIED,
-            'error_description' => $message ?? (string) $this->helper()->__('You denied the connection.'),
+            'error_description' => $message ?? $this->helper()->__('You denied the connection.'),
         ];
     }
 
@@ -458,13 +458,13 @@ class OAuthController
         }
 
         if (!$this->withinRateLimit('oauth_authorize', self::AUTHORIZE_MAX_ATTEMPTS, self::AUTHORIZE_WINDOW)) {
-            return $this->loginError((string) Mage::helper('core')->__('Too many requests. Please try again later.'), 429);
+            return $this->loginError(Mage::helper('core')->__('Too many requests. Please try again later.'), 429);
         }
 
         $this->startAdminArea();
         AdminSessionAuthenticator::startAdminSession($request, create: true);
         if (!$this->isFormKeyValid($request)) {
-            return $this->loginError((string) Mage::helper('adminhtml')->__('Invalid Form Key. Please refresh the page.'), 403);
+            return $this->loginError(Mage::helper('adminhtml')->__('Invalid Form Key. Please refresh the page.'), 403);
         }
 
         return null;

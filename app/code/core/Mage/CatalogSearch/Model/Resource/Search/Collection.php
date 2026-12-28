@@ -130,7 +130,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
     {
         $attributeIds    = [];
         $attributeTables = [];
-        $storeId = (int) $this->getStoreId();
+        $storeId = $this->getStoreId();
 
         /**
          * Collect attributes with options
@@ -141,7 +141,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
                 $attributeIds[] = $attribute->getId();
             }
         }
-        if (empty($attributeIds)) {
+        if ($attributeIds === []) {
             return false;
         }
 
@@ -180,7 +180,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
             ->where((string) $resHelper->getCILike($ifValue, $this->_searchQuery, ['position' => 'any']));
 
         $options = $this->getConnection()->fetchAll($select);
-        if (empty($options)) {
+        if ($options === []) {
             return false;
         }
 
@@ -197,7 +197,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
                         $where[] = sprintf($whereCond, $option['attribute_id'], $option['store_id']);
                     }
                 }
-                if ($where) {
+                if ($where !== []) {
                     $selects[$frontendInput] = (string) $this->getConnection()->select()
                         ->from($attributeTables[$frontendInput], 'entity_id')
                         ->where(implode(' OR ', $where));

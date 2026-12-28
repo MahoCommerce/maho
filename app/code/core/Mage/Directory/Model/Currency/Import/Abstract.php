@@ -53,7 +53,7 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
     protected function _saveRates(array $rates): Mage_Directory_Model_Currency_Import_Abstract
     {
         // An empty answer from a service is not an error, but saveRates() rejects an empty set
-        if (!$rates) {
+        if ($rates === []) {
             return $this;
         }
 

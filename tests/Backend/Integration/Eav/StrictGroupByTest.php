@@ -10,11 +10,11 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::setIsDeveloperMode(true);
 });
 
-it('loads the catalog category collection with attribute joins under strict GROUP BY', function () {
+it('loads the catalog category collection with attribute joins under strict GROUP BY', function (): void {
     // Reproduces the failure from issue #688: when a category collection
     // is loaded with addAttributeToSelect for a non-admin store, the EAV
     // attribute loader joins t_d/t_s tables for "default vs store" value
@@ -32,7 +32,7 @@ it('loads the catalog category collection with attribute joins under strict GROU
     expect($collection->getSize())->toBeGreaterThan(0);
 });
 
-it('loads the catalog product collection with addAttributeToSelect under strict GROUP BY', function () {
+it('loads the catalog product collection with addAttributeToSelect under strict GROUP BY', function (): void {
     // The product collection uses the same EAV attribute-loader code path.
     $collection = Mage::getResourceModel('catalog/product_collection');
     $collection
@@ -44,7 +44,7 @@ it('loads the catalog product collection with addAttributeToSelect under strict 
     expect($collection->isLoaded())->toBeTrue();
 });
 
-it('loads the customer collection with addAttributeToSelect under strict GROUP BY', function () {
+it('loads the customer collection with addAttributeToSelect under strict GROUP BY', function (): void {
     $collection = Mage::getResourceModel('customer/customer_collection');
     $collection
         ->addAttributeToSelect(['firstname', 'lastname', 'email'])
@@ -111,7 +111,7 @@ function eavStrictGroupByDeleteAttributes(array $attributeIds): void
     }
 }
 
-it('excludes optionless select attributes via addHasOptionsFilter without strict GROUP BY errors', function () {
+it('excludes optionless select attributes via addHasOptionsFilter without strict GROUP BY errors', function (): void {
     $entityTypeId = (int) Mage::getSingleton('eav/config')
         ->getEntityType(Mage_Catalog_Model_Product::ENTITY)
         ->getId();
@@ -164,7 +164,7 @@ it('excludes optionless select attributes via addHasOptionsFilter without strict
     }
 });
 
-it('filters by an array of attribute set ids via subquery without strict GROUP BY errors', function () {
+it('filters by an array of attribute set ids via subquery without strict GROUP BY errors', function (): void {
     $resource = Mage::getSingleton('core/resource');
     $adapter = $resource->getConnection('core_write');
 
@@ -244,7 +244,7 @@ it('filters by an array of attribute set ids via subquery without strict GROUP B
         $onlyNewSet = Mage::getResourceModel('eav/entity_attribute_collection');
         $onlyNewSet->setAttributeSetFilter([$newSetId]);
         $onlyNewSet->load();
-        expect(count($onlyNewSet->getItems()))->toBe(1);
+        expect($onlyNewSet->getItems())->toHaveCount(1);
         expect((int) $onlyNewSet->getFirstItem()->getId())->toBe($linkedAttributeId);
         expect($onlyNewSet->getSize())->toBe(1);
 
@@ -271,7 +271,7 @@ it('filters by an array of attribute set ids via subquery without strict GROUP B
     }
 });
 
-it('loads the catalog product attribute collection with stacked filters (advanced-search shape) without strict GROUP BY errors', function () {
+it('loads the catalog product attribute collection with stacked filters (advanced-search shape) without strict GROUP BY errors', function (): void {
     // Mirrors Mage_CatalogSearch_Model_Advanced::getAttributes() plus the array
     // set filter: additional_table join (catalog_eav_attribute), COALESCE store
     // label, has-options subquery, and set-id subquery all stacked on one select.
@@ -297,7 +297,7 @@ it('loads the catalog product attribute collection with stacked filters (advance
     expect($collection->getSize())->toBe(count($collection->getItems()));
 });
 
-it('reports strict GROUP BY as required independently of developer mode', function () {
+it('reports strict GROUP BY as required independently of developer mode', function (): void {
     foreach ([true, false] as $devMode) {
         Mage::setIsDeveloperMode($devMode);
         $helper = Mage::getResourceHelper('eav');

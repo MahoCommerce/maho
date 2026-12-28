@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Post;
+use Mage\Sales\Api\Order;
 use Mage\Sales\Api\OrderProcessor;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -63,10 +64,10 @@ function guestCheckoutViaApi(Mage_Sales_Model_Quote $quote): array
     $request = AdminApiParity::jsonRequest('POST', "/api/rest/v2/guest-carts/{$maskedId}/place-order");
     $processor = new OrderProcessor(CartParity::guestSecurity());
 
-    return AdminApiParity::api($request, fn() => $processor->process(null, new Post(name: 'place_guest_order'), ['id' => $maskedId], ['request' => $request]));
+    return AdminApiParity::api($request, fn(): Order => $processor->process(null, new Post(name: 'place_guest_order'), ['id' => $maskedId], ['request' => $request]));
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -75,11 +76,11 @@ beforeEach(function () {
     $this->cart = CartParity::cart();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     $this->cart->delete();
 });
 
-it('refuses a guest order with the same message when the store does not allow guest checkout', function () {
+it('refuses a guest order with the same message when the store does not allow guest checkout', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Checkout_Helper_Data::XML_PATH_GUEST_CHECKOUT, '0');
 
     $web = guestCheckoutViaWeb($this->cart, Mage_Checkout_Model_Type_Onepage::METHOD_GUEST);
@@ -90,26 +91,26 @@ it('refuses a guest order with the same message when the store does not allow gu
         ->and($api['errors'])->toBe([GUEST_CHECKOUT_REFUSED]);
 });
 
-it('lets a shopper who registers in the checkout go on when the store does not allow guest checkout', function () {
+it('lets a shopper who registers in the checkout go on when the store does not allow guest checkout', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Checkout_Helper_Data::XML_PATH_GUEST_CHECKOUT, '0');
 
     expect(guestCheckoutViaWeb($this->cart, Mage_Checkout_Model_Type_Onepage::METHOD_REGISTER))->toBe('');
 });
 
-it('has no guest checkout gate for a staff actor', function () {
+it('has no guest checkout gate for a staff actor', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Checkout_Helper_Data::XML_PATH_GUEST_CHECKOUT, '0');
 
     expect(guestCheckoutViaWeb($this->cart, Mage_Checkout_Model_Type_Onepage::METHOD_GUEST, Mage_Checkout_Model_Actor::Staff))->toBe('');
 });
 
-it('refuses the guest order of a customer actor in the order service, before any transport', function () {
+it('refuses the guest order of a customer actor in the order service, before any transport', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Checkout_Helper_Data::XML_PATH_GUEST_CHECKOUT, '0');
 
     expect(fn() => Mage::getService('sales/order')->validateQuote($this->cart, Mage_Checkout_Model_Actor::Customer))
         ->toThrow(Mage_Core_Exception_Forbidden::class, GUEST_CHECKOUT_REFUSED);
 });
 
-it('accepts a guest order on both transports when the store allows guest checkout', function () {
+it('accepts a guest order on both transports when the store allows guest checkout', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Checkout_Helper_Data::XML_PATH_GUEST_CHECKOUT, '1');
 
     $web = guestCheckoutViaWeb($this->cart, Mage_Checkout_Model_Type_Onepage::METHOD_GUEST);

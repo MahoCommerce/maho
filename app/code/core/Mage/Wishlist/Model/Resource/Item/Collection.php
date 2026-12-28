@@ -220,7 +220,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
                 'main_table.wishlist_id = wishlist.wishlist_id',
                 [],
             )
-            ->where('wishlist.customer_id = ?', (int) $customerId);
+            ->where('wishlist.customer_id = ?', $customerId);
         return $this;
     }
 
@@ -264,7 +264,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      */
     public function setVisibilityFilter(bool $flag = true): static
     {
-        $this->_productVisible = (bool) $flag;
+        $this->_productVisible = $flag;
         return $this;
     }
 
@@ -273,7 +273,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      */
     public function setSalableFilter(bool $flag = true): static
     {
-        $this->_productSalable = (bool) $flag;
+        $this->_productSalable = $flag;
         return $this;
     }
 
@@ -282,7 +282,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      */
     public function setInStockFilter(bool $flag = true): static
     {
-        $this->_productInStock = (bool) $flag;
+        $this->_productInStock = $flag;
         return $this;
     }
 
@@ -329,7 +329,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
             $filter['from'] = new DateTime('-' . (int) $constraints['to'] . ' days');
         }
 
-        if ($filter) {
+        if ($filter !== []) {
             $filter['datetime'] = true;
             $this->addFieldToFilter('added_at', $filter);
         }

@@ -98,7 +98,7 @@ class Mage_Core_Model_Input_Filter
      */
     public function addFilter(string $name, callable|string|array $filter, string $placement = 'append'): static
     {
-        if ($placement == 'prepend') {
+        if ($placement === 'prepend') {
             $this->_filters[$name] ??= [];
             array_unshift($this->_filters[$name], $filter);
         } else {
@@ -187,7 +187,7 @@ class Mage_Core_Model_Input_Filter
         foreach ($data as $key => $value) {
             if (!$isFilterListSimple && !empty($filters[$key])) {
                 $itemFilters = $filters[$key];
-            } elseif ($isFilterListSimple && !empty($filters)) {
+            } elseif ($isFilterListSimple && $filters !== []) {
                 $itemFilters = $filters;
             } else {
                 continue;

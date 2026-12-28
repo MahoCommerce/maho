@@ -17,7 +17,7 @@ class LayoutValidatorTestAdminBlock extends Mage_Adminhtml_Block_Template {}
 function withLayoutValidatorTranslation(string $text, string $translation, callable $callback): mixed
 {
     $translator = Mage::app()->getTranslator();
-    $original = (fn() => $this->_data)->call($translator);
+    $original = (fn(): array => $this->_data)->call($translator);
     (fn() => $this->_data = [$text => $translation] + ($original ?? []))->call($translator);
 
     try {
@@ -27,12 +27,12 @@ function withLayoutValidatorTranslation(string $text, string $translation, calla
     }
 }
 
-describe(Mage_Core_Model_Layout_Validator::class, function () {
-    beforeEach(function () {
+describe(Mage_Core_Model_Layout_Validator::class, function (): void {
+    beforeEach(function (): void {
         $this->validator = Mage::getModel('core/layout_validator');
     });
 
-    it('keeps a valid layout update valid', function (string $xml) {
+    it('keeps a valid layout update valid', function (string $xml): void {
         expect($this->validator->isValid($xml))->toBeTrue()
             ->and($this->validator->getMessages())->toBe([]);
     })->with([
@@ -47,7 +47,7 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'translated title' => ['<reference name="head"><action method="setTitle" translate="title" module="core"><title>Home</title></action></reference>'],
     ]);
 
-    it('refuses a namespaced element or attribute', function (string $xml) {
+    it('refuses a namespaced element or attribute', function (string $xml): void {
         expect($this->validator->isValid($xml))->toBeFalse()
             ->and($this->validator->getMessages())->toBe(['XML data is invalid.']);
     })->with([
@@ -62,12 +62,12 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'prefixed attribute' => ['<reference xmlns:n="urn:x" name="content" n:foo="bar"/>'],
     ]);
 
-    it('refuses a helper argument', function () {
+    it('refuses a helper argument', function (): void {
         expect($this->validator->isValid('<reference name="content"><action method="setText"><text helper="core/string/truncate"/></action></reference>'))->toBeFalse()
             ->and($this->validator->getMessages())->toBe(['Helper attributes should not be used in custom layout updates.']);
     });
 
-    it('refuses a disallowed block in any form that the layout instantiates', function (string $xml) {
+    it('refuses a disallowed block in any form that the layout instantiates', function (string $xml): void {
         expect($this->validator->isValid($xml))->toBeFalse()
             ->and($this->validator->getMessages())->toBe(['Disallowed block name for frontend.']);
     })->with([
@@ -91,7 +91,7 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'attribute value' => ['<reference name="content"><block type="core/text" name="z" before="rss/order_new"/></reference>'],
     ]);
 
-    it('refuses a disallowed block that an argument names after translation', function () {
+    it('refuses a disallowed block that an argument names after translation', function (): void {
         $xml = '<reference name="content"><action method="addItemRender" translate="b" module="core"><a>simple</a><b>Simple Renderer</b></action></reference>';
 
         expect($this->validator->isValid($xml))->toBeTrue();
@@ -102,7 +102,7 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
             ->and($this->validator->getMessages())->toBe(['Disallowed block name for frontend.']);
     });
 
-    it('refuses a call of setArea()', function (string $xml) {
+    it('refuses a call of setArea()', function (string $xml): void {
         expect($this->validator->isValid($xml))->toBeFalse()
             ->and($this->validator->getMessages())->toBe(['Disallowed block name for frontend.']);
     })->with([
@@ -112,7 +112,7 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'setArea with spaces' => ['<reference name="content"><action method=" setArea "><a>frontend</a></action></reference>'],
     ]);
 
-    it('accepts a text that contains the name of the admin area', function (string $xml) {
+    it('accepts a text that contains the name of the admin area', function (string $xml): void {
         expect($this->validator->isValid($xml))->toBeTrue();
     })->with([
         'title' => ['<reference name="head"><action method="setTitle"><title>Read adminhtml/default first</title></action></reference>'],
@@ -120,14 +120,14 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'area data, which the block ignores outside the admin' => ['<reference name="content"><action method="setData"><k>area</k><v>adminhtml</v></action></reference>'],
     ]);
 
-    it('refuses a disallowed block that a translate path with an unused suffix gives', function () {
+    it('refuses a disallowed block that a translate path with an unused suffix gives', function (): void {
         $xml = '<reference name="content"><action method="addItemRender" translate="b.unused" module="core"><a>simple</a><b>Simple Renderer</b></action></reference>';
 
         expect($this->validator->isValid($xml))->toBeTrue()
             ->and(withLayoutValidatorTranslation('Simple Renderer', 'rss/order_new', fn() => $this->validator->isValid($xml)))->toBeFalse();
     });
 
-    it('refuses a disallowed block that a repeated translate path gives on its second translation', function () {
+    it('refuses a disallowed block that a repeated translate path gives on its second translation', function (): void {
         $xml = '<reference name="content"><action method="addItemRender" translate="b b" module="core"><a>simple</a><b>First Renderer</b></action></reference>';
 
         $isValid = withLayoutValidatorTranslation(
@@ -139,7 +139,7 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         expect($isValid)->toBeFalse();
     });
 
-    it('refuses an admin block in any form that the layout instantiates', function (string $xml) {
+    it('refuses an admin block in any form that the layout instantiates', function (string $xml): void {
         expect($this->validator->isValid($xml))->toBeFalse()
             ->and($this->validator->getMessages())->toBe(['Disallowed block name for frontend.']);
     })->with([
@@ -152,7 +152,7 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'action argument' => ['<reference name="content"><action method="addItemRender"><a>simple</a><b>adminhtml/widget_grid_column</b></action></reference>'],
     ]);
 
-    it('refuses setTemplate and setDataUsingMethod with a template in any case', function (string $xml) {
+    it('refuses setTemplate and setDataUsingMethod with a template in any case', function (string $xml): void {
         expect($this->validator->isValid($xml))->toBeFalse()
             ->and($this->validator->getMessages())->toBe(['Invalid template path used in layout update.']);
     })->with([
@@ -168,7 +168,7 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'setDataUsingMethod with a space' => ['<reference name="content"><action method="setDataUsingMethod"><k>tem plate</k><v>../x.phtml</v></action></reference>'],
     ]);
 
-    it('refuses the json attribute of an action', function (string $xml) {
+    it('refuses the json attribute of an action', function (string $xml): void {
         expect($this->validator->isValid($xml))->toBeFalse()
             ->and($this->validator->getMessages())->toBe(['Custom layout updates cannot use the json attribute.']);
     })->with([
@@ -176,7 +176,7 @@ describe(Mage_Core_Model_Layout_Validator::class, function () {
         'template key in a json argument' => ['<reference name="content"><action method="setDataUsingMethod" json="k"><k>"\u0074emplate"</k><v>page/x.phtml</v></action></reference>'],
     ]);
 
-    it('refuses invalid XML', function () {
+    it('refuses invalid XML', function (): void {
         expect($this->validator->isValid('<reference name="content">'))->toBeFalse()
             ->and($this->validator->getMessages())->toBe(['XML data is invalid.']);
     });

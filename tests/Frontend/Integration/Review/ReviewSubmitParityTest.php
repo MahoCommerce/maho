@@ -69,7 +69,7 @@ function reviewViaForm(int $productId, string $title, array $ratings = [], ?stri
         'nickname' => 'Parity',
         'ratings' => $ratings,
         'maho_captcha' => $captchaToken,
-    ], fn($value) => $value !== null)));
+    ], fn($value): bool => $value !== null)));
     $request->setRouteName('review')->setControllerName('product')->setActionName('post')->setDispatched(true);
     new Mage_Review_ProductController($request, new Mage_Core_Controller_Response_Http())->postAction();
 
@@ -97,8 +97,8 @@ function reviewViaApi(int $customerId, int $productId, string $title, ?int $rati
     $processor = new ReviewProcessor(reviewParityCustomerSecurity($customerId));
     if ($graphQl) {
         $input = ['productId' => $productId, 'title' => $title, 'detail' => 'Parity detail', 'nickname' => 'Parity'];
-        $input += array_filter(['rating' => $rating, 'captchaToken' => $captchaToken], fn($value) => $value !== null);
-        return AdminApiParity::api($request, fn() => $processor
+        $input += array_filter(['rating' => $rating, 'captchaToken' => $captchaToken], fn($value): bool => $value !== null);
+        return AdminApiParity::api($request, fn(): Review => $processor
             ->process(new Review(), new Mutation(name: 'submit'), [], ['request' => $request, 'args' => ['input' => $input]]));
     }
 
@@ -109,7 +109,7 @@ function reviewViaApi(int $customerId, int $productId, string $title, ?int $rati
     $data->rating = $rating;
     $data->captchaToken = $captchaToken;
 
-    return AdminApiParity::api($request, fn() => $processor
+    return AdminApiParity::api($request, fn(): Review => $processor
         ->process($data, new Post(), ['productId' => $productId], ['request' => $request]));
 }
 
@@ -135,7 +135,7 @@ function reviewParityVotes(int $reviewId): array
     return $votes;
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -153,7 +153,7 @@ beforeEach(function () {
     $this->product = Mage::getResourceModel('catalog/product_collection')
         ->addAttributeToFilter('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
         ->addAttributeToFilter('visibility', Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-        ->addWebsiteFilter((int) Mage::app()->getStore()->getWebsiteId())
+        ->addWebsiteFilter(Mage::app()->getStore()->getWebsiteId())
         ->setPageSize(1)
         ->getFirstItem();
     if (!$this->product->getId()) {
@@ -176,7 +176,7 @@ beforeEach(function () {
 
     $this->customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
-        ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
         ->setEmail('review-parity-' . uniqid() . '@example.com')
         ->setFirstname('Jane')
         ->setLastname('Doe')
@@ -186,7 +186,7 @@ beforeEach(function () {
     $this->title = 'Review parity ' . uniqid();
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::getSingleton('customer/session')->logout();
     Mage::register('isSecureArea', true, true);
     foreach (reviewParityReviews($this->title) as $review) {
@@ -197,7 +197,7 @@ afterEach(function () {
     Mage::unregister('isSecureArea');
 });
 
-it('saves a pending review of the customer in the current store on both transports', function () {
+it('saves a pending review of the customer in the current store on both transports', function (): void {
     $votes = Mage::getService('review/review')->getStarVotes(4, $this->storeId);
 
     expect(reviewViaForm((int) $this->product->getId(), $this->title, $votes))
@@ -215,7 +215,7 @@ it('saves a pending review of the customer in the current store on both transpor
     }
 });
 
-it('saves a review with no vote when the rating is missing, on both transports', function () {
+it('saves a review with no vote when the rating is missing, on both transports', function (): void {
     expect(reviewViaForm((int) $this->product->getId(), $this->title)['accepted'])->toBeTrue()
         ->and(reviewViaApi((int) $this->customer->getId(), (int) $this->product->getId(), $this->title, null)['status'])->toBe(200)
         ->and(reviewViaApi((int) $this->customer->getId(), (int) $this->product->getId(), $this->title, null, graphQl: true)['status'])->toBe(200);
@@ -227,7 +227,7 @@ it('saves a review with no vote when the rating is missing, on both transports',
     }
 });
 
-it('refuses stars out of 1 to 5 on the API with an error on rating', function (int $rating, bool $graphQl) {
+it('refuses stars out of 1 to 5 on the API with an error on rating', function (int $rating, bool $graphQl): void {
     $api = reviewViaApi((int) $this->customer->getId(), (int) $this->product->getId(), $this->title, $rating, graphQl: $graphQl);
 
     expect($api['status'])->toBe(422)
@@ -236,7 +236,7 @@ it('refuses stars out of 1 to 5 on the API with an error on rating', function (i
         ->and(reviewParityReviews($this->title))->toBe([]);
 })->with([[0, false], [6, false], [0, true], [6, true]]);
 
-it('rejects an empty title with the same message on both transports', function () {
+it('rejects an empty title with the same message on both transports', function (): void {
     $api = reviewViaApi((int) $this->customer->getId(), (int) $this->product->getId(), '   ');
 
     expect(reviewViaForm((int) $this->product->getId(), ''))->toBe(['accepted' => false, 'messages' => ["Review summary can't be empty"]])
@@ -245,7 +245,7 @@ it('rejects an empty title with the same message on both transports', function (
         ->and($api['errors'])->toBe(["Review summary can't be empty"]);
 });
 
-it('refuses a nickname that the column cannot hold on both transports', function () {
+it('refuses a nickname that the column cannot hold on both transports', function (): void {
     $review = Mage::getModel('review/review')
         ->setEntityPkValue((int) $this->product->getId())
         ->setTitle($this->title)
@@ -256,7 +256,7 @@ it('refuses a nickname that the column cannot hold on both transports', function
         ->toThrow(Mage_Core_Exception_Input::class, 'Nickname cannot exceed 128 characters');
 });
 
-it('refuses the same nickname when a caller saves the review model with no service', function () {
+it('refuses the same nickname when a caller saves the review model with no service', function (): void {
     $review = Mage::getModel('review/review');
     $review->setEntityId((int) $review->getEntityIdByCode(Mage_Review_Model_Review::ENTITY_PRODUCT_CODE))
         ->setEntityPkValue((int) $this->product->getId())
@@ -276,7 +276,7 @@ it('refuses the same nickname when a caller saves the review model with no servi
         ->toBe(Mage_Review_Model_Review::STATUS_APPROVED);
 });
 
-it('refuses a product that the store does not show on both transports', function () {
+it('refuses a product that the store does not show on both transports', function (): void {
     $hidden = Mage::getResourceModel('catalog/product_collection')
         ->addAttributeToFilter('visibility', Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE)
         ->setPageSize(1)
@@ -293,7 +293,7 @@ it('refuses a product that the store does not show on both transports', function
         ->and(reviewParityReviews($this->title))->toBe([]);
 });
 
-it('refuses a vote for a rating that the store does not show', function () {
+it('refuses a vote for a rating that the store does not show', function (): void {
     $this->rating->setStores([])->save();
 
     expect(reviewViaForm((int) $this->product->getId(), $this->title, [(int) $this->rating->getId() => 1]))
@@ -301,7 +301,7 @@ it('refuses a vote for a rating that the store does not show', function () {
         ->and(reviewParityReviews($this->title))->toBe([]);
 });
 
-it('shares the limit of one customer between the form and the API', function () {
+it('shares the limit of one customer between the form and the API', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Review_Service_Review::XML_PATH_RATE_LIMIT, '1');
 
     expect(reviewViaForm((int) $this->product->getId(), $this->title)['accepted'])->toBeTrue();
@@ -311,7 +311,7 @@ it('shares the limit of one customer between the form and the API', function () 
         ->and($api['errors'])->toBe(['Too many requests. Please try again later.']);
 });
 
-it('refuses a guest when the store accepts reviews of customers only', function () {
+it('refuses a guest when the store accepts reviews of customers only', function (): void {
     Mage::app()->getStore()->setConfig(Mage_Review_Service_Review::XML_PATH_GUEST_ALLOWED, '0');
     $review = Mage::getModel('review/review')->setEntityPkValue((int) $this->product->getId())->setTitle($this->title);
 
@@ -319,10 +319,10 @@ it('refuses a guest when the store accepts reviews of customers only', function 
         ->toThrow(Mage_Core_Exception_Forbidden::class);
 });
 
-describe('the CAPTCHA', function () {
+describe('the CAPTCHA', function (): void {
     afterEach(fn() => CaptchaStub::uninstall());
 
-    it('refuses on the form and on the API a review with a token that the CAPTCHA module refuses', function (?string $token) {
+    it('refuses on the form and on the API a review with a token that the CAPTCHA module refuses', function (?string $token): void {
         $captcha = CaptchaStub::install();
 
         $api = reviewViaApi((int) $this->customer->getId(), (int) $this->product->getId(), $this->title, captchaToken: $token);
@@ -335,7 +335,7 @@ describe('the CAPTCHA', function () {
             ->and($captcha->checks)->toHaveCount(2);
     })->with(['a wrong token' => 'wrong', 'no token' => null]);
 
-    it('saves the review of each transport with a token that the CAPTCHA module accepts', function (string $transport) {
+    it('saves the review of each transport with a token that the CAPTCHA module accepts', function (string $transport): void {
         $captcha = CaptchaStub::install();
         $customerId = (int) $this->customer->getId();
         $productId = (int) $this->product->getId();
@@ -351,8 +351,8 @@ describe('the CAPTCHA', function () {
     })->with(['form', 'REST', 'GraphQL']);
 });
 
-describe('moderation', function () {
-    it('approves a review the same way from the API and from the admin grid', function () {
+describe('moderation', function (): void {
+    it('approves a review the same way from the API and from the admin grid', function (): void {
         $service = Mage::getService('review/review');
         $reviews = [];
         foreach (['api', 'admin'] as $transport) {
@@ -367,7 +367,7 @@ describe('moderation', function () {
         $data = new Review();
         $data->status = 'approved';
         $request = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/reviews/{$reviews['api']}", ['status' => 'approved']);
-        $api = AdminApiParity::api($request, fn() => new ReviewProcessor(AdminApiParity::adminSecurity())
+        $api = AdminApiParity::api($request, fn(): Review => new ReviewProcessor(AdminApiParity::adminSecurity())
             ->process($data, new Put(), ['id' => $reviews['api']], ['request' => $request]));
         $admin = AdminApiParity::admin(Mage_Adminhtml_Catalog_Product_ReviewController::class, 'massUpdateStatus', [
             'reviews' => [$reviews['admin']],
@@ -380,7 +380,7 @@ describe('moderation', function () {
             ->and($service->getById($reviews['admin'])->getStatusId())->toBe(Mage_Review_Model_Review::STATUS_APPROVED);
     });
 
-    it('refuses a review that does not exist and creates nothing', function () {
+    it('refuses a review that does not exist and creates nothing', function (): void {
         $table = Mage::getSingleton('core/resource')->getTableName('review/review');
         $read = Mage::getSingleton('core/resource')->getConnection('core_read');
         $count = (int) $read->fetchOne($read->select()->from($table, [new Maho\Db\Expr('COUNT(*)')]));

@@ -124,7 +124,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
                 'category_id'  => (int) $this->getCategory()->getId(),
                 'checked'      => (bool) $root->getChecked(),
                 'root_visible' => (bool) $root->getIsVisible(),
-                'can_add_root' => (bool) $this->canAddRootCategory(),
+                'can_add_root' => $this->canAddRootCategory(),
                 'expanded'     => $this->getRecursionLevel() === 0,
             ],
         ];

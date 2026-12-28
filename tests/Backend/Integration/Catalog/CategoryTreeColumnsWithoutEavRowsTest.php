@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-test('a new category saves its tree columns when a migrated database lacks their static EAV rows', function (string $change) {
+test('a new category saves its tree columns when a migrated database lacks their static EAV rows', function (string $change): void {
     $treeColumns = ['path', 'position', 'level', 'children_count'];
     $resetEavState = function (): void {
         Mage::getSingleton('eav/config')->clear();
@@ -27,7 +27,7 @@ test('a new category saves its tree columns when a migrated database lacks their
             ->where('attribute_code IN (?)', $treeColumns)
             ->where('backend_type = ?', 'static'),
     );
-    $rootId = (int) Mage::app()->getDefaultStoreView()->getRootCategoryId();
+    $rootId = Mage::app()->getDefaultStoreView()->getRootCategoryId();
     $rootPath = (string) Mage::getModel('catalog/category')->load($rootId)->getPath();
     $staticTreeRowsBefore = $countStaticTreeRows();
 

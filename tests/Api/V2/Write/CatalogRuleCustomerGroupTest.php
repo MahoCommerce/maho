@@ -215,7 +215,7 @@ it('prices grouped children and the grouped minimal price for the caller group',
     expect((float) groupRuleRow($guest['groupedProducts'], 'id', $childId)['finalPrice'])->toBe($this->fullPrice[$childId] / 2)
         ->and((float) groupRuleRow($customer['groupedProducts'], 'id', $childId)['finalPrice'])->toBe($this->fullPrice[$childId])
         ->and((float) $customer['minimalPrice'])->toBe(min(array_map(
-            fn(array $child) => (float) $child['finalPrice'],
+            fn(array $child): float => (float) $child['finalPrice'],
             $customer['groupedProducts'],
         )));
 });

@@ -75,7 +75,7 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
      */
     protected function _renderDocumentsHtml(array $documents): string
     {
-        if (empty($documents)) {
+        if ($documents === []) {
             return '';
         }
 

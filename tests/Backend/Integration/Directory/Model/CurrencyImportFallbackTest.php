@@ -75,8 +75,8 @@ function deleteTestRates(): void
     $adapter->delete($resource->getTableName('directory/currency_rate'), ['currency_from = ?' => 'XTS']);
 }
 
-describe('currency import fallback', function () {
-    beforeEach(function () {
+describe('currency import fallback', function (): void {
+    beforeEach(function (): void {
         Mage_Directory_Model_Currency_Import_Testgood::$calls = 0;
         Mage_Directory_Model_Currency_Import_Testbad::$calls = 0;
 
@@ -92,11 +92,11 @@ describe('currency import fallback', function () {
         }
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         deleteTestRates();
     });
 
-    it('falls back to the next service when the configured one fails', function () {
+    it('falls back to the next service when the configured one fails', function (): void {
         registerFakeService('testbad', 'directory/currency_import_testbad', 10);
         registerFakeService('testgood', 'directory/currency_import_testgood', 20);
         $this->store->setConfig(Mage_Directory_Model_Observer::IMPORT_SERVICE, 'testbad');
@@ -108,7 +108,7 @@ describe('currency import fallback', function () {
         expect(testRateExists())->toBeTrue();
     });
 
-    it('stops at the first service that delivers, leaving the rest untouched', function () {
+    it('stops at the first service that delivers, leaving the rest untouched', function (): void {
         registerFakeService('testgood', 'directory/currency_import_testgood', 10);
         registerFakeService('testbad', 'directory/currency_import_testbad', 20);
         $this->store->setConfig(Mage_Directory_Model_Observer::IMPORT_SERVICE, 'testgood');
@@ -120,7 +120,7 @@ describe('currency import fallback', function () {
         expect(testRateExists())->toBeTrue();
     });
 
-    it('tries the enabled services in sort order when none is configured', function () {
+    it('tries the enabled services in sort order when none is configured', function (): void {
         registerFakeService('testgood', 'directory/currency_import_testgood', 5);
         registerFakeService('testbad', 'directory/currency_import_testbad', 1);
         $this->store->setConfig(Mage_Directory_Model_Observer::IMPORT_SERVICE, '');
@@ -134,7 +134,7 @@ describe('currency import fallback', function () {
         expect(testRateExists())->toBeTrue();
     });
 
-    it('skips services the store has switched off', function () {
+    it('skips services the store has switched off', function (): void {
         registerFakeService('testgood', 'directory/currency_import_testgood', 10);
         registerFakeService('testbad', 'directory/currency_import_testbad', 20);
         $this->store->setConfig('currency/testgood/active', '0');
@@ -147,7 +147,7 @@ describe('currency import fallback', function () {
         expect(testRateExists())->toBeFalse();
     });
 
-    it('writes nothing when every service in the chain fails', function () {
+    it('writes nothing when every service in the chain fails', function (): void {
         registerFakeService('testbad', 'directory/currency_import_testbad', 10);
         $this->store->setConfig(Mage_Directory_Model_Observer::IMPORT_SERVICE, 'testbad');
 
@@ -156,7 +156,7 @@ describe('currency import fallback', function () {
         expect(testRateExists())->toBeFalse();
     });
 
-    it('lets the admin fetch only from a service that the store has switched on, as the cron does (#1348)', function () {
+    it('lets the admin fetch only from a service that the store has switched on, as the cron does (#1348)', function (): void {
         registerFakeService('testgood', 'directory/currency_import_testgood', 10);
         $fetch = function (): array {
             $session = Mage::getSingleton('adminhtml/session');

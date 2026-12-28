@@ -46,7 +46,7 @@ class Maho_CustomerSegmentation_Model_Resource_SequenceProgress extends Mage_Cor
      */
     public function stopSequencesForCustomers(int $segmentId, array $customerIds, string $triggerType): int
     {
-        if (empty($customerIds)) {
+        if ($customerIds === []) {
             return 0;
         }
 
@@ -279,7 +279,7 @@ class Maho_CustomerSegmentation_Model_Resource_SequenceProgress extends Mage_Cor
                 ];
             }
 
-            if (!empty($data)) {
+            if ($data !== []) {
                 $adapter->insertMultiple($this->getMainTable(), $data);
             }
 

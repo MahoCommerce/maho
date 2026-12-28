@@ -71,8 +71,8 @@ function removeGlobalRewrite(string $nodeName): void
 
 const REWRITE_NODE_NAME = 'maho_test_config_rewrite_probe';
 
-describe('Mage_Core_Model_Controller_Front_Observer::rewriteConfig guards', function () {
-    beforeEach(function () {
+describe('Mage_Core_Model_Controller_Front_Observer::rewriteConfig guards', function (): void {
+    beforeEach(function (): void {
         // A regex that matches the literal path '/configrewrite-probe' and
         // rewrites it to '/rewritten-target'. Deliberately distinctive so it
         // won't collide with any real config or route. afterEach removes the
@@ -84,13 +84,13 @@ describe('Mage_Core_Model_Controller_Front_Observer::rewriteConfig guards', func
         );
     });
 
-    afterEach(function () {
+    afterEach(function (): void {
         removeGlobalRewrite(REWRITE_NODE_NAME);
         // Restore default store so later tests aren't accidentally run in admin.
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     });
 
-    it('leaves pathInfo untouched when current store is admin', function () {
+    it('leaves pathInfo untouched when current store is admin', function (): void {
         Mage::app()->setCurrentStore(Mage_Core_Model_App::ADMIN_STORE_ID);
         expect(Mage::app()->getStore()->isAdmin())->toBeTrue();
 
@@ -104,7 +104,7 @@ describe('Mage_Core_Model_Controller_Front_Observer::rewriteConfig guards', func
         expect($request->getPathInfo())->toBe('/configrewrite-probe');
     });
 
-    it('applies the rewrite on a frontend store with the app installed (control)', function () {
+    it('applies the rewrite on a frontend store with the app installed (control)', function (): void {
         Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
         expect(Mage::app()->getStore()->isAdmin())->toBeFalse();
         expect(Mage::isInstalled())->toBeTrue();

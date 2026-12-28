@@ -357,11 +357,11 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             $idToDelete = [];
 
             foreach ($bunch as $rowNum => $rowData) {
-                if ($this->validateRow($rowData, $rowNum) && self::SCOPE_DEFAULT == $this->getRowScope($rowData)) {
+                if ($this->validateRow($rowData, $rowNum) && self::SCOPE_DEFAULT === $this->getRowScope($rowData)) {
                     $idToDelete[] = $this->_oldSku[$rowData[self::COL_SKU]]['entity_id'];
                 }
             }
-            if ($idToDelete) {
+            if ($idToDelete !== []) {
                 Mage::getResourceSingleton('catalog/url')->markProductRewritesGone($idToDelete);
                 $this->_connection->query(
                     $this->_connection->quoteInto(
@@ -383,7 +383,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     #[\Override]
     protected function _importData(): bool
     {
-        if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()) {
+        if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE === $this->getBehavior()) {
             $this->_deleteProducts();
         } else {
             $this->_saveProducts();
@@ -569,10 +569,10 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
         static $lastSku  = null;
 
-        if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()) {
+        if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE === $this->getBehavior()) {
             return $rowData;
         }
-        if (self::SCOPE_DEFAULT == $this->getRowScope($rowData)) {
+        if (self::SCOPE_DEFAULT === $this->getRowScope($rowData)) {
             $lastSku = $rowData[self::COL_SKU];
         }
         if (isset($this->_oldSku[$lastSku])) {
@@ -730,7 +730,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 if (!$this->isRowAllowedToImport($rowData, $rowNum)) {
                     continue;
                 }
-                if (self::SCOPE_DEFAULT == $this->getRowScope($rowData)) {
+                if (self::SCOPE_DEFAULT === $this->getRowScope($rowData)) {
                     $productId = $this->_newSku[$rowData[self::COL_SKU]]['entity_id'];
                 } elseif (!isset($productId)) {
                     continue;
@@ -881,8 +881,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             }
             $productIds = array_keys($customOptions['product_id']);
             $productIds = array_diff($productIds, $alreadyUsedProductIds);
-            if ($this->getBehavior() != Mage_ImportExport_Model_Import::BEHAVIOR_APPEND
-                && !empty($productIds)
+            if ($this->getBehavior() !== Mage_ImportExport_Model_Import::BEHAVIOR_APPEND
+                && $productIds !== []
             ) { // remove old data?
                 $this->_connection->delete(
                     $optionTable,
@@ -908,7 +908,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                     $titleRows[] = ['option_id' => $optionId, 'store_id' => $storeId, 'title' => $title];
                 }
             }
-            if ($titleRows) {
+            if ($titleRows !== []) {
                 $this->_connection->insertOnDuplicate($titleTable, $titleRows, ['title']);
             }
             if ($customOptions[$priceTable]) {
@@ -926,7 +926,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                     $typeValueRows[]  = $row;
                 }
             }
-            if ($typeValueRows) {
+            if ($typeValueRows !== []) {
                 $this->_connection->insertMultiple($typeValueTable, $typeValueRows);
             }
             $optionTypePriceRows = [];
@@ -948,18 +948,18 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                     ];
                 }
             }
-            if ($optionTypePriceRows) {
+            if ($optionTypePriceRows !== []) {
                 $this->_connection->insertOnDuplicate(
                     $typePriceTable,
                     $optionTypePriceRows,
                     ['price', 'price_type'],
                 );
             }
-            if ($optionTypeTitleRows) {
+            if ($optionTypeTitleRows !== []) {
                 $this->_connection->insertOnDuplicate($typeTitleTable, $optionTypeTitleRows, ['title']);
             }
 
-            if ($productIds) { // update product entity table to show that product has options
+            if ($productIds !== []) { // update product entity table to show that product has options
                 $customOptionsProducts = $customOptions['product_id'];
 
                 foreach (array_keys($customOptionsProducts) as $key) {
@@ -1018,7 +1018,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 if (!$this->isRowAllowedToImport($rowData, $rowNum)) {
                     continue;
                 }
-                if (self::SCOPE_DEFAULT == $this->getRowScope($rowData)) {
+                if (self::SCOPE_DEFAULT === $this->getRowScope($rowData)) {
                     $sku = $rowData[self::COL_SKU];
                 }
                 foreach ($this->_linkNameToId as $linkName => $linkId) {
@@ -1057,13 +1057,13 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                     }
                 }
             }
-            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND != $this->getBehavior() && $productIds) {
+            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND !== $this->getBehavior() && $productIds) {
                 $adapter->delete(
                     $mainTable,
                     $adapter->quoteInto('product_id IN (?)', array_unique($productIds)),
                 );
             }
-            if ($linkRows) {
+            if ($linkRows !== []) {
                 $adapter->insertOnDuplicate(
                     $mainTable,
                     array_values($linkRows),
@@ -1071,7 +1071,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 );
                 $adapter->changeTableAutoIncrement($mainTable, (int) $nextLinkId);
             }
-            if ($positionRows) { // process linked product positions
+            if ($positionRows !== []) { // process linked product positions
                 $adapter->insertOnDuplicate(
                     $resource->getAttributeTypeTable('int'),
                     $positionRows,
@@ -1137,7 +1137,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         if (!$tableName) {
             $tableName = Mage::getModel('importexport/import_proxy_product_resource')->getProductCategoryTable();
         }
-        if ($categoriesData) {
+        if ($categoriesData !== []) {
             $categoriesIn = [];
             $delProductId = [];
 
@@ -1149,13 +1149,13 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                     $categoriesIn[] = ['product_id' => $productId, 'category_id' => $categoryId, 'position' => 1];
                 }
             }
-            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND != $this->getBehavior()) {
+            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND !== $this->getBehavior()) {
                 $this->_connection->delete(
                     $tableName,
                     $this->_connection->quoteInto('product_id IN (?)', $delProductId),
                 );
             }
-            if ($categoriesIn) {
+            if ($categoriesIn !== []) {
                 $this->_connection->insertOnDuplicate($tableName, $categoriesIn, ['position']);
             }
         }
@@ -1175,14 +1175,14 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         if (!$entityTable) {
             $entityTable = Mage::getModel('importexport/import_proxy_product_resource')->getEntityTable();
         }
-        if ($entityRowsUp) {
+        if ($entityRowsUp !== []) {
             $this->_connection->insertOnDuplicate(
                 $entityTable,
                 $entityRowsUp,
                 ['updated_at'],
             );
         }
-        if ($entityRowsIn) {
+        if ($entityRowsIn !== []) {
             $this->_connection->insertMultiple($entityTable, array_values($entityRowsIn));
 
             $newProducts = $this->_connection->fetchPairs($this->_connection->select()
@@ -1223,7 +1223,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 }
                 $rowScope = $this->getRowScope($rowData);
 
-                if (self::SCOPE_DEFAULT == $rowScope) {
+                if (self::SCOPE_DEFAULT === $rowScope) {
                     $rowSku = (string) $rowData[self::COL_SKU];
                     $now = Mage::app()->getLocale()->formatDateForDb('now');
 
@@ -1248,7 +1248,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 } elseif ($rowSku === null) {
                     $this->_rowsToSkip[$rowNum] = true;
                     continue; // skip rows when SKU is NULL
-                } elseif (self::SCOPE_STORE == $rowScope) { // set necessary data from SCOPE_DEFAULT row
+                } elseif (self::SCOPE_STORE === $rowScope) { // set necessary data from SCOPE_DEFAULT row
                     $rowData[self::COL_TYPE]     = $this->_newSku[$rowSku]['type_id'];
                     $rowData['attribute_set_id'] = $this->_newSku[$rowSku]['attr_set_id'];
                     $rowData[self::COL_ATTR_SET] = $this->_newSku[$rowSku]['attr_set_code'];
@@ -1311,7 +1311,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                     ];
                 }
                 // 6. Attributes phase
-                $rowStore     = self::SCOPE_STORE == $rowScope ? $this->_storeCodeToId[$rowData[self::COL_STORE]] : 0;
+                $rowStore     = self::SCOPE_STORE === $rowScope ? $this->_storeCodeToId[$rowData[self::COL_STORE]] : 0;
                 $productType  = $rowData[self::COL_TYPE] ?? null;
                 if (!is_null($productType)) {
                     $previousType = $productType;
@@ -1319,7 +1319,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 if (isset($rowData[self::COL_ATTR_SET]) && !is_null($rowData[self::COL_ATTR_SET])) {
                     $previousAttributeSet = $rowData[self::COL_ATTR_SET];
                 }
-                if (self::SCOPE_NULL == $rowScope) {
+                if (self::SCOPE_NULL === $rowScope) {
                     // for multiselect attributes only
                     if (!is_null($previousAttributeSet)) {
                         $rowData[self::COL_ATTR_SET] = $previousAttributeSet;
@@ -1333,7 +1333,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 }
                 $rowData = $this->_productTypeModels[$productType]->prepareAttributesForSave(
                     $rowData,
-                    !isset($this->_oldSku[$rowSku]) && (self::SCOPE_DEFAULT == $rowScope),
+                    !isset($this->_oldSku[$rowSku]) && (self::SCOPE_DEFAULT === $rowScope),
                 );
                 try {
                     $attributes = $this->_prepareAttributes($rowData, $rowScope, $attributes, $rowSku, $rowStore);
@@ -1383,7 +1383,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         foreach ($rowData as $attrCode => $attrValue) {
             $attribute = $this->_getAttribute($attrCode);
             if ($attribute->getFrontendInput() !== 'multiselect'
-                && self::SCOPE_NULL == $rowScope
+                && self::SCOPE_NULL === $rowScope
             ) {
                 continue; // skip attribute processing for SCOPE_NULL rows
             }
@@ -1402,7 +1402,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 $attribute->getBackend()->beforeSave($product);
                 $attrValue = $product->getData($attribute->getAttributeCode());
             }
-            if (self::SCOPE_STORE == $rowScope) {
+            if (self::SCOPE_STORE === $rowScope) {
                 if (self::SCOPE_WEBSITE == $attribute->getIsGlobal()) {
                     // check website defaults already set
                     if (!isset($attributes[$attrTable][$rowSku][$attrId][$rowStore])) {
@@ -1442,7 +1442,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             $tableName = Mage::getModel('importexport/import_proxy_product_resource')
                     ->getTable('catalog/product_attribute_tier_price');
         }
-        if ($tierPriceData) {
+        if ($tierPriceData !== []) {
             $tierPriceIn  = [];
             $delProductId = [];
 
@@ -1455,13 +1455,13 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                     $tierPriceIn[]  = $row;
                 }
             }
-            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND != $this->getBehavior()) {
+            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND !== $this->getBehavior()) {
                 $this->_connection->delete(
                     $tableName,
                     $this->_connection->quoteInto('entity_id IN (?)', $delProductId),
                 );
             }
-            if ($tierPriceIn) {
+            if ($tierPriceIn !== []) {
                 $this->_connection->insertOnDuplicate($tableName, $tierPriceIn, ['value']);
             }
         }
@@ -1479,7 +1479,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             $tableName = Mage::getModel('importexport/import_proxy_product_resource')
                 ->getTable('catalog/product_attribute_group_price');
         }
-        if ($groupPriceData) {
+        if ($groupPriceData !== []) {
             $groupPriceIn = [];
             $delProductId = [];
 
@@ -1492,13 +1492,13 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                     $groupPriceIn[]  = $row;
                 }
             }
-            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND != $this->getBehavior()) {
+            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND !== $this->getBehavior()) {
                 $this->_connection->delete(
                     $tableName,
                     $this->_connection->quoteInto('entity_id IN (?)', $delProductId),
                 );
             }
-            if ($groupPriceIn) {
+            if ($groupPriceIn !== []) {
                 $this->_connection->insertOnDuplicate($tableName, $groupPriceIn, ['value']);
             }
         }
@@ -1549,7 +1549,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _saveMediaGallery(array $mediaGalleryData): static
     {
-        if (empty($mediaGalleryData)) {
+        if ($mediaGalleryData === []) {
             return $this;
         }
 
@@ -1571,7 +1571,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             $productId = $this->_newSku[$productSku]['entity_id'];
             $insertedGalleryImgs = [];
 
-            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND != $this->getBehavior()) {
+            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND !== $this->getBehavior()) {
                 $this->_connection->delete(
                     $mediaGalleryTableName,
                     $this->_connection->quoteInto('entity_id IN (?)', $productId),
@@ -1637,7 +1637,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         if (!$tableName) {
             $tableName = Mage::getModel('importexport/import_proxy_product_resource')->getProductWebsiteTable();
         }
-        if ($websiteData) {
+        if ($websiteData !== []) {
             $websitesData = [];
             $delProductId = [];
 
@@ -1652,13 +1652,13 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                     ];
                 }
             }
-            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND != $this->getBehavior()) {
+            if (Mage_ImportExport_Model_Import::BEHAVIOR_APPEND !== $this->getBehavior()) {
                 $this->_connection->delete(
                     $tableName,
                     $this->_connection->quoteInto('product_id IN (?)', $delProductId),
                 );
             }
-            if ($websitesData) {
+            if ($websitesData !== []) {
                 $this->_connection->insertOnDuplicate($tableName, $websitesData);
             }
         }
@@ -1706,7 +1706,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                     continue;
                 }
                 // only SCOPE_DEFAULT can contain stock data
-                if (self::SCOPE_DEFAULT != $this->getRowScope($rowData)) {
+                if (self::SCOPE_DEFAULT !== $this->getRowScope($rowData)) {
                     continue;
                 }
 
@@ -1742,7 +1742,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             }
 
             // Insert rows
-            if ($stockData) {
+            if ($stockData !== []) {
                 $this->_connection->insertOnDuplicate($entityTable, $stockData);
             }
         }
@@ -1870,8 +1870,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         $rowScope = $this->getRowScope($rowData);
 
         // BEHAVIOR_DELETE use specific validation logic
-        if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()) {
-            if (self::SCOPE_DEFAULT == $rowScope && !isset($this->_oldSku[$rowData[self::COL_SKU]])) {
+        if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE === $this->getBehavior()) {
+            if (self::SCOPE_DEFAULT === $rowScope && !isset($this->_oldSku[$rowData[self::COL_SKU]])) {
                 $this->addRowError(self::ERROR_SKU_NOT_FOUND_FOR_DELETE, $rowNum);
                 return false;
             }
@@ -1880,7 +1880,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
         $this->_validate($rowData, $rowNum, $sku);
 
-        if (self::SCOPE_DEFAULT == $rowScope) { // SKU is specified, row is SCOPE_DEFAULT, new product block begins
+        if (self::SCOPE_DEFAULT === $rowScope) { // SKU is specified, row is SCOPE_DEFAULT, new product block begins
             $this->_processedEntitiesCount++;
 
             $sku = (string) $rowData[self::COL_SKU];
@@ -1925,7 +1925,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 $this->addRowError(self::ERROR_SKU_IS_EMPTY, $rowNum);
             } elseif ($sku === false) {
                 $this->addRowError(self::ERROR_ROW_IS_ORPHAN, $rowNum);
-            } elseif (self::SCOPE_STORE == $rowScope && !isset($this->_storeCodeToId[$rowData[self::COL_STORE]])) {
+            } elseif (self::SCOPE_STORE === $rowScope && !isset($this->_storeCodeToId[$rowData[self::COL_STORE]])) {
                 $this->addRowError(self::ERROR_INVALID_STORE, $rowNum);
             }
         }
@@ -1938,7 +1938,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 $rowNum,
                 !isset($this->_oldSku[$sku]),
             );
-            if (!$rowAttributesValid && self::SCOPE_DEFAULT == $rowScope) {
+            if (!$rowAttributesValid && self::SCOPE_DEFAULT === $rowScope) {
                 $sku = false; // mark SCOPE_DEFAULT row as invalid for future child rows
             }
         }
@@ -1969,7 +1969,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _isStockDataValid(array $rowData, int $rowNum): bool
     {
-        if (self::SCOPE_DEFAULT != $this->getRowScope($rowData)) {
+        if (self::SCOPE_DEFAULT !== $this->getRowScope($rowData)) {
             return true;
         }
         $stockData = array_filter(

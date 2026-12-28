@@ -206,7 +206,7 @@ class Form extends AbstractForm
         $newName = $suffix;
         foreach ($vars as $index => $value) {
             $newName .= '[' . $value;
-            if ($index == 0) {
+            if ($index === 0) {
                 $newName .= ']';
             }
         }
@@ -239,7 +239,7 @@ class Form extends AbstractForm
         if ($useContainer = $this->getUseContainer()) {
             $html .= '<form ' . $this->serialize($this->getHtmlAttributes()) . '>';
             $html .= '<div>';
-            if (strtolower((string) $this->getData('method')) == 'post') {
+            if (strtolower((string) $this->getData('method')) === 'post') {
                 $html .= '<input name="form_key" type="hidden" value="' . \Mage::getSingleton('core/session')->getFormKey() . '">';
             }
             $html .= '</div>';

@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('keeps the cache of the used product IDs on the configurable product', function () {
+it('keeps the cache of the used product IDs on the configurable product', function (): void {
     $collection = Mage::getResourceModel('catalog/product_collection')
         ->addAttributeToFilter('type_id', Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE)
         ->setPageSize(20);

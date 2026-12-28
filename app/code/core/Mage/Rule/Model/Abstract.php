@@ -169,7 +169,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
             $conditions = $this->getConditionsSerialized();
             if (!empty($conditions)) {
                 $conditions = $this->_decodeRuleData($conditions, 'conditions_serialized');
-                if (is_array($conditions) && !empty($conditions)) {
+                if (is_array($conditions) && $conditions !== []) {
                     $this->_conditions->loadArray($conditions);
                 }
             }
@@ -204,7 +204,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
             $serialized = $this->getActionsSerialized();
             if (!empty($serialized)) {
                 $serialized = $this->_decodeRuleData($serialized, 'actions_serialized');
-                if (is_array($serialized) && !empty($serialized)) {
+                if (is_array($serialized) && $serialized !== []) {
                     $actions->loadArray($serialized);
                 }
             }
@@ -350,7 +350,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
             }
         }
 
-        return empty($result) ? true : $result;
+        return $result === [] ? true : $result;
     }
 
     /**
@@ -470,7 +470,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      */
     public function setIsDeleteable(bool $value): Mage_Rule_Model_Abstract
     {
-        $this->_isDeleteable = (bool) $value;
+        $this->_isDeleteable = $value;
         return $this;
     }
 
@@ -487,7 +487,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      */
     public function setIsReadonly(bool $value): Mage_Rule_Model_Abstract
     {
-        $this->_isReadonly = (bool) $value;
+        $this->_isReadonly = $value;
         return $this;
     }
 
@@ -520,7 +520,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      */
     public function isInWebsites(array $websiteIds): bool
     {
-        return array_intersect(array_map(intval(...), (array) $this->getWebsiteIds()), array_map(intval(...), $websiteIds)) !== [];
+        return array_intersect(array_map(intval(...), $this->getWebsiteIds()), array_map(intval(...), $websiteIds)) !== [];
     }
 
     /**

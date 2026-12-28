@@ -123,8 +123,8 @@ function passwordMigrationOverwriteHash(string $table, string $column, string $i
     );
 }
 
-describe('Legacy hash validation', function () {
-    test('accepts every historical hash format and rejects wrong passwords', function (string $format) {
+describe('Legacy hash validation', function (): void {
+    test('accepts every historical hash format and rejects wrong passwords', function (string $format): void {
         $password = 'Legacy-P@ssw0rd-1';
         $hash = passwordMigrationLegacyHash($format, $password);
         $helper = Mage::helper('core');
@@ -133,7 +133,7 @@ describe('Legacy hash validation', function () {
             ->and($helper->validateHash('wrong-password', $hash))->toBeFalse();
     })->with('legacy password hash formats');
 
-    test('getHashPassword produces the canonical bcrypt format', function () {
+    test('getHashPassword produces the canonical bcrypt format', function (): void {
         $password = 'Current-P@ssw0rd-1';
         $hash = passwordMigrationCanonicalHash($password);
 
@@ -141,7 +141,7 @@ describe('Legacy hash validation', function () {
         expect(Mage::helper('core')->validateHash($password, $hash))->toBeTrue();
     });
 
-    test('flags every legacy format as needing an upgrade', function (string $format) {
+    test('flags every legacy format as needing an upgrade', function (string $format): void {
         $hash = passwordMigrationLegacyHash($format, 'Legacy-P@ssw0rd-1');
 
         expect(Mage::helper('core')->hashNeedsUpgrade($hash))->toBeTrue();
@@ -149,7 +149,7 @@ describe('Legacy hash validation', function () {
 
     // A bcrypt hash minted elsewhere at the current default cost is already canonical:
     // accept it and leave the stored hash alone.
-    test('accepts a foreign bcrypt hash at the current default cost without re-hashing it', function () {
+    test('accepts a foreign bcrypt hash at the current default cost without re-hashing it', function (): void {
         $password = 'Legacy-P@ssw0rd-1';
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $helper = Mage::helper('core');
@@ -161,7 +161,7 @@ describe('Legacy hash validation', function () {
 
     // Imported argon2 credentials already verify through password_verify(), so leave them
     // alone instead of re-hashing them down to bcrypt on the owner's next login.
-    test('accepts an argon2 hash without re-hashing it', function () {
+    test('accepts an argon2 hash without re-hashing it', function (): void {
         $password = 'Legacy-P@ssw0rd-1';
         $hash = password_hash($password, PASSWORD_ARGON2ID);
         $helper = Mage::helper('core');
@@ -170,13 +170,13 @@ describe('Legacy hash validation', function () {
             ->and($helper->hashNeedsUpgrade($hash))->toBeFalse();
     })->skip(!defined('PASSWORD_ARGON2ID'), 'PHP built without argon2 support');
 
-    test('flags an empty stored hash as needing an upgrade', function () {
+    test('flags an empty stored hash as needing an upgrade', function (): void {
         expect(Mage::helper('core')->hashNeedsUpgrade(''))->toBeTrue();
     });
 });
 
-describe('Customer password migration on login', function () {
-    test('stores new passwords as bcrypt', function () {
+describe('Customer password migration on login', function (): void {
+    test('stores new passwords as bcrypt', function (): void {
         $password = 'Customer-P@ss-42';
         $customer = passwordMigrationCreateCustomer(passwordMigrationCanonicalHash('irrelevant'));
 
@@ -188,7 +188,7 @@ describe('Customer password migration on login', function () {
         }
     });
 
-    test('upgrades legacy hash to canonical bcrypt', function (string $format) {
+    test('upgrades legacy hash to canonical bcrypt', function (string $format): void {
         $password = 'Customer-P@ss-42';
         $legacyHash = passwordMigrationLegacyHash($format, $password);
         $customer = passwordMigrationCreateCustomer($legacyHash);
@@ -211,7 +211,7 @@ describe('Customer password migration on login', function () {
 
     // A transparent re-hash is not a password change: bumping password_created_at would
     // invalidate the customer's sessions on every other device (see Mage_Core_Model_Session_Abstract).
-    test('preserves password_created_at while upgrading the hash', function () {
+    test('preserves password_created_at while upgrading the hash', function (): void {
         $password = 'Customer-P@ss-42';
         $passwordCreatedAt = 1700000000;
         $customer = passwordMigrationCreateCustomer(passwordMigrationLegacyHash('m1 salted md5', $password));
@@ -232,7 +232,7 @@ describe('Customer password migration on login', function () {
         }
     });
 
-    test('leaves an already canonical hash untouched', function () {
+    test('leaves an already canonical hash untouched', function (): void {
         $password = 'Customer-P@ss-42';
         $canonicalHash = passwordMigrationCanonicalHash($password);
         $customer = passwordMigrationCreateCustomer($canonicalHash);
@@ -250,8 +250,8 @@ describe('Customer password migration on login', function () {
     });
 });
 
-describe('Admin password migration on login', function () {
-    test('stores new passwords as bcrypt', function () {
+describe('Admin password migration on login', function (): void {
+    test('stores new passwords as bcrypt', function (): void {
         $password = 'Admin-P@ss-42';
         [$user, $role] = passwordMigrationCreateAdmin(passwordMigrationCanonicalHash('irrelevant'));
 
@@ -266,7 +266,7 @@ describe('Admin password migration on login', function () {
         }
     });
 
-    test('upgrades legacy hash to canonical bcrypt', function (string $format) {
+    test('upgrades legacy hash to canonical bcrypt', function (string $format): void {
         $password = 'Admin-P@ss-42';
         $legacyHash = passwordMigrationLegacyHash($format, $password);
         [$user, $role] = passwordMigrationCreateAdmin($legacyHash);
@@ -286,7 +286,7 @@ describe('Admin password migration on login', function () {
         }
     })->with('legacy password hash formats');
 
-    test('leaves an already canonical hash untouched', function () {
+    test('leaves an already canonical hash untouched', function (): void {
         $password = 'Admin-P@ss-42';
         $canonicalHash = passwordMigrationCanonicalHash($password);
         [$user, $role] = passwordMigrationCreateAdmin($canonicalHash);
@@ -303,8 +303,8 @@ describe('Admin password migration on login', function () {
     });
 });
 
-describe('API key migration on login', function () {
-    test('stores new api keys as bcrypt', function () {
+describe('API key migration on login', function (): void {
+    test('stores new api keys as bcrypt', function (): void {
         $apiKey = 'Api-K3y-42';
         $user = passwordMigrationCreateApiUser(passwordMigrationCanonicalHash('irrelevant'));
 
@@ -318,7 +318,7 @@ describe('API key migration on login', function () {
         }
     });
 
-    test('upgrades legacy hash to canonical bcrypt', function (string $format) {
+    test('upgrades legacy hash to canonical bcrypt', function (string $format): void {
         $apiKey = 'Api-K3y-42';
         $legacyHash = passwordMigrationLegacyHash($format, $apiKey);
         $user = passwordMigrationCreateApiUser($legacyHash);
@@ -336,7 +336,7 @@ describe('API key migration on login', function () {
         }
     })->with('legacy password hash formats');
 
-    test('leaves an already canonical hash untouched', function () {
+    test('leaves an already canonical hash untouched', function (): void {
         $apiKey = 'Api-K3y-42';
         $canonicalHash = passwordMigrationCanonicalHash($apiKey);
         $user = passwordMigrationCreateApiUser($canonicalHash);

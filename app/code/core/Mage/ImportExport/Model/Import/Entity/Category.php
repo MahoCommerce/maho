@@ -225,7 +225,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
                 if (!$this->validateRow($rowData, $rowNum)) {
                     continue;
                 }
-                if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()) {
+                if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE === $this->getBehavior()) {
                     $this->_deleteRow($rowData);
                 } else {
                     $this->_saveRow($rowData);
@@ -259,7 +259,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
     public function validateRow(array $rowData, int $rowNum): bool
     {
         if (!isset($this->_validatedRows[$rowNum])) {
-            $this->_validatedRows[$rowNum] = Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()
+            $this->_validatedRows[$rowNum] = Mage_ImportExport_Model_Import::BEHAVIOR_DELETE === $this->getBehavior()
                 ? $this->_validateDeleteRow($rowData, $rowNum)
                 : $this->_validateSaveRow($rowData, $rowNum);
             if ($this->_validatedRows[$rowNum] && $this->getRowScope($rowData) === self::SCOPE_DEFAULT) {
@@ -563,7 +563,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         }
 
         $categoryId = (int) $category->getId();
-        $this->_categoryIds[$categoryId] = (int) $category->getParentId();
+        $this->_categoryIds[$categoryId] = $category->getParentId();
         $this->_categorySetIds[$categoryId] = (int) $category->getAttributeSetId();
         if ($key !== null) {
             $this->_keyMap->add($categoryId, ...$key);

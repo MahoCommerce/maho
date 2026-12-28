@@ -17,14 +17,14 @@ function feedManagerProductCondition(string $operator): Maho_FeedManager_Model_R
     return $condition;
 }
 
-describe('is_empty / is_not_empty operators', function () {
-    test('operators are exposed in the default operator options', function () {
+describe('is_empty / is_not_empty operators', function (): void {
+    test('operators are exposed in the default operator options', function (): void {
         $options = feedManagerProductCondition('is_empty')->getDefaultOperatorOptions();
         expect($options)->toHaveKey('is_empty')
             ->and($options)->toHaveKey('is_not_empty');
     });
 
-    test('operators are added to every input type', function () {
+    test('operators are added to every input type', function (): void {
         $condition = feedManagerProductCondition('is_empty');
         $condition->loadOperatorOptions();
         $map = $condition->getOperatorByInputType();
@@ -35,26 +35,26 @@ describe('is_empty / is_not_empty operators', function () {
         }
     });
 
-    test('is_empty matches null, empty string and empty array', function () {
+    test('is_empty matches null, empty string and empty array', function (): void {
         $condition = feedManagerProductCondition('is_empty');
         expect($condition->validateAttribute(null))->toBeTrue()
             ->and($condition->validateAttribute(''))->toBeTrue()
             ->and($condition->validateAttribute([]))->toBeTrue();
     });
 
-    test('is_empty does not match a non-empty value', function () {
+    test('is_empty does not match a non-empty value', function (): void {
         $condition = feedManagerProductCondition('is_empty');
         expect($condition->validateAttribute('value'))->toBeFalse()
             ->and($condition->validateAttribute(['x']))->toBeFalse();
     });
 
-    test('is_empty treats numeric zero as NOT empty', function () {
+    test('is_empty treats numeric zero as NOT empty', function (): void {
         $condition = feedManagerProductCondition('is_empty');
         expect($condition->validateAttribute(0))->toBeFalse()
             ->and($condition->validateAttribute('0'))->toBeFalse();
     });
 
-    test('is_not_empty is the inverse of is_empty', function () {
+    test('is_not_empty is the inverse of is_empty', function (): void {
         $condition = feedManagerProductCondition('is_not_empty');
         expect($condition->validateAttribute(null))->toBeFalse()
             ->and($condition->validateAttribute(''))->toBeFalse()

@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('keeps an attribute value with a quote and markup as one value when the XML is read again', function () {
+it('keeps an attribute value with a quote and markup as one value when the XML is read again', function (): void {
     $value = '"/><block type=\'core/text\' name=\'r2\'/>x';
     $xml = new Maho\Simplexml\Element('<root><block name="r"/></root>');
     $xml->block->addAttribute('foo', $value);
@@ -20,7 +20,7 @@ it('keeps an attribute value with a quote and markup as one value when the XML i
         ->and((string) $read->block['foo'])->toBe($value);
 });
 
-it('keeps the value of an attribute that extendChild() and appendChild() copy', function (string $method) {
+it('keeps the value of an attribute that extendChild() and appendChild() copy', function (string $method): void {
     $value = 'A & B "q" <c>';
     $source = new Maho\Simplexml\Element('<block/>');
     $source->addAttribute('foo', $value);

@@ -166,7 +166,7 @@ describe('Cart price rule condition value options', function (): void {
 
         $search = cprOptions('salesrule/rule_condition_address', 'region_id', 'search=californ');
         expect(array_column($search['json']['items'], 'label'))->toContain('California');
-        $california = array_values(array_filter($search['json']['items'], fn(array $item) => $item['label'] === 'California'))[0];
+        $california = array_first(array_filter($search['json']['items'], fn(array $item): bool => $item['label'] === 'California'));
         expect($california['group'])->toBeString();
 
         $values = cprOptions('salesrule/rule_condition_address', 'region_id', 'values=' . $california['value'] . ',999999999');
@@ -178,7 +178,7 @@ describe('Cart price rule condition value options', function (): void {
         $roots = cprOptions('salesrule/rule_condition_product', 'category_ids');
         expect($roots['status'])->toBe(200)
             ->and($roots['json']['items'])->not->toBeEmpty();
-        $parent = array_values(array_filter($roots['json']['items'], fn(array $item) => $item['hasChildren']))[0];
+        $parent = array_first(array_filter($roots['json']['items'], fn(array $item) => $item['hasChildren']));
 
         $children = cprOptions('salesrule/rule_condition_product', 'category_ids', 'parentId=' . $parent['value']);
         expect($children['json']['items'])->not->toBeEmpty();

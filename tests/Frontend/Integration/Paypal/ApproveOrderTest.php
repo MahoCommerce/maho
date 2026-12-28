@@ -69,7 +69,7 @@ function approveOrderDispatch(string $paypalOrderId): array
     return Mage::helper('core')->jsonDecode($controller->getResponse()->getBody());
 }
 
-beforeEach(function () {
+beforeEach(function (): void {
     Mage::unregister(Mage_Core_Model_Session_Abstract::REGISTRY_KEY);
     $session = new Session(new MockArraySessionStorage());
     $session->start();
@@ -83,7 +83,7 @@ beforeEach(function () {
     Mage::getSingleton('checkout/session')->setQuoteId((int) $this->quote->getId());
 });
 
-afterEach(function () {
+afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     foreach ($this->orders as $order) {
         $order->delete();
@@ -94,7 +94,7 @@ afterEach(function () {
     Mage::unregister('_singleton/checkout/session');
 });
 
-it('redirects to the success page when the webhook already placed the order of the session quote', function () {
+it('redirects to the success page when the webhook already placed the order of the session quote', function (): void {
     $paypalOrderId = 'WEBHOOK' . strtoupper(bin2hex(random_bytes(4)));
     $order = approveOrderPlacedOrder((int) $this->quote->getId(), $paypalOrderId);
     $this->orders[] = $order;
@@ -108,7 +108,7 @@ it('redirects to the success page when the webhook already placed the order of t
         ->and((int) $checkoutSession->getLastOrderId())->toBe((int) $order->getId());
 });
 
-it('refuses a placed PayPal order that belongs to another quote', function () {
+it('refuses a placed PayPal order that belongs to another quote', function (): void {
     $otherQuote = approveOrderPlacedQuote();
     $paypalOrderId = 'OTHER' . strtoupper(bin2hex(random_bytes(4)));
     $this->orders[] = approveOrderPlacedOrder((int) $otherQuote->getId(), $paypalOrderId);

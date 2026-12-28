@@ -53,7 +53,7 @@ class Mage_Catalog_Model_Api2_Product extends Mage_Api2_Model_Resource
     protected function _isAttributeVisible(Mage_Catalog_Model_Resource_Eav_Attribute $attribute, string $userType): bool
     {
         $isAttributeVisible = false;
-        if ($userType == Mage_Api2_Model_Auth_User_Admin::USER_TYPE) {
+        if ($userType === Mage_Api2_Model_Auth_User_Admin::USER_TYPE) {
             $isAttributeVisible = $attribute->getIsVisible();
         } else {
             $systemAttributesForNonAdmin = [
