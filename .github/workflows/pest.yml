@@ -348,6 +348,14 @@ jobs:
           path: tests/.pest/shards.json
           if-no-files-found: error
 
+      # A PHP process that crashes writes no PHP error. The kernel log names the library that crashed.
+      - name: Collect the logs of the web server
+        if: failure() && (matrix.slice.server || env.REFRESH_SHARDS == 'true')
+        run: |
+          mkdir -p var/log
+          cp /tmp/php-server.log var/log/ || true
+          sudo dmesg --ctime | grep -iE 'segfault|general protection|trap |killed process' | tee var/log/kernel-crashes.log || true
+
       - name: Upload browser test failure diagnostics
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -551,6 +559,14 @@ jobs:
           else
             ./vendor/bin/pest $ARGS --shard=${{ matrix.slice.shard }}
           fi
+
+      # A PHP process that crashes writes no PHP error. The kernel log names the library that crashed.
+      - name: Collect the logs of the web server
+        if: failure() && matrix.slice.server
+        run: |
+          mkdir -p var/log
+          cp /tmp/php-server.log var/log/ || true
+          sudo dmesg --ctime | grep -iE 'segfault|general protection|trap |killed process' | tee var/log/kernel-crashes.log || true
 
       - name: Upload browser test failure diagnostics
         if: failure()
