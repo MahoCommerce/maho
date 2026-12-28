@@ -451,7 +451,7 @@ final class AdminPageTool
      */
     public function recordUrl(string $resource, string $id): ?string
     {
-        $acl = $this->resourceAcl()[$resource] ?? $this->productRecordAcl($resource, (int) $id);
+        $acl = $this->resourceAcl()[$resource] ?? $this->productRecordAcl($resource, $id);
         if ($acl === null) {
             return null;
         }
@@ -474,18 +474,18 @@ final class AdminPageTool
      * The attributes and the sets of every entity type share a resource. Only the edit pages of the product ones
      * take the ID alone.
      */
-    private function productRecordAcl(string $resource, int $id): ?string
+    private function productRecordAcl(string $resource, string $id): ?string
     {
         [$service, $acl] = match ($resource) {
             'attributes' => ['eav/attribute', Attribute::PRODUCT_ADMIN_RESOURCE],
             'attribute-sets' => ['eav/attribute_set', AttributeSet::PRODUCT_ADMIN_RESOURCE],
             default => [null, null],
         };
-        if ($service === null) {
+        if ($service === null || !ctype_digit($id)) {
             return null;
         }
         try {
-            \Mage::getService($service)->getById($id, \Mage_Catalog_Model_Product::ENTITY);
+            \Mage::getService($service)->getById((int) $id, \Mage_Catalog_Model_Product::ENTITY);
         } catch (\Mage_Core_Exception_NoSuchEntity) {
             return null;
         }

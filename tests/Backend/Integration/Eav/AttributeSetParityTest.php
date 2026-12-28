@@ -250,6 +250,27 @@ it('saves, reads and finds a group name with special characters in the same way 
     expect(array_column($groups['Size & Fit <M>']['attributes'], 'code'))->toBe(['name']);
 });
 
+it('finds a group by the name that a read returns when the name has another HTML entity', function (): void {
+    $set = setParityCreate($this->name);
+    $uri = ['id' => (int) $set->getId()];
+    $path = "/api/rest/v2/attribute-sets/{$set->getId()}";
+
+    $added = setParityApi('POST', "{$path}/groups", ['name' => 'Size &#38; Fit'], $uri, 'attribute_set_group_create');
+    expect(array_column($added['result']->groups, 'name'))->toContain('Size & Fit')
+        ->and(setParityApi('POST', "{$path}/attributes", ['attributeCode' => 'name', 'groupName' => 'Size & Fit'], $uri, 'attribute_set_attribute_assign')['status'])->toBe(200);
+});
+
+it('refuses a group after a group that has the last position', function (): void {
+    $set = setParityCreate($this->name);
+    $uri = ['id' => (int) $set->getId()];
+    $path = "/api/rest/v2/attribute-sets/{$set->getId()}/groups";
+    $last = setParityApi('POST', $path, ['name' => 'Last', 'sortOrder' => Mage_Eav_Model_Entity_Attribute::SORT_ORDER_MAX], $uri, 'attribute_set_group_create');
+    $next = setParityApi('POST', $path, ['name' => 'Next'], $uri, 'attribute_set_group_create');
+
+    expect($last['status'])->toBe(200)
+        ->and($next)->toMatchArray(['status' => 422, 'errors' => ['The sort order must be from 0 to 32767.']]);
+});
+
 it('finds a group that an earlier version saved without HTML entities', function (): void {
     $set = setParityCreate($this->name);
     $uri = ['id' => (int) $set->getId()];

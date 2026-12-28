@@ -169,19 +169,27 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Return the fields of $set for the activity log. The groups are text with one value on each line, so that the
-     * log marks the lines that change.
+     * Return the fields of $set for the activity log. The groups are text with one group or attribute on each line,
+     * so that the log marks the lines that change. The text is short, because the log column holds 64 KB.
      *
      * @return array<string, mixed>
      */
     private function snapshot(\Mage_Eav_Model_Entity_Attribute_Set $set): array
     {
         $dto = $this->provider->setDto($set);
+        $lines = [];
+        foreach ($dto->groups as $group) {
+            $labels = json_encode($group['labels'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+            $lines[] = "{$group['name']} (ID {$group['id']}, position {$group['sortOrder']}, labels {$labels})";
+            foreach ($group['attributes'] as $attribute) {
+                $lines[] = "  {$attribute['code']} {$attribute['sortOrder']}";
+            }
+        }
         return [
             'attribute_set_id' => $dto->id,
             'entity_type' => $dto->entityType,
             'attribute_set_name' => $dto->attributeSetName,
-            'groups' => json_encode($dto->groups, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
+            'groups' => implode("\n", $lines),
         ];
     }
 

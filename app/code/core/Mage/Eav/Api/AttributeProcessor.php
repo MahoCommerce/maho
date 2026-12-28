@@ -35,10 +35,10 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
     /** The fields that only a create sets. An update can repeat the stored value. */
     private const array CREATE_FIELDS = ['entityType', 'attributeCode', 'frontendInput'];
 
-    /**
-     * A client can send back an attribute that it read, so these keys do not cause an error.
-     */
-    private const array READ_ONLY_FIELDS = ['id', 'backendType', 'isUserDefined', 'options', 'attributeSets', 'extensions', '@context', '@id', '@type'];
+    /** A client can send back an attribute that it read, so the stored value of these fields does not cause an error. */
+    private const array READ_ONLY_FIELDS = ['id', 'backendType', 'isUserDefined', 'options', 'attributeSets'];
+
+    private const array IGNORED_FIELDS = ['extensions', '@context', '@id', '@type'];
 
     private const array OPTION_FIELDS = ['label', 'sortOrder', 'isDefault', 'storeLabels'];
 
@@ -83,9 +83,12 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
             return $this->provider->attributeDto($service->getManagedById($id));
         }
 
-        self::rejectUnknownFields($body, [...self::CREATE_FIELDS, ...array_keys(Attribute::SETTINGS), 'scope', ...self::READ_ONLY_FIELDS]);
-        if (isset($uriVariables['id'])) {
-            $attribute = $this->load($id, 'write');
+        $attribute = isset($uriVariables['id']) ? $this->load($id, 'write') : null;
+        self::rejectUnknownFields($body, [
+            ...self::CREATE_FIELDS, ...array_keys(Attribute::SETTINGS), 'scope', ...self::IGNORED_FIELDS,
+            ...self::unchangedReadOnlyFields($body, $attribute === null ? new Attribute() : $this->provider->attributeDto($attribute)),
+        ]);
+        if ($attribute !== null) {
             $oldData = $attribute->getData();
         } else {
             $entityType = $this->readEntityType(RequestInput::of($body));
@@ -102,6 +105,20 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
         $this->logApiActivity('attribute', $oldData === null ? 'create' : 'update', $oldData, $attribute);
 
         return $this->provider->attributeDto($service->getManagedById((int) $attribute->getId()));
+    }
+
+    /**
+     * Return the read-only fields of $body that have the value of $current.
+     *
+     * @param array<string, mixed> $body
+     * @return list<string>
+     */
+    private static function unchangedReadOnlyFields(array $body, Attribute $current): array
+    {
+        return array_values(array_filter(
+            self::READ_ONLY_FIELDS,
+            static fn(string $field): bool => array_key_exists($field, $body) && $body[$field] == $current->{$field},
+        ));
     }
 
     private static function service(): Mage_Eav_Service_Attribute
