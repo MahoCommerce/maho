@@ -143,7 +143,7 @@ class Mage_Catalog_Service_Category
      * Set the position of each product of $positions, by product ID. A product that is not in the category is skipped:
      * the product decides its categories.
      *
-     * @param array<int|string, int|string> $positions
+     * @param array<int|string, int> $positions
      * @throws Mage_Core_Exception_Input for a new category, which has no products yet
      */
     public function setProductPositions(Category $category, array $positions): void
@@ -154,7 +154,7 @@ class Mage_Catalog_Service_Category
             ));
         }
         $existing = $category->getProductsPosition();
-        $assigned = array_intersect_key(array_map(intval(...), $positions), $existing);
+        $assigned = array_intersect_key($positions, $existing);
         if ($assigned !== []) {
             $category->setPostedProducts(array_replace($existing, $assigned));
         }

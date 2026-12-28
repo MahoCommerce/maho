@@ -205,7 +205,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      */
     protected function _saveWebsiteIds(Mage_Catalog_Model_Product $product): static
     {
-        $websiteIds = $product->getWebsiteIds();
+        $websiteIds = array_unique($product->getWebsiteIds());
 
         $product->setIsChangedWebsites(false);
 

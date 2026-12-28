@@ -553,14 +553,12 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve product category id
+     * Get the ID of the category set on the product, or else of the current category of the page.
      */
     public function getCategoryId(): ?int
     {
-        if ($category = Mage::registry('current_category')) {
-            return $category->getId();
-        }
-        return null;
+        $category = $this->getData('category') ?? Mage::registry('current_category');
+        return $category?->getId();
     }
 
     /**
