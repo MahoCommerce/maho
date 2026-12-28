@@ -22,9 +22,6 @@ class Mage_Eav_Service_Attribute
     /** The largest value of the unsigned SMALLINT column on MySQL. A stored position must stay valid */
     private const int OPTION_POSITION_MAX = 65535;
 
-    /** PostgreSQL has no unsigned SMALLINT */
-    private const int OPTION_POSITION_MAX_SIGNED = 32767;
-
     /**
      * Return a new attribute of the entity type $entityTypeCode, with the attribute model and the default settings of
      * the type.
@@ -411,6 +408,6 @@ class Mage_Eav_Service_Attribute
         $resource = Mage::getSingleton('core/resource');
         $adapter = $resource->getConnection('core_read');
         $column = $adapter->describeTable($resource->getTableName('eav/attribute_option'))['sort_order'];
-        return $adapter->canColumnHoldValue($column, self::OPTION_POSITION_MAX) ? self::OPTION_POSITION_MAX : self::OPTION_POSITION_MAX_SIGNED;
+        return $adapter->canColumnHoldValue($column, self::OPTION_POSITION_MAX) ? self::OPTION_POSITION_MAX : Attribute::SORT_ORDER_MAX;
     }
 }

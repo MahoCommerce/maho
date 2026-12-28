@@ -38,8 +38,6 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
     /** A client can send back an attribute that it read, so the stored value of these fields does not cause an error. */
     private const array READ_ONLY_FIELDS = ['id', 'backendType', 'isUserDefined', 'options', 'attributeSets'];
 
-    private const array IGNORED_FIELDS = ['extensions', '@context', '@id', '@type'];
-
     private const array OPTION_FIELDS = ['label', 'sortOrder', 'isDefault', 'storeLabels'];
 
     public function __construct(

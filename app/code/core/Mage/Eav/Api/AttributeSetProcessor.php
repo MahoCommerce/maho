@@ -23,8 +23,6 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
     use BodyFieldsTrait;
     use EntityTypeAccessTrait;
 
-    private const array IGNORED_FIELDS = ['extensions', '@context', '@id', '@type'];
-
     /** The request body has shorter names for some fields of the models, so an error gives the name of the body */
     private const array ERROR_FIELDS = ['attribute_set_name' => 'name', 'attribute_group_name' => 'name', 'store_labels' => 'labels'];
 
