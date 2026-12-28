@@ -451,6 +451,9 @@ final class AdminPageTool
      */
     public function recordUrl(string $resource, string $id): ?string
     {
+        if ($this->cleanValue($id) !== $id) {
+            return null;
+        }
         $acl = $this->resourceAcl()[$resource] ?? $this->productRecordAcl($resource, $id);
         if ($acl === null) {
             return null;
@@ -462,7 +465,7 @@ final class AdminPageTool
                 if ($record !== null) {
                     [$route, $idParam] = $record;
 
-                    return \Mage::helper('adminnotification')->getAdminUrl($route, [$idParam => $this->cleanValue($id)]);
+                    return \Mage::helper('adminnotification')->getAdminUrl($route, [$idParam => $id]);
                 }
             }
         }
