@@ -24,7 +24,7 @@
             <p align="center" style="font-size:12px;"><a href="<?= $this->getProductUrl($_product) ?>"><?= $this->__('View Product') ?></a> <small>
             <?php if ($_product->getIsSalable()): ?>|</small> <a href="<?= $this->getSharedWishlistUrl($item) ?>"><strong><?= $this->__('Add to Cart on Site') ?></strong></a><?php endif ?>
             </p></td>
-        <?php if ($i % 3 != 0): ?>
+        <?php if ($i % 3 !== 0): ?>
             <td width="2%"></td>
         <?php else: ?>
            </tr>

@@ -23,7 +23,7 @@
         <?php $printedStoreGroup = false; ?>
         <?php foreach ($this->getTableData() as $webSiteId => $webSiteData): ?>
 
-            <?php if (count($webSiteData['storeGroups']) == 0): ?>
+            <?php if (count($webSiteData['storeGroups']) === 0): ?>
 
                 <tr>
                     <td class="a-left" rowspan="<?= $webSiteData['count'] ?>"><?= $this->renderWebsite($webSiteData['object']) ?></td>
@@ -33,7 +33,7 @@
             <?php endif ?>
 
             <?php foreach ($webSiteData['storeGroups'] as $storeGroupId => $storeGroupData): ?>
-                <?php if (count($storeGroupData['stores']) == 0): ?>
+                <?php if (count($storeGroupData['stores']) === 0): ?>
                     <tr>
                         <?php if (!$printedWebsite): ?>
                             <td class="a-left" rowspan="<?= $webSiteData['count'] ?>"><?= $this->renderWebsite($webSiteData['object']) ?></td>

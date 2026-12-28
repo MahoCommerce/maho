@@ -101,7 +101,7 @@ $numColumns = count($this->getColumns());
                     <?php $i++; ?>
                     <?php $j = 0;
                     foreach ($this->getColumns() as $_column): ?>
-                        <td class="<?= $_column->getCssProperty() ?> <?= ++$j == $numColumns ? 'last' : '' ?>">
+                        <td class="<?= $_column->getCssProperty() ?> <?= ++$j === $numColumns ? 'last' : '' ?>">
                             <?= (($_html = $_column->getRowField($_subItem)) != '' ? $_html : '&nbsp;') ?>
                         </td>
                     <?php endforeach ?>
@@ -111,8 +111,8 @@ $numColumns = count($this->getColumns());
                 <tr>
                     <?php $j = 0;
                     foreach ($this->getColumns() as $_column): ?>
-                        <td class="<?= $_column->getCssProperty() ?> <?= ++$j == $numColumns ? 'last' : '' ?> subtotal">
-                            <?= ($j == 1) ? $this->getSubtotalText() : $_column->getRowField($this->getTotals()) ?>
+                        <td class="<?= $_column->getCssProperty() ?> <?= ++$j === $numColumns ? 'last' : '' ?> subtotal">
+                            <?= ($j === 1) ? $this->getSubtotalText() : $_column->getRowField($this->getTotals()) ?>
                         </td>
                     <?php endforeach ?>
                 </tr>
@@ -134,7 +134,7 @@ $numColumns = count($this->getColumns());
             <tr><th><?= $this->getTotalText() ?></th>
             <?php $j = 0;
             foreach ($this->getColumns() as $_column): ?>
-                <th class="<?= $_column->getCssProperty() ?> <?= ++$j == $numColumns ? 'last' : '' ?>"><?= $_column->getRowField($this->getGrandTotals()) ?></th>
+                <th class="<?= $_column->getCssProperty() ?> <?= ++$j === $numColumns ? 'last' : '' ?>"><?= $_column->getRowField($this->getGrandTotals()) ?></th>
             <?php endforeach ?>
             </tr>
          </tfoot>
