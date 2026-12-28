@@ -625,25 +625,17 @@ class Product extends CrudResource
             $dto->finalPrice = $dto->specialPrice ?? $dto->price;
         }
 
-        if ($dto->price === null || $dto->price === 0.0) {
-            $minPrice = $model->getMinimalPrice() ?? $model->getData('min_price');
-            if ($minPrice === null && in_array($dto->type, ['grouped', 'bundle'])) {
-                $minPrice = self::getLowestChildPrice($model);
-            }
-            if ($minPrice !== null) {
-                $dto->price = (float) $minPrice;
-                if ($dto->finalPrice === null || $dto->finalPrice === 0.0) {
-                    $dto->finalPrice = (float) $minPrice;
-                }
-            }
-        }
-
-        $minimalPrice = $model->getMinimalPrice() ?? $model->getData('min_price');
-        if ($minimalPrice === null && in_array($dto->type, ['bundle', 'grouped'])) {
+        $minimalPrice = $model->getMinimalPrice() ?: $model->getData('min_price');
+        // The index holds 0 for a bundle or a group also when it does not know the price
+        if (!(float) $minimalPrice && in_array($dto->type, ['bundle', 'grouped'])) {
             $minimalPrice = self::getLowestChildPrice($model);
         }
         if ($minimalPrice !== null) {
             $dto->minimalPrice = (float) $minimalPrice;
+            if ($dto->price === null || $dto->price === 0.0) {
+                $dto->price = $dto->minimalPrice;
+                $dto->finalPrice = $dto->finalPrice ?: $dto->minimalPrice;
+            }
         }
 
         // The store crosses out no regular price for a bundle: its price leaves out the options
@@ -665,8 +657,8 @@ class Product extends CrudResource
     }
 
     /**
-     * Return the final price of the product, or null when the product has no price of its own: the 0 of a bundle
-     * leaves out its options.
+     * Return the final price. Return null for a final price of 0 when the product has no price of its own, or when it
+     * is a bundle: the 0 of a bundle does not include the prices of its options.
      */
     public static function getKnownFinalPrice(\Mage_Catalog_Model_Product $product, ?float $qty = null): ?float
     {
