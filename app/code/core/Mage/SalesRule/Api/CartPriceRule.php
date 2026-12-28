@@ -73,7 +73,7 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             requirements: ['id' => '\d+'],
             deserialize: false,
             security: "is_granted('ROLE_ADMIN') or is_granted('cart-price-rules/write')",
-            description: 'Update a cart price rule. Only the fields in the body change, as with PATCH. Prefer PATCH',
+            description: 'Replace a cart price rule: a field that the body leaves out gets the value that a new rule has, and a missing conditions or actions tree becomes an empty tree. Required: name, websiteIds, customerGroupIds. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/cart-price-rules/{id}',

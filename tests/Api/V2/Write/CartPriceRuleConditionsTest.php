@@ -238,23 +238,23 @@ describe('Cart price rule trees', function (): void {
         expect($created['status'])->toBe(201);
         $id = $created['json']['id'];
 
-        $replaced = apiPut(CPRC_PATH . "/{$id}", ['conditions' => cprcRoot([cprcSubtotal('20')])], adminToken());
+        $replaced = apiPatch(CPRC_PATH . "/{$id}", ['conditions' => cprcRoot([cprcSubtotal('20')])], adminToken());
         expect($replaced['status'])->toBe(200)
             ->and(cprcWithoutLabels($replaced['json']['conditions']))->toBe(cprcRoot([cprcSubtotal('20')]))
             ->and(cprcWithoutLabels($replaced['json']['actions']))->toBe(cprcWithoutLabels($created['json']['actions']));
 
-        $renamed = apiPut(CPRC_PATH . "/{$id}", ['name' => 'Pest renamed tree rule'], adminToken());
+        $renamed = apiPatch(CPRC_PATH . "/{$id}", ['name' => 'Pest renamed tree rule'], adminToken());
         expect($renamed['status'])->toBe(200)
             ->and($renamed['json']['conditions'])->toBe($replaced['json']['conditions'])
             ->and($renamed['json']['actions'])->toBe($replaced['json']['actions']);
 
-        $reset = apiPut(CPRC_PATH . "/{$id}", ['actions' => null], adminToken());
+        $reset = apiPatch(CPRC_PATH . "/{$id}", ['actions' => null], adminToken());
         expect($reset['status'])->toBe(200)
             ->and($reset['json']['actions']['conditions'])->toBe([])
             ->and($reset['json']['conditions'])->toBe($replaced['json']['conditions']);
 
         // A client can send back the tree that it read, labels included
-        $echo = apiPut(CPRC_PATH . "/{$id}", ['conditions' => $reset['json']['conditions']], adminToken());
+        $echo = apiPatch(CPRC_PATH . "/{$id}", ['conditions' => $reset['json']['conditions']], adminToken());
         expect($echo['status'])->toBe(200)
             ->and($echo['json']['conditions'])->toBe($reset['json']['conditions']);
     });
@@ -358,11 +358,11 @@ describe('Cart price rule trees', function (): void {
 
         $conditions = $read['json']['conditions'];
         $conditions['conditions'][] = cprcSubtotal('5');
-        $kept = apiPut(CPRC_PATH . "/{$id}", ['conditions' => $conditions], adminToken());
+        $kept = apiPatch(CPRC_PATH . "/{$id}", ['conditions' => $conditions], adminToken());
         expect($kept['status'])->toBe(200)
             ->and(cprcWithoutLabels($kept['json']['conditions'])['conditions'])->toBe([$legacy, cprcSubtotal('5')]);
 
-        $changed = apiPut(CPRC_PATH . "/{$id}", ['conditions' => cprcRoot([['operator' => '!='] + $legacy])], adminToken());
+        $changed = apiPatch(CPRC_PATH . "/{$id}", ['conditions' => cprcRoot([['operator' => '!='] + $legacy])], adminToken());
         expect($changed['status'])->toBe(422)
             ->and(cprcErrorFields($changed))->toBe(['conditions.conditions[0].value']);
     });

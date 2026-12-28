@@ -384,7 +384,7 @@ describe('Coupon and cart price rule', function (): void {
             ],
         ];
         $subtotal = ['type' => 'salesrule/rule_condition_address', 'attribute' => 'base_subtotal', 'operator' => '>=', 'value' => '30'];
-        $tree = apiPut("/api/rest/v2/cart-price-rules/{$ruleId}", ['conditions' => [
+        $tree = apiPatch("/api/rest/v2/cart-price-rules/{$ruleId}", ['conditions' => [
             'type' => 'salesrule/rule_condition_combine', 'aggregator' => 'all', 'value' => true,
             'conditions' => [$found, $subtotal],
         ]], $token);
@@ -405,7 +405,7 @@ describe('Coupon and cart price rule', function (): void {
             ->and(array_keys($types()))->toBe(['salesrule/rule_condition_product_found', 'salesrule/rule_condition_address']);
 
         // With ANY at the root, a minimum would no longer be a minimum
-        expect(apiPut("/api/rest/v2/cart-price-rules/{$ruleId}", ['conditions' => [
+        expect(apiPatch("/api/rest/v2/cart-price-rules/{$ruleId}", ['conditions' => [
             'type' => 'salesrule/rule_condition_combine', 'aggregator' => 'any', 'value' => true,
             'conditions' => [$found],
         ]], $token)['status'])->toBe(200);
