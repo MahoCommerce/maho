@@ -33,6 +33,41 @@ composer require mahocommerce/maho-language-xx_xx:dev-main
 
 Do not use it with a released Maho version. Its email templates can need features that your version does not have.
 
+## Regional locales
+
+A regional locale, such as `de_CH`, can use the language pack of another locale. Install the `de_DE` pack and
+select `German (Switzerland)` as the locale of the store. The number and date formats stay Swiss.
+
+Maho looks for each text in this order:
+
+1. The regional locale, `de_CH`
+2. Its fallback locale, `de_DE`
+3. The English source text
+
+A translation that is equal to the English source text counts as missing. A regional pack can thus have all the
+texts, or only the texts that are different.
+
+An email template is one file, so Maho uses the full template of the first locale that has it: the regional locale,
+its fallback locale, the default locale, the fallback of the default locale, then `en_US`.
+
+The pack declares the regional locales that it serves in `app/etc/modules/Maho_Language_de_DE.xml`. This file needs
+no module:
+
+```xml
+<config>
+    <global>
+        <locale>
+            <fallback>
+                <de_AT>de_DE</de_AT>
+                <de_CH>de_DE</de_CH>
+            </fallback>
+        </locale>
+    </global>
+</config>
+```
+
+Maho uses one fallback for each locale. It does not read the fallback of the fallback locale.
+
 ## Contribute to a translation
 
 If your language pack has a mistake, or you want to rephrase one of the translations, head over to

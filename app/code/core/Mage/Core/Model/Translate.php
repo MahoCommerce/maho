@@ -66,9 +66,31 @@ class Mage_Core_Model_Translate
     protected array $_dataScope = [];
 
     /**
+     * Translations of the fallback locale, for the texts that the locale does not translate
+     *
+     * @var array<string, string>
+     */
+    protected array $_fallbackData = [];
+
+    /**
      * Initialization translation data
      */
     public function init(string $area, bool $forceReload = false): static
+    {
+        $this->_fallbackData = [];
+        $fallbackLocale = Mage::app()->getLocale()->getFallbackLocale($this->getLocale());
+        if ($fallbackLocale !== null) {
+            $fallback = clone $this;
+            $this->_fallbackData = $fallback->setLocale($fallbackLocale)->_loadTranslations($area, $forceReload)->getData();
+        }
+
+        return $this->_loadTranslations($area, $forceReload);
+    }
+
+    /**
+     * Load the translations of the locale, without the fallback locale
+     */
+    protected function _loadTranslations(string $area, bool $forceReload): static
     {
         $this->setConfig([self::CONFIG_KEY_AREA => $area]);
 
@@ -207,7 +229,7 @@ class Mage_Core_Model_Translate
      */
     protected function _loadThemeTranslation(): static
     {
-        $file = Mage::getDesign()->getLocaleFileName('translate.csv');
+        $file = Mage::getDesign()->getLocaleFileName('translate.csv', ['_locale' => $this->getLocale()]);
         $this->_addData($this->_getFileData($file), '');
         return $this;
     }
@@ -278,6 +300,7 @@ class Mage_Core_Model_Translate
             cacheId: $this->_cacheId,
             data: $this->_data,
             dataScope: $this->_dataScope,
+            fallbackData: $this->_fallbackData,
         );
     }
 
@@ -288,6 +311,7 @@ class Mage_Core_Model_Translate
         $this->_cacheId = $state->cacheId;
         $this->_data = $state->data;
         $this->_dataScope = $state->dataScope;
+        $this->_fallbackData = $state->fallbackData;
         return $this;
     }
 
@@ -360,17 +384,22 @@ class Mage_Core_Model_Translate
             $localeCode = $this->getLocale();
         }
 
-        $templatePath = 'template' . DS . $type . DS . $file;
-        $filePath = Maho::findFile('app/locale/' . $localeCode . '/' . $templatePath);
+        $locale = Mage::app()->getLocale();
+        $defaultLocale = $locale->getDefaultLocale();
+        $localeCodes = [
+            $localeCode,
+            $locale->getFallbackLocale($localeCode),
+            $defaultLocale,
+            $locale->getFallbackLocale($defaultLocale),
+            Mage_Core_Model_Locale::DEFAULT_LOCALE,
+        ];
 
-        // If no template specified for this locale, use store default
-        if (!$filePath) {
-            $filePath = Maho::findFile('app/locale/' . Mage::app()->getLocale()->getDefaultLocale() . '/' . $templatePath);
-        }
-
-        // If no template specified as store default locale, use en_US
-        if (!$filePath) {
-            $filePath = Maho::findFile('app/locale/' . Mage_Core_Model_Locale::DEFAULT_LOCALE . '/' . $templatePath);
+        $filePath = false;
+        foreach (array_unique(array_filter($localeCodes, is_string(...))) as $code) {
+            $filePath = Maho::findFile("app/locale/{$code}/template/{$type}/{$file}");
+            if ($filePath) {
+                break;
+            }
         }
 
         if (!$filePath) {
@@ -447,13 +476,9 @@ class Mage_Core_Model_Translate
     protected function _getTranslatedString(DateTimeInterface|float|int|string|Stringable|true $text, ?string $code): string
     {
         $text = $text instanceof DateTimeInterface ? $text->format(Mage_Core_Model_Locale::DATETIME_FORMAT) : (string) $text;
-        if (array_key_exists((string) $code, $this->getData())) {
-            $translated = $this->_data[$code];
-        } elseif (array_key_exists($text, $this->getData())) {
-            $translated = $this->_data[$text];
-        } else {
-            $translated = $text;
-        }
-        return $translated;
+        $code = (string) $code;
+        return $this->_data[$code] ?? $this->_data[$text]
+            ?? $this->_fallbackData[$code] ?? $this->_fallbackData[$text]
+            ?? $text;
     }
 }

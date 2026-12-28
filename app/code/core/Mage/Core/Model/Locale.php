@@ -74,6 +74,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     public const string XML_PATH_ALLOW_CODES      = 'global/locale/allow/codes';
     public const string XML_PATH_ALLOW_CURRENCIES = 'global/locale/allow/currencies';
     public const string XML_PATH_ALLOW_CURRENCIES_INSTALLED = 'system/currency/installed';
+    public const string XML_PATH_FALLBACK         = 'global/locale/fallback';
 
     /**
      * Date and time format codes
@@ -174,6 +175,16 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             $this->setLocale();
         }
         return $this->_localeCode;
+    }
+
+    /**
+     * Return the locale that gives the translations that $localeCode does not have, or null when there is none.
+     * A language pack declares it in its app/etc/modules/*.xml file.
+     */
+    public function getFallbackLocale(string $localeCode): ?string
+    {
+        $node = $localeCode === '' ? false : Mage::getConfig()->getNode(self::XML_PATH_FALLBACK . '/' . $localeCode);
+        return $node ? (string) $node : null;
     }
 
     /**
