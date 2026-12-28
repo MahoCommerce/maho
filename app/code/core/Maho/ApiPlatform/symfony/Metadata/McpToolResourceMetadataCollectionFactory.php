@@ -44,7 +44,7 @@ use Maho\Config\ApiResource as MahoApiResource;
  * @phpstan-type PropertySchema array{type: string, enum?: mixed, description?: string}
  * @phpstan-type ArgumentSchema array{}|array{properties: array<string, PropertySchema>, required: list<string>}
  */
-final class McpToolResourceMetadataCollectionFactory implements ResourceMetadataCollectionFactoryInterface
+final readonly class McpToolResourceMetadataCollectionFactory implements ResourceMetadataCollectionFactoryInterface
 {
     /**
      * Carries the derived filter schema to {@see \Maho\ApiPlatform\Mcp\ToolSchemaFactory},
@@ -72,7 +72,7 @@ final class McpToolResourceMetadataCollectionFactory implements ResourceMetadata
     ];
 
     public function __construct(
-        private readonly ResourceMetadataCollectionFactoryInterface $decorated,
+        private ResourceMetadataCollectionFactoryInterface $decorated,
     ) {}
 
     #[\Override]

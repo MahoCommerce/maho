@@ -13,7 +13,7 @@ namespace Maho\Security;
 
 use Uri\WhatWg\Url;
 
-final class OutboundUrl
+final readonly class OutboundUrl
 {
     public const array SCHEMES = ['http', 'https'];
 

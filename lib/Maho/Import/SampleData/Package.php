@@ -15,15 +15,15 @@ namespace Maho\Import\SampleData;
 use Mage;
 use Maho\Exception;
 
-final class Package
+final readonly class Package
 {
     public const string ARCHIVE_URL = 'https://github.com/MahoCommerce/maho-sample-data/archive/refs/heads/%s.tar.gz';
     public const string BRANCH_ENV = 'MAHO_SAMPLE_DATA_BRANCH';
     public const string SHARED_PACK = '_shared';
 
     private function __construct(
-        private readonly string $root,
-        private readonly ?string $temporaryDir,
+        private string $root,
+        private ?string $temporaryDir,
     ) {}
 
     /**

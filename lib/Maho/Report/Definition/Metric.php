@@ -11,19 +11,19 @@ declare(strict_types=1);
 
 namespace Maho\Report\Definition;
 
-final class Metric
+final readonly class Metric
 {
     private function __construct(
-        public readonly string $code,
-        public readonly string $label,
-        public readonly MetricFormat $format,
-        public readonly ?Aggregate $aggregate,
-        public readonly ?string $field,
-        public readonly ?string $condition,
-        public readonly ?string $formula,
-        public readonly bool $hidden,
-        public readonly bool $higherIsBetter,
-        public readonly ?string $description,
+        public string $code,
+        public string $label,
+        public MetricFormat $format,
+        public ?Aggregate $aggregate,
+        public ?string $field,
+        public ?string $condition,
+        public ?string $formula,
+        public bool $hidden,
+        public bool $higherIsBetter,
+        public ?string $description,
     ) {}
 
     /**

@@ -13,7 +13,7 @@ namespace Maho\Report\Definition;
 
 use Maho\Report\Context;
 
-final class Field
+final readonly class Field
 {
     /**
      * @param string|\Closure(Context): string $expression SQL on the dataset aliases. A date field is a plain
@@ -25,16 +25,16 @@ final class Field
      * @param bool $filterable whether a request can filter on the field; a metric can still aggregate it
      */
     public function __construct(
-        public readonly string $code,
-        public readonly string $label,
-        public readonly FieldType $type,
-        private readonly string|\Closure $expression,
-        public readonly array $joins = [],
-        public readonly bool $personal = false,
-        public readonly ?string $labels = null,
-        public readonly bool $localDate = false,
-        public readonly array $options = [],
-        public readonly bool $filterable = true,
+        public string $code,
+        public string $label,
+        public FieldType $type,
+        private string|\Closure $expression,
+        public array $joins = [],
+        public bool $personal = false,
+        public ?string $labels = null,
+        public bool $localDate = false,
+        public array $options = [],
+        public bool $filterable = true,
     ) {}
 
     public function sql(Context $context): string

@@ -35,10 +35,10 @@ use Maho\ApiPlatform\Metadata\McpToolResourceMetadataCollectionFactory;
  *
  * Output schemas are left to the decorated factory.
  */
-final class ToolSchemaFactory implements SchemaFactoryInterface
+final readonly class ToolSchemaFactory implements SchemaFactoryInterface
 {
     public function __construct(
-        private readonly SchemaFactoryInterface $decorated,
+        private SchemaFactoryInterface $decorated,
     ) {}
 
     #[\Override]

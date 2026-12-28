@@ -15,12 +15,12 @@ use Maho\Report\Definition\Dimension;
 use Maho\Report\Definition\Field;
 use Maho\Report\Definition\Granularity;
 
-final class PlannedDimension
+final readonly class PlannedDimension
 {
     public function __construct(
-        public readonly Dimension $dimension,
-        public readonly Field $field,
-        public readonly ?Granularity $granularity,
-        public readonly string $alias,
+        public Dimension $dimension,
+        public Field $field,
+        public ?Granularity $granularity,
+        public string $alias,
     ) {}
 }

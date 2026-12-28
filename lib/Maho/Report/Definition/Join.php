@@ -14,7 +14,7 @@ namespace Maho\Report\Definition;
 use Maho\Db\Select;
 use Maho\Report\Context;
 
-final class Join
+final readonly class Join
 {
     /**
      * @param string|\Closure(Context): Select $table a table name, or a closure that builds a derived table
@@ -23,12 +23,12 @@ final class Join
      * @param bool $manyRows the join has many rows for one row of the dataset, such as the categories of a product
      */
     public function __construct(
-        public readonly string $alias,
-        private readonly string|\Closure $table,
-        private readonly string|\Closure $condition,
-        public readonly JoinType $type = JoinType::Left,
-        public readonly array $requires = [],
-        public readonly bool $manyRows = false,
+        public string $alias,
+        private string|\Closure $table,
+        private string|\Closure $condition,
+        public JoinType $type = JoinType::Left,
+        public array $requires = [],
+        public bool $manyRows = false,
     ) {}
 
     public function table(Context $context): string|Select

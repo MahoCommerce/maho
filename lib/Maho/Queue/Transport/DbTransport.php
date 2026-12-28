@@ -40,7 +40,7 @@ use Symfony\Component\Messenger\Transport\TransportInterface;
  * The table is declared in Maho_Queue's sql/schema.php and is never
  * auto-created here.
  */
-final class DbTransport implements TransportInterface, QueueReceiverInterface, ListableReceiverInterface, MessageCountAwareInterface, KeepaliveReceiverInterface
+final readonly class DbTransport implements TransportInterface, QueueReceiverInterface, ListableReceiverInterface, MessageCountAwareInterface, KeepaliveReceiverInterface
 {
     public const string STATUS_PENDING = 'pending';
     public const string STATUS_PROCESSING = 'processing';
@@ -63,11 +63,11 @@ final class DbTransport implements TransportInterface, QueueReceiverInterface, L
      * @param list<string> $excludedQueues Queues this instance never consumes, so a pool worker can be "everything but"
      */
     public function __construct(
-        private readonly AdapterInterface $adapter,
-        private readonly string $table,
-        private readonly Serializer $serializer,
-        private readonly int $completedRetentionDays,
-        private readonly array $excludedQueues = [],
+        private AdapterInterface $adapter,
+        private string $table,
+        private Serializer $serializer,
+        private int $completedRetentionDays,
+        private array $excludedQueues = [],
     ) {}
 
     #[\Override]

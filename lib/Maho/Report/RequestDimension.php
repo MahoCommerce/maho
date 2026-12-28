@@ -13,11 +13,11 @@ namespace Maho\Report;
 
 use Maho\Report\Definition\Granularity;
 
-final class RequestDimension
+final readonly class RequestDimension
 {
     public function __construct(
-        public readonly string $code,
-        public readonly ?Granularity $granularity = null,
+        public string $code,
+        public ?Granularity $granularity = null,
     ) {}
 
     public function toString(): string

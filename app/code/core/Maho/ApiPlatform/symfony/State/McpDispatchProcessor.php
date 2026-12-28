@@ -31,15 +31,15 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @implements ProcessorInterface<mixed, mixed>
  */
-final class McpDispatchProcessor implements ProcessorInterface
+final readonly class McpDispatchProcessor implements ProcessorInterface
 {
     /**
      * @param ProcessorInterface<mixed, mixed> $decorated
      */
     public function __construct(
-        private readonly ProcessorInterface $decorated,
-        private readonly SourceOperationResolver $operationResolver,
-        private readonly OperationRequestFactory $requestFactory,
+        private ProcessorInterface $decorated,
+        private SourceOperationResolver $operationResolver,
+        private OperationRequestFactory $requestFactory,
     ) {}
 
     #[\Override]

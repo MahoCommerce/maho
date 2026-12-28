@@ -372,30 +372,30 @@ abstract class CrudResource extends Resource
 /**
  * Cached metadata for a CrudResource class.
  */
-final class CrudMetadata
+final readonly class CrudMetadata
 {
     /**
      * @param list<FieldMapping> $fields
      */
     public function __construct(
-        public readonly string $model,
-        public readonly string $primaryKey,
-        public readonly array $fields,
+        public string $model,
+        public string $primaryKey,
+        public array $fields,
     ) {}
 }
 
 /**
  * Describes how a single DTO property maps to a model field.
  */
-final class FieldMapping
+final readonly class FieldMapping
 {
     public function __construct(
-        public readonly string $property,
-        public readonly string $modelField,
-        public readonly string $type,
-        public readonly bool $nullable,
-        public readonly bool $writable,
-        public readonly bool $isIdentifier,
-        public readonly bool $computed = false,
+        public string $property,
+        public string $modelField,
+        public string $type,
+        public bool $nullable,
+        public bool $writable,
+        public bool $isIdentifier,
+        public bool $computed = false,
     ) {}
 }

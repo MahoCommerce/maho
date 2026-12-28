@@ -13,8 +13,8 @@ declare(strict_types=1);
 final class Maho_FeedManager_Model_Price_TaxAdjuster
 {
     private Mage_Core_Model_Store $_store;
-    private bool $_wantIncludingTax;
-    private bool $_storedIncludingTax;
+    private readonly bool $_wantIncludingTax;
+    private readonly bool $_storedIncludingTax;
 
     /** @var array<int, float> Resolved destination rate per tax class id */
     private array $_destinationRates = [];

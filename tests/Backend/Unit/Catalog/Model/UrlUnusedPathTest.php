@@ -44,7 +44,7 @@ final class CatalogUnusedPathTestResource extends Mage_Catalog_Model_Resource_Ur
 
 final class CatalogUnusedPathTestUrl extends Mage_Catalog_Model_Url
 {
-    public function __construct(private CatalogUnusedPathTestResource $resource, private string $suffix) {}
+    public function __construct(private readonly CatalogUnusedPathTestResource $resource, private readonly string $suffix) {}
 
     #[\Override]
     public function getResource(): CatalogUnusedPathTestResource

@@ -28,7 +28,7 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
 
     private const array INT_FILTERS = ['customerId', 'storeId'];
 
-    private \Mage_Sales_Service_Order $orderService;
+    private readonly \Mage_Sales_Service_Order $orderService;
 
     public function __construct(Security $security)
     {

@@ -32,10 +32,10 @@ use Maho\Config\ApiResource as MahoApiResource;
  * its security expressions references `object`: those need the provider-loaded
  * state to evaluate.
  */
-final class SelfResolvingWriteResourceMetadataCollectionFactory implements ResourceMetadataCollectionFactoryInterface
+final readonly class SelfResolvingWriteResourceMetadataCollectionFactory implements ResourceMetadataCollectionFactoryInterface
 {
     public function __construct(
-        private readonly ResourceMetadataCollectionFactoryInterface $decorated,
+        private ResourceMetadataCollectionFactoryInterface $decorated,
     ) {}
 
     #[\Override]
