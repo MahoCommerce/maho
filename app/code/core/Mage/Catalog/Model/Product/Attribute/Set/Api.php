@@ -109,8 +109,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
         try {
             $attribute->setEntityTypeId($attributeSet->getEntityTypeId())
                     ->setAttributeSetId($attributeSet->getId())
-                    ->setAttributeGroupId($attributeGroupId)
-                    ->setSortOrder($sortOrder)
+                    ->setAttributeGroupId((int) $attributeGroupId)
+                    ->setSortOrder((int) $sortOrder)
                     ->save();
         } catch (Exception $e) {
             $this->_fault('add_attribute_error', $e->getMessage());
