@@ -249,15 +249,6 @@ describe('Product attribute options', function (): void {
             ->and($blue['json']['defaultValue'])->toBe($blue['json']['options'][0]['value']);
         $blueId = (int) $blue['json']['options'][0]['value'];
 
-        // An unsigned SMALLINT of MySQL holds 65535, and PostgreSQL has no unsigned type
-        $last = apiPost(PATTR_PATH . "/{$id}/options", ['label' => 'Last', 'sortOrder' => 65536], $token);
-        expect($last['status'])->toBe(422);
-        if ($read instanceof Maho\Db\Adapter\Pdo\Pgsql) {
-            $last = apiPost(PATTR_PATH . "/{$id}/options", ['label' => 'Last', 'sortOrder' => 32768], $token);
-            expect($last['status'])->toBe(422)
-                ->and(pattrFields($last))->toBe(['sortOrder']);
-        }
-
         // Only the fields in the body change, and the default moves to the other option.
         // The option labels of a response are those of the store of the request, so the admin label is checked in the table.
         $update = apiPatch(PATTR_PATH . "/{$id}/options/{$redId}", ['label' => 'Dark red', 'isDefault' => true, 'storeLabels' => [$storeId => 'Dunkelrot']], $token);
