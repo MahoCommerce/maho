@@ -198,7 +198,8 @@ class Maho_ContentNegotiation_Model_Renderer_Product extends Maho_ContentNegotia
             ->setPositionOrder()
             ->addStoreFilter($type->getStoreFilter($product))
             ->addAttributeToFilter('status', ['in' => $type->getStatusFilters($product)])
-            ->addUrlRewrite();
+            ->addUrlRewrite()
+            ->addTierGroupAndRulePrices();
     }
 
     /**
