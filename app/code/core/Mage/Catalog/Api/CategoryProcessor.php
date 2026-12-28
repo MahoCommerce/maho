@@ -15,6 +15,7 @@ use ApiPlatform\Metadata\Operation;
 use Mage;
 use Mage_Catalog_Model_Category;
 use Mage_Catalog_Service_Category;
+use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Security\ApiUser;
 use Maho\ApiPlatform\Service\CustomAttributes;
 use Maho\ApiPlatform\Service\StoreContext;
@@ -132,7 +133,13 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         }
         $this->applyCustomAttributes($category, $data->customAttributes ?? []);
         if (!empty($data->productPositions)) {
-            self::service()->setProductPositions($category, $data->productPositions);
+            $input = RequestInput::of($data->productPositions, 'productPositions');
+            $positions = [];
+            foreach (array_keys($data->productPositions) as $productId) {
+                $positions[$productId] = $input->int((string) $productId);
+            }
+            // As for the other fields, null leaves the stored value
+            self::service()->setProductPositions($category, array_filter($positions, is_int(...)));
         }
     }
 
