@@ -520,7 +520,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     protected function _prepareValueForSave(mixed $value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): mixed
     {
         $type = $attribute->getBackendType();
-        if (($type === 'int' || $type === 'decimal' || $type === 'datetime') && $value === '') {
+        if (($type === 'int' || $type === 'decimal' || $type === 'datetime') && is_string($value) && mb_trim($value) === '') {
             $value = null;
         }
 
