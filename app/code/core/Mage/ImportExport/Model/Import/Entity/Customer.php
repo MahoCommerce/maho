@@ -284,7 +284,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
             $email = $customer->getEmail();
 
             $this->_oldCustomers[$email] ??= [];
-            $this->_oldCustomers[$email][$this->_websiteIdToCode[$customer->getWebsiteId()]] = (int) $customer->getId();
+            $this->_oldCustomers[$email][$this->_websiteIdToCode[$customer->getWebsiteId() ?? ''] ?? ''] = (int) $customer->getId();
         }
         $this->_customerGlobal = Mage::getModel('customer/customer')->getSharingConfig()->isGlobalScope();
 
@@ -499,7 +499,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     {
         $foundOptions = false;
         foreach (array_keys($this->_multiSelectAttributes) as $attrCode) {
-            if ($rowData[$attrCode]) {
+            if (!empty($rowData[$attrCode])) {
                 $foundOptions = true;
             }
         }
