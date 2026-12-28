@@ -94,6 +94,26 @@ describe('Category CRUD Lifecycle (REST)', function (): void {
         expect($gone['status'])->toBe(404);
     });
 
+    it('stores the new parent when it moves a category', function (): void {
+        $token = adminToken();
+        [$parentId, $categoryId] = array_map(function (string $name) use ($token): int {
+            $create = apiPost('/api/rest/v2/categories', ['name' => $name . ' ' . substr(uniqid(), -8), 'isActive' => true], $token);
+            expect($create['status'])->toBe(201);
+            trackCreated('category', (int) $create['json']['id']);
+            return (int) $create['json']['id'];
+        }, ['Pest Move Parent', 'Pest Move Child']);
+
+        expect(apiPut("/api/rest/v2/categories/{$categoryId}", ['parentId' => $parentId], $token)['status'])->toBe(200);
+
+        // The API reads the parent from the path, so only the column shows a wrong parent
+        $resource = Mage::getSingleton('core/resource');
+        $stored = $resource->getConnection('core_read')->fetchOne(
+            'SELECT parent_id FROM ' . $resource->getTableName('catalog/category') . ' WHERE entity_id = ?',
+            [$categoryId],
+        );
+        expect((int) $stored)->toBe($parentId);
+    });
+
     it('denies delete with only write permission', function (): void {
         $writeToken = serviceToken(['categories/write']);
 

@@ -19,14 +19,17 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use ApiPlatform\State\SerializerContextBuilderInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Maho\ApiPlatform\EventListener\ApiExceptionListener;
 use Maho\ApiPlatform\EventListener\McpAuthChallengeListener;
 use Maho\ApiPlatform\Mcp\OperationRequestFactory;
 use Maho\ApiPlatform\Mcp\SourceOperationResolver;
 use Maho\ApiPlatform\Security\OperationAccessChecker;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Core\Exception\InsufficientAuthenticationException;
+use Symfony\Component\Serializer\Exception\PartialDenormalizationException;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
@@ -186,19 +189,24 @@ final readonly class McpDispatchProvider implements ProviderInterface
             : ($operation->getDenormalizationContext() ?? []);
 
         $serializerContext['uri_variables'] = $uriVariables;
-        if ($data !== null) {
+        if ($data !== null && ($serializerContext[SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE] ?? true)) {
             $serializerContext[AbstractNormalizer::OBJECT_TO_POPULATE] = $data;
         }
 
-        return $this->serializer->denormalize(
-            // Everything the URI carries is dropped: REST puts path parameters in the
-            // path and only the rest in the body, and an identifier the resource types
-            // differently (a guest cart's masked id against an int `id`) is mangled if
-            // it reaches the denormalizer.
-            array_diff_key($arguments, $this->requestFactory->uriVariableNames($operation)),
-            $operation->getInput()['class'] ?? $resourceClass,
-            'json',
-            $serializerContext,
-        );
+        try {
+            return $this->serializer->denormalize(
+                // Everything the URI carries is dropped: REST puts path parameters in the
+                // path and only the rest in the body, and an identifier the resource types
+                // differently (a guest cart's masked id against an int `id`) is mangled if
+                // it reaches the denormalizer.
+                array_diff_key($arguments, $this->requestFactory->uriVariableNames($operation)),
+                $operation->getInput()['class'] ?? $resourceClass,
+                'json',
+                $serializerContext,
+            );
+        } catch (PartialDenormalizationException $e) {
+            // The message of this exception is empty, and MCP sends only the message
+            throw new BadRequestHttpException(ApiExceptionListener::serializerMessage($e, $resourceClass), $e);
+        }
     }
 }

@@ -79,7 +79,7 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
             $this->removeProducts($websiteIds, $productIds);
             $indexProductIds = array_values(array_filter(array_map(\intval(...), $productIds), boolval(...)));
 
-            foreach ($websiteIds as $websiteId) {
+            foreach (array_unique($websiteIds) as $websiteId) {
                 foreach ($productIds as $productId) {
                     if (!$productId) {
                         continue;

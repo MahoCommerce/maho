@@ -15,6 +15,7 @@ use ApiPlatform\Metadata\Operation;
 use Mage;
 use Mage_Catalog_Model_Category;
 use Mage_Catalog_Service_Category;
+use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Security\ApiUser;
 use Maho\ApiPlatform\Service\CustomAttributes;
 use Maho\ApiPlatform\Service\StoreContext;
@@ -42,6 +43,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
 
         assert($data instanceof Category);
         StoreContext::ensureStore();
+        $this->normalizeProductPositions($data);
 
         if (isset($uriVariables['id'])) {
             return $this->handleUpdate((int) $uriVariables['id'], $data, $user);
@@ -134,6 +136,19 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         if (!empty($data->productPositions)) {
             self::service()->setProductPositions($category, $data->productPositions);
         }
+    }
+
+    /**
+     * Make each product position an integer. As for the other fields, null leaves the stored value.
+     */
+    private function normalizeProductPositions(Category $data): void
+    {
+        $input = RequestInput::of($data->productPositions ?? [], 'productPositions');
+        $positions = [];
+        foreach (array_keys($data->productPositions ?? []) as $productId) {
+            $positions[$productId] = $input->int((string) $productId);
+        }
+        $data->productPositions = array_filter($positions, is_int(...)) ?: null;
     }
 
     /**

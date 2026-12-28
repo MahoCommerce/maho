@@ -244,11 +244,9 @@ class ApiExceptionListener implements EventSubscriberInterface
             $errors = self::serializerErrors($exception, $request?->attributes->getString('_api_resource_class'));
             $data = [
                 'error' => 'bad_request',
-                'message' => match (true) {
-                    $exception instanceof NotEncodableValueException => 'Invalid JSON in request body',
-                    $errors !== [] => implode("\n", array_column($errors, 'message')),
-                    default => $exception->getMessage() ?: 'Invalid request body',
-                },
+                'message' => $exception instanceof NotEncodableValueException
+                    ? 'Invalid JSON in request body'
+                    : self::serializerMessage($exception, $request?->attributes->getString('_api_resource_class')),
                 'code' => $statusCode,
             ];
             if ($errors !== []) {
@@ -396,6 +394,15 @@ class ApiExceptionListener implements EventSubscriberInterface
         return str_contains(RequestPath::of($request), '/api/admin/')
             && ($_SERVER['MAHO_IS_ADMIN'] ?? '') === '1'
             && isset($_SERVER['MAHO_API_BRIDGE_TOKEN']);
+    }
+
+    /**
+     * Return the text for the client, with one line for each field that the serializer refused.
+     */
+    public static function serializerMessage(SerializerUnexpectedValueException|ExtraAttributesException $exception, ?string $resourceClass = null): string
+    {
+        $errors = self::serializerErrors($exception, $resourceClass);
+        return implode("\n", array_column($errors, 'message')) ?: $exception->getMessage() ?: 'Invalid request body';
     }
 
     /**

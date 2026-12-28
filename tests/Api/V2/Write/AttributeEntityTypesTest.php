@@ -192,6 +192,26 @@ describe('Settings of customer attributes', function (): void {
         expect(apiPatch($path, ['websiteModes' => [$websiteId => null]], adminToken())['json'])->not->toHaveKey('websiteModes');
     });
 
+    it('returns the store labels and the website modes with their IDs in GraphQL', function (): void {
+        $websiteId = Mage::app()->getDefaultStoreView()->getWebsiteId();
+        $create = etypeCreate('customer', [
+            'storeLabels' => [etypeStoreId() => 'Etichetta'],
+            'websiteModes' => [$websiteId => 'required'],
+        ]);
+        expect($create['status'])->toBe(201);
+
+        $response = gqlQuery(
+            'query ($code: String!) { attributes(entityType: "customer", code: $code) { edges { node { storeLabels websiteModes } } } }',
+            ['code' => $create['json']['attributeCode']],
+            adminToken(),
+        );
+        expect($response['json'])->not->toHaveKey('errors')
+            ->and($response['json']['data']['attributes']['edges'][0]['node'])->toBe([
+                'storeLabels' => [etypeStoreId() => 'Etichetta'],
+                'websiteModes' => [$websiteId => 'required'],
+            ]);
+    });
+
     it('gives a new attribute the form of the admin, as the admin page does', function (): void {
         expect(etypeCreate('customer')['json']['usedInForms'])->toBe(['adminhtml_customer'])
             ->and(etypeCreate('customer_address')['json']['usedInForms'])->toBe(['adminhtml_customer_address']);
