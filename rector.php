@@ -71,6 +71,7 @@ return RectorConfig::configure()
         DeadCode\Concat\RemoveConcatAutocastRector::class,
         DeadCode\MethodCall\RemoveNullArgOnNullDefaultParamRector::class,
         DeadCode\Property\RemoveUselessVarTagRector::class,
+        DeadCode\TryCatch\RemoveDeadTryCatchRector::class,
         EarlyReturn\If_\RemoveAlwaysElseRector::class,
         TypeDeclaration\StmtsAwareInterface\SafeDeclareStrictTypesRector::class,
         // Must run with (after) SafeDeclareStrictTypesRector: it repairs the
