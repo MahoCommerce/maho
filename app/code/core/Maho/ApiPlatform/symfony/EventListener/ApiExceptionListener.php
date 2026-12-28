@@ -244,11 +244,9 @@ class ApiExceptionListener implements EventSubscriberInterface
             $errors = self::serializerErrors($exception, $request?->attributes->getString('_api_resource_class'));
             $data = [
                 'error' => 'bad_request',
-                'message' => match (true) {
-                    $exception instanceof NotEncodableValueException => 'Invalid JSON in request body',
-                    $errors !== [] => implode("\n", array_column($errors, 'message')),
-                    default => $exception->getMessage() ?: 'Invalid request body',
-                },
+                'message' => $exception instanceof NotEncodableValueException
+                    ? 'Invalid JSON in request body'
+                    : self::serializerMessage($exception, $request?->attributes->getString('_api_resource_class')),
                 'code' => $statusCode,
             ];
             if ($errors !== []) {
@@ -399,11 +397,20 @@ class ApiExceptionListener implements EventSubscriberInterface
     }
 
     /**
+     * Return the text for the client, with one line for each field that the serializer refused.
+     */
+    public static function serializerMessage(SerializerUnexpectedValueException|ExtraAttributesException $exception, ?string $resourceClass = null): string
+    {
+        $errors = self::serializerErrors($exception, $resourceClass);
+        return implode("\n", array_column($errors, 'message')) ?: $exception->getMessage() ?: 'Invalid request body';
+    }
+
+    /**
      * Return one error for each field that the serializer refused: a value of a wrong type, or a field that the DTO does not accept.
      *
      * @return list<array{field: string, message: string}>
      */
-    public static function serializerErrors(\Throwable $exception, ?string $resourceClass = null): array
+    private static function serializerErrors(\Throwable $exception, ?string $resourceClass = null): array
     {
         $typeErrors = match (true) {
             $exception instanceof PartialDenormalizationException => $exception->getNotNormalizableValueErrors(),

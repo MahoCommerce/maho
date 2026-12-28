@@ -206,8 +206,7 @@ final readonly class McpDispatchProvider implements ProviderInterface
             );
         } catch (PartialDenormalizationException $e) {
             // The message of this exception is empty, and MCP sends only the message
-            $errors = ApiExceptionListener::serializerErrors($e, $resourceClass);
-            throw new BadRequestHttpException(implode("\n", array_column($errors, 'message')) ?: 'Invalid request body', $e);
+            throw new BadRequestHttpException(ApiExceptionListener::serializerMessage($e, $resourceClass), $e);
         }
     }
 }

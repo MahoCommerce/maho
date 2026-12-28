@@ -15,9 +15,12 @@ namespace Maho\ApiPlatform\State;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
+use Maho\ApiPlatform\EventListener\ApiExceptionListener;
 use Maho\ApiPlatform\Mcp\OperationRequestFactory;
 use Maho\ApiPlatform\Mcp\SourceOperationResolver;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Symfony\Component\Serializer\Exception\ExtraAttributesException;
 
 /**
  * Outermost decorator of `api_platform.mcp.state_processor`, which serializes the
@@ -60,6 +63,11 @@ final readonly class McpDispatchProcessor implements ProcessorInterface
             );
         }
 
-        return $this->decorated->process($data, $operation, $uriVariables, $context);
+        try {
+            return $this->decorated->process($data, $operation, $uriVariables, $context);
+        } catch (ExtraAttributesException $e) {
+            // MCP sends the message, and REST gives one line for each field
+            throw new BadRequestHttpException(ApiExceptionListener::serializerMessage($e, $source->getClass()), $e);
+        }
     }
 }
