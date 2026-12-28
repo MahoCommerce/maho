@@ -71,7 +71,7 @@ describe('Product Custom Options, CRUD Lifecycle', function (): void {
         $optionId = $option['id'];
 
         // Update title
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
             'title' => 'Custom Engraving',
         ], $token);
         expect($update['status'])->toBe(200);
