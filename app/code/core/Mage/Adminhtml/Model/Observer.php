@@ -44,7 +44,8 @@ class Mage_Adminhtml_Model_Observer
     public function bindLocale(\Maho\Event\Observer $observer): static
     {
         if ($locale = $observer->getEvent()->getLocale()) {
-            if ($choosedLocale = Mage::getSingleton('adminhtml/session')->getLocale()) {
+            $choosedLocale = Mage::getSingleton('adminhtml/session')->getLocale();
+            if (in_array($choosedLocale, $locale->getAllowLocales(), true)) {
                 $locale->setLocaleCode($choosedLocale);
             }
         }

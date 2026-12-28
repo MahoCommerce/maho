@@ -152,10 +152,28 @@ class Mage_Core_Model_Translate
     protected function _loadModuleTranslation(string $moduleName, array $files): static
     {
         foreach ($files as $file) {
-            $file = $this->_getModuleFilePath($moduleName, $file);
-            $this->_addData($this->_getFileData($file), $moduleName);
+            $read = fn(self $translator): array => $translator->_getFileData($translator->_getModuleFilePath($moduleName, $file));
+            $this->_addData($this->_readWithFallback($read), $moduleName);
         }
         return $this;
+    }
+
+    /**
+     * Read a file or the database for the locale, and add the texts that only its fallback locale translates
+     *
+     * @param \Closure(self): array<int|string, ?string> $read
+     * @return array<int|string, ?string> the translations, by source text
+     */
+    protected function _readWithFallback(\Closure $read): array
+    {
+        $data = $read($this);
+        $fallbackLocale = Mage::app()->getLocale()->getFallbackLocale($this->getLocale());
+        if ($fallbackLocale === null) {
+            return $data;
+        }
+
+        $isTranslated = fn(?string $translation, int|string $text): bool => $translation !== (string) $text;
+        return array_filter($data, $isTranslated, ARRAY_FILTER_USE_BOTH) + $read((clone $this)->setLocale($fallbackLocale));
     }
 
     /**
@@ -207,8 +225,10 @@ class Mage_Core_Model_Translate
      */
     protected function _loadThemeTranslation(): static
     {
-        $file = Mage::getDesign()->getLocaleFileName('translate.csv');
-        $this->_addData($this->_getFileData($file), '');
+        $read = fn(self $translator): array => $translator->_getFileData(
+            Mage::getDesign()->getLocaleFileName('translate.csv', ['_locale' => $translator->getLocale()]),
+        );
+        $this->_addData($this->_readWithFallback($read), '');
         return $this;
     }
 
@@ -217,8 +237,8 @@ class Mage_Core_Model_Translate
      */
     protected function _loadDbTranslation(): static
     {
-        $arr = $this->getResource()->getTranslationArray(null, $this->getLocale());
-        $this->_addData($arr, (string) $this->getConfig(self::CONFIG_KEY_STORE));
+        $read = fn(self $translator): array => $translator->getResource()->getTranslationArray(null, $translator->getLocale());
+        $this->_addData($this->_readWithFallback($read), (string) $this->getConfig(self::CONFIG_KEY_STORE));
         return $this;
     }
 
@@ -360,17 +380,22 @@ class Mage_Core_Model_Translate
             $localeCode = $this->getLocale();
         }
 
-        $templatePath = 'template' . DS . $type . DS . $file;
-        $filePath = Maho::findFile('app/locale/' . $localeCode . '/' . $templatePath);
+        $locale = Mage::app()->getLocale();
+        $defaultLocale = $locale->getDefaultLocale();
+        $localeCodes = [
+            $localeCode,
+            $locale->getFallbackLocale($localeCode),
+            $defaultLocale,
+            $locale->getFallbackLocale($defaultLocale),
+            Mage_Core_Model_Locale::DEFAULT_LOCALE,
+        ];
 
-        // If no template specified for this locale, use store default
-        if (!$filePath) {
-            $filePath = Maho::findFile('app/locale/' . Mage::app()->getLocale()->getDefaultLocale() . '/' . $templatePath);
-        }
-
-        // If no template specified as store default locale, use en_US
-        if (!$filePath) {
-            $filePath = Maho::findFile('app/locale/' . Mage_Core_Model_Locale::DEFAULT_LOCALE . '/' . $templatePath);
+        $filePath = false;
+        foreach (array_unique(array_filter($localeCodes, is_string(...))) as $code) {
+            $filePath = Maho::findFile("app/locale/{$code}/template/{$type}/{$file}");
+            if ($filePath) {
+                break;
+            }
         }
 
         if (!$filePath) {

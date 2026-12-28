@@ -17,6 +17,7 @@ declare(strict_types=1);
  * - _type: the file type: layout, template, skin or locale
  * - _store: the store, its ID or its code
  * - _secure: true for an HTTPS skin URL, false for an HTTP skin URL
+ * - _locale: the locale of a file of the type locale, by default the current locale
  *
  * @phpstan-type DesignParams array{
  *     _type?: string,
@@ -27,6 +28,7 @@ declare(strict_types=1);
  *     _default?: bool|string,
  *     _relative?: bool|string,
  *     _secure?: bool|string,
+ *     _locale?: string,
  *     ...<string, mixed>
  * }
  * The store, the area and the package of the design. The store is a store, its ID or its code.
@@ -375,7 +377,7 @@ class Mage_Core_Model_Design_Package
         $this->updateParamDefaults($params);
         return (empty($params['_relative']) ? Mage::getBaseDir('design') . DS : '')
             . $params['_area'] . DS . $params['_package'] . DS . $params['_theme'] . DS . 'locale' . DS
-            . Mage::app()->getLocale()->getLocaleCode();
+            . ($params['_locale'] ?? Mage::app()->getLocale()->getLocaleCode());
     }
 
     /**
