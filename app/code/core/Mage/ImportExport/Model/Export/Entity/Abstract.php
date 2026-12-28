@@ -207,7 +207,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Initialize attribute option values.
      */
-    protected function _initAttrValues(): Mage_ImportExport_Model_Export_Entity_Abstract
+    protected function _initAttrValues(): self
     {
         foreach ($this->getAttributeCollection() as $attribute) {
             $this->_attributeValues[$attribute->getAttributeCode()] = $this->getAttributeOptions($attribute);
@@ -461,7 +461,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Writer model setter.
      */
-    public function setWriter(Mage_ImportExport_Model_Export_Adapter_Abstract $writer): Mage_ImportExport_Model_Export_Entity_Abstract
+    public function setWriter(Mage_ImportExport_Model_Export_Adapter_Abstract $writer): self
     {
         $this->_writer = $writer;
 

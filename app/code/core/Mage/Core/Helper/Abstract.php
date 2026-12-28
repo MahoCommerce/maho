@@ -49,7 +49,7 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * @param list<string> $tags
      */
-    protected function _saveCache(mixed $data, string $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
+    protected function _saveCache(mixed $data, string $id, array $tags = [], ?int $lifeTime = null): self
     {
         Mage::app()->saveCache($data, $id, $tags, $lifeTime);
         return $this;
@@ -58,7 +58,7 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Removing cache
      */
-    protected function _removeCache(string $id): Mage_Core_Helper_Abstract
+    protected function _removeCache(string $id): self
     {
         Mage::app()->removeCache($id);
         return $this;
@@ -69,7 +69,7 @@ abstract class Mage_Core_Helper_Abstract
      *
      * @param   list<string> $tags
      */
-    protected function _cleanCache(array $tags = []): Mage_Core_Helper_Abstract
+    protected function _cleanCache(array $tags = []): self
     {
         Mage::app()->cleanCache($tags);
         return $this;
@@ -312,7 +312,7 @@ abstract class Mage_Core_Helper_Abstract
         return Mage::getUrl($route, $params);
     }
 
-    public function setLayout(Mage_Core_Model_Layout $layout): Mage_Core_Helper_Abstract
+    public function setLayout(Mage_Core_Model_Layout $layout): self
     {
         $this->_layout = $layout;
         return $this;

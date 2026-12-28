@@ -30,7 +30,7 @@ abstract class Mage_Adminhtml_Controller_Report_Abstract extends Mage_Adminhtml_
     /**
      * Add report breadcrumbs
      */
-    public function _initAction(): Mage_Adminhtml_Controller_Report_Abstract
+    public function _initAction(): self
     {
         $this->loadLayout()
             ->_addBreadcrumb(Mage::helper('reports')->__('Reports'), Mage::helper('reports')->__('Reports'));
@@ -73,7 +73,7 @@ abstract class Mage_Adminhtml_Controller_Report_Abstract extends Mage_Adminhtml_
     /**
      * Add refresh statistics links
      */
-    protected function _showLastExecutionTime(string $flagCode, string $refreshCode): Mage_Adminhtml_Controller_Report_Abstract
+    protected function _showLastExecutionTime(string $flagCode, string $refreshCode): self
     {
         $flag = Mage::getModel('reports/flag')->setReportFlagCode($flagCode)->loadSelf();
         $updatedAt = 'undefined';

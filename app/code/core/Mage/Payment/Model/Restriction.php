@@ -82,7 +82,7 @@ class Mage_Payment_Model_Restriction extends Mage_Core_Model_Abstract
      * Check basic restriction conditions (date, website, customer group)
      */
     protected function _checkBasicRestrictions(
-        Mage_Payment_Model_Restriction $restriction,
+        self $restriction,
         ?Mage_Sales_Model_Quote $quote = null,
         ?Mage_Customer_Model_Customer $customer = null,
     ): bool {
@@ -130,7 +130,7 @@ class Mage_Payment_Model_Restriction extends Mage_Core_Model_Abstract
      * Check if quote/customer matches restriction conditions
      */
     protected function _matchesRestriction(
-        Mage_Payment_Model_Restriction $restriction,
+        self $restriction,
         ?Mage_Sales_Model_Quote $quote = null,
         ?Mage_Customer_Model_Customer $customer = null,
     ): bool {

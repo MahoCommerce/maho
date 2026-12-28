@@ -276,7 +276,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
     /**
      * Save product type specific data.
      */
-    public function saveData(): Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
+    public function saveData(): self
     {
         return $this;
     }

@@ -426,7 +426,7 @@ class Config
         return $text;
     }
 
-    public function extend(Config $config, bool $overwrite = true): static
+    public function extend(self $config, bool $overwrite = true): static
     {
         $this->getNode()->extend($config->getNode(), $overwrite);
         return $this;

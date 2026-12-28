@@ -26,7 +26,7 @@ class Collection
     protected string $_simplexmlDefaultClass = \Maho\Simplexml\Element::class;
     /** @var class-string<AbstractProfile> */
     protected string $_profileDefaultClass = \Maho\Convert\Profile::class;
-    protected string $_profileCollectionDefaultClass = \Maho\Convert\Profile\Collection::class;
+    protected string $_profileCollectionDefaultClass = self::class;
     /** @var class-string<ContainerInterface> */
     protected string $_containerDefaultClass = \Maho\Convert\Container\Generic::class;
     /** @var class-string<\Maho\Convert\Container\Collection> */

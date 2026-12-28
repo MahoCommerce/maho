@@ -85,7 +85,7 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
         ];
     }
 
-    protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
+    protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): self
     {
         return $this;
     }

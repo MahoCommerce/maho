@@ -97,7 +97,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      *
      * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getEntitySummary(?int $entityPkValue, bool $onlyForCurrentStore = true): \Mage_Rating_Model_Rating|array
+    public function getEntitySummary(?int $entityPkValue, bool $onlyForCurrentStore = true): self|array
     {
         $this->setEntityPkValue($entityPkValue);
         return $this->_getResource()->getEntitySummary($this, $onlyForCurrentStore);
@@ -106,7 +106,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     /**
      * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getReviewSummary(int $reviewId, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
+    public function getReviewSummary(int $reviewId, bool $onlyForCurrentStore = true): array|self
     {
         $this->setReviewId($reviewId);
         return $this->_getResource()->getReviewSummary($this, $onlyForCurrentStore);

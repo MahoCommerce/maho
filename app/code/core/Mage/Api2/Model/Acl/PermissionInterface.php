@@ -22,5 +22,5 @@ interface Mage_Api2_Model_Acl_PermissionInterface
      */
     public function getResourcesPermissions(): array;
 
-    public function setFilterValue(mixed $filterValue): Mage_Api2_Model_Acl_PermissionInterface;
+    public function setFilterValue(mixed $filterValue): self;
 }

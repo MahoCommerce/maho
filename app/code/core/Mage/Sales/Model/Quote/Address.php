@@ -1735,7 +1735,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
         return $this->setData('weight', $value);
     }
 
-    public function getParentItem(): ?Mage_Sales_Model_Quote_Address
+    public function getParentItem(): ?self
     {
         return $this->getData('parent_item');
     }

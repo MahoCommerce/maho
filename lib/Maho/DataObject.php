@@ -284,7 +284,7 @@ class DataObject implements ArrayAccess, JsonSerializable
             } elseif (is_string($data)) {
                 $data = explode(PHP_EOL, $data);
                 $data = $data[$index] ?? null;
-            } elseif ($data instanceof DataObject) {
+            } elseif ($data instanceof self) {
                 $data = $data->getData($index);
             } else {
                 $data = null;
@@ -304,7 +304,7 @@ class DataObject implements ArrayAccess, JsonSerializable
         foreach ($keys as $key) {
             if ((array) $data === $data && isset($data[$key])) {
                 $data = $data[$key];
-            } elseif ($data instanceof DataObject) {
+            } elseif ($data instanceof self) {
                 $data = $data->getDataByKey($key);
             } else {
                 return null;
@@ -509,16 +509,16 @@ class DataObject implements ArrayAccess, JsonSerializable
         $data = $this->__toArray();
 
         foreach ($data as $key => $value) {
-            if ($value instanceof DataObject) {
+            if ($value instanceof self) {
                 $reflection = new ReflectionClass($value);
 
                 // If the object has a custom jsonSerialize implementation, keep it as-is
-                if ($reflection->getMethod('jsonSerialize')->getDeclaringClass()->getName() !== \Maho\DataObject::class) {
+                if ($reflection->getMethod('jsonSerialize')->getDeclaringClass()->getName() !== self::class) {
                     continue;
                 }
 
                 // If the object has a custom toJson method, use it to convert to JSON string
-                if ($reflection->getMethod('toJson')->getDeclaringClass()->getName() !== \Maho\DataObject::class) {
+                if ($reflection->getMethod('toJson')->getDeclaringClass()->getName() !== self::class) {
                     $data[$key] = $value->toJson();
                 } else {
                     // Object uses base implementations only - exclude to prevent recursion
@@ -699,7 +699,7 @@ class DataObject implements ArrayAccess, JsonSerializable
                 $debug[$key] = $value;
             } elseif (is_array($value)) {
                 $debug[$key] = $this->debug($value, $objects);
-            } elseif ($value instanceof DataObject) {
+            } elseif ($value instanceof self) {
                 $debug[$key . ' (' . $value::class . ')'] = $value->debug(null, $objects);
             }
         }

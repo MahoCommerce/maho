@@ -40,11 +40,11 @@ class Mage_Shipping_Model_Tracking_Result
     /**
      * Add a tracking to the result
      */
-    public function append(Mage_Shipping_Model_Tracking_Result|Mage_Shipping_Model_Tracking_Result_Abstract $result): static
+    public function append(self|Mage_Shipping_Model_Tracking_Result_Abstract $result): static
     {
         if ($result instanceof Mage_Shipping_Model_Tracking_Result_Abstract) {
             $this->_trackings[] = $result;
-        } elseif ($result instanceof Mage_Shipping_Model_Tracking_Result) {
+        } elseif ($result instanceof self) {
             $trackings = $result->getAllTrackings();
             foreach ($trackings as $track) {
                 $this->append($track);

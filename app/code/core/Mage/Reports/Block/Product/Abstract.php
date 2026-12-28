@@ -128,7 +128,7 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
     /**
      * Set flag that defines whether products ids order should be used
      */
-    public function useProductIdsOrder(bool $use = true): Mage_Reports_Block_Product_Abstract
+    public function useProductIdsOrder(bool $use = true): self
     {
         $this->_useProductIdsOrder = $use;
         return $this;

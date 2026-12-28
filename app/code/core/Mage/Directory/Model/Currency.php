@@ -119,7 +119,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'use Mage_Directory_Helper_Data::getRate(), which names both currencies')]
-    public function getRate(Mage_Directory_Model_Currency|string $toCurrency): ?float
+    public function getRate(self|string $toCurrency): ?float
     {
         $code = $this->_currencyCode($toCurrency);
 
@@ -136,7 +136,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'use Mage_Directory_Helper_Data::getAnyRate(), which names both currencies')]
-    public function getAnyRate(Mage_Directory_Model_Currency|string $toCurrency): ?float
+    public function getAnyRate(self|string $toCurrency): ?float
     {
         $code = $this->_currencyCode($toCurrency);
 
@@ -155,7 +155,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
         return is_numeric($rate) && (float) $rate > 0 ? (float) $rate : null;
     }
 
-    protected function _currencyCode(Mage_Directory_Model_Currency|string $toCurrency): string
+    protected function _currencyCode(self|string $toCurrency): string
     {
         if ($toCurrency instanceof self) {
             $toCurrency = (string) $toCurrency->getCurrencyCode();
@@ -170,7 +170,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'use Mage_Directory_Helper_Data::convert(), which names both currencies')]
-    public function convert(float|string $price, string|Mage_Directory_Model_Currency|null $toCurrency = null): float
+    public function convert(float|string $price, string|self|null $toCurrency = null): float
     {
         if ($toCurrency === null) {
             return (float) $price;
@@ -310,9 +310,9 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @param array<string>|string $toCurrencies
      * @return ($currency is array ? array<string, array<string, float>> : array<string, float>)
      */
-    public function getCurrencyRates(Mage_Directory_Model_Currency|array|string $currency, array|string $toCurrencies): array
+    public function getCurrencyRates(self|array|string $currency, array|string $toCurrencies): array
     {
-        if ($currency instanceof Mage_Directory_Model_Currency) {
+        if ($currency instanceof self) {
             $currency = $currency->getCode();
         }
         return $this->_getResource()->getCurrencyRates($currency, $toCurrencies);

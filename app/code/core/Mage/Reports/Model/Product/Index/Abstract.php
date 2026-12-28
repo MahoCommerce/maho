@@ -100,7 +100,7 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
     /**
      * On customer login merge visitor/customer index
      */
-    public function updateCustomerFromVisitor(): Mage_Reports_Model_Product_Index_Abstract
+    public function updateCustomerFromVisitor(): self
     {
         $this->_getResource()->updateCustomerFromVisitor($this);
         return $this;
@@ -109,7 +109,7 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
     /**
      * Purge visitor data by customer (logout)
      */
-    public function purgeVisitorByCustomer(): Mage_Reports_Model_Product_Index_Abstract
+    public function purgeVisitorByCustomer(): self
     {
         $this->_getResource()->purgeVisitorByCustomer($this);
         return $this;
@@ -126,7 +126,7 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
     /**
      * Calculate count of product index items cache
      */
-    public function calculate(): Mage_Reports_Model_Product_Index_Abstract
+    public function calculate(): self
     {
         $collection = $this->getCollection()
             ->setCustomerId((int) $this->getCustomerId())
@@ -167,7 +167,7 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
     /**
      * Clean index (visitors)
      */
-    public function clean(): Mage_Reports_Model_Product_Index_Abstract
+    public function clean(): self
     {
         $this->_getResource()->clean();
         return $this;
