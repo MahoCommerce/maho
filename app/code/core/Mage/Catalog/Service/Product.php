@@ -172,7 +172,7 @@ class Mage_Catalog_Service_Product
     {
         $websiteIds = Product::getSingleStoreWebsiteIds() ?? $websiteIds;
         $this->assertWebsitesAllowed($websiteIds, $storeIds);
-        $product->setWebsiteIds(array_values(array_unique(array_map(intval(...), $websiteIds))));
+        $product->setWebsiteIds(array_map(intval(...), $websiteIds));
     }
 
     /**
@@ -419,7 +419,7 @@ class Mage_Catalog_Service_Product
         }
         if ($websiteIds !== null) {
             $current = array_map(intval(...), $product->getWebsiteIds());
-            $wanted = array_values(array_unique(array_map(intval(...), $websiteIds)));
+            $wanted = array_map(intval(...), $websiteIds);
             $this->changeWebsites([$id], array_values(array_diff($wanted, $current)), array_values(array_diff($current, $wanted)), $storeIds);
             $product->setWebsiteIds($wanted);
         }
