@@ -279,14 +279,15 @@ class Mage_Core_Model_Cache
     }
 
     /**
-     * Save cache usage options
+     * Save the state of the cache types in $options. The other cache types keep their state.
      *
-     * @param array<string, int> $options the state of each cache type, by type code: 1 when the cache type is enabled, 0 when not
+     * @param array<string, int> $options the state by type code: 1 when the cache type is enabled, 0 when not
      */
     public function saveOptions(array $options): self
     {
-        $this->remove(self::OPTIONS_CACHE_ID);
         $this->_getResource()->saveAllOptions($options);
+        // After the write, because a request that runs during the write caches the old options again
+        $this->remove(self::OPTIONS_CACHE_ID);
         return $this;
     }
 

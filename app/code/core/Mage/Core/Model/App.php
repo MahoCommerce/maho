@@ -1159,9 +1159,9 @@ class Mage_Core_Model_App
     }
 
     /**
-     * Save cache usage settings
+     * Save the state of the cache types in $data. The other cache types keep their state.
      *
-     * @param array<string, int> $data the state of each cache type, by type code: 1 when the cache type is enabled, 0 when not
+     * @param array<string, int> $data the state by type code: 1 when the cache type is enabled, 0 when not
      */
     public function saveUseCache(array $data): static
     {

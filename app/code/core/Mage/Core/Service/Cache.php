@@ -146,19 +146,18 @@ class Mage_Core_Service_Cache
         // The stored options, because the options in memory also hold the types that this request turned off
         $options = Mage::getResourceSingleton('core/cache')->getAllOptions() ?: [];
 
-        $changed = 0;
+        $changes = [];
         foreach ($codes as $code) {
             if (!empty($options[$code]) !== $enabled) {
-                $options[$code] = (int) $enabled;
-                $changed++;
+                $changes[$code] = (int) $enabled;
             }
             // saveUseCache() does not change the options in memory, so the rest of the request reads the new state
             $enabled ? $cache->unbanUse($code) : $cache->banUse($code);
         }
-        if ($changed > 0) {
-            Mage::app()->saveUseCache($options);
+        if ($changes !== []) {
+            Mage::app()->saveUseCache($changes);
         }
-        return $changed;
+        return count($changes);
     }
 
     /**

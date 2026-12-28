@@ -40,34 +40,23 @@ class Mage_Core_Model_Resource_Cache extends Mage_Core_Model_Resource_Db_Abstrac
     }
 
     /**
-     * Save all options to option table
+     * Save the options in $options. The other options keep their value, because another request can change them
+     * at the same time.
      *
      * @param array<string, int> $options
-     * @throws Exception
      */
     public function saveAllOptions(array $options): static
     {
         $adapter = $this->_getWriteAdapter();
-        if (!$adapter) {
+        if (!$adapter || $options === []) {
             return $this;
         }
 
         $data = [];
         foreach ($options as $code => $value) {
-            $data[] = [$code, $value];
+            $data[] = ['code' => $code, 'value' => $value];
         }
-
-        $adapter->beginTransaction();
-        try {
-            $this->_getWriteAdapter()->delete($this->getMainTable());
-            if ($data !== []) {
-                $this->_getWriteAdapter()->insertArray($this->getMainTable(), ['code', 'value'], $data);
-            }
-            $adapter->commit();
-        } catch (Exception $e) {
-            $adapter->rollBack();
-            throw $e;
-        }
+        $adapter->insertOnDuplicate($this->getMainTable(), $data, ['value']);
 
         return $this;
     }
