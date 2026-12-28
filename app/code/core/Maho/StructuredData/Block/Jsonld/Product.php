@@ -442,8 +442,8 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
             $base['shippingDetails'] = $shippingDetails;
         }
 
-        // Collapse to a single Offer when every candidate price is the same (e.g. a configurable
-        // whose variants carry no price differential). Emitting AggregateOffer with
+        // Collapse to a single Offer when every candidate price is the same (e.g. a grouped product
+        // whose associated products have one price). Emitting AggregateOffer with
         // lowPrice === highPrice is flagged by validators and misrepresents the offer set.
         $uniquePrices = array_values(array_unique($prices));
         if (count($uniquePrices) === 1) {
@@ -511,9 +511,8 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
 
         $typeInstance = $product->getTypeInstance(true);
         $children = [];
-        if ($typeInstance instanceof Mage_Catalog_Model_Product_Type_Configurable) {
-            $children = $typeInstance->getUsedProducts(null, $product);
-        } elseif ($typeInstance instanceof Mage_Catalog_Model_Product_Type_Grouped) {
+        // A configurable product uses its own price: the buyer never pays the price of a variant.
+        if ($typeInstance instanceof Mage_Catalog_Model_Product_Type_Grouped) {
             // MAP never applies to the grouped product itself, only to each associated product.
             $associatedProducts = $typeInstance->getAssociatedProducts($product);
             $children = array_filter(
