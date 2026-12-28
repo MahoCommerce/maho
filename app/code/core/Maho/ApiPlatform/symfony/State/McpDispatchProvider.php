@@ -189,7 +189,7 @@ final readonly class McpDispatchProvider implements ProviderInterface
             : ($operation->getDenormalizationContext() ?? []);
 
         $serializerContext['uri_variables'] = $uriVariables;
-        if ($data !== null) {
+        if ($data !== null && ($serializerContext[SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE] ?? true)) {
             $serializerContext[AbstractNormalizer::OBJECT_TO_POPULATE] = $data;
         }
 

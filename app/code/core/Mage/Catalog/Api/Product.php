@@ -23,6 +23,7 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Query as HttpQuery;
+use ApiPlatform\State\SerializerContextBuilderInterface;
 use Maho\ApiPlatform\CrudResource;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -99,6 +100,8 @@ use Symfony\Component\Serializer\Attribute\Groups;
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
             description: 'Updates a product',
             normalizationContext: ['groups' => ['product:read', 'product:detail']],
+            // MCP then gives the processor only the fields that the client sent, as REST does
+            denormalizationContext: [SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE => false],
         ),
         new Delete(
             uriTemplate: '/products/{id}',

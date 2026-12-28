@@ -25,6 +25,7 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response as OpenApiResponse;
+use ApiPlatform\State\SerializerContextBuilderInterface;
 use Maho\ApiPlatform\CrudResource;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -57,6 +58,8 @@ use Symfony\Component\Serializer\Attribute\Groups;
             security: "is_granted('ROLE_ADMIN') or is_granted('categories/write')",
             description: 'Updates a category',
             normalizationContext: ['groups' => ['category:read', 'category:detail']],
+            // MCP then gives the processor only the fields that the client sent, as REST does
+            denormalizationContext: [SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE => false],
         ),
         new Delete(
             uriTemplate: '/categories/{id}',

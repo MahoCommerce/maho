@@ -491,6 +491,29 @@ describe('MCP tool dispatch', function (): void {
         expect(mcpRefusal($deleted))->toBeNull();
     });
 
+    it('writes only the sent fields when a tool updates a product in a store view', function (): void {
+        $token = adminToken();
+        $create = apiPost('/api/rest/v2/products', [
+            'sku' => 'MCP-SCOPE-' . substr(uniqid(), -6),
+            'name' => 'MCP scope',
+            'description' => 'Old',
+            'price' => 5,
+        ], $token);
+        expect($create['status'])->toBe(201);
+        $id = (int) $create['json']['id'];
+        trackCreated('product', $id);
+
+        $store = Mage::app()->getDefaultStoreView()->getCode();
+        $updated = mcpTool('catalog_products_update', ['id' => $id, 'name' => 'Store name'], $token, mcpSession($token), ['X-Store-Code' => $store]);
+        expect(mcpRefusal($updated))->toBeNull();
+
+        // The store view inherits the description, so it shows a later change of the global value
+        expect(apiPut("/api/rest/v2/products/{$id}", ['description' => 'New'], $token)['status'])->toBe(200);
+        $read = apiGet("/api/rest/v2/products/{$id}?store={$store}", $token)['json'];
+        expect($read['name'])->toBe('Store name')
+            ->and($read['description'])->toBe('New');
+    });
+
     it('scopes an idempotency key to the tool it was sent with', function (): void {
         // Every call is the same POST /api/mcp, so a key scoped by path and method
         // alone answers the second tool from the first one's stored response.
