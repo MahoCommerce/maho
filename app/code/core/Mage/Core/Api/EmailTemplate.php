@@ -29,8 +29,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'EmailTemplate',
     description: 'Transactional email template stored in the database. A template holds the subject and body sent for an event such as a new order or a password reset. Template text may contain {{var ...}}, {{depend ...}} and other template directives; they are kept verbatim.',
-    provider: EmailTemplateProvider::class,
-    processor: EmailTemplateProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/email-templates/defaults',
@@ -95,6 +93,8 @@ use Maho\Config\ApiResource;
             ],
         ),
     ],
+    provider: EmailTemplateProvider::class,
+    processor: EmailTemplateProcessor::class,
 )]
 class EmailTemplate extends CrudResource
 {
@@ -114,7 +114,7 @@ class EmailTemplate extends CrudResource
         self::TYPE_BUILDER => \Mage_Core_Model_Template::TYPE_BUILDER,
     ];
 
-    #[ApiProperty(identifier: true, writable: false, description: 'Database id. Null for a built-in default template.')]
+    #[ApiProperty(description: 'Database id. Null for a built-in default template.', writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Unique template name shown in the admin, for example "New order (EN)"')]
@@ -144,10 +144,10 @@ class EmailTemplate extends CrudResource
     #[ApiProperty(description: 'Variables the template may use, as the admin variable picker stores them')]
     public ?string $origTemplateVariables = null;
 
-    #[ApiProperty(writable: false, description: 'Creation time (UTC)')]
+    #[ApiProperty(description: 'Creation time (UTC)', writable: false)]
     public ?string $addedAt = null;
 
-    #[ApiProperty(writable: false, description: 'Last modification time (UTC)')]
+    #[ApiProperty(description: 'Last modification time (UTC)', writable: false)]
     public ?string $modifiedAt = null;
 
     public static function afterLoad(self $dto, object $model): void

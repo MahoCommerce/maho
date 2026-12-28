@@ -29,8 +29,6 @@ use Maho\ApiPlatform\CrudResource;
     mahoCustomerScoped: true,
     shortName: 'Review',
     description: 'View and submit product reviews',
-    provider: ReviewProvider::class,
-    processor: ReviewProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/products/{productId}/reviews',
@@ -122,6 +120,8 @@ use Maho\ApiPlatform\CrudResource;
             ],
         ),
     ],
+    provider: ReviewProvider::class,
+    processor: ReviewProcessor::class,
 )]
 class Review extends CrudResource
 {
@@ -130,7 +130,7 @@ class Review extends CrudResource
     /** Admin ACL gate. No backend ReviewController declares ADMIN_RESOURCE; use the standard reviews path. */
     public const string ADMIN_RESOURCE = 'catalog/reviews_ratings/reviews';
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(identifier: false, extraProperties: ['modelField' => 'entity_pk_value'])]

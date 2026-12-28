@@ -19,11 +19,8 @@ use ApiPlatform\Metadata\Get;
 // The dashboard/read grant of Dashboard gives access, so this uses the plain
 // API Platform attribute and is not in the permission registry.
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('dashboard/read')",
     shortName: 'DashboardVisitors',
     description: 'Visitor data of the admin dashboard',
-    provider: DashboardVisitorsProvider::class,
     operations: [
         new Get(
             uriTemplate: '/dashboard/visitors',
@@ -38,12 +35,15 @@ use ApiPlatform\Metadata\Get;
                 . 'The days count back from now in UTC, the same as the admin tabs, and the data can be up to one hour old.',
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('dashboard/read')",
     graphQlOperations: [],
+    provider: DashboardVisitorsProvider::class,
 )]
 class DashboardVisitors extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_DashboardController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Number of days of the breakdowns')]
+    #[ApiProperty(description: 'Number of days of the breakdowns', identifier: true)]
     public int $days = 7;
 }

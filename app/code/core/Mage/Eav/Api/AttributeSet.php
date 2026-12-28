@@ -28,7 +28,6 @@ use Maho\ApiPlatform\Metadata\ValueLists;
 use Maho\Config\ApiResource;
 
 #[ApiResource(
-    security: self::SECURITY_READ,
     mahoLabel: 'Attribute Sets',
     mahoSection: 'System',
     mahoOperations: Attribute::PERMISSIONS,
@@ -36,10 +35,6 @@ use Maho\Config\ApiResource;
     mahoSelfResolvingWrites: true,
     shortName: 'AttributeSet',
     description: 'The attribute sets of products, categories, customers, customer addresses, CMS pages, blog posts and blog categories',
-    provider: AttributeSetProvider::class,
-    processor: AttributeSetProcessor::class,
-    // A group with no label for a store view gives labels as {} and not as []
-    normalizationContext: ['preserve_empty_objects' => true],
     operations: [
         new Get(
             uriTemplate: '/attribute-sets/{id}',
@@ -142,6 +137,9 @@ use Maho\Config\ApiResource;
                 . 'A system attribute, or an attribute that configurable products of the set use, cannot be removed',
         ),
     ],
+    // A group with no label for a store view gives labels as {} and not as []
+    normalizationContext: ['preserve_empty_objects' => true],
+    security: self::SECURITY_READ,
     graphQlOperations: [
         new Query(
             name: 'item_query',
@@ -157,6 +155,8 @@ use Maho\Config\ApiResource;
             ],
         ),
     ],
+    provider: AttributeSetProvider::class,
+    processor: AttributeSetProcessor::class,
 )]
 class AttributeSet extends CrudResource
 {
@@ -214,13 +214,13 @@ class AttributeSet extends CrudResource
         'sortOrder' => ['type' => 'integer', 'description' => 'Position of the attribute in the group, 0 or more. Default: after the last attribute of the group'],
     ];
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
-    #[ApiProperty(writable: false, description: 'Entity type of the set', extraProperties: ['computed' => true, EnumSource::KEY => ValueLists::class . '::attributeEntityTypes'])]
+    #[ApiProperty(description: 'Entity type of the set', writable: false, extraProperties: ['computed' => true, EnumSource::KEY => ValueLists::class . '::attributeEntityTypes'])]
     public ?string $entityType = null;
 
-    #[ApiProperty(writable: false, description: 'Attribute set name')]
+    #[ApiProperty(description: 'Attribute set name', writable: false)]
     public ?string $attributeSetName = null;
 
     /**
@@ -228,7 +228,7 @@ class AttributeSet extends CrudResource
      *
      * @var string[]
      */
-    #[ApiProperty(writable: false, description: 'Attribute codes assigned to this set', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Attribute codes assigned to this set', writable: false, extraProperties: ['computed' => true])]
     public array $attributeCodes = [];
 
     /**
@@ -236,6 +236,6 @@ class AttributeSet extends CrudResource
      *
      * @var array<array{id: int, name: string, sortOrder: int, labels: \ArrayObject<int, string>, attributes: array<array{id: int, code: string, sortOrder: int}>}>
      */
-    #[ApiProperty(writable: false, description: 'Attribute groups: [{id, name, sortOrder, labels, attributes: [{id, code, sortOrder}]}]. labels is an object of store view ID to label', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Attribute groups: [{id, name, sortOrder, labels, attributes: [{id, code, sortOrder}]}]. labels is an object of store view ID to label', writable: false, extraProperties: ['computed' => true])]
     public array $groups = [];
 }

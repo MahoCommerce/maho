@@ -28,8 +28,6 @@ use Maho\ApiPlatform\Metadata\ListFilter;
 #[ApiResource(
     shortName: 'CreditMemo',
     description: 'Order credit memo / refund resource',
-    provider: CreditMemoProvider::class,
-    processor: CreditMemoProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/credit-memos',
@@ -124,6 +122,8 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             security: "is_granted('ROLE_ADMIN') or is_granted('credit-memos/create')",
         ),
     ],
+    provider: CreditMemoProvider::class,
+    processor: CreditMemoProcessor::class,
 )]
 class CreditMemo extends CrudResource
 {
@@ -132,7 +132,7 @@ class CreditMemo extends CrudResource
     /** Admin ACL gate. References backend abstract controller's constant. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Controller_Sales_Creditmemo::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(writable: false)]

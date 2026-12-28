@@ -19,11 +19,8 @@ use ApiPlatform\Metadata\Get;
 // The reports/read grant of ReportsPermission gives access, so this uses the plain
 // API Platform attribute and is not in the permission registry.
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'SalesInvoicedReport',
     description: 'Invoiced report from the aggregated statistics',
-    provider: SalesInvoicedReportProvider::class,
     operations: [
         new Get(
             uriTemplate: '/reports/sales/invoiced',
@@ -34,12 +31,15 @@ use ApiPlatform\Metadata\Get;
                 . ReportDocs::ENVELOPE,
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: SalesInvoicedReportProvider::class,
 )]
 class SalesInvoicedReport extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/salesroot/invoiced';
 
-    #[ApiProperty(identifier: true, description: 'Report code')]
+    #[ApiProperty(description: 'Report code', identifier: true)]
     public string $report = 'sales-invoiced';
 }

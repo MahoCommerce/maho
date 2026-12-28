@@ -26,15 +26,12 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
 
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('privacy-requests/read')",
     mahoLabel: 'Privacy Requests',
     mahoSection: 'Privacy',
     mahoOperations: ['read' => 'View', 'write' => 'Process'],
     mahoCustomerScoped: true,
     shortName: 'PrivacyRequest',
     description: 'GDPR requests to export or to erase the personal data of a customer or a guest. A guest confirms a request with the link of an email. An erasure waits for its cooling-off period, and for the approval of the staff when the store asks for it',
-    provider: PrivacyRequestProvider::class,
-    processor: PrivacyRequestProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/customers/me/privacy-requests',
@@ -155,7 +152,10 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             ]]]))),
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('privacy-requests/read')",
     graphQlOperations: [],
+    provider: PrivacyRequestProvider::class,
+    processor: PrivacyRequestProcessor::class,
 )]
 #[Map(target: Request::class)]
 class PrivacyRequest extends \Maho\ApiPlatform\Resource
@@ -164,15 +164,15 @@ class PrivacyRequest extends \Maho\ApiPlatform\Resource
     public const string ACL_VIEW = 'customer/privacy/view';
     public const string ACL_PROCESS = 'customer/privacy/process';
 
-    #[ApiProperty(identifier: true, writable: false, example: 12)]
+    #[ApiProperty(writable: false, identifier: true, example: 12)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $id = null;
 
-    #[ApiProperty(writable: false, description: 'export: a copy of the personal data. erasure: the deletion of the account and of the personal data', example: 'export', extraProperties: [EnumSource::KEY => 'privacycenter/source_type'])]
+    #[ApiProperty(description: 'export: a copy of the personal data. erasure: the deletion of the account and of the personal data', writable: false, example: 'export', extraProperties: [EnumSource::KEY => 'privacycenter/source_type'])]
     #[Map(if: new TargetClass(self::class))]
     public ?string $type = null;
 
-    #[ApiProperty(writable: false, description: 'pending: waits for the confirmation link. confirmed: an erasure waits for its date and approval. processing, completed, rejected, canceled, expired', example: 'pending', extraProperties: [EnumSource::KEY => 'privacycenter/source_status'])]
+    #[ApiProperty(description: 'pending: waits for the confirmation link. confirmed: an erasure waits for its date and approval. processing, completed, rejected, canceled, expired', writable: false, example: 'pending', extraProperties: [EnumSource::KEY => 'privacycenter/source_status'])]
     #[Map(if: new TargetClass(self::class))]
     public ?string $status = null;
 
@@ -180,7 +180,7 @@ class PrivacyRequest extends \Maho\ApiPlatform\Resource
     #[Map(if: new TargetClass(self::class))]
     public ?string $email = null;
 
-    #[ApiProperty(writable: false, security: "has_backend_access('privacy-requests')", description: 'The customer of the request. Null for a guest, and after an erasure')]
+    #[ApiProperty(description: 'The customer of the request. Null for a guest, and after an erasure', writable: false, security: "has_backend_access('privacy-requests')")]
     #[Map(if: new TargetClass(self::class))]
     public ?int $customerId = null;
 
@@ -188,27 +188,27 @@ class PrivacyRequest extends \Maho\ApiPlatform\Resource
     #[Map(if: new TargetClass(self::class))]
     public ?int $storeId = null;
 
-    #[ApiProperty(writable: false, description: 'In UTC')]
+    #[ApiProperty(description: 'In UTC', writable: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?string $createdAt = null;
 
-    #[ApiProperty(writable: false, description: 'In UTC')]
+    #[ApiProperty(description: 'In UTC', writable: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?string $confirmedAt = null;
 
-    #[ApiProperty(writable: false, description: 'The date of an erasure, at the end of its cooling-off period, in UTC')]
+    #[ApiProperty(description: 'The date of an erasure, at the end of its cooling-off period, in UTC', writable: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?string $scheduledAt = null;
 
-    #[ApiProperty(writable: false, description: 'In UTC')]
+    #[ApiProperty(description: 'In UTC', writable: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?string $approvedAt = null;
 
-    #[ApiProperty(writable: false, description: 'In UTC')]
+    #[ApiProperty(description: 'In UTC', writable: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?string $processedAt = null;
 
-    #[ApiProperty(writable: false, security: "has_backend_access('privacy-requests')", description: 'The history of the request: approvals, the result of each eraser, notes of the staff')]
+    #[ApiProperty(description: 'The history of the request: approvals, the result of each eraser, notes of the staff', writable: false, security: "has_backend_access('privacy-requests')")]
     #[Map(if: new TargetClass(self::class))]
     public ?string $adminNote = null;
 }

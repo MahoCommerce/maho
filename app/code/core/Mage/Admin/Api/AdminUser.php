@@ -26,7 +26,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View'],
     shortName: 'AdminUser',
     description: 'Admin users of the backend and the role of each one. Read only: credentials are never exposed',
-    provider: AdminUserProvider::class,
     operations: [
         new Get(
             uriTemplate: '/admin-users/{id}',
@@ -56,6 +55,7 @@ use Maho\Config\ApiResource;
             ],
         ),
     ],
+    provider: AdminUserProvider::class,
 )]
 class AdminUser extends CrudResource
 {
@@ -65,7 +65,7 @@ class AdminUser extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_Permissions_UserController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Permissions_UserController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(writable: false)]
@@ -80,15 +80,15 @@ class AdminUser extends CrudResource
     #[ApiProperty(writable: false)]
     public ?string $email = null;
 
-    #[ApiProperty(writable: false, description: 'Whether the user can log in')]
+    #[ApiProperty(description: 'Whether the user can log in', writable: false)]
     public bool $isActive = false;
 
-    #[ApiProperty(writable: false, description: 'Date and time of the last login, UTC, or null')]
+    #[ApiProperty(description: 'Date and time of the last login, UTC, or null', writable: false)]
     public ?string $logdate = null;
 
-    #[ApiProperty(writable: false, description: 'ID of the role of the user, or null', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'ID of the role of the user, or null', writable: false, extraProperties: ['computed' => true])]
     public ?int $roleId = null;
 
-    #[ApiProperty(writable: false, description: 'Name of the role of the user, or null', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Name of the role of the user, or null', writable: false, extraProperties: ['computed' => true])]
     public ?string $roleName = null;
 }

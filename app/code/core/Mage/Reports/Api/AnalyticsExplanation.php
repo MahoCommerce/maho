@@ -18,11 +18,8 @@ use ApiPlatform\Metadata\GetCollection;
 use Maho\ApiPlatform\Metadata\ListFilter;
 
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'AnalyticsExplanation',
     description: 'Which values of each dimension caused the change of a metric between two periods',
-    provider: AnalyticsExplanationProvider::class,
-    extraProperties: ['maho_mcp_section' => 'analytics'],
     operations: [
         new GetCollection(
             uriTemplate: '/reports/explore/explain',
@@ -47,12 +44,15 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             ],
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: AnalyticsExplanationProvider::class,
+    extraProperties: ['maho_mcp_section' => 'analytics'],
 )]
 class AnalyticsExplanation extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/analytics';
 
-    #[ApiProperty(identifier: true, description: 'Dataset code')]
+    #[ApiProperty(description: 'Dataset code', identifier: true)]
     public string $dataset = '';
 }

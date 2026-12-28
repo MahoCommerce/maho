@@ -32,8 +32,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'Category',
     description: 'Product category resource',
-    provider: CategoryProvider::class,
-    normalizationContext: ['groups' => ['category:read']],
     operations: [
         new Get(
             uriTemplate: '/categories/{id}',
@@ -113,6 +111,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
             ),
         ),
     ],
+    normalizationContext: ['groups' => ['category:read']],
     graphQlOperations: [
         new Query(
             name: 'item_query',
@@ -135,6 +134,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
             ],
         ),
     ],
+    provider: CategoryProvider::class,
 )]
 class Category extends CrudResource
 {
@@ -144,7 +144,7 @@ class Category extends CrudResource
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_CategoryController::ADMIN_RESOURCE;
 
     #[Groups(['category:read'])]
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[Groups(['category:read'])]

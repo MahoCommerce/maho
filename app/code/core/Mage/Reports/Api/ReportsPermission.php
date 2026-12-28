@@ -21,10 +21,10 @@ use Maho\Config\ApiResource;
     mahoLabel: 'Reports',
     mahoSection: 'Reports',
     mahoOperations: ['read' => 'View', 'refresh' => 'Refresh statistics'],
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'ReportsPermission',
     description: 'Permissions of the reports',
     operations: [],
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
 )]
 class ReportsPermission extends \Maho\ApiPlatform\Resource {}

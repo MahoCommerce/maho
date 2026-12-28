@@ -23,10 +23,8 @@ use ApiPlatform\Metadata\Put;
 // facet, not a separately-grantable resource), so this uses the plain API
 // Platform attribute and is intentionally absent from the permission registry.
 #[ApiResource(
-    security: 'true',
     shortName: 'ProductMedia',
     description: 'Product media gallery images',
-    provider: ProductMediaProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/products/{productId}/media',
@@ -64,14 +62,16 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove an image from the gallery',
         ),
     ],
+    security: 'true',
     graphQlOperations: [],
+    provider: ProductMediaProvider::class,
 )]
 class ProductMedia extends \Maho\ApiPlatform\Resource
 {
     /** Admin ACL gate. Gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Gallery value ID')]
+    #[ApiProperty(description: 'Gallery value ID', identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Relative file path')]

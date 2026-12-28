@@ -24,13 +24,8 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
 
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'SavedReport',
     description: 'Saved reports of Analytics. An administrator sees the own reports and the shared reports of the others',
-    provider: SavedReportProvider::class,
-    processor: SavedReportProcessor::class,
-    denormalizationContext: ['allow_extra_attributes' => false, 'collect_denormalization_errors' => true],
-    extraProperties: ['maho_mcp_section' => 'analytics'],
     operations: [
         new GetCollection(
             uriTemplate: '/reports/saved',
@@ -85,7 +80,12 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             description: 'Take a saved report off the dashboard of the administrator of the token',
         ),
     ],
+    denormalizationContext: ['allow_extra_attributes' => false, 'collect_denormalization_errors' => true],
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: SavedReportProvider::class,
+    processor: SavedReportProcessor::class,
+    extraProperties: ['maho_mcp_section' => 'analytics'],
 )]
 #[Map(target: \Mage_Reports_Model_SavedReport::class)]
 class SavedReport extends \Maho\ApiPlatform\Resource
@@ -95,7 +95,7 @@ class SavedReport extends \Maho\ApiPlatform\Resource
     public const string OPERATION_PIN = 'saved_report_pin';
     public const string OPERATION_UNPIN = 'saved_report_unpin';
 
-    #[ApiProperty(identifier: true, writable: false, example: 3)]
+    #[ApiProperty(writable: false, identifier: true, example: 3)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $id = null;
 
@@ -116,19 +116,19 @@ class SavedReport extends \Maho\ApiPlatform\Resource
     #[Map(source: 'requestData', if: new TargetClass(self::class))]
     public array $request = [];
 
-    #[ApiProperty(writable: false, description: 'Whether the report is on the dashboard of the administrator of the token', example: false)]
+    #[ApiProperty(description: 'Whether the report is on the dashboard of the administrator of the token', writable: false, example: false)]
     #[Map(if: new TargetClass(self::class))]
     public ?bool $isPinned = null;
 
-    #[ApiProperty(writable: false, description: 'The ID of the administrator who owns the report', example: 1)]
+    #[ApiProperty(description: 'The ID of the administrator who owns the report', writable: false, example: 1)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $adminUserId = null;
 
-    #[ApiProperty(writable: false, description: 'Time of creation, in UTC', example: '2026-11-02 09:14:00')]
+    #[ApiProperty(description: 'Time of creation, in UTC', writable: false, example: '2026-11-02 09:14:00')]
     #[Map(if: new TargetClass(self::class))]
     public ?string $createdAt = null;
 
-    #[ApiProperty(writable: false, description: 'Time of the last change, in UTC', example: '2026-11-02 09:14:00')]
+    #[ApiProperty(description: 'Time of the last change, in UTC', writable: false, example: '2026-11-02 09:14:00')]
     #[Map(if: new TargetClass(self::class))]
     public ?string $updatedAt = null;
 }

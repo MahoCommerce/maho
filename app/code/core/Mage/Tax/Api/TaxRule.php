@@ -28,8 +28,6 @@ use Maho\ApiPlatform\CrudResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'TaxRule',
     description: 'Tax Rule resource',
-    provider: TaxRuleProvider::class,
-    processor: TaxRuleProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/tax-rules/{id}',
@@ -75,6 +73,8 @@ use Maho\ApiPlatform\CrudResource;
             ],
         ),
     ],
+    provider: TaxRuleProvider::class,
+    processor: TaxRuleProcessor::class,
 )]
 class TaxRule extends CrudResource
 {
@@ -85,7 +85,7 @@ class TaxRule extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_Tax_RuleController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Tax_RuleController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public string $code = '';

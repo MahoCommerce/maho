@@ -21,10 +21,8 @@ use ApiPlatform\Metadata\Put;
 // product facet, not a separately-grantable resource), so this uses the plain
 // API Platform attribute and is intentionally absent from the permission registry.
 #[ApiResource(
-    security: 'true',
     shortName: 'ProductTierPrice',
     description: 'Product tier prices (quantity-based pricing)',
-    provider: ProductTierPriceProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/products/{productId}/tier-prices',
@@ -53,14 +51,16 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove all tier prices from a product',
         ),
     ],
+    security: 'true',
     graphQlOperations: [],
+    provider: ProductTierPriceProvider::class,
 )]
 class ProductTierPrice extends \Maho\ApiPlatform\Resource
 {
     /** Admin ACL gate. Gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Composite identifier (productId_index)')]
+    #[ApiProperty(description: 'Composite identifier (productId_index)', identifier: true)]
     public ?string $id = null;
 
     #[ApiProperty(description: 'Customer group ID (use 32000 for "all groups")')]

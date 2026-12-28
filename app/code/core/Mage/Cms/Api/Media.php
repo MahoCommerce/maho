@@ -22,7 +22,6 @@ use ApiPlatform\OpenApi\Model\RequestBody;
 // `/media/{path}` separately because the post/list flow and the delete flow
 // have different uriTemplates. Both share the same maho permission identity.
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('media/read')",
     mahoId: 'media',
     uriTemplate: '/media',
     shortName: 'Media',
@@ -61,9 +60,9 @@ use ApiPlatform\OpenApi\Model\RequestBody;
             ),
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('media/read')",
 )]
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('media/read')",
     mahoId: 'media',
     mahoSection: 'Content',
     mahoOperations: ['read' => 'List', 'write' => 'Upload', 'delete' => 'Delete'],
@@ -80,6 +79,7 @@ use ApiPlatform\OpenApi\Model\RequestBody;
             requirements: ['path' => '.+'],
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('media/read')",
 )]
 class Media extends \Maho\ApiPlatform\Resource
 {

@@ -20,10 +20,8 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 
 #[ApiResource(
-    security: 'true',
     shortName: 'DownloadableLink',
     description: 'Downloadable product links',
-    provider: DownloadableLinkProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/products/{productId}/downloadable-links',
@@ -61,14 +59,16 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a downloadable link',
         ),
     ],
+    security: 'true',
     graphQlOperations: [],
+    provider: DownloadableLinkProvider::class,
 )]
 class DownloadableLink extends \Maho\ApiPlatform\Resource
 {
     /** Admin ACL gate. Gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Link ID')]
+    #[ApiProperty(description: 'Link ID', identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Link title')]

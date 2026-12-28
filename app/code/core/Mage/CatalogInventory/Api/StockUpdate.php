@@ -20,13 +20,11 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('inventory/read')",
     mahoId: 'inventory',
     mahoSection: 'Catalog',
     mahoOperations: ['read' => 'View Stock', 'write' => 'Update Stock'],
     shortName: 'Stock',
     description: 'Fast inventory / stock update resource',
-    processor: StockUpdateProcessor::class,
     operations: [
         new Put(
             uriTemplate: '/inventory',
@@ -39,6 +37,7 @@ use Maho\ApiPlatform\CrudResource;
             description: 'Update stock for multiple products (max 100)',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('inventory/read')",
     graphQlOperations: [
         new Query(name: 'item_query', description: 'Get a stock update', security: "is_granted('ROLE_ADMIN') or is_granted('inventory/read')"),
         new QueryCollection(name: 'collection_query', description: 'Get stock updates', security: "is_granted('ROLE_ADMIN') or is_granted('inventory/read')"),
@@ -78,6 +77,7 @@ use Maho\ApiPlatform\CrudResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('inventory/write')",
         ),
     ],
+    processor: StockUpdateProcessor::class,
 )]
 class StockUpdate extends CrudResource
 {

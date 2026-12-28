@@ -26,11 +26,8 @@ use Maho\Config\ApiResource;
     mahoLabel: 'Cache Management',
     mahoSection: 'System',
     mahoOperations: ['read' => 'View', 'write' => 'Enable, disable, refresh and flush'],
-    security: "is_granted('ROLE_ADMIN') or is_granted('cache-types/read')",
     shortName: 'CacheType',
     description: 'Cache type',
-    provider: CacheTypeProvider::class,
-    processor: CacheTypeProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/cache-types',
@@ -74,6 +71,7 @@ use Maho\Config\ApiResource;
             description: 'Flush the whole cache storage: remove the stored data of every cache type at once, like the Flush Cache Storage button. Response: success (true) and flushed (the number of cache types).',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('cache-types/read')",
     graphQlOperations: [
         new Query(
             name: 'item_query',
@@ -86,27 +84,29 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('cache-types/read')",
         ),
     ],
+    provider: CacheTypeProvider::class,
+    processor: CacheTypeProcessor::class,
 )]
 class CacheType extends \Maho\ApiPlatform\Resource
 {
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_CacheController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_CacheController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false, description: 'Cache type code, for example config or block_html')]
+    #[ApiProperty(description: 'Cache type code, for example config or block_html', writable: false, identifier: true)]
     public string $code = '';
 
-    #[ApiProperty(writable: false, description: 'Name of the cache type')]
+    #[ApiProperty(description: 'Name of the cache type', writable: false)]
     public string $label = '';
 
-    #[ApiProperty(writable: false, description: 'What the cache type stores')]
+    #[ApiProperty(description: 'What the cache type stores', writable: false)]
     public ?string $description = null;
 
     #[ApiProperty(description: 'True when the cache type is in use')]
     public bool $enabled = false;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'True when the stored data is out of date and the type needs a refresh')]
+    #[ApiProperty(description: 'True when the stored data is out of date and the type needs a refresh', writable: false, extraProperties: ['computed' => true])]
     public bool $invalidated = false;
 
-    #[ApiProperty(writable: false, description: 'Cache tags of the type, comma-separated')]
+    #[ApiProperty(description: 'Cache tags of the type, comma-separated', writable: false)]
     public ?string $tags = null;
 }

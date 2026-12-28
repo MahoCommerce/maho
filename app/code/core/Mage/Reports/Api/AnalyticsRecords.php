@@ -18,11 +18,8 @@ use ApiPlatform\Metadata\GetCollection;
 use Maho\ApiPlatform\Metadata\ListFilter;
 
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'AnalyticsRecords',
     description: 'The rows behind the numbers of a report, such as the orders that it counts',
-    provider: AnalyticsRecordsProvider::class,
-    extraProperties: ['maho_mcp_section' => 'analytics'],
     operations: [
         new GetCollection(
             uriTemplate: '/reports/explore/records',
@@ -46,12 +43,15 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             ],
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: AnalyticsRecordsProvider::class,
+    extraProperties: ['maho_mcp_section' => 'analytics'],
 )]
 class AnalyticsRecords extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/analytics';
 
-    #[ApiProperty(identifier: true, description: 'Dataset code')]
+    #[ApiProperty(description: 'Dataset code', identifier: true)]
     public string $dataset = '';
 }

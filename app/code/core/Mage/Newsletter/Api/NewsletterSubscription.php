@@ -28,8 +28,6 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
     mahoCustomerScoped: true,
     shortName: 'Newsletter',
     description: 'View subscription status, subscribe/unsubscribe',
-    provider: NewsletterProvider::class,
-    processor: NewsletterProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/newsletter/status',
@@ -81,6 +79,8 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             description: 'Unsubscribe from newsletter',
         ),
     ],
+    provider: NewsletterProvider::class,
+    processor: NewsletterProcessor::class,
 )]
 class NewsletterSubscription extends CrudResource
 {
@@ -89,7 +89,7 @@ class NewsletterSubscription extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_Newsletter_SubscriberController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Newsletter_SubscriberController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $subscriberId = null;
 
     #[ApiProperty(extraProperties: ['modelField' => 'subscriber_email'])]

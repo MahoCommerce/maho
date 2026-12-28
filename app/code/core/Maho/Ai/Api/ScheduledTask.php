@@ -28,8 +28,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'ScheduledTask',
     description: 'An instruction that the admin assistant runs on a schedule, in a queue worker, with the permissions of its owner: the administrator who saved it last. A run never changes data by itself: a write waits in the run conversation for a confirmation. Every run puts its result in the admin inbox of its audience.',
-    provider: CrudProvider::class,
-    processor: ScheduledTaskProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/scheduled-tasks/{id}',
@@ -75,6 +73,8 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('scheduled-tasks/read')",
         ),
     ],
+    provider: CrudProvider::class,
+    processor: ScheduledTaskProcessor::class,
 )]
 class ScheduledTask extends CrudResource
 {
@@ -84,7 +84,7 @@ class ScheduledTask extends CrudResource
     /** Admin ACL gate. Mirrors backend Maho_Ai_Adminhtml_Ai_ScheduleController. */
     public const string ADMIN_RESOURCE = \Maho_Ai_Adminhtml_Ai_ScheduleController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'A short name for the task')]
@@ -102,12 +102,12 @@ class ScheduledTask extends CrudResource
     #[ApiProperty(description: 'False pauses the task')]
     public ?bool $isActive = null;
 
-    #[ApiProperty(writable: false, description: 'The administrator whose permissions the runs use')]
+    #[ApiProperty(description: 'The administrator whose permissions the runs use', writable: false)]
     public ?int $adminUserId = null;
 
-    #[ApiProperty(writable: false, description: 'The next run, in UTC')]
+    #[ApiProperty(description: 'The next run, in UTC', writable: false)]
     public ?string $nextRunAt = null;
 
-    #[ApiProperty(writable: false, description: 'The last run, in UTC')]
+    #[ApiProperty(description: 'The last run, in UTC', writable: false)]
     public ?string $lastRunAt = null;
 }

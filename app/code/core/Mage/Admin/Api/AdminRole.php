@@ -26,7 +26,6 @@ use Maho\Config\ApiResource;
     mahoOperations: ['read' => 'View'],
     shortName: 'AdminRole',
     description: 'Admin roles and the backend ACL resources that each one allows. Read only',
-    provider: AdminRoleProvider::class,
     operations: [
         new Get(
             uriTemplate: '/admin-roles/{id}',
@@ -55,6 +54,7 @@ use Maho\Config\ApiResource;
             ],
         ),
     ],
+    provider: AdminRoleProvider::class,
 )]
 class AdminRole extends CrudResource
 {
@@ -64,7 +64,7 @@ class AdminRole extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_Permissions_RoleController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Permissions_RoleController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(writable: false)]
@@ -73,9 +73,9 @@ class AdminRole extends CrudResource
     /**
      * @var string[]
      */
-    #[ApiProperty(writable: false, description: 'Backend ACL resource IDs that the role allows (for example catalog/products), or ["all"] when the role allows everything', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Backend ACL resource IDs that the role allows (for example catalog/products), or ["all"] when the role allows everything', writable: false, extraProperties: ['computed' => true])]
     public array $resources = [];
 
-    #[ApiProperty(writable: false, description: 'Number of admin users with this role', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Number of admin users with this role', writable: false, extraProperties: ['computed' => true])]
     public int $userCount = 0;
 }

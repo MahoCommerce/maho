@@ -24,11 +24,8 @@ use Maho\ApiPlatform\Metadata\ListFilter;
 
 #[ApiResource(
     mahoOperations: ['read' => 'View', 'create' => 'Create', 'write' => 'Manage'],
-    security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('invoices/read')",
     shortName: 'Invoice',
     description: 'Order invoice resource',
-    provider: InvoiceProvider::class,
-    processor: InvoiceProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/invoices',
@@ -149,9 +146,12 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             ),
         ),
     ],
+    security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('invoices/read')",
     // No GraphQL surface: the provider resolves invoices through their order,
     // and auto-generated operations would dangle off the class-level security.
     graphQlOperations: [],
+    provider: InvoiceProvider::class,
+    processor: InvoiceProcessor::class,
 )]
 class Invoice extends CrudResource
 {
@@ -160,7 +160,7 @@ class Invoice extends CrudResource
     /** Admin ACL gate. References backend abstract controller's constant. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Controller_Sales_Invoice::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(writable: false)]

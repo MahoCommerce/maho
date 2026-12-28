@@ -19,12 +19,10 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
-    security: 'true',
     mahoSection: 'System',
     mahoOperations: ['read' => 'View'],
     shortName: 'Country',
     description: 'Country and region resource for addresses',
-    provider: CountryProvider::class,
     operations: [
         new Get(
             uriTemplate: '/countries/{id}',
@@ -37,18 +35,20 @@ use Maho\ApiPlatform\CrudResource;
             description: 'Get all available countries',
         ),
     ],
+    security: 'true',
     graphQlOperations: [
         // Fields `country` / `countries`. The Country identifier is the ISO code,
         // so item_query already serves `country(id: "US")` — no custom ops needed.
         new Query(name: 'item_query', description: 'Get a country by ISO code', security: 'true'),
         new QueryCollection(name: 'collection_query', description: 'Get all available countries with regions', security: 'true'),
     ],
+    provider: CountryProvider::class,
 )]
 class Country extends CrudResource
 {
     public const string MODEL = 'directory/country';
 
-    #[ApiProperty(identifier: true, writable: false, extraProperties: ['modelField' => 'country_id'])]
+    #[ApiProperty(writable: false, identifier: true, extraProperties: ['modelField' => 'country_id'])]
     public ?string $id = null;
 
     #[ApiProperty(writable: false, extraProperties: ['computed' => true])]

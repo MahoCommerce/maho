@@ -16,13 +16,8 @@ use ApiPlatform\Metadata\Post;
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ApiResource(
-    // No MCP tools: a client already holds a token to reach /api/mcp, and logout
-    // would let an agent revoke its own credential mid-session.
-    mcp: [],
-    security: "is_granted('ROLE_ADMIN')",
     shortName: 'AuthToken',
     description: 'Authentication token management',
-    processor: AuthTokenProcessor::class,
     operations: [
         new Post(
             uriTemplate: '/auth/token',
@@ -45,6 +40,11 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
             description: 'Revoke the current token',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN')",
+    processor: AuthTokenProcessor::class,
+    // No MCP tools: a client already holds a token to reach /api/mcp, and logout
+    // would let an agent revoke its own credential mid-session.
+    mcp: [],
 )]
 class AuthToken extends \Maho\ApiPlatform\Resource
 {
