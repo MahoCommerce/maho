@@ -84,7 +84,7 @@ class ScheduledTask extends CrudResource
     /** Admin ACL gate. Mirrors backend Maho_Ai_Adminhtml_Ai_ScheduleController. */
     public const string ADMIN_RESOURCE = \Maho_Ai_Adminhtml_Ai_ScheduleController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'A short name for the task')]
@@ -102,12 +102,12 @@ class ScheduledTask extends CrudResource
     #[ApiProperty(description: 'False pauses the task')]
     public ?bool $isActive = null;
 
-    #[ApiProperty(writable: false, description: 'The administrator whose permissions the runs use')]
+    #[ApiProperty(description: 'The administrator whose permissions the runs use', writable: false)]
     public ?int $adminUserId = null;
 
-    #[ApiProperty(writable: false, description: 'The next run, in UTC')]
+    #[ApiProperty(description: 'The next run, in UTC', writable: false)]
     public ?string $nextRunAt = null;
 
-    #[ApiProperty(writable: false, description: 'The last run, in UTC')]
+    #[ApiProperty(description: 'The last run, in UTC', writable: false)]
     public ?string $lastRunAt = null;
 }

@@ -25,13 +25,8 @@ use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
 
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'ReportTarget',
     description: 'Monthly targets of the metrics of Analytics, such as the net sales of each month. A report by the period with no other grouping and no filter shows its targets',
-    provider: ReportTargetProvider::class,
-    processor: ReportTargetProcessor::class,
-    denormalizationContext: ['allow_extra_attributes' => false, 'collect_denormalization_errors' => true],
-    extraProperties: ['maho_mcp_section' => 'analytics'],
     operations: [
         new GetCollection(
             uriTemplate: '/reports/targets',
@@ -74,14 +69,19 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             description: 'Delete a target',
         ),
     ],
+    denormalizationContext: ['allow_extra_attributes' => false, 'collect_denormalization_errors' => true],
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: ReportTargetProvider::class,
+    processor: ReportTargetProcessor::class,
+    extraProperties: ['maho_mcp_section' => 'analytics'],
 )]
 #[Map(target: \Mage_Reports_Model_Target::class)]
 class ReportTarget extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/analytics';
 
-    #[ApiProperty(identifier: true, writable: false, example: 2)]
+    #[ApiProperty(writable: false, identifier: true, example: 2)]
     #[Map(if: new TargetClass(self::class))]
     public ?int $id = null;
 

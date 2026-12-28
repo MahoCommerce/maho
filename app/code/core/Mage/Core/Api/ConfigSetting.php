@@ -104,7 +104,7 @@ class ConfigSetting extends \Maho\ApiPlatform\Resource
     public const string SCOPE_WEBSITES = 'websites';
     public const string SCOPE_STORES = 'stores';
 
-    #[ApiProperty(identifier: true, writable: false, description: 'Configuration path: section/group/field, for example general/store_information/name')]
+    #[ApiProperty(description: 'Configuration path: section/group/field, for example general/store_information/name', writable: false, identifier: true)]
     public string $path = '';
 
     #[ApiProperty(description: 'Value at the requested scope. Null when the field is sensitive or has no value')]
@@ -116,30 +116,30 @@ class ConfigSetting extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Website code for scope websites, store view code for scope stores, null for scope default')]
     public ?string $scopeCode = null;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'True when the scope has no own value and uses the value of the parent scope')]
+    #[ApiProperty(description: 'True when the scope has no own value and uses the value of the parent scope', writable: false, extraProperties: ['computed' => true])]
     public bool $inherited = false;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'True when the value is a secret (API key, password, token). The value is then null')]
+    #[ApiProperty(description: 'True when the value is a secret (API key, password, token). The value is then null', writable: false, extraProperties: ['computed' => true])]
     public bool $isSensitive = false;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'Label of the field in System > Configuration')]
+    #[ApiProperty(description: 'Label of the field in System > Configuration', writable: false, extraProperties: ['computed' => true])]
     public ?string $label = null;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'Label of the group that holds the field')]
+    #[ApiProperty(description: 'Label of the group that holds the field', writable: false, extraProperties: ['computed' => true])]
     public ?string $groupLabel = null;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'Label of the section that holds the field')]
+    #[ApiProperty(description: 'Label of the section that holds the field', writable: false, extraProperties: ['computed' => true])]
     public ?string $sectionLabel = null;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'Help text shown under the field in System > Configuration, or null; the search filter matches it')]
+    #[ApiProperty(description: 'Help text shown under the field in System > Configuration, or null; the search filter matches it', writable: false, extraProperties: ['computed' => true])]
     public ?string $comment = null;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'Input type of the field: text, select, multiselect, textarea, obscure and others')]
+    #[ApiProperty(description: 'Input type of the field: text, select, multiselect, textarea, obscure and others', writable: false, extraProperties: ['computed' => true])]
     public ?string $frontendType = null;
 
     /**
      * @var list<array{value: string, label: string}>|null
      */
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'The values that a select, multiselect or boolean field takes, each with its label. Only on one setting, never in a list. Null for other fields and for a field with more than 50 values')]
+    #[ApiProperty(description: 'The values that a select, multiselect or boolean field takes, each with its label. Only on one setting, never in a list. Null for other fields and for a field with more than 50 values', writable: false, extraProperties: ['computed' => true])]
     public ?array $options = null;
 }

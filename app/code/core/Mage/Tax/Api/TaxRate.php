@@ -89,7 +89,7 @@ class TaxRate extends CrudResource
      */
     public const string ADMIN_RESOURCE = 'sales/tax/rates';
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public ?string $code = null;

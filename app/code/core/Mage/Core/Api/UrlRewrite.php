@@ -94,7 +94,7 @@ class UrlRewrite extends CrudResource
 
     public const array OPTIONS = \Mage_Core_Model_Url_Rewrite::OPTIONS;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Store view id the rewrite applies to')]
@@ -109,7 +109,7 @@ class UrlRewrite extends CrudResource
     #[ApiProperty(description: 'Path the request is rewritten or redirected to. Generated when productId or categoryId is given.')]
     public ?string $targetPath = null;
 
-    #[ApiProperty(writable: false, description: 'True for a rewrite the catalog URL indexer generated. The indexer writes it again when it reindexes the product or category, so a change lasts until then. Its store view cannot change.')]
+    #[ApiProperty(description: 'True for a rewrite the catalog URL indexer generated. The indexer writes it again when it reindexes the product or category, so a change lasts until then. Its store view cannot change.', writable: false)]
     public ?bool $isSystem = null;
 
     #[ApiProperty(description: 'Redirect type: "" for an internal rewrite, "R" for a 302 temporary redirect, "RP" for a 301 permanent redirect', extraProperties: [EnumSource::KEY => \Mage_Core_Model_Url_Rewrite::OPTIONS])]

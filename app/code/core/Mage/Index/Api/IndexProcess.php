@@ -95,31 +95,31 @@ class IndexProcess extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Index_Adminhtml_ProcessController. */
     public const string ADMIN_RESOURCE = \Mage_Index_Adminhtml_ProcessController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
-    #[ApiProperty(writable: false, description: 'Code of the indexer, for example catalog_product_price or catalogsearch_fulltext')]
+    #[ApiProperty(description: 'Code of the indexer, for example catalog_product_price or catalogsearch_fulltext', writable: false)]
     public string $indexerCode = '';
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'Name of the index')]
+    #[ApiProperty(description: 'Name of the index', writable: false, extraProperties: ['computed' => true])]
     public ?string $name = null;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'What the index holds')]
+    #[ApiProperty(description: 'What the index holds', writable: false, extraProperties: ['computed' => true])]
     public ?string $description = null;
 
-    #[ApiProperty(writable: false, description: 'pending (ready), working (a reindex runs) or require_reindex (the index is out of date)')]
+    #[ApiProperty(description: 'pending (ready), working (a reindex runs) or require_reindex (the index is out of date)', writable: false)]
     public ?string $status = null;
 
     #[ApiProperty(description: 'real_time (update on save) or manual (update only on reindex)', extraProperties: [EnumSource::KEY => ['real_time', 'manual']])]
     public ?string $mode = null;
 
-    #[ApiProperty(writable: false, description: 'Start of the last reindex, UTC')]
+    #[ApiProperty(description: 'Start of the last reindex, UTC', writable: false)]
     public ?string $startedAt = null;
 
-    #[ApiProperty(writable: false, description: 'End of the last reindex, UTC')]
+    #[ApiProperty(description: 'End of the last reindex, UTC', writable: false)]
     public ?string $endedAt = null;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'True when unprocessed index events wait for this process')]
+    #[ApiProperty(description: 'True when unprocessed index events wait for this process', writable: false, extraProperties: ['computed' => true])]
     public bool $updateRequired = false;
 
     public static function afterLoad(self $dto, object $model): void

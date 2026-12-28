@@ -16,10 +16,8 @@ use ApiPlatform\Metadata\GetCollection;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
-    security: 'true',
     shortName: 'Currency',
     description: 'Available currencies with exchange rates',
-    provider: CurrencyProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/stores/currencies',
@@ -28,12 +26,14 @@ use Maho\ApiPlatform\CrudResource;
             description: 'Get available currencies with exchange rates',
         ),
     ],
+    security: 'true',
+    provider: CurrencyProvider::class,
 )]
 class Currency extends CrudResource
 {
     public const string MODEL = 'directory/currency';
 
-    #[ApiProperty(identifier: true, writable: false, extraProperties: ['modelField' => 'currency_code'])]
+    #[ApiProperty(writable: false, identifier: true, extraProperties: ['modelField' => 'currency_code'])]
     public string $code = '';
 
     #[ApiProperty(writable: false, extraProperties: ['computed' => true])]

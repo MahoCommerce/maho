@@ -69,15 +69,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'Product',
     description: 'Product catalog resource',
-    provider: ProductProvider::class,
-    // Both groups exposed at resource level so the GraphQL schema includes all
-    // detail fields (configurableOptions, variants, mediaGallery, etc.). Per-operation
-    // normalizationContext still controls which fields are POPULATED at request time -
-    // listings stay light, item fetches return everything. Without product:detail here,
-    // ApiPlatform's GraphQL TypeBuilder excludes detail fields from the schema and clients
-    // get "Cannot query field X on type Product" errors even when the operation's own
-    // context lists product:detail.
-    normalizationContext: ['groups' => ['product:read', 'product:detail']],
     operations: [
         new Get(
             uriTemplate: '/products/{id}',
@@ -116,6 +107,14 @@ use Symfony\Component\Serializer\Attribute\Groups;
             description: 'Deletes a product',
         ),
     ],
+    // Both groups exposed at resource level so the GraphQL schema includes all
+    // detail fields (configurableOptions, variants, mediaGallery, etc.). Per-operation
+    // normalizationContext still controls which fields are POPULATED at request time -
+    // listings stay light, item fetches return everything. Without product:detail here,
+    // ApiPlatform's GraphQL TypeBuilder excludes detail fields from the schema and clients
+    // get "Cannot query field X on type Product" errors even when the operation's own
+    // context lists product:detail.
+    normalizationContext: ['groups' => ['product:read', 'product:detail']],
     graphQlOperations: [
         // Canonical operation names ApiPlatform uses internally to resolve
         // related-resource references (relatedProducts, crosssellProducts, etc.).
@@ -168,6 +167,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
             description: 'Get products by category ID',
         ),
     ],
+    provider: ProductProvider::class,
 )]
 class Product extends CrudResource
 {
@@ -177,7 +177,7 @@ class Product extends CrudResource
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
     #[Groups(['product:read'])]
-    #[ApiProperty(identifier: true, description: 'Product entity ID')]
+    #[ApiProperty(description: 'Product entity ID', identifier: true)]
     public ?int $id = null;
 
     #[Groups(['product:read'])]

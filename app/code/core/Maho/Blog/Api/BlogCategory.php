@@ -85,7 +85,7 @@ class BlogCategory extends CrudResource
     /** Admin ACL gate. Mirrors backend Maho_Blog_Adminhtml_Blog_CategoryController. */
     public const string ADMIN_RESOURCE = \Maho_Blog_Adminhtml_Blog_CategoryController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public ?string $name = null;

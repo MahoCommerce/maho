@@ -90,7 +90,7 @@ class TaxClass extends CrudResource
      */
     public const string ADMIN_RESOURCE = 'sales/tax';
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(extraProperties: ['modelField' => 'class_name'])]

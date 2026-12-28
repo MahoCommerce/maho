@@ -19,11 +19,8 @@ use ApiPlatform\Metadata\Get;
 // The reports/read grant of ReportsPermission gives access, so this uses the plain
 // API Platform attribute and is not in the permission registry.
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'SearchTermsReport',
     description: 'Search terms report',
-    provider: SearchTermsReportProvider::class,
     operations: [
         new Get(
             uriTemplate: '/reports/search-terms',
@@ -33,12 +30,15 @@ use ApiPlatform\Metadata\Get;
                 . 'Response: report, sort, scope, totalItems, page, pageSize and member: id, queryText, storeId, results, uses, updatedAt.',
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: SearchTermsReportProvider::class,
 )]
 class SearchTermsReport extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/search';
 
-    #[ApiProperty(identifier: true, description: 'Report code')]
+    #[ApiProperty(description: 'Report code', identifier: true)]
     public string $report = 'search-terms';
 }

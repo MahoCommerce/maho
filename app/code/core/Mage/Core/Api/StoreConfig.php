@@ -18,10 +18,8 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
 
 #[ApiResource(
-    security: 'true',
     shortName: 'StoreConfig',
     description: 'Store configuration for frontend initialization',
-    provider: StoreConfigProvider::class,
     operations: [
         new Get(
             uriTemplate: '/store-config',
@@ -35,6 +33,7 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             description: 'Get store configuration by store code',
         ),
     ],
+    security: 'true',
     graphQlOperations: [
         new Query(name: 'item_query', description: 'Get a store config', security: 'true'),
         new QueryCollection(name: 'collection_query', description: 'Get store configs', security: 'true'),
@@ -45,10 +44,11 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             resolver: CustomQueryResolver::class,
         ),
     ],
+    provider: StoreConfigProvider::class,
 )]
 class StoreConfig extends \Maho\ApiPlatform\Resource
 {
-    #[ApiProperty(identifier: true, description: 'Store code')]
+    #[ApiProperty(description: 'Store code', identifier: true)]
     public string $id = 'default';
 
     #[ApiProperty(description: 'Store code')]

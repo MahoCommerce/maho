@@ -19,11 +19,8 @@ use ApiPlatform\Metadata\Get;
 // The reports/read grant of ReportsPermission gives access, so this uses the plain
 // API Platform attribute and is not in the permission registry.
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'ProductsLowStockReport',
     description: 'Low stock report',
-    provider: ProductsLowStockReportProvider::class,
     operations: [
         new Get(
             uriTemplate: '/reports/products/low-stock',
@@ -33,12 +30,15 @@ use ApiPlatform\Metadata\Get;
                 . 'Response: report, scope, totalItems, page, pageSize and member: productId, sku, name, type, qty, notifyStockQty.',
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: ProductsLowStockReportProvider::class,
 )]
 class ProductsLowStockReport extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/products/lowstock';
 
-    #[ApiProperty(identifier: true, description: 'Report code')]
+    #[ApiProperty(description: 'Report code', identifier: true)]
     public string $report = 'products-low-stock';
 }

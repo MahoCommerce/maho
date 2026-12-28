@@ -24,10 +24,8 @@ use ApiPlatform\Metadata\Put;
 // product facet, not a separately-grantable resource), so this uses the plain
 // API Platform attribute and is intentionally absent from the permission registry.
 #[ApiResource(
-    security: 'true',
     shortName: 'ProductCustomOption',
     description: 'Product custom options (personalization, add-ons)',
-    provider: ProductCustomOptionProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/products/{productId}/custom-options',
@@ -76,14 +74,16 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a custom option',
         ),
     ],
+    security: 'true',
     graphQlOperations: [],
+    provider: ProductCustomOptionProvider::class,
 )]
 class ProductCustomOption extends \Maho\ApiPlatform\Resource
 {
     /** Admin ACL gate. Gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Option ID')]
+    #[ApiProperty(description: 'Option ID', identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Option title. With ?store= or X-Store-Code, the title of that store view: a write saves only the titles of the option and of its values in that store view, and refuses a change of another field')]

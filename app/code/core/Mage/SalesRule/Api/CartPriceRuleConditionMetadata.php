@@ -20,11 +20,8 @@ use Maho\ApiPlatform\Metadata\McpToolResourceMetadataCollectionFactory;
 // The cart-price-rules/read grant of CartPriceRule gives access, so this uses the plain
 // API Platform attribute and is not in the permission registry.
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('cart-price-rules/read')",
     shortName: 'CartPriceRuleConditionMetadata',
     description: 'Condition types, operators and value options of cart price rule trees',
-    provider: CartPriceRuleConditionMetadataProvider::class,
     operations: [
         new Get(
             uriTemplate: '/cart-price-rules/condition-metadata',
@@ -32,14 +29,17 @@ use Maho\ApiPlatform\Metadata\McpToolResourceMetadataCollectionFactory;
             description: 'Get the document that describes the conditions and actions trees of cart price rules, with labels in the admin locale of the caller. Query: knownVersion (when it is equal to the current version, the response has only version, unchanged and scope)',
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('cart-price-rules/read')",
     graphQlOperations: [],
+    provider: CartPriceRuleConditionMetadataProvider::class,
     extraProperties: [McpToolResourceMetadataCollectionFactory::RESOURCE_SECTION => 'Sales'],
 )]
 class CartPriceRuleConditionMetadata extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Promo_QuoteController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Hash of the document without the scope part')]
+    #[ApiProperty(description: 'Hash of the document without the scope part', identifier: true)]
     public string $version = '';
 
     #[ApiProperty(description: 'Locale of the labels')]

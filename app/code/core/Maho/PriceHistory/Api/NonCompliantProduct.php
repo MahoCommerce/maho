@@ -44,7 +44,7 @@ class NonCompliantProduct extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/products/price_reductions';
 
-    #[ApiProperty(identifier: true, description: 'Product ID')]
+    #[ApiProperty(description: 'Product ID', identifier: true)]
     public int $productId = 0;
 
     #[ApiProperty(description: 'Product SKU')]

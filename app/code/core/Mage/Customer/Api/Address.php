@@ -33,8 +33,6 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
     mahoCustomerScoped: true,
     shortName: 'Address',
     description: 'View, create, update, and delete saved addresses',
-    provider: AddressProvider::class,
-    processor: AddressProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/addresses/{id}',
@@ -181,6 +179,8 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             read: false,
         ),
     ],
+    provider: AddressProvider::class,
+    processor: AddressProcessor::class,
 )]
 class Address extends CrudResource
 {
@@ -244,10 +244,10 @@ class Address extends CrudResource
     #[ApiProperty(writable: false, extraProperties: ['computed' => true])]
     public ?string $email = null;
 
-    #[ApiProperty(writable: false, description: 'billing or shipping (order/quote addresses only)', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'billing or shipping (order/quote addresses only)', writable: false, extraProperties: ['computed' => true])]
     public ?string $addressType = null;
 
-    #[ApiProperty(writable: false, description: 'Source customer address book id (order/quote addresses only)', extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'Source customer address book id (order/quote addresses only)', writable: false, extraProperties: ['computed' => true])]
     public ?int $customerAddressId = null;
 
     // `writable: true` because AddressProcessor::process() reads these on

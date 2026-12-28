@@ -19,10 +19,8 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 
 #[ApiResource(
-    security: 'true',
     shortName: 'ConfigurableSetup',
     description: 'Configurable product super attributes and child assignments',
-    provider: ConfigurableSetupProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/products/{productId}/configurable',
@@ -60,14 +58,16 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a child product',
         ),
     ],
+    security: 'true',
     graphQlOperations: [],
+    provider: ConfigurableSetupProvider::class,
 )]
 class ConfigurableSetup extends \Maho\ApiPlatform\Resource
 {
     /** Admin ACL gate. Gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Product ID')]
+    #[ApiProperty(description: 'Product ID', identifier: true)]
     public ?int $id = null;
 
     /** @var list<string> */

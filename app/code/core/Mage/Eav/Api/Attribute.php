@@ -27,7 +27,6 @@ use Maho\ApiPlatform\Metadata\ValueLists;
 use Maho\Config\ApiResource;
 
 #[ApiResource(
-    security: self::SECURITY_READ,
     mahoLabel: 'Attributes',
     mahoSection: 'System',
     mahoOperations: self::PERMISSIONS,
@@ -35,8 +34,6 @@ use Maho\Config\ApiResource;
     mahoSelfResolvingWrites: true,
     shortName: 'Attribute',
     description: 'The attributes of products, categories, customers, customer addresses, CMS pages, blog posts and blog categories',
-    provider: AttributeProvider::class,
-    processor: AttributeProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/attributes/{id}',
@@ -111,6 +108,7 @@ use Maho\Config\ApiResource;
             description: 'Delete an option of a select or multiselect attribute. The records that hold this value lose it',
         ),
     ],
+    security: self::SECURITY_READ,
     graphQlOperations: [
         new Query(
             name: 'item_query',
@@ -128,6 +126,8 @@ use Maho\Config\ApiResource;
             ],
         ),
     ],
+    provider: AttributeProvider::class,
+    processor: AttributeProcessor::class,
 )]
 class Attribute extends \Maho\ApiPlatform\Resource
 {
@@ -254,7 +254,7 @@ class Attribute extends \Maho\ApiPlatform\Resource
 
     private const array CONDITION = ['type' => ['object', 'null'], 'additionalProperties' => true];
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Entity type of the attribute. Set on create only', extraProperties: [EnumSource::KEY => ValueLists::class . '::attributeEntityTypes'])]
@@ -273,13 +273,13 @@ class Attribute extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Input type, for example text, textarea, date, boolean, select or multiselect. Products also have price and media_image, categories have image, and customer addresses have multiline. Set on create only', extraProperties: [EnumSource::KEY => self::class . '::inputTypes'])]
     public ?string $frontendInput = null;
 
-    #[ApiProperty(writable: false, description: 'Storage type, derived from frontendInput (varchar, int, text, decimal, datetime, static)')]
+    #[ApiProperty(description: 'Storage type, derived from frontendInput (varchar, int, text, decimal, datetime, static)', writable: false)]
     public ?string $backendType = null;
 
     #[ApiProperty(description: 'Whether a value is required')]
     public ?bool $isRequired = null;
 
-    #[ApiProperty(writable: false, description: 'Whether the attribute was created by a user (not a system attribute)')]
+    #[ApiProperty(description: 'Whether the attribute was created by a user (not a system attribute)', writable: false)]
     public ?bool $isUserDefined = null;
 
     #[ApiProperty(description: 'Whether two records cannot have the same value')]
@@ -401,11 +401,11 @@ class Attribute extends \Maho\ApiPlatform\Resource
     public ?int $multilineCount = null;
 
     /** @var list<array{value: int|string, label: string}> */
-    #[ApiProperty(writable: false, description: 'Options of a select or multiselect attribute: [{value, label}], value is the option ID that customAttributes takes. Managed through /attributes/{id}/options')]
+    #[ApiProperty(description: 'Options of a select or multiselect attribute: [{value, label}], value is the option ID that customAttributes takes. Managed through /attributes/{id}/options', writable: false)]
     public array $options = [];
 
     /** @var list<array{id: int, name: string, groupId: int, groupName: string}> */
-    #[ApiProperty(writable: false, description: 'The attribute sets that hold the attribute, with the group in each set. A record accepts the attribute only when its set holds it. For customers and addresses, the customer group picks the set')]
+    #[ApiProperty(description: 'The attribute sets that hold the attribute, with the group in each set. A record accepts the attribute only when its set holds it. For customers and addresses, the customer group picks the set', writable: false)]
     public array $attributeSets = [];
 
     /**

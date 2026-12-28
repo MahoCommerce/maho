@@ -44,19 +44,22 @@ use Maho\Config\ApiResource;
 )]
 class CustomerForm extends \Maho\ApiPlatform\Resource
 {
-    #[ApiProperty(identifier: true, writable: false, description: 'Form code', extraProperties: [EnumSource::KEY => ['customer_account_create', 'customer_account_edit', 'checkout_register', 'customer_address_edit', 'customer_register_address']])]
+    #[ApiProperty(description: 'Form code', writable: false, identifier: true, extraProperties: [EnumSource::KEY => ['customer_account_create', 'customer_account_edit', 'checkout_register', 'customer_address_edit', 'customer_register_address']])]
     public string $id = '';
 
-    #[ApiProperty(writable: false, description: 'Entity type of the fields: customer or customer_address')]
+    #[ApiProperty(description: 'Entity type of the fields: customer or customer_address', writable: false)]
     public string $entityType = '';
 
     /**
      * @var list<array{title: ?string, fields: list<array<string, mixed>>}>
      */
-    #[ApiProperty(writable: false, description: 'The fields by group of the attribute set of the customer group. The first group has no title: its fields '
+    #[ApiProperty(
+        description: 'The fields by group of the attribute set of the customer group. The first group has no title: its fields '
         . 'join the fields of the platform. Each other group has its title in the store view. A field has code, label, input, '
         . 'isRequired, sortOrder, options (value and label, for a dropdown or a multiselect), multilineCount, validateRules, dependsOn and requiredWhen. '
         . 'dependsOn is null, or the condition that shows the field, in the format of dependsOn of /attributes. A field that it hides is not required. '
-        . 'requiredWhen is null, or the condition that makes the optional field required while it shows')]
+        . 'requiredWhen is null, or the condition that makes the optional field required while it shows',
+        writable: false,
+    )]
     public array $groups = [];
 }

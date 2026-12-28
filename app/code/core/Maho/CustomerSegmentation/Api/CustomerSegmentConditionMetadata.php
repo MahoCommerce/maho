@@ -20,11 +20,8 @@ use Maho\ApiPlatform\Metadata\McpToolResourceMetadataCollectionFactory;
 // The customer-segments/read grant of CustomerSegment gives access, so this uses the plain
 // API Platform attribute and is not in the permission registry.
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('customer-segments/read')",
     shortName: 'CustomerSegmentConditionMetadata',
     description: 'Condition types, operators and value options of customer segment trees',
-    provider: CustomerSegmentConditionMetadataProvider::class,
     operations: [
         new Get(
             uriTemplate: '/customer-segments/condition-metadata',
@@ -32,14 +29,17 @@ use Maho\ApiPlatform\Metadata\McpToolResourceMetadataCollectionFactory;
             description: 'Get the document that describes the conditions tree of customer segments, with labels in the admin locale of the caller. Query: knownVersion (when it is equal to the current version, the response has only version, unchanged and scope)',
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('customer-segments/read')",
     graphQlOperations: [],
+    provider: CustomerSegmentConditionMetadataProvider::class,
     extraProperties: [McpToolResourceMetadataCollectionFactory::RESOURCE_SECTION => 'Customers'],
 )]
 class CustomerSegmentConditionMetadata extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = CustomerSegment::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Hash of the document without the scope part')]
+    #[ApiProperty(description: 'Hash of the document without the scope part', identifier: true)]
     public string $version = '';
 
     #[ApiProperty(description: 'Locale of the labels')]

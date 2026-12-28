@@ -20,11 +20,8 @@ use Maho\ApiPlatform\Metadata\ListFilter;
 
 // The reports/read grant of ReportsPermission gives access, so this uses the plain API Platform attribute
 #[ApiResource(
-    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     shortName: 'AnalyticsReport',
     description: 'Reports of Analytics, read live from the order, item, cart, customer and stock tables',
-    provider: AnalyticsReportProvider::class,
-    extraProperties: ['maho_mcp_section' => 'analytics'],
     operations: [
         new GetCollection(
             uriTemplate: '/reports/explore',
@@ -58,12 +55,15 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             description: 'Run a report with the request in the body: the same keys as the GET operation, with lists as JSON arrays and filters as objects.',
         ),
     ],
+    security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
     graphQlOperations: [],
+    provider: AnalyticsReportProvider::class,
+    extraProperties: ['maho_mcp_section' => 'analytics'],
 )]
 class AnalyticsReport extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/analytics';
 
-    #[ApiProperty(identifier: true, description: 'Dataset code')]
+    #[ApiProperty(description: 'Dataset code', identifier: true)]
     public string $dataset = '';
 }

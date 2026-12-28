@@ -30,8 +30,6 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
     mahoCustomerScoped: true,
     shortName: 'RevocationRequest',
     description: 'Submit a contract revocation (EU Directive 2023/2673) against your own order, view your declarations; admins list and process requests',
-    provider: RevocationRequestProvider::class,
-    processor: RevocationRequestProcessor::class,
     operations: [
         new Post(
             uriTemplate: '/customers/me/revocation-requests',
@@ -106,13 +104,15 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             description: 'Submit a verified revocation declaration against one of your own orders',
         ),
     ],
+    provider: RevocationRequestProvider::class,
+    processor: RevocationRequestProcessor::class,
 )]
 class RevocationRequest extends Resource
 {
     /** Admin ACL gate. Mirrors Maho_Revocation_Adminhtml_Sales_RevocationController. */
     public const string ADMIN_RESOURCE = 'sales/revocation';
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Entity ID of the order being revoked (write: the order to revoke)', writable: true)]
@@ -130,7 +130,7 @@ class RevocationRequest extends Resource
     #[ApiProperty(description: 'Email on the declaration', writable: false)]
     public ?string $email = null;
 
-    #[ApiProperty(description: 'CAPTCHA token from client-side widget', writable: true, readable: false)]
+    #[ApiProperty(description: 'CAPTCHA token from client-side widget', readable: false, writable: true)]
     public ?string $captchaToken = null;
 
     #[ApiProperty(description: 'Whether the declaration was submitted from an authenticated, order-owning session', writable: false)]

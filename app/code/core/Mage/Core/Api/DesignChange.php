@@ -88,7 +88,7 @@ class DesignChange extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_System_DesignController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_System_DesignController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Store view id the change applies to')]

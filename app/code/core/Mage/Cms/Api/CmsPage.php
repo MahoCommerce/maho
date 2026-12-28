@@ -79,7 +79,7 @@ class CmsPage extends CrudResource
     /** Admin ACL gate. Backend PageController has no ADMIN_RESOURCE; declare directly. */
     public const string ADMIN_RESOURCE = 'cms/page';
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public ?string $identifier = null;

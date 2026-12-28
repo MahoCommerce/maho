@@ -46,7 +46,7 @@ class PriceHistoryEntry extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = 'report/products/price_history';
 
-    #[ApiProperty(identifier: true, description: 'Entry ID')]
+    #[ApiProperty(description: 'Entry ID', identifier: true)]
     public int $id = 0;
 
     #[ApiProperty(description: 'Product ID')]

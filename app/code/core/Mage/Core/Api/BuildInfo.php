@@ -39,7 +39,7 @@ class BuildInfo extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_System_Tools_HealthcheckController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Version of the installation')]
+    #[ApiProperty(description: 'Version of the installation', identifier: true)]
     public string $version = '';
 
     #[ApiProperty(description: 'Short commit of the code on disk, or unknown')]

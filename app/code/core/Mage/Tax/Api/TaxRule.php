@@ -85,7 +85,7 @@ class TaxRule extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_Tax_RuleController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Tax_RuleController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public string $code = '';

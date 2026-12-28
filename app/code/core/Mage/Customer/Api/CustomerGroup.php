@@ -28,8 +28,6 @@ use Maho\ApiPlatform\CrudResource;
     mahoOperations: ['read' => 'View', 'write' => 'Create & Update', 'delete' => 'Delete'],
     shortName: 'CustomerGroup',
     description: 'Customer Group resource',
-    provider: CustomerGroupProvider::class,
-    processor: CustomerGroupProcessor::class,
     operations: [
         new Get(
             uriTemplate: '/customer-groups/{id}',
@@ -78,6 +76,8 @@ use Maho\ApiPlatform\CrudResource;
             ],
         ),
     ],
+    provider: CustomerGroupProvider::class,
+    processor: CustomerGroupProcessor::class,
 )]
 class CustomerGroup extends CrudResource
 {
@@ -88,7 +88,7 @@ class CustomerGroup extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_Customer_GroupController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Customer_GroupController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(extraProperties: ['modelField' => 'customer_group_code'])]

@@ -119,7 +119,7 @@ class GiftCard extends CrudResource
     /** Admin ACL gate. Mirrors backend Maho_Giftcard_Adminhtml_GiftcardController. */
     public const string ADMIN_RESOURCE = \Maho_Giftcard_Adminhtml_GiftcardController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public ?string $code = null;

@@ -58,7 +58,7 @@ class Theme extends \Maho\ApiPlatform\Resource
     /** A theme has no admin page: the page of its ACL resource edits design changes. */
     public const bool ADMIN_RECORD_PAGE = false;
 
-    #[ApiProperty(identifier: true, description: 'Theme id as "package/theme"')]
+    #[ApiProperty(description: 'Theme id as "package/theme"', identifier: true)]
     public string $id = '';
 
     #[ApiProperty(description: 'Design package (the folder under app/design/frontend)')]

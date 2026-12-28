@@ -21,11 +21,8 @@ use Maho\ApiPlatform\Metadata\McpToolResourceMetadataCollectionFactory;
 // The customer-segments/read grant of CustomerSegment gives access, so this uses the plain
 // API Platform attribute and is not in the permission registry.
 #[ApiResource(
-    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
-    security: "is_granted('ROLE_ADMIN') or is_granted('customer-segments/read')",
     shortName: 'CustomerSegmentCustomer',
     description: 'Customers of a customer segment',
-    provider: CustomerSegmentCustomerProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/customer-segments/{segmentId}/customers',
@@ -35,14 +32,17 @@ use Maho\ApiPlatform\Metadata\McpToolResourceMetadataCollectionFactory;
             description: 'List the customers of a segment, as its last refresh found them, by customer ID. Refresh the segment first when its conditions changed or lastRefreshAt is old',
         ),
     ],
+    // The operations that API Platform adds by itself, for example the GraphQL queries, use this expression
+    security: "is_granted('ROLE_ADMIN') or is_granted('customer-segments/read')",
     graphQlOperations: [],
+    provider: CustomerSegmentCustomerProvider::class,
     extraProperties: [McpToolResourceMetadataCollectionFactory::RESOURCE_SECTION => 'Customers'],
 )]
 class CustomerSegmentCustomer extends \Maho\ApiPlatform\Resource
 {
     public const string ADMIN_RESOURCE = CustomerSegment::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false, description: 'Customer ID', example: 136)]
+    #[ApiProperty(description: 'Customer ID', writable: false, identifier: true, example: 136)]
     public int $id = 0;
 
     #[ApiProperty(writable: false, example: 'jane.doe@example.com')]
@@ -54,12 +54,12 @@ class CustomerSegmentCustomer extends \Maho\ApiPlatform\Resource
     #[ApiProperty(writable: false, example: 'Doe')]
     public ?string $lastname = null;
 
-    #[ApiProperty(writable: false, description: 'Customer group ID', example: 1)]
+    #[ApiProperty(description: 'Customer group ID', writable: false, example: 1)]
     public ?int $groupId = null;
 
-    #[ApiProperty(writable: false, description: 'The website of the membership', example: 1)]
+    #[ApiProperty(description: 'The website of the membership', writable: false, example: 1)]
     public ?int $websiteId = null;
 
-    #[ApiProperty(writable: false, description: 'Time when a refresh added the customer to the segment, in UTC', example: '2026-10-07 05:00:12')]
+    #[ApiProperty(description: 'Time when a refresh added the customer to the segment, in UTC', writable: false, example: '2026-10-07 05:00:12')]
     public ?string $addedAt = null;
 }

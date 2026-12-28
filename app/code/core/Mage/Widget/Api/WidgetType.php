@@ -57,7 +57,7 @@ class WidgetType extends \Maho\ApiPlatform\Resource
     /** A widget type has no admin page: the page of its ACL resource edits widget instances. */
     public const bool ADMIN_RECORD_PAGE = false;
 
-    #[ApiProperty(identifier: true, description: 'Widget code, for example "new_products"')]
+    #[ApiProperty(description: 'Widget code, for example "new_products"', identifier: true)]
     public string $id = '';
 
     #[ApiProperty(description: 'Block type the directive names, for example "catalog/product_widget_new"')]

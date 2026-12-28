@@ -20,10 +20,8 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 
 #[ApiResource(
-    security: 'true',
     shortName: 'BundleOption',
     description: 'Bundle product options and selections',
-    provider: BundleOptionProvider::class,
     operations: [
         new GetCollection(
             uriTemplate: '/products/{productId}/bundle-options',
@@ -61,14 +59,16 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a bundle option',
         ),
     ],
+    security: 'true',
     graphQlOperations: [],
+    provider: BundleOptionProvider::class,
 )]
 class BundleOption extends \Maho\ApiPlatform\Resource
 {
     /** Admin ACL gate. Bundle options are gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, description: 'Option ID')]
+    #[ApiProperty(description: 'Option ID', identifier: true)]
     public ?int $id = null;
 
     #[ApiProperty(description: 'Option title')]

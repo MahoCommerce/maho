@@ -21,14 +21,11 @@ use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\Config\ApiResource;
 
 #[ApiResource(
-    security: "is_granted('ROLE_CUSTOMER')",
     mahoSection: 'Customers',
     mahoOperations: ['read' => 'View', 'write' => 'Subscribe/Unsubscribe'],
     mahoCustomerScoped: true,
     shortName: 'ProductAlert',
     description: 'Price alerts and stock alerts of the customer',
-    provider: ProductAlertProvider::class,
-    processor: ProductAlertProcessor::class,
     operations: [
         new GetCollection(
             uriTemplate: '/customers/me/product-alerts',
@@ -47,6 +44,7 @@ use Maho\Config\ApiResource;
             description: 'Unsubscribe the current customer from an alert. The ID is the type, a hyphen and the product ID, for example price-42',
         ),
     ],
+    security: "is_granted('ROLE_CUSTOMER')",
     graphQlOperations: [
         // The provider reads only the alerts of the customer of the token, so the owner is always this customer.
         new Query(name: 'item_query', description: 'Get a product alert of the current customer by ID', security: "is_owner(object, 'customerId')"),
@@ -71,10 +69,12 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_CUSTOMER')",
         ),
     ],
+    provider: ProductAlertProvider::class,
+    processor: ProductAlertProcessor::class,
 )]
 class ProductAlert extends \Maho\ApiPlatform\Resource
 {
-    #[ApiProperty(identifier: true, writable: false, description: 'The type, a hyphen and the product ID, for example price-42')]
+    #[ApiProperty(description: 'The type, a hyphen and the product ID, for example price-42', writable: false, identifier: true)]
     public ?string $id = null;
 
     // Never serialized; exists for the is_owner(object, 'customerId') security expression.
@@ -86,7 +86,7 @@ class ProductAlert extends \Maho\ApiPlatform\Resource
 
     public ?int $productId = null;
 
-    #[ApiProperty(writable: false, description: 'Price alert only: the price of the product at the time of the subscription')]
+    #[ApiProperty(description: 'Price alert only: the price of the product at the time of the subscription', writable: false)]
     public ?float $price = null;
 
     #[ApiProperty(writable: false)]

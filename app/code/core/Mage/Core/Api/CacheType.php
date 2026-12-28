@@ -92,21 +92,21 @@ class CacheType extends \Maho\ApiPlatform\Resource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_CacheController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_CacheController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false, description: 'Cache type code, for example config or block_html')]
+    #[ApiProperty(description: 'Cache type code, for example config or block_html', writable: false, identifier: true)]
     public string $code = '';
 
-    #[ApiProperty(writable: false, description: 'Name of the cache type')]
+    #[ApiProperty(description: 'Name of the cache type', writable: false)]
     public string $label = '';
 
-    #[ApiProperty(writable: false, description: 'What the cache type stores')]
+    #[ApiProperty(description: 'What the cache type stores', writable: false)]
     public ?string $description = null;
 
     #[ApiProperty(description: 'True when the cache type is in use')]
     public bool $enabled = false;
 
-    #[ApiProperty(writable: false, extraProperties: ['computed' => true], description: 'True when the stored data is out of date and the type needs a refresh')]
+    #[ApiProperty(description: 'True when the stored data is out of date and the type needs a refresh', writable: false, extraProperties: ['computed' => true])]
     public bool $invalidated = false;
 
-    #[ApiProperty(writable: false, description: 'Cache tags of the type, comma-separated')]
+    #[ApiProperty(description: 'Cache tags of the type, comma-separated', writable: false)]
     public ?string $tags = null;
 }

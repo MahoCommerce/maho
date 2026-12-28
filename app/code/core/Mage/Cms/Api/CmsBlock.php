@@ -76,7 +76,7 @@ class CmsBlock extends CrudResource
     /** Admin ACL gate. Mirrors backend Mage_Adminhtml_Cms_BlockController. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Cms_BlockController::ADMIN_RESOURCE;
 
-    #[ApiProperty(identifier: true, writable: false)]
+    #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
     public string $identifier = '';
