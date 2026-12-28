@@ -1515,71 +1515,80 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      */
     public function addTierPriceData(): static
     {
-        if ($this->getFlag('tier_price_added')) {
+        return $this->addPriceRows('tier_price', 'catalog/product_attribute_tier_price', 'price_qty', 'qty');
+    }
+
+    /**
+     * Add group price data to loaded items
+     */
+    public function addGroupPriceData(): static
+    {
+        return $this->addPriceRows('group_price', 'catalog/product_attribute_group_price', 'is_percent', 'is_percent');
+    }
+
+    /**
+     * Read the rows of a price table for all loaded items with one query
+     *
+     * @param string $extraColumn the column that only this table has, added to each row as $extraKey
+     */
+    private function addPriceRows(string $attributeCode, string $table, string $extraKey, string $extraColumn): static
+    {
+        $flag = $attributeCode . '_added';
+        if ($this->getFlag($flag)) {
             return $this;
         }
 
-        $tierPrices = [];
-        $productIds = [];
+        $prices = [];
         foreach ($this->getItems() as $item) {
-            $productIds[] = $item->getId();
-            $tierPrices[$item->getId()] = [];
+            $prices[$item->getId()] = [];
         }
-        if ($productIds === []) {
+        if ($prices === []) {
             return $this;
         }
 
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
-        $attribute = $this->getAttribute('tier_price');
+        $attribute = $this->getAttribute($attributeCode);
         $websiteId = 0;
         if (!$attribute->isScopeGlobal() && $this->getStoreId()) {
             $websiteId = Mage::app()->getStore($this->getStoreId())->getWebsiteId();
         }
 
-        $adapter   = $this->getConnection();
-        $columns   = [
-            'price_id'      => 'value_id',
-            'website_id'    => 'website_id',
-            'all_groups'    => 'all_groups',
-            'cust_group'    => 'customer_group_id',
-            'price_qty'     => 'qty',
-            'price'         => 'value',
-            'product_id'    => 'entity_id',
-        ];
+        $adapter = $this->getConnection();
         $select  = $adapter->select()
-            ->from($this->getTable('catalog/product_attribute_tier_price'), $columns)
-            ->where('entity_id IN(?)', $productIds)
-            ->order(['entity_id','qty']);
-
-        if ($websiteId == '0') {
-            $select->where('website_id = ?', $websiteId);
-        } else {
-            $select->where('website_id IN(?)', ['0', $websiteId]);
-        }
+            ->from($this->getTable($table), [
+                'website_id' => 'website_id',
+                'all_groups' => 'all_groups',
+                'cust_group' => 'customer_group_id',
+                'price'      => 'value',
+                'product_id' => 'entity_id',
+                $extraKey    => $extraColumn,
+            ])
+            ->where('entity_id IN(?)', array_keys($prices))
+            ->where('website_id IN(?)', array_unique([0, $websiteId]))
+            ->order(['entity_id', $extraColumn]);
 
         foreach ($adapter->fetchAll($select) as $row) {
-            $tierPrices[$row['product_id']][] = [
+            $prices[$row['product_id']][] = [
                 'website_id'    => $row['website_id'],
                 'cust_group'    => $row['all_groups'] ? Mage_Customer_Model_Group::CUST_GROUP_ALL : $row['cust_group'],
-                'price_qty'     => $row['price_qty'],
+                $extraKey       => $row[$extraKey],
                 'price'         => $row['price'],
                 'website_price' => $row['price'],
-
             ];
         }
 
-        /** @var Mage_Catalog_Model_Product_Attribute_Backend_Tierprice $backend */
+        /** @var Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract $backend */
         $backend = $attribute->getBackend();
 
         foreach ($this->getItems() as $item) {
-            $data = $tierPrices[$item->getId()];
+            $data = $prices[$item->getId()];
             if ($data !== [] && $websiteId) {
                 $data = $backend->preparePriceData($data, $item->getTypeId(), $websiteId);
             }
-            $item->setData('tier_price', $data);
+            $item->setData($attributeCode, $data);
         }
 
-        $this->setFlag('tier_price_added', true);
+        $this->setFlag($flag, true);
         return $this;
     }
 

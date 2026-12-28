@@ -132,6 +132,14 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
                 ->addStoreFilter($this->getStoreFilter($product))
                 ->addAttributeToFilter('status', ['in' => $this->getStatusFilters($product)]);
 
+            if (!Mage::app()->getStore()->isAdmin()) {
+                $collection->addTierPriceData()->addGroupPriceData();
+                Mage::dispatchEvent('prepare_catalog_product_collection_prices', [
+                    'collection' => $collection,
+                    'store_id'   => $this->getProduct($product)->getStoreId(),
+                ]);
+            }
+
             foreach ($collection as $item) {
                 $associatedProducts[] = $item;
             }

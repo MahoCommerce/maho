@@ -67,7 +67,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
                 /** @var Mage_Bundle_Model_Product_Type $productType */
                 $productType = $product->getTypeInstance(true);
                 $selections = $productType->getSelectionsByIds($selectionIds, $product);
-                $selections->addTierPriceData();
+                $selections->addTierPriceData()->addGroupPriceData();
                 $groupId = $product->getCustomerGroupId();
                 $eventData = ['collection' => $selections, 'store_id' => $product->getStoreId()];
                 if ($groupId !== null) {

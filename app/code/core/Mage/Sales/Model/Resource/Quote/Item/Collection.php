@@ -150,7 +150,8 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
             ->addOptionsToResult()
             ->addStoreFilter()
             ->addUrlRewrite()
-            ->addTierPriceData();
+            ->addTierPriceData()
+            ->addGroupPriceData();
 
         Mage::dispatchEvent('prepare_catalog_product_collection_prices', [
             'collection'            => $productCollection,
