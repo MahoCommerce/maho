@@ -274,7 +274,10 @@ class Category extends CrudResource
     #[ApiProperty(description: 'Values of the user-defined attributes, keyed by attribute code, on a read of one category and in a write response. A write takes the attributes of the attribute set of the category. A multiselect is a list of option IDs, a dropdown an option ID, a Yes/No a boolean, a date Y-m-d. GET /attributes?entityType=catalog_category lists the attributes and their options. Admin and API tokens only', security: "has_backend_access('categories')", extraProperties: [CustomAttributeSchema::KEY => 'catalog_category', 'computed' => true])]
     public ?array $customAttributes = null;
 
-    /** @var array<int|string, int>|null Map of productId => position (write only, existing assignments) */
+    /**
+     * @var array<string, int>|null Map of productId => position (write only, existing assignments)
+     * @phpstan-var array<int|string, int>|null
+     */
     #[ApiProperty(description: 'Positions to set on already-assigned products: {"productId": position}', readable: false)]
     public ?array $productPositions = null;
 
