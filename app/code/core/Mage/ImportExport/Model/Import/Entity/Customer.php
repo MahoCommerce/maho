@@ -588,9 +588,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                     }
                 }
             }
-            if (isset($this->_invalidRows[$rowNum])) {
-                $email = false; // mark row as invalid for next address and option rows
-            }
         } else {
             if ($email === null) { // first row is not SCOPE_DEFAULT
                 $this->addRowError(self::ERROR_EMAIL_IS_EMPTY, $rowNum);
@@ -601,6 +598,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
         if ($rowScope !== self::SCOPE_OPTIONS) {
             $this->_addressEntity->validateRow($rowData, $rowNum);
+        }
+        if (self::SCOPE_DEFAULT === $rowScope && isset($this->_invalidRows[$rowNum])) {
+            $email = false; // mark row as invalid for next address and option rows
         }
 
         return !isset($this->_invalidRows[$rowNum]);

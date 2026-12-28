@@ -145,14 +145,14 @@ describe('the customer import', function (): void {
         $import = Mage::getModel('importexport/import_entity_customer');
         $import->setSource(Mage_ImportExport_Model_Import_Adapter::createArrayAdapter([
             ['email' => 'pest-import-' . uniqid() . '@example.com', '_store' => ''] + $customer + $noAddress,
-            ['email' => 'not-an-email', '_store' => ''] + $customer + $noAddress,
+            ['email' => 'pest-import-' . uniqid() . '@example.com', '_store' => '', '_address_city' => ''] + $customer + $address,
             ['email' => '', '_store' => ''] + $noCustomer + $address,
         ]));
         $import->setParameters(['behavior' => Mage_ImportExport_Model_Import::BEHAVIOR_APPEND]);
         $import->validateData();
 
         expect($import->getErrorMessages())->toBe([
-            'E-mail is invalid' => [2],
+            "Required attribute '_address_city' has an empty value" => [2],
             'Orphan rows that will be skipped due default row errors' => [3],
         ]);
     });
