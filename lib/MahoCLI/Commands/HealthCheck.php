@@ -64,6 +64,11 @@ class HealthCheck extends BaseMahoCommand
         . 'admin, for example Catalog > Attributes > Manage Attributes, enter a code and save. If the entity type has '
         . 'no attribute page, set eav_attribute.attribute_code in the database or delete the row.';
 
+    private const string FREE_SPECIAL_PRICE_ADVICE = 'Ignore a product that is free on purpose. In each other product, '
+        . 'empty the Special Price field: 0 is a price, and an empty field means no special price.';
+
+    private const int FREE_SPECIAL_PRICE_LIMIT = 20;
+
     /** Blowfish, the cipher module-mcrypt-compat defaults to, takes no longer key. */
     private const int MCRYPT_MAX_KEY_LENGTH = 56;
 
@@ -283,6 +288,33 @@ class HealthCheck extends BaseMahoCommand
             ];
         }
         return $attributes;
+    }
+
+    /**
+     * Products with a special price of 0, which makes them free. A bundle ignores a special price of 0.
+     *
+     * @return array{total: int, products: list<array{sku: string, store_id: int}>} the first products, and the number of all
+     */
+    public static function findFreeSpecialPrices(): array
+    {
+        $price = Mage::getSingleton('eav/config')->getAttribute(\Mage_Catalog_Model_Product::ENTITY, 'special_price');
+        $resource = Mage::getSingleton('core/resource');
+        $adapter = $resource->getConnection('core_read');
+
+        $select = $adapter->select()
+            ->from(['p' => $price->getBackendTable()], ['store_id'])
+            ->join(['e' => $resource->getTableName('catalog/product')], 'e.entity_id = p.entity_id', ['sku'])
+            ->where('p.attribute_id = ?', (int) $price->getId())
+            ->where('p.value = 0')
+            ->where('e.type_id <> ?', \Mage_Catalog_Model_Product_Type::TYPE_BUNDLE);
+
+        $total = (int) $adapter->fetchOne((clone $select)->reset(\Maho\Db\Select::COLUMNS)->columns(new \Maho\Db\Expr('COUNT(*)')));
+
+        $products = [];
+        foreach ($adapter->fetchAll($select->order(['e.sku', 'p.store_id'])->limit(self::FREE_SPECIAL_PRICE_LIMIT)) as $row) {
+            $products[] = ['sku' => (string) $row['sku'], 'store_id' => (int) $row['store_id']];
+        }
+        return ['total' => $total, 'products' => $products];
     }
 
     /**
@@ -1232,6 +1264,24 @@ class HealthCheck extends BaseMahoCommand
     }
 
     /**
+     * @param array{total: int, products: list<array{sku: string, store_id: int}>} $findings
+     */
+    private static function formatFreeSpecialPriceSummary(array $findings): string
+    {
+        $names = [];
+        foreach ($findings['products'] as $product) {
+            $names[] = sprintf('%s (store ID %d)', $product['sku'], $product['store_id']);
+        }
+
+        return sprintf(
+            '%d special price(s) of 0 make a product free during their dates: %s%s. ' . self::FREE_SPECIAL_PRICE_ADVICE,
+            $findings['total'],
+            implode(', ', $names),
+            $findings['total'] > count($names) ? ', ...' : '',
+        );
+    }
+
+    /**
      * @return array<int, array{check: string, severity: string, details: string}>
      */
     public static function getCheckResults(): array
@@ -1480,6 +1530,21 @@ class HealthCheck extends BaseMahoCommand
                 'check' => 'EAV Attribute Codes',
                 'severity' => 'error',
                 'details' => 'Unable to check the EAV attribute codes.',
+            ];
+        }
+
+        try {
+            $freeSpecialPrices = self::findFreeSpecialPrices();
+            $checks[] = [
+                'check' => 'Special Prices of 0',
+                'severity' => $freeSpecialPrices['total'] === 0 ? 'ok' : 'warning',
+                'details' => $freeSpecialPrices['total'] === 0 ? '' : self::formatFreeSpecialPriceSummary($freeSpecialPrices),
+            ];
+        } catch (\Throwable) {
+            $checks[] = [
+                'check' => 'Special Prices of 0',
+                'severity' => 'error',
+                'details' => 'Unable to check the special prices.',
             ];
         }
 
@@ -2244,6 +2309,7 @@ class HealthCheck extends BaseMahoCommand
             $hasErrors = true;
         }
 
+        $this->checkFreeSpecialPrices($output);
         $this->checkZeroDates($output, $checkZeroDates);
         $this->checkTableEngines($output);
         $this->checkTableCharsets($output);
@@ -2940,5 +3006,27 @@ class HealthCheck extends BaseMahoCommand
         $output->writeln(self::ATTRIBUTE_CODE_ADVICE);
         $output->writeln('');
         return true;
+    }
+
+    private function checkFreeSpecialPrices(OutputInterface $output): void
+    {
+        $output->write('Checking for special prices of 0... ');
+
+        ['total' => $total, 'products' => $products] = self::findFreeSpecialPrices();
+        if ($total === 0) {
+            $output->writeln('<info>OK</info>');
+            return;
+        }
+
+        $output->writeln('');
+        $output->writeln(sprintf('<comment>Warning: %d special price(s) of 0 make a product free during their dates:</comment>', $total));
+        foreach ($products as $product) {
+            $output->writeln(sprintf('- %s (store ID %d)', OutputFormatter::escape($product['sku']), $product['store_id']));
+        }
+        if ($total > count($products)) {
+            $output->writeln(sprintf('... and %d more', $total - count($products)));
+        }
+        $output->writeln(self::FREE_SPECIAL_PRICE_ADVICE);
+        $output->writeln('');
     }
 }
