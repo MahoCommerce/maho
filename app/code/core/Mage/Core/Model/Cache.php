@@ -263,6 +263,10 @@ class Mage_Core_Model_Cache
             $options = $this->_getResource()->getAllOptions();
             if (is_array($options)) {
                 $this->save($options, self::OPTIONS_CACHE_ID);
+                // Another request can change the options after the read above, so the cached copy can be old
+                if ($this->_getResource()->getAllOptions() !== $options) {
+                    $this->remove(self::OPTIONS_CACHE_ID);
+                }
             } else {
                 $options = [];
             }
