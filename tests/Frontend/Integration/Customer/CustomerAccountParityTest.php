@@ -221,6 +221,32 @@ describe('registration', function (): void {
             ->and($api['message'])->toContain('The last name cannot be empty.')
             ->and(Mage::getService('customer/customer')->getByEmail($dto->email))->toBeNull();
     });
+
+    it('asks a VAT customer who confirms the account for the address that the tax calculation uses', function (string $addressType, string $expected): void {
+        $store = Mage::app()->getStore();
+        $store->setConfig(Mage_Customer_Helper_Address::XML_PATH_VAT_VALIDATION_ENABLED, '1');
+        $store->setConfig(Mage_Customer_Helper_Address::XML_PATH_VIV_TAX_CALCULATION_ADDRESS_TYPE, $addressType);
+
+        $email = customerParityEmail();
+        customerParityWeb(Mage_Customer_AccountController::class, 'account', 'createPost', [
+            'firstname' => 'Parity',
+            'lastname' => 'Customer',
+            'email' => $email,
+            'password' => CUSTOMER_PARITY_PASSWORD,
+            'confirmation' => CUSTOMER_PARITY_PASSWORD,
+        ]);
+        $customer = Mage::getService('customer/customer')->getByEmail($email);
+        $web = customerParityWeb(Mage_Customer_AccountController::class, 'account', 'confirm', [
+            'id' => (int) $customer->getId(),
+            'key' => (string) $customer->getConfirmation(),
+        ]);
+
+        expect($web['errors'])->toBe([])
+            ->and($web['success'])->toContain($expected);
+    })->with([
+        'billing' => ['billing', 'If you are a registered VAT customer, please click here to enter your billing address for proper VAT calculation'],
+        'shipping' => ['shipping', 'If you are a registered VAT customer, please click here to enter your shipping address for proper VAT calculation'],
+    ]);
 });
 
 /**
