@@ -23,7 +23,7 @@ class Cache
     /**
      * Singleton instance
      */
-    protected static ?Cache $_instance = null;
+    protected static ?self $_instance = null;
 
     /**
      * Running object index for anonymous objects
@@ -94,7 +94,7 @@ class Cache
     /**
      * Singleton factory
      */
-    public static function singleton(): Cache
+    public static function singleton(): self
     {
         if (!self::$_instance) {
             self::$_instance = new self();

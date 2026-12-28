@@ -16,7 +16,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
      * Rebuild all index data
      */
     #[\Override]
-    public function reindexAll(): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+    public function reindexAll(): self
     {
         $this->useIdxTable(true);
         $this->clearTemporaryIndexTable();
@@ -77,7 +77,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
      * Rebuild index data by attribute id
      * If attribute is not indexable remove data by attribute
      */
-    public function reindexAttribute(?int $attributeId, bool $isIndexable = true): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+    public function reindexAttribute(?int $attributeId, bool $isIndexable = true): self
     {
         if (!$isIndexable) {
             $this->_removeAttributeIndexData((int) $attributeId);
@@ -106,7 +106,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
     /**
      * Remove Not Visible products from temporary data index
      */
-    protected function _removeNotVisibleEntityFromIndex(): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+    protected function _removeNotVisibleEntityFromIndex(): self
     {
         $write      = $this->_getWriteAdapter();
         $idxTable   = $this->getIdxTable();
@@ -195,7 +195,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
     /**
      * Remove index data from index by attribute id
      */
-    protected function _removeAttributeIndexData(int $attributeId): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+    protected function _removeAttributeIndexData(int $attributeId): self
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->beginTransaction();
@@ -216,7 +216,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
      *
      * @throws Exception
      */
-    protected function _synchronizeAttributeIndexData(int $attributeId): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+    protected function _synchronizeAttributeIndexData(int $attributeId): self
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->beginTransaction();

@@ -15,7 +15,7 @@ class Mage_Sales_Model_Quote_Address_Total extends \Maho\DataObject
     /**
      * Merge numeric total values
      */
-    public function merge(Mage_Sales_Model_Quote_Address_Total $total): static
+    public function merge(self $total): static
     {
         $newData = $total->getData();
         foreach ($newData as $key => $value) {

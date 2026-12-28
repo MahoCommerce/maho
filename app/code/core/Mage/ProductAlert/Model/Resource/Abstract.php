@@ -44,7 +44,7 @@ abstract class Mage_ProductAlert_Model_Resource_Abstract extends Mage_Core_Model
     /**
      * Load object data by parameters
      */
-    public function loadByParam(Mage_Core_Model_Abstract $object): Mage_ProductAlert_Model_Resource_Abstract
+    public function loadByParam(Mage_Core_Model_Abstract $object): self
     {
         $row = $this->_getAlertRow($object);
         if ($row) {
@@ -56,7 +56,7 @@ abstract class Mage_ProductAlert_Model_Resource_Abstract extends Mage_Core_Model
     /**
      * Delete all customer alerts on website
      */
-    public function deleteCustomer(Mage_Core_Model_Abstract $object, int $customerId, ?int $websiteId = null): Mage_ProductAlert_Model_Resource_Abstract
+    public function deleteCustomer(Mage_Core_Model_Abstract $object, int $customerId, ?int $websiteId = null): self
     {
         $adapter = $this->_getWriteAdapter();
         $where   = [];

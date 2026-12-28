@@ -57,7 +57,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Parent block
      */
-    protected ?Mage_Core_Block_Abstract $_parent = null;
+    protected ?self $_parent = null;
 
     /**
      * Short alias of this block that was referred from parent
@@ -112,7 +112,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      */
     protected bool $_isAnonymous = false;
 
-    protected ?Mage_Core_Block_Abstract $_parentBlock = null;
+    protected ?self $_parentBlock = null;
 
     /**
      * Block html frame open tag
@@ -206,7 +206,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return $this->_parentBlock;
     }
 
-    public function setParentBlock(Mage_Core_Block_Abstract $block): static
+    public function setParentBlock(self $block): static
     {
         $this->_parentBlock = $block;
         return $this;
@@ -327,7 +327,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Set child block
      */
-    public function setChild(false|string $alias, false|Mage_Core_Block_Abstract|string $block): static
+    public function setChild(false|string $alias, false|self|string $block): static
     {
         if (is_string($block)) {
             $block = $this->getLayout()->getBlock($block);
@@ -431,7 +431,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @return ($name is '' ? array<string, Mage_Core_Block_Abstract> : Mage_Core_Block_Abstract|false)
      */
-    public function getChild(false|string $name = ''): array|Mage_Core_Block_Abstract|false
+    public function getChild(false|string $name = ''): array|self|false
     {
         if ($name === '') {
             return $this->_children;
@@ -519,7 +519,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Prepare child block before generate html
      */
-    protected function _beforeChildToHtml(string $name, ?Mage_Core_Block_Abstract $child): void {}
+    protected function _beforeChildToHtml(string $name, ?self $child): void {}
 
     public function getBlockHtml(string $name): string
     {
@@ -533,7 +533,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Insert child block
      */
-    public function insert(Mage_Core_Block_Abstract|string|null $block, string $siblingName = '', bool $after = false, string $alias = ''): static
+    public function insert(self|string|null $block, string $siblingName = '', bool $after = false, string $alias = ''): static
     {
         if (is_string($block)) {
             $block = $this->getLayout()->getBlock($block);
@@ -632,7 +632,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Append child block
      */
-    public function append(Mage_Core_Block_Abstract|string $block, string $alias = ''): static
+    public function append(self|string $block, string $alias = ''): static
     {
         $this->insert($block, '', true, $alias);
         return $this;
@@ -641,7 +641,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Make sure specified block will be registered in the specified child groups
      */
-    public function addToChildGroup(string $groupName, Mage_Core_Block_Abstract $child): void
+    public function addToChildGroup(string $groupName, self $child): void
     {
         $this->_childGroups[$groupName] ??= [];
         if (!in_array($child->getBlockAlias(), $this->_childGroups[$groupName])) {
@@ -879,7 +879,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Return block helper
      */
-    public function getHelper(string $type): ?Mage_Core_Block_Abstract
+    public function getHelper(string $type): ?self
     {
         return $this->getLayout()->getBlockSingleton($type);
     }

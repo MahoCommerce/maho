@@ -79,7 +79,7 @@ abstract class AbstractAction implements ActionInterface
      *
      * @param array<string, string> $params
      */
-    public function setParams(array $params): AbstractAction
+    public function setParams(array $params): self
     {
         $this->_params = $params;
         return $this;
@@ -153,7 +153,7 @@ abstract class AbstractAction implements ActionInterface
      * Run current action
      */
     #[\Override]
-    public function run(): AbstractAction
+    public function run(): self
     {
         if ($method = $this->getParam('method')) {
             if (!is_callable([$this->getContainer(), $method])) {

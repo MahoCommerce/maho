@@ -437,7 +437,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Load environment variables and override config
      */
-    public function loadEnv(): Mage_Core_Model_Config
+    public function loadEnv(): self
     {
         if ($this->_isLocalConfigLoaded && Mage::isInstalled()) {
             \Maho\Profiler::start('config/load-env');

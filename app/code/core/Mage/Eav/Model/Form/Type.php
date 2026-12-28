@@ -72,7 +72,7 @@ class Mage_Eav_Model_Form_Type extends Mage_Core_Model_Abstract
     /**
      * Copy Form Type properties from skeleton form type
      */
-    public function createFromSkeleton(Mage_Eav_Model_Form_Type $skeleton): static
+    public function createFromSkeleton(self $skeleton): static
     {
         $fieldsetCollection = Mage::getModel('eav/form_fieldset')->getCollection()
             ->addTypeFilter($skeleton)

@@ -62,7 +62,7 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      *
      * @throws Exception
      */
-    public function bindRuleToEntity(array|int|string|null $ruleIds, array|int|string $entityIds, string $entityType, bool $deleteOldResults = true): Mage_Rule_Model_Resource_Abstract
+    public function bindRuleToEntity(array|int|string|null $ruleIds, array|int|string $entityIds, string $entityType, bool $deleteOldResults = true): self
     {
         if (empty($ruleIds) || empty($entityIds)) {
             return $this;
@@ -131,7 +131,7 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      * @param array<int|string>|int|string $ruleIds
      * @param array<int|string>|int|string $entityIds
      */
-    public function unbindRuleFromEntity(array|int|string $ruleIds, array|int|string $entityIds, string $entityType): Mage_Rule_Model_Resource_Abstract
+    public function unbindRuleFromEntity(array|int|string $ruleIds, array|int|string $entityIds, string $entityType): self
     {
         $writeAdapter = $this->_getWriteAdapter();
         $entityInfo = $this->_getAssociatedEntityInfo($entityType);

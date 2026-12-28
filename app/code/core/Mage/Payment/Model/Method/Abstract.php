@@ -381,7 +381,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Set capture transaction ID to invoice for informational purposes
      */
-    public function processInvoice(Mage_Sales_Model_Order_Invoice $invoice, Mage_Sales_Model_Order_Payment $payment): Mage_Payment_Model_Method_Abstract
+    public function processInvoice(Mage_Sales_Model_Order_Invoice $invoice, Mage_Sales_Model_Order_Payment $payment): self
     {
         $invoice->setTransactionId($payment->getLastTransId());
         return $this;
@@ -392,7 +392,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Candidate to be deprecated:
      * there can be multiple refunds per payment, thus payment.refund_transaction_id doesn't make big sense
      */
-    public function processBeforeRefund(Mage_Sales_Model_Order_Invoice $invoice, Mage_Sales_Model_Order_Payment $payment): Mage_Payment_Model_Method_Abstract
+    public function processBeforeRefund(Mage_Sales_Model_Order_Invoice $invoice, Mage_Sales_Model_Order_Payment $payment): self
     {
         $payment->setRefundTransactionId($invoice->getTransactionId());
         return $this;
@@ -415,7 +415,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Set transaction ID into creditmemo for informational purposes
      */
-    public function processCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo, Mage_Sales_Model_Order_Payment $payment): Mage_Payment_Model_Method_Abstract
+    public function processCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo, Mage_Sales_Model_Order_Payment $payment): self
     {
         $creditmemo->setTransactionId($payment->getLastTransId());
         return $this;

@@ -285,7 +285,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * @param string $errorCode Error code or simply column name
      * @param ?string $colName OPTIONAL Column name.
      */
-    public function addRowError(string $errorCode, int $errorRowNum, ?string $colName = null): Mage_ImportExport_Model_Import_Entity_Abstract
+    public function addRowError(string $errorCode, int $errorRowNum, ?string $colName = null): self
     {
         $this->_errors[$errorCode][] = [$errorRowNum + 1, $colName]; // one added for human readability
         $this->_invalidRows[$errorRowNum] = true;
@@ -299,7 +299,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      *
      * @param string $message Message template
      */
-    public function addMessageTemplate(string $errorCode, string $message): Mage_ImportExport_Model_Import_Entity_Abstract
+    public function addMessageTemplate(string $errorCode, string $message): self
     {
         $this->_messageTemplates[$errorCode] = $message;
 
@@ -590,7 +590,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Source model setter.
      */
-    public function setSource(Mage_ImportExport_Model_Import_Adapter_Abstract $source): Mage_ImportExport_Model_Import_Entity_Abstract
+    public function setSource(Mage_ImportExport_Model_Import_Adapter_Abstract $source): self
     {
         $this->_source = $source;
         $this->_dataValidated = false;
@@ -601,7 +601,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * @throws Exception
      */
-    public function validateData(): Mage_ImportExport_Model_Import_Entity_Abstract
+    public function validateData(): self
     {
         if (!$this->_dataValidated) {
             // does all permanent columns exists?

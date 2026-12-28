@@ -25,7 +25,7 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
     /**
      * Getter/Setter for _skipDbProcessing flag
      */
-    public function skipDbProcessing(?bool $flag = null): bool|Mage_Core_Model_File_Uploader
+    public function skipDbProcessing(?bool $flag = null): bool|self
     {
         if (is_null($flag)) {
             return $this->_skipDbProcessing;

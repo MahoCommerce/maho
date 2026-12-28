@@ -19,7 +19,7 @@ class Node extends \Maho\DataObject
     /**
      * Parent node
      */
-    protected ?Node $_parent = null;
+    protected ?self $_parent = null;
 
     /**
      * Main tree object
@@ -38,7 +38,7 @@ class Node extends \Maho\DataObject
      *
      * @param array<string, mixed> $data
      */
-    public function __construct(array $data, string $idField, Tree $tree, ?Node $parent = null)
+    public function __construct(array $data, string $idField, Tree $tree, ?self $parent = null)
     {
         parent::__construct();
         $this->setTree($tree);
@@ -96,7 +96,7 @@ class Node extends \Maho\DataObject
     /**
      * Set node parent
      */
-    public function setParent(?Node $parent): static
+    public function setParent(?self $parent): static
     {
         $this->_parent = $parent;
         return $this;
@@ -105,7 +105,7 @@ class Node extends \Maho\DataObject
     /**
      * Retrieve node parent
      */
-    public function getParent(): ?Node
+    public function getParent(): ?self
     {
         return $this->_parent;
     }
@@ -163,7 +163,7 @@ class Node extends \Maho\DataObject
         return $nodes;
     }
 
-    public function getLastChild(): ?Node
+    public function getLastChild(): ?self
     {
         return $this->_childNodes->lastNode();
     }
@@ -171,32 +171,32 @@ class Node extends \Maho\DataObject
     /**
      * Add child node
      */
-    public function addChild(Node $node): static
+    public function addChild(self $node): static
     {
         $node->setParent($this);
         $this->_childNodes->add($node);
         return $this;
     }
 
-    public function appendChild(?\Maho\Data\Tree\Node $prevNode = null): static
+    public function appendChild(?self $prevNode = null): static
     {
         $this->_tree->appendChild($this, $prevNode);
         return $this;
     }
 
-    public function moveTo(\Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): static
+    public function moveTo(self $parentNode, ?self $prevNode = null): static
     {
         $this->_tree->moveNodeTo($this, $parentNode, $prevNode);
         return $this;
     }
 
-    public function copyTo(\Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): static
+    public function copyTo(self $parentNode, ?self $prevNode = null): static
     {
         $this->_tree->copyNodeTo($this, $parentNode, $prevNode);
         return $this;
     }
 
-    public function removeChild(\Maho\Data\Tree\Node $childNode): static
+    public function removeChild(self $childNode): static
     {
         $this->_childNodes->delete($childNode);
         return $this;

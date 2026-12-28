@@ -15,7 +15,7 @@ abstract class Mage_Sales_Model_Order_Creditmemo_Total_Abstract extends Mage_Sal
     /**
      * Collect credit memo subtotal
      */
-    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo): Mage_Sales_Model_Order_Creditmemo_Total_Abstract
+    public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo): self
     {
         return $this;
     }

@@ -23,7 +23,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
     /**
      * Set attribute instance
      */
-    public function setAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): Mage_Eav_Model_Entity_Attribute_Frontend_Abstract
+    public function setAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): self
     {
         $this->_attribute = $attribute;
         return $this;

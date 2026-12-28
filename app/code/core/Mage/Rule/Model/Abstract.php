@@ -149,7 +149,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Set rule combine conditions model
      */
-    public function setConditions(Mage_Rule_Model_Condition_Combine $conditions): Mage_Rule_Model_Abstract
+    public function setConditions(Mage_Rule_Model_Condition_Combine $conditions): self
     {
         $this->_conditions = $conditions;
         return $this;
@@ -217,7 +217,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Reset rule combine conditions
      */
-    protected function _resetConditions(?Mage_Rule_Model_Condition_Combine $conditions = null): Mage_Rule_Model_Abstract
+    protected function _resetConditions(?Mage_Rule_Model_Condition_Combine $conditions = null): self
     {
         $conditions ??= $this->getConditionsInstance();
         $conditions->setRule($this)->setId('1')->setPrefix('conditions');
@@ -229,7 +229,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Reset rule actions
      */
-    protected function _resetActions(Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine|null $actions = null): Mage_Rule_Model_Abstract
+    protected function _resetActions(Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine|null $actions = null): self
     {
         $actions ??= $this->getActionsInstance();
         $actions->setRule($this)->setId('1')->setPrefix('actions');
@@ -254,7 +254,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      *
      * @param array<string, mixed> $data
      */
-    public function loadPost(array $data): Mage_Rule_Model_Abstract
+    public function loadPost(array $data): self
     {
         // The trees come from the posted conditions and actions only, never from a posted stored value
         $data = array_filter($data, static fn(int|string $key): bool => !str_ends_with((string) $key, '_serialized'), ARRAY_FILTER_USE_KEY);
@@ -468,7 +468,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Set is rule can be deleted flag
      */
-    public function setIsDeleteable(bool $value): Mage_Rule_Model_Abstract
+    public function setIsDeleteable(bool $value): self
     {
         $this->_isDeleteable = $value;
         return $this;
@@ -485,7 +485,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Set is readonly flag to rule
      */
-    public function setIsReadonly(bool $value): Mage_Rule_Model_Abstract
+    public function setIsReadonly(bool $value): self
     {
         $this->_isReadonly = $value;
         return $this;

@@ -40,9 +40,16 @@ return RectorConfig::configure()
             __DIR__ . '/lib',
             __DIR__ . '/public',
         ],
-        // A denied record must give the same 404 as a missing one, so the denial
-        // is not attached to the exception.
+        // Since Rector 2.9.8 it also wraps $object->$name, which is only a style change.
+        Rector\Php70\Rector\Variable\WrapVariableVariableNameInCurlyBracesRector::class,
+        // Since Rector 2.9.8 it also splits sentences that mention a class, and a text
+        // passed to __() must stay one literal string.
+        Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class,
         CodeQuality\Catch_\ThrowWithPreviousExceptionRector::class => [
+            // The database exception carries the values of the query.
+            __DIR__ . '/app/code/core/Maho/ApiPlatform/symfony/EventListener/IdempotencyListener.php',
+            // A denied record must give the same 404 as a missing one, so the denial
+            // is not attached to the exception.
             __DIR__ . '/app/code/core/Maho/ApiPlatform/symfony/State/McpDispatchProvider.php',
         ],
         // No template declares strict types.
@@ -77,6 +84,8 @@ return RectorConfig::configure()
         DeadCode\Property\RemoveUselessVarTagRector::class,
         DeadCode\TryCatch\RemoveDeadTryCatchRector::class,
         EarlyReturn\If_\RemoveAlwaysElseRector::class,
+        TypeDeclaration\ClassLike\OwnClassNameToSelfRector::class,
+        TypeDeclaration\ClassLike\OwnClassTypeToSelfRector::class,
         TypeDeclaration\StmtsAwareInterface\SafeDeclareStrictTypesRector::class,
         // Must run with (after) SafeDeclareStrictTypesRector: it repairs the
         // docblock-below-declare layout that rule leaves behind

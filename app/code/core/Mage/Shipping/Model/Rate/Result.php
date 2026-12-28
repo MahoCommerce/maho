@@ -46,14 +46,14 @@ class Mage_Shipping_Model_Rate_Result
     /**
      * Add a rate to the result
      */
-    public function append(Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Abstract $result): static
+    public function append(self|Mage_Shipping_Model_Rate_Result_Abstract $result): static
     {
         if ($result instanceof Mage_Shipping_Model_Rate_Result_Error) {
             $this->setError(true);
         }
         if ($result instanceof Mage_Shipping_Model_Rate_Result_Abstract) {
             $this->_rates[] = $result;
-        } elseif ($result instanceof Mage_Shipping_Model_Rate_Result) {
+        } elseif ($result instanceof self) {
             $rates = $result->getAllRates();
             foreach ($rates as $rate) {
                 $this->append($rate);

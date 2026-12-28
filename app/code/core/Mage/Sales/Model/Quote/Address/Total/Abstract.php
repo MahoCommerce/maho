@@ -36,7 +36,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
     /**
      * Set total code code name
      */
-    public function setCode(string $code): Mage_Sales_Model_Quote_Address_Total_Abstract
+    public function setCode(string $code): self
     {
         $this->_code = $code;
         return $this;
@@ -81,7 +81,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
     /**
      * Set address which can be used inside totals calculation
      */
-    protected function _setAddress(Mage_Sales_Model_Quote_Address $address): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _setAddress(Mage_Sales_Model_Quote_Address $address): self
     {
         $this->_address = $address;
         return $this;
@@ -105,7 +105,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
     /**
      * Set total model amount value to address
      */
-    protected function _setAmount(float $amount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _setAmount(float $amount): self
     {
         if ($this->_canSetAddressAmount) {
             $this->_getAddress()->setTotalAmount($this->getCode(), $amount);
@@ -116,7 +116,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
     /**
      * Set total model base amount value to address
      */
-    protected function _setBaseAmount(float $baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _setBaseAmount(float $baseAmount): self
     {
         if ($this->_canSetAddressAmount) {
             $this->_getAddress()->setBaseTotalAmount($this->getCode(), $baseAmount);
@@ -127,7 +127,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
     /**
      * Add total model amount value to address
      */
-    protected function _addAmount(float $amount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _addAmount(float $amount): self
     {
         if ($this->_canAddAmountToAddress) {
             $this->_getAddress()->addTotalAmount($this->getCode(), $amount);
@@ -138,7 +138,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
     /**
      * Add total model base amount value to address
      */
-    protected function _addBaseAmount(float $baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _addBaseAmount(float $baseAmount): self
     {
         if ($this->_canAddAmountToAddress) {
             $this->_getAddress()->addBaseTotalAmount($this->getCode(), $baseAmount);

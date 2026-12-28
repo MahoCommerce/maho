@@ -50,7 +50,7 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
      *
      * @param   array<string, array<string, float|null>> $rates
      */
-    protected function _saveRates(array $rates): Mage_Directory_Model_Currency_Import_Abstract
+    protected function _saveRates(array $rates): self
     {
         // An empty answer from a service is not an error, but saveRates() rejects an empty set
         if ($rates === []) {
@@ -61,7 +61,7 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
         return $this;
     }
 
-    public function importRates(): Mage_Directory_Model_Currency_Import_Abstract
+    public function importRates(): self
     {
         $data = $this->fetchRates();
         $this->_saveRates($data);

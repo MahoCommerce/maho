@@ -97,7 +97,7 @@ abstract class Mage_Core_Model_Message_Abstract
     /**
      * Set message identifier
      */
-    public function setIdentifier(string $id): Mage_Core_Model_Message_Abstract
+    public function setIdentifier(string $id): self
     {
         $this->_identifier = $id;
         return $this;
@@ -114,7 +114,7 @@ abstract class Mage_Core_Model_Message_Abstract
     /**
      * Set message sticky status
      */
-    public function setIsSticky(bool $isSticky = true): Mage_Core_Model_Message_Abstract
+    public function setIsSticky(bool $isSticky = true): self
     {
         $this->_isSticky = $isSticky;
         return $this;
@@ -150,7 +150,7 @@ abstract class Mage_Core_Model_Message_Abstract
         return $this->_textArgs;
     }
 
-    public function setCode(string $code): Mage_Core_Model_Message_Abstract
+    public function setCode(string $code): self
     {
         $this->_code = $code;
         return $this;
