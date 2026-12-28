@@ -87,6 +87,15 @@ remove it for good and rerun the check.
 | EAV attribute codes <span class="version-badge">v27.1+</span> | Attributes with no attribute code, for example after a direct database write or an import. The store ignores them | Open the attribute in the admin, enter a code and save. Without an admin page, set `eav_attribute.attribute_code` in the database or delete the row |
 | Table optimization <span class="version-badge">v26.9+</span> | Tables that hold enough reclaimable free space to be worth a rebuild | `./maho db:optimize`, see below |
 
+**Prices** <span class="version-badge">v27.1+</span>
+
+| Check | What it finds | Fix |
+|---|---|---|
+| Special prices of 0 | Products with a special price of 0, which makes them free during its dates. An import that writes 0 for "no special price" causes this. The check skips bundles, where 0 has no effect | Empty the **Special Price** field. Ignore a product that is free on purpose |
+
+This check is only a warning, and does not change the exit code. It shows the first 20 products and the
+total. Store ID 0 is the default value for all store views.
+
 ### Cleanup prompts
 
 When the CLI finds a leftover it can remove safely, it asks first:

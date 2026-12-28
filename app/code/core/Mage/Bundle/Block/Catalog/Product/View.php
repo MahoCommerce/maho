@@ -37,7 +37,7 @@ class Mage_Bundle_Block_Catalog_Product_View extends Mage_Catalog_Block_Product_
             $store = Mage::app()->getStore();
             $helper = Mage::helper('tax');
             $specialPrice = $product->getSpecialPrice();
-            $defaultDiscount = max($product->getGroupPrice(), $specialPrice ? 100 - $specialPrice : 0);
+            $defaultDiscount = max($product->getGroupPrice(), $specialPrice > 0 ? 100 - $specialPrice : 0);
             foreach ($prices as $price) {
                 if ($defaultDiscount < $price['price']) {
                     $price['price_qty'] += 0;

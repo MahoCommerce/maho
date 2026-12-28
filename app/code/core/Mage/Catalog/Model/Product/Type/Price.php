@@ -356,7 +356,7 @@ class Mage_Catalog_Model_Product_Type_Price
         ?string $specialPriceTo,
         \Mage_Core_Model_Store|int|null $store = null,
     ): float|string|null {
-        if (!is_null($specialPrice) && $specialPrice != false) {
+        if ($specialPrice !== null && $specialPrice >= 0) {
             if (Mage::app()->getLocale()->isStoreDateInInterval($store, $specialPriceFrom, $specialPriceTo)) {
                 $finalPrice     = min($finalPrice, $specialPrice);
             }

@@ -553,7 +553,9 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
         // special interval, or a to-date left behind without a special price, must not lend
         // its date to the regular price. A special that starts in the future instead caps the
         // regular price's validity at the day before it begins.
-        if (!$product->getSpecialPrice()) {
+        $specialPrice = $product->getSpecialPrice();
+        $isBundle = $product->getTypeId() === Mage_Catalog_Model_Product_Type::TYPE_BUNDLE;
+        if ($specialPrice === null || $specialPrice < 0 || ($isBundle && $specialPrice === 0.0)) {
             return '';
         }
 
