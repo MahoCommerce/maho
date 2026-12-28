@@ -12,7 +12,7 @@ $option = $this->getOption();
 $selections  = $option->getSelections();
 $default = $option->getDefaultSelection();
 $skipSaleableCheck = Mage::helper('catalog/product')->getSkipSaleableCheck();
-list($defaultQty, $canChangeQty) = $this->_getDefaultValues();
+[$defaultQty, $canChangeQty] = $this->_getDefaultValues();
 ?>
 <dt>
     <span class="qty-holder">
