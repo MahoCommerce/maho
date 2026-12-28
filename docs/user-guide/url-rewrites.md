@@ -66,8 +66,8 @@ The product link that a customer clicks also depends on the page:
 - In a category page, with **Use Categories Path for Product URLs** set to Yes, the link uses the
   URL under that category.
 - In a **Catalog Product Link** widget that names a category, with **Use Categories Path for Product
-  URLs** set to Yes, the link uses the URL under that category, on every page. If the product is only
-  in a subcategory of that category, the link uses the short URL of the product.
+  URLs** set to Yes, the link uses the URL under that category, on every page. If that category shows
+  the product only because the product is in a subcategory, the link uses the short URL of the product.
 - In other places, such as search results, the link uses the short URL of the product.
 - When a product has no rewrite in the store view, the link is the technical address of the
   product page, which contains the product ID. This happens, for example, before the
