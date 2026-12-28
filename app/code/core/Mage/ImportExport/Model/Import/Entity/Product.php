@@ -1863,7 +1863,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         }
         $this->_validatedRows[$rowNum] = true;
 
-        if (isset($this->_newSku[$rowData[self::COL_SKU]])) {
+        if (isset($this->_newSku[$rowData[self::COL_SKU] ?? ''])) {
             $this->addRowError(self::ERROR_DUPLICATE_SKU, $rowNum);
             return false;
         }
@@ -2030,7 +2030,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 if (!$this->isRowAllowedToImport($rowData, $rowNum)) {
                     continue;
                 }
-                if (isset($this->_newSku[$rowData[self::COL_SKU]]['entity_id'])) {
+                if (isset($this->_newSku[$rowData[self::COL_SKU] ?? '']['entity_id'])) {
                     $productId = $this->_newSku[$rowData[self::COL_SKU]]['entity_id'];
                     if (!$withImagesOnly) {
                         $productIds[] = $productId;

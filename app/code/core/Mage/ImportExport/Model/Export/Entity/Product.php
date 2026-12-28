@@ -412,7 +412,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
             return false;
         }
 
-        $categoryId = array_shift($rowCategories[$productId]);
+        $categoryId = array_shift($rowCategories[$productId]) ?? '';
         if (isset($this->_rootCategories[$categoryId])) {
             $dataRow[self::COL_ROOT_CATEGORY] = $this->_rootCategories[$categoryId];
         }
@@ -573,7 +573,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
                                     $rowMultiselects[$itemId][$storeId][$attrCode] = $attrValue;
                                     $rowIsEmpty = false;
                                 }
-                            } elseif (isset($this->_attributeValues[$attrCode][$attrValue])) {
+                            } elseif (isset($this->_attributeValues[$attrCode][$attrValue ?? ''])) {
                                 $attrValue = $this->_attributeValues[$attrCode][$attrValue];
                             } else {
                                 $attrValue = null;

@@ -356,9 +356,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
                     $attributeMultiSelect[$attrCode] = $optionText;
                     $attrValue                       = null;
                 }
-            } elseif (isset($this->_attributeValues[$attrCode])
-                && isset($this->_attributeValues[$attrCode][$attrValue])
-            ) {
+            } elseif (isset($this->_attributeValues[$attrCode][$attrValue ?? ''])) {
                 $attrValue = $this->_attributeValues[$attrCode][$attrValue];
             }
             if ($attrValue !== null) {
