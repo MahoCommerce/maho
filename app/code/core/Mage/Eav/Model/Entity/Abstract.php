@@ -1390,17 +1390,13 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
         $this->_beforeDelete($object);
 
-        try {
-            $where = [
-                $this->getEntityIdField() . '=?' => $id,
-            ];
-            $this->_getWriteAdapter()->delete($this->getEntityTable(), $where);
-            $this->loadAllAttributes($object instanceof \Maho\DataObject ? $object : null);
-            foreach (array_keys($this->getAttributesByTable()) as $table) {
-                $this->_getWriteAdapter()->delete($table, $where);
-            }
-        } catch (Exception $e) {
-            throw $e;
+        $where = [
+            $this->getEntityIdField() . '=?' => $id,
+        ];
+        $this->_getWriteAdapter()->delete($this->getEntityTable(), $where);
+        $this->loadAllAttributes($object instanceof \Maho\DataObject ? $object : null);
+        foreach (array_keys($this->getAttributesByTable()) as $table) {
+            $this->_getWriteAdapter()->delete($table, $where);
         }
 
         $this->_afterDelete($object);

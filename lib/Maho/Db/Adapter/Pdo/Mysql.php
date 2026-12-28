@@ -532,19 +532,10 @@ class Mysql extends AbstractPdoAdapter
      */
     public function multi_query(string $sql): array
     {
-        ##$result = $this->raw_query($sql);
-
-        #$this->beginTransaction();
-        try {
-            $stmts = $this->_splitMultiQuery($sql);
-            $result = [];
-            foreach ($stmts as $stmt) {
-                $result[] = $this->raw_query($stmt);
-            }
-            #$this->commit();
-        } catch (\Exception $e) {
-            #$this->rollback();
-            throw $e;
+        $stmts = $this->_splitMultiQuery($sql);
+        $result = [];
+        foreach ($stmts as $stmt) {
+            $result[] = $this->raw_query($stmt);
         }
 
         $this->resetDdlCache();

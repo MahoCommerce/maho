@@ -1164,14 +1164,10 @@ class Sqlite extends AbstractPdoAdapter
     #[\Override]
     public function multiQuery(string $sql): array
     {
-        try {
-            $stmts = $this->_splitMultiQuery($sql);
-            $result = [];
-            foreach ($stmts as $stmt) {
-                $result[] = $this->raw_query($stmt);
-            }
-        } catch (\Exception $e) {
-            throw $e;
+        $stmts = $this->_splitMultiQuery($sql);
+        $result = [];
+        foreach ($stmts as $stmt) {
+            $result[] = $this->raw_query($stmt);
         }
 
         $this->resetDdlCache();
