@@ -22,7 +22,7 @@ $ ./maho dev:api:resource:create --module=MyVendor_Widgets --resource=WidgetType
 
 - For flat-table models it introspects the table and pre-fills typed public properties: the primary key is mapped to the `id` identifier, `created_at`/`updated_at` are marked read-only, and nullability follows the column definitions.
 - For EAV entities (whose attributes are not plain table columns) it emits a property stub to fill in manually, pointing at `Mage/Catalog/Api/ProductProvider.php` as the custom-provider reference.
-- Full CRUD + GraphQL operations are generated with admin-gated `security:` expressions. The permission ids in those expressions are derived by the same compiler code that builds the permission registry, so they can never drift from the registered ids.
+- Full CRUD + GraphQL operations are generated with admin-gated `security:` expressions. The update is a `PATCH`, which changes only the fields in the body. The permission ids in those expressions are derived by the same compiler code that builds the permission registry, so they can never drift from the registered ids.
 
 Options: `--route` (REST URI base, defaults to the kebab-cased plural of the resource), `--section` (admin permission section, defaults to the module name), `--with-processor` (generate a custom processor stub instead of reusing the shared `CrudProcessor`), `--force` (overwrite existing files), `--dry-run` (print the files instead of writing them).
 

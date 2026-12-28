@@ -10,8 +10,8 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudProcessor;
 use Maho\ApiPlatform\Discovery\ModuleApiDiscovery;
 use Maho\ApiPlatform\Security\ApiUser;
@@ -162,7 +162,7 @@ it('is picked up by discovery and the lister after a cache flush', function (): 
     expect($row['module'])->toBe(SCAFFOLD_SMOKE_MODULE)
         ->and($row['id'])->toBe(SCAFFOLD_SMOKE_ID)
         ->and($row['route'])->toBe('/' . SCAFFOLD_SMOKE_ID)
-        ->and($row['methods'])->toBe(['GET', 'POST', 'PUT', 'DELETE'])
+        ->and($row['methods'])->toBe(['GET', 'POST', 'PATCH', 'DELETE'])
         ->and($row['graphql'])->toBeTrue()
         // Not in the compiled permission registry yet → admin-gated, not public
         ->and($row['access'])->toBe('admin');
@@ -204,8 +204,8 @@ it('persists creates, updates and deletes to the database through the generated 
 
     // UPDATE: the change must be persisted, not just echoed back
     $dto->value = 'updated-by-test';
-    $put = (new Put(uriTemplate: '/' . SCAFFOLD_SMOKE_ID . '/{id}', name: '_api_smoke_put'))->withClass($dtoClass);
-    $updated = $processor->process($dto, $put, ['id' => $created->id]);
+    $patch = (new Patch(uriTemplate: '/' . SCAFFOLD_SMOKE_ID . '/{id}', name: '_api_smoke_patch'))->withClass($dtoClass);
+    $updated = $processor->process($dto, $patch, ['id' => $created->id]);
 
     expect($updated->value)->toBe('updated-by-test');
     $row = Mage::getModel('core/config_data')->load($created->id);
@@ -230,7 +230,7 @@ it('persists creates, updates and deletes to the database through the generated 
         $securityByOperation[$operation::class] = (string) $operation->getSecurity();
     }
     expect($securityByOperation[Post::class])->toContain("is_granted('" . SCAFFOLD_SMOKE_ID . "/write')")
-        ->and($securityByOperation[Put::class])->toContain("is_granted('" . SCAFFOLD_SMOKE_ID . "/write')")
+        ->and($securityByOperation[Patch::class])->toContain("is_granted('" . SCAFFOLD_SMOKE_ID . "/write')")
         ->and($securityByOperation[Delete::class])->toContain("is_granted('" . SCAFFOLD_SMOKE_ID . "/delete')");
 
     // DELETE: the row must be gone from the database

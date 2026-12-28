@@ -144,6 +144,21 @@ describe('Catalog price rule fields', function (): void {
             ->and(apiGet(CATR_PATH . "/{$id}", $token)['status'])->toBe(404);
     });
 
+    it('changes only the fields of a PATCH, and clears a field that is null', function (): void {
+        $token = serviceToken(['catalog-price-rules/write', 'catalog-price-rules/read']);
+        $conditions = ['type' => 'catalogrule/rule_condition_combine', 'aggregator' => 'any', 'value' => true, 'conditions' => []];
+        $create = catrCreate(['description' => 'Kept', 'isActive' => true, 'toDate' => '2030-12-31', 'discountAmount' => 15, 'conditions' => $conditions], $token);
+        $path = CATR_PATH . '/' . (int) $create['json']['id'];
+
+        $patch = apiPatch($path, ['name' => 'Pest patched catalog rule', 'toDate' => null], $token);
+
+        expect($patch['status'])->toBe(200);
+        $expected = ['name' => 'Pest patched catalog rule'] + $create['json'];
+        unset($expected['toDate']);
+        expect(apiGet($path, $token)['json'])->toEqual($expected)
+            ->and(apiPatch($path, ['name' => 'x'], serviceToken(['catalog-price-rules/read']))['status'])->toBeForbidden();
+    });
+
     it('is inactive by default and lists every wrong field in one answer', function (): void {
         $create = catrCreate();
         expect($create['status'])->toBe(201)

@@ -145,6 +145,29 @@ describe('Cart price rule fields', function (): void {
             ->and(apiGet(CPRW_PATH . "/{$id}", $token)['status'])->toBe(404);
     });
 
+    it('changes only the fields of a PATCH, and clears a field that is null', function (): void {
+        $token = serviceToken(['cart-price-rules/create', 'cart-price-rules/read', 'cart-price-rules/write']);
+        $create = cprwCreate([
+            'description' => 'Kept',
+            'isActive' => true,
+            'couponType' => 'specific',
+            'couponCode' => cprwCode(),
+            'discountAmount' => 15,
+            'discountQty' => 4,
+            'storeLabels' => [['storeId' => 0, 'label' => 'Kept label']],
+            'actions' => ['type' => 'salesrule/rule_condition_product_combine', 'aggregator' => 'any', 'value' => true, 'conditions' => []],
+        ], $token);
+        $path = CPRW_PATH . '/' . (int) $create['json']['id'];
+
+        $patch = apiPatch($path, ['name' => 'Pest patched rule', 'discountQty' => null], $token);
+
+        expect($patch['status'])->toBe(200);
+        $expected = ['name' => 'Pest patched rule'] + $create['json'];
+        unset($expected['discountQty']);
+        expect(apiGet($path, $token)['json'])->toEqual($expected)
+            ->and(apiPatch($path, ['name' => 'x'], serviceToken(['cart-price-rules/read']))['status'])->toBeForbidden();
+    });
+
     it('lists every missing and wrong field in one answer', function (): void {
         $missing = apiPost(CPRW_PATH, ['description' => 'x'], adminToken());
         expect($missing['status'])->toBe(422)

@@ -607,6 +607,18 @@ GET /api/rest/v2/coupons?isActive=true        # Filter by active status
 GET /api/rest/v2/coupons?page=2&itemsPerPage=50
 ```
 
+**Price rules**, with their conditions:
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| GET / POST | `/cart-price-rules` | Admin/API | List / create cart price rules |
+| GET / PATCH / PUT / DELETE | `/cart-price-rules/{id}` | Admin/API | Read / update / delete a cart price rule |
+| GET / POST | `/catalog-price-rules` | Admin/API | List / create catalog price rules |
+| GET / PATCH / PUT / DELETE | `/catalog-price-rules/{id}` | Admin/API | Read / update / delete a catalog price rule |
+| POST | `/catalog-price-rules/apply` | Admin/API | Apply all catalog price rules to the product prices |
+
+`PATCH` <span class="version-badge">v27.1+</span> changes only the fields in the body, and `null` clears a field that can be empty. A tree in `conditions` or `actions` replaces the stored tree. Use `PATCH` for an update: `PUT` does the same on these rules today.
+
 ---
 
 ### Gift Cards
