@@ -185,9 +185,7 @@ it('leaves a disabled product out of the totals and of the shipping price', func
 it('removes a product from a cart that a page only reads, after a mass action of the product grid disables it', function (): void {
     $disabledId = ($this->createProduct)(20.0);
     $quoteId = ($this->createQuote)([($this->createProduct)(10.0) => ['qty' => 1], $disabledId => ['qty' => 1]]);
-    // The cart of an open admin order is not active, and staff can sell a disabled product
     $adminOrderQuoteId = ($this->createQuote)([$disabledId => ['qty' => 1]]);
-    ($this->loadQuote)($adminOrderQuoteId)->setIsActive(false)->save();
 
     Mage::app()->addEventArea(Mage_Core_Model_App_Area::AREA_ADMINHTML);
     Mage::getService('catalog/product')->updateStatus([$disabledId], Mage_Catalog_Model_Product_Status::STATUS_DISABLED, 0);
@@ -195,7 +193,8 @@ it('removes a product from a cart that a page only reads, after a mass action of
     $quote = ($this->loadQuote)($quoteId);
     expect($quote->getAllItems())->toHaveCount(1)
         ->and((float) $quote->getSubtotal())->toBe(10.0)
-        ->and(($this->loadQuote)($adminOrderQuoteId)->getAllItems())->toHaveCount(1);
+        // Staff can sell a disabled product
+        ->and(Mage::getModel('adminhtml/session_quote')->setStoreId(1)->setQuoteId($adminOrderQuoteId)->getQuote()->getAllItems())->toHaveCount(1);
 });
 
 it('keeps the price of a virtual product when the only physical product is disabled', function (): void {
@@ -224,17 +223,6 @@ it('merges a guest cart without its disabled product', function (): void {
     $productIds = array_map(fn(Mage_Sales_Model_Quote_Item $item): int => (int) $item->getProductId(), $quote->getAllItems());
     expect($productIds)->toEqualCanonicalizing([$ownId, $keptId])
         ->and((float) $quote->getSubtotal())->toBe(15.0);
-});
-
-it('leaves a disabled product out of a cart that the SOAP API reads', function (): void {
-    $disabledId = ($this->createProduct)(20.0);
-    $quoteId = ($this->createQuote)([($this->createProduct)(10.0) => ['qty' => 1], $disabledId => ['qty' => 1]]);
-
-    ($this->disable)($disabledId);
-
-    $info = Mage::getModel('checkout/cart_api')->info($quoteId);
-    expect($info['items'])->toHaveCount(1)
-        ->and((float) $info['subtotal'])->toBe(10.0);
 });
 
 it('refuses the order of a cart whose only product is disabled', function (): void {

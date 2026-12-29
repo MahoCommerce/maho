@@ -97,12 +97,6 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
             $this->_fault('quote_not_exists');
         }
 
-        // A cart of this API is not active, so a merchant who disables a product does not mark it for a new calculation.
-        // Do not save here: the ID can be the cart of an open admin order, which keeps the product
-        if ($quote->removeDisabledItems()) {
-            Mage::getService('checkout/cart')->inQuoteStoreScope($quote, fn(): Mage_Sales_Model_Quote => $quote->collectTotals());
-        }
-
         // The load can collect the totals after a price change, and the call can then change the cart
         return $quote->resetCollectedTotals();
     }

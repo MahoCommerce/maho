@@ -81,6 +81,11 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     protected bool $_preventSaving = false;
 
     /**
+     * Not in the data of the model, because load() replaces the data
+     */
+    private ?bool $isSuperMode = null;
+
+    /**
      * Init resource model
      */
     #[\Override]
@@ -2092,13 +2097,13 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     public function getIsSuperMode(): ?bool
     {
-        $value = $this->getData('is_super_mode');
-        return $value === null ? null : (bool) $value;
+        return $this->isSuperMode;
     }
 
     public function setIsSuperMode(?bool $value = true): static
     {
-        return $this->setData('is_super_mode', $value);
+        $this->isSuperMode = $value;
+        return $this;
     }
 
     public function setIsVirtual(?bool $value = true): static
