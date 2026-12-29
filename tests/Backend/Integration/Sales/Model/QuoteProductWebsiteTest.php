@@ -123,6 +123,27 @@ it('removes a product and its variant from the cart and from the totals when the
     expect((float) $quotes['read']->collectTotals()->getSubtotal())->toBe(30.0);
 });
 
+it('does not count a product that left the website in the stock check of the other lines', function (): void {
+    [$quoteId, $parentId, $variantId] = quoteWebsiteConfigurable($this->createQuote);
+    $configurableRequest = ($this->loadQuote)($quoteId)->getAllVisibleItems()[0]->getBuyRequest()->getData();
+    $setVariantStock = fn(float $qty): Mage_CatalogInventory_Model_Stock_Item => Mage::getModel('cataloginventory/stock_item')->loadByProduct($variantId)
+        ->addData(['use_config_manage_stock' => 0, 'manage_stock' => 1, 'use_config_backorders' => 0, 'backorders' => 0, 'use_config_min_qty' => 0, 'min_qty' => 0, 'is_in_stock' => 1, 'qty' => $qty])
+        ->save();
+
+    // The variant is also a line of its own, before the configurable product. The two lines share the stock
+    $setVariantStock(3.0);
+    $quoteId = ($this->createQuote)([$variantId => ['qty' => 2], $parentId => $configurableRequest]);
+    $setVariantStock(2.0);
+    ($this->removeFromWebsite)($parentId);
+
+    $quote = ($this->loadQuote)($quoteId);
+    $items = $quote->getAllItems();
+    expect($items)->toHaveCount(1)
+        ->and((int) array_first($items)->getProductId())->toBe($variantId)
+        ->and(array_first($items)->getHasError())->toBeFalsy()
+        ->and($quote->getHasError())->toBeFalsy();
+});
+
 it('asks for new shipping rates when a product leaves the website', function (): void {
     $keptId = ($this->createProduct)(10.0);
     $removedId = ($this->createProduct)(20.0);

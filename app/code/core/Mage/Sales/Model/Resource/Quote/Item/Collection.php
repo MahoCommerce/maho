@@ -158,16 +158,21 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
         ]);
 
         $recollectQuote = false;
+        // Remove the items before checkData() below, because its stock check counts the other items of the cart
+        foreach ($this as $item) {
+            // Check the top item only: a child must stay in the cart, so the order has it when its product returns
+            $topItem = $item->getParentItem() ?: $item;
+            if (!$item->isCustomItem() && !$productCollection->getItemById($topItem->getProductId())) {
+                $item->isDeleted(true);
+                $recollectQuote = true;
+            }
+        }
         foreach ($this as $item) {
             if ($item->isCustomItem()) {
                 $item->checkData();
                 continue;
             }
-            // Check the top item only: a child must stay in the cart, so the order has it when its product returns
-            $topItem = $item->getParentItem() ?: $item;
-            if (!$productCollection->getItemById($topItem->getProductId())) {
-                $item->isDeleted(true);
-                $recollectQuote = true;
+            if ($item->isDeleted()) {
                 continue;
             }
             $product = $productCollection->getItemById($item->getProductId());
