@@ -32,6 +32,19 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Mage_GoogleAnalytics';
 
+    /** @var array<string, list<array<string, mixed>>> */
+    protected array $_cartChanges = [];
+
+    /**
+     * Take the list from the session once, and return the same list to each block of the page.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function takeCartChanges(string $sessionKey): array
+    {
+        return $this->_cartChanges[$sessionKey] ??= Mage::getSingleton('core/session')->getData($sessionKey, true) ?: [];
+    }
+
     public function isMetaPixelEnabled(): bool
     {
         return Mage::getStoreConfigFlag('google/meta_pixel/active');
