@@ -321,9 +321,9 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
      */
     private function toStockData(Product $data, ?array $sent): array
     {
-        $stockData = self::isSent('stockData', $sent)
-            ? $data->stockData ?? array_fill_keys(array_keys(Mage_CatalogInventory_Service_Stock::COLUMNS), null)
-            : [];
+        // The quantity decides the stock status of a new stock item
+        $newItem = array_fill_keys(array_diff(array_keys(Mage_CatalogInventory_Service_Stock::COLUMNS), ['is_in_stock']), null);
+        $stockData = self::isSent('stockData', $sent) ? $data->stockData ?? $newItem : [];
         if (!isset($stockData['qty']) && self::isSent('stockQty', $sent)) {
             $stockData['qty'] = $data->stockQty;
         }

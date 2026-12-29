@@ -205,6 +205,21 @@ describe('Product write scope (REST)', function (): void {
         expect($update['status'])->toBe(422);
     });
 
+    it('saves the label of an image in the store view', function (): void {
+        $token = serviceToken(['products/write', 'products/read']);
+        $create = apiPost('/api/rest/v2/products', ['sku' => 'PEST-SCOPE-' . substr(uniqid(), -8), 'name' => 'Pest Scope', 'price' => 10], $token);
+        trackCreated('product', $create['json']['id']);
+        $base = "/api/rest/v2/products/{$create['json']['id']}/media";
+        ob_start();
+        imagepng(imagecreatetruecolor(1, 1));
+        $image = apiPost($base, ['base64' => base64_encode((string) ob_get_clean()), 'filename' => 'scope.png', 'label' => 'Default'], $token)['json'];
+
+        $patched = apiPatch("{$base}/{$image['id']}?store=" . SCOPE_STORE_CODE, ['label' => 'Store label'], $token);
+
+        expect($patched['json']['label'])->toBe('Store label')
+            ->and(apiGet($base, $token)['json']['member'][0]['label'])->toBe('Default');
+    });
+
     it('supports store overrides and useDefault in fast-update mode', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write', 'products/read']);
