@@ -58,6 +58,47 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     }
 
     #[\Override]
+    public function validate(): self
+    {
+        parent::validate();
+
+        if ($this->useValidateSessionPasswordTimestamp() && !$this->isPasswordTimeCurrent()) {
+            $session = $this->getSymfonySession();
+            if ($session !== null && $session->isStarted()) {
+                $session->invalidate();
+            }
+            $this->getCookie()->delete($this->getSessionName());
+            throw new Mage_Core_Model_Session_Exception('');
+        }
+
+        return $this;
+    }
+
+    private function isPasswordTimeCurrent(): bool
+    {
+        $customerId = (int) $this->getData('id');
+        if ($customerId <= 0) {
+            return true;
+        }
+        $stored = $this->getPasswordCreatedAt();
+        if ($stored === null) {
+            return false;
+        }
+        return $stored === Mage::helper('customer')->getPasswordTimestamp($customerId);
+    }
+
+    public function getPasswordCreatedAt(): ?int
+    {
+        $value = $this->getData('password_created_at');
+        return $value === null ? null : (int) $value;
+    }
+
+    public function setPasswordCreatedAt(?int $value): static
+    {
+        return $this->setData('password_created_at', $value);
+    }
+
+    #[\Override]
     protected function getDisposableKeys(): array
     {
         return ['wishlist_item_count'];
@@ -72,9 +113,23 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         if ($customer->getConfirmation()) {
             return $this->_logout();
         }
+        $customerId = $customer->getId();
+        $previousCustomerId = $this->getId();
         $this->_customer = $customer;
-        $this->setId($customer->getId());
+        $this->setId($customerId);
+        if ((int) $customerId !== (int) $previousCustomerId) {
+            $this->setPasswordCreatedAt($customerId ? $this->getCustomerPasswordTime($customer) : null);
+        }
         return $this;
+    }
+
+    private function getCustomerPasswordTime(Mage_Customer_Model_Customer $customer): int
+    {
+        // A model with the hash was loaded with its attributes: a missing time is 0, not the time in the database now
+        if ($customer->getPasswordCreatedAt() !== null || $customer->getPasswordHash() !== null) {
+            return (int) $customer->getPasswordCreatedAt();
+        }
+        return Mage::helper('customer')->getPasswordTimestamp((int) $customer->getId());
     }
 
     /**
@@ -190,6 +245,10 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     public function setCustomerAsLoggedIn(Mage_Customer_Model_Customer $customer): static
     {
         $this->setCustomer($customer);
+        if ($this->getId()) {
+            // The time that was loaded with the password hash, so that a change during the login ends this session too
+            $this->setPasswordCreatedAt($this->getCustomerPasswordTime($customer));
+        }
         $this->renewSession();
         Mage::getSingleton('core/session')->renewFormKey();
         Mage::dispatchEvent('customer_login', ['customer' => $customer]);
@@ -316,6 +375,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     protected function _logout(): static
     {
         $this->setId(null);
+        $this->setPasswordCreatedAt(null);
         $this->unsRememberMe();
         $this->setCustomerGroupId(Mage_Customer_Model_Group::NOT_LOGGED_IN_ID);
         $this->getCookie()->delete($this->getSessionName());

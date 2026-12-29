@@ -232,6 +232,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
         $customer->setPassword($newPassword)->setPasswordCreatedAt(time());
         $this->saveAttribute($customer, 'password_hash');
         $this->saveAttribute($customer, 'password_created_at');
+        $customer->keepOwnSession();
         return $this;
     }
 
@@ -329,14 +330,13 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     }
 
     /**
-     * Get password created at timestamp for a customer by id
-     * If attribute password_created_at is empty, return created_at timestamp
+     * Get password created at timestamp for a customer by id.
+     * A customer without a value has time 0.
      */
-    public function getPasswordTimestamp(int $customerId): int|false
+    public function getPasswordTimestamp(int $customerId): int
     {
-        $field = $this->_getReadAdapter()->getIfNullSql('t2.value', 't0.created_at');
         $select = $this->_getReadAdapter()->select()
-            ->from(['t0' => $this->getEntityTable()], ['password_created_at' => $field])
+            ->from(['t0' => $this->getEntityTable()], ['password_created_at' => 't2.value'])
             ->joinLeft(
                 ['t1' => $this->getTable('eav/attribute')],
                 't0.entity_type_id = t1.entity_type_id',
@@ -352,10 +352,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
         $value = $this->_getReadAdapter()->fetchOne($select);
         if ($value === false || $value === null) {
-            return false;
+            return 0;
         }
-        // Convert created_at string to unix timestamp
-        return is_numeric($value) ? (int) $value : strtotime((string) $value);
+        return (int) $value;
     }
 
     /**
