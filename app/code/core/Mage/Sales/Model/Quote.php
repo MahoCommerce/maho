@@ -1134,6 +1134,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             return $this;
         }
         Mage::dispatchEvent($this->_eventPrefix . '_collect_totals_before', [$this->_eventObject => $this]);
+        $this->removeDisabledItems();
 
         $this->setSubtotal(0);
         $this->setBaseSubtotal(0);
@@ -1202,6 +1203,36 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
         $this->setTotalsCollectedFlag();
         return $this;
+    }
+
+    /**
+     * Remove each line with a disabled product before the calculation. A removal can make the quote virtual, which
+     * moves the items to the other address, and it changes the shipping rates.
+     */
+    private function removeDisabledItems(): void
+    {
+        if ($this->getIsSuperMode()) {
+            return;
+        }
+
+        $itemIds = [];
+        foreach ($this->getAllItems() as $item) {
+            if (!$item->getProduct()?->isVisibleInCatalog()) {
+                $itemIds[] = (int) ($item->getParentItem() ?: $item)->getId();
+            }
+        }
+        if ($itemIds === []) {
+            return;
+        }
+        foreach (array_unique($itemIds) as $itemId) {
+            $this->removeItem($itemId);
+        }
+
+        $this->resetCollectedTotals();
+        // The save after this calculation deletes the items, so a later request does not know that the rates are old
+        foreach ($this->getAllShippingAddresses() as $address) {
+            $address->setCollectShippingRates();
+        }
     }
 
     /**
