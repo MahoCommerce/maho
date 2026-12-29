@@ -493,8 +493,8 @@ class Mage_CatalogInventory_Model_Observer
     }
 
     /**
-     * Check again the items that have a stock error and share a product with the line of $changedItem.
-     * The change of one line can give them enough stock.
+     * Remove the old stock error of the other lines when they now have enough stock.
+     * Example: with 12 in stock, 8 + 8 gives two errors. A change to 4 + 8 must clear both.
      */
     protected function _recheckItemsWithQtyError(Mage_Sales_Model_Quote_Item $changedItem): void
     {
