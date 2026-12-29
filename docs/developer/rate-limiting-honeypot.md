@@ -36,6 +36,8 @@ The scope is an enum (`\Maho\Security\RateLimitScope`):
 | `Ip`      | Client IP only |
 | `Session` | Session id only |
 
+If the store is behind a proxy, first set up [the client IP address behind a proxy](../hosting/web-server.md#the-client-ip-address-behind-a-proxy). Without it, `Client` and `Ip` use the IP of the proxy, so all clients share one limit.
+
 ```php
 // Throttle strictly by IP
 Mage::helper('core')->rateLimiter('contacts_ip', $ipLimit, 3600, RateLimitScope::Ip);
