@@ -1000,6 +1000,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     {
         parent::checkProductBuyState($product);
         $product            = $this->getProduct($product);
+        $product->getTypeInstance(true)->setStoreFilter($product->getStoreId(), $product);
         $productOptionIds   = $this->getOptionsIds($product);
         $productSelections  = $this->getSelectionsCollection($productOptionIds, $product);
         $selectionIds       = $product->getCustomOption('bundle_selection_ids');
@@ -1027,7 +1028,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         }
 
         // The item can come from a cart that is older than the checks of _prepareProduct(), so check its selections again
-        $product->getTypeInstance(true)->setStoreFilter($product->getStoreId(), $product);
         $optionsCollection = $this->getOptionsCollection($product);
         if ($this->hasManySelectionsInSingleChoiceOption($selectionOptionIds, $optionsCollection)) {
             Mage::throwException($this->getSpecifyOptionMessage());
