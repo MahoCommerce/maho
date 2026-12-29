@@ -237,11 +237,12 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
     private function readAttributes(Mage_Catalog_Model_Product $product, Product $data, ?array $sent): array
     {
         [$values, $resets] = $this->collectAttributeData($data, $sent);
-        $definitions = Product::customAttributeDefinitions($product);
-        $custom = self::isSent('customAttributes', $sent) ? $data->customAttributes ?? [] : [];
+        $isCustomSent = self::isSent('customAttributes', $sent);
+        $definitions = $isCustomSent ? Product::customAttributeDefinitions($product) : [];
+        $custom = $isCustomSent ? $data->customAttributes ?? [] : [];
         $customResets = StoreScopeWrite::resettableNulls($product, array_intersect_key($custom, $definitions));
         $values += $this->collectCustomAttributeData($product, array_diff_key($custom, $customResets));
-        $isCustomReset = $sent === null || self::isSent('customAttributes', $sent) && $data->customAttributes === null;
+        $isCustomReset = $sent === null || $isCustomSent && $data->customAttributes === null;
         $resets = [
             ...$resets,
             ...array_keys($customResets),
