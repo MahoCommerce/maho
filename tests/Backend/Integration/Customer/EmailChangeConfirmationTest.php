@@ -168,6 +168,17 @@ it('ends the link when the email of the account changes in another way, as in th
         ->and(emailChangeReload($customer)->getEmail())->toBe($staffEmail);
 });
 
+it('ends the link when the customer changes the password', function (): void {
+    $customer = emailChangeCustomer();
+    $oldEmail = (string) $customer->getEmail();
+    $this->service->updateAccount($customer->setEmail(emailChangeAddress()), EMAIL_CHANGE_PASSWORD, requirePassword: true);
+
+    $this->service->changePassword(emailChangeReload($customer), EMAIL_CHANGE_PASSWORD, 'NewPassword123!');
+
+    expect(fn() => $this->service->confirmEmailChange($this->service->links[0][1]))->toThrow(Mage_Core_Exception::class, 'This link is not valid or has expired.')
+        ->and(emailChangeReload($customer)->getEmail())->toBe($oldEmail);
+});
+
 it('replaces the first link when the customer asks for a second change', function (): void {
     $customer = emailChangeCustomer();
     $first = emailChangeAddress();

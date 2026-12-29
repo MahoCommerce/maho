@@ -210,7 +210,7 @@ it('orders the variant of a configurable through its parent', function (): void 
     expect(new Orders()->import($path, [Orders::OPTION_SKIP_STATISTICS => true])->created)->toBe(1);
 
     $items = importedOrder('IMP-ORD-6')->getAllItems();
-    $types = array_map(fn(Mage_Sales_Model_Order_Item $item) => $item->getProductType(), $items);
+    $types = array_map(fn(Mage_Sales_Model_Order_Item $item): ?string => $item->getProductType(), $items);
     sort($types);
     expect($types)->toBe(['configurable', 'simple']);
     foreach ($items as $item) {
