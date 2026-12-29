@@ -43,6 +43,8 @@ To allow multiple IPs, separate them with commas:
 ./maho maintenance:enable --ip=192.168.1.100,192.168.1.101,10.0.0.50
 ```
 
+If the store is behind a proxy, first set up [the client IP address behind a proxy](web-server.md#the-client-ip-address-behind-a-proxy). Without it, Maho compares the address of the proxy with this list.
+
 ### Disable Maintenance Mode
 
 ```bash

@@ -31,14 +31,14 @@ class Mage_Index_Model_Resource_Process_Collection extends Mage_Core_Model_Resou
     }
 
     /**
-     * Add count of unprocessed events to process collection
+     * Add count of unprocessed and failed events to process collection
      */
     public function addEventsStats(): static
     {
         $countsSelect = $this->getConnection()
             ->select()
             ->from($this->getTable('index/process_event'), ['process_id', 'events' => 'COUNT(*)'])
-            ->where('status=?', Mage_Index_Model_Process::EVENT_STATUS_NEW)
+            ->where('status IN (?)', [Mage_Index_Model_Process::EVENT_STATUS_NEW, Mage_Index_Model_Process::EVENT_STATUS_ERROR])
             ->group('process_id');
         $this->getSelect()
             ->joinLeft(

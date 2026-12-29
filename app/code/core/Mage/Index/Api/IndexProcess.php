@@ -34,7 +34,7 @@ use Maho\Config\ApiResource;
             uriTemplate: '/index-processes',
             security: "is_granted('ROLE_ADMIN') or is_granted('index-processes/read')",
             description: 'List the index processes of System > Index Management with their status (pending, working or require_reindex), '
-                . 'mode (real_time updates the index on save, manual waits for a reindex) and updateRequired (true when unprocessed events exist).',
+                . 'mode (real_time updates the index on save, manual waits for a reindex) and updateRequired (true when unprocessed or failed events exist).',
         ),
         new Get(
             uriTemplate: '/index-processes/{id}',
@@ -119,7 +119,7 @@ class IndexProcess extends CrudResource
     #[ApiProperty(description: 'End of the last reindex, UTC', writable: false)]
     public ?string $endedAt = null;
 
-    #[ApiProperty(description: 'True when unprocessed index events wait for this process', writable: false, extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'True when index events wait for this process, or when the update of an event failed', writable: false, extraProperties: ['computed' => true])]
     public bool $updateRequired = false;
 
     public static function afterLoad(self $dto, object $model): void
@@ -128,7 +128,9 @@ class IndexProcess extends CrudResource
         $indexer = $model->getIndexer();
         $dto->name = $indexer->getName();
         $dto->description = $indexer->getDescription();
-        $dto->updateRequired = \Mage::getResourceSingleton('index/event')->hasUnprocessedEvents($model);
+        /** @var \Mage_Index_Model_Resource_Event $eventResource */
+        $eventResource = \Mage::getResourceSingleton('index/event');
+        $dto->updateRequired = $eventResource->hasUnprocessedEvents($model) || $eventResource->hasFailedEvents($model);
         if ($model->isLocked()) {
             $dto->status = \Mage_Index_Model_Process::STATUS_RUNNING;
         }
