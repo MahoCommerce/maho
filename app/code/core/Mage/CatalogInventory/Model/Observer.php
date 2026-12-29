@@ -518,7 +518,7 @@ class Mage_CatalogInventory_Model_Observer
     }
 
     /**
-     * Get the qty of a product in all lines of the cart, and its qty in the lines before the line of $quoteItem.
+     * Get the qty of a product in all lines of the cart, and its qty in the lines and bundle parts before $quoteItem.
      * Read the lines on each call: a total kept between calls is wrong after a change, and for a second cart.
      *
      * @return array{float, float}
@@ -541,7 +541,6 @@ class Mage_CatalogInventory_Model_Observer
             $qtyBefore = $cartQty;
             $cartQty += (float) $this->_getLineQty($currentLine, $productId);
         }
-        // A bundle can contain the same product in two options, and the first one takes the stock first
         foreach ($quoteItem->getParentItem()?->getChildren() ?? [] as $child) {
             if ($child === $quoteItem) {
                 break;

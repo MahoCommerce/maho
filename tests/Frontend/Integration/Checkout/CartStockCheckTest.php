@@ -165,6 +165,12 @@ it('counts the variant of a configurable product with the lines of the variant i
         expect(cartStockErrors($quote))->toBe([false, true])
             ->and($quote->getHasError())->toBeTrue()
             ->and(cartStockErrors(cartStockReload($quote->save())))->toBe([true, true]);
+
+        // The check of the configurable line must not turn off the increments rule of the other line
+        $stock->addData(['qty' => 100, 'use_config_enable_qty_inc' => 0, 'enable_qty_increments' => 1, 'use_config_qty_increments' => 0, 'qty_increments' => 2])->save();
+        $quote = cartStockReload($quote);
+        $quote->getAllVisibleItems()[0]->setQty(5);
+        expect(cartStockErrors($quote))->toBe([true, false]);
     } finally {
         Mage::getModel('cataloginventory/stock_item')->load($stock->getId())->addData($oldStock)->save();
     }
