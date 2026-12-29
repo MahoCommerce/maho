@@ -28,6 +28,8 @@ Example: a product costs €100 for months. On 1 March its special price is €9
 
 A note follows the crossed-out price: **"Lowest price in the 30 days before the reduction: €90.00"**. When the history is shorter than the period, the note is **"Lowest recorded price before the reduction"**, because the store cannot name 30 days. The note has no amount for a product with options, because an option changes the crossed-out price on the page.
 
+![A product page that crosses out €39.00, with the discount of 10 % and the note about the lowest price of the 30 days before the reduction](images/price-history-storefront.webp)
+
 The same price shows on the product page and its Markdown version, in the category and search lists, in widgets, in the related products, in the price alert and stock alert emails, in the RSS feed of special prices, in the product page script that updates the price when the shopper selects an option, in the [REST and GraphQL API](#api) and in the [Feed Manager](feed-manager.md) feeds.
 
 ## Enable the history
@@ -37,6 +39,8 @@ The same price shows on the product page and its Markdown version, in the catego
 3. Set **Enable** to **Yes**. Set it for each store view that sells to the EU, or at the default scope.
 4. Click **Save**.
 5. Go to **System > Index Management** and reindex **Reference Prices**. The store records the current price of every product.
+
+![The Price History and Reduced Prices section of the configuration, with Enable set to Yes](images/price-history-configuration.webp)
 
 !!! tip "Fill the history first"
     With **Enable** on, the store hides almost every reduction until the history covers the period. To prevent this, set **Crossed-Out Price** to **Record and report only** for the first 30 days, then change it to **Cross out the lowest price of the period**. In these 30 days, the store keeps its regular crossed-out prices, and you stay responsible for them.
@@ -92,6 +96,8 @@ The directive applies to every announcement of a reduction, not only to the pric
 
 On the product edit page, a warning appears under **Special Price** when you type a price that gives no reduction today: a price that is not below the lowest price of the last 30 days, or any price while the history is shorter than the period. The warning names the website and the lowest price. You can still save the product. A special price that starts on a later date has another period, so look at the **Price History** tab when it starts. The warning does not appear for a bundle, whose special price is a percentage.
 
+![The Prices tab of a product, with a warning for each website under a special price of 45](images/price-history-warning.webp)
+
 ## Reports
 
 ### Price reductions
@@ -106,13 +112,17 @@ On the product edit page, a warning appears under **Special Price** when you typ
 
 Click a row to open the **Price History** tab of the product. Export the list as CSV or Excel XML.
 
+![Reports > Products > Price Reductions, with the Rule Result column](images/price-reductions-report.webp)
+
 ### Analytics
 
 **Reports > Analytics** has the data **Price reductions**, with two ready-made reports: **Price reductions** and **Price reductions that are not allowed**. Group the reduced products by rule result, product type, website or customer group. It shows no price amounts, because the websites can have different currencies. The page about [report metrics](report-metrics.md#price-reductions) explains each metric.
 
 ### All recorded prices
 
-**Reports > Products > Price History** lists every recorded row. Export it as CSV or Excel XML.
+**Reports > Products > Price History** lists every recorded row. To see the prices of one product, filter the **SKU** column. Export the list as CSV or Excel XML.
+
+![Reports > Products > Price History, filtered by SKU](images/price-history-report.webp)
 
 !!! warning "Export the history before you delete"
     The store deletes the history of a product, a website or a customer group when you delete that product, website or customer group. It also deletes the rows that are older than **Keep the History (days)**. If you need the history as evidence for a regulator, export it first.
@@ -124,6 +134,8 @@ The **Price History** tab of the product edit page shows, for each website and c
 - What the store shows now, for example "The rule allows the store to cross out €90.00, the lowest price of the period, next to €80.00."
 - A chart of the last 90 days with the final price, the regular price and the lowest price of the period.
 - The last 100 recorded rows.
+
+![The Price History tab of a product, with what the store crosses out and a chart for each customer group](images/price-history-product-tab.webp)
 
 The admin role needs the **Reports > Products > Price History** resource to see the tab.
 
