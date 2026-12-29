@@ -34,7 +34,7 @@ class Maho_PrivacyCenter_Model_Export_Wishlist extends Maho_PrivacyCenter_Model_
             return [];
         }
         $data = [];
-        foreach ($wishlist->getItemCollection() as $item) {
+        foreach ($wishlist->getItemsCollection() as $item) {
             /** @var Mage_Wishlist_Model_Item $item */
             $data[] = $this->clean([
                 'sku' => $item->getProduct()?->getSku(),

@@ -711,6 +711,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         if (count($selections) > 0 || !$isStrictProcessMode) {
             $uniqueKey = [$product->getId()];
             $selectionIds = [];
+            $productQtys = [];
 
             // Shuffle selection array by option position
             usort($selections, $this->shakeSelections(...));
@@ -725,7 +726,10 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
                 $product->addCustomOption('selection_qty_' . $selection->getSelectionId(), (string) $qty, $selection);
                 $selection->addCustomOption('selection_id', (string) $selection->getSelectionId());
-                $product->addCustomOption('product_qty_' . $selection->getId(), (string) $qty, $selection);
+                // Two options can contain the same product. The cart cuts the decimals of each part, so cut them here too
+                $productQtys[$selection->getId()] = ($productQtys[$selection->getId()] ?? 0)
+                    + ($selection->getStockItem()?->getIsQtyDecimal() ? $qty : (int) $qty);
+                $product->addCustomOption('product_qty_' . $selection->getId(), (string) $productQtys[$selection->getId()], $selection);
 
                 /*
                  * Create extra attributes that will be converted to product options in order item
@@ -1000,6 +1004,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     {
         parent::checkProductBuyState($product);
         $product            = $this->getProduct($product);
+        $product->getTypeInstance(true)->setStoreFilter($product->getStoreId(), $product);
         $productOptionIds   = $this->getOptionsIds($product);
         $productSelections  = $this->getSelectionsCollection($productOptionIds, $product);
         $selectionIds       = $product->getCustomOption('bundle_selection_ids');
@@ -1027,7 +1032,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         }
 
         // The item can come from a cart that is older than the checks of _prepareProduct(), so check its selections again
-        $product->getTypeInstance(true)->setStoreFilter($product->getStoreId(), $product);
         $optionsCollection = $this->getOptionsCollection($product);
         if ($this->hasManySelectionsInSingleChoiceOption($selectionOptionIds, $optionsCollection)) {
             Mage::throwException($this->getSpecifyOptionMessage());

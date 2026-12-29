@@ -147,8 +147,9 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
             ->setStoreId($this->getStoreId())
             ->addIdFilter($this->_productIds)
             ->addAttributeToSelect(Mage::getSingleton('sales/quote_config')->getProductAttributes())
-            ->addOptionsToResult()
             ->addStoreFilter()
+            // Loads the collection, so a filter must come before it
+            ->addOptionsToResult()
             ->addUrlRewrite()
             ->addTierGroupAndRulePrices();
 
@@ -157,9 +158,21 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
         ]);
 
         $recollectQuote = false;
+        // Remove the items before checkData() below, because its stock check counts the other items of the cart
+        foreach ($this as $item) {
+            // Check the top item only: a child must stay in the cart, so the order has it when its product returns
+            $topItem = $item->getParentItem() ?: $item;
+            if (!$item->isCustomItem() && !$productCollection->getItemById($topItem->getProductId())) {
+                $item->isDeleted(true);
+                $recollectQuote = true;
+            }
+        }
         foreach ($this as $item) {
             if ($item->isCustomItem()) {
                 $item->checkData();
+                continue;
+            }
+            if ($item->isDeleted()) {
                 continue;
             }
             $product = $productCollection->getItemById($item->getProductId());
@@ -190,15 +203,17 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
                 }
 
                 $item->setQtyOptions($qtyOptions)->setProduct($product);
-            } else {
-                $item->isDeleted(true);
-                $recollectQuote = true;
             }
             $item->checkData();
         }
 
         if ($recollectQuote && $this->_quote) {
-            $this->_quote->collectTotals();
+            // The caller can still change the cart, so its own collectTotals() call must calculate again
+            $this->_quote->collectTotals()->resetCollectedTotals();
+            // Only that call asks the carriers for new rates, so that a page that only reads the cart does not wait
+            foreach ($this->_quote->getAllShippingAddresses() as $address) {
+                $address->setCollectShippingRates();
+            }
         }
 
         \Maho\Profiler::stop('QUOTE:' . __METHOD__);

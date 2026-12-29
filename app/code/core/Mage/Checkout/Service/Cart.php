@@ -1819,13 +1819,7 @@ class Mage_Checkout_Service_Cart
         $quote->getBillingAddress();
         $quote->getShippingAddress();
 
-        // Clear address item cache, getAllItems() caches its result, so if collectTotals
-        // was called before the item was added (e.g. during cart creation), the cache is stale.
-        foreach ($quote->getAllAddresses() as $address) {
-            $address->unsetData('cached_items_all');
-        }
-
-        $quote->setTotalsCollectedFlag(false);
+        $quote->resetCollectedTotals();
     }
 
     /**

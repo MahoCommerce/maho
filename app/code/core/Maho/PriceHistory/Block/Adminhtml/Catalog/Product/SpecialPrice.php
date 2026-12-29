@@ -21,7 +21,8 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_SpecialPrice extends Mag
     }
 
     /**
-     * The limit of each recorded website, for a reduction that starts now. A lower special price gives a reduction.
+     * The limit of each website that shows the prices of the history, for a reduction that starts now. A lower
+     * special price gives a reduction.
      *
      * @return list<array{limit: float, message: string}>
      */
@@ -31,7 +32,7 @@ class Maho_PriceHistory_Block_Adminhtml_Catalog_Product_SpecialPrice extends Mag
         $helper = Mage::helper('pricehistory');
         $calculator = Mage::getSingleton('pricehistory/calculator');
         $utc = new DateTimeZone('UTC');
-        $websiteIds = $helper->getRecordedWebsiteIds();
+        $websiteIds = $helper->getOverrideWebsiteIds();
         if ($product->getStoreId()) {
             $websiteIds = array_intersect($websiteIds, [(int) $product->getStore()->getWebsiteId()]);
         }

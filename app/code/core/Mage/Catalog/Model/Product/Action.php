@@ -59,7 +59,8 @@ class Mage_Catalog_Model_Product_Action extends Mage_Core_Model_Abstract
         );
 
         Mage::dispatchEvent('catalog_product_attribute_update_after', [
-            'product_ids'   => $productIds,
+            'product_ids'     => $productIds,
+            'attributes_data' => $attrData,
         ]);
 
         $this->_cleanProductCache($productIds);

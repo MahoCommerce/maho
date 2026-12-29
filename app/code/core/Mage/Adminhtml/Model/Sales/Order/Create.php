@@ -194,7 +194,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         }
 
         if ($this->_needCollect) {
-            $this->getQuote()->collectTotals();
+            $this->getQuote()->resetCollectedTotals()->collectTotals();
         }
 
         $this->getQuote()->save();

@@ -160,6 +160,20 @@ class Mage_Sales_Model_Observer
     }
 
     /**
+     * Mark the carts of the products that a mass action of the product grid disables
+     */
+    #[Maho\Config\Observer('catalog_product_attribute_update_after', area: 'adminhtml', id: 'sales_quote')]
+    public function catalogProductAttributeUpdate(\Maho\Event\Observer $observer): static
+    {
+        $status = $observer->getEvent()->getData('attributes_data')['status'] ?? null;
+        if ((int) $status === Mage_Catalog_Model_Product_Status::STATUS_DISABLED) {
+            Mage::getResourceSingleton('sales/quote')->markQuotesRecollect($observer->getEvent()->getData('product_ids'));
+        }
+
+        return $this;
+    }
+
+    /**
      * Refresh sales order report statistics for last day
      */
     #[Maho\Config\CronJob('aggregate_sales_report_order_data', configPath: 'reports/crontab/sales_expr')]
