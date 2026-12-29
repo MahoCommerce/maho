@@ -19,8 +19,8 @@ use Symfony\Component\Cache\Adapter\RedisAdapter;
 
 /**
  * The client data that the session checks on each request: the IP address, the Via, X-Forwarded-For and
- * User-Agent headers, and the time when the customer last changed the password.
- * @phpstan-type ValidatorData array{remote_addr: string, http_via: string, http_x_forwarded_for: string, http_user_agent: string, password_create_timestamp?: int}
+ * User-Agent headers.
+ * @phpstan-type ValidatorData array{remote_addr: string, http_via: string, http_x_forwarded_for: string, http_user_agent: string}
  */
 class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
 {
@@ -31,7 +31,6 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
     public const string VALIDATOR_HTTP_X_FORVARDED_FOR_KEY    = 'http_x_forwarded_for';
     public const string VALIDATOR_HTTP_VIA_KEY                = 'http_via';
     public const string VALIDATOR_REMOTE_ADDR_KEY             = 'remote_addr';
-    public const string VALIDATOR_PASSWORD_CREATE_TIMESTAMP   = 'password_create_timestamp';
     public const string SECURE_COOKIE_CHECK_KEY               = '_secure_cookie_check';
 
     public const string XML_PATH_COOKIE_DOMAIN        = 'web/cookie/cookie_domain';
@@ -91,7 +90,7 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
      * This instance is shared across all session classes created during a request.
      * For example: core, customer, checkout, admin, adminhtml, etc.
      */
-    private function getSymfonySession(): ?Session
+    protected function getSymfonySession(): ?Session
     {
         return Mage::registry(self::REGISTRY_KEY);
     }
@@ -737,9 +736,8 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Password creation timestamp must not be newer than last session renewal.
-     * Classes that extend from this may turn that off if they need to not check this.
-     * Like some sort of API session that doesn't use passwords and so sessions shouldn't expire.
+     * Whether the session checks the time when its customer password last changed.
+     * Classes that do not hold a customer password can turn that off.
      */
     public function useValidateSessionPasswordTimestamp(): bool
     {
@@ -992,10 +990,9 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Update the session's last legitimate renewal time (call when customer password is updated to avoid
-     * being logged out)
+     * Update the session's last legitimate renewal time.
      */
-    public function setValidatorSessionRenewTimestamp(?int $timestamp = null): void
+    public function setValidatorSessionRenewTimestamp(): void
     {
         $session = $this->getSymfonySession();
         if ($session !== null) {
@@ -1032,18 +1029,6 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
             return array_any($userAgentValidated, fn(string $agent): bool => (bool) preg_match('/' . $agent . '/iu', $validatorData[self::VALIDATOR_HTTP_USER_AGENT_KEY]));
         }
 
-        // A deferred session has no metadata yet, and it began in this request
-        $session = $this->getSymfonySession();
-        if ($session?->isStarted()) {
-            $metadataBag = $session->getMetadataBag();
-
-            if ($this->useValidateSessionPasswordTimestamp()) {
-                if ($metadataBag->getLastUsed() < ($validatorData[self::VALIDATOR_PASSWORD_CREATE_TIMESTAMP] ?? 0)) {
-                    return false;
-                }
-            }
-        }
-
         return true;
     }
 
@@ -1061,12 +1046,6 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
             self::VALIDATOR_HTTP_X_FORVARDED_FOR_KEY => $request->headers->get('X-Forwarded-For', ''),
             self::VALIDATOR_HTTP_USER_AGENT_KEY      => $request->headers->get('User-Agent', ''),
         ];
-
-        // get time when password was last changed
-        if (isset($this->_data['visitor_data']['customer_id'])) {
-            $parts[self::VALIDATOR_PASSWORD_CREATE_TIMESTAMP]
-                = (int) Mage::helper('customer')->getPasswordTimestamp($this->_data['visitor_data']['customer_id']);
-        }
 
         return $parts;
     }

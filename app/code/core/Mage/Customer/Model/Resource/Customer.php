@@ -106,8 +106,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     }
 
     /**
-     * Save customer addresses and set default addresses in attributes backend. A new email ends the email change that
-     * waits for its confirmation link.
+     * Save customer addresses and set default addresses in attributes backend. A new email or a new password
+     * ends the email change that waits for its confirmation link.
      *
      * @param Mage_Customer_Model_Customer $customer
      */
@@ -116,7 +116,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     {
         $this->_saveAddresses($customer);
         $oldEmail = (string) $customer->getOrigData('email');
-        if ($oldEmail !== '' && strcasecmp($oldEmail, (string) $customer->getEmail()) !== 0) {
+        if (($oldEmail !== '' && strcasecmp($oldEmail, (string) $customer->getEmail()) !== 0)
+            || $customer->dataHasChangedFor('password_created_at')
+        ) {
             Mage::getResourceSingleton('customer/email_change')->deleteForCustomer((int) $customer->getId());
         }
         return parent::_afterSave($customer);
@@ -230,8 +232,16 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
         string $newPassword): static
     {
         $customer->setPassword($newPassword)->setPasswordCreatedAt(time());
-        $this->saveAttribute($customer, 'password_hash');
-        $this->saveAttribute($customer, 'password_created_at');
+        $this->beginTransaction();
+        try {
+            $this->saveAttribute($customer, 'password_hash');
+            $this->saveAttribute($customer, 'password_created_at');
+            Mage::getResourceSingleton('customer/email_change')->deleteForCustomer((int) $customer->getId());
+            $this->addCommitCallback($customer->keepOwnSession(...))->commit();
+        } catch (Throwable $e) {
+            $this->rollBack();
+            throw $e;
+        }
         return $this;
     }
 
@@ -329,14 +339,15 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     }
 
     /**
-     * Get password created at timestamp for a customer by id
-     * If attribute password_created_at is empty, return created_at timestamp
+     * Get password created at timestamp for a customer by id.
+     * A customer without a value has time 0.
      */
-    public function getPasswordTimestamp(int $customerId): int|false
+    public function getPasswordTimestamp(int $customerId): int
     {
-        $field = $this->_getReadAdapter()->getIfNullSql('t2.value', 't0.created_at');
-        $select = $this->_getReadAdapter()->select()
-            ->from(['t0' => $this->getEntityTable()], ['password_created_at' => $field])
+        // A read database can be late, and an old time signs out the customer who just changed the password
+        $adapter = $this->_getWriteAdapter();
+        $select = $adapter->select()
+            ->from(['t0' => $this->getEntityTable()], ['password_created_at' => 't2.value'])
             ->joinLeft(
                 ['t1' => $this->getTable('eav/attribute')],
                 't0.entity_type_id = t1.entity_type_id',
@@ -350,12 +361,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
             ->where('t0.entity_id = ?', $customerId)
             ->where('t1.attribute_code = ?', 'password_created_at');
 
-        $value = $this->_getReadAdapter()->fetchOne($select);
-        if ($value === false || $value === null) {
-            return false;
-        }
-        // Convert created_at string to unix timestamp
-        return is_numeric($value) ? (int) $value : strtotime((string) $value);
+        return (int) $adapter->fetchOne($select);
     }
 
     /**

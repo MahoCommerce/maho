@@ -263,7 +263,7 @@ class Mage_Customer_Model_Observer
         $model = $observer->getEvent()->getModel();
 
         // Only the hash is rewritten: changePassword() would also bump password_created_at,
-        // and that logs the customer out of every other session (see Mage_Core_Model_Session_Abstract)
+        // and that logs the customer out of every other session (see Mage_Customer_Model_Session)
         if (Mage::helper('core')->hashNeedsUpgrade((string) $model->getPasswordHash())) {
             $model->setPasswordHash($model->hashPassword($password));
             $model->getResource()->saveAttribute($model, 'password_hash');
