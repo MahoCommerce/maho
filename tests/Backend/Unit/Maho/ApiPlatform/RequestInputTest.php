@@ -146,7 +146,7 @@ describe('RequestInput', function (): void {
             'notRows' => ['x'],
         ]);
 
-        expect(fn() => $input->intList('ids'))->toThrow(NotNormalizableValueException::class, 'The type of the "ids[1]" attribute must be "int", "string" given.');
+        expect(fn(): ?array => $input->intList('ids'))->toThrow(NotNormalizableValueException::class, 'The type of the "ids[1]" attribute must be "int", "string" given.');
         expect(fn(): ?array => RequestInput::of(['ids' => [1, null]])->intList('ids'))
             ->toThrow(NotNormalizableValueException::class, 'The type of the "ids[1]" attribute must be "int", "NULL" given.');
         expect(fn(): ?array => RequestInput::of(['roles' => [null, 'image']])->stringList('roles'))
@@ -154,10 +154,10 @@ describe('RequestInput', function (): void {
 
         $rows = $input->rows('rows');
         expect(fn() => $rows[1]->int('qty'))->toThrow(NotNormalizableValueException::class, 'The type of the "rows[1].qty" attribute');
-        expect(fn() => $input->rows('notRows'))->toThrow(NotNormalizableValueException::class, 'The type of the "notRows[0]" attribute');
+        expect(fn(): ?array => $input->rows('notRows'))->toThrow(NotNormalizableValueException::class, 'The type of the "notRows[0]" attribute');
 
         $row = RequestInput::of(['price' => 'abc'], '[2]');
-        expect(fn() => $row->float('price'))->toThrow(NotNormalizableValueException::class, 'The type of the "[2].price" attribute');
+        expect(fn(): ?float => $row->float('price'))->toThrow(NotNormalizableValueException::class, 'The type of the "[2].price" attribute');
     });
 
 });

@@ -226,7 +226,7 @@ it('deletes the address that the arguments name, and removes it from the default
 
     $this->assertCommandIsSuccessful($result);
     $customer = customerAddressCustomer();
-    expect(array_map(fn(Mage_Customer_Model_Address $address) => $address->getStreetFull(), array_values($customer->getAddresses())))->toBe(['20 Mission Street'])
+    expect(array_map(fn(Mage_Customer_Model_Address $address): ?string => $address->getStreetFull(), array_values($customer->getAddresses())))->toBe(['20 Mission Street'])
         ->and($customer->getData('default_billing'))->toBeNull()
         ->and($customer->getData('default_shipping'))->toBeNull();
 });

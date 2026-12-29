@@ -495,7 +495,7 @@ it('saves only the gift messages of the order that the request names, with only 
         actionAclRequest('save'),
         new Mage_Core_Controller_Response_Http(),
     );
-    $filter = fn(array $messages, ?array $order): ?array => (fn() => $this->_filterGiftmessages($messages, $order))->call($controller);
+    $filter = fn(array $messages, ?array $order): ?array => (fn(): ?array => $this->_filterGiftmessages($messages, $order))->call($controller);
     $order = ['order_id' => 12, 'item_ids' => [21, 22]];
     $message = ['sender' => 'A', 'recipient' => 'B', 'message' => 'Hi'];
 

@@ -98,7 +98,7 @@ it('never cuts the history window inside a tool round', function (): void {
     $window = new Maho_Ai_Model_Chat_MessageBagBuilder()->window($rows, 3);
 
     // The window of 3 would start at the tool row; it starts after the round instead.
-    expect(array_map(static fn(Maho_Ai_Model_Conversation_Message $m) => $m->getRole(), $window))->toBe(['assistant', 'user']);
+    expect(array_map(static fn(Maho_Ai_Model_Conversation_Message $m): ?string => $m->getRole(), $window))->toBe(['assistant', 'user']);
     expect(new Maho_Ai_Model_Chat_MessageBagBuilder()->window($rows, 10))->toHaveCount(5);
 });
 

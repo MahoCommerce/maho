@@ -212,7 +212,7 @@ it('shows the first group on the main tab of the post edit page and adds a tab f
         $method->invoke($tabs);
         $attributeTabs = array_values(array_filter($tabs->getTabsIds(), fn(string $id): bool => str_starts_with($id, 'attribute_group_')));
         $mainCodes = array_map(
-            fn(Mage_Eav_Model_Entity_Attribute_Abstract $attribute) => $attribute->getAttributeCode(),
+            fn(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string => $attribute->getAttributeCode(),
             Maho_Blog_Block_Adminhtml_Edit_Tabs::getMainTabAttributes($post),
         );
     } finally {
