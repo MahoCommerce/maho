@@ -71,6 +71,22 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
         return array_values($websiteIds);
     }
 
+    /**
+     * The websites that have at least one store view that shows the crossed-out prices of the history.
+     *
+     * @return list<int>
+     */
+    public function getOverrideWebsiteIds(): array
+    {
+        $websiteIds = [];
+        foreach (Mage::app()->getStores() as $store) {
+            if ($this->isOverrideEnabled($store)) {
+                $websiteIds[(int) $store->getWebsiteId()] = (int) $store->getWebsiteId();
+            }
+        }
+        return array_values($websiteIds);
+    }
+
     public function getPeriodDays(int $websiteId): int
     {
         $periodDays = (int) Mage::app()->getWebsite($websiteId)->getConfig(self::XML_PATH_PERIOD_DAYS);
