@@ -311,6 +311,11 @@ describe('an export', function (): void {
 
     it('writes a ZIP with the data of the customer and without its secrets', function (): void {
         $this->customers[] = $customer = privacyCustomer();
+        $product = Mage::getResourceModel('catalog/product_collection')->setStoreId(1)->addStoreFilter(1)
+            ->addAttributeToFilter('type_id', Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)->setPageSize(1)->getFirstItem();
+        $wishlist = Mage::getModel('wishlist/wishlist')->loadByCustomer($customer, true);
+        $wishlist->addNewItem((int) $product->getId());
+        $wishlist->save();
         $request = privacyConfirmedExport($customer);
 
         $this->service->export($request);
@@ -328,6 +333,7 @@ describe('an export', function (): void {
             ->and($request->isExportAvailable())->toBeTrue()
             ->and($data['sections']['profile']['email'])->toBe($customer->getEmail())
             ->and($data['sections']['profile'])->not->toHaveKey('password_hash')
+            ->and(array_column($data['sections']['wishlist'], 'sku'))->toBe([$product->getSku()])
             ->and($data['sections'])->toHaveKeys(['addresses', 'orders', 'reviews', 'wishlist', 'newsletter', 'agreements', 'privacy_requests'])
             ->and($html)->toContain(htmlspecialchars((string) $customer->getEmail()));
     });
