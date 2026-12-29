@@ -97,7 +97,8 @@ it('clears the error of the other lines when a line gives the stock back', funct
     $quote = cartStockQuote($this->product, 6, 6);
     cartStockSetQty($this->product, 10);
     $quote = cartStockReload($quote);
-    expect($quote->getHasError())->toBeTrue();
+    expect(cartStockErrors($quote))->toContain(true)
+        ->and($quote->getHasError())->toBeTrue();
 
     $change($quote, $quote->getAllVisibleItems()[0]);
 
