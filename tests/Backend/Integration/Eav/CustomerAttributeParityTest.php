@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use Mage\Eav\Api\Attribute;
 use Mage\Eav\Api\AttributeProcessor;
 use Mage\Eav\Api\AttributeProvider;
 use Tests\Helpers\AdminApiParity;
@@ -31,7 +32,7 @@ function customerParityApi(array $body, ?int $id = null): array
 {
     $request = AdminApiParity::jsonRequest($id ? 'PATCH' : 'POST', '/api/rest/v2/attributes' . ($id ? "/{$id}" : ''), $body);
     $security = AdminApiParity::adminSecurity();
-    return AdminApiParity::api($request, fn() => new AttributeProcessor($security, new AttributeProvider($security))
+    return AdminApiParity::api($request, fn(): ?Attribute => new AttributeProcessor($security, new AttributeProvider($security))
         ->process(null, $id ? new Patch() : new Post(), array_filter(['id' => $id]), ['request' => $request]));
 }
 

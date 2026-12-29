@@ -114,7 +114,7 @@ it('gives every day of a week the key of the first day of that week', function (
     $key = static fn(string $day, int $firstDay): string|int|null => Maho\Report\Buckets::keyOf(Granularity::Week, new DateTimeImmutable($day, new DateTimeZone('UTC')), $firstDay);
     $label = static fn(string $day, int $firstDay): string => Maho\Report\Buckets::label(Granularity::Week, $key($day, $firstDay), $firstDay);
 
-    expect(array_unique(array_map(static fn(string $d) => $key($d, 0), ['2026-11-15', '2026-11-18', '2026-11-21'])))->toHaveCount(1)
+    expect(array_unique(array_map(static fn(string $d): string|int|null => $key($d, 0), ['2026-11-15', '2026-11-18', '2026-11-21'])))->toHaveCount(1)
         ->and($label('2026-11-18', 0))->toBe('2026-11-15')
         ->and($label('2026-11-18', 1))->toBe('2026-11-16')
         ->and($label('2026-11-15', 1))->toBe('2026-11-09')
