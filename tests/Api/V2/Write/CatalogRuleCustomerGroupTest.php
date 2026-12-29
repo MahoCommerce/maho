@@ -166,7 +166,7 @@ beforeEach(function (): void {
             'type' => 'catalogrule/rule_condition_product',
             'attribute' => 'sku',
             'operator' => '()',
-            'value' => implode(',', array_map(fn(int $id) => groupRuleProduct($id)->getSku(), $ruled)),
+            'value' => implode(',', array_map(fn(int $id): ?string => groupRuleProduct($id)->getSku(), $ruled)),
         ],
     ]]);
     $rule->save();

@@ -896,7 +896,7 @@ it('runs a read tool at once, streams the answer and stores the conversation', f
         expect($conversation->getAdminUserId())->toBe((int) $admin->getId());
         expect($conversation->getTitle())->toBe('How many products are there?');
         expect($conversation->getContextRoute())->toBe('catalog_product/index');
-        $roles = array_map(static fn(Maho_Ai_Model_Conversation_Message $m) => $m->getRole(), array_values($conversation->messagesCollection()->getItems()));
+        $roles = array_map(static fn(Maho_Ai_Model_Conversation_Message $m): ?string => $m->getRole(), array_values($conversation->messagesCollection()->getItems()));
         expect($roles)->toBe(['user', 'assistant', 'tool', 'assistant']);
         expect($conversation->getLockedUntil())->toBeNull();
     } finally {
@@ -1101,7 +1101,7 @@ it('runs a tool call that the stream reported twice only once', function (): voi
         /** @var Maho_Ai_Model_Conversation $conversation */
         $conversation = Mage::getModel('ai/conversation')->load((int) $done[0]['conversation_id']);
         $messages = array_values($conversation->messagesCollection()->getItems());
-        expect(array_map(static fn(Maho_Ai_Model_Conversation_Message $m) => $m->getRole(), $messages))->toBe(['user', 'assistant', 'tool', 'assistant']);
+        expect(array_map(static fn(Maho_Ai_Model_Conversation_Message $m): ?string => $m->getRole(), $messages))->toBe(['user', 'assistant', 'tool', 'assistant']);
         expect($messages[1]->getToolCalls())->toHaveCount(1);
     } finally {
         aiChatDeleteConversations((int) $admin->getId());
@@ -1175,7 +1175,7 @@ it('pauses a write for confirmation, then runs or denies it as the admin decides
         expect(aiChatEvents($denied['events'], 'done')[0]['state'])->toBe('complete');
         expect($conversation->getPendingWrites())->toBe([]);
         $statuses = array_map(
-            static fn(Maho_Ai_Model_Conversation_Message $m) => $m->getToolStatus(),
+            static fn(Maho_Ai_Model_Conversation_Message $m): ?string => $m->getToolStatus(),
             array_values(array_filter($conversation->messagesCollection()->getItems(), static fn(Maho_Ai_Model_Conversation_Message $m): bool => $m->getRole() === 'tool')),
         );
         expect($statuses)->toBe(['denied']);
