@@ -51,11 +51,10 @@ final class ConfigurableSetupProcessor extends \Maho\ApiPlatform\Processor
         if ($operation instanceof Post) {
             $service->addChild($product, (int) ($body['childProductId'] ?? $body['child_product_id'] ?? $body['childId'] ?? 0), $websiteIds);
         } else {
-            $codes = $body['superAttributes'] ?? $body['super_attributes'] ?? [];
             $service->setUp(
                 $product,
-                empty($codes) ? [] : self::attributeCodes($codes),
-                array_map(intval(...), array_values((array) ($body['childProductIds'] ?? $body['child_product_ids'] ?? []))),
+                isset($body['superAttributes']) ? self::attributeCodes($body['superAttributes']) : null,
+                isset($body['childProductIds']) ? array_map(intval(...), array_values((array) $body['childProductIds'])) : null,
                 $websiteIds,
             );
         }

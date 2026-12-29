@@ -18,8 +18,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 use Maho\Config\ApiResource;
 
@@ -42,7 +42,7 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('index-processes/read')",
             description: 'Get one index process by its id.',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/index-processes/{id}',
             requirements: ['id' => '\d+'],
             read: false,

@@ -89,7 +89,7 @@ describe('Cache type write (REST)', function (): void {
         expect($before['status'])->toBe(200);
         $wasEnabled = $before['json']['enabled'];
 
-        $disable = apiPut('/api/rest/v2/cache-types/block_html', ['enabled' => false], $writeToken);
+        $disable = apiPatch('/api/rest/v2/cache-types/block_html', ['enabled' => false], $writeToken);
         expect($disable['status'])->toBe(200);
         expect($disable['json']['code'])->toBe('block_html');
         expect($disable['json']['enabled'])->toBeFalse();
@@ -97,23 +97,23 @@ describe('Cache type write (REST)', function (): void {
         $disabled = apiGet('/api/rest/v2/cache-types/block_html', $readToken);
         expect($disabled['json']['enabled'])->toBeFalse();
 
-        $enable = apiPut('/api/rest/v2/cache-types/block_html', ['enabled' => true], $writeToken);
+        $enable = apiPatch('/api/rest/v2/cache-types/block_html', ['enabled' => true], $writeToken);
         expect($enable['status'])->toBe(200);
         expect($enable['json']['enabled'])->toBeTrue();
 
         $enabled = apiGet('/api/rest/v2/cache-types/block_html', $readToken);
         expect($enabled['json']['enabled'])->toBeTrue();
 
-        $restore = apiPut('/api/rest/v2/cache-types/block_html', ['enabled' => $wasEnabled], $writeToken);
+        $restore = apiPatch('/api/rest/v2/cache-types/block_html', ['enabled' => $wasEnabled], $writeToken);
         expect($restore['status'])->toBe(200);
         expect($restore['json']['enabled'])->toBe($wasEnabled);
     });
 
     it('requires a boolean enabled flag', function (): void {
-        $missing = apiPut('/api/rest/v2/cache-types/block_html', [], serviceToken(['cache-types/write']));
+        $missing = apiPatch('/api/rest/v2/cache-types/block_html', [], serviceToken(['cache-types/write']));
         expect($missing['status'])->toBe(422);
 
-        $wrongType = apiPut('/api/rest/v2/cache-types/block_html', ['enabled' => 'yes'], serviceToken(['cache-types/write']));
+        $wrongType = apiPatch('/api/rest/v2/cache-types/block_html', ['enabled' => 'yes'], serviceToken(['cache-types/write']));
         expect($wrongType['status'])->toBe(400);
     });
 

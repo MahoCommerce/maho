@@ -8,8 +8,8 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Operation;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Mage\Core\Api\CacheTypeProcessor;
 use Mage\Core\Api\CacheTypeProvider;
 use Maho\ApiPlatform\EventListener\ApiExceptionListener;
@@ -170,7 +170,7 @@ describe('disable', function (): void {
             ->and(Mage::app()->getCache()->load(Mage_Core_Model_Cache::OPTIONS_CACHE_ID))->toBeFalse();
     })->with([
         'admin' => fn() => expect(cacheViaAdmin('massDisable', [CACHE_PARITY_TYPE]))->toBe(['1 cache type(s) disabled.']),
-        'api' => fn() => expect(cacheViaApi(new Put(), CACHE_PARITY_TYPE, ['enabled' => false])['body']['enabled'])->toBeFalse(),
+        'api' => fn() => expect(cacheViaApi(new Patch(), CACHE_PARITY_TYPE, ['enabled' => false])['body']['enabled'])->toBeFalse(),
         'cli' => fn() => expect(cacheViaCli(new CacheDisable()))->toBe(Command::SUCCESS),
     ]);
 });
@@ -186,7 +186,7 @@ describe('enable', function (): void {
             ->and(Mage::app()->getCache()->load(Mage_Core_Model_Cache::OPTIONS_CACHE_ID))->toBeFalse();
     })->with([
         'admin' => fn() => expect(cacheViaAdmin('massEnable', [CACHE_PARITY_TYPE]))->toBe(['1 cache type(s) enabled.']),
-        'api' => fn() => expect(cacheViaApi(new Put(), CACHE_PARITY_TYPE, ['enabled' => true])['body']['enabled'])->toBeTrue(),
+        'api' => fn() => expect(cacheViaApi(new Patch(), CACHE_PARITY_TYPE, ['enabled' => true])['body']['enabled'])->toBeTrue(),
         'cli' => fn() => expect(cacheViaCli(new CacheEnable()))->toBe(Command::SUCCESS),
     ]);
 
@@ -268,8 +268,8 @@ describe('unknown cache type', function (): void {
             ->and($admin)->toBe(["Cache type 'no_such_type' not found"])
             ->and(cacheStoredOptions())->toBe($before);
     })->with([
-        'enable' => ['massEnable', new Put(), ['enabled' => true]],
-        'disable' => ['massDisable', new Put(), ['enabled' => false]],
+        'enable' => ['massEnable', new Patch(), ['enabled' => true]],
+        'disable' => ['massDisable', new Patch(), ['enabled' => false]],
         'refresh' => ['massRefresh', new Post(name: 'cache_type_refresh'), null],
     ]);
 });

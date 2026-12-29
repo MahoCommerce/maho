@@ -18,8 +18,8 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\Config\ApiResource;
 
 #[ApiResource(
@@ -41,7 +41,7 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('cache-types/read')",
             description: 'Get one cache type by its code, for example config, layout, block_html, full_page, translate, collections or eav.',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/cache-types/{code}',
             requirements: ['code' => '[a-z0-9_]+'],
             uriVariables: ['code' => new Link(fromClass: self::class, identifiers: ['code'])],

@@ -61,7 +61,7 @@ Country listings live under [Directory](#directory) (`/countries`).
 | GET | `/custom-option-file/{optionId}/{key}` | None | Download the file that a shopper uploaded for a file option. A wrong key gives a 403, an option that is not a file option a 404 |
 | GET / POST | `/products/{productId}/bundle-options` | GET=None, POST=Admin/API | Bundle product options |
 | PATCH / DELETE | `/products/{productId}/bundle-options/{id}` | Admin/API | Change / remove a bundle option. `selections` <span class="version-badge">v27.1+</span> is the list of selections after the write: an entry with the `selectionId` of a selection changes that selection and keeps the fields that the entry leaves out, an entry without it adds a selection and needs a `productId`, and a selection that the list leaves out is deleted |
-| GET / PUT | `/products/{productId}/configurable` | GET=None, PUT=Admin/API | Read super-attributes + child IDs / set them all |
+| GET / PATCH | `/products/{productId}/configurable` | GET=None, PATCH=Admin/API | Read the super attributes and the child IDs / change them. `childProductIds` replaces the list of children, and an empty list removes them all. The super attributes cannot change once saved |
 | POST | `/products/{productId}/configurable/children` | Admin/API | Add a child product (body: `{childId: int}`) |
 | DELETE | `/products/{productId}/configurable/children/{childId}` | Admin/API | Remove a child product |
 | GET / POST | `/products/{productId}/downloadable-links` | GET=None, POST=Admin/API | Downloadable links. `linkUrl` is null without an admin or API token that can read products |
