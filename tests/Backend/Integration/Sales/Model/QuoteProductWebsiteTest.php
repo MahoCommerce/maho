@@ -17,9 +17,9 @@ beforeEach(function (): void {
     $this->db = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->db->beginTransaction();
 
-    $this->createProduct = fn(string $type, float $price, array $data = []): int => (int) Mage::getModel('catalog/product')
+    $this->createProduct = fn(float $price): int => (int) Mage::getModel('catalog/product')
         ->setStoreId(0)
-        ->setTypeId($type)
+        ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
         ->setAttributeSetId(Mage::getModel('catalog/product')->getDefaultAttributeSetId())
         ->setSku('quote-website-' . uniqid())
         ->setName('Quote website product')
@@ -30,7 +30,6 @@ beforeEach(function (): void {
         ->setTaxClassId(0)
         ->setWebsiteIds([1])
         ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 100])
-        ->addData($data)
         ->save()
         ->getId();
     $this->removeFromWebsite = fn(int $productId): Mage_Catalog_Model_Product => Mage::getModel('catalog/product')->load($productId)->setWebsiteIds([])->save();
@@ -51,38 +50,12 @@ afterEach(function (): void {
     $this->db->rollBack();
 });
 
-it('removes a product from the cart when the product leaves the website', function (): void {
-    $keptId = ($this->createProduct)(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE, 10.0);
-    $removedId = ($this->createProduct)(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE, 20.0);
-    $quoteId = ($this->createQuote)([$keptId => ['qty' => 1], $removedId => ['qty' => 1]]);
-    expect(($this->loadQuote)($quoteId)->getAllItems())->toHaveCount(2);
-
-    ($this->removeFromWebsite)($removedId);
-
-    $quote = ($this->loadQuote)($quoteId);
-    $productIds = array_map(fn(Mage_Sales_Model_Quote_Item $item): int => (int) $item->getProductId(), $quote->getAllItems());
-    expect(array_values($productIds))->toBe([$keptId])
-        ->and((float) $quote->getSubtotal())->toBe(10.0);
-});
-
-it('counts each item once when the totals are the first thing that reads the items', function (): void {
-    $keptId = ($this->createProduct)(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE, 10.0);
-    $removedId = ($this->createProduct)(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE, 20.0);
-    $quoteId = ($this->createQuote)([$keptId => ['qty' => 1], $removedId => ['qty' => 1]]);
-    ($this->removeFromWebsite)($removedId);
-
-    $quote = ($this->loadQuote)($quoteId)->collectTotals();
-
-    expect((float) $quote->getSubtotal())->toBe(10.0)
-        ->and((float) $quote->getGrandTotal())->toBe(10.0);
-});
-
 /**
  * Put a configurable product of the catalog in a cart, with its first variant.
  *
  * @return array{int, int, int} the ID of the quote, of the configurable product and of the variant
  */
-function quoteWebsiteConfigurable(Closure $createQuote): array
+function quoteWebsiteConfigurable(Closure $createQuote, array $otherRequests = []): array
 {
     $parent = Mage::getResourceModel('catalog/product_collection')
         ->setStoreId(1)
@@ -102,7 +75,8 @@ function quoteWebsiteConfigurable(Closure $createQuote): array
         $superAttribute[$attribute['attribute_id']] = $variant->getData($attribute['attribute_code']);
     }
     $parentId = (int) $parent->getId();
-    return [$createQuote([$parentId => ['qty' => 1, 'super_attribute' => $superAttribute]]), $parentId, (int) $variant->getId()];
+    $requests = $otherRequests + [$parentId => ['qty' => 1, 'super_attribute' => $superAttribute]];
+    return [$createQuote($requests), $parentId, (int) $variant->getId()];
 }
 
 it('blocks a configurable product while its variant is not in the website, and keeps the variant in the cart', function (): void {
@@ -127,12 +101,40 @@ it('blocks a configurable product while its variant is not in the website, and k
         ->and((int) $items[0]->getChildren()[0]->getProductId())->toBe($variantId);
 });
 
-it('removes a configurable product and its variant when the configurable product leaves the website', function (): void {
-    [$quoteId, $parentId] = quoteWebsiteConfigurable($this->createQuote);
+it('removes a product and its variant from the cart and from the totals when the product leaves the website', function (): void {
+    $keptId = ($this->createProduct)(10.0);
+    [$quoteId, $parentId] = quoteWebsiteConfigurable($this->createQuote, [$keptId => ['qty' => 1]]);
 
     ($this->removeFromWebsite)($parentId);
 
+    // A page only reads the cart. The checkout collects the totals before it reads the items.
+    $quotes = [
+        'read' => ($this->loadQuote)($quoteId),
+        'collect first' => ($this->loadQuote)($quoteId)->collectTotals(),
+    ];
+    foreach ($quotes as $case => $quote) {
+        $productIds = array_map(fn(Mage_Sales_Model_Quote_Item $item): int => (int) $item->getProductId(), $quote->getAllItems());
+        expect(array_values($productIds))->toBe([$keptId], $case)
+            ->and((float) $quote->getSubtotal())->toBe(10.0, $case);
+    }
+
+    // A change after the read counts in the totals
+    $quotes['read']->getItemsCollection()->getItemByColumnValue('product_id', $keptId)->setQty(3.0);
+    expect((float) $quotes['read']->collectTotals()->getSubtotal())->toBe(30.0);
+});
+
+it('asks for new shipping rates when a product leaves the website', function (): void {
+    $keptId = ($this->createProduct)(10.0);
+    $removedId = ($this->createProduct)(20.0);
+    $quoteId = ($this->createQuote)([$keptId => ['qty' => 1], $removedId => ['qty' => 1]]);
     $quote = ($this->loadQuote)($quoteId);
-    expect($quote->getAllItems())->toHaveCount(0)
-        ->and((float) $quote->getSubtotal())->toBe(0.0);
+    $quote->getShippingAddress()->setCountryId('US')->setPostcode('90210')->setShippingMethod('flatrate_flatrate')->setCollectShippingRates();
+    $quote->collectTotals()->save();
+    $shippingOfTwo = (float) $quote->getShippingAddress()->getShippingAmount();
+    expect($shippingOfTwo)->toBeGreaterThan(0.0);
+
+    ($this->removeFromWebsite)($removedId);
+
+    $address = ($this->loadQuote)($quoteId)->collectTotals()->getShippingAddress();
+    expect((float) $address->getShippingAmount())->toBe($shippingOfTwo / 2);
 });

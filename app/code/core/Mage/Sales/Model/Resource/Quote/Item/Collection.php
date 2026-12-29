@@ -163,13 +163,14 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
                 $item->checkData();
                 continue;
             }
-            $product = $productCollection->getItemById($item->getProductId());
+            // Check the top item only: a child must stay in the cart, so the order has it when its product returns
             $topItem = $item->getParentItem() ?: $item;
             if (!$productCollection->getItemById($topItem->getProductId())) {
                 $item->isDeleted(true);
                 $recollectQuote = true;
                 continue;
             }
+            $product = $productCollection->getItemById($item->getProductId());
             if ($product) {
                 $product->setCustomOptions([]);
                 $qtyOptions         = [];
@@ -198,12 +199,15 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
 
                 $item->setQtyOptions($qtyOptions)->setProduct($product);
             }
-            // A child without its product stays: its parent has an error, and an order needs both when the product returns
             $item->checkData();
         }
 
         if ($recollectQuote && $this->_quote) {
-            $this->_quote->collectTotals();
+            foreach ($this->_quote->getAllShippingAddresses() as $address) {
+                $address->setCollectShippingRates();
+            }
+            // The caller can still change the cart, so its own collectTotals() call must calculate again
+            $this->_quote->collectTotals()->resetCollectedTotals();
         }
 
         \Maho\Profiler::stop('QUOTE:' . __METHOD__);
