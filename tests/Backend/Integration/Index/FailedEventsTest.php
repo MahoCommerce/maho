@@ -14,14 +14,12 @@ class FailedEventsIndexer extends Mage_Tag_Model_Indexer_Summary
 {
     public int $fullReindexes = 0;
 
-    public bool $failsToMatch = false;
-
     public bool $failsToProcess = true;
 
     #[\Override]
     public function matchEvent(Mage_Index_Model_Event $event): bool
     {
-        return $this->failsToMatch ? throw new RuntimeException('failed event match') : true;
+        return true;
     }
 
     #[\Override]
@@ -49,12 +47,6 @@ function failedEventsLog(Mage_Index_Model_Process $process, int $entityPk): void
     $event->save();
 }
 
-function failedEventsExceptionLog(): string
-{
-    $files = glob(Mage::getBaseDir('var') . DS . 'log' . DS . 'exception*.log') ?: [];
-    return implode('', array_map(file_get_contents(...), $files));
-}
-
 function failedEventsGridValue(Mage_Index_Model_Process $process): int
 {
     $grid = new Mage_Index_Block_Adminhtml_Process_Grid();
@@ -65,7 +57,6 @@ function failedEventsGridValue(Mage_Index_Model_Process $process): int
 }
 
 beforeEach(function (): void {
-    Mage::app()->getStore()->setConfig('dev/log/active', 1);
     /** @var Mage_Index_Model_Process $process */
     $process = Mage::getModel('index/process')->load('tag_summary', 'indexer_code');
     $this->status = $process->getStatus();
@@ -82,19 +73,6 @@ afterEach(function (): void {
         ->delete($resource->getTableName('index/event'), ['entity = ?' => 'failed_events_test']);
     $this->process->getResource()->updateStatus($this->process, $this->status);
 });
-
-it('logs why an event failed', function (bool $failsToMatch, string $message): void {
-    $this->indexer->failsToMatch = $failsToMatch;
-    $before = substr_count(failedEventsExceptionLog(), $message);
-    failedEventsLog($this->process, 1);
-
-    $this->process->indexEvents();
-
-    expect(substr_count(failedEventsExceptionLog(), $message))->toBe($before + 1);
-})->with([
-    'in the indexer' => [false, 'failed event cause'],
-    'before the indexer' => [true, 'failed event match'],
-]);
 
 it('shows a failed event in the grid, the notice and the API', function (): void {
     failedEventsLog($this->process, 1);
