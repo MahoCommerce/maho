@@ -221,7 +221,7 @@ class Mage_Index_Model_Indexer
             }
 
             $needsLock = $this->_anyProcessUsesTmpTables(fn(Mage_Index_Model_Process $process): bool => isset($processIds[$process->getId()]));
-            Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(function () use ($resourceModel, $event, $allowTableChanges): void {
+            Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(function () use ($resourceModel, $event, $processIds, $allowTableChanges): void {
                 $resourceModel->beginTransaction();
                 $this->_allowTableChanges = false;
                 try {
@@ -233,6 +233,16 @@ class Mage_Index_Model_Indexer
                         $this->_allowTableChanges = true;
                         $this->_changeKeyStatus(true);
                         $this->_currentEvent = null;
+                    }
+                    // The event is not saved, so only the status can show that these indexes are out of date
+                    if (!$resourceModel->isInTransaction()) {
+                        foreach (array_keys($processIds) as $processId) {
+                            try {
+                                $this->getProcessById($processId)->changeStatus(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
+                            } catch (Throwable $statusError) {
+                                Mage::logException($statusError);
+                            }
+                        }
                     }
                     throw $e;
                 }
