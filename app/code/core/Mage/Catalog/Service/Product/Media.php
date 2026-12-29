@@ -116,7 +116,7 @@ class Mage_Catalog_Service_Product_Media
 
     /**
      * Change the fields $changes of the gallery image $valueId. A null gives the value of a new image: no label, the
-     * last position, visible, no role.
+     * last position, visible, no role. In a store view, a null label or position shows the default value again.
      *
      * @param array{label?: string|null, position?: int|null, disabled?: bool|null, types?: list<string>|null} $changes
      *     the "types" are all the roles that the image has after the change
@@ -127,12 +127,15 @@ class Mage_Catalog_Service_Product_Media
     {
         $file = $this->getFile($product, $valueId);
         $backend = $product->getResource()->getMediaGalleryBackend();
+        $isStoreView = (int) $product->getStoreId() !== Mage_Core_Model_App::ADMIN_STORE_ID;
         $data = [];
         if (array_key_exists('label', $changes)) {
             $data['label'] = $changes['label'] ?? '';
+            $data['label_use_default'] = $isStoreView && $changes['label'] === null;
         }
         if (array_key_exists('position', $changes)) {
             $data['position'] = $changes['position'] ?? $this->getLastPosition($product, $valueId);
+            $data['position_use_default'] = $isStoreView && $changes['position'] === null;
         }
         if (array_key_exists('disabled', $changes)) {
             $data['disabled'] = (int) $changes['disabled'];
