@@ -272,7 +272,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
         $directions = ['asc', 'desc'];
         $defaultDirection = $this->getOrderDirection($this->getCurrentOrder());
         $dir = strtolower($this->getRequest()->getParam($this->getDirectionVarName(), ''));
-        if ($dir && in_array($dir, $directions)) {
+        if ($dir && in_array($dir, $directions, true)) {
             if ($dir === $defaultDirection) {
                 Mage::getSingleton('catalog/session')->unsSortDirection();
             } else {
@@ -326,7 +326,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      */
     public function setDefaultDirection(string $dir): static
     {
-        if (in_array(strtolower($dir), ['asc', 'desc'])) {
+        if (in_array(strtolower($dir), ['asc', 'desc'], true)) {
             $this->_direction = strtolower($dir);
         }
         return $this;

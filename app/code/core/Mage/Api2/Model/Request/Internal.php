@@ -53,7 +53,7 @@ class Mage_Api2_Model_Request_Internal extends Mage_Api2_Model_Request
     public function setMethod(string $method): static
     {
         $availableMethod = ['GET', 'POST', 'PUT', 'DELETE'];
-        if (in_array($method, $availableMethod)) {
+        if (in_array($method, $availableMethod, true)) {
             $this->_method = $method;
         } else {
             throw new Mage_Api2_Exception('Invalid method provided', Mage_Api2_Model_Server::HTTP_INTERNAL_ERROR);

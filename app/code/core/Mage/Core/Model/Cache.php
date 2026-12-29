@@ -99,7 +99,7 @@ class Mage_Core_Model_Cache
             $options = [];
         }
 
-        if (!in_array($type, ['file', 'redis'])) {
+        if (!in_array($type, ['file', 'redis'], true)) {
             throw new Exception("Supported cache backend are file/redis, $type passed.");
         }
 

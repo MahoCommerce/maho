@@ -374,7 +374,7 @@ describe('Segment Matching Integration', function (): void {
         // Verify all matched customers are in groups 1 or 2
         foreach ($matchedCustomers as $customerId) {
             $customer = Mage::getModel('customer/customer')->load($customerId);
-            expect(in_array((int) $customer->getGroupId(), [1, 2]))->toBeTrue();
+            expect(in_array((int) $customer->getGroupId(), [1, 2], true))->toBeTrue();
             expect($customer->getEmail())->toContain('@grouptest.com');
         }
 
@@ -454,7 +454,7 @@ describe('Segment Matching Integration', function (): void {
         // Verify matched customers are only in groups 0 or 1
         foreach ($matchedCustomers as $customerId) {
             $customer = Mage::getModel('customer/customer')->load($customerId);
-            expect(in_array((int) $customer->getGroupId(), [0, 1]))->toBeTrue();
+            expect(in_array((int) $customer->getGroupId(), [0, 1], true))->toBeTrue();
             expect($customer->getEmail())->toContain('@grouptest.com');
         }
     });

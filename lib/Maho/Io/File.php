@@ -683,7 +683,7 @@ class File extends \Maho\Io
                     continue;
                 }
 
-                if (in_array($entry, $ignoredDirectories)) {
+                if (in_array($entry, $ignoredDirectories, true)) {
                     continue;
                 }
 

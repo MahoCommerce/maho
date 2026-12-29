@@ -630,7 +630,7 @@ class Product extends CrudResource
 
         $minimalPrice = $model->getMinimalPrice() ?: $model->getData('min_price');
         // The index holds 0 for a bundle or a group also when it does not know the price
-        if (!(float) $minimalPrice && in_array($dto->type, ['bundle', 'grouped'])) {
+        if (!(float) $minimalPrice && in_array($dto->type, ['bundle', 'grouped'], true)) {
             $minimalPrice = self::getLowestChildPrice($model);
         }
         if ($minimalPrice !== null) {

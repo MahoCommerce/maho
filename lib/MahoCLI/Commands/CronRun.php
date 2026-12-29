@@ -33,7 +33,7 @@ class CronRun extends BaseMahoCommand
         // Does the user want to run the default system cron jobs?
         $mode = $modeOrJobCode;
         $availableModes = ['default', 'always'];
-        if (in_array($mode, $availableModes)) {
+        if (in_array($mode, $availableModes, true)) {
             try {
                 // Held until this process exits
                 $acquired = Mage::getSingleton('core/lock')->acquire("cron.{$mode}");

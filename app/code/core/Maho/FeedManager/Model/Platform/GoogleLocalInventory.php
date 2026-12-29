@@ -258,7 +258,7 @@ class Maho_FeedManager_Model_Platform_GoogleLocalInventory extends Maho_FeedMana
         ];
 
         $transformed = $map[$normalized] ?? $normalized;
-        return in_array($transformed, $valid) ? $transformed : '';
+        return in_array($transformed, $valid, true) ? $transformed : '';
     }
 
     /**

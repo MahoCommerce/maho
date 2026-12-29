@@ -158,7 +158,7 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
         $attribute = $this->getAttribute($attributeCode);
         array_push($classes, ...explode(' ', $attribute->getFrontend()->getClass()));
 
-        if (in_array($attributeCode, ['firstname', 'middlename', 'lastname', 'prefix', 'suffix', 'taxvat'])) {
+        if (in_array($attributeCode, ['firstname', 'middlename', 'lastname', 'prefix', 'suffix', 'taxvat'], true)) {
             if (!$attribute->getIsVisible()) {
                 $classes = []; // address attribute is not visible thus its validation rules are not applied
             }
