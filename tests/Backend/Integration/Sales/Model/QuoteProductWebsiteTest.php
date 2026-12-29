@@ -10,16 +10,16 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * A cart keeps only the products of its website. A merchant can remove a product from the website while it is in a cart.
+ * A cart keeps only the enabled products of its website. A merchant can remove a product from the website, or disable it, while it is in a cart.
  */
 beforeEach(function (): void {
     Mage::app()->setCurrentStore(1);
     $this->db = Mage::getSingleton('core/resource')->getConnection('core_write');
     $this->db->beginTransaction();
 
-    $this->createProduct = fn(float $price): int => (int) Mage::getModel('catalog/product')
+    $this->createProduct = fn(float $price, string $type = Mage_Catalog_Model_Product_Type::TYPE_SIMPLE): int => (int) Mage::getModel('catalog/product')
         ->setStoreId(0)
-        ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
+        ->setTypeId($type)
         ->setAttributeSetId(Mage::getModel('catalog/product')->getDefaultAttributeSetId())
         ->setSku('quote-website-' . uniqid())
         ->setName('Quote website product')
@@ -33,6 +33,8 @@ beforeEach(function (): void {
         ->save()
         ->getId();
     $this->removeFromWebsite = fn(int $productId): Mage_Catalog_Model_Product => Mage::getModel('catalog/product')->load($productId)->setWebsiteIds([])->save();
+    // Only a save in the admin marks the carts for a new calculation. A test loads no admin events
+    $this->disable = fn(int $productId): Mage_Catalog_Model_Product => Mage::getModel('catalog/product')->load($productId)->setStatus(Mage_Catalog_Model_Product_Status::STATUS_DISABLED)->save();
     $this->loadQuote = fn(int $quoteId): Mage_Sales_Model_Quote => Mage::getModel('sales/quote')->setStoreId(1)->load($quoteId);
     $this->createQuote = function (array $requests): int {
         $quote = Mage::getModel('sales/quote')->setStoreId(1)->setIsActive(true);
@@ -43,6 +45,11 @@ beforeEach(function (): void {
             expect($item)->toBeInstanceOf(Mage_Sales_Model_Quote_Item::class);
         }
         return (int) $quote->collectTotals()->save()->getId();
+    };
+    $this->selectFlatRate = function (int $quoteId): Mage_Sales_Model_Quote {
+        $quote = ($this->loadQuote)($quoteId);
+        $quote->getShippingAddress()->setCountryId('US')->setPostcode('90210')->setShippingMethod('flatrate_flatrate')->setCollectShippingRates();
+        return $quote->collectTotals()->save();
     };
 });
 
@@ -148,14 +155,57 @@ it('asks for new shipping rates when a product leaves the website', function ():
     $keptId = ($this->createProduct)(10.0);
     $removedId = ($this->createProduct)(20.0);
     $quoteId = ($this->createQuote)([$keptId => ['qty' => 1], $removedId => ['qty' => 1]]);
-    $quote = ($this->loadQuote)($quoteId);
-    $quote->getShippingAddress()->setCountryId('US')->setPostcode('90210')->setShippingMethod('flatrate_flatrate')->setCollectShippingRates();
-    $quote->collectTotals()->save();
-    $shippingOfTwo = (float) $quote->getShippingAddress()->getShippingAmount();
+    $shippingOfTwo = (float) ($this->selectFlatRate)($quoteId)->getShippingAddress()->getShippingAmount();
     expect($shippingOfTwo)->toBeGreaterThan(0.0);
 
     ($this->removeFromWebsite)($removedId);
 
     $address = ($this->loadQuote)($quoteId)->collectTotals()->getShippingAddress();
     expect((float) $address->getShippingAmount())->toBe($shippingOfTwo / 2);
+});
+
+it('leaves a disabled product out of the totals and of the shipping price', function (bool $recollectOnLoad): void {
+    $disabledId = ($this->createProduct)(20.0);
+    $quoteId = ($this->createQuote)([($this->createProduct)(10.0) => ['qty' => 1], $disabledId => ['qty' => 1]]);
+    $shippingOfTwo = (float) ($this->selectFlatRate)($quoteId)->getShippingAddress()->getShippingAmount();
+    expect($shippingOfTwo)->toBeGreaterThan(0.0);
+
+    ($this->disable)($disabledId);
+    $this->db->update(Mage::getSingleton('core/resource')->getTableName('sales/quote'), ['trigger_recollect' => (int) $recollectOnLoad], ['entity_id = ?' => $quoteId]);
+    $quote = ($this->loadQuote)($quoteId)->collectTotals()->save();
+
+    expect($quote->getAllItems())->toHaveCount(1);
+    foreach ([$quote, ($this->loadQuote)($quoteId)] as $result) {
+        expect((float) $result->getSubtotal())->toBe(10.0)
+            ->and((float) $result->getShippingAddress()->getShippingAmount())->toBe($shippingOfTwo / 2)
+            ->and((float) $result->getGrandTotal())->toBe(10.0 + $shippingOfTwo / 2);
+    }
+})->with(['admin save' => true, 'save outside the admin' => false]);
+
+it('keeps the price of a virtual product when the only physical product is disabled', function (): void {
+    $disabledId = ($this->createProduct)(20.0);
+    $virtualId = ($this->createProduct)(50.0, Mage_Catalog_Model_Product_Type::TYPE_VIRTUAL);
+    $quoteId = ($this->createQuote)([$virtualId => ['qty' => 1], $disabledId => ['qty' => 1]]);
+
+    ($this->disable)($disabledId);
+    $quote = ($this->loadQuote)($quoteId)->collectTotals();
+
+    expect($quote->isVirtual())->toBeTrue()
+        ->and((float) $quote->getBillingAddress()->getGrandTotal())->toBe(50.0)
+        ->and((float) $quote->getShippingAddress()->getGrandTotal())->toBe(0.0)
+        ->and((float) $quote->getGrandTotal())->toBe(50.0);
+});
+
+it('merges a guest cart without its disabled product', function (): void {
+    [$ownId, $keptId, $disabledId] = [($this->createProduct)(5.0), ($this->createProduct)(10.0), ($this->createProduct)(20.0)];
+    $customerQuoteId = ($this->createQuote)([$ownId => ['qty' => 1]]);
+    $guestQuoteId = ($this->createQuote)([$keptId => ['qty' => 1], $disabledId => ['qty' => 1]]);
+
+    ($this->disable)($disabledId);
+    ($this->loadQuote)($customerQuoteId)->merge(($this->loadQuote)($guestQuoteId))->collectTotals()->save();
+
+    $quote = ($this->loadQuote)($customerQuoteId);
+    $productIds = array_map(fn(Mage_Sales_Model_Quote_Item $item): int => (int) $item->getProductId(), $quote->getAllItems());
+    expect($productIds)->toEqualCanonicalizing([$ownId, $keptId])
+        ->and((float) $quote->getSubtotal())->toBe(15.0);
 });

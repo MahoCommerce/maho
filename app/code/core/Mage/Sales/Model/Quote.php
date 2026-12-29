@@ -1207,25 +1207,24 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Remove each line with a disabled product before the calculation. A removal can make the quote virtual, which
-     * moves the items to the other address, and it changes the shipping rates.
+     * moves the items to the other address, and it changes the shipping rates. Return true when a line is removed.
      */
-    private function removeDisabledItems(): void
+    public function removeDisabledItems(): bool
     {
         if ($this->getIsSuperMode()) {
-            return;
+            return false;
         }
 
-        $itemIds = [];
-        foreach ($this->getAllItems() as $item) {
-            if (!$item->getProduct()?->isVisibleInCatalog()) {
-                $itemIds[] = (int) ($item->getParentItem() ?: $item)->getId();
-            }
+        $isDisabled = static fn(Mage_Sales_Model_Quote_Item $item): bool => !$item->getProduct()?->isVisibleInCatalog();
+        $disabledLines = array_filter(
+            $this->getAllItems(),
+            static fn(Mage_Sales_Model_Quote_Item $item): bool => !$item->getParentItem() && array_any([$item, ...$item->getChildren()], $isDisabled),
+        );
+        if ($disabledLines === []) {
+            return false;
         }
-        if ($itemIds === []) {
-            return;
-        }
-        foreach (array_unique($itemIds) as $itemId) {
-            $this->removeItem($itemId);
+        foreach ($disabledLines as $line) {
+            $this->deleteItem($line);
         }
 
         $this->resetCollectedTotals();
@@ -1233,6 +1232,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         foreach ($this->getAllShippingAddresses() as $address) {
             $address->setCollectShippingRates();
         }
+        return true;
     }
 
     /**
