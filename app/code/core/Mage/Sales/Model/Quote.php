@@ -946,10 +946,17 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         $buyRequest = Mage::helper('catalog/product')->addParamsToBuyRequest($buyRequest, $params);
 
         $buyRequest->setResetCount(true);
-        $resultItem = $this->addProduct($product, $buyRequest);
-
-        if (is_string($resultItem)) {
-            Mage::throwException($resultItem);
+        // The result replaces this item, so the stock check must not count both
+        $oldQty = $item->getQty();
+        $item->setData('qty', 0);
+        try {
+            $resultItem = $this->addProduct($product, $buyRequest);
+            if (is_string($resultItem)) {
+                Mage::throwException($resultItem);
+            }
+        } catch (Throwable $e) {
+            $item->setData('qty', $oldQty);
+            throw $e;
         }
 
         if ($resultItem->getParentItem()) {
