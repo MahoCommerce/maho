@@ -807,6 +807,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         $parentItem = null;
         $errors = [];
         $items = [];
+        $oldQtys = [];
         foreach ($cartCandidates as $candidate) {
             // Child items can be sticked together only within their parent
             $stickWithinParent = $candidate->getParentProductId() ? $parentItem : null;
@@ -827,6 +828,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             /**
              * We specify qty after we know about parent (for stock)
              */
+            $oldQtys[] = $item->getQty();
             $item->addQty($candidate->getCartQty());
 
             // collect errors instead of throwing first one
@@ -838,6 +840,12 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             }
         }
         if ($errors !== []) {
+            // A caller can ignore the exception and save the cart, so an existing line gets its old quantity back
+            foreach ($items as $index => $item) {
+                if ($oldQtys[$index] > 0 && !$item->getParentItem()) {
+                    $item->setQty($oldQtys[$index]);
+                }
+            }
             Mage::throwException(implode("\n", $errors));
         }
 
