@@ -209,6 +209,7 @@ The cart page and the checkout of the storefront and the API use the same rules 
 | GET | `/customers/{id}` | Customer/Admin/API | Get customer by ID |
 | POST | `/customers` | None | Register a customer |
 | PATCH | `/customers/me` | Customer/API | Change some fields of the current customer profile |
+| PATCH | `/customers/{id}` | Admin/API | Change some fields of a customer |
 | POST | `/customers/me/password` | Customer/API | Change password |
 | GET | `/customers/me` | Customer/API | Get current authenticated customer |
 | GET | `/customers/me/orders` | Customer/API | List own orders |
@@ -686,6 +687,9 @@ REST `GET /giftcards/{id}` is **admin-only and keyed by numeric ID**. A public *
 | DELETE | `/blog-posts/{id}` | Admin/API | Delete blog post |
 | GET | `/blog-categories` | None | List blog categories |
 | GET | `/blog-categories/{id}` | None | Get blog category |
+| POST | `/blog-categories` | Admin/API | Create blog category |
+| PATCH | `/blog-categories/{id}` | Admin/API | Change some fields of a blog category |
+| DELETE | `/blog-categories/{id}` | Admin/API | Delete blog category |
 
 A read without a backend token follows the storefront. It gives 404 when the output of `Maho_Blog` is
 disabled for the store view (System > Configuration > Advanced > Advanced). A category read also gives 404

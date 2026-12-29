@@ -17,7 +17,6 @@ use Mage_Downloadable_Model_Link;
 use Mage_Downloadable_Model_Product_Type;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Trait\ProductLoaderTrait;
-use Symfony\Bundle\SecurityBundle\Security;
 
 final class DownloadableLinkProcessor extends \Maho\ApiPlatform\Processor
 {
@@ -59,39 +58,44 @@ final class DownloadableLinkProcessor extends \Maho\ApiPlatform\Processor
      */
     private function applyBody(Mage_Downloadable_Model_Link $link, RequestInput $input, ?array $sent): void
     {
-        $isWritten = static fn(string $field): bool => $sent === null || in_array($field, $sent, true);
-        if ($isWritten('title')) {
+        if (self::isSent('title', $sent)) {
             $link->setData('title', $input->string('title') ?? '');
         }
-        if ($isWritten('price')) {
+        if (self::isSent('price', $sent)) {
             $link->setPrice($input->float('price') ?? 0.0);
         }
-        if ($isWritten('sortOrder')) {
+        if (self::isSent('sortOrder', $sent)) {
             $link->setSortOrder($input->int('sortOrder', 'sort_order') ?? 0);
         }
-        if ($isWritten('numberOfDownloads')) {
+        if (self::isSent('numberOfDownloads', $sent)) {
             $link->setNumberOfDownloads($input->int('numberOfDownloads', 'number_of_downloads') ?? 0);
         }
-        if ($isWritten('isShareable')) {
+        if (self::isSent('isShareable', $sent)) {
             $link->setData('is_shareable', $input->int('isShareable', 'is_shareable') ?? Mage_Downloadable_Model_Link::LINK_SHAREABLE_CONFIG);
         }
-        if ($isWritten('linkType')) {
+        if (self::isSent('linkType', $sent)) {
             $link->setLinkType($input->string('linkType', 'link_type') ?? 'url');
         }
-        if ($isWritten('linkUrl') && $link->getLinkType() === 'url') {
+        if (self::isSent('linkUrl', $sent) && $link->getLinkType() === 'url') {
             $link->setLinkUrl($input->string('linkUrl', 'link_url') ?? '');
         }
-        if ($isWritten('sampleType') || $isWritten('sampleUrl')) {
-            $this->applySample($link, $input, $isWritten('sampleUrl'));
+        if (self::isSent('sampleType', $sent) || self::isSent('sampleUrl', $sent)) {
+            $this->applySample($link, $input, $sent);
         }
     }
 
     /**
      * A sample URL makes the sample a URL. Without a URL and without a type, the link has no sample.
+     *
+     * @param list<string>|null $sent
      */
-    private function applySample(Mage_Downloadable_Model_Link $link, RequestInput $input, bool $isUrlWritten): void
+    private function applySample(Mage_Downloadable_Model_Link $link, RequestInput $input, ?array $sent): void
     {
+        $isUrlWritten = self::isSent('sampleUrl', $sent);
         $url = $isUrlWritten ? (string) $input->string('sampleUrl', 'sample_url') : (string) $link->getSampleUrl();
+        if ($url === '' && !self::isSent('sampleType', $sent) && $link->getSampleType() === 'file') {
+            return;
+        }
         $type = $input->string('sampleType', 'sample_type') ?: ($isUrlWritten && $url !== '' ? 'url' : null);
         $link->setSampleType($type);
         $link->setSampleUrl($type === 'url' ? $url : null);

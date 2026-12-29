@@ -35,7 +35,7 @@ final class DownloadableLinkProvider extends \Maho\ApiPlatform\Provider
      *
      * @return DownloadableLink[]
      */
-    public function getLinks(Mage_Catalog_Model_Product $product, bool $withLinkUrl = false): array
+    private function getLinks(Mage_Catalog_Model_Product $product, bool $withLinkUrl): array
     {
         /** @var \Mage_Downloadable_Model_Product_Type $typeInstance */
         $typeInstance = $product->getTypeInstance(true);

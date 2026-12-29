@@ -19,7 +19,7 @@ use Maho\ApiPlatform\Trait\ProductLoaderTrait;
 use Symfony\Bundle\SecurityBundle\Security;
 
 /**
- * @phpstan-import-type NewSelection from \Mage_Bundle_Service_Option
+ * @phpstan-import-type SelectionInput from \Mage_Bundle_Service_Option
  */
 final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
 {
@@ -66,20 +66,19 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
         }
         $input = RequestInput::of($body);
         $sent = $this->sentProperties($operation, $context);
-        $isWritten = static fn(string $field): bool => $sent === null || in_array($field, $sent, true);
-        if ($isWritten('title')) {
+        if (self::isSent('title', $sent)) {
             $option->setData('title', $input->string('title') ?? '');
         }
-        if ($isWritten('type')) {
+        if (self::isSent('type', $sent)) {
             $option->setType($input->string('type') ?? 'select');
         }
-        if ($isWritten('required')) {
+        if (self::isSent('required', $sent)) {
             $option->setRequired($input->bool('required') ?? true);
         }
-        if ($isWritten('position')) {
+        if (self::isSent('position', $sent)) {
             $option->setPosition($input->int('position') ?? 0);
         }
-        $selections = $isWritten('selections') ? $this->parseSelections($input) : null;
+        $selections = self::isSent('selections', $sent) ? $this->parseSelections($input) : null;
         $option = $service->save($product, $option, $selections, $this->allowedWebsiteIds($user));
 
         return $this->provider->getBundleOption($this->loadProduct($productId, Mage_Catalog_Model_Product_Type::TYPE_BUNDLE), (int) $option->getId());
@@ -89,7 +88,7 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
      * Return the selections of the request. An entry with the ID of a selection holds only the fields that it sends, and
      * another entry gets the value of a new selection for each field that it leaves out.
      *
-     * @return list<NewSelection>
+     * @return list<SelectionInput>
      */
     private function parseSelections(RequestInput $input): array
     {

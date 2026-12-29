@@ -173,6 +173,7 @@ class Category extends CrudResource
     public int $level = 0;
 
     #[Groups(['category:read'])]
+    #[ApiProperty(description: 'Position among the categories of the same parent. A null keeps the position')]
     public ?int $position = null;
 
     #[Groups(['category:read'])]
@@ -281,7 +282,7 @@ class Category extends CrudResource
      *
      * @var array<numeric-string, int>|null Map of productId => position (write only, existing assignments)
      */
-    #[ApiProperty(description: 'Positions to set on already-assigned products: {"productId": position}', readable: false)]
+    #[ApiProperty(description: 'Positions to set on already-assigned products: {"productId": position}. A null keeps the positions', readable: false)]
     public ?array $productPositions = null;
 
     /** @var string[]|null Attribute codes whose store override reverts to the default value; only valid with an explicit ?store= scope */

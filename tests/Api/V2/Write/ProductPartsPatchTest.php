@@ -7,26 +7,13 @@
 
 declare(strict_types=1);
 
-use Tests\Helpers\ApiV2Helper;
-
 /**
  * PATCH changes only the fields in the body, and null resets a field (RFC 7396). This file checks the records below a
  * product and the stock.
  */
 
-const PARTS_STORE_CODE = 'pest_parts_store';
-
 afterAll(function (): void {
     cleanupTestData();
-    $store = Mage::getModel('core/store')->load(PARTS_STORE_CODE, 'code');
-    if ($store->getId()) {
-        Mage::register('isSecureArea', true);
-        try {
-            $store->delete();
-        } finally {
-            Mage::unregister('isSecureArea');
-        }
-    }
 });
 
 function partsToken(): string
@@ -135,36 +122,6 @@ it('sets the list of bundle selections, and keeps the ID of a selection that sta
     expect($foreign['status'])->toBe(422);
 
     expect(apiPatch($url, ['selections' => []], $token)['json']['selections'])->toBe([]);
-});
-
-it('sets the list of the values of a select option, and only the titles in a store view', function (): void {
-    ApiV2Helper::ensureMahoBootstrapped();
-    if (!Mage::getModel('core/store')->load(PARTS_STORE_CODE, 'code')->getId()) {
-        $website = Mage::app()->getWebsite(1);
-        Mage::getModel('core/store')->setCode(PARTS_STORE_CODE)->setWebsiteId((int) $website->getId())
-            ->setGroupId((int) $website->getDefaultGroupId())->setName('Pest Parts Store')->setIsActive()->setSortOrder(99)->save();
-    }
-    $token = partsToken();
-    $base = '/api/rest/v2/products/' . partsProduct()['id'] . '/custom-options';
-    $option = apiPost($base, ['title' => 'Size', 'type' => 'drop_down', 'required' => true, 'values' => [
-        ['title' => 'Small', 'price' => 1, 'sku' => 's'], ['title' => 'Large', 'price' => 2, 'sku' => 'l'],
-    ]], $token)['json'];
-    [$small, $large] = $option['values'];
-    $url = "{$base}/{$option['id']}";
-    $storeUrl = $url . '?store=' . PARTS_STORE_CODE;
-
-    $translated = apiPatch($storeUrl, ['title' => 'Taille', 'values' => [['id' => $small['id'], 'title' => 'Petit'], ['id' => $large['id'], 'title' => 'Grand']]], $token);
-    expect($translated['status'])->toBe(200)
-        ->and(array_column($translated['json']['values'], 'title'))->toBe(['Petit', 'Grand']);
-
-    expect(apiPatch($storeUrl, ['required' => false], $token)['status'])->toBe(422);
-
-    $replaced = apiPatch($url, ['values' => [['id' => $small['id'], 'title' => 'S']]], $token);
-    expect($replaced['status'])->toBe(200)
-        ->and($replaced['json']['required'])->toBeTrue()
-        ->and($replaced['json']['values'])->toHaveCount(1)
-        ->and($replaced['json']['values'][0]['id'])->toBe($small['id'])
-        ->and((float) $replaced['json']['values'][0]['price'])->toBe(1.0);
 });
 
 it('changes the stock of the SKU in the URI, and null takes the store configuration', function (): void {

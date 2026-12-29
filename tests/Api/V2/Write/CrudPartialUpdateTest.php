@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 /**
- * PATCH changes only the fields in the body (RFC 7396) and PUT replaces the record (RFC 9110), on each CRUD resource.
+ * PATCH changes only the fields in the body (RFC 7396), on each CRUD resource.
  *
  * @group write
  */

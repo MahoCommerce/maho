@@ -76,8 +76,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         $this->normalizeProductPositions($data);
 
         if (isset($uriVariables['id'])) {
-            $sent = array_map(strval(...), array_keys($this->parseRequestBody($context['request'] ?? null)));
-            return $this->handleUpdate((int) $uriVariables['id'], $data, $user, $sent);
+            return $this->handleUpdate((int) $uriVariables['id'], $data, $user, $this->sentProperties($operation, $context) ?? []);
         }
 
         $category = $service->newCategory($data->parentId ?? StoreContext::getRootCategoryId(), $user->getAllowedStoreIds());
@@ -147,13 +146,14 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
     private function readAttributes(Mage_Catalog_Model_Category $category, Category $data, ?array $sent): array
     {
         [$values, $resets] = $this->collectAttributeData($category, $data, $sent);
-        $custom = $data->customAttributes ?? [];
         $definitions = array_intersect_key(CustomAttributes::userDefined(Mage_Catalog_Model_Category::ENTITY), $category->getAttributes());
-        $values += array_diff_key($this->collectCustomAttributeData($category, $custom), array_filter($custom, is_null(...)));
-        $isCustomReset = $sent === null || in_array('customAttributes', $sent, true) && $data->customAttributes === null;
+        $custom = self::isSent('customAttributes', $sent) ? $data->customAttributes ?? [] : [];
+        $customResets = StoreScopeWrite::resettableNulls($category, array_intersect_key($custom, $definitions));
+        $values += $this->collectCustomAttributeData($category, array_diff_key($custom, $customResets));
+        $isCustomReset = $sent === null || self::isSent('customAttributes', $sent) && $data->customAttributes === null;
         $resets = [
             ...array_values(array_diff($resets, ['position'])),
-            ...array_keys(array_filter($custom, is_null(...))),
+            ...array_keys($customResets),
             ...($isCustomReset ? array_keys(array_diff_key($definitions, $custom)) : []),
         ];
         [$defaults, $useDefault] = StoreScopeWrite::resetValues($category, $resets, self::NEW_CATEGORY);
@@ -172,7 +172,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         $values = [];
         $missing = [];
         foreach (self::ATTRIBUTE_FIELDS as $property => $code) {
-            if ($fields !== null && !in_array($property, $fields, true)) {
+            if (!self::isSent($property, $fields)) {
                 continue;
             }
             $value = $data->$property;
@@ -187,7 +187,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Make each product position an integer. As for the other fields, null leaves the stored value.
+     * Make each product position an integer. A null leaves the stored position.
      */
     private function normalizeProductPositions(Category $data): void
     {

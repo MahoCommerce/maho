@@ -42,7 +42,7 @@ final class BlogCategoryProcessor extends \Maho\ApiPlatform\Processor
         /** @var BlogCategory $data */
         $sent = $this->sentProperties($operation, $context);
         $data->applyToModel($category, $sent, $oldData === null ? null : $service->newCategory());
-        if ($data->stores !== null && ($sent === null || in_array('stores', $sent, true))) {
+        if ($data->stores !== null && self::isSent('stores', $sent)) {
             $category->setData('stores', $this->resolveStoreIds($data->stores, $user));
         }
         $this->validateEntityStoreAccess($category->getStores(), $user, 'BlogCategory');

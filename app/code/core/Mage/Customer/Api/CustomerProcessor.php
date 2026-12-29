@@ -226,7 +226,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             $customer->setWebsiteId($data->websiteId);
         }
         $this->applyProfile($customer, $data, $sent);
-        if (self::isWritten('groupId', $sent)) {
+        if (self::isSent('groupId', $sent)) {
             // A customer without a group gets the default group of the store
             $data->groupId === null ? $customer->unsetData('group_id')->getGroupId() : $customer->setGroupId($data->groupId);
         }
@@ -244,13 +244,13 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     private function applyProfile(\Mage_Customer_Model_Customer $customer, Customer $data, array $sent): void
     {
         foreach (['email', 'firstname', 'lastname'] as $field) {
-            if (self::isWritten($field, $sent)) {
+            if (self::isSent($field, $sent)) {
                 $customer->setData($field, (string) $data->{$field});
             }
         }
         $profile = $this->extractProfileFields($data);
         foreach (['prefix', 'middlename', 'suffix', 'gender', 'dob'] as $field) {
-            if (self::isWritten($field, $sent)) {
+            if (self::isSent($field, $sent)) {
                 $customer->setData($field, $profile[$field] ?? null);
             }
         }
@@ -263,17 +263,9 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
      */
     private function applyCustomAttributes(\Mage_Customer_Model_Customer $customer, string $formCode, Customer $data, array $sent): void
     {
-        if (self::isWritten('customAttributes', $sent)) {
+        if (self::isSent('customAttributes', $sent)) {
             CustomAttributes::apply($customer, $formCode, $data->customAttributes ?? [], isReplace: $data->customAttributes === null);
         }
-    }
-
-    /**
-     * @param list<string>|null $sent
-     */
-    private static function isWritten(string $property, ?array $sent): bool
-    {
-        return $sent === null || in_array($property, $sent, true);
     }
 
     private function changePassword(
@@ -493,13 +485,13 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
      */
     private function applyAdminOnlyFields(\Mage_Customer_Model_Customer $customer, Customer $data, ?array $sent): void
     {
-        if (self::isWritten('taxvat', $sent)) {
+        if (self::isSent('taxvat', $sent)) {
             $customer->setData('taxvat', $data->taxvat === '' ? null : $data->taxvat);
         }
-        if (self::isWritten('isActive', $sent)) {
+        if (self::isSent('isActive', $sent)) {
             $customer->setData('is_active', (int) ($data->isActive ?? true));
         }
-        if (self::isWritten('disableAutoGroupChange', $sent)) {
+        if (self::isSent('disableAutoGroupChange', $sent)) {
             $customer->setData('disable_auto_group_change', (int) $data->disableAutoGroupChange);
         }
     }

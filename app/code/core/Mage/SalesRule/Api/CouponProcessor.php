@@ -130,11 +130,13 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
             'discountStep' => 0,
             'simpleFreeShipping' => 0,
             'applyToShipping' => false,
-            'customerGroupIds' => \Mage::getResourceModel('customer/group_collection')->getAllIds(),
             'websiteIds' => [\Maho\ApiPlatform\Service\StoreContext::getStore()->getWebsiteId()],
             'minimumSubtotal' => 0,
             'expirationDate' => null,
         ];
+        if ($isComplete || array_key_exists('customerGroupIds', $data)) {
+            $data['customerGroupIds'] ??= \Mage::getResourceModel('customer/group_collection')->getAllIds();
+        }
         $data = $isComplete ? $data + $defaults : $data;
         foreach ($data as $field => $value) {
             $data[$field] = $value ?? $defaults[$field] ?? null;

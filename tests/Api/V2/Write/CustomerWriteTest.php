@@ -521,6 +521,22 @@ describe('GraphQL address mutations', function (): void {
             ->and(Mage::getModel('customer/address')->load($addressId)->getCity())->toBe('Torino');
     });
 
+    it('stores the new region ID when only the region of an address changes', function () use ($createAddress): void {
+        [$create] = createTestCustomer();
+        $customerId = (int) $create['json']['id'];
+        $regions = array_column(apiGet('/api/rest/v2/countries/US')['json']['availableRegions'], 'id', 'code');
+        $addressId = $createAddress($customerId);
+        Mage::getModel('customer/address')->load($addressId)->setCountryId('US')->setRegionId((int) $regions['TX'])->save();
+
+        gqlQuery(
+            'mutation { updateAddress(input: {id: "' . $addressId . '", region: "CA"}) { address { city } } }',
+            [],
+            customerToken($customerId),
+        );
+
+        expect((int) Mage::getModel('customer/address')->load($addressId)->getRegionId())->toBe((int) $regions['CA']);
+    });
+
     it('updates an address that the id names as an IRI', function () use ($createAddress): void {
         [$create] = createTestCustomer();
         $customerId = (int) $create['json']['id'];

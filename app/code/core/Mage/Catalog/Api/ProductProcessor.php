@@ -19,6 +19,7 @@ use Mage_Catalog_Model_Product_Type;
 use Mage_Catalog_Model_Product_Visibility;
 use Mage_Catalog_Service_Product;
 use Mage\CatalogInventory\Api\StockUpdateProcessor;
+use Mage_CatalogInventory_Service_Stock;
 use Mage_Core_Exception_Input;
 use Mage_Core_Exception_NoSuchEntity;
 use Maho\ApiPlatform\Security\ApiUser;
@@ -114,7 +115,7 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         }
 
         $request = $context['request'] ?? null;
-        $sent = array_map(strval(...), array_keys($this->parseRequestBody($request)));
+        $sent = $this->sentProperties($operation, $context) ?? [];
         $isFast = $request?->headers->get('X-Fast-Update') === 'true' || $request?->query->get('fast') === 'true';
         // The fast path writes attribute values only, so a change of the SKU or the attribute set takes the full path
         if ($isFast && array_intersect(['sku', 'attributeSetId'], $sent) === []) {
@@ -141,7 +142,7 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         if ($data->categoryIds !== []) {
             $product->setCategoryIds(array_map(intval(...), $data->categoryIds));
         }
-        $this->applyStockData($product, $this->toStockData($data));
+        $this->applyStockData($product, $this->toStockData($data, null));
         $service->save($product);
         $this->logApiActivity('catalog/product', 'create', null, $product);
 
@@ -160,25 +161,24 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         $service->assertInStores($product, $user->getAllowedStoreIds());
         $this->assertSameType($product, $data, $sent);
         $oldData = $product->getData();
-        $isWritten = static fn(string $field): bool => in_array($field, $sent, true);
 
-        if ($isWritten('sku')) {
+        if (self::isSent('sku', $sent)) {
             $product->setSku($data->sku);
         }
-        if ($isWritten('attributeSetId')) {
+        if (self::isSent('attributeSetId', $sent)) {
             $product->setAttributeSetId($data->attributeSetId ?? $service->newProduct()->getAttributeSetId());
         }
         [$values, $useDefault] = $this->readAttributes($product, $data, $sent);
         $product->addData($values);
         $service->useDefault($product, $useDefault);
-        if ($isWritten('websiteIds')) {
+        if (self::isSent('websiteIds', $sent)) {
             $allowedStoreIds = $user->getAllowedStoreIds();
             $service->setWebsiteIds($product, $data->websiteIds ?? $service->getDefaultWebsiteIds(StoreContext::getStoreId(), $allowedStoreIds), $allowedStoreIds);
         }
-        if ($isWritten('categoryIds')) {
+        if (self::isSent('categoryIds', $sent)) {
             $product->setCategoryIds(array_map(intval(...), $data->categoryIds));
         }
-        $this->applyStockData($product, $this->toStockData($data, true));
+        $this->applyStockData($product, $this->toStockData($data, $sent));
 
         // A store view write stores only the fields of the request.
         StoreScopeWrite::keepInheritedValues($product, $oldData, $values);
@@ -205,7 +205,7 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
             $product,
             $values,
             $useDefault,
-            $this->toStockData($data, true),
+            $this->toStockData($data, $sent),
             in_array('categoryIds', $sent, true) ? $data->categoryIds : null,
             in_array('websiteIds', $sent, true) ? $data->websiteIds ?? $service->getDefaultWebsiteIds(StoreContext::getStoreId(), $allowedStoreIds) : null,
             $allowedStoreIds,
@@ -237,13 +237,15 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
     private function readAttributes(Mage_Catalog_Model_Product $product, Product $data, ?array $sent): array
     {
         [$values, $resets] = $this->collectAttributeData($data, $sent);
-        $custom = $data->customAttributes ?? [];
-        $values += array_diff_key($this->collectCustomAttributeData($product, $data), array_filter($custom, is_null(...)));
-        $isCustomReset = $sent === null || in_array('customAttributes', $sent, true) && $data->customAttributes === null;
+        $definitions = Product::customAttributeDefinitions($product);
+        $custom = self::isSent('customAttributes', $sent) ? $data->customAttributes ?? [] : [];
+        $customResets = StoreScopeWrite::resettableNulls($product, array_intersect_key($custom, $definitions));
+        $values += $this->collectCustomAttributeData($product, array_diff_key($custom, $customResets));
+        $isCustomReset = $sent === null || self::isSent('customAttributes', $sent) && $data->customAttributes === null;
         $resets = [
             ...$resets,
-            ...array_keys(array_filter($custom, is_null(...))),
-            ...($isCustomReset ? array_keys(array_diff_key(Product::customAttributeDefinitions($product), $custom)) : []),
+            ...array_keys($customResets),
+            ...($isCustomReset ? array_keys(array_diff_key($definitions, $custom)) : []),
         ];
         [$defaults, $useDefault] = StoreScopeWrite::resetValues($product, $resets, self::service()->newProduct()->getData());
         return [$values + $defaults, [...array_map(strval(...), $data->useDefault ?? []), ...$useDefault]];
@@ -262,7 +264,7 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         $values = [];
         $missing = [];
         foreach (self::SCALAR_ATTRIBUTE_FIELDS + self::DATE_ATTRIBUTE_FIELDS as $property => $code) {
-            if ($fields !== null && !in_array($property, $fields, true)) {
+            if (!self::isSent($property, $fields)) {
                 continue;
             }
             $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $code);
@@ -291,18 +293,19 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
      * A user-defined attribute must be in the set of $product, because the nightly eav_clean_orphaned_records cron
      * deletes a value whose attribute is not in the set.
      *
+     * @param array<string, mixed> $attributes
      * @return array<string, mixed>
      * @throws Mage_Core_Exception_Input
      */
-    private function collectCustomAttributeData(Mage_Catalog_Model_Product $product, Product $data): array
+    private function collectCustomAttributeData(Mage_Catalog_Model_Product $product, array $attributes): array
     {
-        if (empty($data->customAttributes)) {
+        if ($attributes === []) {
             return [];
         }
         $values = new \Maho\DataObject();
         CustomAttributes::apply(
             $values,
-            $data->customAttributes,
+            $attributes,
             Product::customAttributeDefinitions(),
             array_keys(Product::customAttributeDefinitions($product)),
         );
@@ -311,17 +314,20 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Return the stock change of the request: the stockData map, in snake case or camel case, and the stockQty
-     * shortcut. With $isMergePatch, a null in the map gives the value of a new stock item.
+     * shortcut. In a PATCH, a null gives the value of a new stock item: for one column, or for the whole map.
      *
+     * @param list<string>|null $sent the fields to read, or null for all of them
      * @return array<string, float|int>
      */
-    private function toStockData(Product $data, bool $isMergePatch = false): array
+    private function toStockData(Product $data, ?array $sent): array
     {
-        $stockData = StockUpdateProcessor::readColumns($data->stockData ?? [], 'stockData', $isMergePatch);
-        if (!isset($stockData['qty']) && $data->stockQty !== null) {
+        $stockData = self::isSent('stockData', $sent)
+            ? $data->stockData ?? array_fill_keys(array_keys(Mage_CatalogInventory_Service_Stock::COLUMNS), null)
+            : [];
+        if (!isset($stockData['qty']) && self::isSent('stockQty', $sent)) {
             $stockData['qty'] = $data->stockQty;
         }
-        return $stockData;
+        return StockUpdateProcessor::readColumns($stockData, 'stockData', $sent !== null);
     }
 
     /**

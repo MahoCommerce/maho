@@ -98,7 +98,7 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
             'imageSizeY' => ['image_size_y', $input->int('imageSizeY', 'image_size_y')],
         ];
         foreach ($fields as $field => [$column, $value]) {
-            if ($sent === null || in_array($field, $sent, true)) {
+            if (self::isSent($field, $sent)) {
                 $option->setData($column, $value);
             }
         }
@@ -106,7 +106,7 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
         if (!$isNew && ($useDefault = $input->stringList('useDefault', 'use_default')) !== null) {
             $option->setData('use_default', $useDefault);
         }
-        $rows = $input->rows('values') ?? ($sent === null || in_array('values', $sent, true) ? [] : null);
+        $rows = $input->rows('values') ?? (self::isSent('values', $sent) ? [] : null);
         if ($rows !== null) {
             $option->setData('values', array_map(fn(RequestInput $row): array => $this->readValue($row, $isNew), array_values($rows)));
         }

@@ -38,7 +38,7 @@ final class BlogPostProcessor extends \Maho\ApiPlatform\Processor
         /** @var BlogPost $data */
         $sent = $this->sentProperties($operation, $context);
         $data->applyToModel($post, $sent, $oldData === null ? null : $service->newPost());
-        if ($data->stores !== null && ($sent === null || in_array('stores', $sent, true))) {
+        if ($data->stores !== null && self::isSent('stores', $sent)) {
             $post->setData('stores', $this->resolveStoreIds($data->stores, $user));
         }
         $this->validateEntityStoreAccess($post->getStores(), $user, 'BlogPost');

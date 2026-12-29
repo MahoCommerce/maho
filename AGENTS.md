@@ -187,7 +187,6 @@ public function getTailwindContent(): iterable {}
   body is always complete, such as a list of tier prices or one configuration value. A
   processor that writes from the DTO needs `read: false` on the `Patch`: the serializer then builds a
   DTO with the sent values only.
-  `tests/Backend/Unit/Maho/ApiPlatform/UpdateMethodTest.php` fails on a resource with both methods.
 - Every REST write refuses an unknown field, a read-only field and a value of the wrong type with one
   400 that names each field (`StrictBodyResourceMetadataCollectionFactory`). Do not set
   `allow_extra_attributes` in a core resource. A read-only property with a writable twin names it with

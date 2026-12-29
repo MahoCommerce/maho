@@ -53,7 +53,7 @@ Write the field changes of each call: the new names, the new types and the new v
 If neither source has a counterpart, mark the row "no counterpart". Do not invent an endpoint, a parameter or a field.
 
 STEP 3: REPLACE THE AUTHENTICATION
-- Make one client for all v2 calls. Send and accept application/json.
+- Make one client for all v2 calls. Send and accept application/json. A PATCH sends application/merge-patch+json.
 - Read the base URL from the configuration of the integration, in the same way as the legacy URL. Do not write a store URL in code. Use <STORE_URL>/api/rest/v2 only in the test configuration.
 - Get a token with POST /auth/token and the client_credentials grant. Send it as "Authorization: Bearer <token>".
 - Keep the token until expires_in. If a request gives 401, get a new token one time and send the request again.

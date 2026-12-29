@@ -33,17 +33,14 @@ final class StoreScopeWrite
      */
     public static function resetValues(\Mage_Catalog_Model_Abstract $model, array $codes, array $defaults): array
     {
-        $isStoreView = (int) $model->getStoreId() !== \Mage_Core_Model_App::ADMIN_STORE_ID;
-        $resource = $model->getResource();
-        assert($resource instanceof \Mage_Catalog_Model_Resource_Abstract);
         $values = [];
         $useDefault = [];
         foreach ($codes as $code) {
-            $attribute = $resource->getAttribute($code);
-            if (!$attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute || !$attribute->getId()) {
+            $attribute = self::attribute($model, $code);
+            if ($attribute === null) {
                 continue;
             }
-            if ($isStoreView && !$attribute->isScopeGlobal() && !$attribute->getBackend()->isStatic()) {
+            if (self::hasStoreViewValue($model, $attribute)) {
                 $useDefault[] = $code;
                 continue;
             }
@@ -51,6 +48,37 @@ final class StoreScopeWrite
             $values[$code] = $defaults[$code] ?? ($default === '' ? null : $default);
         }
         return [$values, $useDefault];
+    }
+
+    /**
+     * Return the entries of $values that are null and whose attribute has a value to go back to: a default value, or
+     * the value of all store views in a store view. Another null is an empty value, which a required attribute refuses.
+     *
+     * @param array<string, mixed> $values
+     * @return array<string, null>
+     */
+    public static function resettableNulls(\Mage_Catalog_Model_Abstract $model, array $values): array
+    {
+        return array_filter($values, static function (mixed $value, string $code) use ($model): bool {
+            $attribute = $value === null ? self::attribute($model, $code) : null;
+            return $attribute !== null && (self::hasStoreViewValue($model, $attribute) || (string) $attribute->getDefaultValue() !== '');
+        }, ARRAY_FILTER_USE_BOTH);
+    }
+
+    private static function attribute(\Mage_Catalog_Model_Abstract $model, string $code): ?\Mage_Catalog_Model_Resource_Eav_Attribute
+    {
+        $resource = $model->getResource();
+        assert($resource instanceof \Mage_Catalog_Model_Resource_Abstract);
+        $attribute = $resource->getAttribute($code);
+        return $attribute instanceof \Mage_Catalog_Model_Resource_Eav_Attribute && $attribute->getId() ? $attribute : null;
+    }
+
+    /** Whether $model has a store view and $attribute can have a value for each store view. */
+    private static function hasStoreViewValue(\Mage_Catalog_Model_Abstract $model, \Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool
+    {
+        return (int) $model->getStoreId() !== \Mage_Core_Model_App::ADMIN_STORE_ID
+            && !$attribute->isScopeGlobal()
+            && !$attribute->getBackend()->isStatic();
     }
 
     /**

@@ -34,7 +34,7 @@ final class EmailTemplateProcessor extends \Maho\ApiPlatform\Processor
         /** @var EmailTemplate $data */
         $sent = $this->sentProperties($operation, $context);
         $data->applyToModel($template, $sent, $oldData === null ? null : $service->newTemplate());
-        if ($sent === null || in_array('templateType', $sent, true)) {
+        if (self::isSent('templateType', $sent)) {
             // The service refuses the type 0, which stands for a name that is not text, html or builder
             $template->setTemplateType(EmailTemplate::TYPES[$data->templateType ?? EmailTemplate::TYPE_HTML] ?? 0);
         }

@@ -214,6 +214,16 @@ abstract class Processor implements ProcessorInterface
     }
 
     /**
+     * Whether the request writes $field.
+     *
+     * @param list<string>|null $sent the result of sentProperties()
+     */
+    protected static function isSent(string $field, ?array $sent): bool
+    {
+        return $sent === null || in_array($field, $sent, true);
+    }
+
+    /**
      * Throw a 400 that names each key of $body that is not in $fields. Use it for a body that the serializer does not
      * read, so that an unknown field is an error and not a value that the write ignores.
      *

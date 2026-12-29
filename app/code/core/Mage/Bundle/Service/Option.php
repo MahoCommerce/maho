@@ -25,7 +25,7 @@ use Mage_Catalog_Model_Product as Product;
  * - selection_price_value, selection_price_type: the price of the selection, fixed (0) or percent (1)
  * - selection_can_change_qty, is_default: 1 when the customer can change the quantity, and when the selection is
  *   selected first
- * @phpstan-type NewSelection array{selection_id?: int, product_id?: int, selection_qty?: float, selection_price_value?: float, selection_price_type?: int, selection_can_change_qty?: int, is_default?: int, position?: int}
+ * @phpstan-type SelectionInput array{selection_id?: int, product_id?: int, selection_qty?: float, selection_price_value?: float, selection_price_type?: int, selection_can_change_qty?: int, is_default?: int, position?: int}
  */
 class Mage_Bundle_Service_Option
 {
@@ -59,7 +59,7 @@ class Mage_Bundle_Service_Option
      * it holds, an array without it adds a selection, and the selections that the list leaves out are deleted. Without
      * this list, the selections stay.
      *
-     * @param list<NewSelection>|null $selections
+     * @param list<SelectionInput>|null $selections
      * @param list<int>|null $websiteIds with a list, the product of each new selection must be in one of these websites
      * @throws Mage_Core_Exception_Input for an invalid option or selection
      * @throws Mage_Core_Exception_Forbidden for a selection product outside $websiteIds
@@ -82,9 +82,9 @@ class Mage_Bundle_Service_Option
     }
 
     /**
-     * @param list<NewSelection>|null $newSelections the selections of $target after the save, or null to keep them
+     * @param list<SelectionInput>|null $selectionInputs the selections of $target after the save, or null to keep them
      */
-    private function write(Product $product, Option $target, ?array $newSelections, bool $delete): void
+    private function write(Product $product, Option $target, ?array $selectionInputs, bool $delete): void
     {
         $product = Mage::getService('catalog/product')->getById((int) $product->getId());
         $resource = Mage::getSingleton('core/resource');
@@ -123,8 +123,8 @@ class Mage_Bundle_Service_Option
         }
 
         $targetSelections = $selectionsByOption[(int) $target->getId()] ?? [];
-        if ($newSelections !== null) {
-            $targetSelections = $this->mergeSelections($targetSelections, $newSelections);
+        if ($selectionInputs !== null) {
+            $targetSelections = $this->mergeSelections($targetSelections, $selectionInputs);
         }
         if ($delete) {
             $targetSelections = array_map(fn(array $selection): array => ['delete' => '1'] + $selection, $targetSelections);
@@ -139,22 +139,22 @@ class Mage_Bundle_Service_Option
     }
 
     /**
-     * Return the selections $new in the format of the admin product save, with a delete of each selection of $stored
-     * that $new leaves out.
+     * Return the selections $inputs in the format of the admin product save, with a delete of each selection of $stored
+     * that $inputs leaves out.
      *
      * @param list<BundleSelectionData> $stored
-     * @param list<NewSelection> $new
+     * @param list<SelectionInput> $inputs
      * @return list<BundleSelectionData>
      * @throws Mage_Core_Exception_Input for a selection without a product, or a "selection_id" that is not in $stored
      *     or comes twice
      */
-    private function mergeSelections(array $stored, array $new): array
+    private function mergeSelections(array $stored, array $inputs): array
     {
         $helper = Mage::helper('bundle');
         $errors = new Mage_Core_Exception_Input();
         $stored = array_column($stored, null, 'selection_id');
         $result = [];
-        foreach ($new as $index => $selection) {
+        foreach ($inputs as $index => $selection) {
             $id = $selection['selection_id'] ?? null;
             if ($id !== null && !isset($stored[$id])) {
                 $errors->addError('selections', $helper->__('Selection at index %s has an ID that is not a selection of the option, or that an earlier selection has', $index));

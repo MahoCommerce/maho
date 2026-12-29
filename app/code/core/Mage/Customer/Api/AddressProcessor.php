@@ -76,7 +76,7 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
             return $this->save($data, $customerId, null);
         }
         $sent = $this->sentProperties($operation, $context) ?? [];
-        $isAttributeReset = in_array('customAttributes', $sent, true) && $data->customAttributes === null;
+        $isAttributeReset = self::isSent('customAttributes', $sent) && $data->customAttributes === null;
         $data = $this->merge(Address::fromCustomerAddress($address, $this->getCustomerService()->getById($customerId)), $data, $sent);
         return $this->save($data, $customerId, $address, $isAttributeReset);
     }
@@ -90,10 +90,14 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
     {
         // Without the field, the stored values stay: the form of the current group is not checked again
         $stored->customAttributes = null;
+        $hadRegionId = $stored->regionId !== null;
         foreach ($sent as $property) {
             $stored->{$property} = $data->{$property};
         }
-        $this->matchRegion($stored, in_array('region', $sent, true), in_array('regionId', $sent, true));
+        $stored->isDefaultBilling ??= false;
+        $stored->isDefaultShipping ??= false;
+        // A null for an ID that the address does not have changes nothing
+        $this->matchRegion($stored, self::isSent('region', $sent), self::isSent('regionId', $sent) && ($hadRegionId || $stored->regionId !== null));
         return $stored;
     }
 
@@ -210,7 +214,7 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         if (array_key_exists('regionId', $args)) {
             $dto->regionId = $input->int('regionId');
         }
-        $this->matchRegion($dto, array_key_exists('region', $args), array_key_exists('regionId', $args));
+        $this->matchRegion($dto, isset($args['region']), isset($args['regionId']));
         foreach (['isDefaultBilling', 'isDefaultShipping'] as $flag) {
             $value = $input->bool($flag);
             if ($value !== null) {

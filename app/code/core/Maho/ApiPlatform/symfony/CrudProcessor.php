@@ -140,7 +140,7 @@ class CrudProcessor extends Processor
     /** Whether the request writes $property: a PATCH writes only the fields in its body. */
     protected function isWritten(string $property): bool
     {
-        return $this->sentProperties === null || in_array($property, $this->sentProperties, true);
+        return self::isSent($property, $this->sentProperties);
     }
 
     private function isStoreScoped(): bool

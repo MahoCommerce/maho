@@ -194,7 +194,7 @@ A representative slice of the catalogue:
 |---|---|
 | Catalog | `catalog_products_*`, `catalog_categories_*` |
 | System | `system_attributes_*`, `system_attribute_sets_*` |
-| Inventory | `catalog_inventory_update`, `catalog_inventory_bulk_update` |
+| Inventory | `catalog_inventory_update`, `catalog_inventory_bulk_create` |
 | Sales | `sales_orders_*`, `sales_orders_invoices_list`, `sales_orders_credit_memos_*`, `sales_orders_shipments_*`, `sales_coupons_*` |
 | Customers | `customers_customers_*`, `customers_addresses_*`, `customers_customer_groups_*`, `customers_carts_*` |
 | Content | `content_cms_pages_*`, `content_cms_blocks_*`, `content_blog_posts_*` |

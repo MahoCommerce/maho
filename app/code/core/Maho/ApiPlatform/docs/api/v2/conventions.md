@@ -29,6 +29,8 @@ Use `PATCH` with the content type `application/merge-patch+json` to change a rec
 
 A record has no `PUT`, because a `PUT` replaces the record and erases each field that the client leaves out. A `PUT` answers `405`. Some paths take a `PUT` whose body is always complete: a list, such as the tier prices of a product, or a single value, such as a configuration setting.
 
+Two groups of records do not reset every field on a `null`. An attribute keeps a flag, a number or a code, such as `isSearchable`. A price rule answers `422` for a flag or a number, such as `sortOrder`.
+
 The fields of a gift card, a review or a revocation request that never change answer `400` in a `PATCH`.
 
 ---
