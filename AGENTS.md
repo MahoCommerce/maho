@@ -195,6 +195,11 @@ public function getTailwindContent(): iterable {}
   and an inline `openapi:` request body, and the processor checks its keys with
   `rejectUnknownFields()` and a constant list. Never add an input class for it. `OPEN_BODIES` lists the
   older actions that still skip the check: it only shrinks
+- A REST list refuses an unknown query parameter with a 400. Declare each filter that the provider reads with
+  `parameters: ['state' => new ListFilter('...')]` on the `GetCollection`. The args of the GraphQL `collection_query`
+  are filters of the list on the base path already. The filters reach OpenAPI and the MCP tool from there
+- A `POST` that creates a record answers 201 (the default). A `POST` that runs an action on a record that exists takes
+  `status: 200`
 - Pick the status code by what went wrong (RFC 9110). 400: the request cannot be read, such as
   invalid JSON, a value of the wrong type or shape, or a bad query string or header. 401: the client
   did not prove who it is. 403: the client is known and may not do the action. 404: the record in

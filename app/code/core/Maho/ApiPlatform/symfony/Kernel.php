@@ -226,6 +226,7 @@ class Kernel extends BaseKernel
             'defaults' => [
                 'route_prefix' => '/rest/v2',
                 'pagination_enabled' => true,
+                'pagination_client_items_per_page' => true,
                 'pagination_items_per_page' => 20,
                 'pagination_maximum_items_per_page' => 100,
                 'cache_headers' => [
@@ -328,7 +329,7 @@ class Kernel extends BaseKernel
                 'allow_credentials' => false,
                 'allow_methods' => ['GET', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE', 'QUERY'],
                 'allow_headers' => ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Idempotency-Key'],
-                'expose_headers' => ['Link', 'Deprecation', 'Sunset'],
+                'expose_headers' => ['Link', EventListener\PaginationHeadersListener::TOTAL_HEADER, 'Deprecation', 'Sunset'],
                 'max_age' => 3600,
             ],
             'paths' => [
@@ -442,6 +443,11 @@ class Kernel extends BaseKernel
             ->arg('$debug', '%kernel.debug%')
             ->tag('kernel.event_subscriber');
 
+        // Priority 160: inside the MCP factory at 150, which reads the filters that this one adds
+        $services->set(Metadata\ListFilterResourceMetadataCollectionFactory::class)
+            ->decorate('api_platform.metadata.resource.metadata_collection_factory', null, 160)
+            ->arg('$decorated', new Reference(Metadata\ListFilterResourceMetadataCollectionFactory::class . '.inner'));
+
         // Priority 140: outside every metadata factory but the cache, like the
         // MCP factory at 150, so operations arrive fully resolved.
         $services->set(Metadata\SelfResolvingWriteResourceMetadataCollectionFactory::class)
@@ -538,6 +544,15 @@ class Kernel extends BaseKernel
             ->autoconfigure(false)
             ->decorate('api_platform.state_provider.main', null, 400)
             ->arg('$decorated', new Reference(State\QueryBodyFiltersProvider::class . '.inner'));
+
+        $services->set(State\UnknownQueryParameterProvider::class)
+            ->autoconfigure(false)
+            ->decorate('api_platform.state_provider.main', null, 400)
+            ->arg('$decorated', new Reference(State\UnknownQueryParameterProvider::class . '.inner'));
+
+        $services->set(OpenApi\ErrorResponsesFactory::class)
+            ->decorate('api_platform.openapi.factory')
+            ->arg('$decorated', new Reference(OpenApi\ErrorResponsesFactory::class . '.inner'));
 
         // A property that names an EnumSource gets its live values as an enum, in the
         // OpenAPI document and in every JSON schema. The MCP factory below gets the same.

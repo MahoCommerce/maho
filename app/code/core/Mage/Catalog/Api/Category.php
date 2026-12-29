@@ -43,6 +43,8 @@ use Symfony\Component\Serializer\Attribute\Groups;
             uriTemplate: '/categories',
             security: 'true',
             description: 'Get category tree. Admin and API tokens with category access also get inactive categories',
+            paginationItemsPerPage: 100,
+            paginationMaximumItemsPerPage: 500,
         ),
         new Post(
             uriTemplate: '/categories',

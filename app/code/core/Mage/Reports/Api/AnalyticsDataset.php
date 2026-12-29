@@ -26,6 +26,7 @@ use ApiPlatform\Metadata\GetCollection;
             description: 'List the datasets that the caller may read, each with its metrics (code, label, format), dimensions, filter fields '
                 . '(with the values of a field with a short list), scopes, date fields and ready-made reports (presets). '
                 . 'Use the codes in the report tool.',
+            paginationEnabled: false,
         ),
     ],
     security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",

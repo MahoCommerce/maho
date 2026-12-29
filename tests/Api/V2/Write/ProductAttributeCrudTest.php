@@ -238,13 +238,13 @@ describe('Product attribute options', function (): void {
         expect($create['json']['options'])->toBe([]);
 
         $red = apiPost(PATTR_PATH . "/{$id}/options", ['label' => 'Red', 'sortOrder' => 2], $token);
-        expect($red['status'])->toBe(200)
+        expect($red['status'])->toBe(201)
             ->and($red['json']['options'])->toHaveCount(1)
             ->and($red['json']['options'][0]['label'])->toBe('Red');
         $redId = (int) $red['json']['options'][0]['value'];
 
         $blue = apiPost(PATTR_PATH . "/{$id}/options", ['label' => 'Blue', 'sortOrder' => 1, 'isDefault' => true], $token);
-        expect($blue['status'])->toBe(200)
+        expect($blue['status'])->toBe(201)
             ->and(array_column($blue['json']['options'], 'label'))->toBe(['Blue', 'Red'])
             ->and($blue['json']['defaultValue'])->toBe($blue['json']['options'][0]['value']);
         $blueId = (int) $blue['json']['options'][0]['value'];

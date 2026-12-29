@@ -30,6 +30,7 @@ use ApiPlatform\Metadata\Post;
             ],
             security: 'true',
             description: 'Get downloadable links for a product',
+            paginationEnabled: false,
         ),
         new Post(
             uriTemplate: '/products/{productId}/downloadable-links',

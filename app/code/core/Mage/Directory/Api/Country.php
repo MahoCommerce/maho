@@ -33,6 +33,7 @@ use Maho\ApiPlatform\CrudResource;
             uriTemplate: '/countries',
             security: 'true',
             description: 'Get all available countries',
+            paginationEnabled: false,
         ),
     ],
     security: 'true',

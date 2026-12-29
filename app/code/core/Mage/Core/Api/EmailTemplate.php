@@ -35,6 +35,8 @@ use Maho\Config\ApiResource;
             name: 'list_default_email_templates',
             security: "is_granted('ROLE_ADMIN') or is_granted('email-templates/read')",
             description: 'List the built-in default email templates shipped with Maho. These are not stored in the database and have no id. Use get_default_email_template to read the full text of one, then create a database template from it with origTemplateCode set to the default code.',
+            paginationItemsPerPage: 100,
+            paginationMaximumItemsPerPage: 500,
         ),
         new Get(
             uriTemplate: '/email-templates/defaults/{code}',

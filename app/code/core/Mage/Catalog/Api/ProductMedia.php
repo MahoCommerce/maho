@@ -33,6 +33,7 @@ use ApiPlatform\Metadata\Post;
             ],
             security: 'true',
             description: 'List gallery images for a product',
+            paginationEnabled: false,
         ),
         new Post(
             uriTemplate: '/products/{productId}/media',

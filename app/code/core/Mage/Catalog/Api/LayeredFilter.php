@@ -31,6 +31,7 @@ use ApiPlatform\Metadata\GraphQl\Query;
             uriTemplate: '/layered-filters',
             security: 'true',
             description: 'Get available filters for a category',
+            paginationEnabled: false,
         ),
     ],
     security: 'true',

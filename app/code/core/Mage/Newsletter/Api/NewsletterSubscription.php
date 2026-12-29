@@ -38,12 +38,14 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
         new Post(
             uriTemplate: '/newsletter/subscribe',
             name: 'subscribe_rest',
+            status: 200,
             security: 'true',
             description: 'Subscribe to newsletter',
         ),
         new Post(
             uriTemplate: '/newsletter/unsubscribe',
             name: 'unsubscribe_rest',
+            status: 200,
             security: 'true',
             description: 'Unsubscribe from newsletter',
         ),

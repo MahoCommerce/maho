@@ -14,6 +14,8 @@ use ApiPlatform\Metadata\Patch;
 use Maho\ApiPlatform\Metadata\CustomAttributeSchema;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
+use Maho\ApiPlatform\Metadata\ListFilter;
+use Maho\ApiPlatform\Metadata\ListFilterResourceMetadataCollectionFactory;
 use Maho\ApiPlatform\Metadata\ValueLists;
 use Maho\Config\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -80,6 +82,12 @@ use Symfony\Component\Serializer\Attribute\Groups;
             uriTemplate: '/products',
             security: 'true',
             description: 'Get product collection. Admin and API tokens with product access see every status and visibility, their search matches part of the name or the SKU, and they can filter by sku (partial match), status (enabled or disabled) and type. Every caller can filter by any product attribute, such as the manufacturer, the brand or the color, with attributeFilters',
+            parameters: [
+                'urlKey' => new ListFilter('Only the product with this URL key'),
+                'fullDetail' => new ListFilter('True to get every field of each product, as in the single product', type: 'boolean'),
+            ],
+            // attr_color=5 filters by the attribute color
+            extraProperties: [ListFilterResourceMetadataCollectionFactory::QUERY_PARAMETERS => ['attr_*']],
         ),
         new HttpQuery(
             uriTemplate: '/products',

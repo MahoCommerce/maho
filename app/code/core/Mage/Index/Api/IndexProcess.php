@@ -35,6 +35,7 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('index-processes/read')",
             description: 'List the index processes of System > Index Management with their status (pending, working or require_reindex), '
                 . 'mode (real_time updates the index on save, manual waits for a reindex) and updateRequired (true when unprocessed or failed events exist).',
+            paginationEnabled: false,
         ),
         new Get(
             uriTemplate: '/index-processes/{id}',

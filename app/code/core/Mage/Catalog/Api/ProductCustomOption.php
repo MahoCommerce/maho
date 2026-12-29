@@ -34,6 +34,7 @@ use ApiPlatform\Metadata\Post;
             ],
             security: 'true',
             description: 'Get all custom options for a product',
+            paginationEnabled: false,
         ),
         new Get(
             uriTemplate: '/custom-option-file/{optionId}/{key}',

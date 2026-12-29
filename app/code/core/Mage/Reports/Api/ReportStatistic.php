@@ -29,6 +29,7 @@ use ApiPlatform\OpenApi\Model\RequestBody;
             uriTemplate: '/reports/statistics',
             security: "is_granted('ROLE_ADMIN') or is_granted('reports/read')",
             description: 'List the aggregated reports with the time of the last refresh of their statistics (updatedAt, null when they were never refreshed). Response: totalItems and member',
+            paginationEnabled: false,
         ),
         new Post(
             uriTemplate: '/reports/statistics/refresh',

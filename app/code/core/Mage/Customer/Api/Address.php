@@ -59,6 +59,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             uriTemplate: '/addresses',
             description: 'List all addresses for the authenticated customer',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/read')",
+            paginationEnabled: false,
         ),
         new Post(
             name: 'create_my_address',
@@ -71,6 +72,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             uriTemplate: '/customers/me/addresses',
             description: 'List all addresses for the authenticated customer',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/read')",
+            paginationEnabled: false,
         ),
         new Post(
             name: 'create_me_address',
@@ -107,6 +109,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             ],
             description: 'List all addresses for a customer',
             security: "is_granted('ROLE_ADMIN') or is_granted('addresses/read')",
+            paginationEnabled: false,
         ),
         new Post(
             name: 'create_customer_address',

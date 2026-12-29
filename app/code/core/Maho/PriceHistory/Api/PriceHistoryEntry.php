@@ -14,6 +14,7 @@ use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use Mage\Catalog\Api\Product;
+use Maho\ApiPlatform\Metadata\ListFilter;
 use Maho\Config\ApiResource;
 
 /**
@@ -36,6 +37,12 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('price-history/read')",
             description: 'List the recorded prices of a product, newest first. Query: websiteId, customerGroupId, '
                 . 'page and itemsPerPage (default 100, max 500).',
+            paginationItemsPerPage: 100,
+            paginationMaximumItemsPerPage: 500,
+            parameters: [
+                'websiteId' => new ListFilter('Only the prices of this website', type: 'integer'),
+                'customerGroupId' => new ListFilter('Only the prices of this customer group', type: 'integer'),
+            ],
         ),
     ],
     security: "is_granted('ROLE_ADMIN') or is_granted('price-history/read')",

@@ -205,7 +205,7 @@ describe('MCP tool catalogue', function (): void {
         expect(array_keys($tools['sales_orders_list']['inputSchema']['properties'] ?? []))
             ->toContain('status', 'updatedSince', 'incrementId', 'email', 'emailLike');
         expect(array_keys($tools['sales_customers_me_orders_list']['inputSchema']['properties'] ?? []))
-            ->toEqualCanonicalizing(['page', 'itemsPerPage']);
+            ->toEqualCanonicalizing(['page', 'itemsPerPage', 'status']);
         expect(array_keys($tools['sales_revocation_requests_list']['inputSchema']['properties'] ?? []))
             ->toContain('processedStatus');
     });

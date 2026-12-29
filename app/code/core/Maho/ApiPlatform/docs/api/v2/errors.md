@@ -46,7 +46,7 @@ Some endpoints emit domain-specific `error` codes beyond the status-derived ones
 
 | Status | `error` | Meaning |
 |--------|---------|---------|
-| 400 | `bad_request`, `invalid_request`, `unsupported_grant_type` | The request cannot be read: invalid JSON, a value of the wrong type or shape, an unknown field, or a bad query string or header. The OAuth token endpoints also return `400`, as RFC 6749 requires. |
+| 400 | `bad_request`, `invalid_request`, `unsupported_grant_type` | The request cannot be read: invalid JSON, a value of the wrong type or shape, an unknown field, an unknown query parameter of a list, or a bad query string or header. The OAuth token endpoints also return `400`, as RFC 6749 requires. |
 | 401 | `unauthorized`, `invalid_client`, `invalid_credentials` | Authentication required or credentials rejected (e.g. an expired token, or a wrong password on the token endpoint or on the GraphQL `loginCustomer` mutation) |
 | 403 | `forbidden` | Authenticated but lacking permission for this operation |
 | 404 | `not_found`, `protocol_disabled` | The resource in the URL or the route does not exist (e.g. the bundle options of a product that is not a bundle, or an unknown product link type), or the protocol is disabled |

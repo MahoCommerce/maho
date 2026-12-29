@@ -34,6 +34,7 @@ use ApiPlatform\Metadata\Put;
             name: 'get_related_links',
             security: 'true',
             description: 'Get related product links',
+            paginationEnabled: false,
         ),
         new Put(
             uriTemplate: '/products/{productId}/links/related',
@@ -74,6 +75,7 @@ use ApiPlatform\Metadata\Put;
             name: 'get_cross_sell_links',
             security: 'true',
             description: 'Get cross-sell product links',
+            paginationEnabled: false,
         ),
         new Put(
             uriTemplate: '/products/{productId}/links/cross-sell',
@@ -114,6 +116,7 @@ use ApiPlatform\Metadata\Put;
             name: 'get_up_sell_links',
             security: 'true',
             description: 'Get up-sell product links',
+            paginationEnabled: false,
         ),
         new Put(
             uriTemplate: '/products/{productId}/links/up-sell',

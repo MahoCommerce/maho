@@ -146,7 +146,7 @@ The `customAttributes` field of products, categories, customers, addresses, CMS 
 | PATCH | `/carts/{id}/items/{itemId}` | Customer/Admin/API | Change the `qty` or the `customPrice` of a cart item. Only a staff token can send `customPrice`, and `null` gives the catalog price again |
 | DELETE | `/carts/{id}/items/{itemId}` | Customer/Admin/API | Remove cart item |
 | GET | `/carts/{id}/totals` | Customer/Admin/API | Get cart totals |
-| POST | `/carts/{id}/coupon` | Customer/Admin/API | Apply coupon code |
+| PUT | `/carts/{id}/coupon` | Customer/Admin/API | Apply coupon code |
 | DELETE | `/carts/{id}/coupon` | Customer/Admin/API | Remove coupon |
 | POST | `/carts/{id}/giftcards` | Customer/Admin/API | Apply gift card |
 | DELETE | `/carts/{id}/giftcards/{code}` | Customer/Admin/API | Remove gift card |
@@ -174,7 +174,7 @@ The checkout sub-resources mirror the guest-cart flow so a logged-in customer ca
 | PATCH | `/guest-carts/{id}/items/{itemId}` | None | Change the `qty` of a cart item |
 | DELETE | `/guest-carts/{id}/items/{itemId}` | None | Remove cart item |
 | GET | `/guest-carts/{id}/totals` | None | Get cart totals |
-| POST | `/guest-carts/{id}/coupon` | None | Apply coupon code |
+| PUT | `/guest-carts/{id}/coupon` | None | Apply coupon code |
 | DELETE | `/guest-carts/{id}/coupon` | None | Remove coupon |
 | POST | `/guest-carts/{id}/giftcards` | None | Apply gift card |
 | DELETE | `/guest-carts/{id}/giftcards/{code}` | None | Remove gift card |

@@ -24,6 +24,7 @@ use Maho\ApiPlatform\CrudResource;
             name: 'list_currencies',
             security: 'true',
             description: 'Get available currencies with exchange rates',
+            paginationEnabled: false,
         ),
     ],
     security: 'true',

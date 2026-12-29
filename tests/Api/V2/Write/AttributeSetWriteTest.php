@@ -163,7 +163,7 @@ describe('Attribute set groups and attributes', function (): void {
         $attribute = asetCreateAttribute();
 
         $group = apiPost(ASET_PATH . "/{$setId}/groups", ['name' => 'Pest group'], $token);
-        expect($group['status'])->toBe(200);
+        expect($group['status'])->toBe(201);
         $groups = array_column($group['json']['groups'], null, 'name');
         expect($groups)->toHaveKey('Pest group');
         $groupId = (int) $groups['Pest group']['id'];

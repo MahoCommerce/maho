@@ -29,6 +29,7 @@ use ApiPlatform\Metadata\Post;
             ],
             security: 'true',
             description: 'Get super attributes and child product IDs',
+            paginationEnabled: false,
         ),
         new Patch(
             uriTemplate: '/products/{productId}/configurable',

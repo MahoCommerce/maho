@@ -77,7 +77,6 @@ use Maho\Config\ApiResource;
             uriTemplate: '/attributes/{id}/options',
             name: 'attribute_option_create',
             requirements: ['id' => '\d+'],
-            status: 200,
             deserialize: false,
             openapi: new OpenApiOperation(requestBody: new RequestBody(content: new \ArrayObject(['application/json' => ['schema' => [
                 'type' => 'object',

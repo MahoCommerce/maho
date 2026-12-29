@@ -318,6 +318,21 @@ describe('GET /api/rest/v2/products - Price Filtering', function (): void {
         }
     });
 
+    it('gives the total and the link to the next page in the headers of a plain JSON list', function (): void {
+        $response = apiGet('/api/rest/v2/products?itemsPerPage=1&sortBy=name', null, ['Accept' => 'application/json']);
+
+        expect($response['json'])->toHaveCount(1)
+            ->and((int) apiHeader($response, 'X-Total-Count'))->toBeGreaterThan(1)
+            ->and(implode(', ', Tests\Helpers\ApiV2Helper::headersByName($response['headers'])['link']))->toMatch('#products\?page=2&itemsPerPage=1&sortBy=name>; rel="next"#');
+    });
+
+    it('rejects a filter with a wrong name', function (): void {
+        $response = apiGet('/api/rest/v2/products?categoryIdd=3');
+
+        expect($response['status'])->toBe(400)
+            ->and($response['json']['message'])->toContain('categoryIdd');
+    });
+
     it('rejects a sortBy field that is not allowlisted', function (): void {
         $response = apiGet('/api/rest/v2/products?sortBy=' . urlencode('(SELECT 1)'));
         expect($response['status'])->toBe(400);

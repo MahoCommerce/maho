@@ -33,6 +33,7 @@ use Maho\Config\ApiResource;
             uriTemplate: '/cache-types',
             security: "is_granted('ROLE_ADMIN') or is_granted('cache-types/read')",
             description: 'List the cache types of System > Cache Management with their state: enabled (the type is in use) and invalidated (the stored data is out of date and the type needs a refresh).',
+            paginationEnabled: false,
         ),
         new Get(
             uriTemplate: '/cache-types/{code}',

@@ -103,6 +103,21 @@ final class WidgetAttributes {}
 
 The attribute is repeatable, a single class can carry several declarations with different `uriTemplate` / `operations` sets that share one permission identity (the Cms `Media` DTO uses this pattern for `/media` and `/media/{path}`). Just give each attribute the same `mahoId` and the compiler unions their segments and GraphQL fields under one registry entry.
 
+### Filters of a list
+
+A REST list refuses a query parameter that it does not know, so declare each filter that the provider reads:
+
+```php
+new GetCollection(
+    uriTemplate: '/my-resources',
+    parameters: ['state' => new ListFilter('Only the records in this state', enum: ['open', 'closed'])],
+),
+```
+
+The args of the GraphQL query `collection_query` are filters of the list on the base path of the resource already, so do not declare them again. The API document and the MCP tool show both.
+
+A list with a page size of its own names it with `paginationItemsPerPage` and `paginationMaximumItemsPerPage`. A list that returns every item takes `paginationEnabled: false`. These settings change the API document only: the provider reads the page with `extractPagination()`.
+
 ### Request bodies
 
 Every REST `POST`, `PUT` and `PATCH` answers `400` when its body has an unknown field, a read-only field or a value of the wrong type. The answer names each field in `details.errors`. The serializer reads the body into the class of the resource, so the body of an operation must use the fields of that class.

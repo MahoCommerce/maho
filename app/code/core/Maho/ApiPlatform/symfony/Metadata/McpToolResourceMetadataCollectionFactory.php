@@ -16,7 +16,6 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\CollectionOperationInterface;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\ErrorResource;
-use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\McpTool;
 use ApiPlatform\Metadata\McpToolCollection;
@@ -110,10 +109,8 @@ final readonly class McpToolResourceMetadataCollectionFactory implements Resourc
     private function deriveTools(string $resourceClass, ApiResource $resource): array
     {
         $prefix = $this->toolNamePrefix($resourceClass, $resource);
-        $listArguments = $this->listArguments($resource);
 
         $tools = [];
-        $canonical = $this->canonicalCollectionName($resource);
         foreach ($resource->getOperations() ?? [] as $sourceName => $operation) {
             // NotExposed is injected by API Platform for resources with no item GET so
             // an IRI can still be generated. It routes nowhere, so it isn't a tool.
@@ -137,7 +134,7 @@ final readonly class McpToolResourceMetadataCollectionFactory implements Resourc
                 continue;
             }
 
-            $arguments = $sourceName === $canonical ? $this->withQueryParameters($listArguments, $operation) : [];
+            $arguments = $operation instanceof CollectionOperationInterface ? $this->listArguments($operation) : [];
 
             $tools[$name] = $this->buildTool(
                 $name,
@@ -206,51 +203,18 @@ final readonly class McpToolResourceMetadataCollectionFactory implements Resourc
     }
 
     /**
-     * What a list tool accepts beyond pagination.
-     *
-     * Providers read collection filters from `$context['filters']` / `$context['args']`,
-     * which is ad-hoc PHP with nothing machine-readable behind it, so a derived tool has
-     * no way to advertise them. The resource's canonical GraphQL collection query does
-     * declare them, in the same key namespace (see `ProductProvider::getCollection()`,
-     * which merges the two), and GraphQL clients keep it honest.
-     *
-     * There is one canonical collection query per resource, so its args go to the one
-     * collection operation on the resource's own base path. Scoped variants
-     * (`/customers/me/orders` beside `/orders`) read a different set in the provider,
-     * and advertising a filter one ignores is worse than advertising nothing.
+     * What a list tool accepts beyond pagination: the query parameters that the collection operation
+     * declares, see {@see ListFilterResourceMetadataCollectionFactory}.
      *
      * @return ArgumentSchema
      */
-    private function listArguments(ApiResource $resource): array
+    private function listArguments(HttpOperation $operation): array
     {
-        foreach ($resource->getGraphQlOperations() ?? [] as $operation) {
-            if (!$operation instanceof QueryCollection || $operation->getName() !== 'collection_query') {
-                continue;
-            }
-
-            // Resources use either key: `args` replaces the generated cursor-pagination
-            // args, `extraArgs` sits alongside them. Both carry filters.
-            return $this->argumentSchema(($operation->getArgs() ?? []) + ($operation->getExtraArgs() ?? []));
-        }
-
-        return [];
-    }
-
-    /**
-     * Add the query parameters that the collection operation declares, such as a {@see ListFilter}.
-     * A resource without a GraphQL list query declares its filters here. A GraphQL arg with the
-     * same name wins.
-     *
-     * @param ArgumentSchema $arguments
-     * @return ArgumentSchema
-     */
-    private function withQueryParameters(array $arguments, HttpOperation $operation): array
-    {
-        $properties = $arguments['properties'] ?? [];
-        $required = $arguments['required'] ?? [];
+        $properties = [];
+        $required = [];
         foreach ($operation->getParameters() ?? [] as $key => $parameter) {
             $key = $parameter->getKey() ?? $key;
-            if (!$parameter instanceof QueryParameterInterface || isset($properties[$key])) {
+            if (!$parameter instanceof QueryParameterInterface) {
                 continue;
             }
             $schema = $parameter->getSchema() ?? [];
@@ -258,79 +222,13 @@ final readonly class McpToolResourceMetadataCollectionFactory implements Resourc
                 'type' => in_array($schema['type'] ?? null, ['integer', 'number', 'boolean'], true) ? $schema['type'] : 'string',
                 'enum' => $schema['enum'] ?? null,
                 'description' => $parameter->getDescription(),
-            ], static fn(mixed $value): bool => $value !== null);
+            ], static fn(mixed $value): bool => $value !== null && $value !== '');
             if ($parameter->getRequired() === true) {
                 $required[] = $key;
             }
         }
 
         return $properties === [] ? [] : ['properties' => $properties, 'required' => $required];
-    }
-
-    /**
-     * Which collection operation {@see listArguments()} belongs to: the shallowest URI,
-     * i.e. the resource's own base path rather than a scoped variant nested under it.
-     * Declaration order can't stand in for this, since a resource is free to declare
-     * `/customers/me/…` first.
-     */
-    private function canonicalCollectionName(ApiResource $resource): ?string
-    {
-        $canonical = null;
-        $depth = PHP_INT_MAX;
-        foreach ($resource->getOperations() ?? [] as $sourceName => $operation) {
-            if (!$operation instanceof HttpOperation || !$operation instanceof CollectionOperationInterface) {
-                continue;
-            }
-            $path = preg_replace('#\{[^}]*\}#', '', (string) $operation->getUriTemplate()) ?? '';
-            $segments = count(array_filter(explode('/', $path), boolval(...)));
-            if ($segments < $depth) {
-                $canonical = $sourceName;
-                $depth = $segments;
-            }
-        }
-
-        return $canonical;
-    }
-
-    /**
-     * GraphQL arg declarations to JSON Schema properties. A trailing `!` marks the arg
-     * non-null, which becomes a required property.
-     *
-     * @param array<string, mixed> $args
-     * @return ArgumentSchema
-     */
-    private function argumentSchema(array $args): array
-    {
-        $properties = [];
-        $required = [];
-
-        foreach ($args as $key => $definition) {
-            if (!is_string($key) || !is_array($definition)) {
-                continue;
-            }
-            $type = (string) ($definition['type'] ?? 'String');
-            if (str_ends_with($type, '!')) {
-                $required[] = $key;
-                $type = substr($type, 0, -1);
-            }
-
-            $property = ['type' => match ($type) {
-                'Int' => 'integer',
-                'Float' => 'number',
-                'Boolean' => 'boolean',
-                default => 'string',
-            }];
-            if (isset($definition['description']) && is_string($definition['description'])) {
-                $property['description'] = $definition['description'];
-            }
-            $properties[$key] = $property;
-        }
-
-        if ($properties === []) {
-            return [];
-        }
-
-        return ['properties' => $properties, 'required' => $required];
     }
 
     /**

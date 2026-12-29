@@ -49,6 +49,7 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             uriTemplate: '/customers',
             description: 'Get customer collection, newest first. Filters: search (every word must match part of the email, first name, last name, or an address telephone), email (exact), telephone (prefix), groupId, websiteId, createdFrom and createdTo (registration date, UTC)',
             security: "is_granted('ROLE_ADMIN') or is_granted('customers/read')",
+            paginationItemsPerPage: 15,
         ),
         new Post(
             uriTemplate: '/customers',
@@ -75,18 +76,21 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
         new Post(
             uriTemplate: '/customers/me/password',
             name: 'change_password',
+            status: 200,
             description: 'Change current customer password',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('customers/write')",
         ),
         new Post(
             uriTemplate: '/customers/forgot-password',
             name: 'forgot_password_rest',
+            status: 200,
             description: 'Request password reset email',
             security: 'true',
         ),
         new Post(
             uriTemplate: '/customers/reset-password',
             name: 'reset_password_rest',
+            status: 200,
             description: 'Reset password with token',
             security: 'true',
         ),
@@ -99,18 +103,21 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
         new Post(
             uriTemplate: '/customers/magic-link',
             name: 'magic_link_rest',
+            status: 200,
             description: 'Request an email with a login link. Body: email',
             security: 'true',
         ),
         new Post(
             uriTemplate: '/customers/confirm',
             name: 'confirm_rest',
+            status: 200,
             description: 'Confirm an account with the customer ID and the key of the confirmation email. Body: customerId, key',
             security: 'true',
         ),
         new Post(
             uriTemplate: '/customers/confirmation-link',
             name: 'confirmation_link_rest',
+            status: 200,
             description: 'Send the account confirmation email again. Body: email, captchaToken',
             security: 'true',
         ),
@@ -135,12 +142,14 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
         new Post(
             uriTemplate: '/customers/me/two-factor',
             name: 'two_factor_rest',
+            status: 200,
             description: 'Turn two-factor authentication on or off for the current customer. Body: currentPassword, twofaEnabled, twofaCode',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('customers/write')",
         ),
         new Post(
             uriTemplate: '/customers/me/two-factor/secret',
             name: 'two_factor_secret_rest',
+            status: 200,
             description: 'Get the secret for the authenticator app of the current customer, before two-factor authentication is turned on',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('customers/write')",
         ),

@@ -34,7 +34,6 @@ final readonly class StrictBodyResourceMetadataCollectionFactory implements Reso
     public const array OPEN_BODIES = [
         'POST /auth/token',
         'POST /carts',
-        'POST /carts/{id}/coupon',
         'POST /carts/{id}/giftcards',
         'POST /carts/{id}/items',
         'POST /carts/{id}/place-order',
@@ -74,6 +73,7 @@ final readonly class StrictBodyResourceMetadataCollectionFactory implements Reso
         'POST /shipments/{id}/comments',
         'POST /shipments/{id}/tracks',
         'PUT /carts/{id}/billing-address',
+        'PUT /carts/{id}/coupon',
         'PUT /carts/{id}/gift-message',
         'PUT /carts/{id}/items/{itemId}/gift-message',
         'PUT /carts/{id}/payment-method',

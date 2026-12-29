@@ -30,6 +30,7 @@ use ApiPlatform\Metadata\Post;
             ],
             security: 'true',
             description: 'Get bundle options with selections',
+            paginationEnabled: false,
         ),
         new Post(
             uriTemplate: '/products/{productId}/bundle-options',

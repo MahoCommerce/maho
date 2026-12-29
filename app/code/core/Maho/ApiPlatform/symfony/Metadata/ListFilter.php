@@ -26,11 +26,12 @@ use ApiPlatform\Metadata\QueryParameter;
 final class ListFilter extends QueryParameter
 {
     /** @param list<string>|null $enum */
-    public function __construct(string $description, string $type = 'string', ?array $enum = null)
+    public function __construct(string $description, string $type = 'string', ?array $enum = null, bool $required = false)
     {
         parent::__construct(
             schema: array_filter(['type' => $type, 'enum' => $enum], static fn(mixed $value): bool => $value !== null),
             description: $description,
+            required: $required ?: null,
             hydra: false,
             constraints: [],
         );

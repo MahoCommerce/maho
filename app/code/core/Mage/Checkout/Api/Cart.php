@@ -82,7 +82,7 @@ use Mage\Customer\Api\Address;
         // run the full checkout flow over REST (not only GraphQL). CartProvider /
         // CartProcessor resolve the cart generically via CartRequest::resolve()
         // and verifyAccess() enforces per-customer ownership.
-        new Post(
+        new Put(
             uriTemplate: '/carts/{id}/coupon',
             name: 'apply_my_coupon',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('carts/write')",

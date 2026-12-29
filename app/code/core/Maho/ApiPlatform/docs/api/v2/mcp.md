@@ -270,7 +270,7 @@ Filters work the same way, and a list tool advertises the ones its resource decl
 | `content_blog_posts_list` | `urlKey`, `search`, `categoryId`, `createdFrom`, `createdTo`, `updatedSince` |
 | `catalog_categories_list` | `search`, `urlKey`, `parentId`, `includeInMenu` |
 | `tax_tax_rates_list` | `search`, `taxCountryId` |
-| `sales_coupons_list` | `code`, `is_active` |
+| `sales_coupons_list` | `code`, `isActive` |
 
 ### Attribute filters
 

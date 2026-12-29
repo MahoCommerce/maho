@@ -13,6 +13,7 @@ namespace Mage\SalesRule\Api;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
+use Maho\ApiPlatform\Metadata\ListFilter;
 use Maho\ApiPlatform\Metadata\ValueLists;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
@@ -39,6 +40,7 @@ use Maho\Config\ApiResource;
             uriTemplate: '/coupons',
             security: "is_granted('ROLE_ADMIN') or is_granted('coupons/read')",
             description: 'Get all coupons',
+            parameters: ['isActive' => new ListFilter('Only coupons whose rule is active, or not active', type: 'boolean')],
         ),
         new Post(
             uriTemplate: '/coupons',
@@ -59,6 +61,7 @@ use Maho\Config\ApiResource;
         ),
         new Post(
             uriTemplate: '/coupons/validate',
+            status: 200,
             security: 'true',
             description: 'Validate a coupon code against a cart',
         ),

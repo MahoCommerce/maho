@@ -86,7 +86,6 @@ use Maho\Config\ApiResource;
             uriTemplate: '/attribute-sets/{id}/groups',
             name: 'attribute_set_group_create',
             requirements: ['id' => '\d+'],
-            status: 200,
             deserialize: false,
             openapi: new OpenApiOperation(requestBody: new RequestBody(content: new \ArrayObject(['application/json' => ['schema' => [
                 'type' => 'object',
@@ -119,6 +118,7 @@ use Maho\Config\ApiResource;
             uriTemplate: '/attribute-sets/{id}/attributes',
             name: 'attribute_set_attribute_assign',
             requirements: ['id' => '\d+'],
+            // The attribute can be in the set already, and the action then moves it
             status: 200,
             deserialize: false,
             openapi: new OpenApiOperation(requestBody: new RequestBody(content: new \ArrayObject(['application/json' => ['schema' => [
