@@ -97,7 +97,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
             $this->_fault('quote_not_exists');
         }
 
-        return $quote;
+        // The load can collect the totals after a price change, and the call can then change the cart
+        return $quote->resetCollectedTotals();
     }
 
     /**
