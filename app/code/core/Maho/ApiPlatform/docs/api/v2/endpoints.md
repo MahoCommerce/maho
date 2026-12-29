@@ -143,7 +143,7 @@ The `customAttributes` field of products, categories, customers, addresses, CMS 
 | GET | `/carts/{id}` | Customer/Admin/API | Get a cart by numeric ID (ownership enforced via `verifyCartAccess()`) |
 | POST | `/carts` | Customer/Admin/API | Create a new cart for the authenticated customer |
 | POST | `/carts/{id}/items` | Customer/Admin/API | Add item to cart |
-| PUT | `/carts/{id}/items/{itemId}` | Customer/Admin/API | Update cart item quantity |
+| PATCH | `/carts/{id}/items/{itemId}` | Customer/Admin/API | Change the `qty` or the `customPrice` of a cart item. Only a staff token can send `customPrice`, and `null` gives the catalog price again |
 | DELETE | `/carts/{id}/items/{itemId}` | Customer/Admin/API | Remove cart item |
 | GET | `/carts/{id}/totals` | Customer/Admin/API | Get cart totals |
 | POST | `/carts/{id}/coupon` | Customer/Admin/API | Apply coupon code |
@@ -171,7 +171,7 @@ The checkout sub-resources mirror the guest-cart flow so a logged-in customer ca
 | POST | `/guest-carts` | None | Create a guest cart |
 | GET | `/guest-carts/{id}` | None | Get a guest cart by masked ID |
 | POST | `/guest-carts/{id}/items` | None | Add item to cart |
-| PUT | `/guest-carts/{id}/items/{itemId}` | None | Update cart item quantity |
+| PATCH | `/guest-carts/{id}/items/{itemId}` | None | Change the `qty` of a cart item |
 | DELETE | `/guest-carts/{id}/items/{itemId}` | None | Remove cart item |
 | GET | `/guest-carts/{id}/totals` | None | Get cart totals |
 | POST | `/guest-carts/{id}/coupon` | None | Apply coupon code |

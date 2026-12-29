@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartProcessor;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -440,9 +440,9 @@ describe('a qty of 0 on an update (D4)', function (): void {
         new Mage_Checkout_CartController($request, new Mage_Core_Controller_Response_Http())->updatePostAction();
 
         $maskedId = (string) $apiCart->getData('masked_quote_id');
-        $apiRequest = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/guest-carts/{$maskedId}/items/{$apiItemId}", ['qty' => 0]);
+        $apiRequest = AdminApiParity::jsonRequest('PATCH', "/api/rest/v2/guest-carts/{$maskedId}/items/{$apiItemId}", ['qty' => 0]);
         $api = AdminApiParity::api($apiRequest, fn(): Cart|Response => new CartProcessor(CartParity::guestSecurity())
-            ->process(null, new Put(name: 'update_guest_item'), ['id' => $maskedId, 'itemId' => $apiItemId], ['request' => $apiRequest]));
+            ->process(null, new Patch(name: 'update_guest_item'), ['id' => $maskedId, 'itemId' => $apiItemId], ['request' => $apiRequest]));
 
         expect(cartAddParityLines($webCart))->toBe([])
             ->and($api['status'])->toBe(422)

@@ -73,7 +73,7 @@ describe('customPrice on add-to-cart', function (): void {
         expect($add['status'])->toBe(200);
         $itemId = (int) $add['json']['items'][0]['id'];
 
-        $update = apiPut("/api/rest/v2/carts/{$cartId}/items/{$itemId}", [
+        $update = apiPatch("/api/rest/v2/carts/{$cartId}/items/{$itemId}", [
             'qty' => 3,
         ], $token);
 
@@ -212,7 +212,7 @@ describe('customPrice on add-to-cart', function (): void {
         expect($add['status'])->toBe(200);
         $itemId = (int) $add['json']['items'][0]['id'];
 
-        $update = apiPut("/api/rest/v2/carts/{$cartId}/items/{$itemId}", [
+        $update = apiPatch("/api/rest/v2/carts/{$cartId}/items/{$itemId}", [
             'qty' => 2,
             'customPrice' => 3.75,
         ], $token);
@@ -238,7 +238,7 @@ describe('customPrice on add-to-cart', function (): void {
         expect($add['status'])->toBe(200);
         $itemId = (int) $add['json']['items'][0]['id'];
 
-        $update = apiPut("/api/rest/v2/carts/{$cartId}/items/{$itemId}", [
+        $update = apiPatch("/api/rest/v2/carts/{$cartId}/items/{$itemId}", [
             'customPrice' => 3.00,
         ], $token);
 
@@ -246,6 +246,21 @@ describe('customPrice on add-to-cart', function (): void {
         expect((float) $update['json']['items'][0]['qty'])->toBe(4.0);
         expect((float) $update['json']['items'][0]['price'])->toBe(3.00);
         expect((float) $update['json']['prices']['subtotal'])->toBe(12.00);
+    });
+
+    it('gives a cart item its catalog price again when customPrice is null', function (): void {
+        $token = serviceToken(['carts/write']);
+        $cartId = makeCustomPriceCart($token);
+        $item = apiPost("/api/rest/v2/carts/{$cartId}/items", ['sku' => fixtures('write_test_sku'), 'qty' => 2], $token)['json']['items'][0];
+        $url = "/api/rest/v2/carts/{$cartId}/items/{$item['id']}";
+
+        $custom = apiPatch($url, ['customPrice' => $item['price'] + 5], $token);
+        $reset = apiPatch($url, ['customPrice' => null], $token);
+
+        expect($custom['json']['items'][0]['price'])->toEqual($item['price'] + 5)
+            ->and($reset['status'])->toBe(200)
+            ->and($reset['json']['items'][0]['price'])->toEqual($item['price'])
+            ->and($reset['json']['items'][0]['qty'])->toEqual(2);
     });
 
     it('rejects a customer token sending customPrice on item update', function (): void {
@@ -264,7 +279,7 @@ describe('customPrice on add-to-cart', function (): void {
         expect($add['status'])->toBe(200);
         $itemId = (int) $add['json']['items'][0]['id'];
 
-        $update = apiPut("/api/rest/v2/carts/{$cartId}/items/{$itemId}", [
+        $update = apiPatch("/api/rest/v2/carts/{$cartId}/items/{$itemId}", [
             'qty' => 2,
             'customPrice' => 0.01,
         ], customerToken());

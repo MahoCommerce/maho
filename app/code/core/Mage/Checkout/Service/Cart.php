@@ -469,7 +469,7 @@ class Mage_Checkout_Service_Cart
 
     /**
      * Change the qty and the custom price of the cart line $itemId, and save the cart once. A null value keeps the
-     * current one. Only staff can set $customPrice.
+     * current one, and $isPriceReset gives the line its catalog price again. Only staff can change the price.
      *
      * @throws \Mage_Core_Exception_Forbidden when a customer sets a custom price
      * @throws \Mage_Core_Exception_NoSuchEntity when the cart has no line $itemId
@@ -481,8 +481,9 @@ class Mage_Checkout_Service_Cart
         ?float $qty,
         ?float $customPrice = null,
         \Mage_Checkout_Model_Actor $actor = \Mage_Checkout_Model_Actor::Staff,
+        bool $isPriceReset = false,
     ): \Mage_Sales_Model_Quote {
-        $this->assertCustomPrice($customPrice, $actor);
+        $this->assertCustomPrice($isPriceReset ? 0.0 : $customPrice, $actor);
         $item = $this->requireItem($quote, $itemId);
         if ($qty === null) {
             $qty = (float) $item->getQty();
@@ -490,9 +491,9 @@ class Mage_Checkout_Service_Cart
             $this->assertQty($qty, $quote, $item->getProduct());
         }
 
-        return $this->inQuoteStoreScope($quote, function () use ($quote, $item, $qty, $customPrice): \Mage_Sales_Model_Quote {
+        return $this->inQuoteStoreScope($quote, function () use ($quote, $item, $qty, $customPrice, $isPriceReset): \Mage_Sales_Model_Quote {
             $item->setQty($qty);
-            if ($customPrice !== null) {
+            if ($customPrice !== null || $isPriceReset) {
                 $item->setCustomPrice($customPrice);
                 $item->setOriginalCustomPrice($customPrice);
             }

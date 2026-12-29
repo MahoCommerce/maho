@@ -245,7 +245,7 @@ describe('POST /api/rest/v2/guest-carts/{id}/items (Add Item)', function (): voi
 
 });
 
-describe('PUT /api/rest/v2/guest-carts/{id}/items/{itemId} (Update Item)', function (): void {
+describe('PATCH /api/rest/v2/guest-carts/{id}/items/{itemId} (Update Item)', function (): void {
 
     it('updates item quantity', function (): void {
         $createResponse = createGuestCart();
@@ -259,7 +259,7 @@ describe('PUT /api/rest/v2/guest-carts/{id}/items/{itemId} (Update Item)', funct
 
         $itemId = $addResponse['json']['items'][0]['id'];
 
-        $response = apiPut("/api/rest/v2/guest-carts/{$cartId}/items/{$itemId}", [
+        $response = apiPatch("/api/rest/v2/guest-carts/{$cartId}/items/{$itemId}", [
             'qty' => 3,
         ]);
 
@@ -277,7 +277,7 @@ describe('PUT /api/rest/v2/guest-carts/{id}/items/{itemId} (Update Item)', funct
         $createResponse = createGuestCart();
         $cartId = $createResponse['json']['maskedId'];
 
-        $response = apiPut("/api/rest/v2/guest-carts/{$cartId}/items/999999999", [
+        $response = apiPatch("/api/rest/v2/guest-carts/{$cartId}/items/999999999", [
             'qty' => 2,
         ]);
 
