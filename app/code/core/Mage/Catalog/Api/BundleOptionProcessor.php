@@ -79,19 +79,19 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
         if ($isWritten('position')) {
             $option->setPosition($input->int('position') ?? 0);
         }
-        $selections = $isWritten('selections') ? $this->parseSelections($input, $sent !== null) : null;
+        $selections = $isWritten('selections') ? $this->parseSelections($input) : null;
         $option = $service->save($product, $option, $selections, $this->allowedWebsiteIds($user));
 
         return $this->provider->getBundleOption($this->loadProduct($productId, Mage_Catalog_Model_Product_Type::TYPE_BUNDLE), (int) $option->getId());
     }
 
     /**
-     * Return the selections of the request. A field that an entry leaves out gets the value of a new selection. With
-     * $isMergePatch, an entry with the ID of a selection holds only the fields that it sends.
+     * Return the selections of the request. An entry with the ID of a selection holds only the fields that it sends, and
+     * another entry gets the value of a new selection for each field that it leaves out.
      *
      * @return list<NewSelection>
      */
-    private function parseSelections(RequestInput $input, bool $isMergePatch): array
+    private function parseSelections(RequestInput $input): array
     {
         $result = [];
         foreach ($input->rows('selections') ?? [] as $selection) {
@@ -109,7 +109,7 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
                 'is_default' => $isDefault === null ? null : (int) $isDefault,
                 'position' => $selection->int('position'),
             ], static fn(float|int|null $value): bool => $value !== null);
-            $result[] = $id !== null && $isMergePatch ? $fields : $fields + self::NEW_SELECTION;
+            $result[] = $id !== null ? $fields : $fields + self::NEW_SELECTION;
         }
         return $result;
     }

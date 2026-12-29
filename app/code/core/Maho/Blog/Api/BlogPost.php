@@ -22,7 +22,6 @@ use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response as OpenApiResponse;
@@ -58,12 +57,6 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
             description: 'Change some fields of a blog post (JSON merge patch): only the fields in the body change, and null resets a field to its default. customAttributes changes only the attributes that it holds',
             // The processor loads the record itself
             read: false,
-        ),
-        new Put(
-            uriTemplate: '/blog-posts/{id}',
-            processor: BlogPostProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('blog-posts/write')",
-            description: 'Replace a blog post: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/blog-posts/{id}',
@@ -215,11 +208,10 @@ class BlogPost extends CrudResource
             $this->categoryIds = $categoryIds;
             $this->customAttributes = $customAttributes;
         }
-        // A PUT replaces the custom attributes, and so does a null. A PATCH merges the attributes that it sends
-        $isReplace = $newModel !== null
-            && ($sentProperties === null || ($customAttributes === null && in_array('customAttributes', $sentProperties, true)));
-        if ($customAttributes !== null || $isReplace || !$model->getId()) {
-            CustomAttributes::apply($model, $customAttributes ?? [], $isReplace);
+        // An object merges the attributes that it holds, and a null resets all of them
+        $isReset = $newModel !== null && $customAttributes === null && in_array('customAttributes', $sentProperties ?? [], true);
+        if ($customAttributes !== null || $isReset || !$model->getId()) {
+            CustomAttributes::apply($model, $customAttributes ?? [], $isReset);
         }
 
         if ($categoryIds !== null || ($newModel !== null && ($sentProperties === null || in_array('categoryIds', $sentProperties, true)))) {

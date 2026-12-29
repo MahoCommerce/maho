@@ -130,18 +130,9 @@ describe('Catalog price rule fields', function (): void {
             ->and($json['conditions']['type'])->toBe('catalogrule/rule_condition_combine');
 
         // A client can send back what it read
-        $echo = apiPut(CATR_PATH . "/{$id}", $json, $token);
+        $echo = apiPatch(CATR_PATH . "/{$id}", $json, $token);
         expect($echo['status'])->toBe(200)
             ->and($echo['json'])->toEqual($json);
-
-        // A PUT replaces the rule: a field that the body leaves out gets the value that a POST gives it
-        $body = ['name' => 'Pest replaced catalog rule', 'websiteIds' => [1], 'customerGroupIds' => [0]];
-        $replaced = apiPut(CATR_PATH . "/{$id}", $body, $token);
-        expect($replaced['status'])->toBe(200)
-            ->and($replaced['json'])->toEqual(['id' => $id] + catrCreate($body, $token)['json']);
-        $missing = apiPut(CATR_PATH . "/{$id}", ['description' => 'x'], $token);
-        expect($missing['status'])->toBe(422)
-            ->and(catrFields($missing))->toBe(['name', 'websiteIds', 'customerGroupIds']);
 
         expect(apiDelete(CATR_PATH . "/{$id}", serviceToken(['catalog-price-rules/write']))['status'])->toBeForbidden();
         expect(apiDelete(CATR_PATH . "/{$id}", $token)['status'])->toBe(204)

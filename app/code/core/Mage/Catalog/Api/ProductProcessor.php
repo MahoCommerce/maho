@@ -10,8 +10,6 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
-use Mage_Core_Model_App;
-use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use Mage;
@@ -117,13 +115,12 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
 
         $request = $context['request'] ?? null;
         $sent = array_map(strval(...), array_keys($this->parseRequestBody($request)));
-        $isMergePatch = $operation instanceof Patch;
         $isFast = $request?->headers->get('X-Fast-Update') === 'true' || $request?->query->get('fast') === 'true';
         // The fast path writes attribute values only, so a change of the SKU or the attribute set takes the full path
-        if ($isFast && $isMergePatch && array_intersect(['sku', 'attributeSetId'], $sent) === []) {
+        if ($isFast && array_intersect(['sku', 'attributeSetId'], $sent) === []) {
             return $this->fastUpdate((int) $uriVariables['id'], $data, $user, $sent);
         }
-        return $this->update((int) $uriVariables['id'], $data, $user, $sent, $isMergePatch);
+        return $this->update((int) $uriVariables['id'], $data, $user, $sent);
     }
 
     private static function service(): Mage_Catalog_Service_Product
@@ -137,7 +134,7 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         $service = self::service();
         $product = $service->newProduct($data->type ?: Mage_Catalog_Model_Product_Type::TYPE_SIMPLE, $data->attributeSetId ?: null);
         $product->setSku($data->sku);
-        [$values] = $this->readAttributes($product, $data, [], false);
+        [$values] = $this->readAttributes($product, $data, null);
         $product->addData(array_filter($values, static fn(mixed $value): bool => $value !== null));
         $allowedStoreIds = $user->getAllowedStoreIds();
         $service->setWebsiteIds($product, $data->websiteIds ?? $service->getDefaultWebsiteIds(StoreContext::getStoreId(), $allowedStoreIds), $allowedStoreIds);
@@ -152,21 +149,18 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Change the fields $sent of the product $id, or with $isMergePatch false, also give each other field the value of
-     * a new product. The stock changes only with stockData or stockQty: it is a record of its own at /inventory/{sku}.
+     * Change the fields $sent of the product $id.
      *
      * @param list<string> $sent
      */
-    private function update(int $id, Product $data, ApiUser $user, array $sent, bool $isMergePatch): Product
+    private function update(int $id, Product $data, ApiUser $user, array $sent): Product
     {
         $service = self::service();
         $product = $service->getById($id, $this->resolveWriteScope($user));
         $service->assertInStores($product, $user->getAllowedStoreIds());
         $this->assertSameType($product, $data, $sent);
         $oldData = $product->getData();
-        // In a store view, only the attributes with a value for each store view get the value of a new product
-        $isReplace = !$isMergePatch && (int) $product->getStoreId() === Mage_Core_Model_App::ADMIN_STORE_ID;
-        $isWritten = static fn(string $field): bool => $isReplace || in_array($field, $sent, true);
+        $isWritten = static fn(string $field): bool => in_array($field, $sent, true);
 
         if ($isWritten('sku')) {
             $product->setSku($data->sku);
@@ -174,7 +168,7 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         if ($isWritten('attributeSetId')) {
             $product->setAttributeSetId($data->attributeSetId ?? $service->newProduct()->getAttributeSetId());
         }
-        [$values, $useDefault] = $this->readAttributes($product, $data, $sent, $isMergePatch);
+        [$values, $useDefault] = $this->readAttributes($product, $data, $sent);
         $product->addData($values);
         $service->useDefault($product, $useDefault);
         if ($isWritten('websiteIds')) {
@@ -184,7 +178,7 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         if ($isWritten('categoryIds')) {
             $product->setCategoryIds(array_map(intval(...), $data->categoryIds));
         }
-        $this->applyStockData($product, $this->toStockData($data, $isMergePatch));
+        $this->applyStockData($product, $this->toStockData($data, true));
 
         // A store view write stores only the fields of the request.
         StoreScopeWrite::keepInheritedValues($product, $oldData, $values);
@@ -205,7 +199,7 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         $this->assertSameType($product, $data, $sent);
         $oldData = $product->getData();
 
-        [$values, $useDefault] = $this->readAttributes($product, $data, $sent, true);
+        [$values, $useDefault] = $this->readAttributes($product, $data, $sent);
         $allowedStoreIds = $user->getAllowedStoreIds();
         $service->updateWithoutSave(
             $product,
@@ -235,28 +229,22 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Return the attribute values that a write of $product sets, by code, and the codes of the attributes whose
-     * store view value goes back to the default value. A null field, and with $isMergePatch false a field that is not
-     * in $sent, gets the value of a new product.
+     * store view value goes back to the default value. A field without a value gets the value of a new product.
      *
-     * @param list<string> $sent
+     * @param list<string>|null $sent the fields to write, or null for all of them
      * @return array{array<string, mixed>, list<string>}
      */
-    private function readAttributes(Mage_Catalog_Model_Product $product, Product $data, array $sent, bool $isMergePatch): array
+    private function readAttributes(Mage_Catalog_Model_Product $product, Product $data, ?array $sent): array
     {
-        $isStoreReplace = !$isMergePatch && (int) $product->getStoreId() !== Mage_Core_Model_App::ADMIN_STORE_ID;
-        [$values, $resets] = $this->collectAttributeData($data, $isMergePatch || $isStoreReplace ? $sent : null);
+        [$values, $resets] = $this->collectAttributeData($data, $sent);
         $custom = $data->customAttributes ?? [];
         $values += array_diff_key($this->collectCustomAttributeData($product, $data), array_filter($custom, is_null(...)));
-        $isCustomReplace = !$isMergePatch || in_array('customAttributes', $sent, true) && $data->customAttributes === null;
+        $isCustomReset = $sent === null || in_array('customAttributes', $sent, true) && $data->customAttributes === null;
         $resets = [
             ...$resets,
             ...array_keys(array_filter($custom, is_null(...))),
-            ...($isCustomReplace ? array_keys(array_diff_key(Product::customAttributeDefinitions($product), $custom)) : []),
+            ...($isCustomReset ? array_keys(array_diff_key(Product::customAttributeDefinitions($product), $custom)) : []),
         ];
-        if ($isStoreReplace) {
-            $left = array_values(array_diff_key(self::SCALAR_ATTRIBUTE_FIELDS + self::DATE_ATTRIBUTE_FIELDS, array_flip($sent)));
-            $resets = array_values(array_filter([...$resets, ...$left], $product->getExistsStoreValueFlag(...)));
-        }
         [$defaults, $useDefault] = StoreScopeWrite::resetValues($product, $resets, self::service()->newProduct()->getData());
         return [$values + $defaults, [...array_map(strval(...), $data->useDefault ?? []), ...$useDefault]];
     }

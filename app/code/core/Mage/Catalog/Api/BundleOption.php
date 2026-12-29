@@ -18,7 +18,6 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 
 #[ApiResource(
     shortName: 'BundleOption',
@@ -50,18 +49,6 @@ use ApiPlatform\Metadata\Put;
             processor: BundleOptionProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
             description: 'Change some fields of a bundle option (JSON merge patch): only the fields in the body change, and null resets a field to its default',
-            read: false,
-            deserialize: false,
-        ),
-        new Put(
-            uriTemplate: '/products/{productId}/bundle-options/{id}',
-            uriVariables: [
-                'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
-                'id' => new Link(fromClass: self::class, identifiers: ['id']),
-            ],
-            processor: BundleOptionProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
-            description: 'Replace a bundle option: a field that the body leaves out gets the value that a new one has. Use PATCH to change only some fields',
             read: false,
             deserialize: false,
         ),
@@ -102,6 +89,6 @@ class BundleOption extends \Maho\ApiPlatform\Resource
     public int $position = 0;
 
     /** @var list<array{selectionId?: int, productId: int, sku?: string, name?: string, price?: float, priceType?: string, qty?: float, canChangeQty?: bool, isDefault?: bool, position?: int}> A read returns every field; a write needs only productId */
-    #[ApiProperty(description: 'Bundle selections. A write sets the list: an entry with the selectionId of a selection changes that selection (a PATCH keeps the fields that the entry leaves out, a PUT resets them); an entry without a selectionId adds a selection and needs a productId; a selection that the list leaves out is deleted')]
+    #[ApiProperty(description: 'Bundle selections. A write sets the list: an entry with the selectionId of a selection changes that selection and keeps the fields that the entry leaves out; an entry without a selectionId adds a selection and needs a productId; a selection that the list leaves out is deleted')]
     public array $selections = [];
 }

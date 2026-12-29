@@ -20,7 +20,6 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response as OpenApiResponse;
@@ -69,13 +68,6 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             security: "is_granted('ROLE_ADMIN') or is_granted('catalog-price-rules/write')",
             description: 'Change some fields of a catalog price rule (JSON merge patch): only the fields in the body change. A conditions tree in the body replaces the stored tree, and null resets it to an empty tree. '
                 . 'Saving a rule does not change product prices: call POST /catalog-price-rules/apply after the rules are complete',
-        ),
-        new Put(
-            uriTemplate: '/catalog-price-rules/{id}',
-            requirements: ['id' => '\d+'],
-            deserialize: false,
-            security: "is_granted('ROLE_ADMIN') or is_granted('catalog-price-rules/write')",
-            description: 'Replace a catalog price rule: a field that the body leaves out gets the value that a new rule has, and a missing conditions tree becomes an empty tree. Required: name, websiteIds, customerGroupIds. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/catalog-price-rules/{id}',

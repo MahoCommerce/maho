@@ -181,10 +181,13 @@ public function getTailwindContent(): iterable {}
   `toOptionArray()`, an `alias::method` pair, a `Class::method` callable or an inline list for a set
   that code defines; see `Maho\ApiPlatform\Metadata\EnumSource` and `ValueLists`. Never use
   `openapiContext: ['enum' => …]`: it reaches the OpenAPI document only.
-- Writes follow HTTP. PATCH (`application/merge-patch+json`) changes the fields in the body. PUT
-  replaces the record, so a field that the body leaves out gets its default value. Declare `Patch`
-  before `Put`: the MCP update tool comes from the first one. Many older resources still use PUT as a
-  partial update; they move one at a time.
+- Writes follow HTTP. PATCH (`application/merge-patch+json`) changes a record: only the fields in the
+  body change, and `null` resets a field to the value of a new record. Do not give a record a PUT: a
+  PUT replaces the record, so it erases each field that the client leaves out. Use PUT only when the
+  body is always complete, such as a list of tier prices or one configuration value. A
+  processor that writes from the DTO needs `read: false` on the `Patch`: the serializer then builds a
+  DTO with the sent values only.
+  `tests/Backend/Unit/Maho/ApiPlatform/UpdateMethodTest.php` fails on a resource with both methods.
 - Every REST write refuses an unknown field, a read-only field and a value of the wrong type with one
   400 that names each field (`StrictBodyResourceMetadataCollectionFactory`). Do not set
   `allow_extra_attributes` in a core resource. A read-only property with a writable twin names it with

@@ -18,7 +18,6 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\GraphQl\DeleteMutation;
 use ApiPlatform\Metadata\GraphQl\Mutation;
 use ApiPlatform\Metadata\GraphQl\Query;
@@ -52,11 +51,6 @@ use Maho\Config\ApiResource;
             description: 'Change some fields of a coupon and its price rule (JSON merge patch): only the fields in the body change, and null resets a field to its default',
             // The processor loads the record itself
             read: false,
-        ),
-        new Put(
-            uriTemplate: '/coupons/{id}',
-            security: "is_granted('ROLE_ADMIN') or is_granted('coupons/write')",
-            description: 'Replace a coupon and its price rule: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields. Required: code and discountType',
         ),
         new Delete(
             uriTemplate: '/coupons/{id}',

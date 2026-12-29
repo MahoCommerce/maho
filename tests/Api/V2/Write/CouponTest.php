@@ -130,7 +130,7 @@ describe('Coupon expiration date', function (): void {
         expect(apiDelete("/api/rest/v2/coupons/{$id}", $token)['status'])->toBeIn([200, 204]);
     });
 
-    it('replaces a coupon with a PUT, as a POST of the same body creates it, and changes only the fields of a PATCH', function (): void {
+    it('changes only the fields of a PATCH, and null resets a field', function (): void {
         $token = adminToken();
         $code = 'PestPut' . substr(uniqid(), -6);
         $created = apiPost('/api/rest/v2/coupons', [
@@ -146,19 +146,7 @@ describe('Coupon expiration date', function (): void {
         expect($patched['status'])->toBe(200)
             ->and($patched['json'])->toEqual($expected);
 
-        $newCode = 'PestPost' . substr(uniqid(), -6);
-        $new = apiPost('/api/rest/v2/coupons', ['code' => $newCode, 'discountType' => 'percent'], $token)['json'];
-        $replaced = apiPut($path, ['code' => $code, 'discountType' => 'percent'], $token);
-        expect($replaced['status'])->toBe(200)
-            ->and($replaced['json'])->toEqual(['id' => $created['id'], 'ruleId' => $created['ruleId'], 'code' => $code, 'ruleName' => "Coupon: {$code}", 'createdAt' => $created['createdAt']] + $new);
-
-        // The required fields are the ones of a POST
-        $missing = apiPut($path, ['description' => 'x'], $token);
-        expect($missing['status'])->toBe(422)
-            ->and($missing['json']['details']['errors'])->toBe(apiPost('/api/rest/v2/coupons', ['description' => 'x'], $token)['json']['details']['errors']);
-
-        expect(apiDelete($path, $token)['status'])->toBeIn([200, 204])
-            ->and(apiDelete("/api/rest/v2/coupons/{$new['id']}", $token)['status'])->toBeIn([200, 204]);
+        expect(apiDelete($path, $token)['status'])->toBeIn([200, 204]);
     });
 
     it('keeps a custom expirationDate across updates that do not touch it', function (): void {

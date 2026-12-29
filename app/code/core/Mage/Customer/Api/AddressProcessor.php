@@ -75,16 +75,10 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         if ($address === null || $operation instanceof Post) {
             return $this->save($data, $customerId, null);
         }
-        $sent = $this->sentProperties($operation, $context);
-        $isReplaceAttributes = $sent === null || (in_array('customAttributes', $sent, true) && $data->customAttributes === null);
-        if ($sent === null) {
-            // A new address is not a default address
-            $data->isDefaultBilling ??= false;
-            $data->isDefaultShipping ??= false;
-        } else {
-            $data = $this->merge(Address::fromCustomerAddress($address, $this->getCustomerService()->getById($customerId)), $data, $sent);
-        }
-        return $this->save($data, $customerId, $address, $isReplaceAttributes);
+        $sent = $this->sentProperties($operation, $context) ?? [];
+        $isAttributeReset = in_array('customAttributes', $sent, true) && $data->customAttributes === null;
+        $data = $this->merge(Address::fromCustomerAddress($address, $this->getCustomerService()->getById($customerId)), $data, $sent);
+        return $this->save($data, $customerId, $address, $isAttributeReset);
     }
 
     /**
@@ -115,12 +109,12 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         }
     }
 
-    private function save(Address $data, int $customerId, ?\Mage_Customer_Model_Address $address, bool $isReplaceAttributes = false): Address
+    private function save(Address $data, int $customerId, ?\Mage_Customer_Model_Address $address, bool $isAttributeReset = false): Address
     {
         $address ??= \Mage::getModel('customer/address');
         // The custom attributes of the address follow the forms of the customer group
         $address->setCustomerId($customerId);
-        $this->populateAddressFromDto($address, $data, $isReplaceAttributes);
+        $this->populateAddressFromDto($address, $data, $isAttributeReset);
         $address->setIsDefaultBilling($data->isDefaultBilling)
             ->setIsDefaultShipping($data->isDefaultShipping);
         $this->getService()->save($address);
@@ -150,7 +144,7 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         }
     }
 
-    private function populateAddressFromDto(\Mage_Customer_Model_Address $address, Address $data, bool $isReplaceAttributes): void
+    private function populateAddressFromDto(\Mage_Customer_Model_Address $address, Address $data, bool $isAttributeReset): void
     {
         $this->normalizeAddressData($data);
         $address->setFirstname($data->firstname);
@@ -176,12 +170,12 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         }
 
         // A new address gets the required attributes of its form, as in the address book
-        if ($data->customAttributes !== null || $isReplaceAttributes || !$address->getId()) {
+        if ($data->customAttributes !== null || $isAttributeReset || !$address->getId()) {
             CustomAttributes::apply(
                 $address,
                 $this->hasBackendAccess('addresses') ? 'adminhtml_customer_address' : 'customer_address_edit',
                 $data->customAttributes ?? [],
-                isReplace: $isReplaceAttributes,
+                isReplace: $isAttributeReset,
             );
         }
     }

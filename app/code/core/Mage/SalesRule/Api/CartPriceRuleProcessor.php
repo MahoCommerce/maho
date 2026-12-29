@@ -14,7 +14,6 @@ namespace Mage\SalesRule\Api;
 
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\Security\ApiUser;
 use Maho\ApiPlatform\Trait\PriceRuleFieldsTrait;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -77,10 +76,6 @@ final class CartPriceRuleProcessor extends \Maho\ApiPlatform\Processor
             }
 
             $body = $this->parseRequestBody($context['request'] ?? null);
-            if ($operation instanceof Put) {
-                $this->resetMissingRuleFields($rule, $service->newRule(), $body, self::FIELDS);
-                $body += ['couponType' => CartPriceRule::COUPON_TYPE_NONE, 'couponCode' => null, 'storeLabels' => [], 'conditions' => null, 'actions' => null];
-            }
             $errors = new \Mage_Core_Exception_Input();
             $this->readRuleFields($rule, $body, self::FIELDS, self::OTHER_FIELDS, $errors);
             $this->readCoupon($rule, $body, $errors);

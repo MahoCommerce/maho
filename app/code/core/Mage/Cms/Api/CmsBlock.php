@@ -20,7 +20,6 @@ use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
@@ -45,12 +44,6 @@ use Maho\ApiPlatform\CrudResource;
             description: 'Change some fields of a CMS block (JSON merge patch): only the fields in the body change, and null resets a field to its default',
             // The processor loads the record itself
             read: false,
-        ),
-        new Put(
-            uriTemplate: '/cms-blocks/{id}',
-            processor: CmsBlockProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('cms-blocks/write')",
-            description: 'Replace a CMS block: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/cms-blocks/{id}',

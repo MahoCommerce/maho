@@ -37,7 +37,7 @@ final class ProductCustomOptionProvider extends \Maho\ApiPlatform\Provider
         $productId = (int) ($uriVariables['productId'] ?? 0);
         $product = $this->loadProductForRead($productId);
 
-        // Single option for PUT/DELETE
+        // Single option for a write
         if (isset($uriVariables['optionId'])) {
             return $this->getOption($product, (int) $uriVariables['optionId']);
         }

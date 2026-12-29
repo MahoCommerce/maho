@@ -222,7 +222,7 @@ describe('PUT /api/rest/v2/customers/{id}', function (): void {
 
 describe('PUT /api/rest/v2/customers/me (self-service gating)', function (): void {
 
-    it('changes only the fields of a PATCH, and replaces the customer with a PUT', function (): void {
+    it('changes only the fields of a PATCH, and null resets a field', function (): void {
         [$create, $email] = createTestCustomer(['prefix' => 'Dr.', 'gender' => 1, 'dob' => '1990-04-15', 'taxvat' => 'IT123', 'groupId' => 2, 'disableAutoGroupChange' => true]);
         $path = '/api/rest/v2/customers/' . (int) $create['json']['id'];
         $read = apiGet($path, adminToken())['json'];
@@ -232,24 +232,21 @@ describe('PUT /api/rest/v2/customers/me (self-service gating)', function (): voi
         expect($patched['status'])->toBe(200)
             ->and(array_diff_key(apiGet($path, adminToken())['json'], ['updatedAt' => 0]))->toEqual($expected);
 
-        $replaced = apiPut($path, ['email' => $email, 'firstname' => 'Pest', 'lastname' => 'Writer'], adminToken());
-        expect($replaced['status'])->toBe(200)
-            ->and($replaced['json'])->not->toHaveKeys(['prefix'])
-            ->and($replaced['json'])->not->toHaveKeys(['dob'])
-            ->and($replaced['json']['groupId'])->toBe((int) Mage::getStoreConfig(Mage_Customer_Model_Group::XML_PATH_DEFAULT_ID, $read['storeId']))
-            ->and($replaced['json']['disableAutoGroupChange'])->toBeFalse()
-            ->and($replaced['json']['websiteId'])->toBe($read['websiteId']);
+        $reset = apiPatch($path, ['groupId' => null, 'disableAutoGroupChange' => null], adminToken());
+        expect($reset['status'])->toBe(200)
+            ->and($reset['json']['groupId'])->toBe((int) Mage::getStoreConfig(Mage_Customer_Model_Group::XML_PATH_DEFAULT_ID, $read['storeId']))
+            ->and($reset['json']['disableAutoGroupChange'])->toBeFalse();
 
-        $missing = apiPut($path, ['firstname' => 'Pest'], adminToken());
+        $missing = apiPatch($path, ['lastname' => null], adminToken());
         expect($missing['status'])->toBe(422)
             ->and(apiGet($path, adminToken())['json']['lastname'])->toBe('Writer');
     });
 
-    it('replaces the own profile with a PUT and keeps the fields that a customer cannot write', function (): void {
+    it('clears an own profile field with null and keeps the fields that a customer cannot write', function (): void {
         [$create, $email] = createTestCustomer(['prefix' => 'Dr.', 'taxvat' => 'IT123', 'groupId' => 2]);
         $id = (int) $create['json']['id'];
 
-        $replaced = apiPut('/api/rest/v2/customers/me', ['email' => $email, 'firstname' => 'Self', 'lastname' => 'Writer'], customerToken($id));
+        $replaced = apiPatch('/api/rest/v2/customers/me', ['firstname' => 'Self', 'prefix' => null, 'taxvat' => null, 'groupId' => null], customerToken($id));
 
         $read = apiGet("/api/rest/v2/customers/{$id}", adminToken())['json'];
         expect($replaced['status'])->toBe(200)
@@ -401,7 +398,7 @@ describe('Customer address extended fields', function (): void {
         expect($address['updatedAt'])->not->toBeEmpty();
     });
 
-    it('changes only the fields of a PATCH on an address, and replaces the address with a PUT', function (): void {
+    it('changes only the fields of a PATCH on an address', function (): void {
         [$create] = createTestCustomer();
         $token = customerToken((int) $create['json']['id']);
         $regions = array_column(apiGet('/api/rest/v2/countries/US')['json']['availableRegions'], 'id', 'code');
@@ -418,11 +415,6 @@ describe('Customer address extended fields', function (): void {
             ->and(array_diff_key(apiGet($path, $token)['json'], $changing))->toEqual(array_diff_key(['regionId' => (int) $regions['CA']] + $created, $changing + ['fax' => 0]))
             ->and($patched['json']['isDefaultBilling'])->toBeTrue();
 
-        $replaced = apiPut($path, $required, $token);
-        expect($replaced['status'])->toBe(200)
-            ->and(array_intersect_key($replaced['json'], array_flip(['company', 'prefix', 'fax', 'vatId'])))->toBe([])
-            ->and($replaced['json']['regionId'])->toBe((int) $regions['TX'])
-            ->and($replaced['json']['isDefaultBilling'])->toBeFalse();
     });
 
     it('lets a customer update vatId on their own address', function (): void {
@@ -441,7 +433,7 @@ describe('Customer address extended fields', function (): void {
         expect($created['status'])->toBeSuccessful();
         $addressId = (int) $created['json']['id'];
 
-        $updated = apiPut("/api/rest/v2/customers/me/addresses/{$addressId}", [
+        $updated = apiPatch("/api/rest/v2/customers/me/addresses/{$addressId}", [
             'firstname' => 'Pest',
             'lastname' => 'Writer',
             'vatId' => 'IT00000000001',

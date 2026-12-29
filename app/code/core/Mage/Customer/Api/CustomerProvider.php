@@ -48,18 +48,14 @@ final class CustomerProvider extends \Maho\ApiPlatform\Provider
         // (GET /customers/me); GraphQL uses 'current' (field `currentCustomer`).
         // They must differ: a REST and GraphQL op sharing a name collide in the
         // resource metadata and break the schema (see OperationNamingTest).
-        // 'update_profile' (PUT /customers/me) lands here too when API Platform's
-        // read phase runs for the PUT; it has no {id} uri variable.
-        if ($operationName === 'current' || $operationName === 'me_rest' || $operationName === 'update_profile') {
+        if ($operationName === 'current' || $operationName === 'me_rest') {
             $customerId = $this->getAuthenticatedCustomerId();
             $customer = $customerId ? $this->customerService->findById($customerId) : null;
             if ($customer === null) {
                 return null;
             }
             $dto = $this->mapToDto($customer);
-            if ($operationName !== 'update_profile') {
-                $dto->pendingEmail = $this->customerService->getPendingEmail($customer);
-            }
+            $dto->pendingEmail = $this->customerService->getPendingEmail($customer);
             return $dto;
         }
 

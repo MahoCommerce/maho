@@ -14,7 +14,6 @@ namespace Mage\SalesRule\Api;
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Operation;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Trait\PriceRuleFieldsTrait;
 
@@ -65,7 +64,7 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
                 static fn(mixed $value, string $field): bool => $value !== null || in_array($field, self::GRAPHQL_NULL_FIELDS, true),
                 ARRAY_FILTER_USE_BOTH,
             )),
-            isset($uriVariables['id']) => $this->update($id, $input, $operation instanceof Put),
+            isset($uriVariables['id']) => $this->update($id, $input),
             default => $this->create($input),
         };
     }
@@ -87,11 +86,11 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Change the fields of $data only, or with $isReplace, give each field that $data leaves out the value of a new coupon.
+     * Change the fields of $data only.
      *
      * @param array<string, mixed> $data
      */
-    private function update(int $id, array $data, bool $isReplace = false): Coupon
+    private function update(int $id, array $data): Coupon
     {
         if (!$id) {
             throw new \Mage_Core_Exception_Input()->addError('id', 'Coupon ID is required');
@@ -100,7 +99,7 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
         $service = \Mage::getService('salesrule/rule');
         [$coupon, $rule] = $this->loadWritable($service, $id);
         $errors = new \Mage_Core_Exception_Input();
-        $this->readFields($coupon, $rule, $this->withDefaults($data, $isReplace), $errors);
+        $this->readFields($coupon, $rule, $this->withDefaults($data, false), $errors);
         $service->saveCoupon($coupon, $rule, $errors);
 
         return Coupon::fromModel($service->getCouponById($id));

@@ -22,7 +22,6 @@ use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 use Maho\ApiPlatform\Service\CustomAttributes;
 
@@ -48,12 +47,6 @@ use Maho\ApiPlatform\Service\CustomAttributes;
             description: 'Change some fields of a CMS page (JSON merge patch): only the fields in the body change, and null resets a field to its default. customAttributes changes only the attributes that it holds',
             // The processor loads the record itself
             read: false,
-        ),
-        new Put(
-            uriTemplate: '/cms-pages/{id}',
-            processor: CmsPageProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('cms-pages/write')",
-            description: 'Replace a CMS page: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/cms-pages/{id}',
@@ -167,11 +160,10 @@ class CmsPage extends CrudResource
 
         /** @var \Mage_Cms_Model_Resource_Page $resource */
         $resource = \Mage::getResourceSingleton('cms/page');
-        // A PUT replaces the custom attributes, and so does a null. A PATCH merges the attributes that it sends
-        $isReplace = $newModel !== null
-            && ($sentProperties === null || ($customAttributes === null && in_array('customAttributes', $sentProperties, true)));
-        if ($isReplace) {
-            CustomAttributes::resetMissing($model, $resource->getCustomAttributes(), $customAttributes ?? []);
+        // An object merges the attributes that it holds, and a null resets all of them
+        $isReset = $newModel !== null && $customAttributes === null && in_array('customAttributes', $sentProperties ?? [], true);
+        if ($isReset) {
+            CustomAttributes::resetMissing($model, $resource->getCustomAttributes(), []);
         }
         if ($customAttributes) {
             CustomAttributes::apply($model, $customAttributes, $resource->getCustomAttributes());

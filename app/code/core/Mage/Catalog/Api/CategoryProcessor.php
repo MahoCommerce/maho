@@ -10,8 +10,6 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
-use Mage_Core_Model_App;
-use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use Mage;
@@ -79,12 +77,12 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
 
         if (isset($uriVariables['id'])) {
             $sent = array_map(strval(...), array_keys($this->parseRequestBody($context['request'] ?? null)));
-            return $this->handleUpdate((int) $uriVariables['id'], $data, $user, $sent, $operation instanceof Patch);
+            return $this->handleUpdate((int) $uriVariables['id'], $data, $user, $sent);
         }
 
         $category = $service->newCategory($data->parentId ?? StoreContext::getRootCategoryId(), $user->getAllowedStoreIds());
         $category->assignAttributeSet($data->attributeSetId);
-        [$values] = $this->readAttributes($category, $data, [], false);
+        [$values] = $this->readAttributes($category, $data, null);
         $category->addData(array_filter($values, static fn(mixed $value): bool => $value !== null));
         if (!empty($data->productPositions)) {
             $service->setProductPositions($category, $data->productPositions);
@@ -102,33 +100,29 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Change the fields $sent of the category $id, or with $isMergePatch false, also give each other field the value of
-     * a new category. The position in the tree changes only with parentId and position.
+     * Change the fields $sent of the category $id.
      *
      * @param list<string> $sent
      */
-    private function handleUpdate(int $id, Category $data, ApiUser $user, array $sent, bool $isMergePatch): Category
+    private function handleUpdate(int $id, Category $data, ApiUser $user, array $sent): Category
     {
         $service = self::service();
         $category = $service->getById($id, $this->resolveWriteScope($user));
         $service->assertInStores($category, $user->getAllowedStoreIds());
         $oldData = $category->getData();
-        // In a store view, only the attributes with a value for each store view get the value of a new category
-        $isReplace = !$isMergePatch && (int) $category->getStoreId() === Mage_Core_Model_App::ADMIN_STORE_ID;
-        $isWritten = static fn(string $field): bool => $isReplace || in_array($field, $sent, true);
 
-        if ($isWritten('parentId') && $data->parentId === null) {
+        if (in_array('parentId', $sent, true) && $data->parentId === null) {
             throw new \Mage_Core_Exception_Input()->addError('parent_id', Mage::helper('catalog')->__('A category must have a parent category.'));
         }
         if ($data->parentId !== null && $data->parentId !== $category->getParentId()) {
             $service->move($category, $data->parentId, storeIds: $user->getAllowedStoreIds());
         }
-        if ($isWritten('attributeSetId')) {
+        if (in_array('attributeSetId', $sent, true)) {
             // Without a set, a category takes the set of its parent, as a new one
             ($data->attributeSetId === null ? $category->unsetData('attribute_set_id') : $category)->assignAttributeSet($data->attributeSetId);
         }
 
-        [$values, $useDefault] = $this->readAttributes($category, $data, $sent, $isMergePatch);
+        [$values, $useDefault] = $this->readAttributes($category, $data, $sent);
         $category->addData($values);
         if (!empty($data->productPositions)) {
             $service->setProductPositions($category, $data->productPositions);
@@ -145,29 +139,23 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Return the attribute values that a write of $category sets, by code, and the codes of the attributes whose
-     * store view value goes back to the default value. A null field, and with $isMergePatch false a field that is not
-     * in $sent, gets the value of a new category.
+     * store view value goes back to the default value. A field without a value gets the value of a new category.
      *
-     * @param list<string> $sent
+     * @param list<string>|null $sent the fields to write, or null for all of them
      * @return array{array<string, mixed>, list<string>}
      */
-    private function readAttributes(Mage_Catalog_Model_Category $category, Category $data, array $sent, bool $isMergePatch): array
+    private function readAttributes(Mage_Catalog_Model_Category $category, Category $data, ?array $sent): array
     {
-        $isStoreReplace = !$isMergePatch && (int) $category->getStoreId() !== Mage_Core_Model_App::ADMIN_STORE_ID;
-        [$values, $resets] = $this->collectAttributeData($category, $data, $isMergePatch || $isStoreReplace ? $sent : null);
+        [$values, $resets] = $this->collectAttributeData($category, $data, $sent);
         $custom = $data->customAttributes ?? [];
         $definitions = array_intersect_key(CustomAttributes::userDefined(Mage_Catalog_Model_Category::ENTITY), $category->getAttributes());
         $values += array_diff_key($this->collectCustomAttributeData($category, $custom), array_filter($custom, is_null(...)));
-        $isCustomReplace = !$isMergePatch || in_array('customAttributes', $sent, true) && $data->customAttributes === null;
+        $isCustomReset = $sent === null || in_array('customAttributes', $sent, true) && $data->customAttributes === null;
         $resets = [
             ...array_values(array_diff($resets, ['position'])),
             ...array_keys(array_filter($custom, is_null(...))),
-            ...($isCustomReplace ? array_keys(array_diff_key($definitions, $custom)) : []),
+            ...($isCustomReset ? array_keys(array_diff_key($definitions, $custom)) : []),
         ];
-        if ($isStoreReplace) {
-            $left = array_values(array_diff_key(self::ATTRIBUTE_FIELDS, array_flip($sent)));
-            $resets = array_values(array_filter([...$resets, ...$left], $category->getExistsStoreValueFlag(...)));
-        }
         [$defaults, $useDefault] = StoreScopeWrite::resetValues($category, $resets, self::NEW_CATEGORY);
         return [$values + $defaults, [...array_map(strval(...), $data->useDefault ?? []), ...$useDefault]];
     }

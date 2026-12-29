@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
-use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Post;
@@ -51,8 +50,7 @@ final class ProductMediaProcessor extends \Maho\ApiPlatform\Processor
             $body = self::withoutUriVariables($body, $uriVariables);
             self::rejectUnknownFields($body, [...self::UPDATE_FIELDS, ...self::IGNORED_FIELDS]);
             $changes = ['label' => $label, 'position' => $position, 'disabled' => $disabled, 'types' => self::roles($body)];
-            // A PATCH changes the fields in the body, and a PUT changes all of them
-            $service->updateImage($product, $valueId, $operation instanceof Patch ? array_intersect_key($changes, $body) : $changes);
+            $service->updateImage($product, $valueId, array_intersect_key($changes, $body));
             return $this->mapGalleryImage($this->loadProductForWrite($productId, $user), $valueId);
         }
 

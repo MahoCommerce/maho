@@ -20,7 +20,6 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 use Maho\Config\ApiResource;
 
@@ -71,13 +70,6 @@ use Maho\Config\ApiResource;
             description: 'Change some fields of an email template (JSON merge patch): only the fields in the body change, and null resets a field to its default',
             // The processor loads the record itself
             read: false,
-        ),
-        new Put(
-            uriTemplate: '/email-templates/{id}',
-            requirements: ['id' => '\d+'],
-            processor: EmailTemplateProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('email-templates/write')",
-            description: 'Replace an email template: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/email-templates/{id}',

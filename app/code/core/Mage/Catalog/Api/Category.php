@@ -20,7 +20,6 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
@@ -59,14 +58,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
             description: 'Change some fields of a category (JSON merge patch): only the fields in the body change, and null resets a field to its default. With ?store=, null makes the store view show the default value',
             normalizationContext: ['groups' => ['category:read', 'category:detail']],
             // The processor loads the record itself
-            read: false,
-        ),
-        new Put(
-            uriTemplate: '/categories/{id}',
-            processor: CategoryProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('categories/write')",
-            description: 'Replace a category: a field that the body leaves out gets the value that a new one has. parentId is required without ?store=, and the position stays. With ?store=, the store view shows the default value for each field that the body leaves out. Use PATCH to change only some fields',
-            normalizationContext: ['groups' => ['category:read', 'category:detail']],
             read: false,
         ),
         new Delete(
@@ -118,7 +109,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
             openapi: new OpenApiOperation(
                 responses: ['204' => new OpenApiResponse(description: 'The image is removed')],
                 summary: 'Remove the image of a category',
-                description: 'Removes the image of a category, as PUT /categories/{id} with an empty image does. Without ?store=, the global image is removed. With ?store=<store view code>, only that store view shows no image. The file is deleted when no category uses it.',
+                description: 'Removes the image of a category, as PATCH /categories/{id} with an empty image does. Without ?store=, the global image is removed. With ?store=<store view code>, only that store view shows no image. The file is deleted when no category uses it.',
             ),
         ),
     ],

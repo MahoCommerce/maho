@@ -132,18 +132,9 @@ describe('Cart price rule fields', function (): void {
             ->and($json['actions']['type'])->toBe('salesrule/rule_condition_product_combine');
 
         // A client can send back what it read
-        $echo = apiPut(CPRW_PATH . "/{$id}", $json, $token);
+        $echo = apiPatch(CPRW_PATH . "/{$id}", $json, $token);
         expect($echo['status'])->toBe(200)
             ->and($echo['json'])->toEqual($json);
-
-        // A PUT replaces the rule: a field that the body leaves out gets the value that a POST gives it
-        $body = ['name' => 'Pest replaced rule', 'websiteIds' => [1], 'customerGroupIds' => [0]];
-        $replaced = apiPut(CPRW_PATH . "/{$id}", $body, $token);
-        expect($replaced['status'])->toBe(200)
-            ->and($replaced['json'])->toEqual(['id' => $id] + cprwCreate($body, $token)['json']);
-        $missing = apiPut(CPRW_PATH . "/{$id}", ['couponType' => 'specific'], $token);
-        expect($missing['status'])->toBe(422)
-            ->and(cprwFields($missing))->toBe(['name', 'websiteIds', 'customerGroupIds', 'couponCode']);
 
         expect(apiDelete(CPRW_PATH . "/{$id}", $token)['status'])->toBe(204)
             ->and(apiGet(CPRW_PATH . "/{$id}", $token)['status'])->toBe(404);
@@ -346,7 +337,7 @@ describe('Cart price rule access', function (): void {
 
         $reader = serviceToken(['cart-price-rules/read']);
         expect(apiGet(CPRW_PATH . "/{$id}", $reader)['status'])->toBe(200)
-            ->and(apiPut(CPRW_PATH . "/{$id}", ['name' => 'x'], $reader)['status'])->toBe(403)
+            ->and(apiPatch(CPRW_PATH . "/{$id}", ['name' => 'x'], $reader)['status'])->toBe(403)
             ->and(apiDelete(CPRW_PATH . "/{$id}", $reader)['status'])->toBe(403)
             ->and(cprwCreate([], $reader)['status'])->toBe(403);
 

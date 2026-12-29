@@ -200,7 +200,7 @@ abstract class Processor implements ProcessorInterface
 
     /**
      * Return the names of the fields that the request writes: the fields in the body of a PATCH, or null for every
-     * field, because a POST and a PUT write the whole record.
+     * field, because a POST writes the whole record, and so does a PUT of a module.
      *
      * @param array<string, mixed> $context
      * @return list<string>|null

@@ -238,12 +238,11 @@ describe('Permission Boundaries - Empty Permissions', function (): void {
 
 describe('Records with a fixed content', function (): void {
 
-    it('has no PUT, and refuses a PATCH of a field that never changes', function (string $path, array $body): void {
+    it('refuses a PATCH of a field that never changes', function (string $path, array $body): void {
         // The body is checked before the record is loaded
         $refused = apiPatch("{$path}/999999999", $body, adminToken());
 
-        expect(apiPut("{$path}/999999999", $body, adminToken())['status'])->toBe(405)
-            ->and($refused['status'])->toBe(400)
+        expect($refused['status'])->toBe(400)
             ->and(array_column($refused['json']['details']['errors'] ?? [], 'field'))->toBe(array_keys($body));
     })->with([
         'gift card' => ['/api/rest/v2/giftcards', ['recipientName' => 'x']],

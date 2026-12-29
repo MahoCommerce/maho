@@ -99,9 +99,10 @@ describe('CMS page customAttributes (REST)', function (): void {
         $guest = apiGet("/api/rest/v2/cms-pages/{$pageId}");
         expect($guest['json']['customAttributes'] ?? null)->toBeNull();
 
-        $replace = apiPut("/api/rest/v2/cms-pages/{$pageId}", ['title' => 'Replaced', 'customAttributes' => [CMS_FIELD_TEXT_CODE => 'AUTUMN26']], $token);
-        expect($replace['status'])->toBe(200)
-            ->and($replace['json']['customAttributes'] ?? null)->toBe([CMS_FIELD_TEXT_CODE => 'AUTUMN26']);
+        // A null resets every custom attribute
+        $reset = apiPatch("/api/rest/v2/cms-pages/{$pageId}", ['customAttributes' => null], $token);
+        expect($reset['status'])->toBe(200)
+            ->and($reset['json']['customAttributes'] ?? [])->toBe([]);
     });
 
     it('refuses a code that is not a page attribute, and a value that is not an option', function (): void {

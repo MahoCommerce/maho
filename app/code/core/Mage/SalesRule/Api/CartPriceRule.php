@@ -20,7 +20,6 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\Config\ApiResource;
 use Maho\ApiPlatform\Metadata\ListFilter;
 
@@ -67,13 +66,6 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             deserialize: false,
             security: "is_granted('ROLE_ADMIN') or is_granted('cart-price-rules/write')",
             description: 'Change some fields of a cart price rule (JSON merge patch): only the fields in the body change. A conditions or actions tree in the body replaces the stored tree, and null resets it to an empty tree',
-        ),
-        new Put(
-            uriTemplate: '/cart-price-rules/{id}',
-            requirements: ['id' => '\d+'],
-            deserialize: false,
-            security: "is_granted('ROLE_ADMIN') or is_granted('cart-price-rules/write')",
-            description: 'Replace a cart price rule: a field that the body leaves out gets the value that a new rule has, and a missing conditions or actions tree becomes an empty tree. Required: name, websiteIds, customerGroupIds. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/cart-price-rules/{id}',

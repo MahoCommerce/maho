@@ -22,7 +22,6 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Query as HttpQuery;
 use Maho\ApiPlatform\CrudResource;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -101,14 +100,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
             description: 'Change some fields of a product (JSON merge patch): only the fields in the body change, and null resets a field to its default. With ?store=, null makes the store view show the default value',
             normalizationContext: ['groups' => ['product:read', 'product:detail']],
             // The processor loads the record itself
-            read: false,
-        ),
-        new Put(
-            uriTemplate: '/products/{id}',
-            processor: ProductProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
-            description: 'Replace a product: a field that the body leaves out gets the value that a new one has. The type, the stock, the images, the options, the links and the prices for groups and quantities stay. With ?store=, the store view shows the default value for each field that the body leaves out. Use PATCH to change only some fields',
-            normalizationContext: ['groups' => ['product:read', 'product:detail']],
             read: false,
         ),
         new Delete(

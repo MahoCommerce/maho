@@ -158,11 +158,6 @@ describe('Design change CRUD lifecycle', function (): void {
             // Null fields are omitted from REST responses (skip_null_values)
             expect($clear['json'])->not->toHaveKey('dateTo');
 
-            // A PUT replaces the change, and a change without dates is permanent
-            $replace = apiPut("/api/rest/v2/design-changes/{$id}", ['storeId' => 1, 'design' => 'base/default'], $writeToken);
-            expect($replace['status'])->toBe(200);
-            expect($replace['json'])->not->toHaveKey('dateFrom');
-
             expect(apiDelete("/api/rest/v2/design-changes/{$id}", $writeToken)['status'])->toBeForbidden();
 
             $delete = apiDelete("/api/rest/v2/design-changes/{$id}", $deleteToken);

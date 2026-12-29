@@ -19,7 +19,6 @@ use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\GraphQl\Mutation;
@@ -58,30 +57,15 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
         ),
         new Patch(
             uriTemplate: '/customers/me',
-            name: 'patch_profile',
+            name: 'update_profile',
             description: 'Change some fields of the profile of the current customer (JSON merge patch): only the fields in the body change, and null resets a field to its default. A new email needs currentPassword',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('customers/write')",
             // The processor loads the record itself
             read: false,
         ),
-        new Put(
-            uriTemplate: '/customers/me',
-            name: 'update_profile',
-            description: 'Replace the profile of the current customer: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields. A new email needs currentPassword',
-            security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('customers/write')",
-        ),
         new Patch(
             uriTemplate: '/customers/{id}',
             description: 'Change some fields of a customer (JSON merge patch): only the fields in the body change, and null resets a field to its default (admin / service token)',
-            security: "is_granted('ROLE_ADMIN') or is_granted('customers/write')",
-            // No read phase: the provider's item path demands customers/read,
-            // which a write-only service token legitimately lacks; the
-            // processor loads the customer itself.
-            read: false,
-        ),
-        new Put(
-            uriTemplate: '/customers/{id}',
-            description: 'Replace a customer: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields (admin / service token). The website and the password stay',
             security: "is_granted('ROLE_ADMIN') or is_granted('customers/write')",
             // No read phase: the provider's item path demands customers/read,
             // which a write-only service token legitimately lacks; the
@@ -350,7 +334,7 @@ class Customer extends CrudResource
     #[ApiProperty(description: 'Exclude from automatic (VAT) group changes; admin or service token only', securityPostDenormalize: "is_granted('ROLE_ADMIN') or is_granted('customers/create') or is_granted('customers/write')")]
     public ?bool $disableAutoGroupChange = null;
 
-    #[ApiProperty(description: 'The new email that waits for the link of its confirmation email. Only GET, PATCH and PUT /customers/me return it', writable: false, security: "is_granted('ROLE_CUSTOMER')", extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'The new email that waits for the link of its confirmation email. Only GET and PATCH /customers/me return it', writable: false, security: "is_granted('ROLE_CUSTOMER')", extraProperties: ['computed' => true])]
     public ?string $pendingEmail = null;
 
     /** True when the account needs no (or has completed) email confirmation */

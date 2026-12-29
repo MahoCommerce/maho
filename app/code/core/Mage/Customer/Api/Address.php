@@ -17,7 +17,6 @@ use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\GraphQl\Query;
@@ -49,11 +48,6 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/write')",
             // The processor loads the record itself
             read: false,
-        ),
-        new Put(
-            uriTemplate: '/addresses/{id}',
-            description: 'Replace an address: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
-            security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/write')",
         ),
         new Delete(
             uriTemplate: '/addresses/{id}',
@@ -92,18 +86,12 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             exceptionToStatus: [AccessDeniedException::class => 404, MetadataAccessDeniedException::class => 404],
         ),
         new Patch(
-            name: 'patch_me_address',
+            name: 'update_me_address',
             uriTemplate: '/customers/me/addresses/{id}',
             description: 'Change some fields of an address of the authenticated customer (JSON merge patch): only the fields in the body change, and null resets a field to its default',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/write')",
             // The processor loads the record itself
             read: false,
-        ),
-        new Put(
-            name: 'update_me_address',
-            uriTemplate: '/customers/me/addresses/{id}',
-            description: 'Replace an address of the authenticated customer: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
-            security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/write')",
         ),
         new Delete(
             name: 'delete_me_address',

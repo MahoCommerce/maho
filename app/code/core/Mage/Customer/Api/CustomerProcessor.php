@@ -13,7 +13,6 @@ namespace Mage\Customer\Api;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\Exception\ValidationException;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Security\ApiUser;
@@ -43,8 +42,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         $args = $context['args']['input'] ?? [];
         $input = RequestInput::of($args);
 
-        $isAdminUpdate = ($operation instanceof Put || $operation instanceof Patch) && isset($uriVariables['id']);
-        $isProfileUpdate = in_array($operationName, ['update_profile', 'patch_profile'], true);
+        $isAdminUpdate = $operation instanceof Patch && isset($uriVariables['id']);
+        $isProfileUpdate = $operationName === 'update_profile';
         if ($isProfileUpdate || $isAdminUpdate) {
             $ignored = array_intersect(array_keys($args), $isAdminUpdate ? [...self::FIELDS_NOT_UPDATED, 'currentPassword'] : self::FIELDS_NOT_UPDATED);
             if ($ignored !== []) {
@@ -53,8 +52,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         }
 
         return match (true) {
-            $isProfileUpdate => $this->updateProfile($data, $this->sentProperties($operation, $context)),
-            $isAdminUpdate => $this->updateCustomerAdmin((int) $uriVariables['id'], $data, $this->sentProperties($operation, $context)),
+            $isProfileUpdate => $this->updateProfile($data, $this->sentProperties($operation, $context) ?? []),
+            $isAdminUpdate => $this->updateCustomerAdmin((int) $uriVariables['id'], $data, $this->sentProperties($operation, $context) ?? []),
             $operationName === 'change_password' => $this->changePassword($data->currentPassword ?? '', $data->newPassword ?? ''),
             $operationName === 'forgot_password_rest', $operationName === 'forgotPassword' => $this->forgotPassword($args),
             $operationName === 'reset_password_rest', $operationName === 'resetPassword' => $this->resetPassword($input),
@@ -159,13 +158,13 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Save the changes of the customer of the token to their own account (REST PATCH and PUT /customers/me, GraphQL update).
+     * Save the changes of the customer of the token to their own account (REST PATCH /customers/me, GraphQL update).
      * Admin-only fields (groupId, isActive, websiteId, taxvat, disableAutoGroupChange) are never read here,
      * so a customer's own token cannot touch them.
      *
-     * @param list<string>|null $sent the properties of $data to write, or null for all of them
+     * @param list<string> $sent the properties of $data to write
      */
-    private function updateProfile(Customer $data, ?array $sent): Customer
+    private function updateProfile(Customer $data, array $sent): Customer
     {
         $customer = $this->getService()->getById($this->requireCustomerId());
         $this->applyProfile($customer, $data, $sent);
@@ -215,9 +214,9 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
      * Update any customer as an admin or a service token holding customers/write.
      * The operation's security already excludes customer tokens.
      *
-     * @param list<string>|null $sent the properties of $data to write, or null for all of them
+     * @param list<string> $sent the properties of $data to write
      */
-    private function updateCustomerAdmin(int $customerId, Customer $data, ?array $sent): Customer
+    private function updateCustomerAdmin(int $customerId, Customer $data, array $sent): Customer
     {
         $customer = $this->getService()->getById($customerId);
         $this->assertCustomerReachable($customer);
@@ -240,9 +239,9 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Write the name, the email and the optional profile fields of $data. A null clears an optional field.
      *
-     * @param list<string>|null $sent
+     * @param list<string> $sent
      */
-    private function applyProfile(\Mage_Customer_Model_Customer $customer, Customer $data, ?array $sent): void
+    private function applyProfile(\Mage_Customer_Model_Customer $customer, Customer $data, array $sent): void
     {
         foreach (['email', 'firstname', 'lastname'] as $field) {
             if (self::isWritten($field, $sent)) {
@@ -258,14 +257,14 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Merge the custom attributes of $data into $customer. A request that writes all fields, and a null, replace them.
+     * Merge the custom attributes of $data into $customer. A null resets all of them.
      *
-     * @param list<string>|null $sent
+     * @param list<string> $sent
      */
-    private function applyCustomAttributes(\Mage_Customer_Model_Customer $customer, string $formCode, Customer $data, ?array $sent): void
+    private function applyCustomAttributes(\Mage_Customer_Model_Customer $customer, string $formCode, Customer $data, array $sent): void
     {
         if (self::isWritten('customAttributes', $sent)) {
-            CustomAttributes::apply($customer, $formCode, $data->customAttributes ?? [], isReplace: $sent === null || $data->customAttributes === null);
+            CustomAttributes::apply($customer, $formCode, $data->customAttributes ?? [], isReplace: $data->customAttributes === null);
         }
     }
 

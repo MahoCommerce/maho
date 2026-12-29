@@ -19,7 +19,6 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\Metadata\ListFilter;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
@@ -55,12 +54,6 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             requirements: ['id' => '\d+'],
             security: "is_granted('ROLE_ADMIN')",
             description: 'Change a target (JSON merge patch)',
-        ),
-        new Put(
-            uriTemplate: '/reports/targets/{id}',
-            requirements: ['id' => '\d+'],
-            security: "is_granted('ROLE_ADMIN')",
-            description: 'Replace a target',
         ),
         new Delete(
             uriTemplate: '/reports/targets/{id}',

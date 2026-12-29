@@ -43,36 +43,29 @@ Country listings live under [Directory](#directory) (`/countries`).
 | GET | `/products/{id}` | None | Get product by ID |
 | POST | `/products` | Admin/API | Create product |
 | PATCH | `/products/{id}` <span class="version-badge">v27.1+</span> | Admin/API | Change some fields of a product |
-| PUT | `/products/{id}` | Admin/API | Replace a product |
 | DELETE | `/products/{id}` | Admin/API | Delete product |
 
-**Replace a product** <span class="version-badge">v27.1+</span>**:** a `PUT` gives the same product as a `POST` of the same body. For example, a product without `categoryIds` is in no category, and one without `attributeSetId` gets the default attribute set. These parts stay:
+**Store views** <span class="version-badge">v27.1+</span>**:** with `?store=`, `null` in a `PATCH` of a product or a category removes the value of the store view, as `useDefault` does.
 
-- The stock, when the body has no `stockQty` and no `stockData`. The stock is a record of its own: change it with `PATCH /inventory/{sku}`.
-- The records below the product: images, custom options, bundle options, downloadable links, tier prices, group prices and linked products.
-- The type. A `type` that is not the type of the product gives a 422.
-
-**Store views** <span class="version-badge">v27.1+</span>**:** with `?store=`, `null` in a `PATCH` of a product or a category removes the value of the store view, as `useDefault` does. A `PUT` removes the store view value of each field that the body leaves out. The fields with one value for all store views, such as the SKU, stay.
-
-**Fast update:** the `X-Fast-Update: true` header or `?fast=true` works with `PATCH` only. A `PUT` always saves the product.
+**Fast update:** the `X-Fast-Update: true` header or `?fast=true` writes the attribute values without a save of the product. A change of the SKU or the attribute set always saves the product.
 
 **Sub-resources** (parent path parameter is `{productId}` throughout):
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | GET / POST | `/products/{productId}/media` | GET=None, POST=Admin/API | Product images |
-| PATCH / PUT / DELETE | `/products/{productId}/media/{id}` <span class="version-badge">v27.1+</span> | Admin/API | Change / replace / remove an image: `label`, `position`, `disabled`, `types`. The file cannot change. `types` is the list of all the roles of the image, so an empty list removes its role |
+| PATCH / DELETE | `/products/{productId}/media/{id}` <span class="version-badge">v27.1+</span> | Admin/API | Change / remove an image: `label`, `position`, `disabled`, `types`. The file cannot change. `types` is the list of all the roles of the image, so an empty list removes its role |
 | GET / POST / DELETE | `/products/{productId}/tier-prices` | Admin/API | Tier pricing (POST replaces, DELETE clears all) |
 | GET / POST | `/products/{productId}/custom-options` | GET=None, POST=Admin/API | Custom options, with the titles of the store view of the request. A POST with `?store=` or `X-Store-Code` <span class="version-badge">v27.1+</span> saves the title as the default title and as the title of that store view. The entries of `values` in a POST have no `id` |
-| PATCH / PUT / DELETE | `/products/{productId}/custom-options/{id}` | Admin/API | Change / replace / remove a custom option. A PATCH or a PUT with `?store=` or `X-Store-Code` <span class="version-badge">v27.1+</span> writes only the titles of that store view: `title`, and the `title` of each entry of `values`, which names its value by `id`. A change of another field gives a 422. `"useDefault": ["title"]`, on the option or on an entry of `values` with its `id`, removes the title of that store view, so the store view shows the default title; it wins over a `title` in the same object, and another code, or `useDefault` without a store view, gives a 422. A PUT in a store view removes each title that it leaves out. Without a store view, `values` <span class="version-badge">v27.1+</span> is the list of values after the write: an entry with the `id` of a value changes that value, which keeps its `id` and its store view titles (a PATCH keeps the fields that the entry leaves out, a PUT resets them); an entry without `id` adds a value; a value that the list leaves out is deleted. An `id` that is not a value of this option, or that the list repeats, gives a 422 |
+| PATCH / DELETE | `/products/{productId}/custom-options/{id}` | Admin/API | Change / remove a custom option. A PATCH with `?store=` or `X-Store-Code` <span class="version-badge">v27.1+</span> writes only the titles of that store view: `title`, and the `title` of each entry of `values`, which names its value by `id`. A change of another field gives a 422. `"useDefault": ["title"]`, on the option or on an entry of `values` with its `id`, removes the title of that store view, so the store view shows the default title; it wins over a `title` in the same object, and another code, or `useDefault` without a store view, gives a 422. Without a store view, `values` <span class="version-badge">v27.1+</span> is the list of values after the write: an entry with the `id` of a value changes that value, which keeps its `id` and its store view titles and keeps the fields that the entry leaves out; an entry without `id` adds a value; a value that the list leaves out is deleted. An `id` that is not a value of this option, or that the list repeats, gives a 422 |
 | GET | `/custom-option-file/{optionId}/{key}` | None | Download the file that a shopper uploaded for a file option. A wrong key gives a 403, an option that is not a file option a 404 |
 | GET / POST | `/products/{productId}/bundle-options` | GET=None, POST=Admin/API | Bundle product options |
-| PATCH / PUT / DELETE | `/products/{productId}/bundle-options/{id}` | Admin/API | Change / replace / remove a bundle option. `selections` <span class="version-badge">v27.1+</span> is the list of selections after the write: an entry with the `selectionId` of a selection changes that selection (a PATCH keeps the fields that the entry leaves out, a PUT resets them), an entry without it adds a selection and needs a `productId`, and a selection that the list leaves out is deleted |
+| PATCH / DELETE | `/products/{productId}/bundle-options/{id}` | Admin/API | Change / remove a bundle option. `selections` <span class="version-badge">v27.1+</span> is the list of selections after the write: an entry with the `selectionId` of a selection changes that selection and keeps the fields that the entry leaves out, an entry without it adds a selection and needs a `productId`, and a selection that the list leaves out is deleted |
 | GET / PUT | `/products/{productId}/configurable` | GET=None, PUT=Admin/API | Read super-attributes + child IDs / set them all |
 | POST | `/products/{productId}/configurable/children` | Admin/API | Add a child product (body: `{childId: int}`) |
 | DELETE | `/products/{productId}/configurable/children/{childId}` | Admin/API | Remove a child product |
 | GET / POST | `/products/{productId}/downloadable-links` | GET=None, POST=Admin/API | Downloadable links. `linkUrl` is null without an admin or API token that can read products |
-| PATCH / PUT / DELETE | `/products/{productId}/downloadable-links/{id}` <span class="version-badge">v27.1+</span> | Admin/API | Change / replace / remove a downloadable link |
+| PATCH / DELETE | `/products/{productId}/downloadable-links/{id}` <span class="version-badge">v27.1+</span> | Admin/API | Change / remove a downloadable link |
 | GET / POST / PUT | `/products/{productId}/grouped` | GET=None, writes=Admin/API | Grouped product links (PUT replaces all) |
 | DELETE | `/products/{productId}/grouped/{childProductId}` | Admin/API | Remove a grouped child |
 | GET / POST / PUT | `/products/{productId}/links/related` | GET=None, writes=Admin/API | Related products (POST adds one, PUT replaces all) |
@@ -139,10 +132,7 @@ The `customAttributes` field of products, categories, customers, addresses, CMS 
 | GET | `/categories/{id}` | None | Get category by ID |
 | POST | `/categories` | Admin/API | Create category |
 | PATCH | `/categories/{id}` <span class="version-badge">v27.1+</span> | Admin/API | Change some fields of a category |
-| PUT | `/categories/{id}` | Admin/API | Replace a category |
 | DELETE | `/categories/{id}` | Admin/API | Delete category |
-
-**Replace a category** <span class="version-badge">v27.1+</span>**:** a `PUT` needs `parentId`, because a category without one must not move to the root of the store. The `position` and the `productPositions` stay when the body leaves them out.
 
 ---
 
@@ -219,7 +209,6 @@ The cart page and the checkout of the storefront and the API use the same rules 
 | GET | `/customers/{id}` | Customer/Admin/API | Get customer by ID |
 | POST | `/customers` | None | Register a customer |
 | PATCH | `/customers/me` | Customer/API | Change some fields of the current customer profile |
-| PUT | `/customers/me` | Customer/API | Replace the current customer profile |
 | POST | `/customers/me/password` | Customer/API | Change password |
 | GET | `/customers/me` | Customer/API | Get current authenticated customer |
 | GET | `/customers/me/orders` | Customer/API | List own orders |
@@ -240,13 +229,13 @@ The cart page and the checkout of the storefront and the API use the same rules 
 
 **Account that is not active:** a customer with `isActive` set to `false` cannot log in. The `customer` and `magic_link` grants, the GraphQL login and the social sign-in give a 403, and `/auth/refresh` gives a 401.
 
-**Profile update:** `PATCH /customers/me`, `PUT /customers/me` and the `updateCustomer` mutation need `currentPassword` when the request changes the email. Without it, the answer is a 422 with an entry for `current_password` in `details.errors`. When the request sends `currentPassword` for another change, the API checks it too. A store that registers customers without a password does not ask for it.
+**Profile update:** `PATCH /customers/me` and the `updateCustomer` mutation need `currentPassword` when the request changes the email. Without it, the answer is a 422 with an entry for `current_password` in `details.errors`. When the request sends `currentPassword` for another change, the API checks it too. A store that registers customers without a password does not ask for it.
 
 **Password reset:** a website that takes a magic link only (the **No Password** mode of [Magic Link Authentication](../../user-guide/magic-link-authentication.md)) refuses `POST /customers/forgot-password` and `POST /customers/reset-password`, and the `forgotPasswordCustomer` and `resetPasswordCustomer` mutations, with a 403. A reset link that the store sent before does not work either.
 
-**Email change:** a new email in `PATCH /customers/me`, in `PUT /customers/me` or in the `updateCustomer` mutation does not change the account at once. The account keeps the old email, `pendingEmail` holds the new one, and the store emails a link to the new email. The other changes of the request apply at once. Another customer of the website with the new email gives a 409. The link opens the storefront with a `token` parameter, and the link works once for 24 hours. A headless storefront sends that value to `POST /customers/email-change/confirm`, or to the `confirmEmailChangeCustomer` mutation. A token that is not valid, that a request already used or that expired gives a 422. When another customer took the email after the request, the answer is a 409. After the change, the storefront sessions of the customer end, the password reset link stops working, and the old email gets a notice. `GET /customers/me` returns `pendingEmail` until the customer opens the link or the link expires.
+**Email change:** a new email in `PATCH /customers/me` or in the `updateCustomer` mutation does not change the account at once. The account keeps the old email, `pendingEmail` holds the new one, and the store emails a link to the new email. The other changes of the request apply at once. Another customer of the website with the new email gives a 409. The link opens the storefront with a `token` parameter, and the link works once for 24 hours. A headless storefront sends that value to `POST /customers/email-change/confirm`, or to the `confirmEmailChangeCustomer` mutation. A token that is not valid, that a request already used or that expired gives a 422. When another customer took the email after the request, the answer is a 409. After the change, the storefront sessions of the customer end, the password reset link stops working, and the old email gets a notice. `GET /customers/me` returns `pendingEmail` until the customer opens the link or the link expires.
 
-**Staff update:** `PATCH /customers/{id}` changes the fields in the body. `PUT /customers/{id}` replaces the customer: without `groupId`, the customer gets the default group of the store. The website and the password stay. Both apply the checks of the admin customer form: the first name, the last name and the email must not be empty, and a required date of birth, tax number or gender must have a value. A problem gives a 422 with the messages in `details.errors`.
+**Staff update:** `PATCH /customers/{id}` changes the fields in the body. A `null` in `groupId` gives the customer the default group of the store. The website cannot change. The write applies the checks of the admin customer form: the first name, the last name and the email must not be empty, and a required date of birth, tax number or gender must have a value. A problem gives a 422 with the messages in `details.errors`.
 
 **Confirmation:** the registration sends an email with a link that has the customer ID (`id`) and the key (`key`). `POST /customers/confirm` takes both values. It sends the welcome email of a confirmed account, and the answer has only the `id` of the customer. A wrong key gives a 422, and each wrong key counts in the **Reset password** rate limit. `POST /customers/confirmation-link` sends the email again. Its answer is the same whether an account waits for a confirmation or not.
 
@@ -264,18 +253,16 @@ An admin token or an API token with the `customers/create` grant creates an acco
 | POST | `/customers/me/addresses` | Customer/API | Create an address for the current customer |
 | GET | `/customers/me/addresses/{id}` | Customer/API | Get one of the current customer's addresses |
 | PATCH | `/customers/me/addresses/{id}` | Customer/API | Change some fields of an address |
-| PUT | `/customers/me/addresses/{id}` | Customer/API | Replace an address |
 | DELETE | `/customers/me/addresses/{id}` | Customer/API | Delete an address |
 | GET | `/addresses` | Customer/API | List own addresses (alias of `/customers/me/addresses`) |
 | POST | `/addresses` | Customer/API | Create an address |
 | GET | `/addresses/{id}` | Customer/API | Get an address by ID |
 | PATCH | `/addresses/{id}` | Customer/API | Change some fields of an address |
-| PUT | `/addresses/{id}` | Customer/API | Replace an address |
 | DELETE | `/addresses/{id}` | Customer/API | Delete an address |
 | GET | `/customers/{customerId}/addresses` | Admin/API | List a customer's addresses |
 | POST | `/customers/{customerId}/addresses` | Admin/API | Create an address for a customer |
 
-A `PUT` <span class="version-badge">v27.1+</span> without `isDefaultBilling` or `isDefaultShipping` makes the address a normal address, as a new one is. A `PATCH` with `region` alone finds the new `regionId`, and a `PATCH` with `regionId` alone sets the name of the region.
+A `PATCH` with `region` alone finds the new `regionId`, and a `PATCH` with `regionId` alone sets the name of the region.
 
 An admin token or a service token with an `addresses` permission reads and writes the addresses of each customer of a website that the token can access. A token with a store restriction gets a 403 for a customer of another website, as `GET /customers/{id}` gives.
 
@@ -553,7 +540,6 @@ curl -X POST /api/rest/v2/inventory/bulk \
   product above the threshold back in stock.
 - A field such as `manageStock` or `minQty` sent without its `useConfig...` flag stops the product from
   taking the store-wide value. In a `PATCH`, `null` makes the product take the store-wide value again.
-- Stock has no `PUT`: a request without `qty` must not set the quantity to 0.
 - Qty must be 0-99,999,999.9999.
 - Bulk limit: 100 items per request (validated upfront, executed in a DB transaction).
 - A stock change updates the Stock Status index when the index runs on save.
@@ -570,7 +556,6 @@ Full CRUD for coupon/discount rule management + validation.
 | GET | `/coupons/{id}` | Admin/API | Get coupon by ID |
 | POST | `/coupons` | Admin/API | Create coupon + rule |
 | PATCH | `/coupons/{id}` | Admin/API | Change some fields of a coupon and its rule |
-| PUT | `/coupons/{id}` | Admin/API | Replace a coupon and the values of its rule |
 | DELETE | `/coupons/{id}` | Admin/API | Delete coupon + rule |
 | POST | `/coupons/validate` | None | Validate a coupon code (public, used by storefront checkouts) |
 
@@ -634,12 +619,12 @@ GET /api/rest/v2/coupons?page=2&itemsPerPage=50
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | GET / POST | `/cart-price-rules` | Admin/API | List / create cart price rules |
-| GET / PATCH / PUT / DELETE | `/cart-price-rules/{id}` | Admin/API | Read / change / replace / delete a cart price rule |
+| GET / PATCH / DELETE | `/cart-price-rules/{id}` | Admin/API | Read / change / delete a cart price rule |
 | GET / POST | `/catalog-price-rules` | Admin/API | List / create catalog price rules |
-| GET / PATCH / PUT / DELETE | `/catalog-price-rules/{id}` | Admin/API | Read / change / replace / delete a catalog price rule |
+| GET / PATCH / DELETE | `/catalog-price-rules/{id}` | Admin/API | Read / change / delete a catalog price rule |
 | POST | `/catalog-price-rules/apply` | Admin/API | Apply all catalog price rules to the product prices |
 
-`PATCH` <span class="version-badge">v27.1+</span> changes only the fields in the body, and `null` clears a field that can be empty. A tree in `conditions` or `actions` replaces the stored tree. `PUT` replaces the rule: from v27.1, a field that the body leaves out gets the value that a new rule has, and `name`, `websiteIds` and `customerGroupIds` are required.
+`PATCH` <span class="version-badge">v27.1+</span> changes only the fields in the body, and `null` clears a field that can be empty. A tree in `conditions` or `actions` replaces the stored tree.
 
 ---
 
@@ -679,16 +664,14 @@ REST `GET /giftcards/{id}` is **admin-only and keyed by numeric ID**. A public *
 | GET | `/cms-pages/{id}` | None | Get CMS page |
 | POST | `/cms-pages` | Admin/API | Create CMS page |
 | PATCH | `/cms-pages/{id}` | Admin/API | Change some fields of a CMS page |
-| PUT | `/cms-pages/{id}` | Admin/API | Replace a CMS page |
 | DELETE | `/cms-pages/{id}` | Admin/API | Delete CMS page |
 | GET | `/cms-blocks` | None | List CMS blocks |
 | GET | `/cms-blocks/{id}` | None | Get CMS block |
 | POST | `/cms-blocks` | Admin/API | Create CMS block |
 | PATCH | `/cms-blocks/{id}` | Admin/API | Change some fields of a CMS block |
-| PUT | `/cms-blocks/{id}` | Admin/API | Replace a CMS block |
 | DELETE | `/cms-blocks/{id}` | Admin/API | Delete CMS block |
 
-`POST /cms-pages` requires a non-empty `identifier` (the page's URL key) and rejects a create without one with a `422`. On `PATCH`, `identifier` is optional (an omitted field is left unchanged). On `PUT`, a page without an `identifier` gets one from its title.
+`POST /cms-pages` requires a non-empty `identifier` (the page's URL key) and rejects a create without one with a `422`. On `PATCH`, `identifier` is optional (an omitted field is left unchanged).
 
 ---
 
@@ -700,7 +683,6 @@ REST `GET /giftcards/{id}` is **admin-only and keyed by numeric ID**. A public *
 | GET | `/blog-posts/{id}` | None | Get blog post |
 | POST | `/blog-posts` | Admin/API | Create blog post |
 | PATCH | `/blog-posts/{id}` | Admin/API | Change some fields of a blog post |
-| PUT | `/blog-posts/{id}` | Admin/API | Replace a blog post |
 | DELETE | `/blog-posts/{id}` | Admin/API | Delete blog post |
 | GET | `/blog-categories` | None | List blog categories |
 | GET | `/blog-categories/{id}` | None | Get blog category |
@@ -877,11 +859,11 @@ Tax classes, rates, and rules are admin-only configuration data.
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | GET / POST | `/tax-classes` | Admin/API | List / create tax classes (`{className, classType: PRODUCT\|CUSTOMER}`) |
-| GET / PATCH / PUT / DELETE | `/tax-classes/{id}` | Admin/API | Read / change / replace / delete a tax class |
+| GET / PATCH / DELETE | `/tax-classes/{id}` | Admin/API | Read / change / delete a tax class |
 | GET / POST | `/tax-rates` | Admin/API | List / create rates (`{code, taxCountryId, taxPostcode, rate, …}`) |
-| GET / PATCH / PUT / DELETE | `/tax-rates/{id}` | Admin/API | Read / change / replace / delete a rate |
+| GET / PATCH / DELETE | `/tax-rates/{id}` | Admin/API | Read / change / delete a rate |
 | GET / POST | `/tax-rules` | Admin/API | List / create rules (`{code, priority, customerTaxClassIds, productTaxClassIds, taxRateIds}`) |
-| GET / PATCH / PUT / DELETE | `/tax-rules/{id}` | Admin/API | Read / change / replace / delete a rule |
+| GET / PATCH / DELETE | `/tax-rules/{id}` | Admin/API | Read / change / delete a rule |
 
 A rule's `customerTaxClassIds`, `productTaxClassIds`, and `taxRateIds` round-trip on read.
 
@@ -894,7 +876,7 @@ Admin-only. Used for group-based pricing and tax-class assignment.
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | GET / POST | `/customer-groups` | Admin/API | List / create groups (`{code, taxClassId}`) |
-| GET / PATCH / PUT / DELETE | `/customer-groups/{id}` | Admin/API | Read / change / replace / delete a group |
+| GET / PATCH / DELETE | `/customer-groups/{id}` | Admin/API | Read / change / delete a group |
 
 ---
 

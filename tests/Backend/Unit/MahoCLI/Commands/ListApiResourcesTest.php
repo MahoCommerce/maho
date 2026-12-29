@@ -53,7 +53,7 @@ it('lists discovered resources as JSON with resolved routes and permission ids',
         ->and($post['graphql'])->toBeTrue()
         ->and($post['methods'])->toContain('GET')
         ->and($post['methods'])->toContain('POST')
-        ->and($post['methods'])->toContain('PUT')
+        ->and($post['methods'])->toContain('PATCH')
         ->and($post['methods'])->toContain('DELETE');
 });
 

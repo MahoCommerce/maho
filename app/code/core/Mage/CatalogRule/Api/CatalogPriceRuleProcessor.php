@@ -14,7 +14,6 @@ namespace Mage\CatalogRule\Api;
 
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\Trait\PriceRuleFieldsTrait;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Response;
@@ -81,10 +80,6 @@ final class CatalogPriceRuleProcessor extends \Maho\ApiPlatform\Processor
             }
 
             $body = $this->parseRequestBody($context['request'] ?? null);
-            if ($operation instanceof Put) {
-                $this->resetMissingRuleFields($rule, $service->newRule(), $body, self::FIELDS);
-                $body += ['conditions' => null];
-            }
             $errors = new \Mage_Core_Exception_Input();
             $this->readRuleFields($rule, $body, self::FIELDS, self::OTHER_FIELDS, $errors);
             $this->readRuleTrees($rule, $body, ['conditions'], $locale, $errors);

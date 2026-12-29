@@ -473,7 +473,7 @@ describe('email change', function (): void {
             $body = array_filter(['email' => $dto->email, 'currentPassword' => $currentPassword], fn(?string $value): bool => $value !== null);
             $request = Request::create('/api/rest/v2/customers/me', 'PATCH', content: (string) json_encode($body));
             return new CustomerProcessor(customerParitySecurity((int) $customer->getId()))
-                ->process($dto, new Patch(name: 'patch_profile'), [], ['request' => $request]);
+                ->process($dto, new Patch(name: 'update_profile'), [], ['request' => $request]);
         });
 
         $refused = $update(null);

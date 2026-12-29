@@ -21,7 +21,7 @@ use Maho\ApiPlatform\Service\StoreContext;
 /**
  * The file goes through Mage_Catalog_Model_Category_Attribute_Backend_Image, so an upload gets
  * the same file name and folder as an upload in the admin. The write goes to the scope of
- * ?store=, as for PUT /categories/{id}: the global value without it, the store view value with it.
+ * ?store=, as for PATCH /categories/{id}: the global value without it, the store view value with it.
  */
 final class CategoryImageProcessor extends Processor
 {
@@ -46,7 +46,7 @@ final class CategoryImageProcessor extends Processor
             if ($oldImage === '') {
                 return null;
             }
-            // The same as PUT with "image": "", so the store view shows no image
+            // The same as PATCH with "image": "", so the store view shows no image
             $category->setData('image');
             $this->saveCategory($service, $category, $oldData);
             $backend->deleteUnusedFile($oldImage);
@@ -67,7 +67,7 @@ final class CategoryImageProcessor extends Processor
     }
 
     /**
-     * Save the category as PUT does, so the indexes and caches of the category are updated.
+     * Save the category as PATCH does, so the indexes and caches of the category are updated.
      * A store view save writes only the image.
      *
      * @param array<string, mixed> $oldData

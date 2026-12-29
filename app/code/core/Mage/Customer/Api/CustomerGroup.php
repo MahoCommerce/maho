@@ -20,7 +20,6 @@ use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
@@ -53,12 +52,6 @@ use Maho\ApiPlatform\CrudResource;
             description: 'Change some fields of a customer group (JSON merge patch): only the fields in the body change, and null resets a field to its default',
             // The processor loads the record itself
             read: false,
-        ),
-        new Put(
-            uriTemplate: '/customer-groups/{id}',
-            processor: CustomerGroupProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('customer-groups/write')",
-            description: 'Replace a customer group: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/customer-groups/{id}',

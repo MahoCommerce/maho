@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
-use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Post;
@@ -21,7 +20,7 @@ use Symfony\Bundle\SecurityBundle\Security;
 
 /**
  * Without a store view, a write changes the default values of the option. With ?store= or X-Store-Code, as for
- * PUT /products/{id}, a write of an option saves the titles of the option and of its values in that store view.
+ * PATCH /products/{id}, a write of an option saves the titles of the option and of its values in that store view.
  */
 final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
 {
@@ -67,12 +66,7 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
         if (!$isNew) {
             self::rejectUnknownFields($body, [...self::UPDATE_FIELDS, ...self::IGNORED_FIELDS]);
         }
-        $isStoreView = !$isNew && (int) $product->getStoreId() !== \Mage_Core_Model_App::ADMIN_STORE_ID;
-        if ($isStoreView && !$operation instanceof Patch) {
-            $body = $this->replaceStoreTitles($option, $body);
-        }
-        // A store view has only titles of its own, so a PUT in a store view leaves the other fields as they are
-        $this->applyBody($option, RequestInput::of($body), $isNew, $isStoreView || $operation instanceof Patch ? array_map(strval(...), array_keys($body)) : null);
+        $this->applyBody($option, RequestInput::of($body), $this->sentProperties($operation, $context));
         try {
             $option = $service->save($product, $option);
         } catch (\Mage_Core_Exception_Input $e) {
@@ -83,44 +77,13 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Return the body of a PUT in a store view with "useDefault" for each title that it leaves out, so that the store
-     * view shows the default title.
-     *
-     * @param array<string, mixed> $body
-     * @return array<string, mixed>
-     */
-    private function replaceStoreTitles(Mage_Catalog_Model_Product_Option $option, array $body): array
-    {
-        if (!isset($body['title'])) {
-            $body['useDefault'] ??= ['title'];
-        }
-        if ($option->getGroupByType() !== Mage_Catalog_Model_Product_Option::OPTION_GROUP_SELECT || !is_array($body['values'] ?? [])) {
-            return $body;
-        }
-        $ids = [];
-        foreach ($body['values'] ??= [] as $index => $value) {
-            if (is_array($value)) {
-                $ids[] = $value['id'] ?? null;
-                if (!isset($value['title'])) {
-                    $body['values'][$index]['useDefault'] ??= ['title'];
-                }
-            }
-        }
-        foreach ($option->getValuesCollection()->getAllIds() as $id) {
-            if (!in_array((int) $id, $ids, true)) {
-                $body['values'][] = ['id' => (int) $id, 'useDefault' => ['title']];
-            }
-        }
-        return $body;
-    }
-
-    /**
      * Write the fields of $input into $option. A field without a value gets the value of a new option.
      *
      * @param list<string>|null $sent the fields to write, or null for all of them
      */
-    private function applyBody(Mage_Catalog_Model_Product_Option $option, RequestInput $input, bool $isNew, ?array $sent): void
+    private function applyBody(Mage_Catalog_Model_Product_Option $option, RequestInput $input, ?array $sent): void
     {
+        $isNew = $sent === null;
         $fields = [
             'title' => ['title', $input->string('title') ?? ''],
             'type' => ['type', $input->string('type') ?? ''],
@@ -145,23 +108,18 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
         }
         $rows = $input->rows('values') ?? ($sent === null || in_array('values', $sent, true) ? [] : null);
         if ($rows !== null) {
-            $option->setData('values', array_map(
-                fn(RequestInput $row, int $index): array => $this->readValue($row, $isNew, $sent === null ? $index : null),
-                array_values($rows),
-                array_keys(array_values($rows)),
-            ));
+            $option->setData('values', array_map(fn(RequestInput $row): array => $this->readValue($row, $isNew), array_values($rows)));
         }
     }
 
     /**
-     * Return the fields of an entry of "values". With $newIndex, the position of the entry in the list, a field that the
-     * entry leaves out gets the value of a new entry.
+     * Return the fields that an entry of "values" sends.
      *
      * @return array<string, mixed>
      */
-    private function readValue(RequestInput $value, bool $isNew, ?int $newIndex): array
+    private function readValue(RequestInput $value, bool $isNew): array
     {
-        $fields = array_filter([
+        return array_filter([
             'option_type_id' => $value->int('id'),
             'title' => $value->string('title'),
             'price' => $value->float('price'),
@@ -170,6 +128,5 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
             'sort_order' => $value->int('sortOrder', 'sort_order'),
             'use_default' => $isNew ? null : $value->stringList('useDefault', 'use_default'),
         ], fn(mixed $field): bool => $field !== null);
-        return $newIndex === null ? $fields : $fields + ['title' => '', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => $newIndex];
     }
 }

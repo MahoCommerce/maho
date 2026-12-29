@@ -145,33 +145,15 @@ it('changes only the fields of a PATCH, and resets a field that is null', functi
         ->toEqual(array_diff_key(updateMethodComparable(array_filter($expected, fn(mixed $value): bool => $value !== null), $key), $derived));
 })->with('crud resources');
 
-it('replaces the record with a PUT, as a POST of the same body creates it', function (string $path, Closure $full, ?Closure $minimal): void {
-    $key = 'pest-' . uniqid();
-    $created = updateMethodCreate($path, $full($key));
-    if ($minimal === null) {
-        $refused = apiPut("/api/rest/v2/{$path}/{$created['id']}", ['code' => $key], adminToken());
-        expect($refused['status'])->toBe(422)
-            ->and(array_column($refused['json']['details']['errors'] ?? [], 'field'))->toBe(['customerTaxClassIds', 'productTaxClassIds', 'taxRateIds']);
-        return;
-    }
-    $newKey = 'pest-' . uniqid();
-    $expected = updateMethodCreate($path, $minimal($newKey));
-
-    $response = apiPut("/api/rest/v2/{$path}/{$created['id']}", $minimal($key), adminToken());
-
-    expect($response['status'])->toBe(200, $response['raw']);
-    expect(updateMethodComparable($response['json'], $key))->toEqual(updateMethodComparable($expected, $newKey));
-})->with('crud resources');
-
-it('refuses a PUT without stores from a token that is limited to one store view', function (string $path, array $body): void {
+it('refuses a reset of the stores from a token that is limited to one store view', function (string $path, array $body): void {
     $token = serviceToken(["{$path}/write"], [updateMethodStoreId()]);
     $key = 'pest-' . uniqid();
     $created = apiPost("/api/rest/v2/{$path}", $body + [$path === 'blog-posts' ? 'urlKey' : 'identifier' => $key, 'stores' => [updateMethodStoreId()]], $token);
     expect($created['status'])->toBe(201);
     updateMethodPaths()[] = "/api/rest/v2/{$path}/{$created['json']['id']}";
 
-    // Without stores, a new record belongs to every store view
-    expect(apiPut("/api/rest/v2/{$path}/{$created['json']['id']}", $body, $token)['status'])->toBe(403)
+    // A new record belongs to every store view
+    expect(apiPatch("/api/rest/v2/{$path}/{$created['json']['id']}", ['stores' => null], $token)['status'])->toBe(403)
         ->and(apiPatch("/api/rest/v2/{$path}/{$created['json']['id']}", $body, $token)['status'])->toBe(200);
 })->with([
     'CMS block' => ['cms-blocks', ['title' => 'Block']],

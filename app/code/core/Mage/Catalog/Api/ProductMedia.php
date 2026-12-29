@@ -18,7 +18,6 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 
 // Writes are gated by products/write|delete in ProductMediaProcessor (a product
 // facet, not a separately-grantable resource), so this uses the plain API
@@ -53,18 +52,6 @@ use ApiPlatform\Metadata\Put;
             processor: ProductMediaProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
             description: 'Change some fields of a gallery image (JSON merge patch): only the fields in the body change, and null resets a field to its default. The file cannot change',
-            read: false,
-            deserialize: false,
-        ),
-        new Put(
-            uriTemplate: '/products/{productId}/media/{id}',
-            uriVariables: [
-                'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
-                'id' => new Link(fromClass: self::class, identifiers: ['id']),
-            ],
-            processor: ProductMediaProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
-            description: 'Replace a gallery image: a field that the body leaves out gets the value that a new one has. Use PATCH to change only some fields. The file cannot change',
             read: false,
             deserialize: false,
         ),

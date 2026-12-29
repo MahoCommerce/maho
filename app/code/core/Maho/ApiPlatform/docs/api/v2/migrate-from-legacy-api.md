@@ -60,7 +60,7 @@ Send the token in each request: `Authorization: Bearer <token>`. A token expires
 
 ## Route map
 
-The paths of this section are relative to `/api/rest` (legacy) and `/api/rest/v2` (v2). The legacy `PUT` changes only the fields in the body. In v2, use `PATCH` for this, with the content type `application/merge-patch+json`: a v2 `PUT` replaces the record.
+The paths of this section are relative to `/api/rest` (legacy) and `/api/rest/v2` (v2). The legacy `PUT` changes only the fields in the body. In v2, use `PATCH` for this, with the content type `application/merge-patch+json`. A record in v2 has no `PUT`.
 
 ### Products
 
@@ -278,7 +278,7 @@ These legacy operations have no v2 counterpart in this version.
 | Legacy | What to do |
 |--------|------------|
 | Delete a customer: `DELETE /customers/:id`, SOAP `customer.delete` | Delete the customer in the admin. |
-| Set the password of a customer as an admin | The customer sets it with `POST /customers/forgot-password` and `POST /customers/reset-password`, or with `POST /customers/me/password`. `PATCH /customers/{id}` and `PUT /customers/{id}` answer `400` to a `password` field. |
+| Set the password of a customer as an admin | The customer sets it with `POST /customers/forgot-password` and `POST /customers/reset-password`, or with `POST /customers/me/password`. `PATCH /customers/{id}` answers `400` to a `password` field. |
 | The gift message of an order: `gift_message_from`, `gift_message_to`, `gift_message_body` | None |
 | A list of the stock settings of all products | Read `stockItem` with `GET /products/{id}` for each product. |
 | Copy the website values to the store views: `copy_to_stores` in `POST /products/:product_id/websites` | None |

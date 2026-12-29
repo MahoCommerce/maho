@@ -145,11 +145,11 @@ describe('Request body types', function (): void {
         expect($create['status'])->toBeIn([200, 201]);
         $optionId = (int) $create['json']['id'];
 
-        $update = apiPut("{$path}/{$optionId}", ['values' => [['title' => 'New', 'price' => 'abc']]], $token);
+        $update = apiPatch("{$path}/{$optionId}", ['values' => [['title' => 'New', 'price' => 'abc']]], $token);
         expect($update['status'])->toBe(400);
         expect($update['json']['details']['errors'][0]['field'] ?? null)->toBe('values[0].price');
 
-        $notObject = apiPut("{$path}/{$optionId}", ['values' => ['Red']], $token);
+        $notObject = apiPatch("{$path}/{$optionId}", ['values' => ['Red']], $token);
         expect($notObject['status'])->toBe(400);
         expect($notObject['json']['details']['errors'][0]['field'] ?? null)->toBe('values[0]');
 

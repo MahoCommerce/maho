@@ -61,19 +61,6 @@ trait PriceRuleFieldsTrait
     }
 
     /**
-     * Give $rule the value of $newRule for each field of $fields that $body leaves out, because a PUT replaces the rule.
-     *
-     * @param array<string, mixed> $body
-     * @param array<string, array{string, string}> $fields the column and the kind of each body field
-     */
-    protected function resetMissingRuleFields(\Mage_Core_Model_Abstract $rule, \Mage_Core_Model_Abstract $newRule, array $body, array $fields): void
-    {
-        foreach (array_diff_key($fields, $body) as [$column]) {
-            $rule->setData($column, $newRule->getData($column));
-        }
-    }
-
-    /**
      * A restricted token may only target the websites that its store allowlist maps to.
      *
      * @param list<int> $websiteIds

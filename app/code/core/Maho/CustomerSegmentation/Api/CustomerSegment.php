@@ -18,7 +18,6 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\Config\ApiResource;
@@ -51,19 +50,12 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             description: 'Create a customer segment. Required: name and websiteIds. Build the conditions tree from the condition metadata. '
                 . 'Saving a segment does not find its customers: call POST /customer-segments/{id}/refresh afterwards',
         ),
-        // Before Put: the MCP update tool comes from the first update operation, and an assistant changes one field at a time
         new Patch(
             uriTemplate: '/customer-segments/{id}',
             requirements: ['id' => '\d+'],
             security: "is_granted('ROLE_ADMIN') or is_granted('customer-segments/write')",
             description: 'Change some fields of a customer segment (JSON merge patch): only the fields in the body change. A conditions tree in the body replaces the stored tree, and null resets it to an empty tree. '
                 . 'Call POST /customer-segments/{id}/refresh afterwards to find the customers again',
-        ),
-        new Put(
-            uriTemplate: '/customer-segments/{id}',
-            requirements: ['id' => '\d+'],
-            security: "is_granted('ROLE_ADMIN') or is_granted('customer-segments/write')",
-            description: 'Replace a customer segment: a field that the body leaves out gets its default value, and a missing conditions tree becomes an empty tree. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/customer-segments/{id}',

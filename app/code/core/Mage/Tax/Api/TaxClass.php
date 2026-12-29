@@ -20,7 +20,6 @@ use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
@@ -53,12 +52,6 @@ use Maho\ApiPlatform\CrudResource;
             description: 'Change some fields of a tax class (JSON merge patch): only the fields in the body change, and null resets a field to its default',
             // The processor loads the record itself
             read: false,
-        ),
-        new Put(
-            uriTemplate: '/tax-classes/{id}',
-            processor: TaxClassProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('tax-classes/write')",
-            description: 'Replace a tax class: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/tax-classes/{id}',

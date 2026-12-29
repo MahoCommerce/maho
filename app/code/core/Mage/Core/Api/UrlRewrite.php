@@ -19,7 +19,6 @@ use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 use Maho\Config\ApiResource;
 
@@ -55,13 +54,6 @@ use Maho\Config\ApiResource;
             description: 'Change some fields of a URL rewrite (JSON merge patch): only the fields in the body change, and null resets a field to its default. A system rewrite keeps its store view, and the indexer can write it again',
             // The processor loads the record itself
             read: false,
-        ),
-        new Put(
-            uriTemplate: '/url-rewrites/{id}',
-            requirements: ['id' => '\d+'],
-            processor: UrlRewriteProcessor::class,
-            security: "is_granted('ROLE_ADMIN') or is_granted('url-rewrites/write')",
-            description: 'Replace a URL rewrite: a field that the body leaves out gets the value that a new record has. Use PATCH to change only some fields. A system rewrite keeps its store view, and the indexer can write it again',
         ),
         new Delete(
             uriTemplate: '/url-rewrites/{id}',
