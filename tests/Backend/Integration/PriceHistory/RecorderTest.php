@@ -769,6 +769,24 @@ it('warns about a special price that gives no reduction', function (): void {
     }
 });
 
+it('warns next to the special price only while the store hides reductions', function (): void {
+    $block = Mage::app()->getLayout()->createBlock('pricehistory/adminhtml_catalog_product_specialPrice')
+        ->setProduct(Mage::getModel('catalog/product')->load($this->product->getId()));
+    expect($block->getLimits())->toHaveCount(1);
+
+    $stores = Mage::app()->getWebsite(1)->getStores();
+    try {
+        foreach ($stores as $store) {
+            $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_DISPLAY_MODE, 'report_only');
+        }
+        expect($block->getLimits())->toBe([]);
+    } finally {
+        foreach ($stores as $store) {
+            $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_DISPLAY_MODE, 'override');
+        }
+    }
+});
+
 it('reports the reductions in Analytics and counts a product one time', function (): void {
     $id = (int) $this->product->getId();
     $run = static fn(array $data, ?array $storeIds = null): array => Mage::getService('reports/analytics')->run(Maho\Report\Request::fromArray($data + [

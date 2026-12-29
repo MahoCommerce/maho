@@ -94,7 +94,7 @@ The directive applies to every announcement of a reduction, not only to the pric
 
 ## The warning next to the special price
 
-On the product edit page, a warning appears under **Special Price** when you type a price that gives no reduction today: a price that is not below the lowest price of the last 30 days, or any price while the history is shorter than the period. The warning names the website and the lowest price. You can still save the product. A special price that starts on a later date has another period, so look at the **Price History** tab when it starts. The warning does not appear for a bundle, whose special price is a percentage.
+On the product edit page, a warning appears under **Special Price** when you type a price that gives no reduction today: a price that is not below the lowest price of the last 30 days, or any price while the history is shorter than the period. The warning names the website and the lowest price. You can still save the product. A special price that starts on a later date has another period, so look at the **Price History** tab when it starts. The warning does not appear for a bundle, whose special price is a percentage. It also does not appear with **Record and report only**, because the store then shows its regular crossed-out price.
 
 ![The Prices tab of a product, with a warning for each website under a special price of 45](images/price-history-warning.webp)
 
