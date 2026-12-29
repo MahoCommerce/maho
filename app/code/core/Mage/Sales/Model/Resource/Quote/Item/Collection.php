@@ -203,11 +203,12 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
         }
 
         if ($recollectQuote && $this->_quote) {
+            // The caller can still change the cart, so its own collectTotals() call must calculate again
+            $this->_quote->collectTotals()->resetCollectedTotals();
+            // Only that call asks the carriers for new rates, so that a page that only reads the cart does not wait
             foreach ($this->_quote->getAllShippingAddresses() as $address) {
                 $address->setCollectShippingRates();
             }
-            // The caller can still change the cart, so its own collectTotals() call must calculate again
-            $this->_quote->collectTotals()->resetCollectedTotals();
         }
 
         \Maho\Profiler::stop('QUOTE:' . __METHOD__);
