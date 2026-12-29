@@ -1124,6 +1124,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     public function collectTotals(): static
     {
+        // Load the items first: a load inside the address loop below can call collectTotals() and double the quote totals
+        $this->getAllItems();
+
         /**
          * Protect double totals collection
          */
@@ -1199,6 +1202,17 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
         $this->setTotalsCollectedFlag();
         return $this;
+    }
+
+    /**
+     * Make the next collectTotals() call calculate again, with the current items.
+     */
+    public function resetCollectedTotals(): static
+    {
+        foreach ($this->getAllAddresses() as $address) {
+            $address->unsetData('cached_items_all');
+        }
+        return $this->setTotalsCollectedFlag(false);
     }
 
     /**

@@ -710,7 +710,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
         $options = parent::getOrderOptions($product);
         $options['attributes_info'] = $this->getSelectedAttributesInfo($product);
         $simpleOption = $this->getProduct($product)->getCustomOption('simple_product');
-        if ($simpleOption) {
+        if ($simpleOption?->getProduct()) {
             $options['simple_name'] = $simpleOption->getProduct()->getName();
             $options['simple_sku']  = $simpleOption->getProduct()->getSku();
         }

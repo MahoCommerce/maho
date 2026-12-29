@@ -781,7 +781,12 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      */
     public function assignProductToOption(?\Mage_Catalog_Model_Product $optionProduct, Mage_Sales_Model_Quote_Item_Option $option, ?Mage_Catalog_Model_Product $product = null): self
     {
+        $productId = $option->getProductId();
         $option->setProduct($optionProduct ?: $this->getProduct($product));
+        if (!$optionProduct) {
+            // The missing product can return to the website, so the option keeps its ID
+            $option->setProductId($productId);
+        }
         return $this;
     }
 

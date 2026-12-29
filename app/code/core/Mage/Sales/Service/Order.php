@@ -252,7 +252,12 @@ class Mage_Sales_Service_Order
         }
 
         if (!$quote->isVirtual()) {
-            $shippingMethod = (string) $quote->getShippingAddress()->getShippingMethod();
+            $shippingAddress = $quote->getShippingAddress();
+            // The load of the items removed a product, so the checks below need new rates and a new total
+            if ($shippingAddress->getCollectShippingRates()) {
+                $quote->collectTotals();
+            }
+            $shippingMethod = (string) $shippingAddress->getShippingMethod();
             try {
                 if ($shippingMethod === '') {
                     Mage::throwException($helper->__('Please specify a shipping method.'));
