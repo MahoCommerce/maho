@@ -282,6 +282,10 @@ final class McpToolCatalog
         if ($title !== '' && !str_starts_with($description, $title)) {
             $description = $title . '. ' . $description;
         }
+        // coerce() drops these values, so the null that the description offers never reaches the API
+        if ($mcp->getMethod() === 'PATCH') {
+            $description .= '. This chat does not send a field that is null, an empty text or an empty list, so it cannot clear a field with one.';
+        }
 
         return $description;
     }
