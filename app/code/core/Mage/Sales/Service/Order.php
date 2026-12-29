@@ -199,6 +199,10 @@ class Mage_Sales_Service_Order
         if ($quote->getCustomerId() && $quote->getCustomer()->getId()) {
             $this->getCartService()->assertCustomerInStore($quote->getCustomer(), (int) $quote->getStoreId());
         }
+        // Only a removal calculates here: a calculation also removes an invalid gift card, which submit() must refuse
+        if ($quote->removeDisabledItems()) {
+            $quote->collectTotals();
+        }
         if (!$quote->getAllVisibleItems()) {
             throw new Mage_Core_Exception($helper->__('Cart is empty'));
         }

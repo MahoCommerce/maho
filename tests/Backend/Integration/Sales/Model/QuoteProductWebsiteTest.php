@@ -209,3 +209,13 @@ it('merges a guest cart without its disabled product', function (): void {
     expect($productIds)->toEqualCanonicalizing([$ownId, $keptId])
         ->and((float) $quote->getSubtotal())->toBe(15.0);
 });
+
+it('refuses the order of a cart whose only product is disabled', function (): void {
+    $productId = ($this->createProduct)(20.0);
+    $quoteId = ($this->createQuote)([$productId => ['qty' => 1]]);
+
+    ($this->disable)($productId);
+
+    expect(fn() => Mage::getService('sales/order')->validateQuote(($this->loadQuote)($quoteId), Mage_Checkout_Model_Actor::Staff))
+        ->toThrow(Mage_Core_Exception::class, 'Cart is empty');
+});
