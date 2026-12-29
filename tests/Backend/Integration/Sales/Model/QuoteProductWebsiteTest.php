@@ -33,7 +33,7 @@ beforeEach(function (): void {
         ->addData($data)
         ->save()
         ->getId();
-    $this->removeFromWebsite = fn(int $productId) => Mage::getModel('catalog/product')->load($productId)->setWebsiteIds([])->save();
+    $this->removeFromWebsite = fn(int $productId): Mage_Catalog_Model_Product => Mage::getModel('catalog/product')->load($productId)->setWebsiteIds([])->save();
     $this->loadQuote = fn(int $quoteId): Mage_Sales_Model_Quote => Mage::getModel('sales/quote')->setStoreId(1)->load($quoteId);
     $this->createQuote = function (array $requests): int {
         $quote = Mage::getModel('sales/quote')->setStoreId(1)->setIsActive(true);
@@ -63,6 +63,18 @@ it('removes a product from the cart when the product leaves the website', functi
     $productIds = array_map(fn(Mage_Sales_Model_Quote_Item $item): int => (int) $item->getProductId(), $quote->getAllItems());
     expect(array_values($productIds))->toBe([$keptId])
         ->and((float) $quote->getSubtotal())->toBe(10.0);
+});
+
+it('counts each item once when the totals are the first thing that reads the items', function (): void {
+    $keptId = ($this->createProduct)(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE, 10.0);
+    $removedId = ($this->createProduct)(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE, 20.0);
+    $quoteId = ($this->createQuote)([$keptId => ['qty' => 1], $removedId => ['qty' => 1]]);
+    ($this->removeFromWebsite)($removedId);
+
+    $quote = ($this->loadQuote)($quoteId)->collectTotals();
+
+    expect((float) $quote->getSubtotal())->toBe(10.0)
+        ->and((float) $quote->getGrandTotal())->toBe(10.0);
 });
 
 /**

@@ -168,7 +168,9 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
             if (!$productCollection->getItemById($topItem->getProductId())) {
                 $item->isDeleted(true);
                 $recollectQuote = true;
-            } elseif ($product) {
+                continue;
+            }
+            if ($product) {
                 $product->setCustomOptions([]);
                 $qtyOptions         = [];
                 $optionProductIds   = [];

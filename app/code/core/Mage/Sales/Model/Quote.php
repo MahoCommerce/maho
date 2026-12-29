@@ -1114,6 +1114,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     public function collectTotals(): static
     {
+        // The load can remove an item and collect the totals. Inside the calculation below, it counts the items twice
+        $this->getAllItems();
+
         /**
          * Protect double totals collection
          */
