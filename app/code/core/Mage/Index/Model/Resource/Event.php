@@ -107,11 +107,28 @@ class Mage_Index_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abstra
      */
     public function hasUnprocessedEvents(Mage_Index_Model_Process $process): bool
     {
+        return $this->_hasEvents($process, Mage_Index_Model_Process::EVENT_STATUS_NEW);
+    }
+
+    /**
+     * Whether $process has an event whose indexer threw. Only a full reindex or a new event of the
+     * same entity clears it.
+     */
+    public function hasFailedEvents(Mage_Index_Model_Process $process): bool
+    {
+        return $this->_hasEvents($process, Mage_Index_Model_Process::EVENT_STATUS_ERROR);
+    }
+
+    /**
+     * @param Mage_Index_Model_Process::EVENT_STATUS_* $status
+     */
+    protected function _hasEvents(Mage_Index_Model_Process $process, string $status): bool
+    {
         $adapter = $this->_getReadAdapter();
         return (bool) $adapter->fetchOne($adapter->select()
             ->from($this->getTable('index/process_event'), [new Maho\Db\Expr('1')])
             ->where('process_id = ?', $process->getId())
-            ->where('status = ?', Mage_Index_Model_Process::EVENT_STATUS_NEW)
+            ->where('status = ?', $status)
             ->limit(1));
     }
 

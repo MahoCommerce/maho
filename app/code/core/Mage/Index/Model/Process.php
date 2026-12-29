@@ -133,8 +133,10 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
             /** @var Mage_Index_Model_Resource_Event $eventResource */
             $eventResource = Mage::getResourceSingleton('index/event');
 
-            if ($eventResource->hasUnprocessedEvents($this) && $processStatus == self::STATUS_PENDING
-                || $this->getForcePartialReindex()
+            // A partial reindex skips the failed events, so only a full reindex repairs their data
+            if (!$eventResource->hasFailedEvents($this)
+                && ($eventResource->hasUnprocessedEvents($this) && $processStatus == self::STATUS_PENDING
+                    || $this->getForcePartialReindex())
             ) {
                 Mage_Index_Model_Resource_Abstract::runWithTmpTableLock(function () use ($eventsCollection): void {
                     $this->_getResource()->beginTransaction();
@@ -231,7 +233,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
         try {
             $this->getIndexer()->processEvent($event);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            Mage::logException($e);
             $isError = true;
         }
         $event->resetData();
@@ -363,7 +366,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
                     $event->addProcessId($this->getId());
                 }
             }
-        } catch (Exception) {
+        } catch (Exception $e) {
+            Mage::logException($e);
             $event->addProcessId($this->getId(), self::EVENT_STATUS_ERROR);
         }
         $event->save();
@@ -536,6 +540,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         return [
             0 => Mage::helper('index')->__('No'),
             1 => Mage::helper('index')->__('Yes'),
+            2 => Mage::helper('index')->__('Yes, an update failed'),
         ];
     }
 

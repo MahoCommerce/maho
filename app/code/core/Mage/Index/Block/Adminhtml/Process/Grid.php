@@ -51,6 +51,8 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
     #[\Override]
     protected function _afterLoadCollection(): static
     {
+        /** @var Mage_Index_Model_Resource_Event $eventResource */
+        $eventResource = Mage::getResourceSingleton('index/event');
         /** @var Mage_Index_Model_Process $item */
         foreach ($this->_collection as $key => $item) {
             if (!$item->getIndexer()->isVisible()) {
@@ -59,7 +61,11 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
             }
             $item->setName($item->getIndexer()->getName());
             $item->setDescription($item->getIndexer()->getDescription());
-            $item->setUpdateRequired(Mage::getResourceSingleton('index/event')->hasUnprocessedEvents($item) ? 1 : 0);
+            $item->setUpdateRequired(match (true) {
+                $eventResource->hasFailedEvents($item) => 2,
+                $eventResource->hasUnprocessedEvents($item) => 1,
+                default => 0,
+            });
             if ($item->isLocked()) {
                 $item->setStatus(Mage_Index_Model_Process::STATUS_RUNNING);
             }
@@ -179,6 +185,7 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
                 $class = 'grid-severity-notice';
                 break;
             case 1:
+            case 2:
                 $class = 'grid-severity-critical';
                 break;
         }
