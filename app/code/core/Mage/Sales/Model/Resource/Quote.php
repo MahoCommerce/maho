@@ -210,23 +210,26 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
     }
 
     /**
-     * Mark the quotes that contain $productId to be recollected
+     * Mark the active quotes that contain one of $productIds to be recollected. The quote of an open admin order is not
+     * active, and staff can sell a disabled product
+     *
+     * @param int|list<int> $productIds
      */
-    public function markQuotesRecollect(int $productId): static
+    public function markQuotesRecollect(int|array $productIds): static
     {
         $tableQuote = $this->getTable('sales/quote');
         $tableItem = $this->getTable('sales/quote_item');
         $subSelect = $this->_getReadAdapter()
             ->select()
             ->from($tableItem, ['entity_id' => 'quote_id'])
-            ->where('product_id = ?', $productId)
+            ->where('product_id IN (?)', $productIds)
             ->group('quote_id');
 
         $select = $this->_getReadAdapter()->select()->join(
             ['t2' => $subSelect],
             't1.entity_id = t2.entity_id',
             ['trigger_recollect' => new Maho\Db\Expr('1')],
-        );
+        )->where('t1.is_active = ?', 1);
         $updateQuery = $select->crossUpdateFromSelect(['t1' => $tableQuote]);
         $this->_getWriteAdapter()->query($updateQuery);
 

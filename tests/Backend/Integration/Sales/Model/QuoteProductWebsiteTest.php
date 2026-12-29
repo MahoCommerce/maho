@@ -182,6 +182,22 @@ it('leaves a disabled product out of the totals and of the shipping price', func
     }
 })->with(['admin save' => true, 'save outside the admin' => false]);
 
+it('removes a product from a cart that a page only reads, after a mass action of the product grid disables it', function (): void {
+    $disabledId = ($this->createProduct)(20.0);
+    $quoteId = ($this->createQuote)([($this->createProduct)(10.0) => ['qty' => 1], $disabledId => ['qty' => 1]]);
+    // The cart of an open admin order is not active, and staff can sell a disabled product
+    $adminOrderQuoteId = ($this->createQuote)([$disabledId => ['qty' => 1]]);
+    ($this->loadQuote)($adminOrderQuoteId)->setIsActive(false)->save();
+
+    Mage::app()->addEventArea(Mage_Core_Model_App_Area::AREA_ADMINHTML);
+    Mage::getService('catalog/product')->updateStatus([$disabledId], Mage_Catalog_Model_Product_Status::STATUS_DISABLED, 0);
+
+    $quote = ($this->loadQuote)($quoteId);
+    expect($quote->getAllItems())->toHaveCount(1)
+        ->and((float) $quote->getSubtotal())->toBe(10.0)
+        ->and(($this->loadQuote)($adminOrderQuoteId)->getAllItems())->toHaveCount(1);
+});
+
 it('keeps the price of a virtual product when the only physical product is disabled', function (): void {
     $disabledId = ($this->createProduct)(20.0);
     $virtualId = ($this->createProduct)(50.0, Mage_Catalog_Model_Product_Type::TYPE_VIRTUAL);
