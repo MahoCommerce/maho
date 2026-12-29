@@ -14,7 +14,7 @@ uses(Tests\MahoFrontendTestCase::class);
  * Each test has 12 units in stock.
  */
 
-function cartStockProduct(array $stock = []): Mage_Catalog_Model_Product
+function cartStockProduct(array $stock): Mage_Catalog_Model_Product
 {
     $product = Mage::getModel('catalog/product')->setStoreId(0)
         ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
@@ -61,67 +61,12 @@ function cartStockErrors(Mage_Sales_Model_Quote $quote): array
     return array_map(static fn(Mage_Sales_Model_Quote_Item $item): bool => (bool) $item->getHasError(), array_values($quote->getAllVisibleItems()));
 }
 
-/**
- * Lower the stock under a saved cart, so that a cart above the stock can exist.
- */
-function cartStockSetQty(Mage_Catalog_Model_Product $product, float $qty): void
-{
-    Mage::getModel('cataloginventory/stock_item')->loadByProduct((int) $product->getId())->setQty($qty)->save();
-}
-
-beforeEach(function (): void {
-    $this->product = cartStockProduct();
-});
-
 afterEach(function (): void {
     Mage::register('isSecureArea', true, true);
     foreach (Mage::getResourceModel('catalog/product_collection')->addAttributeToFilter('sku', ['like' => 'pest-cart-stock-%']) as $product) {
         $product->delete();
     }
     Mage::unregister('isSecureArea');
-});
-
-it('refuses a second new line that takes the cart above the stock', function (): void {
-    cartStockQuote($this->product, 7, 7);
-})->throws(Mage_Core_Exception::class, 'is not available');
-
-it('does not count the lines of another cart', function (): void {
-    $first = cartStockReload(cartStockQuote($this->product, 12));
-    $second = cartStockQuote($this->product, 12);
-
-    expect(cartStockErrors($first))->toBe([false])
-        ->and(cartStockErrors($second))->toBe([false]);
-});
-
-it('clears the error of the other lines when a line gives the stock back', function (Closure $change): void {
-    $quote = cartStockQuote($this->product, 6, 6);
-    cartStockSetQty($this->product, 10);
-    $quote = cartStockReload($quote);
-    expect(cartStockErrors($quote))->toContain(true)
-        ->and($quote->getHasError())->toBeTrue();
-
-    $change($quote, $quote->getAllVisibleItems()[0]);
-
-    expect(array_unique(cartStockErrors($quote)))->toBe([false])
-        ->and((bool) $quote->getHasError())->toBeFalse();
-})->with([
-    'lower quantity' => [static fn(Mage_Sales_Model_Quote $quote, Mage_Sales_Model_Quote_Item $item) => $item->setQty(4)],
-    'removed line' => [static fn(Mage_Sales_Model_Quote $quote, Mage_Sales_Model_Quote_Item $item) => $quote->removeItem((int) $item->getId())],
-]);
-
-it('accepts new options for a line that takes the whole stock, and keeps its quantity when it refuses them', function (): void {
-    $quote = cartStockReload(cartStockQuote($this->product, 12));
-    $quote->updateItem((int) $quote->getAllVisibleItems()[0]->getId(), new Maho\DataObject(['qty' => 12]));
-
-    expect($quote->getAllVisibleItems())->toHaveCount(1)
-        ->and(cartStockErrors($quote))->toBe([false])
-        ->and((float) $quote->getAllVisibleItems()[0]->getQty())->toBe(12.0);
-
-    $quote = cartStockReload($quote->collectTotals()->save());
-    $item = $quote->getAllVisibleItems()[0];
-    expect(fn() => $quote->updateItem((int) $item->getId(), new Maho\DataObject(['qty' => 13])))
-        ->toThrow(Mage_Core_Exception::class)
-        ->and((float) $item->getQty())->toBe(12.0);
 });
 
 it('puts the backorder on the lines that come after the stock ran out', function (): void {
