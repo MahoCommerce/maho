@@ -138,3 +138,22 @@ it('asks for new shipping rates when a product leaves the website', function ():
     $address = ($this->loadQuote)($quoteId)->collectTotals()->getShippingAddress();
     expect((float) $address->getShippingAmount())->toBe($shippingOfTwo / 2);
 });
+
+it('refuses an order that loses its free shipping because a product left the website', function (): void {
+    Mage::app()->getStore(1)
+        ->setConfig('carriers/freeshipping/active', '1')
+        ->setConfig('carriers/freeshipping/free_shipping_subtotal', '25');
+    $keptId = ($this->createProduct)(10.0);
+    $removedId = ($this->createProduct)(20.0);
+    $quote = createPlaceableQuote(Mage::getModel('catalog/product')->setStoreId(1)->load($keptId), 1);
+    $quote->addProduct(Mage::getModel('catalog/product')->setStoreId(1)->load($removedId), 1);
+    $quote->getShippingAddress()->setShippingMethod('freeshipping_freeshipping')->setCollectShippingRates();
+    $quote->resetCollectedTotals()->collectTotals()->save();
+    expect($quote->getShippingAddress()->getShippingMethod())->toBe('freeshipping_freeshipping');
+
+    ($this->removeFromWebsite)($removedId);
+
+    $quote = ($this->loadQuote)((int) $quote->getId());
+    expect(fn() => Mage::getService('sales/order')->submit($quote, Mage_Checkout_Model_Actor::Staff, sendConfirmation: false))
+        ->toThrow(Mage_Core_Exception_Input::class, 'Please specify a shipping method.');
+});
