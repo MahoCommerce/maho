@@ -20,7 +20,7 @@ use ApiPlatform\Metadata\McpTool;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
 use Maho\ApiPlatform\Mcp\SourceOperationResolver;
-use Symfony\Component\Serializer\Exception\NotNormalizableValueException;
+use Symfony\Component\Serializer\Exception\ExtraAttributesException;
 
 /**
  * Many Maho API responses are computed DTOs returned from action operations
@@ -57,7 +57,7 @@ final readonly class TolerantIriConverter implements IriConverterInterface
         } catch (InvalidArgumentException $e) {
             // API Platform makes this path from the "id" in the body of an update, so the error is in the request
             if (($context['api_allow_update'] ?? false) === true && str_starts_with($iri, '/')) {
-                throw NotNormalizableValueException::createForUnexpectedDataType('The field "id" is unknown or read-only.', null, ['int'], 'id', true, 0, $e);
+                throw new ExtraAttributesException(['id'], $e);
             }
             throw $e;
         }
