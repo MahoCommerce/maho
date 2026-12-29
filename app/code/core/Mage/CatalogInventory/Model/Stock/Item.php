@@ -484,34 +484,20 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
                 ->setQuoteMessageIndex('qty');
             return $result;
         }
-        if (($this->getQty() - $summaryQty) < 0) {
-            if ($this->getProductName()) {
-                if ($this->getIsChildItem()) {
-                    $backorderQty = ($this->getQty() > 0) ? ($summaryQty - $this->getQty()) * 1 : $qty * 1;
-                    if ($backorderQty > $qty) {
-                        $backorderQty = $qty;
-                    }
-
-                    $result->setItemBackorders($backorderQty);
-                } else {
-                    $orderedItems = $this->getOrderedItems();
-                    $itemsLeft = ($this->getQty() > $orderedItems) ? ($this->getQty() - $orderedItems) * 1 : 0;
-                    $backorderQty = ($itemsLeft > 0) ? ($qty - $itemsLeft) * 1 : $qty * 1;
-
-                    if ($backorderQty > 0) {
-                        $result->setItemBackorders($backorderQty);
-                    }
-                    $this->setOrderedItems($orderedItems + $qty);
-                }
-
+        $orderedItems = (float) $this->getOrderedItems();
+        if (($this->getQty() - $summaryQty) < 0 && $this->getProductName()) {
+            // The lines before this one take the stock first, so only the rest of this line is a backorder
+            $backorderQty = $qty - max(0, $this->getQty() - $orderedItems);
+            if ($backorderQty > 0) {
+                $result->setItemBackorders($backorderQty);
                 if ($this->getBackorders() == Mage_CatalogInventory_Model_Stock::BACKORDERS_YES_NOTIFY) {
                     if (!$this->getIsChildItem()) {
                         $result->setMessage(
-                            Mage::helper('cataloginventory')->__('This product is not available in the requested quantity. %s of the items will be backordered.', ($backorderQty * 1)),
+                            Mage::helper('cataloginventory')->__('This product is not available in the requested quantity. %s of the items will be backordered.', $backorderQty),
                         );
                     } else {
                         $result->setMessage(
-                            Mage::helper('cataloginventory')->__('"%s" is not available in the requested quantity. %s of the items will be backordered.', $this->getProductName(), ($backorderQty * 1)),
+                            Mage::helper('cataloginventory')->__('"%s" is not available in the requested quantity. %s of the items will be backordered.', $this->getProductName(), $backorderQty),
                         );
                     }
                 } elseif (Mage::app()->getStore()->isAdmin()) {
@@ -520,10 +506,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
                     );
                 }
             }
-        } else {
-            if (!$this->getIsChildItem()) {
-                $this->setOrderedItems($qty + (int) $this->getOrderedItems());
-            }
+        }
+        if (!$this->getIsChildItem()) {
+            $this->setOrderedItems($orderedItems + $qty);
         }
 
         return $result;
