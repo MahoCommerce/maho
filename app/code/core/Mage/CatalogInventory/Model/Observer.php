@@ -518,8 +518,8 @@ class Mage_CatalogInventory_Model_Observer
     }
 
     /**
-     * Get the qty of a product in all lines of the cart, and its qty in the lines and bundle parts before $quoteItem.
-     * Read the lines on each call: a total kept between calls is wrong after a change, and for a second cart.
+     * Return two numbers: the units of the product in the whole cart, and the units that come before $quoteItem.
+     * Example: for the second line of a cart with 10 and 5 units, return 15 and 10.
      *
      * @return array{float, float}
      */
@@ -554,8 +554,8 @@ class Mage_CatalogInventory_Model_Observer
     }
 
     /**
-     * Get the qty of a product that a cart line takes from the stock, or null when the line does not take it.
-     * Read the option code, not getQtyOptions(): while a cart loads, the later lines have no products yet.
+     * Return how many units of the product the cart line takes: a bundle of 4 units with qty 2 takes 8.
+     * Return null when the line does not contain the product. Do not use getQtyOptions(): it is empty during the load.
      */
     protected function _getLineQty(Mage_Sales_Model_Quote_Item $line, int $productId): ?float
     {
