@@ -234,6 +234,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
         $customer->setPassword($newPassword)->setPasswordCreatedAt(time());
         $this->saveAttribute($customer, 'password_hash');
         $this->saveAttribute($customer, 'password_created_at');
+        Mage::getResourceSingleton('customer/email_change')->deleteForCustomer((int) $customer->getId());
         $customer->keepOwnSession();
         return $this;
     }
