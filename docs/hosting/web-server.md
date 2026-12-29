@@ -420,6 +420,51 @@ FrankenPHP can keep PHP processes alive between requests, which removes the boot
 `Mage::init()` then runs once, and later requests reuse the bootstrap. Test the store before you
 use this in production, because a worker keeps state between requests.
 
+## The client address behind a proxy
+
+Maho uses the address of the client for the rate limits, the logs and the lists of allowed
+addresses, such as `maintenance.ip`. By default it reads `REMOTE_ADDR`. Behind a reverse proxy or a
+load balancer, `REMOTE_ADDR` is the address of the proxy, so all clients share one address.
+
+If the store is behind a proxy, name the header that holds the client address in
+`app/etc/local.xml`, then run `./maho cache:flush`:
+
+```xml
+<config>
+    <global>
+        <remote_addr_headers>
+            <header1>HTTP_X_REAL_IP</header1>
+        </remote_addr_headers>
+    </global>
+</config>
+```
+
+The name is the header in upper case, with `HTTP_` in front and `_` in place of each `-`. Maho uses
+the first header in the list that has a value.
+
+The proxy must set this header itself and replace the value that the client sends. In nginx, as the
+proxy in front of the store:
+
+```nginx
+proxy_set_header X-Real-IP $remote_addr;
+```
+
+!!! warning "Do not trust a header that the client can write"
+    Maho reads the first address in the header. `$proxy_add_x_forwarded_for` in nginx, and many load
+    balancers, append to `X-Forwarded-For`, so the first address is the one that the client sent. A
+    client can then choose its address and get past the rate limits. Use `HTTP_X_FORWARDED_FOR` only
+    if the proxy replaces the header.
+
+Two more rules apply:
+
+- Do not declare a header when the store is not behind a proxy.
+- Accept connections to the store only from the proxy. A client that reaches the store directly can
+  send any header.
+
+With a CDN in front of the nginx proxy, `$remote_addr` is the address of the CDN. Set
+`set_real_ip_from` and `real_ip_header` in nginx first, so that `$remote_addr` is the client. If that
+same nginx runs PHP, `REMOTE_ADDR` is then correct and Maho needs no header.
+
 ## A second store view on a second domain
 
 Maho reads the store view from the `MAGE_RUN_CODE` and `MAGE_RUN_TYPE` environment variables, and
