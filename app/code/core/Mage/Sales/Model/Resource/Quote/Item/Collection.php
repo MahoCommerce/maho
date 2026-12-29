@@ -147,8 +147,9 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
             ->setStoreId($this->getStoreId())
             ->addIdFilter($this->_productIds)
             ->addAttributeToSelect(Mage::getSingleton('sales/quote_config')->getProductAttributes())
-            ->addOptionsToResult()
             ->addStoreFilter()
+            // Loads the collection, so a filter must come before it
+            ->addOptionsToResult()
             ->addUrlRewrite()
             ->addTierGroupAndRulePrices();
 
@@ -163,7 +164,11 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
                 continue;
             }
             $product = $productCollection->getItemById($item->getProductId());
-            if ($product) {
+            $topItem = $item->getParentItem() ?: $item;
+            if (!$productCollection->getItemById($topItem->getProductId())) {
+                $item->isDeleted(true);
+                $recollectQuote = true;
+            } elseif ($product) {
                 $product->setCustomOptions([]);
                 $qtyOptions         = [];
                 $optionProductIds   = [];
@@ -190,10 +195,8 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
                 }
 
                 $item->setQtyOptions($qtyOptions)->setProduct($product);
-            } else {
-                $item->isDeleted(true);
-                $recollectQuote = true;
             }
+            // A child without its product stays: its parent has an error, and an order needs both when the product returns
             $item->checkData();
         }
 
