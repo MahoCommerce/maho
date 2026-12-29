@@ -111,8 +111,7 @@ class Mage_Index_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Whether $process has an event whose indexer threw. Only a full reindex or a new event of the
-     * same entity clears it.
+     * Whether $process has an event that failed
      */
     public function hasFailedEvents(Mage_Index_Model_Process $process): bool
     {

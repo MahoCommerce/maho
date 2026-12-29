@@ -163,7 +163,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
                 $adapter->optimizeStatistics();
             }
 
-            if ($this->getMode() == self::MODE_MANUAL && $eventResource->hasUnprocessedEvents($this)) {
+            if ($eventResource->hasFailedEvents($this)
+                || $this->getMode() == self::MODE_MANUAL && $eventResource->hasUnprocessedEvents($this)
+            ) {
                 $this->_getResource()->updateStatus($this, self::STATUS_REQUIRE_REINDEX);
             } else {
                 $this->_getResource()->endProcess($this);
@@ -235,6 +237,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
             $this->getIndexer()->processEvent($event);
         } catch (Exception $e) {
             Mage::logException($e);
+            $this->changeStatus(self::STATUS_REQUIRE_REINDEX);
             $isError = true;
         }
         $event->resetData();
@@ -368,6 +371,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
             }
         } catch (Exception $e) {
             Mage::logException($e);
+            $this->changeStatus(self::STATUS_REQUIRE_REINDEX);
             $event->addProcessId($this->getId(), self::EVENT_STATUS_ERROR);
         }
         $event->save();

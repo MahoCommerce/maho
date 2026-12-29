@@ -16,6 +16,8 @@ class FailedEventsIndexer extends Mage_Tag_Model_Indexer_Summary
 
     public bool $failsToMatch = false;
 
+    public bool $failsToProcess = true;
+
     #[\Override]
     public function matchEvent(Mage_Index_Model_Event $event): bool
     {
@@ -25,7 +27,7 @@ class FailedEventsIndexer extends Mage_Tag_Model_Indexer_Summary
     #[\Override]
     public function processEvent(Mage_Index_Model_Event $event): self
     {
-        throw new RuntimeException('failed event cause');
+        return $this->failsToProcess ? throw new RuntimeException('failed event cause') : $this;
     }
 
     #[\Override]
@@ -66,6 +68,7 @@ beforeEach(function (): void {
     Mage::app()->getStore()->setConfig('dev/log/active', 1);
     /** @var Mage_Index_Model_Process $process */
     $process = Mage::getModel('index/process')->load('tag_summary', 'indexer_code');
+    $this->status = $process->getStatus();
     $this->indexer = new FailedEventsIndexer();
     new ReflectionProperty(Mage_Index_Model_Process::class, '_indexer')->setValue($process, $this->indexer);
     $process->getResource()->updateStatus($process, Mage_Index_Model_Process::STATUS_PENDING);
@@ -77,6 +80,7 @@ afterEach(function (): void {
     $resource = Mage::getSingleton('core/resource');
     $resource->getConnection('core_write')
         ->delete($resource->getTableName('index/event'), ['entity = ?' => 'failed_events_test']);
+    $this->process->getResource()->updateStatus($this->process, $this->status);
 });
 
 it('logs why an event failed', function (bool $failsToMatch, string $message): void {
@@ -104,6 +108,18 @@ it('shows a failed event in the grid, the notice and the API', function (): void
         ->and(new Mage_Index_Block_Adminhtml_Notifications()->getProcessesForReindex())
         ->toContain($this->process->getIndexer()->getName())
         ->and($dto->updateRequired)->toBeTrue();
+});
+
+it('still asks for a reindex after a later save of the same entity', function (): void {
+    failedEventsLog($this->process, 1);
+    $this->process->indexEvents();
+
+    $this->indexer->failsToProcess = false;
+    failedEventsLog($this->process, 1);
+    $this->process->indexEvents();
+
+    expect($this->process->load($this->process->getId())->getStatus())
+        ->toBe(Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX);
 });
 
 it('rebuilds the whole index when a failed event and a new event wait', function (): void {
