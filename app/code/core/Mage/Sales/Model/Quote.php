@@ -812,9 +812,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             $stickWithinParent = $candidate->getParentProductId() ? $parentItem : null;
             $candidate->setStickWithinParent($stickWithinParent);
             $item = $this->_addCatalogProduct($candidate, $candidate->getCartQty());
-            if ($request->getResetCount() && !$stickWithinParent && $item->getId() === $request->getId()) {
-                $item->setData('qty', 0);
-            }
             $items[] = $item;
 
             /**
@@ -945,7 +942,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         $params->setCurrentConfig($currentConfig);
         $buyRequest = Mage::helper('catalog/product')->addParamsToBuyRequest($buyRequest, $params);
 
-        $buyRequest->setResetCount(true);
         // The result replaces this item, so the stock check must not count both
         $oldQty = $item->getQty();
         $item->setData('qty', 0);
@@ -954,9 +950,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             if (is_string($resultItem)) {
                 Mage::throwException($resultItem);
             }
-        } catch (Throwable $e) {
+        } finally {
             $item->setData('qty', $oldQty);
-            throw $e;
         }
 
         if ($resultItem->getParentItem()) {

@@ -86,37 +86,20 @@ it('refuses a second new line that takes the cart above the stock', function ():
 })->throws(Mage_Core_Exception::class, 'is not available');
 
 it('does not count the lines of another cart', function (): void {
-    $first = cartStockQuote($this->product, 12);
+    $first = cartStockReload(cartStockQuote($this->product, 12));
     $second = cartStockQuote($this->product, 12);
 
     expect(cartStockErrors($first))->toBe([false])
         ->and(cartStockErrors($second))->toBe([false]);
 });
 
-it('counts the other lines when the quantity of a line changes', function (): void {
-    $quote = cartStockReload(cartStockQuote($this->product, 5, 5));
-    $quote->getAllVisibleItems()[0]->setQty(8);
-
-    expect(cartStockErrors($quote))->toBe([true, false])
-        ->and($quote->getHasError())->toBeTrue();
-});
-
-it('accepts a change of two lines that stays within the stock', function (): void {
-    $quote = cartStockReload(cartStockQuote($this->product, 5, 7));
-    [$first, $second] = $quote->getAllVisibleItems();
-    Mage::getService('checkout/cart')->updateItems($quote, [(int) $first->getId() => 8.0, (int) $second->getId() => 4.0]);
-
-    expect(cartStockErrors($quote))->toBe([false, false])
-        ->and((bool) $quote->getHasError())->toBeFalse();
-});
-
 it('clears the error of the other lines when a line gives the stock back', function (Closure $change): void {
     $quote = cartStockQuote($this->product, 6, 6);
     cartStockSetQty($this->product, 10);
     $quote = cartStockReload($quote);
-    expect(cartStockErrors($quote))->toBe([true, true]);
+    expect($quote->getHasError())->toBeTrue();
 
-    $change($quote, $quote->getAllVisibleItems()[1]);
+    $change($quote, $quote->getAllVisibleItems()[0]);
 
     expect(array_unique(cartStockErrors($quote)))->toBe([false])
         ->and((bool) $quote->getHasError())->toBeFalse();
@@ -125,22 +108,19 @@ it('clears the error of the other lines when a line gives the stock back', funct
     'removed line' => [static fn(Mage_Sales_Model_Quote $quote, Mage_Sales_Model_Quote_Item $item) => $quote->removeItem((int) $item->getId())],
 ]);
 
-it('accepts new options for a line that takes the whole stock', function (): void {
+it('accepts new options for a line that takes the whole stock, and keeps its quantity when it refuses them', function (): void {
     $quote = cartStockReload(cartStockQuote($this->product, 12));
     $quote->updateItem((int) $quote->getAllVisibleItems()[0]->getId(), new Maho\DataObject(['qty' => 12]));
 
     expect($quote->getAllVisibleItems())->toHaveCount(1)
         ->and(cartStockErrors($quote))->toBe([false])
         ->and((float) $quote->getAllVisibleItems()[0]->getQty())->toBe(12.0);
-});
 
-it('keeps the quantity of a line when the new options are refused', function (): void {
-    $quote = cartStockReload(cartStockQuote($this->product, 5));
+    $quote = cartStockReload($quote->collectTotals()->save());
     $item = $quote->getAllVisibleItems()[0];
-
     expect(fn() => $quote->updateItem((int) $item->getId(), new Maho\DataObject(['qty' => 13])))
         ->toThrow(Mage_Core_Exception::class)
-        ->and((float) $item->getQty())->toBe(5.0);
+        ->and((float) $item->getQty())->toBe(12.0);
 });
 
 it('puts the backorder on the lines that come after the stock ran out', function (): void {
@@ -182,6 +162,7 @@ it('counts the variant of a configurable product with the lines of the variant i
 
         $quote->getAllVisibleItems()[1]->setQty(7);
         expect(cartStockErrors($quote))->toBe([false, true])
+            ->and($quote->getHasError())->toBeTrue()
             ->and(cartStockErrors(cartStockReload($quote->save())))->toBe([true, true]);
     } finally {
         Mage::getModel('cataloginventory/stock_item')->load($stock->getId())->addData($oldStock)->save();

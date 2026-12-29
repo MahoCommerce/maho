@@ -234,7 +234,10 @@ class Mage_CatalogInventory_Model_Observer
         }
 
         $this->_checkItemQty($quoteItem);
-        $this->_recheckItemsWithQtyError($quoteItem);
+        // The load of a cart checks each line anyway, and a second check for each line is slow in a large cart
+        if ($quoteItem->isDeleted() || $quoteItem->dataHasChangedFor('qty')) {
+            $this->_recheckItemsWithQtyError($quoteItem);
+        }
 
         return $this;
     }
@@ -426,6 +429,9 @@ class Mage_CatalogInventory_Model_Observer
                 }
             }
 
+            // The check of an option turns off the increments rule, and two lines can share this stock item
+            $stockItem->setSuppressCheckQtyIncrements((bool) $quoteItem->getParentItem());
+
             [$cartQty, $qtyBefore] = $this->_getCartQty($quoteItem, (int) $quoteItem->getProduct()->getId());
             $result = $stockItem->setOrderedItems($qtyBefore)->checkQuoteItemQty($rowQty, $cartQty, $qty);
 
@@ -488,13 +494,10 @@ class Mage_CatalogInventory_Model_Observer
 
     /**
      * Check again the items that have a stock error and share a product with the line of $changedItem.
-     * The change of one line can give them enough stock, but not when that line still has too little itself.
+     * The change of one line can give them enough stock.
      */
     protected function _recheckItemsWithQtyError(Mage_Sales_Model_Quote_Item $changedItem): void
     {
-        if ($this->_hasQtyError($changedItem)) {
-            return;
-        }
         /** @var Mage_Sales_Model_Quote_Item $changedLine */
         $changedLine = $changedItem->getParentItem() ?: $changedItem;
         foreach ($changedItem->getQuote()->getItemsCollection() as $item) {
@@ -537,6 +540,15 @@ class Mage_CatalogInventory_Model_Observer
         if ($qtyBefore === null) {
             $qtyBefore = $cartQty;
             $cartQty += (float) $this->_getLineQty($currentLine, $productId);
+        }
+        // A bundle can contain the same product in two options, and the first one takes the stock first
+        foreach ($quoteItem->getParentItem()?->getChildren() ?? [] as $child) {
+            if ($child === $quoteItem) {
+                break;
+            }
+            if ($child->getProductId() === $productId) {
+                $qtyBefore += $currentLine->getQty() * $child->getQty();
+            }
         }
 
         return [$cartQty, $qtyBefore];
