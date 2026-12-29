@@ -88,7 +88,7 @@ class Mage_Checkout_Model_Api_Resource_Product extends Mage_Checkout_Model_Api_R
                 continue;
             }
 
-            $item = $quote->getItemByProduct($candidate);
+            $item = $quote->getItemByProduct($candidate) ?: null;
         }
 
         $item ??= Mage::getModel('sales/quote_item');

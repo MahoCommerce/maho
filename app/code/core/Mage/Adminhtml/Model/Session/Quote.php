@@ -56,7 +56,8 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
         if (is_null($this->_quote)) {
-            $this->_quote = Mage::getModel('sales/quote');
+            // Before the load, which can calculate and must keep a disabled product that staff sells
+            $this->_quote = Mage::getModel('sales/quote')->setIsSuperMode();
             if ($this->getStoreId() && $this->getQuoteId()) {
                 $this->_quote->setStoreId($this->getStoreId())
                     ->load($this->getQuoteId());
@@ -76,7 +77,6 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
                 $this->setQuoteId($this->_quote->getId());
             }
             $this->_quote->setIgnoreOldQty();
-            $this->_quote->setIsSuperMode();
         }
         return $this->_quote;
     }

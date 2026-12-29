@@ -81,6 +81,11 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     protected bool $_preventSaving = false;
 
     /**
+     * Not in the data of the model, because load() replaces the data
+     */
+    private ?bool $isSuperMode = null;
+
+    /**
      * Init resource model
      */
     #[\Override]
@@ -1134,6 +1139,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             return $this;
         }
         Mage::dispatchEvent($this->_eventPrefix . '_collect_totals_before', [$this->_eventObject => $this]);
+        $this->removeDisabledItems();
 
         $this->setSubtotal(0);
         $this->setBaseSubtotal(0);
@@ -1202,6 +1208,36 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
         $this->setTotalsCollectedFlag();
         return $this;
+    }
+
+    /**
+     * Remove each line with a disabled product before the calculation. A removal can make the quote virtual, which
+     * moves the items to the other address, and it changes the shipping rates. Return true when a line is removed.
+     */
+    public function removeDisabledItems(): bool
+    {
+        if ($this->getIsSuperMode()) {
+            return false;
+        }
+
+        $isDisabled = static fn(Mage_Sales_Model_Quote_Item $item): bool => !$item->getProduct()?->isVisibleInCatalog();
+        $disabledLines = array_filter(
+            $this->getAllItems(),
+            static fn(Mage_Sales_Model_Quote_Item $item): bool => !$item->getParentItem() && array_any([$item, ...$item->getChildren()], $isDisabled),
+        );
+        if ($disabledLines === []) {
+            return false;
+        }
+        foreach ($disabledLines as $line) {
+            $this->deleteItem($line);
+        }
+
+        $this->resetCollectedTotals();
+        // The save after this calculation deletes the items, so a later request does not know that the rates are old
+        foreach ($this->getAllShippingAddresses() as $address) {
+            $address->setCollectShippingRates();
+        }
+        return true;
     }
 
     /**
@@ -2061,13 +2097,13 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     public function getIsSuperMode(): ?bool
     {
-        $value = $this->getData('is_super_mode');
-        return $value === null ? null : (bool) $value;
+        return $this->isSuperMode;
     }
 
     public function setIsSuperMode(?bool $value = true): static
     {
-        return $this->setData('is_super_mode', $value);
+        $this->isSuperMode = $value;
+        return $this;
     }
 
     public function setIsVirtual(?bool $value = true): static
