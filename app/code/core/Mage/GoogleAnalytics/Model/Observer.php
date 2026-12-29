@@ -46,9 +46,10 @@ class Mage_GoogleAnalytics_Model_Observer
             return;
         }
 
-        // Only the blocks of these services remove the data from the session, and only when cookies are allowed
+        // Only the Google Analytics and Meta Pixel blocks remove the cart changes from the session, and only if cookies are allowed
         $helper = Mage::helper('googleanalytics');
-        if ((!$helper->isGoogleAnalyticsAvailable() && !$helper->isMetaPixelEnabled())
+        $isAnalyticsEnabled = $helper->isGoogleAnalyticsAvailable() && $helper->isUseAnalytics4();
+        if ((!$isAnalyticsEnabled && !$helper->isMetaPixelEnabled())
             || Mage::helper('core/cookie')->isUserNotAllowSaveCookie()
         ) {
             return;
