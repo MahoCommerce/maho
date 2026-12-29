@@ -478,6 +478,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
         return !in_array(
             Mage_ConfigurableSwatches_Helper_Data::normalizeKey($image->getLabel()),
             $this->_productImageFilters[$product->getId()],
+            true,
         );
     }
 }

@@ -98,9 +98,9 @@ it('generates correct parent-child relationships', function (): void {
     // Parse CSV to check parent-child relationships
     $categories = [];
     $header = str_getcsv($lines[0], escape: '\\');
-    $categoryIdIndex = array_search('category_id', $header, true);
-    $parentIdIndex = array_search('parent_id', $header, true);
-    $nameIndex = array_search('name', $header, true);
+    $categoryIdIndex = array_search('category_id', $header);
+    $parentIdIndex = array_search('parent_id', $header);
+    $nameIndex = array_search('name', $header);
 
     // Skip header row and parse all categories for complete validation
     for ($i = 1; $i < count($lines); $i++) {
@@ -196,8 +196,8 @@ it('maintains hierarchical order in export', function (): void {
     // Parse CSV to find parent-child relationships - limit processing for performance
     $categories = [];
     $header = str_getcsv($lines[0], escape: '\\');
-    $categoryIdIndex = array_search('category_id', $header, true);
-    $parentIdIndex = array_search('parent_id', $header, true);
+    $categoryIdIndex = array_search('category_id', $header);
+    $parentIdIndex = array_search('parent_id', $header);
 
     // Skip header row and parse categories for complete validation
     for ($i = 1; $i < count($lines); $i++) {

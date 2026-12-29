@@ -191,6 +191,42 @@ describe('the listing swatches with more than one attribute', function (): void 
             ->and($second->getChildOptionProductMapping())->toBe([$colorId => [900001]]);
     });
 
+    it('shows a swatch for each of two options with the labels 08 and 8', function (): void {
+        Mage::app()->getStore()->setConfig(
+            Mage_ConfigurableSwatches_Helper_Data::CONFIG_PATH_LIST_SWATCH_ATTRIBUTE,
+            (string) listSwatchAttributeId('color'),
+        );
+        $resource = Mage::getSingleton('core/resource');
+        $adapter = $resource->getConnection('core_write');
+        $optionTable = $resource->getTableName('eav/attribute_option');
+        $valueTable = $resource->getTableName('eav/attribute_option_value');
+        $optionIds = [];
+        try {
+            foreach (['08', '8'] as $label) {
+                $adapter->insert($optionTable, ['attribute_id' => listSwatchAttributeId('color'), 'sort_order' => 99]);
+                $optionIds[] = $optionId = (int) $adapter->lastInsertId($optionTable);
+                $adapter->insert($valueTable, ['option_id' => $optionId, 'store_id' => 0, 'value' => $label]);
+            }
+            $parentId = listSwatchParentIds('color')[0];
+            $parent = Mage::getModel('catalog/product')->setId($parentId)->setChildrenProducts([
+                listSwatchChild(900000, ['color' => $optionIds[0]]),
+                listSwatchChild(900001, ['color' => $optionIds[1]]),
+            ]);
+            Mage::helper('configurableswatches/mediafallback')->attachProductChildrenAttributeMapping(
+                [$parentId => $parent],
+                (int) Mage::app()->getStore()->getId(),
+                true,
+            );
+        } finally {
+            foreach ($optionIds as $optionId) {
+                $adapter->delete($valueTable, ['option_id = ?' => $optionId]);
+                $adapter->delete($optionTable, ['option_id = ?' => $optionId]);
+            }
+        }
+
+        expect(array_keys($parent->getListSwatchAttrValues()))->toBe($optionIds);
+    });
+
     it('sends the child products of each option to the page with the swatch images', function (): void {
         $product = Mage::getModel('catalog/product')->setId(listSwatchParentIds('color')[0])
             ->setMediaGallery(['images' => []])

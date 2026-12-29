@@ -33,7 +33,7 @@ class Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
     public function getOperatorCondition(string $field, string $operator, array|string|int|float|bool|null $value): string
     {
         // Handle FIND_IN_SET operators separately (database-agnostic)
-        if (in_array($operator, ['()', '!()', '[]', '![]'], true)) {
+        if (in_array($operator, ['()', '!()', '[]', '![]'])) {
             return $this->_buildFindInSetCondition($field, $operator, $value);
         }
 
@@ -63,7 +63,7 @@ class Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
         }
         $field = $this->_adapter->quoteIdentifier($field);
 
-        if (is_array($value) && in_array($operator, ['==', '!=', '>=', '<=', '>', '<', '{}', '!{}'], true)) {
+        if (is_array($value) && in_array($operator, ['==', '!=', '>=', '<=', '>', '<', '{}', '!{}'])) {
             $results = [];
             foreach ($value as $v) {
                 $results[] = $this->_adapter->quoteInto("{$field}{$selectOperator}", $v);
@@ -88,7 +88,7 @@ class Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
 
         $quotedField = $this->_adapter->quoteIdentifier($field);
         $negate = str_starts_with($operator, '!');
-        $useOr = in_array($operator, ['()', '!()'], true);
+        $useOr = in_array($operator, ['()', '!()']);
 
         $results = [];
         foreach ($value as $v) {

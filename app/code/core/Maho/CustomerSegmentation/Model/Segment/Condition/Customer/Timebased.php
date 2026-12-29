@@ -178,7 +178,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Timebased exten
                     ->where($this->buildSqlCondition($adapter, (string) $dateDiff, $operator, $value));
 
                 // Also include customers with no orders if operator allows
-                if (in_array($operator, ['>=', '>'], true)) {
+                if (in_array($operator, ['>=', '>'])) {
                     $noOrderSelect = $adapter->select()
                         ->from(['c' => $customerTable], ['entity_id'])
                         ->joinLeft(

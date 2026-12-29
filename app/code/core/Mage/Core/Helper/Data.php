@@ -1382,7 +1382,7 @@ XML;
         if (!preg_match('/^[a-z0-9-]+$/', $name)) {
             return '';
         }
-        $variant = in_array($variant, ['outline', 'filled'], true) ? $variant : 'outline';
+        $variant = in_array($variant, ['outline', 'filled']) ? $variant : 'outline';
 
         $cache = Mage::app()->getCache();
         $cacheId = "MAHO_ICON_{$variant}_{$name}";

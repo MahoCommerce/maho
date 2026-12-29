@@ -113,7 +113,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
 
                     $attributeId = (int) $attribute->getAttributeId();
                     if (isset($productListAttributes[(int) $parentProduct->getId()][$attributeId])
-                        && !in_array($mapping[$optionLabel]['label'], $listSwatchValues[$attributeId] ?? [])
+                        && !in_array($mapping[$optionLabel]['label'], $listSwatchValues[$attributeId] ?? [], true)
                     ) {
                         $listSwatchValues[$attributeId][$optionId]      = $mapping[$optionLabel]['label'];
                         $listSwatchStockValues[$attributeId][$optionId] = $isInStock;

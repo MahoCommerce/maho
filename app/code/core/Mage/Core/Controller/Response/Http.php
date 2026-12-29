@@ -235,7 +235,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function clearRawHeader(string $headerRaw): self
     {
-        $key = array_search($headerRaw, $this->_headersRaw, true);
+        $key = array_search($headerRaw, $this->_headersRaw);
         if ($key !== false) {
             unset($this->_headersRaw[$key]);
         }

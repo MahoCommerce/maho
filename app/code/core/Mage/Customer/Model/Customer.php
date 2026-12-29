@@ -1444,7 +1444,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
                     continue;
                 }
                 $countryId = strtoupper((string) $data[$prefix . $field]);
-                if (in_array($countryId, $usca, true)) {
+                if (in_array($countryId, $usca)) {
                     if (!isset($data[$prefix . 'region'])) {
                         return false;
                     }

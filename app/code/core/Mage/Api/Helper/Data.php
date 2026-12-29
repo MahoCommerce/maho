@@ -302,7 +302,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function formatFilterConditionValue(mixed $conditionOperator, mixed &$conditionValue): void
     {
-        if (is_string($conditionOperator) && in_array($conditionOperator, ['in', 'nin', 'finset'], true)
+        if (is_string($conditionOperator) && in_array($conditionOperator, ['in', 'nin', 'finset'])
             && is_string($conditionValue)
         ) {
             $delimiter = ',';

@@ -222,7 +222,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     protected function _getSummaryOrderExpression(string $field): string
     {
         if ($this->getFlag('summary')
-            && in_array($field, ['store_id', 'popularity', 'customers', 'products'], true)
+            && in_array($field, ['store_id', 'popularity', 'customers', 'products'])
         ) {
             return 'MAX(summary.' . $field . ')';
         }

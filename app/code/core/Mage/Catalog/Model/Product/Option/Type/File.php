@@ -950,7 +950,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
         // 6. For images: verify actual image content and re-render to strip embedded payloads
         $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'tiff', 'tif'];
         $imageInfo = null;
-        if (in_array($fileExtension, $imageExtensions, true)) {
+        if (in_array($fileExtension, $imageExtensions)) {
             $imageInfo = getimagesizefromstring($decodedData);
             if ($imageInfo === false) {
                 Mage::throwException(
