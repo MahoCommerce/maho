@@ -16,14 +16,6 @@ declare(strict_types=1);
 class Mage_CatalogInventory_Model_Observer
 {
     /**
-     * Product qty's checked
-     * data is valid if you check quote item qty and use singleton instance
-     *
-     * @var array<int, array{qty: float|int, items: list<int|string|null>}>
-     */
-    protected array $_checkedQuoteItems = [];
-
-    /**
      * Array of items that need to be reindexed
      *
      * @var list<Mage_CatalogInventory_Model_Stock_Item>
@@ -196,8 +188,8 @@ class Mage_CatalogInventory_Model_Observer
         $canRemoveErrorFromQuote = true;
 
         /** @var Mage_Sales_Model_Quote_Item $quoteItem */
-        foreach ($quoteItems as $quoteItemId => $quoteItem) {
-            if ($quoteItemId == $item->getItemId()) {
+        foreach ($quoteItems as $quoteItem) {
+            if ($quoteItem === $item || $quoteItem->isDeleted()) {
                 continue;
             }
 
@@ -241,6 +233,38 @@ class Mage_CatalogInventory_Model_Observer
             return $this;
         }
 
+        $this->_checkItemQty($quoteItem);
+        // The load of a cart checks each line anyway, and a second check for each line is slow in a large cart
+        if ($quoteItem->isDeleted() || $quoteItem->dataHasChangedFor('qty')) {
+            $this->_recheckItemsWithQtyError($quoteItem);
+        }
+
+        return $this;
+    }
+
+    /**
+     * Check the other lines again when a line leaves the cart
+     */
+    #[Maho\Config\Observer('sales_quote_remove_item', type: 'singleton')]
+    public function recheckQuoteItemsAfterRemoval(Maho\Event\Observer $observer): static
+    {
+        /** @var Mage_Sales_Model_Quote_Item $quoteItem */
+        $quoteItem = $observer->getEvent()->getQuoteItem();
+        if (!$quoteItem->getQuote()->getIsSuperMode()) {
+            $this->_removeErrorsFromQuoteAndItem($quoteItem, Mage_CatalogInventory_Helper_Data::ERROR_QTY);
+            $this->_recheckItemsWithQtyError($quoteItem);
+        }
+
+        return $this;
+    }
+
+    /**
+     * Check the stock of one quote item, and set or remove its errors
+     *
+     * @throws Mage_Core_Exception
+     */
+    protected function _checkItemQty(Mage_Sales_Model_Quote_Item $quoteItem): void
+    {
         /**
          * Get Qty
          */
@@ -267,7 +291,7 @@ class Mage_CatalogInventory_Model_Observer
                     Mage_CatalogInventory_Helper_Data::ERROR_QTY,
                     Mage::helper('cataloginventory')->__('Some of the products are currently out of stock.'),
                 );
-                return $this;
+                return;
             }
             // Delete error from item and its quote, if it was set due to item out of stock
             $this->_removeErrorsFromQuoteAndItem($quoteItem, Mage_CatalogInventory_Helper_Data::ERROR_QTY);
@@ -310,7 +334,6 @@ class Mage_CatalogInventory_Model_Observer
                 /** @var Mage_Sales_Model_Quote_Item_Option $option */
                 $optionValue = $option->getValue();
                 $optionQty = $qty * $optionValue;
-                $increaseOptionQty = ($quoteItem->getQtyToAdd() ?: $qty) * $optionValue;
 
                 $stockItem = $option->getProduct()->getStockItem();
 
@@ -335,13 +358,8 @@ class Mage_CatalogInventory_Model_Observer
                  */
                 $stockItem->setSuppressCheckQtyIncrements();
 
-                $qtyForCheck = $this->_getQuoteItemQtyForCheck(
-                    $option->getProduct()->getId(),
-                    $quoteItem->getId(),
-                    $increaseOptionQty,
-                );
-
-                $result = $stockItem->checkQuoteItemQty($optionQty, $qtyForCheck, $optionValue);
+                [$cartQty, $qtyBefore] = $this->_getCartQty($quoteItem, (int) $option->getProduct()->getId());
+                $result = $stockItem->setOrderedItems($qtyBefore)->checkQuoteItemQty($optionQty, $cartQty, $optionValue);
 
                 if (!is_null($result->getItemIsQtyDecimal())) {
                     $option->setIsQtyDecimal((bool) $result->getItemIsQtyDecimal());
@@ -398,22 +416,8 @@ class Mage_CatalogInventory_Model_Observer
              */
             if ($quoteItem->getParentItem()) {
                 $rowQty = $quoteItem->getParentItem()->getQty() * $qty;
-                /**
-                 * we are using 0 because original qty was processed
-                 */
-                $qtyForCheck = $this->_getQuoteItemQtyForCheck(
-                    $quoteItem->getProduct()->getId(),
-                    $quoteItem->getId(),
-                    0,
-                );
             } else {
-                $increaseQty = $quoteItem->getQtyToAdd() ?: $qty;
                 $rowQty = $qty;
-                $qtyForCheck = $this->_getQuoteItemQtyForCheck(
-                    $quoteItem->getProduct()->getId(),
-                    $quoteItem->getId(),
-                    $increaseQty,
-                );
             }
 
             $productTypeCustomOption = $quoteItem->getProduct()->getCustomOption('product_type');
@@ -425,7 +429,11 @@ class Mage_CatalogInventory_Model_Observer
                 }
             }
 
-            $result = $stockItem->checkQuoteItemQty($rowQty, $qtyForCheck, $qty);
+            // The check of an option turns off the increments rule, and two lines can share this stock item
+            $stockItem->setSuppressCheckQtyIncrements((bool) $quoteItem->getParentItem());
+
+            [$cartQty, $qtyBefore] = $this->_getCartQty($quoteItem, (int) $quoteItem->getProduct()->getId());
+            $result = $stockItem->setOrderedItems($qtyBefore)->checkQuoteItemQty($rowQty, $cartQty, $qty);
 
             if ($stockItem->hasIsChildItem()) {
                 $stockItem->unsIsChildItem();
@@ -482,27 +490,81 @@ class Mage_CatalogInventory_Model_Observer
                 $this->_removeErrorsFromQuoteAndItem($quoteItem, Mage_CatalogInventory_Helper_Data::ERROR_QTY);
             }
         }
-
-        return $this;
     }
 
     /**
-     * Get product qty includes information from all quote items
-     * Need be used only in sungleton mode
+     * Remove the old stock error of the other lines when they now have enough stock.
+     * Example: with 12 in stock, 8 + 8 gives two errors. A change to 4 + 8 must clear both.
      */
-    protected function _getQuoteItemQtyForCheck(int|string|null $productId, int|string|null $quoteItemId, ?float $itemQty): float
+    protected function _recheckItemsWithQtyError(Mage_Sales_Model_Quote_Item $changedItem): void
     {
-        $qty = $itemQty;
-        if (isset($this->_checkedQuoteItems[$productId]['qty'])
-            && !in_array($quoteItemId, $this->_checkedQuoteItems[$productId]['items'])
-        ) {
-            $qty += $this->_checkedQuoteItems[$productId]['qty'];
+        /** @var Mage_Sales_Model_Quote_Item $changedLine */
+        $changedLine = $changedItem->getParentItem() ?: $changedItem;
+        foreach ($changedItem->getQuote()->getItemsCollection() as $item) {
+            if ($item === $changedItem || $item->isDeleted() || !$this->_hasQtyError($item)) {
+                continue;
+            }
+            $productIds = array_keys($item->getQtyOptions()) ?: [(int) $item->getProductId()];
+            if (array_any($productIds, fn(int $productId): bool => $this->_getLineQty($changedLine, $productId) !== null)) {
+                $this->_checkItemQty($item);
+            }
+        }
+    }
+
+    protected function _hasQtyError(Mage_Sales_Model_Quote_Item $item): bool
+    {
+        return array_any($item->getErrorInfos(), static fn(array $error): bool => $error['origin'] === 'cataloginventory'
+            && $error['code'] === Mage_CatalogInventory_Helper_Data::ERROR_QTY);
+    }
+
+    /**
+     * Return two numbers: the units of the product in the whole cart, and the units that come before $quoteItem.
+     * Example: for the second line of a cart with 10 and 5 units, return 15 and 10.
+     *
+     * @return array{float, float}
+     */
+    protected function _getCartQty(Mage_Sales_Model_Quote_Item $quoteItem, int $productId): array
+    {
+        /** @var Mage_Sales_Model_Quote_Item $currentLine */
+        $currentLine = $quoteItem->getParentItem() ?: $quoteItem;
+        $cartQty = 0.0;
+        $qtyBefore = null;
+        foreach ($quoteItem->getQuote()->getItemsCollection() as $line) {
+            if ($line === $currentLine) {
+                $qtyBefore = $cartQty;
+            } elseif ($line->getParentItem() || $line->isDeleted()) {
+                continue;
+            }
+            $cartQty += (float) $this->_getLineQty($line, $productId);
+        }
+        if ($qtyBefore === null) {
+            $qtyBefore = $cartQty;
+            $cartQty += (float) $this->_getLineQty($currentLine, $productId);
+        }
+        foreach ($quoteItem->getParentItem()?->getChildren() ?? [] as $child) {
+            if ($child === $quoteItem) {
+                break;
+            }
+            if ($child->getProductId() === $productId) {
+                $qtyBefore += $currentLine->getQty() * $child->getQty();
+            }
         }
 
-        $this->_checkedQuoteItems[$productId]['qty'] = $qty;
-        $this->_checkedQuoteItems[$productId]['items'][] = $quoteItemId;
+        return [$cartQty, $qtyBefore];
+    }
 
-        return $qty;
+    /**
+     * Return how many units of the product the cart line takes: a bundle of 4 units with qty 2 takes 8.
+     * Return null when the line does not contain the product. Do not use getQtyOptions(): it is empty during the load.
+     */
+    protected function _getLineQty(Mage_Sales_Model_Quote_Item $line, int $productId): ?float
+    {
+        $option = $line->getOptionByCode('product_qty_' . $productId);
+        if ($option) {
+            return $line->getQty() * (float) $option->getValue();
+        }
+
+        return (int) $line->getProductId() === $productId ? (float) $line->getQty() : null;
     }
 
     /**

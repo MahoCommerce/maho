@@ -807,14 +807,12 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         $parentItem = null;
         $errors = [];
         $items = [];
+        $oldQtys = [];
         foreach ($cartCandidates as $candidate) {
             // Child items can be sticked together only within their parent
             $stickWithinParent = $candidate->getParentProductId() ? $parentItem : null;
             $candidate->setStickWithinParent($stickWithinParent);
             $item = $this->_addCatalogProduct($candidate, $candidate->getCartQty());
-            if ($request->getResetCount() && !$stickWithinParent && $item->getId() === $request->getId()) {
-                $item->setData('qty', 0);
-            }
             $items[] = $item;
 
             /**
@@ -830,6 +828,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             /**
              * We specify qty after we know about parent (for stock)
              */
+            $oldQtys[] = $item->getQty();
             $item->addQty($candidate->getCartQty());
 
             // collect errors instead of throwing first one
@@ -841,6 +840,12 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             }
         }
         if ($errors !== []) {
+            // A caller can ignore the exception and save the cart, so an existing line gets its old quantity back
+            foreach ($items as $index => $item) {
+                if ($oldQtys[$index] > 0 && !$item->getParentItem()) {
+                    $item->setQty($oldQtys[$index]);
+                }
+            }
             Mage::throwException(implode("\n", $errors));
         }
 
@@ -945,11 +950,16 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         $params->setCurrentConfig($currentConfig);
         $buyRequest = Mage::helper('catalog/product')->addParamsToBuyRequest($buyRequest, $params);
 
-        $buyRequest->setResetCount(true);
-        $resultItem = $this->addProduct($product, $buyRequest);
-
-        if (is_string($resultItem)) {
-            Mage::throwException($resultItem);
+        // The result replaces this item, so the stock check must not count both
+        $oldQty = $item->getQty();
+        $item->setData('qty', 0);
+        try {
+            $resultItem = $this->addProduct($product, $buyRequest);
+            if (is_string($resultItem)) {
+                Mage::throwException($resultItem);
+            }
+        } finally {
+            $item->setData('qty', $oldQty);
         }
 
         if ($resultItem->getParentItem()) {
