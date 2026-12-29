@@ -33,7 +33,7 @@ beforeEach(function (): void {
         ->save()
         ->getId();
     $this->removeFromWebsite = fn(int $productId): Mage_Catalog_Model_Product => Mage::getModel('catalog/product')->load($productId)->setWebsiteIds([])->save();
-    // Only a save in the admin marks the carts for a new calculation. A test loads no admin events
+    // This save marks no cart for a new calculation, because it loads no admin events
     $this->disable = fn(int $productId): Mage_Catalog_Model_Product => Mage::getModel('catalog/product')->load($productId)->setStatus(Mage_Catalog_Model_Product_Status::STATUS_DISABLED)->save();
     $this->loadQuote = fn(int $quoteId): Mage_Sales_Model_Quote => Mage::getModel('sales/quote')->setStoreId(1)->load($quoteId);
     $this->createQuote = function (array $requests): int {
@@ -224,6 +224,17 @@ it('merges a guest cart without its disabled product', function (): void {
     $productIds = array_map(fn(Mage_Sales_Model_Quote_Item $item): int => (int) $item->getProductId(), $quote->getAllItems());
     expect($productIds)->toEqualCanonicalizing([$ownId, $keptId])
         ->and((float) $quote->getSubtotal())->toBe(15.0);
+});
+
+it('leaves a disabled product out of a cart that the SOAP API reads', function (): void {
+    $disabledId = ($this->createProduct)(20.0);
+    $quoteId = ($this->createQuote)([($this->createProduct)(10.0) => ['qty' => 1], $disabledId => ['qty' => 1]]);
+
+    ($this->disable)($disabledId);
+
+    $info = Mage::getModel('checkout/cart_api')->info($quoteId);
+    expect($info['items'])->toHaveCount(1)
+        ->and((float) $info['subtotal'])->toBe(10.0);
 });
 
 it('refuses the order of a cart whose only product is disabled', function (): void {
