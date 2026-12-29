@@ -55,6 +55,7 @@ beforeEach(function (): void {
 
 afterEach(function (): void {
     $this->db->rollBack();
+    Mage::getSingleton('adminhtml/session_quote')->clear();
 });
 
 /**
