@@ -138,8 +138,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      */
     protected ?string $_resetPasswordLinkToken = null;
 
-    private bool $isPasswordTimeChanged = false;
-
     /**
      * Initialize customer model
      */
@@ -280,9 +278,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      */
     public function setPasswordCreatedAt(int $time): static
     {
-        $this->setData('password_created_at', $time);
-        $this->isPasswordTimeChanged = true;
-        return $this;
+        return $this->setData('password_created_at', $time);
     }
 
     #[\Override]
@@ -296,14 +292,15 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function keepOwnSession(): void
     {
         $session = Mage::registry('_singleton/customer/session');
-        if ($this->isPasswordTimeChanged
+        $time = $this->getPasswordCreatedAt();
+        if ($time !== null
+            && $this->dataHasChangedFor('password_created_at')
             && $session instanceof Mage_Customer_Model_Session
             && (int) $this->getId() > 0
             && (int) $session->getData('id') === (int) $this->getId()
         ) {
-            $session->setPasswordCreatedAt($this->getPasswordCreatedAt());
+            $session->setPasswordCreatedAt($time);
         }
-        $this->isPasswordTimeChanged = false;
     }
 
     /**

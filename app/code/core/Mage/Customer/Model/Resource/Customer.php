@@ -335,7 +335,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      */
     public function getPasswordTimestamp(int $customerId): int
     {
-        $select = $this->_getReadAdapter()->select()
+        // A read database can be late, and an old time signs out the customer who just changed the password
+        $adapter = $this->_getWriteAdapter();
+        $select = $adapter->select()
             ->from(['t0' => $this->getEntityTable()], ['password_created_at' => 't2.value'])
             ->joinLeft(
                 ['t1' => $this->getTable('eav/attribute')],
@@ -350,11 +352,7 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
             ->where('t0.entity_id = ?', $customerId)
             ->where('t1.attribute_code = ?', 'password_created_at');
 
-        $value = $this->_getReadAdapter()->fetchOne($select);
-        if ($value === false || $value === null) {
-            return 0;
-        }
-        return (int) $value;
+        return (int) $adapter->fetchOne($select);
     }
 
     /**

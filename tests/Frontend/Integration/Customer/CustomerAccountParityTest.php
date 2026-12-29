@@ -412,7 +412,9 @@ describe('password change', function (): void {
         $newPassword = 'NewPassword456!';
 
         if ($transport === 'web') {
-            Mage::getSingleton('customer/session')->setCustomerAsLoggedIn(customerParityReload($customer));
+            $session = Mage::getSingleton('customer/session');
+            $session->setCustomerAsLoggedIn(customerParityReload($customer));
+            $otherBrowser = $session->getData();
             $result = customerParityWeb(Mage_Customer_AccountController::class, 'account', 'editPost', [
                 'firstname' => 'Parity',
                 'lastname' => 'Customer',
@@ -422,7 +424,11 @@ describe('password change', function (): void {
                 'password' => $newPassword,
                 'confirmation' => $newPassword,
             ]);
-            expect($result['errors'])->toBe([]);
+            expect($result['errors'])->toBe([])
+                ->and((int) new Mage_Customer_Model_Session()->getId())->toBe((int) $customer->getId());
+
+            $session->setData($otherBrowser);
+            expect(fn() => new Mage_Customer_Model_Session())->toThrow(Mage_Core_Model_Session_Exception::class);
         } else {
             $dto = new CustomerDto();
             $dto->currentPassword = CUSTOMER_PARITY_PASSWORD;

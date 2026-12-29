@@ -992,7 +992,7 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
     /**
      * Update the session's last legitimate renewal time.
      */
-    public function setValidatorSessionRenewTimestamp(?int $timestamp = null): void
+    public function setValidatorSessionRenewTimestamp(): void
     {
         $session = $this->getSymfonySession();
         if ($session !== null) {

@@ -80,11 +80,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         if ($customerId <= 0) {
             return true;
         }
-        $stored = $this->getPasswordCreatedAt();
-        if ($stored === null) {
-            return false;
-        }
-        return $stored === Mage::helper('customer')->getPasswordTimestamp($customerId);
+        return $this->getPasswordCreatedAt() === Mage::helper('customer')->getPasswordTimestamp($customerId);
     }
 
     public function getPasswordCreatedAt(): ?int
@@ -125,7 +121,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 
     private function getCustomerPasswordTime(Mage_Customer_Model_Customer $customer): int
     {
-        // A model with the hash was loaded with its attributes: a missing time is 0, not the time in the database now
+        // Do not read a newer time from the database: a password change during the login must end this session too
         if ($customer->getPasswordCreatedAt() !== null || $customer->getPasswordHash() !== null) {
             return (int) $customer->getPasswordCreatedAt();
         }
@@ -245,10 +241,6 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     public function setCustomerAsLoggedIn(Mage_Customer_Model_Customer $customer): static
     {
         $this->setCustomer($customer);
-        if ($this->getId()) {
-            // The time that was loaded with the password hash, so that a change during the login ends this session too
-            $this->setPasswordCreatedAt($this->getCustomerPasswordTime($customer));
-        }
         $this->renewSession();
         Mage::getSingleton('core/session')->renewFormKey();
         Mage::dispatchEvent('customer_login', ['customer' => $customer]);
