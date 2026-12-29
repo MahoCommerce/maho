@@ -29,6 +29,7 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid extends Mage_Adminhtml
         // filters applied after this point are reflected in the representative
         // rows and activity_count values.
         $collection->addActionGroupDedup();
+        $collection->addProductSkus();
 
         $this->setCollection($collection);
         return parent::_prepareCollection();
@@ -65,6 +66,15 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid extends Mage_Adminhtml
             'index'     => 'request_url',
         ]);
 
+        $this->addColumn('product_sku', [
+            'header'    => Mage::helper('adminactivitylog')->__('Product SKU'),
+            'align'     => 'left',
+            'index'     => 'product_sku',
+            'type'      => 'longtext',
+            'sortable'  => false,
+            'filter_condition_callback' => $this->filterProductSku(...),
+        ]);
+
         $this->addColumn('activity_count', [
             'header'    => Mage::helper('adminactivitylog')->__('Activities'),
             'align'     => 'center',
@@ -85,6 +95,14 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid extends Mage_Adminhtml
         $this->addExportType('*/*/exportXml', Mage::helper('adminactivitylog')->__('Excel XML'));
 
         return parent::_prepareColumns();
+    }
+
+    public function filterProductSku(Maho_AdminActivityLog_Model_Resource_Activity_Collection $collection, Mage_Adminhtml_Block_Widget_Grid_Column $column): void
+    {
+        $condition = $column->getFilter()->getCondition();
+        if ($condition !== null) {
+            $collection->addProductSkuFilter($condition);
+        }
     }
 
     #[\Override]
