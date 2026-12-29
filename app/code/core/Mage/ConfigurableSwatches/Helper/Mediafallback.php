@@ -203,9 +203,9 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
                 $imagePath = null;
 
                 //search by store-specific label and then default label if nothing is found
-                $imageKey = array_search($map['label'], $imageHaystack);
+                $imageKey = array_search($map['label'], $imageHaystack, true);
                 if ($imageKey === false) {
-                    $imageKey = array_search($map['default_label'], $imageHaystack);
+                    $imageKey = array_search($map['default_label'], $imageHaystack, true);
                 }
 
                 //assign proper image file if found

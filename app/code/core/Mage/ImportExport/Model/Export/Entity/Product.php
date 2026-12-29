@@ -556,7 +556,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
 
                                     case Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_WEBSITE:
                                         $websiteId      = $this->_storeIdToWebsiteId[$storeId];
-                                        $websiteStoreId = array_search($websiteId, $this->_storeIdToWebsiteId);
+                                        $websiteStoreId = array_search($websiteId, $this->_storeIdToWebsiteId, true);
                                         if ((isset($rowMultiselects[$itemId][$websiteStoreId][$attrCode])
                                             && $attrValue == $rowMultiselects[$itemId][$websiteStoreId][$attrCode])
                                             || $attrValue == $rowMultiselects[$itemId][0][$attrCode]

@@ -210,7 +210,7 @@ abstract class AbstractElement extends AbstractForm
     public function removeClass(string $class): static
     {
         $classes = array_unique(explode(' ', (string) $this->getClass()));
-        if (false !== ($key = array_search($class, $classes))) {
+        if (false !== ($key = array_search($class, $classes, true))) {
             unset($classes[$key]);
         }
         $this->setClass(implode(' ', $classes));

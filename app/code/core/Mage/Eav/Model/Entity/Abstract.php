@@ -424,7 +424,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
          */
         $defaultAttributes = $this->getDefaultAttributes();
         foreach ($defaultAttributes as $attributeCode) {
-            $attributeIndex = array_search($attributeCode, $attributeCodes);
+            $attributeIndex = array_search($attributeCode, $attributeCodes, true);
             if ($attributeIndex !== false) {
                 $this->getAttribute($attributeCodes[$attributeIndex]);
                 unset($attributeCodes[$attributeIndex]);

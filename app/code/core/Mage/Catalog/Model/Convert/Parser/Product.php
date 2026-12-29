@@ -123,7 +123,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
     public function getProductTypeId(string $name): string|false
     {
         $productTypes = $this->getProductTypes();
-        if ($code = array_search($name, $productTypes)) {
+        if ($code = array_search($name, $productTypes, true)) {
             return $code;
         }
         return false;

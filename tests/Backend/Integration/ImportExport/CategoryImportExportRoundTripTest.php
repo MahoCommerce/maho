@@ -258,13 +258,13 @@ function importFromCsvStringRoundTrip(string $csvContent): void
     $header = str_getcsv($lines[0], escape: '\\');
 
     // Find required column positions
-    $categoryIdPos = array_search('category_id', $header);
-    $parentIdPos = array_search('parent_id', $header);
-    $storePos = array_search('_store', $header);
-    $namePos = array_search('name', $header);
-    $isActivePos = array_search('is_active', $header);
-    $urlKeyPos = array_search('url_key', $header);
-    $descriptionPos = array_search('description', $header);
+    $categoryIdPos = array_search('category_id', $header, true);
+    $parentIdPos = array_search('parent_id', $header, true);
+    $storePos = array_search('_store', $header, true);
+    $namePos = array_search('name', $header, true);
+    $isActivePos = array_search('is_active', $header, true);
+    $urlKeyPos = array_search('url_key', $header, true);
+    $descriptionPos = array_search('description', $header, true);
 
     if ($categoryIdPos === false || $parentIdPos === false || $storePos === false
         || $namePos === false || $urlKeyPos === false) {

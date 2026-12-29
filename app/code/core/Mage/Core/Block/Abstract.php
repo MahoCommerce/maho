@@ -371,7 +371,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
             $block = $this->_children[$alias];
             $name = $block->getNameInLayout();
             unset($this->_children[$alias]);
-            $key = array_search($name, $this->_sortedChildren);
+            $key = array_search($name, $this->_sortedChildren, true);
             if ($key !== false) {
                 array_splice($this->_sortedChildren, $key, 1);
             }
@@ -552,7 +552,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
             $this->setChild($name, $block);
         }
 
-        $existingKey = array_search($name, $this->_sortedChildren);
+        $existingKey = array_search($name, $this->_sortedChildren, true);
         if ($existingKey !== false) {
             array_splice($this->_sortedChildren, $existingKey, 1);
         }
@@ -564,7 +564,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
                 array_unshift($this->_sortedChildren, $name);
             }
         } else {
-            $key = array_search($siblingName, $this->_sortedChildren);
+            $key = array_search($siblingName, $this->_sortedChildren, true);
             if ($key !== false) {
                 if ($after) {
                     $key++;

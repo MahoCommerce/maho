@@ -238,9 +238,9 @@ describe('Integration: Quote → Order → Admin Totals with Gift Card', functio
 
         // Assert correct positioning: tax → giftcard → grand_total
         $codes = array_keys($totalsBlock->getTotals());
-        $taxPos = array_search('tax', $codes);
-        $giftcardPos = array_search('giftcard', $codes);
-        $grandTotalPos = array_search('grand_total', $codes);
+        $taxPos = array_search('tax', $codes, true);
+        $giftcardPos = array_search('giftcard', $codes, true);
+        $grandTotalPos = array_search('grand_total', $codes, true);
 
         expect($giftcardPos)->not->toBeFalse('giftcard total should exist');
         expect($grandTotalPos)->not->toBeFalse('grand_total should exist');
