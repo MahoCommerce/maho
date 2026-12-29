@@ -136,16 +136,17 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
                 $imageKeys = [];
                 $swatchLabel = $label . self::SWATCH_LABEL_SUFFIX;
 
-                $imageKeys[$label] = array_search($label, $imageHaystack);
+                $imageKeys[$label] = array_search($label, $imageHaystack, true);
                 if ($imageKeys[$label] === false && isset($mapping[$label]['default_label'])) {
-                    $imageKeys[$label] = array_search($mapping[$label]['default_label'], $imageHaystack);
+                    $imageKeys[$label] = array_search($mapping[$label]['default_label'], $imageHaystack, true);
                 }
 
-                $imageKeys[$swatchLabel] = array_search($swatchLabel, $imageHaystack);
+                $imageKeys[$swatchLabel] = array_search($swatchLabel, $imageHaystack, true);
                 if ($imageKeys[$swatchLabel] === false && isset($mapping[$label]['default_label'])) {
                     $imageKeys[$swatchLabel] = array_search(
                         $mapping[$label]['default_label'] . self::SWATCH_LABEL_SUFFIX,
                         $imageHaystack,
+                        true,
                     );
                 }
 
@@ -477,6 +478,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
         return !in_array(
             Mage_ConfigurableSwatches_Helper_Data::normalizeKey($image->getLabel()),
             $this->_productImageFilters[$product->getId()],
+            true,
         );
     }
 }
