@@ -64,7 +64,7 @@ The history starts when you enable it. A product that is already reduced at that
 | **Show the Notice with the Prices of the Store** | Store view | No | Only with **Record and report only**. See [The notice with the prices of the store](#the-notice-with-the-prices-of-the-store). |
 | **Keep the History (days)** | Global | 365 | The store deletes older rows every night. It always keeps two periods, and the price in effect at the start of the kept history. |
 
-A change of **Period (days)**, **Customer Groups** or **When the History Is Shorter Than the Period** marks the **Reference Prices** index as outdated. Until you reindex it, the store shows no crossed-out price on the websites that the change affects.
+A change of **Period (days)**, **Customer Groups** or **When the History Is Shorter Than the Period** marks the **Reference Prices** index as outdated. Until you reindex it, the store shows no crossed-out price on the websites that the change affects. With **Record and report only**, the store keeps its crossed-out price.
 
 ### When the history is shorter than the period
 
