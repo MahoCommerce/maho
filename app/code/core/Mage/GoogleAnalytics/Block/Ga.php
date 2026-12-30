@@ -83,7 +83,7 @@ gtag('set', 'user_id', '{$customer->getId()}');
          *
          * @link https://developers.google.com/tag-platform/gtagjs/reference/events#remove_from_cart
          */
-        $removedProducts = $helper->takeCartChanges('removed_products_for_analytics');
+        $removedProducts = $helper->getRemovedProductsForAnalytics();
         if ($removedProducts) {
             foreach ($removedProducts as $removedProduct) {
                 $eventData = [];
@@ -108,7 +108,7 @@ gtag('set', 'user_id', '{$customer->getId()}');
          *
          * @link https://developers.google.com/tag-platform/gtagjs/reference/events#add_to_cart
          */
-        $addedProducts = $helper->takeCartChanges('added_products_for_analytics');
+        $addedProducts = $helper->getAddedProductsForAnalytics();
         if ($addedProducts) {
             foreach ($addedProducts as $_addedProduct) {
                 $eventData = [];

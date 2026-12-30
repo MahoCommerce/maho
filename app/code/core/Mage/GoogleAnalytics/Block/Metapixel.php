@@ -31,14 +31,14 @@ class Mage_GoogleAnalytics_Block_Metapixel extends Mage_Core_Block_Template
         $controllerName = $request->getControllerName();
         $helper = Mage::helper('googleanalytics');
 
-        // Meta Pixel doesn't have a standard 'RemoveFromCart' event.
-        $helper->takeCartChanges('removed_products_for_analytics');
+        // Meta Pixel doesn't have a standard 'RemoveFromCart' event. This call only removes the list from the session.
+        $helper->getRemovedProductsForAnalytics();
 
         /**
          * This event signifies that an item was added to a cart for purchase.
          * @link https://developers.facebook.com/docs/meta-pixel/reference#standard-events
          */
-        $addedProducts = $helper->takeCartChanges('added_products_for_analytics');
+        $addedProducts = $helper->getAddedProductsForAnalytics();
         if ($addedProducts) {
             foreach ($addedProducts as $_addedProduct) {
                 $eventData = [];
