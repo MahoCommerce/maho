@@ -222,7 +222,20 @@ class Mage_Core_Model_Translate
         $read = fn(self $translator): array => $translator->_getFileData(
             Mage::getDesign()->getLocaleFileName('translate.csv', ['_locale' => $translator->getLocale()]),
         );
-        $this->_addData($this->_readWithFallback($read), '');
+        $data = $this->_readWithFallback($read);
+
+        // A module text wins over a text without a module, so remove the module texts that the theme replaces
+        $modules = array_keys($this->getModulesConfig());
+        foreach ($data as $text => $translation) {
+            if ($text === $translation) {
+                continue;
+            }
+            foreach ($modules as $module) {
+                unset($this->_data[$module . self::SCOPE_SEPARATOR . $this->_prepareDataString($text)]);
+            }
+        }
+
+        $this->_addData($data, '');
         return $this;
     }
 
