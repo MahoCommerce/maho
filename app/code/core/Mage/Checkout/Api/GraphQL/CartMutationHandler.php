@@ -14,6 +14,7 @@ use Mage\Checkout\Api\CartRequest;
 use Mage\Checkout\Api\Cart;
 use Mage\Checkout\Api\CartMapper;
 use Maho\ApiPlatform\Exception\ValidationException;
+use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Security\AdminAcl;
 use Maho\ApiPlatform\Trait\AdminQuoteTrait;
 use Maho\Giftcard\Api\GiftCard;
@@ -51,9 +52,8 @@ class CartMutationHandler
     public function handleGetCart(array $variables): array
     {
         AdminAcl::checkResource(Cart::class);
-        $cartId = $variables['cartId'] ?? $variables['id'] ?? null;
-        $maskedId = $variables['maskedId'] ?? null;
-        $quote = CartRequest::load($cartId ? (int) $cartId : null, $maskedId);
+        $input = RequestInput::of($variables);
+        $quote = CartRequest::load($input->int('cartId', 'id'), $input->string('maskedId'));
         return ['cart' => $quote ? $this->mapCart($quote) : null];
     }
 
@@ -67,9 +67,8 @@ class CartMutationHandler
     public function handleCreateCart(array $variables, array $context): array
     {
         AdminAcl::checkResource(Cart::class);
-        $customerId = $variables['customerId'] ?? null;
-        $storeId = $variables['storeId'] ?? $context['store_id'];
-        $quote = $this->cartService->create($customerId ? (int) $customerId : null, (int) $storeId);
+        $input = RequestInput::of($variables);
+        $quote = $this->cartService->create($input->int('customerId') ?: null, $input->int('storeId') ?? $context['store_id']);
         $mapped = $this->mapCart($quote);
         $mapped['maskedId'] = $quote->getData('masked_quote_id');
         return ['createCart' => $mapped];
@@ -84,17 +83,17 @@ class CartMutationHandler
     public function handleAddToCart(array $variables): array
     {
         AdminAcl::checkResource(Cart::class);
-        $cartId = $variables['cartId'] ?? $variables['input']['cartId'] ?? null;
-        $sku = $variables['sku'] ?? $variables['input']['sku'] ?? null;
-        $qty = $variables['qty'] ?? $variables['input']['qty'] ?? null;
+        // A field can be a variable of its own or a key of the input variable
+        $fields = array_filter($variables, static fn(mixed $value): bool => $value !== null)
+            + (RequestInput::of($variables)->array('input') ?? []);
+        if (($fields['customPrice'] ?? null) === '') {
+            unset($fields['customPrice']);
+        }
+        $input = RequestInput::of($fields);
+        $cartId = $input->int('cartId');
+        $sku = $input->string('sku');
         // Admin-only surface (AdminAcl gate above), so no extra gate on the price override
-        $customPrice = $variables['customPrice'] ?? $variables['input']['customPrice'] ?? null;
-        if ($customPrice === '') {
-            $customPrice = null;
-        }
-        if ($customPrice !== null && !is_numeric($customPrice)) {
-            throw new \Mage_Core_Exception_Input()->addError('customPrice', 'customPrice must be a number');
-        }
+        $customPrice = $input->float('customPrice');
 
         if (!$cartId) {
             throw ValidationException::requiredField('cartId');
@@ -105,10 +104,10 @@ class CartMutationHandler
         $quote = $this->loadAdminQuote($cartId);
         $this->cartService->addProduct(
             $quote,
-            $this->cartService->getProductBySku((string) $sku, (int) $quote->getStoreId()),
-            new \Maho\DataObject($qty === null ? [] : ['qty' => (float) $qty]),
+            $this->cartService->getProductBySku($sku, (int) $quote->getStoreId()),
+            CartRequest::buildBuyRequest($fields),
             \Mage_Checkout_Model_Actor::Staff,
-            $customPrice !== null ? (float) $customPrice : null,
+            $customPrice,
         );
 
         return ['addToCart' => $this->mapCart($quote)];
@@ -123,9 +122,10 @@ class CartMutationHandler
     public function handleUpdateQty(array $variables): array
     {
         AdminAcl::checkResource(Cart::class);
-        $cartId = $variables['cartId'] ?? null;
-        $itemId = $variables['itemId'] ?? null;
-        $qty = $variables['qty'] ?? null;
+        $input = RequestInput::of($variables);
+        $cartId = $input->int('cartId');
+        $itemId = $input->int('itemId');
+        $qty = $input->float('qty');
         if (!$cartId) {
             throw ValidationException::requiredField('cartId');
         }
@@ -136,7 +136,7 @@ class CartMutationHandler
             throw ValidationException::requiredField('qty');
         }
         $quote = $this->loadAdminQuote($cartId);
-        $quote = $this->cartService->updateItems($quote, [(int) $itemId => (float) $qty]);
+        $quote = $this->cartService->updateItems($quote, [$itemId => $qty]);
         return ['updateQty' => $this->mapCart($quote)];
     }
 
@@ -149,8 +149,9 @@ class CartMutationHandler
     public function handleRemoveItem(array $variables): array
     {
         AdminAcl::checkResource(Cart::class);
-        $cartId = $variables['cartId'] ?? null;
-        $itemId = $variables['itemId'] ?? null;
+        $input = RequestInput::of($variables);
+        $cartId = $input->int('cartId');
+        $itemId = $input->int('itemId');
         if (!$cartId) {
             throw ValidationException::requiredField('cartId');
         }
@@ -158,7 +159,7 @@ class CartMutationHandler
             throw ValidationException::requiredField('itemId');
         }
         $quote = $this->loadAdminQuote($cartId);
-        $quote = $this->cartService->removeItem($quote, (int) $itemId);
+        $quote = $this->cartService->removeItem($quote, $itemId);
         return ['removeItem' => $this->mapCart($quote)];
     }
 
@@ -172,8 +173,9 @@ class CartMutationHandler
     public function handleApplyCoupon(array $variables): array
     {
         AdminAcl::checkResource(Cart::class);
-        $cartId = $variables['cartId'] ?? null;
-        $couponCode = is_scalar($variables['couponCode'] ?? null) ? (string) $variables['couponCode'] : '';
+        $input = RequestInput::of($variables);
+        $cartId = $input->int('cartId');
+        $couponCode = $input->string('couponCode') ?? '';
         if (!$cartId) {
             throw ValidationException::requiredField('cartId');
         }
@@ -194,7 +196,7 @@ class CartMutationHandler
     public function handleRemoveCoupon(array $variables): array
     {
         AdminAcl::checkResource(Cart::class);
-        $cartId = $variables['cartId'] ?? null;
+        $cartId = RequestInput::of($variables)->int('cartId');
         if (!$cartId) {
             throw ValidationException::requiredField('cartId');
         }
@@ -212,8 +214,9 @@ class CartMutationHandler
     public function handleAssignCustomer(array $variables): array
     {
         AdminAcl::checkResource(Cart::class);
-        $cartId = $variables['cartId'] ?? null;
-        $customerId = (int) ($variables['customerId'] ?? 0);
+        $input = RequestInput::of($variables);
+        $cartId = $input->int('cartId');
+        $customerId = $input->int('customerId');
         if (!$cartId) {
             throw ValidationException::requiredField('cartId');
         }
@@ -235,13 +238,13 @@ class CartMutationHandler
     public function handleCheckGiftCardBalance(array $variables): array
     {
         AdminAcl::checkResource(GiftCard::class);
-        $code = $variables['code'] ?? null;
+        $code = RequestInput::of($variables)->string('code');
         if (!$code) {
             throw ValidationException::requiredField('code');
         }
         /** @var \Maho_Giftcard_Service_Giftcard $service */
         $service = \Mage::getService('giftcard/giftcard');
-        $giftcard = $service->getByCode((string) $code);
+        $giftcard = $service->getByCode($code);
         ['balance' => $balance, 'currency' => $currencyCode] = $service->getDisplayBalance($giftcard, \Mage::app()->getStore());
         return ['checkGiftCardBalance' => [
             'code' => $giftcard->getCode(),
@@ -262,10 +265,11 @@ class CartMutationHandler
     public function handleApplyGiftCard(array $variables): array
     {
         AdminAcl::checkResource(GiftCard::class);
-        $cartId = $variables['cartId'] ?? null;
+        $input = RequestInput::of($variables);
+        $cartId = $input->int('cartId');
         // Accept both 'code' and 'giftcardCode' parameter names
-        $code = $variables['code'] ?? $variables['giftcardCode'] ?? null;
-        $amount = isset($variables['amount']) ? (float) $variables['amount'] : null;
+        $code = $input->string('code', 'giftcardCode');
+        $amount = $input->float('amount');
         if (!$cartId) {
             throw ValidationException::requiredField('cartId');
         }
@@ -275,7 +279,7 @@ class CartMutationHandler
 
         $quote = $this->loadAdminQuote($cartId);
 
-        \Mage::getService('giftcard/giftcard')->applyToCart($quote, (string) $code, $amount, \Mage_Checkout_Model_Actor::Staff);
+        \Mage::getService('giftcard/giftcard')->applyToCart($quote, $code, $amount, \Mage_Checkout_Model_Actor::Staff);
 
         return ['applyGiftcardToCart' => $this->mapCart($quote)];
     }
@@ -289,9 +293,10 @@ class CartMutationHandler
     public function handleRemoveGiftCard(array $variables): array
     {
         AdminAcl::checkResource(GiftCard::class);
-        $cartId = $variables['cartId'] ?? null;
+        $input = RequestInput::of($variables);
+        $cartId = $input->int('cartId');
         // Accept both 'code' and 'giftcardCode' parameter names
-        $code = $variables['code'] ?? $variables['giftcardCode'] ?? null;
+        $code = $input->string('code', 'giftcardCode');
         if (!$cartId) {
             throw ValidationException::requiredField('cartId');
         }
@@ -301,7 +306,7 @@ class CartMutationHandler
 
         $quote = $this->loadAdminQuote($cartId);
 
-        \Mage::getService('giftcard/giftcard')->removeFromCart($quote, (string) $code);
+        \Mage::getService('giftcard/giftcard')->removeFromCart($quote, $code);
 
         return ['removeGiftcardFromCart' => $this->mapCart($quote)];
     }
@@ -315,7 +320,7 @@ class CartMutationHandler
     public function handleShippingMethods(array $variables): array
     {
         AdminAcl::checkResource(Cart::class);
-        $cartId = $variables['cartId'] ?? null;
+        $cartId = RequestInput::of($variables)->int('cartId');
         if (!$cartId) {
             throw ValidationException::requiredField('cartId');
         }

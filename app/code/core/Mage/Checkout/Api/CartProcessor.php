@@ -220,46 +220,11 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
         $recreated = false;
         $quote = $this->resolveCartForItemAdd($context, $uriVariables, $recreated);
         $product = $this->cartService->getProductBySku(RequestInput::of($args)->string('sku') ?? '', (int) $quote->getStoreId());
-        $this->cartService->addProduct($quote, $product, $this->buildBuyRequest($args), $this->actor(), $customPrice);
+        $this->cartService->addProduct($quote, $product, CartRequest::buildBuyRequest($args), $this->actor(), $customPrice);
 
         $cart = $this->cartMapper->mapQuoteToCart($quote);
         $cart->cartRecreated = $recreated;
         return $cart;
-    }
-
-    /**
-     * Turn the camelCase fields of an add to cart into a buy request. Without a qty, the cart service gives the
-     * default qty of the product.
-     *
-     * @param CartInput $args
-     */
-    private function buildBuyRequest(array $args): \Maho\DataObject
-    {
-        $buyRequest = new \Maho\DataObject();
-        $qty = RequestInput::of($args)->float('qty');
-        if ($qty !== null) {
-            $buyRequest->setQty($qty);
-        }
-        foreach ([
-            'options' => 'options',
-            'options_files' => 'options_files',
-            'links' => 'links',
-            'superGroup' => 'super_group',
-            'bundleOption' => 'bundle_option',
-            'bundleOptionQty' => 'bundle_option_qty',
-            'giftcardAmount' => 'giftcard_amount',
-            'giftcardSenderName' => 'giftcard_sender_name',
-            'giftcardSenderEmail' => 'giftcard_sender_email',
-            'giftcardRecipientName' => 'giftcard_recipient_name',
-            'giftcardRecipientEmail' => 'giftcard_recipient_email',
-            'giftcardMessage' => 'giftcard_message',
-            'giftcardDeliveryDate' => 'giftcard_delivery_date',
-        ] as $field => $key) {
-            if (!empty($args[$field])) {
-                $buyRequest->setData($key, $args[$field]);
-            }
-        }
-        return $buyRequest;
     }
 
     /**

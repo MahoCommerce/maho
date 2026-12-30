@@ -33,7 +33,7 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
 
         if ($operationName === 'create') {
             $customerId = $this->requireCustomerId();
-            return $this->save($this->fromGraphQlArgs(new Address(), $context['args']['input'] ?? []), $customerId, null);
+            return $this->save(AddressMapper::fromGraphQlArgs(new Address(), $context['args']['input'] ?? []), $customerId, null);
         }
         if ($operationName === 'update' || $operationName === 'delete') {
             $args = $context['args']['input'] ?? [];
@@ -50,7 +50,7 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
                 return null;
             }
             $dto = Address::fromCustomerAddress($address, $customer);
-            return $this->save($this->fromGraphQlArgs($dto, $args), $customerId, $address);
+            return $this->save(AddressMapper::fromGraphQlArgs($dto, $args), $customerId, $address);
         }
 
         $addressId = (int) ($uriVariables['id'] ?? 0);
@@ -96,21 +96,8 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         }
         $stored->isDefaultBilling ??= false;
         $stored->isDefaultShipping ??= false;
-        // An empty ID changes nothing in an address without an ID
-        $this->matchRegion($stored, self::isSent('region', $sent), self::isSent('regionId', $sent) && ($hadRegionId || $stored->regionId));
+        AddressMapper::matchRegion($stored, self::isSent('region', $sent), self::isSent('regionId', $sent), $hadRegionId);
         return $stored;
-    }
-
-    /**
-     * The region ID wins over the region name, so a change of one of them alone removes the stored value of the other.
-     */
-    private function matchRegion(Address $address, bool $isRegionSent, bool $isRegionIdSent): void
-    {
-        if ($isRegionSent && !$isRegionIdSent) {
-            $address->regionId = null;
-        } elseif ($isRegionIdSent && !$isRegionSent) {
-            $address->region = null;
-        }
     }
 
     private function save(Address $data, int $customerId, ?\Mage_Customer_Model_Address $address, bool $isAttributeReset = false): Address
@@ -118,61 +105,7 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         $address ??= \Mage::getModel('customer/address');
         // The custom attributes of the address follow the forms of the customer group
         $address->setCustomerId($customerId);
-        $this->populateAddressFromDto($address, $data, $isAttributeReset);
-        $address->setIsDefaultBilling($data->isDefaultBilling)
-            ->setIsDefaultShipping($data->isDefaultShipping);
-        $this->getService()->save($address);
-
-        return Address::fromCustomerAddress($address, $this->getCustomerService()->getById($customerId));
-    }
-
-    /**
-     * Normalize address data types from frontend input
-     * - street: string -> array
-     * - regionId: string -> int|null
-     * - region code or name -> regionId, when regionId is empty
-     */
-    private function normalizeAddressData(Address $data): void
-    {
-        if (is_string($data->street)) {
-            $data->street = [$data->street];
-        }
-
-        if ($data->regionId !== null && !is_int($data->regionId)) {
-            $data->regionId = $data->regionId !== '' ? (int) $data->regionId : null;
-        }
-
-        if (!$data->regionId && $data->region) {
-            $regionId = \Mage::getModel('directory/region')->loadByCodeOrName($data->region, $data->countryId)->getId();
-            $data->regionId = $regionId ? (int) $regionId : null;
-        }
-    }
-
-    private function populateAddressFromDto(\Mage_Customer_Model_Address $address, Address $data, bool $isAttributeReset): void
-    {
-        $this->normalizeAddressData($data);
-        $address->setFirstname($data->firstname);
-        $address->setLastname($data->lastname);
-        $address->setCompany($data->company);
-        $address->setStreet($data->street);
-        $address->setCity($data->city);
-        $address->setRegion($data->region);
-        $address->setRegionId($data->regionId);
-        $address->setPostcode($data->postcode);
-        $address->setCountryId($data->countryId);
-        $address->setTelephone($data->telephone);
-
-        $optional = [
-            'prefix' => $data->prefix,
-            'middlename' => $data->middlename,
-            'suffix' => $data->suffix,
-            'fax' => $data->fax,
-            'vat_id' => $data->vatId,
-        ];
-        foreach ($optional as $field => $value) {
-            $address->setData($field, $value === '' ? null : $value);
-        }
-
+        AddressMapper::write($address, $data);
         // A new address gets the required attributes of its form, as in the address book
         if ($data->customAttributes !== null || $isAttributeReset || !$address->getId()) {
             CustomAttributes::apply(
@@ -182,48 +115,11 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
                 isReplace: $isAttributeReset,
             );
         }
-    }
+        $address->setIsDefaultBilling($data->isDefaultBilling)
+            ->setIsDefaultShipping($data->isDefaultShipping);
+        $this->getService()->save($address);
 
-    /**
-     * Write the arguments of the GraphQL createAddress or updateAddress mutation into $dto. An argument that the
-     * mutation leaves out keeps the value of $dto.
-     *
-     * @param array<string, mixed> $args
-     */
-    private function fromGraphQlArgs(Address $dto, array $args): Address
-    {
-        $input = RequestInput::of($args);
-        $strings = [
-            'firstName' => 'firstname', 'lastName' => 'lastname', 'city' => 'city',
-            'postcode' => 'postcode', 'countryId' => 'countryId', 'telephone' => 'telephone',
-        ];
-        foreach ($strings as $arg => $property) {
-            $value = $input->string($arg);
-            if ($value !== null) {
-                $dto->{$property} = $value;
-            }
-        }
-        if (isset($args['street'])) {
-            $dto->street = is_array($args['street']) ? $input->stringList('street') : $input->string('street');
-        }
-        foreach (['region', 'company'] as $property) {
-            if (array_key_exists($property, $args)) {
-                $dto->{$property} = $input->string($property);
-            }
-        }
-        if (array_key_exists('regionId', $args)) {
-            $dto->regionId = $input->int('regionId');
-        }
-        $this->matchRegion($dto, isset($args['region']), isset($args['regionId']));
-        foreach (['isDefaultBilling', 'isDefaultShipping'] as $flag) {
-            $value = $input->bool($flag);
-            if ($value !== null) {
-                $dto->{$flag} = $value;
-            }
-        }
-        // Without the argument the stored values stay: apply() would check them against the form of the current group
-        $dto->customAttributes = $input->array('customAttributes');
-        return $dto;
+        return Address::fromCustomerAddress($address, $this->getCustomerService()->getById($customerId));
     }
 
     private function getService(): \Mage_Customer_Service_Address

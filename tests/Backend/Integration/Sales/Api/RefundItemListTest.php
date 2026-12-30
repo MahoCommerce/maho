@@ -135,4 +135,40 @@ describe('The createCreditMemo mutation of the admin GraphQL API', function (): 
         }
     });
 
+    it('refuses an incomplete item and names its field, as REST does', function (array $item, string $field): void {
+        $order = refundItemListOrder();
+
+        try {
+            $call = fn(): array => refundItemListReturn($this->createMock(Security::class), $order, [
+                'items' => [['orderItemId' => refundItemListItemId($order), 'qty' => 1], $item],
+            ]);
+            expect($call)->toThrow(function (Mage_Core_Exception_Input $e) use ($field): void {
+                expect(array_column($e->getErrors(), 'field'))->toBe([$field]);
+            });
+        } finally {
+            $order->delete();
+        }
+    })->with([
+        'no qty' => [['orderItemId' => 1], 'items[1].qty'],
+        'no orderItemId' => [['qty' => 1], 'items[1].orderItemId'],
+    ]);
+
+    it('writes no comment when the client sends none, and reads invoiceId and offlineRefund', function (): void {
+        $order = refundItemListOrder();
+        $items = ['items' => [['orderItemId' => refundItemListItemId($order), 'qty' => 1]]];
+
+        try {
+            expect(fn(): array => refundItemListReturn($this->createMock(Security::class), $order, $items + ['invoiceId' => 999999999]))
+                ->toThrow(Mage_Core_Exception_Input::class);
+            expect(fn(): array => refundItemListReturn($this->createMock(Security::class), $order, $items + ['offlineRefund' => false]))
+                ->toThrow(Mage_Core_Exception::class, 'Cannot refund online');
+
+            $result = refundItemListReturn($this->createMock(Security::class), $order, $items);
+            $creditmemo = Mage::getModel('sales/order_creditmemo')->load($result['createCreditMemo']['creditmemo']['id']);
+            expect(array_filter($creditmemo->getCommentsCollection()->getColumnValues('comment')))->toBe([]);
+        } finally {
+            $order->delete();
+        }
+    });
+
 });

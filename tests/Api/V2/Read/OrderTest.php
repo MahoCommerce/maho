@@ -61,6 +61,9 @@ describe('GET /api/rest/v2/orders', function (): void {
         foreach ($emails as $match) {
             expect($match)->toContain($part);
         }
+
+        $response = apiGet('/api/rest/v2/orders?emailLike=' . urlencode(str_replace('@', '_', $email)), adminToken());
+        expect(array_column(getItems($response), 'customerEmail'))->not->toContain($email);
     });
 
     it('finds an order by part of its number with the free-text search', function (): void {
