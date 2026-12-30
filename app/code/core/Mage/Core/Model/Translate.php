@@ -28,11 +28,6 @@ class Mage_Core_Model_Translate
     public const string CONFIG_KEY_DESIGN_THEME   = 'theme';
 
     /**
-     * Default translation string
-     */
-    public const string DEFAULT_STRING = 'Translate String';
-
-    /**
      * Locale name
      */
     protected ?string $_locale = null;
