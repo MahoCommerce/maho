@@ -840,3 +840,37 @@ it('guards the price history pages with the resources of the Reports menu', func
     'reductions only' => ['admin/report/products/price_reductions', true],
     'history only' => ['admin/report/products/price_history', false],
 ]);
+
+it('gives the notice the row of the product in report mode, and keeps the prices of the store', function (): void {
+    $id = (int) $this->product->getId();
+    priceHistorySetPrices($this->product, ['special_price' => 80.0]);
+    $store = Mage::app()->getWebsite(1)->getDefaultStore();
+    $paths = [
+        Maho_PriceHistory_Helper_Data::XML_PATH_DISPLAY_MODE => Maho_PriceHistory_Helper_Data::DISPLAY_MODE_REPORT_ONLY,
+        Maho_PriceHistory_Helper_Data::XML_PATH_REPORT_ONLY_NOTICE => '1',
+    ];
+    $original = array_map($store->getConfig(...), array_combine(array_keys($paths), array_keys($paths)));
+    $load = static fn(int $groupId): Mage_Catalog_Model_Product => Mage::getModel('catalog/product')
+        ->setStoreId((int) $store->getId())->setCustomerGroupId($groupId)->load($id);
+    $key = Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE;
+
+    try {
+        foreach ($paths as $path => $value) {
+            $store->setConfig($path, $value);
+        }
+        $product = $load(0);
+        expect($product->getData($key)?->getLowestPrice())->toBe(100.0)
+            ->and($product->hasData('crossed_out_price'))->toBeFalse()
+            ->and($product->getCrossedOutPrice())->toBe(100.0)
+            ->and($load(2)->hasData($key))->toBeFalse();
+
+        // The rows do not follow the new period until the index runs
+        priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS, '60', rebuilt: false);
+        expect($load(0)->hasData($key))->toBeFalse();
+    } finally {
+        priceHistoryWebsiteConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS, null);
+        foreach ($original as $path => $value) {
+            $store->setConfig($path, $value);
+        }
+    }
+});

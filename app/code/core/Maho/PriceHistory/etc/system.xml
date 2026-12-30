@@ -100,6 +100,19 @@ SPDX-License-Identifier: AFL-3.0
                                 <show_notice>1</show_notice>
                             </depends>
                         </notice_shows_amount>
+                        <report_only_notice translate="label comment">
+                            <label>Show the Notice with the Prices of the Store</label>
+                            <comment>Shows "Lowest price in the 30 days before the reduction", without an amount, under the crossed-out price of the store. You are responsible for this statement. A product whose history has a lower price does not show it.</comment>
+                            <frontend_type>select</frontend_type>
+                            <source_model>adminhtml/system_config_source_yesno</source_model>
+                            <sort_order>85</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                            <depends>
+                                <display_mode>report_only</display_mode>
+                            </depends>
+                        </report_only_notice>
                         <retention_days translate="label comment">
                             <label>Keep the History (days)</label>
                             <comment>The store always keeps at least two periods.</comment>

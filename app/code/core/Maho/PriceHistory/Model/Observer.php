@@ -57,8 +57,7 @@ class Maho_PriceHistory_Model_Observer
         if (!$product instanceof Mage_Catalog_Model_Product) {
             return;
         }
-        $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
-        if (!$reference instanceof Maho_PriceHistory_Model_Reference || !Mage::helper('pricehistory')->isNoticeEnabled()) {
+        if (!$this->canShowNotice($product)) {
             return;
         }
 
@@ -68,9 +67,27 @@ class Maho_PriceHistory_Model_Observer
             return;
         }
         $notice = $block->getLayout()->createBlock('pricehistory/notice')
-            ->setProduct($product)
-            ->setReference($reference);
+            ->setProduct($product);
         $transport->setHtml($html . $notice->toHtml());
+    }
+
+    protected function canShowNotice(Mage_Catalog_Model_Product $product): bool
+    {
+        $helper = Mage::helper('pricehistory');
+        $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
+        if (!$helper->isReportOnlyNoticeEnabled()) {
+            return $reference instanceof Maho_PriceHistory_Model_Reference && $helper->isNoticeEnabled();
+        }
+        if ($reference === null) {
+            return $product->hasData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
+        }
+        // A row of the previous price says nothing about the current reduction
+        if (abs((float) $reference->getFinalPrice() - (float) $product->getFinalPrice()) >= 0.005) {
+            return false;
+        }
+        // The store must not publish a statement that its own history disproves
+        $lowestPrice = $reference->getLowestPrice();
+        return $lowestPrice === null || (float) $product->getCrossedOutPrice() - $lowestPrice < 0.005;
     }
 
     #[Maho\Config\Observer('rss_catalog_special_collection_prepare', area: 'frontend', id: 'pricehistory_rss_special_collection')]

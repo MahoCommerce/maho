@@ -18,6 +18,7 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_INCOMPLETE_HISTORY = 'catalog/price_history/incomplete_history';
     public const string XML_PATH_SHOW_NOTICE = 'catalog/price_history/show_notice';
     public const string XML_PATH_NOTICE_SHOWS_AMOUNT = 'catalog/price_history/notice_shows_amount';
+    public const string XML_PATH_REPORT_ONLY_NOTICE = 'catalog/price_history/report_only_notice';
     public const string XML_PATH_RETENTION_DAYS = 'catalog/price_history/retention_days';
 
     public const int DEFAULT_PERIOD_DAYS = 30;
@@ -48,6 +49,16 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
     public function isNoticeEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         return $this->isOverrideEnabled($store) && Mage::getStoreConfigFlag(self::XML_PATH_SHOW_NOTICE, $store);
+    }
+
+    /**
+     * In report mode, the notice is a statement of the merchant about the crossed-out price of the store.
+     */
+    public function isReportOnlyNoticeEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
+    {
+        return $this->isEnabled($store)
+            && !$this->isOverrideEnabled($store)
+            && Mage::getStoreConfigFlag(self::XML_PATH_REPORT_ONLY_NOTICE, $store);
     }
 
     public function noticeShowsAmount(Mage_Core_Model_Store|int|string|null $store = null): bool

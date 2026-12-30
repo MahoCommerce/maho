@@ -211,3 +211,63 @@ it('adds the notice one time when the same block renders the tier prices after t
         $store->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED, '0');
     }
 });
+
+describe('the notice in report mode', function () use ($product, $render, $money): void {
+    $config = [
+        Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED => '1',
+        Maho_PriceHistory_Helper_Data::XML_PATH_DISPLAY_MODE => Maho_PriceHistory_Helper_Data::DISPLAY_MODE_REPORT_ONLY,
+        Maho_PriceHistory_Helper_Data::XML_PATH_REPORT_ONLY_NOTICE => '1',
+    ];
+    $original = [];
+
+    beforeEach(function () use ($config, &$original): void {
+        Mage::app()->loadAreaPart(Mage_Core_Model_App_Area::AREA_FRONTEND, Mage_Core_Model_App_Area::PART_EVENTS);
+        foreach ($config as $path => $value) {
+            $original[$path] = Mage::app()->getStore()->getConfig($path);
+            Mage::app()->getStore()->setConfig($path, $value);
+        }
+    });
+
+    afterEach(function () use (&$original): void {
+        foreach ($original as $path => $value) {
+            Mage::app()->getStore()->setConfig($path, $value);
+        }
+    });
+
+    $withRow = static fn(?float $lowestPrice, float $finalPrice = 80.0): Mage_Catalog_Model_Product => $product()->setData(
+        Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE,
+        Mage::getModel('pricehistory/reference')->setFinalPrice($finalPrice)->setLowestPrice($lowestPrice),
+    );
+
+    it('keeps the prices of the store and names the period without an amount', function () use ($withRow, $render, $money): void {
+        $html = $render($withRow(100.0));
+
+        expect($html)->toContain($money(100.0))
+            ->toContain('-20%')
+            ->toContain('Lowest price in the 30 days before the reduction.')
+            ->not->toContain('before the reduction:');
+    });
+
+    it('shows when the history does not know a lowest price', function () use ($product, $withRow, $render): void {
+        $withoutRow = $product()->setData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE, null);
+
+        expect($render($withRow(null)))->toContain('Lowest price in the 30 days before the reduction.')
+            ->and($render($withoutRow))->toContain('Lowest price in the 30 days before the reduction.');
+    });
+
+    it('does not show when the history cannot support the statement', function (Closure $getProduct) use ($render): void {
+        expect($render($getProduct()))->toContain('old-price')
+            ->not->toContain('price-history-notice');
+    })->with([
+        'the crossed-out price is above the lowest price' => [fn(): Mage_Catalog_Model_Product => $withRow(90.0)],
+        'the row belongs to the previous price' => [fn(): Mage_Catalog_Model_Product => $withRow(null, 85.0)],
+        'the rows are outdated or the customer group is not tracked' => [$product],
+    ]);
+
+    it('is off by default', function () use ($withRow, $render): void {
+        Mage::app()->getStore()->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_REPORT_ONLY_NOTICE, '0');
+
+        expect((string) Mage::getConfig()->getNode('default/' . Maho_PriceHistory_Helper_Data::XML_PATH_REPORT_ONLY_NOTICE))->toBe('0')
+            ->and($render($withRow(null)))->not->toContain('price-history-notice');
+    });
+});

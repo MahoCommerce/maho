@@ -61,6 +61,7 @@ The history starts when you enable it. A product that is already reduced at that
 | **When the History Is Shorter Than the Period** | Website | Show no crossed-out price | See below. |
 | **Show the Lowest Price Notice** | Store view | Yes | Shows "Lowest price in the 30 days before the reduction" after a crossed-out price. |
 | **Show the Amount in the Notice** | Store view | Yes | Adds the amount: "Lowest price in the 30 days before the reduction: €90.00". The Polish authority requires the amount next to the note. |
+| **Show the Notice with the Prices of the Store** | Store view | No | Only with **Record and report only**. See [The notice with the prices of the store](#the-notice-with-the-prices-of-the-store). |
 | **Keep the History (days)** | Global | 365 | The store deletes older rows every night. It always keeps two periods, and the price in effect at the start of the kept history. |
 
 A change of **Period (days)**, **Customer Groups** or **When the History Is Shorter Than the Period** marks the **Reference Prices** index as outdated. Until you reindex it, the store shows no crossed-out price on the websites that the change affects.
@@ -71,6 +72,21 @@ A product has a short history in the first days after you enable the history, an
 
 - **Show no crossed-out price**: the store shows only the final price. This is the safe choice.
 - **Use the recorded part of the period**: the store crosses out the lowest price that it recorded. Some member states allow a shorter period for a product that is on the market for less than 30 days. Check the rule of your country before you use this choice.
+
+### The notice with the prices of the store
+
+Use this setting when another system, such as an ERP, already sets the regular price to the lowest price of the period. The store keeps its crossed-out price and its discount, and it adds the note **"Lowest price in the 30 days before the reduction."**, without an amount.
+
+!!! warning "You make this statement"
+    The note says that the crossed-out price is the lowest price of the period. Maho does not guarantee it. A note next to a higher crossed-out price does not comply with the directive.
+
+The note shows when the history has no lowest price for the product yet, for example in the first days after you enable the history. The store hides the note in these cases:
+
+- The lowest price of the period is below the crossed-out price. The [Price Reductions](#price-reductions) report lists the product with **Regular Price Above the Lowest Price** set to **Yes**.
+- The history does not have the current price yet, or the **Reference Prices** index is outdated.
+- The customer group is not in **Customer Groups**.
+
+For a **configurable product**, the store compares only the price of the parent with the history. When the price of an option changes, compare the price of the variants yourself.
 
 ### Other announcements of a reduction
 
