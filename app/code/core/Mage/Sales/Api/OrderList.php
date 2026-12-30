@@ -128,29 +128,6 @@ final class OrderList
     }
 
     /**
-     * Multi-field order search (increment id, customer email, first/last name),
-     * newest first, optionally store-scoped.
-     *
-     * @return list<\Mage_Sales_Model_Order>
-     */
-    public function search(string $query, ?int $storeId, int $limit): array
-    {
-        $collection = $this->buildOrderCollection();
-        if ($storeId !== null) {
-            $collection->addFieldToFilter('store_id', $storeId);
-        }
-
-        $escaped = addcslashes($query, '%_');
-        $like = ['like' => "%{$escaped}%"];
-        $collection->addFieldToFilter(
-            ['increment_id', 'customer_email', 'customer_firstname', 'customer_lastname'],
-            [$like, $like, $like, $like],
-        );
-
-        return $this->paginateAndPreload($collection, 1, $limit)['orders'];
-    }
-
-    /**
      * Return the filter $key as a string, or null when it is absent or empty.
      *
      * @param array<string, string|int|null> $filters

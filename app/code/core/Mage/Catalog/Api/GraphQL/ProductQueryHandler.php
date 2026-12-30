@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace Mage\Catalog\Api\GraphQL;
 
 use Mage\Catalog\Api\Category;
+use Mage\Catalog\Api\CategoryProvider;
 use Mage\Catalog\Api\Product;
 use Mage\Catalog\Api\ProductProvider;
 use Maho\ApiPlatform\Exception\ValidationException;
@@ -54,7 +55,10 @@ use Maho\ApiPlatform\Service\StoreContext;
  */
 class ProductQueryHandler
 {
-    public function __construct(private ProductProvider $productProvider) {}
+    public function __construct(
+        private ProductProvider $productProvider,
+        private CategoryProvider $categoryProvider,
+    ) {}
 
     /**
      * Handle getProduct query
@@ -123,9 +127,8 @@ class ProductQueryHandler
     public function handleSearchProducts(array $variables, array $context): array
     {
         AdminAcl::checkResource(Product::class);
-        // Honor the requested store like handleGetCategories does: pricing,
-        // visibility, and name overrides are store-scoped, and the search layer
-        // below reads the current store.
+        // Honor the requested store like handleGetCategories does: prices and
+        // name overrides are store-scoped.
         return StoreContext::withStore($context['store_id'], fn(): array => $this->searchProductsInCurrentScope($variables));
     }
 
@@ -136,51 +139,24 @@ class ProductQueryHandler
     private function searchProductsInCurrentScope(array $variables): array
     {
         $input = RequestInput::of($variables);
-        $search = $input->string('search', 'query') ?? '';
-        $page = $input->int('page') ?? 1;
-        $pageSize = $input->int('pageSize', 'limit') ?? 20;
-        $categoryId = $input->int('categoryId');
-
-        // Use search layer for text queries, catalog layer for browsing.
-        // Use fresh instances instead of singletons: under FPM workers (and the
-        // test runner) the layer/helper singletons retain state across requests,
-        // so a previous request's query text or current category would leak in.
-        if (!empty($search)) {
-            // An admin search is not counted in the Search Terms report, as in the admin product grid
-            /** @var \Mage_CatalogSearch_Service_Query $searchService */
-            $searchService = \Mage::getService('catalogsearch/query');
-            $searchService->prepare(StoreContext::getStoreId(), $search);
-            $layer = \Mage::getModel('catalogsearch/layer');
-        } else {
-            $layer = \Mage::getModel('catalog/layer');
-        }
-
-        if ($categoryId) {
-            $category = \Mage::getModel('catalog/category')->load($categoryId);
-            if ($category->getId()) {
-                $layer->setCurrentCategory($category);
-            }
-        }
-
-        $collection = $layer->getProductCollection();
-        $collection->addAttributeToFilter('status', \Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
-        $collection->setOrder('name', 'ASC');
-
-        $total = $collection->getSize();
-        $collection->setPageSize($pageSize);
-        $collection->setCurPage($page);
+        $products = $this->productProvider->getCollection(['args' => array_filter([
+            'search' => $input->string('search', 'query'),
+            'page' => $input->int('page'),
+            'pageSize' => $input->int('pageSize', 'limit'),
+            'categoryId' => $input->int('categoryId'),
+        ], static fn(string|int|null $value): bool => $value !== null)]);
 
         $edges = [];
-        foreach ($collection as $product) {
-            $edges[] = ['node' => $this->mapForRelay($product)];
+        foreach ($products as $dto) {
+            $edges[] = ['node' => $this->mapForRelay($dto)];
         }
 
         return ['products' => [
             'edges' => $edges,
             'pageInfo' => [
-                'totalCount' => $total,
-                'currentPage' => $page,
-                'pageSize' => $pageSize,
+                'totalCount' => (int) $products->getTotalItems(),
+                'currentPage' => (int) $products->getCurrentPage(),
+                'pageSize' => (int) $products->getItemsPerPage(),
             ],
         ]];
     }
@@ -205,14 +181,13 @@ class ProductQueryHandler
     }
 
     /**
-     * Map a product model to relay-style format for paginated GraphQL responses.
+     * Map a product to relay-style format for paginated GraphQL responses.
      *
      * @return RelayProduct
      */
-    public function mapForRelay(\Mage_Catalog_Model_Product $product): array
+    public function mapForRelay(Product $dto): array
     {
-        $dto = $this->productProvider->toDto($product, forListing: true);
-        $typeName = $this->getProductTypeName($product->getTypeId());
+        $typeName = $this->getProductTypeName($dto->type);
 
         return [
             '__typename' => $typeName,
@@ -255,42 +230,18 @@ class ProductQueryHandler
         // Get root category for the store if no parent specified
         $parentId = $input->int('parentId') ?? \Mage::app()->getStore($storeId)->getRootCategoryId();
 
-        // maxDepth is relative to the requested parent, so cap on the parent's
-        // absolute tree level rather than assuming the parent is the store root.
-        // Using $maxDepth + 1 against the global level only works when the parent
-        // sits at level 1; deeper parents would otherwise truncate or return
-        // nothing.
-        $parentCategory = \Mage::getModel('catalog/category')->load($parentId);
-        $parentLevel = $parentCategory->getId() ? (int) $parentCategory->getLevel() : 1;
-        $absoluteMaxLevel = $parentLevel + $maxDepth;
-
-        $collection = \Mage::getModel('catalog/category')->getCollection()
-            ->addAttributeToSelect(['name', 'is_active', 'is_anchor', 'position', 'level', 'children_count', 'image'])
-            ->addFieldToFilter('path', ['like' => "%/{$parentId}/%"])
-            ->addFieldToFilter('level', ['lteq' => $absoluteMaxLevel])
-            ->setOrder('position', 'ASC');
-
-        if (!$includeInactive) {
-            $collection->addFieldToFilter('is_active', 1);
-        }
-
         $categories = [];
-        foreach ($collection as $category) {
-            // Skip root category itself
-            if ((int) $category->getId() === $parentId) {
-                continue;
-            }
-
+        foreach ($this->categoryProvider->getDescendants($parentId, $maxDepth, $includeInactive) as $dto) {
             $categories[] = [
-                'id' => (int) $category->getId(),
-                'name' => $category->getName(),
-                'parentId' => (int) $category->getParentId(),
-                'level' => (int) $category->getLevel(),
-                'position' => (int) $category->getPosition(),
-                'isActive' => (bool) $category->getIsActive(),
-                'childrenCount' => (int) $category->getChildrenCount(),
-                'path' => $category->getPath(),
-                'image' => $category->getImageUrl() ?: null,
+                'id' => (int) $dto->id,
+                'name' => $dto->name,
+                'parentId' => (int) $dto->parentId,
+                'level' => $dto->level,
+                'position' => (int) $dto->position,
+                'isActive' => (bool) $dto->isActive,
+                'childrenCount' => (int) $dto->childrenCount,
+                'path' => $dto->path,
+                'image' => $dto->image,
             ];
         }
 

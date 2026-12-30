@@ -1,0 +1,71 @@
+<?php
+
+/**
+ * Reads the refund input of an API request and refunds the order with it, for each API type.
+ *
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package Mage_Sales
+ */
+
+declare(strict_types=1);
+
+namespace Mage\Sales\Api;
+
+use Maho\ApiPlatform\Http\RequestInput;
+
+final class RefundRequest
+{
+    use \Maho\ApiPlatform\Trait\OrderItemsTrait;
+
+    /**
+     * Refund $order with $input: items (orderItemId, qty, backToStock), adjustmentPositive, adjustmentNegative,
+     * shippingAmount, comment, invoiceId and offlineRefund, which is true when the client does not send it.
+     */
+    public function refund(\Mage_Sales_Model_Order $order, RequestInput $input): \Mage_Sales_Model_Order_Creditmemo
+    {
+        // Adjustments go through $data so prepareCreditmemo() applies them before
+        // its single collectTotals() pass. Setting them afterwards and collecting
+        // again would double every total (the creditmemo collectors accumulate
+        // into grand total and never reset), over-refunding the order.
+        $data = [];
+        foreach (['adjustmentPositive' => 'adjustment_positive', 'adjustmentNegative' => 'adjustment_negative', 'shippingAmount' => 'shipping_amount'] as $field => $key) {
+            $amount = $input->float($field);
+            if ($amount !== null) {
+                $data[$key] = $amount;
+            }
+        }
+
+        // Without a backToStock flag on any item, the store setting decides the return to stock.
+        $backToStock = null;
+        $items = $input->rows('items');
+        if ($items !== null) {
+            $data['qtys'] = [];
+            foreach ($items as $item) {
+                $entry = $this->parseOrderItemEntry($item);
+                $orderItemId = $entry['orderItemId'];
+                $data['qtys'][$orderItemId] = $entry['qty'];
+                $flag = $item->bool('backToStock');
+                if ($flag !== null) {
+                    $backToStock ??= [];
+                    if ($flag) {
+                        $backToStock[$orderItemId] = true;
+                    }
+                }
+            }
+        }
+
+        // refund() refuses an invoice that does not exist or is not an invoice of the order
+        $invoiceId = $input->int('invoiceId');
+        $invoice = $invoiceId !== null ? \Mage::getModel('sales/order_invoice')->load($invoiceId) : null;
+
+        return \Mage::getService('sales/order_document')->refund(
+            $order,
+            $data,
+            $input->string('comment'),
+            $input->bool('offlineRefund') ?? true,
+            $backToStock,
+            invoice: $invoice,
+        );
+    }
+}

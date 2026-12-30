@@ -109,6 +109,41 @@ final class CartRequest
     }
 
     /**
+     * Turn the camelCase fields of an add to cart into a buy request. Without a qty, the cart service gives the
+     * default qty of the product.
+     *
+     * @param CartInput $args
+     */
+    public static function buildBuyRequest(array $args): \Maho\DataObject
+    {
+        $buyRequest = new \Maho\DataObject();
+        $qty = RequestInput::of($args)->float('qty');
+        if ($qty !== null) {
+            $buyRequest->setQty($qty);
+        }
+        foreach ([
+            'options' => 'options',
+            'options_files' => 'options_files',
+            'links' => 'links',
+            'superGroup' => 'super_group',
+            'bundleOption' => 'bundle_option',
+            'bundleOptionQty' => 'bundle_option_qty',
+            'giftcardAmount' => 'giftcard_amount',
+            'giftcardSenderName' => 'giftcard_sender_name',
+            'giftcardSenderEmail' => 'giftcard_sender_email',
+            'giftcardRecipientName' => 'giftcard_recipient_name',
+            'giftcardRecipientEmail' => 'giftcard_recipient_email',
+            'giftcardMessage' => 'giftcard_message',
+            'giftcardDeliveryDate' => 'giftcard_delivery_date',
+        ] as $field => $key) {
+            if (!empty($args[$field])) {
+                $buyRequest->setData($key, $args[$field]);
+            }
+        }
+        return $buyRequest;
+    }
+
+    /**
      * Give each address field of $e the name that the client sent. $prefixes is the prefix of the service =>
      * the name of the address in the body, for a body that holds several addresses.
      *

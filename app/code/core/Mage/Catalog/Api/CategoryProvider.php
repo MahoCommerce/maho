@@ -22,6 +22,14 @@ use Maho\ApiPlatform\Service\StoreContext;
  */
 final class CategoryProvider extends \Maho\ApiPlatform\Provider
 {
+    /** The attributes that mapToDto() reads from a category of a list. */
+    private const array LIST_ATTRIBUTES = [
+        'name', 'url_key', 'url_path', 'image', 'is_active', 'is_anchor', 'include_in_menu', 'position', 'level',
+        'description', 'display_mode', 'landing_page', 'page_layout', 'available_sort_by', 'default_sort_by',
+        'meta_robots', 'filter_price_range', 'custom_design', 'custom_design_from', 'custom_design_to',
+        'custom_layout_update', 'custom_use_parent_settings', 'custom_apply_to_products',
+    ];
+
     private ?bool $backendCategoriesAccess = null;
 
     /** Admin and API tokens with category access also see inactive categories, like the admin category tree. */
@@ -207,7 +215,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
 
         $collection = \Mage::getModel('catalog/category')
             ->getCollection()
-            ->addAttributeToSelect(['name', 'url_key', 'url_path', 'image', 'is_active', 'is_anchor', 'include_in_menu', 'position', 'level', 'description', 'display_mode', 'landing_page', 'page_layout', 'available_sort_by', 'default_sort_by', 'meta_robots', 'filter_price_range', 'custom_design', 'custom_design_from', 'custom_design_to', 'custom_layout_update', 'custom_use_parent_settings', 'custom_apply_to_products'])
+            ->addAttributeToSelect(self::LIST_ATTRIBUTES)
             ->setOrder('position', 'ASC');
         if (!$this->backendCategoriesAccess()) {
             $collection->addAttributeToFilter('is_active', 1);
@@ -240,14 +248,42 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         $collection->setCurPage($page);
 
         $total = (int) $collection->getSize();
-        $children = $this->preloadCountsAndChildIds($collection);
 
-        $categories = [];
-        foreach ($collection as $mahoCategory) {
-            $categories[] = $this->mapToDto($mahoCategory, false, childrenIds: $children[$mahoCategory->getId()] ?? null);
+        return new TraversablePaginator(new \ArrayIterator($this->mapCollection($collection)), $page, $pageSize, $total);
+    }
+
+    /**
+     * Get the categories below $parentId, down to $maxDepth levels, for the admin GraphQL endpoint.
+     *
+     * @return list<Category>
+     */
+    public function getDescendants(int $parentId, int $maxDepth, bool $includeInactive): array
+    {
+        $parent = \Mage::getModel('catalog/category')->load($parentId);
+        $collection = \Mage::getModel('catalog/category')
+            ->getCollection()
+            ->addAttributeToSelect(self::LIST_ATTRIBUTES)
+            ->addFieldToFilter('level', ['lteq' => ($parent->getId() ? (int) $parent->getLevel() : 1) + $maxDepth])
+            ->setOrder('position', 'ASC');
+        $this->filterToRootTree($collection, [$parentId]);
+        if (!$includeInactive) {
+            $collection->addAttributeToFilter('is_active', 1);
         }
 
-        return new TraversablePaginator(new \ArrayIterator($categories), $page, $pageSize, $total);
+        return $this->mapCollection($collection);
+    }
+
+    /**
+     * @return list<Category>
+     */
+    private function mapCollection(\Mage_Catalog_Model_Resource_Category_Collection $collection): array
+    {
+        $children = $this->preloadCountsAndChildIds($collection);
+        $categories = [];
+        foreach ($collection as $category) {
+            $categories[] = $this->mapToDto($category, false, childrenIds: $children[$category->getId()] ?? null);
+        }
+        return $categories;
     }
 
     /**
@@ -332,7 +368,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         if ($includeChildren && $dto->childrenIds !== []) {
             $childCollection = \Mage::getModel('catalog/category')
                 ->getCollection()
-                ->addAttributeToSelect(['name', 'url_key', 'url_path', 'image', 'is_active', 'is_anchor', 'include_in_menu', 'position', 'level', 'description', 'display_mode', 'landing_page', 'page_layout', 'available_sort_by', 'default_sort_by', 'meta_robots', 'filter_price_range', 'custom_design', 'custom_design_from', 'custom_design_to', 'custom_layout_update', 'custom_use_parent_settings', 'custom_apply_to_products'])
+                ->addAttributeToSelect(self::LIST_ATTRIBUTES)
                 ->addAttributeToFilter('entity_id', ['in' => $dto->childrenIds])
                 ->setOrder('position', 'ASC');
             if (!$this->backendCategoriesAccess()) {

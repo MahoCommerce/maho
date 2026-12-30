@@ -434,12 +434,13 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
-     * Get product collection with pagination and search
+     * Get product collection with pagination and search.
+     * Public: the admin GraphQL ProductQueryHandler gives the same list as REST gives to a backend caller.
      *
      * @param array<string, mixed> $context
      * @return TraversablePaginator<Product>
      */
-    private function getCollection(array $context): TraversablePaginator
+    public function getCollection(array $context): TraversablePaginator
     {
         // Merge REST filters and GraphQL args (GraphQL args take precedence)
         $requestFilters = array_merge($context['filters'] ?? [], $context['args'] ?? []);

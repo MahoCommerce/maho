@@ -16,6 +16,7 @@ use Mage\Sales\Api\Order;
 use Mage\Sales\Api\OrderCurrency;
 use Mage\Sales\Api\OrderList;
 use Mage\Sales\Api\OrderProvider;
+use Mage\Sales\Api\RefundRequest;
 use Maho\ApiPlatform\Exception\ValidationException;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Security\AdminAcl;
@@ -173,15 +174,15 @@ class OrderMutationHandler
     {
         AdminAcl::checkResource(Order::class);
         $input = RequestInput::of($variables);
-        $search = $input->string('search');
+        $search = trim($input->string('search') ?? '');
         $storeId = $input->int('storeId');
         $limit = self::readLimit($input);
 
-        if (!$search) {
+        if ($search === '') {
             return ['searchOrders' => []];
         }
 
-        $orders = new OrderList()->search($search, $storeId ?: null, $limit);
+        $orders = new OrderList()->getList(1, $limit, ['search' => $search, 'storeId' => $storeId ?: null])['orders'];
 
         $result = [];
         foreach ($orders as $order) {
@@ -192,7 +193,7 @@ class OrderMutationHandler
     }
 
     /**
-     * Handle createCreditMemo mutation: refund the listed items of an order offline
+     * Handle createCreditMemo mutation: refund the listed items of an order, offline unless offlineRefund is false
      *
      * @param array<string, mixed> $variables
      * @param AdminContext $context
@@ -204,53 +205,16 @@ class OrderMutationHandler
         AdminAcl::checkPath('sales/order/actions/creditmemo');
         $input = RequestInput::of($variables);
         $orderId = $input->int('orderId');
-        $items = $input->rows('items') ?? [];
-        $comment = $input->string('comment') ?? 'Return';
 
         if (!$orderId) {
             throw ValidationException::requiredField('orderId');
         }
-        if ($items === []) {
+        if (!$input->rows('items')) {
             throw ValidationException::requiredField('items');
         }
 
-        return $this->buildCreditMemo($this->orderService->getById($orderId), $items, $comment, $input);
-    }
-
-    /**
-     * Return the limit argument of a list query, from 1 to 100, 10 when the query leaves it out.
-     */
-    private static function readLimit(RequestInput $input): int
-    {
-        return max(1, min($input->int('limit') ?? 10, 100));
-    }
-
-    /**
-     * @param list<RequestInput> $items
-     * @return array{createCreditMemo: array{success: bool, creditmemo: array{id: int, incrementId: ?string, currency: string, grandTotal: float, createdAt: ?string}, order: array<string, mixed>}}
-     */
-    private function buildCreditMemo(\Mage_Sales_Model_Order $order, array $items, ?string $comment, RequestInput $input): array
-    {
-        $creditmemoData = ['qtys' => []];
-        foreach (['adjustmentPositive' => 'adjustment_positive', 'adjustmentNegative' => 'adjustment_negative', 'shippingAmount' => 'shipping_amount'] as $field => $key) {
-            $amount = $input->float($field);
-            if ($amount !== null) {
-                $creditmemoData[$key] = $amount;
-            }
-        }
-        foreach ($items as $item) {
-            $orderItemId = $item->int('orderItemId');
-            if ($orderItemId) {
-                $creditmemoData['qtys'][$orderItemId] = $item->float('qty') ?? 0.0;
-            }
-        }
-
-        $creditmemo = \Mage::getService('sales/order_document')->refund(
-            $order,
-            $creditmemoData,
-            $comment,
-            offlineRefund: true,
-        );
+        $order = $this->orderService->getById($orderId);
+        $creditmemo = new RefundRequest()->refund($order, $input);
 
         return ['createCreditMemo' => [
             'success' => true,
@@ -263,6 +227,14 @@ class OrderMutationHandler
             ],
             'order' => $this->mapOrder($order->load($order->getId())),
         ]];
+    }
+
+    /**
+     * Return the limit argument of a list query, from 1 to 100, 10 when the query leaves it out.
+     */
+    private static function readLimit(RequestInput $input): int
+    {
+        return max(1, min($input->int('limit') ?? 10, 100));
     }
 
     /**

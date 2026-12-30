@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace Mage\Customer\Api\GraphQL;
 
 use Mage\Customer\Api\Address;
+use Mage\Customer\Api\AddressMapper;
 use Mage\Customer\Api\Customer;
 use Mage\Customer\Api\CustomerProvider;
 use Maho\ApiPlatform\Exception\ValidationException;
@@ -29,11 +30,8 @@ use Maho\ApiPlatform\Service\StoreContext;
  */
 class CustomerQueryHandler
 {
-    /** The address fields that the input of an operation can hold: the field of the model => the key of the input. */
-    private const array ADDRESS_FIELDS = [
-        'street' => 'street', 'city' => 'city', 'region' => 'region', 'region_id' => 'regionId',
-        'postcode' => 'postcode', 'country_id' => 'countryId', 'telephone' => 'telephone',
-    ];
+    /** The address fields that the input of an operation can hold. */
+    private const array ADDRESS_FIELDS = ['street', 'city', 'region', 'regionId', 'postcode', 'countryId', 'telephone'];
 
     private readonly \Mage_Customer_Service_Customer $customerService;
 
@@ -184,17 +182,18 @@ class CustomerQueryHandler
     }
 
     /**
-     * Write the address fields of $input into $address.
+     * Write the address fields of $input into $address. A null changes nothing, and neither does an empty region ID.
      *
      * @param array<array-key, mixed> $input
      */
     private function fillAddress(\Mage_Customer_Model_Address $address, array $input): \Mage_Customer_Model_Address
     {
-        foreach (self::ADDRESS_FIELDS as $field => $key) {
-            if (isset($input[$key])) {
-                $address->setData($field, $input[$key]);
-            }
-        }
+        $fields = array_filter(
+            array_intersect_key($input, array_flip(self::ADDRESS_FIELDS)),
+            static fn(mixed $value, string $field): bool => $value !== null && ($field !== 'regionId' || $value !== ''),
+            ARRAY_FILTER_USE_BOTH,
+        );
+        AddressMapper::write($address, AddressMapper::fromGraphQlArgs(Address::fromGenericAddress($address), $fields));
         return $address;
     }
 

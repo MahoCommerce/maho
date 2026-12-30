@@ -19,8 +19,6 @@ use Symfony\Bundle\SecurityBundle\Security;
  */
 final class CreditMemoProcessor extends \Maho\ApiPlatform\Processor
 {
-    use \Maho\ApiPlatform\Trait\OrderItemsTrait;
-
     /** The fields of a comment body. */
     private const array COMMENT_FIELDS = ['comment', 'notifyCustomer', 'visibleOnFront'];
 
@@ -81,54 +79,9 @@ final class CreditMemoProcessor extends \Maho\ApiPlatform\Processor
             throw new \Mage_Core_Exception_Input()->addError('order_id', 'Order ID is required');
         }
 
-        $items = $input->rows('items');
-
         $order = $this->orderService->getById($orderId);
         $this->assertStoreAllowed($order->getStoreId(), $this->requireUser(), 'order');
 
-        // Adjustments go through $data so prepareCreditmemo() applies them before
-        // its single collectTotals() pass. Setting them afterwards and collecting
-        // again would double every total (the creditmemo collectors accumulate
-        // into grand total and never reset), over-refunding the order.
-        $data = [];
-        foreach (['adjustmentPositive' => 'adjustment_positive', 'adjustmentNegative' => 'adjustment_negative', 'shippingAmount' => 'shipping_amount'] as $field => $key) {
-            $amount = $input->float($field);
-            if ($amount !== null) {
-                $data[$key] = $amount;
-            }
-        }
-
-        // Without a backToStock flag on any item, the store setting decides the return to stock.
-        $backToStock = null;
-        if ($items !== null) {
-            $data['qtys'] = [];
-            foreach ($items as $item) {
-                $entry = $this->parseOrderItemEntry($item);
-                $orderItemId = $entry['orderItemId'];
-                $data['qtys'][$orderItemId] = $entry['qty'];
-                $flag = $item->bool('backToStock');
-                if ($flag !== null) {
-                    $backToStock ??= [];
-                    if ($flag) {
-                        $backToStock[$orderItemId] = true;
-                    }
-                }
-            }
-        }
-
-        // refund() refuses an invoice that does not exist or is not an invoice of the order
-        $invoiceId = $input->int('invoiceId');
-        $invoice = $invoiceId !== null ? \Mage::getModel('sales/order_invoice')->load($invoiceId) : null;
-
-        $creditmemo = \Mage::getService('sales/order_document')->refund(
-            $order,
-            $data,
-            $input->string('comment'),
-            $input->bool('offlineRefund') ?? true,
-            $backToStock,
-            invoice: $invoice,
-        );
-
-        return CreditMemo::fromModel($creditmemo);
+        return CreditMemo::fromModel(new RefundRequest()->refund($order, $input));
     }
 }
