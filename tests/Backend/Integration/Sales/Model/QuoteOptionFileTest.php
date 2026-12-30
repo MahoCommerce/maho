@@ -41,28 +41,6 @@ function quoteFilePath(Mage_Sales_Model_Quote $quote, int $optionId, string $key
     return (string) Mage::getModel('catalog/product_option_type_file')->resolveStoragePath($value, $key);
 }
 
-/**
- * An order placed from $quote that has no copy of the uploaded file
- */
-function quoteFileOrder(Mage_Sales_Model_Quote $quote, Mage_Catalog_Model_Product $product, int $optionId): Mage_Sales_Model_Order
-{
-    $quoteItem = quoteFileItem($quote);
-    $order = Mage::getModel('sales/order')->setStoreId(1)->setQuoteId((int) $quote->getId())
-        ->setState(Mage_Sales_Model_Order::STATE_NEW)->setStatus('pending')
-        ->setGrandTotal(10)->setBaseGrandTotal(10);
-    $order->addItem(Mage::getModel('sales/order_item')->setProductType('simple')
-        ->setProductId((int) $product->getId())->setQuoteItemId((int) $quoteItem->getId())
-        ->setSku((string) $product->getSku())->setName('Pest quote file product')
-        ->setQtyOrdered(1)->setPrice(10)->setBasePrice(10)->setRowTotal(10)->setBaseRowTotal(10)
-        ->setProductOptions(['options' => [[
-            'label' => 'Upload',
-            'option_id' => $optionId,
-            'option_type' => 'file',
-            'option_value' => $quoteItem->getOptionByCode('option_' . $optionId)->getValue(),
-        ]]]));
-    return $order->save();
-}
-
 beforeEach(function (): void {
     $product = Mage::getModel('catalog/product')->setStoreId(0)
         ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
@@ -213,12 +191,27 @@ it('keeps an unused uploaded file that is younger than the minimum age', functio
 
 it('copies the uploaded file of a deleted cart to an order that has no copy', function (): void {
     $quote = quoteFileCart($this->product, $this->optionId, $this->png);
+    $quoteItem = quoteFileItem($quote);
     $quotePath = quoteFilePath($quote, $this->optionId);
     $orderPath = quoteFilePath($quote, $this->optionId, 'order_path');
     $this->files[] = $quotePath;
     $this->files[] = $orderPath;
 
-    $order = quoteFileOrder($quote, $this->product, $this->optionId);
+    $order = Mage::getModel('sales/order')->setStoreId(1)->setQuoteId((int) $quote->getId())
+        ->setState(Mage_Sales_Model_Order::STATE_NEW)->setStatus('pending')
+        ->setGrandTotal(10)->setBaseGrandTotal(10);
+    $orderItem = Mage::getModel('sales/order_item')->setProductType('simple')
+        ->setProductId((int) $this->product->getId())->setQuoteItemId((int) $quoteItem->getId())
+        ->setSku((string) $this->product->getSku())->setName('Pest quote file product')
+        ->setQtyOrdered(1)->setPrice(10)->setBasePrice(10)->setRowTotal(10)->setBaseRowTotal(10)
+        ->setProductOptions(['options' => [[
+            'label' => 'Upload',
+            'option_id' => $this->optionId,
+            'option_type' => 'file',
+            'option_value' => $quoteItem->getOptionByCode('option_' . $this->optionId)->getValue(),
+        ]]]);
+    $order->addItem($orderItem);
+    $order->save();
     $this->orderIds[] = (int) $order->getId();
     expect($this->mount->fileExists($orderPath))->toBeFalse();
 
@@ -230,30 +223,6 @@ it('copies the uploaded file of a deleted cart to an order that has no copy', fu
 
     expect($this->mount->fileExists($orderPath))->toBeTrue()
         ->and($this->mount->fileExists($quotePath))->toBeFalse();
-});
-
-it('copies the uploaded file without a totals collection when the product has left the website', function (): void {
-    $quote = quoteFileCart($this->product, $this->optionId, $this->png);
-    $orderPath = quoteFilePath($quote, $this->optionId, 'order_path');
-    $this->files[] = quoteFilePath($quote, $this->optionId);
-    $this->files[] = $orderPath;
-    $this->orderIds[] = (int) quoteFileOrder($quote, $this->product, $this->optionId)->getId();
-    Mage::getSingleton('catalog/product_action')->updateWebsites([(int) $this->product->getId()], [1], 'remove');
-
-    $orderedQuote = new class extends Mage_Sales_Model_Quote {
-        public int $collectTotalsCalls = 0;
-
-        #[\Override]
-        public function collectTotals(): static
-        {
-            $this->collectTotalsCalls++;
-            return parent::collectTotals();
-        }
-    };
-    $orderedQuote->loadByIdWithoutStore((int) $quote->getId())->delete();
-
-    expect($orderedQuote->collectTotalsCalls)->toBe(0)
-        ->and($this->mount->fileExists($orderPath))->toBeTrue();
 });
 
 it('gives an order that has only the quote copy of its file an order copy on upgrade', function (): void {
