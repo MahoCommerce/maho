@@ -205,19 +205,28 @@ describe('Product write scope (REST)', function (): void {
         expect($update['status'])->toBe(422);
     });
 
-    it('saves the label of an image in the store view', function (): void {
+    it('writes only the label of an image or the links in the store view', function (): void {
         $token = serviceToken(['products/write', 'products/read']);
         $create = apiPost('/api/rest/v2/products', ['sku' => 'PEST-SCOPE-' . substr(uniqid(), -8), 'name' => 'Pest Scope', 'price' => 10], $token);
         trackCreated('product', $create['json']['id']);
         $base = "/api/rest/v2/products/{$create['json']['id']}/media";
         ob_start();
         imagepng(imagecreatetruecolor(1, 1));
-        $image = apiPost($base, ['base64' => base64_encode((string) ob_get_clean()), 'filename' => 'scope.png', 'label' => 'Default'], $token)['json'];
+        $image = apiPost($base, ['base64' => base64_encode((string) ob_get_clean()), 'filename' => 'scope.png', 'label' => 'Default', 'types' => ['image']], $token)['json'];
 
         $patched = apiPatch("{$base}/{$image['id']}?store=" . SCOPE_STORE_CODE, ['label' => 'Store label'], $token);
 
         expect($patched['json']['label'])->toBe('Store label')
             ->and(apiGet($base, $token)['json']['member'][0]['label'])->toBe('Default');
+
+        $links = "/api/rest/v2/products/{$create['json']['id']}/links/related?store=" . SCOPE_STORE_CODE;
+        expect(apiPut($links, [['linkedProductId' => (int) $GLOBALS['_scope_test_product_id']]], $token)['status'])->toBe(200)
+            ->and(array_diff(productStoreValueCodes($create['json']['id'], scopeTestStoreId()), ['url_path']))->toBe([]);
+
+        // The default values use the image, so the store view cannot delete it
+        expect(apiDelete("{$base}/{$image['id']}?store=" . SCOPE_STORE_CODE, serviceToken(['products/delete']))['status'])->toBe(409)
+            ->and(apiDelete("{$base}/{$image['id']}", serviceToken(['products/delete']))['status'])->toBe(204)
+            ->and(apiGet($base, $token)['json']['member'])->toBe([]);
     });
 
     it('supports store overrides and useDefault in fast-update mode', function (): void {

@@ -170,10 +170,17 @@ class Mage_Catalog_Service_Product_Media
     /**
      * @throws Mage_Core_Exception_Input when $valueId is not a positive ID
      * @throws Mage_Core_Exception_NoSuchEntity when the gallery of $product has no image $valueId
+     * @throws Mage_Core_Exception_Conflict when another store view uses the image, because the gallery then keeps it
      */
     public function removeImage(Product $product, int $valueId): void
     {
-        $product->getResource()->getMediaGalleryBackend()->removeImage($product, $this->getFile($product, $valueId));
+        $file = $this->getFile($product, $valueId);
+        $resource = $product->getResource();
+        $otherStoreIds = array_diff([Mage_Core_Model_App::ADMIN_STORE_ID, ...$product->getStoreIds()], [$product->getStoreId()]);
+        if (in_array($file, array_column($resource->getAssignedImages($product, $otherStoreIds), 'filepath'), true)) {
+            throw new Mage_Core_Exception_Conflict(Mage::helper('catalog')->__('The image is the main image of the product in another store view or in the default values. Remove that role first.'));
+        }
+        $resource->getMediaGalleryBackend()->removeImage($product, $file);
         $this->save($product);
     }
 

@@ -812,6 +812,7 @@
 "The highest number of filter options that a visitor can select on one page. Each selected option counts, also inside one filter. A request with more options gets a 404 page. When a visitor reaches the limit, the filter options are hidden. 0 means no limit.","The highest number of filter options that a visitor can select on one page. Each selected option counts, also inside one filter. A request with more options gets a 404 page. When a visitor reaches the limit, the filter options are hidden. 0 means no limit."
 "The image contents is not valid base64 data.","The image contents is not valid base64 data."
 "The image is not specified.","The image is not specified."
+"The image is the main image of the product in another store view or in the default values. Remove that role first.","The image is the main image of the product in another store view or in the default values. Remove that role first."
 "The layered navigation value must be 0 (no), 1 (filterable with results) or 2 (filterable with no results).","The layered navigation value must be 0 (no), 1 (filterable with results) or 2 (filterable with no results)."
 "The manual order is the same in all store views.","The manual order is the same in all store views."
 "The model collection resource name is not defined.","The model collection resource name is not defined."

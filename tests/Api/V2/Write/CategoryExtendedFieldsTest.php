@@ -127,6 +127,11 @@ describe('Category Extended Fields (REST)', function (): void {
 
         $verify = apiGet("/api/rest/v2/categories/{$categoryId}");
         expect($verify['json']['availableSortBy'])->toBe(['position', 'name']);
+
+        // A read gives an empty list for a category without its own list, so a client can send it back
+        $reset = apiPatch("/api/rest/v2/categories/{$categoryId}", ['availableSortBy' => []], $token);
+        expect($reset['status'])->toBe(200)
+            ->and($reset['json']['availableSortBy'])->toBe([]);
     });
 
     it('rejects unknown sort-by codes', function (): void {

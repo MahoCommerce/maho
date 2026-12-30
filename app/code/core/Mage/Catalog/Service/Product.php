@@ -267,6 +267,7 @@ class Mage_Catalog_Service_Product
         if (trim((string) $product->getSku()) === '') {
             throw new Mage_Core_Exception_Input()->addError('sku', Mage::helper('catalog')->__('SKU is required'));
         }
+        $product->getResource()->keepInheritedValues($product, $product->getOrigData() ?? []);
         $product->save();
         return $product;
     }

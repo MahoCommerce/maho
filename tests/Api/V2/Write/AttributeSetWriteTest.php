@@ -122,7 +122,8 @@ describe('Attribute set lifecycle', function (): void {
 
         $emptyName = apiPatch(ASET_PATH . "/{$id}", ['name' => ''], $token);
         expect($emptyName['status'])->toBe(422)
-            ->and(asetFields($emptyName))->toBe(['name']);
+            ->and(asetFields($emptyName))->toBe(['name'])
+            ->and(apiPatch(ASET_PATH . "/{$id}", ['name' => null], $token)['status'])->toBe(422);
 
         $rename = apiPatch(ASET_PATH . "/{$id}", ['name' => 'Pest renamed ' . substr(uniqid(), -6)], $token);
         expect($rename['status'])->toBe(200)

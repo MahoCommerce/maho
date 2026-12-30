@@ -95,9 +95,8 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         self::rejectUnknownFields($body, ['name', ...self::IGNORED_FIELDS]);
         $set = $this->load($id, 'write');
         $oldData = $this->snapshot($set);
-        $name = RequestInput::of($body)->string('name');
-        if ($name !== null) {
-            $set->setAttributeSetName($name);
+        if (array_key_exists('name', $body)) {
+            $set->setAttributeSetName(RequestInput::of($body)->string('name'));
         }
         $this->setService()->save($set);
         $this->logUpdate($set, $oldData);
@@ -117,9 +116,8 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         /** @var \Mage_Eav_Model_Entity_Attribute_Group $group */
         $group = $groupId === null ? \Mage::getModel('eav/entity_attribute_group') : $this->setService()->getGroup($set, $groupId);
         $input = RequestInput::of($body);
-        $name = $input->string('name');
-        if ($name !== null) {
-            $group->setAttributeGroupName(\Mage_Eav_Model_Entity_Attribute_Group::encodeName($name));
+        if (array_key_exists('name', $body)) {
+            $group->setAttributeGroupName(\Mage_Eav_Model_Entity_Attribute_Group::encodeName($input->string('name') ?? ''));
         }
         $sortOrder = $input->int('sortOrder');
         if ($sortOrder !== null) {

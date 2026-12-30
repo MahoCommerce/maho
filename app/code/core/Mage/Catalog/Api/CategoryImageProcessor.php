@@ -74,7 +74,7 @@ final class CategoryImageProcessor extends Processor
      */
     private function saveCategory(\Mage_Catalog_Service_Category $service, \Mage_Catalog_Model_Category $category, array $oldData): void
     {
-        StoreScopeWrite::keepInheritedValues($category, $oldData, ['image' => true]);
+        $category->getResource()->keepInheritedValues($category, $oldData, ['image' => true]);
         $service->save($category);
     }
 }

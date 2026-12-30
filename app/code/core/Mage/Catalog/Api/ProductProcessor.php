@@ -181,7 +181,7 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         $this->applyStockData($product, $this->toStockData($data, $sent));
 
         // A store view write stores only the fields of the request.
-        StoreScopeWrite::keepInheritedValues($product, $oldData, $values);
+        $product->getResource()->keepInheritedValues($product, $oldData, $values);
         $service->save($product);
         $this->logApiActivity('catalog/product', 'update', $oldData, $product);
 

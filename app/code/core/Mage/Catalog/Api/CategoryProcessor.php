@@ -129,7 +129,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         $service->useDefault($category, $useDefault);
 
         // A store view write stores only the fields of the request.
-        StoreScopeWrite::keepInheritedValues($category, $oldData, $values);
+        $category->getResource()->keepInheritedValues($category, $oldData, $values);
         $service->save($category, 'customAttributes.');
         $this->logApiActivity('catalog/category', 'update', $oldData, $category);
 
@@ -176,7 +176,8 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
                 continue;
             }
             $value = $data->$property;
-            if ($value === null) {
+            // A read gives an empty list for a category without its own sort fields
+            if ($value === null || $property === 'availableSortBy' && $value === []) {
                 $missing[] = $code;
             } elseif ($property !== 'image' || $value === '' || $value !== $category->getImageUrl()) {
                 // A read gives the URL of the image, so a client that sends it back keeps the image
