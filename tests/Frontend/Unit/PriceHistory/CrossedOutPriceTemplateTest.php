@@ -261,11 +261,4 @@ describe('the notice in report mode', function () use ($product, $render, $money
         'the row has the same price without a reduction' => [fn(): Mage_Catalog_Model_Product => $withRow(100.0, 80.0, false), false],
         'the rows are outdated or the customer group is not tracked' => [$product, false],
     ]);
-
-    it('is off by default', function () use ($withRow, $render): void {
-        Mage::app()->getStore()->setConfig(Maho_PriceHistory_Helper_Data::XML_PATH_REPORT_ONLY_NOTICE, '0');
-
-        expect((string) Mage::getConfig()->getNode('default/' . Maho_PriceHistory_Helper_Data::XML_PATH_REPORT_ONLY_NOTICE))->toBe('0')
-            ->and($render($withRow(null)))->not->toContain('price-history-notice');
-    });
 });

@@ -83,7 +83,8 @@ Use this setting when another system, such as an ERP, already sets the regular p
 The note shows when the history has no lowest price for the product yet, for example in the first days after you enable the history. The store hides the note in these cases:
 
 - The lowest price of the period is below the crossed-out price. The [Price Reductions](#price-reductions) report lists the product with **Regular Price Above the Lowest Price** set to **Yes**.
-- The history does not have the current price yet, or the **Reference Prices** index is outdated.
+- The history has a price for the product, but it is not the current reduced price.
+- The **Reference Prices** index is outdated.
 - The customer group is not in **Customer Groups**.
 
 For a **configurable product**, the store compares only the price of the parent with the history. When the price of an option changes, compare the price of the variants yourself.
