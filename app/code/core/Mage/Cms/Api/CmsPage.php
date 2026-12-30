@@ -81,6 +81,8 @@ class CmsPage extends CrudResource
     /** Admin ACL gate. Backend PageController has no ADMIN_RESOURCE; declare directly. */
     public const string ADMIN_RESOURCE = 'cms/page';
 
+    protected const array SELF_WRITTEN_FIELDS = ['customAttributes'];
+
     #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
@@ -150,23 +152,16 @@ class CmsPage extends CrudResource
     #[\Override]
     public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
-        $customAttributes = $this->customAttributes;
-        $this->customAttributes = null;
-        try {
-            parent::applyToModel($model, $sentProperties, $newModel);
-        } finally {
-            $this->customAttributes = $customAttributes;
-        }
+        parent::applyToModel($model, $sentProperties, $newModel);
 
         /** @var \Mage_Cms_Model_Resource_Page $resource */
         $resource = \Mage::getResourceSingleton('cms/page');
         // An object merges the attributes that it holds, and a null resets all of them
-        $isReset = $newModel !== null && $customAttributes === null && in_array('customAttributes', $sentProperties ?? [], true);
-        if ($isReset) {
+        if ($this->isReset('customAttributes', $sentProperties, $newModel)) {
             CustomAttributes::resetMissing($model, $resource->getCustomAttributes(), []);
         }
-        if ($customAttributes) {
-            CustomAttributes::apply($model, $customAttributes, $resource->getCustomAttributes());
+        if ($this->customAttributes) {
+            CustomAttributes::apply($model, $this->customAttributes, $resource->getCustomAttributes());
         }
         // The save runs the same check, but its errors name the column, not the key of customAttributes
         $resource->prepareCustomAttributes($model, 'customAttributes.');

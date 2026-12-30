@@ -56,6 +56,9 @@ use ApiPlatform\Metadata\ApiResource;
  */
 abstract class CrudResource extends Resource
 {
+    /** The properties that applyToModel() leaves out, because the subclass writes them itself. */
+    protected const array SELF_WRITTEN_FIELDS = [];
+
     /** @var array<class-string, CrudMetadata> */
     private static array $metadataCache = [];
 
@@ -328,7 +331,7 @@ abstract class CrudResource extends Resource
     public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
         foreach (static::metadata()->fields as $field) {
-            if (!$field->writable) {
+            if (!$field->writable || in_array($field->property, static::SELF_WRITTEN_FIELDS, true)) {
                 continue;
             }
             if ($sentProperties !== null && !in_array($field->property, $sentProperties, true)) {
@@ -341,6 +344,17 @@ abstract class CrudResource extends Resource
                 $model->setData($field->modelField, $newModel->getData($field->modelField) ?? self::columnDefault($newModel, $field->modelField));
             }
         }
+    }
+
+    /**
+     * Whether an update gives $property the value of a new record. The parameters are those of applyToModel().
+     *
+     * @param list<string>|null $sentProperties
+     */
+    protected function isReset(string $property, ?array $sentProperties, ?\Mage_Core_Model_Abstract $newModel): bool
+    {
+        return $newModel !== null && $this->{$property} === null
+            && ($sentProperties === null || in_array($property, $sentProperties, true));
     }
 
     /**

@@ -204,8 +204,8 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
             $values,
             $useDefault,
             $this->toStockData($data, $sent),
-            in_array('categoryIds', $sent, true) ? $data->categoryIds : null,
-            in_array('websiteIds', $sent, true) ? $data->websiteIds ?? $service->getDefaultWebsiteIds(StoreContext::getStoreId(), $allowedStoreIds) : null,
+            self::isSent('categoryIds', $sent) ? $data->categoryIds : null,
+            self::isSent('websiteIds', $sent) ? $data->websiteIds ?? $service->getDefaultWebsiteIds(StoreContext::getStoreId(), $allowedStoreIds) : null,
             $allowedStoreIds,
         );
 
@@ -220,7 +220,7 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
      */
     private function assertSameType(Mage_Catalog_Model_Product $product, Product $data, array $sent): void
     {
-        if (in_array('type', $sent, true) && $data->type !== $product->getTypeId()) {
+        if (self::isSent('type', $sent) && $data->type !== $product->getTypeId()) {
             throw new Mage_Core_Exception_Input()->addError('type', Mage::helper('catalog')->__('The type of a product cannot change.'));
         }
     }
@@ -235,19 +235,15 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
     private function readAttributes(Mage_Catalog_Model_Product $product, Product $data, ?array $sent): array
     {
         [$values, $resets] = $this->collectAttributeData($data, $sent);
-        $isCustomSent = self::isSent('customAttributes', $sent);
-        $definitions = $isCustomSent ? Product::customAttributeDefinitions($product) : [];
-        $custom = $isCustomSent ? $data->customAttributes ?? [] : [];
-        $customResets = StoreScopeWrite::resettableNulls($product, array_intersect_key($custom, $definitions));
-        $values += $this->collectCustomAttributeData($product, array_diff_key($custom, $customResets));
-        $isCustomReset = $sent === null || $isCustomSent && $data->customAttributes === null;
-        $resets = [
-            ...$resets,
-            ...array_keys($customResets),
-            ...($isCustomReset ? array_keys(array_diff_key($definitions, $custom)) : []),
-        ];
-        [$defaults, $useDefault] = StoreScopeWrite::resetValues($product, $resets, self::service()->newProduct()->getData());
-        return [$values + $defaults, [...array_map(strval(...), $data->useDefault ?? []), ...$useDefault]];
+        $isSent = self::isSent('customAttributes', $sent);
+        [$custom, $customResets] = StoreScopeWrite::readCustomAttributes(
+            $product,
+            $isSent ? $data->customAttributes ?? [] : [],
+            Product::customAttributeDefinitions(),
+            isReset: $isSent && ($sent === null || $data->customAttributes === null),
+        );
+        [$defaults, $useDefault] = StoreScopeWrite::resetValues($product, [...$resets, ...$customResets], self::service()->newProduct()->getData());
+        return [$values + $custom + $defaults, [...array_map(strval(...), $data->useDefault ?? []), ...$useDefault]];
     }
 
     /**
@@ -285,30 +281,6 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
             };
         }
         return [$values, $missing];
-    }
-
-    /**
-     * Return the values of the customAttributes map, by code: the user-defined attributes without a dedicated field.
-     * A user-defined attribute must be in the set of $product, because the nightly eav_clean_orphaned_records cron
-     * deletes a value whose attribute is not in the set.
-     *
-     * @param array<string, mixed> $attributes
-     * @return array<string, mixed>
-     * @throws Mage_Core_Exception_Input
-     */
-    private function collectCustomAttributeData(Mage_Catalog_Model_Product $product, array $attributes): array
-    {
-        if ($attributes === []) {
-            return [];
-        }
-        $values = new \Maho\DataObject();
-        CustomAttributes::apply(
-            $values,
-            $attributes,
-            Product::customAttributeDefinitions(),
-            array_keys(Product::customAttributeDefinitions($product)),
-        );
-        return $values->getData();
     }
 
     /**

@@ -142,6 +142,9 @@ class BlogPost extends CrudResource
     /** Admin ACL gate. Mirrors backend Maho_Blog_Adminhtml_Blog_PostController. */
     public const string ADMIN_RESOURCE = \Maho_Blog_Adminhtml_Blog_PostController::ADMIN_RESOURCE;
 
+    /** The list in categoryIds can hold {id, position} objects, which the generic mapping cannot write. */
+    protected const array SELF_WRITTEN_FIELDS = ['categoryIds', 'customAttributes'];
+
     #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
@@ -197,25 +200,15 @@ class BlogPost extends CrudResource
     #[\Override]
     public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
-        // The generic mapping would write the raw input, which can hold {id, position} objects, to category_ids
-        $categoryIds = $this->categoryIds;
-        $customAttributes = $this->customAttributes;
-        $this->categoryIds = null;
-        $this->customAttributes = null;
-        try {
-            parent::applyToModel($model, $sentProperties, $newModel);
-        } finally {
-            $this->categoryIds = $categoryIds;
-            $this->customAttributes = $customAttributes;
-        }
+        parent::applyToModel($model, $sentProperties, $newModel);
         // An object merges the attributes that it holds, and a null resets all of them
-        $isReset = $newModel !== null && $customAttributes === null && in_array('customAttributes', $sentProperties ?? [], true);
-        if ($customAttributes !== null || $isReset || !$model->getId()) {
-            CustomAttributes::apply($model, $customAttributes ?? [], $isReset);
+        $isReset = $this->isReset('customAttributes', $sentProperties, $newModel);
+        if ($this->customAttributes !== null || $isReset || !$model->getId()) {
+            CustomAttributes::apply($model, $this->customAttributes ?? [], $isReset);
         }
 
-        if ($categoryIds !== null || ($newModel !== null && ($sentProperties === null || in_array('categoryIds', $sentProperties, true)))) {
-            [$ids, $positions] = self::normalizeCategoryInput($categoryIds ?? []);
+        if ($this->categoryIds !== null || $this->isReset('categoryIds', $sentProperties, $newModel)) {
+            [$ids, $positions] = self::normalizeCategoryInput($this->categoryIds ?? []);
             $model->setData('categories', $ids);
             $model->setData('category_positions', $positions);
         }

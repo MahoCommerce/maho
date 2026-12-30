@@ -90,6 +90,8 @@ class BlogCategory extends CrudResource
     /** Admin ACL gate. Mirrors backend Maho_Blog_Adminhtml_Blog_CategoryController. */
     public const string ADMIN_RESOURCE = \Maho_Blog_Adminhtml_Blog_CategoryController::ADMIN_RESOURCE;
 
+    protected const array SELF_WRITTEN_FIELDS = ['customAttributes'];
+
     #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
 
@@ -130,17 +132,11 @@ class BlogCategory extends CrudResource
     #[\Override]
     public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
-        $customAttributes = $this->customAttributes;
-        $this->customAttributes = null;
-        try {
-            parent::applyToModel($model, $sentProperties, $newModel);
-        } finally {
-            $this->customAttributes = $customAttributes;
-        }
+        parent::applyToModel($model, $sentProperties, $newModel);
         // An object merges the attributes that it holds, and a null resets all of them
-        $isReset = $newModel !== null && $customAttributes === null && in_array('customAttributes', $sentProperties ?? [], true);
-        if ($customAttributes !== null || $isReset || !$model->getId()) {
-            CustomAttributes::apply($model, $customAttributes ?? [], $isReset);
+        $isReset = $this->isReset('customAttributes', $sentProperties, $newModel);
+        if ($this->customAttributes !== null || $isReset || !$model->getId()) {
+            CustomAttributes::apply($model, $this->customAttributes ?? [], $isReset);
         }
     }
 

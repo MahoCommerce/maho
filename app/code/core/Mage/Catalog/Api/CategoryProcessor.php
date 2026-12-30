@@ -110,13 +110,13 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         $service->assertInStores($category, $user->getAllowedStoreIds());
         $oldData = $category->getData();
 
-        if (in_array('parentId', $sent, true) && $data->parentId === null) {
+        if (self::isSent('parentId', $sent) && $data->parentId === null) {
             throw new \Mage_Core_Exception_Input()->addError('parent_id', Mage::helper('catalog')->__('A category must have a parent category.'));
         }
         if ($data->parentId !== null && $data->parentId !== $category->getParentId()) {
             $service->move($category, $data->parentId, storeIds: $user->getAllowedStoreIds());
         }
-        if (in_array('attributeSetId', $sent, true)) {
+        if (self::isSent('attributeSetId', $sent)) {
             // Without a set, a category takes the set of its parent, as a new one
             ($data->attributeSetId === null ? $category->unsetData('attribute_set_id') : $category)->assignAttributeSet($data->attributeSetId);
         }
@@ -144,18 +144,15 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
     private function readAttributes(Mage_Catalog_Model_Category $category, Category $data, ?array $sent): array
     {
         [$values, $resets] = $this->collectAttributeData($category, $data, $sent);
-        $definitions = array_intersect_key(CustomAttributes::userDefined(Mage_Catalog_Model_Category::ENTITY), $category->getAttributes());
-        $custom = self::isSent('customAttributes', $sent) ? $data->customAttributes ?? [] : [];
-        $customResets = StoreScopeWrite::resettableNulls($category, array_intersect_key($custom, $definitions));
-        $values += $this->collectCustomAttributeData($category, array_diff_key($custom, $customResets));
-        $isCustomReset = $sent === null || self::isSent('customAttributes', $sent) && $data->customAttributes === null;
-        $resets = [
-            ...array_values(array_diff($resets, ['position'])),
-            ...array_keys($customResets),
-            ...($isCustomReset ? array_keys(array_diff_key($definitions, $custom)) : []),
-        ];
-        [$defaults, $useDefault] = StoreScopeWrite::resetValues($category, $resets, self::NEW_CATEGORY);
-        return [$values + $defaults, [...array_map(strval(...), $data->useDefault ?? []), ...$useDefault]];
+        $isSent = self::isSent('customAttributes', $sent);
+        [$custom, $customResets] = StoreScopeWrite::readCustomAttributes(
+            $category,
+            $isSent ? $data->customAttributes ?? [] : [],
+            CustomAttributes::userDefined(Mage_Catalog_Model_Category::ENTITY),
+            isReset: $isSent && ($sent === null || $data->customAttributes === null),
+        );
+        [$defaults, $useDefault] = StoreScopeWrite::resetValues($category, [...array_values(array_diff($resets, ['position'])), ...$customResets], self::NEW_CATEGORY);
+        return [$values + $custom + $defaults, [...array_map(strval(...), $data->useDefault ?? []), ...$useDefault]];
     }
 
     /**
@@ -255,30 +252,6 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         } catch (\Throwable) {
             throw new \Mage_Core_Exception_Input()->addError($field, "{$field} must be a valid date (Y-m-d)");
         }
-    }
-
-    /**
-     * Return the values of the customAttributes map, by code: the user-defined attributes of the category. A
-     * user-defined attribute must be in the set of the category, because the nightly
-     * eav_clean_orphaned_records cron deletes a value whose attribute is not in the set.
-     *
-     * @param array<string, mixed> $attributes
-     * @return array<string, mixed>
-     * @throws \Mage_Core_Exception_Input
-     */
-    private function collectCustomAttributeData(Mage_Catalog_Model_Category $category, array $attributes): array
-    {
-        if ($attributes === []) {
-            return [];
-        }
-        $values = new \Maho\DataObject();
-        CustomAttributes::apply(
-            $values,
-            $attributes,
-            CustomAttributes::userDefined(Mage_Catalog_Model_Category::ENTITY),
-            array_keys($category->getAttributes()),
-        );
-        return $values->getData();
     }
 
     /**

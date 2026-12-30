@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use Maho\ApiPlatform\Service\CustomAttributes;
+
 /**
  * Finds the value that a field without a value gets in an API write of a product or a category: the value of a new
  * record, or, in a store view, the value of all store views.
@@ -51,12 +53,39 @@ final class StoreScopeWrite
      * @param array<string, mixed> $values
      * @return array<string, null>
      */
-    public static function resettableNulls(\Mage_Catalog_Model_Abstract $model, array $values): array
+    private static function resettableNulls(\Mage_Catalog_Model_Abstract $model, array $values): array
     {
         return array_filter($values, static function (mixed $value, string $code) use ($model): bool {
             $attribute = $value === null ? self::attribute($model, $code) : null;
             return $attribute !== null && (self::hasStoreViewValue($model, $attribute) || (string) $attribute->getDefaultValue() !== '');
         }, ARRAY_FILTER_USE_BOTH);
+    }
+
+    /**
+     * Return the values that the customAttributes map $sent writes, by code, and the codes of the attributes that go
+     * back to their default value. A user-defined attribute must be in the set of $model, because the nightly
+     * eav_clean_orphaned_records cron deletes a value whose attribute is not in the set.
+     *
+     * @param array<string, mixed> $sent
+     * @param array<string, \Mage_Eav_Model_Entity_Attribute_Abstract> $definitions the custom attributes of every set
+     * @param bool $isReset whether each attribute that $sent leaves out goes back to its default value
+     * @return array{array<string, mixed>, list<string>}
+     * @throws \Mage_Core_Exception_Input
+     */
+    public static function readCustomAttributes(\Mage_Catalog_Model_Abstract $model, array $sent, array $definitions, bool $isReset): array
+    {
+        if ($sent === [] && !$isReset) {
+            return [[], []];
+        }
+        $setAttributes = $model->getAttributes();
+        $ownDefinitions = array_intersect_key($definitions, $setAttributes);
+        $resets = self::resettableNulls($model, array_intersect_key($sent, $ownDefinitions));
+        $values = new \Maho\DataObject();
+        CustomAttributes::apply($values, array_diff_key($sent, $resets), $definitions, array_keys($setAttributes));
+        return [
+            $values->getData(),
+            [...array_keys($resets), ...($isReset ? array_keys(array_diff_key($ownDefinitions, $sent)) : [])],
+        ];
     }
 
     private static function attribute(\Mage_Catalog_Model_Abstract $model, string $code): ?\Mage_Catalog_Model_Resource_Eav_Attribute
