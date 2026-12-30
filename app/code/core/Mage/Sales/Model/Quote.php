@@ -118,7 +118,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      */
     public function setStore(Mage_Core_Model_Store $store): static
     {
-        if ($this->getStoreId() != $store->getId()) {
+        if (!$this->hasStoreId() || $this->getStoreId() != $store->getId()) {
             $this->setStoreId($store->getId());
         }
         return $this;
