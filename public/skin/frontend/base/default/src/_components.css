@@ -1625,7 +1625,7 @@
         a, strong {
             @apply btn-ghost btn-square btn-sm;
 
-            svg ~ * {
+            > span {
                 @apply sr-only;
             }
         }
