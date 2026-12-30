@@ -626,11 +626,12 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      */
     public function copyQuoteFileToOrder(array $value): void
     {
-        $orderPath = $this->resolveStoragePath($value, 'order_path');
         $quotePath = $this->resolveStoragePath($value, 'quote_path');
-        if ($orderPath === null || $quotePath === null) {
+        if ($quotePath === null || $this->resolveStoragePath($value, 'order_path') === null) {
             return;
         }
+        // Only an upload checks a file name, so the order copy keeps the name of the quote copy
+        $orderPath = $this->getOrderTargetStoragePath() . substr($quotePath, strlen($this->getQuoteTargetStoragePath()));
         $mount = Mage::getStorage('custom_options');
         if (!$mount->fileExists($orderPath) && $mount->fileExists($quotePath)) {
             $mount->copy($quotePath, $orderPath);
