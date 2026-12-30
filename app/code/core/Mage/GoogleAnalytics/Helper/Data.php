@@ -32,6 +32,34 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Mage_GoogleAnalytics';
 
+    /** @var list<array<string, mixed>>|null */
+    protected ?array $_addedProductsForAnalytics = null;
+
+    /** @var list<array<string, mixed>>|null */
+    protected ?array $_removedProductsForAnalytics = null;
+
+    /**
+     * The first call removes the list from the session. The next calls on the same page return the same list.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function getAddedProductsForAnalytics(): array
+    {
+        return $this->_addedProductsForAnalytics
+            ??= Mage::getSingleton('core/session')->getAddedProductsForAnalytics(true) ?: [];
+    }
+
+    /**
+     * The first call removes the list from the session. The next calls on the same page return the same list.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function getRemovedProductsForAnalytics(): array
+    {
+        return $this->_removedProductsForAnalytics
+            ??= Mage::getSingleton('core/session')->getRemovedProductsForAnalytics(true) ?: [];
+    }
+
     public function isMetaPixelEnabled(): bool
     {
         return Mage::getStoreConfigFlag('google/meta_pixel/active');

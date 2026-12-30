@@ -46,6 +46,15 @@ class Mage_GoogleAnalytics_Model_Observer
             return;
         }
 
+        // Only the Google Analytics and Meta Pixel blocks remove the cart changes from the session, and only if cookies are allowed
+        $helper = Mage::helper('googleanalytics');
+        $isAnalyticsEnabled = $helper->isGoogleAnalyticsAvailable() && $helper->isUseAnalytics4();
+        if ((!$isAnalyticsEnabled && !$helper->isMetaPixelEnabled())
+            || Mage::helper('core/cookie')->isUserNotAllowSaveCookie()
+        ) {
+            return;
+        }
+
         // Avoid processing the same quote_item more than once.
         // This could happen in case of double save of the same quote_item
         $processedProductsRegistry = Mage::registry('processed_quote_items_for_analytics') ?? new ArrayObject();
@@ -77,12 +86,12 @@ class Mage_GoogleAnalytics_Model_Observer
             $manufacturer = $attribute ? $attribute->getFrontend()->getValue($product) : '';
             $dataForAnalytics = [
                 'id' => $product->getId(),
-                'sku' => Mage::helper('googleanalytics')->getTrackingSku($product) ?: $item->getSku(),
+                'sku' => $helper->getTrackingSku($product) ?: $item->getSku(),
                 'name' => $product->getName(),
                 'qty' => $addedQty ?: $removedQty,
-                'price' => Mage::helper('googleanalytics')->getPriceInclTax($product),
+                'price' => $helper->getPriceInclTax($product),
                 'manufacturer' => $manufacturer,
-                'category' => Mage::helper('googleanalytics')->getLastCategoryName($product),
+                'category' => $helper->getLastCategoryName($product),
             ];
 
             $session = Mage::getSingleton('core/session');
