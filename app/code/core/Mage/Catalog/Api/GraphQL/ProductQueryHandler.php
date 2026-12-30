@@ -144,7 +144,7 @@ class ProductQueryHandler
             'page' => $input->int('page'),
             'pageSize' => $input->int('pageSize', 'limit'),
             'categoryId' => $input->int('categoryId'),
-        ], static fn(string|int|null $value): bool => $value !== null)]);
+        ], static fn(string|int|null $value): bool => $value !== null)], withSubcategories: true);
 
         $edges = [];
         foreach ($products as $dto) {

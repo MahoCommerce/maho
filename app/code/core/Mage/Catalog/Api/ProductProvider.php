@@ -435,12 +435,13 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
 
     /**
      * Get product collection with pagination and search.
-     * Public: the admin GraphQL ProductQueryHandler gives the same list as REST gives to a backend caller.
+     * Public: the admin GraphQL ProductQueryHandler gives the same list as REST gives to a backend caller, but with
+     * $withSubcategories: the categoryId of an anchor category also gives the products of its subcategories.
      *
      * @param array<string, mixed> $context
      * @return TraversablePaginator<Product>
      */
-    public function getCollection(array $context): TraversablePaginator
+    public function getCollection(array $context, bool $withSubcategories = false): TraversablePaginator
     {
         // Merge REST filters and GraphQL args (GraphQL args take precedence)
         $requestFilters = array_merge($context['filters'] ?? [], $context['args'] ?? []);
@@ -488,7 +489,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             // Like the admin product grid: every status and visibility
             $collection = \Mage::getResourceModel('catalog/product_collection');
             $collection->addAttributeToSelect('*');
-            $this->applyBackendFilters($collection, $requestFilters, $search);
+            $this->applyBackendFilters($collection, $requestFilters, $search, $withSubcategories);
         } elseif (!empty($search)) {
             $searchQuery = self::searchService()->prepare(StoreContext::getStoreId(), $search);
             $layer = \Mage::getModel('catalogsearch/layer');
@@ -775,7 +776,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      *
      * @param array<string, mixed> $filters
      */
-    private function applyBackendFilters(\Mage_Catalog_Model_Resource_Product_Collection $collection, array $filters, string $search): void
+    private function applyBackendFilters(\Mage_Catalog_Model_Resource_Product_Collection $collection, array $filters, string $search, bool $withSubcategories): void
     {
         $allowedWebsiteIds = $this->allowedWebsiteIds($this->requireUser());
         if ($allowedWebsiteIds !== null) {
@@ -813,7 +814,15 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         // The products assigned to the category, as the admin category page lists them.
         // The category index holds only enabled and visible products.
         $categoryId = $this->intFilter($filters, 'categoryId');
-        if ($categoryId) {
+        $category = $categoryId && $withSubcategories ? \Mage::getModel('catalog/category')->load($categoryId) : null;
+        if ($category?->getIsAnchor()) {
+            $adapter = $collection->getConnection();
+            $collection->getSelect()->where('e.entity_id IN ?', $adapter->select()
+                ->from(['cp' => $collection->getTable('catalog/category_product')], ['product_id'])
+                ->join(['c' => $collection->getTable('catalog/category')], 'c.entity_id = cp.category_id', [])
+                ->where('c.entity_id = ?', $categoryId)
+                ->orWhere('c.path LIKE ?', $category->getPath() . '/%'));
+        } elseif ($categoryId) {
             $collection->joinField(
                 'position',
                 'catalog/category_product',
