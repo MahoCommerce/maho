@@ -59,11 +59,14 @@ describe('Store emulation restores the translator', function (): void {
     });
 
     it('keeps the translations that were loaded before the emulation', function () use ($startAdmin): void {
+        $folder = Mage::getBaseDir('design') . '/adminhtml/default/default/locale';
+        if (is_dir($folder)) {
+            $this->markTestSkipped("{$folder} exists, and this test deletes it");
+        }
         $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, 1);
         $translator = $startAdmin($locale);
         $before = $translator->getData();
 
-        $folder = Mage::getBaseDir('design') . '/adminhtml/default/default/locale';
         mkdir("{$folder}/{$locale}", 0777, true);
         file_put_contents("{$folder}/{$locale}/translate.csv", '"Emulation restore marker","Reloaded"');
         try {

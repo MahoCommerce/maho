@@ -123,12 +123,15 @@ describe('Cart price rule condition metadata', function (): void {
     });
 
     it('gives the labels in the interface locale of the admin user', function (): void {
+        $folder = Mage::getBaseDir() . '/app/locale/it_IT';
+        if (is_dir($folder)) {
+            $this->markTestSkipped("{$folder} exists, and this test deletes it");
+        }
         $username = 'pest_cpr_locale_' . substr(uniqid(), -6);
         $token = adminTokenWithAcl(['all'], $username);
         $resource = Mage::getSingleton('core/resource');
         $write = $resource->getConnection('core_write');
         $write->update($resource->getTableName('admin/user'), ['backend_locale' => 'it_IT'], ['username = ?' => $username]);
-        $folder = Mage::getBaseDir() . '/app/locale/it_IT';
         mkdir($folder, 0777, true);
         file_put_contents("{$folder}/Mage_Rule.csv", '"equals or greater than","uguale o maggiore di"');
         Mage::app()->getCache()->remove('API_CART_PRICE_RULE_CONDITION_METADATA_it_IT');
