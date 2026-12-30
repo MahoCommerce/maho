@@ -27,6 +27,7 @@ const STOREFRONT_PUBLIC_ACTIONS = [
     'Maho_Paypal_CheckoutController::clientToken',
     'Maho_Paypal_CheckoutController::shippingCallback',
     'Maho_Paypal_WebhookController::index',
+    'Mage_Cms_IndexController::noroute',
     'Mage_Newsletter_SubscriberController::unsubscribe',
     'Mage_Oauth_InitiateController::index',
     'Mage_Oauth_TokenController::index',
@@ -327,3 +328,25 @@ it('runs a public action without a form key', function (): void {
     expect($controller->getFlag('', Mage_Core_Controller_Varien_Action::FLAG_NO_DISPATCH))->toBeFalse();
     expect(Mage::getSingleton('core/session')->getMessages()->count())->toBe(0);
 });
+
+it('answers a request to an unknown URL with a 404 and no form key error', function (string $method, string $noRoutePage): void {
+    Mage::app()->getStore()->setConfig(Mage_Cms_Helper_Page::XML_PATH_NO_ROUTE_PAGE, $noRoutePage);
+    $path = '/some/unknown/url';
+    $request = new Mage_Core_Controller_Request_Http(SymfonyRequest::create($path, $method));
+    $request->setPathInfo($path);
+    $response = new Mage_Core_Controller_Response_Http();
+    Mage::app()->setRequest($request)->setResponse($response);
+
+    // The first match sets the no-route action, the next one runs it, as in the front controller
+    $router = new Mage_Core_Controller_Varien_Router_Default();
+    for ($i = 0; $i < 5 && !$request->isDispatched(); $i++) {
+        $router->match($request);
+    }
+
+    expect($response->getHttpResponseCode())->toBe(404)
+        ->and(sfkRedirectUrl($response))->toBeNull()
+        ->and(Mage::getSingleton('core/session')->getMessages()->count())->toBe(0);
+})->with(['POST', 'PUT', 'DELETE'])->with([
+    'CMS page' => [Mage_Cms_Model_Page::NOROUTE_PAGE_ID],
+    'no CMS page' => ['page-that-does-not-exist'],
+]);

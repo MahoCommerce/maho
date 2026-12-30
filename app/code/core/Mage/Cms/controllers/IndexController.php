@@ -13,6 +13,13 @@ declare(strict_types=1);
 class Mage_Cms_IndexController extends Mage_Core_Controller_Front_Action
 {
     /**
+     * An unknown URL gets its 404 with any method. The names are case-sensitive: the router uses
+     * the noRoute of web/default/no_route, and the /cms routes use noroute.
+     */
+    #[\Override]
+    protected ?array $_publicActions = ['noRoute', 'noroute', 'defaultNoRoute'];
+
+    /**
      * Renders CMS Home page
      */
     #[Maho\Config\Route('/', name: 'cms.home', methods: ['GET'])]
