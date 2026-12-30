@@ -63,17 +63,15 @@ describe('Store emulation restores the translator', function (): void {
         $translator = $startAdmin($locale);
         $before = $translator->getData();
 
-        $resource = Mage::getSingleton('core/resource');
-        $table = $resource->getTableName('core/translate');
-        $write = $resource->getConnection('core_write');
-        $string = 'Emulation restore marker';
-        $write->insert($table, ['string' => $string, 'translate' => 'Reloaded', 'store_id' => 0, 'locale' => $locale, 'crc_string' => crc32($string)]);
+        $folder = Mage::getBaseDir('design') . '/adminhtml/default/default/locale';
+        mkdir("{$folder}/{$locale}", 0777, true);
+        file_put_contents("{$folder}/{$locale}/translate.csv", '"Emulation restore marker","Reloaded"');
         try {
             Mage::app()->emulate(1, fn(): null => null);
 
             expect($translator->getData())->toBe($before);
         } finally {
-            $write->delete($table, ['string = ?' => $string]);
+            \Maho\Io\File::rmdirRecursive($folder);
         }
     });
 

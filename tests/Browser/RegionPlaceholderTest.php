@@ -21,19 +21,17 @@ const REGION_PLACEHOLDER_SOURCE = 'Please select region, state or province';
 const REGION_PLACEHOLDER_TRANSLATION = 'Chọn tỉnh hoặc bang';
 
 beforeEach(function (): void {
-    Mage::getSingleton('core/resource')->getConnection('core_write')->insertOnDuplicate(
-        Mage::getSingleton('core/resource')->getTableName('core/translate'),
-        ['string' => REGION_PLACEHOLDER_SOURCE, 'store_id' => 0, 'locale' => 'en_US', 'translate' => REGION_PLACEHOLDER_TRANSLATION],
+    $this->localeFolder = Mage::getBaseDir('design') . '/frontend/base/default/locale';
+    mkdir("{$this->localeFolder}/en_US", 0777, true);
+    file_put_contents(
+        "{$this->localeFolder}/en_US/translate.csv",
+        sprintf('"%s","%s"', REGION_PLACEHOLDER_SOURCE, REGION_PLACEHOLDER_TRANSLATION),
     );
     Mage::app()->cleanCache();
 });
 
 afterEach(function (): void {
-    $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
-    $adapter->delete(
-        Mage::getSingleton('core/resource')->getTableName('core/translate'),
-        $adapter->quoteInto('translate = ?', REGION_PLACEHOLDER_TRANSLATION),
-    );
+    \Maho\Io\File::rmdirRecursive($this->localeFolder);
     Mage::app()->cleanCache();
 });
 

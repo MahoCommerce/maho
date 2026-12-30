@@ -55,12 +55,6 @@ function translatorWithFixtureFiles(): Mage_Core_Model_Translate
         }
 
         #[\Override]
-        protected function _loadDbTranslation(): static
-        {
-            return $this;
-        }
-
-        #[\Override]
         protected function _canUseCache(): bool
         {
             return false;
@@ -114,12 +108,6 @@ describe('Translator sets', function (): void {
 
             #[\Override]
             protected function _loadThemeTranslation(): static
-            {
-                return $this;
-            }
-
-            #[\Override]
-            protected function _loadDbTranslation(): static
             {
                 return $this;
             }

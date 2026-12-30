@@ -74,8 +74,8 @@ A project can set or change a fallback without a pack, in an XML file in `app/et
 
 Flush the cache after you change a fallback.
 
-Maho reads the translations of a text from the CSV files of the modules, the `translate.csv` of the theme and the
-database. In each of these, Maho looks for the text in this order:
+Maho reads the translations of a text from the CSV files of the modules and the `translate.csv` of the theme. In each of
+these, Maho looks for the text in this order:
 
 1. The regional locale, `de_CH`
 2. Its fallback locale, `de_DE`
@@ -87,8 +87,7 @@ English source text. To keep an English word in the regional pack, put the modul
 Put each text of the regional pack in the same CSV file as in the pack of the fallback locale. A text in
 `Mage_Sales.csv` does not replace the text of the fallback locale in `Mage_Customer.csv`.
 
-A text in the theme or in the database can win over a text in a CSV file of a module, also when it is a text of the
-fallback locale.
+A text in the theme can win over a text in a CSV file of a module, also when it is a text of the fallback locale.
 
 An email template is one file, so Maho uses the full template of the first locale that has it: the regional locale,
 its fallback locale, the default locale, the fallback of the default locale, then `en_US`.

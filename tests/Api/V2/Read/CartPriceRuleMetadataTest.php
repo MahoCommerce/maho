@@ -128,14 +128,9 @@ describe('Cart price rule condition metadata', function (): void {
         $resource = Mage::getSingleton('core/resource');
         $write = $resource->getConnection('core_write');
         $write->update($resource->getTableName('admin/user'), ['backend_locale' => 'it_IT'], ['username = ?' => $username]);
-        $string = 'equals or greater than';
-        $write->insert($resource->getTableName('core/translate'), [
-            'string' => $string,
-            'store_id' => 0,
-            'translate' => 'uguale o maggiore di',
-            'locale' => 'it_IT',
-            'crc_string' => crc32($string),
-        ]);
+        $folder = Mage::getBaseDir() . '/app/locale/it_IT';
+        mkdir($folder, 0777, true);
+        file_put_contents("{$folder}/Mage_Rule.csv", '"equals or greater than","uguale o maggiore di"');
         Mage::app()->getCache()->remove('API_CART_PRICE_RULE_CONDITION_METADATA_it_IT');
         Mage::app()->getCache()->clean([Mage_Core_Model_Translate::CACHE_TAG]);
 
@@ -147,7 +142,7 @@ describe('Cart price rule condition metadata', function (): void {
             expect($json['locale'])->toBe('it_IT')
                 ->and($operators['>='])->toBe('uguale o maggiore di');
         } finally {
-            $write->delete($resource->getTableName('core/translate'), ['locale = ?' => 'it_IT', 'string = ?' => $string]);
+            \Maho\Io\File::rmdirRecursive($folder);
             Mage::app()->getCache()->remove('API_CART_PRICE_RULE_CONDITION_METADATA_it_IT');
             Mage::app()->getCache()->clean([Mage_Core_Model_Translate::CACHE_TAG]);
         }

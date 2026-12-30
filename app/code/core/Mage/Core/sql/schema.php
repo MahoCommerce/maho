@@ -220,35 +220,6 @@ return function (SchemaEditor $schema): void {
 
     $schema->addTable(
         Table::editor()
-            ->setUnquotedName('core_translate')
-            ->addColumn(Schema::column('key_id', Types::INTEGER, unsigned: true, autoincrement: true))
-            ->addColumn(Schema::column('string', Types::STRING, length: 255, default: 'Translate String'))
-            ->addColumn(Schema::column('store_id', Types::SMALLINT, unsigned: true, default: 0))
-            ->addColumn(Schema::column('translate', Types::STRING, length: 255, notNull: false))
-            ->addColumn(Schema::column('locale', Types::STRING, length: 20, default: 'en_US'))
-            ->addColumn(Schema::column('crc_string', Types::BIGINT, default: crc32('Translate String')))
-            ->addPrimaryKeyConstraint(PrimaryKeyConstraint::editor()->setUnquotedColumnNames('key_id')->create())
-            ->addIndex(
-                Index::editor()
-                    ->setType(IndexType::UNIQUE)
-                    ->setUnquotedColumnNames('store_id', 'locale', 'crc_string', 'string'),
-            )
-            ->addIndex(Index::editor()->setUnquotedColumnNames('store_id'))
-            ->addForeignKeyConstraint(
-                ForeignKeyConstraint::editor()
-                    ->setUnquotedReferencingColumnNames('store_id')
-                    ->setUnquotedReferencedTableName('core_store')
-                    ->setUnquotedReferencedColumnNames('store_id')
-                    ->setOnUpdateAction(ReferentialAction::CASCADE)
-                    ->setOnDeleteAction(ReferentialAction::CASCADE)
-                    ->create(),
-            )
-            ->setComment('Translations')
-            ->create(),
-    );
-
-    $schema->addTable(
-        Table::editor()
             ->setUnquotedName('core_url_rewrite')
             ->addColumn(Schema::column('url_rewrite_id', Types::INTEGER, unsigned: true, autoincrement: true))
             ->addColumn(Schema::column('store_id', Types::SMALLINT, unsigned: true, default: 0))
