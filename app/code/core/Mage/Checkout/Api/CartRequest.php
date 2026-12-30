@@ -117,7 +117,8 @@ final class CartRequest
     public static function buildBuyRequest(array $args): \Maho\DataObject
     {
         $buyRequest = new \Maho\DataObject();
-        $qty = RequestInput::of($args)->float('qty');
+        $input = RequestInput::of($args);
+        $qty = $input->float('qty');
         if ($qty !== null) {
             $buyRequest->setQty($qty);
         }
@@ -139,6 +140,10 @@ final class CartRequest
             if (!empty($args[$field])) {
                 $buyRequest->setData($key, $args[$field]);
             }
+        }
+        // Only refuse a wrong type: the product type checks the amount as the client sent it
+        if ($buyRequest->getData('giftcard_amount') !== null) {
+            $input->float('giftcardAmount');
         }
         return $buyRequest;
     }
