@@ -169,8 +169,9 @@ class CustomerQueryHandler
                 ->setCountryId(\Maho\ApiPlatform\Service\StoreDefaults::getCountryId())
                 ->setIsDefaultBilling(true)
                 ->setIsDefaultShipping(true);
-        // Check the address before the first save, so that a value of the wrong type does not change the email
+        // Check the address before the first save, so that a refused address does not change the email
         $this->fillAddress($address, $fields);
+        \Mage_Core_Exception_Input::assertValid($address->validate(), 'address');
 
         $email = RequestInput::of($fields)->string('email');
         if ($email !== null) {
