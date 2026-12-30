@@ -87,6 +87,16 @@ describe('Request body types', function (): void {
         expect($response['json']['details']['errors'] ?? [])->toBe([['field' => 'qty', 'message' => 'The type of the "qty" attribute must be "float", "string" given.']]);
     });
 
+    it('refuses a gift card amount that is not a number', function (): void {
+        $cart = apiPost('/api/rest/v2/guest-carts', [])['json'];
+        trackCreated('quote', (int) $cart['id']);
+
+        $response = apiPost("/api/rest/v2/guest-carts/{$cart['maskedId']}/items", ['sku' => $this->sku, 'qty' => 1, 'giftcardAmount' => '25,50']);
+
+        expect($response['status'])->toBe(400);
+        expect(array_column($response['json']['details']['errors'] ?? [], 'message'))->toBe(['The type of the "giftcardAmount" attribute must be "float", "string" given.']);
+    });
+
     it('keeps no tier price from a rejected request', function (): void {
         apiPut("/api/rest/v2/products/{$this->productId}/tier-prices", [['qty' => 2, 'price' => 'abc']], serviceToken(['products/write']));
 
