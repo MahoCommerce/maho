@@ -158,10 +158,6 @@ class CustomerQueryHandler
 
         $customer = $this->customerService->getById($customerId);
         $this->customerProvider->assertCustomerWebsiteAllowed($customer);
-        $email = RequestInput::of($fields)->string('email');
-        if ($email !== null) {
-            $this->customerService->save($customer->setEmail($email));
-        }
 
         $billingId = (int) $customer->getDefaultBilling();
         $address = $billingId
@@ -173,7 +169,14 @@ class CustomerQueryHandler
                 ->setCountryId(\Maho\ApiPlatform\Service\StoreDefaults::getCountryId())
                 ->setIsDefaultBilling(true)
                 ->setIsDefaultShipping(true);
-        \Mage::getService('customer/address')->save($this->fillAddress($address, $fields));
+        // Check the address before the first save, so that a value of the wrong type does not change the email
+        $this->fillAddress($address, $fields);
+
+        $email = RequestInput::of($fields)->string('email');
+        if ($email !== null) {
+            $this->customerService->save($customer->setEmail($email));
+        }
+        \Mage::getService('customer/address')->save($address);
 
         return ['updateCustomerAddress' => [
             'success' => true,

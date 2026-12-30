@@ -262,7 +262,8 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         $parent = \Mage::getModel('catalog/category')->load($parentId);
         $collection = \Mage::getModel('catalog/category')
             ->getCollection()
-            ->addAttributeToSelect(self::LIST_ATTRIBUTES)
+            // mapToDto() renders a CMS block for each landing page, and the endpoint does not return it
+            ->addAttributeToSelect(array_diff(self::LIST_ATTRIBUTES, ['landing_page']))
             ->addFieldToFilter('level', ['lteq' => ($parent->getId() ? (int) $parent->getLevel() : 1) + $maxDepth])
             ->setOrder('position', 'ASC');
         $this->filterToRootTree($collection, [$parentId]);

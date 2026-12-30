@@ -43,10 +43,11 @@ final class AddressMapper
                 $dto->{$property} = $input->string($property);
             }
         }
+        $hadRegionId = $dto->regionId !== null;
         if (array_key_exists('regionId', $args)) {
             $dto->regionId = $input->int('regionId');
         }
-        self::matchRegion($dto, isset($args['region']), isset($args['regionId']));
+        self::matchRegion($dto, isset($args['region']), isset($args['regionId']), $hadRegionId);
         foreach (['isDefaultBilling', 'isDefaultShipping'] as $flag) {
             $value = $input->bool($flag);
             if ($value !== null) {
@@ -60,9 +61,11 @@ final class AddressMapper
 
     /**
      * The region ID wins over the region name, so a change of one of them alone removes the stored value of the other.
+     * An empty ID changes nothing in an address that had no ID.
      */
-    public static function matchRegion(Address $address, bool $isRegionSent, bool $isRegionIdSent): void
+    public static function matchRegion(Address $address, bool $isRegionSent, bool $isRegionIdSent, bool $hadRegionId): void
     {
+        $isRegionIdSent = $isRegionIdSent && ($hadRegionId || $address->regionId);
         if ($isRegionSent && !$isRegionIdSent) {
             $address->regionId = null;
         } elseif ($isRegionIdSent && !$isRegionSent) {

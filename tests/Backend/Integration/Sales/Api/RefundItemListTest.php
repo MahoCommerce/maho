@@ -153,13 +153,15 @@ describe('The createCreditMemo mutation of the admin GraphQL API', function (): 
         'no orderItemId' => [['qty' => 1], 'items[1].orderItemId'],
     ]);
 
-    it('writes no comment when the client sends none, and checks the invoice ID', function (): void {
+    it('writes no comment when the client sends none, and reads invoiceId and offlineRefund', function (): void {
         $order = refundItemListOrder();
         $items = ['items' => [['orderItemId' => refundItemListItemId($order), 'qty' => 1]]];
 
         try {
             expect(fn(): array => refundItemListReturn($this->createMock(Security::class), $order, $items + ['invoiceId' => 999999999]))
                 ->toThrow(Mage_Core_Exception_Input::class);
+            expect(fn(): array => refundItemListReturn($this->createMock(Security::class), $order, $items + ['offlineRefund' => false]))
+                ->toThrow(Mage_Core_Exception::class, 'Cannot refund online');
 
             $result = refundItemListReturn($this->createMock(Security::class), $order, $items);
             $creditmemo = Mage::getModel('sales/order_creditmemo')->load($result['createCreditMemo']['creditmemo']['id']);

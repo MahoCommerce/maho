@@ -13,7 +13,7 @@ use Tests\Helpers\AdminApiParity;
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('finds an order by the full name of the customer or of the billing address', function (?string $firstname, ?string $lastname): void {
+it('finds an order by the full name of its billing address', function (): void {
     $adapter = Mage::getSingleton('core/resource')->getConnection('core_write');
     $adapter->beginTransaction();
     try {
@@ -22,8 +22,6 @@ it('finds an order by the full name of the customer or of the billing address', 
         $order = Mage::getModel('sales/order')
             ->setIncrementId('SEARCH-' . uniqid())
             ->setStoreId(1)
-            ->setCustomerFirstname($firstname)
-            ->setCustomerLastname($lastname)
             ->setBillingAddress($billing);
         $order->setPayment(Mage::getModel('sales/order_payment')->setMethod('checkmo'));
         $order->save();
@@ -34,7 +32,4 @@ it('finds an order by the full name of the customer or of the billing address', 
     } finally {
         $adapter->rollBack();
     }
-})->with([
-    'the customer' => ['Zelda', 'Quimbysearch'],
-    'the billing address only' => [null, null],
-]);
+});

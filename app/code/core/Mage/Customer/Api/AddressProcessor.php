@@ -96,8 +96,7 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         }
         $stored->isDefaultBilling ??= false;
         $stored->isDefaultShipping ??= false;
-        // An empty ID changes nothing in an address without an ID
-        AddressMapper::matchRegion($stored, self::isSent('region', $sent), self::isSent('regionId', $sent) && ($hadRegionId || $stored->regionId));
+        AddressMapper::matchRegion($stored, self::isSent('region', $sent), self::isSent('regionId', $sent), $hadRegionId);
         return $stored;
     }
 
