@@ -128,9 +128,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         }
         $service->useDefault($category, $useDefault);
 
-        // A store view write stores only the fields of the request.
-        $category->getResource()->keepInheritedValues($category, $oldData, $values);
-        $service->save($category, 'customAttributes.');
+        $service->save($category, 'customAttributes.', array_keys($values));
         $this->logApiActivity('catalog/category', 'update', $oldData, $category);
 
         return $this->refreshDto($category);

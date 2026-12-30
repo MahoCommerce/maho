@@ -48,7 +48,7 @@ final class CategoryImageProcessor extends Processor
             }
             // The same as PATCH with "image": "", so the store view shows no image
             $category->setData('image');
-            $this->saveCategory($service, $category, $oldData);
+            $service->save($category, writtenCodes: ['image']);
             $backend->deleteUnusedFile($oldImage);
             $this->logApiActivity('catalog/category', 'update', $oldData, $category);
             return null;
@@ -59,22 +59,10 @@ final class CategoryImageProcessor extends Processor
             $backend->getAllowedExtensions(),
             static fn(\Mage_Core_Model_File_Uploader $uploader): ?string => $backend->saveImage($category, $uploader),
         );
-        $this->saveCategory($service, $category, $oldData);
+        $service->save($category, writtenCodes: ['image']);
         $this->logApiActivity('catalog/category', 'update', $oldData, $category);
 
         return new CategoryProvider($this->security)
             ->mapToDto($service->getById((int) $category->getId(), $storeId), includeChildren: true, withStoreOverrides: true);
-    }
-
-    /**
-     * Save the category as PATCH does, so the indexes and caches of the category are updated.
-     * A store view save writes only the image.
-     *
-     * @param array<string, mixed> $oldData
-     */
-    private function saveCategory(\Mage_Catalog_Service_Category $service, \Mage_Catalog_Model_Category $category, array $oldData): void
-    {
-        $category->getResource()->keepInheritedValues($category, $oldData, ['image' => true]);
-        $service->save($category);
     }
 }

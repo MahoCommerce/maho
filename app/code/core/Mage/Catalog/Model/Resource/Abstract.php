@@ -726,16 +726,15 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
 
     /**
      * Mark each attribute that the store view of $model inherits with useDefaultValue(), as the "Use Default"
-     * checkboxes of the admin forms do. Call it before the save.
+     * checkboxes of the admin forms do. The catalog services call it before a save.
      *
      * A model that is loaded for a store view holds the default value of each inherited attribute, and a save writes
      * every value that is not empty as a store view value. An attribute is written when the store view has its own
-     * value, when $requestedValues names it, or when its value changed after the load.
+     * value, when $writtenCodes names it, or when its value changed after the load.
      *
-     * @param array<string, mixed> $loadedData the model data after the load
-     * @param array<string, mixed> $requestedValues the values that the caller writes, by attribute code
+     * @param list<string> $writtenCodes
      */
-    public function keepInheritedValues(Mage_Catalog_Model_Abstract $model, array $loadedData, array $requestedValues = []): void
+    public function keepInheritedValues(Mage_Catalog_Model_Abstract $model, array $writtenCodes = []): void
     {
         $storeId = (int) $model->getStoreId();
         if ($storeId === Mage_Core_Model_App::ADMIN_STORE_ID) {
@@ -750,12 +749,12 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
                 || $attribute->isScopeGlobal()
                 || $attribute->getBackend()->isStatic()
                 || $model->getExistsStoreValueFlag($code)
-                || array_key_exists($code, $requestedValues)
+                || in_array($code, $writtenCodes, true)
             ) {
                 continue;
             }
             $value = $model->getData($code);
-            if ($value !== ($loadedData[$code] ?? null)) {
+            if ($value !== $model->getOrigData($code)) {
                 continue;
             }
             // Most array values are not EAV value rows: the tier and group price
