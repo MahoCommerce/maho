@@ -46,6 +46,17 @@ it('changes the region of an address when the client sends only the name of the 
         ->toMatchArray(['region' => 'Texas', 'regionId' => 57, 'city' => 'Los Angeles', 'street' => ['1 Main St']]);
 });
 
+it('keeps the email of the customer when the store refuses the address', function (): void {
+    $email = Mage::getModel('customer/customer')->load($this->customerId)->getEmail();
+
+    expect(fn(): array => $this->handler->handleUpdateCustomerAddress([
+        'customerId' => $this->customerId,
+        'input' => ['email' => 'changed-' . $email, 'telephone' => ''],
+    ]))->toThrow(Mage_Core_Exception_Input::class);
+
+    expect(Mage::getModel('customer/customer')->load($this->customerId)->getEmail())->toBe($email);
+});
+
 it('refuses an address field of the wrong type', function (): void {
     expect(fn(): array => $this->handler->handleUpdateCustomerAddress([
         'customerId' => $this->customerId,
