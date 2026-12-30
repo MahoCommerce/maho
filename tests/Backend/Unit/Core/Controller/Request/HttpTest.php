@@ -209,6 +209,15 @@ describe('Mage_Core_Controller_Request_Http', function (): void {
             expect($this->request->getActionName())->toBe('test_action');
         });
 
+        it('does not take the names from the request parameters', function (string|array $value): void {
+            $this->request->setParams(['module' => $value, 'controller' => $value, 'action' => $value]);
+
+            expect($this->request->getModuleName())->toBeNull()
+                ->and($this->request->getControllerName())->toBeNull()
+                ->and($this->request->getActionName())->toBeNull()
+                ->and($this->request->getParam('module'))->toBe($value);
+        })->with(['a string' => ['checkout'], 'an array' => [['x']]]);
+
         it('handles routing info', function (): void {
             $this->request->setRoutingInfo(['requested_route' => 'info']);
             expect($this->request->getRoutingInfo())->toBe(['requested_route' => 'info'])

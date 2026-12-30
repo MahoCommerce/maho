@@ -148,7 +148,6 @@ class Mage_Core_Controller_Request_Http
 
     public function getModuleName(): ?string
     {
-        $this->_module ??= $this->getParam($this->getModuleKey());
         return $this->_module;
     }
 
@@ -160,7 +159,6 @@ class Mage_Core_Controller_Request_Http
 
     public function getControllerName(): ?string
     {
-        $this->_controller ??= $this->getParam($this->getControllerKey());
         return $this->_controller;
     }
 
@@ -172,7 +170,6 @@ class Mage_Core_Controller_Request_Http
 
     public function getActionName(): ?string
     {
-        $this->_action ??= $this->getParam($this->getActionKey());
         return $this->_action;
     }
 
