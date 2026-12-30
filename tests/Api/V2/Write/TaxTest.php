@@ -156,12 +156,12 @@ describe('Tax rates', function (): void {
         expect($get['json']['titles'])->toContain(['storeId' => $storeId, 'title' => 'Pest VAT']);
 
         // An update that omits titles must not wipe them.
-        $update = apiPut("/api/rest/v2/tax-rates/{$id}", ['rate' => 8.0], $token);
+        $update = apiPatch("/api/rest/v2/tax-rates/{$id}", ['rate' => 8.0], $token);
         expect($update['status'])->toBe(200);
         expect($update['json']['titles'])->toContain(['storeId' => $storeId, 'title' => 'Pest VAT']);
 
         // An update that provides titles replaces them.
-        $rename = apiPut("/api/rest/v2/tax-rates/{$id}", [
+        $rename = apiPatch("/api/rest/v2/tax-rates/{$id}", [
             'titles' => [
                 ['storeId' => $storeId, 'title' => 'Pest VAT Renamed'],
             ],

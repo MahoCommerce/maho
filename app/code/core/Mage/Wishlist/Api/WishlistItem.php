@@ -33,6 +33,7 @@ use Maho\ApiPlatform\CrudResource;
             uriTemplate: '/customers/me/wishlist',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('wishlists/read')",
             description: 'Get current customer wishlist items',
+            paginationEnabled: false,
         ),
         new Post(
             uriTemplate: '/customers/me/wishlist',
@@ -47,18 +48,21 @@ use Maho\ApiPlatform\CrudResource;
         new Post(
             uriTemplate: '/customers/me/wishlist/{id}/move-to-cart',
             name: 'move_to_cart',
+            status: 200,
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('wishlists/write')",
             description: 'Move wishlist item to cart',
         ),
         new Post(
             uriTemplate: '/customers/me/wishlist/sync',
             name: 'sync_wishlist',
+            status: 200,
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('wishlists/write')",
             description: 'Sync guest wishlist (localStorage) with customer wishlist',
         ),
         new Post(
             uriTemplate: '/customers/me/wishlist/share',
             name: 'share_wishlist',
+            status: 200,
             security: "is_granted('ROLE_CUSTOMER')",
             description: 'Send the wishlist by email. Body: emails (1 to 5 addresses), message (optional), captchaToken (when the store uses a CAPTCHA)',
         ),

@@ -17,91 +17,88 @@ use Mage_Downloadable_Model_Link;
 use Mage_Downloadable_Model_Product_Type;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Trait\ProductLoaderTrait;
-use Symfony\Bundle\SecurityBundle\Security;
 
 final class DownloadableLinkProcessor extends \Maho\ApiPlatform\Processor
 {
     use ProductLoaderTrait;
 
-    public function __construct(
-        Security $security,
-        private readonly DownloadableLinkProvider $provider,
-    ) {
-        parent::__construct($security);
-    }
+    private const array UPDATE_FIELDS = [
+        'title', 'price', 'sortOrder', 'numberOfDownloads', 'isShareable', 'linkType', 'linkUrl', 'sampleUrl', 'sampleType',
+    ];
 
-    /**
-     * @return DownloadableLink|array<DownloadableLink>|null
-     */
     #[\Override]
-    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): DownloadableLink|array|null
+    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?DownloadableLink
     {
         $user = $this->requireUser();
         $productId = (int) ($uriVariables['productId'] ?? 0);
         $this->assertProductWebsitesAllowed($this->loadProduct($productId), $user);
         $product = $this->loadProduct($productId, Mage_Downloadable_Model_Product_Type::TYPE_DOWNLOADABLE);
 
-        $request = $context['request'] ?? null;
-        $input = RequestInput::of($this->parseRequestBody($request));
         /** @var \Mage_Downloadable_Service_Link $service */
         $service = \Mage::getService('downloadable/link');
-
-        if ($operation instanceof Post) {
-            /** @var Mage_Downloadable_Model_Link $link */
-            $link = \Mage::getModel('downloadable/link');
-            $link->setData('title', $input->string('title') ?? '');
-            $link->setPrice($input->float('price') ?? 0.0);
-            $link->setSortOrder($input->int('sortOrder', 'sort_order') ?? 0);
-            $link->setNumberOfDownloads($input->int('numberOfDownloads', 'number_of_downloads') ?? 0);
-            $link->setLinkType($input->string('linkType', 'link_type') ?? 'url');
-            $link->setData('is_shareable', $input->int('isShareable', 'is_shareable') ?? Mage_Downloadable_Model_Link::LINK_SHAREABLE_CONFIG);
-            if ($link->getLinkType() === 'url') {
-                $link->setLinkUrl($input->string('linkUrl', 'link_url') ?? '');
-            }
-            if ($input->string('sampleType', 'sample_type') === 'url') {
-                $link->setSampleType('url');
-                $link->setSampleUrl($input->string('sampleUrl', 'sample_url') ?? '');
-            }
-            return $this->mapToDto($service->save($product, $link));
-        }
-
-        $linkId = $input->int('linkId', 'link_id')
-            ?? ($operation instanceof DeleteOperationInterface ? (int) $request?->query->get('linkId') : $input->int('id') ?? 0);
-        $link = $service->getById($product, $linkId);
-
+        /** @var Mage_Downloadable_Model_Link $link */
+        $link = $operation instanceof Post ? $service->newLink() : $service->getById($product, (int) ($uriVariables['id'] ?? 0));
         if ($operation instanceof DeleteOperationInterface) {
             $service->delete($product, $link);
             return null;
         }
 
-        if (($title = $input->string('title')) !== null) {
-            $link->setData('title', $title);
+        $body = self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables);
+        if (!$operation instanceof Post) {
+            self::rejectUnknownFields($body, [...self::UPDATE_FIELDS, ...self::IGNORED_FIELDS]);
         }
-        if (($price = $input->float('price')) !== null) {
-            $link->setPrice($price);
-        }
-        if (($sortOrder = $input->int('sortOrder', 'sort_order')) !== null) {
-            $link->setSortOrder($sortOrder);
-        }
-        if (($downloads = $input->int('numberOfDownloads', 'number_of_downloads')) !== null) {
-            $link->setNumberOfDownloads($downloads);
-        }
-        if (($linkUrl = $input->string('linkUrl', 'link_url')) !== null) {
-            $link->setLinkUrl($linkUrl);
-        }
-        if (($isShareable = $input->int('isShareable', 'is_shareable')) !== null) {
-            $link->setData('is_shareable', $isShareable);
-        }
-        if (($sampleUrl = $input->string('sampleUrl', 'sample_url')) !== null) {
-            $link->setSampleType($sampleUrl === '' ? null : 'url');
-            $link->setSampleUrl($sampleUrl === '' ? null : $sampleUrl);
-        }
-        $service->save($product, $link);
+        $this->applyBody($link, $service->newLink(), RequestInput::of($body), $this->sentProperties($operation, $context));
+        return $this->mapToDto($service->save($product, $link));
+    }
 
-        return $this->provider->getLinks(
-            $this->loadProduct($productId, Mage_Downloadable_Model_Product_Type::TYPE_DOWNLOADABLE),
-            withLinkUrl: true,
-        );
+    /**
+     * Write the fields of $input into $link. A field without a value gets the value of $newLink.
+     *
+     * @param list<string>|null $sent the fields to write, or null for all of them
+     */
+    private function applyBody(Mage_Downloadable_Model_Link $link, Mage_Downloadable_Model_Link $newLink, RequestInput $input, ?array $sent): void
+    {
+        if (self::isSent('title', $sent)) {
+            $link->setData('title', $input->string('title') ?? '');
+        }
+        if (self::isSent('price', $sent)) {
+            $link->setPrice($input->float('price') ?? $newLink->getPrice());
+        }
+        if (self::isSent('sortOrder', $sent)) {
+            $link->setSortOrder($input->int('sortOrder', 'sort_order') ?? $newLink->getSortOrder());
+        }
+        if (self::isSent('numberOfDownloads', $sent)) {
+            $link->setNumberOfDownloads($input->int('numberOfDownloads', 'number_of_downloads') ?? $newLink->getNumberOfDownloads());
+        }
+        if (self::isSent('isShareable', $sent)) {
+            $link->setData('is_shareable', $input->int('isShareable', 'is_shareable') ?? $newLink->getIsShareable());
+        }
+        if (self::isSent('linkType', $sent)) {
+            $link->setLinkType($input->string('linkType', 'link_type') ?? $newLink->getLinkType());
+        }
+        if (self::isSent('linkUrl', $sent) && $link->getLinkType() === 'url') {
+            $link->setLinkUrl($input->string('linkUrl', 'link_url') ?? '');
+        }
+        if (self::isSent('sampleType', $sent) || self::isSent('sampleUrl', $sent)) {
+            $this->applySample($link, $input, $sent);
+        }
+    }
+
+    /**
+     * A sample URL makes the sample a URL. Without a URL and without a type, the link has no sample.
+     *
+     * @param list<string>|null $sent
+     */
+    private function applySample(Mage_Downloadable_Model_Link $link, RequestInput $input, ?array $sent): void
+    {
+        $isUrlWritten = self::isSent('sampleUrl', $sent);
+        $url = $isUrlWritten ? (string) $input->string('sampleUrl', 'sample_url') : (string) $link->getSampleUrl();
+        if ($url === '' && !self::isSent('sampleType', $sent) && $link->getSampleType() === 'file') {
+            return;
+        }
+        $type = $input->string('sampleType', 'sample_type') ?: ($isUrlWritten && $url !== '' ? 'url' : null);
+        $link->setSampleType($type);
+        $link->setSampleUrl($type === 'url' ? $url : null);
     }
 
     private function mapToDto(Mage_Downloadable_Model_Link $link): DownloadableLink

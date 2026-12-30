@@ -133,7 +133,7 @@ describe('Email template CRUD lifecycle', function (): void {
         expect($list['status'])->toBe(200);
         expect(array_column(getItems($list), 'id'))->toContain($id);
 
-        $update = apiPut("/api/rest/v2/email-templates/{$id}", [
+        $update = apiPatch("/api/rest/v2/email-templates/{$id}", [
             'templateSubject' => 'Updated subject',
             'templateType' => 'text',
         ], $writeToken);

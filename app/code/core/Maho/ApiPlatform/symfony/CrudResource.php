@@ -56,6 +56,9 @@ use ApiPlatform\Metadata\ApiResource;
  */
 abstract class CrudResource extends Resource
 {
+    /** The properties that applyToModel() leaves out, because the subclass writes them itself. */
+    protected const array SELF_WRITTEN_FIELDS = [];
+
     /** @var array<class-string, CrudMetadata> */
     private static array $metadataCache = [];
 
@@ -319,15 +322,16 @@ abstract class CrudResource extends Resource
     /**
      * Apply writable DTO properties onto a Mage model.
      *
-     * A null value is never written. When $sentProperties is a list, only the
-     * properties in that list are written.
+     * A create leaves out $newModel: a null value is not written, so $model keeps the default of a new record.
+     * An update gives $newModel, a model that is not saved: a null value takes the value that a new record has.
+     * When $sentProperties is a list, only the properties in that list are written.
      *
      * @param list<string>|null $sentProperties
      */
-    public function applyToModel(object $model, ?array $sentProperties = null): void
+    public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
         foreach (static::metadata()->fields as $field) {
-            if (!$field->writable) {
+            if (!$field->writable || in_array($field->property, static::SELF_WRITTEN_FIELDS, true)) {
                 continue;
             }
             if ($sentProperties !== null && !in_array($field->property, $sentProperties, true)) {
@@ -336,8 +340,33 @@ abstract class CrudResource extends Resource
             $value = $this->{$field->property};
             if ($value !== null) {
                 $model->setData($field->modelField, $value);
+            } elseif ($newModel !== null && !$field->computed) {
+                $model->setData($field->modelField, $newModel->getData($field->modelField) ?? self::columnDefault($newModel, $field->modelField));
             }
         }
+    }
+
+    /**
+     * Whether an update gives $property the value of a new record. The parameters are those of applyToModel().
+     *
+     * @param list<string>|null $sentProperties
+     */
+    protected function isReset(string $property, ?array $sentProperties, ?\Mage_Core_Model_Abstract $newModel): bool
+    {
+        return $newModel !== null && $this->{$property} === null
+            && ($sentProperties === null || in_array($property, $sentProperties, true));
+    }
+
+    /**
+     * Return the database default of a column that cannot be null. A save skips a null for such a column, so
+     * without the default the stored value stays.
+     */
+    private static function columnDefault(\Mage_Core_Model_Abstract $model, string $column): mixed
+    {
+        $resource = $model->getResource();
+        $table = $resource instanceof \Mage_Eav_Model_Entity_Abstract ? $resource->getEntityTable() : $resource->getMainTable();
+        $description = $resource->getReadConnection()->describeTable($table)[$column] ?? null;
+        return $description === null || $description['NULLABLE'] ? null : $description['DEFAULT'];
     }
 
     public static function camelToSnake(string $name): string

@@ -81,10 +81,10 @@ describe('POST /api/rest/v2/customers/me/revocation-requests', function (): void
 
 });
 
-describe('PUT /api/rest/v2/revocation-requests/{id}', function (): void {
+describe('PATCH /api/rest/v2/revocation-requests/{id}', function (): void {
 
     it('requires authentication', function (): void {
-        $response = apiPut('/api/rest/v2/revocation-requests/1', [
+        $response = apiPatch('/api/rest/v2/revocation-requests/1', [
             'processedStatus' => 'accepted',
         ]);
 
@@ -97,7 +97,7 @@ describe('PUT /api/rest/v2/revocation-requests/{id}', function (): void {
             $this->markTestSkipped('Unable to create a revocation request fixture');
         }
 
-        $response = apiPut("/api/rest/v2/revocation-requests/{$id}", [
+        $response = apiPatch("/api/rest/v2/revocation-requests/{$id}", [
             'processedStatus' => 'accepted',
         ], customerToken());
 
@@ -110,7 +110,7 @@ describe('PUT /api/rest/v2/revocation-requests/{id}', function (): void {
             $this->markTestSkipped('Unable to create a revocation request fixture');
         }
 
-        $response = apiPut("/api/rest/v2/revocation-requests/{$id}", [
+        $response = apiPatch("/api/rest/v2/revocation-requests/{$id}", [
             'processedStatus' => 'not-a-real-status',
         ], adminToken());
 
@@ -123,7 +123,7 @@ describe('PUT /api/rest/v2/revocation-requests/{id}', function (): void {
             $this->markTestSkipped('Unable to create a revocation request fixture');
         }
 
-        $response = apiPut("/api/rest/v2/revocation-requests/{$id}", [
+        $response = apiPatch("/api/rest/v2/revocation-requests/{$id}", [
             'processedStatus' => 'accepted',
             'adminNote' => 'Refund issued via API test',
         ], adminToken());
@@ -136,7 +136,7 @@ describe('PUT /api/rest/v2/revocation-requests/{id}', function (): void {
     });
 
     it('returns 404 for a non-existent request', function (): void {
-        $response = apiPut('/api/rest/v2/revocation-requests/999999999', [
+        $response = apiPatch('/api/rest/v2/revocation-requests/999999999', [
             'processedStatus' => 'accepted',
         ], adminToken());
 

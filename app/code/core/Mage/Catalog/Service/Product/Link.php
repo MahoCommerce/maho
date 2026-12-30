@@ -84,31 +84,44 @@ class Mage_Catalog_Service_Product_Link
     }
 
     /**
-     * Replace the links of $type of $product with $links.
+     * Replace the links of $type of $product with $links. A field that is null or not there gets its default value.
      *
-     * @param array<int, array{position?: int, qty?: float}> $links the data of each link, by the ID of the linked product
+     * @param array<int, array{position?: int|null, qty?: float|null}> $links the data of each link, by the ID of the linked product
      * @param list<int>|null $websiteIds with a list, each linked product must be in one of these websites
      * @throws Mage_Core_Exception_Input when a linked product does not exist
      * @throws Mage_Core_Exception_Forbidden when a linked product is outside $websiteIds
      */
     public function setLinks(Product $product, string $type, array $links, ?array $websiteIds = null): void
     {
+        $links = array_map(fn(array $data): array => $this->withDefaults($type, $data), $links);
         $this->save($product, $type, $links, array_keys($links), $websiteIds);
     }
 
     /**
      * Add the product $linkedId to the links of $type of $product, or change the data of its link.
      *
-     * @param array{position?: int, qty?: float} $data
+     * @param array{position?: int|null, qty?: float|null} $data
      * @param list<int>|null $websiteIds
+     * @return array{position: int, qty?: float} the data of the link
      * @throws Mage_Core_Exception_Input when the linked product does not exist
      * @throws Mage_Core_Exception_Forbidden when the linked product is outside $websiteIds
      */
-    public function addLink(Product $product, string $type, int $linkedId, array $data, ?array $websiteIds = null): void
+    public function addLink(Product $product, string $type, int $linkedId, array $data, ?array $websiteIds = null): array
     {
         $links = $this->getLinkData($product, $type);
-        $links[$linkedId] = $data;
+        $links[$linkedId] = $this->withDefaults($type, $data);
         $this->save($product, $type, $links, [$linkedId], $websiteIds);
+        return $links[$linkedId];
+    }
+
+    /**
+     * @param array{position?: int|null, qty?: float|null} $data
+     * @return array{position: int, qty?: float}
+     */
+    private function withDefaults(string $type, array $data): array
+    {
+        $link = ['position' => $data['position'] ?? 0];
+        return $type === self::TYPE_GROUPED ? $link + ['qty' => $data['qty'] ?? 1.0] : $link;
     }
 
     /**

@@ -39,7 +39,7 @@ final class TaxClassProvider extends CrudProvider
             $collection->addFieldToFilter('class_type', $filters['classType']);
         }
 
-        $search = $filters['search'] ?? $filters['q'] ?? null;
+        $search = $filters['search'] ?? null;
         if ($search) {
             $collection->addFieldToFilter('class_name', ['like' => "%{$search}%"]);
         }

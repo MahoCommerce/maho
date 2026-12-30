@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Mage\Core\Api\EmailTemplate;
 use Mage\Core\Api\EmailTemplateProcessor;
 use Tests\Helpers\AdminApiParity;
@@ -40,7 +40,7 @@ function emailTemplateViaAdmin(array $fields, string $action = 'save'): array
  */
 function emailTemplateViaApi(array $body, ?int $id = null, bool $delete = false): array
 {
-    $method = $delete ? 'DELETE' : ($id ? 'PUT' : 'POST');
+    $method = $delete ? 'DELETE' : ($id ? 'PATCH' : 'POST');
     $request = AdminApiParity::jsonRequest($method, '/api/rest/v2/email-templates' . ($id ? "/{$id}" : ''), $body);
     $dto = new EmailTemplate();
     foreach ($body as $property => $value) {
@@ -48,7 +48,7 @@ function emailTemplateViaApi(array $body, ?int $id = null, bool $delete = false)
     }
     $operation = match ($method) {
         'DELETE' => new Delete(),
-        'PUT' => new Put(),
+        'PATCH' => new Patch(),
         default => new Post(),
     };
     return AdminApiParity::api($request, fn(): ?EmailTemplate => new EmailTemplateProcessor(AdminApiParity::adminSecurity())

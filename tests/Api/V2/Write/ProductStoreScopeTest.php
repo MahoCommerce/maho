@@ -128,7 +128,7 @@ describe('Product write scope (REST)', function (): void {
         trackCreated('product', $productId);
         $GLOBALS['_scope_test_product_id'] = $productId;
 
-        $update = apiPut("/api/rest/v2/products/{$productId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}", [
             'name' => 'Scope Test Global Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -142,7 +142,7 @@ describe('Product write scope (REST)', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write', 'products/read']);
 
-        $update = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $update = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'name' => 'Scope Test Store Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -168,7 +168,7 @@ describe('Product write scope (REST)', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write', 'products/read']);
 
-        $update = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $update = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'useDefault' => ['name'],
         ], $token);
         expect($update['status'])->toBe(200);
@@ -182,12 +182,12 @@ describe('Product write scope (REST)', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write']);
 
-        $empty = apiPut("/api/rest/v2/products/{$productId}?store=", [
+        $empty = apiPatch("/api/rest/v2/products/{$productId}?store=", [
             'name' => 'Should Never Land',
         ], $token);
         expect($empty['status'])->toBe(400);
 
-        $unknown = apiPut("/api/rest/v2/products/{$productId}?store=does_not_exist", [
+        $unknown = apiPatch("/api/rest/v2/products/{$productId}?store=does_not_exist", [
             'name' => 'Should Never Land',
         ], $token);
         expect($unknown['status'])->toBe(400);
@@ -199,23 +199,47 @@ describe('Product write scope (REST)', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write']);
 
-        $update = apiPut("/api/rest/v2/products/{$productId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}", [
             'useDefault' => ['name'],
         ], $token);
         expect($update['status'])->toBe(422);
+    });
+
+    it('writes only the label of an image or the links in the store view', function (): void {
+        $token = serviceToken(['products/write', 'products/read']);
+        $create = apiPost('/api/rest/v2/products', ['sku' => 'PEST-SCOPE-' . substr(uniqid(), -8), 'name' => 'Pest Scope', 'price' => 10], $token);
+        trackCreated('product', $create['json']['id']);
+        $base = "/api/rest/v2/products/{$create['json']['id']}/media";
+        ob_start();
+        imagepng(imagecreatetruecolor(1, 1));
+        $image = apiPost($base, ['base64' => base64_encode((string) ob_get_clean()), 'filename' => 'scope.png', 'label' => 'Default', 'types' => ['image']], $token)['json'];
+
+        $patched = apiPatch("{$base}/{$image['id']}?store=" . SCOPE_STORE_CODE, ['label' => 'Store label'], $token);
+
+        expect($patched['json']['label'])->toBe('Store label')
+            ->and(apiGet($base, $token)['json']['member'][0]['label'])->toBe('Default');
+
+        $links = "/api/rest/v2/products/{$create['json']['id']}/links/related?store=" . SCOPE_STORE_CODE;
+        expect(apiPut($links, [['linkedProductId' => (int) $GLOBALS['_scope_test_product_id']]], $token)['status'])->toBe(200)
+            ->and(array_diff(productStoreValueCodes($create['json']['id'], scopeTestStoreId()), ['url_path']))->toBe([]);
+
+        // The default values use the image, so the store view cannot delete it
+        expect(apiDelete("{$base}/{$image['id']}?store=" . SCOPE_STORE_CODE, serviceToken(['products/delete']))['status'])->toBe(409)
+            ->and(apiDelete("{$base}/{$image['id']}", serviceToken(['products/delete']))['status'])->toBe(204)
+            ->and(apiGet($base, $token)['json']['member'])->toBe([]);
     });
 
     it('supports store overrides and useDefault in fast-update mode', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write', 'products/read']);
 
-        $update = apiPut('/api/rest/v2/products/' . $productId . '?fast=true&store=' . SCOPE_STORE_CODE, [
+        $update = apiPatch('/api/rest/v2/products/' . $productId . '?fast=true&store=' . SCOPE_STORE_CODE, [
             'name' => 'Scope Test Fast Store Name',
         ], $token);
         expect($update['status'])->toBe(200);
         expect(nameRowsByStore($productId)[scopeTestStoreId()] ?? null)->toBe('Scope Test Fast Store Name');
 
-        $revert = apiPut('/api/rest/v2/products/' . $productId . '?fast=true&store=' . SCOPE_STORE_CODE, [
+        $revert = apiPatch('/api/rest/v2/products/' . $productId . '?fast=true&store=' . SCOPE_STORE_CODE, [
             'useDefault' => ['name'],
         ], $token);
         expect($revert['status'])->toBe(200);
@@ -226,18 +250,18 @@ describe('Product write scope (REST)', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write'], [scopeTestStoreId()]);
 
-        $global = apiPut("/api/rest/v2/products/{$productId}", [
+        $global = apiPatch("/api/rest/v2/products/{$productId}", [
             'name' => 'Restricted Global Attempt',
         ], $token);
         expect($global['status'])->toBe(403);
 
-        $scoped = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $scoped = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'name' => 'Restricted Store Name',
         ], $token);
         expect($scoped['status'])->toBe(200);
 
         // Clean the override so later tests see only the global value.
-        $revert = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $revert = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'useDefault' => ['name'],
         ], $token);
         expect($revert['status'])->toBe(200);
@@ -253,7 +277,7 @@ describe('Store override flags (storeOverrides)', function (): void {
 
         // Default values of attributes whose backends act on save: special price
         // dates, URL key, image labels, and tier prices in their own table.
-        $global = apiPut("/api/rest/v2/products/{$productId}", [
+        $global = apiPatch("/api/rest/v2/products/{$productId}", [
             'specialPrice' => 8.5,
             'specialFromDate' => '2026-01-01',
             'metaTitle' => 'Scope Test Global Meta Title',
@@ -270,7 +294,7 @@ describe('Store override flags (storeOverrides)', function (): void {
         expect($tierCount)->toBeGreaterThan(0);
         expect(productStoreValueCodes($productId, scopeTestStoreId()))->toBe([]);
 
-        $update = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $update = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'name' => 'Scope Test Store Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -289,13 +313,13 @@ describe('Store override flags (storeOverrides)', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write', 'products/read']);
 
-        $revert = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $revert = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'useDefault' => ['name'],
         ], $token);
         expect($revert['status'])->toBe(200);
         expect($revert['json']['storeOverrides'])->toBe([]);
 
-        $update = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $update = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'shortDescription' => 'Scope Test Store Short Description',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -304,13 +328,13 @@ describe('Store override flags (storeOverrides)', function (): void {
         expect(productStoreValueCodes($productId, scopeTestStoreId()))->toBe(['short_description']);
 
         // The fast path writes only the fields of the request too.
-        $fast = apiPut('/api/rest/v2/products/' . $productId . '?fast=true&store=' . SCOPE_STORE_CODE, [
+        $fast = apiPatch('/api/rest/v2/products/' . $productId . '?fast=true&store=' . SCOPE_STORE_CODE, [
             'description' => 'Scope Test Store Description',
         ], $token);
         expect($fast['status'])->toBe(200);
         expect($fast['json']['storeOverrides'])->toBe(['description', 'short_description']);
 
-        $revert = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $revert = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'useDefault' => ['description', 'short_description'],
         ], $token);
         expect($revert['status'])->toBe(200);
@@ -322,12 +346,12 @@ describe('Store override flags (storeOverrides)', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write', 'products/read']);
 
-        $revert = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $revert = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'useDefault' => ['name'],
         ], $token);
         expect($revert['status'])->toBe(200);
 
-        $update = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $update = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'stockQty' => 7,
         ], $token);
         expect($update['status'])->toBe(200);
@@ -342,7 +366,7 @@ describe('Store override flags (storeOverrides)', function (): void {
         $productId = (int) $GLOBALS['_scope_test_product_id'];
         $token = serviceToken(['products/write', 'products/read']);
 
-        $update = apiPut("/api/rest/v2/products/{$productId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}", [
             'shortDescription' => 'Scope Test Global Short Description',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -376,7 +400,7 @@ describe('Store override flags (storeOverrides)', function (): void {
             'value' => Mage_Catalog_Model_Product_Status::STATUS_DISABLED,
         ]);
 
-        $update = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $update = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'name' => 'Scope Test Store Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -385,7 +409,7 @@ describe('Store override flags (storeOverrides)', function (): void {
         expect($update['json']['status'])->toBe('disabled');
         expect(productStoreValueCodes($productId, $siblingStoreId))->toContain('status');
 
-        $revert = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $revert = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'useDefault' => ['name', 'status'],
         ], $token);
         expect($revert['status'])->toBe(200);
@@ -411,7 +435,7 @@ describe('Store override flags (storeOverrides)', function (): void {
         $token = serviceToken(['products/write']);
 
         // An override exists, so only the caller decides whether the field is set.
-        $update = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $update = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'name' => 'Scope Test Store Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -424,7 +448,7 @@ describe('Store override flags (storeOverrides)', function (): void {
         expect($customer['status'])->toBe(200);
         expect($customer['json']['storeOverrides'] ?? null)->toBeNull();
 
-        $revert = apiPut('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
+        $revert = apiPatch('/api/rest/v2/products/' . $productId . '?store=' . SCOPE_STORE_CODE, [
             'useDefault' => ['name'],
         ], $token);
         expect($revert['status'])->toBe(200);

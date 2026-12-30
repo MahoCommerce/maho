@@ -101,10 +101,11 @@ final class CustomAttributes
     }
 
     /**
-     * Check $values and set them on $model. A code that is not in $attributes is an error, and so is
-     * a code that is not in $allowed when $allowed is a list. For a new record ($isNew), a required
-     * attribute of $allowed with no default value that $values leaves out is an error too. The conditions
-     * of an attribute decide with $values and the data of $model whether it is required.
+     * Check $values and set them on $model. A null takes the default value of the attribute. A code that
+     * is not in $attributes is an error, and so is a code that is not in $allowed when $allowed is a list.
+     * For a new record ($isNew), a required attribute of $allowed with no default value that $values leaves
+     * out is an error too. The conditions of an attribute decide with $values and the data of $model whether
+     * it is required.
      *
      * @param array<string, mixed> $values
      * @param array<string, \Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
@@ -132,6 +133,7 @@ final class CustomAttributes
                 $errors->addError($field, $helper->__('"%s" is not in the attribute set of this record.', $code));
                 continue;
             }
+            $value ??= self::defaultValue($attribute);
             $value = is_bool($value) ? (int) $value : $value;
             if (is_array($value) && $attribute->getFrontendInput() === 'multiselect') {
                 $value = implode(',', $value);
@@ -161,6 +163,25 @@ final class CustomAttributes
         foreach ($checked as $code => $value) {
             $model->setData($code, $value);
         }
+    }
+
+    /**
+     * Give each attribute of $attributes that $values leaves out the value that a new record has.
+     *
+     * @param array<string, \Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
+     * @param array<string, mixed> $values
+     */
+    public static function resetMissing(\Maho\DataObject $model, array $attributes, array $values): void
+    {
+        foreach (array_diff_key($attributes, $values) as $code => $attribute) {
+            $model->setData($code, self::defaultValue($attribute));
+        }
+    }
+
+    public static function defaultValue(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
+    {
+        $default = (string) $attribute->getDefaultValue();
+        return $default === '' ? null : $default;
     }
 
     /**

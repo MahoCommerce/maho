@@ -76,7 +76,7 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
             $attribute = $this->load($id, 'write');
             $oldData = $attribute->getData();
             $key = $name === 'attribute_option_create' ? 'option_new' : $optionId;
-            $service->saveOptions($attribute, [$key => $this->readOption($body)]);
+            $service->saveOptions($attribute, [$key => $this->readOption($body, $service->getOptions($attribute)[$optionId]['labels'] ?? [])]);
             $this->logApiActivity('attribute', 'update', $oldData, $attribute);
             return $this->provider->attributeDto($service->getManagedById($id));
         }
@@ -91,10 +91,8 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
         } else {
             $entityType = $this->readEntityType(RequestInput::of($body));
             $this->checkEntityTypeAccess(Attribute::class, $entityType, 'write');
-            $attribute = $service->newAttribute($entityType)->setData('frontend_input', 'text');
-            if ($entityType === \Mage_Catalog_Model_Product::ENTITY) {
-                $attribute->setData('is_configurable', 0);
-            }
+            $attribute = self::newAttribute($entityType);
+            $body = array_filter($body, static fn(mixed $value): bool => $value !== null);
             $oldData = null;
         }
 
@@ -127,6 +125,15 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
         ));
     }
 
+    private static function newAttribute(string $entityType): AttributeModel
+    {
+        $attribute = self::service()->newAttribute($entityType)->setData('frontend_input', 'text');
+        if ($entityType === \Mage_Catalog_Model_Product::ENTITY) {
+            $attribute->setData('is_configurable', 0);
+        }
+        return $attribute;
+    }
+
     private static function service(): Mage_Eav_Service_Attribute
     {
         /** @var Mage_Eav_Service_Attribute */
@@ -156,13 +163,12 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
         $input = RequestInput::of($body);
         $entityType = (string) $attribute->getEntityType()->getEntityTypeCode();
         $errors = new \Mage_Core_Exception_Input();
-        if (($input->string('entityType') ?? $entityType) !== $entityType) {
+        if (array_key_exists('entityType', $body) && $input->string('entityType') !== $entityType) {
             $errors->addError('entity_type', Mage::helper('eav')->__('The entity type cannot change after the attribute is created.'));
         }
         foreach (['attributeCode' => 'attribute_code', 'frontendInput' => 'frontend_input'] as $field => $column) {
-            $value = $input->string($field);
-            if ($value !== null) {
-                $attribute->setData($column, $value);
+            if (array_key_exists($field, $body)) {
+                $attribute->setData($column, $input->string($field) ?? '');
             }
         }
 
@@ -182,14 +188,22 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
                 $this->applyField($attribute, $body, $field, $column, $type);
             }
         }
-        $scope = self::readScope($input);
-        if ($scope !== null) {
-            $attribute->setData('is_global', $scope);
+        if ((array_key_exists('scope', $body) || array_key_exists('isGlobal', $body)) && in_array('is_global', $editable, true)) {
+            $attribute->setData('is_global', self::readScope($input) ?? self::defaultSetting($attribute, 'is_global'));
         }
     }
 
     /**
-     * Put the value of $field into $attribute. null clears a field that can be empty, and does not change another one.
+     * Return the value of $column in a new attribute of the same entity type.
+     */
+    private static function defaultSetting(AttributeModel $attribute, string $column): mixed
+    {
+        $new = self::newAttribute((string) $attribute->getEntityType()->getEntityTypeCode());
+        return $new->getData($column) ?? self::service()->getColumnDefault($new, $column);
+    }
+
+    /**
+     * Put the value of $field into $attribute. A null gives the value of a new attribute.
      *
      * @param array<string, mixed> $body
      */
@@ -205,23 +219,22 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
                     'int' => $input->int($field),
                     default => $input->string($field),
                 };
-                if ($value !== null) {
-                    $attribute->setData($column, $value);
-                }
+                $attribute->setData($column, $value ?? self::defaultSetting($attribute, $column));
                 break;
             case 'text':
                 $value = $input->string($field);
                 $attribute->setData($column, $value === '' ? null : $value);
                 break;
             case 'list':
-                $attribute->setData($column, array_values(array_unique($input->stringList($field) ?? [])));
+                $attribute->setData($column, array_values(array_unique($input->stringList($field) ?? self::defaultSetting($attribute, $column) ?? [])));
                 break;
             case 'condition':
                 $attribute->setData($column, $input->array($field) ?: null);
                 break;
             case 'storeLabels':
                 // An empty text stays in the list: the save then deletes the label of the store view
-                $attribute->setData($column, ($this->readIdMap($body, $field) ?? []) + ($attribute->getStoreLabels() ?? []));
+                $labels = $attribute->getStoreLabels() ?? [];
+                $attribute->setData($column, ($this->readIdMap($body, $field) ?? array_fill_keys(array_diff(array_keys($labels), [0]), '')) + $labels);
                 break;
             case 'websiteModes':
                 $attribute->setData($column, $this->readIdMap($body, $field) ?? []);
@@ -313,21 +326,28 @@ final class AttributeProcessor extends \Maho\ApiPlatform\Processor
      * Return the change of one option for Mage_Eav_Service_Attribute::saveOptions().
      *
      * @param array<string, mixed> $body
-     * @return array{labels?: array<int, string>, order?: int, default?: bool}
+     * @param array<int, string> $storedLabels
+     * @return array{labels?: array<int, string>, order?: int|null, default?: bool}
      */
-    private function readOption(array $body): array
+    private function readOption(array $body, array $storedLabels): array
     {
         self::rejectUnknownFields($body, self::OPTION_FIELDS);
         $input = RequestInput::of($body);
-        $labels = $this->readIdMap($body, 'storeLabels') ?? [];
-        $label = $input->string('label');
-        if ($label !== null) {
-            $labels[0] = $label;
+        $change = [];
+        if (array_key_exists('storeLabels', $body)) {
+            $change['labels'] = $this->readIdMap($body, 'storeLabels') ?? array_fill_keys(array_keys($storedLabels), '');
         }
-        return array_filter([
-            'labels' => $labels ?: null,
-            'order' => $input->int('sortOrder'),
-            'default' => $input->bool('isDefault'),
-        ], static fn(array|bool|int|null $value): bool => $value !== null);
+        if (array_key_exists('label', $body)) {
+            $change['labels'][0] = $input->string('label') ?? '';
+        } else {
+            unset($change['labels'][0]);
+        }
+        if (array_key_exists('sortOrder', $body)) {
+            $change['order'] = $input->int('sortOrder');
+        }
+        if (array_key_exists('isDefault', $body)) {
+            $change['default'] = $input->bool('isDefault') ?? false;
+        }
+        return $change;
     }
 }

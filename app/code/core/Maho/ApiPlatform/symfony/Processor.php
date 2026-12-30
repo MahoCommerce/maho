@@ -12,6 +12,7 @@ namespace Maho\ApiPlatform;
 
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\State\ProcessorInterface;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Security\ApiUser;
@@ -44,6 +45,8 @@ abstract class Processor implements ProcessorInterface
     use RawResponseTrait;
     use StoreAccessTrait;
     use StoreRestrictionTrait;
+    /** The fields of each GET that a write accepts and does not read, so that a client can send a record back. */
+    protected const array IGNORED_FIELDS = ['extensions', '@context', '@id', '@type'];
 
     protected ?string $modelAlias = null;
     protected ?string $entityType = null;
@@ -117,6 +120,8 @@ abstract class Processor implements ProcessorInterface
         $this->authorizeEntity($model, $user);
         $oldData = $model->getData();
         $this->applyData($model, $data, $user);
+        // The update can assign other stores, so the caller needs access to the result too
+        $this->authorizeEntity($model, $user);
         $this->saveModel($model);
         $this->logApiActivity($this->entityType, 'update', $oldData, $model);
         return $this->buildResponse($model, $data);
@@ -191,6 +196,31 @@ abstract class Processor implements ProcessorInterface
     protected function parseRequestBody(?Request $request): array
     {
         return RequestInput::decode($request);
+    }
+
+    /**
+     * Return the names of the fields that the request writes: the fields in the body of a PATCH, or null for every
+     * field, because a POST writes the whole record, and so does a PUT of a module.
+     *
+     * @param array<string, mixed> $context
+     * @return list<string>|null
+     */
+    protected function sentProperties(Operation $operation, array $context): ?array
+    {
+        $request = $context['request'] ?? null;
+        return $operation instanceof Patch && $request instanceof Request
+            ? array_map(strval(...), array_keys($this->parseRequestBody($request)))
+            : null;
+    }
+
+    /**
+     * Whether the request writes $field.
+     *
+     * @param list<string>|null $sent the result of sentProperties()
+     */
+    protected static function isSent(string $field, ?array $sent): bool
+    {
+        return $sent === null || in_array($field, $sent, true);
     }
 
     /**

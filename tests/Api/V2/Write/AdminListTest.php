@@ -145,6 +145,7 @@ describe('GET /api/rest/v2/customers search', function (): void {
 
         expect($response['status'])->toBe(200);
         expect(adminListIds($response))->toBe([$customer['id']]);
+        expect(adminListIds(apiGet("/api/rest/v2/customers?q={$search}", adminToken())))->toBe([$customer['id']]);
     });
 
     it('ignores case and finds short parts of a field', function (): void {

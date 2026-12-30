@@ -238,13 +238,13 @@ describe('Product attribute options', function (): void {
         expect($create['json']['options'])->toBe([]);
 
         $red = apiPost(PATTR_PATH . "/{$id}/options", ['label' => 'Red', 'sortOrder' => 2], $token);
-        expect($red['status'])->toBe(200)
+        expect($red['status'])->toBe(201)
             ->and($red['json']['options'])->toHaveCount(1)
             ->and($red['json']['options'][0]['label'])->toBe('Red');
         $redId = (int) $red['json']['options'][0]['value'];
 
         $blue = apiPost(PATTR_PATH . "/{$id}/options", ['label' => 'Blue', 'sortOrder' => 1, 'isDefault' => true], $token);
-        expect($blue['status'])->toBe(200)
+        expect($blue['status'])->toBe(201)
             ->and(array_column($blue['json']['options'], 'label'))->toBe(['Blue', 'Red'])
             ->and($blue['json']['defaultValue'])->toBe($blue['json']['options'][0]['value']);
         $blueId = (int) $blue['json']['options'][0]['value'];
@@ -264,6 +264,12 @@ describe('Product attribute options', function (): void {
         expect($clear['status'])->toBe(200);
         $labels = $read->fetchPairs('SELECT store_id, value FROM eav_attribute_option_value WHERE option_id = ?', [$redId]);
         expect($labels)->toBe([0 => 'Dark red']);
+
+        // A null puts the option last and takes the default flag away
+        $last = apiPatch(PATTR_PATH . "/{$id}/options/{$blueId}", ['sortOrder' => null], $token);
+        expect(array_column($last['json']['options'], 'value'))->toBe([$redId, $blueId]);
+        $noDefault = apiPatch(PATTR_PATH . "/{$id}/options/{$redId}", ['isDefault' => null], $token);
+        expect($noDefault['json']['defaultValue'] ?? null)->toBeNull();
 
         $wrong = apiPatch(PATTR_PATH . "/{$id}/options/{$redId}", ['storeLabels' => [999999 => 'x']], $token);
         expect($wrong['status'])->toBe(422)

@@ -222,6 +222,7 @@ The CMS pages stop showing these fields: %s. The pages keep their values. Save t
 "This block no longer exists.","This block no longer exists."
 "This page no longer exists.","This page no longer exists."
 "Title","Title"
+"Title is required.","Title is required."
 "Two images in a slide need different breakpoints","Two images in a slide need different breakpoints"
 "Unable to find a block to delete.","Unable to find a block to delete."
 "Unable to find a page to delete.","Unable to find a page to delete."

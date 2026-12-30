@@ -77,8 +77,8 @@ final class CartPriceRuleProcessor extends \Maho\ApiPlatform\Processor
 
             $body = $this->parseRequestBody($context['request'] ?? null);
             $errors = new \Mage_Core_Exception_Input();
-            $this->readRuleFields($rule, $body, self::FIELDS, self::OTHER_FIELDS, $errors);
-            $this->readCoupon($rule, $body, $errors);
+            $this->readRuleFields($rule, $service->newRule(), $body, self::FIELDS, self::OTHER_FIELDS, $errors);
+            $this->readCoupon($rule, $service->newRule(), $body, $errors);
             $this->readStoreLabels($rule, $body, $user, $errors);
             $this->readRuleTrees($rule, $body, ['conditions', 'actions'], $locale, $errors);
             try {
@@ -98,13 +98,13 @@ final class CartPriceRuleProcessor extends \Maho\ApiPlatform\Processor
      *
      * @param array<string, mixed> $body
      */
-    private function readCoupon(\Mage_SalesRule_Model_Rule $rule, array $body, \Mage_Core_Exception_Input $errors): void
+    private function readCoupon(\Mage_SalesRule_Model_Rule $rule, \Mage_SalesRule_Model_Rule $newRule, array $body, \Mage_Core_Exception_Input $errors): void
     {
         if (!array_key_exists('couponType', $body) && !array_key_exists('couponCode', $body)) {
             return;
         }
 
-        $type = $body['couponType'] ?? CartPriceRuleProvider::couponTypeOf($rule);
+        $type = $body['couponType'] ?? CartPriceRuleProvider::couponTypeOf(array_key_exists('couponType', $body) ? $newRule : $rule);
         $code = array_key_exists('couponCode', $body) ? $body['couponCode'] : ($type === CartPriceRule::COUPON_TYPE_SPECIFIC ? $rule->getCouponCode() : null);
         $code = is_string($code) ? trim($code) : $code;
         if (!in_array($type, [CartPriceRule::COUPON_TYPE_NONE, CartPriceRule::COUPON_TYPE_SPECIFIC, CartPriceRule::COUPON_TYPE_AUTO], true)) {

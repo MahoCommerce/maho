@@ -75,7 +75,7 @@ describe('Customer address format checks', function (): void {
         expect($created['status'])->toBeSuccessful();
         $addressId = (int) $created['json']['id'];
 
-        $updated = apiPut("/api/rest/v2/customers/me/addresses/{$addressId}", $usAddress(['postcode' => '123456789']), $token);
+        $updated = apiPatch("/api/rest/v2/customers/me/addresses/{$addressId}", $usAddress(['postcode' => '123456789']), $token);
 
         expect($updated['status'])->toBe(422);
         expect($updated['json']['message'])->toContain('Please enter a valid postcode for United States');

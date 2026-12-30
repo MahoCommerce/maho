@@ -31,6 +31,7 @@ use Maho\Config\ApiResource;
             uriTemplate: '/customers/me/product-alerts',
             security: "is_granted('ROLE_CUSTOMER')",
             description: 'Get the price alerts and the stock alerts of the current customer',
+            paginationEnabled: false,
         ),
         new Post(
             uriTemplate: '/customers/me/product-alerts',

@@ -202,7 +202,7 @@ describe('Category write scope (REST)', function (): void {
         trackCreated('category', $categoryId);
         $GLOBALS['_cat_scope_category_id'] = $categoryId;
 
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}", [
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}", [
             'name' => 'Scope Category Global Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -216,7 +216,7 @@ describe('Category write scope (REST)', function (): void {
         $categoryId = (int) $GLOBALS['_cat_scope_category_id'];
         $token = serviceToken(['categories/write', 'categories/delete']);
 
-        $update = apiPut('/api/rest/v2/categories/' . $categoryId . '?store=' . CAT_SCOPE_STORE_CODE, [
+        $update = apiPatch('/api/rest/v2/categories/' . $categoryId . '?store=' . CAT_SCOPE_STORE_CODE, [
             'name' => 'Scope Category Store Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -225,7 +225,7 @@ describe('Category write scope (REST)', function (): void {
         expect($rows[0] ?? null)->toBe('Scope Category Global Name');
         expect($rows[catScopeStoreId()] ?? null)->toBe('Scope Category Store Name');
 
-        $revert = apiPut('/api/rest/v2/categories/' . $categoryId . '?store=' . CAT_SCOPE_STORE_CODE, [
+        $revert = apiPatch('/api/rest/v2/categories/' . $categoryId . '?store=' . CAT_SCOPE_STORE_CODE, [
             'useDefault' => ['name'],
         ], $token);
         expect($revert['status'])->toBe(200);
@@ -239,7 +239,7 @@ describe('Category write scope (REST)', function (): void {
         $categoryId = (int) $GLOBALS['_cat_scope_category_id'];
         $token = serviceToken(['categories/write']);
 
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}", [
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}", [
             'useDefault' => ['name'],
         ], $token);
         expect($update['status'])->toBe(422);
@@ -255,7 +255,7 @@ describe('Category store override flags (storeOverrides)', function (): void {
         $store = '?store=' . CAT_SCOPE_STORE_CODE;
         expect(categoryStoreValueCodes($categoryId, catScopeStoreId()))->toBe([]);
 
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}{$store}", [
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}{$store}", [
             'name' => 'Scope Category Store Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -272,13 +272,13 @@ describe('Category store override flags (storeOverrides)', function (): void {
         $token = serviceToken(['categories/write', 'categories/delete']);
         $store = '?store=' . CAT_SCOPE_STORE_CODE;
 
-        $revert = apiPut("/api/rest/v2/categories/{$categoryId}{$store}", [
+        $revert = apiPatch("/api/rest/v2/categories/{$categoryId}{$store}", [
             'useDefault' => ['name'],
         ], $token);
         expect($revert['status'])->toBe(200);
         expect($revert['json']['storeOverrides'])->toBe([]);
 
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}{$store}", [
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}{$store}", [
             'metaTitle' => 'Scope Category Store Meta Title',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -286,7 +286,7 @@ describe('Category store override flags (storeOverrides)', function (): void {
         expect($update['json']['name'])->toBe('Scope Category Global Name');
         expect(categoryStoreValueCodes($categoryId, catScopeStoreId()))->toBe(['meta_title']);
 
-        $revert = apiPut("/api/rest/v2/categories/{$categoryId}{$store}", [
+        $revert = apiPatch("/api/rest/v2/categories/{$categoryId}{$store}", [
             'useDefault' => ['meta_title'],
         ], $token);
         expect($revert['status'])->toBe(200);
@@ -298,7 +298,7 @@ describe('Category store override flags (storeOverrides)', function (): void {
         $categoryId = (int) $GLOBALS['_cat_scope_category_id'];
         $token = serviceToken(['categories/write']);
 
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}", [
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}", [
             'metaTitle' => 'Scope Category Global Meta Title',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -329,7 +329,7 @@ describe('Category store override flags (storeOverrides)', function (): void {
         $store = '?store=' . CAT_SCOPE_STORE_CODE;
 
         // An override exists, so only the caller decides whether the field is set.
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}{$store}", [
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}{$store}", [
             'name' => 'Scope Category Store Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -342,7 +342,7 @@ describe('Category store override flags (storeOverrides)', function (): void {
         expect($customer['status'])->toBe(200);
         expect($customer['json']['storeOverrides'] ?? null)->toBeNull();
 
-        $revert = apiPut("/api/rest/v2/categories/{$categoryId}{$store}", [
+        $revert = apiPatch("/api/rest/v2/categories/{$categoryId}{$store}", [
             'useDefault' => ['name'],
         ], $token);
         expect($revert['status'])->toBe(200);
@@ -398,7 +398,7 @@ describe('Admin-scope category reads and writes (?store=admin)', function (): vo
         $childId = (int) $GLOBALS['_cat_admin_scope_child_id'];
         $token = serviceToken(['categories/write']);
 
-        $update = apiPut("/api/rest/v2/categories/{$childId}?store=admin", [
+        $update = apiPatch("/api/rest/v2/categories/{$childId}?store=admin", [
             'name' => 'Admin Scope Global Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -428,7 +428,7 @@ describe('Store-restricted category writes (REST)', function (): void {
         $store = '?store=' . CAT_RESTRICT_STORE_CODE;
 
         // Update, move-in and delete of a category outside the allowed root tree.
-        expect(apiPut("/api/rest/v2/categories/{$foreignCategoryId}{$store}", [
+        expect(apiPatch("/api/rest/v2/categories/{$foreignCategoryId}{$store}", [
             'name' => 'Hijacked',
         ], $restricted)['status'])->toBe(403);
         expect(apiDelete("/api/rest/v2/categories/{$foreignCategoryId}{$store}", $restricted)['status'])->toBe(403);
@@ -451,12 +451,12 @@ describe('Store-restricted category writes (REST)', function (): void {
         trackCreated('category', $ownCategoryId);
 
         // Moving its own category into the foreign tree is denied too.
-        expect(apiPut("/api/rest/v2/categories/{$ownCategoryId}{$store}", [
+        expect(apiPatch("/api/rest/v2/categories/{$ownCategoryId}{$store}", [
             'parentId' => $defaultRootId,
         ], $restricted)['status'])->toBe(403);
 
         // The unrestricted token remains able to update the foreign category.
-        expect(apiPut("/api/rest/v2/categories/{$foreignCategoryId}", [
+        expect(apiPatch("/api/rest/v2/categories/{$foreignCategoryId}", [
             'name' => "Foreign Tree Category {$suffix}",
         ], serviceToken(['categories/write']))['status'])->toBe(200);
     });

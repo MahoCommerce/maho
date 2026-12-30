@@ -73,7 +73,7 @@ final class CmsPageProvider extends CrudProvider
             $collection->addFieldToFilter('identifier', $filters['identifier']);
         }
 
-        $search = $filters['search'] ?? $filters['q'] ?? null;
+        $search = $filters['search'] ?? null;
         if ($search && mb_strlen($search) >= 3) {
             $collection->addFieldToFilter(
                 ['title', 'content', 'identifier'],

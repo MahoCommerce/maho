@@ -15,35 +15,25 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Post;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Trait\ProductLoaderTrait;
-use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final class ProductMediaProcessor extends \Maho\ApiPlatform\Processor
 {
     use ProductLoaderTrait;
 
-    public function __construct(
-        Security $security,
-        private readonly ProductMediaProvider $provider,
-    ) {
-        parent::__construct($security);
-    }
+    private const array UPDATE_FIELDS = ['label', 'position', 'disabled', 'types'];
 
-    /**
-     * @return ProductMedia|array<ProductMedia>|null
-     */
     #[\Override]
-    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ProductMedia|array|null
+    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?ProductMedia
     {
         $user = $this->requireUser();
         $productId = (int) ($uriVariables['productId'] ?? 0);
         $this->assertProductWebsitesAllowed($this->loadProduct($productId), $user);
         $product = $this->loadProductForWrite($productId, $user);
 
-        $request = $context['request'] ?? null;
-        $body = $this->parseRequestBody($request);
+        $body = $this->parseRequestBody($context['request'] ?? null);
         $input = RequestInput::of($body);
-        $valueId = $input->int('valueId', 'value_id', 'id') ?? 0;
+        $valueId = (int) ($uriVariables['id'] ?? 0);
         $label = $input->string('label');
         $position = $input->int('position');
         $disabled = $input->bool('disabled');
@@ -51,13 +41,16 @@ final class ProductMediaProcessor extends \Maho\ApiPlatform\Processor
         $service = \Mage::getService('catalog/product_media');
 
         if ($operation instanceof DeleteOperationInterface) {
-            $service->removeImage($product, $valueId ?: (int) ($request?->query->get('valueId') ?? 0));
+            $service->removeImage($product, $valueId);
             return null;
         }
 
         if (!$operation instanceof Post) {
-            $service->updateImage($product, $valueId, $label, $position, $disabled, self::roles($body));
-            return $this->provider->getMediaGallery($this->loadProduct($productId));
+            $body = self::withoutUriVariables($body, $uriVariables);
+            self::rejectUnknownFields($body, [...self::UPDATE_FIELDS, ...self::IGNORED_FIELDS]);
+            $changes = ['label' => $label, 'position' => $position, 'disabled' => $disabled, 'types' => self::roles($body)];
+            $service->updateImage($product, $valueId, array_intersect_key($changes, $body));
+            return $this->mapGalleryImage($this->loadProductForWrite($productId, $user), $valueId);
         }
 
         $types = self::roles($body) ?? [];
@@ -74,7 +67,7 @@ final class ProductMediaProcessor extends \Maho\ApiPlatform\Processor
         } else {
             throw new \Mage_Core_Exception_Input()->addError('base64', \Mage::helper('catalog')->__('Either base64, imageData, or imageUrl is required'));
         }
-        return $this->mapNewestGalleryImage($this->loadProduct($productId));
+        return $this->mapGalleryImage($this->loadProduct($productId));
     }
 
     /**
@@ -90,28 +83,25 @@ final class ProductMediaProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Map the gallery row with the highest value_id, so an image uploaded with disabled=true is returned too.
+     * Map the gallery image $valueId, or the newest one without an ID. Unlike the gallery of a GET, this finds a
+     * disabled image too.
      */
-    private function mapNewestGalleryImage(\Mage_Catalog_Model_Product $product): ProductMedia
+    private function mapGalleryImage(\Mage_Catalog_Model_Product $product, ?int $valueId = null): ProductMedia
     {
-        $newest = null;
-        foreach ($product->getData('media_gallery')['images'] ?? [] as $image) {
-            if ($newest === null || (int) ($image['value_id'] ?? 0) > (int) ($newest['value_id'] ?? 0)) {
-                $newest = $image;
-            }
-        }
+        $rows = array_column($product->getData('media_gallery')['images'] ?? [], null, 'value_id');
+        $image = $rows === [] ? null : $rows[$valueId ?? max(array_keys($rows))] ?? null;
 
         $dto = new ProductMedia();
-        $dto->id = (int) ($newest['value_id'] ?? 0);
-        if ($newest === null) {
+        $dto->id = (int) ($image['value_id'] ?? 0);
+        if ($image === null) {
             return $dto;
         }
-        $file = (string) ($newest['file'] ?? '');
+        $file = (string) ($image['file'] ?? '');
         $dto->file = $file;
         $dto->url = $file !== '' ? $product->getMediaConfig()->getMediaUrl($file) : null;
-        $dto->label = ($newest['label'] ?? null) ?: null;
-        $dto->position = (int) ($newest['position'] ?? 0);
-        $dto->disabled = (bool) ($newest['disabled'] ?? false);
+        $dto->label = ($image['label'] ?? null) ?: null;
+        $dto->position = (int) ($image['position'] ?? 0);
+        $dto->disabled = (bool) ($image['disabled'] ?? false);
         $dto->types = $product->getImage() === $file ? ['image'] : [];
         return $dto;
     }

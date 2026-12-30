@@ -10,13 +10,13 @@ declare(strict_types=1);
 
 namespace Mage\Customer\Api;
 
+use ApiPlatform\Metadata\Patch;
 use Maho\ApiPlatform\Metadata\CustomAttributeSchema;
 use Maho\Config\ApiResource;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\GraphQl\Query;
@@ -42,10 +42,12 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             security: "has_backend_access('addresses') or is_owner(object, 'customerId')",
             exceptionToStatus: [AccessDeniedException::class => 404, MetadataAccessDeniedException::class => 404],
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/addresses/{id}',
-            description: 'Update an address',
+            description: 'Change some fields of an address (JSON merge patch): only the fields in the body change, and null resets a field to its default',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/write')",
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '/addresses/{id}',
@@ -57,6 +59,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             uriTemplate: '/addresses',
             description: 'List all addresses for the authenticated customer',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/read')",
+            paginationEnabled: false,
         ),
         new Post(
             name: 'create_my_address',
@@ -69,6 +72,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             uriTemplate: '/customers/me/addresses',
             description: 'List all addresses for the authenticated customer',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/read')",
+            paginationEnabled: false,
         ),
         new Post(
             name: 'create_me_address',
@@ -83,11 +87,13 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             security: "has_backend_access('addresses') or is_owner(object, 'customerId')",
             exceptionToStatus: [AccessDeniedException::class => 404, MetadataAccessDeniedException::class => 404],
         ),
-        new Put(
+        new Patch(
             name: 'update_me_address',
             uriTemplate: '/customers/me/addresses/{id}',
-            description: 'Update an address for the authenticated customer',
+            description: 'Change some fields of an address of the authenticated customer (JSON merge patch): only the fields in the body change, and null resets a field to its default',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('addresses/write')",
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             name: 'delete_me_address',
@@ -103,6 +109,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             ],
             description: 'List all addresses for a customer',
             security: "is_granted('ROLE_ADMIN') or is_granted('addresses/read')",
+            paginationEnabled: false,
         ),
         new Post(
             name: 'create_customer_address',

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use Mage\Catalog\Api\BundleOptionProcessor;
@@ -92,6 +93,7 @@ function productPartsViaApi(string $processorClass, string $providerClass, strin
     $request = AdminApiParity::jsonRequest($method, $path, $body);
     $operation = match ($method) {
         'DELETE' => new Delete(),
+        'PATCH' => new Patch(),
         'PUT' => new Put(),
         default => new Post(),
     };
@@ -238,7 +240,7 @@ describe('grouped and configurable children', function (): void {
             $p->setConfigurableAttributesData([['attribute_id' => $nameId, 'position' => 0]]);
             $p->setCanSaveConfigurableAttributes(true);
         });
-        $api = productPartsViaApi(ConfigurableSetupProcessor::class, ConfigurableSetupProvider::class, 'PUT', "/api/rest/v2/products/{$configurable->getId()}/configurable", ['superAttributes' => ['name']], ['productId' => (int) $configurable->getId()]);
+        $api = productPartsViaApi(ConfigurableSetupProcessor::class, ConfigurableSetupProvider::class, 'PATCH', "/api/rest/v2/products/{$configurable->getId()}/configurable", ['superAttributes' => ['name']], ['productId' => (int) $configurable->getId()]);
 
         expect($admin)->toHaveCount(1)
             ->and($admin[0])->toStartWith('Attribute "name" cannot be used for a configurable product')

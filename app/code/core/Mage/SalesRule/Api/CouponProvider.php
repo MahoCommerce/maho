@@ -74,13 +74,14 @@ final class CouponProvider extends \Maho\ApiPlatform\Provider
             $collection->addFieldToFilter('code', ['like' => '%' . $filters['code'] . '%']);
         }
 
-        if (isset($filters['is_active'])) {
+        $isActive = $this->booleanFilter($filters, 'isActive') ?? $this->booleanFilter($filters, 'is_active');
+        if ($isActive !== null) {
             $collection->getSelect()->joinInner(
                 ['rule' => $collection->getResource()->getTable('salesrule/rule')],
                 'main_table.rule_id = rule.rule_id',
                 [],
             );
-            $collection->getSelect()->where('rule.is_active = ?', (int) $filters['is_active']);
+            $collection->getSelect()->where('rule.is_active = ?', (int) $isActive);
         }
     }
 }

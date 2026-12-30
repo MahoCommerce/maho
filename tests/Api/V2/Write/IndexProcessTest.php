@@ -109,21 +109,21 @@ describe('Index process write (REST)', function (): void {
         $originalMode = $process['mode'];
         $otherMode = $originalMode === 'manual' ? 'real_time' : 'manual';
 
-        $update = apiPut("/api/rest/v2/index-processes/{$process['id']}", ['mode' => $otherMode], $writeToken);
+        $update = apiPatch("/api/rest/v2/index-processes/{$process['id']}", ['mode' => $otherMode], $writeToken);
         expect($update['status'])->toBe(200);
         expect($update['json']['mode'])->toBe($otherMode);
 
         $read = apiGet("/api/rest/v2/index-processes/{$process['id']}", adminToken());
         expect($read['json']['mode'])->toBe($otherMode);
 
-        $restore = apiPut("/api/rest/v2/index-processes/{$process['id']}", ['mode' => $originalMode], $writeToken);
+        $restore = apiPatch("/api/rest/v2/index-processes/{$process['id']}", ['mode' => $originalMode], $writeToken);
         expect($restore['status'])->toBe(200);
         expect($restore['json']['mode'])->toBe($originalMode);
     });
 
     it('rejects an unknown mode', function (): void {
         $process = indexProcessByCode('cataloginventory_stock');
-        $response = apiPut("/api/rest/v2/index-processes/{$process['id']}", ['mode' => 'sometimes'], serviceToken(['index-processes/write']));
+        $response = apiPatch("/api/rest/v2/index-processes/{$process['id']}", ['mode' => 'sometimes'], serviceToken(['index-processes/write']));
         expect($response['status'])->toBe(422);
     });
 

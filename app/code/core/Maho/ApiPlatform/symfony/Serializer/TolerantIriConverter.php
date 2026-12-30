@@ -20,6 +20,7 @@ use ApiPlatform\Metadata\McpTool;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
 use Maho\ApiPlatform\Mcp\SourceOperationResolver;
+use Symfony\Component\Serializer\Exception\ExtraAttributesException;
 
 /**
  * Many Maho API responses are computed DTOs returned from action operations
@@ -51,7 +52,15 @@ final readonly class TolerantIriConverter implements IriConverterInterface
     #[\Override]
     public function getResourceFromIri(string $iri, array $context = [], ?Operation $operation = null): object
     {
-        return $this->inner->getResourceFromIri($iri, $context, $operation);
+        try {
+            return $this->inner->getResourceFromIri($iri, $context, $operation);
+        } catch (InvalidArgumentException $e) {
+            // API Platform makes this path from the "id" in the body of an update, so the error is in the request
+            if (($context['api_allow_update'] ?? false) === true && str_starts_with($iri, '/')) {
+                throw new ExtraAttributesException(['id'], $e);
+            }
+            throw $e;
+        }
     }
 
     #[\Override]

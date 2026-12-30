@@ -13,7 +13,6 @@ namespace Mage\Catalog\Api;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\CollectionOperationInterface;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\State\Pagination\TraversablePaginator;
 use Maho\ApiPlatform\Service\CustomAttributes;
 use Maho\ApiPlatform\Service\StoreContext;
@@ -51,10 +50,10 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
             return $this->getCollection($context);
         }
 
-        // Writes read current state through this provider before the processor
+        // A delete reads the category through this provider before the processor
         // runs; authorization (403) lives in the processor, so the visibility
         // gate must not turn that into a 404 here.
-        $checkVisibility = !$operation instanceof Put && !$operation instanceof DeleteOperationInterface;
+        $checkVisibility = !$operation instanceof DeleteOperationInterface;
         return $this->getItem((int) $uriVariables['id'], $checkVisibility);
     }
 
@@ -194,7 +193,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         $filters = $context['args'] ?? $context['filters'] ?? [];
         $parentId = $filters['parentId'] ?? null;
         $includeInMenu = $filters['includeInMenu'] ?? null;
-        $search = $filters['search'] ?? $filters['q'] ?? null;
+        $search = $filters['search'] ?? null;
         $allTrees = ($filters['scope'] ?? null) === 'all';
         if ($allTrees) {
             $this->assertScopeAllAccess();

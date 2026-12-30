@@ -10,14 +10,15 @@ declare(strict_types=1);
 
 namespace Mage\SalesRule\Api;
 
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
+use Maho\ApiPlatform\Metadata\ListFilter;
 use Maho\ApiPlatform\Metadata\ValueLists;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\GraphQl\DeleteMutation;
 use ApiPlatform\Metadata\GraphQl\Mutation;
 use ApiPlatform\Metadata\GraphQl\Query;
@@ -39,16 +40,19 @@ use Maho\Config\ApiResource;
             uriTemplate: '/coupons',
             security: "is_granted('ROLE_ADMIN') or is_granted('coupons/read')",
             description: 'Get all coupons',
+            parameters: ['isActive' => new ListFilter('Only coupons whose rule is active, or not active', type: 'boolean')],
         ),
         new Post(
             uriTemplate: '/coupons',
             security: "is_granted('ROLE_ADMIN') or is_granted('coupons/create')",
             description: 'Create a new coupon with price rule',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/coupons/{id}',
             security: "is_granted('ROLE_ADMIN') or is_granted('coupons/write')",
-            description: 'Update a coupon and its price rule',
+            description: 'Change some fields of a coupon and its price rule (JSON merge patch): only the fields in the body change, and null resets a field to its default',
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '/coupons/{id}',
@@ -57,6 +61,7 @@ use Maho\Config\ApiResource;
         ),
         new Post(
             uriTemplate: '/coupons/validate',
+            status: 200,
             security: 'true',
             description: 'Validate a coupon code against a cart',
         ),

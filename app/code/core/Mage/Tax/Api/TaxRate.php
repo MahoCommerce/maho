@@ -17,8 +17,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
@@ -44,11 +44,13 @@ use Maho\ApiPlatform\CrudResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('tax-rates/write')",
             description: 'Creates a new tax rate',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/tax-rates/{id}',
             processor: TaxRateProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('tax-rates/write')",
-            description: 'Updates a tax rate',
+            description: 'Change some fields of a tax rate (JSON merge patch): only the fields in the body change, and null resets a field to its default. titles replaces the whole list of titles',
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '/tax-rates/{id}',
@@ -115,8 +117,8 @@ class TaxRate extends CrudResource
     public ?string $zipTo = null;
 
     /**
-     * Per-store display titles (tax_calculation_rate_title). Null on input means
-     * untouched; an entry with an empty title clears that store's title.
+     * Per-store display titles (tax_calculation_rate_title). A write replaces the
+     * whole list; an entry with an empty title is left out.
      *
      * @var array<int, array{storeId: int, title: string}>|null
      */

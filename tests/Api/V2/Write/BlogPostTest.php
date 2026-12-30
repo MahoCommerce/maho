@@ -88,7 +88,7 @@ describe('Blog Post CRUD Lifecycle (REST)', function (): void {
         expect($read['json']['urlKey'])->toBe('test-pest-crud-post');
 
         // 3. Update
-        $update = apiPut("/api/rest/v2/blog-posts/{$postId}", [
+        $update = apiPatch("/api/rest/v2/blog-posts/{$postId}", [
             'title' => 'Test CRUD Blog Post Updated',
             'content' => '<p>Updated by Pest test suite</p>',
             'shortContent' => 'Updated short content',
@@ -132,7 +132,7 @@ describe('Blog Post write body (REST)', function (): void {
         $postId = (int) $create['json']['id'];
         trackCreated('blog_post', $postId);
 
-        $refused = apiPut("/api/rest/v2/blog-posts/{$postId}", ['title' => 'Changed', 'status' => 'disabled'], $token);
+        $refused = apiPatch("/api/rest/v2/blog-posts/{$postId}", ['title' => 'Changed', 'status' => 'disabled'], $token);
         expect($refused['status'])->toBe(400)
             ->and(array_column($refused['json']['details']['errors'] ?? [], 'field'))->toBe(['status']);
 
@@ -140,7 +140,7 @@ describe('Blog Post write body (REST)', function (): void {
         expect($read['json']['title'])->toBe('Read-only Status Post')
             ->and($read['json']['status'])->toBe('enabled');
 
-        $disabled = apiPut("/api/rest/v2/blog-posts/{$postId}", ['isActive' => false], $token);
+        $disabled = apiPatch("/api/rest/v2/blog-posts/{$postId}", ['isActive' => false], $token);
         expect($disabled['status'])->toBe(200)
             ->and($disabled['json']['status'])->toBe('disabled');
     });

@@ -31,6 +31,7 @@ use Maho\ApiPlatform\CrudResource;
             provider: StoreProvider::class,
             security: 'true',
             description: 'List all active stores and websites',
+            paginationEnabled: false,
         ),
         new Get(
             uriTemplate: '/stores/{id}',
@@ -46,6 +47,7 @@ use Maho\ApiPlatform\CrudResource;
             // String-typed Link so the converter passes the code through; the
             // processor resolves it itself, so skip the read phase.
             uriVariables: ['storeCode' => new Link(fromClass: self::class, identifiers: ['code'])],
+            status: 200,
             read: false,
             processor: StoreProcessor::class,
             security: 'true',

@@ -22,7 +22,7 @@ $ ./maho dev:api:resource:create --module=MyVendor_Widgets --resource=WidgetType
 
 - For flat-table models it introspects the table and pre-fills typed public properties: the primary key is mapped to the `id` identifier, `created_at`/`updated_at` are marked read-only, and nullability follows the column definitions.
 - For EAV entities (whose attributes are not plain table columns) it emits a property stub to fill in manually, pointing at `Mage/Catalog/Api/ProductProvider.php` as the custom-provider reference.
-- Full CRUD + GraphQL operations are generated with admin-gated `security:` expressions. The permission ids in those expressions are derived by the same compiler code that builds the permission registry, so they can never drift from the registered ids.
+- Full CRUD + GraphQL operations are generated with admin-gated `security:` expressions. The update is a `PATCH`, which changes only the fields in the body. The permission ids in those expressions are derived by the same compiler code that builds the permission registry, so they can never drift from the registered ids.
 
 Options: `--route` (REST URI base, defaults to the kebab-cased plural of the resource), `--section` (admin permission section, defaults to the module name), `--with-processor` (generate a custom processor stub instead of reusing the shared `CrudProcessor`), `--force` (overwrite existing files), `--dry-run` (print the files instead of writing them).
 
@@ -102,6 +102,21 @@ final class WidgetAttributes {}
 ### Multiple `#[ApiResource]` on one class
 
 The attribute is repeatable, a single class can carry several declarations with different `uriTemplate` / `operations` sets that share one permission identity (the Cms `Media` DTO uses this pattern for `/media` and `/media/{path}`). Just give each attribute the same `mahoId` and the compiler unions their segments and GraphQL fields under one registry entry.
+
+### Filters of a list
+
+A REST list refuses a query parameter that it does not know, so declare each filter that the provider reads:
+
+```php
+new GetCollection(
+    uriTemplate: '/my-resources',
+    parameters: ['state' => new ListFilter('Only the records in this state', enum: ['open', 'closed'])],
+),
+```
+
+The args of the GraphQL query `collection_query` are filters of the list on the base path of the resource already, so do not declare them again. The API document and the MCP tool show both.
+
+A list with a page size of its own names it with `paginationItemsPerPage` and `paginationMaximumItemsPerPage`. A list that returns every item takes `paginationEnabled: false`. These settings change the API document only: the provider reads the page with `extractPagination()`.
 
 ### Request bodies
 

@@ -359,8 +359,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 {{PROCESSOR_IMPORT}}use Maho\ApiPlatform\CrudResource;
 use Maho\Config\ApiResource;
 
@@ -386,11 +386,13 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('{{ID}}/write')",
             description: 'Create a {{SHORT_NAME}}',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '{{ROUTE}}/{id}',
             processor: {{PROCESSOR_CLASS}}::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('{{ID}}/write')",
-            description: 'Update a {{SHORT_NAME}}',
+            description: 'Change some fields of a {{SHORT_NAME}} (JSON merge patch)',
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '{{ROUTE}}/{id}',

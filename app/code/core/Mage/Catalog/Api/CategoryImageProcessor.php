@@ -21,7 +21,7 @@ use Maho\ApiPlatform\Service\StoreContext;
 /**
  * The file goes through Mage_Catalog_Model_Category_Attribute_Backend_Image, so an upload gets
  * the same file name and folder as an upload in the admin. The write goes to the scope of
- * ?store=, as for PUT /categories/{id}: the global value without it, the store view value with it.
+ * ?store=, as for PATCH /categories/{id}: the global value without it, the store view value with it.
  */
 final class CategoryImageProcessor extends Processor
 {
@@ -46,9 +46,9 @@ final class CategoryImageProcessor extends Processor
             if ($oldImage === '') {
                 return null;
             }
-            // The same as PUT with "image": "", so the store view shows no image
+            // The same as PATCH with "image": "", so the store view shows no image
             $category->setData('image');
-            $this->saveCategory($service, $category, $oldData);
+            $service->save($category, writtenCodes: ['image']);
             $backend->deleteUnusedFile($oldImage);
             $this->logApiActivity('catalog/category', 'update', $oldData, $category);
             return null;
@@ -59,22 +59,10 @@ final class CategoryImageProcessor extends Processor
             $backend->getAllowedExtensions(),
             static fn(\Mage_Core_Model_File_Uploader $uploader): ?string => $backend->saveImage($category, $uploader),
         );
-        $this->saveCategory($service, $category, $oldData);
+        $service->save($category, writtenCodes: ['image']);
         $this->logApiActivity('catalog/category', 'update', $oldData, $category);
 
         return new CategoryProvider($this->security)
             ->mapToDto($service->getById((int) $category->getId(), $storeId), includeChildren: true, withStoreOverrides: true);
-    }
-
-    /**
-     * Save the category as PUT does, so the indexes and caches of the category are updated.
-     * A store view save writes only the image.
-     *
-     * @param array<string, mixed> $oldData
-     */
-    private function saveCategory(\Mage_Catalog_Service_Category $service, \Mage_Catalog_Model_Category $category, array $oldData): void
-    {
-        StoreScopeWrite::keepInheritedValues($category, $oldData, ['image' => true]);
-        $service->save($category);
     }
 }

@@ -15,8 +15,8 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 
 #[ApiResource(
     shortName: 'ConfigurableSetup',
@@ -29,15 +29,17 @@ use ApiPlatform\Metadata\Put;
             ],
             security: 'true',
             description: 'Get super attributes and child product IDs',
+            paginationEnabled: false,
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/products/{productId}/configurable',
             uriVariables: [
                 'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
             ],
             processor: ConfigurableSetupProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
-            description: 'Set super attributes and assign all children',
+            description: 'Change the super attributes or the children (JSON merge patch): only the fields in the body change. childProductIds replaces the list of children, and an empty list removes them all. The super attributes cannot change once saved',
+            read: false,
         ),
         new Post(
             uriTemplate: '/products/{productId}/configurable/children',
@@ -67,7 +69,7 @@ class ConfigurableSetup extends \Maho\ApiPlatform\Resource
     /** Admin ACL gate. Gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
 
-    #[ApiProperty(description: 'Product ID', identifier: true)]
+    #[ApiProperty(description: 'Product ID', writable: false, identifier: true)]
     public ?int $id = null;
 
     /** @var list<string> */

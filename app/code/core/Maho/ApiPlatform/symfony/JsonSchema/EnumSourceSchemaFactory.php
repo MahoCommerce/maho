@@ -21,6 +21,7 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Property\Factory\PropertyMetadataFactoryInterface;
 use Maho\ApiPlatform\Metadata\CustomAttributeSchema;
 use Maho\ApiPlatform\Metadata\EnumSource;
+use Maho\ApiPlatform\Metadata\PropertyDefaults;
 
 /**
  * Property metadata is cached, so the values are resolved here, at schema build time,
@@ -92,6 +93,9 @@ final class EnumSourceSchemaFactory implements SchemaFactoryInterface, SchemaFac
             }
             if (isset($definition['properties'])) {
                 $definition['properties'] = $this->withEnums($class, $definition['properties']);
+                if (str_ends_with($name, '.jsonMergePatch')) {
+                    $definition['properties'] = PropertyDefaults::allowNull($class, $definition['properties']);
+                }
             }
             foreach ($allOf as $index => $part) {
                 if ((is_array($part) || $part instanceof \ArrayObject) && isset($part['properties'])) {

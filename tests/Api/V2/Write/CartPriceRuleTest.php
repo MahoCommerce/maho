@@ -95,6 +95,9 @@ describe('Cart price rule fields', function (): void {
             'discountStep' => 3,
             'applyToShipping' => true,
             'simpleFreeShipping' => 2,
+            'storeLabels' => [['storeId' => 0, 'label' => 'Label']],
+            'conditions' => ['type' => 'salesrule/rule_condition_combine', 'aggregator' => 'any', 'value' => true, 'conditions' => []],
+            'actions' => ['type' => 'salesrule/rule_condition_product_combine', 'aggregator' => 'any', 'value' => true, 'conditions' => []],
         ], $token);
 
         expect($create['status'])->toBe(201);
@@ -128,21 +131,36 @@ describe('Cart price rule fields', function (): void {
             ->and($json['conditions']['type'])->toBe('salesrule/rule_condition_combine')
             ->and($json['actions']['type'])->toBe('salesrule/rule_condition_product_combine');
 
-        // Only the fields in the body change
-        $update = apiPut(CPRW_PATH . "/{$id}", ['name' => 'Pest full rule 2', 'discountStep' => 0], $token);
-        expect($update['status'])->toBe(200)
-            ->and($update['json']['name'])->toBe('Pest full rule 2')
-            ->and($update['json']['discountStep'])->toBe(0)
-            ->and($update['json']['description'])->toBe('All fields')
-            ->and($update['json']['couponCode'])->toBe($code)
-            ->and($update['json']['websiteIds'])->toBe([1, 2]);
-
         // A client can send back what it read
-        $echo = apiPut(CPRW_PATH . "/{$id}", $update['json'], $token);
-        expect($echo['status'])->toBe(200);
+        $echo = apiPatch(CPRW_PATH . "/{$id}", $json, $token);
+        expect($echo['status'])->toBe(200)
+            ->and($echo['json'])->toEqual($json);
 
         expect(apiDelete(CPRW_PATH . "/{$id}", $token)['status'])->toBe(204)
             ->and(apiGet(CPRW_PATH . "/{$id}", $token)['status'])->toBe(404);
+    });
+
+    it('changes only the fields of a PATCH, and clears a field that is null', function (): void {
+        $token = serviceToken(['cart-price-rules/create', 'cart-price-rules/read', 'cart-price-rules/write']);
+        $create = cprwCreate([
+            'description' => 'Kept',
+            'isActive' => true,
+            'couponType' => 'specific',
+            'couponCode' => cprwCode(),
+            'discountAmount' => 15,
+            'discountQty' => 4,
+            'storeLabels' => [['storeId' => 0, 'label' => 'Kept label']],
+            'actions' => ['type' => 'salesrule/rule_condition_product_combine', 'aggregator' => 'any', 'value' => true, 'conditions' => []],
+        ], $token);
+        $path = CPRW_PATH . '/' . (int) $create['json']['id'];
+
+        $patch = apiPatch($path, ['name' => 'Pest patched rule', 'discountQty' => null], $token);
+
+        expect($patch['status'])->toBe(200);
+        $expected = ['name' => 'Pest patched rule'] + $create['json'];
+        unset($expected['discountQty']);
+        expect(apiGet($path, $token)['json'])->toEqual($expected)
+            ->and(apiPatch($path, ['name' => 'x'], serviceToken(['cart-price-rules/read']))['status'])->toBeForbidden();
     });
 
     it('lists every missing and wrong field in one answer', function (): void {
@@ -175,7 +193,7 @@ describe('Cart price rule fields', function (): void {
         expect($fixed['status'])->toBe(201);
 
         // The check uses the stored action when the body changes only the amount
-        $toPercent = apiPut(CPRW_PATH . "/{$fixed['json']['id']}", ['simpleAction' => 'by_percent'], adminToken());
+        $toPercent = apiPatch(CPRW_PATH . "/{$fixed['json']['id']}", ['simpleAction' => 'by_percent'], adminToken());
         expect($toPercent['status'])->toBe(422)
             ->and(cprwFields($toPercent))->toBe(['discountAmount']);
 
@@ -198,7 +216,7 @@ describe('Cart price rule fields', function (): void {
             ->and(cprwFields(cprwCreate(['couponType' => 'specific', 'couponCode' => str_repeat('A', 256)])))->toBe(['couponCode'])
             ->and(cprwFields(cprwCreate(['couponType' => 'none', 'couponCode' => cprwCode()])))->toBe(['couponCode']);
 
-        $auto = apiPut(CPRW_PATH . "/{$id}", ['couponType' => 'auto'], $token);
+        $auto = apiPatch(CPRW_PATH . "/{$id}", ['couponType' => 'auto'], $token);
         expect($auto['status'])->toBe(200)
             ->and($auto['json']['couponType'])->toBe('auto')
             ->and($auto['json']['couponCode'] ?? null)->toBeNull()
@@ -206,19 +224,19 @@ describe('Cart price rule fields', function (): void {
             ->and($auto['json']['couponCount'])->toBe(0);
 
         $newCode = cprwCode();
-        $specific = apiPut(CPRW_PATH . "/{$id}", ['couponType' => 'specific', 'couponCode' => $newCode], $token);
+        $specific = apiPatch(CPRW_PATH . "/{$id}", ['couponType' => 'specific', 'couponCode' => $newCode], $token);
         expect($specific['status'])->toBe(200)
             ->and($specific['json']['couponCode'])->toBe($newCode);
 
         // The own code does not count as a duplicate
-        $same = apiPut(CPRW_PATH . "/{$id}", ['couponCode' => $newCode], $token);
+        $same = apiPatch(CPRW_PATH . "/{$id}", ['couponCode' => $newCode], $token);
         expect($same['status'])->toBe(200);
 
         // The admin and the cart accept any character
         $spaced = 'SUMMER 2026.' . cprwCode('A');
-        expect(apiPut(CPRW_PATH . "/{$id}", ['couponCode' => $spaced], $token)['json']['couponCode'] ?? null)->toBe($spaced);
+        expect(apiPatch(CPRW_PATH . "/{$id}", ['couponCode' => $spaced], $token)['json']['couponCode'] ?? null)->toBe($spaced);
 
-        $none = apiPut(CPRW_PATH . "/{$id}", ['couponType' => 'none'], $token);
+        $none = apiPatch(CPRW_PATH . "/{$id}", ['couponType' => 'none'], $token);
         expect($none['json']['couponType'])->toBe('none')
             ->and($none['json']['primaryCouponId'] ?? null)->toBeNull();
     });
@@ -228,8 +246,8 @@ describe('Cart price rule fields', function (): void {
         $rule = cprwCreate(['couponType' => 'specific', 'couponCode' => cprwCode()]);
         $couponId = $rule['json']['primaryCouponId'];
 
-        expect(apiPut("/api/rest/v2/coupons/{$couponId}", ['expirationDate' => '2031-05-05'], $token)['status'])->toBe(200);
-        expect(apiPut(CPRW_PATH . "/{$rule['json']['id']}", ['name' => 'Pest expiration kept'], $token)['status'])->toBe(200);
+        expect(apiPatch("/api/rest/v2/coupons/{$couponId}", ['expirationDate' => '2031-05-05'], $token)['status'])->toBe(200);
+        expect(apiPatch(CPRW_PATH . "/{$rule['json']['id']}", ['name' => 'Pest expiration kept'], $token)['status'])->toBe(200);
         expect((string) apiGet("/api/rest/v2/coupons/{$couponId}", $token)['json']['expirationDate'])->toContain('2031-05-05');
     });
 
@@ -238,8 +256,8 @@ describe('Cart price rule fields', function (): void {
         $rule = cprwCreate(['couponType' => 'specific', 'couponCode' => cprwCode(), 'toDate' => '2030-12-31']);
         $couponId = $rule['json']['primaryCouponId'];
 
-        expect(apiPut("/api/rest/v2/coupons/{$couponId}", ['expirationDate' => '2031-05-05'], $token)['status'])->toBe(200);
-        expect(apiPut(CPRW_PATH . "/{$rule['json']['id']}", ['toDate' => '2031-12-31'], $token)['status'])->toBe(200);
+        expect(apiPatch("/api/rest/v2/coupons/{$couponId}", ['expirationDate' => '2031-05-05'], $token)['status'])->toBe(200);
+        expect(apiPatch(CPRW_PATH . "/{$rule['json']['id']}", ['toDate' => '2031-12-31'], $token)['status'])->toBe(200);
         expect((string) apiGet("/api/rest/v2/coupons/{$couponId}", $token)['json']['expirationDate'])->toContain('2031-05-05');
     });
 
@@ -249,10 +267,10 @@ describe('Cart price rule fields', function (): void {
         expect($rule['json']['storeLabels'])->toBe([['storeId' => 0, 'label' => 'Default'], ['storeId' => 1, 'label' => 'English']]);
         $id = $rule['json']['id'];
 
-        $replaced = apiPut(CPRW_PATH . "/{$id}", ['storeLabels' => [['storeId' => 1, 'label' => 'Only English']]], $token);
+        $replaced = apiPatch(CPRW_PATH . "/{$id}", ['storeLabels' => [['storeId' => 1, 'label' => 'Only English']]], $token);
         expect($replaced['json']['storeLabels'])->toBe([['storeId' => 1, 'label' => 'Only English']]);
 
-        $bad = apiPut(CPRW_PATH . "/{$id}", ['storeLabels' => [['storeId' => 999999, 'label' => 'x'], ['storeId' => 1]]], $token);
+        $bad = apiPatch(CPRW_PATH . "/{$id}", ['storeLabels' => [['storeId' => 999999, 'label' => 'x'], ['storeId' => 1]]], $token);
         expect($bad['status'])->toBe(422)
             ->and(cprwFields($bad))->toBe(['storeLabels[0].storeId', 'storeLabels[1].label']);
     });
@@ -319,12 +337,12 @@ describe('Cart price rule access', function (): void {
 
         $reader = serviceToken(['cart-price-rules/read']);
         expect(apiGet(CPRW_PATH . "/{$id}", $reader)['status'])->toBe(200)
-            ->and(apiPut(CPRW_PATH . "/{$id}", ['name' => 'x'], $reader)['status'])->toBe(403)
+            ->and(apiPatch(CPRW_PATH . "/{$id}", ['name' => 'x'], $reader)['status'])->toBe(403)
             ->and(apiDelete(CPRW_PATH . "/{$id}", $reader)['status'])->toBe(403)
             ->and(cprwCreate([], $reader)['status'])->toBe(403);
 
         expect(cprwCreate([], serviceToken(['cart-price-rules/create']))['status'])->toBe(201)
-            ->and(apiPut(CPRW_PATH . "/{$id}", ['name' => 'Pest writer'], serviceToken(['cart-price-rules/write']))['status'])->toBe(200)
+            ->and(apiPatch(CPRW_PATH . "/{$id}", ['name' => 'Pest writer'], serviceToken(['cart-price-rules/write']))['status'])->toBe(200)
             ->and(apiDelete(CPRW_PATH . "/{$id}", serviceToken(['cart-price-rules/delete']))['status'])->toBe(204);
     });
 
@@ -344,20 +362,20 @@ describe('Cart price rule access', function (): void {
         expect($names)->toBe(["{$tag} own", "{$tag} shared"]);
 
         expect(apiGet(CPRW_PATH . "/{$foreign['json']['id']}", $restricted)['status'])->toBe(404)
-            ->and(apiPut(CPRW_PATH . "/{$foreign['json']['id']}", ['name' => 'x'], $restricted)['status'])->toBe(404)
+            ->and(apiPatch(CPRW_PATH . "/{$foreign['json']['id']}", ['name' => 'x'], $restricted)['status'])->toBe(404)
             ->and(apiGet(CPRW_PATH . "/{$shared['json']['id']}", $restricted)['status'])->toBe(200)
-            ->and(apiPut(CPRW_PATH . "/{$shared['json']['id']}", ['name' => 'x'], $restricted)['status'])->toBe(403)
+            ->and(apiPatch(CPRW_PATH . "/{$shared['json']['id']}", ['name' => 'x'], $restricted)['status'])->toBe(403)
             ->and(apiDelete(CPRW_PATH . "/{$shared['json']['id']}", $restricted)['status'])->toBe(403)
             ->and(cprwCreate(['websiteIds' => [2]], $restricted)['status'])->toBe(403)
-            ->and(apiPut(CPRW_PATH . "/{$own['json']['id']}", ['websiteIds' => [1, 2]], $restricted)['status'])->toBe(403);
+            ->and(apiPatch(CPRW_PATH . "/{$own['json']['id']}", ['websiteIds' => [1, 2]], $restricted)['status'])->toBe(403);
 
         // Labels of stores outside the allowlist stay, and the token cannot write them
         $labelled = cprwCreate(['name' => "{$tag} labels", 'storeLabels' => [['storeId' => 0, 'label' => 'Default'], ['storeId' => 1, 'label' => 'Store one']]]);
         $id = $labelled['json']['id'];
-        $update = apiPut(CPRW_PATH . "/{$id}", ['storeLabels' => [['storeId' => 1, 'label' => 'Changed']]], $restricted);
+        $update = apiPatch(CPRW_PATH . "/{$id}", ['storeLabels' => [['storeId' => 1, 'label' => 'Changed']]], $restricted);
         expect($update['status'])->toBe(200)
             ->and($update['json']['storeLabels'])->toBe([['storeId' => 0, 'label' => 'Default'], ['storeId' => 1, 'label' => 'Changed']])
-            ->and(apiPut(CPRW_PATH . "/{$id}", ['storeLabels' => [['storeId' => 0, 'label' => 'x']]], $restricted)['status'])->toBe(403);
+            ->and(apiPatch(CPRW_PATH . "/{$id}", ['storeLabels' => [['storeId' => 0, 'label' => 'x']]], $restricted)['status'])->toBe(403);
     });
 
 });

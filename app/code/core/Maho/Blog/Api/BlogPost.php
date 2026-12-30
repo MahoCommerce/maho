@@ -15,13 +15,14 @@ use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\ApiPlatform\Metadata\ValueLists;
 use Maho\Config\ApiResource;
+use Maho\ApiPlatform\Metadata\ListFilter;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response as OpenApiResponse;
@@ -50,11 +51,13 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
             security: "is_granted('ROLE_ADMIN') or is_granted('blog-posts/write')",
             description: 'Creates a new blog post',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/blog-posts/{id}',
             processor: BlogPostProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('blog-posts/write')",
-            description: 'Updates a blog post',
+            description: 'Change some fields of a blog post (JSON merge patch): only the fields in the body change, and null resets a field to its default. customAttributes changes only the attributes that it holds',
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '/blog-posts/{id}',
@@ -124,9 +127,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
                 'search' => ['type' => 'String', 'description' => 'Partial match on the post title or body'],
                 'scope' => ['type' => 'String', 'description' => 'Give "all" to list the records of every store view, the disabled and unpublished ones too, as the admin grid does. It needs backend access. Without it, the list holds only the published records of the current store view'],
                 'categoryId' => ['type' => 'Int', 'description' => 'Only posts in this blog category'],
-                'createdFrom' => ['type' => 'String', 'description' => 'Created at or after this UTC date or datetime; a bare date means from 00:00:00'],
-                'createdTo' => ['type' => 'String', 'description' => 'Created at or before this UTC date or datetime; a bare date includes the whole day'],
-                'updatedSince' => ['type' => 'String', 'description' => 'Updated at or after this UTC date or datetime'],
+                ...ListFilter::DATE_ARGS,
             ],
             description: 'Get blog posts, optionally filter by URL key',
         ),
@@ -139,6 +140,9 @@ class BlogPost extends CrudResource
 
     /** Admin ACL gate. Mirrors backend Maho_Blog_Adminhtml_Blog_PostController. */
     public const string ADMIN_RESOURCE = \Maho_Blog_Adminhtml_Blog_PostController::ADMIN_RESOURCE;
+
+    /** The list in categoryIds can hold {id, position} objects, which the generic mapping cannot write. */
+    protected const array SELF_WRITTEN_FIELDS = ['categoryIds', 'customAttributes'];
 
     #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
@@ -193,25 +197,17 @@ class BlogPost extends CrudResource
     public ?string $updatedAt = null;
 
     #[\Override]
-    public function applyToModel(object $model, ?array $sentProperties = null): void
+    public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
-        // The generic mapping would write the raw input, which can hold {id, position} objects, to category_ids
-        $categoryIds = $this->categoryIds;
-        $customAttributes = $this->customAttributes;
-        $this->categoryIds = null;
-        $this->customAttributes = null;
-        try {
-            parent::applyToModel($model, $sentProperties);
-        } finally {
-            $this->categoryIds = $categoryIds;
-            $this->customAttributes = $customAttributes;
-        }
-        if ($customAttributes !== null || !$model->getId()) {
-            CustomAttributes::apply($model, $customAttributes ?? []);
+        parent::applyToModel($model, $sentProperties, $newModel);
+        // An object merges the attributes that it holds, and a null resets all of them
+        $isReset = $this->isReset('customAttributes', $sentProperties, $newModel);
+        if ($this->customAttributes !== null || $isReset || !$model->getId()) {
+            CustomAttributes::apply($model, $this->customAttributes ?? [], $isReset);
         }
 
-        if ($categoryIds !== null) {
-            [$ids, $positions] = self::normalizeCategoryInput($categoryIds);
+        if ($this->categoryIds !== null || $this->isReset('categoryIds', $sentProperties, $newModel)) {
+            [$ids, $positions] = self::normalizeCategoryInput($this->categoryIds ?? []);
             $model->setData('categories', $ids);
             $model->setData('category_positions', $positions);
         }

@@ -154,15 +154,16 @@ final class CustomAttributes
     /**
      * Validate $values against the attributes of $formCode, then set them on $entity.
      * A code that is not a user-defined attribute of the form is an error, and so is a required
-     * attribute that a new $entity does not get. A storefront form takes only the attributes that
-     * it shows on the website, and an admin form takes every attribute of the form. An attribute whose
-     * condition is not met is not required. The condition reads $values, then $context, then the data
-     * of $entity.
+     * attribute that a new $entity does not get. A null takes the default value of the attribute.
+     * A storefront form takes only the attributes that it shows on the website, and an admin form takes
+     * every attribute of the form. An attribute whose condition is not met is not required. The condition
+     * reads $values, then $context, then the data of $entity.
      *
      * @param array<string, mixed> $values
      * @param bool|null $isNew true when $values replace every value of $entity, null for a new $entity only
      * @param string $field the field that each error names, as $field.<code>
      * @param array<string, mixed> $context the other fields of the request, which the entity does not hold yet
+     * @param bool $isReplace true to give each attribute of the form that $values leaves out the value of a new $entity
      * @throws \Mage_Core_Exception_Input
      */
     public static function apply(
@@ -172,6 +173,7 @@ final class CustomAttributes
         ?bool $isNew = null,
         string $field = 'customAttributes',
         array $context = [],
+        bool $isReplace = false,
     ): void {
         $form = \Mage::getModel('customer/form');
         $form->setFormCode($formCode)
@@ -179,6 +181,10 @@ final class CustomAttributes
             ->setEntity($entity)
             ->ignoreInvisible(!str_starts_with($formCode, 'adminhtml_'));
         $attributes = $form->getUserAttributes();
+        // The form reads a null as a field that was not sent
+        foreach (array_intersect_key($attributes, array_filter($values, is_null(...))) as $code => $attribute) {
+            $values[$code] = Values::defaultValue($attribute) ?? '';
+        }
         $values = array_map(fn(string|int|float|bool|array|null $value): string|int|float|array|null => is_bool($value) ? (int) $value : $value, $values);
         // Send each JSON number as a string, as an HTML form does: the date check of the form accepts only a string
         $toText = static fn(string|int|float|bool|array|null $item): string|array|null => is_scalar($item) ? (string) (is_bool($item) ? (int) $item : $item) : $item;
@@ -192,7 +198,7 @@ final class CustomAttributes
 
         $errors = new \Mage_Core_Exception_Input();
         $models = [];
-        if ($isNew ?? !$entity->getId()) {
+        if ($isReplace || ($isNew ?? !$entity->getId())) {
             Values::addMissingRequired($errors, $attributes, $values, field: $field, data: $data);
         }
         foreach ($values as $code => $value) {
@@ -231,6 +237,9 @@ final class CustomAttributes
         }
         $errors->throwIfErrors();
 
+        if ($isReplace) {
+            Values::resetMissing($entity, $attributes, $values);
+        }
         foreach ($models as [$model, $value]) {
             $model->compactValue($value);
         }

@@ -181,10 +181,17 @@ public function getTailwindContent(): iterable {}
   `toOptionArray()`, an `alias::method` pair, a `Class::method` callable or an inline list for a set
   that code defines; see `Maho\ApiPlatform\Metadata\EnumSource` and `ValueLists`. Never use
   `openapiContext: ['enum' => …]`: it reaches the OpenAPI document only.
-- Writes follow HTTP. PATCH (`application/merge-patch+json`) changes the fields in the body. PUT
-  replaces the record, so a field that the body leaves out gets its default value. Declare `Patch`
-  before `Put`: the MCP update tool comes from the first one. Many older resources still use PUT as a
-  partial update; they move one at a time.
+- Writes follow HTTP. PATCH (`application/merge-patch+json`) changes a record: only the fields in the
+  body change, and `null` resets a field to the value of a new record. Do not give a record a PUT: a
+  PUT replaces the record, so it erases each field that the client leaves out. Use PUT only when the
+  body is always complete, such as a list of tier prices or one configuration value. A
+  processor that writes from the DTO needs `read: false` on the `Patch`: the serializer then builds a
+  DTO with the sent values only.
+- A `null` in a PATCH gives the value that a POST without the field gives: the default value, or empty when there is
+  no default, or an error when the field is required. A 200 that ignores a `null` is a defect. The property default does
+  this for a resource that the serializer reads (`PropertyDefaults`). A processor that reads the body itself takes the
+  value from the new model of the service (`newRule()`, `newOption()`). The service holds the default values of a new
+  record, never the processor: another transport needs them too. An empty text always means empty
 - Every REST write refuses an unknown field, a read-only field and a value of the wrong type with one
   400 that names each field (`StrictBodyResourceMetadataCollectionFactory`). Do not set
   `allow_extra_attributes` in a core resource. A read-only property with a writable twin names it with
@@ -193,6 +200,11 @@ public function getTailwindContent(): iterable {}
   and an inline `openapi:` request body, and the processor checks its keys with
   `rejectUnknownFields()` and a constant list. Never add an input class for it. `OPEN_BODIES` lists the
   older actions that still skip the check: it only shrinks
+- A REST list refuses an unknown query parameter with a 400. Declare each filter that the provider reads with
+  `parameters: ['state' => new ListFilter('...')]` on the `GetCollection`. The args of the GraphQL `collection_query`
+  are filters of the list on the base path already. The filters reach OpenAPI and the MCP tool from there
+- A `POST` that creates a record answers 201 (the default). A `POST` that runs an action on a record that exists takes
+  `status: 200`
 - Pick the status code by what went wrong (RFC 9110). 400: the request cannot be read, such as
   invalid JSON, a value of the wrong type or shape, or a bad query string or header. 401: the client
   did not prove who it is. 403: the client is known and may not do the action. 404: the record in

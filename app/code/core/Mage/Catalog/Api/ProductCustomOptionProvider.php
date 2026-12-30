@@ -23,10 +23,10 @@ final class ProductCustomOptionProvider extends \Maho\ApiPlatform\Provider
     use ProductLoaderTrait;
 
     /**
-     * @return ProductCustomOption[]|ProductCustomOption|Response
+     * @return ProductCustomOption[]|Response
      */
     #[\Override]
-    public function provide(Operation $operation, array $uriVariables = [], array $context = []): array|ProductCustomOption|Response
+    public function provide(Operation $operation, array $uriVariables = [], array $context = []): array|Response
     {
         $operationName = $operation->getName();
 
@@ -36,11 +36,6 @@ final class ProductCustomOptionProvider extends \Maho\ApiPlatform\Provider
 
         $productId = (int) ($uriVariables['productId'] ?? 0);
         $product = $this->loadProductForRead($productId);
-
-        // Single option for PUT/DELETE
-        if (isset($uriVariables['optionId'])) {
-            return $this->getOption($product, (int) $uriVariables['optionId']);
-        }
 
         return $this->getAllOptions($product);
     }
@@ -94,13 +89,6 @@ final class ProductCustomOptionProvider extends \Maho\ApiPlatform\Provider
         }
 
         return $result;
-    }
-
-    private function getOption(Mage_Catalog_Model_Product $product, int $optionId): ProductCustomOption
-    {
-        /** @var \Mage_Catalog_Service_Product_Option $service */
-        $service = Mage::getService('catalog/product_option');
-        return $this->mapOption($service->getById($product, $optionId));
     }
 
     public function mapOption(Mage_Catalog_Model_Product_Option $option, bool $valuesPreloaded = false): ProductCustomOption

@@ -28,6 +28,7 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             uriTemplate: '/url-resolver',
             security: 'true',
             description: 'Resolve a URL path to its target CMS page, category or product. Supply the path as the "path" parameter.',
+            paginationEnabled: false,
         ),
     ],
     security: 'true',

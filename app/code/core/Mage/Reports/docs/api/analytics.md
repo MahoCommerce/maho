@@ -14,12 +14,12 @@ these operations:
 | `GET /api/rest/v2/reports/explore` | Runs a report from the query string |
 | `QUERY /api/rest/v2/reports/explore` | Runs a report from a JSON body (RFC 10008) |
 | `GET /api/rest/v2/reports/saved` and `/reports/saved/{id}` | Lists or reads saved reports |
-| `POST`, `PATCH`, `PUT`, `DELETE /api/rest/v2/reports/saved...` | Creates, changes or deletes the saved reports of an administrator |
+| `POST`, `PATCH`, `DELETE /api/rest/v2/reports/saved...` | Creates, changes or deletes the saved reports of an administrator |
 | `GET /api/rest/v2/reports/explore/records` | Lists the records behind a report, such as its orders |
 | `GET /api/rest/v2/reports/explore/explain` | Lists the values that caused the change of a metric against an earlier period |
 | `POST`, `DELETE /api/rest/v2/reports/saved/{id}/pin` | Puts a saved report on the dashboard of the administrator, or takes it off |
-| `GET`, `POST`, `PATCH`, `PUT`, `DELETE /api/rest/v2/reports/annotations...` | Lists, adds, changes or deletes the notes on the days of the charts |
-| `GET`, `POST`, `PATCH`, `PUT`, `DELETE /api/rest/v2/reports/targets...` | Lists, adds, changes or deletes the monthly targets of a metric |
+| `GET`, `POST`, `PATCH`, `DELETE /api/rest/v2/reports/annotations...` | Lists, adds, changes or deletes the notes on the days of the charts |
+| `GET`, `POST`, `PATCH`, `DELETE /api/rest/v2/reports/targets...` | Lists, adds, changes or deletes the monthly targets of a metric |
 
 See [the API overview](v2/index.md) for the tokens.
 

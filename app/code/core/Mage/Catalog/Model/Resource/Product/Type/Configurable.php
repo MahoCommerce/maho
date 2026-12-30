@@ -83,6 +83,20 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
     }
 
     /**
+     * Delete the links between the configurable product $parentId and each child that is not in $childIds.
+     *
+     * @param list<int> $childIds
+     */
+    public function deleteOtherProducts(int $parentId, array $childIds): void
+    {
+        $where = ['parent_id = ?' => $parentId];
+        if ($childIds !== []) {
+            $where['product_id NOT IN(?)'] = $childIds;
+        }
+        $this->_getWriteAdapter()->delete($this->getMainTable(), $where);
+    }
+
+    /**
      * Return the IDs of the child products of $parentId that have no required options, in group 0 and by product ID
      *
      * @return array{0: array<int, int>}

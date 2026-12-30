@@ -43,10 +43,10 @@ final class ProductTierPriceProcessor extends \Maho\ApiPlatform\Processor
         if (!$operation instanceof DeleteOperationInterface) {
             foreach (RequestInput::decodeRows($context['request'] ?? null, 'tier price') as $row) {
                 $rows[] = [
-                    'website_id' => $row->int('websiteId', 'website_id') ?? 0,
+                    'website_id' => $row->int('websiteId', 'website_id'),
                     'cust_group' => ProductGroupPriceProcessor::parseGroupId($row),
-                    'price_qty' => $row->float('qty') ?? 1.0,
-                    'price' => $row->float('price') ?? 0.0,
+                    'price_qty' => $row->float('qty'),
+                    'price' => $row->float('price'),
                 ];
             }
         }

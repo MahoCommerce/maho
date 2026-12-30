@@ -105,6 +105,7 @@ describe('Catalog price rule fields', function (): void {
             'subSimpleAction' => 'to_percent',
             'subDiscountAmount' => 80,
             'stopRulesProcessing' => true,
+            'conditions' => ['type' => 'catalogrule/rule_condition_combine', 'aggregator' => 'any', 'value' => true, 'conditions' => []],
         ], $token);
 
         expect($create['status'])->toBe(201);
@@ -128,20 +129,29 @@ describe('Catalog price rule fields', function (): void {
             ->and($json['stopRulesProcessing'])->toBeTrue()
             ->and($json['conditions']['type'])->toBe('catalogrule/rule_condition_combine');
 
-        // Only the fields in the body change
-        $update = apiPut(CATR_PATH . "/{$id}", ['name' => 'Pest full catalog rule 2', 'subSimpleAction' => null], $token);
-        expect($update['status'])->toBe(200)
-            ->and($update['json']['name'])->toBe('Pest full catalog rule 2')
-            ->and($update['json']['subSimpleAction'] ?? null)->toBeNull()
-            ->and($update['json']['description'])->toBe('All fields')
-            ->and($update['json']['customerGroupIds'])->toBe([1]);
-
         // A client can send back what it read
-        expect(apiPut(CATR_PATH . "/{$id}", $update['json'], $token)['status'])->toBe(200);
+        $echo = apiPatch(CATR_PATH . "/{$id}", $json, $token);
+        expect($echo['status'])->toBe(200)
+            ->and($echo['json'])->toEqual($json);
 
         expect(apiDelete(CATR_PATH . "/{$id}", serviceToken(['catalog-price-rules/write']))['status'])->toBeForbidden();
         expect(apiDelete(CATR_PATH . "/{$id}", $token)['status'])->toBe(204)
             ->and(apiGet(CATR_PATH . "/{$id}", $token)['status'])->toBe(404);
+    });
+
+    it('changes only the fields of a PATCH, and clears a field that is null', function (): void {
+        $token = serviceToken(['catalog-price-rules/write', 'catalog-price-rules/read']);
+        $conditions = ['type' => 'catalogrule/rule_condition_combine', 'aggregator' => 'any', 'value' => true, 'conditions' => []];
+        $create = catrCreate(['description' => 'Kept', 'isActive' => true, 'toDate' => '2030-12-31', 'discountAmount' => 15, 'conditions' => $conditions], $token);
+        $path = CATR_PATH . '/' . (int) $create['json']['id'];
+
+        $patch = apiPatch($path, ['name' => 'Pest patched catalog rule', 'toDate' => null], $token);
+
+        expect($patch['status'])->toBe(200);
+        $expected = ['name' => 'Pest patched catalog rule'] + $create['json'];
+        unset($expected['toDate']);
+        expect(apiGet($path, $token)['json'])->toEqual($expected)
+            ->and(apiPatch($path, ['name' => 'x'], serviceToken(['catalog-price-rules/read']))['status'])->toBeForbidden();
     });
 
     it('is inactive by default and lists every wrong field in one answer', function (): void {
@@ -201,7 +211,7 @@ describe('Catalog price rule fields', function (): void {
         $stored = Mage::getModel('catalogrule/rule')->load($id);
         expect($stored->getConditions()->asArray()['conditions'][0]['attribute'] ?? null)->toBe('attribute_set_id');
 
-        $unknownAttribute = apiPut(CATR_PATH . "/{$id}", ['conditions' => [
+        $unknownAttribute = apiPatch(CATR_PATH . "/{$id}", ['conditions' => [
             'type' => 'catalogrule/rule_condition_combine',
             'aggregator' => 'all',
             'value' => true,
@@ -210,11 +220,11 @@ describe('Catalog price rule fields', function (): void {
         expect($unknownAttribute['status'])->toBe(422)
             ->and(catrFields($unknownAttribute))->toBe(['conditions.conditions[0].attribute']);
 
-        $wrong = apiPut(CATR_PATH . "/{$id}", ['conditions' => ['type' => 'salesrule/rule_condition_combine']], $token);
+        $wrong = apiPatch(CATR_PATH . "/{$id}", ['conditions' => ['type' => 'salesrule/rule_condition_combine']], $token);
         expect($wrong['status'])->toBe(422)
             ->and(catrFields($wrong)[0] ?? '')->toStartWith('conditions');
 
-        $reset = apiPut(CATR_PATH . "/{$id}", ['conditions' => null], $token);
+        $reset = apiPatch(CATR_PATH . "/{$id}", ['conditions' => null], $token);
         expect($reset['status'])->toBe(200)
             ->and($reset['json']['conditions']['conditions'] ?? null)->toBe([]);
     });

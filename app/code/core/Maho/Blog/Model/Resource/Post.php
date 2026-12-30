@@ -181,7 +181,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         // Strip all HTML tags from title and meta fields
         $stringFields = ['title', 'url_key', 'meta_title', 'meta_keywords', 'meta_description'];
         foreach ($stringFields as $field) {
-            if ($object->hasData($field)) {
+            if ($object->getData($field) !== null) {
                 $value = $coreHelper->filterStripTags($object->getData($field));
                 $object->setData($field, trim($value)); // Remove leading/trailing whitespace
             }

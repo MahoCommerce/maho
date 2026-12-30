@@ -11,7 +11,7 @@ declare(strict_types=1);
 namespace Mage\Review\Api;
 
 use ApiPlatform\Metadata\Operation;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Maho\ApiPlatform\Service\StoreContext;
 use Maho\ApiPlatform\Http\RequestInput;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -26,6 +26,8 @@ final class ReviewProcessor extends \Maho\ApiPlatform\Processor
         'pending' => \Mage_Review_Model_Review::STATUS_PENDING,
         'not_approved' => \Mage_Review_Model_Review::STATUS_NOT_APPROVED,
     ];
+
+    private const array MODERATION_FIELDS = ['status', 'stores'];
 
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): Review
@@ -44,7 +46,8 @@ final class ReviewProcessor extends \Maho\ApiPlatform\Processor
             );
         }
 
-        if ($operation instanceof Put && isset($uriVariables['id']) && $data instanceof Review) {
+        if ($operation instanceof Patch && isset($uriVariables['id']) && $data instanceof Review) {
+            self::rejectUnknownFields(self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables), self::MODERATION_FIELDS);
             return $this->moderateReview((int) $uriVariables['id'], $data);
         }
 

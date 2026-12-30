@@ -20,6 +20,16 @@ class Maho_Giftcard_Service_Giftcard
     public const int CUSTOMER_FAILURE_WINDOW = 3600;
 
     /**
+     * Return an unsaved gift card with the default values of a new card.
+     */
+    public function newGiftcard(): Maho_Giftcard_Model_Giftcard
+    {
+        /** @var Maho_Giftcard_Model_Giftcard $giftcard */
+        $giftcard = Mage::getModel('giftcard/giftcard');
+        return $giftcard->setStatus(Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
+    }
+
+    /**
      * @throws Mage_Core_Exception_NoSuchEntity
      */
     public function getById(int $id): Maho_Giftcard_Model_Giftcard

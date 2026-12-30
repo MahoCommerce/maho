@@ -723,4 +723,109 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
         $this->_attributes = [];
         return parent::load($object, $entityId, $attributes);
     }
+
+    /**
+     * Mark each attribute that the store view of $model inherits with useDefaultValue(), as the "Use Default"
+     * checkboxes of the admin forms do. The catalog services call it before a save.
+     *
+     * A model that is loaded for a store view holds the default value of each inherited attribute, and a save writes
+     * every value that is not empty as a store view value. An attribute is written when the store view has its own
+     * value, when $writtenCodes names it, or when its value changed after the load.
+     *
+     * @param list<string> $writtenCodes
+     */
+    public function keepInheritedValues(Mage_Catalog_Model_Abstract $model, array $writtenCodes = []): void
+    {
+        $storeId = (int) $model->getStoreId();
+        if ($storeId === Mage_Core_Model_App::ADMIN_STORE_ID) {
+            return;
+        }
+
+        /** @var array<string, Mage_Catalog_Model_Resource_Eav_Attribute> $candidates */
+        $candidates = [];
+        foreach ($this->getAttributesByCode() as $code => $attribute) {
+            $code = (string) $code;
+            if (!$attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute
+                || $attribute->isScopeGlobal()
+                || $attribute->getBackend()->isStatic()
+                || $model->getExistsStoreValueFlag($code)
+                || in_array($code, $writtenCodes, true)
+            ) {
+                continue;
+            }
+            $value = $model->getData($code);
+            if ($value !== $model->getOrigData($code)) {
+                continue;
+            }
+            // Most array values are not EAV value rows: the tier and group price
+            // backends save them to their own tables, and read `false` as "delete
+            // all the rows of the website". The sort-by backend is different: it
+            // loads a value row as an array and writes it back as a string.
+            if (is_array($value) && !$attribute->getBackend() instanceof Mage_Catalog_Model_Category_Attribute_Backend_Sortby) {
+                continue;
+            }
+            $candidates[$code] = $attribute;
+        }
+
+        $websiteValues = $this->otherWebsiteStoreValues($model, $storeId, array_filter(
+            $candidates,
+            static fn(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool => $attribute->isScopeWebsite(),
+        ));
+
+        foreach (array_keys($candidates) as $code) {
+            if (array_key_exists($code, $websiteValues)) {
+                // "Use the default value" on a website attribute deletes the rows of all
+                // the store views of the website. Another store view of the website has a
+                // value, so the save writes that website value instead.
+                $model->setData($code, $websiteValues[$code]);
+                continue;
+            }
+            $model->useDefaultValue($code);
+        }
+    }
+
+    /**
+     * Values that the other store views of the same website have for website-scope
+     * attributes, keyed by attribute code (the first store view wins).
+     *
+     * @param array<string, Mage_Catalog_Model_Resource_Eav_Attribute> $attributes
+     * @return array<string, mixed>
+     */
+    private function otherWebsiteStoreValues(Mage_Catalog_Model_Abstract $model, int $storeId, array $attributes): array
+    {
+        if ($attributes === []) {
+            return [];
+        }
+        $storeIds = array_values(array_diff(
+            array_map(intval(...), $model->getWebsiteStoreIds()),
+            [$storeId, Mage_Core_Model_App::ADMIN_STORE_ID],
+        ));
+        if ($storeIds === []) {
+            return [];
+        }
+
+        $byTable = [];
+        foreach ($attributes as $code => $attribute) {
+            $byTable[$attribute->getBackend()->getTable()][(int) $attribute->getId()] = $code;
+        }
+
+        $adapter = $this->_getReadAdapter();
+        $values = [];
+        foreach ($byTable as $table => $codesById) {
+            $select = $adapter->select()
+                ->from($table, ['attribute_id', 'value'])
+                ->where('entity_id = ?', (int) $model->getId())
+                ->where('attribute_id IN (?)', array_keys($codesById))
+                ->where('store_id IN (?)', $storeIds)
+                ->order('store_id ASC');
+            foreach ($adapter->fetchAll($select) as $row) {
+                $code = $codesById[(int) $row['attribute_id']];
+                if (!array_key_exists($code, $values)) {
+                    $values[$code] = $row['value'];
+                }
+            }
+        }
+
+        return $values;
+    }
 }

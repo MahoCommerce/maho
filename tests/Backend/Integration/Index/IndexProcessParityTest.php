@@ -8,8 +8,8 @@
 declare(strict_types=1);
 
 use ApiPlatform\Metadata\Operation;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Mage\Index\Api\IndexProcessProcessor;
 use Maho\ApiPlatform\EventListener\ApiExceptionListener;
 use Maho\ApiPlatform\Security\ApiUser;
@@ -183,7 +183,7 @@ describe('mode', function (): void {
             ->toBe(['The index has been saved.']),
         'admin grid' => fn(int $id) => expect(indexViaAdmin('massChangeMode', ['process' => [$id], 'index_mode' => 'manual']))
             ->toBe(['Total of 1 index(es) have changed index mode.']),
-        'api' => fn(int $id) => expect(indexViaApi(new Put(), $id, ['mode' => 'manual'])['body']['mode'])->toBe('manual'),
+        'api' => fn(int $id) => expect(indexViaApi(new Patch(), $id, ['mode' => 'manual'])['body']['mode'])->toBe('manual'),
     ]);
 
     it('refuses a mode that does not exist with the same message on the admin and the API', function (): void {
@@ -191,7 +191,7 @@ describe('mode', function (): void {
 
         $edit = indexViaAdmin('save', ['process' => $id, 'mode' => 'schedule']);
         $grid = indexViaAdmin('massChangeMode', ['process' => [$id], 'index_mode' => 'schedule']);
-        $api = indexViaApi(new Put(), $id, ['mode' => 'schedule']);
+        $api = indexViaApi(new Patch(), $id, ['mode' => 'schedule']);
 
         expect($api['status'])->toBe(422)
             ->and($api['body']['details']['errors'])->toBe([['field' => 'mode', 'message' => 'mode must be real_time or manual']])
@@ -203,7 +203,7 @@ describe('mode', function (): void {
 
 describe('unknown process', function (): void {
     it('refuses an unknown process on every transport', function (): void {
-        $api = indexViaApi(new Put(), 999999, ['mode' => 'manual']);
+        $api = indexViaApi(new Patch(), 999999, ['mode' => 'manual']);
         $cli = indexViaCli('no_such_index');
 
         expect($api['status'])->toBe(404)

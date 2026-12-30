@@ -1,0 +1,159 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ */
+
+declare(strict_types=1);
+
+/**
+ * PATCH changes only the fields in the body, and null resets a field (RFC 7396). This file checks the records below a
+ * product and the stock.
+ */
+
+afterAll(function (): void {
+    cleanupTestData();
+});
+
+function partsToken(): string
+{
+    return serviceToken(['products/write', 'products/delete', 'products/read', 'inventory/write']);
+}
+
+function partsProduct(string $type = 'simple'): array
+{
+    $create = apiPost('/api/rest/v2/products', [
+        'sku' => 'PEST-PARTS-' . substr(uniqid(), -8),
+        'name' => 'Pest Parts',
+        'type' => $type,
+        'price' => 10,
+    ], partsToken());
+    expect($create['status'])->toBeIn([200, 201]);
+    trackCreated('product', $create['json']['id']);
+    return $create['json'];
+}
+
+function partsPng(): string
+{
+    $image = imagecreatetruecolor(1, 1);
+    ob_start();
+    imagepng($image);
+    return base64_encode((string) ob_get_clean());
+}
+
+it('changes only the fields of a PATCH, and null resets a field', function (
+    string $path,
+    string $type,
+    array $full,
+    array $patch,
+    array $patched,
+): void {
+    $token = partsToken();
+    $base = '/api/rest/v2/products/' . partsProduct($type)['id'] . "/{$path}";
+    $created = apiPost($base, $full, $token);
+    expect($created['status'])->toBeIn([200, 201]);
+    $url = "{$base}/{$created['json']['id']}";
+
+    $change = apiPatch($url, $patch, $token);
+    $expected = array_filter($patched + $created['json'], fn(mixed $value): bool => $value !== null);
+    expect($change['status'])->toBe(200)
+        ->and($change['json'])->toEqual($expected);
+
+    $unknown = apiPatch($url, ['nope' => 1], $token);
+    expect($unknown['status'])->toBe(400)
+        ->and(apiDelete($url, $token)['status'])->toBeIn([200, 204])
+        ->and(apiPatch($url, $patch, $token)['status'])->toBe(404);
+})->with([
+    'field option' => [
+        'custom-options', 'simple',
+        ['title' => 'Text', 'type' => 'field', 'required' => true, 'sortOrder' => 3, 'price' => 2.5, 'priceType' => 'percent', 'sku' => 'txt', 'maxCharacters' => 20],
+        ['title' => 'New', 'maxCharacters' => null, 'sortOrder' => null],
+        ['title' => 'New', 'maxCharacters' => null, 'sortOrder' => 0],
+    ],
+    'downloadable link' => [
+        'downloadable-links', 'downloadable',
+        ['title' => 'File', 'price' => 4.5, 'sortOrder' => 2, 'numberOfDownloads' => 5, 'isShareable' => 1, 'linkUrl' => 'https://example.com/a.zip', 'sampleType' => 'url', 'sampleUrl' => 'https://example.com/s.zip'],
+        ['title' => 'New', 'numberOfDownloads' => null, 'sampleUrl' => null],
+        ['title' => 'New', 'numberOfDownloads' => 0, 'sampleUrl' => null, 'sampleType' => null],
+    ],
+]);
+
+it('changes only the fields of a PATCH of an image, and null resets a field', function (): void {
+    $token = partsToken();
+    $base = '/api/rest/v2/products/' . partsProduct()['id'] . '/media';
+    $first = apiPost($base, ['base64' => partsPng(), 'filename' => 'one.png'], $token)['json'];
+    $image = apiPost($base, ['base64' => partsPng(), 'filename' => 'two.png', 'label' => 'Two', 'position' => 7, 'types' => ['image'], 'disabled' => true], $token)['json'];
+
+    $patched = apiPatch("{$base}/{$image['id']}", ['label' => 'New'], $token);
+    expect($patched['status'])->toBe(200)
+        ->and($patched['json'])->toEqual(['label' => 'New'] + $image);
+
+    // A new image goes after the other images, is visible, and has no label and no role
+    $replaced = apiPatch("{$base}/{$image['id']}", ['label' => null, 'position' => null, 'disabled' => null, 'types' => []], $token);
+    expect($replaced['status'])->toBe(200)
+        ->and($replaced['json'])->toEqual(['position' => $first['position'] + 1, 'disabled' => false, 'types' => []] + array_diff_key($image, ['label' => 0]));
+
+    expect(apiPatch("{$base}/{$image['id']}", ['file' => '/x.png'], $token)['status'])->toBe(400);
+});
+
+it('sets the list of bundle selections, and keeps the ID of a selection that stays', function (): void {
+    $token = partsToken();
+    $base = '/api/rest/v2/products/' . partsProduct('bundle')['id'] . '/bundle-options';
+    [$one, $two, $three] = [partsProduct()['id'], partsProduct()['id'], partsProduct()['id']];
+    $option = apiPost($base, [
+        'title' => 'Color', 'type' => 'radio', 'required' => false, 'position' => 4,
+        'selections' => [['productId' => $one, 'qty' => 2, 'canChangeQty' => false, 'position' => 1], ['productId' => $two, 'qty' => 3, 'position' => 2]],
+    ], $token)['json'];
+    [$first, $second] = $option['selections'];
+    $url = "{$base}/{$option['id']}";
+
+    $renamed = apiPatch($url, ['title' => 'Size'], $token);
+    expect($renamed['status'])->toBe(200)
+        ->and($renamed['json'])->toEqual(['title' => 'Size'] + $option);
+
+    $changed = apiPatch($url, ['selections' => [['selectionId' => $first['selectionId'], 'position' => 1, 'qty' => 5], ['productId' => $three, 'position' => 3]]], $token);
+    expect($changed['status'])->toBe(200)
+        ->and($changed['json']['selections'])->toHaveCount(2)
+        ->and($changed['json']['selections'][0])->toEqual(['qty' => 5] + $first)
+        ->and($changed['json']['selections'][1]['productId'])->toBe($three);
+
+    // A null gives a stored selection the value of a new one
+    $reset = apiPatch($url, ['selections' => [['selectionId' => $first['selectionId'], 'qty' => null, 'canChangeQty' => null, 'position' => null]]], $token);
+    expect($reset['json']['selections'][0])->toEqual(['qty' => 1, 'canChangeQty' => true, 'position' => 0] + $first);
+
+    $foreign = apiPatch($url, ['selections' => [['selectionId' => $second['selectionId']]]], $token);
+    expect($foreign['status'])->toBe(422);
+
+    expect(apiPatch($url, ['selections' => []], $token)['json']['selections'])->toBe([]);
+});
+
+it('changes the stock of the SKU in the URI, and null takes the store configuration', function (): void {
+    $token = partsToken();
+    $sku = partsProduct()['sku'];
+    $url = "/api/rest/v2/inventory/{$sku}";
+
+    $set = apiPatch($url, ['qty' => 5, 'minQty' => 2], $token);
+    $reset = apiPatch($url, ['minQty' => null], $token);
+
+    expect($set['status'])->toBe(200)
+        ->and($set['json']['minQty'])->toEqual(2)
+        ->and($reset['status'])->toBe(200)
+        ->and($reset['json']['useConfigMinQty'])->toBeTrue()
+        ->and($reset['json']['qty'])->toEqual(5)
+        ->and(apiPatch($url, ['sku' => 'other', 'qty' => 1], $token)['status'])->toBe(400)
+        ->and(apiPatch('/api/rest/v2/inventory/PEST/NONE.1', ['qty' => 1], $token)['json']['message'] ?? '')->toContain('PEST/NONE.1');
+});
+
+it('gives a value of a custom option its default for a null, and refuses a null title', function (): void {
+    $token = partsToken();
+    $base = '/api/rest/v2/products/' . partsProduct()['id'] . '/custom-options';
+    $option = apiPost($base, ['title' => 'Size', 'type' => 'drop_down', 'values' => [['title' => 'L', 'price' => 3, 'priceType' => 'percent', 'sku' => 'l', 'sortOrder' => 9]]], $token)['json'];
+    $id = $option['values'][0]['id'];
+
+    $reset = apiPatch("{$base}/{$option['id']}", ['values' => [['id' => $id, 'price' => null, 'priceType' => null, 'sku' => null, 'sortOrder' => null]]], $token);
+    expect($reset['status'])->toBe(200)
+        ->and($reset['json']['values'][0])->toEqual(['price' => 0, 'priceType' => 'fixed', 'sku' => '', 'sortOrder' => 0] + $option['values'][0]);
+
+    expect(apiPatch("{$base}/{$option['id']}", ['values' => [['id' => $id, 'title' => null]]], $token)['status'])->toBe(422);
+});

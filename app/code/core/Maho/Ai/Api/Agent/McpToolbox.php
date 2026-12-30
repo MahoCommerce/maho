@@ -547,7 +547,7 @@ final class McpToolbox implements ToolboxInterface
 
     /**
      * The admin page of the record that a successful write tool changed or created, or null for a record
-     * without a page. The record of /orders/{id} or /orders/{id}/cancel has its id in the arguments, and
+     * without a page. The record of /orders/{id} or /products/{productId}/media/{id} has its id in the arguments, and
      * the record of a create such as /cart-price-rules has it in the result. The panel offers that page,
      * and loads it again when the administrator has it open, so the page never shows old data.
      *
@@ -560,7 +560,7 @@ final class McpToolbox implements ToolboxInterface
             return null;
         }
         $uri = (string) $this->catalog->get($name)?->getUriTemplate();
-        if (preg_match('~/([a-z0-9-]+)/\{([^}]+)\}(?:/[a-z0-9-]+)*$~', $uri, $m) === 1) {
+        if (preg_match('~^/([a-z0-9-]+)/\{([^}]+)\}~', $uri, $m) === 1) {
             [, $resource, $id] = [null, $m[1], $arguments[$m[2]] ?? null];
         } elseif ($shape['kind'] === 'create' && preg_match('~/([a-z0-9-]+)$~', $uri, $m) === 1) {
             $data = json_decode($result, true);

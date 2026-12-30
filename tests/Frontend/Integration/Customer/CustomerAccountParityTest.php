@@ -7,10 +7,11 @@
 
 declare(strict_types=1);
 
+use Symfony\Component\HttpFoundation\Request;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\GraphQl\Mutation;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Mage\Customer\Api\Address as AddressDto;
 use Mage\Customer\Api\AddressProcessor;
 use Mage\Customer\Api\Customer as CustomerDto;
@@ -475,8 +476,10 @@ describe('email change', function (): void {
             $dto = new CustomerDto();
             $dto->email = 'changed-' . $customer->getEmail();
             $dto->currentPassword = $currentPassword;
+            $body = array_filter(['email' => $dto->email, 'currentPassword' => $currentPassword], fn(?string $value): bool => $value !== null);
+            $request = Request::create('/api/rest/v2/customers/me', 'PATCH', content: (string) json_encode($body));
             return new CustomerProcessor(customerParitySecurity((int) $customer->getId()))
-                ->process($dto, new Put(name: 'update_profile'));
+                ->process($dto, new Patch(name: 'update_profile'), [], ['request' => $request]);
         });
 
         $refused = $update(null);

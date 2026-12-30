@@ -83,7 +83,7 @@ describe('POST/PUT/DELETE /api/rest/v2/customer-groups', function (): void {
 
         // Update the code.
         $newCode = 'APIEdit ' . substr(uniqid(), -6);
-        $update = apiPut("/api/rest/v2/customer-groups/{$id}", [
+        $update = apiPatch("/api/rest/v2/customer-groups/{$id}", [
             'code' => $newCode,
         ], adminToken());
         expect($update['status'])->toBeSuccessful();

@@ -80,7 +80,7 @@ it('writes the title of a store view with ?store= or X-Store-Code', function (ar
     [$small, $large] = array_column($create['json']['values'], 'id');
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}{$query}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}{$query}", [
             'title' => 'Größe',
             'values' => [['id' => $small, 'title' => 'Klein']],
         ], $token, $headers);
@@ -111,7 +111,7 @@ it('refuses a change of a field other than the title in a store view', function 
     $optionId = $create['json']['id'];
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
             'title' => 'Gravur',
             'type' => 'area',
             'required' => true,
@@ -136,7 +136,7 @@ it('accepts in a store view the body that GET returns, with a new title', functi
     try {
         $body = optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE]);
         unset($body['id'], $body['@id'], $body['@type']);
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Gravur'] + $body, $token, ['X-Store-Code' => OPTION_STORE_CODE]);
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Gravur'] + $body, $token, ['X-Store-Code' => OPTION_STORE_CODE]);
 
         expect($update['status'])->toBe(200)
             ->and($update['json']['title'])->toBe('Gravur')
@@ -153,7 +153,7 @@ it('writes the default title without a store view', function (): void {
     $optionId = $create['json']['id'];
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Monogram', 'required' => true], $token);
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Monogram', 'required' => true], $token);
 
         expect($update['status'])->toBe(200)
             ->and($update['json']['title'])->toBe('Monogram')
@@ -179,7 +179,7 @@ it('accepts in a store view the body that GET returns for a select option, with 
         unset($body['id'], $body['@id'], $body['@type']);
         $body['title'] = 'Größe';
         $body['values'][0]['title'] = 'Klein';
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $body, $token, ['X-Store-Code' => OPTION_STORE_CODE]);
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $body, $token, ['X-Store-Code' => OPTION_STORE_CODE]);
 
         expect($update['status'])->toBe(200)
             ->and($update['json']['title'])->toBe('Größe')
@@ -202,12 +202,12 @@ it('updates the values in place without a store view and keeps their store view 
     [$small, $large, $huge] = array_column($create['json']['values'], 'id');
 
     try {
-        $store = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+        $store = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
             'values' => [['id' => $small, 'title' => 'Klein']],
         ], $token);
         expect($store['status'])->toBe(200);
 
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
             'values' => [['id' => $small, 'price' => 1.0], ['id' => $large], ['title' => 'Medium', 'sortOrder' => 5]],
         ], $token);
 
@@ -236,7 +236,7 @@ it('refuses a value with an ID that is not a value of the option', function (): 
     $small = $create['json']['values'][0]['id'];
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
             'values' => [['id' => $small + 100000, 'title' => 'Large']],
         ], $token);
 
@@ -260,7 +260,7 @@ it('refuses a value ID that the list repeats', function (): void {
     $ids = array_column($create['json']['values'], 'id');
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
             'values' => [['id' => $ids[0], 'title' => 'Klein'], ['id' => $ids[0], 'title' => 'Petit']],
         ], $token);
 
@@ -285,7 +285,7 @@ it('refuses in a store view a value ID that the list repeats', function (): void
     $ids = array_column($create['json']['values'], 'id');
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
             'values' => [['id' => $ids[0], 'title' => 'Klein'], ['id' => $ids[0], 'title' => 'Petit']],
         ], $token);
 
@@ -307,8 +307,8 @@ it('writes an option with a token limited to a store view only with that store v
     $limited = serviceToken(['products/write'], [$storeId]);
 
     try {
-        $default = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Monogram'], $limited);
-        $store = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, ['title' => 'Gravur'], $limited);
+        $default = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Monogram'], $limited);
+        $store = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, ['title' => 'Gravur'], $limited);
 
         expect($default['status'])->toBe(403)
             ->and($store['status'])->toBe(200)
@@ -336,7 +336,7 @@ function optionStoreUseDefaultFixture(int $productId, string $token): array
     $optionId = $create['json']['id'];
     [$small, $large] = array_column($create['json']['values'], 'id');
     foreach ([OPTION_STORE_CODE => ['Größe', 'Klein', 'Groß'], OPTION_OTHER_STORE_CODE => ['Taille', 'Petit', 'Grand']] as $code => [$title, $smallTitle, $largeTitle]) {
-        $write = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store={$code}", [
+        $write = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store={$code}", [
             'title' => $title,
             'values' => [['id' => $small, 'title' => $smallTitle], ['id' => $large, 'title' => $largeTitle]],
         ], $token);
@@ -351,7 +351,7 @@ it('removes the store view titles of an option and of a value with useDefault', 
     [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
             'useDefault' => ['title'],
             'values' => [['id' => $small, 'useDefault' => ['title']]],
         ], $token);
@@ -380,7 +380,7 @@ it('applies useDefault to its own object only', function (): void {
     [$optionId, $small, $large] = optionStoreUseDefaultFixture($productId, $token);
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
             'values' => [['id' => $small, 'useDefault' => ['title']], ['id' => $large, 'title' => 'Riesig']],
         ], $token);
 
@@ -398,8 +398,8 @@ it('refuses useDefault without a store view', function (): void {
     [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
 
     try {
-        $option = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['useDefault' => ['title']], $token);
-        $value = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+        $option = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['useDefault' => ['title']], $token);
+        $value = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
             'values' => [['id' => $small, 'useDefault' => ['title']]],
         ], $token);
 
@@ -420,7 +420,7 @@ it('refuses a useDefault code other than title and names it', function (): void 
     [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
             'useDefault' => ['title', 'price'],
             'values' => [['id' => $small, 'useDefault' => ['sku']]],
         ], $token);
@@ -445,7 +445,7 @@ it('lets useDefault win over a title in the same object, as for a product', func
     [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
             'title' => 'Maß',
             'useDefault' => ['title'],
             'values' => [['id' => $small, 'title' => '', 'useDefault' => ['title']]],
@@ -465,7 +465,7 @@ it('refuses useDefault on a value without the ID of a value of the option', func
     [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
             'values' => [['useDefault' => ['title']], ['id' => $small + 100000, 'useDefault' => ['title']]],
         ], $token);
 
@@ -492,7 +492,7 @@ it('accepts useDefault for a title that has no store view title', function (): v
     $small = $create['json']['values'][0]['id'];
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
             'useDefault' => ['title'],
             'values' => [['id' => $small, 'useDefault' => ['title']]],
         ], $token);
@@ -517,10 +517,10 @@ it('keeps the default title of an option in a store view when the body has no ti
     $small = $create['json']['values'][0]['id'];
 
     try {
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
             'values' => [['id' => $small, 'title' => 'Klein']],
         ], $token, ['X-Store-Code' => OPTION_STORE_CODE]);
-        $default = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Dimension'], $token);
+        $default = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", ['title' => 'Dimension'], $token);
 
         expect($update['status'])->toBe(200)
             ->and($update['json']['title'])->toBe('Size')

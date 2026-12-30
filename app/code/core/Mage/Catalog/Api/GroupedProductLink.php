@@ -29,6 +29,7 @@ use ApiPlatform\Metadata\Put;
             ],
             security: 'true',
             description: 'List associated products in a grouped product',
+            paginationEnabled: false,
         ),
         new Put(
             uriTemplate: '/products/{productId}/grouped',

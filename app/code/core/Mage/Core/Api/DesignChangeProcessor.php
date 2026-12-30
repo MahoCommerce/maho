@@ -34,14 +34,7 @@ final class DesignChangeProcessor extends \Maho\ApiPlatform\Processor
         }
 
         /** @var DesignChange $data */
-        $body = $this->parseRequestBody($context['request'] ?? null);
-        $data->applyToModel($design, $oldData === null ? null : array_map(strval(...), array_keys($body)));
-        // A date sent as null removes that bound, which applyToModel() does not write
-        foreach (['dateFrom' => 'date_from', 'dateTo' => 'date_to'] as $property => $column) {
-            if (array_key_exists($property, $body) && $body[$property] === null) {
-                $design->setData($column);
-            }
-        }
+        $data->applyToModel($design, $this->sentProperties($operation, $context), $oldData === null ? null : $service->newDesignChange());
         if ($design->getStoreId() !== null) {
             $this->validateEntityStoreAccess([$design->getStoreId()], $user, 'design change');
         }

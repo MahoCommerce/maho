@@ -150,9 +150,13 @@ describe('Customer customAttributes (REST)', function (): void {
         $read = apiGet("/api/rest/v2/customers/{$id}", adminToken());
         expect($read['json']['customAttributes'][CUSTOM_ATTR_CUSTOMER_CODE] ?? null)->toBe('RN-123');
 
-        $update = apiPut("/api/rest/v2/customers/{$id}", ['customAttributes' => [CUSTOM_ATTR_CUSTOMER_CODE => 'RN-456']], adminToken());
+        $update = apiPatch("/api/rest/v2/customers/{$id}", ['customAttributes' => [CUSTOM_ATTR_CUSTOMER_CODE => 'RN-456']], adminToken());
         expect($update['status'])->toBeSuccessful()
             ->and($update['json']['customAttributes'][CUSTOM_ATTR_CUSTOMER_CODE] ?? null)->toBe('RN-456');
+
+        $clear = apiPatch("/api/rest/v2/customers/{$id}", ['customAttributes' => [CUSTOM_ATTR_CUSTOMER_CODE => null]], adminToken());
+        expect($clear['status'])->toBe(200)
+            ->and($clear['json']['customAttributes'][CUSTOM_ATTR_CUSTOMER_CODE] ?? null)->toBeNull();
     });
 
     it('refuses a code that is not a custom attribute, and a system attribute', function (): void {
@@ -337,8 +341,8 @@ describe('Storefront customAttributes (REST)', function (): void {
     it('lets a customer update an attribute of the account form, and not one of the admin form', function (): void {
         $id = (int) customAttrTestCreateCustomer()['json']['id'];
 
-        $update = apiPut('/api/rest/v2/customers/me', ['customAttributes' => [CUSTOM_ATTR_STOREFRONT_CODE => 'VR-2']], customerToken($id));
-        $refused = apiPut('/api/rest/v2/customers/me', ['customAttributes' => [CUSTOM_ATTR_CUSTOMER_CODE => 'RN-2']], customerToken($id));
+        $update = apiPatch('/api/rest/v2/customers/me', ['customAttributes' => [CUSTOM_ATTR_STOREFRONT_CODE => 'VR-2']], customerToken($id));
+        $refused = apiPatch('/api/rest/v2/customers/me', ['customAttributes' => [CUSTOM_ATTR_CUSTOMER_CODE => 'RN-2']], customerToken($id));
 
         expect($update['status'])->toBeSuccessful()
             ->and($update['json']['customAttributes'][CUSTOM_ATTR_STOREFRONT_CODE] ?? null)->toBe('VR-2')

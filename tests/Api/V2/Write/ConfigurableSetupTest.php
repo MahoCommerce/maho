@@ -224,7 +224,7 @@ describe('Configurable Setup, Setup', function (): void {
     });
 
     it('sets the super attributes and the children in one request', function (): void {
-        $response = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $response = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [$this->code],
             'childProductIds' => $this->childIds,
         ], $this->token);
@@ -235,10 +235,28 @@ describe('Configurable Setup, Setup', function (): void {
         expect(configurableSetupSuperAttributeRows($this->configurableId))->toBe(1);
     });
 
+    it('keeps the children that a request leaves out, and removes them for an empty list', function (): void {
+        $url = "/api/rest/v2/products/{$this->configurableId}/configurable";
+        apiPatch($url, ['superAttributes' => [$this->code], 'childProductIds' => $this->childIds], $this->token);
+
+        $kept = apiPatch($url, ['superAttributes' => [$this->code]], $this->token);
+        // The product does not show a child with a required option, but the child has a link
+        $resource = Mage::getSingleton('core/resource');
+        $resource->getConnection('core_write')->update($resource->getTableName('catalog/product'), ['required_options' => 1], ['entity_id = ?' => $this->childIds[0]]);
+        $removed = apiPatch($url, ['childProductIds' => []], $this->token);
+        $links = Mage::getResourceSingleton('catalog/product_type_configurable')->getParentIdsByChild($this->childIds);
+
+        expect($kept['json']['childProductIds'])->toEqualCanonicalizing($this->childIds)
+            ->and($removed['status'])->toBe(200)
+            ->and($removed['json']['childProductIds'])->toBe([])
+            ->and($links)->toBe([])
+            ->and($removed['json']['superAttributes'])->toBe([$this->code]);
+    });
+
     it('rejects a super attribute outside the attribute set of the product', function (): void {
         $this->otherAttribute = configurableSetupCreateAttribute(false);
 
-        $response = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $response = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [(string) $this->otherAttribute->getAttributeCode()],
         ], $this->token);
 
@@ -247,20 +265,20 @@ describe('Configurable Setup, Setup', function (): void {
     });
 
     it('rejects other super attributes than the saved ones, and accepts the same ones again', function (): void {
-        $first = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $first = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [$this->code],
             'childProductIds' => [$this->childIds[0]],
         ], $this->token);
         expect($first['status'])->toBe(200);
 
         $this->otherAttribute = configurableSetupCreateAttribute();
-        $other = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $other = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [(string) $this->otherAttribute->getAttributeCode()],
             'childProductIds' => $this->childIds,
         ], $this->token);
         expect($other['status'])->toBe(409);
 
-        $same = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $same = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [$this->code],
             'childProductIds' => $this->childIds,
         ], $this->token);
@@ -272,7 +290,7 @@ describe('Configurable Setup, Setup', function (): void {
     it('rejects a super attribute that cannot configure products', function (): void {
         $this->otherAttribute = configurableSetupCreateAttribute(true, false);
 
-        $response = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $response = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [(string) $this->otherAttribute->getAttributeCode()],
         ], $this->token);
 
@@ -281,7 +299,7 @@ describe('Configurable Setup, Setup', function (): void {
     });
 
     it('assigns children when the saved super attribute can no longer configure products', function (): void {
-        $first = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $first = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [$this->code],
             'childProductIds' => [$this->childIds[0]],
         ], $this->token);
@@ -290,7 +308,7 @@ describe('Configurable Setup, Setup', function (): void {
         Mage::getModel('catalog/resource_eav_attribute')->load((int) $this->attribute->getId())->setIsConfigurable(0)->save();
         Mage::getSingleton('eav/config')->clear();
 
-        $second = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $second = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [$this->code],
             'childProductIds' => $this->childIds,
         ], $this->token);
@@ -299,7 +317,7 @@ describe('Configurable Setup, Setup', function (): void {
     });
 
     it('rejects other super attributes when a saved one is not in the attribute set of the product', function (): void {
-        $first = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $first = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [$this->code],
             'childProductIds' => [$this->childIds[0]],
         ], $this->token);
@@ -317,7 +335,7 @@ describe('Configurable Setup, Setup', function (): void {
             ['entity_id = ?' => $this->configurableId],
         );
 
-        $second = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $second = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [(string) $this->otherAttribute->getAttributeCode()],
         ], $this->token);
 
@@ -326,17 +344,17 @@ describe('Configurable Setup, Setup', function (): void {
     });
 
     it('rejects super attributes that are not a list of codes', function (string $key, mixed $value): void {
-        $response = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [$key => $value], $this->token);
+        $response = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [$key => $value], $this->token);
 
         expect($response['status'])->toBe(400);
         expect(configurableSetupSuperAttributeRows($this->configurableId))->toBe(0);
     })->with([
         'a super attribute that is not a code' => ['superAttributes', [['color']]],
-        'super attributes that are not a list' => ['super_attributes', 'color'],
+        'super attributes that are not a list' => ['superAttributes', 'color'],
     ]);
 
     it('saves no super attribute when the children cannot be assigned', function (): void {
-        $response = apiPut("/api/rest/v2/products/{$this->configurableId}/configurable", [
+        $response = apiPatch("/api/rest/v2/products/{$this->configurableId}/configurable", [
             'superAttributes' => [$this->code],
             'childProductIds' => [999999999],
         ], $this->token);

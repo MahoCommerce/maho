@@ -165,16 +165,9 @@ final class ShipmentProcessor extends \Maho\ApiPlatform\Processor
         return Shipment::fromModel($shipment);
     }
 
-    /**
-     * Build a track from trackNumber, carrierCode and title. The carrier defaults to custom, the title to the carrier.
-     */
     private function buildTrack(RequestInput $track): \Mage_Sales_Model_Order_Shipment_Track
     {
-        $carrierCode = $track->string('carrierCode') ?? \Mage_Sales_Model_Order_Shipment_Track::CUSTOM_CARRIER_CODE;
-
-        return \Mage::getModel('sales/order_shipment_track')
-            ->setCarrierCode($carrierCode)
-            ->setTitle($track->string('title') ?? $carrierCode)
-            ->setNumber($track->string('trackNumber') ?? '');
+        return \Mage::getService('sales/order_document')
+            ->newTrack($track->string('trackNumber') ?? '', $track->string('carrierCode'), $track->string('title'));
     }
 }

@@ -13,6 +13,8 @@ declare(strict_types=1);
 namespace Mage\Tax\Api;
 
 use Maho\ApiPlatform\CrudProcessor;
+use Maho\ApiPlatform\CrudResource;
+use Maho\ApiPlatform\Security\ApiUser;
 
 final class TaxRuleProcessor extends CrudProcessor
 {
@@ -20,6 +22,27 @@ final class TaxRuleProcessor extends CrudProcessor
     protected function loadModel(int $id): \Mage_Tax_Model_Calculation_Rule
     {
         return $this->service()->getById($id);
+    }
+
+    /**
+     * The rule saves its rates and its classes together, so a PATCH of one list needs the stored values of the others.
+     */
+    #[\Override]
+    protected function beforeSave(object $model, CrudResource $data, ApiUser $user): void
+    {
+        /** @var \Mage_Tax_Model_Calculation_Rule $model */
+        if (!$model->hasCalculationData()) {
+            return;
+        }
+        foreach ([
+            'customerTaxClassIds' => ['tax_customer_class', $model->getCustomerTaxClasses(...)],
+            'productTaxClassIds' => ['tax_product_class', $model->getProductTaxClasses(...)],
+            'taxRateIds' => ['tax_rate', $model->getRates(...)],
+        ] as $property => [$field, $storedIds]) {
+            if (!$this->isWritten($property)) {
+                $model->setData($field, array_values(array_unique($storedIds())));
+            }
+        }
     }
 
     #[\Override]

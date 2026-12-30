@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Review\Api;
 
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\Config\ApiResource;
@@ -20,7 +21,6 @@ use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
@@ -37,6 +37,7 @@ use Maho\ApiPlatform\CrudResource;
             ],
             security: 'true',
             description: 'Get reviews for a product',
+            paginationItemsPerPage: 10,
         ),
         new Get(
             uriTemplate: '/reviews/{id}',
@@ -56,6 +57,7 @@ use Maho\ApiPlatform\CrudResource;
             name: 'my_reviews',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('reviews/read')",
             description: 'Get current customer submitted reviews',
+            paginationEnabled: false,
         ),
         // Moderation queue: backend callers with reviews/read see all
         // reviews across stores (optional ?status= filter); everyone else gets
@@ -65,14 +67,17 @@ use Maho\ApiPlatform\CrudResource;
             name: 'list_reviews',
             security: 'true',
             description: 'List reviews across stores, newest first (admin/service tokens with reviews/read; optional status=pending|approved|not_approved filter)',
+            paginationItemsPerPage: 10,
         ),
         // Moderation: deliberately no ROLE_CUSTOMER in the expression, and the
         // permission voter only grants 'reviews/write' to API-key users, so
         // customer tokens can never reach the status write path.
-        new Put(
+        new Patch(
             uriTemplate: '/reviews/{id}',
             security: "is_granted('ROLE_ADMIN') or is_granted('reviews/write')",
-            description: 'Moderate a review: set status to approved, pending or not_approved (admin/service tokens only)',
+            description: 'Moderate a review: set status to approved, pending or not_approved, and/or the stores that show it (admin/service tokens only). The text of the customer cannot change',
+            // The processor loads the record itself
+            read: false,
         ),
     ],
     graphQlOperations: [
@@ -150,7 +155,7 @@ class Review extends CrudResource
     #[ApiProperty(description: 'CAPTCHA token from the client-side widget, when the store uses a CAPTCHA', readable: false, extraProperties: ['computed' => true])]
     public ?string $captchaToken = null;
 
-    /** approved | pending | not_approved. Writable through the moderation Put only; submit always forces pending. */
+    /** approved | pending | not_approved. Writable through the moderation Patch only; submit always forces pending. */
     #[ApiProperty(securityPostDenormalize: "is_granted('ROLE_ADMIN') or is_granted('reviews/write')", extraProperties: [EnumSource::KEY => ['approved', 'pending', 'not_approved'], 'computed' => true])]
     public ?string $status = null;
 
@@ -166,7 +171,7 @@ class Review extends CrudResource
     public ?array $ratings = null;
 
     /**
-     * Store ids the review is assigned to. Writable on the moderation Put only
+     * Store ids the review is assigned to. Writable on the moderation Patch only
      * (accepts store ids, codes, or ['all']); public submit ignores it and
      * always assigns the current store.
      *

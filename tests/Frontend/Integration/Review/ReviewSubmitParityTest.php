@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\GraphQl\Mutation;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Mage\Review\Api\Review;
 use Mage\Review\Api\ReviewProcessor;
 use Maho\ApiPlatform\Security\ApiUser;
@@ -366,9 +366,9 @@ describe('moderation', function (): void {
 
         $data = new Review();
         $data->status = 'approved';
-        $request = AdminApiParity::jsonRequest('PUT', "/api/rest/v2/reviews/{$reviews['api']}", ['status' => 'approved']);
+        $request = AdminApiParity::jsonRequest('PATCH', "/api/rest/v2/reviews/{$reviews['api']}", ['status' => 'approved']);
         $api = AdminApiParity::api($request, fn(): Review => new ReviewProcessor(AdminApiParity::adminSecurity())
-            ->process($data, new Put(), ['id' => $reviews['api']], ['request' => $request]));
+            ->process($data, new Patch(), ['id' => $reviews['api']], ['request' => $request]));
         $admin = AdminApiParity::admin(Mage_Adminhtml_Catalog_Product_ReviewController::class, 'massUpdateStatus', [
             'reviews' => [$reviews['admin']],
             'status' => Mage_Review_Model_Review::STATUS_APPROVED,

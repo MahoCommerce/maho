@@ -7,7 +7,8 @@
 
 declare(strict_types=1);
 
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use Mage\CatalogInventory\Api\StockUpdate;
 use Mage\CatalogInventory\Api\StockUpdateProcessor;
 use Tests\Helpers\AdminApiParity;
@@ -65,9 +66,13 @@ function stockViaAdmin(Mage_Catalog_Model_Product $product, array $stockData): a
  */
 function stockViaApi(array $body, bool $bulk = false): array
 {
-    $request = AdminApiParity::jsonRequest('PUT', '/api/rest/v2/inventory' . ($bulk ? '/bulk' : ''), $body);
+    $sku = $body['sku'] ?? '';
+    unset($body['sku']);
+    $request = $bulk
+        ? AdminApiParity::jsonRequest('POST', '/api/rest/v2/inventory/bulk', $body)
+        : AdminApiParity::jsonRequest('PATCH', '/api/rest/v2/inventory/' . $sku, $body);
     return AdminApiParity::api($request, fn(): StockUpdate => new StockUpdateProcessor(AdminApiParity::adminSecurity())
-        ->process(null, new Put(name: $bulk ? 'bulk' : 'single'), [], ['request' => $request]));
+        ->process(null, $bulk ? new Post() : new Patch(), $bulk ? [] : ['sku' => $sku], ['request' => $request]));
 }
 
 function stockParityCleanup(): void

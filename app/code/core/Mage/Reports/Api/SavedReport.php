@@ -19,7 +19,6 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
 
@@ -44,18 +43,11 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             security: "is_granted('ROLE_ADMIN')",
             description: 'Save a report for the administrator of the token. Required: name and request, which takes the keys of the report tool',
         ),
-        // Before Put: the MCP update tool comes from the first update operation
         new Patch(
             uriTemplate: '/reports/saved/{id}',
             requirements: ['id' => '\d+'],
             security: "is_granted('ROLE_ADMIN')",
             description: 'Change some fields of an own saved report (JSON merge patch). A request in the body replaces the stored request',
-        ),
-        new Put(
-            uriTemplate: '/reports/saved/{id}',
-            requirements: ['id' => '\d+'],
-            security: "is_granted('ROLE_ADMIN')",
-            description: 'Replace an own saved report: a field that the body leaves out gets its default value. Use PATCH to change only some fields',
         ),
         new Delete(
             uriTemplate: '/reports/saved/{id}',

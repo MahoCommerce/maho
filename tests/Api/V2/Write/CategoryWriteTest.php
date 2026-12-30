@@ -75,7 +75,7 @@ describe('Category CRUD Lifecycle (REST)', function (): void {
         expect($read['json']['name'])->toBe("Pest Test Category {$suffix}");
 
         // 3. Update
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}", [
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}", [
             'name' => "Pest Test Category Updated {$suffix}",
         ], $token);
         expect($update['status'])->toBe(200);
@@ -103,7 +103,7 @@ describe('Category CRUD Lifecycle (REST)', function (): void {
             return (int) $create['json']['id'];
         }, ['Pest Move Parent', 'Pest Move Child']);
 
-        expect(apiPut("/api/rest/v2/categories/{$categoryId}", ['parentId' => $parentId], $token)['status'])->toBe(200);
+        expect(apiPatch("/api/rest/v2/categories/{$categoryId}", ['parentId' => $parentId], $token)['status'])->toBe(200);
 
         // The API reads the parent from the path, so only the column shows a wrong parent
         $resource = Mage::getSingleton('core/resource');

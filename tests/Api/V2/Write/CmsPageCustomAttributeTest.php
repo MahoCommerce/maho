@@ -91,13 +91,18 @@ describe('CMS page customAttributes (REST)', function (): void {
         expect($read['json']['customAttributes'][CMS_FIELD_TEXT_CODE] ?? null)->toBe('SPRING26')
             ->and($read['json']['customAttributes'][CMS_FIELD_MULTI_CODE] ?? null)->toBe(array_map(intval(...), $seasons));
 
-        $update = apiPut("/api/rest/v2/cms-pages/{$pageId}", ['customAttributes' => [CMS_FIELD_TEXT_CODE => null]], $token);
+        $update = apiPatch("/api/rest/v2/cms-pages/{$pageId}", ['customAttributes' => [CMS_FIELD_TEXT_CODE => null]], $token);
         expect($update['status'])->toBe(200)
             ->and($update['json']['customAttributes'] ?? [])->not->toHaveKey(CMS_FIELD_TEXT_CODE)
             ->and($update['json']['customAttributes'] ?? [])->toHaveKey(CMS_FIELD_MULTI_CODE);
 
         $guest = apiGet("/api/rest/v2/cms-pages/{$pageId}");
         expect($guest['json']['customAttributes'] ?? null)->toBeNull();
+
+        // A null resets every custom attribute
+        $reset = apiPatch("/api/rest/v2/cms-pages/{$pageId}", ['customAttributes' => null], $token);
+        expect($reset['status'])->toBe(200)
+            ->and($reset['json']['customAttributes'] ?? [])->toBe([]);
     });
 
     it('refuses a code that is not a page attribute, and a value that is not an option', function (): void {

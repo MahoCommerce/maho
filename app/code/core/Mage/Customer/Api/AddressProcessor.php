@@ -72,15 +72,53 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
             }
             return null;
         }
-        return $this->save($data, $customerId, $operation instanceof Post ? null : $address);
+        if ($address === null || $operation instanceof Post) {
+            return $this->save($data, $customerId, null);
+        }
+        $sent = $this->sentProperties($operation, $context) ?? [];
+        $isAttributeReset = self::isSent('customAttributes', $sent) && $data->customAttributes === null;
+        $data = $this->merge(Address::fromCustomerAddress($address, $this->getCustomerService()->getById($customerId)), $data, $sent);
+        return $this->save($data, $customerId, $address, $isAttributeReset);
     }
 
-    private function save(Address $data, int $customerId, ?\Mage_Customer_Model_Address $address): Address
+    /**
+     * Put the properties $sent of $data into $stored, the address that the customer has now.
+     *
+     * @param list<string> $sent
+     */
+    private function merge(Address $stored, Address $data, array $sent): Address
+    {
+        // Without the field, the stored values stay: the form of the current group is not checked again
+        $stored->customAttributes = null;
+        $hadRegionId = $stored->regionId !== null;
+        foreach ($sent as $property) {
+            $stored->{$property} = $data->{$property};
+        }
+        $stored->isDefaultBilling ??= false;
+        $stored->isDefaultShipping ??= false;
+        // An empty ID changes nothing in an address without an ID
+        $this->matchRegion($stored, self::isSent('region', $sent), self::isSent('regionId', $sent) && ($hadRegionId || $stored->regionId));
+        return $stored;
+    }
+
+    /**
+     * The region ID wins over the region name, so a change of one of them alone removes the stored value of the other.
+     */
+    private function matchRegion(Address $address, bool $isRegionSent, bool $isRegionIdSent): void
+    {
+        if ($isRegionSent && !$isRegionIdSent) {
+            $address->regionId = null;
+        } elseif ($isRegionIdSent && !$isRegionSent) {
+            $address->region = null;
+        }
+    }
+
+    private function save(Address $data, int $customerId, ?\Mage_Customer_Model_Address $address, bool $isAttributeReset = false): Address
     {
         $address ??= \Mage::getModel('customer/address');
         // The custom attributes of the address follow the forms of the customer group
         $address->setCustomerId($customerId);
-        $this->populateAddressFromDto($address, $data);
+        $this->populateAddressFromDto($address, $data, $isAttributeReset);
         $address->setIsDefaultBilling($data->isDefaultBilling)
             ->setIsDefaultShipping($data->isDefaultShipping);
         $this->getService()->save($address);
@@ -110,7 +148,7 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         }
     }
 
-    private function populateAddressFromDto(\Mage_Customer_Model_Address $address, Address $data): void
+    private function populateAddressFromDto(\Mage_Customer_Model_Address $address, Address $data, bool $isAttributeReset): void
     {
         $this->normalizeAddressData($data);
         $address->setFirstname($data->firstname);
@@ -124,7 +162,6 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         $address->setCountryId($data->countryId);
         $address->setTelephone($data->telephone);
 
-        // Optional attributes: null means untouched (partial update), '' clears
         $optional = [
             'prefix' => $data->prefix,
             'middlename' => $data->middlename,
@@ -133,17 +170,16 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
             'vat_id' => $data->vatId,
         ];
         foreach ($optional as $field => $value) {
-            if ($value !== null) {
-                $address->setData($field, $value === '' ? null : $value);
-            }
+            $address->setData($field, $value === '' ? null : $value);
         }
 
         // A new address gets the required attributes of its form, as in the address book
-        if ($data->customAttributes !== null || !$address->getId()) {
+        if ($data->customAttributes !== null || $isAttributeReset || !$address->getId()) {
             CustomAttributes::apply(
                 $address,
                 $this->hasBackendAccess('addresses') ? 'adminhtml_customer_address' : 'customer_address_edit',
                 $data->customAttributes ?? [],
+                isReplace: $isAttributeReset,
             );
         }
     }
@@ -178,6 +214,7 @@ final class AddressProcessor extends \Maho\ApiPlatform\Processor
         if (array_key_exists('regionId', $args)) {
             $dto->regionId = $input->int('regionId');
         }
+        $this->matchRegion($dto, isset($args['region']), isset($args['regionId']));
         foreach (['isDefaultBilling', 'isDefaultShipping'] as $flag) {
             $value = $input->bool($flag);
             if ($value !== null) {

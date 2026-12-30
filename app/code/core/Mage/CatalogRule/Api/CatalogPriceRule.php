@@ -18,8 +18,8 @@ use Maho\ApiPlatform\Metadata\ValueLists;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response as OpenApiResponse;
@@ -61,12 +61,12 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             description: 'Create a catalog price rule. Required: name, websiteIds, customerGroupIds. The rule is inactive by default. '
                 . 'Saving a rule does not change product prices: call POST /catalog-price-rules/apply after the rules are complete',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/catalog-price-rules/{id}',
             requirements: ['id' => '\d+'],
             deserialize: false,
             security: "is_granted('ROLE_ADMIN') or is_granted('catalog-price-rules/write')",
-            description: 'Update a catalog price rule. Only the fields in the body change. A conditions tree in the body replaces the stored tree, and null resets it to an empty tree. '
+            description: 'Change some fields of a catalog price rule (JSON merge patch): only the fields in the body change. A conditions tree in the body replaces the stored tree, and null resets it to an empty tree. '
                 . 'Saving a rule does not change product prices: call POST /catalog-price-rules/apply after the rules are complete',
         ),
         new Delete(

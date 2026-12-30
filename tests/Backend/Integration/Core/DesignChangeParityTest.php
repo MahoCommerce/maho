@@ -10,7 +10,7 @@ declare(strict_types=1);
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Mage\Core\Api\DesignChange;
 use Mage\Core\Api\DesignChangeProcessor;
 use Mage\Core\Api\DesignChangeProvider;
@@ -39,13 +39,13 @@ function designChangeViaAdmin(array $fields, ?int $id = null): array
  */
 function designChangeViaApi(array $body, ?int $id = null, ?array $allowedStoreIds = null): array
 {
-    $request = AdminApiParity::jsonRequest($id ? 'PUT' : 'POST', '/api/rest/v2/design-changes' . ($id ? "/{$id}" : ''), $body);
+    $request = AdminApiParity::jsonRequest($id ? 'PATCH' : 'POST', '/api/rest/v2/design-changes' . ($id ? "/{$id}" : ''), $body);
     $dto = new DesignChange();
     foreach ($body as $property => $value) {
         $dto->{$property} = $value;
     }
     return AdminApiParity::api($request, fn(): ?DesignChange => new DesignChangeProcessor(AdminApiParity::adminSecurity($allowedStoreIds))
-        ->process($dto, $id ? new Put() : new Post(), $id ? ['id' => $id] : [], ['request' => $request]));
+        ->process($dto, $id ? new Patch() : new Post(), $id ? ['id' => $id] : [], ['request' => $request]));
 }
 
 /**

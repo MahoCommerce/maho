@@ -27,7 +27,8 @@ use Mage_Catalog_Model_Product_Option as Option;
  * A value that a client gives to a custom option of the select type, with the fields that the client sent.
  * option_type_id names an existing value, price_type is fixed or percent, and use_default lists the fields whose
  * store view value goes back to the default value.
- * @phpstan-type NewValue array{option_type_id?: int, title?: string, price?: float, price_type?: string, sku?: string, sort_order?: int, use_default?: list<string>}
+ * A null gives the field the value of a new option value.
+ * @phpstan-type NewValue array{option_type_id?: int, title?: string|null, price?: float|null, price_type?: string|null, sku?: string|null, sort_order?: int|null, use_default?: list<string>}
  */
 class Mage_Catalog_Service_Product_Option
 {
@@ -37,6 +38,16 @@ class Mage_Catalog_Service_Product_Option
     ];
 
     private const array VALUE_FIELDS = ['title', 'price', 'price_type', 'sku', 'sort_order'];
+
+    /**
+     * Return an unsaved option with the default values of a new option.
+     */
+    public function newOption(): Option
+    {
+        /** @var Option $option */
+        $option = Mage::getModel('catalog/product_option');
+        return $option->addData(['is_require' => false, 'sort_order' => 0, 'price' => 0.0, 'price_type' => 'fixed']);
+    }
 
     /**
      * Load the option $optionId of $product, with its title and price in the store view of $product.
@@ -374,10 +385,13 @@ class Mage_Catalog_Service_Product_Option
         $errors = new Mage_Core_Exception_Input();
         $used = [];
         foreach (array_values($newValues ?? []) as $index => $row) {
+            $newValue = ['title' => '', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => $index];
             $fields = array_intersect_key($row, array_flip(self::VALUE_FIELDS));
+            foreach ($fields as $field => $value) {
+                $fields[$field] = $value ?? $newValue[$field];
+            }
             if (!isset($row['option_type_id'])) {
-                $data['values'][] = $fields
-                    + ['title' => '', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => $index, 'option_type_id' => '-1', 'is_delete' => ''];
+                $data['values'][] = $fields + $newValue + ['option_type_id' => '-1', 'is_delete' => ''];
                 continue;
             }
             if (isset($used[$row['option_type_id']])) {

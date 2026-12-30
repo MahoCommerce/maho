@@ -33,6 +33,22 @@ class Mage_Eav_Service_Attribute
     }
 
     /**
+     * Return the default value that the attribute tables give to $column, or null when there is none.
+     */
+    public function getColumnDefault(Attribute $attribute, string $column): ?string
+    {
+        $resource = $attribute->getResource();
+        $tables = [$resource->getMainTable(), $resource->getTable($resource->getAdditionalAttributeTable((int) $attribute->getEntityTypeId()))];
+        foreach ($tables as $table) {
+            $description = $resource->getReadConnection()->describeTable($table)[$column] ?? null;
+            if ($description !== null) {
+                return $description['DEFAULT'] === null ? null : (string) $description['DEFAULT'];
+            }
+        }
+        return null;
+    }
+
+    /**
      * @throws Mage_Core_Exception_NoSuchEntity when $id is not an attribute of the entity type $entityTypeCode
      */
     public function getById(int $id, string $entityTypeCode): Attribute
@@ -212,7 +228,6 @@ class Mage_Eav_Service_Attribute
             $payload['value'][$id] = $option['labels'];
             $payload['order'][$id] = $option['order'];
         }
-        $lastOrder = max([0, ...$payload['order']]);
 
         foreach ($changes as $key => $change) {
             $isNew = !isset($options[$key]);
@@ -239,10 +254,9 @@ class Mage_Eav_Service_Attribute
 
             if (isset($change['order'])) {
                 $payload['order'][$key] = $change['order'];
-            } elseif ($isNew) {
-                $payload['order'][$key] = $lastOrder + 1;
+            } elseif ($isNew || array_key_exists('order', $change)) {
+                $payload['order'][$key] = max([0, ...array_values(array_diff_key($payload['order'], [$key => true]))]) + 1;
             }
-            $lastOrder = max($lastOrder, (int) $payload['order'][$key]);
 
             if (isset($change['default'])) {
                 $others = array_values(array_diff($defaults, [$key]));

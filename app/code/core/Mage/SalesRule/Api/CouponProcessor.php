@@ -43,6 +43,8 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
         'applyToShipping' => ['apply_to_shipping', 'bool'],
     ];
 
+    private const array GRAPHQL_NULL_FIELDS = ['usageLimit', 'usagePerCustomer', 'fromDate', 'toDate', 'sortOrder', 'discountQty', 'discountStep', 'simpleFreeShipping', 'expirationDate'];
+
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?Coupon
     {
@@ -56,7 +58,13 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
         return match (true) {
             str_contains($name, 'validate') => $this->validate($fields->string('code') ?? '', $fields->int('cartId')),
             $name === 'delete', $operation instanceof Delete => $this->delete($id),
-            $name === 'update', isset($uriVariables['id']) => $this->update($id, $input),
+            // The GraphQL mutation ignores a null, except for the fields that it can clear
+            $name === 'update' => $this->update($id, array_filter(
+                $input,
+                static fn(mixed $value, string $field): bool => $value !== null || in_array($field, self::GRAPHQL_NULL_FIELDS, true),
+                ARRAY_FILTER_USE_BOTH,
+            )),
+            isset($uriVariables['id']) => $this->update($id, $input),
             default => $this->create($input),
         };
     }
@@ -69,25 +77,17 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
         /** @var \Mage_SalesRule_Service_Rule $service */
         $service = \Mage::getService('salesrule/rule');
         $errors = new \Mage_Core_Exception_Input();
-        $input = RequestInput::of($data);
-        $code = $input->string('code') ?? '';
-        $description = $input->string('description');
-
-        $rule = $service->newRule()->setIsActive()->setName($description ?? mb_substr("Coupon: {$code}", 0, 255))->setDescription($description ?? '');
-        // Without scope fields, a coupon is for all groups and for the website of the current store only
-        $rule->setCustomerGroupIds(\Mage::getResourceModel('customer/group_collection')->getAllIds())
-            ->setWebsiteIds([\Maho\ApiPlatform\Service\StoreContext::getStore()->getWebsiteId()]);
-        $this->readFields($rule, $data + ['discountType' => ''], $errors);
-        $rule->setDiscountAmount($input->float('discountAmount') ?? 0.0);
-
+        $rule = $service->newCouponRule();
         /** @var \Mage_SalesRule_Model_Coupon $coupon */
         $coupon = \Mage::getModel('salesrule/coupon');
-        $coupon->setIsPrimary()->setCode($code);
-        $this->readExpirationDate($coupon, $data, $errors);
+        $coupon->setIsPrimary();
+        $this->readFields($coupon, $rule, $this->withDefaults($data, true), $errors);
         return Coupon::fromModel($service->getCouponById((int) $service->saveCoupon($coupon, $rule, $errors)->getId()));
     }
 
     /**
+     * Change the fields of $data only.
+     *
      * @param array<string, mixed> $data
      */
     private function update(int $id, array $data): Coupon
@@ -99,25 +99,40 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
         $service = \Mage::getService('salesrule/rule');
         [$coupon, $rule] = $this->loadWritable($service, $id);
         $errors = new \Mage_Core_Exception_Input();
-        $input = RequestInput::of($data);
-
-        $description = $input->string('description');
-        if ($description !== null) {
-            $rule->setDescription($description)->setName($description);
-        }
-        $this->readFields($rule, $data, $errors);
-        $discountAmount = $input->float('discountAmount');
-        if ($discountAmount !== null) {
-            $rule->setDiscountAmount($discountAmount);
-        }
-        $code = $input->string('code');
-        if ($code !== null) {
-            $coupon->setCode($code);
-        }
-        $this->readExpirationDate($coupon, $data, $errors);
+        $this->readFields($coupon, $rule, $this->withDefaults($data, false), $errors);
         $service->saveCoupon($coupon, $rule, $errors);
 
         return Coupon::fromModel($service->getCouponById($id));
+    }
+
+    /**
+     * Replace each null of $data with the value that a new coupon has. With $isComplete, add the fields that $data
+     * leaves out too. A new coupon is for the website of the current store.
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
+    private function withDefaults(array $data, bool $isComplete): array
+    {
+        /** @var \Mage_SalesRule_Model_Rule $newRule */
+        $newRule = \Mage::getService('salesrule/rule')->newCouponRule();
+        $defaults = [
+            // The empty texts make the service and readFields() ask for a value
+            'code' => '',
+            'discountType' => '',
+            'discountAmount' => $newRule->getDiscountAmount(),
+            'description' => null,
+            'expirationDate' => null,
+            'minimumSubtotal' => 0,
+            'customerGroupIds' => $newRule->getCustomerGroupIds(),
+            'websiteIds' => [\Maho\ApiPlatform\Service\StoreContext::getStore()->getWebsiteId()],
+            ...array_map(static fn(array $field): mixed => $newRule->getData($field[0]), self::RULE_FIELDS),
+        ];
+        $data = $isComplete ? $data + $defaults : $data;
+        foreach ($data as $field => $value) {
+            $data[$field] = $value ?? $defaults[$field] ?? null;
+        }
+        return $data;
     }
 
     private function delete(int $id): null
@@ -147,15 +162,28 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Put the fields of $data into $rule. An empty date removes the date.
+     * Put the fields of $data into $coupon and $rule. An empty date removes the date. The description is also the name of the rule.
      *
      * @param array<string, mixed> $data
      */
-    private function readFields(\Mage_SalesRule_Model_Rule $rule, array $data, \Mage_Core_Exception_Input $errors): void
+    private function readFields(\Mage_SalesRule_Model_Coupon $coupon, \Mage_SalesRule_Model_Rule $rule, array $data, \Mage_Core_Exception_Input $errors): void
     {
         $input = RequestInput::of($data);
+        $code = $input->string('code');
+        if ($code !== null) {
+            $coupon->setCode($code);
+        }
+        if (array_key_exists('description', $data)) {
+            $description = $input->string('description');
+            $rule->setName($description ?? mb_substr("Coupon: {$coupon->getCode()}", 0, 255))->setDescription($description ?? '');
+        }
+        $discountAmount = $input->float('discountAmount');
+        if ($discountAmount !== null) {
+            $rule->setDiscountAmount($discountAmount);
+        }
+        $this->readExpirationDate($coupon, $data, $errors);
         foreach (self::RULE_FIELDS as $field => [$column, $type]) {
-            if (array_key_exists($field, $data) && ($data[$field] !== null || $type !== 'bool')) {
+            if (array_key_exists($field, $data)) {
                 $rule->setData($column, match ($type) {
                     'bool' => $input->bool($field),
                     'int' => $input->int($field) ?? 0,
@@ -279,6 +307,9 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
     {
         $conditions = $rule->getConditions();
         $children = $conditions->getConditions();
+        if ($minimumSubtotal <= 0 && array_filter($children, self::isMinimumSubtotal(...)) === []) {
+            return;
+        }
         if ($conditions->getAggregator() !== 'all' || !$conditions->getValue()) {
             if ($children !== []) {
                 throw new \Mage_Core_Exception_Conflict('The rule has advanced conditions. Change them with /cart-price-rules.');
@@ -288,10 +319,7 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
 
         $subtotalCondition = null;
         foreach ($children as $index => $child) {
-            if ($child instanceof \Mage_SalesRule_Model_Rule_Condition_Address
-                && $child->getAttribute() === 'base_subtotal'
-                && $child->getOperator() === '>='
-            ) {
+            if (self::isMinimumSubtotal($child)) {
                 $subtotalCondition = $child;
                 if ($minimumSubtotal <= 0) {
                     unset($children[$index]);
@@ -311,5 +339,12 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
             $conditions->addCondition($subtotalCondition);
         }
         $subtotalCondition->setValue((string) $minimumSubtotal);
+    }
+
+    private static function isMinimumSubtotal(\Mage_Rule_Model_Condition_Abstract $condition): bool
+    {
+        return $condition instanceof \Mage_SalesRule_Model_Rule_Condition_Address
+            && $condition->getAttribute() === 'base_subtotal'
+            && $condition->getOperator() === '>=';
     }
 }

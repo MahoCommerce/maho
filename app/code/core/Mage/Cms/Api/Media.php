@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Cms\Api;
 
+use Maho\ApiPlatform\Metadata\ListFilter;
 use Maho\Config\ApiResource;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Delete;
@@ -54,6 +55,8 @@ use ApiPlatform\OpenApi\Model\RequestBody;
         new GetCollection(
             provider: MediaProvider::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('media/read')",
+            paginationEnabled: false,
+            parameters: ['folder' => new ListFilter('The folder to list, wysiwyg or a folder below it')],
             openapi: new Operation(
                 summary: 'List files in folder',
                 description: 'Lists image files in a media folder within wysiwyg/',

@@ -39,7 +39,7 @@ final class TaxRateProvider extends CrudProvider
             $collection->addFieldToFilter('tax_country_id', $filters['taxCountryId']);
         }
 
-        $search = $filters['search'] ?? $filters['q'] ?? null;
+        $search = $filters['search'] ?? null;
         if ($search) {
             $collection->addFieldToFilter('code', ['like' => "%{$search}%"]);
         }

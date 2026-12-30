@@ -51,6 +51,7 @@ final class CacheTypeProcessor extends \Maho\ApiPlatform\Processor
 
         $wasEnabled = (bool) $service->getByCode($code)->getData('status');
         $body = $this->parseRequestBody($context['request'] ?? null);
+        self::rejectUnknownFields(self::withoutUriVariables($body, $uriVariables), ['enabled']);
         if (!array_key_exists('enabled', $body)) {
             throw ValidationException::requiredField('enabled');
         }

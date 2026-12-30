@@ -72,10 +72,10 @@ final class GroupedProductLinkProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * @return array{qty: float, position: int}
+     * @return array{qty: float|null, position: int|null}
      */
     private static function linkData(RequestInput $link): array
     {
-        return ['qty' => $link->float('qty') ?? 1.0, 'position' => $link->int('position') ?? 0];
+        return ['qty' => $link->float('qty'), 'position' => $link->int('position')];
     }
 }

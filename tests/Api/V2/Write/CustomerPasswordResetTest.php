@@ -67,7 +67,7 @@ describe('Customer forgot password', function (): void {
 
         $response = apiPost('/api/rest/v2/customers/forgot-password', ['email' => $customer->getEmail()]);
 
-        expect($response['status'])->toBe(201);
+        expect($response['status'])->toBe(200);
         $reloaded = reloadPasswordResetCustomer($customer);
         expect($reloaded->getRpToken())->toMatch('/^[0-9a-f]{64}$/')
             ->and($reloaded->getRpCustomerId())->toMatch('/^[0-9a-f]{32}$/');
@@ -102,7 +102,7 @@ describe('Customer reset password', function (): void {
             'newPassword' => 'NewPassword1',
         ]);
 
-        expect($response['status'])->toBe(201);
+        expect($response['status'])->toBe(200);
         $reloaded = reloadPasswordResetCustomer($customer);
         expect($reloaded->validatePassword('NewPassword1'))->toBeTrue()
             ->and($reloaded->getRpToken())->toBeEmpty()

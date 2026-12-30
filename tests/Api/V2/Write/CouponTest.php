@@ -121,13 +121,32 @@ describe('Coupon expiration date', function (): void {
         // Distinct from the rule-level toDate, which was never set.
         expect($get['json']['toDate'] ?? null)->toBeNull();
 
-        $update = apiPut("/api/rest/v2/coupons/{$id}", [
+        $update = apiPatch("/api/rest/v2/coupons/{$id}", [
             'expirationDate' => '',
         ], $token);
         expect($update['status'])->toBe(200);
         expect($update['json']['expirationDate'] ?? null)->toBeNull();
 
         expect(apiDelete("/api/rest/v2/coupons/{$id}", $token)['status'])->toBeIn([200, 204]);
+    });
+
+    it('changes only the fields of a PATCH, and null resets a field', function (): void {
+        $token = adminToken();
+        $code = 'PestPut' . substr(uniqid(), -6);
+        $created = apiPost('/api/rest/v2/coupons', [
+            'code' => $code, 'discountType' => 'fixed', 'discountAmount' => 5, 'description' => 'Old', 'isActive' => false, 'usageLimit' => 3,
+            'usagePerCustomer' => 1, 'fromDate' => '2030-01-01', 'toDate' => '2030-12-31', 'minimumSubtotal' => 50, 'expirationDate' => '2030-12-31',
+            'websiteIds' => [1], 'customerGroupIds' => [1], 'sortOrder' => 2, 'stopRulesProcessing' => true, 'discountQty' => 4,
+        ], $token)['json'];
+        $path = "/api/rest/v2/coupons/{$created['id']}";
+
+        $patched = apiPatch($path, ['description' => 'New', 'usageLimit' => null, 'minimumSubtotal' => null], $token);
+        $expected = ['description' => 'New', 'ruleName' => 'New'] + $created;
+        unset($expected['usageLimit'], $expected['minimumSubtotal']);
+        expect($patched['status'])->toBe(200)
+            ->and($patched['json'])->toEqual($expected);
+
+        expect(apiDelete($path, $token)['status'])->toBeIn([200, 204]);
     });
 
     it('keeps a custom expirationDate across updates that do not touch it', function (): void {
@@ -143,7 +162,7 @@ describe('Coupon expiration date', function (): void {
         expect($create['status'])->toBeSuccessful();
         $id = (int) $create['json']['id'];
 
-        $update = apiPut("/api/rest/v2/coupons/{$id}", [
+        $update = apiPatch("/api/rest/v2/coupons/{$id}", [
             'discountAmount' => 20,
         ], $token);
         expect($update['status'])->toBe(200);
@@ -153,7 +172,7 @@ describe('Coupon expiration date', function (): void {
         expect((string) ($get['json']['expirationDate'] ?? ''))->toContain('2030-12-31');
 
         // The toDate of the rule is not copied to the coupon.
-        $toDate = apiPut("/api/rest/v2/coupons/{$id}", [
+        $toDate = apiPatch("/api/rest/v2/coupons/{$id}", [
             'toDate' => '2031-06-30',
         ], $token);
         expect($toDate['status'])->toBe(200);
@@ -286,7 +305,7 @@ describe('Coupon code', function (): void {
         $id = (int) $create['json']['id'];
 
         $newCode = 'WINTER 2026.' . substr(uniqid(), -6);
-        expect(apiPut("/api/rest/v2/coupons/{$id}", ['code' => $newCode], $token)['status'])->toBe(200)
+        expect(apiPatch("/api/rest/v2/coupons/{$id}", ['code' => $newCode], $token)['status'])->toBe(200)
             ->and(apiGet("/api/rest/v2/coupons/{$id}", $token)['json']['code'])->toBe($newCode);
 
         expect(apiDelete("/api/rest/v2/coupons/{$id}", $token)['status'])->toBeIn([200, 204]);
@@ -316,7 +335,7 @@ describe('Coupon code', function (): void {
         $ruleId = (int) $rule['json']['id'];
         $coupon = apiPost("/api/rest/v2/cart-price-rules/{$ruleId}/coupons/generate", ['qty' => 1], $token)['json']['coupons'][0];
 
-        $update = apiPut("/api/rest/v2/coupons/{$coupon['id']}", ['code' => $long], $token);
+        $update = apiPatch("/api/rest/v2/coupons/{$coupon['id']}", ['code' => $long], $token);
         expect($update['status'])->toBe(422)
             ->and(array_column($update['json']['details']['errors'], 'field'))->toBe(['code'])
             ->and(array_column($update['json']['details']['errors'], 'message'))->toBe([$message])
@@ -345,11 +364,11 @@ describe('Coupon minimum subtotal', function (): void {
         expect(apiGet("/api/rest/v2/coupons/{$id}", $token)['json']['minimumSubtotal'])->toEqual(50);
 
         // The stored condition must not come back next to the new one.
-        $update = apiPut("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 75], $token);
+        $update = apiPatch("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 75], $token);
         expect($update['status'])->toBe(200);
         expect(apiGet("/api/rest/v2/coupons/{$id}", $token)['json']['minimumSubtotal'])->toEqual(75);
 
-        $remove = apiPut("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 0], $token);
+        $remove = apiPatch("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 0], $token);
         expect($remove['status'])->toBe(200);
         expect(apiGet("/api/rest/v2/coupons/{$id}", $token)['json']['minimumSubtotal'] ?? null)->toBeNull();
 
@@ -384,7 +403,7 @@ describe('Coupon and cart price rule', function (): void {
             ],
         ];
         $subtotal = ['type' => 'salesrule/rule_condition_address', 'attribute' => 'base_subtotal', 'operator' => '>=', 'value' => '30'];
-        $tree = apiPut("/api/rest/v2/cart-price-rules/{$ruleId}", ['conditions' => [
+        $tree = apiPatch("/api/rest/v2/cart-price-rules/{$ruleId}", ['conditions' => [
             'type' => 'salesrule/rule_condition_combine', 'aggregator' => 'all', 'value' => true,
             'conditions' => [$found, $subtotal],
         ]], $token);
@@ -392,28 +411,28 @@ describe('Coupon and cart price rule', function (): void {
 
         $types = fn(): array => array_column(apiGet("/api/rest/v2/cart-price-rules/{$ruleId}", $token)['json']['conditions']['conditions'], 'value', 'type');
 
-        expect(apiPut("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 75], $token)['status'])->toBe(200);
+        expect(apiPatch("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 75], $token)['status'])->toBe(200);
         $afterChange = apiGet("/api/rest/v2/cart-price-rules/{$ruleId}", $token)['json']['conditions']['conditions'];
         expect(array_column($afterChange, 'type'))->toBe(['salesrule/rule_condition_product_found', 'salesrule/rule_condition_address'])
             ->and($afterChange[1]['value'])->toBe('75')
             ->and(apiGet("/api/rest/v2/coupons/{$id}", $token)['json']['minimumSubtotal'])->toEqual(75);
 
-        expect(apiPut("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 0], $token)['status'])->toBe(200)
+        expect(apiPatch("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 0], $token)['status'])->toBe(200)
             ->and(array_keys($types()))->toBe(['salesrule/rule_condition_product_found']);
 
-        expect(apiPut("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 40], $token)['status'])->toBe(200)
+        expect(apiPatch("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 40], $token)['status'])->toBe(200)
             ->and(array_keys($types()))->toBe(['salesrule/rule_condition_product_found', 'salesrule/rule_condition_address']);
 
         // With ANY at the root, a minimum would no longer be a minimum
-        expect(apiPut("/api/rest/v2/cart-price-rules/{$ruleId}", ['conditions' => [
+        expect(apiPatch("/api/rest/v2/cart-price-rules/{$ruleId}", ['conditions' => [
             'type' => 'salesrule/rule_condition_combine', 'aggregator' => 'any', 'value' => true,
             'conditions' => [$found],
         ]], $token)['status'])->toBe(200);
         $code = apiGet("/api/rest/v2/coupons/{$id}", $token)['json']['code'];
-        expect(apiPut("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 60], $token)['status'])->toBe(409);
+        expect(apiPatch("/api/rest/v2/coupons/{$id}", ['minimumSubtotal' => 60], $token)['status'])->toBe(409);
 
         // A refused request saves nothing, also not a new code in the same body
-        expect(apiPut("/api/rest/v2/coupons/{$id}", ['code' => 'PestRefused' . substr(uniqid(), -6), 'minimumSubtotal' => 30], $token)['status'])->toBe(409)
+        expect(apiPatch("/api/rest/v2/coupons/{$id}", ['code' => 'PestRefused' . substr(uniqid(), -6), 'minimumSubtotal' => 30], $token)['status'])->toBe(409)
             ->and(apiGet("/api/rest/v2/coupons/{$id}", $token)['json']['code'])->toBe($code);
 
         expect(apiDelete("/api/rest/v2/coupons/{$id}", $token)['status'])->toBeIn([200, 204]);

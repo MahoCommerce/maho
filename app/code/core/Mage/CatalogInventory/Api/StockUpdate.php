@@ -10,13 +10,17 @@ declare(strict_types=1);
 
 namespace Mage\CatalogInventory\Api;
 
+use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\Config\ApiResource;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\GraphQl\Mutation;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
+use ApiPlatform\OpenApi\Model\RequestBody;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
@@ -26,15 +30,41 @@ use Maho\ApiPlatform\CrudResource;
     shortName: 'Stock',
     description: 'Fast inventory / stock update resource',
     operations: [
-        new Put(
-            uriTemplate: '/inventory',
+        new Patch(
+            uriTemplate: '/inventory/{sku}',
+            uriVariables: ['sku' => new Link(fromClass: self::class, identifiers: ['sku'])],
+            // A SKU can hold a slash
+            requirements: ['sku' => '.+'],
             security: "is_granted('ROLE_ADMIN') or is_granted('inventory/write')",
-            description: 'Update stock for a single product by SKU',
+            description: 'Change some stock fields of the product with this SKU (JSON merge patch): only the fields in the body change, and null resets a field to its default',
+            read: false,
+            deserialize: false,
         ),
-        new Put(
+        new Post(
             uriTemplate: '/inventory/bulk',
+            status: 200,
             security: "is_granted('ROLE_ADMIN') or is_granted('inventory/write')",
-            description: 'Update stock for multiple products (max 100)',
+            description: 'Change some stock fields of several products (max 100). Body: items, a list of objects with a sku and the stock fields to change',
+            deserialize: false,
+            openapi: new OpenApiOperation(requestBody: new RequestBody(content: new \ArrayObject(['application/json' => ['schema' => [
+                'type' => 'object',
+                'properties' => ['items' => [
+                    'type' => 'array',
+                    'maxItems' => 100,
+                    'description' => 'The stock changes. Each object takes a sku and the fields of PATCH /inventory/{sku}',
+                    'items' => [
+                        'type' => 'object',
+                        'properties' => [
+                            'sku' => ['type' => 'string'],
+                            'qty' => ['type' => 'number'],
+                            'isInStock' => ['type' => 'boolean'],
+                            'manageStock' => ['type' => 'boolean'],
+                        ],
+                        'required' => ['sku'],
+                    ],
+                ]],
+                'required' => ['items'],
+            ]]]))),
         ),
     ],
     security: "is_granted('ROLE_ADMIN') or is_granted('inventory/read')",
@@ -85,6 +115,9 @@ class StockUpdate extends CrudResource
 
     /** Admin ACL gate. Stock changes are gated under product management. */
     public const string ADMIN_RESOURCE = \Mage_Adminhtml_Catalog_ProductController::ADMIN_RESOURCE;
+
+    /** Stock has no admin page of its own: it is a tab of the product page. */
+    public const bool ADMIN_RECORD_PAGE = false;
 
     #[ApiProperty(identifier: true)]
     public string $sku = '';

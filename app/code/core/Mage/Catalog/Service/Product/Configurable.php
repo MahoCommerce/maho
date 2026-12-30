@@ -27,30 +27,30 @@ class Mage_Catalog_Service_Product_Configurable
      */
     public function setSuperAttributes(Product $product, array $attributeCodes): void
     {
-        $this->setUp($product, $attributeCodes, []);
+        $this->setUp($product, $attributeCodes, null);
     }
 
     /**
-     * Give $product the super attributes $attributeCodes as setSuperAttributes() does, and with $childIds the
-     * children $childIds, in one save: a failure saves neither.
+     * Give $product the super attributes $attributeCodes as setSuperAttributes() does, and replace its children with
+     * $childIds, in one save: a failure saves neither. A null keeps the current ones.
      *
-     * @param list<string> $attributeCodes
-     * @param list<int> $childIds
+     * @param list<string>|null $attributeCodes
+     * @param list<int>|null $childIds
      * @param list<int>|null $websiteIds with a list, each child must be in one of these websites
      * @throws Mage_Core_Exception_Input for an attribute or a child that the configurable product cannot use
      * @throws Mage_Core_Exception_Conflict when $product already has other super attributes
      * @throws Mage_Core_Exception_Forbidden for a child outside $websiteIds
      */
-    public function setUp(Product $product, array $attributeCodes, array $childIds, ?array $websiteIds = null): void
+    public function setUp(Product $product, ?array $attributeCodes, ?array $childIds, ?array $websiteIds = null): void
     {
-        $newAttributes = $this->prepareSuperAttributes($product, $attributeCodes);
-        if ($childIds === []) {
+        $newAttributes = $attributeCodes !== null && $this->prepareSuperAttributes($product, $attributeCodes);
+        if ($childIds === null) {
             if ($newAttributes) {
                 $this->savePart($product);
             }
             return;
         }
-        $this->save($product, $childIds, $childIds, $websiteIds);
+        $this->setChildren($product, $childIds, $websiteIds);
     }
 
     /**
@@ -63,9 +63,6 @@ class Mage_Catalog_Service_Product_Configurable
      */
     private function prepareSuperAttributes(Product $product, array $attributeCodes): bool
     {
-        if ($attributeCodes === []) {
-            return false;
-        }
         /** @var Mage_Catalog_Model_Product_Type_Configurable $typeInstance */
         $typeInstance = $product->getTypeInstance(true);
         $attributeCodes = array_values(array_unique($attributeCodes));
@@ -83,6 +80,9 @@ class Mage_Catalog_Service_Product_Configurable
                     'The configurable product already has other super attributes, which cannot be changed.',
                 ));
             }
+            return false;
+        }
+        if ($attributeCodes === []) {
             return false;
         }
 
@@ -125,7 +125,8 @@ class Mage_Catalog_Service_Product_Configurable
     }
 
     /**
-     * Replace the children of $product with $childIds.
+     * Replace the children of $product with $childIds. The save keeps the link of a child that the product does not
+     * show, such as a child with a required option, so this method deletes it.
      *
      * @param list<int> $childIds
      * @param list<int>|null $websiteIds with a list, each child must be in one of these websites
@@ -135,6 +136,9 @@ class Mage_Catalog_Service_Product_Configurable
     public function setChildren(Product $product, array $childIds, ?array $websiteIds = null): void
     {
         $this->save($product, $childIds, $childIds, $websiteIds);
+        /** @var Mage_Catalog_Model_Resource_Product_Type_Configurable $resource */
+        $resource = Mage::getResourceSingleton('catalog/product_type_configurable');
+        $resource->deleteOtherProducts((int) $product->getId(), $childIds);
     }
 
     /**

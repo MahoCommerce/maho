@@ -15,13 +15,14 @@ use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\ApiPlatform\Metadata\ValueLists;
 use Maho\Config\ApiResource;
+use Maho\ApiPlatform\Metadata\ListFilter;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
@@ -46,11 +47,13 @@ use Maho\ApiPlatform\CrudResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('blog-categories/write')",
             description: 'Creates a new blog category',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/blog-categories/{id}',
             processor: BlogCategoryProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('blog-categories/write')",
-            description: 'Updates a blog category',
+            description: 'Change some fields of a blog category (JSON merge patch): only the fields in the body change, and null resets a field to its default. customAttributes changes only the attributes that it holds',
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '/blog-categories/{id}',
@@ -72,6 +75,7 @@ use Maho\ApiPlatform\CrudResource;
                 'urlKey' => ['type' => 'String'],
                 'parentId' => ['type' => 'Int', 'description' => 'The child categories of a category; 0 for the top-level categories'],
                 'scope' => ['type' => 'String', 'description' => 'Give "all" to list the records of every store view, the disabled and unpublished ones too, as the admin grid does. It needs backend access. Without it, the list holds only the published records of the current store view'],
+                ...ListFilter::DATE_ARGS,
             ],
             description: 'Get blog categories, optionally filter by URL key',
         ),
@@ -84,6 +88,8 @@ class BlogCategory extends CrudResource
 
     /** Admin ACL gate. Mirrors backend Maho_Blog_Adminhtml_Blog_CategoryController. */
     public const string ADMIN_RESOURCE = \Maho_Blog_Adminhtml_Blog_CategoryController::ADMIN_RESOURCE;
+
+    protected const array SELF_WRITTEN_FIELDS = ['customAttributes'];
 
     #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
@@ -123,17 +129,13 @@ class BlogCategory extends CrudResource
     public ?string $updatedAt = null;
 
     #[\Override]
-    public function applyToModel(object $model, ?array $sentProperties = null): void
+    public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
-        $customAttributes = $this->customAttributes;
-        $this->customAttributes = null;
-        try {
-            parent::applyToModel($model, $sentProperties);
-        } finally {
-            $this->customAttributes = $customAttributes;
-        }
-        if ($customAttributes !== null || !$model->getId()) {
-            CustomAttributes::apply($model, $customAttributes ?? []);
+        parent::applyToModel($model, $sentProperties, $newModel);
+        // An object merges the attributes that it holds, and a null resets all of them
+        $isReset = $this->isReset('customAttributes', $sentProperties, $newModel);
+        if ($this->customAttributes !== null || $isReset || !$model->getId()) {
+            CustomAttributes::apply($model, $this->customAttributes ?? [], $isReset);
         }
     }
 

@@ -18,8 +18,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 
 #[ApiResource(
@@ -45,11 +45,13 @@ use Maho\ApiPlatform\CrudResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('tax-classes/write')",
             description: 'Creates a new tax class',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/tax-classes/{id}',
             processor: TaxClassProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('tax-classes/write')",
-            description: 'Updates a tax class',
+            description: 'Change some fields of a tax class (JSON merge patch): only the fields in the body change, and null resets a field to its default',
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '/tax-classes/{id}',

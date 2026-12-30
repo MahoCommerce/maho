@@ -15,11 +15,14 @@ use Maho\Config\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\GraphQl\Mutation;
+use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
+use ApiPlatform\OpenApi\Model\RequestBody;
 use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
 use Mage\Customer\Api\Address;
 
@@ -53,14 +56,19 @@ use Mage\Customer\Api\Address;
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('carts/write')",
             description: 'Add item to cart by numeric ID. Body: sku, qty, and an optional customPrice unit-price override (admin or carts/write tokens only)',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/carts/{id}/items/{itemId}',
             name: 'update_cart_item',
             // Returns the updated cart representation (200 OK with body) so the
             // client sees the new item/total state in one round-trip.
             status: 200,
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('carts/write')",
-            description: 'Update item quantity in cart. Body: qty (omit to keep the current quantity), and an optional customPrice unit-price override (admin or carts/write tokens only)',
+            description: 'Change some fields of a cart item (JSON merge patch): only the fields in the body change. Body: qty, and customPrice, a unit-price override (admin or carts/write tokens only). A customPrice of null gives the item its catalog price again',
+            deserialize: false,
+            openapi: new OpenApiOperation(requestBody: new RequestBody(content: new \ArrayObject([
+                'application/merge-patch+json' => ['schema' => ['type' => 'object', 'properties' => self::ITEM_UPDATE_BODY]],
+                'application/json' => ['schema' => ['type' => 'object', 'properties' => self::ITEM_UPDATE_BODY]],
+            ]))),
         ),
         new Delete(
             uriTemplate: '/carts/{id}/items/{itemId}',
@@ -74,7 +82,7 @@ use Mage\Customer\Api\Address;
         // run the full checkout flow over REST (not only GraphQL). CartProvider /
         // CartProcessor resolve the cart generically via CartRequest::resolve()
         // and verifyAccess() enforces per-customer ownership.
-        new Post(
+        new Put(
             uriTemplate: '/carts/{id}/coupon',
             name: 'apply_my_coupon',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('carts/write')",
@@ -222,19 +230,24 @@ use Mage\Customer\Api\Address;
             security: 'true',
             description: 'Add item to guest cart',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/guest-carts/{id}/items/{itemId}',
             name: 'update_guest_item',
             status: 200,
-            uriVariables: ['id' => new Link(fromClass: Cart::class, identifiers: [])],
+            uriVariables: ['id' => new Link(fromClass: Cart::class, identifiers: []), 'itemId' => new Link(fromClass: Cart::class, identifiers: [])],
             security: 'true',
-            description: 'Update item quantity in guest cart',
+            description: 'Change the quantity of an item in a guest cart (JSON merge patch). Body: qty',
+            deserialize: false,
+            openapi: new OpenApiOperation(requestBody: new RequestBody(content: new \ArrayObject([
+                'application/merge-patch+json' => ['schema' => ['type' => 'object', 'properties' => self::GUEST_ITEM_UPDATE_BODY]],
+                'application/json' => ['schema' => ['type' => 'object', 'properties' => self::GUEST_ITEM_UPDATE_BODY]],
+            ]))),
         ),
         new Delete(
             uriTemplate: '/guest-carts/{id}/items/{itemId}',
             name: 'remove_guest_item',
             status: 200,
-            uriVariables: ['id' => new Link(fromClass: Cart::class, identifiers: [])],
+            uriVariables: ['id' => new Link(fromClass: Cart::class, identifiers: []), 'itemId' => new Link(fromClass: Cart::class, identifiers: [])],
             security: 'true',
             description: 'Remove item from guest cart',
         ),
@@ -522,6 +535,12 @@ class Cart extends \Maho\ApiPlatform\Resource
 {
     /** Admin ACL gate. Admin cart operations mirror the backend "Create Order" flow. */
     public const string ADMIN_RESOURCE = 'sales/order/actions/create';
+
+    private const array GUEST_ITEM_UPDATE_BODY = ['qty' => ['type' => 'number', 'description' => 'The new quantity, above 0']];
+
+    private const array ITEM_UPDATE_BODY = self::GUEST_ITEM_UPDATE_BODY + [
+        'customPrice' => ['type' => ['number', 'null'], 'description' => 'The unit price in place of the catalog price, or null for the catalog price'],
+    ];
 
     #[ApiProperty(description: 'Cart/quote entity ID', writable: false)]
     public ?int $id = null;

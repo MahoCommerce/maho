@@ -10,9 +10,12 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use ApiPlatform\Metadata\Patch;
 use Maho\ApiPlatform\Metadata\CustomAttributeSchema;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
+use Maho\ApiPlatform\Metadata\ListFilter;
+use Maho\ApiPlatform\Metadata\ListFilterResourceMetadataCollectionFactory;
 use Maho\ApiPlatform\Metadata\ValueLists;
 use Maho\Config\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -21,9 +24,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Query as HttpQuery;
-use ApiPlatform\State\SerializerContextBuilderInterface;
 use Maho\ApiPlatform\CrudResource;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -81,6 +82,12 @@ use Symfony\Component\Serializer\Attribute\Groups;
             uriTemplate: '/products',
             security: 'true',
             description: 'Get product collection. Admin and API tokens with product access see every status and visibility, their search matches part of the name or the SKU, and they can filter by sku (partial match), status (enabled or disabled) and type. Every caller can filter by any product attribute, such as the manufacturer, the brand or the color, with attributeFilters',
+            parameters: [
+                'urlKey' => new ListFilter('Only the product with this URL key'),
+                'fullDetail' => new ListFilter('True to get every field of each product, as in the single product', type: 'boolean'),
+            ],
+            // attr_color=5 filters by the attribute color
+            extraProperties: [ListFilterResourceMetadataCollectionFactory::QUERY_PARAMETERS => ['attr_*']],
         ),
         new HttpQuery(
             uriTemplate: '/products',
@@ -94,14 +101,14 @@ use Symfony\Component\Serializer\Attribute\Groups;
             description: 'Creates a new product',
             normalizationContext: ['groups' => ['product:read', 'product:detail']],
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/products/{id}',
             processor: ProductProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
-            description: 'Updates a product',
+            description: 'Change some fields of a product (JSON merge patch): only the fields in the body change, and null resets a field to its default. With ?store=, null makes the store view show the default value',
             normalizationContext: ['groups' => ['product:read', 'product:detail']],
-            // MCP then gives the processor only the fields that the client sent, as REST does
-            denormalizationContext: [SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE => false],
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '/products/{id}',
@@ -151,9 +158,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
                 'type' => ['type' => 'String', 'description' => 'Admin and API tokens only: product type (simple, configurable, grouped, bundle, virtual, downloadable)'],
             ],
             extraArgs: [
-                'createdFrom' => ['type' => 'String', 'description' => 'Created at or after this UTC date or datetime; a bare date means from 00:00:00'],
-                'createdTo' => ['type' => 'String', 'description' => 'Created at or before this UTC date or datetime; a bare date includes the whole day'],
-                'updatedSince' => ['type' => 'String', 'description' => 'Updated at or after this UTC date or datetime'],
+                ...ListFilter::DATE_ARGS,
             ],
         ),
         // Named 'category' → field `categoryProducts` (not `categoryProductsProducts`).

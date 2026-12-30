@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
 use Maho\Giftcard\Api\GiftCard;
 use Maho\Giftcard\Api\GiftCardProcessor;
 use Maho\Giftcard\Api\GiftCardProvider;
@@ -34,13 +34,13 @@ const GIFTCARD_PARITY_PREFIX = 'PEST-PARITY-';
  */
 function giftcardParityApi(array $body, ?int $id = null): array
 {
-    $request = AdminApiParity::jsonRequest($id ? 'PUT' : 'POST', '/api/rest/v2/giftcards' . ($id ? "/{$id}" : ''), $body);
+    $request = AdminApiParity::jsonRequest($id ? 'PATCH' : 'POST', '/api/rest/v2/giftcards' . ($id ? "/{$id}" : ''), $body);
     $dto = new GiftCard();
     foreach ($body as $property => $value) {
         $dto->{$property} = $value;
     }
     return AdminApiParity::api($request, fn(): GiftCard => new GiftCardProcessor(AdminApiParity::adminSecurity())
-        ->process($dto, $id ? new Put() : new Post(), $id ? ['id' => $id] : [], ['request' => $request]));
+        ->process($dto, $id ? new Patch() : new Post(), $id ? ['id' => $id] : [], ['request' => $request]));
 }
 
 /**

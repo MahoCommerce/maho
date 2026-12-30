@@ -57,7 +57,7 @@ describe('Product Permission Enforcement (REST)', function (): void {
     it('denies update without correct permission', function (): void {
         $productId = fixtures('product_id');
         $token = serviceToken(['cms-pages/write']);
-        $response = apiPut("/api/rest/v2/products/{$productId}", [
+        $response = apiPatch("/api/rest/v2/products/{$productId}", [
             'name' => 'Should Not Update',
         ], $token);
 
@@ -331,7 +331,7 @@ describe('Product Update (REST)', function (): void {
         $originalName = $original['json']['name'];
 
         // Update
-        $update = apiPut("/api/rest/v2/products/{$productId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}", [
             'name' => 'Pest Test Temporary Name',
         ], $token);
         expect($update['status'])->toBe(200);
@@ -342,7 +342,7 @@ describe('Product Update (REST)', function (): void {
         expect($verify['json']['name'])->toBe('Pest Test Temporary Name');
 
         // Restore
-        $restore = apiPut("/api/rest/v2/products/{$productId}", [
+        $restore = apiPatch("/api/rest/v2/products/{$productId}", [
             'name' => $originalName,
         ], $token);
         expect($restore['status'])->toBe(200);
@@ -362,7 +362,7 @@ describe('Product Update (REST)', function (): void {
         $productId = $create['json']['id'];
         trackCreated('product', $productId);
 
-        $update = apiPut("/api/rest/v2/products/{$productId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}", [
             'specialPrice' => 15.00,
             'specialFromDate' => '2026-08-01',
             'specialToDate' => '2026-08-31',
@@ -372,7 +372,7 @@ describe('Product Update (REST)', function (): void {
         expect($update['json']['specialToDate'])->toBe('2026-08-31');
 
         // Empty string clears a date; the omitted field stays untouched
-        $clear = apiPut("/api/rest/v2/products/{$productId}", [
+        $clear = apiPatch("/api/rest/v2/products/{$productId}", [
             'specialToDate' => '',
         ], $token);
         expect($clear['status'])->toBe(200);
@@ -416,7 +416,7 @@ describe('Product Update (REST)', function (): void {
             expect($create['json'][$field])->toEqual($read['json'][$field]);
         }
 
-        $update = apiPut("/api/rest/v2/products/{$productId}{$query}", ['isActive' => false], $token);
+        $update = apiPatch("/api/rest/v2/products/{$productId}{$query}", ['isActive' => false], $token);
         expect($update['status'])->toBe(200);
         expect($update['json']['status'])->toBe('disabled');
 
@@ -430,7 +430,7 @@ describe('Product Update (REST)', function (): void {
             expect($update['json'][$field])->toEqual($read['json'][$field]);
         }
 
-        $change = apiPut("/api/rest/v2/products/{$productId}{$query}", [
+        $change = apiPatch("/api/rest/v2/products/{$productId}{$query}", [
             'name' => 'Pest Test Partial Update Renamed',
             'price' => 30.00,
             'stockQty' => 3,
@@ -471,14 +471,14 @@ describe('Product Update (REST)', function (): void {
         expect($create['json']['categoryIds'])->toEqualCanonicalizing($categoryIds);
 
         // Without categoryIds in the body, the categories stay
-        $rename = apiPut("/api/rest/v2/products/{$productId}{$query}", [
+        $rename = apiPatch("/api/rest/v2/products/{$productId}{$query}", [
             'name' => 'Pest Test Category Removal Renamed',
         ], $token);
         expect($rename['status'])->toBe(200);
         expect($rename['json']['categoryIds'])->toEqualCanonicalizing($categoryIds);
 
         // An empty list removes the last categories
-        $clear = apiPut("/api/rest/v2/products/{$productId}{$query}", ['categoryIds' => []], $token);
+        $clear = apiPatch("/api/rest/v2/products/{$productId}{$query}", ['categoryIds' => []], $token);
         expect($clear['status'])->toBe(200);
         expect($clear['json']['categoryIds'])->toBe([]);
 
@@ -508,13 +508,13 @@ describe('Product write body (REST)', function (): void {
         trackCreated('product', $productId);
         expect($create['json']['status'])->toBe('enabled');
 
-        $refused = apiPut("/api/rest/v2/products/{$productId}{$query}", ['status' => 'disabled'], $token);
+        $refused = apiPatch("/api/rest/v2/products/{$productId}{$query}", ['status' => 'disabled'], $token);
         expect($refused['status'])->toBe(400)
             ->and(array_column($refused['json']['details']['errors'] ?? [], 'field'))->toBe(['status']);
         expect($refused['json']['details']['errors'][0]['message'])->toContain('isActive');
         expect(apiGet("/api/rest/v2/products/{$productId}", $token)['json']['status'])->toBe('enabled');
 
-        $disabled = apiPut("/api/rest/v2/products/{$productId}{$query}", ['isActive' => false], $token);
+        $disabled = apiPatch("/api/rest/v2/products/{$productId}{$query}", ['isActive' => false], $token);
         expect($disabled['status'])->toBe(200)
             ->and($disabled['json']['status'])->toBe('disabled');
     })->with([
@@ -743,26 +743,24 @@ describe('Product Extended Fields (REST)', function (): void {
         expect($create['status'])->toBeIn([200, 201]);
         trackCreated('product', $create['json']['id']);
 
-        $badBackorders = apiPut('/api/rest/v2/inventory', [
-            'sku' => $sku,
+        $badBackorders = apiPatch('/api/rest/v2/inventory/' . $sku, [
             'backorders' => 5,
         ], $token);
         expect($badBackorders['status'])->toBe(422);
 
-        $negativeMinQty = apiPut('/api/rest/v2/inventory', [
-            'sku' => $sku,
+        $negativeMinQty = apiPatch('/api/rest/v2/inventory/' . $sku, [
             'minQty' => -3,
         ], $token);
         expect($negativeMinQty['status'])->toBe(422);
 
-        $goodBulk = apiPut('/api/rest/v2/inventory/bulk', [
+        $goodBulk = apiPost('/api/rest/v2/inventory/bulk', [
             'items' => [
                 ['sku' => $sku, 'qty' => 2, 'qtyIncrements' => 1],
             ],
         ], $token);
         expect($goodBulk['status'])->toBeIn([200, 201]);
 
-        $badBulk = apiPut('/api/rest/v2/inventory/bulk', [
+        $badBulk = apiPost('/api/rest/v2/inventory/bulk', [
             'items' => [
                 ['sku' => $sku, 'qty' => 2, 'qtyIncrements' => -1],
             ],
@@ -921,8 +919,7 @@ describe('Product Extended Fields (REST)', function (): void {
         $productId = $create['json']['id'];
         trackCreated('product', $productId);
 
-        $update = apiPut('/api/rest/v2/inventory', [
-            'sku' => $sku,
+        $update = apiPatch('/api/rest/v2/inventory/' . $sku, [
             'qty' => 7,
             'minSaleQty' => 2,
             'backorders' => 2,

@@ -27,6 +27,7 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             description: 'Explain why a metric went up or down: for each dimension of the dataset, the values with the biggest change between the period and the earlier period, '
                 . 'with their share of the total change when the values add up to the total. Use it for questions such as "why did net sales drop last month". '
                 . 'Without compare, the earlier period is the period before.',
+            paginationEnabled: false,
             parameters: [
                 'metric' => new ListFilter('The metric code to explain, such as net_sales'),
                 'preset' => new ListFilter('The code of a ready-made report. The other parameters change it'),

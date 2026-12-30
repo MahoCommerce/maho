@@ -15,13 +15,14 @@ use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\ApiPlatform\Metadata\ValueLists;
 use Maho\Config\ApiResource;
+use Maho\ApiPlatform\Metadata\ListFilter;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\CrudResource;
 use Maho\ApiPlatform\Service\CustomAttributes;
 
@@ -40,11 +41,13 @@ use Maho\ApiPlatform\Service\CustomAttributes;
             security: "is_granted('ROLE_ADMIN') or is_granted('cms-pages/write')",
             description: 'Creates a new CMS page',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/cms-pages/{id}',
             processor: CmsPageProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('cms-pages/write')",
-            description: 'Updates a CMS page',
+            description: 'Change some fields of a CMS page (JSON merge patch): only the fields in the body change, and null resets a field to its default. customAttributes changes only the attributes that it holds',
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '/cms-pages/{id}',
@@ -60,9 +63,7 @@ use Maho\ApiPlatform\Service\CustomAttributes;
             description: 'Get CMS pages. A guest or a customer gets the enabled pages of the store view. With identifier, it returns the page that the store view shows. With scope "all", admin and API tokens get the pages of every store view, the disabled ones too',
             security: 'true',
             extraArgs: [
-                'createdFrom' => ['type' => 'String', 'description' => 'Created at or after this UTC date or datetime; a bare date means from 00:00:00'],
-                'createdTo' => ['type' => 'String', 'description' => 'Created at or before this UTC date or datetime; a bare date includes the whole day'],
-                'updatedSince' => ['type' => 'String', 'description' => 'Updated at or after this UTC date or datetime'],
+                ...ListFilter::DATE_ARGS,
                 'identifier' => ['type' => 'String', 'description' => 'Exact identifier lookup. Returns one page: for a guest or a customer, the enabled page that the store view shows. A backend caller also gets a disabled page, and the page of another store view when the store view has none. With scope "all", returns every page with this identifier, with its store views'],
                 'search' => ['type' => 'String', 'description' => 'Partial match on the page title, content or identifier, minimum 3 characters'],
                 'scope' => ['type' => 'String', 'description' => 'Give "all" to list the records of every store view, the disabled and unpublished ones too, as the admin grid does. It needs backend access. Without it, the list holds only the published records of the current store view'],
@@ -78,6 +79,8 @@ class CmsPage extends CrudResource
 
     /** Admin ACL gate. Backend PageController has no ADMIN_RESOURCE; declare directly. */
     public const string ADMIN_RESOURCE = 'cms/page';
+
+    protected const array SELF_WRITTEN_FIELDS = ['customAttributes'];
 
     #[ApiProperty(writable: false, identifier: true)]
     public ?int $id = null;
@@ -146,20 +149,18 @@ class CmsPage extends CrudResource
     public ?array $customAttributes = null;
 
     #[\Override]
-    public function applyToModel(object $model, ?array $sentProperties = null): void
+    public function applyToModel(object $model, ?array $sentProperties = null, ?\Mage_Core_Model_Abstract $newModel = null): void
     {
-        $customAttributes = $this->customAttributes;
-        $this->customAttributes = null;
-        try {
-            parent::applyToModel($model, $sentProperties);
-        } finally {
-            $this->customAttributes = $customAttributes;
-        }
+        parent::applyToModel($model, $sentProperties, $newModel);
 
         /** @var \Mage_Cms_Model_Resource_Page $resource */
         $resource = \Mage::getResourceSingleton('cms/page');
-        if ($customAttributes) {
-            CustomAttributes::apply($model, $customAttributes, $resource->getCustomAttributes());
+        // An object merges the attributes that it holds, and a null resets all of them
+        if ($this->isReset('customAttributes', $sentProperties, $newModel)) {
+            CustomAttributes::resetMissing($model, $resource->getCustomAttributes(), []);
+        }
+        if ($this->customAttributes) {
+            CustomAttributes::apply($model, $this->customAttributes, $resource->getCustomAttributes());
         }
         // The save runs the same check, but its errors name the column, not the key of customAttributes
         $resource->prepareCustomAttributes($model, 'customAttributes.');

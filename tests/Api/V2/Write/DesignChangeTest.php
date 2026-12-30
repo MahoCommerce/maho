@@ -144,14 +144,14 @@ describe('Design change CRUD lifecycle', function (): void {
             ], $writeToken);
             expect($overlap['status'])->toBe(409);
 
-            $update = apiPut("/api/rest/v2/design-changes/{$id}", [
+            $update = apiPatch("/api/rest/v2/design-changes/{$id}", [
                 'dateTo' => '2090-02-28',
             ], $writeToken);
             expect($update['status'])->toBe(200);
             expect($update['json']['dateTo'])->toBe('2090-02-28');
             expect($update['json']['dateFrom'])->toBe('2090-01-01');
 
-            $clear = apiPut("/api/rest/v2/design-changes/{$id}", [
+            $clear = apiPatch("/api/rest/v2/design-changes/{$id}", [
                 'dateTo' => null,
             ], $writeToken);
             expect($clear['status'])->toBe(200);

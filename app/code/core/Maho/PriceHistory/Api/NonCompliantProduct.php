@@ -13,6 +13,7 @@ namespace Maho\PriceHistory\Api;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\GetCollection;
+use Maho\ApiPlatform\Metadata\ListFilter;
 use Maho\Config\ApiResource;
 
 /**
@@ -34,6 +35,12 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('price-history-noncompliant-products/read')",
             description: 'List the non-compliant products, the biggest difference first. Query: websiteId, '
                 . 'customerGroupId (default 0, NOT LOGGED IN), page and itemsPerPage (default 100, max 500).',
+            paginationItemsPerPage: 100,
+            paginationMaximumItemsPerPage: 500,
+            parameters: [
+                'websiteId' => new ListFilter('Only the prices of this website', type: 'integer'),
+                'customerGroupId' => new ListFilter('The customer group of the prices, 0 (NOT LOGGED IN) by default', type: 'integer'),
+            ],
         ),
     ],
     security: "is_granted('ROLE_ADMIN') or is_granted('price-history-noncompliant-products/read')",

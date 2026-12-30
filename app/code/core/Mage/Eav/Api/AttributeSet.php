@@ -86,7 +86,6 @@ use Maho\Config\ApiResource;
             uriTemplate: '/attribute-sets/{id}/groups',
             name: 'attribute_set_group_create',
             requirements: ['id' => '\d+'],
-            status: 200,
             deserialize: false,
             openapi: new OpenApiOperation(requestBody: new RequestBody(content: new \ArrayObject(['application/json' => ['schema' => [
                 'type' => 'object',
@@ -119,6 +118,7 @@ use Maho\Config\ApiResource;
             uriTemplate: '/attribute-sets/{id}/attributes',
             name: 'attribute_set_attribute_assign',
             requirements: ['id' => '\d+'],
+            // The attribute can be in the set already, and the action then moves it
             status: 200,
             deserialize: false,
             openapi: new OpenApiOperation(requestBody: new RequestBody(content: new \ArrayObject(['application/json' => ['schema' => [
@@ -202,8 +202,8 @@ class AttributeSet extends CrudResource
 
     private const array GROUP_BODY = [
         'name' => ['type' => 'string', 'description' => 'Name of the group, unique in the set, at most 255 characters'],
-        'sortOrder' => ['type' => 'integer', 'description' => 'Position of the group among the groups of the set. Default, and 0: after the last group'],
-        'labels' => ['type' => 'object', 'additionalProperties' => ['type' => ['string', 'null']], 'description' => 'Labels by store view ID, for example {"2": "Firma"}. A store view with no label shows the name. null or an empty label removes the label of that store view'],
+        'sortOrder' => ['type' => ['integer', 'null'], 'description' => 'Position of the group among the groups of the set. Default, and 0: after the last group'],
+        'labels' => ['type' => ['object', 'null'], 'additionalProperties' => ['type' => ['string', 'null']], 'description' => 'Labels by store view ID, for example {"2": "Firma"}. A store view with no label shows the name. null or an empty label removes the label of that store view'],
     ];
 
     private const array ASSIGN_BODY = [

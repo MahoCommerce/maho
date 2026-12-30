@@ -28,6 +28,8 @@ use Maho\Config\ApiResource;
             uriTemplate: '/widget-types',
             security: "is_granted('ROLE_ADMIN') or is_granted('widget-types/read')",
             description: 'List every widget type with an example directive. The parameters come with the single item.',
+            paginationItemsPerPage: 100,
+            paginationMaximumItemsPerPage: 500,
         ),
         new Get(
             uriTemplate: '/widget-types/{id}',

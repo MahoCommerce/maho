@@ -63,6 +63,7 @@ final class IndexProcessProcessor extends \Maho\ApiPlatform\Processor
         }
 
         $body = $this->parseRequestBody($context['request'] ?? null);
+        self::rejectUnknownFields(self::withoutUriVariables($body, $uriVariables), ['mode']);
         if (!array_key_exists('mode', $body)) {
             throw ValidationException::requiredField('mode');
         }

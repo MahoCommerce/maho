@@ -111,7 +111,7 @@ describe('URL rewrite CRUD lifecycle', function (): void {
             expect($duplicate['status'])->toBe(409);
             expect($duplicate['json']['message'] ?? '')->toContain('already exists');
 
-            $update = apiPut("/api/rest/v2/url-rewrites/{$id}", [
+            $update = apiPatch("/api/rest/v2/url-rewrites/{$id}", [
                 'targetPath' => 'contacts',
                 'options' => 'R',
             ], $writeToken);
@@ -216,7 +216,7 @@ describe('System URL rewrites', function (): void {
         $systemId = (int) $rewrite->getId();
         $token = serviceToken(['url-rewrites/read', 'url-rewrites/write', 'url-rewrites/delete']);
 
-        $update = apiPut("/api/rest/v2/url-rewrites/{$systemId}", ['description' => 'Changed in the API'], $token);
+        $update = apiPatch("/api/rest/v2/url-rewrites/{$systemId}", ['description' => 'Changed in the API'], $token);
         expect($update['status'])->toBe(200);
         expect($update['json']['description'])->toBe('Changed in the API');
         expect($update['json']['isSystem'])->toBeTrue();

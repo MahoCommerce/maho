@@ -115,37 +115,72 @@ class Mage_Catalog_Service_Product_Media
     }
 
     /**
-     * Change the label, the position, the disabled flag and the roles of the gallery image $valueId. A null argument
-     * keeps the current value.
+     * Change the fields $changes of the gallery image $valueId. A null gives the value of a new image: no label, the
+     * last position, visible, no role. In a store view, a null label or position shows the default value again.
      *
-     * @param list<string>|null $types the roles to give to the image
+     * @param array{label?: string|null, position?: int|null, disabled?: bool|null, types?: list<string>|null} $changes
+     *     the "types" are all the roles that the image has after the change
      * @throws Mage_Core_Exception_Input when $valueId is not a positive ID
      * @throws Mage_Core_Exception_NoSuchEntity when the gallery of $product has no image $valueId
      */
-    public function updateImage(
-        Product $product,
-        int $valueId,
-        ?string $label = null,
-        ?int $position = null,
-        ?bool $disabled = null,
-        ?array $types = null,
-    ): void {
+    public function updateImage(Product $product, int $valueId, array $changes): void
+    {
         $file = $this->getFile($product, $valueId);
         $backend = $product->getResource()->getMediaGalleryBackend();
-        $backend->updateImage($product, $file, $this->getImageData($label, $position, $disabled));
-        if ($types !== null) {
+        $isStoreView = (int) $product->getStoreId() !== Mage_Core_Model_App::ADMIN_STORE_ID;
+        $data = [];
+        if (array_key_exists('label', $changes)) {
+            $data['label'] = $changes['label'] ?? '';
+            $data['label_use_default'] = $isStoreView && $changes['label'] === null;
+        }
+        if (array_key_exists('position', $changes)) {
+            $data['position'] = $changes['position'] ?? $this->getLastPosition($product, $valueId);
+            $data['position_use_default'] = $isStoreView && $changes['position'] === null;
+        }
+        if (array_key_exists('disabled', $changes)) {
+            $data['disabled'] = (int) $changes['disabled'];
+        }
+        $backend->updateImage($product, $file, $data);
+        if (array_key_exists('types', $changes)) {
+            $types = Mage_Catalog_Helper_Image::mapDeprecatedRoles($changes['types'] ?? []);
+            foreach (array_keys($product->getMediaAttributes()) as $role) {
+                if ($product->getData($role) === $file && !in_array($role, $types, true)) {
+                    $product->setData($role, 'no_selection');
+                }
+            }
             $backend->setMediaAttribute($product, $types, $file);
         }
         $this->save($product);
     }
 
     /**
+     * Return the position after all the images of $product other than $valueId.
+     */
+    private function getLastPosition(Product $product, int $valueId): int
+    {
+        $positions = [0];
+        foreach ($product->getData('media_gallery')['images'] ?? [] as $image) {
+            if ((int) ($image['value_id'] ?? 0) !== $valueId) {
+                $positions[] = (int) ($image['position'] ?? 0);
+            }
+        }
+        return max($positions) + 1;
+    }
+
+    /**
      * @throws Mage_Core_Exception_Input when $valueId is not a positive ID
      * @throws Mage_Core_Exception_NoSuchEntity when the gallery of $product has no image $valueId
+     * @throws Mage_Core_Exception_Conflict when another store view uses the image, because the gallery then keeps it
      */
     public function removeImage(Product $product, int $valueId): void
     {
-        $product->getResource()->getMediaGalleryBackend()->removeImage($product, $this->getFile($product, $valueId));
+        $file = $this->getFile($product, $valueId);
+        $resource = $product->getResource();
+        $otherStoreIds = array_diff([Mage_Core_Model_App::ADMIN_STORE_ID, ...$product->getStoreIds()], [$product->getStoreId()]);
+        if (in_array($file, array_column($resource->getAssignedImages($product, $otherStoreIds), 'filepath'), true)) {
+            throw new Mage_Core_Exception_Conflict(Mage::helper('catalog')->__('The image is the main image of the product in another store view or in the default values. Remove that role first.'));
+        }
+        $resource->getMediaGalleryBackend()->removeImage($product, $file);
         $this->save($product);
     }
 

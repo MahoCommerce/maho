@@ -19,7 +19,6 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\Metadata\ListFilter;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 use Symfony\Component\ObjectMapper\Condition\TargetClass;
@@ -54,12 +53,6 @@ use Symfony\Component\ObjectMapper\Condition\TargetClass;
             requirements: ['id' => '\d+'],
             security: "is_granted('ROLE_ADMIN')",
             description: 'Change the day or the text of an own note (JSON merge patch)',
-        ),
-        new Put(
-            uriTemplate: '/reports/annotations/{id}',
-            requirements: ['id' => '\d+'],
-            security: "is_granted('ROLE_ADMIN')",
-            description: 'Replace an own note',
         ),
         new Delete(
             uriTemplate: '/reports/annotations/{id}',

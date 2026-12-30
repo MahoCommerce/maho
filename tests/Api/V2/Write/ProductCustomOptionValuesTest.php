@@ -62,7 +62,7 @@ describe('Product Custom Options, Select Values', function (): void {
         expect($largePrices)->toContain(5.5);
 
         // Replace values via PUT
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
             'values' => [
                 ['title' => 'Medium', 'price' => 2.25, 'priceType' => 'fixed', 'sortOrder' => 1],
             ],
@@ -118,7 +118,7 @@ describe('Product Custom Options, File Image Size', function (): void {
         expect($create['json']['imageSizeY'])->toBe(600);
 
         // Update the constraints
-        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
+        $update = apiPatch("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", [
             'imageSizeX' => 1024,
             'imageSizeY' => 768,
         ], $token);

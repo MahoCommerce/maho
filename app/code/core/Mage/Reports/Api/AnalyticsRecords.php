@@ -27,6 +27,7 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             description: 'List the rows behind the numbers of a report: the orders, order items, invoices, credit memos, customers, products in stock, reviews, search terms, carts or cart items, '
                 . 'with the same dataset, period, scope, stores and filters as the report tool. Each row has the id of its record. '
                 . 'The caller needs the read permission of the records, such as orders or customers, besides reports/read.',
+            paginationEnabled: false,
             parameters: [
                 'preset' => new ListFilter('The code of a ready-made report. The other parameters change it'),
                 'dataset' => new ListFilter('The code of the dataset, such as sales_orders'),

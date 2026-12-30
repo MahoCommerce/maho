@@ -282,6 +282,10 @@ final class McpToolCatalog
         if ($title !== '' && !str_starts_with($description, $title)) {
             $description = $title . '. ' . $description;
         }
+        // coerce() drops these values, so the null that the description offers never reaches the API
+        if ($mcp->getMethod() === 'PATCH') {
+            $description .= '. This chat does not send a field that is null, an empty text or an empty list, so it cannot clear a field with one.';
+        }
 
         return $description;
     }
@@ -448,6 +452,10 @@ final class McpToolCatalog
                 $property += array_intersect_key($variant ?? [], array_flip(['items', 'properties', 'enum']));
             }
             unset($property['anyOf'], $property['oneOf']);
+            if (isset($property['enum']) && is_array($property['enum'])) {
+                // The type is not nullable here, so its values have no null
+                $property['enum'] = array_values(array_filter($property['enum'], static fn(mixed $value): bool => $value !== null));
+            }
             if (isset($property['properties']) && is_array($property['properties'])) {
                 $property['properties'] = $this->plainProperties($property['properties']);
             }

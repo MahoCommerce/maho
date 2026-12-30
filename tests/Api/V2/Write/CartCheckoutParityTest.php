@@ -84,7 +84,7 @@ describe('Authenticated cart checkout sub-resources', function (): void {
         $cartId = makeAuthenticatedCartWithItem();
         expect($cartId)->not->toBeNull();
 
-        $response = apiPost("/api/rest/v2/carts/{$cartId}/coupon", [
+        $response = apiPut("/api/rest/v2/carts/{$cartId}/coupon", [
             'couponCode' => 'DEFINITELY-NOT-A-REAL-CODE',
         ], customerToken());
 
@@ -95,7 +95,7 @@ describe('Authenticated cart checkout sub-resources', function (): void {
     it('requires authentication on every sub-resource', function (): void {
         expect(apiGet('/api/rest/v2/carts/1/totals')['status'])->toBeUnauthorized();
         expect(apiGet('/api/rest/v2/carts/1/payment-methods')['status'])->toBeUnauthorized();
-        expect(apiPost('/api/rest/v2/carts/1/coupon', ['couponCode' => 'X'])['status'])->toBeUnauthorized();
+        expect(apiPut('/api/rest/v2/carts/1/coupon', ['couponCode' => 'X'])['status'])->toBeUnauthorized();
         expect(apiPost('/api/rest/v2/carts/1/giftcards', ['giftcardCode' => 'X'])['status'])->toBeUnauthorized();
     });
 

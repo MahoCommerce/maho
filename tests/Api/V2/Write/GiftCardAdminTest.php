@@ -151,38 +151,38 @@ describe('PUT /api/rest/v2/giftcards/{id} (admin write)', function (): void {
         $id = (int) $create['json']['id'];
         trackAdminGiftCard($create['json']['code']);
 
-        $disable = apiPut("/api/rest/v2/giftcards/{$id}", ['status' => 'disabled'], adminToken());
+        $disable = apiPatch("/api/rest/v2/giftcards/{$id}", ['status' => 'disabled'], adminToken());
         expect($disable['status'])->toBe(200);
         expect($disable['json']['status'])->toBe('disabled');
 
         $read = apiGet("/api/rest/v2/giftcards/{$id}", adminToken());
         expect($read['json']['status'])->toBe('disabled');
 
-        $reactivate = apiPut("/api/rest/v2/giftcards/{$id}", ['status' => 'active'], serviceToken(['giftcards/write', 'giftcards/read']));
+        $reactivate = apiPatch("/api/rest/v2/giftcards/{$id}", ['status' => 'active'], serviceToken(['giftcards/write', 'giftcards/read']));
         expect($reactivate['status'])->toBe(200);
         expect($reactivate['json']['status'])->toBe('active');
     });
 
-    it('accepts a read-modify-write PUT that echoes the stored websiteIds back', function (): void {
+    it('accepts a read-modify-write PATCH that echoes the stored websiteIds back', function (): void {
         $create = apiPost('/api/rest/v2/giftcards', ['initialBalance' => 20.0, 'websiteIds' => [1]], adminToken());
         expect($create['status'])->toBeSuccessful();
         $id = (int) $create['json']['id'];
         trackAdminGiftCard($create['json']['code']);
 
-        // A PUT refuses a read-only field, so the client sends back only the writable fields that it read
+        // A PATCH refuses a read-only field, so the client sends back only the writable fields that it read
         $read = apiGet("/api/rest/v2/giftcards/{$id}", adminToken());
-        $update = apiPut("/api/rest/v2/giftcards/{$id}", ['status' => 'disabled', 'websiteIds' => $read['json']['websiteIds']], adminToken());
+        $update = apiPatch("/api/rest/v2/giftcards/{$id}", ['status' => 'disabled', 'websiteIds' => $read['json']['websiteIds']], adminToken());
         expect($update['status'])->toBe(200);
         expect($update['json']['status'])->toBe('disabled');
         expect($update['json']['websiteIds'])->toBe([1]);
     });
 
-    it('rejects a PUT that actually changes websiteIds', function (): void {
+    it('rejects a PATCH that actually changes websiteIds', function (): void {
         $create = apiPost('/api/rest/v2/giftcards', ['initialBalance' => 20.0, 'websiteIds' => [1]], adminToken());
         $id = (int) $create['json']['id'];
         trackAdminGiftCard($create['json']['code']);
 
-        $response = apiPut("/api/rest/v2/giftcards/{$id}", ['websiteIds' => [99999]], adminToken());
+        $response = apiPatch("/api/rest/v2/giftcards/{$id}", ['websiteIds' => [99999]], adminToken());
         expect($response['status'])->toBe(422);
     });
 
@@ -191,7 +191,7 @@ describe('PUT /api/rest/v2/giftcards/{id} (admin write)', function (): void {
         $id = (int) $create['json']['id'];
         trackAdminGiftCard($create['json']['code']);
 
-        $response = apiPut("/api/rest/v2/giftcards/{$id}", ['status' => 'frozen'], adminToken());
+        $response = apiPatch("/api/rest/v2/giftcards/{$id}", ['status' => 'frozen'], adminToken());
         expect($response['status'])->toBe(422);
     });
 
@@ -201,7 +201,7 @@ describe('PUT /api/rest/v2/giftcards/{id} (admin write)', function (): void {
         $id = (int) $create['json']['id'];
         trackAdminGiftCard($create['json']['code']);
 
-        $adjust = apiPut("/api/rest/v2/giftcards/{$id}", [
+        $adjust = apiPatch("/api/rest/v2/giftcards/{$id}", [
             'balance' => 40.0,
             'comment' => 'Pest manual adjustment',
         ], adminToken());
@@ -226,8 +226,18 @@ describe('PUT /api/rest/v2/giftcards/{id} (admin write)', function (): void {
         $id = (int) $create['json']['id'];
         trackAdminGiftCard($create['json']['code']);
 
-        expect(apiPut("/api/rest/v2/giftcards/{$id}", ['balance' => -1.0], adminToken())['status'])->toBe(422);
-        expect(apiPut("/api/rest/v2/giftcards/{$id}", ['balance' => 10001.0], adminToken())['status'])->toBe(422);
+        expect(apiPatch("/api/rest/v2/giftcards/{$id}", ['balance' => -1.0], adminToken())['status'])->toBe(422);
+        expect(apiPatch("/api/rest/v2/giftcards/{$id}", ['balance' => 10001.0], adminToken())['status'])->toBe(422);
+    });
+
+    it('makes a card active when the status is null, and refuses a null balance', function (): void {
+        $create = apiPost('/api/rest/v2/giftcards', ['initialBalance' => 20.0], adminToken());
+        $path = '/api/rest/v2/giftcards/' . (int) $create['json']['id'];
+        trackAdminGiftCard($create['json']['code']);
+
+        expect(apiPatch($path, ['status' => 'disabled'], adminToken())['json']['status'])->toBe('disabled')
+            ->and(apiPatch($path, ['status' => null], adminToken())['json']['status'])->toBe('active')
+            ->and(apiPatch($path, ['balance' => null], adminToken())['status'])->toBe(422);
     });
 
 });
@@ -343,9 +353,9 @@ describe('Gift card public/customer path stays read-only and masked', function (
         $id = (int) $create['json']['id'];
         trackAdminGiftCard($create['json']['code']);
 
-        expect(apiPut("/api/rest/v2/giftcards/{$id}", ['status' => 'disabled'])['status'])->toBe(401);
-        expect(apiPut("/api/rest/v2/giftcards/{$id}", ['status' => 'disabled'], customerToken())['status'])->toBeForbidden();
-        expect(apiPut("/api/rest/v2/giftcards/{$id}", ['balance' => 1.0], customerToken())['status'])->toBeForbidden();
+        expect(apiPatch("/api/rest/v2/giftcards/{$id}", ['status' => 'disabled'])['status'])->toBe(401);
+        expect(apiPatch("/api/rest/v2/giftcards/{$id}", ['status' => 'disabled'], customerToken())['status'])->toBeForbidden();
+        expect(apiPatch("/api/rest/v2/giftcards/{$id}", ['balance' => 1.0], customerToken())['status'])->toBeForbidden();
         expect(apiPost('/api/rest/v2/giftcards', ['initialBalance' => 5.0], customerToken())['status'])->toBeForbidden();
 
         // Customer tokens cannot read the admin detail either

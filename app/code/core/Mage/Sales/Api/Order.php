@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 namespace Mage\Sales\Api;
 
+use Maho\ApiPlatform\Metadata\ListFilter;
+use Maho\ApiPlatform\Metadata\ListFilterResourceMetadataCollectionFactory;
 use Maho\Config\ApiResource;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\ApiPlatform\Metadata\CustomAttributeSchema;
@@ -50,12 +52,16 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             uriTemplate: '/orders',
             security: "is_granted('ROLE_ADMIN') or is_granted('orders/read')",
             description: 'Get order collection (admin only)',
+            // The old name of updatedSince
+            extraProperties: [ListFilterResourceMetadataCollectionFactory::QUERY_PARAMETERS => ['since']],
         ),
         new GetCollection(
             uriTemplate: '/customers/me/orders',
             name: 'my_orders',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('orders/read')",
             description: 'Get current customer order history',
+            paginationItemsPerPage: 10,
+            parameters: ['status' => new ListFilter('Only the orders with this status')],
         ),
         new Post(
             // Numeric-cart checkout is for authenticated customers (or admin /
@@ -107,6 +113,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             name: 'order_hold',
             extraProperties: [OperationAccessChecker::OPERATION_RESOURCE_KEY => 'sales/order/actions/hold'],
             requirements: ['id' => '\d+'],
+            status: 200,
             security: "is_granted('ROLE_ADMIN') or is_granted('orders/write')",
             description: 'Put an order on hold',
         ),
@@ -115,6 +122,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             name: 'order_unhold',
             extraProperties: [OperationAccessChecker::OPERATION_RESOURCE_KEY => 'sales/order/actions/unhold'],
             requirements: ['id' => '\d+'],
+            status: 200,
             security: "is_granted('ROLE_ADMIN') or is_granted('orders/write')",
             description: 'Release an order from hold',
         ),
@@ -123,6 +131,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             name: 'order_cancel',
             extraProperties: [OperationAccessChecker::OPERATION_RESOURCE_KEY => 'sales/order/actions/cancel'],
             requirements: ['id' => '\d+'],
+            status: 200,
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('orders/write')",
             description: 'Cancel an order',
         ),
@@ -188,9 +197,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
             description: 'Get orders',
             security: "is_granted('ROLE_ADMIN') or is_granted('orders/read')",
             extraArgs: [
-                'createdFrom' => ['type' => 'String', 'description' => 'Created at or after this UTC date or datetime; a bare date means from 00:00:00'],
-                'createdTo' => ['type' => 'String', 'description' => 'Created at or before this UTC date or datetime; a bare date includes the whole day'],
-                'updatedSince' => ['type' => 'String', 'description' => 'Updated at or after this UTC date or datetime'],
+                ...ListFilter::DATE_ARGS,
                 'state' => ['type' => 'String', 'description' => 'Filter by order state (new, pending_payment, processing, complete, closed, canceled, holded, payment_review). An order that waits for a shipment is in the state new (status Pending: no invoice yet), pending_payment (the payment is not confirmed) or processing. A shipment needs no invoice: the store lets you ship a new order, and its payment is then not recorded yet'],
                 'storeId' => ['type' => 'Int', 'description' => 'Filter by store view ID'],
                 'customerId' => ['type' => 'Int', 'description' => 'All orders belonging to one customer'],

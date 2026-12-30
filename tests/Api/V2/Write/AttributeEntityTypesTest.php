@@ -97,7 +97,7 @@ describe('Attributes of every entity type', function (): void {
         $path = ETYPE_ATTRIBUTES . '/' . (int) $create['json']['id'];
 
         $option = apiPost("{$path}/options", ['label' => 'Red', 'isDefault' => true], $token);
-        expect($option['status'])->toBe(200)
+        expect($option['status'])->toBe(201)
             ->and($option['json']['options'][0]['value'])->toBeInt()
             ->and($option['json']['defaultValue'])->toBe($option['json']['options'][0]['value']);
 
@@ -243,7 +243,7 @@ describe('Attribute sets of every entity type', function (): void {
 
         $added = apiPost("{$path}/groups", ['name' => 'Pest group', 'labels' => [$storeId => 'Gruppo']], $token);
         $group = etypeGroup($added, 'Pest group');
-        expect($added['status'])->toBe(200)
+        expect($added['status'])->toBe(201)
             ->and($group['labels'])->toBe([$storeId => 'Gruppo']);
         $groupPath = "{$path}/groups/{$group['id']}";
 

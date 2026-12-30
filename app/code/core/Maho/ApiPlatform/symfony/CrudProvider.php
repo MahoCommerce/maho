@@ -11,7 +11,6 @@ declare(strict_types=1);
 namespace Maho\ApiPlatform;
 
 use ApiPlatform\Metadata\Operation;
-use ApiPlatform\State\Pagination\TraversablePaginator;
 use Maho\ApiPlatform\Security\ApiUser;
 use Maho\ApiPlatform\Service\StoreContext;
 use Maho\ApiPlatform\Trait\DateRangeFilterTrait;
@@ -112,23 +111,6 @@ class CrudProvider extends Provider
         if ($this->allowedStoreIds() !== null) {
             $this->validateEntityStoreAccess($entityStoreIds, $this->requireUser(), $entityLabel);
         }
-    }
-
-    /**
-     * GraphQL passes arguments in context['args'], not context['filters'];
-     * surface only `scope` so isScopeAll() sees it on both protocols.
-     *
-     * @param array<string, mixed> $context
-     * @return TraversablePaginator<Resource>
-     */
-    #[\Override]
-    protected function provideCollection(array $context): TraversablePaginator
-    {
-        if (isset($context['args']['scope']) && !isset($context['filters']['scope'])) {
-            $context['filters']['scope'] = $context['args']['scope'];
-        }
-
-        return parent::provideCollection($context);
     }
 
     /**

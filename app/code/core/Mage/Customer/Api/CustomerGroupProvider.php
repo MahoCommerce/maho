@@ -35,7 +35,7 @@ final class CustomerGroupProvider extends CrudProvider
     {
         parent::applyCollectionFilters($collection, $filters);
 
-        $search = $filters['search'] ?? $filters['q'] ?? null;
+        $search = $filters['search'] ?? null;
         if ($search) {
             $collection->addFieldToFilter('customer_group_code', ['like' => "%{$search}%"]);
         }

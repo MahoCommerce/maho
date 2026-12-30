@@ -31,6 +31,7 @@ use ApiPlatform\Metadata\Put;
             ],
             security: 'true',
             description: 'Get tier prices for a product',
+            paginationEnabled: false,
         ),
         new Put(
             uriTemplate: '/products/{productId}/tier-prices',

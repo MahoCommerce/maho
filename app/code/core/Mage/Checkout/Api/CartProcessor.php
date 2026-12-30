@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace Mage\Checkout\Api;
 
 use ApiPlatform\Metadata\Operation;
+use ApiPlatform\Metadata\Patch;
 use Mage\Customer\Api\CustomAttributes;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Security\ApiUser;
@@ -28,6 +29,8 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
  */
 final class CartProcessor extends \Maho\ApiPlatform\Processor
 {
+    private const array ITEM_UPDATE_FIELDS = ['qty', 'customPrice'];
+
     private readonly CartMapper $cartMapper;
     private readonly \Mage_Checkout_Service_Cart $cartService;
 
@@ -84,7 +87,7 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
             'create', 'create_guest_cart' => $this->createEmptyCart($context),
             'create_authenticated_cart' => $this->createAuthenticatedCart($context),
             'addTo', 'add_guest_item', 'add_cart_item' => $this->addItemToCart($context, $uriVariables),
-            'updateItemQtyIn', 'update_guest_item', 'update_cart_item' => $this->updateCartItem($context, $uriVariables),
+            'updateItemQtyIn', 'update_guest_item', 'update_cart_item' => $this->updateCartItem($operation, $context, $uriVariables),
             'removeItemFrom', 'remove_guest_item', 'remove_cart_item' => $this->removeItemFromCart($context, $uriVariables),
             'applyCouponTo', 'apply_guest_coupon', 'apply_my_coupon' => $this->applyCouponToCart($context, $uriVariables),
             'removeCouponFrom', 'remove_guest_coupon', 'remove_my_coupon' => $this->removeCouponFromCart($context, $uriVariables),
@@ -303,24 +306,28 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Update cart item quantity
+     * Change the quantity and the custom price of a cart item. The GraphQL mutation ignores a null. In a PATCH, a null
+     * price gives the catalog price again, and a null quantity is an error.
      *
      * @param CartContext $context
      * @param CartUriVariables $uriVariables
      */
-    private function updateCartItem(array $context, array $uriVariables): Cart
+    private function updateCartItem(Operation $operation, array $context, array $uriVariables): Cart
     {
-        $args = $context['args']['input'] ?? [];
-        $input = RequestInput::of($args);
-        $customPrice = $input->float('customPrice');
+        $sent = $this->sentProperties($operation, $context) ?? [];
+        if ($operation instanceof Patch) {
+            self::rejectUnknownFields(self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables), self::ITEM_UPDATE_FIELDS);
+        }
+        $input = RequestInput::of($context['args']['input'] ?? []);
 
         $quote = $this->resolveAndVerify($context, $uriVariables);
         $quote = $this->cartService->updateItem(
             $quote,
             $input->int('itemId') ?? (int) ($uriVariables['itemId'] ?? 0),
-            $input->float('qty'),
-            $customPrice,
+            $input->float('qty') ?? (in_array('qty', $sent, true) ? 0.0 : null),
+            $input->float('customPrice'),
             $this->actor(),
+            isPriceReset: in_array('customPrice', $sent, true) && $input->float('customPrice') === null,
         );
 
         return $this->cartMapper->mapQuoteToCart($quote);

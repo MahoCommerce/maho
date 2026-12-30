@@ -60,7 +60,7 @@ Send the token in each request: `Authorization: Bearer <token>`. A token expires
 
 ## Route map
 
-The paths of this section are relative to `/api/rest` (legacy) and `/api/rest/v2` (v2). In v2, a `PUT` on these resources changes only the fields in the body, as the legacy `PUT` did.
+The paths of this section are relative to `/api/rest` (legacy) and `/api/rest/v2` (v2). The legacy `PUT` changes only the fields in the body. In v2, use `PATCH` for this, with the content type `application/merge-patch+json`. A record in v2 has no `PUT`.
 
 ### Products
 
@@ -72,8 +72,8 @@ The paths of this section are relative to `/api/rest` (legacy) and `/api/rest/v2
 | `GET /products/:id` | `GET /products/{id}` | |
 | `GET /products/:id/store/:store` | `GET /products/{id}?store=<code>` | |
 | `POST /products` | `POST /products` | |
-| `PUT /products/:id` | `PUT /products/{id}` | |
-| `PUT /products/:id/store/:store` | `PUT /products/{id}?store=<code>` | Writes the values of the store view. `useDefault` lists the attributes that go back to the default value. |
+| `PUT /products/:id` | `PATCH /products/{id}` | |
+| `PUT /products/:id/store/:store` | `PATCH /products/{id}?store=<code>` | Writes the values of the store view. `useDefault` lists the attributes that go back to the default value. |
 | `DELETE /products/:id` | `DELETE /products/{id}` | |
 
 ### Product categories and websites
@@ -83,11 +83,11 @@ v2 has no sub-resource for the categories and the websites of a product. Read an
 | Legacy | v2 |
 |--------|----|
 | `GET /products/:id/categories` | `GET /products/{id}`, field `categoryIds` |
-| `POST /products/:id/categories` | `PUT /products/{id}` with `categoryIds` that includes the new ID |
-| `DELETE /products/:id/categories/:category_id` | `PUT /products/{id}` with `categoryIds` that does not include the ID |
+| `POST /products/:id/categories` | `PATCH /products/{id}` with `categoryIds` that includes the new ID |
+| `DELETE /products/:id/categories/:category_id` | `PATCH /products/{id}` with `categoryIds` that does not include the ID |
 | `GET /products/:product_id/websites` | `GET /products/{id}`, field `websiteIds` |
-| `POST /products/:product_id/websites` | `PUT /products/{id}` with `websiteIds` that includes the new ID |
-| `DELETE /products/:product_id/websites/:website_id` | `PUT /products/{id}` with `websiteIds` that does not include the ID |
+| `POST /products/:product_id/websites` | `PATCH /products/{id}` with `websiteIds` that includes the new ID |
+| `DELETE /products/:product_id/websites/:website_id` | `PATCH /products/{id}` with `websiteIds` that does not include the ID |
 
 ### Product images
 
@@ -98,8 +98,8 @@ v2 has no sub-resource for the categories and the websites of a product. Read an
 | `GET /products/:id/images/:image` | `GET /products/{productId}/media` | Find the image by `id` in the list. |
 | `GET /products/:id/images/:image/store/:store` | `GET /products/{productId}/media?store=<code>` | Find the image by `id` in the list. |
 | `POST /products/:id/images` | `POST /products/{productId}/media` | Send `base64` and `filename`, or `imageUrl`. |
-| `PUT /products/:id/images/:image` | `PUT /products/{productId}/media` | Send the image `id` in the body. |
-| `DELETE /products/:id/images/:image` | `DELETE /products/{productId}/media?valueId=<id>` | |
+| `PUT /products/:id/images/:image` | `PATCH /products/{productId}/media/{id}` | |
+| `DELETE /products/:id/images/:image` | `DELETE /products/{productId}/media/{id}` | |
 
 ### Stock items
 
@@ -109,8 +109,8 @@ The legacy routes use the ID of the stock item. v2 uses the SKU to write and the
 |--------|----|-------|
 | `GET /stockitems` | `GET /products` | Each product has `stockQty` and `stockStatus`. v2 has no list of the stock settings. |
 | `GET /stockitems/:id` | `GET /products/{id}`, field `stockItem` | Use the `product_id` of the stock item, not its `item_id`. |
-| `PUT /stockitems/:id` | `PUT /inventory` | Send the `sku` of the product in the body. |
-| `PUT /stockitems` | `PUT /inventory/bulk` | Maximum 100 items in one request |
+| `PUT /stockitems/:id` | `PATCH /inventory/{sku}` | |
+| `PUT /stockitems` | `POST /inventory/bulk` | Maximum 100 items in one request |
 
 ### Customers and addresses
 
@@ -118,12 +118,12 @@ The legacy routes use the ID of the stock item. v2 uses the SKU to write and the
 |--------|----|-------|
 | `GET /customers` | `GET /customers` | |
 | `GET /customers/:id` | `GET /customers/{id}` | A customer token reads `GET /customers/me`. |
-| `PUT /customers/:id` | `PUT /customers/{id}` | A customer token writes `PUT /customers/me`. |
+| `PUT /customers/:id` | `PATCH /customers/{id}` | A customer token writes `PATCH /customers/me`. |
 | `DELETE /customers/:id` | None | See [No counterpart in v2](#no-counterpart-in-v2). |
 | `GET /customers/:customer_id/addresses` | `GET /customers/{customerId}/addresses` | A customer token reads `GET /customers/me/addresses`. |
 | `POST /customers/:customer_id/addresses` | `POST /customers/{customerId}/addresses` | A customer token writes `POST /customers/me/addresses`. |
 | `GET /customers/addresses/:id` | `GET /addresses/{id}` | |
-| `PUT /customers/addresses/:id` | `PUT /addresses/{id}` | |
+| `PUT /customers/addresses/:id` | `PATCH /addresses/{id}` | |
 | `DELETE /customers/addresses/:id` | `DELETE /addresses/{id}` | |
 
 ### Orders
@@ -150,7 +150,7 @@ v2 also has the order actions that the legacy REST API did not have: invoices, s
 | `GET /blog/posts` | `GET /blog-posts` |
 | `GET /blog/posts/:id` | `GET /blog-posts/{id}` |
 | `POST /blog/posts` | `POST /blog-posts` |
-| `PUT /blog/posts/:id` | `PUT /blog-posts/{id}` |
+| `PUT /blog/posts/:id` | `PATCH /blog-posts/{id}` |
 | `DELETE /blog/posts/:id` | `DELETE /blog-posts/{id}` |
 
 The legacy REST routes of blog posts answer `404` for every user type, so only the SOAP `blog_post.list` gives the posts, and it gives all of them. The v2 list gives only the published posts: active, with no publish date or a publish date that is not in the future. To also get the disabled posts and the scheduled posts, send `GET /blog-posts?scope=all`. Only a token of an admin or an API user can send `scope=all`.
@@ -191,8 +191,8 @@ The general rule is: change `snake_case` to `camelCase`, and change `entity_id` 
 
 | Legacy | v2 |
 |--------|----|
-| `item_id`, `product_id`, `stock_id` | `sku` in `PUT /inventory` |
-| The other fields, in `snake_case` | `PUT /inventory` takes them in `camelCase`: `qty`, `isInStock`, `manageStock`, `useConfigManageStock` |
+| `item_id`, `product_id`, `stock_id` | `sku` in the path of `PATCH /inventory/{sku}` |
+| The other fields, in `snake_case` | `PATCH /inventory/{sku}` takes them in `camelCase`: `qty`, `isInStock`, `manageStock`, `useConfigManageStock` |
 | `low_stock_date`, `stock_status_changed_auto` | None |
 
 ### Customers and addresses
@@ -255,8 +255,8 @@ Replace `login()` with a token of the `client_credentials` grant, see [Authentic
 | `catalog_product_custom_option`, `catalog_product_custom_option_value` | `/products/{productId}/custom-options` |
 | `catalog_product_downloadable_link` | `/products/{productId}/downloadable-links` |
 | `catalog_product_type` | No route. The enum of the `type` field of a product in the OpenAPI document lists the product types. |
-| `catalog_category` | `/categories`. `move` sets `parentId` with `PUT /categories/{id}`. `assignedProducts` is `GET /products?categoryId=<id>`. `assignProduct` and `removeProduct` change `categoryIds` of the product. |
-| `cataloginventory_stock_item` | `/inventory`, `/inventory/bulk`, and `stockItem` of the product |
+| `catalog_category` | `/categories`. `move` sets `parentId` with `PATCH /categories/{id}`. `assignedProducts` is `GET /products?categoryId=<id>`. `assignProduct` and `removeProduct` change `categoryIds` of the product. |
+| `cataloginventory_stock_item` | `/inventory/{sku}`, `/inventory/bulk`, and `stockItem` of the product |
 | `cart`, `cart_product`, `cart_customer`, `cart_shipping`, `cart_payment`, `cart_coupon` | `/carts` and `/carts/{id}/...`, see [Cart](endpoints.md#cart-authenticated) |
 | `giftmessage` | `/carts/{id}/gift-message`, `/carts/{id}/items/{itemId}/gift-message` |
 | `customer` | `/customers` |
@@ -278,7 +278,7 @@ These legacy operations have no v2 counterpart in this version.
 | Legacy | What to do |
 |--------|------------|
 | Delete a customer: `DELETE /customers/:id`, SOAP `customer.delete` | Delete the customer in the admin. |
-| Set the password of a customer as an admin | The customer sets it with `POST /customers/forgot-password` and `POST /customers/reset-password`, or with `POST /customers/me/password`. `PUT /customers/{id}` answers `400` to a `password` field. |
+| Set the password of a customer as an admin | The customer sets it with `POST /customers/forgot-password` and `POST /customers/reset-password`, or with `POST /customers/me/password`. `PATCH /customers/{id}` answers `400` to a `password` field. |
 | The gift message of an order: `gift_message_from`, `gift_message_to`, `gift_message_body` | None |
 | A list of the stock settings of all products | Read `stockItem` with `GET /products/{id}` for each product. |
 | Copy the website values to the store views: `copy_to_stores` in `POST /products/:product_id/websites` | None |

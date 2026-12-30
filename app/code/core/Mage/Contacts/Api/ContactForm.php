@@ -29,6 +29,7 @@ use ApiPlatform\Metadata\Post;
         new Post(
             uriTemplate: '/contact',
             name: 'submit_contact',
+            status: 200,
             processor: ContactFormProcessor::class,
             security: 'true',
             description: 'Submit a contact form message',

@@ -28,6 +28,8 @@ use Maho\Config\ApiResource;
             uriTemplate: '/themes',
             security: "is_granted('ROLE_ADMIN') or is_granted('themes/read')",
             description: 'List every installed storefront theme',
+            paginationItemsPerPage: 100,
+            paginationMaximumItemsPerPage: 500,
         ),
         new Get(
             uriTemplate: '/themes/{id}',

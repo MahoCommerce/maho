@@ -18,8 +18,8 @@ use Maho\ApiPlatform\Metadata\ValueLists;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\Config\ApiResource;
 use Maho\ApiPlatform\Metadata\ListFilter;
 
@@ -60,12 +60,12 @@ use Maho\ApiPlatform\Metadata\ListFilter;
             description: 'Create a cart price rule. Required: name, websiteIds, customerGroupIds, and couponCode for couponType "specific". The trees use the types of GET /cart-price-rules/condition-metadata. '
                 . 'For the customers of a customer segment, put every customer group in customerGroupIds and add the Customer Segment condition of the metadata to the conditions tree',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/cart-price-rules/{id}',
             requirements: ['id' => '\d+'],
             deserialize: false,
             security: "is_granted('ROLE_ADMIN') or is_granted('cart-price-rules/write')",
-            description: 'Update a cart price rule. Only the fields in the body change. A conditions or actions tree in the body replaces the stored tree, and null resets it to an empty tree',
+            description: 'Change some fields of a cart price rule (JSON merge patch): only the fields in the body change. A conditions or actions tree in the body replaces the stored tree, and null resets it to an empty tree',
         ),
         new Delete(
             uriTemplate: '/cart-price-rules/{id}',

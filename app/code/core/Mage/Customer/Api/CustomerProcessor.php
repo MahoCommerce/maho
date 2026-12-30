@@ -11,8 +11,8 @@ declare(strict_types=1);
 namespace Mage\Customer\Api;
 
 use ApiPlatform\Metadata\Operation;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use Maho\ApiPlatform\Exception\ValidationException;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Security\ApiUser;
@@ -42,8 +42,9 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         $args = $context['args']['input'] ?? [];
         $input = RequestInput::of($args);
 
-        $isAdminUpdate = $operation instanceof Put && isset($uriVariables['id']);
-        if ($operationName === 'update_profile' || $isAdminUpdate) {
+        $isAdminUpdate = $operation instanceof Patch && isset($uriVariables['id']);
+        $isProfileUpdate = $operationName === 'update_profile';
+        if ($isProfileUpdate || $isAdminUpdate) {
             $ignored = array_intersect(array_keys($args), $isAdminUpdate ? [...self::FIELDS_NOT_UPDATED, 'currentPassword'] : self::FIELDS_NOT_UPDATED);
             if ($ignored !== []) {
                 throw new ExtraAttributesException(array_values($ignored));
@@ -51,8 +52,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         }
 
         return match (true) {
-            $operationName === 'update_profile' => $this->updateProfile($data->firstname, $data->lastname, $data->email !== '' ? $data->email : null, $this->extractProfileFields($data), $data->customAttributes, $data->currentPassword),
-            $isAdminUpdate => $this->updateCustomerAdmin((int) $uriVariables['id'], $data),
+            $isProfileUpdate => $this->updateProfile($data, $this->sentProperties($operation, $context) ?? []),
+            $isAdminUpdate => $this->updateCustomerAdmin((int) $uriVariables['id'], $data, $this->sentProperties($operation, $context) ?? []),
             $operationName === 'change_password' => $this->changePassword($data->currentPassword ?? '', $data->newPassword ?? ''),
             $operationName === 'forgot_password_rest', $operationName === 'forgotPassword' => $this->forgotPassword($args),
             $operationName === 'reset_password_rest', $operationName === 'resetPassword' => $this->resetPassword($input),
@@ -65,7 +66,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             $operationName === 'two_factor_secret_rest', $operationName === 'createTwoFactorSecret' => $this->createTwoFactorSecret(),
             $operation instanceof Post => $this->createCustomer($data),
             $operationName === 'login' => $this->customerLogin($input),
-            $operationName === 'update' => $this->updateProfile($input->string('firstName'), $input->string('lastName'), $input->string('email'), customAttributes: $input->array('customAttributes'), currentPassword: $input->string('currentPassword')),
+            $operationName === 'update' => $this->updateProfile(...$this->fromGraphQlArgs($input)),
             $operationName === 'changePassword' => $this->changePassword($input->string('currentPassword') ?? '', $input->string('newPassword') ?? ''),
             // A stateless API has no session: the client logs out when it drops its tokens
             $operationName === 'logout' => new Customer(),
@@ -84,7 +85,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         StoreContext::ensureStore();
         $isPrivileged = $this->canWriteAdminFields('customers/create');
         $storeId = StoreContext::getStoreId();
-        $customer = \Mage::getModel('customer/customer');
+        $customer = $this->getService()->newCustomer();
 
         // The account lives on the website of the request, and its store is the default store of that website
         if ($data->websiteId !== null) {
@@ -109,7 +110,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         foreach ($this->extractProfileFields($data) as $field => $value) {
             $customer->setData($field, $value);
         }
-        $this->applyAdminOnlyFields($customer, $data);
+        $this->applyAdminOnlyFields($customer, $data, null);
         // A registration takes the attributes of the registration form, as the storefront does
         CustomAttributes::apply(
             $customer,
@@ -157,46 +158,43 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Save the changes of the customer of the token to their own account (REST PUT /customers/me and GraphQL update).
+     * Save the changes of the customer of the token to their own account (REST PATCH /customers/me, GraphQL update).
      * Admin-only fields (groupId, isActive, websiteId, taxvat, disableAutoGroupChange) are never read here,
      * so a customer's own token cannot touch them.
      *
-     * @param array<string, mixed> $profile Optional name-part/gender/dob fields; a null
-     *                                      value clears the attribute, an absent key is untouched
-     * @param array<string, mixed>|null $customAttributes the values of the Customer Account Edit form
-     * @param string|null $currentPassword required when the email changes, and checked when given
+     * @param list<string> $sent the properties of $data to write
      */
-    private function updateProfile(
-        ?string $firstName,
-        ?string $lastName,
-        #[\SensitiveParameter]
-        ?string $email,
-        array $profile = [],
-        ?array $customAttributes = null,
-        #[\SensitiveParameter]
-        ?string $currentPassword = null,
-    ): Customer {
+    private function updateProfile(Customer $data, array $sent): Customer
+    {
         $customer = $this->getService()->getById($this->requireCustomerId());
-        if ($firstName !== null) {
-            $customer->setFirstname($firstName);
-        }
-        if ($lastName !== null) {
-            $customer->setLastname($lastName);
-        }
-        if ($email !== null) {
-            $customer->setEmail($email);
-        }
-        foreach ($profile as $field => $value) {
-            $customer->setData($field, $value);
-        }
-        if ($customAttributes !== null) {
-            CustomAttributes::apply($customer, 'customer_account_edit', $customAttributes);
-        }
+        $this->applyProfile($customer, $data, $sent);
+        $this->applyCustomAttributes($customer, 'customer_account_edit', $data, $sent);
 
         // The API asks the current password for a new email only, and checks it when the client sends it
-        $dto = Customer::fromModel($this->getService()->updateAccount($customer, $currentPassword, requirePassword: false));
+        $dto = Customer::fromModel($this->getService()->updateAccount($customer, $data->currentPassword, requirePassword: false));
         $dto->pendingEmail = $this->getService()->getPendingEmail($customer);
         return $dto;
+    }
+
+    /**
+     * Read the arguments of the GraphQL update mutation. An argument that is null is not a change.
+     *
+     * @return array{Customer, list<string>}
+     */
+    private function fromGraphQlArgs(RequestInput $input): array
+    {
+        $values = array_filter([
+            'firstname' => $input->string('firstName'),
+            'lastname' => $input->string('lastName'),
+            'email' => $input->string('email'),
+            'customAttributes' => $input->array('customAttributes'),
+            'currentPassword' => $input->string('currentPassword'),
+        ], static fn(mixed $value): bool => $value !== null);
+        $data = new Customer();
+        foreach ($values as $property => $value) {
+            $data->{$property} = $value;
+        }
+        return [$data, array_keys($values)];
     }
 
     /**
@@ -215,36 +213,59 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Update any customer as an admin or a service token holding customers/write.
      * The operation's security already excludes customer tokens.
+     *
+     * @param list<string> $sent the properties of $data to write
      */
-    private function updateCustomerAdmin(int $customerId, Customer $data): Customer
+    private function updateCustomerAdmin(int $customerId, Customer $data, array $sent): Customer
     {
         $customer = $this->getService()->getById($customerId);
         $this->assertCustomerReachable($customer);
 
-        if ($data->websiteId !== null) {
+        // The service refuses another website
+        if (self::isSent('websiteId', $sent)) {
             $customer->setWebsiteId($data->websiteId);
         }
-        if ($data->email !== '') {
-            $customer->setEmail($data->email);
+        $this->applyProfile($customer, $data, $sent);
+        if (self::isSent('groupId', $sent)) {
+            // A customer without a group gets the default group of the store
+            $data->groupId === null ? $customer->unsetData('group_id')->getGroupId() : $customer->setGroupId($data->groupId);
         }
-        if ($data->firstname !== null) {
-            $customer->setFirstname($data->firstname);
-        }
-        if ($data->lastname !== null) {
-            $customer->setLastname($data->lastname);
-        }
-        foreach ($this->extractProfileFields($data) as $field => $value) {
-            $customer->setData($field, $value);
-        }
-        if ($data->groupId !== null) {
-            $customer->setGroupId($data->groupId);
-        }
-        $this->applyAdminOnlyFields($customer, $data);
-        if ($data->customAttributes !== null) {
-            CustomAttributes::apply($customer, 'adminhtml_customer', $data->customAttributes);
-        }
+        $this->applyAdminOnlyFields($customer, $data, $sent);
+        $this->applyCustomAttributes($customer, 'adminhtml_customer', $data, $sent);
 
         return Customer::fromModel($this->getService()->save($customer));
+    }
+
+    /**
+     * Write the name, the email and the optional profile fields of $data. A null clears an optional field.
+     *
+     * @param list<string> $sent
+     */
+    private function applyProfile(\Mage_Customer_Model_Customer $customer, Customer $data, array $sent): void
+    {
+        foreach (['email', 'firstname', 'lastname'] as $field) {
+            if (self::isSent($field, $sent)) {
+                $customer->setData($field, (string) $data->{$field});
+            }
+        }
+        $profile = $this->extractProfileFields($data);
+        foreach (['prefix', 'middlename', 'suffix', 'gender', 'dob'] as $field) {
+            if (self::isSent($field, $sent)) {
+                $customer->setData($field, $profile[$field] ?? null);
+            }
+        }
+    }
+
+    /**
+     * Merge the custom attributes of $data into $customer. A null resets all of them.
+     *
+     * @param list<string> $sent
+     */
+    private function applyCustomAttributes(\Mage_Customer_Model_Customer $customer, string $formCode, Customer $data, array $sent): void
+    {
+        if (self::isSent('customAttributes', $sent)) {
+            CustomAttributes::apply($customer, $formCode, $data->customAttributes ?? [], isReplace: $data->customAttributes === null);
+        }
     }
 
     private function changePassword(
@@ -457,17 +478,22 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         return $profile;
     }
 
-    /** Apply admin-only scalar fields; callers have already verified privilege */
-    private function applyAdminOnlyFields(\Mage_Customer_Model_Customer $customer, Customer $data): void
+    /**
+     * Apply admin-only scalar fields; callers have already verified privilege. A null gives the value of a new customer.
+     *
+     * @param list<string>|null $sent
+     */
+    private function applyAdminOnlyFields(\Mage_Customer_Model_Customer $customer, Customer $data, ?array $sent): void
     {
-        if ($data->taxvat !== null) {
+        $newCustomer = $this->getService()->newCustomer();
+        if (self::isSent('taxvat', $sent)) {
             $customer->setData('taxvat', $data->taxvat === '' ? null : $data->taxvat);
         }
-        if ($data->isActive !== null) {
-            $customer->setData('is_active', (int) $data->isActive);
+        if (self::isSent('isActive', $sent)) {
+            $customer->setData('is_active', (int) ($data->isActive ?? $newCustomer->getData('is_active')));
         }
-        if ($data->disableAutoGroupChange !== null) {
-            $customer->setData('disable_auto_group_change', (int) $data->disableAutoGroupChange);
+        if (self::isSent('disableAutoGroupChange', $sent)) {
+            $customer->setData('disable_auto_group_change', (int) ($data->disableAutoGroupChange ?? $newCustomer->getData('disable_auto_group_change')));
         }
     }
 

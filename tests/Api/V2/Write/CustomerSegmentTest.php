@@ -241,47 +241,6 @@ describe('Customer segment fields', function (): void {
         expect($actions)->toBe(['create', 'update']);
     });
 
-    it('replaces every field with PUT and gives a field that the body leaves out its default value', function (): void {
-        $token = adminToken();
-        $id = (int) csegCreate([
-            'description' => 'Gone after a replace',
-            'priority' => 4,
-            'customerGroupIds' => [1],
-            'conditions' => csegLifetimeSalesTree('500'),
-        ], $token)['json']['id'];
-
-        $put = apiPut(CSEG_PATH . "/{$id}", ['name' => 'Pest replaced segment', 'websiteIds' => [1]], $token);
-
-        expect($put['status'])->toBe(200)
-            ->and($put['json']['name'])->toBe('Pest replaced segment')
-            ->and($put['json']['description'] ?? null)->toBeNull()
-            ->and($put['json']['priority'])->toBe(0)
-            ->and($put['json']['customerGroupIds'])->toBe([])
-            ->and($put['json']['conditions']['conditions'])->toBe([]);
-    });
-
-    it('gives the same fields to a POST and to a PUT with the same body', function (): void {
-        $token = adminToken();
-        $body = ['name' => 'Pest default segment', 'websiteIds' => [1]];
-        $id = (int) csegCreate([
-            'description' => 'Replaced',
-            'isActive' => false,
-            'customerGroupIds' => [1],
-            'refreshMode' => 'manual',
-            'priority' => 4,
-            'allowOverlappingSequences' => true,
-            'conditions' => csegLifetimeSalesTree('500'),
-        ], $token)['json']['id'];
-
-        $post = csegCreate($body, $token);
-        $put = apiPut(CSEG_PATH . "/{$id}", $body, $token);
-
-        $fields = static fn(array $json): array => array_diff_key($json, array_flip(['@context', '@id', '@type', 'id', 'matchedCustomersCount', 'refreshStatus', 'lastRefreshAt']));
-        expect($post['status'])->toBe(201)
-            ->and($put['status'])->toBe(200)
-            ->and($fields($put['json']))->toEqual($fields($post['json']));
-    });
-
     it('refuses a PATCH body that is not a JSON merge patch', function (): void {
         $id = (int) csegCreate()['json']['id'];
 

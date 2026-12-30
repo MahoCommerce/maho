@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use ApiPlatform\Metadata\Patch;
 use Maho\ApiPlatform\Metadata\CustomAttributeSchema;
 use Maho\Config\ApiResource;
 use Maho\ApiPlatform\Metadata\EnumSource;
@@ -19,13 +20,11 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response as OpenApiResponse;
-use ApiPlatform\State\SerializerContextBuilderInterface;
 use Maho\ApiPlatform\CrudResource;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -44,6 +43,8 @@ use Symfony\Component\Serializer\Attribute\Groups;
             uriTemplate: '/categories',
             security: 'true',
             description: 'Get category tree. Admin and API tokens with category access also get inactive categories',
+            paginationItemsPerPage: 100,
+            paginationMaximumItemsPerPage: 500,
         ),
         new Post(
             uriTemplate: '/categories',
@@ -52,14 +53,14 @@ use Symfony\Component\Serializer\Attribute\Groups;
             description: 'Creates a new category',
             normalizationContext: ['groups' => ['category:read', 'category:detail']],
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/categories/{id}',
             processor: CategoryProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('categories/write')",
-            description: 'Updates a category',
+            description: 'Change some fields of a category (JSON merge patch): only the fields in the body change, and null resets a field to its default. With ?store=, null makes the store view show the default value',
             normalizationContext: ['groups' => ['category:read', 'category:detail']],
-            // MCP then gives the processor only the fields that the client sent, as REST does
-            denormalizationContext: [SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE => false],
+            // The processor loads the record itself
+            read: false,
         ),
         new Delete(
             uriTemplate: '/categories/{id}',
@@ -110,7 +111,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
             openapi: new OpenApiOperation(
                 responses: ['204' => new OpenApiResponse(description: 'The image is removed')],
                 summary: 'Remove the image of a category',
-                description: 'Removes the image of a category, as PUT /categories/{id} with an empty image does. Without ?store=, the global image is removed. With ?store=<store view code>, only that store view shows no image. The file is deleted when no category uses it.',
+                description: 'Removes the image of a category, as PATCH /categories/{id} with an empty image does. Without ?store=, the global image is removed. With ?store=<store view code>, only that store view shows no image. The file is deleted when no category uses it.',
             ),
         ),
     ],
@@ -174,6 +175,7 @@ class Category extends CrudResource
     public int $level = 0;
 
     #[Groups(['category:read'])]
+    #[ApiProperty(description: 'Position among the categories of the same parent. A null keeps the position')]
     public ?int $position = null;
 
     #[Groups(['category:read'])]
@@ -282,7 +284,7 @@ class Category extends CrudResource
      *
      * @var array<numeric-string, int>|null Map of productId => position (write only, existing assignments)
      */
-    #[ApiProperty(description: 'Positions to set on already-assigned products: {"productId": position}', readable: false)]
+    #[ApiProperty(description: 'Positions to set on already-assigned products: {"productId": position}. A null keeps the positions', readable: false)]
     public ?array $productPositions = null;
 
     /** @var string[]|null Attribute codes whose store override reverts to the default value; only valid with an explicit ?store= scope */

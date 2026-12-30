@@ -145,7 +145,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
             $bind[':attribute_set_id'] = $setId;
             $select->where('entity.attribute_set_id = :attribute_set_id');
         }
-        $result = $adapter->fetchAll($select, $bind);
+        $column = $adapter->describeTable($this->getTable('eav/entity_attribute'))['attribute_set_id'];
+        $result = $bind === [] || $adapter->canColumnHoldValue($column, $setId) ? $adapter->fetchAll($select, $bind) : [];
 
         foreach ($result as $row) {
             $data = [

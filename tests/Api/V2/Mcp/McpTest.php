@@ -205,7 +205,7 @@ describe('MCP tool catalogue', function (): void {
         expect(array_keys($tools['sales_orders_list']['inputSchema']['properties'] ?? []))
             ->toContain('status', 'updatedSince', 'incrementId', 'email', 'emailLike');
         expect(array_keys($tools['sales_customers_me_orders_list']['inputSchema']['properties'] ?? []))
-            ->toEqualCanonicalizing(['page', 'itemsPerPage']);
+            ->toEqualCanonicalizing(['page', 'itemsPerPage', 'status']);
         expect(array_keys($tools['sales_revocation_requests_list']['inputSchema']['properties'] ?? []))
             ->toContain('processedStatus');
     });
@@ -508,10 +508,22 @@ describe('MCP tool dispatch', function (): void {
         expect(mcpRefusal($updated))->toBeNull();
 
         // The store view inherits the description, so it shows a later change of the global value
-        expect(apiPut("/api/rest/v2/products/{$id}", ['description' => 'New'], $token)['status'])->toBe(200);
+        expect(apiPatch("/api/rest/v2/products/{$id}", ['description' => 'New'], $token)['status'])->toBe(200);
         $read = apiGet("/api/rest/v2/products/{$id}?store={$store}", $token)['json'];
         expect($read['name'])->toBe('Store name')
             ->and($read['description'])->toBe('New');
+    });
+
+    it('accepts a null in an update tool and gives the default value', function (): void {
+        $token = adminToken();
+        $create = apiPost('/api/rest/v2/tax-classes', ['className' => 'MCP null ' . uniqid(), 'classType' => 'CUSTOMER'], $token);
+        $id = (int) $create['json']['id'];
+
+        $updated = mcpTool('tax_tax_classes_update', ['id' => $id, 'classType' => null], $token, mcpSession($token));
+        $type = apiGet("/api/rest/v2/tax-classes/{$id}", $token)['json']['classType'];
+        apiDelete("/api/rest/v2/tax-classes/{$id}", $token);
+        expect(mcpRefusal($updated))->toBeNull()
+            ->and($type)->toBe('PRODUCT');
     });
 
     it('scopes an idempotency key to the tool it was sent with', function (): void {

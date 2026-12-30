@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use ApiPlatform\Metadata\ApiResource;
@@ -17,7 +18,6 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 
 // Writes are gated by products/write|delete in ProductMediaProcessor (a product
 // facet, not a separately-grantable resource), so this uses the plain API
@@ -33,6 +33,7 @@ use ApiPlatform\Metadata\Put;
             ],
             security: 'true',
             description: 'List gallery images for a product',
+            paginationEnabled: false,
         ),
         new Post(
             uriTemplate: '/products/{productId}/media',
@@ -43,23 +44,28 @@ use ApiPlatform\Metadata\Put;
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
             description: 'Upload an image (JSON with base64 or URL)',
         ),
-        new Put(
-            uriTemplate: '/products/{productId}/media',
+        new Patch(
+            uriTemplate: '/products/{productId}/media/{id}',
             uriVariables: [
                 'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
+                'id' => new Link(fromClass: self::class, identifiers: ['id']),
             ],
             processor: ProductMediaProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
-            description: 'Update image label, position, types, or disabled status',
+            description: 'Change some fields of a gallery image (JSON merge patch): only the fields in the body change, and null resets a field to its default. The file cannot change',
+            read: false,
+            deserialize: false,
         ),
         new Delete(
-            uriTemplate: '/products/{productId}/media',
+            uriTemplate: '/products/{productId}/media/{id}',
             uriVariables: [
                 'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
+                'id' => new Link(fromClass: self::class, identifiers: ['id']),
             ],
             processor: ProductMediaProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/delete')",
-            description: 'Remove an image from the gallery',
+            description: 'Remove a gallery image',
+            read: false,
         ),
     ],
     security: 'true',
@@ -74,10 +80,10 @@ class ProductMedia extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Gallery value ID', identifier: true)]
     public ?int $id = null;
 
-    #[ApiProperty(description: 'Relative file path')]
+    #[ApiProperty(description: 'Relative file path', writable: false)]
     public ?string $file = null;
 
-    #[ApiProperty(description: 'Full image URL')]
+    #[ApiProperty(description: 'Full image URL', writable: false)]
     public ?string $url = null;
 
     #[ApiProperty(description: 'Image label/alt text')]

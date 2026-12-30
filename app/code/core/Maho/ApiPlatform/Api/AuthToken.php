@@ -36,6 +36,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
         new Post(
             uriTemplate: '/auth/logout',
             name: 'logout',
+            status: 200,
             security: 'true',
             description: 'Revoke the current token',
         ),

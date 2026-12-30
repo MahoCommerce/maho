@@ -17,11 +17,15 @@ use Mage_Catalog_Model_Product_Type;
 use Maho\ApiPlatform\Http\RequestInput;
 use Maho\ApiPlatform\Trait\ProductLoaderTrait;
 use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Component\HttpFoundation\Request;
 
+/**
+ * @phpstan-import-type SelectionInput from \Mage_Bundle_Service_Option
+ */
 final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
 {
     use ProductLoaderTrait;
+
+    private const array UPDATE_FIELDS = ['title', 'type', 'required', 'position', 'selections'];
 
     public function __construct(
         Security $security,
@@ -30,93 +34,87 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
         parent::__construct($security);
     }
 
-    /**
-     * @return BundleOption|array<BundleOption>|null
-     */
     #[\Override]
-    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): BundleOption|array|null
+    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?BundleOption
     {
         $user = $this->requireUser();
         $productId = (int) ($uriVariables['productId'] ?? 0);
         $this->assertProductWebsitesAllowed($this->loadProduct($productId), $user);
         $product = $this->loadProduct($productId, Mage_Catalog_Model_Product_Type::TYPE_BUNDLE);
 
-        $request = $context['request'] ?? null;
-        $input = RequestInput::of($this->parseRequestBody($request));
         /** @var \Mage_Bundle_Service_Option $service */
         $service = \Mage::getService('bundle/option');
-
-        if ($operation instanceof Post) {
-            /** @var \Mage_Bundle_Model_Option $option */
-            $option = \Mage::getModel('bundle/option');
-            $title = $input->string('title') ?? '';
-            $option->setData('title', $title);
-            $option->setType($input->string('type') ?? 'select');
-            $option->setRequired($input->bool('required') ?? true);
-            $option->setPosition($input->int('position') ?? 0);
-            $option = $service->save($product, $option, $this->parseSelections($input), $this->allowedWebsiteIds($user));
-
-            $dto = new BundleOption();
-            $dto->id = (int) $option->getId();
-            $dto->title = $title;
-            $dto->type = (string) $option->getType();
-            $dto->required = (bool) $option->getRequired();
-            $dto->position = (int) $option->getPosition();
-            $dto->selections = $input->list('selections') ?? [];
-            return $dto;
-        }
-
-        // The routes carry the option ID in {id}, but API Platform declares only the productId link
-        $pathOptionId = $request instanceof Request && preg_match('#/bundle-options/(\d+)#', $request->getPathInfo(), $m) ? (int) $m[1] : 0;
-        $optionId = (int) ($uriVariables['id'] ?? $input->int('optionId', 'option_id', 'id') ?? 0) ?: $pathOptionId;
-        $option = $service->getById($product, $optionId);
-
+        /** @var \Mage_Bundle_Model_Option $option */
+        $option = $operation instanceof Post ? $service->newOption() : $service->getById($product, (int) ($uriVariables['id'] ?? 0));
         if ($operation instanceof DeleteOperationInterface) {
             $service->delete($product, $option);
             return null;
         }
 
-        $title = $input->string('title');
-        if ($title !== null) {
-            $option->setData('title', $title);
+        $body = self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables);
+        if (!$operation instanceof Post) {
+            self::rejectUnknownFields($body, [...self::UPDATE_FIELDS, ...self::IGNORED_FIELDS]);
         }
-        $type = $input->string('type');
-        if ($type !== null) {
-            $option->setType($type);
+        $input = RequestInput::of($body);
+        $sent = $this->sentProperties($operation, $context);
+        $newOption = $service->newOption();
+        if (self::isSent('title', $sent)) {
+            $option->setData('title', $input->string('title') ?? '');
         }
-        $required = $input->bool('required');
-        if ($required !== null) {
-            $option->setRequired($required);
+        if (self::isSent('type', $sent)) {
+            $option->setType($input->string('type') ?? $newOption->getType());
         }
-        $position = $input->int('position');
-        if ($position !== null) {
-            $option->setPosition($position);
+        if (self::isSent('required', $sent)) {
+            $option->setRequired($input->bool('required') ?? $newOption->getRequired());
         }
-        $service->save($product, $option);
+        if (self::isSent('position', $sent)) {
+            $option->setPosition($input->int('position') ?? $newOption->getPosition());
+        }
+        $selections = self::isSent('selections', $sent) ? $this->parseSelections($input) : null;
+        $option = $service->save($product, $option, $selections, $this->allowedWebsiteIds($user));
 
-        return $this->provider->getBundleOptions($this->loadProduct($productId, Mage_Catalog_Model_Product_Type::TYPE_BUNDLE));
+        return $this->provider->getBundleOption($this->loadProduct($productId, Mage_Catalog_Model_Product_Type::TYPE_BUNDLE), (int) $option->getId());
     }
 
     /**
-     * @return list<array{product_id: int, selection_qty: float, selection_price_value: float, selection_price_type: int, selection_can_change_qty: int, is_default: int, position: int}>
+     * Return the selections of the request, each with the fields that it sends.
+     *
+     * @return list<SelectionInput>
      */
     private function parseSelections(RequestInput $input): array
     {
         $result = [];
         foreach ($input->rows('selections') ?? [] as $selection) {
-            $productId = $selection->int('productId', 'product_id') ?? 0;
-            if ($productId <= 0) {
-                continue;
+            $fields = [];
+            $id = $selection->int('selectionId', 'selection_id');
+            if ($id !== null) {
+                $fields['selection_id'] = $id;
             }
-            $result[] = [
-                'product_id' => $productId,
-                'selection_qty' => $selection->float('qty') ?? 1.0,
-                'selection_price_value' => $selection->float('price') ?? 0.0,
-                'selection_price_type' => ($selection->string('priceType', 'price_type') ?? 'fixed') === 'percent' ? 1 : 0,
-                'selection_can_change_qty' => (int) ($selection->bool('canChangeQty', 'can_change_qty') ?? true),
-                'is_default' => (int) ($selection->bool('isDefault', 'is_default') ?? false),
-                'position' => $selection->int('position') ?? 0,
-            ];
+            if ($selection->has('productId', 'product_id')) {
+                $fields['product_id'] = $selection->int('productId', 'product_id');
+            }
+            if ($selection->has('qty')) {
+                $fields['selection_qty'] = $selection->float('qty');
+            }
+            if ($selection->has('price')) {
+                $fields['selection_price_value'] = $selection->float('price');
+            }
+            if ($selection->has('priceType', 'price_type')) {
+                $priceType = $selection->string('priceType', 'price_type');
+                $fields['selection_price_type'] = $priceType === null ? null : (int) ($priceType === 'percent');
+            }
+            if ($selection->has('canChangeQty', 'can_change_qty')) {
+                $canChangeQty = $selection->bool('canChangeQty', 'can_change_qty');
+                $fields['selection_can_change_qty'] = $canChangeQty === null ? null : (int) $canChangeQty;
+            }
+            if ($selection->has('isDefault', 'is_default')) {
+                $isDefault = $selection->bool('isDefault', 'is_default');
+                $fields['is_default'] = $isDefault === null ? null : (int) $isDefault;
+            }
+            if ($selection->has('position')) {
+                $fields['position'] = $selection->int('position');
+            }
+            $result[] = $fields;
         }
         return $result;
     }

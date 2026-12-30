@@ -39,7 +39,7 @@ describe('Permission Boundaries - Token Types', function (): void {
         trackCreated('cms_page', $pageId);
 
         // Update it
-        $update = apiPut("/api/rest/v2/cms-pages/{$pageId}", ['title' => 'Updated'], $token);
+        $update = apiPatch("/api/rest/v2/cms-pages/{$pageId}", ['title' => 'Updated'], $token);
         expect($update['status'])->toBe(200);
 
         // Delete it
@@ -152,7 +152,7 @@ describe('Permission Boundaries - Operation-Level Denial', function (): void {
         trackCreated('cms_page', $pageId);
 
         // Update succeeds with write permission
-        $update = apiPut("/api/rest/v2/cms-pages/{$pageId}", ['title' => 'Updated'], $writeToken);
+        $update = apiPatch("/api/rest/v2/cms-pages/{$pageId}", ['title' => 'Updated'], $writeToken);
         expect($update['status'])->toBe(200);
 
         // Delete denied with only write permission
@@ -234,4 +234,19 @@ describe('Permission Boundaries - Empty Permissions', function (): void {
         expect($blog['status'])->toBeForbidden();
     });
 
+});
+
+describe('Records with a fixed content', function (): void {
+
+    it('refuses a PATCH of a field that never changes', function (string $path, array $body): void {
+        // The body is checked before the record is loaded
+        $refused = apiPatch("{$path}/999999999", $body, adminToken());
+
+        expect($refused['status'])->toBe(400)
+            ->and(array_column($refused['json']['details']['errors'] ?? [], 'field'))->toBe(array_keys($body));
+    })->with([
+        'gift card' => ['/api/rest/v2/giftcards', ['recipientName' => 'x']],
+        'review' => ['/api/rest/v2/reviews', ['title' => 'x']],
+        'revocation request' => ['/api/rest/v2/revocation-requests', ['reason' => 'x']],
+    ]);
 });

@@ -70,7 +70,7 @@ describe('Product stockQty for callers without product access', function (): voi
         expect(apiGet("/api/rest/v2/products/{$productId}", customerToken())['json']['stockQty'] ?? null)->toBeNull();
         expect((float) apiGet("/api/rest/v2/products/{$productId}", $token)['json']['stockQty'])->toBe(100.0);
 
-        $update = apiPut("/api/rest/v2/products/{$productId}", ['stockQty' => 5], $token);
+        $update = apiPatch("/api/rest/v2/products/{$productId}", ['stockQty' => 5], $token);
         expect($update['status'])->toBe(200);
         \Mage::app()->cleanCache(['API_PRODUCTS']);
 

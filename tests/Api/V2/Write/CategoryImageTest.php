@@ -324,7 +324,7 @@ describe('Category Image File Name Field', function (): void {
         expect($create['status'])->toBe(422);
 
         $categoryId = createCategoryImageTestCategory($token);
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}", ['image' => $image], $token);
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}", ['image' => $image], $token);
         expect($update['status'])->toBe(422);
         expect(categoryImageRowsByStore($categoryId))->toBe([]);
     })->with([
@@ -341,11 +341,11 @@ describe('Category Image File Name Field', function (): void {
         $token = serviceToken(['categories/write', 'categories/delete']);
         $categoryId = createCategoryImageTestCategory($token);
 
-        $update = apiPut("/api/rest/v2/categories/{$categoryId}", ['image' => 'pest-first-image.webp'], $token);
+        $update = apiPatch("/api/rest/v2/categories/{$categoryId}", ['image' => 'pest-first-image.webp'], $token);
         expect($update['status'])->toBe(200);
         expect($update['json']['image'])->toEndWith('/catalog/category/pest-first-image.webp');
 
-        $clear = apiPut("/api/rest/v2/categories/{$categoryId}", ['image' => ''], $token);
+        $clear = apiPatch("/api/rest/v2/categories/{$categoryId}", ['image' => ''], $token);
         expect($clear['status'])->toBe(200);
         expect($clear['json']['image'] ?? null)->toBeNull();
     });

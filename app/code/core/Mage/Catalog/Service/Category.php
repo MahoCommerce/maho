@@ -17,6 +17,9 @@ class Mage_Catalog_Service_Category
     /** The attributes that take the value of the configuration when they hold null. */
     public const array USE_CONFIG_CODES = ['available_sort_by', 'default_sort_by', 'filter_price_range'];
 
+    /** The attribute values of a new category. Each other attribute has its own default value. */
+    public const array NEW_VALUES = ['is_active' => 1, 'include_in_menu' => 1];
+
     /**
      * Load the category $id with the values of the store view $storeId.
      *
@@ -75,7 +78,8 @@ class Mage_Catalog_Service_Category
 
         /** @var Category $category */
         $category = Mage::getModel('catalog/category');
-        return $category->setStoreId(Mage_Core_Model_App::ADMIN_STORE_ID)
+        return $category->addData(self::NEW_VALUES)
+            ->setStoreId(Mage_Core_Model_App::ADMIN_STORE_ID)
             ->setAttributeSetId($parent->getAttributeSetId() ?: (int) $category->getDefaultAttributeSetId())
             ->setParentId((int) $parent->getId())
             ->setPath($parent->getPath());
@@ -165,11 +169,16 @@ class Mage_Catalog_Service_Category
      * USE_CONFIG_CODES that holds null takes the value of the configuration. Each error of a user-defined
      * attribute names the attribute code after $customAttributePrefix, for example customAttributes. for the API.
      *
+     * @param list<string>|null $writtenCodes with a list, a store view keeps the default value of each attribute that
+     *     the list does not name and that did not change. Without it, the "use_default" list of the category decides
      * @throws Mage_Core_Exception_Input with one error for each invalid attribute
      * @throws Mage_Core_Exception when the default sort order is not one of the available sort orders
      */
-    public function save(Category $category, string $customAttributePrefix = ''): Category
+    public function save(Category $category, string $customAttributePrefix = '', ?array $writtenCodes = null): Category
     {
+        if ($writtenCodes !== null) {
+            $category->getResource()->keepInheritedValues($category, $writtenCodes);
+        }
         $availableSortBy = $category->getData('available_sort_by');
         if (is_string($availableSortBy) && $availableSortBy !== '') {
             $category->setData('available_sort_by', explode(',', $availableSortBy));

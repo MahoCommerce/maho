@@ -61,6 +61,8 @@
 "Required options are not selected.","Required options are not selected."
 "save","save"
 "Selected required options are not available.","Selected required options are not available."
+"Selection at index %s has an ID that is not a selection of the option, or that an earlier selection has","Selection at index %s has an ID that is not a selection of the option, or that an earlier selection has"
+"Selection at index %s must have a product","Selection at index %s must have a product"
 "Separately","Separately"
 "Ship Bundle Items","Ship Bundle Items"
 "Shipment","Shipment"

@@ -219,18 +219,18 @@ describe('Review store scoping', function (): void {
         $reviewId = ctxScopePendingReviewId();
         $token = serviceToken(['reviews/write', 'reviews/read'], [ctxScopeStoreId()]);
 
-        $response = apiPut('/api/rest/v2/reviews/' . $reviewId . '?store=' . CTXSCOPE_STORE_CODE, [
+        $response = apiPatch('/api/rest/v2/reviews/' . $reviewId . '?store=' . CTXSCOPE_STORE_CODE, [
             'status' => 'approved',
         ], $token);
 
         expect($response['status'])->toBe(403);
     });
 
-    it('lets the moderation Put assign stores', function (): void {
+    it('lets the moderation Patch assign stores', function (): void {
         $reviewId = ctxScopePendingReviewId();
         $token = serviceToken(['reviews/write', 'reviews/read']);
 
-        $response = apiPut("/api/rest/v2/reviews/{$reviewId}", [
+        $response = apiPatch("/api/rest/v2/reviews/{$reviewId}", [
             'status' => 'approved',
             'stores' => [ctxScopeDefaultStoreId(), ctxScopeStoreId()],
         ], $token);
@@ -245,7 +245,7 @@ describe('Review store scoping', function (): void {
         $reviewId = ctxScopePendingReviewId();
         $token = serviceToken(['reviews/write', 'reviews/read'], [ctxScopeStoreId()]);
 
-        $response = apiPut('/api/rest/v2/reviews/' . $reviewId . '?store=' . CTXSCOPE_STORE_CODE, [
+        $response = apiPatch('/api/rest/v2/reviews/' . $reviewId . '?store=' . CTXSCOPE_STORE_CODE, [
             'status' => 'approved',
             'stores' => [ctxScopeDefaultStoreId()],
         ], $token);
@@ -258,7 +258,7 @@ describe('Review store scoping', function (): void {
         $reviewId = ctxScopePendingReviewId();
         $token = serviceToken(['reviews/write', 'reviews/read'], [ctxScopeStoreId()]);
 
-        $response = apiPut('/api/rest/v2/reviews/' . $reviewId . '?store=' . CTXSCOPE_STORE_CODE, [
+        $response = apiPatch('/api/rest/v2/reviews/' . $reviewId . '?store=' . CTXSCOPE_STORE_CODE, [
             'status' => 'not_approved',
         ], $token);
 

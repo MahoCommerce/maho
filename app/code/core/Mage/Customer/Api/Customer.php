@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Customer\Api;
 
+use ApiPlatform\Metadata\Patch;
 use Maho\ApiPlatform\Metadata\CustomAttributeSchema;
 use Maho\Config\ApiResource;
 use Maho\ApiPlatform\Metadata\EnumSource;
@@ -18,7 +19,6 @@ use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\GraphQl\Query;
 use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\GraphQl\Mutation;
@@ -49,21 +49,24 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
             uriTemplate: '/customers',
             description: 'Get customer collection, newest first. Filters: search (every word must match part of the email, first name, last name, or an address telephone), email (exact), telephone (prefix), groupId, websiteId, createdFrom and createdTo (registration date, UTC)',
             security: "is_granted('ROLE_ADMIN') or is_granted('customers/read')",
+            paginationItemsPerPage: 15,
         ),
         new Post(
             uriTemplate: '/customers',
             description: 'Create a new customer (register)',
             security: 'true',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/customers/me',
             name: 'update_profile',
-            description: 'Update current customer profile',
+            description: 'Change some fields of the profile of the current customer (JSON merge patch): only the fields in the body change, and null resets a field to its default. A new email needs currentPassword',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('customers/write')",
+            // The processor loads the record itself
+            read: false,
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/customers/{id}',
-            description: 'Update a customer (admin / service token)',
+            description: 'Change some fields of a customer (JSON merge patch): only the fields in the body change, and null resets a field to its default (admin / service token)',
             security: "is_granted('ROLE_ADMIN') or is_granted('customers/write')",
             // No read phase: the provider's item path demands customers/read,
             // which a write-only service token legitimately lacks; the
@@ -73,18 +76,21 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
         new Post(
             uriTemplate: '/customers/me/password',
             name: 'change_password',
+            status: 200,
             description: 'Change current customer password',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('customers/write')",
         ),
         new Post(
             uriTemplate: '/customers/forgot-password',
             name: 'forgot_password_rest',
+            status: 200,
             description: 'Request password reset email',
             security: 'true',
         ),
         new Post(
             uriTemplate: '/customers/reset-password',
             name: 'reset_password_rest',
+            status: 200,
             description: 'Reset password with token',
             security: 'true',
         ),
@@ -97,18 +103,21 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
         new Post(
             uriTemplate: '/customers/magic-link',
             name: 'magic_link_rest',
+            status: 200,
             description: 'Request an email with a login link. Body: email',
             security: 'true',
         ),
         new Post(
             uriTemplate: '/customers/confirm',
             name: 'confirm_rest',
+            status: 200,
             description: 'Confirm an account with the customer ID and the key of the confirmation email. Body: customerId, key',
             security: 'true',
         ),
         new Post(
             uriTemplate: '/customers/confirmation-link',
             name: 'confirmation_link_rest',
+            status: 200,
             description: 'Send the account confirmation email again. Body: email, captchaToken',
             security: 'true',
         ),
@@ -133,12 +142,14 @@ use Maho\ApiPlatform\GraphQl\CustomQueryResolver;
         new Post(
             uriTemplate: '/customers/me/two-factor',
             name: 'two_factor_rest',
+            status: 200,
             description: 'Turn two-factor authentication on or off for the current customer. Body: currentPassword, twofaEnabled, twofaCode',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('customers/write')",
         ),
         new Post(
             uriTemplate: '/customers/me/two-factor/secret',
             name: 'two_factor_secret_rest',
+            status: 200,
             description: 'Get the secret for the authenticator app of the current customer, before two-factor authentication is turned on',
             security: "is_granted('ROLE_CUSTOMER') or is_granted('ROLE_ADMIN') or is_granted('customers/write')",
         ),
@@ -332,7 +343,7 @@ class Customer extends CrudResource
     #[ApiProperty(description: 'Exclude from automatic (VAT) group changes; admin or service token only', securityPostDenormalize: "is_granted('ROLE_ADMIN') or is_granted('customers/create') or is_granted('customers/write')")]
     public ?bool $disableAutoGroupChange = null;
 
-    #[ApiProperty(description: 'The new email that waits for the link of its confirmation email. Only GET and PUT /customers/me return it', writable: false, security: "is_granted('ROLE_CUSTOMER')", extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'The new email that waits for the link of its confirmation email. Only GET and PATCH /customers/me return it', writable: false, security: "is_granted('ROLE_CUSTOMER')", extraProperties: ['computed' => true])]
     public ?string $pendingEmail = null;
 
     /** True when the account needs no (or has completed) email confirmation */

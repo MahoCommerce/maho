@@ -240,11 +240,16 @@ class Mage_Catalog_Service_Product
      * Check and save $product. The transport puts its input into the product first. A product with stock data saves
      * its stock item through Mage_CatalogInventory_Service_Stock.
      *
+     * @param list<string>|null $writtenCodes with a list, a store view keeps the default value of each attribute that
+     *     the list does not name and that did not change. Without it, the "use_default" list of the product decides
      * @throws Mage_Core_Exception_Input with one error for each invalid field
      * @throws Mage_Core_Exception_Conflict when another product has the SKU
      */
-    public function save(Product $product): Product
+    public function save(Product $product, ?array $writtenCodes = null): Product
     {
+        if ($writtenCodes !== null) {
+            $product->getResource()->keepInheritedValues($product, $writtenCodes);
+        }
         $this->validate($product);
         if (is_array($product->getStockData())) {
             /** @var Mage_CatalogInventory_Service_Stock $stock */
@@ -267,6 +272,7 @@ class Mage_Catalog_Service_Product
         if (trim((string) $product->getSku()) === '') {
             throw new Mage_Core_Exception_Input()->addError('sku', Mage::helper('catalog')->__('SKU is required'));
         }
+        $product->getResource()->keepInheritedValues($product);
         $product->save();
         return $product;
     }

@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Mage\Catalog\Api;
 
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use ApiPlatform\Metadata\ApiResource;
@@ -18,7 +19,6 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\Put;
 
 // Writes are gated by products/write|delete in ProductCustomOptionProcessor (a
 // product facet, not a separately-grantable resource), so this uses the plain
@@ -34,6 +34,7 @@ use ApiPlatform\Metadata\Put;
             ],
             security: 'true',
             description: 'Get all custom options for a product',
+            paginationEnabled: false,
         ),
         new Get(
             uriTemplate: '/custom-option-file/{optionId}/{key}',
@@ -53,7 +54,7 @@ use ApiPlatform\Metadata\Put;
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
             description: 'Add a custom option to a product',
         ),
-        new Put(
+        new Patch(
             uriTemplate: '/products/{productId}/custom-options/{id}',
             uriVariables: [
                 'productId' => new Link(fromClass: Product::class, identifiers: ['id']),
@@ -61,7 +62,9 @@ use ApiPlatform\Metadata\Put;
             ],
             processor: ProductCustomOptionProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/write')",
-            description: 'Update a custom option',
+            description: 'Change some fields of a custom option (JSON merge patch): only the fields in the body change, and null resets a field to its default. With ?store=, it writes only the titles of that store view',
+            read: false,
+            deserialize: false,
         ),
         new Delete(
             uriTemplate: '/products/{productId}/custom-options/{id}',
@@ -72,6 +75,7 @@ use ApiPlatform\Metadata\Put;
             processor: ProductCustomOptionProcessor::class,
             security: "is_granted('ROLE_ADMIN') or is_granted('products/delete')",
             description: 'Remove a custom option',
+            read: false,
         ),
     ],
     security: 'true',
@@ -120,10 +124,10 @@ class ProductCustomOption extends \Maho\ApiPlatform\Resource
     public ?string $sku = null;
 
     /** @var list<array{id?: int, title?: string, price?: float, priceType?: string, sku?: string|null, sortOrder?: int, useDefault?: list<string>}> A read returns every field but useDefault; a write sends the fields that it changes */
-    #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{id, title, price, priceType, sku, sortOrder}]. Without a store view, a write sets the list of values: an entry with the id of a value changes the fields that it sends, and the value keeps its id and its store view titles; an entry without an id adds a value; a value that the list leaves out is deleted. An id must be a value of this option, once in the list, or the write answers 422, so the entries of a POST have no id. With ?store= or X-Store-Code, each value names an existing value by its id, and the write changes its title in that store view, or removes it with "useDefault": ["title"], so the store view shows the default title')]
+    #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{id, title, price, priceType, sku, sortOrder}]. Without a store view, a write sets the list of values: an entry with the id of a value changes that value and keeps the fields that the entry leaves out, and the value keeps its id and its store view titles; an entry without an id adds a value; a value that the list leaves out is deleted. An id must be a value of this option, once in the list, or the write answers 422, so the entries of a POST have no id. With ?store= or X-Store-Code, each value names an existing value by its id, and the write changes its title in that store view, or removes it with "useDefault": ["title"], so the store view shows the default title')]
     public array $values = [];
 
     /** @var list<string>|null Fields whose store view value reverts to the default value; only valid with an explicit ?store= scope */
-    #[ApiProperty(description: 'Fields to revert to their default values in the store view: only "title", which removes the store view title of the option. It wins over the title of the same object: the option, or an entry of values. Requires ?store= or X-Store-Code on a PUT; without a store view, the write answers 422', readable: false, extraProperties: [EnumSource::KEY => ['title']])]
+    #[ApiProperty(description: 'Fields to revert to their default values in the store view: only "title", which removes the store view title of the option. It wins over the title of the same object: the option, or an entry of values. Requires ?store= or X-Store-Code on a PATCH; without a store view, the write answers 422', readable: false, extraProperties: [EnumSource::KEY => ['title']])]
     public ?array $useDefault = null;
 }

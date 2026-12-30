@@ -31,6 +31,7 @@ use ApiPlatform\Metadata\Put;
             ],
             security: 'true',
             description: 'Get group prices for a product',
+            paginationEnabled: false,
         ),
         new Put(
             uriTemplate: '/products/{productId}/group-prices',

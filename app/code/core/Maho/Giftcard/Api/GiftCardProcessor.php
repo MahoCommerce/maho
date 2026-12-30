@@ -19,6 +19,8 @@ use Maho\ApiPlatform\Service\StoreContext;
 
 final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
 {
+    private const array UPDATE_FIELDS = ['status', 'balance', 'comment', 'websiteIds'];
+
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): GiftCard
     {
@@ -30,7 +32,7 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
             $operation->getName() === 'adjustBalance' => $this->adjustBalance($user, $input),
             $operation->getName() === 'giftcard_send_email' => $this->sendEmail($user, (int) $uriVariables['id']),
             $operation->getName() === 'sendEmail' => $this->sendEmail($user, $input->int('giftCardId') ?? 0),
-            isset($uriVariables['id']) => $this->update($user, (int) $uriVariables['id'], $data),
+            isset($uriVariables['id']) => $this->update($user, (int) $uriVariables['id'], $data, self::withoutUriVariables($this->parseRequestBody($context['request'] ?? null), $uriVariables)),
             default => $this->create($user, $input, $data),
         };
     }
@@ -40,8 +42,9 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
      */
     private function create(ApiUser $user, RequestInput $input, ?GiftCard $data): GiftCard
     {
-        /** @var \Maho_Giftcard_Model_Giftcard $giftcard */
-        $giftcard = \Mage::getModel('giftcard/giftcard');
+        /** @var \Maho_Giftcard_Service_Giftcard $service */
+        $service = \Mage::getService('giftcard/giftcard');
+        $giftcard = $service->newGiftcard();
         if ($data !== null) {
             $data->applyToModel($giftcard);
             // Clients before 1.1.0 send one websiteId
@@ -64,8 +67,6 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
         $giftcard->setWebsiteIds($websiteIds ?? [StoreContext::getStore()->getWebsiteId()]);
         $this->assertAllWebsitesAllowed($giftcard->getWebsiteIds(), $user, 'gift card');
 
-        /** @var \Maho_Giftcard_Service_Giftcard $service */
-        $service = \Mage::getService('giftcard/giftcard');
         $service->save($giftcard);
         $this->logApiActivity('gift_card', 'create', null, $giftcard);
 
@@ -73,12 +74,22 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * A PUT changes only the status and the balance. A read-modify-write PUT sends the stored websites back, so only a change is refused.
+     * A card changes only its status and its balance. A client can send the stored websites back, so only a change is refused.
+     *
+     * @param array<array-key, mixed> $body
      */
-    private function update(ApiUser $user, int $id, GiftCard $data): GiftCard
+    private function update(ApiUser $user, int $id, GiftCard $data, array $body): GiftCard
     {
+        self::rejectUnknownFields($body, self::UPDATE_FIELDS);
+        if (array_key_exists('balance', $body) && $body['balance'] === null) {
+            throw new \Mage_Core_Exception_Input()->addError('balance', \Mage::helper('giftcard')->__('A gift card must have a balance.'));
+        }
+
         /** @var \Maho_Giftcard_Service_Giftcard $service */
         $service = \Mage::getService('giftcard/giftcard');
+        if (array_key_exists('status', $body)) {
+            $data->status ??= $service->newGiftcard()->getStatus();
+        }
         $giftcard = $service->getById($id);
         $this->assertAllWebsitesAllowed($giftcard->getWebsiteIds(), $user, 'gift card');
         $oldData = $giftcard->getData();

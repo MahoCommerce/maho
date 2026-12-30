@@ -32,7 +32,7 @@ final class ProductMediaProvider extends \Maho\ApiPlatform\Provider
     /**
      * @return ProductMedia[]
      */
-    public function getMediaGallery(Mage_Catalog_Model_Product $product): array
+    private function getMediaGallery(Mage_Catalog_Model_Product $product): array
     {
         $gallery = $product->getMediaGalleryImages();
         if (!$gallery) {

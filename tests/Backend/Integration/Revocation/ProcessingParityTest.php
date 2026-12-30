@@ -7,7 +7,8 @@
 
 declare(strict_types=1);
 
-use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Patch;
+use Symfony\Component\HttpFoundation\Request;
 use Maho\Revocation\Api\RevocationRequest;
 use Maho\Revocation\Api\RevocationRequestProcessor;
 use Tests\Helpers\TransportParity;
@@ -68,7 +69,9 @@ function revocationProcessingViaApi(Maho_Revocation_Model_Request $request, ?str
     $dto->processedStatus = $status;
     $dto->adminNote = $note;
     $processor = new RevocationRequestProcessor(TransportParity::adminSecurity());
-    return TransportParity::api(fn(): RevocationRequest => $processor->process($dto, new Put(), ['id' => (int) $request->getId()]));
+    $body = array_filter(['processedStatus' => $status, 'adminNote' => $note], fn(?string $value): bool => $value !== null);
+    $httpRequest = Request::create('/api/rest/v2/revocation-requests/' . $request->getId(), 'PATCH', content: (string) json_encode($body));
+    return TransportParity::api(fn(): RevocationRequest => $processor->process($dto, new Patch(), ['id' => (int) $request->getId()], ['request' => $httpRequest]));
 }
 
 /**
@@ -147,7 +150,7 @@ it('keeps processed_at when a later save does not change the status', function (
 it('reports a missing request on both transports', function (): void {
     $admin = revocationProcessingViaAdmin(999999999, 'accept');
     $api = TransportParity::api(fn(): RevocationRequest => new RevocationRequestProcessor(TransportParity::adminSecurity())
-        ->process(new RevocationRequest(), new Put(), ['id' => 999999999]));
+        ->process(new RevocationRequest(), new Patch(), ['id' => 999999999]));
 
     expect($admin['errors'])->toBe(['This revocation request no longer exists.'])
         ->and($api['status'])->toBe(404)

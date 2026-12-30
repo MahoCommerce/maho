@@ -411,6 +411,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
             'position' => 'position',
             'disabled' => 'disabled',
             'exclude'  => 'disabled',
+            'label_use_default'    => 'label_use_default',
+            'position_use_default' => 'position_use_default',
         ];
 
         $attrCode = $this->getAttribute()->getAttributeCode();
@@ -426,6 +428,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
                 foreach ($fieldsMap as $mappedField => $realField) {
                     if (isset($data[$mappedField])) {
                         $image[$realField] = $data[$mappedField];
+                        if ($realField === 'label' || $realField === 'position') {
+                            $image["{$realField}_use_default"] = false;
+                        }
                     }
                 }
             }
