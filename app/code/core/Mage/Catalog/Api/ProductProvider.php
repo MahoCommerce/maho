@@ -784,15 +784,16 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
 
         // The fulltext index holds only visible products, so match each word in the name or the SKU
         foreach ($this->searchWords($search) as $word) {
+            $like = \Mage::getResourceHelper('core')->addLikeEscape($word, ['position' => 'any']);
             $collection->addAttributeToFilter([
-                ['attribute' => 'name', 'like' => '%' . $word . '%'],
-                ['attribute' => 'sku', 'like' => '%' . $word . '%'],
+                ['attribute' => 'name', 'like' => $like],
+                ['attribute' => 'sku', 'like' => $like],
             ]);
         }
 
         $sku = trim((string) $this->stringFilter($filters, 'sku'));
         if ($sku !== '') {
-            $collection->addAttributeToFilter('sku', ['like' => '%' . $sku . '%']);
+            $collection->addAttributeToFilter('sku', ['like' => \Mage::getResourceHelper('core')->addLikeEscape($sku, ['position' => 'any'])]);
         }
 
         $status = $this->stringFilter($filters, 'status');

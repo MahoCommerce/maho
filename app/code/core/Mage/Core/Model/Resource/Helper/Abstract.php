@@ -92,7 +92,8 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
      */
     public function escapeLikeValue(string $value, array $options = []): string
     {
-        $value = str_replace('\\', '\\\\', $value);
+        // PostgreSQL and SQLite refuse a null byte in a text
+        $value = str_replace(["\0", '\\'], ['', '\\\\'], $value);
 
         $from = [];
         $to = [];

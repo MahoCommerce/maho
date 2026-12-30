@@ -44,7 +44,7 @@ final class OrderList
         if ($email !== null) {
             $collection->addFieldToFilter('customer_email', $email);
         } elseif ($emailLike !== null && mb_strlen($emailLike) >= 3) {
-            $collection->addFieldToFilter('customer_email', ['like' => '%' . $emailLike . '%']);
+            $collection->addFieldToFilter('customer_email', ['like' => \Mage::getResourceHelper('core')->addLikeEscape($emailLike, ['position' => 'any'])]);
         }
 
         $incrementId = $this->filterValue($filters, 'incrementId');
@@ -59,7 +59,7 @@ final class OrderList
         if ($words !== []) {
             $adapter = $collection->getConnection();
             foreach ($words as $word) {
-                $like = '%' . $word . '%';
+                $like = \Mage::getResourceHelper('core')->addLikeEscape($word, ['position' => 'any']);
                 $collection->getSelect()->where(implode(' OR ', array_map(
                     fn(string $column): string => $adapter->prepareSqlCondition($column, ['like' => $like]),
                     ['main_table.increment_id', 'main_table.customer_email', 'main_table.customer_firstname',
