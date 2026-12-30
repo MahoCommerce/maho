@@ -34,6 +34,7 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
      * Put an action here only when a third party must reach it: a payment webhook, an OAuth
      * endpoint, an unsubscribe link. A POST-only action that changes no state can also go here,
      * when a page that the browser restores calls it with the form key of an ended session.
+     * The no-route page is here too: it changes no state, and an unknown URL must get a 404.
      * Every other action that changes state keeps the check.
      *
      * @var string[]
