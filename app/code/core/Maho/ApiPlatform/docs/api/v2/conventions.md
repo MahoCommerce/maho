@@ -23,13 +23,27 @@ description: Request conventions for the Maho v2 API - headers, pagination, stor
 Use `PATCH` with the content type `application/merge-patch+json` to change a record (JSON merge patch, RFC 7396):
 
 - Only the fields in the body change.
-- `null` resets a field to the value that a new record has.
+- `null` removes the value of a field, as if a `POST` left the field out. The table below gives the result.
 - A list, such as `stores`, replaces the stored list.
 - An object, such as `customAttributes`, changes only the keys that it holds.
 
 A record has no `PUT`, because a `PUT` replaces the record and erases each field that the client leaves out. A `PUT` answers `405`. Some paths take a `PUT` whose body is always complete: a list, such as the tier prices of a product, or a single value, such as a configuration setting.
 
-Some fields do not reset on a `null`. An attribute, its options and a group of an attribute set keep a flag, a number or a code, such as `isSearchable` or `sortOrder`. An attribute and an option also keep their label. A category keeps its `position`. A price rule answers `422` for a flag or a number, such as `sortOrder`.
+Every record follows the same rules, in `customAttributes` too:
+
+| In the body | Result |
+|---|---|
+| The field is not there | No change |
+| `null`, and the field has a default value | The default value |
+| `null`, the field has no default value and can be empty | Empty |
+| `null`, the field has no default value and is required | An error: `400` or `422` |
+| `""` for a text | Empty, or an error when the field is required |
+
+- To make a custom attribute empty when it has a default value, send `""`.
+- With `?store=`, the default value of a product or category field is the value of all store views.
+- A `null` in the position of a category, an attribute option or an attribute group puts the record last.
+- In a `POST`, a `null` is the same as a field that is not there.
+- A GraphQL mutation ignores a `null`, except for the fields whose description says that a `null` clears them.
 
 The fields of a gift card, a review or a revocation request that never change answer `400` in a `PATCH`.
 

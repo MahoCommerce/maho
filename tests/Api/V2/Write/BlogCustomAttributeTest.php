@@ -134,6 +134,12 @@ describe('Blog customAttributes (REST)', function (): void {
 
         $reset = apiPatch("/api/rest/v2/blog-posts/{$postId}", ['customAttributes' => [BLOG_ATTR_POST_CODE => null]], $token);
         expect($reset['json']['customAttributes'][BLOG_ATTR_POST_CODE] ?? null)->toBe('1 minute');
+
+        // An empty text stays empty after the next update
+        apiPatch("/api/rest/v2/blog-posts/{$postId}", ['customAttributes' => [BLOG_ATTR_POST_CODE => '']], $token);
+        $update = apiPatch("/api/rest/v2/blog-posts/{$postId}", ['metaTitle' => 'New'], $token);
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['customAttributes'][BLOG_ATTR_POST_CODE] ?? null)->toBeNull();
     });
 
     it('refuses a code that is not a custom attribute of posts, or that is not in the set of the post', function (): void {

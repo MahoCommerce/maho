@@ -246,9 +246,9 @@ class Attribute extends \Maho\ApiPlatform\Resource
 
     private const array OPTION_BODY = [
         'label' => ['type' => 'string', 'description' => 'Admin label of the option, required on create, at most 255 characters'],
-        'sortOrder' => ['type' => 'integer', 'description' => 'Position of the option in the list, 0 or more'],
-        'isDefault' => ['type' => 'boolean', 'description' => 'True makes this option the default value of the attribute. A multiselect attribute can have more than one default option'],
-        'storeLabels' => ['description' => 'Labels by store view ID, for example {"2": "Rot"}. null or an empty label removes the label of that store view'] + self::LABEL_MAP,
+        'sortOrder' => ['type' => ['integer', 'null'], 'description' => 'Position of the option in the list, 0 or more. Default: after the last option'],
+        'isDefault' => ['type' => ['boolean', 'null'], 'description' => 'True makes this option the default value of the attribute. A multiselect attribute can have more than one default option'],
+        'storeLabels' => ['description' => 'Labels by store view ID, for example {"2": "Rot"}. null or an empty label removes the label of that store view', 'type' => ['object', 'null']] + self::LABEL_MAP,
     ];
 
     private const array CONDITION = ['type' => ['object', 'null'], 'additionalProperties' => true];

@@ -73,7 +73,7 @@ function updateMethodStoreId(): int
 // Each entry: the path, a body with a value in every kind of field, the smallest body of a POST, and a PATCH.
 // A body takes a key that is unique, so that two records can exist at the same time.
 dataset('crud resources', [
-    'tax class' => ['tax-classes', fn(string $key): array => ['className' => $key, 'classType' => 'CUSTOMER'], fn(string $key): array => ['className' => $key], ['classType' => 'CUSTOMER']],
+    'tax class' => ['tax-classes', fn(string $key): array => ['className' => $key, 'classType' => 'CUSTOMER'], fn(string $key): array => ['className' => $key], ['classType' => null]],
     'tax rate' => ['tax-rates',
         fn(string $key): array => ['code' => $key, 'taxCountryId' => 'US', 'taxRegionId' => 12, 'taxPostcode' => '10000-10010', 'rate' => 8.25, 'zipIsRange' => true, 'zipFrom' => '10000', 'zipTo' => '10010', 'titles' => [['storeId' => updateMethodStoreId(), 'title' => 'VAT']]],
         fn(string $key): array => ['code' => $key, 'taxCountryId' => 'US', 'rate' => 5],
@@ -83,6 +83,21 @@ dataset('crud resources', [
         fn(string $key): array => ['code' => $key, 'priority' => 3, 'position' => 4, 'calculateSubtotal' => true, 'customerTaxClassIds' => [updateMethodTaxClass('CUSTOMER')], 'productTaxClassIds' => [updateMethodTaxClass('PRODUCT')], 'taxRateIds' => [updateMethodTaxRate()]],
         null,
         fn(): array => ['taxRateIds' => [updateMethodTaxRate()]],
+    ],
+    'cart price rule' => ['cart-price-rules',
+        fn(string $key): array => ['name' => $key, 'websiteIds' => [1], 'customerGroupIds' => [1], 'isActive' => true, 'sortOrder' => 5, 'couponType' => 'specific', 'couponCode' => $key, 'simpleAction' => 'by_fixed', 'discountAmount' => 5],
+        fn(string $key): array => ['name' => $key, 'websiteIds' => [1], 'customerGroupIds' => [1]],
+        ['isActive' => null, 'sortOrder' => null, 'couponType' => null, 'couponCode' => null, 'simpleAction' => null, 'discountAmount' => null],
+    ],
+    'customer segment' => ['customer-segments',
+        fn(string $key): array => ['name' => $key, 'websiteIds' => [1], 'customerGroupIds' => [1], 'isActive' => false, 'refreshMode' => 'manual', 'priority' => 5],
+        fn(string $key): array => ['name' => $key, 'websiteIds' => [1]],
+        ['isActive' => null, 'customerGroupIds' => null, 'refreshMode' => null, 'priority' => null],
+    ],
+    'product attribute' => ['attributes',
+        fn(string $key): array => ['entityType' => 'catalog_product', 'attributeCode' => strtr($key, '-', '_'), 'frontendLabel' => 'Label', 'isSearchable' => true, 'position' => 4, 'scope' => 'store', 'storeLabels' => [updateMethodStoreId() => 'Text']],
+        fn(string $key): array => ['entityType' => 'catalog_product', 'attributeCode' => strtr($key, '-', '_'), 'frontendLabel' => 'Label'],
+        ['isSearchable' => null, 'position' => null, 'scope' => null, 'isGlobal' => null, 'storeLabels' => null],
     ],
     'customer group' => ['customer-groups',
         fn(string $key): array => ['code' => $key, 'taxClassId' => 3, 'customerAttributeSetId' => (int) Mage::getSingleton('eav/config')->getEntityType('customer')->getDefaultAttributeSetId()],
@@ -144,6 +159,18 @@ it('changes only the fields of a PATCH, and resets a field that is null', functi
     expect(array_diff_key(updateMethodComparable($response['json'], $key), $derived))
         ->toEqual(array_diff_key(updateMethodComparable(array_filter($expected, fn(mixed $value): bool => $value !== null), $key), $derived));
 })->with('crud resources');
+
+it('refuses a null for a required field', function (string $path, array $body, string $field): void {
+    $key = 'pest-' . uniqid();
+    $created = updateMethodCreate($path, array_map(fn(mixed $value): mixed => $value === 'KEY' ? $key : $value, $body));
+
+    expect(apiPatch("/api/rest/v2/{$path}/{$created['id']}", [$field => null], adminToken())['status'])->toBeIn([400, 422])
+        ->and(apiGet("/api/rest/v2/{$path}/{$created['id']}", adminToken())['json'][$field])->toBe($created[$field]);
+})->with([
+    'tax class' => ['tax-classes', ['className' => 'KEY'], 'className'],
+    'CMS page' => ['cms-pages', ['identifier' => 'KEY', 'title' => 'Page'], 'title'],
+    'product attribute' => ['attributes', ['entityType' => 'catalog_product', 'attributeCode' => 'pest_null_label', 'frontendLabel' => 'Label'], 'frontendLabel'],
+]);
 
 it('refuses a reset of the stores from a token that is limited to one store view', function (string $path, array $body): void {
     $token = serviceToken(["{$path}/write"], [updateMethodStoreId()]);

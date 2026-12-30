@@ -625,7 +625,7 @@ GET /api/rest/v2/coupons?page=2&itemsPerPage=50
 | GET / PATCH / DELETE | `/catalog-price-rules/{id}` | Admin/API | Read / change / delete a catalog price rule |
 | POST | `/catalog-price-rules/apply` | Admin/API | Apply all catalog price rules to the product prices |
 
-`PATCH` <span class="version-badge">v27.1+</span> changes only the fields in the body, and `null` clears a field that can be empty. A tree in `conditions` or `actions` replaces the stored tree.
+`PATCH` <span class="version-badge">v27.1+</span> changes only the fields in the body, and `null` gives a field its default value. A tree in `conditions` or `actions` replaces the stored tree.
 
 ---
 

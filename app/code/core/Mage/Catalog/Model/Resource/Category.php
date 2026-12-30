@@ -144,6 +144,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             $object->setLevel(1);
         }
 
+        if ($object->getId() && $object->hasData('position') && $object->getPosition() === null) {
+            $object->setPosition($this->_getMaxPosition(dirname((string) $object->getPath())) + 1);
+        }
+
         if (!$object->getId()) {
             $object->setPosition($this->_getMaxPosition($object->getPath()) + 1);
             $path  = explode('/', (string) $object->getPath());

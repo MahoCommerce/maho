@@ -119,13 +119,13 @@ final class AttributeSetProcessor extends \Maho\ApiPlatform\Processor
         if (array_key_exists('name', $body)) {
             $group->setAttributeGroupName(\Mage_Eav_Model_Entity_Attribute_Group::encodeName($input->string('name') ?? ''));
         }
-        $sortOrder = $input->int('sortOrder');
-        if ($sortOrder !== null) {
-            $group->setSortOrder($sortOrder);
+        if (array_key_exists('sortOrder', $body)) {
+            // The save puts a group without a sort order last
+            $group->setSortOrder($input->int('sortOrder'));
         }
-        $labels = $this->readIdMap($body, 'labels');
-        if ($labels !== null) {
-            $group->setStoreLabels($labels + $group->getStoreLabels());
+        if (array_key_exists('labels', $body)) {
+            $labels = $group->getStoreLabels();
+            $group->setStoreLabels(($this->readIdMap($body, 'labels') ?? array_fill_keys(array_keys($labels), '')) + $labels);
         }
         $oldData = $this->snapshot($set);
         $this->setService()->saveGroup($set, $group);

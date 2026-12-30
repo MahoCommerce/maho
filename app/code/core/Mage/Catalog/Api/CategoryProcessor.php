@@ -152,6 +152,10 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
             isReset: $isSent && ($sent === null || $data->customAttributes === null),
         );
         [$defaults, $useDefault] = StoreScopeWrite::resetValues($category, [...array_values(array_diff($resets, ['position'])), ...$customResets], self::NEW_CATEGORY);
+        if (in_array('position', $resets, true)) {
+            // The save puts a category without a position last
+            $defaults['position'] = null;
+        }
         return [$values + $custom + $defaults, [...array_map(strval(...), $data->useDefault ?? []), ...$useDefault]];
     }
 
@@ -183,16 +187,16 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Make each product position an integer. A null leaves the stored position.
+     * Make each product position an integer. A null gives 0, the position of a new product.
      */
     private function normalizeProductPositions(Category $data): void
     {
         $input = RequestInput::of($data->productPositions ?? [], 'productPositions');
         $positions = [];
         foreach (array_keys($data->productPositions ?? []) as $productId) {
-            $positions[$productId] = $input->int((string) $productId);
+            $positions[$productId] = $input->int((string) $productId) ?? 0;
         }
-        $data->productPositions = array_filter($positions, is_int(...)) ?: null;
+        $data->productPositions = $positions ?: null;
     }
 
     /**

@@ -21,6 +21,7 @@ use ApiPlatform\Metadata\McpTool;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\OpenApi\Model\Operation as OpenApiOperation;
 use Maho\ApiPlatform\Metadata\McpToolResourceMetadataCollectionFactory;
+use Maho\ApiPlatform\Metadata\PropertyDefaults;
 
 /**
  * Synthesises the schema a hand-declared tool would carry in `input:`. Derived tools
@@ -84,6 +85,9 @@ final readonly class ToolSchemaFactory implements SchemaFactoryInterface
         // The body wins on collision: an `id` the resource exposes already carries its
         // own description and type.
         $writable = array_filter($body['properties'] ?? [], static fn(mixed $property): bool => empty($property['readOnly']));
+        if (strtoupper($operation->getMethod()) === 'PATCH') {
+            $writable = PropertyDefaults::allowNull($className, $writable);
+        }
         $properties = $writable + $uriVariables;
         if (isset($body['required'])) {
             $required = array_values(array_intersect($body['required'], array_keys($properties)));

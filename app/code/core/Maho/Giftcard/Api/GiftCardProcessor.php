@@ -82,13 +82,12 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
     private function update(ApiUser $user, int $id, GiftCard $data, array $body): GiftCard
     {
         self::rejectUnknownFields($body, self::UPDATE_FIELDS);
-        $errors = new \Mage_Core_Exception_Input();
-        foreach (['status', 'balance'] as $field) {
-            if (array_key_exists($field, $body) && $body[$field] === null) {
-                $errors->addError($field, \Mage::helper('giftcard')->__('A gift card must have a status and a balance.'));
-            }
+        if (array_key_exists('balance', $body) && $body['balance'] === null) {
+            throw new \Mage_Core_Exception_Input()->addError('balance', \Mage::helper('giftcard')->__('A gift card must have a balance.'));
         }
-        $errors->throwIfErrors();
+        if (array_key_exists('status', $body)) {
+            $data->status ??= \Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE;
+        }
 
         /** @var \Maho_Giftcard_Service_Giftcard $service */
         $service = \Mage::getService('giftcard/giftcard');

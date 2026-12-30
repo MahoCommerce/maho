@@ -514,6 +514,18 @@ describe('MCP tool dispatch', function (): void {
             ->and($read['description'])->toBe('New');
     });
 
+    it('accepts a null in an update tool and gives the default value', function (): void {
+        $token = adminToken();
+        $create = apiPost('/api/rest/v2/tax-classes', ['className' => 'MCP null ' . uniqid(), 'classType' => 'CUSTOMER'], $token);
+        $id = (int) $create['json']['id'];
+
+        $updated = mcpTool('tax_tax_classes_update', ['id' => $id, 'classType' => null], $token, mcpSession($token));
+        $type = apiGet("/api/rest/v2/tax-classes/{$id}", $token)['json']['classType'];
+        apiDelete("/api/rest/v2/tax-classes/{$id}", $token);
+        expect(mcpRefusal($updated))->toBeNull()
+            ->and($type)->toBe('PRODUCT');
+    });
+
     it('scopes an idempotency key to the tool it was sent with', function (): void {
         // Every call is the same POST /api/mcp, so a key scoped by path and method
         // alone answers the second tool from the first one's stored response.

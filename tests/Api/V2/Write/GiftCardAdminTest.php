@@ -230,6 +230,16 @@ describe('PUT /api/rest/v2/giftcards/{id} (admin write)', function (): void {
         expect(apiPatch("/api/rest/v2/giftcards/{$id}", ['balance' => 10001.0], adminToken())['status'])->toBe(422);
     });
 
+    it('makes a card active when the status is null, and refuses a null balance', function (): void {
+        $create = apiPost('/api/rest/v2/giftcards', ['initialBalance' => 20.0], adminToken());
+        $path = '/api/rest/v2/giftcards/' . (int) $create['json']['id'];
+        trackAdminGiftCard($create['json']['code']);
+
+        expect(apiPatch($path, ['status' => 'disabled'], adminToken())['json']['status'])->toBe('disabled')
+            ->and(apiPatch($path, ['status' => null], adminToken())['json']['status'])->toBe('active')
+            ->and(apiPatch($path, ['balance' => null], adminToken())['status'])->toBe(422);
+    });
+
 });
 
 describe('GraphQL adjustBalanceGiftCard', function (): void {

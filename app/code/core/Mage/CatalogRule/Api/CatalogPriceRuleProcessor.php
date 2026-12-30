@@ -81,7 +81,7 @@ final class CatalogPriceRuleProcessor extends \Maho\ApiPlatform\Processor
 
             $body = $this->parseRequestBody($context['request'] ?? null);
             $errors = new \Mage_Core_Exception_Input();
-            $this->readRuleFields($rule, $body, self::FIELDS, self::OTHER_FIELDS, $errors);
+            $this->readRuleFields($rule, $service->newRule(), $body, self::FIELDS, self::OTHER_FIELDS, $errors);
             $this->readRuleTrees($rule, $body, ['conditions'], $locale, $errors);
             $service->save($rule, $errors);
             $this->logApiActivity('catalog_price_rule', $oldData === null ? 'create' : 'update', $oldData, $rule);

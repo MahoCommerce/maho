@@ -52,6 +52,9 @@ class Mage_Cms_Service_Page
     public function save(Mage_Cms_Model_Page $page): Mage_Cms_Model_Page
     {
         $errors = new Mage_Core_Exception_Input();
+        if (trim((string) $page->getData('title')) === '' && (!$page->getId() || $page->dataHasChangedFor('title'))) {
+            $errors->addError('title', Mage::helper('cms')->__('Title is required.'));
+        }
         $identifier = (string) $page->getData('identifier');
         $identifierError = $identifier === '' ? null : $page->getResource()->getIdentifierError($identifier);
         if ($identifierError !== null) {

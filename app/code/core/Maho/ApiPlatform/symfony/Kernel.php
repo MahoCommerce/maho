@@ -491,6 +491,10 @@ class Kernel extends BaseKernel
             ->arg('$providerLocator', tagged_locator('maho.api.state_provider'))
             ->tag('api_platform.graphql.query_resolver');
 
+        // Before the item normalizers of API Platform, which refuse the null
+        $services->set(Serializer\NullToDefaultDenormalizer::class)
+            ->tag('serializer.normalizer', ['priority' => -700]);
+
         // Tolerate un-generatable self-IRIs during serialization. Action
         // operations return computed DTOs at sub-URIs whose path variables
         // (itemId, code, path) don't map to a DTO property, so the core

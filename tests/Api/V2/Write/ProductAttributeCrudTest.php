@@ -265,6 +265,12 @@ describe('Product attribute options', function (): void {
         $labels = $read->fetchPairs('SELECT store_id, value FROM eav_attribute_option_value WHERE option_id = ?', [$redId]);
         expect($labels)->toBe([0 => 'Dark red']);
 
+        // A null puts the option last and takes the default flag away
+        $last = apiPatch(PATTR_PATH . "/{$id}/options/{$blueId}", ['sortOrder' => null], $token);
+        expect(array_column($last['json']['options'], 'value'))->toBe([$redId, $blueId]);
+        $noDefault = apiPatch(PATTR_PATH . "/{$id}/options/{$redId}", ['isDefault' => null], $token);
+        expect($noDefault['json']['defaultValue'] ?? null)->toBeNull();
+
         $wrong = apiPatch(PATTR_PATH . "/{$id}/options/{$redId}", ['storeLabels' => [999999 => 'x']], $token);
         expect($wrong['status'])->toBe(422)
             ->and(pattrFields($wrong))->toBe(['storeLabels']);

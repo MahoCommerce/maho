@@ -221,8 +221,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         $customer = $this->getService()->getById($customerId);
         $this->assertCustomerReachable($customer);
 
-        // The service refuses another website, so a request without it keeps the website
-        if ($data->websiteId !== null) {
+        // The service refuses another website
+        if (self::isSent('websiteId', $sent)) {
             $customer->setWebsiteId($data->websiteId);
         }
         $this->applyProfile($customer, $data, $sent);

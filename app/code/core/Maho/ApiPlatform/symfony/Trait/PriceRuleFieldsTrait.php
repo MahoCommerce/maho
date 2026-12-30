@@ -20,6 +20,7 @@ trait PriceRuleFieldsTrait
 {
     /**
      * Put each field of $fields that $body has into $model, as the column and the kind that $fields gives.
+     * A null takes the value of $newModel, a new rule.
      * Add an error to $errors for each value of a wrong type: the model checks the values themselves.
      * A key that is neither in $fields nor in $otherFields is a 400.
      *
@@ -27,7 +28,7 @@ trait PriceRuleFieldsTrait
      * @param array<string, array{string, 'text'|'text?'|'bool'|'int'|'number'|'number?'|'date'|'ids'}> $fields the column and the kind of each body field
      * @param list<string> $otherFields the keys that the caller reads itself, and the read-only keys
      */
-    protected function readRuleFields(\Mage_Core_Model_Abstract $model, array $body, array $fields, array $otherFields, \Mage_Core_Exception_Input $errors): void
+    protected function readRuleFields(\Mage_Core_Model_Abstract $model, \Mage_Core_Model_Abstract $newModel, array $body, array $fields, array $otherFields, \Mage_Core_Exception_Input $errors): void
     {
         $unknown = array_diff(array_keys($body), array_keys($fields), $otherFields, ['extensions', '@context', '@id', '@type']);
         if ($unknown !== []) {
@@ -38,7 +39,7 @@ trait PriceRuleFieldsTrait
             if (!array_key_exists($field, $body)) {
                 continue;
             }
-            $value = $body[$field];
+            $value = $body[$field] ?? $newModel->getData($column);
             [$isValid, $value, $type] = match ($kind) {
                 'text' => [is_string($value), is_string($value) ? trim($value) : null, 'a text'],
                 'text?' => [$value === null || is_string($value), $value, 'a text or null'],
