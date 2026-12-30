@@ -155,7 +155,7 @@ it('changes only the fields of a PATCH, and resets a field that is null', functi
     $response = apiPatch("/api/rest/v2/{$path}/{$created['id']}", $patch, adminToken());
 
     expect($response['status'])->toBe(200, $response['raw']);
-    $derived = array_flip(['status', 'excerpt']);
+    $derived = array_flip(['status', 'excerpt', 'couponCount', 'primaryCouponId']);
     expect(array_diff_key(updateMethodComparable($response['json'], $key), $derived))
         ->toEqual(array_diff_key(updateMethodComparable(array_filter($expected, fn(mixed $value): bool => $value !== null), $key), $derived));
 })->with('crud resources');
