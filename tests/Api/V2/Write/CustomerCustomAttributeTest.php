@@ -153,6 +153,10 @@ describe('Customer customAttributes (REST)', function (): void {
         $update = apiPatch("/api/rest/v2/customers/{$id}", ['customAttributes' => [CUSTOM_ATTR_CUSTOMER_CODE => 'RN-456']], adminToken());
         expect($update['status'])->toBeSuccessful()
             ->and($update['json']['customAttributes'][CUSTOM_ATTR_CUSTOMER_CODE] ?? null)->toBe('RN-456');
+
+        $clear = apiPatch("/api/rest/v2/customers/{$id}", ['customAttributes' => [CUSTOM_ATTR_CUSTOMER_CODE => null]], adminToken());
+        expect($clear['status'])->toBe(200)
+            ->and($clear['json']['customAttributes'][CUSTOM_ATTR_CUSTOMER_CODE] ?? null)->toBeNull();
     });
 
     it('refuses a code that is not a custom attribute, and a system attribute', function (): void {

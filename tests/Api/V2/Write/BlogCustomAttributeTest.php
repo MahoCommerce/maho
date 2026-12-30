@@ -46,6 +46,7 @@ beforeAll(function (): void {
         'backend_type' => 'varchar',
         'frontend_input' => 'text',
         'frontend_label' => 'Reading Time',
+        'default_value' => '1 minute',
         'is_user_defined' => 1,
         'is_global' => 1,
     ] + blogAttrTestDefaultGroup(Maho_Blog_Model_Post::ENTITY))->save();
@@ -130,6 +131,9 @@ describe('Blog customAttributes (REST)', function (): void {
 
         $anonymous = apiGet("/api/rest/v2/blog-posts/{$postId}");
         expect($anonymous['json']['customAttributes'] ?? null)->toBeNull();
+
+        $reset = apiPatch("/api/rest/v2/blog-posts/{$postId}", ['customAttributes' => [BLOG_ATTR_POST_CODE => null]], $token);
+        expect($reset['json']['customAttributes'][BLOG_ATTR_POST_CODE] ?? null)->toBe('1 minute');
     });
 
     it('refuses a code that is not a custom attribute of posts, or that is not in the set of the post', function (): void {
