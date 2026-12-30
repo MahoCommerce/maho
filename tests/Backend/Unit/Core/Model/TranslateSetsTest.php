@@ -132,6 +132,41 @@ describe('Translator sets', function (): void {
     });
 });
 
+it('uses a theme text without a module prefix for each module that translates the text', function (): void {
+    $translator = new class extends Mage_Core_Model_Translate {
+        #[\Override]
+        public function getModulesConfig(): array
+        {
+            return array_map(
+                fn(string $file): \Maho\Simplexml\Element => new \Maho\Simplexml\Element("<module><files><default>{$file}</default></files></module>"),
+                ['Mage_First' => 'first.csv', 'Mage_Second' => 'second.csv', 'Mage_Third' => 'third.csv'],
+            );
+        }
+
+        #[\Override]
+        protected function _getModuleFilePath(string $module, string $fileName): string|false
+        {
+            return $fileName;
+        }
+
+        #[\Override]
+        protected function _getFileData(string|false $file): array
+        {
+            return match ($file) {
+                'first.csv', 'second.csv', 'third.csv' => ['Price' => "Price of {$file}", 'Qty' => "Qty of {$file}"],
+                default => ['Mage_Second::Price' => 'Theme price of the second module', 'Price' => 'Theme price'],
+            };
+        }
+    };
+    $translator->setLocale('en_US')->init(Mage_Core_Model_App_Area::AREA_FRONTEND, true);
+    $translate = fn(string $text, string $module): string => $translator->translate([new Mage_Core_Model_Translate_Expr($text, $module)]);
+
+    expect($translate('Price', 'Mage_First'))->toBe('Theme price')
+        ->and($translate('Price', 'Mage_Second'))->toBe('Theme price of the second module')
+        ->and($translate('Price', 'Mage_Third'))->toBe('Theme price')
+        ->and($translate('Qty', 'Mage_Second'))->toBe('Qty of second.csv');
+});
+
 describe('Fallback locale', function (): void {
     beforeEach(function (): void {
         $this->folders = [];

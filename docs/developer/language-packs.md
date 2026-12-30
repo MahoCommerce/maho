@@ -87,7 +87,9 @@ English source text. To keep an English word in the regional pack, put the modul
 Put each text of the regional pack in the same CSV file as in the pack of the fallback locale. A text in
 `Mage_Sales.csv` does not replace the text of the fallback locale in `Mage_Customer.csv`.
 
-A text in the theme can win over a text in a CSV file of a module, also when it is a text of the fallback locale.
+A text in the `translate.csv` of the theme wins over the text of each module, also when it is a text of the fallback
+locale. To change the text of one module only, put the module name in the key: `"Mage_Catalog::Price","Our price"`. A
+row with a module name wins over a row without one.
 
 An email template is one file, so Maho uses the full template of the first locale that has it: the regional locale,
 its fallback locale, the default locale, the fallback of the default locale, then `en_US`.
