@@ -13,6 +13,7 @@ namespace Mage\Cms\Api;
 use ApiPlatform\Metadata\ApiProperty;
 use Maho\ApiPlatform\Metadata\EnumSource;
 use Maho\Config\ApiResource;
+use Maho\ApiPlatform\Metadata\ListFilter;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
@@ -59,9 +60,7 @@ use Maho\ApiPlatform\CrudResource;
             description: 'Get CMS blocks. A guest or a customer gets the enabled blocks of the store view. With identifier, it returns the one block that the store view shows. With scope "all", admin and API tokens get the blocks of every store view, the disabled ones too',
             security: 'true',
             extraArgs: [
-                'createdFrom' => ['type' => 'String', 'description' => 'Created at or after this UTC date or datetime; a bare date means from 00:00:00'],
-                'createdTo' => ['type' => 'String', 'description' => 'Created at or before this UTC date or datetime; a bare date includes the whole day'],
-                'updatedSince' => ['type' => 'String', 'description' => 'Updated at or after this UTC date or datetime'],
+                ...ListFilter::DATE_ARGS,
                 'identifier' => ['type' => 'String', 'description' => 'Exact identifier lookup. Returns one block, or with scope "all", every block with this identifier'],
                 'search' => ['type' => 'String', 'description' => 'Partial match on the block title, content or identifier'],
                 'scope' => ['type' => 'String', 'description' => 'Give "all" to list the records of every store view, the disabled and unpublished ones too, as the admin grid does. It needs backend access. Without it, the list holds only the published records of the current store view'],
