@@ -193,7 +193,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         $filters = $context['args'] ?? $context['filters'] ?? [];
         $parentId = $filters['parentId'] ?? null;
         $includeInMenu = $filters['includeInMenu'] ?? null;
-        $search = $filters['search'] ?? $filters['q'] ?? null;
+        $search = $filters['search'] ?? null;
         $allTrees = ($filters['scope'] ?? null) === 'all';
         if ($allTrees) {
             $this->assertScopeAllAccess();

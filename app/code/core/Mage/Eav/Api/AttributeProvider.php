@@ -59,7 +59,7 @@ final class AttributeProvider extends \Maho\ApiPlatform\Provider
         if ($collection instanceof \Mage_Eav_Model_Resource_Attribute_Collection) {
             $collection->setWebsite(0);
         }
-        $search = $filters['search'] ?? $filters['q'] ?? null;
+        $search = $filters['search'] ?? null;
         if (is_string($search) && $search !== '') {
             $collection->addFieldToFilter(
                 ['main_table.attribute_code', 'main_table.frontend_label'],

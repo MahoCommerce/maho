@@ -73,7 +73,7 @@ Some lists have another size:
 | `/customers` | 15 | 100 |
 | `/categories`, `/themes`, `/widget-types`, `/email-templates/defaults`, `/products/{id}/price-history`, `/price-history/noncompliant-products` | 100 | 500 |
 
-**Unknown parameters:** since v27.1, a list answers `400` to a query parameter that it does not know, and the message names the ones that it accepts. Before, a filter with a wrong name had no effect, so the list returned every record.
+**Unknown parameters:** since v27.1, a list answers `400` to a query parameter that it does not know, and the message names the ones that it accepts. Before, a filter with a wrong name had no effect, so the list returned every record. On a list with a `search` filter, `q` is another name of `search`.
 
 **Headers:** since v27.1, each list has the total in `X-Total-Count`. A list with pages has the links to the other pages in `Link`, with the relations `first`, `prev`, `next` and `last`. The last page has no `next`.
 

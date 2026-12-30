@@ -23,6 +23,7 @@ use ApiPlatform\Metadata\GraphQl\QueryCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use Maho\ApiPlatform\CrudResource;
+use Maho\ApiPlatform\Metadata\ListFilter;
 
 #[ApiResource(
     mahoSection: 'Content',
@@ -39,6 +40,11 @@ use Maho\ApiPlatform\CrudResource;
             uriTemplate: '/blog-categories',
             security: 'true',
             description: 'Get blog category collection. Query: parentId (the child categories of a category; 0 for the top-level categories)',
+            parameters: [
+                'createdFrom' => new ListFilter('Created at or after this UTC date or datetime; a bare date means from 00:00:00'),
+                'createdTo' => new ListFilter('Created at or before this UTC date or datetime; a bare date includes the whole day'),
+                'updatedSince' => new ListFilter('Updated at or after this UTC date or datetime'),
+            ],
         ),
         new Post(
             uriTemplate: '/blog-categories',

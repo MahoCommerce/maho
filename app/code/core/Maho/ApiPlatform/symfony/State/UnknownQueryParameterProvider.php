@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Refuses a query parameter that a REST list does not know.
+ * Refuses a query parameter that a REST list does not know, and gives `q` its real name, `search`.
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -26,7 +26,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
  */
 final readonly class UnknownQueryParameterProvider implements ProviderInterface
 {
-    /** Every list takes these. `q` is another name of `search`. */
+    /** Every list takes these. */
     private const array COMMON = ['page', 'itemsPerPage', 'pageSize', 'store'];
 
     /**
@@ -40,7 +40,13 @@ final readonly class UnknownQueryParameterProvider implements ProviderInterface
         $request = $context['request'] ?? null;
         $names = $operation->getExtraProperties()[ListFilterResourceMetadataCollectionFactory::QUERY_PARAMETERS] ?? null;
         if ($request instanceof Request && $operation instanceof HttpOperation && is_array($names)) {
-            $this->assertKnown(array_map(strval(...), array_keys($request->attributes->get('_api_query_parameters') ?? [])), $names);
+            $sent = $request->attributes->get('_api_query_parameters') ?? [];
+            $this->assertKnown(array_map(strval(...), array_keys($sent)), $names);
+            if (isset($sent['q']) && !in_array('q', $names, true)) {
+                // The read provider takes the filters from "_api_filters" before the query string
+                $filters = array_diff_key($sent, ['q' => true]) + ['search' => $sent['q']];
+                $request->attributes->set('_api_filters', $filters);
+            }
         }
 
         return $this->decorated->provide($operation, $uriVariables, $context);

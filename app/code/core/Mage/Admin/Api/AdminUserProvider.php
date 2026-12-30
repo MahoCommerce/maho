@@ -23,7 +23,7 @@ final class AdminUserProvider extends CrudProvider
     {
         parent::applyCollectionFilters($collection, $filters);
 
-        $search = $this->stringFilter($filters, 'search') ?? $this->stringFilter($filters, 'q');
+        $search = $this->stringFilter($filters, 'search');
         if ($search !== null) {
             $like = ['like' => "%{$search}%"];
             $collection->addFieldToFilter(

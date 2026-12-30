@@ -36,7 +36,7 @@ final class TaxRuleProvider extends CrudProvider
     {
         parent::applyCollectionFilters($collection, $filters);
 
-        $search = $filters['search'] ?? $filters['q'] ?? null;
+        $search = $filters['search'] ?? null;
         if ($search) {
             $collection->addFieldToFilter('code', ['like' => "%{$search}%"]);
         }

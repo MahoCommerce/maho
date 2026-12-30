@@ -149,7 +149,7 @@ final class CmsBlockProvider extends CrudProvider
             $collection->addFieldToFilter('identifier', $filters['identifier']);
         }
 
-        $search = $filters['search'] ?? $filters['q'] ?? null;
+        $search = $filters['search'] ?? null;
         if ($search) {
             $collection->addFieldToFilter(
                 ['title', 'content', 'identifier'],

@@ -41,7 +41,7 @@ final class AdminRoleProvider extends CrudProvider
 
         $collection->addFieldToFilter('role_type', \Mage_Admin_Model_Acl::ROLE_TYPE_GROUP);
 
-        $search = $this->stringFilter($filters, 'search') ?? $this->stringFilter($filters, 'q');
+        $search = $this->stringFilter($filters, 'search');
         if ($search !== null) {
             $collection->addFieldToFilter('role_name', ['like' => "%{$search}%"]);
         }

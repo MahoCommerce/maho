@@ -171,7 +171,7 @@ describe('Blog Category CRUD Lifecycle (REST)', function (): void {
         expect(apiGet("/api/rest/v2/blog-categories/{$childId}")['status'])->toBeNotFound();
     });
 
-    it('lists the children of a category with parentId', function (): void {
+    it('filters the list by parentId and by date', function (): void {
         $token = serviceToken(['blog-categories/write', 'blog-categories/delete']);
 
         $parent = apiPost('/api/rest/v2/blog-categories', [
@@ -203,6 +203,9 @@ describe('Blog Category CRUD Lifecycle (REST)', function (): void {
         expect($topLevel)->not->toContain($childId);
 
         expect(apiGet('/api/rest/v2/blog-categories?parentId=abc', adminToken())['status'])->toBe(400);
+
+        expect($ids(apiGet("/api/rest/v2/blog-categories?parentId={$parentId}&createdFrom=2020-01-01&updatedSince=2020-01-01", adminToken())))->toBe([$childId])
+            ->and($ids(apiGet("/api/rest/v2/blog-categories?parentId={$parentId}&createdTo=2020-01-01", adminToken())))->toBe([]);
     });
 
     it('repaths the whole subtree when a category moves', function (): void {

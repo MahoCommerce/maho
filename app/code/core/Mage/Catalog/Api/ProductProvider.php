@@ -444,8 +444,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         // Merge REST filters and GraphQL args (GraphQL args take precedence)
         $requestFilters = array_merge($context['filters'] ?? [], $context['args'] ?? []);
         ['page' => $page, 'pageSize' => $pageSize] = $this->extractPagination($context);
-        // Support both 'search' and 'q' parameters for compatibility
-        $search = $this->stringFilter($requestFilters, 'search') ?? $this->stringFilter($requestFilters, 'q') ?? '';
+        $search = $this->stringFilter($requestFilters, 'search') ?? '';
         $backend = $this->backendProductsAccess();
 
         // Try cache first for non-search queries (search results change frequently).
