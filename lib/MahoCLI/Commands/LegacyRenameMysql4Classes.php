@@ -178,8 +178,6 @@ class LegacyRenameMysql4Classes extends BaseMahoCommand
             'Mage_Core_Model_Mysql4_Store_Collection' => 'Mage_Core_Model_Resource_Store_Collection',
             'Mage_Core_Model_Mysql4_Store_Group' => 'Mage_Core_Model_Resource_Store_Group',
             'Mage_Core_Model_Mysql4_Store_Group_Collection' => 'Mage_Core_Model_Resource_Store_Group_Collection',
-            'Mage_Core_Model_Mysql4_Translate' => 'Mage_Core_Model_Resource_Translate',
-            'Mage_Core_Model_Mysql4_Translate_String' => 'Mage_Core_Model_Resource_Translate_String',
             'Mage_Core_Model_Mysql4_Url_Rewrite' => 'Mage_Core_Model_Resource_Url_Rewrite',
             'Mage_Core_Model_Mysql4_Url_Rewrite_Collection' => 'Mage_Core_Model_Resource_Url_Rewrite_Collection',
             'Mage_Core_Model_Mysql4_Variable' => 'Mage_Core_Model_Resource_Variable',

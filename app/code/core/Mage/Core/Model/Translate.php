@@ -28,11 +28,6 @@ class Mage_Core_Model_Translate
     public const string CONFIG_KEY_DESIGN_THEME   = 'theme';
 
     /**
-     * Default translation string
-     */
-    public const string DEFAULT_STRING = 'Translate String';
-
-    /**
      * Locale name
      */
     protected ?string $_locale = null;
@@ -92,7 +87,6 @@ class Mage_Core_Model_Translate
         }
 
         $this->_loadThemeTranslation();
-        $this->_loadDbTranslation();
 
         if (!$forceReload && $this->_canUseCache()) {
             $this->_saveCache();
@@ -159,7 +153,7 @@ class Mage_Core_Model_Translate
     }
 
     /**
-     * Read a file or the database for the locale, and add the texts that only its fallback locale translates
+     * Read a file for the locale, and add the texts that only its fallback locale translates
      *
      * @param \Closure(self): array<int|string, ?string> $read
      * @return array<int|string, ?string> the translations, by source text
@@ -233,16 +227,6 @@ class Mage_Core_Model_Translate
     }
 
     /**
-     * Loading current store translation from DB
-     */
-    protected function _loadDbTranslation(): static
-    {
-        $read = fn(self $translator): array => $translator->getResource()->getTranslationArray(null, $translator->getLocale());
-        $this->_addData($this->_readWithFallback($read), (string) $this->getConfig(self::CONFIG_KEY_STORE));
-        return $this;
-    }
-
-    /**
      * Retrieve translation file for module
      */
     protected function _getModuleFilePath(string $module, string $fileName): string|false
@@ -309,14 +293,6 @@ class Mage_Core_Model_Translate
         $this->_data = $state->data;
         $this->_dataScope = $state->dataScope;
         return $this;
-    }
-
-    /**
-     * Retrieve DB resource model
-     */
-    public function getResource(): Mage_Core_Model_Resource_Translate
-    {
-        return Mage::getResourceSingleton('core/translate');
     }
 
     /**
