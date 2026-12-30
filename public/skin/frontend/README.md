@@ -315,9 +315,7 @@ stays the same:
 To change colors, use the admin settings above, or write the variables you want
 in your theme's `css/theme.css` (see Option A below). To pull in a DaisyUI stock
 theme, give your theme its own build (Option B) and name it in a
-`@plugin "daisyui"` block below the import. Put `exclude: breadcrumbs;` in that
-block too: the base has its own `breadcrumbs`, because the one of DaisyUI makes
-the browser slow when a script moves elements.
+`@plugin "daisyui"` block below the import.
 
 ## Creating your own theme
 
