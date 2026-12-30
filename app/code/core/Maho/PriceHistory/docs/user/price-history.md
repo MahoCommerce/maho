@@ -57,7 +57,7 @@ The history starts when you enable it. A product that is already reduced at that
 | **Enable** | Store view | No | Records the prices of the website of the store view and changes the prices that it shows. |
 | **Period (days)** | Website | 30 | The number of days before a reduction in which the store finds the lowest price. The EU Omnibus Directive requires at least 30. The configuration page shows a warning for a shorter period. |
 | **Customer Groups** | Website | NOT LOGGED IN, General | Select every group of consumers. The store records a history for each one. A group that you do not select, such as wholesale, keeps the regular crossed-out price, which the directive does not allow for consumers. |
-| **Crossed-Out Price** | Store view | Cross out the lowest price of the period | **Record and report only** keeps the prices of the store and only fills the history and the report. |
+| **Crossed-Out Price** | Store view | Cross out the lowest price of the period | **Record and report only** keeps the prices of the store. It fills the history and the report. |
 | **When the History Is Shorter Than the Period** | Website | Show no crossed-out price | See below. |
 | **Show the Lowest Price Notice** | Store view | Yes | Shows "Lowest price in the 30 days before the reduction" after a crossed-out price. |
 | **Show the Amount in the Notice** | Store view | Yes | Adds the amount: "Lowest price in the 30 days before the reduction: €90.00". The Polish authority requires the amount next to the note. |

@@ -9,8 +9,7 @@
 declare(strict_types=1);
 
 /**
- * Warn when a store in the EU does not record its prices, when the period is too short, when the notice is a statement of
- * the merchant, and when the price index does not update on save.
+ * The warnings at the top of the price history settings.
  */
 class Maho_PriceHistory_Block_Adminhtml_System_Config_Warnings extends Mage_Adminhtml_Block_Abstract implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {

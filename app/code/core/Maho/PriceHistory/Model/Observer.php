@@ -81,8 +81,9 @@ class Maho_PriceHistory_Model_Observer
         if ($reference === null) {
             return $product->hasData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
         }
-        // A row of the previous price says nothing about the current reduction
-        if (abs((float) $reference->getFinalPrice() - (float) $product->getFinalPrice()) >= 0.005) {
+        // A row from before the current reduction says nothing about it
+        if (!$reference->getIsReduced()
+            || abs((float) $reference->getFinalPrice() - (float) $product->getFinalPrice()) >= 0.005) {
             return false;
         }
         // The store must not publish a statement that its own history disproves

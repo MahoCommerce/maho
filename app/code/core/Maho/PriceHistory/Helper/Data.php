@@ -38,7 +38,7 @@ class Maho_PriceHistory_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Change the prices that the store shows. In report mode the store only records the history.
+     * Change the prices that the store shows. In report mode the store keeps its prices.
      */
     public function isOverrideEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
