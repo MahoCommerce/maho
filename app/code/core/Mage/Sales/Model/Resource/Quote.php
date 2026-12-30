@@ -252,7 +252,10 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
                 ->join(['oi' => $this->getTable('sales/order_item')], 'oi.order_id = o.entity_id', [])
                 ->join(['qio' => $this->getTable('sales/quote_item_option')], 'qio.item_id = oi.quote_item_id', ['value'])
                 ->where('o.quote_id = ?', (int) $quote->getId())
-                ->where('qio.code LIKE ?', Mage_Catalog_Model_Product_Type_Abstract::OPTION_PREFIX . '%')
+                ->where('qio.code LIKE ?', Mage::getResourceHelper('core')->addLikeEscape(
+                    Mage_Catalog_Model_Product_Type_Abstract::OPTION_PREFIX,
+                    ['position' => 'start'],
+                ))
                 ->where('qio.value LIKE ?', '%quote_path%'),
         );
         $fileType = Mage::getModel('catalog/product_option_type_file');
