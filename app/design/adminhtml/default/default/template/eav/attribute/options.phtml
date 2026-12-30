@@ -310,6 +310,7 @@ if (addNewOptionButton) {
         attributeOption.add({});
         attributeOption.clearSortIndicators();
         attributeOption.updatePositions();
+        attributeOption.container.lastElementChild.querySelector('.required-option')?.focus();
     });
 }
 Validation.addAllThese([
