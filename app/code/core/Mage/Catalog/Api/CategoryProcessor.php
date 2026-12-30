@@ -54,7 +54,6 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         'filterPriceRange' => 'filter_price_range',
     ];
 
-    private const array NEW_CATEGORY = ['is_active' => 1, 'include_in_menu' => 1];
 
     #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?Category
@@ -151,7 +150,7 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
             CustomAttributes::userDefined(Mage_Catalog_Model_Category::ENTITY),
             isReset: $isSent && ($sent === null || $data->customAttributes === null),
         );
-        [$defaults, $useDefault] = StoreScopeWrite::resetValues($category, [...array_values(array_diff($resets, ['position'])), ...$customResets], self::NEW_CATEGORY);
+        [$defaults, $useDefault] = StoreScopeWrite::resetValues($category, [...array_values(array_diff($resets, ['position'])), ...$customResets], Mage_Catalog_Service_Category::NEW_VALUES);
         if (in_array('position', $resets, true)) {
             // The save puts a category without a position last
             $defaults['position'] = null;

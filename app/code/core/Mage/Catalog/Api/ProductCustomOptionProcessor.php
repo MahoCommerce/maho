@@ -55,7 +55,7 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
         $service = \Mage::getService('catalog/product_option');
         $isNew = $operation instanceof Post;
         /** @var Mage_Catalog_Model_Product_Option $option */
-        $option = $isNew ? \Mage::getModel('catalog/product_option') : $service->getById($product, (int) ($uriVariables['id'] ?? 0));
+        $option = $isNew ? $service->newOption() : $service->getById($product, (int) ($uriVariables['id'] ?? 0));
 
         if ($operation instanceof DeleteOperationInterface) {
             $service->delete($product, $option);
@@ -66,7 +66,7 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
         if (!$isNew) {
             self::rejectUnknownFields($body, [...self::UPDATE_FIELDS, ...self::IGNORED_FIELDS]);
         }
-        $this->applyBody($option, RequestInput::of($body), $this->sentProperties($operation, $context));
+        $this->applyBody($option, $service->newOption(), RequestInput::of($body), $this->sentProperties($operation, $context));
         try {
             $option = $service->save($product, $option);
         } catch (\Mage_Core_Exception_Input $e) {
@@ -77,20 +77,20 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Write the fields of $input into $option. A field without a value gets the value of a new option.
+     * Write the fields of $input into $option. A field without a value gets the value of $newOption.
      *
      * @param list<string>|null $sent the fields to write, or null for all of them
      */
-    private function applyBody(Mage_Catalog_Model_Product_Option $option, RequestInput $input, ?array $sent): void
+    private function applyBody(Mage_Catalog_Model_Product_Option $option, Mage_Catalog_Model_Product_Option $newOption, RequestInput $input, ?array $sent): void
     {
         $isNew = $sent === null;
         $fields = [
             'title' => ['title', $input->string('title') ?? ''],
             'type' => ['type', $input->string('type') ?? ''],
-            'required' => ['is_require', $input->bool('required') ?? false],
-            'sortOrder' => ['sort_order', $input->int('sortOrder', 'sort_order') ?? 0],
-            'price' => ['price', $input->float('price') ?? 0.0],
-            'priceType' => ['price_type', $input->string('priceType', 'price_type') ?? 'fixed'],
+            'required' => ['is_require', $input->bool('required') ?? $newOption->getData('is_require')],
+            'sortOrder' => ['sort_order', $input->int('sortOrder', 'sort_order') ?? $newOption->getData('sort_order')],
+            'price' => ['price', $input->float('price') ?? $newOption->getData('price')],
+            'priceType' => ['price_type', $input->string('priceType', 'price_type') ?? $newOption->getData('price_type')],
             'sku' => ['sku', $input->string('sku')],
             'maxCharacters' => ['max_characters', $input->int('maxCharacters', 'max_characters')],
             'fileExtensions' => ['file_extension', $input->string('fileExtensions', 'file_extensions')],
@@ -119,14 +119,25 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
      */
     private function readValue(RequestInput $value, bool $isNew): array
     {
-        return array_filter([
+        $fields = array_filter([
             'option_type_id' => $value->int('id'),
-            'title' => $value->string('title'),
-            'price' => $value->float('price'),
-            'price_type' => $value->string('priceType', 'price_type'),
-            'sku' => $value->string('sku'),
-            'sort_order' => $value->int('sortOrder', 'sort_order'),
             'use_default' => $isNew ? null : $value->stringList('useDefault', 'use_default'),
         ], fn(mixed $field): bool => $field !== null);
+        if ($value->has('title')) {
+            $fields['title'] = $value->string('title');
+        }
+        if ($value->has('price')) {
+            $fields['price'] = $value->float('price');
+        }
+        if ($value->has('priceType', 'price_type')) {
+            $fields['price_type'] = $value->string('priceType', 'price_type');
+        }
+        if ($value->has('sku')) {
+            $fields['sku'] = $value->string('sku');
+        }
+        if ($value->has('sortOrder', 'sort_order')) {
+            $fields['sort_order'] = $value->int('sortOrder', 'sort_order');
+        }
+        return $fields;
     }
 }

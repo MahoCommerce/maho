@@ -42,8 +42,9 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
      */
     private function create(ApiUser $user, RequestInput $input, ?GiftCard $data): GiftCard
     {
-        /** @var \Maho_Giftcard_Model_Giftcard $giftcard */
-        $giftcard = \Mage::getModel('giftcard/giftcard');
+        /** @var \Maho_Giftcard_Service_Giftcard $service */
+        $service = \Mage::getService('giftcard/giftcard');
+        $giftcard = $service->newGiftcard();
         if ($data !== null) {
             $data->applyToModel($giftcard);
             // Clients before 1.1.0 send one websiteId
@@ -66,8 +67,6 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
         $giftcard->setWebsiteIds($websiteIds ?? [StoreContext::getStore()->getWebsiteId()]);
         $this->assertAllWebsitesAllowed($giftcard->getWebsiteIds(), $user, 'gift card');
 
-        /** @var \Maho_Giftcard_Service_Giftcard $service */
-        $service = \Mage::getService('giftcard/giftcard');
         $service->save($giftcard);
         $this->logApiActivity('gift_card', 'create', null, $giftcard);
 
@@ -85,12 +84,12 @@ final class GiftCardProcessor extends \Maho\ApiPlatform\Processor
         if (array_key_exists('balance', $body) && $body['balance'] === null) {
             throw new \Mage_Core_Exception_Input()->addError('balance', \Mage::helper('giftcard')->__('A gift card must have a balance.'));
         }
-        if (array_key_exists('status', $body)) {
-            $data->status ??= \Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE;
-        }
 
         /** @var \Maho_Giftcard_Service_Giftcard $service */
         $service = \Mage::getService('giftcard/giftcard');
+        if (array_key_exists('status', $body)) {
+            $data->status ??= $service->newGiftcard()->getStatus();
+        }
         $giftcard = $service->getById($id);
         $this->assertAllWebsitesAllowed($giftcard->getWebsiteIds(), $user, 'gift card');
         $oldData = $giftcard->getData();

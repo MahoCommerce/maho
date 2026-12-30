@@ -25,6 +25,20 @@ class Mage_Downloadable_Service_Link
     private const array FIELDS = ['title', 'price', 'number_of_downloads', 'is_shareable', 'sort_order', 'link_url', 'sample_type', 'sample_url'];
 
     /**
+     * Return an unsaved link with the default values of a new link.
+     */
+    public function newLink(): Link
+    {
+        /** @var Link $link */
+        $link = Mage::getModel('downloadable/link');
+        return $link->setPrice(0.0)
+            ->setSortOrder(0)
+            ->setNumberOfDownloads(0)
+            ->setIsShareable(Link::LINK_SHAREABLE_CONFIG)
+            ->setLinkType('url');
+    }
+
+    /**
      * @throws Mage_Core_Exception_Input when $linkId is not a positive ID
      * @throws Mage_Core_Exception_NoSuchEntity when $product has no link $linkId
      */

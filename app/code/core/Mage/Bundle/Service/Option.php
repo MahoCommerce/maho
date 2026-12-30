@@ -25,7 +25,8 @@ use Mage_Catalog_Model_Product as Product;
  * - selection_price_value, selection_price_type: the price of the selection, fixed (0) or percent (1)
  * - selection_can_change_qty, is_default: 1 when the customer can change the quantity, and when the selection is
  *   selected first
- * @phpstan-type SelectionInput array{selection_id?: int, product_id?: int, selection_qty?: float, selection_price_value?: float, selection_price_type?: int, selection_can_change_qty?: int, is_default?: int, position?: int}
+ * A null gives the field the value of a new selection.
+ * @phpstan-type SelectionInput array{selection_id?: int, product_id?: int|null, selection_qty?: float|null, selection_price_value?: float|null, selection_price_type?: int|null, selection_can_change_qty?: int|null, is_default?: int|null, position?: int|null}
  */
 class Mage_Bundle_Service_Option
 {
@@ -35,6 +36,25 @@ class Mage_Bundle_Service_Option
         'selection_id', 'product_id', 'position', 'is_default', 'selection_price_type',
         'selection_price_value', 'selection_qty', 'selection_can_change_qty',
     ];
+
+    private const array NEW_SELECTION = [
+        'selection_qty' => 1.0,
+        'selection_price_value' => 0.0,
+        'selection_price_type' => 0,
+        'selection_can_change_qty' => 1,
+        'is_default' => 0,
+        'position' => 0,
+    ];
+
+    /**
+     * Return an unsaved option with the default values of a new option.
+     */
+    public function newOption(): Option
+    {
+        /** @var Option $option */
+        $option = Mage::getModel('bundle/option');
+        return $option->setType('select')->setRequired()->setPosition(0);
+    }
 
     /**
      * @throws Mage_Core_Exception_Input when $optionId is not a positive ID
@@ -160,9 +180,14 @@ class Mage_Bundle_Service_Option
                 $errors->addError('selections', $helper->__('Selection at index %s has an ID that is not a selection of the option, or that an earlier selection has', $index));
                 continue;
             }
-            if ($id === null && (int) ($selection['product_id'] ?? 0) <= 0) {
+            if (($id === null || array_key_exists('product_id', $selection)) && (int) ($selection['product_id'] ?? 0) <= 0) {
                 $errors->addError('selections', $helper->__('Selection at index %s must have a product', $index));
                 continue;
+            }
+            foreach (self::NEW_SELECTION as $field => $default) {
+                if ($id === null || array_key_exists($field, $selection)) {
+                    $selection[$field] ??= $default;
+                }
             }
             $result[] = $id === null ? ['selection_id' => '', 'delete' => ''] + $selection : $selection + $stored[$id];
             unset($stored[$id ?? '']);

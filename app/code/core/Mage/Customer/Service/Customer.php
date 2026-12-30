@@ -18,6 +18,16 @@ use Mage_Customer_Model_Customer as Customer;
 class Mage_Customer_Service_Customer
 {
     /**
+     * Return an unsaved customer with the default values of a new customer.
+     */
+    public function newCustomer(): Customer
+    {
+        /** @var Customer $customer */
+        $customer = Mage::getModel('customer/customer');
+        return $customer->addData(['is_active' => 1, 'disable_auto_group_change' => 0]);
+    }
+
+    /**
      * @throws Mage_Core_Exception_NoSuchEntity
      */
     public function getById(int $id): Customer

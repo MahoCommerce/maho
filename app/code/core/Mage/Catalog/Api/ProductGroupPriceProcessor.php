@@ -43,9 +43,9 @@ final class ProductGroupPriceProcessor extends \Maho\ApiPlatform\Processor
         if (!$operation instanceof DeleteOperationInterface) {
             foreach (RequestInput::decodeRows($context['request'] ?? null, 'group price') as $row) {
                 $rows[] = [
-                    'website_id' => $row->int('websiteId', 'website_id') ?? 0,
+                    'website_id' => $row->int('websiteId', 'website_id'),
                     'cust_group' => self::parseGroupId($row),
-                    'price' => $row->float('price') ?? 0.0,
+                    'price' => $row->float('price'),
                 ];
             }
         }
@@ -59,10 +59,10 @@ final class ProductGroupPriceProcessor extends \Maho\ApiPlatform\Processor
             : $this->provider->provide(new GetCollection(), ['productId' => $productId], []);
     }
 
-    public static function parseGroupId(RequestInput $row): int
+    public static function parseGroupId(RequestInput $row): ?int
     {
-        return ($row->string('customerGroupId', 'customer_group_id') ?? 'all') === 'all'
+        return $row->string('customerGroupId', 'customer_group_id') === 'all'
             ? \Mage_Customer_Model_Group::CUST_GROUP_ALL
-            : (int) $row->int('customerGroupId', 'customer_group_id');
+            : $row->int('customerGroupId', 'customer_group_id');
     }
 }

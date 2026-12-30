@@ -118,6 +118,10 @@ it('sets the list of bundle selections, and keeps the ID of a selection that sta
         ->and($changed['json']['selections'][0])->toEqual(['qty' => 5] + $first)
         ->and($changed['json']['selections'][1]['productId'])->toBe($three);
 
+    // A null gives a stored selection the value of a new one
+    $reset = apiPatch($url, ['selections' => [['selectionId' => $first['selectionId'], 'qty' => null, 'canChangeQty' => null, 'position' => null]]], $token);
+    expect($reset['json']['selections'][0])->toEqual(['qty' => 1, 'canChangeQty' => true, 'position' => 0] + $first);
+
     $foreign = apiPatch($url, ['selections' => [['selectionId' => $second['selectionId']]]], $token);
     expect($foreign['status'])->toBe(422);
 
@@ -139,4 +143,17 @@ it('changes the stock of the SKU in the URI, and null takes the store configurat
         ->and($reset['json']['qty'])->toEqual(5)
         ->and(apiPatch($url, ['sku' => 'other', 'qty' => 1], $token)['status'])->toBe(400)
         ->and(apiPatch('/api/rest/v2/inventory/PEST/NONE.1', ['qty' => 1], $token)['json']['message'] ?? '')->toContain('PEST/NONE.1');
+});
+
+it('gives a value of a custom option its default for a null, and refuses a null title', function (): void {
+    $token = partsToken();
+    $base = '/api/rest/v2/products/' . partsProduct()['id'] . '/custom-options';
+    $option = apiPost($base, ['title' => 'Size', 'type' => 'drop_down', 'values' => [['title' => 'L', 'price' => 3, 'priceType' => 'percent', 'sku' => 'l', 'sortOrder' => 9]]], $token)['json'];
+    $id = $option['values'][0]['id'];
+
+    $reset = apiPatch("{$base}/{$option['id']}", ['values' => [['id' => $id, 'price' => null, 'priceType' => null, 'sku' => null, 'sortOrder' => null]]], $token);
+    expect($reset['status'])->toBe(200)
+        ->and($reset['json']['values'][0])->toEqual(['price' => 0, 'priceType' => 'fixed', 'sku' => '', 'sortOrder' => 0] + $option['values'][0]);
+
+    expect(apiPatch("{$base}/{$option['id']}", ['values' => [['id' => $id, 'title' => null]]], $token)['status'])->toBe(422);
 });

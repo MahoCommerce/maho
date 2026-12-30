@@ -77,7 +77,7 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
         /** @var \Mage_SalesRule_Service_Rule $service */
         $service = \Mage::getService('salesrule/rule');
         $errors = new \Mage_Core_Exception_Input();
-        $rule = $service->newRule();
+        $rule = $service->newCouponRule();
         /** @var \Mage_SalesRule_Model_Coupon $coupon */
         $coupon = \Mage::getModel('salesrule/coupon');
         $coupon->setIsPrimary();
@@ -107,36 +107,27 @@ final class CouponProcessor extends \Maho\ApiPlatform\Processor
 
     /**
      * Replace each null of $data with the value that a new coupon has. With $isComplete, add the fields that $data
-     * leaves out too. A new coupon is active, for all groups and for the website of the current store only.
+     * leaves out too. A new coupon is for the website of the current store.
      *
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
     private function withDefaults(array $data, bool $isComplete): array
     {
+        /** @var \Mage_SalesRule_Model_Rule $newRule */
+        $newRule = \Mage::getService('salesrule/rule')->newCouponRule();
         $defaults = [
+            // The empty texts make the service and readFields() ask for a value
             'code' => '',
             'discountType' => '',
-            'discountAmount' => 0,
+            'discountAmount' => $newRule->getDiscountAmount(),
             'description' => null,
-            'isActive' => true,
-            'usageLimit' => 0,
-            'usagePerCustomer' => 0,
-            'fromDate' => null,
-            'toDate' => null,
-            'sortOrder' => 0,
-            'stopRulesProcessing' => false,
-            'discountQty' => null,
-            'discountStep' => 0,
-            'simpleFreeShipping' => 0,
-            'applyToShipping' => false,
-            'websiteIds' => [\Maho\ApiPlatform\Service\StoreContext::getStore()->getWebsiteId()],
-            'minimumSubtotal' => 0,
             'expirationDate' => null,
+            'minimumSubtotal' => 0,
+            'customerGroupIds' => $newRule->getCustomerGroupIds(),
+            'websiteIds' => [\Maho\ApiPlatform\Service\StoreContext::getStore()->getWebsiteId()],
+            ...array_map(static fn(array $field): mixed => $newRule->getData($field[0]), self::RULE_FIELDS),
         ];
-        if ($isComplete || array_key_exists('customerGroupIds', $data)) {
-            $data['customerGroupIds'] ??= \Mage::getResourceModel('customer/group_collection')->getAllIds();
-        }
         $data = $isComplete ? $data + $defaults : $data;
         foreach ($data as $field => $value) {
             $data[$field] = $value ?? $defaults[$field] ?? null;

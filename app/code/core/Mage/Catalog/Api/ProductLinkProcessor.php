@@ -53,8 +53,7 @@ final class ProductLinkProcessor extends \Maho\ApiPlatform\Processor
         if ($operation instanceof Post) {
             $input = RequestInput::of($this->parseRequestBody($context['request'] ?? null));
             $linkedId = $input->int('linkedProductId', 'linked_product_id') ?? 0;
-            $position = $input->int('position') ?? 0;
-            $service->addLink($product, $linkType, $linkedId, ['position' => $position], $websiteIds);
+            $link = $service->addLink($product, $linkType, $linkedId, ['position' => $input->int('position')], $websiteIds);
 
             $linked = \Mage::getModel('catalog/product')->load($linkedId);
             $dto = new ProductLink();
@@ -62,13 +61,13 @@ final class ProductLinkProcessor extends \Maho\ApiPlatform\Processor
             $dto->linkedProductId = $linkedId;
             $dto->linkedProductSku = (string) $linked->getSku();
             $dto->linkedProductName = (string) $linked->getName();
-            $dto->position = $position;
+            $dto->position = $link['position'];
             return $dto;
         }
 
         $links = [];
         foreach (RequestInput::decodeRows($context['request'] ?? null, 'link') as $link) {
-            $links[$link->int('linkedProductId', 'linked_product_id') ?? 0] = ['position' => $link->int('position') ?? 0];
+            $links[$link->int('linkedProductId', 'linked_product_id') ?? 0] = ['position' => $link->int('position')];
         }
         $service->setLinks($product, $linkType, $links, $websiteIds);
 

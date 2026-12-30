@@ -44,6 +44,17 @@ class Mage_SalesRule_Service_Rule
     }
 
     /**
+     * Return the unsaved rule of a new coupon, see saveCoupon(). A client gives the code to its customers at once, so
+     * the rule is active and has every customer group.
+     */
+    public function newCouponRule(): Rule
+    {
+        return $this->newRule()
+            ->setIsActive()
+            ->setCustomerGroupIds(array_map(intval(...), Mage::getResourceModel('customer/group_collection')->getAllIds()));
+    }
+
+    /**
      * Load the rule $id. With $websiteIds, a rule that has none of these websites does not exist for the caller.
      *
      * @param list<int>|null $websiteIds

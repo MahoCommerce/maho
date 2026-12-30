@@ -190,7 +190,8 @@ public function getTailwindContent(): iterable {}
 - A `null` in a PATCH gives the value that a POST without the field gives: the default value, or empty when there is
   no default, or an error when the field is required. A 200 that ignores a `null` is a defect. The property default does
   this for a resource that the serializer reads (`PropertyDefaults`). A processor that reads the body itself takes the
-  value from the new model of the service. An empty text always means empty
+  value from the new model of the service (`newRule()`, `newOption()`). The service holds the default values of a new
+  record, never the processor: another transport needs them too. An empty text always means empty
 - Every REST write refuses an unknown field, a read-only field and a value of the wrong type with one
   400 that names each field (`StrictBodyResourceMetadataCollectionFactory`). Do not set
   `allow_extra_attributes` in a core resource. A read-only property with a writable twin names it with

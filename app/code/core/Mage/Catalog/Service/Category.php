@@ -17,6 +17,9 @@ class Mage_Catalog_Service_Category
     /** The attributes that take the value of the configuration when they hold null. */
     public const array USE_CONFIG_CODES = ['available_sort_by', 'default_sort_by', 'filter_price_range'];
 
+    /** The attribute values of a new category. Each other attribute has its own default value. */
+    public const array NEW_VALUES = ['is_active' => 1, 'include_in_menu' => 1];
+
     /**
      * Load the category $id with the values of the store view $storeId.
      *
@@ -75,7 +78,8 @@ class Mage_Catalog_Service_Category
 
         /** @var Category $category */
         $category = Mage::getModel('catalog/category');
-        return $category->setStoreId(Mage_Core_Model_App::ADMIN_STORE_ID)
+        return $category->addData(self::NEW_VALUES)
+            ->setStoreId(Mage_Core_Model_App::ADMIN_STORE_ID)
             ->setAttributeSetId($parent->getAttributeSetId() ?: (int) $category->getDefaultAttributeSetId())
             ->setParentId((int) $parent->getId())
             ->setPath($parent->getPath());

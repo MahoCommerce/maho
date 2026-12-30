@@ -127,6 +127,14 @@ final readonly class RequestInput
     }
 
     /**
+     * Whether one of $keys is set, also when its value is null.
+     */
+    public function has(string ...$keys): bool
+    {
+        return array_any($keys, fn(string $key): bool => array_key_exists($key, $this->input));
+    }
+
+    /**
      * A string. A number is taken as its string, so a numeric SKU or code sent as a JSON number still reads.
      *
      * @throws NotNormalizableValueException

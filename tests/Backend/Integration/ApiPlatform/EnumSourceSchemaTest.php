@@ -149,6 +149,10 @@ it('resolves every EnumSource declared on an API resource to a non-empty list, a
                 $enum = $target['enum'] ?? null;
                 expect($enum)->toBeArray("$class::$name has no enum in the input schema");
                 $integer = in_array('integer', (array) ($target['type'] ?? []), true);
+                // JSON Schema checks a null against the enum too, so the enum of a nullable property can hold it
+                if (in_array('null', (array) ($target['type'] ?? []), true)) {
+                    $enum = array_filter($enum, fn(mixed $value): bool => $value !== null);
+                }
                 foreach ($enum as $value) {
                     expect($integer ? is_int($value) : is_string($value))->toBeTrue("$class::$name enum value " . var_export($value, true) . ' does not match the property type');
                 }

@@ -85,7 +85,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         StoreContext::ensureStore();
         $isPrivileged = $this->canWriteAdminFields('customers/create');
         $storeId = StoreContext::getStoreId();
-        $customer = \Mage::getModel('customer/customer');
+        $customer = $this->getService()->newCustomer();
 
         // The account lives on the website of the request, and its store is the default store of that website
         if ($data->websiteId !== null) {
@@ -485,14 +485,15 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
      */
     private function applyAdminOnlyFields(\Mage_Customer_Model_Customer $customer, Customer $data, ?array $sent): void
     {
+        $newCustomer = $this->getService()->newCustomer();
         if (self::isSent('taxvat', $sent)) {
             $customer->setData('taxvat', $data->taxvat === '' ? null : $data->taxvat);
         }
         if (self::isSent('isActive', $sent)) {
-            $customer->setData('is_active', (int) ($data->isActive ?? true));
+            $customer->setData('is_active', (int) ($data->isActive ?? $newCustomer->getData('is_active')));
         }
         if (self::isSent('disableAutoGroupChange', $sent)) {
-            $customer->setData('disable_auto_group_change', (int) $data->disableAutoGroupChange);
+            $customer->setData('disable_auto_group_change', (int) ($data->disableAutoGroupChange ?? $newCustomer->getData('disable_auto_group_change')));
         }
     }
 

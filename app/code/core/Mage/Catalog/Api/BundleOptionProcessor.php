@@ -27,15 +27,6 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
 
     private const array UPDATE_FIELDS = ['title', 'type', 'required', 'position', 'selections'];
 
-    private const array NEW_SELECTION = [
-        'selection_qty' => 1.0,
-        'selection_price_value' => 0.0,
-        'selection_price_type' => 0,
-        'selection_can_change_qty' => 1,
-        'is_default' => 0,
-        'position' => 0,
-    ];
-
     public function __construct(
         Security $security,
         private readonly BundleOptionProvider $provider,
@@ -54,7 +45,7 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
         /** @var \Mage_Bundle_Service_Option $service */
         $service = \Mage::getService('bundle/option');
         /** @var \Mage_Bundle_Model_Option $option */
-        $option = $operation instanceof Post ? \Mage::getModel('bundle/option') : $service->getById($product, (int) ($uriVariables['id'] ?? 0));
+        $option = $operation instanceof Post ? $service->newOption() : $service->getById($product, (int) ($uriVariables['id'] ?? 0));
         if ($operation instanceof DeleteOperationInterface) {
             $service->delete($product, $option);
             return null;
@@ -66,17 +57,18 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
         }
         $input = RequestInput::of($body);
         $sent = $this->sentProperties($operation, $context);
+        $newOption = $service->newOption();
         if (self::isSent('title', $sent)) {
             $option->setData('title', $input->string('title') ?? '');
         }
         if (self::isSent('type', $sent)) {
-            $option->setType($input->string('type') ?? 'select');
+            $option->setType($input->string('type') ?? $newOption->getType());
         }
         if (self::isSent('required', $sent)) {
-            $option->setRequired($input->bool('required') ?? true);
+            $option->setRequired($input->bool('required') ?? $newOption->getRequired());
         }
         if (self::isSent('position', $sent)) {
-            $option->setPosition($input->int('position') ?? 0);
+            $option->setPosition($input->int('position') ?? $newOption->getPosition());
         }
         $selections = self::isSent('selections', $sent) ? $this->parseSelections($input) : null;
         $option = $service->save($product, $option, $selections, $this->allowedWebsiteIds($user));
@@ -85,8 +77,7 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Return the selections of the request. An entry with the ID of a selection holds only the fields that it sends, and
-     * another entry gets the value of a new selection for each field that it leaves out.
+     * Return the selections of the request, each with the fields that it sends.
      *
      * @return list<SelectionInput>
      */
@@ -94,21 +85,36 @@ final class BundleOptionProcessor extends \Maho\ApiPlatform\Processor
     {
         $result = [];
         foreach ($input->rows('selections') ?? [] as $selection) {
-            $priceType = $selection->string('priceType', 'price_type');
-            $canChangeQty = $selection->bool('canChangeQty', 'can_change_qty');
-            $isDefault = $selection->bool('isDefault', 'is_default');
+            $fields = [];
             $id = $selection->int('selectionId', 'selection_id');
-            $fields = array_filter([
-                'selection_id' => $id,
-                'product_id' => $selection->int('productId', 'product_id'),
-                'selection_qty' => $selection->float('qty'),
-                'selection_price_value' => $selection->float('price'),
-                'selection_price_type' => $priceType === null ? null : (int) ($priceType === 'percent'),
-                'selection_can_change_qty' => $canChangeQty === null ? null : (int) $canChangeQty,
-                'is_default' => $isDefault === null ? null : (int) $isDefault,
-                'position' => $selection->int('position'),
-            ], static fn(float|int|null $value): bool => $value !== null);
-            $result[] = $id !== null ? $fields : $fields + self::NEW_SELECTION;
+            if ($id !== null) {
+                $fields['selection_id'] = $id;
+            }
+            if ($selection->has('productId', 'product_id')) {
+                $fields['product_id'] = $selection->int('productId', 'product_id');
+            }
+            if ($selection->has('qty')) {
+                $fields['selection_qty'] = $selection->float('qty');
+            }
+            if ($selection->has('price')) {
+                $fields['selection_price_value'] = $selection->float('price');
+            }
+            if ($selection->has('priceType', 'price_type')) {
+                $priceType = $selection->string('priceType', 'price_type');
+                $fields['selection_price_type'] = $priceType === null ? null : (int) ($priceType === 'percent');
+            }
+            if ($selection->has('canChangeQty', 'can_change_qty')) {
+                $canChangeQty = $selection->bool('canChangeQty', 'can_change_qty');
+                $fields['selection_can_change_qty'] = $canChangeQty === null ? null : (int) $canChangeQty;
+            }
+            if ($selection->has('isDefault', 'is_default')) {
+                $isDefault = $selection->bool('isDefault', 'is_default');
+                $fields['is_default'] = $isDefault === null ? null : (int) $isDefault;
+            }
+            if ($selection->has('position')) {
+                $fields['position'] = $selection->int('position');
+            }
+            $result[] = $fields;
         }
         return $result;
     }

@@ -343,6 +343,18 @@ class Mage_Sales_Service_Order_Document
     }
 
     /**
+     * Return an unsaved tracking number. Without $carrierCode, the carrier is a custom one. Without $title, the title
+     * is the code of the carrier.
+     */
+    public function newTrack(string $number, ?string $carrierCode = null, ?string $title = null): Mage_Sales_Model_Order_Shipment_Track
+    {
+        $carrierCode ??= Mage_Sales_Model_Order_Shipment_Track::CUSTOM_CARRIER_CODE;
+        /** @var Mage_Sales_Model_Order_Shipment_Track $track */
+        $track = Mage::getModel('sales/order_shipment_track');
+        return $track->setCarrierCode($carrierCode)->setTitle($title ?? $carrierCode)->setNumber($number);
+    }
+
+    /**
      * Add the tracking number $track to the shipment $shipment. The track checks its number and its carrier.
      *
      * @throws Mage_Core_Exception_Input when the number or the carrier is empty
