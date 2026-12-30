@@ -244,35 +244,25 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
         if (!$quote->getId()) {
             return;
         }
+        // The item collection must not load here: it loads the products too, and can collect the totals of the quote
         $adapter = $this->_getReadAdapter();
-        $orderIds = $adapter->fetchCol(
+        $values = $adapter->fetchCol(
             $adapter->select()
-                ->from($this->getTable('sales/order'), ['entity_id'])
-                ->where('quote_id = ?', (int) $quote->getId()),
+                ->from(['o' => $this->getTable('sales/order')], [])
+                ->join(['oi' => $this->getTable('sales/order_item')], 'oi.order_id = o.entity_id', [])
+                ->join(['qio' => $this->getTable('sales/quote_item_option')], 'qio.item_id = oi.quote_item_id', ['value'])
+                ->where('o.quote_id = ?', (int) $quote->getId())
+                ->where('qio.code LIKE ?', Mage::getResourceHelper('core')->addLikeEscape(
+                    Mage_Catalog_Model_Product_Type_Abstract::OPTION_PREFIX,
+                    ['position' => 'start'],
+                ))
+                ->where('qio.value LIKE ?', '%quote_path%'),
         );
-        if ($orderIds === []) {
-            return;
-        }
         $fileType = Mage::getModel('catalog/product_option_type_file');
         $stringHelper = Mage::helper('core/string');
-        $values = [];
-        foreach ($quote->getItemsCollection()->getItems() as $item) {
-            foreach ($item->getOptions() as $option) {
-                if (!str_starts_with((string) $option->getCode(), Mage_Catalog_Model_Product_Type_Abstract::OPTION_PREFIX)) {
-                    continue;
-                }
-                $value = $stringHelper->unserialize($option->getValue());
-                if (is_array($value) && isset($value['quote_path'])) {
-                    $values[(int) $item->getId()][] = $value;
-                }
-            }
-        }
-        if ($values === []) {
-            return;
-        }
-
-        foreach ($this->getOrderedItemIds($orderIds, array_keys($values)) as $itemId) {
-            foreach ($values[$itemId] as $value) {
+        foreach ($values as $value) {
+            $value = $stringHelper->unserialize((string) $value);
+            if (is_array($value)) {
                 $fileType->copyQuoteFileToOrder($value);
             }
         }
@@ -377,24 +367,5 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
             array_push($paths, ...$this->findQuotePaths($child, $fileType));
         }
         return $paths;
-    }
-
-    /**
-     * IDs of the quote items in $itemIds that the orders $orderIds hold
-     *
-     * @param list<int|string> $orderIds
-     * @param list<int> $itemIds
-     * @return list<int>
-     */
-    protected function getOrderedItemIds(array $orderIds, array $itemIds): array
-    {
-        $adapter = $this->_getReadAdapter();
-        return array_map(intval(...), $adapter->fetchCol(
-            $adapter->select()
-                ->distinct()
-                ->from($this->getTable('sales/order_item'), ['quote_item_id'])
-                ->where('order_id IN (?)', $orderIds)
-                ->where('quote_item_id IN (?)', $itemIds),
-        ));
     }
 }
